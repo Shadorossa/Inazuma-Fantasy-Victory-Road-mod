@@ -9,8 +9,7 @@ do
     -- The page is hidden in the Battle Bay mode.
     VRFW.player_pages.add({name = "BasicQOL.Career", index = S.PAGE, type = S.TYPE, last = true, foreign = false,
       enabled = function()
-        local on = VRFW.host.command(624411898, "battle_bay")
-        return not (on == true)
+        return not VRFW.mode.is("battle_bay")          -- kept until a menu changes (the page dots ask every frame)
       end,
       page_change = function(fname, orig, a1, a2, ...)
         if type(S.page_change) == "function" then
@@ -92,45 +91,45 @@ BasicQOL.career_page.L = {
   name_x = -290, num_x0 = -130,                  -- name column centre; the number columns span num_x0 .. half
 }
 BasicQOL.career_page.CHIP_W = {96, 136, 96}
-BasicQOL.career_page.C = {LAYER_VISIBLE = 711242136, IS_OPEN_LAYER = 2640875187, OPEN_LAYER = 629267548,
+BasicQOL.career_page.C = {LAYER_VISIBLE = 711242136, IS_OPEN_LAYER = 2640875187,
   LOADING = 3057768039, POS = 1389957207, SCALE = 3778714801, TRACE = 1774843228,
-  LOC_VISIBLE = 2158717427, MESH_VISIBLE = 3405944500, TEXT = 1083631230, TEXT_VISIBLE = 1505208242,
-  SPRITE = 558735651, TEXT_GET = 4074371074}
+  LOC_VISIBLE = VRFW.commands.NODE_VISIBLE, MESH_VISIBLE = 3405944500, TEXT = 1083631230, TEXT_VISIBLE = 1505208242,
+  SPRITE = VRFW.commands.SET_SPRITE}
 BasicQOL.career_page.shown = false
 BasicQOL.career_page.visible = true
 BasicQOL.career_page.quadReady = BasicQOL.career_page.quadReady or {}
 BasicQOL.career_page.plan = nil
 BasicQOL.career_page.MODES = {[0] = "mode_story", "mode_chronicle", "mode_free", "mode_vroad", "mode_kizuna", "mode_battle_bay"}
--- menu_text rows (crc32 of the key, Framework/Texts/career.toml)
+-- menu_text rows (Framework/Texts/career.toml)
 BasicQOL.career_page.TX = {
-  date = 4205754818,
-  date_short = 1358967252,
-  no_data = 3240561597,
-  none = 799051383,
-  l_record = 2588801545,
-  l_mvp = 2768998058,
-  v_record = 2000082922,
-  before = 4264003337,
-  header = 1215197798,
-  pos1 = 202135338,
-  pos2 = 2500134544,
-  pos3 = 3791795718,
-  pos4 = 2087101349,
-  col_matches = 1917486205,
-  col_goals = 2298827840,
-  col_assists = 1707286124,
-  col_saves = 873536653,
-  total = 130411118,
-  mode_story = 2098357309,
-  mode_chronicle = 786521230,
-  mode_free = 15092354,
-  mode_vroad = 2456852954,
-  mode_kizuna = 2690385485,
-  mode_battle_bay = 1293260453,
-  mode_other = 1327256869,
-  best_goals = 2190606449,
-  best_goal_one = 3686426362,
-  best_saves = 1065765052,
+  date = "BasicQOL.cs_date",
+  date_short = "BasicQOL.cs_date_short",
+  no_data = "BasicQOL.cs_no_data",
+  none = "BasicQOL.cs_none",
+  l_record = "BasicQOL.cs_l_record",
+  l_mvp = "BasicQOL.cs_l_mvp",
+  v_record = "BasicQOL.cs_v_record",
+  before = "BasicQOL.cs_before",
+  header = "BasicQOL.cs_header",
+  pos1 = "BasicQOL.cs_pos1",
+  pos2 = "BasicQOL.cs_pos2",
+  pos3 = "BasicQOL.cs_pos3",
+  pos4 = "BasicQOL.cs_pos4",
+  col_matches = "BasicQOL.cs_col_matches",
+  col_goals = "BasicQOL.cs_col_goals",
+  col_assists = "BasicQOL.cs_col_assists",
+  col_saves = "BasicQOL.cs_col_saves",
+  total = "BasicQOL.cs_total",
+  mode_story = "BasicQOL.cs_mode_story",
+  mode_chronicle = "BasicQOL.cs_mode_chronicle",
+  mode_free = "BasicQOL.cs_mode_free",
+  mode_vroad = "BasicQOL.cs_mode_vroad",
+  mode_kizuna = "BasicQOL.cs_mode_kizuna",
+  mode_battle_bay = "BasicQOL.cs_mode_battle_bay",
+  mode_other = "BasicQOL.cs_mode_other",
+  best_goals = "BasicQOL.cs_best_goals",
+  best_goal_one = "BasicQOL.cs_best_goal_one",
+  best_saves = "BasicQOL.cs_best_saves",
 }
 
 function BasicQOL.career_page.log(...)
@@ -143,21 +142,12 @@ function BasicQOL.career_page.text(key)
   if e == nil then
     return ""
   end
-  local s = VRFW.host.command(BasicQOL.career_page.C.TEXT_GET, e)
-  if type(s) == "string" then
-    return s
-  end
-  return ""
+  return VRFW.host.text(e)
 end
 
--- "{1}".."{4}" placeholders
+-- text `key` with its {1}, {2}... filled
 function BasicQOL.career_page.fmt(key, ...)
-  local s = BasicQOL.career_page.text(key)
-  local args = {...}
-  for i = 1, #args do
-    s = string.gsub(s, "{" .. i .. "}", (string.gsub(tostring(args[i]), "%%", "%%%%")))
-  end
-  return s
+  return VRFW.text_fold.fill_template(BasicQOL.career_page.text(key), ...)
 end
 
 -- year, month, day of a yyyymmdd number
@@ -166,23 +156,18 @@ function BasicQOL.career_page.ymd(v)
 end
 
 function BasicQOL.career_page.date(v, key)
-  if type(v) ~= "number" or v <= 0 then
-    return nil
-  end
-  local y, m, d = BasicQOL.career_page.ymd(v)
-  local s = BasicQOL.career_page.text(key or "date")
-  s = string.gsub(s, "{yy}", string.format("%02d", y % 100))
-  s = string.gsub(s, "{y}", string.format("%04d", y))
-  s = string.gsub(s, "{m}", string.format("%02d", m))
-  s = string.gsub(s, "{d}", string.format("%02d", d))
-  return s
+  return BasicQOL.page.date(v, BasicQOL.career_page.text(key or "date"))
 end
 
 function BasicQOL.career_page.exists(layer)
   return VRFW.host.layer_exists(layer)
 end
 
--- The page's layers are this menu's own: their open state comes from the menu's kept layer answers (VRFW.host.layers).
+-- The page's layers are this menu's own: the plate opens and closes them with its layer group (menus.toml: no `flags`
+-- on their group rows), and every setup hides them (VRFW.paint.hidden below, a page never calls VRFW.paint.show):
+-- the page shows the instances it uses. Until 2026-12-04 the page opened them by hand outside the plate's open, so they
+-- were outside its close too and held the closing plate in State 4. Their open state comes from the menu's kept layer
+-- answers (VRFW.host.layers).
 function BasicQOL.career_page.is_open(layer, k)
   return VRFW.host.layers.open(layer, k)
 end
@@ -200,12 +185,6 @@ function BasicQOL.career_page.ex(chara, group)
     v[#v + 1] = type(r[i]) == "number" and r[i] or 0
   end
   return v
-end
-
-function BasicQOL.career_page.open(L, k)
-  if not BasicQOL.career_page.is_open(L, k) then
-    funcLuaMenuCommand(BasicQOL.career_page.C.OPEN_LAYER, L, k)
-  end
 end
 
 
@@ -502,25 +481,22 @@ function BasicQOL.career_page.set_text(L, k, grey, blue)
   funcLuaMenuCommand(C.TEXT_VISIBLE, L, BasicQOL.career_page.N_VALUE, true, k)
 end
 
--- the plan's layers opened and their texts set, everything hidden until Apply places it
+-- the plan's texts set, everything hidden until Apply places it
 function BasicQOL.career_page.prepare(plan)
   if not BasicQOL.career_page.exists(BasicQOL.career_page.PANEL) or not BasicQOL.career_page.exists(BasicQOL.career_page.TEXT) or not BasicQOL.career_page.exists(BasicQOL.career_page.TEXTB)
       or not BasicQOL.career_page.exists(BasicQOL.career_page.CELLT) then
     return false
   end
-  BasicQOL.career_page.open(BasicQOL.career_page.PANEL, 0)
   local used = {}
   local function mark(L, k)
     used[L] = used[L] or {}
     used[L][k] = true
   end
   for _, t in ipairs(plan.texts) do
-    BasicQOL.career_page.open(t[1], t[2])
     BasicQOL.career_page.set_text(t[1], t[2], t[5], t[6])
     mark(t[1], t[2])
   end
   for _, c in ipairs(plan.chips) do
-    BasicQOL.career_page.open(BasicQOL.career_page.CELLT, c[1])
     BasicQOL.career_page.set_text(BasicQOL.career_page.CELLT, c[1], c[4], c[5])
     mark(BasicQOL.career_page.CELLT, c[1])
   end
@@ -540,9 +516,7 @@ function BasicQOL.career_page.quad(L, i, x0, y0, x1, y1, origin)
   end
   local key = L * 16 + i
   if not BasicQOL.career_page.is_open(L, i) then
-    BasicQOL.career_page.quadReady[key] = nil
-    funcLuaMenuCommand(C.OPEN_LAYER, L, i)
-    return false
+    return false                                -- placed at its setup (apply_due)
   end
   if funcLuaMenuCommand(C.LOADING, L) == true then
     return false
@@ -638,8 +612,9 @@ function BasicQOL.career_page.show_logged(ch)
 end
 
 -- Hides the page's layers only when it placed them since the last hide (`visible`): every other page change of the
--- plate swept every instance of the seven layers (owner census 2026-11-30, 960_h1:186 under the page change). Layers
--- the plate opens by itself are hidden by the guard, which its layer callbacks mark due.
+-- plate swept every instance of the seven layers (owner census 2026-11-30, 960_h1:186 under the page change). An
+-- instance set up again starts hidden (VRFW.paint.hidden); one the plate opens again with no setup is hidden by the guard,
+-- which its layer callbacks mark due.
 function BasicQOL.career_page.hide()
   BasicQOL.career_page.shown = false
   BasicQOL.career_page.plan = nil
@@ -662,6 +637,44 @@ function BasicQOL.career_page.current()
   return GetNowPageIdx ~= nil and GetNowPageIdx() == BasicQOL.career_page.PAGE
 end
 
+-- A layer callback of one of the page's own layers marks that instance for the guard. Every player change opens the
+-- plate's layers: until 2026-12-03 any callback swept every instance of the seven layers (IS_OPEN and a hide each,
+-- owner log: about 500 commands a player change while paging the Player Bank).
+BasicQOL.career_page.due = BasicQOL.career_page.due or {}
+function BasicQOL.career_page.note_layer(layer, inst)
+  local cp = BasicQOL.career_page
+  if cp.own == nil then
+    cp.own = {}
+    for _, L in ipairs(cp.layers()) do
+      cp.own[L] = true
+    end
+  end
+  if not cp.own[layer] then
+    return
+  end
+  cp.guard_due = true
+  local set = cp.due[layer]
+  if set == nil then
+    set = {}
+    cp.due[layer] = set
+  end
+  set[type(inst) == "number" and inst or 0] = true
+end
+
+-- Hides the instances the layer callbacks marked (open ones only).
+function BasicQOL.career_page.hide_due()
+  local cp = BasicQOL.career_page
+  local due = cp.due
+  cp.due = {}
+  for L, set in pairs(due) do
+    for k in pairs(set) do
+      if cp.is_open(L, k) then
+        funcLuaMenuCommand(cp.C.LAYER_VISIBLE, L, k, false)
+      end
+    end
+  end
+end
+
 -- Keeps every layer of the page hidden unless the mod's page is the current page.
 -- Off the page, its layers are hidden once: after the page showed them, or after a layer callback (the plate opens every
 -- layer of the menu, so a burst of callbacks marks the guard due and the next PostStep runs it once).
@@ -673,9 +686,12 @@ function BasicQOL.career_page.guard()
   end
   BasicQOL.career_page.shown = false
   BasicQOL.career_page.apply_due = true
-  if due or BasicQOL.career_page.visible then
+  if BasicQOL.career_page.visible then
     BasicQOL.career_page.visible = false
+    BasicQOL.career_page.due = {}
     BasicQOL.career_page.hide_all(nil)
+  elseif due then
+    BasicQOL.career_page.hide_due()
   end
 end
 
@@ -782,10 +798,16 @@ function BasicQOL.career_page.page_change(fname, orig, a1, a2, ...)
   return r
 end
 
+VRFW.paint.hidden(BasicQOL.career_page.layers())
+
+-- A setup puts a quad's layout defaults back (its meshes, sprite, scale and place): the quad is drawn again in full.
 for _, fname in ipairs({"OnSetupLayer", "OnOpenLayer", "OnOpenEndLayer"}) do
-  VRFW.host.wrap_once(fname, "BasicQOL.career_page", function(orig, ...)
-    local r = orig(...)
-    BasicQOL.career_page.guard_due = true
+  VRFW.host.wrap_once(fname, "BasicQOL.career_page", function(orig, layer, inst, ...)
+    local r = orig(layer, inst, ...)
+    if fname == "OnSetupLayer" and BasicQOL.career_page.QUAD_TRACE[layer] ~= nil and type(inst) == "number" then
+      BasicQOL.career_page.quadReady[layer * 16 + inst] = nil
+    end
+    BasicQOL.career_page.note_layer(layer, inst)
     BasicQOL.career_page.apply_due = true
     return r
   end)

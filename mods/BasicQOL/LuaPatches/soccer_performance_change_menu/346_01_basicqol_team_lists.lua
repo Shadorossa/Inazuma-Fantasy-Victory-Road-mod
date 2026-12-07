@@ -38,14 +38,9 @@ do
   local NO_ROLE, LAST_ROLE = -1, 3
 
   -- Retail commands whose names are not known: named here by what they do.
-  Lists.TEAM_PARAMETER = 3357163798          -- parameter store: the team the list shows
-  Lists.IS_OPENING = 667479479               -- (menu object) -> true while it opens
   Lists.NUMBER_OWNER = 1967539593            -- (team, type, number) -> team index wearing it, -1 = none
   Lists.NUMBER_CHANGEABLE = 2573177663       -- (handle) -> true when his number may change
   Lists.NUMBER_WINDOW_DUPLICATE = 2821144936 -- (window, other handle, shown): the «already worn by» popup
-  Lists.NUMBER_WINDOW_RESET = 1129326309     -- (window): digits back to the start
-  Lists.NUMBER_WINDOW_REFRESH = 1453710531   -- (window)
-  Lists.SUB_WINDOW_POSITION = 63483614       -- (x, y) of the open sub window
   Lists.GET_AI_ROLE = 766740776              -- (team, type, index) -> role
   Lists.SET_AI_ROLE = 748531447              -- (team, type, index, role)
   Lists.ROLE_TEXTS = {3547488057, 2081656054, 185908320, 2451434970, 3843743052}   -- menu_text rows: none, roles 0..3
@@ -62,8 +57,8 @@ do
     menu.mode = VRFW.param.take(Lists.MODE_KEY)
     menu.team_type = VRFW.param.take(Lists.TEAM_TYPE_KEY) or 0
     menu.rows, menu.focused = {}, nil
-    if VRFW.param.has(Lists.TEAM_PARAMETER) then
-      menu.team = VRFW.param.get(Lists.TEAM_PARAMETER)
+    if VRFW.param.has(VRFW.menu_keys.LINEUP_TEAM_SET) then
+      menu.team = VRFW.param.get(VRFW.menu_keys.LINEUP_TEAM_SET)
     end
   end
 
@@ -84,10 +79,6 @@ do
     return nil
   end
 
-  local function text(id)
-    local s = command(4074371074, id)
-    return type(s) == "string" and s or ""
-  end
 
   local function hide_title()
     menu_command(3405944500, PLAYER_LIST, LIST_TITLE, false)
@@ -143,7 +134,7 @@ do
     if number == nil then
       return "-"
     end
-    return (string.gsub(text(668423071), "{n}", string.format("%d", number)))
+    return VRFW.text_fold.fill_template(VRFW.host.text("basicqol_shirt_number_value"), string.format("%d", number))
   end
 
   local function close_number_window()
@@ -182,9 +173,11 @@ do
         close_number_window()
       else
         numbers.previous, numbers.editing, numbers.forced = numbers.editing, other, true
-        menu_command(Lists.NUMBER_WINDOW_RESET, NUMBER_WINDOW)
+        -- the window is hidden and stopped (MENU_HIDE_SUSPEND, the command retail SuspendPersonalPlate sends to a menu),
+        -- told the duplicate, then shown and run again (MENU_SHOW_RESUME): it comes back with its digits from the start
+        menu_command(VRFW.commands.MENU_HIDE_SUSPEND, NUMBER_WINDOW)
         menu_command(Lists.NUMBER_WINDOW_DUPLICATE, NUMBER_WINDOW, numbers.previous, not may_share(numbers.previous))
-        menu_command(Lists.NUMBER_WINDOW_REFRESH, NUMBER_WINDOW)
+        menu_command(VRFW.commands.MENU_SHOW_RESUME, NUMBER_WINDOW)
       end
     end
   end
@@ -202,7 +195,7 @@ do
     local ones = number % 10
     MENU_DEF.AddNumWindow(NUMBER_WINDOW, 0, 9, ones)
     MENU_DEF.AddNumWindow(NUMBER_WINDOW, 0, 9, (number - ones) / 10)
-    waitFalse(function() return command(Lists.IS_OPENING, NUMBER_WINDOW) end)
+    waitFalse(function() return command(VRFW.commands.IS_OPENING_MENU_OBJECT, NUMBER_WINDOW) end)
     waitTrue(function() return command(1521844538, NUMBER_WINDOW) end)
     list_input(true)
     numbers.editing, numbers.forced = nil, false
@@ -241,7 +234,7 @@ do
     if role == nil then
       return "-"
     end
-    return text(Lists.ROLE_TEXTS[role + 2])
+    return VRFW.host.text(Lists.ROLE_TEXTS[role + 2])
   end
 
   -- The retail role chooser's callback: the picked row (role + 1).
@@ -260,7 +253,7 @@ do
     menu_command(1491630496, BLACK_BACKGROUND, 0, BACKGROUND_UNDER_WINDOW, true)
     MENU_DEF.OpenSubWindowRoleAISettings(Lists.CALLBACKS.role_picked, "", role_of(index) + 1)
     waitTrue(function() return command(3693934564, SUB_WINDOW, CURSOR) end)
-    command(Lists.SUB_WINDOW_POSITION, CHOOSER_X, CHOOSER_Y)
+    command(VRFW.commands.SET_SUB_WINDOW_POSITION, CHOOSER_X, CHOOSER_Y)
     waitFalse(function() return menu_command(2231168902, SUB_WINDOW) end)
     menu_command(1491630496, BLACK_BACKGROUND, 0, BACKGROUND_PRIORITY, true)
     list_input(true)

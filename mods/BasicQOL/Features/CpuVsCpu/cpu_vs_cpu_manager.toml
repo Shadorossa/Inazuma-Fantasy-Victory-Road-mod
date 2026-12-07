@@ -1,0 +1,112 @@
+type = "VRFW.Match.Ai"
+schema = 1
+# CPU vs CPU › the manager's AI profiles (Features/CpuVsCpu/Scripts/lib/cpu_vs_cpu_manager.lua; options.toml [config.cpu_vs_cpu.manager]
+# names them). Manual: only the manager lays them, over a team's own profiles, with VRFW.ai.overlay_profiles; the
+# attitude band first, the playing style over it. Forms (`add`, `mult`) work on the value under them, so each team keeps
+# its own difficulty and leans from there. Knobs: mods/VRFW/Features/MatchRules/Catalogs/ai_knobs/rule_catalog.toml.
+
+# ------------------------------------------------------------------------------------------------ attitude bands
+
+# Protecting a lead late: the lines drop deep, few players go forward, shots only when clear.
+[[add]]
+id = "BasicQOL.CpuVsCpu.Attitude.ParkTheBus"
+Side = "both"
+Manual = true
+[add.Rates]
+posOffsetRateFW = { add = -0.25 }
+posOffsetRateMF = { add = -0.2 }
+posOffsetRateDF = { add = -0.12 }
+[add.Global]
+positioningOffenseDirPosOffsetDist = { mult = 0.3 }
+autoRunShootProbabilityMax = { mult = 0.7 }
+autoRunZoneProbabilityMax = { mult = 0.6 }
+
+# Ahead or under pressure: the lines a step back, fewer runs forward.
+[[add]]
+id = "BasicQOL.CpuVsCpu.Attitude.Defend"
+Side = "both"
+Manual = true
+[add.Rates]
+posOffsetRateFW = { add = -0.12 }
+posOffsetRateMF = { add = -0.1 }
+posOffsetRateDF = { add = -0.05 }
+[add.Global]
+positioningOffenseDirPosOffsetDist = { mult = 0.65 }
+autoRunZoneProbabilityMax = { mult = 0.8 }
+
+# Chasing the match: the lines a step up, more runs forward, more shooting zones.
+[[add]]
+id = "BasicQOL.CpuVsCpu.Attitude.Attack"
+Side = "both"
+Manual = true
+[add.Rates]
+posOffsetRateFW = { add = 0.1 }
+posOffsetRateMF = { add = 0.1 }
+posOffsetRateDF = { add = 0.06 }
+[add.Global]
+positioningOffenseDirPosOffsetDist = { mult = 1.5 }
+autoRunZoneProbabilityMax = { mult = 1.5 }
+
+# Trailing late: everyone up, the defenders on the halfway line, a shooting zone whenever it opens.
+[[add]]
+id = "BasicQOL.CpuVsCpu.Attitude.AllOut"
+Side = "both"
+Manual = true
+[add.Rates]
+posOffsetRateFW = { add = 0.2 }
+posOffsetRateMF = { add = 0.2 }
+posOffsetRateDF = { add = 0.16 }
+[add.Global]
+positioningOffenseDirPosOffsetDist = { mult = 2.0 }
+offensePosOffsetDistRateOffense = { mult = 1.3 }
+autoRunZoneProbabilityMax = { mult = 2.0 }
+uPressCharaNumMax = { add = 1 }
+
+# ------------------------------------------------------------------------------------------------ playing styles
+
+# High press: more players go to the ball, from farther, for longer.
+[[add]]
+id = "BasicQOL.CpuVsCpu.Style.Pressing"
+Side = "both"
+Manual = true
+[add.Global]
+uPressCharaNumMax = { add = 1 }
+uNoStopPressCharaNumMax = { add = 1 }
+pressCheckNearLen = { mult = 1.4 }
+pressTimeLimit = { mult = 1.5 }
+
+# Sit and break: few pressers, long forward passes as soon as the ball is won.
+[[add]]
+id = "BasicQOL.CpuVsCpu.Style.Counter"
+Side = "both"
+Manual = true
+[add.Global]
+uPressCharaNumMax = { add = -1, min = 1 }
+pressCheckNearLen = { mult = 0.8 }
+passTrgDirDistExpectedRateRatio = { mult = 2.0 }
+tacticsDribbleEvaluationPhaseEvaluationWeight = { mult = 1.3 }
+
+# Keep the ball: safe passes first, little dribbling, patient shooting.
+[[add]]
+id = "BasicQOL.CpuVsCpu.Style.Possession"
+Side = "both"
+Manual = true
+[add.Rates]
+passEnableRate = { mult = 1.25 }
+attackDashEnableRate = { mult = 0.7 }
+[add.Global]
+tacticsPassEvaluationSuccessRateWeight = { mult = 1.6 }
+passTrgDirDistExpectedRateRatio = { mult = 0.6 }
+autoRunShootProbabilityMax = { mult = 0.85 }
+
+# Straight at the goal: forward passes, dribbles and dash attacks, quick shots.
+[[add]]
+id = "BasicQOL.CpuVsCpu.Style.Direct"
+Side = "both"
+Manual = true
+[add.Rates]
+attackDashEnableRate = { mult = 1.4 }
+[add.Global]
+passTrgDirDistExpectedRateRatio = { mult = 1.6 }
+tacticsDribbleEvaluationPhaseEvaluationWeight = { mult = 1.4 }
+autoRunZoneProbabilityMax = { mult = 1.3 }

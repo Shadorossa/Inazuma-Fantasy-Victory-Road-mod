@@ -21,8 +21,6 @@ do
     LEVEL_CAP_FLAG = 4272841233,       -- temp byte flag of the level sync option (the retail SetLevelCapByteFlag)
     MEMBER_HANDLE = 0, MEMBER_POSITION = 1,
     ROW_SETS = 256,                    -- row r of the page is team set ROW_SETS + r - 1: above every real team set (a byte in the game)
-    MENU_CTRL = @crc:MENU_CTRL@,
-    MENU_CTRL_AN = @crc:MENU_CTRL_WITH_ANALOG_MOVE_FOCUS@,
     CMD_L2 = @crc:CMD_FUNCL2@,               -- CMD_FUNCL2 (pad L2, keyboard Q)
     CMD_R2 = @crc:CMD_FUNCR2@,               -- CMD_FUNCR2 (pad R2, keyboard E)
     SOUND = @crc:CMND_SND_PLAY_SE@,
@@ -44,10 +42,10 @@ do
     VRFW.host.on(STEM, name, {id = "BasicQOL.team_templates_rival." .. name, phase = "around", fn = fn})
   end
 
-  local function pressed(cmd)
-    return funcLuaCommand(VRFW.commands.CHECK_INPUT_CMD, R.MENU_CTRL, cmd) == true
-      or funcLuaCommand(VRFW.commands.CHECK_INPUT_CMD, R.MENU_CTRL_AN, cmd) == true
-  end
+  -- The screen opens and closes the page row (its layer group, default flags; VRFW.pager no longer opens it by hand,
+  -- which left it outside the screen's close): each instance is hidden at its setup until the row shows it.
+  VRFW.paint.hidden({ R.LAYER })
+
 
   -- a retail window or question has the input
   local function busy()
@@ -134,7 +132,7 @@ do
     if R.want and R.row:show(shown, VRFW.pager.dot_of_page(R.index, R.count, shown), R.ROW_X, R.ROW_Y) then
       R.want = false
     end
-    local l2, r2 = pressed(R.CMD_L2), pressed(R.CMD_R2)
+    local l2, r2 = BasicQOL.menu_key.held(R.CMD_L2), BasicQOL.menu_key.held(R.CMD_R2)
     if R.held then
       R.held = l2 or r2
     elseif l2 then
@@ -148,31 +146,30 @@ do
   end
 
   -- The retail screen reads team set ROW_SETS + row for its rows, preview, level sync and match: the row's template answers.
+  -- A team set command hook that answers a row set from its template card through `fn(card, ...)`: another set goes on,
+  -- a row without a card answers false, a card stored as a game set asks the game about that set.
+  local function with_row_card(fn)
+    return function(nxt, id, set, ...)
+      if not is_row_set(set) then
+        return nxt(id, set, ...)
+      end
+      local card = card_of_row_set(set)
+      if card == nil then
+        return false
+      elseif card.set then
+        return nxt(id, card.set, ...)
+      end
+      return fn(card, ...)
+    end
+  end
+
   local function hook_row_sets()
     local owner = "BasicQOL.team_templates_rival"
-    VRFW.host.hook_command(R.TEAM_SET_INFO, function(nxt, id, set, ...)
-      if not is_row_set(set) then
-        return nxt(id, set, ...)
-      end
-      local card = card_of_row_set(set)
-      if card == nil then
-        return false
-      elseif card.set then
-        return nxt(id, card.set, ...)
-      end
+    VRFW.host.hook_command(R.TEAM_SET_INFO, with_row_card(function(card, ...)
       local _, field, extra = ...
       return BasicQOL.template_cards.stored_info(card, field, extra, R.level_cap)
-    end, owner)
-    VRFW.host.hook_command(VRFW.commands.TEAM_SET_MEMBER, function(nxt, id, set, ...)
-      if not is_row_set(set) then
-        return nxt(id, set, ...)
-      end
-      local card = card_of_row_set(set)
-      if card == nil then
-        return false
-      elseif card.set then
-        return nxt(id, card.set, ...)
-      end
+    end), owner)
+    VRFW.host.hook_command(VRFW.commands.TEAM_SET_MEMBER, with_row_card(function(card, ...)
       local _, index, what = ...
       local member = card.members[(tonumber(index) or -1) + 1]
       if member and what == R.MEMBER_HANDLE then
@@ -181,19 +178,10 @@ do
         return true, member.position
       end
       return false
-    end, owner)
-    VRFW.host.hook_command(R.CAN_BE_ACTIVE, function(nxt, id, set, ...)
-      if not is_row_set(set) then
-        return nxt(id, set, ...)
-      end
-      local card = card_of_row_set(set)
-      if card == nil then
-        return false
-      elseif card.set then
-        return nxt(id, card.set, ...)
-      end
+    end), owner)
+    VRFW.host.hook_command(R.CAN_BE_ACTIVE, with_row_card(function(card)
       return card.starters == BasicQOL.template_cards.STARTERS
-    end, owner)
+    end), owner)
     VRFW.host.hook_command(VRFW.commands.TEAM_MEMBER_CHECK, function(nxt, id, set, ...)
       if not is_row_set(set) then
         return nxt(id, set, ...)
@@ -293,8 +281,8 @@ do
     return nxt(layer, idx, ...)
   end)
 
-  -- frame-calls: while the template rows are on, polls L2 / R2 and the pointer each Step (no engine input event
-  -- yet); the page row is drawn only when wanted.
+  -- frame-calls: while the template rows are on, L2 / R2 (BasicQOL.menu_key) and the pointer (VRFW.pointer) are
+  -- asked of the game only on input news; the page row is drawn only when wanted.
   wrap("Step", function(nxt, ...)
     local r = table.pack(nxt(...))
     if R.active then

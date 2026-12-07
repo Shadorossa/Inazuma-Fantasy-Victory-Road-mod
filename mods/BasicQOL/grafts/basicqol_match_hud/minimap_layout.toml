@@ -35,3 +35,7 @@ layer = { crc = "soccer00_03_minimap" }
 # joint, so _rot_base01 is the map's centre and _map_bg01 one of its corners, whichever way the map is turned.
 centre = { crc = "_rot_base01" }
 corner = { crc = "_map_bg01" }
+# The option row that picks the map's orientation (options.toml `minimap_orientation`) and its Horizontal value: the
+# layer is turned by [config.hud_layout] minimap_turn_deg only then; Vertical is the game's own map, unturned.
+orientation_option = "BasicQOL.minimap_orientation"
+horizontal = 0

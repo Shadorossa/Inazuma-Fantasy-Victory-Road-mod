@@ -1,0 +1,33 @@
+type = "VRFW.Shader"
+schema = 1
+
+# World sun shadows (row «Sombras», options.toml `shadows`): the retail screen-space shadow program with a filtered
+# shadow test (docs/mods/basicqol.md «Shadows»). The PreShading bilateral blur that follows stays retail.
+[[add]]
+id = "shadow_ss"
+target = { name = "shadow_ss.pfxo", type = "pixel", size = 7132, crc = 0x7959CCAA }
+source = "shadow_ss.hlsl"
+
+# crisp: 2 x 2 texels, bilinear (no stair steps, the retail edge width)
+[[VRFW.ShaderPreset]]
+id = "shadows_crisp"
+label = "shadows_crisp"
+option = { key = "shadows", value = 1 }
+programs = ["shadow_ss"]
+defines = { FILTER_TEXELS = 2, NORMAL_OFFSET = 0.1, SLOPE_SCALE = 1.5 }
+
+# soft: 4 x 4 texels
+[[VRFW.ShaderPreset]]
+id = "shadows_soft"
+label = "shadows_soft"
+option = { key = "shadows", value = 2 }
+programs = ["shadow_ss"]
+defines = { FILTER_TEXELS = 4, NORMAL_OFFSET = 0.15, SLOPE_SCALE = 2.0 }
+
+# softer: 6 x 6 texels
+[[VRFW.ShaderPreset]]
+id = "shadows_softer"
+label = "shadows_softer"
+option = { key = "shadows", value = 3 }
+programs = ["shadow_ss"]
+defines = { FILTER_TEXELS = 6, NORMAL_OFFSET = 0.2, SLOPE_SCALE = 3.0 }

@@ -3,12 +3,18 @@
 VRFW.pointer = VRFW.pointer or {}
 --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst), position, at, poll and reset.
 VRFW.pointer.new = VRFW.pointer.new or function()
-  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, prev = {}, edge_t = 0, REPEAT = 10}
+  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+    news = nil, news_zones = nil}
   local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
   local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
   local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
+  local function News()
+    local news = VRFW.input_news
+    return news ~= nil and news.version() or nil
+  end
   local function M(cmd, ...)
     local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
     if ok then return a, b end
@@ -71,25 +77,53 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   end
   --- Clears the hovered zone.
   function P.forget()
-    P.hot = nil
+    P.hot, P.hot_zone = nil, nil
   end
   --- Hands the cursor to the keys for this frame: pointer off, hover cleared, position remembered.
   function P.key_step()
-    P.on, P.hot = false, nil
+    P.on, P.hot, P.hot_zone = false, nil, nil
+    local news = News()
+    if news ~= nil and news == P.news then return end   -- the pointer has not moved since it was read
+    P.news = news
     local x, y = P.position()
     if x ~= nil then P.x, P.y = x, y end
   end
   --- Clears the zones, the hover and the edge state, and remembers the pointer position.
   function P.reset()
-    P.zones, P.on, P.hot, P.prev, P.edge_t = {}, false, nil, {}, 0
+    P.zones, P.on, P.hot, P.hot_zone, P.prev, P.edge_beat = {}, false, nil, nil, {}, nil
+    P.news, P.news_zones = nil, nil
     P.x, P.y = P.position()
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
     end
   end
-  --- One frame of pointer input; answers this frame's event table.
+  -- An edge zone under the pointer gives its edge at once, then every REPEAT frames' time at 60 fps (VRFW.key_repeat:
+  -- real time, the same pace at any frame rate).
+  local function EdgeRepeat(ev, z)
+    local edge = z ~= nil and z.edge or nil
+    if P.edge_beat == nil then
+      local R = VRFW.key_repeat
+      P.edge_beat = R.new(R.frames_ms(P.REPEAT), R.frames_ms(P.REPEAT))
+    end
+    if P.edge_beat:beat(edge ~= nil and z or nil, true) ~= nil then
+      ev.edge = edge
+    end
+  end
+  -- A frame with no input news and the same zones: no key, click or move to read; the hover stays, an edge zone repeats.
+  local function quiet()
+    local ev = {changed = false, hot = P.hot}
+    local z = P.hot_zone
+    EdgeRepeat(ev, z)
+    return ev
+  end
+  --- One frame of pointer input; answers this frame's event table. The keys and the pointer are read only in a frame with input news (VRFW.input_news) or new zones; a quiet frame answers the kept hover.
   function P.poll()
+    local news = News()
+    if news ~= nil and news == P.news and P.news_zones == #P.zones then
+      return quiet()
+    end
+    P.news, P.news_zones = news, #P.zones
     local ev = {}
     local x, y = P.position()
     if x ~= nil then
@@ -119,7 +153,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     local z = P.on and P.at() or nil
     local id = z and z.id or nil
     ev.changed = id ~= P.hot
-    P.hot, ev.hot = id, id
+    P.hot, P.hot_zone, ev.hot = id, z, id
     if z ~= nil and (ev.moved or left) then
       ev.hover = id
     end
@@ -141,14 +175,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     elseif In(W_UP) then
       ev.wheel = -1
     end
-    if z ~= nil and z.edge ~= nil then
-      P.edge_t = P.edge_t - 1
-      if P.edge_t <= 0 then
-        ev.edge, P.edge_t = z.edge, P.REPEAT
-      end
-    else
-      P.edge_t = 0
-    end
+    EdgeRepeat(ev, z)
     return ev
   end
   return P
@@ -175,8 +202,6 @@ do
     LEVEL_CAP_FLAG = 4272841233,       -- temp byte flag of the level sync option (the retail SetLevelCapByteFlag)
     MEMBER_HANDLE = 0, MEMBER_POSITION = 1,
     ROW_SETS = 256,                    -- row r of the page is team set ROW_SETS + r - 1: above every real team set (a byte in the game)
-    MENU_CTRL = 1332654303,
-    MENU_CTRL_AN = 2748927068,
     CMD_L2 = 1970176280,               -- CMD_FUNCL2 (pad L2, keyboard Q)
     CMD_R2 = 2704260807,               -- CMD_FUNCR2 (pad R2, keyboard E)
     SOUND = 1917805374,
@@ -198,10 +223,10 @@ do
     VRFW.host.on(STEM, name, {id = "BasicQOL.team_templates_rival." .. name, phase = "around", fn = fn})
   end
 
-  local function pressed(cmd)
-    return funcLuaCommand(VRFW.commands.CHECK_INPUT_CMD, R.MENU_CTRL, cmd) == true
-      or funcLuaCommand(VRFW.commands.CHECK_INPUT_CMD, R.MENU_CTRL_AN, cmd) == true
-  end
+  -- The screen opens and closes the page row (its layer group, default flags; VRFW.pager no longer opens it by hand,
+  -- which left it outside the screen's close): each instance is hidden at its setup until the row shows it.
+  VRFW.paint.hidden({ R.LAYER })
+
 
   -- a retail window or question has the input
   local function busy()
@@ -288,7 +313,7 @@ do
     if R.want and R.row:show(shown, VRFW.pager.dot_of_page(R.index, R.count, shown), R.ROW_X, R.ROW_Y) then
       R.want = false
     end
-    local l2, r2 = pressed(R.CMD_L2), pressed(R.CMD_R2)
+    local l2, r2 = BasicQOL.menu_key.held(R.CMD_L2), BasicQOL.menu_key.held(R.CMD_R2)
     if R.held then
       R.held = l2 or r2
     elseif l2 then
@@ -302,31 +327,30 @@ do
   end
 
   -- The retail screen reads team set ROW_SETS + row for its rows, preview, level sync and match: the row's template answers.
+  -- A team set command hook that answers a row set from its template card through `fn(card, ...)`: another set goes on,
+  -- a row without a card answers false, a card stored as a game set asks the game about that set.
+  local function with_row_card(fn)
+    return function(nxt, id, set, ...)
+      if not is_row_set(set) then
+        return nxt(id, set, ...)
+      end
+      local card = card_of_row_set(set)
+      if card == nil then
+        return false
+      elseif card.set then
+        return nxt(id, card.set, ...)
+      end
+      return fn(card, ...)
+    end
+  end
+
   local function hook_row_sets()
     local owner = "BasicQOL.team_templates_rival"
-    VRFW.host.hook_command(R.TEAM_SET_INFO, function(nxt, id, set, ...)
-      if not is_row_set(set) then
-        return nxt(id, set, ...)
-      end
-      local card = card_of_row_set(set)
-      if card == nil then
-        return false
-      elseif card.set then
-        return nxt(id, card.set, ...)
-      end
+    VRFW.host.hook_command(R.TEAM_SET_INFO, with_row_card(function(card, ...)
       local _, field, extra = ...
       return BasicQOL.template_cards.stored_info(card, field, extra, R.level_cap)
-    end, owner)
-    VRFW.host.hook_command(VRFW.commands.TEAM_SET_MEMBER, function(nxt, id, set, ...)
-      if not is_row_set(set) then
-        return nxt(id, set, ...)
-      end
-      local card = card_of_row_set(set)
-      if card == nil then
-        return false
-      elseif card.set then
-        return nxt(id, card.set, ...)
-      end
+    end), owner)
+    VRFW.host.hook_command(VRFW.commands.TEAM_SET_MEMBER, with_row_card(function(card, ...)
       local _, index, what = ...
       local member = card.members[(tonumber(index) or -1) + 1]
       if member and what == R.MEMBER_HANDLE then
@@ -335,19 +359,10 @@ do
         return true, member.position
       end
       return false
-    end, owner)
-    VRFW.host.hook_command(R.CAN_BE_ACTIVE, function(nxt, id, set, ...)
-      if not is_row_set(set) then
-        return nxt(id, set, ...)
-      end
-      local card = card_of_row_set(set)
-      if card == nil then
-        return false
-      elseif card.set then
-        return nxt(id, card.set, ...)
-      end
+    end), owner)
+    VRFW.host.hook_command(R.CAN_BE_ACTIVE, with_row_card(function(card)
       return card.starters == BasicQOL.template_cards.STARTERS
-    end, owner)
+    end), owner)
     VRFW.host.hook_command(VRFW.commands.TEAM_MEMBER_CHECK, function(nxt, id, set, ...)
       if not is_row_set(set) then
         return nxt(id, set, ...)
@@ -447,8 +462,8 @@ do
     return nxt(layer, idx, ...)
   end)
 
-  -- frame-calls: while the template rows are on, polls L2 / R2 and the pointer each Step (no engine input event
-  -- yet); the page row is drawn only when wanted.
+  -- frame-calls: while the template rows are on, L2 / R2 (BasicQOL.menu_key) and the pointer (VRFW.pointer) are
+  -- asked of the game only on input news; the page row is drawn only when wanted.
   wrap("Step", function(nxt, ...)
     local r = table.pack(nxt(...))
     if R.active then

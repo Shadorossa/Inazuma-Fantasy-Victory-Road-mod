@@ -1,6 +1,6 @@
 -- BasicQOL red cards (soccer_constant_menu, soccer_battle_constant_menu): one red card icon per player of a side sent
--- off, beside that side's plate on the scoreboard. The count of each side is the native table BasicQOL.RedCards
--- (key 0 = own, 1 = rival), written by Match/Gameplay/Scripts/red_cards.lua when the game shows a red card; this block only draws it.
+-- off, beside that side's plate on the scoreboard. The count of each side comes with the menu feed BasicQOL.red_cards
+-- (own, rival), published by Features/Gameplay/Scripts/red_cards.lua when the game shows a red card; this block only draws it.
 -- Each icon is one instance of the layer basicqol_red_card (a copy of the stamina gauge whose frame quad draws the
 -- game's icon_card_r01), the first half of the instances for the own side, the second half for the rival.
 -- Placement: from the keeper bar locators (VRFW hud:quad), outward or inward of what stands beside the plate: the reach
@@ -10,24 +10,22 @@
 -- one local for the whole block (the chunk's local budget is shared)
 local red_cards = {
   LAYER = @crc:basicqol_red_card@,
-  COUNT_TABLE = "BasicQOL/BasicQOL.RedCards",
+  FEED = "VRFW.feed:BasicQOL.red_cards",
+  counts = {[0] = 0, [1] = 0},        -- the feed's counts (own, rival)
+  listened = false,                   -- the feed subscription was asked (once per VM)
   EDGE_TABLE = "*/Hud.ScoreboardEdge",
   -- the game's red card icon (soccer_formation_menu_inc: the sent-off player's card) and its atlas
   ATLAS_PATH = VRFW.atlases.CARD_BASES,
   ATLAS = VRFW.crc32(VRFW.atlases.CARD_BASES),
   TEXTURE_PAINT = "BasicQOL.red_cards.atlas",
   SPRITE = 1800009755,                -- icon_card_r01
-  -- the stamina gauge copy: the frame quad that draws the sprite, its texture slot, the meshes kept hidden
+  -- the stamina gauge copy (frame-only layout, VRFW hud_frame_layout.toml): the frame quad that draws the sprite and
+  -- its texture slot
   DRAW_NODE = @crc:_hp_base01@,
   TEXTURE_SLOT = @crc:hp_base01@,
-  HIDDEN_MESHES = {@crc:_hp_bar02@, @crc:_gtxt_stamina01@, @crc:_hp_empty01@},
-  -- frames after a show in which the hidden meshes are hidden again every frame, then every FILL_EVERY frames (the
-  -- gauge's own animation shows them again, as the Furor gauges found)
-  FILL_FRAMES = 10,
-  FILL_EVERY = 30,
   config = nil,                       -- options.toml [config.red_cards], read at the first frame
   per_side = nil,                     -- instances per side (half the layer's instances)
-  icons = nil,                        -- per instance: {placer, ready, shown, frames}
+  icons = nil,                        -- per instance: {placer, ready, shown}
   set_up = 0,                         -- instances set up since the layer opened
   texture_asked = false,              -- True once the icon's atlas was requested.
   why = nil,
@@ -69,10 +67,30 @@ function RedCards.Config()
   return red_cards.config
 end
 
--- The red cards side `side` got in the running match (0 when the table has none).
+-- The feed's delivery: the counts changed.
+function RedCards.Feed(own, rival)
+  red_cards.counts[0] = type(own) == "number" and own or 0
+  red_cards.counts[1] = type(rival) == "number" and rival or 0
+end
+
+-- Subscribes this VM to the counts once.
+function RedCards.Listen()
+  red_cards.listened = true
+  local events = VRFW.menu_event
+  local owner = "BasicQOL.red_cards@" .. tostring(red_cards):gsub("^table: ", "")
+  local ok, why = false, nil
+  if events ~= nil then
+    ok, why = events.on(red_cards.FEED, 0, owner, RedCards.Feed)
+  end
+  if not ok and why ~= (events ~= nil and events.LATER or nil) then
+    RedCards.Log("no menu feed reaches this menu: no red card icons", why)
+  end
+end
+
+-- The red cards side `side` got in the running match.
 function RedCards.Count(side)
-  local n = VRFW.host.command(@crc:CMND_VRFW_NATIVE_TABLE_GET@, red_cards.COUNT_TABLE, side)
-  if type(n) ~= "number" or n < 0 then
+  local n = red_cards.counts[side]
+  if n < 0 then
     return 0
   end
   return math.min(math.floor(n), RedCards.Config().max_icons, red_cards.per_side or 0)
@@ -106,10 +124,8 @@ function RedCards.Left(side, k, outer_reach, inner_reach)
   return -(inner_reach + c.margin + run + c.width)
 end
 
-function RedCards.HideMeshes(instance)
-  for _, mesh in ipairs(red_cards.HIDDEN_MESHES) do
-    VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, red_cards.LAYER, mesh, false, instance)
-  end
+-- Shows the frame quad that draws the icon (the layout keeps the gauge's other quads off screen).
+function RedCards.ShowFrame(instance)
   VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, red_cards.LAYER, red_cards.DRAW_NODE, true, instance)
 end
 
@@ -147,7 +163,7 @@ function RedCards.Measure()
   return true
 end
 
--- The paint of an icon instance at its setup: a new placer, the instance hidden with its gauge meshes.
+-- The paint of an icon instance at its setup: a new placer, the instance hidden, its frame quad on.
 function RedCards.SetUp(layer, instance)
   if layer ~= red_cards.LAYER or (red_cards.icons == nil and not RedCards.Measure()) then
     return
@@ -161,7 +177,7 @@ function RedCards.SetUp(layer, instance)
   red_cards.icons[instance] = {placer = VRFW.hud_quad.new(red_cards.LAYER, instance, red_cards.DRAW_NODE,
     VRFW.hud_quad.STAMINA_FRAME)}
   VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, red_cards.LAYER, instance, false)
-  RedCards.HideMeshes(instance)
+  RedCards.ShowFrame(instance)
 end
 
 -- Opens the layer when it is closed; true once every icon instance is set up.
@@ -206,12 +222,8 @@ function RedCards.Draw(icon, instance, anchor_x, anchor_y, board, left, top)
     return
   end
   if not icon.shown then
-    icon.shown, icon.frames = true, 0
+    icon.shown = true
     VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, red_cards.LAYER, instance, true)
-  end
-  icon.frames = icon.frames + 1
-  if icon.frames <= red_cards.FILL_FRAMES or icon.frames % red_cards.FILL_EVERY == 0 then
-    RedCards.HideMeshes(instance)
   end
 end
 
@@ -223,9 +235,10 @@ function RedCards.Step()
     return
   end
   -- the counts are read before the layer opens: a match without red cards never opens it
-  local wanted = VRFW.host.command(@crc:CMND_VRFW_NATIVE_TABLE_GET@, red_cards.COUNT_TABLE, 0)
-  local wanted_rival = VRFW.host.command(@crc:CMND_VRFW_NATIVE_TABLE_GET@, red_cards.COUNT_TABLE, 1)
-  if (type(wanted) ~= "number" or wanted <= 0) and (type(wanted_rival) ~= "number" or wanted_rival <= 0) then
+  if not red_cards.listened then
+    RedCards.Listen()
+  end
+  if red_cards.counts[0] <= 0 and red_cards.counts[1] <= 0 then
     RedCards.Why("no red cards")
     RedCards.HideAll()
     return

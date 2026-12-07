@@ -1,0 +1,158 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Ashton Gale: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in
+# the game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; of each «A or B or C» move the owner took
+# the forest one, else the strongest (owner 2026-12-04).
+[[add]]
+id = "ashton_gale"
+template = "c01000280"  # template: Derek Swing (midfielder of Joseph King's team)
+order = 333
+gender = "male"
+name = { all = "Ashton Gale" }
+short = { all = "Ashton Gale" }
+upper = "ASHTON GALE"
+description = { all = """
+It is said that he spends his free time coaching
+a football team in a large meadow with cool breezes.""", es = """
+Dicen que dedica su tiempo libre a entrenar
+a un equipo en una gran pradera de brisa fresca.""", fr = """
+On dit qu'il passe son temps libre à entraîner
+une équipe dans une grande prairie à la brise fraîche.""", de = """
+Man sagt, in seiner Freizeit trainiert er ein Team
+auf einer großen Wiese mit kühler Brise.""", it = """
+Si dice che nel tempo libero alleni una squadra
+in un grande prato accarezzato da una brezza fresca.""", pt = """
+Dizem que passa o tempo livre treinando
+um time em um grande prado de brisa fresca.""", ja = """
+暇な時間は、涼しい風が吹く
+広い草原でサッカーチームを
+指導していると言われている。""", zh_hans = """
+据说他在空闲时会在
+凉风习习的大草原上
+指导一支足球队。""", zh_hant = """
+據說他在空閒時會在
+涼風習習的大草原上
+指導一支足球隊。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAE01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 8)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800190_Ashton_Gale/Model, Models/h90800190N, Content/Characters/Series/IECommunity/c90800190_Ashton_Gale/c90800190_Ashton_Gale.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000280"
+avatar_code = "Dx#- 7MGX w4U4 xSc7 YypD cqD? 8heP 8nRW rG#w c3qj k4yQ 5ggp WGEh 4aqD 8cxD SNpD wi5e iB3e rp9v F"
+[add.new_model.cells]
+body = "body_male"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800190/c90800190.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800190/c90800190.g4tx"
+skin_color = "#FBD8C4"  # the code's skin colour
+exmesh_1 = "h908001901"  # crc32("h908001901"): hairF060
+exmesh_2 = "h908001902"  # crc32("h908001902"): hairB022
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000280"  # template: Derek Swing's card
+order = 333
+position = "mf"
+element = "forest"
+stats = { kick = 433, control = 462, technique = 457, pressure = 400, physical = 203, intelligence = 224, agility = 227, freedom = 126 }
+moves = [
+    { move = "whd00790", level = 1 },                     # Ozone Flayer
+    { move = "who00980", level = 20 },                    # Eye of the Storm (of Hey Presto / Clone Faker / Eye of the Storm, all forest: the highest power)
+    { move = "who01450", level = 38 },                    # Starstruck (of Wind God's Dance / Tornado Tunnel / Starstruck, none forest: the highest power)
+    { move = "whs01730", level = 60 },                    # Black Ash
+    { move = "whs00440", level = 80 },                    # Eternal Blizzard
+    { move = "whs01350", level = 100 },                   # Dark Matter
+  ]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Ashton Gale: The Fruits of Training — first half: tension cost -3 % for his whole team; second half: special move power +2 % for his whole team; hidden: EXP +50 % for the team after a win by 2 goals or more
+[[add.embed.add]]
+id = "c90800190_fruits_of_training"
+blocks = ["ashton_tensioncost_team_3_first_half", "ashton_techniquepower_team_2_second_half", "ashton_matchexp_team_50_won_by_2", "ashton_card_c90800190"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.ashton_gale"
+passive = "c90800190_fruits_of_training"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# The Fruits of Training
+[[add.embed.VRFW.Half]]
+id = "ashton_half_1"
+halves = [1]
+
+[[add.embed.VRFW.Half]]
+id = "ashton_half_2"
+halves = [2]
+
+[[add.embed.VRFW.ScoreMargin]]
+id = "ashton_won_by_2"
+margin_from = 2
+
+[[add.embed.VRFW.TensionCost]]
+id = "ashton_tensioncost_team_3_first_half"
+percent = -3
+target = "team"
+when = ["ashton_half_1"]
+
+[[add.embed.VRFW.TechniquePower]]
+id = "ashton_techniquepower_team_2_second_half"
+value = 2
+target = "team"
+when = ["ashton_half_2"]
+
+# the secret bonus (not in the passive's text, as the supporter asked): EXP ×1.5 for the team after a win by 2 goals or more
+[[add.embed.VRFW.MatchExpRate]]
+id = "ashton_matchexp_team_50_won_by_2"
+percent = 50
+target = "team"
+when = ["ashton_won_by_2"]
+
+[[add.embed.VRFW.GamePassive]]
+id = "ashton_card_c90800190"
+passive = "own_c90800190"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800190"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]The Fruits of Training[C]\\n1st half: team tension cost [CPASSIVE01]-3%[C]\\n2nd half: team special move power [CPASSIVE01]+2%[C]"
+description.es = "[CPASSIVE01]Los frutos del entrenamiento[C]\\n1.ª parte: coste de tensión del equipo [CPASSIVE01]-3 %[C]\\n2.ª parte: potencia de las supertécnicas del equipo [CPASSIVE01]+2 %[C]"
+description.fr = "[CPASSIVE01]Les fruits de l'entraînement[C]\\n1re mi-temps : coût de tension de l'équipe [CPASSIVE01]-3 %[C]\\n2e mi-temps : puissance des techniques spéciales de l'équipe [CPASSIVE01]+2 %[C]"
+description.de = "[CPASSIVE01]Die Früchte des Trainings[C]\\n1. Halbzeit: Spannungskosten des Teams [CPASSIVE01]-3 %[C]\\n2. Halbzeit: Kraft der Spezialtechniken des Teams [CPASSIVE01]+2 %[C]"
+description.it = "[CPASSIVE01]I frutti dell'allenamento[C]\\n1º tempo: costo di tensione della squadra [CPASSIVE01]-3%[C]\\n2º tempo: potenza delle tecniche speciali della squadra [CPASSIVE01]+2%[C]"
+description.pt = "[CPASSIVE01]Os Frutos do Treino[C]\\n1.º tempo: custo de tensão do time [CPASSIVE01]-3%[C]\\n2.º tempo: poder das técnicas especiais do time [CPASSIVE01]+2%[C]"
+description.ja = "[CPASSIVE01]特訓の成果[C]\\n前半：チームのテンション消費[CPASSIVE01]-3％[C]\\n後半：チームの必殺技の威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]特训的成果[C]\\n上半场：全队士气消耗[CPASSIVE01]-3%[C]\\n下半场：全队必杀技威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]特訓的成果[C]\\n上半場：全隊士氣消耗[CPASSIVE01]-3%[C]\\n下半場：全隊必殺技威力[CPASSIVE01]+2%[C]"

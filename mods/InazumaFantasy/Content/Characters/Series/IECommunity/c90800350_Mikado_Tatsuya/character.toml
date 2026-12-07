@@ -1,0 +1,144 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Mikado Tatsuya: midfielder / forward of the Community tab (how-to: docs/guides/community-character.md), made by a
+# supporter in the game's character editor and sent as his avatar code (owner 2026-12-05). The code is decoded at build
+# time (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read
+# or written. Position, element, stats, moves, passive and the description as the owner sent them.
+[[add]]
+id = "mikado_tatsuya"
+template = "c01000280"  # template: Derek Swing (midfielder of Joseph King's team)
+order = 349
+gender = "male"
+name = { all = "Mikado Tatsuya" }
+short = { all = "Mikado Tatsuya" }
+upper = "MIKADO TATSUYA"
+description = { all = """
+Captain of Kuraito Academy, a genius among geniuses,
+able to predict what others will do before they can.""", es = """
+Capitán de la Academia Kuraito, un genio entre genios,
+capaz de prever lo que harán los demás antes que ellos.""", fr = """
+Capitaine de l'académie Kuraito, un génie parmi les génies,
+capable de prévoir ce que feront les autres avant eux.""", de = """
+Kapitän der Kuraito-Akademie, ein Genie unter Genies,
+das voraussieht, was andere tun, bevor sie es selbst tun.""", it = """
+Capitano dell'Accademia Kuraito, un genio tra i geni,
+capace di prevedere le mosse altrui prima che le facciano.""", pt = """
+Capitão da Academia Kuraito, um gênio entre gênios,
+capaz de prever o que os outros farão antes deles.""", ja = """
+クライト学園のキャプテン。
+天才の中の天才で、
+相手の動きを先に読み取る。""", zh_hans = """
+克莱托学园的队长，
+天才中的天才，
+能抢先预判他人的行动。""", zh_hant = """
+克萊托學園的隊長，
+天才中的天才，
+能搶先預判他人的行動。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAP01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 30)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair and glasses as extra meshes
+# (Content/Characters/Series/IECommunity/c90800350_Mikado_Tatsuya/Model, Models/h90800350N, Content/Characters/Series/IECommunity/c90800350_Mikado_Tatsuya/c90800350_Mikado_Tatsuya.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000280"
+avatar_code = "Dxuu T59Q xXgD GF+3 J7pD cqD? 9Wcf E#4Q <BEL cNJj m&a8 HnKp WGm< &Rt8 nhVM -3xV ws5H kDLw rpE- 3"
+[add.new_model.cells]
+body = "body_male"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800350/c90800350.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800350/c90800350.g4tx"
+skin_color = "#DBB18C"  # the code's skin colour
+exmesh_1 = "h908003501"  # crc32("h908003501"): hairF019
+exmesh_2 = "h908003502"  # crc32("h908003502"): hairB018
+exmesh_3 = "h908003503"  # crc32("h908003503"): accessory012
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000280"  # template: Derek Swing's card
+order = 349
+position = "mf"
+sub_position = "fw"
+element = "fire"
+stats = { kick = 256, control = 248, technique = 278, pressure = 218, physical = 145, intelligence = 251, agility = 210, luck = 304, freedom = 137 }
+moves = [
+    { move = "who01160", level = 1 },                     # Burning Bomb
+    { move = "whs03310", level = 20 },                    # Bullseye Blaze
+    { move = "who00980", level = 38 },                    # Eye of the Storm
+    { move = "whs02350", level = 60 },                    # Ultimate Eleven Assault
+  ]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Mikado Tatsuya: Flow Eyes - Illusions — each shot on goal of his team (himself included): his special move power
+# +5 %, up to +15 % (3 stacks, kept for the match).
+[[add.embed.add]]
+id = "c90800350_flow_eyes_illusions"
+blocks = ["mikado_team_shot", "mikado_shot_stack_max3", "mikado_move_power_5", "mikado_card_c90800350"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.mikado_tatsuya"
+passive = "c90800350_flow_eyes_illusions"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Flow Eyes - Illusions
+# a shot of his team (the shooter: himself or a teammate)
+[[add.embed.VRFW.Trigger]]
+id = "mikado_team_shot"
+on = "match:shot_start"
+by = "team"
+
+# one stack per shot, at most 3; they stay for the match
+[[add.embed.VRFW.Stack]]
+id = "mikado_shot_stack_max3"
+max = 3
+
+# his special moves (every kind) +5 % per stack
+[[add.embed.VRFW.TechniquePower]]
+id = "mikado_move_power_5"
+value = 5
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "mikado_card_c90800350"
+passive = "own_c90800350"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800350"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Flow Eyes - Illusions[C]\\nEach time your team shoots on goal:\\nSpecial Move power [CPASSIVE01]+5%[C] (max [CPASSIVE01]+15%[C])"
+description.es = "[CPASSIVE01]Ojos del flujo: Ilusiones[C]\\nCada vez que tu equipo tira a puerta:\\npoder de las supertécnicas [CPASSIVE01]+5 %[C] (máx. [CPASSIVE01]+15 %[C])"
+description.fr = "[CPASSIVE01]Yeux du flux : Illusions[C]\\nChaque fois que votre équipe tire au but :\\npuissance des techniques spéciales [CPASSIVE01]+5 %[C] (max [CPASSIVE01]+15 %[C])"
+description.de = "[CPASSIVE01]Flow-Augen: Illusionen[C]\\nBei jedem Torschuss deines Teams:\\nStärke der Spezialtechniken [CPASSIVE01]+5 %[C] (max. [CPASSIVE01]+15 %[C])"
+description.it = "[CPASSIVE01]Occhi del flusso - Illusioni[C]\\nOgni volta che la tua squadra tira in porta:\\npotenza delle tecniche speciali [CPASSIVE01]+5%[C] (max [CPASSIVE01]+15%[C])"
+description.pt = "[CPASSIVE01]Olhos do Fluxo - Ilusões[C]\\nSempre que seu time chuta a gol:\\npoder das Técnicas Especiais [CPASSIVE01]+5%[C] (máx. [CPASSIVE01]+15%[C])"
+description.ja = "[CPASSIVE01]フローアイズ・イリュージョン[C]\\n味方チームがシュートするたびに：\\n必殺技の威力[CPASSIVE01]+5％[C]（最大[CPASSIVE01]+15％[C]）"
+description.zh_hans = "[CPASSIVE01]流之眼·幻象[C]\\n己方每次射门时：\\n必杀技威力[CPASSIVE01]+5%[C]（最多[CPASSIVE01]+15%[C]）"
+description.zh_hant = "[CPASSIVE01]流之眼·幻象[C]\\n己方每次射門時：\\n必殺技威力[CPASSIVE01]+5%[C]（最多[CPASSIVE01]+15%[C]）"

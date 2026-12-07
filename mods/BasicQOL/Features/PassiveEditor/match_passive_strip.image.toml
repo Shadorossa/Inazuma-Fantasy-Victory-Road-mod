@@ -1,0 +1,47 @@
+type = "VRFW.Image"
+schema = 1
+# The plates of the match HUD's passive strip (match_passive_strip.toml, graft basicqol_match_hud
+# passive_strip_layout.toml [plates]): the game's grey team buff tile base recoloured, added to the tile's own atlas so
+# the tile draws it on its base slot. A move of the passive category (a Talent) sits on the purple plate (owner
+# 2026-12-05: «los talentos tengan el cuadrado, en vez de gris, morado»), a granted passive (a totem reel result) on the
+# cyan one (owner 2026-12-05: blue, «un poco más cyan», shade C of the mock-up), a granted harm (a passive declaring
+# `hud_plate = "malus"`: VictoryRoadDeluxe's injuries) on the red one (owner 2026-12-05). The game's base is one flat colour at
+# 85 % opacity with rounded corners: `fill` keeps its shape and opacity. In soccer00_51.g4tx `teambuff_base01` is a
+# whole 144 x 144 TEXTURE, not a sprite (base02 / base03 are sprites of texture soccer00_51_base): the recipes name it
+# with `texture`.
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
+id = "basicqol_hud_tile_talent"
+recipe = "talent_plate"
+size = [144, 144]
+
+[[VRFW.ImageRecipe]]
+id = "talent_plate"
+game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
+texture = "teambuff_base01"
+ops = [{ op = "fill", rgb = [112, 52, 172] }]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
+id = "basicqol_hud_tile_granted"
+recipe = "granted_plate"
+size = [144, 144]
+
+[[VRFW.ImageRecipe]]
+id = "granted_plate"
+game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
+texture = "teambuff_base01"
+ops = [{ op = "fill", rgb = [10, 180, 215] }]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
+id = "basicqol_hud_tile_malus"
+recipe = "malus_plate"
+size = [144, 144]
+
+[[VRFW.ImageRecipe]]
+id = "malus_plate"
+game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
+texture = "teambuff_base01"
+ops = [{ op = "fill", rgb = [200, 24, 32] }]

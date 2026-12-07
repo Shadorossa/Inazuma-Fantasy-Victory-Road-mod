@@ -1,0 +1,130 @@
+type = "VRFW.Game.Code"
+# Team templates: the game data and the Lua commands of Features/TeamTemplates/Scripts/team_templates.lua (file format: Framework/Lib/template_store.lua).
+schema = 2
+
+[[VRFW.Function]]
+name = "BasicQOL.TemplateJobPending"
+game = "Save.IsJobPending"
+
+[[VRFW.Global]]
+name = "BasicQOL.TemplateParty"
+base = "game_root"
+chain = ["Game.RootParty"]
+
+[[VRFW.Global]]
+name = "BasicQOL.TemplateGameDataBackup"
+game = "Save.GameDataBackup"
+
+# Results: usable (a slot 2+ save outside the blocked modes), template count, slot; false when not ready.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_INFO"
+handler = "BasicQOL.TeamTemplates.Info"
+needs = ["Party.LogicalToPhysical", "BasicQOL.TemplateParty"]
+
+# Arguments: team set; results: the template number that dock holds, nil when the set is no dock.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_OF_DOCK"
+handler = "BasicQOL.TeamTemplates.OfDock"
+needs = ["Party.LogicalToPhysical", "BasicQOL.TemplateParty"]
+
+# Arguments: team set; results: the stable key of the template that set holds (VRFW.team_loadout), nil when it is no dock.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_LOADOUT_KEY"
+handler = "BasicQOL.TeamTemplates.LoadoutKey"
+needs = ["Party.LogicalToPhysical", "BasicQOL.TemplateParty"]
+
+# Results: every template that has players, one per line as "number<TAB>key<TAB>h,h,..." (VRFW.team_loadout).
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_LOADOUT_TEAMS"
+handler = "BasicQOL.TeamTemplates.LoadoutTeams"
+needs = ["Party.LogicalToPhysical", "BasicQOL.TemplateParty"]
+
+# Results: the text every template's stable key starts with (VRFW.team_loadout: what a team that is gone left).
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_LOADOUT_PREFIX"
+handler = "BasicQOL.TeamTemplates.LoadoutPrefix"
+
+# Results: the numbers of the templates that are not empty as "1,2,...", and how many they are.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_LIST"
+handler = "BasicQOL.TeamTemplates.List"
+needs = ["Party.LogicalToPhysical", "BasicQOL.TemplateParty"]
+
+# Arguments: template; results: captain chara_param, lineup "position:chara_param,...", team set (-1 = stored), emblem,
+# uniform, name, formation, tactic 1..3, every member "position:handle,...", the captain's handle, tactic 4 (the fourth
+# tactic slot); nil when empty.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_CARD"
+handler = "BasicQOL.TeamTemplates.Card"
+needs = ["Party.LogicalToPhysical", "BasicQOL.TemplateParty"]
+
+# Arguments: template, owner, 1 = an online squad is shown; results: the team set holding it, kept for the owner; nil and
+# the refusal code when refused.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_USE"
+handler = "BasicQOL.TeamTemplates.Use"
+needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "BasicQOL.TemplateJobPending", "BasicQOL.TemplateParty", "BasicQOL.TemplateGameDataBackup"]
+
+# Arguments: owner; results: ok (the template the owner kept may leave its dock again).
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_LET_GO"
+handler = "BasicQOL.TeamTemplates.LetGo"
+
+# Results: true when a menu that plays against templates may use the rival team set.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_RIVAL_FREE"
+handler = "BasicQOL.TeamTemplates.RivalFree"
+needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "BasicQOL.TemplateJobPending", "BasicQOL.TemplateParty", "BasicQOL.TemplateGameDataBackup"]
+
+# Arguments: template; results: the team set holding its copy for one match, nil when refused.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_RIVAL"
+handler = "BasicQOL.TeamTemplates.Rival"
+needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "BasicQOL.TemplateJobPending", "BasicQOL.TemplateParty", "BasicQOL.TemplateGameDataBackup"]
+
+# Arguments: template; results: its stable key (VRFW.team_loadout), nil when it is empty (the template bank's copy).
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_KEY"
+handler = "BasicQOL.TeamTemplates.Key"
+needs = ["Party.LogicalToPhysical", "BasicQOL.TemplateParty"]
+
+# Arguments: from template, to template; results: true, the new stable key of `to` and the places of repeated players
+# left empty; false and why (the template bank's paste: `to` gets `from`'s team as a new team, with its own stable id).
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_COPY"
+handler = "BasicQOL.TeamTemplates.Copy"
+needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "BasicQOL.TemplateJobPending", "BasicQOL.TemplateParty", "BasicQOL.TemplateGameDataBackup"]
+
+# Arguments: 1 = the team dock opened, 0 = it closed; results: true when the feature is ready.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_MENU"
+handler = "BasicQOL.TeamTemplates.Menu"
+needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "BasicQOL.TemplateJobPending", "BasicQOL.TemplateParty", "BasicQOL.TemplateGameDataBackup"]
+
+[[VRFW.State]]
+key = "BasicQOL.team_templates.count"
+fallback = 0
+needs = ["CMND_BASICQOL_TEMPLATE_INFO"]
+
+# 1 while stored templates can be used (a player slot 2+ and no blocked game mode).
+[[VRFW.State]]
+key = "BasicQOL.team_templates.active"
+fallback = 0
+needs = ["CMND_BASICQOL_TEMPLATE_INFO"]
+
+# Team templates: the template cards, numbers and source (every menu that uses them), the team file windows of the
+# team dock and the «Set team level» row (docs/mods/basicqol.md, B4).
+[[VRFW.Command.embed]]
+type = "VRFW.Game.LuaPatch"
+
+[[VRFW.Command.embed.add]]
+script = "_all"
+folder = "Patches/all"
+
+[[VRFW.Command.embed.add]]
+script = "soccer_team_dock_menu"
+folder = "Patches/soccer_team_dock_menu"
+
+[[VRFW.Command.embed.add]]
+script = "team_dock_formation_menu"
+folder = "Patches/team_dock_formation_menu"

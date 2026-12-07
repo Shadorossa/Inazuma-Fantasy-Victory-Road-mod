@@ -7,7 +7,6 @@ local pill = BasicQOL.nickname_pill
 pill.LAYER = 209828247
 -- Retail commands whose names are not known: named here by what they do.
 pill.KEY_FUNCTION = VRFW.menu_keys.NAME_FORM_KEY    -- the OnFunction argument of the pill's key
-pill.IS_FULL_NAME = 1332416299    -- () -> true while the cards show full names
 pill.TOGGLE_NAME = 376658171      -- () switches nicknames / full names
 pill.full_names_set = false
 
@@ -36,7 +35,7 @@ local function on_layer(layer, index)
   hide(index)
   if not pill.full_names_set then
     pill.full_names_set = true
-    if funcLuaCommand(pill.IS_FULL_NAME) == false then
+    if funcLuaCommand(VRFW.commands.FULL_NAMES_SHOWN) == false then
       funcLuaCommand(pill.TOGGLE_NAME)
     end
   end

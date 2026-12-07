@@ -1,0 +1,48 @@
+type = "VRFW.Menu"
+# The story main menu's header bar at the compact header's size (its texture: Features/TopBar/header_bar).
+schema = 2
+
+[[VRFW.MenuLayout]]
+file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
+joint = "mainmenu90_02_output"
+scale = [0.55, 0.55, 1.0]
+
+# The bar's two background strips keep the retail width under the 0.55 root, as the hub header's strip does
+# (mainmenu90_01 _header_base01): local x 2640 / 0.55 = 4800, so the strip still runs from left of the screen to past
+# its right edge (at 2640 it stopped at about two thirds of the width, right after the title).
+[[VRFW.MenuLayout]]
+file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
+joint = "_header_base02"
+scale = [4800.0, 196.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
+joint = "_header_base03"
+scale = [4800.0, 196.0, 1.0]
+
+# The tab row's icons (mainmenu90_02_2_header_tab_icon) hang at the bar's _atc_icon01..09 locators. An instance placed
+# at a locator follows the locator's place but not its scale, so at 0.55 the full-size icons (plate 176, icon 128 wide)
+# stood on a 71.5 px step: they overlapped each other and ran over the title. Their own root takes the bar's scale, so
+# the row keeps the retail proportions (step 130 -> 71.5, icon 128 -> 70, touch area alike; the label, L2 / R2 and the
+# row's scroll animation are in the bar's layout and already follow the 0.55).
+[[VRFW.MenuLayout]]
+file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02_2/mainmenu90_02_2.g4pkm"
+joint = "mainmenu90_02_2_output"
+scale = [0.55, 0.55, 1.0]
+
+# The right-hand pieces stay at the right end of the bar, as in retail, instead of following the 0.55 towards the
+# middle of the screen (title box at x 605..1056 and the day widget at x 971, under the tab row). Values are local
+# units of the bar (screen px / 0.55), y unchanged:
+# - the day widget (rpg00_07_weekday_timezone_guide, 136 x 64 at full size from its locator) at its retail screen
+#   x 1766: 1766 / 0.55 = 3210.9;
+# - the title text is right-aligned in its 820-unit box: the box ends 16 px left of the day widget, screen
+#   x 1750 = local 3181.8, so it starts at 3181.8 - 820 = 2361.8 (screen 1299..1750).
+[[VRFW.MenuLayout]]
+file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
+joint = "_atc_icon_now01"
+translate = [3210.9, -57.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
+joint = "_gtxt_mainmenu01"
+translate = [2361.8, 1.0]

@@ -25,7 +25,6 @@ P.ALLOWED_FUNCTIONS = {[2053629800] = true, [3033167124] = true, [3108586762] = 
 -- Unnamed game commands: the chara handle at a lineup position; put a handle at a position; two busy
 -- checks of the editor; the team's chara at a position; the editor's member lists; the pre-kick-off lineup commit;
 -- the team's formation write.
-P.FRAME_SECONDS = VRFW.commands.FRAME_SECONDS
 P.CHARA_AT = 3043510230
 P.PUT_CHARA = 2099522852
 P.BUSY_A, P.BUSY_B = 4121193818, 3422043367
@@ -139,8 +138,8 @@ function P.close_label()
   if P.sub ~= P.RIVAL_DATA then
     return
   end
-  local s = funcLuaCommand(4074371074, P.CLOSE_TEXT)
-  if type(s) ~= "string" or s == "" then
+  local s = VRFW.host.text(P.CLOSE_TEXT)
+  if s == "" then
     return
   end
   VRFW.host.menu_command(1083631230, P.CLOSE_BUTTON, 1317518280, s, 0)
@@ -181,7 +180,7 @@ end)
 VRFW.host.wrap_once("Step", "BasicQOL.prematch", function(orig, ...)
   local r = table.pack(orig(...))
   if P.stage == P.WAITING then
-    P.waited = P.waited + (funcLuaCommand(P.FRAME_SECONDS) or 0)
+    P.waited = P.waited + (funcLuaCommand(VRFW.commands.FRAME_SECONDS) or 0)
     local wait = VRFW.host.command(1517091621, P.MOD, "prematch_lineups.rival_open_seconds")
     local opened_ok, opened = pcall(IsEndOpenAnimeAllDelayInLayers)
     if (opened_ok and opened) or P.waited >= (type(wait) == "number" and wait or 0) then

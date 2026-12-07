@@ -11,16 +11,13 @@ local xs = {
   -- The X glyph text of the button guide.
   GLYPH = 1097287577,
   LABEL = "BasicQOL.prematch_skip",
-  LABEL_CRC = @crc:BasicQOL.prematch_skip@,
   HOLD_SECONDS = @crc:CMND_BASICQOL_XSKIP_HOLD@,
-  INPUT = @crc:CMND_CHECK_INPUT_CMD@,
   KEY = @crc:CMD_BASICQOL_XSKIP_HOLD@,
   CONTROLLERS = {@crc:EVENT_CTRL_VISUAL@, @crc:EVENT_CTRL_TALK@},
-  -- Unnamed game commands: can the running event be skipped now; the event skip's sound; frame seconds;
+  -- Unnamed game commands: can the running event be skipped now; the event skip's sound;
   -- a layer's animation of a name; close the guide.
   CAN_SKIP = 2768643059,
   SKIP_SOUND = 155728325,
-  FRAME_SECONDS = 2839043456,
   ANIME_OF = 1352645570,
   RATE_RESET = VRFW.commands.GROUP_RESET,
   RATE_SET = VRFW.commands.GROUP_RATE,
@@ -52,15 +49,6 @@ local function can_skip()
   return v == true
 end
 
-local function held()
-  for _, controller in ipairs(xs.CONTROLLERS) do
-    local v = VRFW.host.command(xs.INPUT, controller, xs.KEY)
-    if v == true then
-      return true
-    end
-  end
-  return false
-end
 
 local function open_anime()
   return funcLuaMenuCommand(xs.ANIME_OF, xs.GUIDE, xs.OPEN)
@@ -70,7 +58,11 @@ local function bar(rate)
   VRFW.host.menu_command(xs.RATE_SET, xs.GUIDE, xs.BAR, 0, rate, 0)
 end
 
+-- The guide opens and closes with event_menu's group (hidden at its setup); showing it plays its open animation again.
+-- Only after ResetSkippedState's guide close is the instance opened again here: a member of the screen's group, so
+-- the screen's close still reaches it.
 local function guide_open()
+  VRFW.paint.show(xs.GUIDE, 0, true)
   if not funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, xs.GUIDE, 0) then
     funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, xs.GUIDE, 0)
   elseif funcLuaMenuCommand(@crc:CMND_IS_END_ANIME@, xs.GUIDE, open_anime(), xs.DEFAULT, 1, 0) then
@@ -109,14 +101,6 @@ local function retail_skip(src)
   S.log("event skipped", src, tostring(skipped))
 end
 
-local function label()
-  local id = VRFW.host.command(@crc:CMND_VRFW_TEXT_ID@, xs.LABEL)
-  if not (type(id) == "number" and id ~= 0) then
-    id = xs.LABEL_CRC
-  end
-  local s = funcLuaCommand(@crc:CMND_TEXT_GET@, id)
-  return type(s) == "string" and s or ""
-end
 
 local function jumped(src)
   xs.jump_tries = nil
@@ -222,7 +206,7 @@ local function step()
     xs.hold = 0
     return
   end
-  local dt = funcLuaCommand(xs.FRAME_SECONDS) or 0
+  local dt = funcLuaCommand(VRFW.commands.EVENT_FRAME_SECONDS) or 0
   local skippable = can_skip()
   if S.get(S.GO) == 1 then
     step_after_go(dt, skippable)
@@ -234,7 +218,7 @@ local function step()
     guide_close()
     return
   end
-  if held() then
+  if BasicQOL.menu_key.held(xs.KEY, xs.CONTROLLERS) then
     -- The game's own guide too (through the wrapper below, the X guide).
     OpenButtonGuideUI()
     guide_open()
@@ -262,13 +246,14 @@ local function step()
   end
 end
 
+VRFW.paint.hidden({xs.GUIDE})
+
 VRFW.host.wrap_once("OnSetupLayer", "BasicQOL.prematch_skip", function(prev_setup, layer, index)
   if layer ~= xs.GUIDE then
     return prev_setup(layer, index)
   end
-  local glyph = funcLuaCommand(@crc:CMND_TEXT_GET@, xs.GLYPH, 0)
-  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, xs.TEXT_GUIDE, label(), index)
-  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, xs.TEXT_BUTTON, type(glyph) == "string" and glyph or "<CMD_FUNC4>", index)
+  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, xs.TEXT_GUIDE, VRFW.host.text(xs.LABEL), index)
+  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, xs.TEXT_BUTTON, VRFW.host.text(xs.GLYPH), index)
   funcLuaMenuCommand(xs.RATE_RESET, layer, xs.BAR, 0, index)
   funcLuaMenuCommand(xs.RATE_SET, layer, xs.BAR, 0, 0, index)
 end)
@@ -292,7 +277,7 @@ VRFW.host.wrap_once("ResetSkippedState", "BasicQOL.prematch_skip", function(prev
 end)
 
 -- frame-calls: loop left: reads the shared armed flag (PARAM_HAS) each Step of event_menu (an arm event needs its
--- menu object name, not checked); armed, it polls the skip key: no engine input event yet.
+-- menu object name, not checked); armed, it asks the skip key of the game only on input news (BasicQOL.menu_key).
 VRFW.host.wrap_once("Step", "BasicQOL.prematch_skip", function(prev_step)
   local r = prev_step()
   local ok, err = pcall(step)

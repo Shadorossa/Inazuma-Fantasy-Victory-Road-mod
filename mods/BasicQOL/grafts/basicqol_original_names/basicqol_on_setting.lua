@@ -14,7 +14,6 @@ BasicQOL.original_names = {
     CLOSE = @crc:CMND_BASICQOL_NAMES_PICK_CLOSE@,
     TEXT_LANG = 2470508080,
     LANG = @crc:CMND_GET_LANGUAGE_CODE@,          -- CMND_GET_LANGUAGE_CODE
-    TEXT_GET = @crc:CMND_TEXT_GET@,     -- CMND_TEXT_GET
     SND = @crc:CMND_SND_PLAY@,          -- CMND_SND_PLAY
     IS_OPEN = @crc:CMND_IS_OPEN_MENU_OBJECT@,      -- CMND_IS_OPEN_MENU_OBJECT
     IS_CLOSE = @crc:CMND_IS_CLOSE_MENU_OBJECT@,     -- CMND_IS_CLOSE_MENU_OBJECT
@@ -23,9 +22,7 @@ BasicQOL.original_names = {
     CALL = VRFW.commands.CROSS_CALL,
     LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, -- CMND_SET_LAYER_VISIBLE (layer, instance, on)
     FOCUS_IDX = VRFW.commands.FOCUSED_ROW,
-    CHECK_INPUT = @crc:CMND_CHECK_INPUT_CMD@,  -- CMND_CHECK_INPUT_CMD (control, input)
     LAYER_NUM = @crc:CMND_GET_CREATE_LAYER_NUM@,    -- CMND_GET_CREATE_LAYER_NUM (layer)
-    OPEN_LAYER = @crc:CMND_OPEN_LAYER@,    -- CMND_OPEN_LAYER (layer, instance)
     LOCAL_POS = @crc:CMND_SET_LAYER_LOCAL_POS@,    -- CMND_SET_LAYER_LOCAL_POS (layer, x, y, z, instance)
     LOCAL_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,  -- CMND_SET_LAYER_LOCAL_SCALE (layer, x, y, z, instance)
     MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@, -- (layer, mesh, on, instance)
@@ -35,7 +32,6 @@ BasicQOL.original_names = {
     COLOR = VRFW.commands.MATERIAL_COLOR,
     POINTER = VRFW.commands.POINTER_POSITION,
     POINTER_MOVED = VRFW.commands.POINTER_MOVED,
-    IS_OPEN_LAYER = @crc:CMND_IS_OPEN_LAYER@, -- CMND_IS_OPEN_LAYER (layer, instance)
     GET_PRIO = @crc:CMND_GET_DRAW_PRIORITY@,     -- CMND_GET_DRAW_PRIORITY (layer, instance)
     SET_PRIO = @crc:CMND_SET_DRAW_PRIORITY@,     -- CMND_SET_DRAW_PRIORITY (layer, instance, priority)
     -- Command ids of the settings script's own test of its system button guide (the footer of the PC layout).
@@ -54,8 +50,7 @@ BasicQOL.original_names = {
   GUIDE_TEXT = @crc:_text_guide01@,
   WINDOW_TYPE = 12,
   TITLE = @crc:BasicQOL.names_picker_title@,
-  TAB_TEXT = 269690107,
-  GRID_TAB = "names_grid_tab",
+  TAB_TEXT = "BasicQOL.names_grid_tab",
   TEAMS_HINT = @crc:BasicQOL.names_teams_hint@,
   EMBLEM_LAYER = @crc:basicqol_jpn_emblem@,
   LABEL_LAYER = @crc:basicqol_jpn_label@,
@@ -63,8 +58,7 @@ BasicQOL.original_names = {
   HINT_TEXT = @crc:BasicQOL.names_grid_hint@,
   SY_MOVE = @crc:sy0005@,        -- sy0005
   SY_ERROR = @crc:sy0003@,       -- sy0003
-  -- the inputs polled while the grid shows (CMND_CHECK_INPUT_CMD on the menu controls)
-  CTRLS = {@crc:MENU_CTRL@, @crc:MENU_CTRL_WITH_ANALOG_MOVE_FOCUS@},
+  -- the inputs read while the grid shows (BasicQOL.menu_key, on the menu controls)
   KEYS = {up = @crc:CMD_UP@, down = @crc:CMD_DOWN@, left = @crc:CMD_LEFT@, right = @crc:CMD_RIGHT@, enter = @crc:CMD_ENTER@,
           back = @crc:CMD_BACK@, all = @crc:CMD_FUNC3@, l1 = @crc:CMD_FUNCL1@,
           r1 = @crc:CMD_FUNCR1@, rclick = @crc:CMD_MOUSE_RIGHT_CLICK@,
@@ -113,7 +107,7 @@ BasicQOL.original_names = {
   state = nil,
   grid = nil,
   built = {},                  -- face instance -> frame of its OnOpenLayer (this menu session)
-  opened = {},                 -- face instances opened this menu session
+  shown_at = {},               -- face instance -> the frame it was first shown this menu session
   frame = 0,
 }
 
@@ -122,20 +116,8 @@ function BasicQOL.original_names.log(...)
   BasicQOL.original_names.logger(...)
 end
 
-function BasicQOL.original_names.text(id, fallback)
-  local s = VRFW.host.command(BasicQOL.original_names.C.TEXT_GET, id)
-  if type(s) == "string" and s ~= "" then
-    return s
-  end
-  return fallback
-end
-
-function BasicQOL.original_names.fmt(id, fallback, ...)
-  local ok, s = pcall(string.format, BasicQOL.original_names.text(id, fallback), ...)
-  if ok then
-    return s
-  end
-  return (pcall(string.format, fallback, ...)) and string.format(fallback, ...) or fallback
+function BasicQOL.original_names.fmt(id, ...)
+  return VRFW.text_fold.fill_template(VRFW.host.text(id), ...)
 end
 
 function BasicQOL.original_names.sub(fn, ...)   -- a function of the sub window's script
@@ -158,9 +140,9 @@ function BasicQOL.original_names.is_names_row()
     return false
   end
   if N.row_text == nil then
-    N.row_text = N.text(label, false)
+    N.row_text = VRFW.host.text(label)
   end
-  return N.row_text ~= false and N.labels[cell] == N.row_text
+  return N.row_text ~= "" and N.labels[cell] == N.row_text
 end
 
 function BasicQOL.original_names.teams_grid()
@@ -175,7 +157,7 @@ function BasicQOL.original_names.teams_grid()
       cols, rows, px, py, cx, cy = 8, 3, 210, 236, 960, 520
     end
     N.eg = VRFW.emblem_grid.new({tile = N.EMBLEM_LAYER, label = N.LABEL_LAYER, cols = cols, rows = rows, px = px,
-                                py = py, cx = cx, cy = cy, log = N.log})
+                                py = py, cx = cx, cy = cy, log = N.log, screen_opens = true})
   end
   if not N.eg.ok then
     N.log("team grid: layer basicqol_jpn_emblem not in the settings menu: Instalar")
@@ -198,7 +180,7 @@ end
 function BasicQOL.original_names.teams_guide()
   local N = BasicQOL.original_names
   local eg, s = N.eg, N.series or {}
-  local head = N.fmt(CRC32("BasicQOL." .. N.GRID_TAB), "‹ %s  %d/%d ›", tostring(s.name or ""), s.on or 0, s.n or 0)
+  local head = N.fmt(N.TAB_TEXT, tostring(s.name or ""), s.on or 0, s.n or 0)
   local it = eg and eg.items[eg:selected_index()] or nil
   if it ~= nil then
     head = head .. "   ·   " .. it.name .. "  " .. it.count
@@ -208,7 +190,7 @@ function BasicQOL.original_names.teams_guide()
     head = head .. string.format("  (%d/%d)", page + 1, pages)
   end
   if N.footer ~= "teams" then
-    head = head .. "\n" .. N.text(N.TEAMS_HINT, "")
+    head = head .. "\n" .. VRFW.host.text(N.TEAMS_HINT)
   end
   N.guide(head)
 end
@@ -319,7 +301,7 @@ function BasicQOL.original_names.finish()
   if changed == true and type(idx) == "number" and idx >= 0 then
     local cell = VRFW.host.menu_command(N.C.FOCUS_IDX, N.LIST_ATTACH)
     if type(cell) == "number" then
-      pcall(UpdateListContentText, cell, N.text(text, ""), false, false, false, false, false)
+      pcall(UpdateListContentText, cell, VRFW.host.text(text), false, false, false, false, false)
     end
     pcall(SetSelectIsChangeToRomaji, last == true)
     N.log("picker closed: row draft " .. tostring(idx))
@@ -376,7 +358,7 @@ function BasicQOL.original_names.rows_show(dir)
     N.finish()
     return false
   end
-  local strs = {N.fmt(N.TAB_TEXT, "‹ %s  %d/%d ›", tostring(name), on or 0, n or 0)}
+  local strs = {N.fmt(N.TAB_TEXT, tostring(name), on or 0, n or 0)}
   local ticks = {false}
   for i = 1, rows do
     local it = N.team_item(i)
@@ -506,12 +488,6 @@ function BasicQOL.original_names.list_cells()
   return (type(n) == "number" and n > 0) and n or N.LIST_ITEMS
 end
 
--- the panel instance shown (when the chrome opens, and again when the engine reports the instance built)
-function BasicQOL.original_names.panel_draw()
-  local N = BasicQOL.original_names
-  VRFW.host.menu_command(N.C.LAYER_VISIBLE, N.PANEL_LAYER, 0, true)
-end
-
 -- Turns the picker chrome on (panel up, settings list and cursor hidden and sunk under it, guide box over it) or off.
 function BasicQOL.original_names.show_chrome(on)
   local N = BasicQOL.original_names
@@ -525,7 +501,7 @@ function BasicQOL.original_names.show_chrome(on)
       VRFW.host.menu_command(N.C.SET_PRIO, r.layer, r.inst, r.prio)
     end
     if ch.panel then
-      VRFW.host.menu_command(N.C.LAYER_VISIBLE, N.PANEL_LAYER, 0, false)
+      VRFW.paint.show(N.PANEL_LAYER, 0, false)
     end
     N.list_visible(true)
     return
@@ -539,10 +515,7 @@ function BasicQOL.original_names.show_chrome(on)
   local panel_prio = nil
   local have = VRFW.host.menu_command(N.C.LAYER_NUM, N.PANEL_LAYER)
   if type(have) == "number" and have >= 1 then
-    if VRFW.host.menu_command(N.C.IS_OPEN_LAYER, N.PANEL_LAYER, 0) ~= true then
-      VRFW.host.menu_command(N.C.OPEN_LAYER, N.PANEL_LAYER, 0)
-    end
-    N.panel_draw()
+    VRFW.paint.show(N.PANEL_LAYER, 0, true)
     ch.panel = true
     panel_prio = VRFW.host.menu_command(N.C.GET_PRIO, N.PANEL_LAYER, 0)
   else
@@ -655,9 +628,7 @@ function BasicQOL.original_names.grid_close()
   local G = N.grid
   if G ~= nil then
     for k = 0, G.per - 1 do
-      if N.opened[k] then
-        VRFW.host.menu_command(N.C.LAYER_VISIBLE, N.FACE_LAYER, k, false)
-      end
+      VRFW.paint.show(N.FACE_LAYER, k, false)
     end
     N.log(string.format("grid closed: %s %d/%d", G.team, G.on, G.n))
   end
@@ -715,25 +686,20 @@ function BasicQOL.original_names.tile(k, d)
   local N = BasicQOL.original_names
   local G, L = N.grid, N.FACE_LAYER
   if d == nil or G.players[d] == nil then
-    if N.opened[k] then
-      VRFW.host.menu_command(N.C.LAYER_VISIBLE, L, k, false)
-    end
+    VRFW.paint.show(L, k, false)
     G.key_face[k] = nil
     VRFW.face_icon.forget(L, k)
     return
   end
   local p = G.players[d]
-  if not N.opened[k] then
-    VRFW.host.menu_command(N.C.OPEN_LAYER, L, k)
-    N.opened[k] = N.frame
-  end
+  N.shown_at[k] = N.shown_at[k] or N.frame
   local focus = (d - 1) == G.sel
   local size = G.tile * (focus and N.FOCUS_SCALE or 1)
   local s = size / N.FACE_RH
   local x, y = N.cell(k)
   VRFW.host.menu_command(N.C.LOCAL_SCALE, L, s, s, 1, k)
   VRFW.host.menu_command(N.C.LOCAL_POS, L, x - N.FACE_OX * s, y - N.FACE_OY * s, 0, k)
-  VRFW.host.menu_command(N.C.LAYER_VISIBLE, L, k, true)
+  VRFW.paint.show(L, k, true)
   for _, m in ipairs(N.HIDE_MESHES) do
     VRFW.host.menu_command(N.C.MESH_VISIBLE, L, CRC32(m), false, k)
   end
@@ -763,7 +729,7 @@ function BasicQOL.original_names.face_ask(k)
   if key == nil or key == 0 or G.asked[k] then
     return
   end
-  if N.built[k] == nil and N.frame - (N.opened[k] or N.frame) < N.BUILD_WAIT then
+  if N.built[k] == nil and N.frame - (N.shown_at[k] or N.frame) < N.BUILD_WAIT then
     return
   end
   local L = N.FACE_LAYER
@@ -798,55 +764,48 @@ function BasicQOL.original_names.grid_draw()
   local p = G.players[G.sel + 1]
   local who = p ~= nil and N.who_text(p.dub, p.orig) or ""
   local pages = math.ceil(G.n / G.per)
-  local head = N.fmt(N.INFO_TEXT, "%s  %d/%d  ·  %s", G.team, G.on, G.n, who)
+  local head = N.fmt(N.INFO_TEXT, G.team, G.on, G.n, who)
   if pages > 1 then
     head = head .. string.format("  (%d/%d)", G.page + 1, pages)
   end
   if N.footer ~= "grid" then
-    head = head .. "\n" .. N.text(N.HINT_TEXT, "")
+    head = head .. "\n" .. VRFW.host.text(N.HINT_TEXT)
   end
   N.guide(head)
 end
 
-function BasicQOL.original_names.input_held(input)
-  local N = BasicQOL.original_names
-  for _, c in ipairs(N.CTRLS) do
-    local r = VRFW.host.command(N.C.CHECK_INPUT, c, input)
-    if r == true then
-      return true
-    end
-  end
-  return false
-end
 
 function BasicQOL.original_names.grid_keys_reset()
   local N = BasicQOL.original_names
   local G = N.grid
   for name, input in pairs(N.KEYS) do
-    G.held[name] = N.input_held(input) and 1000 or 0
+    BasicQOL.original_names.key_beat(name):hold(BasicQOL.menu_key.held(input) or nil)
   end
   G.ptr_x, G.ptr_y = VRFW.host.menu_command(N.C.POINTER)
+  G.ptr_news = nil
+end
+
+-- The beat of grid key `name` (VRFW.key_repeat: real-time repeats), made on its first read.
+function BasicQOL.original_names.key_beat(name)
+  local G = BasicQOL.original_names.grid
+  local beat = G.held[name]
+  if beat == nil then
+    beat = VRFW.key_repeat.new()
+    G.held[name] = beat
+  end
+  return beat
 end
 
 function BasicQOL.original_names.pressed(name, repeats)
   local N = BasicQOL.original_names
   local G = N.grid
-  local now = N.input_held(N.KEYS[name])
-  local h = G.held[name] or 0
-  if not now then
-    G.held[name] = 0
-    return false
-  end
-  G.held[name] = h + 1
-  if not G.keys_seen then
+  local now = BasicQOL.menu_key.held(N.KEYS[name])
+  local beat = N.key_beat(name):beat(now or nil, repeats == true)
+  if now and not G.keys_seen then
     G.keys_seen = true
     N.log("grid: input seen (" .. name .. ")")
   end
-  if h == 0 then
-    return true
-  end
-  local first, every = VRFW.grid.REPEAT_FIRST, VRFW.grid.REPEAT_EVERY
-  return repeats and h >= first and (h - first) % every == 0
+  return beat ~= nil
 end
 
 function BasicQOL.original_names.grid_move(to)
@@ -917,14 +876,19 @@ function BasicQOL.original_names.grid_step()
     N.grid_close()
     return
   end
-  -- Reads the pointer.
-  local x, y = VRFW.host.menu_command(N.C.POINTER)
-  local moved = VRFW.host.menu_command(N.C.POINTER_MOVED) == true
-  if type(x) == "number" and (moved or x ~= G.ptr_x or y ~= G.ptr_y) then
-    G.ptr_x, G.ptr_y = x, y
-    local d = N.grid_hit(x, y)
-    if d ~= nil then
-      N.grid_move(d)
+  -- Reads the pointer on input news only: a quiet frame leaves it where it was.
+  local x, y = G.ptr_x, G.ptr_y
+  local news = VRFW.input_news.version()
+  if news ~= G.ptr_news then
+    G.ptr_news = news
+    x, y = VRFW.host.menu_command(N.C.POINTER)
+    local moved = VRFW.host.menu_command(N.C.POINTER_MOVED) == true
+    if type(x) == "number" and (moved or x ~= G.ptr_x or y ~= G.ptr_y) then
+      G.ptr_x, G.ptr_y = x, y
+      local d = N.grid_hit(x, y)
+      if d ~= nil then
+        N.grid_move(d)
+      end
     end
   end
   if P.click then
@@ -1041,9 +1005,12 @@ do
   local H = VRFW.host
   if type(H) == "table" and type(H.on) == "function" then
     local id = "BasicQOL.original_names"
+    -- the settings menu opens and closes the picker's layers with its group; each is shown only while the picker uses it
+    VRFW.paint.hidden({BasicQOL.original_names.PANEL_LAYER, BasicQOL.original_names.FACE_LAYER,
+                       BasicQOL.original_names.EMBLEM_LAYER, BasicQOL.original_names.LABEL_LAYER})
     H.on("setting_menu", "OnInit", {id = id, phase = "before", fn = function()
       local N = BasicQOL.original_names
-      N.labels, N.row_text, N.state, N.grid, N.built, N.opened, N.frame = {}, nil, nil, nil, {}, {}, 0
+      N.labels, N.row_text, N.state, N.grid, N.built, N.shown_at, N.frame = {}, nil, nil, nil, {}, {}, 0
       N.eg = nil                        -- a new menu: new layer instances
       N.chrome, N.footer = nil, nil
     end})
@@ -1057,9 +1024,6 @@ do
       local N = BasicQOL.original_names
       if N.eg ~= nil then
         N.eg:on_tile_built(a1, a2)
-      end
-      if a1 == N.PANEL_LAYER and N.chrome ~= nil and N.chrome.panel then
-        N.panel_draw()
       end
       if a1 == N.FACE_LAYER and type(a2) == "number" then
         N.built[a2] = N.frame
@@ -1082,8 +1046,8 @@ do
       end
       return nxt(a1, a2)
     end})
-    -- frame-calls: runs only while the names grid is open (state set); the grid polls its keys each Step: no engine
-    -- input event yet (native input event follow-up).
+    -- frame-calls: runs only while the names grid is open (state set); the grid asks its keys (BasicQOL.menu_key)
+    -- and the pointer of the game only on input news (VRFW.input_news).
     H.on("setting_menu", "Step", {id = id, phase = "after", fn = function()
       if BasicQOL.original_names.state ~= nil then
         BasicQOL.original_names.step()

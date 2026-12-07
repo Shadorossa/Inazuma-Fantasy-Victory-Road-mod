@@ -131,6 +131,13 @@ anchor = ""
 source = ["bytecode_child:basicqol_neutral_element"]
 
 [[point]]
+name = "soccer_common.main.BasicqolMoveFrame"
+stem = "soccer_common"
+function = "main"
+anchor = ""
+source = ["bytecode_child:basicqol_move_frame"]
+
+[[point]]
 name = "soccer_common.main.BasicqolShoutBadges"
 stem = "soccer_common"
 function = "main"
@@ -196,16 +203,46 @@ fingerprint = "fnv1a64:e516785b57c85f04"
 source = ["wraps:basicqol_tech_preview"]
 
 [[lua_function]]
+name = "ability_list_menu_on_bluebg.OnDecideFocus"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:0dbfaefe7af549d9"
+source = ["wraps:basicqol_equip_title"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.OnEnter"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:5316139f8bf55940"
+source = ["wraps:basicqol_equip_title"]
+
+[[lua_function]]
 name = "ability_list_menu_on_bluebg.OnFunction"
 stem = "ability_list_menu_on_bluebg"
 fingerprint = "fnv1a64:6c69cc67df48b324"
-source = ["wraps:basicqol_tech_preview"]
+source = ["wraps:basicqol_equip_title", "wraps:basicqol_tech_preview"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.OnInit"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:a39785df9cffe29b"
+source = ["wraps:basicqol_equip_title"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.OnOpenLayer"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:21e439e4ee9d18f3"
+source = ["wraps:basicqol_equip_title"]
 
 [[lua_function]]
 name = "ability_list_menu_on_bluebg.OnSetupLayer"
 stem = "ability_list_menu_on_bluebg"
 fingerprint = "fnv1a64:d9555884aa81d774"
-source = ["wraps:basicqol_tech_preview"]
+source = ["wraps:basicqol_equip_title", "wraps:basicqol_tech_preview"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.SendSkillIdToLua"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:f93f4d62746dfeb0"
+source = ["wraps:basicqol_equip_title"]
 
 [[lua_function]]
 name = "ability_list_menu_on_bluebg.UpdateSkillDetailWindow"
@@ -235,6 +272,12 @@ source = ["wraps:basicqol_prematch_skip"]
 name = "equip_emblem_menu_list.FinalizeMenu"
 stem = "equip_emblem_menu_list"
 fingerprint = "fnv1a64:c1acfeafc63a0efe"
+source = ["wraps:basicqol_equip_pickers"]
+
+[[lua_function]]
+name = "equip_emblem_menu_list.OnBack"
+stem = "equip_emblem_menu_list"
+fingerprint = "fnv1a64:c0899113e80288b3"
 source = ["wraps:basicqol_equip_pickers"]
 
 [[lua_function]]
@@ -298,6 +341,18 @@ fingerprint = "fnv1a64:e76c6d7a4271fda6"
 source = ["wraps:basicqol_equip_title"]
 
 [[lua_function]]
+name = "equip_menu_select.OnEnter"
+stem = "equip_menu_select"
+fingerprint = "fnv1a64:1941531e2ac8b013"
+source = ["wraps:basicqol_equip_title"]
+
+[[lua_function]]
+name = "equip_menu_select.OnFunction"
+stem = "equip_menu_select"
+fingerprint = "fnv1a64:3045d21edf165913"
+source = ["wraps:basicqol_equip_title"]
+
+[[lua_function]]
 name = "equip_menu_select.OnInit"
 stem = "equip_menu_select"
 fingerprint = "fnv1a64:55767cfc6003767b"
@@ -338,6 +393,12 @@ name = "equip_uniform_menu_list.FinalizeMenu"
 stem = "equip_uniform_menu_list"
 fingerprint = "fnv1a64:86ff7a3a180de1d9"
 source = ["wraps:basicqol_equip_pickers", "promotes:basicqol_equip_pickers"]
+
+[[lua_function]]
+name = "equip_uniform_menu_list.OnBack"
+stem = "equip_uniform_menu_list"
+fingerprint = "fnv1a64:e90d01200e506b12"
+source = ["wraps:basicqol_equip_pickers"]
 
 [[lua_function]]
 name = "equip_uniform_menu_list.OnChangeFocus"
@@ -1348,12 +1409,6 @@ fingerprint = "fnv1a64:f937d3160a66d08b"
 source = ["wraps:basicqol_match_hud"]
 
 [[lua_function]]
-name = "soccer_zone_menu.OnStartOpponentSkillSelect"
-stem = "soccer_zone_menu"
-fingerprint = "fnv1a64:e324be0ede3f310a"
-source = ["wraps:basicqol_match_hud"]
-
-[[lua_function]]
 name = "soccer_zone_menu.OpenShootBlockTelop"
 stem = "soccer_zone_menu"
 fingerprint = "fnv1a64:50bf0506eb70aa3e"
@@ -1390,6 +1445,10 @@ fingerprint = "fnv1a64:d201826c4dc86929"
 source = ["wraps:basicqol_team_param_guide"]
 
 [[command]]
+name = "CMND_ADD_ITEM_ONLY"
+source = ["crc:0x711fe46a", "grafts:1"]
+
+[[command]]
 name = "CMND_BGM_STOP"
 source = ["crc:0x526dfdbc", "grafts:1"]
 
@@ -1398,16 +1457,8 @@ name = "CMND_BRIGHT_IS_FADE"
 source = ["crc:0x486f571b", "grafts:3"]
 
 [[command]]
-name = "CMND_CHECK_INPUT_CMD"
-source = ["crc:0xfe429d08", "grafts:7"]
-
-[[command]]
 name = "CMND_CLOSE_LAYER"
 source = ["crc:0x4be9c865", "grafts:3"]
-
-[[command]]
-name = "CMND_CLOSE_LAYER_ARRAY"
-source = ["crc:0x8a8491fb", "grafts:1"]
 
 [[command]]
 name = "CMND_CLOSE_MENU_OBJECT"
@@ -1427,7 +1478,7 @@ source = ["crc:0xf2048eb0", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_CREATE_LAYER_NUM"
-source = ["crc:0x4612788b", "grafts:6"]
+source = ["crc:0x4612788b", "grafts:5"]
 
 [[command]]
 name = "CMND_GET_DRAW_PRIORITY"
@@ -1436,6 +1487,10 @@ source = ["crc:0x3cb1c712", "grafts:1"]
 [[command]]
 name = "CMND_GET_GLOBAL_BIT_FLAG"
 source = ["crc:0x381d0910", "grafts:1"]
+
+[[command]]
+name = "CMND_GET_ITEM_NUM"
+source = ["crc:0x77e5f9c8", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_ITEM_PARAM"
@@ -1471,7 +1526,7 @@ source = ["crc:0x99d09f9e", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_TEAM_CHARA_INDEX"
-source = ["crc:0x7df62bc7", "grafts:1"]
+source = ["crc:0x7df62bc7", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_TEAM_SET_INFO"
@@ -1487,7 +1542,7 @@ source = ["crc:0x5ab5813a", "grafts:2"]
 
 [[command]]
 name = "CMND_IS_CTRL_FOCUS_ACTIVE"
-source = ["crc:0x061919e0", "grafts:2"]
+source = ["crc:0x061919e0", "grafts:1"]
 
 [[command]]
 name = "CMND_IS_END_ANIME"
@@ -1507,7 +1562,7 @@ source = ["crc:0x84fcef86", "grafts:5"]
 
 [[command]]
 name = "CMND_IS_LAYER_VISIBLE"
-source = ["crc:0x4b438a8f", "grafts:4"]
+source = ["crc:0x4b438a8f", "grafts:3"]
 
 [[command]]
 name = "CMND_IS_LOADING_LAYER"
@@ -1515,7 +1570,7 @@ source = ["crc:0xb641d667", "grafts:1"]
 
 [[command]]
 name = "CMND_IS_OPEN_LAYER"
-source = ["crc:0x9d688eb3", "grafts:10"]
+source = ["crc:0x9d688eb3", "grafts:7"]
 
 [[command]]
 name = "CMND_IS_OPEN_MENU_OBJECT"
@@ -1523,7 +1578,7 @@ source = ["crc:0xdc2cf7e4", "grafts:3"]
 
 [[command]]
 name = "CMND_OPEN_LAYER"
-source = ["crc:0x2581dc5c", "grafts:10"]
+source = ["crc:0x2581dc5c", "grafts:5"]
 
 [[command]]
 name = "CMND_OPEN_LAYER_ARRAY"
@@ -1567,7 +1622,7 @@ source = ["crc:0x69c9f55c", "grafts:2"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_POS"
-source = ["crc:0x52d91057", "grafts:9"]
+source = ["crc:0x52d91057", "grafts:8"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_SCALE"
@@ -1583,7 +1638,7 @@ source = ["crc:0x6e33c050", "grafts:1"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_STRING"
-source = ["crc:0x4096e67e", "grafts:16"]
+source = ["crc:0x4096e67e", "grafts:15"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_VISIBLE"
@@ -1610,13 +1665,9 @@ name = "CMND_SND_PLAY"
 source = ["crc:0xb734101e", "grafts:1"]
 
 [[command]]
-name = "CMND_TEXT_GET"
-source = ["crc:0xf2d9f802", "grafts:16"]
-
-[[command]]
 name = "CMND_UPDATE_CHARA_MODEL_POSE"
 source = ["crc:0x38d61023", "grafts:1"]
 
 [[command]]
 name = "CMND_UPDATE_TEXT_PLATE"
-source = ["crc:0x45e9070a", "grafts:3"]
+source = ["crc:0x45e9070a", "grafts:2"]

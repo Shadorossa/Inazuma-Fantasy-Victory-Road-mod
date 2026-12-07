@@ -1,0 +1,145 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Ryoma Shirakumo: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter
+# in the game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build
+# time (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is
+# read or written. Stats, moves, spirit and the description as the supporter asked; his nickname «Lin» is his short
+# name.
+[[add]]
+id = "ryoma_shirakumo"
+template = "c01000210"  # template: Joseph King (goalkeeper)
+order = 334
+gender = "male"
+name = { all = "Ryoma Shirakumo" }
+short = { all = "Lin" }
+upper = "RYOMA SHIRAKUMO"
+description = { all = """
+He may seem cold, but he is actually
+quite nice once you become his friend.""", es = """
+Aunque parezca frío, en realidad
+es bastante majo cuando te haces su amigo.""", fr = """
+Il a l'air froid, mais il est en fait
+plutôt sympa une fois qu'on devient son ami.""", de = """
+Er wirkt kühl, ist aber eigentlich
+recht nett, wenn man sein Freund wird.""", it = """
+Sembra freddo, ma in realtà è
+molto simpatico quando diventi suo amico.""", pt = """
+Pode parecer frio, mas na verdade
+é bastante simpático quando você vira amigo dele.""", ja = """
+冷たそうに見えるが、
+友達になると
+実はとても優しい。""", zh_hans = """
+虽然看起来很冷淡，
+但成为朋友后
+会发现他其实很友善。""", zh_hant = """
+雖然看起來很冷淡，
+但成為朋友後
+會發現他其實很友善。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAB01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 2)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800200_Ryoma_Shirakumo/Model, Models/h90800200N, Content/Characters/Series/IECommunity/c90800200_Ryoma_Shirakumo/c90800200_Ryoma_Shirakumo.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000210"
+avatar_code = "Dxqw qMBq nXqD wq!5 KepD wqDw hA-= 8WyW X83K &TH= y3+> FSTP qABv <5qD wjpF mjfC EL9? haHi rp3# f"
+[add.new_model.cells]
+body = "body_male"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800200/c90800200.g4md"  # face51_nose02
+head_texture_path = "_face/20_EDIT/c90800200/c90800200.g4tx"
+skin_color = "#EFA477"  # the code's skin colour
+exmesh_1 = "h908002001"  # crc32("h908002001"): hairF010
+exmesh_2 = "h908002002"  # crc32("h908002002"): hairB043
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000210"  # template: Joseph King's card
+order = 334
+position = "gk"
+element = "wind"
+stats = { kick = 260, control = 242, technique = 245, pressure = 449, physical = 465, intelligence = 260, agility = 485, freedom = 123 }
+moves = [
+    { move = "whk01330", level = 1 },                     # Dragon Rage Dunk / Mate del dragón
+    { move = "whk01480", level = 20 },                    # Savage Beast Fang / Colmillo salvaje
+    { move = "whk10070", level = 38 },                    # Tiger God Hand / Mano celestial del tigre
+    { move = "whk01460", level = 60 },                    # Lunar Eclipse / Escudo lunar
+  ]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Ryoma Shirakumo: Dragón salvaje encadenado — with at least 5 teammates of a Royal Academy team on the pitch, the power of his beast moves +30 % (him only)
+[[add.embed.add]]
+id = "c90800200_wild_dragon_unchained"
+blocks = ["ryoma_present_royal_academy_5", "ryoma_move_beasts", "ryoma_techniquepower_self_30", "ryoma_card_c90800200"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.ryoma_shirakumo"
+passive = "c90800200_wild_dragon_unchained"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Wild Dragon Unchained
+[[add.embed.VRFW.Trait]]
+id = "ryoma_trait_royal_academy"
+team_groups = ["VictoryRoadDeluxe.royal_academy"]
+
+[[add.embed.VRFW.Present]]
+id = "ryoma_present_royal_academy_5"
+trait = "ryoma_trait_royal_academy"
+side = "team"
+min = 5
+
+# the beast moves (a fixed list, owner 2026-12-04): the keeper moves named after a beast
+[[add.embed.VRFW.Move]]
+id = "ryoma_move_beasts"
+moves = ["whk01330", "whk01480", "whk10070", "whk00300", "whk00160", "whk00330", "whk00870", "whk01200", "whk01280"]  # Dragon Rage Dunk, Savage Beast Fang, Tiger God Hand, Beast Fang, Wild Claw, Claw Slash, Snakebite, Crocodile Crush, Claw de Force
+
+[[add.embed.VRFW.TechniquePower]]
+id = "ryoma_techniquepower_self_30"
+value = 30
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "ryoma_card_c90800200"
+passive = "own_c90800200"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800200"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wild Dragon Unchained[C]\\nWith 5+ [CR]Royal Academy[C] teammates on the pitch:\\nhis beast moves' power [CPASSIVE01]+30%[C]"
+description.es = "[CPASSIVE01]Dragón salvaje encadenado[C]\\nCon 5 o más compañeros de la [CR]Royal Academy[C] en el campo:\\npotencia de sus técnicas de bestias [CPASSIVE01]+30 %[C]"
+description.fr = "[CPASSIVE01]Dragon sauvage déchaîné[C]\\nAvec 5 coéquipiers de la [CR]Royal Academy[C] ou plus sur le terrain :\\npuissance de ses techniques de bêtes [CPASSIVE01]+30 %[C]"
+description.de = "[CPASSIVE01]Entfesselter wilder Drache[C]\\nMit 5+ Mitspielern der [CR]Royal Academy[C] auf dem Platz:\\nKraft seiner Bestien-Techniken [CPASSIVE01]+30 %[C]"
+description.it = "[CPASSIVE01]Drago selvaggio scatenato[C]\\nCon 5+ compagni della [CR]Royal Academy[C] in campo:\\npotenza delle sue tecniche delle bestie [CPASSIVE01]+30%[C]"
+description.pt = "[CPASSIVE01]Dragão Selvagem Acorrentado[C]\\nCom 5+ colegas do [CR]Instituto Imperial[C] em campo:\\npoder das suas técnicas de feras [CPASSIVE01]+30%[C]"
+description.ja = "[CPASSIVE01]鎖を解かれた野生の竜[C]\\n味方の[CR]帝国学園[C]の選手が5人以上いる時：\\n自身の獣の技の威力[CPASSIVE01]+30％[C]"
+description.zh_hans = "[CPASSIVE01]挣脱锁链的野龙[C]\\n场上有5名以上[CR]帝国[C]队友时：\\n自身野兽系技能威力[CPASSIVE01]+30%[C]"
+description.zh_hant = "[CPASSIVE01]掙脫鎖鏈的野龍[C]\\n場上有5名以上[CR]帝國[C]隊友時：\\n自身野獸系技能威力[CPASSIVE01]+30%[C]"

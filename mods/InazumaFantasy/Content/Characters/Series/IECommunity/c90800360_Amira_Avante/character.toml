@@ -1,0 +1,151 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Amira Avanté: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code (owner 2026-12-07). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Position, stats, moves, passive and the description as the owner sent them. The sheet gives «Wind/Void»; the game has
+# one element per player: void, the element of her four special moves and of her Void+ Talent.
+# An adult teacher: the code picks the adult female body (edit_body_tallfemale) and her row is an adult's (age group 50).
+[[add]]
+id = "amira_avante"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 350
+gender = "female"
+name = { all = "Amira Avanté" }
+short = { all = "Amira Avanté" }
+upper = "AMIRA AVANTÉ"
+description = { all = """
+A kind teacher who often enjoys
+playing ball with her students.""", es = """
+Una profesora amable a la que a menudo
+le gusta jugar a la pelota con sus alumnos.""", fr = """
+Une enseignante bienveillante qui aime souvent
+jouer au ballon avec ses élèves.""", de = """
+Eine freundliche Lehrerin, die oft und gern
+mit ihren Schülern Ball spielt.""", it = """
+Un'insegnante gentile a cui piace spesso
+giocare a pallone con i suoi studenti.""", pt = """
+Uma professora gentil que muitas vezes
+gosta de jogar bola com seus alunos.""", ja = """
+やさしい先生。
+生徒たちとよく
+ボールで遊んでいる。""", zh_hans = """
+温柔的老师，
+常常和学生们一起踢球。""", zh_hant = """
+溫柔的老師，
+常常和學生們一起踢球。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAW02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 93)
+age_group = 50  # adult (chara_base col 20, schemas/enums.toml chara_age_group): the template's row is a student's (20)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair and glasses as extra meshes
+# (Content/Characters/Series/IECommunity/c90800360_Amira_Avante/Model, Models/h90800360N, Content/Characters/Series/IECommunity/c90800360_Amira_Avante/c90800360_Amira_Avante.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "D#HB 5M!7 u*BH cHfh q=pD cqD? 8h#b n7+y 6A3Q bTET mCyQ 5#Tm AJs$ Y9+B Kh6D wqnD jTFB qiR9 rp9F F"
+[add.new_model.cells]
+body = "body_tallfemale"  # body_tallfemale (skeleton c000301): the retail twin of the code's body type edit_body_tallfemale, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800360/c90800360.g4md"  # face55_nose01
+head_texture_path = "_face/20_EDIT/c90800360/c90800360.g4tx"
+skin_color = "#FBD6C8"  # the code's skin colour
+exmesh_1 = "h908003601"  # crc32("h908003601"): hairF006
+exmesh_2 = "h908003602"  # crc32("h908003602"): hairB014
+exmesh_3 = "h908003603"  # crc32("h908003603"): accessory014
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 350
+position = "fw"
+element = "void"
+stats = { kick = 244, control = 240, technique = 217, pressure = 196, physical = 189, intelligence = 215, agility = 180, freedom = 138 }
+# Her four special moves at their last grade (5: the grade the game marks «∞», «GO» or «+5» by the move's growth type).
+VRFW.MoveGrades = [
+  { Move = "whs01980", Grade = 5 },                         # Fission and Fusion (growth 6: Infinite)
+  { Move = "whs02230", Grade = 5 },                         # Shell Burst (growth 7: GO)
+  { Move = "whs02280", Grade = 5 },                         # Omega Assault (growth 1: +5)
+  { Move = "who00820", Grade = 5 },                         # Warp Step (growth 7: GO)
+]
+moves = [
+    { move = "whs01980", level = 1 },                       # Fission and Fusion
+    { move = "whs02230", level = 20 },                      # Shell Burst
+    { move = "whs02280", level = 38 },                      # Omega Assault
+    { move = "who00820", level = 60 },                      # Warp Step
+    { move = "VictoryRoadDeluxe.void_plus", level = 80 },   # Void+ (VictoryRoadDeluxe Talent)
+    { move = "VictoryRoadDeluxe.critical_strike", level = 100 },  # Critical Hit! (VictoryRoadDeluxe Talent)
+  ]
+
+# Her own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Amira Avanté: Teacher Privilege — in a focus duel against a player who is not an adult, her AT (attacking) and DF
+# (defending) +10 % (owner 2026-12-07)
+[[add.embed.add]]
+id = "c90800360_teacher_privilege"
+blocks = ["amira_rival_not_adult", "amira_duel_power_10", "amira_card_c90800360"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.amira_avante"
+passive = "c90800360_teacher_privilege"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Teacher Privilege
+# a player who is not an adult (chara_base age group outside [age_groups] adult of the passive block schema)
+[[add.embed.VRFW.Trait]]
+id = "amira_not_adult"
+adult = "no"
+
+# the other focus duel player is one of them
+[[add.embed.VRFW.Rival]]
+id = "amira_rival_not_adult"
+trait = "amira_not_adult"
+
+# her focus duel AT (attacking) and DF (defending) +10 %
+[[add.embed.VRFW.DuelPower]]
+id = "amira_duel_power_10"
+percent = 10
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "amira_card_c90800360"
+passive = "own_c90800360"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800360"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Teacher Privilege[C]\nIn a Focus Battle against a non-adult player:\nher AT and DF [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Privilegio de profesora[C]\nEn una Batalla de foco contra un jugador no adulto:\nsu AT y DF [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Privilège d'enseignante[C]\nDans un Affrontement ciblé contre un joueur non adulte :\nson AT et sa DF [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Lehrerinnenprivileg[C]\nIm Fokus-Kampf gegen einen nicht erwachsenen Spieler:\nihr AT und DF [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Privilegio dell'insegnante[C]\nIn uno Scontro mirato contro un giocatore non adulto:\nla sua AT e DF [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Privilégio de Professora[C]\nNum Choque contra um jogador que não é adulto:\nseu AT e DF [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]先生の特権[C]\n大人ではない選手とのフォーカスで：\n自身のATとDF[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]教师特权[C]\n与非成年球员进行集中模式时：\n自身AT和DF[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]教師特權[C]\n與非成年球員進行集中模式時：\n自身AT和DF[CPASSIVE01]+10%[C]"

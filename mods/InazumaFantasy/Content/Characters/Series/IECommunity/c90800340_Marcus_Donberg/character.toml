@@ -1,0 +1,170 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Marcus Donberg: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in
+# the game's character editor and sent as his avatar code (owner 2026-12-05). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Moves, spirit, passive and the description as the supporter asked; he sent no stats, so they sit in the
+# range of the Community forwards (a striker's kick and physical first; the owner may tweak them).
+[[add]]
+id = "marcus_donberg"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 348
+gender = "male"
+name = { all = "Marcus Donberg" }
+short = { all = "Marcus Donberg" }
+upper = "MARCUS DONBERG"
+description = { all = """
+A mighty German striker who flattens the whole pitch
+in his path when things don't go his way.""", es = """
+Poderoso delantero alemán que arrasa todo el campo
+a su paso si las cosas no salen bien.""", fr = """
+Un puissant attaquant allemand qui balaie tout le terrain
+sur son passage quand les choses tournent mal.""", de = """
+Ein mächtiger deutscher Stürmer, der den ganzen Platz
+niederwalzt, wenn es nicht nach Plan läuft.""", it = """
+Un potente attaccante tedesco che travolge tutto il campo
+al suo passaggio se le cose non vanno bene.""", pt = """
+Um atacante alemão poderoso que arrasa o campo inteiro
+por onde passa quando as coisas não dão certo.""", ja = """
+ドイツの強力なフォワード。
+思い通りにいかないと
+フィールドのすべてをなぎ倒す！""", zh_hans = """
+强大的德国前锋。
+一旦局势不利，
+便会横扫途经的整个球场！""", zh_hant = """
+強大的德國前鋒。
+一旦局勢不利，
+便會橫掃途經的整個球場！""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAF01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 10)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800340_Marcus_Donberg/Model, Models/h90800340N, Content/Characters/Series/IECommunity/c90800340_Marcus_Donberg/c90800340_Marcus_Donberg.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "Dv=T 6*HF eBn3 N-h$ j5pD cqD? Ujc5 WyK8 xFMq pDwq pvXR Fccp WGEn yiqD &-xD wqpD wqDj g&9e rpJB y"
+[add.new_model.cells]
+body = "body_tallmuscle"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800340/c90800340.g4md"  # face65_nose02
+head_texture_path = "_face/20_EDIT/c90800340/c90800340.g4tx"
+skin_color = "#F3C3A7"  # the code's skin colour
+exmesh_1 = "h908003401"  # crc32("h908003401"): hairF013
+exmesh_2 = "h908003402"  # crc32("h908003402"): hairB006
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 348
+position = "fw"
+element = "wind"
+stats = { kick = 380, control = 300, technique = 260, pressure = 230, physical = 330, intelligence = 240, agility = 220, freedom = 131 }
+moves = [
+    { move = "whs02680", level = 1 },                     # Twister Tornado
+    { move = "whs02340", level = 20 },                    # I Am the Almighty
+    { move = "who00270", level = 38 },                    # Gale Dash
+    { move = "whd00880", level = 60 },                    # Side Swipe
+    { move = 0x00000000, level = 0 },                     # (empty, slot 5)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks00290", level = 20 },                    # slot 9, the aura slot: Sacred Serpent White Wyvern
+  ]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Marcus Donberg: Second-Half Storm — losing at half time: all his stats +25 % in the second half; drawing: +15 %.
+# The score is read once, when the second half starts (the triggers' `when`): the stacks stay for the whole half
+# whatever the score does next, and go at the next half.
+[[add.embed.add]]
+id = "c90800340_second_half_storm"
+blocks = ["marcus_half_start_losing", "marcus_half_start_drawing", "marcus_second_half_stack", "marcus_stats_self_5", "marcus_card_c90800340"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.marcus_donberg"
+passive = "c90800340_second_half_storm"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Second-Half Storm
+[[add.embed.VRFW.Half]]
+id = "marcus_second_half"
+halves = [2]
+
+[[add.embed.VRFW.Score]]
+id = "marcus_team_losing"
+states = ["trailing"]
+
+[[add.embed.VRFW.Score]]
+id = "marcus_team_drawing"
+states = ["level"]
+
+[[add.embed.VRFW.Trigger]]
+id = "marcus_half_start_losing"
+on = "half_start"
+when = ["marcus_second_half", "marcus_team_losing"]
+step = 5
+wording = "when"
+
+[[add.embed.VRFW.Trigger]]
+id = "marcus_half_start_drawing"
+on = "half_start"
+when = ["marcus_second_half", "marcus_team_drawing"]
+step = 3
+wording = "when"
+
+[[add.embed.VRFW.Stack]]
+id = "marcus_second_half_stack"
+max = 5
+per_half = true
+
+[[add.embed.VRFW.Stat]]
+id = "marcus_stats_self_5"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+mode = "percent"
+value = 5
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "marcus_card_c90800340"
+passive = "own_c90800340"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800340"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Second-Half Storm[C]\\nLosing at half time: all parameters [CPASSIVE01]+25%[C]\\nin the second half (drawing: [CPASSIVE01]+15%[C])"
+description.es = "[CPASSIVE01]Tormenta de la segunda mitad[C]\\nSi pierde al descanso: todos los parámetros [CPASSIVE01]+25 %[C]\\nen la segunda mitad (si empata: [CPASSIVE01]+15 %[C])"
+description.fr = "[CPASSIVE01]Tempête de seconde mi-temps[C]\\nMené à la pause : tous les paramètres [CPASSIVE01]+25 %[C]\\nen seconde mi-temps (match nul : [CPASSIVE01]+15 %[C])"
+description.de = "[CPASSIVE01]Sturm der zweiten Halbzeit[C]\\nIm Rückstand zur Pause: alle Werte [CPASSIVE01]+25 %[C]\\nin der zweiten Halbzeit (bei Unentschieden: [CPASSIVE01]+15 %[C])"
+description.it = "[CPASSIVE01]Tempesta del secondo tempo[C]\\nIn svantaggio all'intervallo: tutti i parametri [CPASSIVE01]+25%[C]\\nnel secondo tempo (in parità: [CPASSIVE01]+15%[C])"
+description.pt = "[CPASSIVE01]Tempestade do segundo tempo[C]\\nPerdendo no intervalo: todos os parâmetros [CPASSIVE01]+25%[C]\\nno segundo tempo (empatando: [CPASSIVE01]+15%[C])"
+description.ja = "[CPASSIVE01]後半戦の嵐[C]\\nハーフタイムに負けている時：後半戦の間\\n全パラメータ[CPASSIVE01]+25％[C]（同点なら[CPASSIVE01]+15％[C]）"
+description.zh_hans = "[CPASSIVE01]下半场风暴[C]\\n半场结束时落后：下半场\\n全部参数[CPASSIVE01]+25%[C]（打平时[CPASSIVE01]+15%[C]）"
+description.zh_hant = "[CPASSIVE01]下半場風暴[C]\\n半場結束時落後：下半場\\n全部參數[CPASSIVE01]+25%[C]（打平時[CPASSIVE01]+15%[C]）"

@@ -7,20 +7,14 @@ BasicQOL.shop_hosts = {@crc:market_menu@}
 -- the shop's OnFunction ids of the L2 / R2 keys
 BasicQOL.shop_previous_function = 3762100098
 BasicQOL.shop_next_function = 1492160491
--- unnamed menu commands of the button guide: set its entries, set its key glyphs
-BasicQOL.shop_guide_set = 2209673388
-BasicQOL.shop_guide_keys = 452337289
--- the key glyph ids of L2 and R2 in a button guide
-BasicQOL.shop_glyph_l2, BasicQOL.shop_glyph_r2 = 619948187, 3487556099
-BasicQOL.shop_text_key = "BasicQOL.shop_switch"
--- the framework text id of the guide word when it is free
+-- the text id of the guide word (a mod text key's id is its crc32)
 BasicQOL.shop_text_crc = @crc:BasicQOL.shop_switch@
 -- the menu object of this script (shop_menu_buy) and of the Basara shops, which are not the Mercado's
 BasicQOL.shop_menu = @crc:shop_menu@
 BasicQOL.shop_basara_menu = @crc:shop_menu_basara_top@
 BasicQOL.shop_wait = 600
 BasicQOL.shop_leaving = nil
-BasicQOL.shop_buy = {guide = false, txt = nil}
+BasicQOL.shop_buy = {guide = false}
 
 function BasicQOL.shop_log(...)
   BasicQOL.shop_logger = BasicQOL.shop_logger or VRFW.logger.new("BasicQOL shop_shortcuts")
@@ -85,18 +79,11 @@ function BasicQOL.shop_resume()
   end
 end
 
-function BasicQOL.shop_text_id()
-  if BasicQOL.shop_buy.txt == nil then
-    local id = VRFW.host.command(@crc:CMND_VRFW_TEXT_ID@, BasicQOL.shop_text_key)
-    BasicQOL.shop_buy.txt = (type(id) == "number" and id ~= 0) and id or BasicQOL.shop_text_crc
-  end
-  return BasicQOL.shop_buy.txt
-end
 
 local OWNER = "BasicQOL.shop_shortcuts"
 
 -- while the guide of a shop that can switch is drawn, its entries and key glyphs get L2 / R2
-VRFW.host.hook_command({BasicQOL.shop_guide_set, BasicQOL.shop_guide_keys}, function(nxt, c, ...)
+VRFW.host.hook_command({VRFW.commands.GUIDE_TEXTS, VRFW.commands.GUIDE_KEYS}, function(nxt, c, ...)
   if not BasicQOL.shop_buy.guide then
     return nxt(c, ...)
   end
@@ -105,8 +92,8 @@ VRFW.host.hook_command({BasicQOL.shop_guide_set, BasicQOL.shop_guide_keys}, func
       or type(args[4]) ~= "table" then
     return nxt(c, ...)
   end
-  if c == BasicQOL.shop_guide_set then
-    local add = {{0, BasicQOL.shop_glyph_l2}, {BasicQOL.shop_text_id(), BasicQOL.shop_glyph_r2}}
+  if c == VRFW.commands.GUIDE_TEXTS then
+    local add = {{0, VRFW.menu_keys.GLYPH_FUNCL2}, {BasicQOL.shop_text_crc, VRFW.menu_keys.GLYPH_FUNCR2}}
     for _, e in ipairs(add) do
       args[4][#args[4] + 1] = e[1]
       if type(args[5]) == "table" then args[5][#args[5] + 1] = e[2] end

@@ -1,0 +1,104 @@
+type = "VRFW.ShaderTwin"
+schema = 2
+
+# «Luz de personajes» (options.toml `character_light`, live): the character light terms of the game's own toon shading,
+# scaled in every character pixel program (docs/mods/basicqol.md «Graphics»). Each read of a register of the
+# CBUSE_UB_CHARA_LIGHT_IDX buffer becomes value * mul + add (dxbc::scale_cb_reads); a program that reads none stays retail.
+# The buffer sits at cb7 in 306 retail pixel programs and at cb9 in 116 (the edit / hair ones): one twin per slot and value.
+# Registers (v7.2.1 RDEF, light_data CLightData retail values): 1 u_charaHighLightColor (xyz 0.1 added on the highlight,
+# w = its threshold 1.5), 2 / 3 u_charaShadowColor[0/1] (xyz = the shadow side colours 0.67 0.6 0.55 / 0.52 0.44 0.4,
+# w = the ramp thresholds), 9 u_charaUnderRimColor (xyz 0.07 added on the rim, w = its threshold 1.45). w stays retail.
+
+# vivid: a stronger under-rim and highlight (the anime «pop» against the pitch); a small rim floor where a scene has none
+[[add]]
+name = "chara_light_vivid_cb7"
+option = { key = "character_light", value = 1 }
+swap = "bind"
+target = { type = "pixel", cbuffer = { slot = 7, name = "CBUSE_UB_CHARA_LIGHT_IDX" } }
+scale_cb = [
+    { reg = 1, mul = [2.00, 2.00, 2.00, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 9, mul = [2.50, 2.50, 2.50, 1.00], add = [0.03, 0.03, 0.03, 0.00] },
+]
+
+# vivid, the programs with the buffer at cb9
+[[add]]
+name = "chara_light_vivid_cb9"
+option = { key = "character_light", value = 1 }
+swap = "bind"
+target = { type = "pixel", cbuffer = { slot = 9, name = "CBUSE_UB_CHARA_LIGHT_IDX" } }
+scale_cb = [
+    { reg = 1, mul = [2.00, 2.00, 2.00, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 9, mul = [2.50, 2.50, 2.50, 1.00], add = [0.03, 0.03, 0.03, 0.00] },
+]
+
+# soft: lighter shadow side (the shadow colours a third of the way to white), half the under-rim
+[[add]]
+name = "chara_light_soft_cb7"
+option = { key = "character_light", value = 2 }
+swap = "bind"
+target = { type = "pixel", cbuffer = { slot = 7, name = "CBUSE_UB_CHARA_LIGHT_IDX" } }
+scale_cb = [
+    { reg = 2, mul = [0.70, 0.70, 0.70, 1.00], add = [0.30, 0.30, 0.30, 0.00] },
+    { reg = 3, mul = [0.70, 0.70, 0.70, 1.00], add = [0.30, 0.30, 0.30, 0.00] },
+    { reg = 9, mul = [0.50, 0.50, 0.50, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+]
+
+# soft, the programs with the buffer at cb9
+[[add]]
+name = "chara_light_soft_cb9"
+option = { key = "character_light", value = 2 }
+swap = "bind"
+target = { type = "pixel", cbuffer = { slot = 9, name = "CBUSE_UB_CHARA_LIGHT_IDX" } }
+scale_cb = [
+    { reg = 2, mul = [0.70, 0.70, 0.70, 1.00], add = [0.30, 0.30, 0.30, 0.00] },
+    { reg = 3, mul = [0.70, 0.70, 0.70, 1.00], add = [0.30, 0.30, 0.30, 0.00] },
+    { reg = 9, mul = [0.50, 0.50, 0.50, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+]
+
+# warm: a warmer shadow side and rim (sunset look)
+[[add]]
+name = "chara_light_warm_cb7"
+option = { key = "character_light", value = 3 }
+swap = "bind"
+target = { type = "pixel", cbuffer = { slot = 7, name = "CBUSE_UB_CHARA_LIGHT_IDX" } }
+scale_cb = [
+    { reg = 2, mul = [1.08, 1.00, 0.86, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 3, mul = [1.08, 1.00, 0.86, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 9, mul = [1.60, 1.30, 0.90, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+]
+
+# warm, the programs with the buffer at cb9
+[[add]]
+name = "chara_light_warm_cb9"
+option = { key = "character_light", value = 3 }
+swap = "bind"
+target = { type = "pixel", cbuffer = { slot = 9, name = "CBUSE_UB_CHARA_LIGHT_IDX" } }
+scale_cb = [
+    { reg = 2, mul = [1.08, 1.00, 0.86, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 3, mul = [1.08, 1.00, 0.86, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 9, mul = [1.60, 1.30, 0.90, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+]
+
+# cool: a cooler shadow side and a bluish rim (night / indoor look)
+[[add]]
+name = "chara_light_cool_cb7"
+option = { key = "character_light", value = 4 }
+swap = "bind"
+target = { type = "pixel", cbuffer = { slot = 7, name = "CBUSE_UB_CHARA_LIGHT_IDX" } }
+scale_cb = [
+    { reg = 2, mul = [0.90, 0.97, 1.12, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 3, mul = [0.90, 0.97, 1.12, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 9, mul = [1.00, 1.30, 1.70, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+]
+
+# cool, the programs with the buffer at cb9
+[[add]]
+name = "chara_light_cool_cb9"
+option = { key = "character_light", value = 4 }
+swap = "bind"
+target = { type = "pixel", cbuffer = { slot = 9, name = "CBUSE_UB_CHARA_LIGHT_IDX" } }
+scale_cb = [
+    { reg = 2, mul = [0.90, 0.97, 1.12, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 3, mul = [0.90, 0.97, 1.12, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+    { reg = 9, mul = [1.00, 1.30, 1.70, 1.00], add = [0.00, 0.00, 0.00, 0.00] },
+]

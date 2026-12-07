@@ -1,0 +1,132 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Sêra: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; the supporter gave her level 100 stats:
+# scaled to level 200 by VictoryRoadDeluxe's stat curve; the passive had no name: Graceful Strength.
+[[add]]
+id = "sera"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 344
+gender = "female"
+name = { all = "Sêra" }
+short = { all = "Sêra" }
+upper = "SÊRA"
+description = { all = """
+Her elegance is matched only by her power: her
+graceful moves leave rivals and fans dazzled.""", es = """
+Su elegancia solo es comparable a su fuerza: sus
+movimientos deslumbran a rivales y espectadores.""", fr = """
+Son élégance n'a d'égale que sa puissance : ses
+gestes gracieux éblouissent rivaux et spectateurs.""", de = """
+Ihre Eleganz ist so groß wie ihre Kraft: Ihre
+anmutigen Bewegungen blenden Gegner und Publikum.""", it = """
+La sua eleganza è pari solo alla sua forza: i suoi
+movimenti abbagliano avversari e spettatori.""", pt = """
+A sua elegância só é igualada pela sua força: os
+seus movimentos deslumbram rivais e espectadores.""", ja = """
+その優雅さに並ぶのは力強さだけ。
+華麗な動きの一つ一つが
+相手も観客も魅了する。""", zh_hans = """
+她的优雅唯有力量可与之匹敌，
+每个动作都令对手与观众目眩。""", zh_hant = """
+她的優雅唯有力量可與之匹敵，
+每個動作都令對手與觀眾目眩。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAG02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 61)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800300_Sera/Model, Models/h90800300N, Content/Characters/Series/IECommunity/c90800300_Sera/c90800300_Sera.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "D&qU e5-7 3dJ8 K3rq 4Xn* Tr9# AwU< MHxF C7uw VkqY At+r JqqP e3h? #LMB Ljpn ?xpD wi6C ke59 rpEc C"
+[add.new_model.cells]
+body = "body_female"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800300/c90800300.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800300/c90800300.g4tx"
+skin_color = "#E3997C"  # the code's skin colour
+exmesh_1 = "h908003001"  # crc32("h908003001"): hairF055
+exmesh_2 = "h908003002"  # crc32("h908003002"): hairB026
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 344
+position = "fw"
+element = "fire"
+stats = { kick = 360, control = 373, technique = 280, pressure = 266, physical = 133, intelligence = 293, agility = 399, freedom = 129 }
+moves = [
+    { move = "VictoryRoadDeluxe.rose_splash_fire", level = 1 }, # Bed of Roses (Fire) (VictoryRoadDeluxe, SD; was Bed of Roses F, removed 2026-12-05) / Lit de Rose
+    { move = "whs90009", level = 20 },                    # White Rose (Content/Techniques/Hissatsu) / Rose Blanche
+    { move = "whs02320", level = 38 },                    # No Future / Avenir funeste
+    { move = "who00420", level = 60 },                    # Meteor Shower / Pluie de météores
+    { move = "whs00410", level = 80 },                    # The Phoenix / Phénix
+  ]
+
+# Her own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Sêra: «Attack +5 % for players in the same position» — Kick +5 % for her team's forwards, her included (owner 2026-12-04: attack = Kick)
+[[add.embed.add]]
+id = "c90800300_graceful_strength"
+blocks = ["sera_stat_fw_kick_5", "sera_card_c90800300"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.sera"
+passive = "c90800300_graceful_strength"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Graceful Strength
+[[add.embed.VRFW.Stat]]
+id = "sera_stat_fw_kick_5"
+stats = ["kick"]
+mode = "percent"
+value = 5
+target = "team"
+positions = ["fw"]
+
+[[add.embed.VRFW.GamePassive]]
+id = "sera_card_c90800300"
+passive = "own_c90800300"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Graceful Strength[C]\\nTeam forwards' Kick [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Fuerza elegante[C]\\nDisparo de los delanteros del equipo [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Force gracieuse[C]\\nFrappe des attaquants de l'équipe [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Anmutige Kraft[C]\\nSchuss der Stürmer des Teams [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Forza aggraziata[C]\\nTiro degli attaccanti della squadra [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Força Graciosa[C]\\nChute dos atacantes do time [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]優雅なる力[C]\\n味方FWのキック[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]优雅之力[C]\\n己方前锋的踢球[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]優雅之力[C]\\n己方前鋒的踢球[CPASSIVE01]+5%[C]"

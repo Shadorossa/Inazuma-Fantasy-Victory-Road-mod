@@ -1,0 +1,139 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Voram Ceres: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; the supporter gave no description at first; the owner gave
+# his bio on 2026-12-05.
+[[add]]
+id = "voram_ceres"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 335
+gender = "male"
+name = { all = "Voram Ceres" }
+short = { all = "Voram Ceres" }
+upper = "VORAM CERES"
+description = { all = """
+His mentor taught him that penguins hold
+a spectacular power. He simply agreed wholeheartedly.""", es = """
+Su mentor le enseñó que los pingüinos tienen
+un poder espectacular. Él simplemente ha estado muy de acuerdo.""", fr = """
+Son mentor lui a appris que les manchots ont
+un pouvoir spectaculaire. Il a tout simplement été bien d'accord.""", de = """
+Sein Mentor lehrte ihn, dass Pinguine eine
+spektakuläre Kraft haben. Er war einfach voll und ganz einverstanden.""", it = """
+Il suo mentore gli ha insegnato che i pinguini hanno
+un potere spettacolare. Lui è stato semplicemente molto d'accordo.""", pt = """
+O seu mentor ensinou-lhe que os pinguins têm
+um poder espetacular. Ele simplesmente concordou muito.""", ja = """
+師匠はペンギンにはすごい力があると教えた。
+彼はただ、心から
+それに賛成しただけだ。""", zh_hans = """
+师父教导他，企鹅拥有惊人的力量。
+而他，
+只是非常赞同。""", zh_hant = """
+師父教導他，企鵝擁有驚人的力量。
+而他，
+只是非常贊同。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAU02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 41)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800210_Voram_Ceres/Model, Models/h90800210N, Content/Characters/Series/IECommunity/c90800210_Voram_Ceres/c90800210_Voram_Ceres.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "Dxud BVJr pXgD w+&7 3epD cqD? 88n= r5Fx 8EMq tnwk 7FaR F<Vp WGg9 +MqD fjwn #RfD wi6d qcCw rpGm C"
+[add.new_model.cells]
+body = "body_male"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800210/c90800210.g4md"  # face51_nose02
+head_texture_path = "_face/20_EDIT/c90800210/c90800210.g4tx"
+skin_color = "#CF9E81"  # the code's skin colour
+exmesh_1 = "h908002101"  # crc32("h908002101"): hairF019
+exmesh_2 = "h908002102"  # crc32("h908002102"): hairB018
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 335
+position = "fw"
+element = "wind"
+stats = { kick = 372, control = 363, technique = 317, pressure = 284, physical = 263, intelligence = 311, agility = 273, freedom = 128 }
+moves = [
+    { move = "whs02875", level = 1 },                     # Penguin Volley (forest) / Chilena de pingüino
+    { move = "whs02880", level = 20 },                    # Perfect Penguin / Pingüino perfecto
+    { move = "whs01310", level = 38 },                    # Emperor Penguin X / Pingüino emperador X
+    { move = "whs01050", level = 60 },                    # Emperor Penguin No. 3 / Pingüino emperador n.º 3
+    { move = "whd01130", level = 80 },                    # Electric Impedance / Obstrucción eléctrica
+    { move = "who00410", level = 100 },                   # Warp Drive / Teletransportación
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks00310", level = 20 },                    # slot 9, the aura slot: Corvus / Cuervo negro
+  ]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Voram Ceres: Pingüinos a mí — the power of his moves of the Penguin family (VictoryRoadDeluxe Techniques/Rules/families.toml) +30 %
+[[add.embed.add]]
+id = "c90800210_penguins_to_me"
+blocks = ["voram_family_penguin", "voram_techniquepower_self_30", "voram_card_c90800210"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.voram_ceres"
+passive = "c90800210_penguins_to_me"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Penguins to Me
+[[add.embed.VRFW.MoveFamily]]
+id = "voram_family_penguin"
+families = ["VictoryRoadDeluxe.Penguin"]
+
+[[add.embed.VRFW.TechniquePower]]
+id = "voram_techniquepower_self_30"
+value = 30
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "voram_card_c90800210"
+passive = "own_c90800210"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800210"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Penguins to Me[C]\\nHis [CR]Emperor Penguin[C] moves' power [CPASSIVE01]+30%[C]"
+description.es = "[CPASSIVE01]Pingüinos a mí[C]\\nPotencia de sus técnicas [CR]Pingüino emperador[C] [CPASSIVE01]+30 %[C]"
+description.fr = "[CPASSIVE01]Manchots, à moi ![C]\\nPuissance de ses techniques [CR]Manchot empereur[C] [CPASSIVE01]+30 %[C]"
+description.de = "[CPASSIVE01]Pinguine, zu mir![C]\\nKraft seiner [CR]Kaiserpinguin[C]-Techniken [CPASSIVE01]+30 %[C]"
+description.it = "[CPASSIVE01]Pinguini a me![C]\\nPotenza delle sue tecniche [CR]Pinguino Imperatore[C] [CPASSIVE01]+30%[C]"
+description.pt = "[CPASSIVE01]Pinguins Comigo[C]\\nPoder das suas técnicas [CR]Pinguins Imperiais[C] [CPASSIVE01]+30%[C]"
+description.ja = "[CPASSIVE01]ペンギンよ来い[C]\\n自身の[CR]皇帝ペンギン[C]系の技の威力[CPASSIVE01]+30％[C]"
+description.zh_hans = "[CPASSIVE01]企鹅到我身边[C]\\n自身[CR]皇帝企鹅[C]系技能威力[CPASSIVE01]+30%[C]"
+description.zh_hant = "[CPASSIVE01]企鵝到我身邊[C]\\n自身[CR]皇帝企鵝[C]系技能威力[CPASSIVE01]+30%[C]"

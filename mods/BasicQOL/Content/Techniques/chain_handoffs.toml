@@ -1,0 +1,194 @@
+type = "VRFW.Animation"
+schema = 2
+owner = "match"
+
+# Dragon Tornado: kept c0300-c0600.
+[[add]]
+id = "dragon_tornado_handoff"
+base = "whs00350"
+game_id = "ev60_80350"
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = ["c0300", "c0400", "c0500", "c0600"]
+
+# Cosmic Blaster: kept c0300-c0600, from the cut where s01 faces the camera.
+[[add]]
+id = "cosmic_blaster_handoff"
+base = "whs02980"
+game_id = "ev60_82980"
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = ["c0300", "c0400", "c0500", "c0600"]
+
+# Wyvern Blizzard: kept c0300-c0500.
+[[add]]
+id = "wyvern_blizzard_handoff"
+base = "whs00840"
+game_id = "ev60_80840"
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = ["c0300", "c0400", "c0500"]
+
+# Tiger Storm: kept c0300-c0500.
+[[add]]
+id = "tiger_storm_handoff"
+base = "whs01020"
+game_id = "ev60_81020"
+# s00's name call is in the dropped c0200: said again at frame 0
+voices = [{ cue = "whs01020", seat = "s00", frame = 0 }]
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = ["c0300", "c0400", "c0500"]
+
+# Icebreaker: kept c0300-c0500.
+[[add]]
+id = "icebreaker_handoff"
+base = "whs03360"
+game_id = "ev60_83360"
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = ["c0300", "c0400", "c0500"]
+
+# Emperor Penguin No.
+[[add]]
+id = "ep2_shark_handoff"
+base = "whs03330"
+game_id = "ev60_83330"
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = ["c0400", "c0500", "c0600"]
+
+# Beyond the Death Zone: kept c0300 from frame 4 on (the kick's contact), then c0400-c0600.
+[[add]]
+id = "beyond_death_zone_handoff"
+base = "whs03180"
+game_id = "ev60_83185"
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = [
+    { cut = "c0300", start_at = 4 },
+    "c0400",
+    "c0500",
+    "c0600",
+]
+
+# Triple Threat: kept c0300-c0500 (s00 alone runs onto Brimstone Rain's ball and shoots; s01 and s02 only fall in the
+# background of c0500). The name call is at frame 251, in a kept cut.
+[[add]]
+id = "triple_threat_handoff"
+base = "whs01700"
+game_id = "ev60_81700"
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = ["c0300", "c0400", "c0500"]
+
+# Triple Blizzard: kept c0300-c0500 (s00 alone over Cold Front's ball, his kick, then the ball). The name call is at
+# frame 286, the first kept frame.
+[[add]]
+id = "triple_blizzard_handoff"
+base = "whs02950"
+game_id = "ev60_82950"
+sound_trim = true  # the base's SE track, from where the first kept cut starts
+cuts = ["c0300", "c0400", "c0500"]
+
+# Twin Boost F: c0100 up to frame 60 (s01 runs alone: s00 and the ball hidden; s01 at his lowest, his jump starts at
+# 61), then c0300-c0500 as retail (s01's jump
+# and Fire Tornado, s00's finish): s00's kick-up (c0200) is left out. The name call (frame 192) and the banner (18) are
+# kept; the SE track is spliced the same way (Sounds/chain_handoffs.toml).
+[[add]]
+id = "twin_boost_f_handoff"
+base = "whs00770"
+game_id = "ev60_80770"
+sound_cue = "BasicQOL_twin_boost_f_handoff_me"
+cuts = [{ cut = "c0100", trim = [0, 60], hide = ["s00", "ball"] }, "c0300", "c0400", "c0500"]
+
+# Twin Boost chained into Twin Boost: the receiver alone, from Twin Boost F (ev60_00770): his run onto the ball (c0100,
+# frames 0-84, the partner s01 hidden, the ball shown; it leads straight into the next cut as in retail), then his kick-up (c0200, the
+# cut the Twin Boost F hand-off leaves out). The name call of the full scene is in a dropped cut: said at the kick's
+# contact (c0200 frame 63 = frame 148).
+[[add]]
+id = "twin_boost_chain_handoff"
+base = "whs00020"
+game_id = "ev60_80020"
+voices = [{ cue = "whs00020", seat = "s00", frame = 148 }]
+sound_cue = "BasicQOL_twin_boost_chain_handoff_me"
+cuts = [
+    { from = "ev60_00770", cut = "c0100", hide = ["s01"] },
+    { from = "ev60_00770", cut = "c0200", hide = ["s01"] },
+]
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+# Retail chain combos play their hand-off scene when the first shooter has just played his own move.
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs00350_or"
+after = ["whs00060"]
+event = "dragon_tornado_handoff"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs02980_or"
+after = ["whs00510", "whs03410"]
+event = "cosmic_blaster_handoff"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs00840_or"  # Wyvern Blizzard: Wyvern Crash -> Eternal Blizzard
+after = ["whs00830"]
+event = "wyvern_blizzard_handoff"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs01020_or"  # Tiger Storm: Tiger Drive -> Fireball Storm
+after = ["whs00960"]
+event = "tiger_storm_handoff"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs03360_or"  # Icebreaker: Eternal Blizzard -> Ursa Rager
+after = ["whs00440"]
+event = "icebreaker_handoff"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs03330_or"
+after = ["whs00400"]
+event = "ep2_shark_handoff"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs03180_or"  # Beyond the Death Zone: Polar Pike -> Death Zone
+after = ["whs02810"]
+event = "beyond_death_zone_handoff"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs01700_or"  # Triple Threat: Brimstone Rain (s01 + s02) -> Zephyr Shot (s00)
+after = ["whs01630"]
+event = "triple_threat_handoff"
+seat = "s01"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs02950_or"  # Triple Blizzard: Cold Front (s01 + s02) -> s00's finish
+after = ["whs02930"]
+event = "triple_blizzard_handoff"
+seat = "s01"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs00770_or"  # Twin Boost F: Twin Boost -> Fire Tornado (s01), s00 finishes
+after = ["whs00020"]
+event = "twin_boost_f_handoff"
+
+[[add.embed.VRFW.HissatsuHandoff]]
+technique = "whs00020"  # Twin Boost chained into a teammate's Twin Boost (no retail override names this chain)
+after = ["whs00020"]
+event = "twin_boost_chain_handoff"
+from_teammate = true
+
+[[add.embed]]
+type = "VRFW.Sound"
+schema = 2
+# The SE tracks of the hand-off scenes that skip a middle part of their base event: the base's track spliced like the
+# cuts (60 fps frames of the base's timeline), so every sound stays on its frame.
+
+# Twin Boost F (ev60_00770): c0100 frames 0-60, then c0300-c0500 (base frames 178-452).
+
+[[add.embed.add]]
+kind = "sfx"
+id = "BasicQOL_twin_boost_f_handoff_me"
+from = "ev60_00770_me"
+segments = [[0, 60], [178, 452]]
+
+# Twin Boost chained into Twin Boost: Twin Boost F's run and kick-up (ev60_00770 c0100-c0200, its frames 0-177).
+[[add.embed.add]]
+kind = "sfx"
+id = "BasicQOL_twin_boost_chain_handoff_me"
+from = "ev60_00770_me"
+segments = [[0, 177]]

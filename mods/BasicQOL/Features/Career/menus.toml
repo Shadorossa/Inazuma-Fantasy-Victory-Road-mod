@@ -1,0 +1,502 @@
+type = "VRFW.Menu"
+# Career page «TRAYECTORIA» of the player plate (graft basicqol_career_page).
+# The layers basicqol_cs_cell / cellt / panel / text / textb show the menu objects declared at the end of this file
+# (each from a retail object and layout).
+# Every page layer keeps the default flags of its group row: the plate opens and closes it with the rest, and the page
+# script declares it hidden (VRFW.paint.hidden) and shows what it uses. Opened by hand it was outside the plate's close
+# and held the closing plate in State 4 (docs/framework/paint.md §5).
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "basicqol_cs_cellt", object = "basicqol_cs_cellt", count = 4, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_20_formation_team_passive", groups = [{ group = "personal_plate_menu", after = "soccer11_20_formation_team_passive" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "basicqol_cs_cell", object = "basicqol_cs_cell", count = 16, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_cellt", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_cellt" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "basicqol_cs_panel", object = "basicqol_cs_panel", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_cell", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_cell" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "basicqol_cs_cellt", object = "basicqol_cs_cellt", count = 4, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_20_formation_team_passive", groups = [{ group = "personal_plate_menu", after = "soccer11_20_formation_team_passive" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "basicqol_cs_cell", object = "basicqol_cs_cell", count = 16, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_cellt", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_cellt" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "basicqol_cs_panel", object = "basicqol_cs_panel", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_cell", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_cell" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "basicqol_cs_band", object = "basicqol_cs_band", count = 6, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_panel", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_panel" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "basicqol_cs_band", object = "basicqol_cs_band", count = 6, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_panel", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_panel" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "basicqol_cs_icon", object = "basicqol_cs_icon", count = 4, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_band", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_band" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "basicqol_cs_text", object = "basicqol_cs_text", count = 32, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_icon", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "basicqol_cs_textb", object = "basicqol_cs_textb", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_text", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_text" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "basicqol_cs_icon", object = "basicqol_cs_icon", count = 4, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_band", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_band" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "basicqol_cs_text", object = "basicqol_cs_text", count = 32, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_icon", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "basicqol_cs_textb", object = "basicqol_cs_textb", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "basicqol_cs_text", groups = [{ group = "personal_plate_menu", after = "basicqol_cs_text" }] }
+
+# the mod's own atlas basicqol_career_page (the page's band, line, chip and icon sprites: images\menu\career_band.toml)
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+resources = ["#/menu/102_team/basicqol_career_page/basicqol_career_page.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+resources = ["#/menu/102_team/basicqol_career_page/basicqol_career_page.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+resources = ["#/menu/102_team/basicqol_career_title/<LG>/basicqol_career_title.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+resources = ["#/menu/102_team/basicqol_career_title/<LG>/basicqol_career_title.g4tx"]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer11_05_formation_status_base"
+# the career panel, its row bands (timeline line, chip backs) and its milestone icons / today's dot hang from the passive strip
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_atc01" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_panel" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band0" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band1" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band2" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band3" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band4" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band5" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_icon0" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_icon" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_icon1" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_icon" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_icon2" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_icon" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_icon3" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_icon" }, 3] },
+]
+
+# row bands; the Lua scales / places them
+[[VRFW.MenuObject]]
+name = "basicqol_cs_band"
+from = "btl06_13_stamina_gauge"
+priority = 302
+
+[[VRFW.MenuObject]]
+name = "basicqol_cs_icon"
+from = "btl06_13_stamina_gauge"
+priority = 304
+
+# ------------------------------------------------------------------------------------------------ the page's objects
+# A cell (a label over a value), its row-1 twin for texts, and the free texts of 22 px and 26 px: soccer20_09's level
+# bonus box on a layout whose box is the cell, its plate moved off screen, drawn over the passive strips (302).
+
+[[VRFW.MenuObject]]
+name = "basicqol_cs_cell"
+from = "soccer20_09_team_level_diff_bonus"
+priority = 303
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_cell/basicqol_cs_cell.g4pkm" } },
+    { parameter = "_text_bonus01", values = { 1 = { crc = "fs_22_k_cc_2d0_001_nr_sclw" } } },
+    { parameter = "_text_exp01", values = { 1 = { crc = "fs_28_b_cc_2d0_001_sclw" } } },
+]
+
+[[VRFW.MenuObject]]
+name = "basicqol_cs_cellt"
+from = "soccer20_09_team_level_diff_bonus"
+priority = 303
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_cell/basicqol_cs_cell.g4pkm" } },
+    { parameter = "_text_bonus01", values = { 1 = { crc = "fs_22_k_cc_2d0_001_nr_sclw" } } },
+    { parameter = "_text_exp01", values = { 1 = { crc = "fs_28_b_cc_2d0_001_sclw" } } },
+]
+
+[[VRFW.MenuObject]]
+name = "basicqol_cs_text"
+from = "soccer20_09_team_level_diff_bonus"
+priority = 303
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_text/basicqol_cs_text.g4pkm" } },
+    { parameter = "_text_bonus01", values = { 1 = { crc = "fs_22_k_cc_2d0_001_nr_sclw" } } },
+    { parameter = "_text_exp01", values = { 1 = { crc = "fs_22_b_cc_2d0_001_sclw" } } },
+]
+
+[[VRFW.MenuObject]]
+name = "basicqol_cs_textb"
+from = "soccer20_09_team_level_diff_bonus"
+priority = 303
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_textb/basicqol_cs_textb.g4pkm" } },
+    { parameter = "_text_bonus01", values = { 1 = { crc = "fs_26_k_cc_2d0_001_nr" } } },
+    { parameter = "_text_exp01", values = { 1 = { crc = "fs_26_b_cc_2d0_001_nr" } } },
+]
+
+# Layouts: the label and value boxes (x of the left edge, top, width, height) centred on the instance; the level bonus
+# plate moved 20000 px right (off screen).
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_cell/basicqol_cs_cell.g4pkm"
+from = "common/menu/00_soccer/soccer20/soccer20_09/soccer20_09.g4pkm"
+joint = "_pos_base01"
+translate = [0.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_cell/basicqol_cs_cell.g4pkm"
+joint = "_lvbonus_base01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_cell/basicqol_cs_cell.g4pkm"
+joint = "_text_bonus01"
+translate = [-97.5, 32.0, 0.0]
+scale = [195.0, 26.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_cell/basicqol_cs_cell.g4pkm"
+joint = "_text_exp01"
+translate = [-97.5, 9.0, 0.0]
+scale = [195.0, 40.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_text/basicqol_cs_text.g4pkm"
+from = "common/menu/00_soccer/soccer20/soccer20_09/soccer20_09.g4pkm"
+joint = "_pos_base01"
+translate = [0.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_text/basicqol_cs_text.g4pkm"
+joint = "_lvbonus_base01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_text/basicqol_cs_text.g4pkm"
+joint = "_text_bonus01"
+translate = [-220.0, 15.0, 0.0]
+scale = [440.0, 30.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_text/basicqol_cs_text.g4pkm"
+joint = "_text_exp01"
+translate = [-220.0, 15.0, 0.0]
+scale = [440.0, 30.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_textb/basicqol_cs_textb.g4pkm"
+from = "common/menu/00_soccer/soccer20/soccer20_09/soccer20_09.g4pkm"
+joint = "_pos_base01"
+translate = [0.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_textb/basicqol_cs_textb.g4pkm"
+joint = "_lvbonus_base01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_textb/basicqol_cs_textb.g4pkm"
+joint = "_text_bonus01"
+translate = [-100.0, 17.0, 0.0]
+scale = [200.0, 34.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_textb/basicqol_cs_textb.g4pkm"
+joint = "_text_exp01"
+translate = [-100.0, 17.0, 0.0]
+scale = [200.0, 34.0, 1.0]
+
+# The panel: soccer11_20's passive strip object on a layout with its meshes moved off screen and one locator per cell
+# (five rows of four, 84 px apart); its attach block mounts the cells and the free texts on them.
+[[VRFW.MenuObject]]
+name = "basicqol_cs_panel"
+from = "soccer11_20_formation_team_passive"
+set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm" } }]
+add_block = [{ block = "CMenuAttachLocator", after = "CSetupMeshVisible" }]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx"], after = { parameter = "SkeletonAnime" } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c00" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_cellt" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c01" }, { crc = "_atc_cs01" }, { crc = "basicqol_cs_cellt" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c02" }, { crc = "_atc_cs02" }, { crc = "basicqol_cs_cellt" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c03" }, { crc = "_atc_cs03" }, { crc = "basicqol_cs_cellt" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c10" }, { crc = "_atc_cs10" }, { crc = "basicqol_cs_cell" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c11" }, { crc = "_atc_cs11" }, { crc = "basicqol_cs_cell" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c12" }, { crc = "_atc_cs12" }, { crc = "basicqol_cs_cell" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c13" }, { crc = "_atc_cs13" }, { crc = "basicqol_cs_cell" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c20" }, { crc = "_atc_cs20" }, { crc = "basicqol_cs_cell" }, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c21" }, { crc = "_atc_cs21" }, { crc = "basicqol_cs_cell" }, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c22" }, { crc = "_atc_cs22" }, { crc = "basicqol_cs_cell" }, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c23" }, { crc = "_atc_cs23" }, { crc = "basicqol_cs_cell" }, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c30" }, { crc = "_atc_cs30" }, { crc = "basicqol_cs_cell" }, 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c31" }, { crc = "_atc_cs31" }, { crc = "basicqol_cs_cell" }, 9] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c32" }, { crc = "_atc_cs32" }, { crc = "basicqol_cs_cell" }, 10] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c33" }, { crc = "_atc_cs33" }, { crc = "basicqol_cs_cell" }, 11] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c40" }, { crc = "_atc_cs40" }, { crc = "basicqol_cs_cell" }, 12] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c41" }, { crc = "_atc_cs41" }, { crc = "basicqol_cs_cell" }, 13] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c42" }, { crc = "_atc_cs42" }, { crc = "basicqol_cs_cell" }, 14] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c43" }, { crc = "_atc_cs43" }, { crc = "basicqol_cs_cell" }, 15] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t00" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t01" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t02" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t03" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t04" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t05" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t06" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t07" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t08" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t09" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 9] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t10" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 10] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t11" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 11] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t12" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 12] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t13" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 13] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t14" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 14] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t15" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 15] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t16" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 16] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t17" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 17] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t18" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 18] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t19" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 19] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t20" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 20] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t21" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 21] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t22" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 22] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t23" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 23] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t24" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 24] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t25" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 25] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t26" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 26] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t27" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 27] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t28" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 28] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t29" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 29] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t30" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 30] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t31" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 31] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb0" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb1" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb2" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb3" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb4" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb5" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb6" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb7" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 7] },
+]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4pkm"
+joint = "_touch_cmd01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_passive_base01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_passive_base01_ol01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_passive_base01_ol02"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_teambuff_base01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_build_ef01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_teambuff_dmy01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_teambuff_tgt_dmy01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_passive_lock01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_num_passive_lock_dmy01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_build01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_build02"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_base_l01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_type_dmy01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_position_dmy01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_text_passive01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_icon_inheritance01"
+offset = [20000.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs00"
+parent = "_pos_base01"
+translate = [-290.5, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs01"
+parent = "_pos_base01"
+translate = [-95.5, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs02"
+parent = "_pos_base01"
+translate = [99.5, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs03"
+parent = "_pos_base01"
+translate = [294.5, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs10"
+parent = "_pos_base01"
+translate = [-290.5, -84.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs11"
+parent = "_pos_base01"
+translate = [-95.5, -84.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs12"
+parent = "_pos_base01"
+translate = [99.5, -84.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs13"
+parent = "_pos_base01"
+translate = [294.5, -84.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs20"
+parent = "_pos_base01"
+translate = [-290.5, -168.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs21"
+parent = "_pos_base01"
+translate = [-95.5, -168.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs22"
+parent = "_pos_base01"
+translate = [99.5, -168.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs23"
+parent = "_pos_base01"
+translate = [294.5, -168.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs30"
+parent = "_pos_base01"
+translate = [-290.5, -252.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs31"
+parent = "_pos_base01"
+translate = [-95.5, -252.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs32"
+parent = "_pos_base01"
+translate = [99.5, -252.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs33"
+parent = "_pos_base01"
+translate = [294.5, -252.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs40"
+parent = "_pos_base01"
+translate = [-290.5, -336.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs41"
+parent = "_pos_base01"
+translate = [-95.5, -336.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs42"
+parent = "_pos_base01"
+translate = [99.5, -336.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/basicqol_cs_panel/basicqol_cs_panel.g4pkm"
+joint = "_atc_cs43"
+parent = "_pos_base01"
+translate = [294.5, -336.0, 0.0]

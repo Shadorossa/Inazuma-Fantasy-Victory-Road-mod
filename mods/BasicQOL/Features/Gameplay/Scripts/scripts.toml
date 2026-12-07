@@ -1,0 +1,18 @@
+type = "VRFW.Script"
+# BasicQOL's scripts of the match rules of play (docs/mods/basicqol.md).
+schema = 1
+
+[[add]]
+# The tie-break of a level match (Features/Gameplay/advantage_judgement.toml); the defaults of a script folder.
+file = "advantage_judgement.lua"
+budget = 200000
+memory_kb = 8192
+allow = ["effects", "save", "flags"]
+
+[[add]]
+file = "match_clock.lua"
+allow = ["effects"]
+
+# The red cards of each side in the running match, for the scoreboard's red card icons (graft basicqol_red_cards).
+[[add]]
+file = "red_cards.lua"

@@ -1,0 +1,31 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The X guide of the pre-match skip in event_menu (graft basicqol_prematch_skip): a locator joint, an attach row and the
+# guide layer.
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer01/soccer01_31/soccer01_31.g4pkm"
+joint = "_basicqol_xskip01"
+parent = "_pos_base01"
+translate = [-464.0, -44.0, 0.0]
+
+# The retail locator and one attach row: [label, node, child layer, index] (label = crc32("basicqol_xskip_atc"))
+[[VRFW.MenuObject]]
+name = "basicqol_xskip_locator"
+from = "soccer01_31_replay_button_guide_locator"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x1FC3E30B, 0x497FF0A5, 0x9D0C4B52, 0] },
+]
+
+[[VRFW.MenuRedirect]]
+object = "soccer01_31_replay_button_guide_locator"
+to = "basicqol_xskip_locator"
+menus = ["event_menu"]
+
+# The X guide: the retail «Saltar» guide object again, after the retail one, in the same group with the default flags:
+# event_menu opens and closes it, the graft hides it at setup and shows it (its open animation played again) when the
+# skip is armed. Opened by hand outside the group it stayed outside the menu's close (2026-12-04).
+[[VRFW.MenuPatch]]
+menu = "event_menu"
+add_layer = { name = "basicqol_xskip_guide", object = "soccer01_32_replay_button_guide", count = 1, after = "soccer01_32_replay_button_guide", groups = [{ group = "event_menu", after = "soccer01_32_replay_button_guide" }] }

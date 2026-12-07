@@ -1,0 +1,210 @@
+type = "VRFW.Image"
+# Switched off (owner 2026-12-05): read only while the hidden row card_level_name (options.toml) is on, default 0.
+if_option = "card_level_name"
+# The level badge of the player cards (player_level_badge.toml, docs/mods/basicqol.md «Player level badge»): BasicQOL's
+# flat badge (the shape of the skill board's level badge: corners and shadow are the image styles basicqol_badge_corners
+# and basicqol_badge_shadow, options.toml) drawn white, so the badge script tints it with the contrast colour
+# (CMND_SET_PRIM_COLOR). One sprite per digit count (1-3) and state (plain, with the Chronicle level sync lock): the
+# game draws the level centred on the plate's number primitive (menu_graphic_number_config: 3 slots of 23 + 1 px
+# centred at x 79.5, y 30.5 of the 128 x 60 quad), so each body is centred there with the same 6 px on both sides
+# (the lock: 6 px, the 31 px lock glyph, 6 px). Drawn at 4x (512 x 240) and shrunk, as the skill board badge.
+# It joins the plate's own atlas, so the badge swaps sprites on its one quad.
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/20_cmn/cmn01/cmn01_26/cmn01_26.g4tx"
+id = "basicqol_player_level_badge"
+size = [128, 360]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_player_level_badge_1"
+y = 0
+recipe = "plain_1"
+size = [128, 60]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_player_level_badge_2"
+y = 60
+recipe = "plain_2"
+size = [128, 60]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_player_level_badge_3"
+y = 120
+recipe = "plain_3"
+size = [128, 60]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_player_level_badge_locked_1"
+y = 180
+recipe = "locked_1"
+size = [128, 60]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_player_level_badge_locked_2"
+y = 240
+recipe = "locked_2"
+size = [128, 60]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_player_level_badge_locked_3"
+y = 300
+recipe = "locked_3"
+size = [128, 60]
+
+# The name plate under the card (name_plate.toml): the badge's body, corners and shadow at the plate's shape (the
+# script stretches the retail plate quad to the plate's box: name_plate_width_share of the card by the badge's height,
+# options.toml [config.player_level_badge], 312 x 60 here), white for the same tint. Drawn at 4x and shrunk.
+[[VRFW.ImageTexture]]
+atlas = "#/menu/20_cmn/cmn01/cmn01_26/cmn01_26.g4tx"
+id = "basicqol_player_name_plates"
+size = [312, 60]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_player_name_plate"
+y = 0
+recipe = "name_plate"
+size = [312, 60]
+
+[[VRFW.ImageRecipe]]
+id = "name_plate_body"
+canvas = [1248, 200]
+ops = [{ op = "style", name = "basicqol_level_badge_body" }, { op = "style", name = "basicqol_badge_corners" }]
+
+[[VRFW.ImageRecipe]]
+id = "name_plate_shadow"
+from = "name_plate_body"
+ops = [{ op = "style", name = "basicqol_badge_shadow" }]
+
+[[VRFW.ImageRecipe]]
+id = "name_plate"
+canvas = [1248, 240]
+ops = [
+    { op = "paste", image = "name_plate_shadow", at = [0, 30] },
+    { op = "paste", image = "name_plate_body", at = [0, 22] },
+    { op = "resize", size = [312, 60] },
+]
+
+# The lock glyph of the skill board's level badge (image style basicqol_badge_lock_glyph).
+[[VRFW.ImageRecipe]]
+id = "lock_glyph"
+game = "#/menu/102_team/team13/team13_26b/team13_26b.g4tx"
+sprite = "lv_lock_base01"
+ops = [{ op = "style", name = "basicqol_badge_lock_glyph" }]
+
+[[VRFW.ImageRecipe]]
+id = "plain_1_body"
+canvas = [140, 200]
+ops = [{ op = "style", name = "basicqol_level_badge_body" }, { op = "style", name = "basicqol_badge_corners" }]
+
+[[VRFW.ImageRecipe]]
+id = "plain_1_shadow"
+from = "plain_1_body"
+ops = [{ op = "style", name = "basicqol_badge_shadow" }]
+
+[[VRFW.ImageRecipe]]
+id = "plain_1"
+canvas = [512, 240]
+ops = [
+    { op = "paste", image = "plain_1_shadow", at = [248, 30] },
+    { op = "paste", image = "plain_1_body", at = [248, 22] },
+    { op = "resize", size = [128, 60] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "plain_2_body"
+canvas = [236, 200]
+ops = [{ op = "style", name = "basicqol_level_badge_body" }, { op = "style", name = "basicqol_badge_corners" }]
+
+[[VRFW.ImageRecipe]]
+id = "plain_2_shadow"
+from = "plain_2_body"
+ops = [{ op = "style", name = "basicqol_badge_shadow" }]
+
+[[VRFW.ImageRecipe]]
+id = "plain_2"
+canvas = [512, 240]
+ops = [
+    { op = "paste", image = "plain_2_shadow", at = [200, 30] },
+    { op = "paste", image = "plain_2_body", at = [200, 22] },
+    { op = "resize", size = [128, 60] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "plain_3_body"
+canvas = [332, 200]
+ops = [{ op = "style", name = "basicqol_level_badge_body" }, { op = "style", name = "basicqol_badge_corners" }]
+
+[[VRFW.ImageRecipe]]
+id = "plain_3_shadow"
+from = "plain_3_body"
+ops = [{ op = "style", name = "basicqol_badge_shadow" }]
+
+[[VRFW.ImageRecipe]]
+id = "plain_3"
+canvas = [512, 240]
+ops = [
+    { op = "paste", image = "plain_3_shadow", at = [152, 30] },
+    { op = "paste", image = "plain_3_body", at = [152, 22] },
+    { op = "resize", size = [128, 60] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "locked_1_body"
+canvas = [288, 200]
+ops = [{ op = "style", name = "basicqol_level_badge_body" }, { op = "style", name = "basicqol_badge_corners" }]
+
+[[VRFW.ImageRecipe]]
+id = "locked_1_shadow"
+from = "locked_1_body"
+ops = [{ op = "style", name = "basicqol_badge_shadow" }]
+
+[[VRFW.ImageRecipe]]
+id = "locked_1"
+canvas = [512, 240]
+ops = [
+    { op = "paste", image = "locked_1_shadow", at = [100, 30] },
+    { op = "paste", image = "locked_1_body", at = [100, 22] },
+    { op = "resize", size = [128, 60] },
+    { op = "paste", image = "lock_glyph", centre = [46.5, 30.5] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "locked_2_body"
+canvas = [384, 200]
+ops = [{ op = "style", name = "basicqol_level_badge_body" }, { op = "style", name = "basicqol_badge_corners" }]
+
+[[VRFW.ImageRecipe]]
+id = "locked_2_shadow"
+from = "locked_2_body"
+ops = [{ op = "style", name = "basicqol_badge_shadow" }]
+
+[[VRFW.ImageRecipe]]
+id = "locked_2"
+canvas = [512, 240]
+ops = [
+    { op = "paste", image = "locked_2_shadow", at = [52, 30] },
+    { op = "paste", image = "locked_2_body", at = [52, 22] },
+    { op = "resize", size = [128, 60] },
+    { op = "paste", image = "lock_glyph", centre = [34.5, 30.5] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "locked_3_body"
+canvas = [480, 200]
+ops = [{ op = "style", name = "basicqol_level_badge_body" }, { op = "style", name = "basicqol_badge_corners" }]
+
+[[VRFW.ImageRecipe]]
+id = "locked_3_shadow"
+from = "locked_3_body"
+ops = [{ op = "style", name = "basicqol_badge_shadow" }]
+
+[[VRFW.ImageRecipe]]
+id = "locked_3"
+canvas = [512, 240]
+ops = [
+    { op = "paste", image = "locked_3_shadow", at = [4, 30] },
+    { op = "paste", image = "locked_3_body", at = [4, 22] },
+    { op = "resize", size = [128, 60] },
+    { op = "paste", image = "lock_glyph", centre = [22.5, 30.5] },
+]

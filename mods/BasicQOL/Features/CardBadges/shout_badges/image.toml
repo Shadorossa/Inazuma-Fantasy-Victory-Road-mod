@@ -1,0 +1,28 @@
+type = "VRFW.Image"
+# The shout badge of a move row (docs/mods/basicqol.md, shout badges): the microphone of a special move its player shouts.
+# One 64 x 64 sprite (the size of the game's icon_sp_sub badges), drawn in the row's badge quad or in one of the row's
+# badge slots (VRFW Menus/MoveBadges/move_badge_slots.toml). The retail badges leave a margin inside their quad (a
+# 27-unit badge in a 34-unit quad, 30 in 38), so the microphone is shrunk to 51 pixels and centred on the 64-pixel
+# canvas to match their size.
+# Picture by alber (his VoiceMic mod), frozen asset: `_frozen_assets.tsv` beside the files (family `shout_badges`).
+schema = 1
+atlas = "#/menu/200_icon/basicqol_own/basicqol_shout_badges.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "basicqol_shout_badges"
+size = [64, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_icon_voice"
+recipe = "voice_badge"
+size = [64, 64]
+
+[[VRFW.ImageRecipe]]
+id = "voice_glyph"
+png = "basicqol_icon_voice.png"
+ops = [{ op = "resize", size = [51, 51] }]
+
+[[VRFW.ImageRecipe]]
+id = "voice_badge"
+canvas = [64, 64]
+ops = [{ op = "paste", image = "voice_glyph", centre = [32, 32] }]

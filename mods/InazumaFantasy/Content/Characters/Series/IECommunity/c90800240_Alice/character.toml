@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Alice: defender of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; moves and spirit from the supporter's
+# screenshot.
+[[add]]
+id = "alice"
+template = "c01000220"  # template: Peter Drent (defender of Joseph King's team)
+order = 338
+gender = "female"
+name = { all = "Alice" }
+short = { all = "Alice" }
+upper = "ALICE"
+description = { all = """
+Her ability to steal the ball unnoticed has
+earned her the nickname «Invisible Fortress».""", es = """
+Su habilidad para robar el balón sin ser vista
+le ha valido el apodo de «Fortaleza invisible».""", fr = """
+Son talent pour voler le ballon sans être vue
+lui a valu le surnom de « Forteresse invisible ».""", de = """
+Weil sie den Ball unbemerkt erobert, nennt
+man sie die «Unsichtbare Festung».""", it = """
+La sua abilità nel rubare palla senza farsi notare
+le è valsa il soprannome di «Fortezza invisibile».""", pt = """
+A sua habilidade de roubar a bola sem ser vista
+lhe rendeu o apelido de «Fortaleza Invisível».""", ja = """
+気づかれずにボールを奪う技術から
+「見えない要塞」の異名を持つ。""", zh_hans = """
+能在不知不觉间抢下球，
+因此被称为「隐形要塞」。""", zh_hant = """
+能在不知不覺間搶下球，
+因此被稱為「隱形要塞」。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAK01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 68)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800240_Alice/Model, Models/h90800240N, Content/Characters/Series/IECommunity/c90800240_Alice/c90800240_Alice.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000220"
+avatar_code = "D&+c FV!= uM&B dXr4 $fPA UNCk A8tY DKmP S5Eb aN4U k4gQ F&Wp WGt? +rhC 5jxD SNpD ws3& <cnM rp3W -"
+[add.new_model.cells]
+body = "body_female"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800240/c90800240.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800240/c90800240.g4tx"
+skin_color = "#FBDED3"  # the code's skin colour
+exmesh_1 = "h908002401"  # crc32("h908002401"): hairF032
+exmesh_2 = "h908002402"  # crc32("h908002402"): hairB037
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000220"  # template: Peter Drent's card
+order = 338
+position = "df"
+element = "forest"
+stats = { kick = 200, control = 200, technique = 200, pressure = 250, physical = 250, intelligence = 250, agility = 250, freedom = 143 }
+moves = [
+    { move = "whd01540", level = 1 },                     # Ursa Binder
+    { move = "whd01340", level = 20 },                    # Stealth Step
+    { move = "whd10120", level = 38 },                    # Dark Mist
+    { move = "whd00880", level = 60 },                    # Side Swipe
+    { move = "whd00480", level = 80 },                    # Ignited Steal
+    { move = "who01040", level = 100 },                   # Format Disk
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wkd00840", level = 20 },                    # slot 9, the aura slot: Eris
+  ]

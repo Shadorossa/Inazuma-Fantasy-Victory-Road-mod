@@ -1,0 +1,46 @@
+type = "VRFW.Menu"
+# Title lower row: two buttons and ten labels, the button and label locators one place wider apart (objbin
+# Features/TopBar/title_lower_row_obj/title02_02_item_atc_locator_2).
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "title00_07_item_button_lower"
+count = 2
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+layer = "title02_03_item_name_2"
+count = 10
+
+# button locators (retail local x 244 / 488 / 732, +122)
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_02/title02_02.g4pkm"
+joint = "_atc_btn11"
+translate = [366.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_02/title02_02.g4pkm"
+joint = "_atc_btn12"
+translate = [610.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_02/title02_02.g4pkm"
+joint = "_atc_btn13"
+translate = [854.0, 0.0]
+
+# label locators (retail local x 221 / 392 / 563, y -225, +97.6)
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_02/title02_02.g4pkm"
+joint = "_atc_telop11"
+translate = [318.6, -225.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_02/title02_02.g4pkm"
+joint = "_atc_telop12"
+translate = [489.6, -225.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_02/title02_02.g4pkm"
+joint = "_atc_telop13"
+translate = [660.6, -225.0]

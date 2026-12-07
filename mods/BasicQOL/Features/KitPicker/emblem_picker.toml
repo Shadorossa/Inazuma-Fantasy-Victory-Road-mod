@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Emblem picker (docs/mods/basicqol.md, B3): the commands the picker graft asks for its info line (handlers in
+# Features/KitPicker/Scripts/emblem_picker.lua).
+
+# (emblem item id) -> { team, series } (texts in the game's language; "" when the tables give none)
+[[VRFW.Command]]
+name = "CMND_BASICQOL_EMBLEM_NAMES"
+handler = "BasicQOL.EmblemNames"
+
+# (series type, 0 = every series) -> the number of emblems the game has in that series
+[[VRFW.Command]]
+name = "CMND_BASICQOL_EMBLEM_TOTAL"
+handler = "BasicQOL.EmblemTotal"

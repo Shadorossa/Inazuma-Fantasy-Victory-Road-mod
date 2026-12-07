@@ -3,7 +3,7 @@ type = "VRFW.Option"
 # tunes (docs/mods/basicqol.md lists each one).
 schema = 2
 
-# Side camera: Original or Side, the preset BasicQOL.side of Match/Cameras/side.toml (graft basicqol_camera_side).
+# Side camera: Original or Side, the preset BasicQOL.side of Features/Cameras/side.toml (graft basicqol_camera_side).
 [[add]]
 id = "camera"
 visual = true
@@ -13,7 +13,7 @@ label.es = "Tipo de cámara en partido"
 label.fr = "Type de caméra en match"
 label.de = "Kameratyp im Spiel"
 label.it = "Tipo di telecamera in partita"
-label.pt = "Tipo de câmara na partida"
+label.pt = "Tipo de câmera na partida"
 label.ja = "試合のカメラタイプ"
 label.zh_hans = "比赛镜头类型"
 label.zh_hant = "比賽鏡頭類型"
@@ -47,9 +47,35 @@ on.zh_hans = "侧面"
 on.zh_hant = "側面"
 default = 0
 order = 105
-category = "category_camera_interface"
+category_key = "mod_options.category_camera"
 
-# Visual style: 0 = the game's look; every other value is a [[VRFW.ShaderPreset]] of Interface/Shaders/visual_style/shader.toml.
+# Match map orientation: 1 = vertical, the game's own map (the own team attacks upward); 0 = horizontal, the map turned
+# by [config.hud_layout] minimap_turn_deg. Read when the minimap layer is set up or opened, so it applies from the next
+# match (graft basicqol_match_hud, minimap.lua).
+[[add]]
+id = "minimap_orientation"
+visual = true
+kind = "list"
+label = "minimap_orientation"
+help.en = "Vertical: the own team attacks upward. Horizontal: goals left and right. Applies from the next match."
+help.es = "Vertical: tu equipo ataca hacia arriba. Horizontal: porterías a izquierda y derecha. Se aplica desde el próximo partido."
+help.fr = "Verticale : ton équipe attaque vers le haut. Horizontale : buts à gauche et à droite. S'applique au prochain match."
+help.de = "Vertikal: dein Team greift nach oben an. Horizontal: Tore links und rechts. Gilt ab dem nächsten Spiel."
+help.it = "Verticale: la tua squadra attacca verso l'alto. Orizzontale: porte a sinistra e a destra. Vale dalla prossima partita."
+help.pt = "Vertical: o seu time ataca para cima. Horizontal: gols à esquerda e à direita. Aplica-se a partir da próxima partida."
+help.ja = "縦：自チームが上へ攻めます。横：ゴールが左右。次の試合から反映されます。"
+help.zh_hans = "竖向：己方向上进攻。横向：球门在左右两侧。从下一场比赛起生效。"
+help.zh_hant = "直向：己方向上進攻。橫向：球門在左右兩側。從下一場比賽起生效。"
+parent = "mod_options.game_settings"
+values = [
+    { value = 0, text = "mo_horizontal" },
+    { value = 1, text = "mo_vertical" },
+]
+default = 1
+order = 116
+category_key = "mod_options.category_interface"
+
+# Visual style: 0 = the game's look; every other value is a [[VRFW.ShaderPreset]] of Features/VisualStyle/visual_style/shader.toml.
 [[add]]
 id = "visual_style"
 visual = true
@@ -60,7 +86,7 @@ help.es = "Aspecto de la imagen 3D (no los menús). Se aplica al momento."
 help.fr = "Rendu de l'image 3D (pas les menus). S'applique aussitôt."
 help.de = "Aussehen des 3D-Bilds (nicht der Menüs). Gilt sofort."
 help.it = "Aspetto dell'immagine 3D (non i menu). Si applica subito."
-help.pt = "Aspeto da imagem 3D (não os menus). Aplica-se de imediato."
+help.pt = "Aspecto da imagem 3D (não os menus). Aplica-se de imediato."
 help.ja = "3D映像の見た目（メニューは除く）。すぐに反映されます。"
 help.zh_hans = "3D画面的外观（不含菜单）。立即生效。"
 help.zh_hant = "3D畫面的外觀（不含選單）。立即生效。"
@@ -75,9 +101,9 @@ values = [
 ]
 default = 2
 order = 123
-category_key = "mod_options.category_visual"
+category_key = "mod_options.category_graphics"
 
-# Outlines: 0 = the game's lines; 1 and 2 are the [[VRFW.ShaderPreset]] entries of Interface/Shaders/outline.toml.
+# Outlines: 0 = the game's lines; 1 and 2 are the [[VRFW.ShaderPreset]] entries of Features/VisualStyle/outline.toml.
 [[add]]
 id = "outline"
 visual = true
@@ -88,7 +114,7 @@ help.es = "Todos: todas las líneas, como en el juego. Sin contorno de personaje
 help.fr = "Tous : toutes les lignes, comme dans le jeu. Sans contour des personnages : retire celui des personnages, keshin et ballon. Aucun : tout."
 help.de = "Alle: alle Linien wie im Spiel. Ohne Figurenkontur: entfernt die Kontur von Figuren, Keshin und Ball. Keine: entfernt alle Linien."
 help.it = "Tutti: tutte le linee, come nel gioco. Senza contorno dei personaggi: toglie quello di personaggi, keshin e pallone. Nessuno: tutte."
-help.pt = "Todos: todas as linhas, como no jogo. Sem contorno nas personagens: tira o das personagens, keshin e bola. Nenhum: tira todas."
+help.pt = "Todos: todas as linhas, como no jogo. Sem contorno nos personagens: tira o dos personagens, keshin e bola. Nenhum: tira todas."
 help.ja = "すべて：ゲーム通りすべての線。キャラの輪郭線なし：キャラ・化身・ボールの輪郭線を消す。なし：すべての線を消す。"
 help.zh_hans = "全部：与原版相同，显示所有线条。无角色轮廓线：去掉角色、化身和球的轮廓线。无：去掉所有线条。"
 help.zh_hant = "全部：與原版相同，顯示所有線條。無角色輪廓線：去掉角色、化身和球的輪廓線。無：去掉所有線條。"
@@ -100,9 +126,83 @@ values = [
 ]
 default = 0
 order = 125
-category_key = "mod_options.category_visual"
+category_key = "mod_options.category_graphics"
 
-# Match clock: real seconds per match minute at normal speed, 2.0 to 15.0; 0 = the game's rate (Match/Gameplay/Scripts/match_clock.lua).
+# World shadows: 0 = the game's single shadow test; 1-3 = the [[VRFW.ShaderPreset]] entries of Features/VisualStyle/shadows/shader.toml.
+[[add]]
+id = "shadows"
+visual = true
+kind = "list"
+label = "shadows"
+help.en = "Edges of the shadows of stadiums, goals and players on the pitch. Original: the game's hard, stepped edges. Applies at once."
+help.es = "Bordes de las sombras de estadios, porterías y jugadores en el campo. Original: los bordes duros del juego. Se aplica al momento."
+help.fr = "Bords des ombres des stades, buts et joueurs sur le terrain. Original : les bords durs du jeu. S'applique aussitôt."
+help.de = "Ränder der Schatten von Stadien, Toren und Spielern auf dem Platz. Original: die harten Kanten des Spiels. Gilt sofort."
+help.it = "Bordi delle ombre di stadi, porte e giocatori sul campo. Originale: i bordi netti del gioco. Si applica subito."
+help.pt = "Bordas das sombras de estádios, gols e jogadores no campo. Original: as bordas duras do jogo. Aplica-se de imediato."
+help.ja = "スタジアム・ゴール・選手がフィールドに落とす影のふち。オリジナル：ゲーム本来の硬いふち。すぐに反映されます。"
+help.zh_hans = "球场、球门和球员在场上投下的阴影边缘。原版：游戏原本的硬边。立即生效。"
+help.zh_hant = "球場、球門和球員在場上投下的陰影邊緣。原版：遊戲原本的硬邊。立即生效。"
+parent = "mod_options.custom_style"
+values = [
+    { value = 0, text = "original_value" },
+    { value = 1, text = "shadows_crisp" },
+    { value = 2, text = "shadows_soft" },
+    { value = 3, text = "shadows_softer" },
+]
+default = 2
+order = 126
+category_key = "mod_options.category_graphics"
+
+# Character light: 0 = the game's; 1-4 = the option twins of Features/VisualStyle/character_light/twin.toml (live).
+[[add]]
+id = "character_light"
+visual = true
+kind = "list"
+label = "character_light"
+help.en = "Light on the players: Vivid = stronger rim and highlights, Soft = lighter shadow side, Warm / Cool = shadow and rim tint. Applies at once."
+help.es = "Luz en los jugadores: Viva = borde y brillos más fuertes, Suave = lado en sombra más claro, Cálida / Fría = tono. Se aplica al momento."
+help.fr = "Lumière sur les joueurs : Vive = contour et reflets plus forts, Douce = côté ombre plus clair, Chaude / Froide = teinte. S'applique aussitôt."
+help.de = "Licht auf den Spielern: Lebhaft = stärkerer Rand und Glanz, Sanft = hellere Schattenseite, Warm / Kühl = Farbton. Gilt sofort."
+help.it = "Luce sui giocatori: Viva = bordo e riflessi più forti, Morbida = lato in ombra più chiaro, Calda / Fredda = tono. Si applica subito."
+help.pt = "Luz nos jogadores: Viva = borda e brilhos mais fortes, Suave = lado na sombra mais claro, Quente / Fria = tom. Aplica-se de imediato."
+help.ja = "選手の光：ビビッド＝縁と光沢が強い、ソフト＝影側が明るい、暖色／寒色＝影と縁の色味。すぐに反映されます。"
+help.zh_hans = "球员身上的光：鲜明＝边缘和高光更强，柔和＝阴影面更亮，暖色／冷色＝阴影和边缘色调。立即生效。"
+help.zh_hant = "球員身上的光：鮮明＝邊緣和高光更強，柔和＝陰影面更亮，暖色／冷色＝陰影和邊緣色調。立即生效。"
+parent = "mod_options.custom_style"
+values = [
+    { value = 0, text = "original_value" },
+    { value = 1, text = "chara_light_vivid" },
+    { value = 2, text = "chara_light_soft" },
+    { value = 3, text = "chara_light_warm" },
+    { value = 4, text = "chara_light_cool" },
+]
+default = 1
+order = 130
+category_key = "mod_options.category_graphics"
+
+# Ambient occlusion (a trial, off by default): Features/VisualStyle/engine/ssao.toml turns on the game's own SSAO switches, read at the start. Not proven by code (docs/mods/basicqol.md «Graphics»).
+[[add]]
+id = "ssao"
+visual = true
+kind = "toggle"
+label = "ssao"
+help.en = "Trial: the game's own ambient occlusion (soft shade in corners and under objects), which it leaves off. It may change nothing."
+help.es = "Prueba: la oclusión ambiental del propio juego (sombra suave en rincones y bajo objetos), que deja apagada. Puede no cambiar nada."
+help.fr = "Essai : l'occlusion ambiante du jeu (ombre douce dans les coins et sous les objets), qu'il laisse éteinte. Peut ne rien changer."
+help.de = "Test: die eigene Umgebungsverdeckung des Spiels (weicher Schatten in Ecken und unter Objekten), die es aus lässt. Ändert evtl. nichts."
+help.it = "Prova: l'occlusione ambientale del gioco (ombra morbida negli angoli e sotto gli oggetti), che lascia spenta. Può non cambiare nulla."
+help.pt = "Teste: a oclusão ambiente do próprio jogo (sombra suave em cantos e sob objetos), que ele deixa desligada. Pode não mudar nada."
+help.ja = "試験：ゲーム本来のアンビエントオクルージョン（隅や物の下のやわらかい陰）。ゲームではオフです。変化しない場合があります。"
+help.zh_hans = "试验：游戏自带的环境光遮蔽（角落和物体下方的柔和阴影），游戏默认关闭。可能没有变化。"
+help.zh_hant = "試驗：遊戲內建的環境光遮蔽（角落和物體下方的柔和陰影），遊戲預設關閉。可能沒有變化。"
+parent = "mod_options.custom_style"
+default = 0
+order = 129
+restart = true  # posteffect_data and light_data are read at the start
+category_key = "mod_options.category_graphics"
+
+# Match clock: real seconds per match minute at normal speed, 2.0 to 15.0; 0 = the game's rate (Features/Gameplay/Scripts/match_clock.lua).
 [[add]]
 id = "match_clock"
 visual = true  # local only: a synced match keeps the game's clock, so two players never compare it
@@ -113,7 +213,7 @@ help.es = "Segundos reales que dura un minuto del reloj del partido. Original: l
 help.fr = "Secondes réelles d'une minute de l'horloge du match. Original : la vitesse du jeu. Les deux équipes, dès le prochain match."
 help.de = "Echte Sekunden pro Minute der Spieluhr. Original: das Tempo des Spiels. Beide Teams, ab dem nächsten Spiel."
 help.it = "Secondi reali di un minuto dell'orologio di partita. Originale: la velocità del gioco. Entrambe le squadre, dalla prossima partita."
-help.pt = "Segundos reais de um minuto do relógio da partida. Original: a velocidade do jogo. Ambas as equipas, a partir da próxima partida."
+help.pt = "Segundos reais de um minuto do relógio da partida. Original: a velocidade do jogo. Ambos os times, a partir da próxima partida."
 help.ja = "試合時計の1分が実際に何秒かかるか。オリジナル：ゲーム本来の速さ。両チーム、次の試合から。"
 help.zh_hans = "比赛时钟1分钟对应的现实秒数。原版：游戏本来的速度。双方队伍，从下一场比赛起生效。"
 help.zh_hant = "比賽時鐘1分鐘對應的現實秒數。原版：遊戲本來的速度。雙方隊伍，從下一場比賽起生效。"
@@ -136,26 +236,48 @@ order = 104
 category_key = "mod_options.category_match"
 
 
-# Technique cut-in skip: A / Enter in a match ends the running technique cut-in (Match/Prematch/Scripts/cutin_skip.lua, graft basicqol_cutin_skip).
+# Technique cut-in skip: A / Enter in a match ends the running technique cut-in (Features/Prematch/Scripts/cutin_skip.lua, graft basicqol_cutin_skip).
 [[add]]
 id = "cutin_skip"
 kind = "toggle"
 label = "cutin_skip"
 help.en = "A / Enter skips the cut-in of a special move, keshin, Armed, Miximax or transformation; the result stays the same. Never online."
 help.es = "A / Intro salta la escena de una supertécnica, keshin, armadura, Miximax o transformación; el resultado no cambia. Nunca en línea."
-help.fr = "A / Entrée passe la scène d'une supertechnique, d'un keshin, d'une armure, d'un Miximax ou d'une transformation. Jamais en ligne."
+help.fr = "A / Entrée passe la scène d'une technique spéciale, d'un keshin, d'une armure, d'un Miximax ou d'une transformation. Jamais en ligne."
 help.de = "A / Enter überspringt die Szene einer Spezialtechnik, eines Keshin, einer Rüstung, eines Miximax oder einer Verwandlung. Nie online."
-help.it = "A / Invio salta la scena di una supertecnica, keshin, armatura, Miximax o trasformazione; il risultato non cambia. Mai online."
-help.pt = "A / Enter salta a cena de uma supertécnica, keshin, armadura, Miximax ou transformação; o resultado não muda. Nunca online."
+help.it = "A / Invio salta la scena di una tecnica speciale, keshin, armatura, Miximax o trasformazione; il risultato non cambia. Mai online."
+help.pt = "A / Enter pula a cena de uma técnica especial, keshin, armadura, Miximax ou transformação; o resultado não muda. Nunca online."
 help.ja = "A / Enterで必殺技・化身・アームド・ミキシマックス・変身のカットインを飛ばす。結果は変わらない。オンラインでは無効。"
-help.zh_hans = "按A / Enter跳过必杀技、化身、铠甲、混合最大化和变身的过场，结果不变。联机时无效。"
-help.zh_hant = "按A / Enter跳過必殺技、化身、鎧甲、混合最大化和變身的過場，結果不變。連線時無效。"
+help.zh_hans = "按A / Enter跳过必杀技、化身、化身武装、极限合体和变身的过场，结果不变。联机时无效。"
+help.zh_hant = "按A / Enter跳過必殺技、化身、化身武裝、極限合體和變身的過場，結果不變。連線時無效。"
 parent = "mod_options.game_settings"
 default = 1
 order = 106
+category_key = "mod_options.category_camera"
+
+# 3DS special tactics (Content/Techniques/supertactics_3ds): 17 retail special tactics open with their 3DS scene.
+# A HIDDEN row, off (owner 2026-12-05: «oculta las animaciones de supertácticas de 3DS, que no se vean in game por
+# ahora»): no screen offers it and the file gate `if_option = "supertactics_3ds"` leaves the whole folder unread, so every
+# tactic keeps its retail event_start. New row: no stored value exists, so no migration. To switch it on: `default = 1`
+# (or drop `hidden` to offer the row again); then restart (the files are read at the start).
+[[add]]
+id = "supertactics_3ds"
+kind = "toggle"
+hidden = true
+default = 0
+label.en = "3DS Special Tactics"
+label.es = "Tácticas especiales de 3DS"
+label.fr = "Tactiques spéciales de la 3DS"
+label.de = "3DS-Spezialtaktiken"
+label.it = "Tattiche speciali del 3DS"
+label.pt = "Táticas Especiais do 3DS"
+label.ja = "3DSの必殺タクティクス"
+label.zh_hans = "3DS必杀战术"
+label.zh_hant = "3DS必殺戰術"
 category_key = "mod_options.category_match"
 
-# Stoppage time: switches the files of Match/Gameplay/StoppageTime (added time per half and play-on while attacking; its values in the part's options.toml).
+# Stoppage time: the live switch of the files of Features/StoppageTime (`switch = "stoppage_time"`: added time per half
+# and play-on while attacking; its values in the part's options.toml), read again at every match setup.
 [[add]]
 id = "stoppage_time"
 kind = "toggle"
@@ -164,26 +286,26 @@ label.es = "Tiempo añadido"
 label.fr = "Temps additionnel"
 label.de = "Nachspielzeit"
 label.it = "Recupero"
-label.pt = "Tempo de compensação"
+label.pt = "Tempo de acréscimo"
 label.ja = "アディショナルタイム"
 label.zh_hans = "补时"
 label.zh_hant = "補時"
 help.en = "Fouls, special moves, keeper scenes, goals and substitutions add 1 to 5 minutes to each half, shown as «+N». Off: no added time."
 help.es = "Faltas, supertécnicas, paradas, goles y cambios añaden de 1 a 5 minutos a cada parte, con un aviso «+N». Desactivado: sin añadido."
-help.fr = "Fautes, supertechniques, arrêts, buts et changements ajoutent 1 à 5 minutes à chaque mi-temps, avec «+N». Désactivé : aucun ajout."
+help.fr = "Fautes, techniques spéciales, arrêts, buts et changements ajoutent 1 à 5 minutes à chaque mi-temps, avec «+N». Désactivé : aucun ajout."
 help.de = "Fouls, Spezialtechniken, Paraden, Tore und Wechsel geben jeder Halbzeit 1 bis 5 Minuten, angezeigt als «+N». Aus: keine."
-help.it = "Falli, supertecniche, parate, gol e cambi aggiungono da 1 a 5 minuti a ogni tempo, con l'avviso «+N». Disattivato: niente recupero."
-help.pt = "Faltas, supertécnicas, defesas, golos e substituições somam 1 a 5 minutos a cada parte, com «+N». Desativado: sem compensação."
+help.it = "Falli, tecniche speciali, parate, gol e cambi aggiungono da 1 a 5 minuti a ogni tempo, con l'avviso «+N». Disattivato: niente recupero."
+help.pt = "Faltas, técnicas especiais, defesas, gols e substituições somam 1 a 5 minutos a cada tempo, com «+N». Desativado: sem acréscimos."
 help.ja = "反則・必殺技・キーパーの場面・ゴール・交代で前後半に1〜5分を追加し、「+N」を表示。オフ：追加なし。"
 help.zh_hans = "犯规、必杀技、门将场面、进球和换人会为每个半场增加1至5分钟，并显示“+N”。关闭：没有补时。"
 help.zh_hant = "犯規、必殺技、門將場面、進球和換人會為每個半場增加1至5分鐘，並顯示「+N」。關閉：沒有補時。"
 parent = "mod_options.game_settings"
 default = 1
 order = 107
-restart = true
+live_switch = true
 category_key = "mod_options.category_match"
 
-# Extra time: the gate (if_option = "extra_time") of the Match/Formats/ExtraTime/Rules files (free matches and friendlies level at full time play extra time; minutes in [config.extra_time]).
+# Extra time: the gate (if_option = "extra_time") of the Features/ExtraTime/Rules files (free matches and friendlies level at full time play extra time; minutes in [config.extra_time]).
 [[add]]
 id = "extra_time"
 kind = "toggle"
@@ -192,7 +314,7 @@ label.es = "Prórroga en caso de empate"
 label.fr = "Prolongations en cas d'égalité"
 label.de = "Verlängerung bei Gleichstand"
 label.it = "Tempi supplementari in caso di parità"
-label.pt = "Prolongamento em caso de empate"
+label.pt = "Prorrogação em caso de empate"
 label.ja = "同点時の延長戦"
 label.zh_hans = "平局时进行加时赛"
 label.zh_hant = "平局時進行加時賽"
@@ -201,7 +323,7 @@ help.es = "Partidos libres y amistosos empatados juegan dos partes cortas de pr�
 help.fr = "Matchs libres et amicaux à égalité jouent deux courtes prolongations, puis «Départage» décide. Désactivé : le nul reste."
 help.de = "Freie und Freundschaftsspiele mit Gleichstand: zwei kurze Verlängerungen, dann «Entscheidung bei Gleichstand». Aus: Remis."
 help.it = "Partite libere e amichevoli in parità giocano due brevi supplementari, poi decide «Spareggio». Disattivato: resta il pareggio."
-help.pt = "Partidas livres e amigáveis empatadas jogam dois prolongamentos curtos e depois decide «Desempate». Desativado: fica empate."
+help.pt = "Partidas livres e amigáveis empatadas jogam duas prorrogações curtas e depois decide «Desempate». Desativado: fica empate."
 help.ja = "フリーマッチと練習試合が同点なら短い延長戦を行い、その後は「同点時の決着」で決める。オフ：引き分けのまま。"
 help.zh_hans = "自由比赛和友谊赛打平时进行两个短加时半场，之后由“平局决胜”决定。关闭：保持平局。"
 help.zh_hant = "自由比賽和友誼賽打平時進行兩個短加時半場，之後由「平局決勝」決定。關閉：保持平局。"
@@ -211,20 +333,20 @@ order = 108
 restart = true
 category_key = "mod_options.category_match"
 
-# Tie-break: how a match level at its end is decided (Match/Gameplay/Scripts/advantage_judgement.lua reads it at that moment; the PenaltyShootout folders (`<kind>/PenaltyShootout/`)).
+# Tie-break: how a match level at its end is decided (Features/Gameplay/Scripts/advantage_judgement.lua reads it at that moment; the PenaltyShootout folders (`<kind>/PenaltyShootout/`)).
 [[add]]
 id = "tie_break"
 kind = "list"
 label = "tie_break"
-help.en = "How a level match ends in free matches, friendlies, Battle Bay and the Chronicle: the game's Advantage Judgement or penalties. Online, the host picks."
-help.es = "Cómo acaba un empate en partidos libres, amistosos, Battle Bay y Crónica: Juicio de ventaja del juego o penaltis. En línea elige el anfitrión."
-help.fr = "Fin d'une égalité en matchs libres, amicaux, Baie Bataille et Chronique : Jugement d'avantage ou tirs au but. En ligne, l'hôte choisit."
-help.de = "Wie ein Remis in freien Spielen, Freundschaftsspielen, Kampfbucht und Chronik endet: Vorteilsentscheidung oder Elfmeter. Online wählt der Host."
-help.it = "Come finisce un pareggio in partite libere, amichevoli, Baia Battaglia e Cronaca: Giudizio di vantaggio o rigori. Online sceglie l'host."
-help.pt = "Como acaba um empate em partidas livres, amigáveis, Baía Batalha e Crónica: Juízo de Vantagem ou penáltis. Online escolhe o anfitrião."
-help.ja = "フリーマッチ・練習試合・バトルベイ・クロニクルの同点の決着：ゲームの優勢判定かPK戦。オンラインではホストの設定。"
-help.zh_hans = "自由比赛、友谊赛、战斗湾和编年史打平时的决胜方式：游戏的优势判定或点球大战。联机时由房主决定。"
-help.zh_hant = "自由比賽、友誼賽、戰鬥灣和編年史打平時的決勝方式：遊戲的優勢判定或點球大戰。連線時由房主決定。"
+help.en = "How a level match ends in free matches, friendlies, BB Stadium and the Chronicle: the game's Advantage Judgement or penalties. Online, the host picks."
+help.es = "Cómo acaba un empate en partidos libres, amistosos, Estadio BB y Crónica: Juicio de ventaja del juego o penaltis. En línea elige el anfitrión."
+help.fr = "Fin d'une égalité en matchs libres, amicaux, Stade BB et Chronique : Jugement d'avantage ou tirs au but. En ligne, l'hôte choisit."
+help.de = "Wie ein Remis in freien Spielen, Freundschaftsspielen, BB-Stadion und Chronik endet: Vorteilsentscheidung oder Elfmeter. Online wählt der Host."
+help.it = "Come finisce un pareggio in partite libere, amichevoli, Stadio BB e Cronache: Giudizio di vantaggio o rigori. Online sceglie l'host."
+help.pt = "Como acaba um empate em partidas livres, amigáveis, Estádio BB e Crônica: Juízo de Vantagem ou pênaltis. Online escolhe o anfitrião."
+help.ja = "フリーマッチ・練習試合・ＢＢスタジアム・クロニクルの同点の決着：ゲームの優勢判定かPK戦。オンラインではホストの設定。"
+help.zh_hans = "自由比赛、友谊赛、BB竞技馆和编年史打平时的决胜方式：游戏的优势判定或点球大战。联机时由房主决定。"
+help.zh_hant = "自由比賽、友誼賽、BB競技館和編年史打平時的決勝方式：遊戲的優勢判定或點球大戰。連線時由房主決定。"
 parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "tie_break_judgement" },
@@ -235,20 +357,20 @@ order = 109
 category_key = "mod_options.category_match"
 
 # CPU vs CPU: Battle Bay matches, and matches vs beaten rivals, start in Commander mode with both teams played by the CPU at the
-# chosen difficulty, each team going through its own moments (Match/Ai/Scripts/cpu_vs_cpu.lua, options.toml [config.cpu_vs_cpu]).
+# chosen difficulty, each team going through its own moments (Features/CpuVsCpu/Scripts/cpu_vs_cpu.lua, options.toml [config.cpu_vs_cpu]).
 [[add]]
 id = "cpu_vs_cpu"
 kind = "toggle"
 label = "cpu_vs_cpu"
-help.en = "Battle Bay matches, and others vs beaten rivals, are played CPU vs CPU at the chosen difficulty, with good and bad moments for each team."
-help.es = "Bahía Batalla y los partidos contra rivales ya vencidos se juegan CPU vs CPU con la dificultad elegida, con buenos y malos momentos para cada equipo."
-help.fr = "Battle Bay et les matchs contre les rivaux déjà battus se jouent CPU vs CPU à la difficulté choisie, avec des temps forts et faibles pour chaque équipe."
-help.de = "Battle Bay und Spiele gegen bereits besiegte Gegner laufen CPU vs CPU auf der gewählten Schwierigkeit, mit starken und schwachen Phasen für jedes Team."
-help.it = "Battle Bay e le partite contro i rivali già battuti si giocano CPU vs CPU alla difficoltà scelta, con momenti buoni e cattivi per ogni squadra."
-help.pt = "A Battle Bay e os jogos contra rivais já vencidos jogam-se CPU vs CPU na dificuldade escolhida, com bons e maus momentos para cada equipa."
-help.ja = "バトルベイと勝利済みの相手との試合を、選んだ難易度のCPU対CPUで行います。各チームに好調と不調の波があります。"
-help.zh_hans = "战斗湾比赛及对已击败对手的比赛以所选难度进行CPU对CPU，每支球队都有起伏。"
-help.zh_hant = "戰鬥灣比賽及對已擊敗對手的比賽以所選難度進行CPU對CPU，每支球隊都有起伏。"
+help.en = "BB Stadium matches, and others vs beaten rivals, are played CPU vs CPU at the chosen difficulty, with good and bad moments for each team."
+help.es = "El Estadio BB y los partidos contra rivales ya vencidos se juegan CPU vs CPU con la dificultad elegida, con buenos y malos momentos para cada equipo."
+help.fr = "Le Stade BB et les matchs contre les rivaux déjà battus se jouent CPU vs CPU à la difficulté choisie, avec des temps forts et faibles pour chaque équipe."
+help.de = "BB-Stadion und Spiele gegen bereits besiegte Gegner laufen CPU vs CPU auf der gewählten Schwierigkeit, mit starken und schwachen Phasen für jedes Team."
+help.it = "Lo Stadio BB e le partite contro i rivali già battuti si giocano CPU vs CPU alla difficoltà scelta, con momenti buoni e cattivi per ogni squadra."
+help.pt = "O Estádio BB e os jogos contra rivais já vencidos são jogados CPU vs CPU na dificuldade escolhida, com bons e maus momentos para cada time."
+help.ja = "ＢＢスタジアムと勝利済みの相手との試合を、選んだ難易度のCPU対CPUで行います。各チームに好調と不調の波があります。"
+help.zh_hans = "BB竞技馆比赛及对已击败对手的比赛以所选难度进行CPU对CPU，每支球队都有起伏。"
+help.zh_hant = "BB競技館比賽及對已擊敗對手的比賽以所選難度進行CPU對CPU，每支球隊都有起伏。"
 default = 0
 parent = "mod_options.game_settings"
 order = 103
@@ -280,7 +402,7 @@ default = 1.0
 order = 103
 category_key = "mod_options.category_match"
 
-# Spanish texts say «Espíritu guerrero» for keshin: the text rewrites of Techniques/Rules/warrior_spirit_name.toml, read when the texts are merged at the start.
+# Spanish texts say «Espíritu guerrero» for keshin: the text rewrites of Features/WarriorSpiritName/warrior_spirit_name.toml, read when the texts are merged at the start.
 [[add]]
 id = "warrior_spirit_name"
 visual = true
@@ -299,10 +421,48 @@ parent = "mod_options.game_settings"
 default = 0
 restart = true
 order = 115
-category = "category_camera_interface"
+category_key = "mod_options.category_interface"
+
+# Locked skills: the VictoryRoadDeluxe Skill Board pickers list every technique of the tab, the ones the bag lacks greyed
+# (Features/LockedSkills, docs/mods/basicqol.md B10). Read when a picker opens.
+[[add]]
+id = "locked_skills"
+kind = "toggle"
+label = "locked_skills"
+help.en = "The Skill Board pickers also list the techniques you do not have, greyed. The filter row «Show locked» hides them."
+help.es = "Los selectores de la Tabla de habilidades también muestran en gris las técnicas que no tienes. La fila «Mostrar bloqueadas» del filtro las oculta."
+help.fr = "Les sélecteurs du Tableau des compétences montrent aussi en gris les techniques que tu n'as pas. La ligne « Afficher verrouillées » du filtre les masque."
+help.de = "Die Auswahllisten der Fähigkeitentafel zeigen auch die Techniken, die du nicht hast, ausgegraut. Die Filterzeile „Gesperrte zeigen“ blendet sie aus."
+help.it = "I selettori della Tabella delle abilità mostrano anche in grigio le tecniche che non hai. La riga «Mostra bloccate» del filtro le nasconde."
+help.pt = "Os seletores da Tabela de habilidades também mostram em cinza as técnicas que você não tem. A linha «Mostrar bloqueadas» do filtro as oculta."
+help.ja = "スキルボードの選択リストに、持っていない技もグレーで表示します。フィルターの「未取得も表示」で隠せます。"
+help.zh_hans = "技能板的选择列表也以灰色显示你没有的招式。筛选中的“显示未解锁”可将其隐藏。"
+help.zh_hant = "技能板的選擇列表也以灰色顯示你沒有的招式。篩選中的「顯示未解鎖」可將其隱藏。"
+parent = "mod_options.game_settings"
+default = 1
+order = 117
+category_key = "mod_options.category_interface"
+
+# «Ultra»: a fourth level of the game's «Calidad de sombras» and a third of «Calidad de texturas» (graphics tab). The
+# engine has three levels per row: while «Ultra» is set, the game applies Alta / Máxima (`fallback`) with these option
+# preset numbers at that level (`preset`, run time `graphics_levels`). The game's save holds Alta / Máxima and VRFW
+# keeps «Ultra» in _extend_choices.json: without BasicQOL the game starts on Alta / Máxima with its retail numbers.
+# Shadows: 8192 texel shadow maps (Alta 4096, Features/VisualStyle/engine/shadow_quality_high.toml). Textures: 16x
+# anisotropic filtering (Máxima 8x).
+[[VRFW.OptionExtend]]
+row = "0x2E43905B"
+add = [
+    { id = "shadow_ultra", name = "quality_ultra", text = "Ultra", fallback = 2, preset = { shadowSize = 8192 } },
+]
+
+[[VRFW.OptionExtend]]
+row = "0x5944A0CD"
+add = [
+    { id = "texture_ultra", name = "quality_ultra", text = "Ultra", fallback = 1, preset = { texAnisoParam = 16 } },
+]
 
 [config.extra_time]
-# Minutes of each extra-time half when Match/Formats/ExtraTime/Rules is on: a third of a 30-minute half in a full match, 1 to 60.
+# Minutes of each extra-time half when Features/ExtraTime/Rules is on: a third of a 30-minute half in a full match, 1 to 60.
 minutes = 10
 # The same third of the 15-minute half of a 5-a-side friendly.
 small_minutes = 5
@@ -408,7 +568,7 @@ never_modes = ["story"]
 speed_min = 1.0
 speed_max = 4.0
 
-# The moments of a CPU vs CPU match (Match/Ai/Scripts/lib/cpu_vs_cpu_momentum.lua): each team's stats are multiplied by
+# The moments of a CPU vs CPU match (Features/CpuVsCpu/Scripts/lib/cpu_vs_cpu_momentum.lua): each team's stats are multiplied by
 # 1 + its swing; the swing walks towards a target drawn for each phase and is drawn again when the phase ends.
 [config.cpu_vs_cpu.momentum]
 # The match stats the swing multiplies (VRFW.match.set_stat words).
@@ -431,7 +591,7 @@ reapply_seconds = 5.0
 # 0 = the gameplay random stream (the match seed in a synced match); any other number = the same moments every match.
 seed = 0
 
-# The manager of each team in a CPU vs CPU match (Match/Ai/Scripts/lib/cpu_vs_cpu_manager.lua, docs/plans/mods/basicqol-cpu-vs-cpu-manager.md):
+# The manager of each team in a CPU vs CPU match (Features/CpuVsCpu/Scripts/lib/cpu_vs_cpu_manager.lua, docs/plans/mods/basicqol-cpu-vs-cpu-manager.md):
 # attitude, playing styles, substitutions, supertactics, the Furor phase and formation changes. Seconds are live match seconds.
 [config.cpu_vs_cpu.manager]
 # How often each team's manager looks at the match.
@@ -671,25 +831,31 @@ passives_unscoped_on_team = 0
 # passive's live level, a grant's level) shows in the tile's bar instead, never clamped. A percent amount always shows
 # in the bar, as the game's buff row draws its own.
 passives_level_digit_max = 9
-# The tint of a passive tile's base (red, green, blue factors over the game's grey tile; 1 = unchanged): a passive of
-# his card, a passive another script grants him for a while (a totem reel result: tan), a move of the passive
-# category (a Talent: purple), and the «|» bar between the two sides.
+# The tint of a passive tile's plate (red, green, blue factors over the plate's colour; 1 = unchanged; the plates:
+# graft basicqol_match_hud passive_strip_layout.toml): a passive of his card (the game's grey plate), a passive another
+# script grants him for a while (a totem reel result: its own cyan plate, untinted), a move of the passive category (a
+# Talent: its own purple plate, untinted), and the «|» bar between the two sides.
 passives_own_tint_r = 1
 passives_own_tint_g = 1
 passives_own_tint_b = 1
-passives_granted_tint_r = 1.45
-passives_granted_tint_g = 1.1
-passives_granted_tint_b = 0.6
-passives_move_tint_r = 1.3
-passives_move_tint_g = 0.7
-passives_move_tint_b = 1.9
+passives_granted_tint_r = 1
+passives_granted_tint_g = 1
+passives_granted_tint_b = 1
+passives_malus_tint_r = 1
+passives_malus_tint_g = 1
+passives_malus_tint_b = 1
+passives_move_tint_r = 1
+passives_move_tint_g = 1
+passives_move_tint_b = 1
 passives_separator_tint_r = 1.6
 passives_separator_tint_g = 1.6
 passives_separator_tint_b = 1.6
-# The pitch minimap (graft files minimap_anchor.lua and minimap.lua): turned horizontal and placed right under the
-# rival's TENSION bar and kizuna % plate (top right), wherever they are drawn. Where those parts and the map are comes
-# from their layout joints, measured in the game (minimap_layout.toml); lengths here are layout units of the screen.
-# The turn of the whole minimap layer, degrees: -90 puts the game's top goal (the side the own team attacks) at the right.
+# The pitch minimap (graft files minimap_anchor.lua and minimap.lua): vertical as the game draws it, or turned
+# horizontal (option row minimap_orientation), and placed right under the rival's TENSION bar and kizuna % plate (top
+# right), wherever they are drawn. Where those parts and the map are comes from their layout joints, measured in the
+# game (minimap_layout.toml); lengths here are layout units of the screen.
+# The turn of the whole minimap layer when the row is Horizontal, degrees: -90 puts the game's top goal (the side the
+# own team attacks) at the right. Vertical keeps the game's own map, unturned.
 minimap_turn_deg = -90
 # From the TENSION bar's right end to the map's right edge (+ = right).
 minimap_bar_right_dx = 0
@@ -702,7 +868,7 @@ minimap_moves_max = 30
 minimap_snap = 0.5
 
 [config.red_cards]
-# Red card icons beside each team's plate on the match scoreboard (graft basicqol_red_cards, Match/Gameplay/Scripts/red_cards.lua):
+# Red card icons beside each team's plate on the match scoreboard (graft basicqol_red_cards, Features/Gameplay/Scripts/red_cards.lua):
 # one icon per player of that side sent off, in the scoreboard's layout units (the keeper bar locators _pos_hp01 and
 # _pos_hp02 are 670 apart). Always on.
 # One icon's size, the space between two icons, and the space between the icons and the gauge (or plate) beside them.
@@ -714,7 +880,7 @@ margin = 8
 # "inner" = toward the score.
 own_side = "outer"
 rival_side = "outer"
-# The most icons a side shows (at most half the instances of Match/Gameplay/red_cards.toml).
+# The most icons a side shows (at most half the instances of Features/Gameplay/red_cards.toml).
 max_icons = 5
 # Without a gauge that declares its reach (native table */Hud.ScoreboardEdge, as VictoryRoadDeluxe's Furor part does):
 # the outward and inward reach from the locator and the height of the icons' middle above it.
@@ -753,7 +919,7 @@ bust_settle_frames = 2
 # The «critical» tag (both counters, duel and shot), centred on the total's middle line just right of its last digit; all lengths are layout px.
 # The tag's size as a fraction of its normal size.
 tag_scale = 0.36
-# The tag mesh's width at tag_scale 1 (_cmd_back_base01 in Match/Presentation/PowerCounter/duel_readout/menu.toml).
+# The tag mesh's width at tag_scale 1 (_cmd_back_base01 in Features/PowerCounter/duel_readout/menu.toml).
 tag_width = 180
 # The tag mesh's centre in its object (cmn03_01 _cmd_back_base01 at (-397, 182), 180 x 96); the tag layer's origin is the layout's top-left corner.
 tag_centre_x = -307
@@ -780,7 +946,7 @@ retire_dy = 0
 game_end_centre_y = 150
 
 [config.header_shift]
-# Layout units the content of the hub menus moves up under the compact header (Interface/TopBar/Patches/header_shift.toml).
+# Layout units the content of the hub menus moves up under the compact header (Features/TopBar/Patches/header_shift.toml).
 dy = 54.9
 
 [config.mods_screen]
@@ -806,7 +972,7 @@ formation_gap = 8
 formation_scale = 1.0
 
 [config.emblem_picker]
-# The info line under the emblem picker's tab row (Teams/Kits/Pickers/emblem.toml): where each entry starts, screen
+# The info line under the emblem picker's tab row (Features/KitPicker/Pickers/emblem.toml): where each entry starts, screen
 # px of a 1920 x 1080 screen, y down (the entry's emblem is 96 px high, centred on y; its texts are right of it).
 focused = [150, 948]
 worn = [760, 948]
@@ -835,7 +1001,7 @@ groups = [
     { name = "spirits", category = 0 },
 ]
 
-# Team level cheat: «Set team level» in the team COMMANDS window (Teams/Templates/Patches/team_dock_formation_menu).
+# Team level cheat: «Set team level» in the team COMMANDS window (Features/TeamTemplates/Patches/team_dock_formation_menu).
 [[add]]
 id = "team_level_cheat"
 kind = "toggle"
@@ -845,7 +1011,7 @@ help.es = "Añade «Fijar nivel del equipo» a COMANDOS del equipo: todos sus ju
 help.fr = "Ajoute «Régler le niveau» aux COMMANDES de l'équipe : tous ses joueurs passent au niveau choisi, jusqu'au plafond de tes mods."
 help.de = "Fügt «Teamstufe setzen» zu den Team-BEFEHLEN hinzu: jeder Spieler des Teams erhält die gewählte Stufe, bis zur Grenze deiner Mods."
 help.it = "Aggiunge «Imposta livello» ai COMANDI della squadra: tutti i giocatori vanno al livello scelto, fino al limite delle tue mod."
-help.pt = "Junta «Definir nível» aos COMANDOS da equipa: todos os jogadores passam ao nível escolhido, até ao limite dos teus mods."
+help.pt = "Adiciona «Definir nível» aos COMANDOS do time: todos os jogadores passam ao nível escolhido, até o limite dos seus mods."
 help.ja = "チームのコマンドに「チームレベル設定」を追加。チームの全選手を、MODの上限までの好きなレベルにする。"
 help.zh_hans = "在队伍的指令窗口中加入“设定队伍等级”：该队所有球员变为所选等级，最高为模组的等级上限。"
 help.zh_hant = "在隊伍的指令視窗中加入「設定隊伍等級」：該隊所有球員變為所選等級，最高為模組的等級上限。"
@@ -853,7 +1019,7 @@ default = 0
 order = 190
 category_key = "mod_options.category_cheats"
 
-# Album recruiting: a missing player of the player album signed for Friendship Points (Interface/Album/Patches/all/105_album_recruit.lua).
+# Album recruiting: a missing player of the player album signed for Friendship Points (Features/Album/Patches/all/105_album_recruit.lua).
 [[add]]
 id = "album_recruit"
 kind = "toggle"
@@ -878,81 +1044,110 @@ count = 999
 blocked_modes = ["story"]
 
 [config.template_bank]
-# The team template bank (R3 / N on the team dock; docs/mods/basicqol.md B4, Teams/Templates/Menus/template_bank). Design
+# The team template bank (R3 / N on the team dock; docs/mods/basicqol.md B4, Features/TeamTemplates/Menus/template_bank). Design
 # screen px (1920 x 1080, y down); every layer of the window shares one anchor (menu.toml), so these places hold at 16:9
-# and 21:9. menu = the screen; art = its screen art (the flat colours). shown_param / active_param / result_param = the
-# menu parameters the team dock leaves the shown and the active template in and the screen leaves the pick in (0 = Back).
-# window_*: the window (centre, size), edge = its border's width, dim = the veil's opacity over the team dock (screen_w x
-# screen_h). title_* / page_*: the window's title and the «Página N / M» line (left edge, middle). grid_*: the cells
-# (VRFW.emblem_grid: columns, rows, the page's centre, the steps between cells), tile_scale = a cell's tile size.
-# panel_*: the preview panel (centre, size); crest_*: its crest (centre, scale); name_* / formation_*: its name and
-# «formation · level» lines; pitch_*: the pitch (centre, size), pitch_line = its lines' width, pitch_units_x / _y = the
-# formation units across and along it (CMND_GET_SOCCER_FORMATION_INFO kind 4, base set formation_set), box_w / box_h =
-# a penalty box, circle = the centre circle's diameter, dot / keeper_dot = a place's dot; details_* = the kit and
-# player count line. active_colour / empty_colour = the labels of the active template and of an empty one (0xRRGGBB).
-# priority_* = the draw priorities (the tiles' labels draw at priority_tile + 2). plate_pool / text_pool = the screen's
-# pools (menu.toml). text_scale = the text lines' size; text_node_x = how far right of its origin the save list item
-# draws its text; guide_offset = the button guide's column offset. sound_* = the sounds of a pick, Back and a page turn;
-# open_wait = the frames the screen may take to appear.
+# and 21:9. menu = the screen; art = its screen art (the game's look: Features/TeamTemplates/Menus/template_bank/screen_art.toml).
+# shown_param / active_param / result_param = the menu parameters the team dock leaves the shown and the active template
+# in and the screen leaves the pick in (0 = Back); changed_param = the one it leaves 1 in when a paste or an import wrote
+# a template (the dock then draws its shown team again). window_*: the window (centre, size), edge = its gold border's width,
+# dim = the veil's opacity over the team dock (screen_w x screen_h). bar_h = the title bar's height at the window's top,
+# rule = the gold rule under it. title_* / page_*: the bar's title and «<L1> Página N / M <R1>» line (left edge, middle);
+# page_glyph_prev / page_glyph_next = the input markup of the keys that turn the page (the game draws the glyph of the
+# device in use, LB / RB, L1 / R1 or the bound keys, as the footer guide does), page_glyph_spaces = the spaces between a
+# glyph and the text. list_*:
+# the template list's panel (centre, size). grid_*: the cells (VRFW.emblem_grid: columns, rows, the page's centre, the
+# steps between cells), tile_scale = a cell's tile size; number_* = a cell's template number left of its crest (its
+# right edge number_gap px left of the focused crest's edge, its middle number_dy px above the tile's centre,
+# number_scale = its size against the name's, smaller when it would not fit between the crest and the cell's edge,
+# number_gap from each), the name alone under the crest: one line, or two at a word break when it is wider than the
+# cell, shrunk until it fits the cell's width and name_h px under the crest (then cut with «...»), so it never leaves
+# the cell's gold plate (VRFW.emblem_grid, owner 2026-12-06). active_*: the active template's gold plate and ring (size, their sprites are made at this
+# size in Images/basicqol_template_bank so they draw 1:1,
+# how far under the cell's centre, so they hold the crest and its name; the plate's opacity). panel_*: the preview panel
+# (centre, size); header_margin = how far its crest sits in from the panel's top left corner, both ways (owner
+# 2026-12-06: the header sat on the panel's top edge), crest_scale = the crest's size, header_gap = the room between
+# the crest and its «formation · level · players» line, centred on the crest; pitch_x / pitch_y = the centre of the team dock's own lineup (its pitch in perspective and the
+# starters' dock cards, VRFW.lineup), pitch_scale = its size against the dock's (0.95: the pitch fills the panel under
+# the header, its lines thicker with it), card_scale = the cards' size against the pitch's (1.3: bigger than the pitch
+# alone would make them; BasicQOL's formation card spread, [config.formation_card_spread], keeps them apart at that
+# size, shrinking a dense formation's down to its smallest_scale; owner 2026-12-05; 1.15 since 2026-12-06, smaller so
+# the formation fits). pitch_margin_side / _top / _bottom = the room the whole cards keep from the panel's sides, under
+# the header's crest and from the panel's bottom: the lineup is centred in that box and shrinks below pitch_scale,
+# places and cards together, when a formation would not fit (VRFW.lineup o.fit). active_colour / empty_colour = the
+# labels of the active template and of an empty one (0xRRGGBB). priority_* = the draw priorities, one per depth so no
+# two plates that overlap share one (the active ring at priority_active + 1, the lineup's cards at priority_pitch + 1,
+# the tiles' labels at priority_tile + 2). plate_pool / text_pool = the screen's pools
+# (menu.toml). text_scale = the text lines' size; text_node_x = how far right of its origin the save list item draws its
+# text; guide_offset = the button guide's column offset. sound_* = the sounds of a pick (and a copy), Back, a page turn and a
+# refused key (a copy of an empty cell, a paste with nothing copied); open_wait
+# = the frames the screen may take to appear.
 menu = "basicqol_template_bank_menu"
 art = "template_bank"
 shown_param = "BasicQOL.TemplateBank.Shown"
 active_param = "BasicQOL.TemplateBank.Active"
 result_param = "BasicQOL.TemplateBank.Pick"
+changed_param = "BasicQOL.TemplateBank.Changed"
 screen_w = 1920
 screen_h = 1080
-dim = 0.55
+dim = 0.6
 window_x = 960
-window_y = 545
-window_w = 1560
-window_h = 850
+window_y = 540
+window_w = 1800
+window_h = 890
 edge = 4
-title_x = 220
-title_y = 165
-page_x = 700
-page_y = 165
-grid_cols = 3
-grid_rows = 4
-grid_x = 560
-grid_y = 555
-grid_dx = 250
-grid_dy = 186
-tile_scale = 0.62
-panel_x = 1345
-panel_y = 545
-panel_w = 710
-panel_h = 790
-crest_x = 1065
-crest_y = 225
-crest_scale = 0.7
-name_x = 1135
-name_y = 205
-formation_x = 1135
-formation_y = 255
-pitch_x = 1345
-pitch_y = 590
-pitch_w = 400
-pitch_h = 540
-pitch_line = 4
-pitch_units_x = 60
-pitch_units_y = 90
-formation_set = 2
-box_w = 220
-box_h = 80
-circle = 110
-dot = 36
-keeper_dot = 42
-details_x = 1030
-details_y = 900
-active_colour = 0x5ED36A
+bar_h = 70
+rule = 3
+title_x = 110
+title_y = 130
+page_x = 1540
+page_y = 130
+page_glyph_prev = "CMD_FUNCL1"
+page_glyph_next = "CMD_FUNCR1"
+page_glyph_spaces = 1
+list_x = 540
+list_y = 573
+list_w = 920
+list_h = 768
+grid_cols = 5
+grid_rows = 5
+grid_x = 540
+grid_y = 560
+grid_dx = 178
+grid_dy = 150
+tile_scale = 0.55
+name_h = 44
+number_gap = 4
+number_dy = 0
+number_scale = 1.2
+active_w = 166
+active_h = 142
+active_dy = 22
+active_alpha = 0.28
+panel_x = 1430
+panel_y = 573
+panel_w = 820
+panel_h = 768
+header_margin = 28
+header_gap = 18
+crest_scale = 0.55
+pitch_x = 1430
+pitch_y = 620
+pitch_scale = 0.95
+card_scale = 1.15
+pitch_margin_side = 36
+pitch_margin_top = 30
+pitch_margin_bottom = 20
+active_colour = 0xF0C864
 empty_colour = 0x8C8C8C
 priority_dim = 1001
-priority_window = 1002
-priority_panel = 1003
-priority_pitch = 1004
-priority_dot = 1006
-priority_tile = 1008
-priority_text = 1012
+priority_edge = 1002
+priority_window = 1003
+priority_bar = 1004
+priority_panel = 1004
+priority_active = 1005
+priority_pitch = 1006
+priority_tile = 1009
+priority_text = 1014
 plate_pool = 48
 text_pool = 8
 text_scale = 0.8
@@ -961,6 +1156,7 @@ guide_offset = 18
 sound_pick = "sy0000"
 sound_back = "sy0006"
 sound_page = "sy0009"
+sound_refused = "sy0003"
 open_wait = 60
 
 [config.team_name]
@@ -1015,7 +1211,7 @@ bank_chunk = 2048
 # The most filter rows the game's technique filter fill takes at once; a larger filter keeps the shop's own rows.
 max_params = 128
 
-# Technique level badges: Stars shows stars instead of +1 / +2 / +3 (Characters/CardBadges/LevelBadges, each file gated by this row since 2026-11-26).
+# Technique level badges: Stars shows stars instead of +1 / +2 / +3 (Features/CardBadges/LevelBadges, each file gated by this row since 2026-11-26).
 [[add]]
 id = "level_badges"
 visual = true
@@ -1038,12 +1234,43 @@ values = [
 default = 0
 restart = true  # the part's files are read at the start
 order = 114
-category = "category_camera_interface"
+category_key = "mod_options.category_banners"
+
+# The level badge and the name plate of the player cards (Features/SmallCards/PlayerLevelBadge): 0 = neither, 1 = the
+# level badge, 2 = the badge and the name plate (the coach card's too). A HIDDEN row, off (owner 2026-12-05: «Quita en
+# BasicQOL las tarjetas de nivel y nombre de la formación, desactívalo pero no lo borres»): no screen offers it, every
+# file of the folder is gated on it (`if_option`, read at the start), and migration 0026 drops a value a player stored.
+# To switch it back on: `default = 2` (or 1, the badge only), or drop `hidden` to offer the row again; then restart.
+# While on, the badge script reads it at every card fill ([config.player_level_badge] badge_from_value, name_from_value).
+[[add]]
+id = "card_level_name"
+visual = true
+kind = "list"
+hidden = true
+label = "card_level_name"
+help.en = "What the player cards show: the level badge, the name plate under the card, or neither."
+help.es = "Lo que muestran las cartas de jugador: la placa de nivel, la placa con el nombre bajo la carta o nada."
+help.fr = "Ce qu'affichent les cartes de joueur : le badge de niveau, la plaque du nom sous la carte, ou rien."
+help.de = "Was die Spielerkarten zeigen: das Stufenabzeichen, das Namensschild unter der Karte oder nichts."
+help.it = "Cosa mostrano le carte dei giocatori: il badge del livello, la targhetta del nome sotto la carta o niente."
+help.pt = "O que as cartas de jogador mostram: o selo de nível, a placa com o nome sob a carta ou nada."
+help.ja = "選手カードの表示：レベルのバッジ、カード下の名前プレート、またはなし。"
+help.zh_hans = "球员卡牌显示的内容：等级徽章、卡牌下方的名字牌，或都不显示。"
+help.zh_hant = "球員卡牌顯示的內容：等級徽章、卡牌下方的名字牌，或都不顯示。"
+parent = "mod_options.game_settings"
+values = [
+    { value = 0, text = "cln_none" },
+    { value = 1, text = "cln_level" },
+    { value = 2, text = "cln_level_name" },
+]
+default = 0
+order = 118
+category_key = "mod_options.category_interface"
 
 # Main menu scene: the main menu over a 3D room with the active team; each value reads its own files (Menus/ClubhouseMenu,
-# whose room the Clubhouse folders of Match/FieldModes/Clubhouse, Interface/MainMenu/Clubhouse/Scene, Interface/MainMenu/Clubhouse/Tables is always read for the root menus over it; the LockerRoom folders of Match/FieldModes, Menus,
+# whose room the Clubhouse folders of Match/FieldModes/Clubhouse, Features/Clubhouse/Scene, Features/Clubhouse/Tables is always read for the root menus over it; the LockerRoom folders of Match/FieldModes, Menus,
 # Menus/Scenes): each file is gated `if_option = "menu_scene"` with `if_option_value = <n>`. Off by default (0, the game's own main menu). The South
-# Cirrus school is no scene: it is a mode of its own, entered from its main menu entry (the SchoolHub folders (`<kind>/SchoolHub/`)).
+# Cirrus school is no scene: it is a mode of its own, entered from its main menu entry (VictoryRoadDeluxe Modes/SouthCirrus).
 [[add]]
 id = "menu_scene"
 visual = true
@@ -1062,7 +1289,7 @@ help.es = "El menú principal sobre una sala 3D con tu equipo. Caseta del club: 
 help.fr = "Le menu principal sur une salle 3D avec ton équipe. Club-house : un plan par mode. Vestiaire : une vue large à tes couleurs. En test."
 help.de = "Das Hauptmenü vor einem 3D-Raum mit deinem Team. Clubhaus: jeder Modus eine Einstellung. Umkleidekabine: eine weite Sicht. Im Test."
 help.it = "Il menu principale su una sala 3D con la tua squadra. Sede del club: un'inquadratura per modo. Spogliatoio: una vista ampia. In prova."
-help.pt = "O menu principal numa sala 3D com a tua equipa. Sede do clube: um plano por modo. Vestiário: uma vista ampla com o teu equipamento. Em teste."
+help.pt = "O menu principal em uma sala 3D com o seu time. Sede do clube: um plano por modo. Vestiário: uma vista ampla com o seu uniforme. Em teste."
 help.ja = "メインメニューを自分のチームがいる3Dの部屋で表示。クラブハウス：モードごとのカメラ。ロッカールーム：広い一画面。テスト中。"
 help.zh_hans = "主菜单以你的队伍所在的3D房间为背景。俱乐部会所：每个模式一个镜头。更衣室：一个宽视角画面。测试中。"
 help.zh_hant = "主選單以你的隊伍所在的3D房間為背景。俱樂部會所：每個模式一個鏡頭。更衣室：一個寬視角畫面。測試中。"
@@ -1079,41 +1306,10 @@ default = 0
 locked = true
 restart = true  # the part's files are read at the start
 order = 117
-category = "category_camera_interface"
-
-# People on screen in the walk modes (the South Cirrus school, Raimon): at most this many people stand on each map at
-# once (pachanga points first, then your team, then the bank). The walk scenes read it (their people_per_map_option);
-# the engine spawns at most 320 NPC entries per map, so a value under it shows every placed person. From the next walk.
-[[add]]
-id = "walk_people"
-visual = true
-kind = "list"
-label.en = "People on screen in walk modes"
-label.es = "Personas en pantalla al pasear"
-label.fr = "Personnes à l'écran en promenade"
-label.de = "Personen auf dem Bildschirm beim Spaziergang"
-label.it = "Persone sullo schermo in passeggiata"
-label.pt = "Pessoas no ecrã ao passear"
-label.ja = "散策モードで表示する人数"
-label.zh_hans = "漫步模式的同屏人数"
-label.zh_hant = "漫步模式的同屏人數"
-help.en = "How many people stand on each walk map: pachanga points first, then your team, then bank players. Fewer: smoother. From the next walk."
-help.es = "Cuántas personas hay en cada mapa de paseo: primero pachangas, luego tu equipo y luego el banco. Menos: más fluido. Desde el próximo paseo."
-help.fr = "Combien de personnes sur chaque carte de promenade : pachangas, puis ton équipe, puis la banque. Moins : plus fluide. Dès la prochaine."
-help.de = "Wie viele Personen auf jeder Spazierkarte stehen: erst Pachangas, dann dein Team, dann die Bank. Weniger: flüssiger. Ab dem nächsten Mal."
-help.it = "Quante persone su ogni mappa di passeggiata: prima le pachanga, poi la squadra, poi la banca. Meno: più fluido. Dalla prossima."
-help.pt = "Quantas pessoas em cada mapa de passeio: primeiro pachangas, depois a equipa, depois o banco. Menos: mais fluido. A partir do próximo."
-help.ja = "散策マップごとの人数。パチャンガの地点、自分のチーム、バンクの選手の順に表示。少ないほど軽い。次の散策から。"
-help.zh_hans = "每张漫步地图上的人数：先是友谊赛点，然后是你的队伍，再是球员库的球员。越少越流畅。下次漫步起生效。"
-help.zh_hant = "每張漫步地圖上的人數：先是友誼賽點，然後是你的隊伍，再是球員庫的球員。越少越流暢。下次漫步起生效。"
-parent = "mod_options.game_settings"
-values = [40, 60, 80, 100, 120, 150, 200, 250, 300]
-default = 120
-order = 118
-category = "category_camera_interface"
+category_key = "mod_options.category_interface"
 
 # Shared seiyu: different characters with the same Japanese voice actor share the technique, keshin and armour shouts
-# they lack: the voice families of Characters/shared_seiyu_voices.toml, gated `if_option = "shared_seiyu_voices"`
+# they lack: the voice families of Content/Characters/shared_seiyu_voices.toml, gated `if_option = "shared_seiyu_voices"`
 # (docs/internal/types/sound.md «Voice family»). The voice banks are built at the start.
 [[add]]
 id = "shared_seiyu_voices"
@@ -1123,16 +1319,16 @@ label.es = "Seiyu compartido"
 label.fr = "Seiyû partagé"
 label.de = "Gemeinsamer Seiyu"
 label.it = "Seiyu condiviso"
-label.pt = "Seiyu partilhado"
+label.pt = "Seiyu compartilhado"
 label.ja = "共通の声優"
 label.zh_hans = "共同声优"
 label.zh_hant = "共同聲優"
 help.en = "Characters with the same Japanese voice actor share the special move shouts one of them lacks."
 help.es = "Personajes con el mismo seiyu japonés comparten los gritos de supertécnica que le faltan a uno de ellos."
-help.fr = "Les personnages au même doubleur japonais partagent les cris de supertechnique qui manquent à l'un d'eux."
+help.fr = "Les personnages au même doubleur japonais partagent les cris de technique spéciale qui manquent à l'un d'eux."
 help.de = "Figuren mit demselben japanischen Sprecher teilen die Spezialtechnik-Rufe, die einer von ihnen nicht hat."
-help.it = "I personaggi con lo stesso doppiatore giapponese condividono le urla di supertecnica che mancano a uno di loro."
-help.pt = "Personagens com o mesmo dobrador japonês partilham os gritos de supertécnica que faltam a um deles."
+help.it = "I personaggi con lo stesso doppiatore giapponese condividono le urla di tecnica speciale che mancano a uno di loro."
+help.pt = "Personagens com o mesmo dublador japonês compartilham os gritos de técnica especial que faltam a um deles."
 help.ja = "同じ声優の別キャラクター同士で、片方にない必殺技の叫びを共有します。"
 help.zh_hans = "由同一位日语声优配音的不同角色，共享其中一方缺少的必杀技喊声。"
 help.zh_hant = "由同一位日語聲優配音的不同角色，共享其中一方缺少的必殺技喊聲。"
@@ -1147,23 +1343,32 @@ category_key = "mod_options.category_audio"
 lineup = 11
 # Skill category (1 shoot, 2 dribble, 3 block, 4 catch) -> position (1 GK, 2 FW, 3 MF, 4 DF).
 positions = { "1" = 2, "2" = 3, "3" = 4, "4" = 1 }
+# Skill category -> the position of each opponent seat in turn (the last one for the seats past the list): a shot faces
+# the keeper, then defenders; a dribble a defender; a block and a catch a forward. The keeper's seat (1) wears the keeper
+# kit. Every performer is a field player of the active squad, never a coach or manager.
+opponent_positions = { "1" = [1, 4], "2" = [4], "3" = [2], "4" = [2] }
 # Prefer a player whose card learns the move.
 prefer_learners = true
 # Plays only while one of need_any_menu is open and none of off_with_menus.
 need_any_menu = ["team_dock_common_top_menu", "soccer_top_menu"]
 off_with_menus = ["chronicle_mode_top_menu", "team_dock_menu_rpg_battle"]
-# Menus hidden while the cut-in plays; header layers hidden in bar_menus.
-hide_menus = ["ability_list_menu", "sub_window", "item_filter_menu", "ability_learning_board_menu", "personal_plate_menu", "team_dock_formation_menu", "soccer_formation_menu", "soccer_team_dock_menu", "team_dock_common_top_menu", "soccer_top_menu"]
-bar_menus = ["team_dock_common_top_menu", "soccer_top_menu", "soccer_team_dock_menu"]
-bar_layers = ["mainmenu90_01_header", "mainmenu90_03_header_rank", "mainmenu90_31_doc_item", "mainmenu90_05_content_guide_line01", "mainmenu90_06_content_guide_line03", "mainmenu01_06_base_button_guide"]
+# Menus hidden while the cut-in plays; header layers hidden in bar_menus. rpg_info_window = the field HUD a menu scene
+# keeps under its menus (the day badge «MIÉ» rpg00_07_weekday_timezone_guide, the minimap and its button guides).
+hide_menus = ["ability_list_menu", "sub_window", "item_filter_menu", "ability_learning_board_menu", "personal_plate_menu", "team_dock_formation_menu", "soccer_formation_menu", "soccer_team_dock_menu", "team_dock_common_top_menu", "soccer_top_menu", "rpg_info_window"]
+bar_menus = ["team_dock_common_top_menu", "soccer_top_menu", "soccer_team_dock_menu", "rpg_info_window"]
+bar_layers = ["mainmenu90_01_header", "mainmenu90_03_header_rank", "mainmenu90_31_doc_item", "mainmenu90_05_content_guide_line01", "mainmenu90_06_content_guide_line03", "mainmenu01_06_base_button_guide", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide", "team00_40_change_page_guide", "rpg00_01_minimap", "rpg00_02_purpose", "rpg00_02s_purpose", "rpg00_03_progress_gauge", "rpg00_05_menu_button_guide", "rpg00_05t_kizuna_town_menu_button_guide", "rpg00_05tm_change_time_zone_menu_button_guide", "rpg00_05t_rpg_areamap_button_guide", "rpg00_07_weekday_timezone_guide", "rpg00_08_inacode_button_guide", "rpg10_02_talkicon_off_screen"]
+# Layers of the list screen hidden while the cut-in plays (every shown instance): the whole-menu hide leaves them drawn.
+# The move card, the list's own button guide (its base and the entries, instances of mainmenu01_07_button_guide:
+# «Filtro», «Buscar», «Previsualizar»), its return arrow, its help band and its page guide (the page dots).
+list_layers = ["team02_02_skill_detail_info", "mainmenu01_06_base_button_guide", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide", "mainmenu90_05_content_guide_line01", "team00_40_change_page_guide"]
 # Menu and layer that hold the performer's model.
 carrier_menu = "chara_model_only_view_menu"
 carrier_layer = "rpg99_99_chara_model_only_view"
+# Layer of the carrier menu whose instances hold the rest of the cast (partners, opponents, the ball, keshins); its
+# count is the add_layer of tech_preview.toml (seats past it are not held).
+cast_layer = "basicqol_tp_cast"
 # Backdrop craft object behind the cut-in; "" = none.
 backdrop = "bg10000"
-# Prompt offset on the card (menu px, x right / y up).
-hint_x = 0
-hint_y = 0
 # Fades (s), longest wait for the model (frames) and for the cut-in (s).
 fade_s = 0.3
 bgm_fade_s = 0.5
@@ -1242,34 +1447,10 @@ team_page_min_players = 11
 tie_break = "id"
 # The «where to get him» window of a locked player: at most this many places, then «and N more» (owner 2026-11-30).
 source_lines = 5
-# The filter window's player-fact categories, after its own tabs (teams, position, element, gender), in this order.
-# category = the category's name in the selection (letters only); facts = its rows: "owned" (in the club / not yet)
-# or a VRFW.chara_facts kind (docs/framework/chara-filter-tab.md); tab = a window tab whose rows it joins, under a
-# separator line; without `tab` it is a tab of its own: text = the tab's name (a text key), icon = its icon (a sprite
-# of icon_list_tab_filter.g4tx, its "_off" twin unfocused), symbol = the window's background symbol (win07_01.g4tx).
-# A category with no rows (no mod declares an archetype tag) gives no tab.
-[[config.album.filter_facts]]
-category = "build"
-facts = "body_build"
-tab = "gender"
-[[config.album.filter_facts]]
-category = "owned"
-facts = "owned"
-text = "BasicQOL.Album.FilterClub"
-icon = "icon_list_tab_filter14"
-symbol = "filter_symbol14"
-[[config.album.filter_facts]]
-category = "tags"
-facts = "passive_tags"
-text = "BasicQOL.Album.FilterTags"
-icon = "icon_list_tab_filter08"
-symbol = "filter_symbol08"
-[[config.album.filter_facts]]
-category = "mods"
-facts = "mods"
-text = "BasicQOL.Album.FilterMods"
-icon = "icon_list_tab_activity04"
-symbol = "filter_symbol11"
+# The «Equipo» tab's team rows (the players' row list, one team a row): the crest's size in screen pixels, in the
+# row's face place.
+[config.album.team_rows]
+crest = 46
 
 [config.album_unlock]
 # What reveals a player of the album (a locked row shows «???»: no name, face, plate or team), kept per save:
@@ -1304,6 +1485,18 @@ scan_every_ms = 60000
 # microphone sits on the right and the tags to its left.
 shout = 5
 
+[config.move_frame]
+# The focus frames of the move rows (VRFW.move_frame): this mod raises the badge strip over the row's top edge
+# (Features/SkillsMenu/skills_menu.toml), so the frame of each game frame below rises in a tab round the badges. Its
+# frames for 0, 1, 2 and 3 badges are the sprites of Features/SkillsMenu/move_frame/image.toml.
+frames = ["sp_list_focus01", "sp_list_focus02", "sp_list_focus03", "sp_list_focus04"]
+
+[config.move_frame.badges]
+sp_list_focus01 = ["basicqol_sp_list_focus01_badges0", "basicqol_sp_list_focus01_badges1", "basicqol_sp_list_focus01_badges2", "basicqol_sp_list_focus01_badges3"]
+sp_list_focus02 = ["basicqol_sp_list_focus02_badges0", "basicqol_sp_list_focus02_badges1", "basicqol_sp_list_focus02_badges2", "basicqol_sp_list_focus02_badges3"]
+sp_list_focus03 = ["basicqol_sp_list_focus03_badges0", "basicqol_sp_list_focus03_badges1", "basicqol_sp_list_focus03_badges2", "basicqol_sp_list_focus03_badges3"]
+sp_list_focus04 = ["basicqol_sp_list_focus04_badges0", "basicqol_sp_list_focus04_badges1", "basicqol_sp_list_focus04_badges2", "basicqol_sp_list_focus04_badges3"]
+
 # Configurable passives: the tunables of the VRFW passive configuration service (docs/framework/passive-config.md) BasicQOL turns on.
 [config.passives]
 # Passive slots a card may configure, 1 to 5 (a player has 3 archetype slots, a coach or manager 5); more configured
@@ -1315,14 +1508,14 @@ unlock = "all"
 always_unlocked = true
 # The same passive may be chosen in several slots of a player.
 allow_duplicates = true
-# The passive editor (Characters/Passives/Patches/passives): the most list rows on screen, the characters of a description that fit one
+# The passive editor (Features/PassiveEditor/Patches/passives): the most list rows on screen, the characters of a description that fit one
 # line of a list row (a CJK character counts as 2), and the frames the player plate has to take an editor request.
 editor_max_rows = 9
 editor_line_width = 58
 editor_take_frames = 90
 
 [config.formation_card_spread]
-# The formation card spread (VRFW.card_layout.spread, Interface/SmallCards/Patches/all), on every screen that draws a formation:
+# The formation card spread (VRFW.card_layout.spread, Features/SmallCards/Patches/all), on every screen that draws a formation:
 # when two pitch cards overlap they move apart, sideways first, then stacked in rows; each round shrinks them by
 # scale_step down to smallest_scale. Layout px at card scale 1, y up.
 gap = 6.0
@@ -1335,18 +1528,58 @@ margin_side = 46.0
 margin_top = 16.0
 margin_bottom = 58.0
 
-[config.school_overhead]
-# The South Cirrus school's view from above (Select on the school grounds; the SchoolHub folders (`<kind>/SchoolHub/`), docs/framework/field-overhead.md).
-# Camera height above the ring (metres), how far it looks down (degrees below the horizontal, 30..85) and its field of
-# view (degrees); the seconds the camera takes to rise and to come back down.
-height = 45.0
-pitch = 70.0
-fov = 45.0
-rise_seconds = 0.8
-# How fast the ring moves at a full stick (metres per second), its radius on the ground (metres) and its colour (0-255).
-cursor_speed = 18.0
-ring_radius = 1.2
-ring_colour = [80, 200, 255]
+[config.player_level_badge]
+# The level badge on the player cards (Features/SmallCards/PlayerLevelBadge, on the quad of the retail Chronicle level
+# sync plate cmn01_26_level_sync_icon), as shares of the card it rides. The card's size is the card layout's declared
+# size (VRFW.card_layout.card_size: Features/SmallCards/cards.toml and bank.toml), the small card's from the ratio of
+# the card's two touch boxes; the plate's from its own quad. The plate is width_share of the card wide, past_right_share
+# of it past the card's right edge and over_top_share of its height over the card's top edge, then lowered by
+# lower_share of the card's height («Propuesta A»: the badge's centre on the card's right edge, a tenth of the card
+# lower than the top-edge seat).
+width_share = 0.36
+past_right_share = 0.5
+over_top_share = 0.45
+lower_share = 0.1
+# The badge's colour: the contrast colour of the menus, read on every card fill (no per-frame call): the served
+# theme's palette key `colour_key` (CMND_VRFW_THEME_COLOR), else the value of the row `colour_row` (VRFW «Contrast
+# colour», the colour the dark theme is built with). The sprites are white, so the tint (the plate's material colour)
+# is the colour itself.
+colour_key = "accent"
+colour_row = "theme_engine.ui_accent"
+# The badge draws this many steps above its card's draw priority, read at each fill and kept when the game changes
+# the card's (the game's own step for a piece over its parent: the user title over its name plate).
+priority_above_card = 1
+# The name plate under the card (Features/SmallCards/PlayerLevelBadge, name_plate.toml): BasicQOL's flat plate in the
+# badge's look and colour, the same width for every player, name_plate_width_share of the card wide and the badge's
+# height, centred across the card, name_plate_below_share of its height under the card's bottom edge (owner 2026-12-04:
+# just under the element and position badges, which reach the large card's bottom edge; 0.5 = centred on the edge).
+name_plate_width_share = 0.875
+name_plate_below_share = 0.75
+# The name on it: its text box name_height_share of the plate's height tall, squeezed across (never cut) when wider than
+# name_width_share of the plate's width; drawn name_above_plate steps above its plate.
+name_width_share = 0.9
+name_height_share = 0.8
+# The row that picks what the cards show (card_level_name, read at every card fill): the level badge from the value
+# badge_from_value up, the name plate and its name from name_from_value up.
+show_row = "BasicQOL.card_level_name"
+badge_from_value = 1
+name_from_value = 2
+name_above_plate = 1
+
+# BasicQOL's flat badge (docs/mods/basicqol.md): the skill board's level badge and the player level badge. Drawn at 4x
+# and shrunk: corners of radius 6, a shadow of 20 % two rows down, the lock glyph of the skill board badge.
+[defaults.image.style.basicqol_badge_corners]
+ops = [{ op = "round_corners", radius = 24 }]
+
+[defaults.image.style.basicqol_badge_shadow]
+ops = [{ op = "fill", rgb = [0, 0, 0] }, { op = "alpha_scale", mul = 1, div = 5 }]
+
+[defaults.image.style.basicqol_badge_lock_glyph]
+ops = [{ op = "crop", box = [13, 5, 55, 44] }, { op = "resize", size = [31, 29] }]
+
+# The player level badge's body: white, so the tint the badge script sets (the contrast colour) shows as it is.
+[defaults.image.style.basicqol_level_badge_body]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [255, 255, 255] }]
 
 # The rows and settings of StoppageTime.
 # Stoppage Time: its settings (read by scripts\stoppage_time.lua at the start; restart the game after a change).

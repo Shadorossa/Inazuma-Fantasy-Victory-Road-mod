@@ -1,0 +1,199 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Clawd, the small orange pixel creature of Claude Code (owner 2026-12-07, his own team): the mascot made 3D as voxels
+# (orange body block, two black eyes, arm stubs, four legs), Jibanyan's height on Jibanyan's skeleton, so Jibanyan's pose
+# remap for the short legs fits him. His own body (model row with force_kit 1: no team kit replaces it), built in the
+# scratch repo by the voxel_small_body recipe (boxes rigid on their joints, eyes painted on the eye patch, no mouth).
+# Owner: midfielder, forest, dribble moves, a joke own passive. PROVISIONAL (owner to confirm): stats, moves, tags and
+# the passive's effect and texts. The game has no pass special moves (move categories: shot, dribble, block, catch), so
+# his «pass» moves are the dribbles made of passes between two players (Dual Pass, Field of Force).
+[[add]]
+id = "clawd"
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
+order = 318
+name = { all = "Clawd", ja = "クロード" }
+short = { all = "Clawd", ja = "クロード" }
+upper = "CLAWD"
+description = { all = """
+The little orange pixel creature of Claude Code,
+out of the terminal and onto the pitch.""", es = """
+La pequeña criatura naranja de píxeles de Claude Code,
+salida de la terminal al terreno de juego.""", fr = """
+La petite créature orange en pixels de Claude Code,
+sortie du terminal pour fouler le terrain.""", de = """
+Das kleine orange Pixelwesen von Claude Code,
+aus dem Terminal direkt auf den Platz.""", it = """
+La piccola creatura arancione in pixel di Claude Code,
+uscita dal terminale per scendere in campo.""", pt = """
+A pequena criatura laranja de pixels do Claude Code,
+saída do terminal direto para o campo.""", ja = """
+Claude Codeの[小/ちい]さなオレンジ[色/いろ]のドット[生物/せいぶつ]。
+ターミナルを[飛/と]び[出/だ]してピッチへ！""", zh_hans = """
+Claude Code的橙色像素小生物，
+从终端里跑上了球场。""", zh_hant = """
+Claude Code的橙色像素小生物，
+從終端裡跑上了球場。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_fantasy"  # crc32("evt_belong_team_fantasy"): the bank's Fantasy tab
+
+[add.new_model]
+from = "c05029720"
+[add.new_model.cells]
+skeleton_path = "_face/90_FANTASY/c90830000/c90830000.objbin"
+body = "c90830000_body"  # crc32("c90830000_body"), body.toml beside this file
+head_mesh_path = "_face/90_FANTASY/c90830000/c90830000.g4md"
+clothes = "u90830000_10"  # crc32("u90830000_10"), c90830000_Clawd.looks.toml beside this file
+shoes = 0
+gloves = 0
+force_kit = 1
+skin_color = "#D97757"  # his orange: the colour the menu tints the neck of the kit bust.
+
+[[add.cards]]
+from = "c05029720"  # template: Luke Triton's card
+order = 318
+element = "forest"
+position = "mf"
+rank = 3
+growth = "normal"
+# PROVISIONAL: a thinker-dribbler midfielder, the card total of the Fantasy tab's Legendaries (1837, Komashura's and Shogunyan's)
+stats = { kick = 215, control = 300, technique = 290, pressure = 200, physical = 170, intelligence = 330, agility = 232, luck = 100, freedom = 0 }
+moves = [  # PROVISIONAL
+    { move = "who10110", level = 1 },                     # Matrix Eye (dribble, forest, 360)
+    { move = "who00310", level = 20 },                    # Dual Pass (dribble with a teammate's pass, forest, 440)
+    { move = "who00480", level = 38 },                    # Field of Force (dribble with a teammate's pass, forest, 540)
+    { move = "who01290", level = 60 },                    # Psi Arrow (dribble, forest, 640)
+  ]
+
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"   # the tags are VictoryRoadDeluxe's
+
+[[add.embed.VRFW.CharacterTags]]
+character = "InazumaFantasy.clawd"
+tags = ["brain", "trickster"]  # PROVISIONAL
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01); his archetype tags above are always read (owner 2026-12-03).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Clawd: Thinking… (PROVISIONAL, owner to approve) — he thinks through the 1st half; in the 2nd half his dribble technique power +6 %
+[[add.embed.add]]
+id = "c90830000_thinking"
+blocks = ["clawd_half_2", "clawd_techniquepower_self_dribble_6", "clawd_card_c90830000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.clawd"
+passive = "c90830000_thinking"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Clawd: Thinking…
+[[add.embed.VRFW.Half]]
+id = "clawd_half_2"
+halves = [2]
+
+[[add.embed.VRFW.TechniquePower]]
+id = "clawd_techniquepower_self_dribble_6"
+value = 6
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "clawd_card_c90830000"
+passive = "own_c90830000"
+unlock = "always"
+
+# Clawd's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them. His
+# orange is his hair colour on the head and on the eye patch alike; his black eyes are his iris and are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90830000"
+head = "_face/90_FANTASY/c90830000/c90830000.g4tx"
+hair = "#D97757"
+face = "#D97757"
+iris = "#141414"
+skin = "#D97757"
+# The painted zones of his head: the orange only, as the hair colour on both textures, so the eye patch matches the head.
+zones = { face = "c90830000_face.png", hair = "c90830000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90830000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Thinking…[C]\\n1st half: thinking. 2nd half:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Pensando…[C]\\n1.ª parte: pensando. 2.ª parte:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Réflexion…[C]\\n1re mi-temps : il réfléchit. 2e mi-temps :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Denkt nach…[C]\\n1. Halbzeit: denkt nach. 2. Halbzeit:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Sto pensando…[C]\\n1º tempo: pensa. 2º tempo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Pensando…[C]\\n1.º tempo: pensando. 2.º tempo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]考え中…[C]\\n前半：考え中。後半：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]思考中…[C]\\n上半场：思考中。下半场：\\n[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]思考中…[C]\\n上半場：思考中。下半場：\\n[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+# Clawd: the human hip height of any animation (matches, cut-ins) mapped to his short legs (his skeleton is Jibanyan's, so the
+# map is Jibanyan's): small sway scaled, a crouch stays above the floor, big jumps keep their full height. The spine bends half
+# as much so his body block does not fold. His arm stubs stand out of the sides of his body block on the shoulder and upper
+# arm joints, far from the arm's root: they keep a quarter of every arm swing, so they wave at his sides instead of
+# sweeping through his body. The marker is a joint that only his skeleton has.
+[[add.embed]]
+type = "VRFW.Character.PoseRemap"
+schema = 1
+
+[[add.embed.add]]
+id = "clawd"
+skeleton_joint = "c90830000_anchor"
+
+[[add.embed.add.joint]]
+name = "c_c_1_0"
+translation_y = [[-0.3, 0.4558], [-0.233, 0.4564], [-0.166, 0.4573], [-0.099, 0.4585], [-0.032, 0.4599], [0.035, 0.4618], [0.102, 0.4643], [0.169, 0.4674], [0.236, 0.4715], [0.303, 0.4767], [0.369, 0.4834], [0.436, 0.4921], [0.503, 0.5033], [0.553, 0.5128], [0.603, 0.5223], [0.653, 0.5318], [0.703, 0.5413], [0.753, 0.5511], [0.803, 0.5624], [0.853, 0.5764], [0.903, 0.5942], [0.953, 0.6165], [1.003, 0.6437], [1.053, 0.676], [1.103, 0.7131], [1.153, 0.7547], [1.203, 0.8001], [1.253, 0.8483], [1.303, 0.898], [1.353, 0.948], [1.403, 0.998], [1.453, 1.048], [1.503, 1.098], [1.553, 1.148], [1.603, 1.198], [1.653, 1.248], [1.703, 1.298], [2.503, 2.098], [4.503, 4.098], [8.503, 8.0981]]
+
+[[add.embed.add.joint]]
+name = "c_c_1_1"
+rotation_keep = 0.5
+rest_rotation = [-0.0235733, -0.0, 0.0, 0.9997221]
+
+[[add.embed.add.joint]]
+name = "l_s_1_0"
+rotation_keep = 0.25
+rest_rotation = [0.0234566, 0.00234964, -0.09935097, 0.9947731]
+
+[[add.embed.add.joint]]
+name = "r_s_1_0"
+rotation_keep = 0.25
+rest_rotation = [0.0234566, -0.00234964, 0.09935097, 0.9947731]
+
+[[add.embed.add.joint]]
+name = "l_a_1_0"
+rotation_keep = 0.25
+rest_rotation = [0.0, -0.000006957571, 0.09937876, 0.9950497]
+
+[[add.embed.add.joint]]
+name = "r_a_1_0"
+rotation_keep = 0.25
+rest_rotation = [0.0, 0.000006957571, -0.09937876, 0.9950497]

@@ -1,0 +1,48 @@
+type = "VRFW.Animation"
+schema = 2
+owner = "match"
+# Effortless save cut-in: the retail one-hand catch ev74_01140 on the keeper scene ev71_31010, for every body type.
+
+[[add]]
+id = "effortless_save"
+base = "BasicQOL.keeper_save_scene"
+game_id = "ev71_80030"
+sound = "ev74_01140"
+cuts = [
+    { from = "ev74_01140", cut = "c0100", body = "c000401" },
+    { from = "ev74_01140", cut = "c0200", body = "c000401" },
+]
+
+[[VRFW.AnimationReach]]
+event = "effortless_save"
+cut = "c0020"
+bone = "l_wph_1_0"
+rig = "c000401"
+frames = [21, 136]
+
+[[VRFW.AnimationReach.embed]]
+type = "VRFW.Effect"
+schema = 1
+# Impact effect of the effortless save: the retail object ev74011400 on ev71_80030.
+
+[[VRFW.AnimationReach.embed.VRFW.EffectEventEffect]]
+event = "ev71_80030"
+object = "ev74011400"
+cut = "c0020"
+clips = { c0020 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationReach.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+# A save without a move from a shot that took at most 15 % of the gauge plays the effortless save cut-in.
+
+[[VRFW.AnimationReach.embed.VRFW.HissatsuKeeperScene]]
+save = "effortless_save"  # event ev71_80030 (Animations/effortless_save.toml of this part)
+max_gauge_damage = 0.15  # the shot took at most 15 % of the keeper's full gauge
+keeper_save = ["front", "low"]
+
+# a stable key for the game event this file clones (no game move or aura command owns it)
+[[VRFW.AnimationEventName]]
+id = "keeper_save_scene"
+event = "ev71_31010"

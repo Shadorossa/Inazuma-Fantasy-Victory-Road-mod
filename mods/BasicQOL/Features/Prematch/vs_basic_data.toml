@@ -1,0 +1,40 @@
+type = "VRFW.Menu"
+schema = 2
+
+# «Basic data» on the VS route team screens (prematch/vs_basic_data): the formation card of the player cards piece
+# (team00_01_bui_fc.g4pkm) on both coach cards. The players' names are the name plates every card carries
+# (Features/SmallCards/PlayerLevelBadge/name_plate.toml); until 2026-12-04 this file added name plates of its own.
+
+# The own coach card: the small card of the card layout (Features/SmallCards/cards.toml) on the coach layer.
+[[VRFW.MenuObject]]
+name = "basicqol_vs_leader_card"
+from = "team00_01_chara_card_for_soccer"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_01/team00_01.g4pkm" }, values = { 1 = "common/menu/102_team/team00/team00_01/team00_01_bui_fc.g4pkm" } },
+    { parameter = "AttachEffect", match = { 1 = 0x151AA0C6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = 0x8C13F17C, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+    { parameter = "AttachEffect", match = { 1 = 0xDDFA2FB6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = 0x33F44E9A, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+]
+
+# The rival's coach card, the same small card.
+[[VRFW.MenuObject]]
+name = "basicqol_vs_rival_leader_card"
+from = "team00_01_chara_card_for_vsroute"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_01/team00_01.g4pkm" }, values = { 1 = "common/menu/102_team/team00/team00_01/team00_01_bui_fc.g4pkm" } },
+    { parameter = "AttachEffect", match = { 1 = 0x151AA0C6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = 0x8C13F17C, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+    { parameter = "AttachEffect", match = { 1 = 0xDDFA2FB6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = 0x33F44E9A, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_vs_team_menu"
+layer = "team00_01_chara_card_for_leader"
+object = "basicqol_vs_leader_card"
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_vs_enemy_formation_menu"
+layer = "team00_01_chara_card_for_leader"
+object = "basicqol_vs_rival_leader_card"

@@ -1,0 +1,114 @@
+type = "VRFW.Image"
+# BasicQOL: the template bank's own colours (screen art `template_bank`, Features/TeamTemplates/Menus/template_bank): the game
+# does not tint a cmn01_10 quad (CMND_SET_PRIM_COLOR leaves a plain shape white), so each colour is a sprite of this
+# atlas, made by a recipe. A plate colour is a 40 x 40 opaque block whose sprite is the 32 x 32 inside it (no bilinear
+# bleed); the active cell's plate and the focus ring are drawn at their own size, active_w x active_h of options.toml
+# [config.template_bank] (166 x 142), so they show 1:1: until 2026-12-06 they were 64 x 64 shapes stretched 2.6x, the
+# ring's 3 px line came out ~8 px thick and its rounded corners stair-stepped (owner). Keep these sizes equal to
+# active_w x active_h. 4 px between neighbours. The look is the game's:
+# dark slate window and bars, a gold edge and rule, the active cell in gold (the pitch is the team dock's own lineup).
+# To change a colour, change its
+# recipe's rgb.
+schema = 1
+atlas = "#/menu/220_img/basicqol_template_bank/basicqol_template_bank.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "basicqol_template_bank"
+size = [340, 188]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_shade_block"
+size = [40, 40]
+recipe = "basicqol_template_bank_shade_colour"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_shade"
+x = 4
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_window_block"
+x = 44
+size = [40, 40]
+recipe = "basicqol_template_bank_window_colour"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_window"
+x = 48
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_edge_block"
+x = 88
+size = [40, 40]
+recipe = "basicqol_template_bank_edge_colour"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_edge"
+x = 92
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_bar_block"
+x = 132
+size = [40, 40]
+recipe = "basicqol_template_bank_bar_colour"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_bar"
+x = 136
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_active"
+x = 0
+y = 44
+size = [166, 142]
+recipe = "basicqol_template_bank_active_colour"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_template_bank_active_ring"
+x = 170
+y = 44
+size = [166, 142]
+recipe = "basicqol_template_bank_active_ring_colour"
+
+# the veil over the team dock
+[[VRFW.ImageRecipe]]
+id = "basicqol_template_bank_shade_colour"
+canvas = [40, 40]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [0, 0, 0] }]
+
+# the window (dark slate)
+[[VRFW.ImageRecipe]]
+id = "basicqol_template_bank_window_colour"
+canvas = [40, 40]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [24, 30, 44] }]
+
+# the title bar at the window's top
+[[VRFW.ImageRecipe]]
+id = "basicqol_template_bank_bar_colour"
+canvas = [40, 40]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [14, 18, 28] }]
+
+# the active template's cell: a gold plate (drawn see-through); the focused cell's gold ring (the cursor), its line as
+# thin as the game's tile cursor (vs01_43 _enjoy_list_base01_ol at the grid's scale)
+[[VRFW.ImageRecipe]]
+id = "basicqol_template_bank_active_colour"
+canvas = [166, 142]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [214, 170, 82] }, { op = "round_corners", radius = 16 }]
+
+[[VRFW.ImageRecipe]]
+id = "basicqol_template_bank_active_ring_colour"
+canvas = [166, 142]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [240, 200, 100] }, { op = "round_corners", radius = 16 }, { op = "outline", width = 2, rgb = [240, 200, 100], hollow = true }]
+
+# the window's edge and the gold rule under the title bar
+[[VRFW.ImageRecipe]]
+id = "basicqol_template_bank_edge_colour"
+canvas = [40, 40]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [214, 170, 82] }]

@@ -10,8 +10,6 @@ fly.SHOTS = {@crc:evt_cam_fly_01@, @crc:evt_cam_fly_02@, @crc:evt_cam_fly_03@, @
 -- Camera types of CMND_CHANGE_SOCCER_CAMERA_TYPE: the game's chase camera, an event camera shot.
 fly.CHASE_CAMERA = 0
 fly.EVENT_CAMERA = 21
--- Unnamed game command: frame seconds of the menu timers.
-fly.FRAME_SECONDS = 1549797111
 fly.running = false
 fly.shot = 0
 fly.time = 0
@@ -49,7 +47,7 @@ function fly.tick()
   if not fly.running then
     return
   end
-  fly.time = fly.time + (funcLuaCommand(fly.FRAME_SECONDS) or 0)
+  fly.time = fly.time + (funcLuaCommand(VRFW.commands.FRAME_SECONDS) or 0)
   if fly.time >= fly.shot_seconds then
     fly.next()
   end

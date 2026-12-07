@@ -6,15 +6,14 @@ BasicQOL = BasicQOL or {}
 BasicQOL.cutin_skip = BasicQOL.cutin_skip or {}
 local cutin = BasicQOL.cutin_skip
 cutin.MOD = "BasicQOL"
-cutin.INPUT = @crc:CMND_CHECK_INPUT_CMD@
 cutin.KEY = @crc:CMD_BASICQOL_CUTIN_SKIP@
-cutin.CONTROLLERS = {@crc:EVENT_CTRL_VISUAL@, @crc:EVENT_CTRL_TALK@, @crc:EVENT_CTRL_RPG_FUNC@}
+-- The event controllers the key is asked on, each as its own control list (BasicQOL.menu_key.held).
+cutin.CONTROLLERS = {{@crc:EVENT_CTRL_VISUAL@}, {@crc:EVENT_CTRL_TALK@}, {@crc:EVENT_CTRL_RPG_FUNC@}}
 cutin.SKIP = @crc:CMND_BASICQOL_CUTIN_SKIP@
 cutin.NOTE = @crc:CMND_BASICQOL_CUTIN_SKIP_NOTE@
 cutin.ASK_AGAIN = 2
--- Unnamed game commands: is the game paused; frame seconds.
+-- Unnamed game command: is the game paused.
 cutin.PAUSED = 3618071757
-cutin.FRAME_SECONDS = 2839043456
 -- Seconds after the pause closes before a press counts (its confirm press is not a skip).
 cutin.AFTER_PAUSE_SECONDS = 0.25
 cutin.quiet = 0
@@ -28,9 +27,8 @@ end
 
 -- The index in CONTROLLERS of the event controller answering the skip key, 0 when none does.
 function cutin.pressed()
-  for index, controller in ipairs(cutin.CONTROLLERS) do
-    local on = VRFW.host.command(cutin.INPUT, controller, cutin.KEY)
-    if on == true then
+  for index, controls in ipairs(cutin.CONTROLLERS) do
+    if BasicQOL.menu_key.held(cutin.KEY, controls) then
       return index
     end
   end
@@ -54,7 +52,7 @@ function cutin.step()
     return
   end
   if cutin.quiet > 0 then
-    cutin.quiet = cutin.quiet - (funcLuaCommand(cutin.FRAME_SECONDS) or 0)
+    cutin.quiet = cutin.quiet - (funcLuaCommand(VRFW.commands.EVENT_FRAME_SECONDS) or 0)
     return
   end
   local controller = cutin.pressed()
@@ -67,9 +65,9 @@ function cutin.step()
   cutin.ask_again = answer == cutin.ASK_AGAIN
 end
 
--- frame-calls: polls the skip key on three event controllers each Step, after the pause read: no engine input
--- event yet (native input event follow-up); the skip itself is asked only on a press, the press check's note only in
--- the frames VRFW.input_news reports a change.
+-- frame-calls: reads the pause each Step; the skip key on three event controllers is asked of the game only on input
+-- news (BasicQOL.menu_key), the skip itself only on a press, the press check's note only in the frames
+-- VRFW.input_news reports a change.
 VRFW.host.wrap_once("Step", "BasicQOL.cutin_skip", function(prev_step)
   local r = prev_step()
   local ok, err = pcall(cutin.step)

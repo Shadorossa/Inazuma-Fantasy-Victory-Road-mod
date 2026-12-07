@@ -1,0 +1,27 @@
+type = "VRFW.Menu.ThemeRule"
+schema = 1
+theme = "dark"
+# the template bank's own colours: the window and its title bar take the theme's colours, the gold edge and active
+# cell and the veil keep theirs (the two panels are the game's bank list base, the pitch the team dock's lineup)
+include = ["dx11/menu/220_img/basicqol_template_bank"]
+
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_template_bank_window*"
+class = "bg"
+file = "basicqol_template_bank/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_template_bank_bar*"
+class = "surface"
+file = "basicqol_template_bank/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_template_bank_active*"
+class = "keep"
+file = "basicqol_template_bank/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_template_bank_shade*"
+class = "keep"
+file = "basicqol_template_bank/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_template_bank_edge*"
+class = "keep"
+file = "basicqol_template_bank/"

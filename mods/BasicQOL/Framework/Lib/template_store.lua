@@ -1,5 +1,7 @@
 -- Team templates of one save slot: the list 1..count, the game's docks holding some of them, the others stored.
--- Pure helpers over the words of team sets and the stored file format (team_templates.bin, byte-compatible with 0.3.1).
+-- Pure helpers over the words of team sets and the stored document (team_templates.json: each member place by card id,
+-- so a fold of cards follows it; the framework makes it once from the team_templates.bin of 0.3.x / 0.4.x,
+-- VRFW.save.older_store, docs/mods/basicqol.md B4).
 local B = VRFW.bytes
 
 local S = {}
@@ -36,15 +38,13 @@ S.FLAG_TEAMS = 2
 -- Words of one team set, and of the TeamInfo records a swap copies (the set's story flag after them stays).
 S.WPD = S.SET_SIZE / 4
 S.TEAM_WORDS = S.TEAMS * S.TEAM_SIZE / 4
--- Bytes of the identity (chara_param, get order) of every member slot of one set.
-S.IDENT_LEN = S.TEAMS * S.MEMBERS * 8
-
--- The stored file: magic, version, build key, slot, count, fingerprint, docks, then one tagged record per template.
-S.MAGIC = "BQTMPLS\0"
-S.VERSION = 1
-S.HEADER_LEN = 40 + S.DOCKS * 2
+-- Member places of one set (the card list of a stored template holds one card id per place).
+S.PLACES = S.TEAMS * S.MEMBERS
+-- The build key of a document written without one.
 S.ZERO_SHA1 = string.rep("\0", 20)
-local TAG = { EMPTY = 0, STORED = 1, DOCKED = 2 }
+-- The stored document (JSON): its format version, and the content names of a template in it.
+S.DOC_VERSION = 2
+local CONTENT = { empty = true, docked = true, stored = true }
 
 -- The member position byte the game counts in its place groups (RecountTeamInfo).
 local POSITION = { COACH = 0x13, SUPPORT_FIRST = 0x10, SUPPORT_SPAN = 2, BENCH_FIRST = 0x14, BENCH_SPAN = 8 }
@@ -91,7 +91,7 @@ function S.copy(st)
   local c = { slot = st.slot, docks = {}, templates = {}, fingerprint = st.fingerprint, sha1 = st.sha1 }
   for d = 0, S.DOCKS - 1 do c.docks[d] = st.docks[d] end
   for i, t in ipairs(st.templates) do
-    c.templates[i] = { content = t.content, set = t.set, idents = t.idents }
+    c.templates[i] = { content = t.content, set = t.set, cards = t.cards, hex = t.hex }
   end
   return c
 end
@@ -280,72 +280,101 @@ function S.fingerprint(w)
   return VRFW.crc32(table.concat(p))
 end
 
--- The { param, get_order } of handle `h` through `resolve` (false = no live record), once per handle.
-local function cached_ident(cache, resolve, h)
-  local c = cache[h]
+-- `f(key)` once per key: `cache[key]` keeps the answer (false for nil).
+local function cached(cache, f, key)
+  local c = cache[key]
   if c == nil then
-    local a, b = resolve(h)
-    c = a and { a, b or 0 } or false
-    cache[h] = c
+    c = f(key) or false
+    cache[key] = c
   end
   return c
 end
 
---- The identity bytes of every member slot of the `n` sets of `w`, and how many members have no live record.
-function S.idents_of(w, resolve, n)
-  local p, i, missing, cache = {}, 0, 0, {}
+--- The card id text of member place `k` of team `t` of set `d` in a card list ("" when the place names no card).
+function S.card_at(cards, d, t, k)
+  local c = cards[(d * S.TEAMS + t) * S.MEMBERS + k + 1]
+  return type(c) == "string" and c or ""
+end
+
+--- The card id of every member place of the `n` sets of `w` (`card_of(handle)`: the card id the handle plays now, nil
+--- when none; "" for an empty place), and how many members name no card.
+function S.cards_of(w, card_of, n)
+  local out, missing, cache = {}, 0, {}
   for d = 0, n - 1 do
     for t = 0, S.TEAMS - 1 do
       for k = 0, S.MEMBERS - 1 do
         local h = S.member_handle(w, d, t, k)
-        local par, ord = 0, 0
+        local c = ""
         if h ~= 0 then
-          local c = cached_ident(cache, resolve, h)
-          if c then par, ord = c[1], c[2] else missing = missing + 1 end
+          c = cached(cache, card_of, h) or ""
+          if c == "" then missing = missing + 1 end
         end
-        i = i + 1
-        p[i] = B.word_text(par) .. B.word_text(ord)
+        out[#out + 1] = c
       end
     end
   end
-  return table.concat(p), missing
+  return out, missing
 end
 
---- The (chara_param, get order) of every member slot the identity bytes `idents` of one set record, empty slots left out.
-function S.ident_pairs(idents)
-  local out = {}
-  for i = 0, S.TEAMS * S.MEMBERS - 1 do
-    local par, ord = B.read_word(idents, i * 8) or 0, B.read_word(idents, i * 8 + 4) or 0
-    if par ~= 0 and ord ~= 0 then out[#out + 1] = { par, ord } end
-  end
-  return out
+--- The chara_param id and get order of card id text `id`; nil for a personal avatar's id or another text.
+function S.card_parts(id)
+  local p, o = tostring(id):match("^(%x%x%x%x%x%x%x%x):(%d+)$")
+  if not p then return nil end
+  return tonumber(p, 16), tonumber(o)
 end
 
---- Empties every member of the `n` sets of `w` that is no longer the character `idents` recorded; answers the dropped members.
-function S.validate(w, idents, resolve, n)
-  local dropped, cache = {}, {}
+--- Puts every member of the `n` sets of `w` on the card `cards` records for its place (card id texts, "" for none). A
+--- member whose handle still plays its card (`card_of(handle)`) stays; one whose card holds another handle now
+--- (`handle_of(card id)`: a card the box brought back, a copy a fold of cards turned into that card) takes that handle,
+--- in its place and in the team fields (captain, aura places); one whose card the slot no longer has, that names no
+--- card, or whose card already stands in that team is emptied. Answers the emptied members and how many took a handle.
+function S.follow(w, cards, card_of, handle_of, n)
+  local dropped, moved, plays, holds = {}, 0, {}, {}
   for d = 0, n - 1 do
     for t = 0, S.TEAMS - 1 do
+      local new, taken = {}, {}
+      -- the members still on their card first, so a card that moved never takes a place one of them holds
       for k = 0, S.MEMBERS - 1 do
         local h = S.member_handle(w, d, t, k)
-        if h ~= 0 then
-          local off = ((d * S.TEAMS + t) * S.MEMBERS + k) * 8
-          local wp, wo = B.read_word(idents, off) or 0, B.read_word(idents, off + 4) or 0
-          local ok = false
-          if wp ~= 0 or wo ~= 0 then
-            local c = cached_ident(cache, resolve, h)
-            ok = c and c[1] == wp and c[2] == wo or false
-          end
-          if not ok then
-            S.clear_member(w, d, t, k)
-            dropped[#dropped + 1] = { set = d, team = t, slot = k, handle = h, param = wp, order = wo }
+        local card = S.card_at(cards, d, t, k)
+        if h ~= 0 and card ~= "" and cached(plays, card_of, h) == card then
+          new[k] = h
+          taken[h] = true
+        end
+      end
+      for k = 0, S.MEMBERS - 1 do
+        local h = S.member_handle(w, d, t, k)
+        if h ~= 0 and new[k] == nil then
+          local card = S.card_at(cards, d, t, k)
+          local to = card ~= "" and cached(holds, handle_of, card) or false
+          if to and to ~= 0 and not taken[to] then
+            new[k] = to
+            taken[to] = true
+            moved = moved + 1
+          else
+            new[k] = 0
+            dropped[#dropped + 1] = { set = d, team = t, slot = k, handle = h, card = card }
           end
         end
+      end
+      -- one pass over the words, so two members trading handles never undo each other
+      local map = {}
+      for k, v in pairs(new) do
+        local i = wi(d, S.member_off(t, k))
+        if w[i] ~= v then
+          if map[w[i]] == nil then map[w[i]] = v end
+          w[i] = v
+          if v == 0 then w[i + 1] = 0 end
+        end
+      end
+      for off = t * S.TEAM_SIZE + TEAM.aura_slots, t * S.TEAM_SIZE + TEAM.counters - 4, 4 do
+        local v = map[w[wi(d, off)]]
+        if v ~= nil then w[wi(d, off)] = v end
       end
     end
     S.recount(w, d)
   end
-  return dropped
+  return dropped, moved
 end
 
 --- The refusal code of a template change in state `f` ({ slot, blocked_mode, job_pending, online }); nil when it may run.
@@ -359,50 +388,51 @@ function S.check_fence(f)
   return nil
 end
 
-local function u16_text(v)
-  return string.char(band(v, 0xFF), band(math.floor(v / 256), 0xFF))
+-- The hex text of byte string `b`.
+local function hex_of(b)
+  return B.hex_text(b)
 end
 
-local function read_u16(s, off)
-  local a, b = s:byte(off + 1, off + 2)
-  return a + b * 256
+-- True when `hex` is the hex text of one team set.
+local function is_set_hex(hex)
+  return type(hex) == "string" and #hex == S.SET_SIZE * 2 and not hex:find("[^%x]")
 end
 
---- The file bytes of `st` (`sha1`: the 20-byte build key, `fp`: the fingerprint of the docks).
+-- The card id list of document entry `list` (one text per member place); nil when it is not one.
+local function card_list(list)
+  if type(list) ~= "table" or #list ~= S.PLACES then return nil end
+  local out = {}
+  for i = 1, S.PLACES do
+    if type(list[i]) ~= "string" then return nil end
+    out[i] = list[i]
+  end
+  return out
+end
+
+--- The document text of `st` (`sha1`: the 20-byte build key, `fp`: the fingerprint of the docks). A stored template
+--- keeps its team set as hex (cached on the template) and the card id of each member place (`members`, "" for none):
+--- the fold of cards follows those ids (Features/TeamTemplates/card_stores.toml).
 function S.encode(st, sha1, fp)
-  local p = {
-    S.MAGIC, B.word_text(S.VERSION), B.padded(sha1 or "", 20),
-    string.char(st.slot, 0), u16_text(#st.templates), B.word_text(fp or 0),
-  }
-  for d = 0, S.DOCKS - 1 do p[#p + 1] = u16_text(st.docks[d]) end
-  for _, t in ipairs(st.templates) do
+  local docks, templates = {}, {}
+  for d = 0, S.DOCKS - 1 do docks[d + 1] = st.docks[d] end
+  for i, t in ipairs(st.templates) do
     if t.content == "stored" then
-      p[#p + 1] = string.char(TAG.STORED)
-      p[#p + 1] = t.set
-      p[#p + 1] = t.idents
-    elseif t.content == "docked" then
-      p[#p + 1] = string.char(TAG.DOCKED)
+      t.hex = t.hex or hex_of(t.set)
+      templates[i] = { content = "stored", set = t.hex, members = t.cards }
     else
-      p[#p + 1] = string.char(TAG.EMPTY)
+      templates[i] = { content = t.content == "docked" and "docked" or "empty" }
     end
   end
-  local body = table.concat(p)
-  return body .. B.word_text(VRFW.crc32(body))
+  local key = sha1 or ""
+  local text, why = VRFW.json.encode({
+    version = S.DOC_VERSION, build = (#key == 20 and key ~= S.ZERO_SHA1) and hex_of(key) or "", slot = st.slot,
+    fingerprint = fp or 0, docks = docks, templates = templates,
+  })
+  if not text then error("team templates: document not encoded (" .. tostring(why) .. ")") end
+  return text
 end
 
--- The body (without its crc) of a file; nil and why when the magic or the crc is wrong.
-local function checked_body(data)
-  if type(data) ~= "string" or #data < S.HEADER_LEN + 4 or data:sub(1, #S.MAGIC) ~= S.MAGIC then
-    return nil, "not a team template file (magic)"
-  end
-  local body = data:sub(1, #data - 4)
-  if VRFW.crc32(body) ~= B.read_word(data, #data - 4) then
-    return nil, "crc mismatch (file damaged)"
-  end
-  return body
-end
-
--- Why a file of build key `fsha` and slot `fslot` does not belong to `slot` / `sha1`; nil when it does.
+-- Why a store of build key `fsha` and slot `fslot` does not belong to `slot` / `sha1`; nil when it does.
 local function owner_problem(fsha, fslot, slot, sha1)
   if sha1 and fsha ~= sha1 and fsha ~= S.ZERO_SHA1 then
     return "written for another nie.exe (SHA-1 differs)"
@@ -413,39 +443,59 @@ local function owner_problem(fsha, fslot, slot, sha1)
   return nil
 end
 
---- The state of file bytes `data`; nil and why when the file is damaged or belongs to another slot / build.
-function S.decode(data, slot, sha1)
-  local body, bad = checked_body(data)
-  if not body then return nil, bad end
-  local ver = B.read_word(data, 8)
-  if ver ~= S.VERSION then return nil, "unknown version " .. tostring(ver) end
-  local fsha, fslot = data:sub(13, 32), data:byte(33)
-  local problem = owner_problem(fsha, fslot, slot, sha1)
+-- The template of document entry `e` (number `i`); nil and why when it is not one.
+local function template_of(e, i)
+  if type(e) ~= "table" or not CONTENT[e.content] then return nil, "template " .. i .. ": no content" end
+  if e.content ~= "stored" then return { content = e.content } end
+  if not is_set_hex(e.set) then return nil, "template " .. i .. ": bad team set" end
+  local cards = card_list(e.members)
+  if not cards then return nil, "template " .. i .. ": bad member list" end
+  return { content = "stored", set = B.from_hex_text(e.set), cards = cards, hex = e.set:upper() }
+end
+
+--- The state of document text `text`; nil and why when it is damaged or belongs to another slot / build.
+function S.decode(text, slot, sha1)
+  if type(text) ~= "string" then return nil, "no document" end
+  local d, bad = VRFW.json.decode(text)
+  if type(d) ~= "table" then return nil, "not a JSON document (" .. tostring(bad) .. ")" end
+  if d.version ~= S.DOC_VERSION then return nil, "unknown version " .. tostring(d.version) end
+  if type(d.slot) ~= "number" then return nil, "no slot" end
+  local build = (type(d.build) == "string" and #d.build == 40) and B.from_hex_text(d.build) or S.ZERO_SHA1
+  local problem = owner_problem(build, d.slot, slot, sha1)
   if problem then return nil, problem end
-  local count = read_u16(data, 34)
+  if type(d.docks) ~= "table" or #d.docks ~= S.DOCKS or type(d.templates) ~= "table" then return nil, "no docks or templates" end
+  local count = #d.templates
   if count < S.MIN_COUNT or count > S.MAX_COUNT then return nil, "template count " .. count .. " not supported" end
-  local st = { slot = fslot, docks = {}, templates = {}, fingerprint = B.read_word(data, 36), sha1 = fsha }
-  for d = 0, S.DOCKS - 1 do st.docks[d] = read_u16(data, 40 + d * 2) end
-  local p, blen = S.HEADER_LEN, #body
-  for i = 1, count do
-    if p + 1 > blen then return nil, "truncated" end
-    local tag = body:byte(p + 1)
-    p = p + 1
-    if tag == TAG.EMPTY then
-      st.templates[i] = { content = "empty" }
-    elseif tag == TAG.DOCKED then
-      st.templates[i] = { content = "docked" }
-    elseif tag == TAG.STORED then
-      if p + S.SET_SIZE + S.IDENT_LEN > blen then return nil, "truncated" end
-      st.templates[i] = { content = "stored", set = body:sub(p + 1, p + S.SET_SIZE), idents = body:sub(p + S.SET_SIZE + 1, p + S.SET_SIZE + S.IDENT_LEN) }
-      p = p + S.SET_SIZE + S.IDENT_LEN
-    else
-      return nil, "bad template tag " .. tostring(tag)
-    end
+  local st = { slot = d.slot, docks = {}, templates = {}, fingerprint = tonumber(d.fingerprint) or 0, sha1 = build }
+  for k = 1, S.DOCKS do
+    if type(d.docks[k]) ~= "number" then return nil, "bad dock " .. (k - 1) end
+    st.docks[k - 1] = d.docks[k]
   end
-  if p ~= blen then return nil, "trailing bytes" end
+  for i = 1, count do
+    local t, why = template_of(d.templates[i], i)
+    if not t then return nil, why end
+    st.templates[i] = t
+  end
   if not S.is_consistent(st) then return nil, "inconsistent (docked templates)" end
   return st
+end
+
+--- The record text of the team set `set` (bytes) a rival replaced, with the card id of each member place (`cards`).
+function S.encode_rival(set, cards)
+  local text, why = VRFW.json.encode({ version = 1, set = hex_of(set), members = cards })
+  if not text then error("team templates: rival record not encoded (" .. tostring(why) .. ")") end
+  return text
+end
+
+--- The team set bytes and member card ids of rival record text `text`; nil and why when it is not one.
+function S.decode_rival(text)
+  local d, bad = VRFW.json.decode(text)
+  if type(d) ~= "table" then return nil, "not a JSON document (" .. tostring(bad) .. ")" end
+  if d.version ~= 1 then return nil, "unknown version " .. tostring(d.version) end
+  if not is_set_hex(d.set) then return nil, "bad team set" end
+  local cards = card_list(d.members)
+  if not cards then return nil, "bad member list" end
+  return B.from_hex_text(d.set), cards
 end
 
 --- The numbers of the templates stored in `old` that `new` neither stores nor docks.
@@ -467,7 +517,7 @@ function S.heal(st, disk)
   for _, i in ipairs(S.lost(disk, st)) do
     while #st.templates < i do st.templates[#st.templates + 1] = { content = "empty" } end
     local t = disk.templates[i]
-    st.templates[i] = { content = "stored", set = t.set, idents = t.idents }
+    st.templates[i] = { content = "stored", set = t.set, cards = t.cards, hex = t.hex }
     restored[#restored + 1] = i
   end
   return restored

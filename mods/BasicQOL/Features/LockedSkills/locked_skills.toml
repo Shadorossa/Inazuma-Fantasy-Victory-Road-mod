@@ -1,0 +1,9 @@
+type = "VRFW.Game.Code"
+# Locked skills (Features/LockedSkills, docs/mods/basicqol.md B10): the source of a locked technique, asked by
+# Patches/ability_list_menu/950_locked_skills.lua (logic Scripts/locked_skills.lua).
+schema = 2
+
+# (item, move, player status handle) -> learn level (0 = never), shop, Chronicle match, Taisen Route tile
+[[VRFW.Command]]
+name = "CMND_BASICQOL_LOCKED_SKILL_SOURCE"
+handler = "BasicQOL.LockedSkills.Source"

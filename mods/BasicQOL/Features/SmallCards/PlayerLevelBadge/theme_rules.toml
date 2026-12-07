@@ -1,0 +1,24 @@
+type = "VRFW.Menu.ThemeRule"
+schema = 1
+theme = "dark"
+# The player level badges and the name plate (image.toml) are drawn white for the badge script's contrast tint
+# (CMND_MATERIAL_COLOR, Patches/300_player_level_badge.lua): the theme must leave their pixels white. Without a rule
+# `auto` judged them by coverage of their 128 x 60 cell: the 1- and 2-digit bodies cover under half of it (line art,
+# kept), the 3-digit, locked and name plate bodies more (a light plate -> `surface`, the dark card colour), so the
+# tint multiplied a dark plate and a level of 100+ showed an untinted dark badge (owner 2026-12-05).
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_player_level_badge*"
+class = "keep"
+file = "20_cmn/cmn01/cmn01_26/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "basicqol_player_name_plate*"
+class = "keep"
+file = "20_cmn/cmn01/cmn01_26/"
+# The skill board's level / lock badge (SkillsMenu/skill_board_badge/image.toml: BasicQOL's redraw of team13_26b
+# lv_lock_base01 / 02, the atlas's only two lv_lock_base sprites) keeps the colours BasicQOL drew: `auto` read the grey
+# pill (#3C3C3C, 60 % of its 152 x 52 cell) as a `panel` and turned it the theme's #1C1C1C, nearly the dark page
+# behind it; the green pill is colourful art and stayed. One rule keeps both.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "lv_lock_base0*"
+class = "keep"
+file = "102_team/team13/team13_26b/"

@@ -2,7 +2,7 @@
 -- BasicQOL match HUD, shot chain prompt (soccer_zone_menu): the game's shot chain telop (the retail picture of each
 -- language: «chance» on the shooter's side, «alert» on the rival's) becomes a small line right under the move name
 -- banner of the shot chain strip, left-aligned with it, on a soft dark backing (the added layer of
--- Match/Presentation/ChainPrompt), so it no longer covers the duel plates' TOTAL AT / KP bar. The telop and the strip
+-- Features/ChainPrompt), so it no longer covers the duel plates' TOTAL AT / KP bar. The telop and the strip
 -- share the screen-centre anchor, so the place is layout arithmetic on the banner's layout joint
 -- (chain_prompt_layout.toml); the banner band has a fixed size, so a long move name never moves the line. Event-driven:
 -- the telop's setup and open, the block telop that hides it, its end. Values: options.toml [config.hud_layout]

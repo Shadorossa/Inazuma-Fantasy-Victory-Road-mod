@@ -1,0 +1,19 @@
+type = "VRFW.Character"
+schema = 3
+
+# Seymour Hillman: the record changes nothing of the row, it holds the character's voice lines.
+[[edit]]
+id = "c01002610"
+
+# Japanese call-outs the game lacks (GO Strikers 2013 and the Voice Plus pack of Andrea Calvaruso, docs/mods/basicqol.md
+# folded part JapaneseCallouts): every <bank>_<cue>.flac of Voices/ is that cue of that voice bank, frozen built data
+# (`_frozen_assets.tsv` beside the files (family `japanese_callouts`)). A line VictoryRoadDeluxe ships as a Cross recording is not
+# there: one owner per cue, and that mod's voice fill gives the Cross line to the other cards of the person.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"

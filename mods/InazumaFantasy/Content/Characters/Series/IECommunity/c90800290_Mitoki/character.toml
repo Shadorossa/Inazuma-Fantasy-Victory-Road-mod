@@ -1,0 +1,141 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Mitoki: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; no position or element given: goalkeeper
+# (her moves and passive), wind = the element of most of her moves (owner 2026-12-04).
+[[add]]
+id = "mitoki"
+template = "c01000210"  # template: Joseph King (goalkeeper)
+order = 343
+gender = "female"
+name = { all = "Mitoki" }
+short = { all = "Mitoki" }
+upper = "MITOKI"
+description = { all = """
+Shy and dreamy, yet truly talented: she catches
+her opponents off guard with unpredictable moves.""", es = """
+Tímida y soñadora, pero con verdadero talento:
+sorprende a sus rivales con jugadas impredecibles.""", fr = """
+Timide et rêveuse, mais vraiment douée : elle surprend
+ses adversaires par des gestes imprévisibles.""", de = """
+Schüchtern und verträumt, doch echt talentiert: Sie
+überrascht Gegner mit unberechenbaren Aktionen.""", it = """
+Timida e sognatrice, ma di vero talento: sorprende
+gli avversari con mosse imprevedibili.""", pt = """
+Tímida e sonhadora, mas com verdadeiro talento:
+pega os rivais desprevenidos com jogadas imprevisíveis.""", ja = """
+内気で夢見がちだが、本物の才能の持ち主。
+予測できない動きで
+相手の不意を突く。""", zh_hans = """
+害羞又爱幻想，却才华出众，
+总以出人意料的动作
+让对手措手不及。""", zh_hant = """
+害羞又愛幻想，卻才華出眾，
+總以出人意料的動作
+讓對手措手不及。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAQ02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 81)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800290_Mitoki/Model, Models/h90800290N, Content/Characters/Series/IECommunity/c90800290_Mitoki/c90800290_Mitoki.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000210"
+avatar_code = "D*Lc sD=P x*TG hNq9 VepD wqDw #8j= #Pyi N8Mq ynwx UsHQ F#Rt VBv! *ng5 GcWD dkfD wi3L hakD rp7g j"
+[add.new_model.cells]
+body = "body_smallfemale"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800290/c90800290.g4md"  # face53_nose01
+head_texture_path = "_face/20_EDIT/c90800290/c90800290.g4tx"
+skin_color = "#FBE4DF"  # the code's skin colour
+exmesh_1 = "h908002901"  # crc32("h908002901"): hairF053
+exmesh_2 = "h908002902"  # crc32("h908002902"): hairB021
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000210"  # template: Joseph King's card
+order = 343
+position = "gk"
+element = "wind"
+stats = { kick = 244, control = 194, technique = 174, pressure = 234, physical = 206, intelligence = 217, agility = 265, freedom = 146 }
+moves = [
+    { move = "whk01010", level = 1 },                     # White Hole
+    { move = "whk10010", level = 20 },                    # Icy Grace
+    { move = "whk01260", level = 38 },                    # Venus Balltrap
+    { move = "whk01410", level = 60 },                    # Mermaid's Veil
+    { move = "whk10100", level = 80 },                    # Mama's Helping Hand
+    { move = "whk01070", level = 100 },                   # Jumping Whack
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wkk00950", level = 20 },                    # slot 9, the aura slot: Daji
+  ]
+
+# Her own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Mitoki: Absolute Concentration — against a shot taken inside her own penalty area, her save power +20 % (the shot at 1 / 1.2 of its power)
+[[add.embed.add]]
+id = "c90800290_absolute_concentration"
+blocks = ["mitoki_shot_from_own_box", "mitoki_keeper_shot_power_save_20", "mitoki_card_c90800290"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.mitoki"
+passive = "c90800290_absolute_concentration"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Absolute Concentration
+[[add.embed.VRFW.Rival]]
+id = "mitoki_shot_from_own_box"
+area = "own_penalty_box"
+
+# save power +20 % = the shot she faces at 1 / 1.2 of its power
+[[add.embed.VRFW.KeeperShotPower]]
+id = "mitoki_keeper_shot_power_save_20"
+side = "keeper"
+percent = -16.7
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "mitoki_card_c90800290"
+passive = "own_c90800290"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800290"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Absolute Concentration[C]\\nAgainst shots from inside her penalty area:\\nher save power [CPASSIVE01]+20%[C]"
+description.es = "[CPASSIVE01]Concentración absoluta[C]\\nContra tiros desde dentro de su área:\\nsu potencia de parada [CPASSIVE01]+20 %[C]"
+description.fr = "[CPASSIVE01]Concentration absolue[C]\\nContre les tirs depuis sa surface de réparation :\\nsa puissance d'arrêt [CPASSIVE01]+20 %[C]"
+description.de = "[CPASSIVE01]Absolute Konzentration[C]\\nGegen Schüsse aus ihrem Strafraum:\\nihre Abwehrkraft [CPASSIVE01]+20 %[C]"
+description.it = "[CPASSIVE01]Concentrazione assoluta[C]\\nContro i tiri da dentro la sua area:\\nla sua potenza di parata [CPASSIVE01]+20%[C]"
+description.pt = "[CPASSIVE01]Concentração Absoluta[C]\\nContra chutes de dentro da sua área:\\no seu poder de defesa [CPASSIVE01]+20%[C]"
+description.ja = "[CPASSIVE01]絶対集中[C]\\n自陣ペナルティエリア内からのシュートに対し：\\n自身のセーブ力[CPASSIVE01]+20％[C]"
+description.zh_hans = "[CPASSIVE01]绝对专注[C]\\n面对己方禁区内的射门时：\\n自身扑救力[CPASSIVE01]+20%[C]"
+description.zh_hant = "[CPASSIVE01]絕對專注[C]\\n面對己方禁區內的射門時：\\n自身撲救力[CPASSIVE01]+20%[C]"

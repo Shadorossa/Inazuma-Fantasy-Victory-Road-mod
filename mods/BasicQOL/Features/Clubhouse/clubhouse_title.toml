@@ -1,0 +1,37 @@
+type = "VRFW.Menu"
+if_option = "menu_scene"
+if_option_value = 1
+# The main menu over the clubhouse: the scene's hotspot labels and frames, and the retail item name, victory counters
+# and team banner moved off the screen so the room shows.
+# The labels and frames open and close with the title (default group flags) and start hidden: the scene shows
+# them (VRFW.paint, 150_menu_scene.lua).
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+add_layer = { name = "vrfw_ms_label", object = "vrfw_mp_label", count = 7, after = "title02_04_version", groups = [{ group = "title_menu_2", after = "title02_04_version" }] }
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+add_layer = { name = "vrfw_ms_frame", object = "vrfw_ms_frame", count = 13, after = "title02_04_version", groups = [{ group = "title_menu_2", after = "title02_04_version" }] }
+resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_03/title02_03.g4pkm"
+joint = "title02_03_output"
+translate = [0.0, 5000.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_07/title02_07.g4pkm"
+joint = "title02_07_output"
+translate = [0.0, 5000.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_12/title02_12.g4pkm"
+joint = "title02_12_output"
+translate = [0.0, 5000.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_10/title02_10.g4pkm"
+joint = "title02_10_output"
+translate = [5000.0, 0.0]

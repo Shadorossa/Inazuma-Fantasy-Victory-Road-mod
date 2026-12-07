@@ -32,17 +32,19 @@ end
 function BasicQOL.hud_layout_value(key)
   return hud_config[key:upper()]
 end
--- BasicQOL match HUD, minimap (soccer_constant_menu, soccer_battle_constant_menu): the pitch minimap turned to
--- horizontal (goals left and right) and placed right under the rival's TENSION bar and kizuna % plate, whose bottom and
--- right end the match HUD menu sends as a menu event (minimap_anchor.lua). The whole layer turns, so the game's player
--- dots turn with the pitch and keep their places on it. Until an anchor arrives the minimap stays as the game draws it.
+-- BasicQOL match HUD, minimap (soccer_constant_menu, soccer_battle_constant_menu): the pitch minimap, vertical as the
+-- game draws it (the own team attacks upward) or turned horizontal (goals left and right) by the option row
+-- minimap_orientation, placed right under the rival's TENSION bar and kizuna % plate, whose bottom and right end the
+-- match HUD menu sends as a menu event (minimap_anchor.lua). The whole layer turns, so the game's player dots turn with
+-- the pitch and keep their places on it (the game flips them at half time in both orientations). Until an anchor
+-- arrives the minimap stays as the game draws it.
 -- Placement is measured, not assumed: the map's centre is its turn joint and its drawn half size the distance to the
--- pitch quad's corner joint, both read after the turn; one probe move gives how a local step of the layer moves the
--- centre on screen, then each Step corrects the layer until the centre is on the target (at most
--- hud_layout.minimap_moves_max corrections per anchor). Values: options.toml [config.hud_layout] minimap_*.
+-- pitch quad's corner joint, both read after the turn (so either orientation is placed by its own drawn size); one probe
+-- move gives how a local step of the layer moves the centre on screen, then each Step corrects the layer until the
+-- centre is on the target (at most hud_layout.minimap_moves_max corrections per anchor). Values: options.toml [config.hud_layout] minimap_*.
 -- Layer, mesh and event names: minimap_layout.toml [minimap] and [anchor]; this menu: [constant_menu].
 local Minimap = {
-  NAMES = {layer = 2557421440, centre = 1413498166, corner = 3464751373},
+  NAMES = {layer = 2557421440, centre = 1413498166, corner = 3464751373, orientation_option = "BasicQOL.minimap_orientation", horizontal = 0},
   EVENT = "BasicQOL.MinimapAnchor",
   MENU = 483913144,
   OWNER = "basicqol_minimap",
@@ -82,6 +84,11 @@ local function on_anchor(right, bottom)
     Minimap.moves = 0
     Minimap.due, Minimap.opened = true, false
   end
+end
+
+-- True when the orientation row is Horizontal (the layer is turned); Vertical keeps the game's own map.
+local function horizontal()
+  return VRFW.host.command(4082322029, Minimap.NAMES.orientation_option) == Minimap.NAMES.horizontal
 end
 
 local function joint(name)
@@ -168,9 +175,12 @@ local function step()
   end
   Minimap.open, Minimap.opened = true, true
   if not Minimap.turned then
+    -- The orientation row is read once per set-up / open of the layer, so a change shows from the next match.
     Minimap.turned = true
-    menu(VRFW.commands.LAYER_ROTATE, Minimap.NAMES.layer, 0, 0, math.rad(BasicQOL.hud_layout.MINIMAP_TURN_DEG), 0)
-    return
+    if horizontal() then
+      menu(VRFW.commands.LAYER_ROTATE, Minimap.NAMES.layer, 0, 0, math.rad(BasicQOL.hud_layout.MINIMAP_TURN_DEG), 0)
+      return
+    end
   end
   local gx, gy, half_w, half_h = map_box()
   if gx == nil then
@@ -203,7 +213,7 @@ local function step()
   log("move", Minimap.moves, "map", gx, gy, "target", tx, ty)
 end
 
--- A set-up or opened map layer starts from the game's own transform: turned and placed again.
+-- A set-up or opened map layer starts from the game's own transform: its orientation read, turned and placed again.
 for _, point in ipairs({ "OnSetupLayer", "OnOpenLayer" }) do
   VRFW.host.wrap_once(point, "BasicQOL.minimap", function(previous, layer, ...)
     local result = table.pack(previous(layer, ...))

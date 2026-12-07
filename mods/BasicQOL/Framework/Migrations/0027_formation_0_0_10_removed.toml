@@ -1,0 +1,32 @@
+type = "VRFW.Framework.Migration"
+# The extra formation 0-0-10 (BasicQOL.real_0_0_10, «0-0-10 Asedio») was deleted (owner 2026-12-05: «Elimina la
+# formación de 0-0-10»). Every team that still names it (its id crc32("BasicQOL.real_0_0_10")) takes the game formation
+# it was cloned from (based_on 0x092FADFA), which every build keeps, so no save names a formation that no longer exists:
+# the teams of the game save (teamSetList…formationId) and the team sets the slot's stores keep (VRFW team docks
+# beyond the game's eleven, Basic QOL team templates: every VRFW.Framework.CardStore that declares team sets).
+schema = 1
+number = 27
+id = "BasicQOL.formation_0_0_10_removed"
+description = "Teams that used the removed 0-0-10 formation take the game formation it was cloned from"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["formationId"]
+from = "BasicQOL.real_0_0_10"
+to = "0x092FADFA"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# The docks store and the team templates: the save is only read here (card ids for a template file of 0.4.x).
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_team_stores_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+field = "TeamInfo.Formation"
+from = "BasicQOL.real_0_0_10"
+to = "0x092FADFA"

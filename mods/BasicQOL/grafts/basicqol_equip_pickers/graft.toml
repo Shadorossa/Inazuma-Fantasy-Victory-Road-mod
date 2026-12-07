@@ -1,5 +1,5 @@
 # BasicQOL equip pickers (docs/mods/basicqol.md, B3): the kit picker (honeycomb of kit icons beside the four models,
-# Y = Home / Away, X = the kit's variant) and the emblem picker (full-width honeycomb of whole rows, the series tab
+# Y = Home / Away, X = the kit's variant, the «C» tile of the kit combination) and the emblem picker (full-width honeycomb of whole rows, the series tab
 # row under it stepped with LB / RB over the game's and the mods' tabs, the info line under the row), both on
 # VRFW.equip_grid.
 name = "basicqol_equip_pickers"
@@ -8,7 +8,7 @@ order = 310
 module = "lua_bridge"
 requires = []
 conflicts = []
-wraps = ["CheckTeamDockUniformEquip", "FinalizeMenu", "OnChangeFocus", "OnEnter", "OnFunction", "OnInit", "OnOpenLayer", "OnSetupLayer", "Step", "UpdateCharaModel", "UpdateItemEquipLine", "UpdateItemEquipMenu"]
+wraps = ["CheckTeamDockUniformEquip", "FinalizeMenu", "OnBack", "OnChangeFocus", "OnEnter", "OnFunction", "OnInit", "OnOpenLayer", "OnSetupLayer", "Step", "UpdateCharaModel", "UpdateItemEquipLine", "UpdateItemEquipMenu"]
 description = "BasicQOL: kit and emblem pickers"
 
 [[files]]

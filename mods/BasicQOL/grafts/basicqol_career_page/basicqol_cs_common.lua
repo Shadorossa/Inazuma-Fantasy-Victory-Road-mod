@@ -8,8 +8,7 @@ do
     -- The page is hidden in the Battle Bay mode.
     VRFW.player_pages.add({name = "BasicQOL.Career", index = S.PAGE, type = S.TYPE, last = true, foreign = false,
       enabled = function()
-        local on = VRFW.host.command(@crc:CMND_VRFW_MODE_IS@, "battle_bay")
-        return not (on == true)
+        return not VRFW.mode.is("battle_bay")          -- kept until a menu changes (the page dots ask every frame)
       end,
       page_change = function(fname, orig, a1, a2, ...)
         if type(S.page_change) == "function" then

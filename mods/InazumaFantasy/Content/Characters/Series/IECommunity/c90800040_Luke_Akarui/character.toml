@@ -1,0 +1,130 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Luke Akarui: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
+# supporter asked.
+[[add]]
+id = "luke_akarui"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 303
+gender = "male"
+name = { all = "Luke Akarui" }
+short = { all = "Luke" }
+upper = "LUKE AKARUI"
+description = { all = """
+A forward with terrifying power.
+He gives his all despite his illness.""", es = """
+Delantero con una potencia aterradora.
+Juega con todo a pesar de su enfermedad.""", fr = """
+Un attaquant à la puissance terrifiante.
+Il donne tout malgré sa maladie.""", de = """
+Ein Stürmer mit furchterregender Kraft.
+Trotz seiner Krankheit gibt er alles.""", it = """
+Un attaccante dalla potenza terrificante.
+Dà tutto nonostante la sua malattia.""", pt = """
+Um atacante com uma potência aterradora.
+Dá tudo apesar da sua doença.""", ja = """
+恐るべきパワーを持つフォワード。
+病を抱えながらも全力でプレーする。""", zh_hans = """
+拥有可怕力量的前锋。
+尽管身患疾病，依然全力比赛。""", zh_hant = """
+擁有可怕力量的前鋒。
+儘管身患疾病，依然全力比賽。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800040_Luke_Akarui/Model, Models/h90800040N, Content/Characters/Series/IECommunity/c90800040_Luke_Akarui/c90800040_Luke_Akarui.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "Dx=c 95!= w6*4 4!>b jkpD cqD? c9Jg QLsE R6wq tnwk XU#Q 5=pp WGte uq6C pexD wqpD wqD+ ic9e rpC$ X"
+[add.new_model.cells]
+body = "body_male"  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800040/c90800040.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800040/c90800040.g4tx"
+skin_color = "#FBDED3"  # the code's skin colour (3, 10, 63)
+exmesh_1 = "h908000401"  # crc32("h908000401"): hairF011
+exmesh_2 = "h908000402"  # crc32("h908000402"): hairB022
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 303
+position = "fw"
+element = "forest"
+stats = { kick = 265, control = 243, technique = 211, pressure = 160, physical = 145, intelligence = 175, agility = 140, freedom = 140 }
+moves = [
+    { move = "whs00430", level = 1 },                     # Tornado oscuro / Dark Tornado
+    { move = "who00930", level = 20 },                    # Ritmo agresivo / Heart Beat
+    { move = "whs02480", level = 38 },                    # Chilena fulminante / Bicycle Slash
+    { move = "whs02180", level = 60 },                    # Gran explosión / Great Blaster
+  ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Luke Akarui: Second Wind — in the 2nd half, his shot technique power +10 %
+[[add.embed.add]]
+id = "c90800040_second_wind"
+blocks = ["luke_akarui_half_2", "luke_akarui_techniquepower_self_shoot_10", "luke_akarui_card_c90800040"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.luke_akarui"
+passive = "c90800040_second_wind"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Luke Akarui: Second Wind
+[[add.embed.VRFW.Half]]
+id = "luke_akarui_half_2"
+halves = [2]
+
+[[add.embed.VRFW.TechniquePower]]
+id = "luke_akarui_techniquepower_self_shoot_10"
+value = 10
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "luke_akarui_card_c90800040"
+passive = "own_c90800040"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Second Wind[C]\\nIn the 2nd half:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Segundo aliento[C]\\nEn la 2.ª parte:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Second souffle[C]\\nEn 2de mi-temps :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Zweiter Atem[C]\\nIn der 2. Halbzeit:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Secondo fiato[C]\\nNel 2º tempo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nNo 2.º tempo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]セカンドウィンド[C]\\n後半：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]二次呼吸[C]\\n下半场：\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]二次呼吸[C]\\n下半場：\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"

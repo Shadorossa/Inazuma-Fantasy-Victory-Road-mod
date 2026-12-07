@@ -10,22 +10,17 @@ P.NICKNAME = @crc:team00_16_nickname@
 P.FORMATION_MENU = @crc:soccer_formation_menu@
 P.TEXT_NODE = @crc:_text_cmd_back01@
 P.TEXT_EDIT = "BasicQOL.prematch_edit"
-P.TEXT_EDIT_CRC = @crc:BasicQOL.prematch_edit@
 P.TEXT_DATA = "BasicQOL.prematch_data"
-P.TEXT_DATA_CRC = @crc:BasicQOL.prematch_data@
--- The function-3 button glyph text, and the CMD_FUNCTION row of the Next button (Interface/Menus/prematch_lineups.toml).
-P.ICON_FUNC3 = 3794706590
+-- The CMD_FUNCTION row of the Next button (Interface/Menus/prematch_lineups.toml).
 P.FUNCTION_ROW = 4187903235
 P.CMD_FUNC3 = @crc:CMD_FUNC3@
-P.MENU_CTRL = @crc:MENU_CTRL@
-P.CHECK_INPUT = @crc:CMND_CHECK_INPUT_CMD@
+-- The controls the key is asked on (BasicQOL.menu_key.held).
+P.CONTROLS = {@crc:MENU_CTRL@}
 -- The parameter that tells the team editor how it was opened: 1 edit own team, 2 rival data (rival_view.lua).
 P.SUB_KEY = @crc:BasicQOL.prematch_sub_mode@
 P.EDIT_OWN, P.RIVAL_DATA = 1, 2
 P.OFFSET_ANIME = @crc:offset@
 P.OFFSET_ANIME_TYPE = 1819879843
--- Unnamed game command: frame seconds of the menu timers.
-P.FRAME_SECONDS = 1549797111
 P.CLICK_SOUND = @crc:sy0000@
 P.guide = false
 P.requested = false
@@ -42,13 +37,6 @@ function P.on()
   return not VRFW.online_play()
 end
 
-function P.text(key, crc)
-  local id = VRFW.host.command(@crc:CMND_VRFW_TEXT_ID@, key)
-  if not (type(id) == "number" and id ~= 0) then
-    id = crc
-  end
-  return funcLuaCommand(@crc:CMND_TEXT_GET@, id)
-end
 
 function P.press(src)
   if P.on() and P.guide and not P.requested then
@@ -67,13 +55,10 @@ end
 
 function P.guide_open(own)
   P.guide = true
-  local label = own and P.text(P.TEXT_EDIT, P.TEXT_EDIT_CRC) or P.text(P.TEXT_DATA, P.TEXT_DATA_CRC)
-  local glyph = funcLuaCommand(@crc:CMND_TEXT_GET@, P.ICON_FUNC3)
-  if type(glyph) ~= "string" then
-    glyph = "<CMD_FUNC3>"
-  end
+  local label = VRFW.host.text(own and P.TEXT_EDIT or P.TEXT_DATA)
+  local glyph = VRFW.host.text(VRFW.menu_keys.GLYPH_FUNC3)
   funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, P.LEFT)
-  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, P.LEFT, P.TEXT_NODE, glyph .. " " .. (type(label) == "string" and label or ""))
+  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, P.LEFT, P.TEXT_NODE, glyph .. " " .. label)
   -- Next keeps the pad focus.
   funcLuaMenuCommand(@crc:CMND_SET_ENABLE_CTRL_FOCUS@, P.NEXT, true)
 end
@@ -95,7 +80,7 @@ function P.tick(own)
   if not P.guide then
     P.guide_open(own)
   end
-  local held = funcLuaCommand(P.CHECK_INPUT, P.MENU_CTRL, P.CMD_FUNC3) == true
+  local held = BasicQOL.menu_key.held(P.CMD_FUNC3, P.CONTROLS)
   if held and not P.was_held then
     P.press("key")
   end
@@ -130,7 +115,7 @@ function P.editor(own)
   wait = type(wait) == "number" and wait or 0
   local waited = 0
   while not funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, P.FORMATION_MENU) do
-    waited = waited + (funcLuaCommand(P.FRAME_SECONDS) or 0)
+    waited = waited + (funcLuaCommand(VRFW.commands.FRAME_SECONDS) or 0)
     if waited > wait then
       P.log("team editor did not open: the lineup is shown again")
       break

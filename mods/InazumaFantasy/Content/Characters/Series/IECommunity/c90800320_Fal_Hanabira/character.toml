@@ -1,0 +1,165 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Fäl Hanabira: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in
+# the game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; «Chance» = luck (owner 2026-12-04); the
+# SEEDs: the team group InazumaFantasy.seed below (the Fifth Sector's SEED teams in the game's data).
+[[add]]
+id = "fal_hanabira"
+template = "c01000280"  # template: Derek Swing (midfielder of Joseph King's team)
+order = 346
+gender = "male"
+name = { all = "Fäl Hanabira" }
+short = { all = "Fäl Hanabira" }
+upper = "FÄL HANABIRA"
+description = { all = """
+Don't let his cute looks fool you: Fäl trained
+at God Eden as a Fifth Sector SEED.""", es = """
+Que su aspecto adorable no te engañe: Fäl se
+formó en God Eden como SEED del Sector Quinto.""", fr = """
+Ne vous fiez pas à son air mignon : Fäl a été
+formé à God Eden comme SEED du Cinquième Secteur.""", de = """
+Lass dich von seinem süßen Aussehen nicht täuschen:
+Fäl wurde in God Eden als SEED des Fifth Sector trainiert.""", it = """
+Non farti ingannare dal suo aspetto tenero: Fäl si è
+formato a God Eden come SEED del Quinto Settore.""", pt = """
+Não se deixe enganar pelo seu ar fofo: Fäl treinou
+em God Eden como SEED do Quinto Setor.""", ja = """
+かわいい見た目にだまされるな。
+フェルはゴッドエデンで鍛えられた
+元フィフスセクターのシードだ。""", zh_hans = """
+别被他可爱的外表骗了，
+费尔曾是在神之伊甸受训的
+第五区种子。""", zh_hant = """
+別被他可愛的外表騙了，
+費爾曾是在神之伊甸受訓的
+第五區種子。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAW02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 45)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800320_Fal_Hanabira/Model, Models/h90800320N, Content/Characters/Series/IECommunity/c90800320_Fal_Hanabira/c90800320_Fal_Hanabira.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000280"
+avatar_code = "Dx=u T5HF cS-9 NTf4 >6Yh EV4F fhtY Eb<Q TAp9 ?NTv iC-r FSWp WGBD +4aE 9jxD SNnR RKEm i*ga rp63 C"
+[add.new_model.cells]
+body = "body_male"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800320/c90800320.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800320/c90800320.g4tx"
+skin_color = "#F3C3A7"  # the code's skin colour
+exmesh_1 = "h908003201"  # crc32("h908003201"): hairF012
+exmesh_2 = "h908003202"  # crc32("h908003202"): hairB036
+exmesh_3 = "h908003203"  # crc32("h908003203"): accessory011
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000280"  # template: Derek Swing's card
+order = 346
+position = "mf"
+element = "forest"
+stats = { kick = 232, control = 238, technique = 256, pressure = 218, physical = 145, intelligence = 241, agility = 194, luck = 294, freedom = 139 }
+moves = [
+    { move = "whs01350", level = 1 },                     # Dark Matter
+    { move = "whs01730", level = 20 },                    # Black Ash
+    { move = "who10150", level = 38 },                    # Phantasm Dribble
+    { move = "whd00880", level = 60 },                    # Side Swipe
+    { move = 0x00000000, level = 0 },                     # (empty, slot 5)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wko00150", level = 20 },                    # slot 9, the aura slot: Phantasma
+  ]
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# the SEEDs of the Fifth Sector (GO): the players of its SEED teams in the game's belong table (crests of
+# Black Templars, Eternal Light, Team Zero and Dragon Link: belong_team_config teamEmblemId_GO em040002 / em040019 /
+# em040016, Eternal Light as VictoryRoadDeluxe.eternal_light)
+[[add.embed.VRFW.SynergyPool]]
+id = "seed"
+teams = [
+    "0x52366FE7",   # Black Templars
+    "0x0DF68C09",   # Eternal Light
+    "0xC0EDF999",   # Team Zero
+    "0xEE5915A4",   # Dragon Link
+]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Fäl Hanabira: SEED Contender — his seven stats +0.2 % for each SEED on the pitch, of either team (up to 11)
+[[add.embed.add]]
+id = "c90800320_seed_contender"
+blocks = ["fal_count_seed", "fal_stat_all_02", "fal_card_c90800320"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.fal_hanabira"
+passive = "c90800320_seed_contender"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# SEED Contender
+[[add.embed.VRFW.Trait]]
+id = "fal_trait_seed"
+team_groups = ["InazumaFantasy.seed"]
+
+[[add.embed.VRFW.Count]]
+id = "fal_count_seed"
+trait = "fal_trait_seed"
+side = "any"
+max = 11
+
+[[add.embed.VRFW.Stat]]
+id = "fal_stat_all_02"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+mode = "percent"
+value = 0.2
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "fal_card_c90800320"
+passive = "own_c90800320"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800320"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]SEED Contender[C]\\nFor each [CR]SEED[C] on the pitch (both teams):\\nhis stats [CPASSIVE01]+0.2%[C]"
+description.es = "[CPASSIVE01]Aspirante SEED[C]\\nPor cada [CR]SEED[C] en el campo (ambos equipos):\\nsus parámetros [CPASSIVE01]+0,2 %[C]"
+description.fr = "[CPASSIVE01]Prétendant SEED[C]\\nPour chaque [CR]SEED[C] sur le terrain (les deux équipes) :\\nses statistiques [CPASSIVE01]+0,2 %[C]"
+description.de = "[CPASSIVE01]SEED-Anwärter[C]\\nFür jeden [CR]SEED[C] auf dem Platz (beide Teams):\\nseine Werte [CPASSIVE01]+0,2 %[C]"
+description.it = "[CPASSIVE01]Aspirante SEED[C]\\nPer ogni [CR]SEED[C] in campo (entrambe le squadre):\\ni suoi parametri [CPASSIVE01]+0,2%[C]"
+description.pt = "[CPASSIVE01]Aspirante SEED[C]\\nPara cada [CR]SEED[C] em campo (ambos os times):\\nos seus atributos [CPASSIVE01]+0,2%[C]"
+description.ja = "[CPASSIVE01]シードの挑戦者[C]\\nフィールドの[CR]シード[C]1人につき（両チーム）：\\n自身の能力値[CPASSIVE01]+0.2％[C]"
+description.zh_hans = "[CPASSIVE01]种子挑战者[C]\\n场上每有一名[CR]种子[C]（双方）：\\n自身能力值[CPASSIVE01]+0.2%[C]"
+description.zh_hant = "[CPASSIVE01]種子挑戰者[C]\\n場上每有一名[CR]種子[C]（雙方）：\\n自身能力值[CPASSIVE01]+0.2%[C]"

@@ -7,17 +7,12 @@ do
   BasicQOL.combo_partners.CMD_GET = 3536088855
   BasicQOL.combo_partners.CMD_SET = 3387647163
   BasicQOL.combo_partners.TX_BTN = 655673425
-  BasicQOL.combo_partners.TX_RANDOM = 3198683025
-  BasicQOL.combo_partners.TX_ASK = 3734927078
-  BasicQOL.combo_partners.TX_OUTSIDE = 3304319986  -- the reason on a named partner that is not in the squad
-  BasicQOL.combo_partners.TX_NOTEAM = 2444845572
+  BasicQOL.combo_partners.TX_RANDOM = "BasicQOL.cp_random"
+  BasicQOL.combo_partners.TX_ASK = "BasicQOL.cp_ask_move"
+  BasicQOL.combo_partners.TX_OUTSIDE = "BasicQOL.cp_outside"  -- the reason on a named partner that is not in the squad
+  BasicQOL.combo_partners.TX_NOTEAM = "BasicQOL.cp_no_team"
   BasicQOL.combo_partners.TX_HELP_PICK = 4131677720 -- help line of a picker page
   BasicQOL.combo_partners.TX_HELP_CONFIRM = 1291578776 -- help line of the confirm popup
-  BasicQOL.combo_partners.TX_ACCEPT = 1847312674
-  BasicQOL.combo_partners.TX_BACK = 430212020
-  BasicQOL.combo_partners.GL_ENTER = 2750714971 -- <CMD_ENTER>
-  BasicQOL.combo_partners.GL_BACK = 1582778933 -- <CMD_BACK>
-  BasicQOL.combo_partners.GL_FUNC4 = 2085238077 -- <CMD_FUNC4>
   BasicQOL.combo_partners.K_ENTER = 1981080283
   BasicQOL.combo_partners.K_CLICK = 1651523701
   BasicQOL.combo_partners.K_BACK = 3011112225
@@ -25,11 +20,7 @@ do
   BasicQOL.combo_partners.K_UP = 1197218715
   BasicQOL.combo_partners.K_DOWN = 3259546669
   BasicQOL.combo_partners.K_FUNC4 = 1435897304
-  BasicQOL.combo_partners.CTRL = 1332654303 -- MENU_CTRL
-  BasicQOL.combo_partners.CTRL2 = 2748927068 -- MENU_CTRL_WITH_ANALOG_MOVE_FOCUS
   BasicQOL.combo_partners.GUIDE = 1138543975 -- mainmenu01_06_base_button_guide
-  BasicQOL.combo_partners.GUIDE_TEXTS = 2209673388 -- (menu, guide, texts, glyphs, offsets)
-  BasicQOL.combo_partners.GUIDE_KEYS = 452337289 -- (menu, guide, commands)
   BasicQOL.combo_partners.RETURN_GUIDE = 2005383485
   BasicQOL.combo_partners.SE_MOVE = 2500047763
   BasicQOL.combo_partners.SE_OK = 3848881948
@@ -42,7 +33,7 @@ do
   BasicQOL.combo_partners.BG = 3720119119
   BasicQOL.combo_partners.LIST = 2929320153
   BasicQOL.combo_partners.ITEM = 7278175
-  BasicQOL.combo_partners.BG_ALPHA = {COMMAND = 4231609516, ALPHA = 1.0}  -- (layer, instance, 0, alpha): the backdrop is opaque
+  BasicQOL.combo_partners.BG_ALPHA = {COMMAND = VRFW.commands.SET_LAYER_MODEL_ALPHA, ALPHA = 1.0}  -- (layer, instance, 0, alpha): the backdrop is opaque
   BasicQOL.combo_partners.TITLE = 3660005257
   BasicQOL.combo_partners.VIEW = 9  -- the rows of basicqol_cp_row (combo_partners_list.toml)
   BasicQOL.combo_partners.R = {
@@ -50,11 +41,11 @@ do
     TEXT_ON = 931545948, TEXT_OFF = 3705682548, CHECK = 2309656400,
     FACE = 2164615260, FACE_SLOT = 566439826, ELEM = 1255155594, ELEM_SLOT = 917245562,
     POS = 2384755812, POS_SLOT = 669321680,
-    NODE_POS = 2575768773, NODE_SCALE = 2885415772, RESET_FACE = 4176779611,
+    NODE_POS = VRFW.commands.NODE_POSITION, NODE_SIZE = VRFW.commands.NODE_SIZE, RESET_FACE = VRFW.commands.MODEL_SLOT_RESET,
     -- unnamed menu commands: a mesh / a text of one row instance on or off, a number of one instance on or off,
     -- a sprite into a texture slot, a parameter of a menu node
-    INSTANCE_MESH_VISIBLE = 2158717427, INSTANCE_TEXT_VISIBLE = 2735666188, INSTANCE_NUMBER_VISIBLE = 1233047821,
-    SET_SPRITE = 558735651, NODE_PARAMETER = 2311471971,
+    NODE_VISIBLE = VRFW.commands.NODE_VISIBLE, TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE, PRIM_VISIBLE = VRFW.commands.PRIM_VISIBLE,
+    SET_SPRITE = VRFW.commands.SET_SPRITE, NODE_PARAMETER = 2311471971,
     -- Row-local geometry (top-left corner and size, y up).
     -- (the compact rows of Interface/Menus/combo_partners_list.toml: a row is 64 units tall, so a size is twice its y)
     FACE_AT = {8, 26, 52, 52}, ELEM_AT = {80, 20, 40, 40}, POS_AT = {128, 22, 56, 44},
@@ -90,18 +81,9 @@ do
     return VRFW.ids.unsigned(v)
   end
 
+  -- The text `id` (a name or a text id) with its {1} filled with `value`.
   function BasicQOL.combo_partners.text(id, value)
-    local s = VRFW.host.command(4074371074, id)
-    if type(s) ~= "string" then
-      return ""
-    end
-    if value ~= nil then
-      local v = tostring(value)
-      s = string.gsub(s, "<VALUE>", function()
-        return v
-      end)
-    end
-    return s
+    return VRFW.text_fold.fill_template(VRFW.host.text(id), value)
   end
 
   function BasicQOL.combo_partners.SE(id)
@@ -109,12 +91,7 @@ do
   end
 
   function BasicQOL.combo_partners.input(k)
-    local v = VRFW.host.command(4265778440, BasicQOL.combo_partners.CTRL, k)
-    if v == true then
-      return true
-    end
-    local w = VRFW.host.command(4265778440, BasicQOL.combo_partners.CTRL2, k)
-    return w == true
+    return BasicQOL.menu_key.held(k)
   end
 
   -- Back also answers to right click, as the retail CMD_MOUSE_RIGHT_CLICK -> CMD_BACK row of every menu layer.
@@ -201,13 +178,14 @@ do
     return L == BasicQOL.combo_partners.BG or L == BasicQOL.combo_partners.LIST or L == BasicQOL.combo_partners.ITEM
   end
 
-  -- OnSetupLayer of one of the picker's layers
+  -- OnSetupLayer of one of the picker's layers (the screen opens and closes them with its layer group; never opened by
+  -- hand: an instance outside the screen's close holds it closing for ever, docs/framework/paint.md §5)
   function BasicQOL.combo_partners.setup_layer(L, k, prio)
     local p = (L == BasicQOL.combo_partners.BG and prio.BG) or (L == BasicQOL.combo_partners.LIST and prio.LIST) or prio.ITEM
     VRFW.host.menu_command(1491630496, L, k, p, true)
     if L == BasicQOL.combo_partners.LIST then
-      VRFW.host.menu_command(BasicQOL.combo_partners.R.INSTANCE_MESH_VISIBLE, L, 1839509013, false, k)
-      VRFW.host.menu_command(BasicQOL.combo_partners.R.INSTANCE_MESH_VISIBLE, L, 1060758565, false, k)
+      VRFW.host.menu_command(BasicQOL.combo_partners.R.NODE_VISIBLE, L, 1839509013, false, k)
+      VRFW.host.menu_command(BasicQOL.combo_partners.R.NODE_VISIBLE, L, 1060758565, false, k)
     end
     VRFW.host.menu_command(711242136, L, k, false)
     BasicQOL.combo_partners.face_forget(L, k)
@@ -216,18 +194,11 @@ do
     end
   end
 
-  function BasicQOL.combo_partners.open_layer(L, k)
-    k = k or 0
-    if funcLuaMenuCommand(262659071, L) and not funcLuaMenuCommand(2640875187, L, k) then
-      funcLuaMenuCommand(629267548, L, k)
-    end
-  end
-
   function BasicQOL.combo_partners.place(L, k, node, g)
     local R = BasicQOL.combo_partners.R
     VRFW.host.menu_command(R.NODE_POS, L, k, node, 0, g[1])
     VRFW.host.menu_command(R.NODE_POS, L, k, node, 1, g[2])
-    VRFW.host.menu_command(R.NODE_SCALE, L, k, node, g[3], g[4])
+    VRFW.host.menu_command(R.NODE_SIZE, L, k, node, g[3], g[4])
   end
 
   -- Character bound to each face instance.
@@ -268,8 +239,8 @@ do
     local L, R = BasicQOL.combo_partners.ITEM, BasicQOL.combo_partners.R
     funcLuaMenuCommand(3405944500, L, R.ON, focused, k)
     funcLuaMenuCommand(3405944500, L, R.OFF, not focused, k)
-    funcLuaMenuCommand(BasicQOL.combo_partners.R.INSTANCE_TEXT_VISIBLE, L, R.TEXT_ON, focused, k)
-    funcLuaMenuCommand(BasicQOL.combo_partners.R.INSTANCE_TEXT_VISIBLE, L, R.TEXT_OFF, not focused, k)
+    funcLuaMenuCommand(BasicQOL.combo_partners.R.TEXT_VISIBLE, L, R.TEXT_ON, focused, k)
+    funcLuaMenuCommand(BasicQOL.combo_partners.R.TEXT_VISIBLE, L, R.TEXT_OFF, not focused, k)
   end
 
   function BasicQOL.combo_partners.row(k, e, focused, current)
@@ -287,10 +258,10 @@ do
     funcLuaMenuCommand(1083631230, L, R.TEXT_OFF, name, k)
     BasicQOL.combo_partners.focus(k, focused)
     funcLuaMenuCommand(3405944500, L, R.CHECK, current == true, k)
-    funcLuaMenuCommand(BasicQOL.combo_partners.R.INSTANCE_MESH_VISIBLE, L, 442049775, false, k)
-    funcLuaMenuCommand(BasicQOL.combo_partners.R.INSTANCE_MESH_VISIBLE, L, 3426045766, false, k)
-    funcLuaMenuCommand(BasicQOL.combo_partners.R.INSTANCE_NUMBER_VISIBLE, L, k, 3334923667, false)
-    funcLuaMenuCommand(BasicQOL.combo_partners.R.INSTANCE_NUMBER_VISIBLE, L, k, 3974820126, false)
+    funcLuaMenuCommand(BasicQOL.combo_partners.R.NODE_VISIBLE, L, 442049775, false, k)
+    funcLuaMenuCommand(BasicQOL.combo_partners.R.NODE_VISIBLE, L, 3426045766, false, k)
+    funcLuaMenuCommand(BasicQOL.combo_partners.R.PRIM_VISIBLE, L, k, 3334923667, false)
+    funcLuaMenuCommand(BasicQOL.combo_partners.R.PRIM_VISIBLE, L, k, 3974820126, false)
     BasicQOL.combo_partners.place(L, k, R.FACE, R.FACE_AT)
     BasicQOL.combo_partners.place(L, k, R.ELEM, R.ELEM_AT)
     BasicQOL.combo_partners.place(L, k, R.POS, R.POS_AT)
@@ -325,13 +296,11 @@ do
         VRFW.host.menu_command(BasicQOL.combo_partners.BG_ALPHA.COMMAND, BasicQOL.combo_partners.BG, 0, 0, BasicQOL.combo_partners.BG_ALPHA.ALPHA)
       end
     end
-    BasicQOL.combo_partners.open_layer(BasicQOL.combo_partners.LIST)
     funcLuaMenuCommand(711242136, BasicQOL.combo_partners.LIST, 0, show)
     VRFW.host.menu_command(3405944500, BasicQOL.combo_partners.LIST, BasicQOL.combo_partners.TITLE, false, 0)
     -- A row is drawn again only when it shows another entry or its pick state changed.
     for k = 0, BasicQOL.combo_partners.VIEW - 1 do
       local e = show and list[first + k + 1] or nil
-      BasicQOL.combo_partners.open_layer(BasicQOL.combo_partners.ITEM, k)
       local was = BasicQOL.combo_partners.ROWS[k]
       if e ~= nil then
         local focused, current = first + k == sel, e.hdl == cur and not e.outside
@@ -408,15 +377,11 @@ do
   end
 
   -- a coach or a manager is never a partner (retail CheckEnableSetDirector / CheckEnableSetManager abilities)
-  -- unnamed commands: (handle, ability) -> ok, has it; (handle, field) -> a value of the player; (name text id) -> text
-  BasicQOL.combo_partners.HAS_ABILITY = 2361903722
-  BasicQOL.combo_partners.CHARA_INFO = 1131797651
-  BasicQOL.combo_partners.MOVE_NAME_TEXT = 720417636
   BasicQOL.combo_partners.STAFF_ABL = {2607368153, 3966662479}
 
   function BasicQOL.combo_partners.is_staff(h)
     for _, abl in ipairs(BasicQOL.combo_partners.STAFF_ABL) do
-      local got, v = VRFW.host.command(BasicQOL.combo_partners.HAS_ABILITY, h, abl)
+      local got, v = VRFW.host.command(VRFW.commands.CHARA_HAS_ABILITY, h, abl)
       if got ~= false and v == true then
         return true
       end
@@ -425,11 +390,11 @@ do
   end
 
   function BasicQOL.combo_partners.entry(h)
-    local chara = VRFW.host.command(BasicQOL.combo_partners.CHARA_INFO, h, 1)
+    local chara = VRFW.host.command(VRFW.commands.CHARA_STATUS, h, 1)
     chara = BasicQOL.combo_partners.U32(chara) or 0
-    local param = VRFW.host.command(BasicQOL.combo_partners.CHARA_INFO, h, 4)
+    local param = VRFW.host.command(VRFW.commands.CHARA_STATUS, h, 4)
     local _, nat = VRFW.host.command(4060384944, param or 0, 11)
-    local element = VRFW.host.command(BasicQOL.combo_partners.CHARA_INFO, h, 8)
+    local element = VRFW.host.command(VRFW.commands.CHARA_STATUS, h, 8)
     return {hdl = h, chara = chara, name = BasicQOL.combo_partners.chara_name(chara), element = element or 0,
       pos = BasicQOL.combo_partners.NAT_ICON[nat] or nil}
   end
@@ -504,7 +469,7 @@ do
   function BasicQOL.combo_partners.move_name(skill)
     local got, nameId = VRFW.host.command(2580586398, skill, 4)
     if got and nameId then
-      local s = VRFW.host.command(BasicQOL.combo_partners.MOVE_NAME_TEXT, nameId)
+      local s = VRFW.host.command(VRFW.commands.SKILL_NAME, nameId)
       if type(s) == "string" and s ~= "" then
         return s
       end
@@ -576,7 +541,7 @@ do
     VRFW.param.set(G.N, m)
     BasicQOL.combo_partners.log("confirm", m, "cards", table.concat(names, " "))
     BasicQOL.combo_partners.help(screen, BasicQOL.combo_partners.TX_HELP_CONFIRM)
-    BasicQOL.combo_partners.guide(screen, {{BasicQOL.combo_partners.TX_ACCEPT, BasicQOL.combo_partners.GL_ENTER, BasicQOL.combo_partners.K_ENTER}, {BasicQOL.combo_partners.TX_BACK, BasicQOL.combo_partners.GL_BACK, BasicQOL.combo_partners.K_BACK}})
+    BasicQOL.combo_partners.guide(screen, {{VRFW.menu_keys.TEXT_ACCEPT, VRFW.menu_keys.GLYPH_ENTER, BasicQOL.combo_partners.K_ENTER}, {VRFW.menu_keys.TEXT_BACK, VRFW.menu_keys.GLYPH_BACK, BasicQOL.combo_partners.K_BACK}})
     local yes = VRFW.question.ask(s, {window = G.WINDOW, object = BasicQOL.combo_partners.U32(perf[1].hdl or 0)})
     if VRFW.param.has(G.N) then
       BasicQOL.combo_partners.log("confirm: general_window did not take the cards (BasicQOL's basicqol_cp_gw hook missing)")
@@ -620,7 +585,7 @@ do
     BasicQOL.combo_partners.list_show(screen, true, list, first, sel, cur)
     BasicQOL.combo_partners.preview(screen, picks, slot, list[sel + 1].outside and cur or list[sel + 1].hdl)
     BasicQOL.combo_partners.help(screen, BasicQOL.combo_partners.TX_HELP_PICK)
-    BasicQOL.combo_partners.guide(screen, {{BasicQOL.combo_partners.TX_ACCEPT, BasicQOL.combo_partners.GL_ENTER, BasicQOL.combo_partners.K_ENTER}, {BasicQOL.combo_partners.TX_BACK, BasicQOL.combo_partners.GL_BACK, BasicQOL.combo_partners.K_BACK}})
+    BasicQOL.combo_partners.guide(screen, {{VRFW.menu_keys.TEXT_ACCEPT, VRFW.menu_keys.GLYPH_ENTER, BasicQOL.combo_partners.K_ENTER}, {VRFW.menu_keys.TEXT_BACK, VRFW.menu_keys.GLYPH_BACK, BasicQOL.combo_partners.K_BACK}})
     coroutine.yield()
     while true do
       coroutine.yield()
@@ -746,15 +711,7 @@ do
   BasicQOL.combo_partners.CURSOR = 4051667112 -- cmn05_01_cursor_ability_learning
   -- the board's OnFunction id of the X key
   BasicQOL.combo_partners.FN_X = 3091144369
-  -- unnamed menu commands: (layer) -> focused instance; (node index) -> the node's move and its state
-  BasicQOL.combo_partners.FOCUS_INDEX = 2603265800
-  BasicQOL.combo_partners.NODE_INFO = 4147077179
   BasicQOL.combo_partners.PRIO = {BG = 600, LIST = 601, ITEM = 602}
-  -- the team dock's parameters the screen's OnInit reads (and clears)
-  BasicQOL.combo_partners.P_CHARA = 4161869490
-  BasicQOL.combo_partners.P_DOCK_NO = 3357163798
-  BasicQOL.combo_partners.P_DOCK_TYPE = 4081600465
-  BasicQOL.combo_partners.P_FORMATION = 813466851
   BasicQOL.combo_partners.co = nil
   local OWNER = "BasicQOL.combo_partners"
 
@@ -783,11 +740,11 @@ do
 
   -- Returns the focused node.
   function BasicQOL.combo_partners.focused()
-    local idx = VRFW.host.menu_command(BasicQOL.combo_partners.FOCUS_INDEX, BasicQOL.combo_partners.RING)
+    local idx = VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, BasicQOL.combo_partners.RING)
     if idx == nil or type(idx) ~= "number" or idx < 0 then
       return nil
     end
-    local r = {VRFW.host.menu_command(BasicQOL.combo_partners.NODE_INFO, idx)}
+    local r = {VRFW.host.menu_command(VRFW.commands.BOARD_NODE_INFO, idx)}
     if not r[1] then
       return nil
     end
@@ -865,16 +822,16 @@ do
   function BasicQOL.combo_partners.guide_commands()
     local P = BasicQOL.combo_partners
     return {menu = {
-      [P.GUIDE_TEXTS] = function(nxt, cmd, menu, layer, a, b, c, ...)
+      [VRFW.commands.GUIDE_TEXTS] = function(nxt, cmd, menu, layer, a, b, c, ...)
         if layer ~= P.GUIDE or type(a) ~= "table" or type(b) ~= "table" or type(c) ~= "table" then
           return nxt(cmd, menu, layer, a, b, c, ...)
         end
         local t, g, o = {table.unpack(a)}, {table.unpack(b)}, {table.unpack(c)}
-        t[#t + 1], g[#g + 1] = P.TX_BTN, P.GL_FUNC4
+        t[#t + 1], g[#g + 1] = P.TX_BTN, VRFW.menu_keys.GLYPH_FUNC4
         o[#o + 1] = (#c > 0 and type(c[#c]) == "number") and (c[#c] + 18) or 18
         return nxt(cmd, menu, layer, t, g, o, ...)
       end,
-      [P.GUIDE_KEYS] = function(nxt, cmd, menu, layer, a, ...)
+      [VRFW.commands.GUIDE_KEYS] = function(nxt, cmd, menu, layer, a, ...)
         if layer ~= P.GUIDE or type(a) ~= "table" then
           return nxt(cmd, menu, layer, a, ...)
         end
@@ -923,7 +880,7 @@ do
     if (BasicQOL.combo_partners.mode ~= 0 and BasicQOL.combo_partners.mode ~= 1) or BasicQOL.combo_partners.busy() then
       return
     end
-    local idx = VRFW.host.menu_command(BasicQOL.combo_partners.FOCUS_INDEX, BasicQOL.combo_partners.RING)
+    local idx = VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, BasicQOL.combo_partners.RING)
     if idx == nil or idx == BasicQOL.combo_partners.last_idx then
       return
     end
@@ -950,8 +907,8 @@ do
     BasicQOL.combo_partners.h, BasicQOL.combo_partners.dock_no, BasicQOL.combo_partners.dock_type, BasicQOL.combo_partners.formation = nil, nil, nil, nil
     BasicQOL.combo_partners.co, BasicQOL.combo_partners.mode, BasicQOL.combo_partners.last_idx, BasicQOL.combo_partners.guide_x = nil, nil, nil, false
     pcall(function()
-      BasicQOL.combo_partners.seen(BasicQOL.combo_partners.peek(BasicQOL.combo_partners.P_CHARA), BasicQOL.combo_partners.peek(BasicQOL.combo_partners.P_DOCK_NO), BasicQOL.combo_partners.peek(BasicQOL.combo_partners.P_DOCK_TYPE),
-        BasicQOL.combo_partners.peek(BasicQOL.combo_partners.P_FORMATION))
+      BasicQOL.combo_partners.seen(BasicQOL.combo_partners.peek(VRFW.menu_keys.BOARD_PLAYER), BasicQOL.combo_partners.peek(VRFW.menu_keys.LINEUP_TEAM_SET), BasicQOL.combo_partners.peek(VRFW.menu_keys.LINEUP_TEAM_TYPE),
+        BasicQOL.combo_partners.peek(VRFW.menu_keys.FORMATION))
     end)
     return prev(...)
   end)

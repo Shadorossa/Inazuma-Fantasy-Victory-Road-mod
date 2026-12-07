@@ -1,0 +1,143 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Syanna Storm: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# she is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
+# description as the supporter asked; her passive Sunlight Angel: Content/Characters/Passives.
+[[add]]
+id = "syanna_storm"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 311
+gender = "female"
+name = { all = "Syanna Storm" }
+short = { all = "Syanna Storm" }
+upper = "SYANNA STORM"
+description = { all = """
+An overly-friendly striker known as
+the Angel of the Pitch. Despite her friendly
+nature, her shots fly with a divine force.""", es = """
+Una delantera demasiado amistosa,
+conocida como el Ángel del Campo. Pese a su
+carácter, sus tiros vuelan con fuerza divina.""", fr = """
+Une attaquante bien trop amicale, surnommée
+l'Ange du terrain. Malgré sa gentillesse,
+ses tirs filent avec une force divine.""", de = """
+Eine überfreundliche Stürmerin, bekannt als
+Engel des Spielfelds. Trotz ihrer Art
+fliegen ihre Schüsse mit göttlicher Kraft.""", it = """
+Un'attaccante fin troppo amichevole, nota
+come l'Angelo del campo. Nonostante la sua
+gentilezza, i suoi tiri volano con forza divina.""", pt = """
+Uma atacante simpática demais, conhecida
+como o Anjo do Gramado. Apesar da simpatia,
+os seus chutes voam com uma força divina.""", ja = """
+「ピッチの天使」と呼ばれる
+人懐っこすぎるストライカー。
+そのシュートは神々しい力で飛ぶ。""", zh_hans = """
+被称为“球场天使”的
+过分友好的前锋。
+她的射门却带着神圣之力。""", zh_hant = """
+被稱為「球場天使」的
+過分友好的前鋒。
+她的射門卻帶著神聖之力。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800120_Syanna_Storm/Model, Models/h90800120N, Content/Characters/Series/IECommunity/c90800120_Syanna_Storm/c90800120_Syanna_Storm.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "D&ed 5V?= uLFE pLr& vepD eqD? 7AmX q5yw 88Mq tn#n HBTQ Fgpp QGs5 MMm6 Jj*D $f6D ws6a qi6* rp8> W"
+[add.new_model.cells]
+body = "body_female"  # body_female (skeleton c000101): the retail twin of the code's body type edit_body_female, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800120/c90800120.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800120/c90800120.g4tx"
+skin_color = "#FBC8B4"  # the code's skin colour
+exmesh_1 = "h908001201"  # crc32("h908001201"): hairF055
+exmesh_2 = "h908001202"  # crc32("h908001202"): hairB037
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 311
+position = "fw"
+element = "wind"
+stats = { kick = 372, control = 363, technique = 317, pressure = 284, physical = 263, intelligence = 311, agility = 273, freedom = 128 }
+moves = [
+    { move = "who10050", level = 1 },                     # Resplandor cegador / Grand Glow
+    { move = "who01420", level = 20 },                    # Regate divino / Divine Dummy
+    { move = "InazumaFantasy.celestial_saw_cuts", level = 38 }, # Sierra celestial² / Celestial Saw² (Content/Techniques/Hissatsu/celestial_saw_cuts)
+    { move = "whs90009", level = 60 },                    # Rosa blanca / White Rose (Content/Techniques/Hissatsu/white_rose)
+    { move = "whs90021", level = 80 },                    # Pingüino emperador celestial / Celestial Emperor Penguin (Content/Techniques/Hissatsu/celestial_emperor_penguin)
+    { move = "whs90236", level = 100 },                   # Vuelo angelical / Angel Flight (Content/Techniques/Hissatsu/angel_flight)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks00870", level = 20 },                    # slot 9, the aura slot: Metis / Lady of Artifice Metis
+  ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Syanna Storm: Sunlight Angel — power of her White Rose +10 % (built like Gray's Shadow Barrier)
+[[add.embed.add]]
+id = "c90800120_sunlight_angel"
+blocks = ["syanna_storm_move_whs90009", "syanna_storm_techniquepower_self_10", "syanna_storm_card_c90800120"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.syanna_storm"
+passive = "c90800120_sunlight_angel"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Syanna Storm: Sunlight Angel
+[[add.embed.VRFW.Move]]
+id = "syanna_storm_move_whs90009"
+moves = ["whs90009"]  # White Rose (Content/Techniques/Hissatsu/white_rose)
+
+[[add.embed.VRFW.TechniquePower]]
+id = "syanna_storm_techniquepower_self_10"
+value = 10
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "syanna_storm_card_c90800120"
+passive = "own_c90800120"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sunlight Angel[C]\\nPower of [CR]White Rose[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Ángel de luz solar[C]\\nPoder de [CR]Rosa blanca[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Ange du soleil[C]\\nPuissance de [CR]Rose blanche[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Sonnenlichtengel[C]\\nStärke von [CR]Weiße Rose[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Angelo della luce solare[C]\\nPotenza di [CR]Rosa bianca[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Anjo da luz solar[C]\\nPoder de [CR]Rosa branca[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]陽光の天使[C]\\n[CR]ホワイトローズ[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]阳光天使[C]\\n[CR]白玫瑰[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]陽光天使[C]\\n[CR]白玫瑰[C]的威力[CPASSIVE01]+10%[C]"

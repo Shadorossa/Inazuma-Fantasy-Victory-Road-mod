@@ -17,23 +17,23 @@ do
   -- card scale and height by the number of cards shown (the retail card size)
   BasicQOL.combo_partner_card.FIT = {[1] = {1.04, 212}, [2] = {1.04, 212}, [3] = {0.92, 212}, [4] = {0.8, 212}}
   BasicQOL.combo_partner_card.YN = {LAYER = 1465363740, CURSOR = 1319214747,
-    TEXT = 2921358143, DX = 300, DY = 150, PROBE_AT = {30, 36, 42, 90}}
+    TEXT = 2921358143}
   BasicQOL.combo_partner_card.BAND = {LAYER = 292844459, ANIM = 0.6875, BOTTOM = 150, TOP = 320, SHADOW_TOP = 376, SHADOW_MARGIN = 56,
     WIDTH = 2640, HEIGHT = 640, SHADOW_HEIGHT = 752, LINE_X = -1320, LINE_Y = 20,
     BASE = 738777627, SHADOW = 3536214040, LINE_DOWN = 50452443,
-    NODE_SCALE = 2885415772, NODE_TRANSLATION = 1856671416}
+    NODE_SIZE = VRFW.commands.NODE_SIZE, NODE_TRANSLATION = VRFW.commands.NODE_TRANSLATION}
   BasicQOL.combo_partner_card.SHOW_AFTER = 24
   BasicQOL.combo_partner_card.OFF = {-4000, 4000}
-  BasicQOL.combo_partner_card.C = {EXISTS = 262659071, OPEN = 629267548, CLOSE_ARRAY = 2323943931, VIS = 711242136, POS = 1389957207,
+  BasicQOL.combo_partner_card.C = {EXISTS = 262659071, VIS = 711242136, POS = 1389957207,
     SCALE = 3778714801, PRIO = 1491630496, TEXT_PRIO = 1848885328, IS_OPEN = 2640875187, GPOS = 4002164178}
   BasicQOL.combo_partner_card.FACE_SLOT = 21929195
   BasicQOL.combo_partner_card.ICON_MESHES = {32585899, 3895971012,
     1721769611}
   BasicQOL.combo_partner_card.GREY = {643056375, 0.55}
-  -- unnamed menu commands: a card by a player's handle, a card's look mode, a face icon reset, a sprite into a texture
-  -- slot, a material colour
-  BasicQOL.combo_partner_card.CMD = {CARD_BY_HANDLE = 3837561292, CARD_MODE = 2692063727, RESET_FACE = 4176779611,
-    SET_SPRITE = 558735651, MATERIAL_COLOUR = 801406373}
+  -- menu commands: a card by a player's handle, a card's look mode, a face icon reset, a sprite into a texture slot,
+  -- a material colour
+  BasicQOL.combo_partner_card.CMD = {CARD_BY_HANDLE = VRFW.commands.FILL_PLAYER_CARD_BY_STATUS, CARD_MODE = VRFW.commands.CARD_LOOK_MODE, RESET_FACE = VRFW.commands.MODEL_SLOT_RESET,
+    SET_SPRITE = VRFW.commands.SET_SPRITE, MATERIAL_COLOUR = VRFW.commands.MATERIAL_COLOR}
   -- the unknown-partner sprite in #/menu/200_icon/15_icon_common/icon_common.g4tx
   BasicQOL.combo_partner_card.UNKNOWN = {tex = 2320109963,
     spr = 2738659937}
@@ -48,7 +48,6 @@ do
     BasicQOL.combo_partner_card.opened, BasicQOL.combo_partner_card.filled, BasicQOL.combo_partner_card.logged = {}, {}, {}
     BasicQOL.combo_partner_card.shown, BasicQOL.combo_partner_card.frames = false, 0
     BasicQOL.combo_partner_card.anchor, BasicQOL.combo_partner_card.anchor_tries = nil, 0
-    BasicQOL.combo_partner_card.fix, BasicQOL.combo_partner_card.fixes = {}, {}
   end
   if BasicQOL.combo_partner_card.opened == nil then
     BasicQOL.combo_partner_card.reset()
@@ -199,41 +198,18 @@ do
     end
   end
 
-  function BasicQOL.combo_partner_card.settle(L, i, tx, ty)
-    local gx, gy = VRFW.host.menu_command(BasicQOL.combo_partner_card.C.GPOS, L, i)
-    if gx == nil or type(gx) ~= "number" or type(gy) ~= "number" then
-      return false
-    end
-    local key = L .. ":" .. i
-    local fix = BasicQOL.combo_partner_card.fix[key] or {0, 0}
-    local dx, dy = tx - gx, ty + gy
-    if math.abs(dx) <= 4 and math.abs(dy) <= 4 then
-      return true
-    end
-    BasicQOL.combo_partner_card.fixes[key] = (BasicQOL.combo_partner_card.fixes[key] or 0) + 1
-    if BasicQOL.combo_partner_card.fixes[key] > 2 then
-      return false
-    end
-    BasicQOL.combo_partner_card.fix[key] = {fix[1] + dx, fix[2] + dy}
-    return false
-  end
-
+  -- The yes / no buttons and their cursor drawn over the cards, and the band cut to the buttons. VRFW alone places and
+  -- shows them ([config.window_buttons], general_window/125_window_buttons.lua, at their open end): a second placer
+  -- here moved them by frame counts and threw them off the screen (owner 2026-12-07: the yes button left its place).
   function BasicQOL.combo_partner_card.buttons()
     local B, C = BasicQOL.combo_partner_card.YN, BasicQOL.combo_partner_card.C
-    local wx, wy = BasicQOL.combo_partner_card.centre()
-    pcall(BasicQOL.combo_partner_card.cut_band, true)
+    if not BasicQOL.combo_partner_card.band_cut then
+      pcall(BasicQOL.combo_partner_card.cut_band, true)
+    end
     for i = 0, 1 do
       if funcLuaMenuCommand(C.IS_OPEN, B.LAYER, i) == true then
         VRFW.host.menu_command(C.PRIO, B.LAYER, i, BasicQOL.combo_partner_card.PRIO.BUTTON, true)
         VRFW.host.menu_command(C.TEXT_PRIO, B.LAYER, i, B.TEXT, BasicQOL.combo_partner_card.PRIO.BUTTON + 1)
-        VRFW.host.menu_command(C.VIS, B.LAYER, i, true)
-        local tx, ty = wx + (i == 0 and -B.DX or B.DX), wy + B.DY
-        if not BasicQOL.combo_partner_card.settle(B.LAYER, i, tx, ty) then
-          local fix = BasicQOL.combo_partner_card.fix[B.LAYER .. ":" .. i]
-          if fix ~= nil then
-            VRFW.host.menu_command(C.POS, B.LAYER, fix[1], -fix[2], 0, i)
-          end
-        end
       end
     end
     if funcLuaMenuCommand(C.IS_OPEN, B.CURSOR, 0) == true then
@@ -246,8 +222,8 @@ do
     local B = BasicQOL.combo_partner_card.BAND
     local below = cut and B.BOTTOM / B.ANIM or B.TOP
     local top_edge_shift = cut and (B.TOP * B.ANIM - B.BOTTOM) or 0 -- drawn px the lower edge line moves up
-    VRFW.host.menu_command(B.NODE_SCALE, B.LAYER, 0, B.BASE, B.WIDTH, B.TOP + below)
-    VRFW.host.menu_command(B.NODE_SCALE, B.LAYER, 0, B.SHADOW, B.WIDTH, B.SHADOW_TOP + below + B.SHADOW_MARGIN)
+    VRFW.host.menu_command(B.NODE_SIZE, B.LAYER, 0, B.BASE, B.WIDTH, B.TOP + below)
+    VRFW.host.menu_command(B.NODE_SIZE, B.LAYER, 0, B.SHADOW, B.WIDTH, B.SHADOW_TOP + below + B.SHADOW_MARGIN)
     VRFW.host.menu_command(B.NODE_TRANSLATION, B.LAYER, 0, B.LINE_DOWN, B.LINE_X, B.LINE_Y + top_edge_shift, 0)
     BasicQOL.combo_partner_card.band_cut = cut
   end
@@ -260,14 +236,19 @@ do
       local exists = VRFW.host.menu_command(BasicQOL.combo_partner_card.C.EXISTS, BasicQOL.combo_partner_card.LAYER)
       if exists == true then
         BasicQOL.combo_partner_card.cards = cards
-        -- Opens only the instances that have a card.
+        -- The window opens the card layer (its layer group): the instances with a card are named, and the ones it has
+        -- already opened are drawn now (the others at their own open).
+        local L = BasicQOL.combo_partner_card.LAYER
         for i = 0, math.min(#cards, BasicQOL.combo_partner_card.N) - 1 do
           if type(NameSetting_CharaCard) == "function" then
-            pcall(NameSetting_CharaCard, BasicQOL.combo_partner_card.LAYER, i)
+            pcall(NameSetting_CharaCard, L, i)
           end
-          VRFW.host.menu_command(BasicQOL.combo_partner_card.C.OPEN, BasicQOL.combo_partner_card.LAYER, i)
+          if VRFW.host.layers.open(L, i) then
+            BasicQOL.combo_partner_card.opened[i] = true
+            pcall(BasicQOL.combo_partner_card.draw, i)
+          end
         end
-        BasicQOL.combo_partner_card.log("card window", #cards, "cards: layer opening")
+        BasicQOL.combo_partner_card.log("card window", #cards, "cards")
       else
         BasicQOL.combo_partner_card.log("card window", #cards, "cards: layer basicqol_cp_card missing in general_window (menu data)")
       end
@@ -310,6 +291,13 @@ do
       pcall(BasicQOL.combo_partner_card.find_anchor)
       pcall(BasicQOL.combo_partner_card.draw_all)
     end
+    if (a1 == BasicQOL.combo_partner_card.YN.LAYER or a1 == BasicQOL.combo_partner_card.YN.CURSOR)
+        and BasicQOL.combo_partner_card.cards ~= nil then
+      local okb, err = pcall(BasicQOL.combo_partner_card.buttons)
+      if not okb then
+        BasicQOL.combo_partner_card.log("buttons failed", tostring(err))
+      end
+    end
     return table.unpack(r, 1, r.n)
   end)
 
@@ -328,21 +316,16 @@ do
       if redraw then
         pcall(BasicQOL.combo_partner_card.draw_all)
       end
-      for _, at in ipairs(BasicQOL.combo_partner_card.YN.PROBE_AT) do
-        if BasicQOL.combo_partner_card.shown and BasicQOL.combo_partner_card.frames == at then
-          local okb, err = pcall(BasicQOL.combo_partner_card.buttons)
-          if not okb then
-            BasicQOL.combo_partner_card.log("buttons failed", tostring(err))
-          end
-        end
-      end
     end
     return table.unpack(r, 1, r.n)
   end)
 
   VRFW.host.wrap_once("CloseBasaraShopLayer", "BasicQOL.combo_partner_card", function(prev, ...)
     if BasicQOL.combo_partner_card.cards ~= nil then
-      VRFW.host.menu_command(BasicQOL.combo_partner_card.C.CLOSE_ARRAY, BasicQOL.combo_partner_card.LAYER)
+      -- the window closes the card layer with it (its layer group): every instance is parked hidden now
+      for i = 0, BasicQOL.combo_partner_card.N - 1 do
+        BasicQOL.combo_partner_card.park(BasicQOL.combo_partner_card.LAYER, i)
+      end
       if BasicQOL.combo_partner_card.band_cut then
         pcall(BasicQOL.combo_partner_card.cut_band, false)
       end

@@ -1,0 +1,50 @@
+type = "VRFW.Achievement"
+# The achievements of Inazuma Fantasy. They stand on Victory Road Deluxe's Logros screen (a required mod): its grades
+# (difficulty "VictoryRoadDeluxe.<letter>", its pedestals and rewards) and its SD figures (the SDSeries folders (`<kind>/SDSeries/`), dark while
+# locked through its [[silhouette]]); the category is Victory Road Deluxe's «Matches» (docs/framework/achievements.md).
+schema = 1
+
+# The Daily Legendary Rival of the free matches beaten once: counted on the signal the daily rival sends at the first win
+# of each day (the row's game won at its class; Features/DailyRival/daily_rival.toml `signal`).
+# Reward: the grade's (A) and the player card Fubuki Himekawa (Content/Characters/Series/IEYokaiWatch/c90710000_Fubuki_Himekawa, card c90710000_card) at level 1.
+[[add]]
+id = "daily_rival_beaten"
+category = "evt_achievement_category_matches"
+order = 20
+title = "evt_achievement_daily_rival_beaten_title"
+description = "evt_achievement_daily_rival_beaten_description"
+figure = "VictoryRoadDeluxe.sd490221500"
+difficulty = "VictoryRoadDeluxe.a"
+on = "script:signal:InazumaFantasy.daily_rival_beaten"
+reward_cards = { c90710000_card = 1 }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "evt_achievement_daily_rival_beaten_title"
+kind = "text"
+text.en = "Rival of the Day"
+text.es = "Rival del día"
+text.fr = "Rival du jour"
+text.de = "Rivale des Tages"
+text.it = "Rivale del giorno"
+text.pt = "Rival do dia"
+text.ja = "今日のライバル"
+text.zh_hans = "今日对手"
+text.zh_hant = "今日對手"
+
+[[add.embed.add]]
+id = "evt_achievement_daily_rival_beaten_description"
+kind = "text"
+text.en = "Beat the Daily Legendary Rival of the Inazuma Fantasy free matches."
+text.es = "Vence al Rival legendario del día de los partidos libres de Inazuma Fantasy."
+text.fr = "Bats le Rival légendaire du jour des matchs libres d'Inazuma Fantasy."
+text.de = "Besiege den legendären Tagesrivalen der freien Spiele von Inazuma Fantasy."
+text.it = "Sconfiggi il Rivale leggendario del giorno delle partite libere di Inazuma Fantasy."
+text.pt = "Vença o Rival lendário do dia dos jogos livres de Inazuma Fantasy."
+text.ja = "イナズマファンタジーのフリーマッチで「今日の伝説のライバル」に勝利する。"
+text.zh_hans = "在闪电幻想的自由比赛中击败今日传说对手。"
+text.zh_hant = "在閃電幻想的自由比賽中擊敗今日傳說對手。"

@@ -2,13 +2,14 @@
 -- BasicQOL match HUD, the passive strip (soccer_team_buff_icon_list_menu; docs/mods/basicqol.md B15): one row centred
 -- on the screen, the controlled player's side, a «|» bar, then the team side. His side: his round face, then every tile
 -- whose effects reach only him; the team side: every tile whose effects reach more players. The tiles are the passives
--- of his card's slots, the passives another script grants him right now (a totem reel result: tinted tile, seconds left
--- when it has a timer), his moves of the passive category (Talents: purple tile) and the game's own buff tiles
+-- of his card's slots, the passives another script grants him right now (a totem reel result: cyan plate, its reel
+-- card's icon, seconds left when it has a timer), his moves of the passive category (Talents: purple plate, each with
+-- its own icon) and the game's own buff tiles
 -- (hud_buff.lua places those from this file's layout). The side comes from the data:
 -- CMND_VRFW_PASSIVE_SCOPE for a passive, CMND_VRFW_BUFF_ICON_SCOPE for a game buff tile (passives_mixed_on_team and
 -- passives_unscoped_on_team for a tile whose data names both sides or none).
 -- Data: CMND_VRFW_PLAYER_PASSIVES, CMND_VRFW_PASSIVE_GRANTED, CMND_VRFW_PASSIVE_MOVES (VRFW passive engine). Layers:
--- mods/BasicQOL/Characters/Passives/match_passive_strip.toml: in the menu's layer group and hung on the row anchor's joint, as the
+-- mods/BasicQOL/Features/PassiveEditor/match_passive_strip.toml: in the menu's layer group and hung on the row anchor's joint, as the
 -- game's buff tiles are, so the menu opens, closes and animates them with the game's tiles. This file only draws them,
 -- shows or hides them in the Step the game shows or hides its own (the controlled player, the same handle the game's
 -- row asks) and places them in the anchor joint's pixels with the game tiles' formula (BasicQOL.match_buff.place).
@@ -21,13 +22,13 @@ BasicQOL = BasicQOL or {}
 
 local HPS_TILE = @crc:basicqol_hud_own_passive@
 local HPS_FACE = @crc:basicqol_hud_controlled_face@
+local HPS_FACE_TOP = @crc:basicqol_hud_controlled_face_top@   -- the top layer of his armour kit bust, over his face
 local HPS_SEPARATOR = @crc:basicqol_hud_side_separator@
 local HPS_ANCHOR = @crc:soccer00_50_team_buff_icon_attach_locator@   -- The row anchor that the added layers hang on.
 -- The added layers, each hung on the anchor by attach rows whose trace is its name (match_passive_strip.toml).
-local HPS_PIECES = { HPS_TILE, HPS_FACE, HPS_SEPARATOR }
+local HPS_PIECES = { HPS_TILE, HPS_FACE, HPS_FACE_TOP, HPS_SEPARATOR }
 local HPS_CTRL_CHARA = 3714366395                  -- () -> ok, the controlled player's handle (the game's buff row asks it)
 local HPS_CREATE_LAYER_NUM = VRFW.commands.GET_CREATE_LAYER_NUM   -- (layer) -> the instance count of a layer of this menu
-local HPS_EFFECT_INFO = 551963711                  -- (effect, 2, 0) -> ok, the buff icon type of a passive effect
 -- The tile's parts (layout soccer00_51): icon, target marker, percent base and numbers, timer, the count number, base.
 local HPS_ICON_ATLAS = 2301895383                 -- #/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx
 local HPS_ICON_SLOT = @crc:icon_teambuff_dmy01@
@@ -40,16 +41,20 @@ local HPS_PERCENT_NUMBER = @crc:num_teambuff_per01@   -- the buff colour number 
 local HPS_PERCENT_DEBUFF = @crc:num_teambuff_per02@   -- the other colour number of the percent (the game hides it on a buff)
 local HPS_TIME_NUMBER = @crc:num_teambuff_time01@
 local HPS_LEVEL_NUMBER = @crc:num_combo01@            -- the count number of the combo tile: the level
-local HPS_BASE_MATERIAL = @crc:teambuff_base01_mat_01@
+-- The tile's atlas, its base slot and its colour preset; the plate of each kind of tile (passive_strip_layout.toml).
+local HPS_TILE_SPEC = @TILE@
+local HPS_PLATES = @PLATES@
 -- The face of the round player icon (soccer00_53 layout): its mesh and texture slot.
 local HPS_FACE_MESH = @crc:_icon_chr_aura_dmy01@
 local HPS_FACE_SLOT = @crc:icon_chr_aura_dmy01@
+local HPS_FACE_BASE_MESH = @crc:_teambuff_base04@   -- the round plate under the face (hidden on the top layer's copy)
 
--- The kinds of tile and the tint of their base (options.toml [config.hud_layout] passives_<kind>_tint_r/g/b).
-local HPS_OWN, HPS_GRANTED, HPS_MOVE, HPS_BAR = "own", "granted", "move", "separator"
+-- The kinds of tile and the tint of their plate (options.toml [config.hud_layout] passives_<kind>_tint_r/g/b).
+local HPS_OWN, HPS_GRANTED, HPS_MALUS, HPS_MOVE, HPS_BAR = "own", "granted", "malus", "move", "separator"
 local HPS_TINT_KEYS = {
   [HPS_OWN] = { "passives_own_tint_r", "passives_own_tint_g", "passives_own_tint_b" },
   [HPS_GRANTED] = { "passives_granted_tint_r", "passives_granted_tint_g", "passives_granted_tint_b" },
+  [HPS_MALUS] = { "passives_malus_tint_r", "passives_malus_tint_g", "passives_malus_tint_b" },
   [HPS_MOVE] = { "passives_move_tint_r", "passives_move_tint_g", "passives_move_tint_b" },
   [HPS_BAR] = { "passives_separator_tint_r", "passives_separator_tint_g", "passives_separator_tint_b" },
 }
@@ -121,7 +126,7 @@ local function HPS_GamePassiveSprite(id)
     if type(declared) == "number" and declared ~= 0 then
       found = { HPS_ICON_ATLAS, declared }
     else
-      local okt, icon_type = VRFW.host.command(HPS_EFFECT_INFO, effect, 2, 0)
+      local okt, icon_type = VRFW.host.command(VRFW.commands.GET_PASSIVE_EFFECT_INFO, effect, 2, 0)
       local sprite = okt and type(GeTeamBuffIconTextureName) == "function" and GeTeamBuffIconTextureName(icon_type or 0)
       if type(sprite) == "number" and sprite ~= 0 then
         found = { HPS_ICON_ATLAS, sprite }
@@ -153,6 +158,16 @@ local function HPS_DefaultSprite()
   return { HPS_ICON_ATLAS, sprite }
 end
 
+-- The atlas and sprite of a passive-category move's tile: its own team buff icon `own`, else its category's
+-- icon_common sprite `category` (sprite 0 = none; "" = not given).
+local function HPS_MoveIcon(own, category)
+  if type(own) == "string" and own ~= "" then
+    return HPS_ICON_ATLAS, VRFW.crc32(own)
+  end
+  local sprite = (type(category) == "string" and category ~= "") and VRFW.crc32(category) or 0
+  return VRFW.crc32(VRFW.atlases.ICON_COMMON), sprite
+end
+
 -- Reads the tiles of player `hdl`: his slot passives, his granted passives, his passive-category moves.
 local function HPS_Read(hdl)
   local tiles = {}
@@ -165,20 +180,26 @@ local function HPS_Read(hdl)
         seconds = 0, amount = tonumber(r[at + 2]) or 0, percent = r[at + 3] == true, side = HPS_PassiveSide(r[at]) }
     end
   end
+  -- a granted passive's icon: the grant's own team buff icon, else the passive's declared icon, else the default; its
+  -- plate: the kind its declared hud_plate names (a harm: malus), else the granted plate
   r = table.pack(VRFW.host.command(VRFW.commands.VRFW_PASSIVE_GRANTED, hdl))
   for i = 0, (tonumber(r[1]) or 0) - 1 do
-    local at = 2 + i * 6
-    local icon = HPS_ImageIcon(r[at + 1]) or HPS_DefaultSprite()
-    tiles[#tiles + 1] = { kind = HPS_GRANTED, atlas = icon[1], sprite = icon[2], level = tonumber(r[at + 2]) or 1,
+    local at = 2 + i * 8
+    local own = tonumber(r[at + 6]) or 0
+    local icon = (own ~= 0 and { HPS_ICON_ATLAS, own }) or HPS_ImageIcon(r[at + 1]) or HPS_DefaultSprite()
+    local plate = r[at + 7]
+    local kind = (plate ~= "" and HPS_PLATES[plate] and HPS_TINT_KEYS[plate]) and plate or HPS_GRANTED
+    tiles[#tiles + 1] = { kind = kind, atlas = icon[1], sprite = icon[2], level = tonumber(r[at + 2]) or 1,
       seconds = tonumber(r[at + 3]) or 0, amount = tonumber(r[at + 4]) or 0, percent = r[at + 5] == true,
       side = HPS_PassiveSide(r[at]) }
   end
-  -- a move of the passive category has no passive effect data: passives_unscoped_on_team decides its side
+  -- a move of the passive category has no passive effect data: passives_unscoped_on_team decides its side; its icon is
+  -- its own team buff icon, else its category's icon_common sprite
   r = table.pack(VRFW.host.command(VRFW.commands.VRFW_PASSIVE_MOVES, hdl))
   for i = 0, (tonumber(r[1]) or 0) - 1 do
-    local sprite = r[3 + i * 2]
-    tiles[#tiles + 1] = { kind = HPS_MOVE, atlas = VRFW.crc32(VRFW.atlases.ICON_COMMON),
-      sprite = (type(sprite) == "string" and sprite ~= "") and VRFW.crc32(sprite) or 0, level = 0, seconds = 0,
+    local at = 2 + i * 3
+    local atlas, sprite = HPS_MoveIcon(r[at + 1], r[at + 2])
+    tiles[#tiles + 1] = { kind = HPS_MOVE, atlas = atlas, sprite = sprite, level = 0, seconds = 0,
       side = HPS_FallbackSide("") }
   end
   return tiles
@@ -189,7 +210,7 @@ local function HPS_Key(t)
   return table.concat({ t.kind, t.atlas, t.sprite, t.level, t.seconds, t.amount or 0, tostring(t.percent == true) }, ":")
 end
 
--- The base tint of a kind of tile (1, 1, 1 = the game's grey tile).
+-- The tint of a kind of tile's plate (1, 1, 1 = the plate's own colour).
 local function HPS_Tint(kind)
   local keys = HPS_TINT_KEYS[kind]
   return HPS_Value(keys[1]), HPS_Value(keys[2]), HPS_Value(keys[3])
@@ -232,6 +253,13 @@ local function HPS_DrawValue(inst, t)
   HPS_Number(HPS_TILE, inst, HPS_LEVEL_NUMBER, digit)
 end
 
+-- Puts instance `inst` of `layer` on the plate of tile kind `kind`, tinted with the kind's tint.
+local function HPS_Plate(layer, inst, kind)
+  HPS_Menu(VRFW.commands.SET_SPRITE, layer, HPS_TILE_SPEC.atlas, HPS_PLATES[kind], HPS_TILE_SPEC.base_slot, 0, inst)
+  local r, g, b = HPS_Tint(kind)
+  HPS_Menu(VRFW.commands.MATERIAL_COLOR, layer, inst, HPS_TILE_SPEC.tint, r, g, b)
+end
+
 -- Draws tile `t` on instance `inst`.
 local function HPS_DrawTile(inst, t)
   HPS_Menu(VRFW.commands.SET_LAYER_VISIBLE, HPS_TILE, inst, true)
@@ -240,13 +268,12 @@ local function HPS_DrawTile(inst, t)
   if t.sprite ~= 0 then
     HPS_Menu(VRFW.commands.SET_SPRITE, HPS_TILE, t.atlas, t.sprite, HPS_ICON_SLOT, 0, inst)
   end
-  local r, g, b = HPS_Tint(t.kind)
-  HPS_Menu(VRFW.commands.MATERIAL_COLOR, HPS_TILE, inst, HPS_BASE_MATERIAL, r, g, b)
+  HPS_Plate(HPS_TILE, inst, t.kind)
   HPS_DrawValue(inst, t)
   HPS_Number(HPS_TILE, inst, HPS_TIME_NUMBER, t.seconds > 0 and t.seconds or nil)
 end
 
--- Draws the «|» bar: the tile's base alone, tinted.
+-- Draws the «|» bar: the tile's plate alone, tinted.
 local function HPS_DrawSeparator()
   HPS_Menu(VRFW.commands.SET_LAYER_VISIBLE, HPS_SEPARATOR, 0, true)
   HPS_Menu(VRFW.commands.SET_MESH_VISIBLE, HPS_SEPARATOR, HPS_ICON_MESH, false, 0)
@@ -254,8 +281,7 @@ local function HPS_DrawSeparator()
   HPS_Percent(HPS_SEPARATOR, 0, nil)
   HPS_Number(HPS_SEPARATOR, 0, HPS_TIME_NUMBER, nil)
   HPS_Number(HPS_SEPARATOR, 0, HPS_LEVEL_NUMBER, nil)
-  local r, g, b = HPS_Tint(HPS_BAR)
-  HPS_Menu(VRFW.commands.MATERIAL_COLOR, HPS_SEPARATOR, 0, HPS_BASE_MATERIAL, r, g, b)
+  HPS_Plate(HPS_SEPARATOR, 0, HPS_BAR)
 end
 
 -- Shows the controlled player's face, or hides it when no player is controlled.
@@ -264,6 +290,30 @@ local function HPS_Face(hdl)
   if hdl ~= 0 and type(SwapLayerFaceIconTexBySoccerCharaHdl) == "function" then
     SwapLayerFaceIconTexBySoccerCharaHdl(hdl, HPS_FACE, 0, HPS_FACE_MESH, HPS_FACE_SLOT, nil, 1, true, true, true, false, false)
   end
+end
+
+-- Shows the top layer of the armour kit bust over the face of player `hdl` (VRFW.armour_face.top: the armour's crown,
+-- horns or helmet rim, which his face icon draws under his hair), or hides it when he has none. Its texture is waited
+-- for with the layer hidden; a later call wins over a texture still on its way.
+local function HPS_FaceTop(hdl)
+  local A = VRFW.armour_face
+  local path, sprite = nil, nil
+  if hdl ~= 0 and A ~= nil then
+    path, sprite = A.top(hdl)
+  end
+  HPS_Menu(VRFW.commands.SET_LAYER_VISIBLE, HPS_FACE_TOP, 0, false)
+  M.top_want = path or false
+  if path == nil then
+    return
+  end
+  VRFW.paint.texture(path, "BasicQOL.match_passives.face_top", function()
+    if M.top_want ~= path then
+      return
+    end
+    HPS_Menu(VRFW.commands.SET_SPRITE, HPS_FACE_TOP, VRFW.crc32(path), VRFW.crc32(sprite), HPS_FACE_SLOT, 0, 0)
+    HPS_Menu(VRFW.commands.SET_MESH_VISIBLE, HPS_FACE_TOP, HPS_FACE_BASE_MESH, false, 0)
+    HPS_Menu(VRFW.commands.SET_LAYER_VISIBLE, HPS_FACE_TOP, 0, true)
+  end)
 end
 
 -- The half width of an item of the row, in tile units.
@@ -328,17 +378,24 @@ function M.last_units()
   return M.layout.last
 end
 
--- Places the added layers of the row: each at its row x with the game tiles' formula, in the anchor joint's pixels (the
--- anchor carries them, as it carries the game's tiles). A copy is moved only when its row x changes.
+-- Places instance `inst` of an added layer at row x `units` with the game tiles' formula, in the anchor joint's pixels
+-- (the anchor carries it, as it carries the game's tiles); moved only when its row x changes.
+local function HPS_PlaceAt(layer, inst, units)
+  local key = layer .. ":" .. inst
+  if M.placed[key] ~= units then
+    M.placed[key] = units
+    local x, y = BasicQOL.match_buff.place(units)
+    HPS_Menu(VRFW.commands.SET_LAYER_LOCAL_POS, layer, x, y, 0, inst)
+  end
+end
+
+-- Places the added layers of the row, each at its row x; the face's top layer sits exactly on the face.
 local function HPS_PlaceCopies()
-  local place = BasicQOL.match_buff.place
   for _, item in ipairs(M.layout.items) do
     if item.kind ~= "game" then
-      local key = item.layer .. ":" .. item.inst
-      if M.placed[key] ~= item.units then
-        M.placed[key] = item.units
-        local x, y = place(item.units)
-        HPS_Menu(VRFW.commands.SET_LAYER_LOCAL_POS, item.layer, x, y, 0, item.inst)
+      HPS_PlaceAt(item.layer, item.inst, item.units)
+      if item.kind == "face" and M.ready[HPS_FACE_TOP] then
+        HPS_PlaceAt(HPS_FACE_TOP, 0, item.units)
       end
     end
   end
@@ -349,6 +406,7 @@ end
 -- lays the row out and places the added layers.
 local function HPS_Step()
   local face_ready = M.ready[HPS_FACE] == true
+  local top_ready = M.ready[HPS_FACE_TOP] == true
   local tile_ready = M.ready[HPS_TILE] == true
   local bar_ready = M.ready[HPS_SEPARATOR] == true
   local ok, hdl = VRFW.host.command(HPS_CTRL_CHARA)
@@ -361,7 +419,12 @@ local function HPS_Step()
   end
   if face_ready and not M.face_drawn then
     M.face_drawn = true
+    M.top_drawn = false
     HPS_Face(hdl)
+  end
+  if top_ready and not M.top_drawn then
+    M.top_drawn = true
+    HPS_FaceTop(face_ready and hdl or 0)
   end
   if changed or M.frame % math.max(1, HPS_Value("passives_refresh_frames")) == 0 then
     M.tiles = hdl ~= 0 and HPS_Read(hdl) or {}
@@ -399,6 +462,27 @@ local function HPS_Step()
   HPS_PlaceCopies()
 end
 
+-- The pitch players' face states (VRFW.feed:VRFW.face_state, docs/framework/menu-event.md): a change (an armour starts or
+-- ends) draws the face again, so a wearer's face follows his look (VRFW.armour_face) without asking each frame. The
+-- armour kit busts the face icons were drawn with (VRFW.armour_face.TOP_FEED): a change draws the face's top layer again.
+local HPS_FACE_FEED = "VRFW.feed:VRFW.face_state"
+
+-- Listens to the face states and the armour busts while this menu is open (again at each setup of the face or its top
+-- layer: one subscription per owner).
+local function HPS_ListenFaces()
+  if VRFW.menu_event == nil then
+    return
+  end
+  VRFW.menu_event.on(HPS_FACE_FEED, 0, "BasicQOL.match_passives.face", function()
+    M.face_drawn = false
+  end)
+  if VRFW.armour_face ~= nil then
+    VRFW.menu_event.on(VRFW.armour_face.TOP_FEED, 0, "BasicQOL.match_passives.face_top", function()
+      M.top_drawn = false
+    end)
+  end
+end
+
 -- Sets up instance `inst` of an added layer as the game sets up its tiles: hidden, at the game tiles' scale (the bar:
 -- thin), redrawn and placed again when next shown.
 local function HPS_SetupPiece(layer, inst)
@@ -412,6 +496,10 @@ local function HPS_SetupPiece(layer, inst)
     M.shown[inst] = nil
   elseif layer == HPS_FACE then
     M.face_drawn = false
+    HPS_ListenFaces()
+  elseif layer == HPS_FACE_TOP then
+    M.top_drawn = false
+    HPS_ListenFaces()
   else
     M.bar_shown = nil
   end
@@ -429,7 +517,7 @@ end
 WrapAfter("BasicQOL.match_passives", "OnSetupLayer", function(layer, inst)
   if layer == HPS_ANCHOR then
     HPS_HangPieces()
-  elseif layer == HPS_TILE or layer == HPS_FACE or layer == HPS_SEPARATOR then
+  elseif layer == HPS_TILE or layer == HPS_FACE or layer == HPS_FACE_TOP or layer == HPS_SEPARATOR then
     HPS_SetupPiece(layer, inst or 0)
   end
 end)

@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Edith Rindal: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; the supporter's screenshot (DC card, Lv
+# 200) and «Extra data» sheet: Alpine kit, a wind forward; stats in the range of the Community forwards (owner
+# 2026-12-04); no description given: a short one.
+[[add]]
+id = "edith_rindal"
+template = "c02023300"  # template: Roland Climbstein (wind forward of Alpine, IE2): the Alpine kit the supporter asked for
+order = 337
+gender = "female"
+name = { all = "Edith Rindal" }
+short = { all = "Edith Rindal" }
+upper = "EDITH RINDAL"
+description = { all = """
+A forward from the snowy mountains who
+strikes as fast and cold as a blizzard.""", es = """
+Una delantera de las montañas nevadas que
+ataca tan rápida y fría como una ventisca.""", fr = """
+Une attaquante des montagnes enneigées qui
+frappe aussi vite et froid qu'un blizzard.""", de = """
+Eine Stürmerin aus den verschneiten Bergen,
+die so schnell und kalt zuschlägt wie ein Schneesturm.""", it = """
+Un'attaccante delle montagne innevate che
+colpisce rapida e gelida come una bufera.""", pt = """
+Uma atacante das montanhas nevadas que
+ataca rápida e fria como uma nevasca.""", ja = """
+雪山からやって来たフォワード。
+吹雪のように速く
+冷たく攻める。""", zh_hans = """
+来自雪山的前锋，
+进攻如暴风雪般迅速而冰冷。""", zh_hant = """
+來自雪山的前鋒，
+進攻如暴風雪般迅速而冰冷。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAQ02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 81)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800230_Edith_Rindal/Model, Models/h90800230N, Content/Characters/Series/IECommunity/c90800230_Edith_Rindal/c90800230_Edith_Rindal.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c02023300"
+avatar_code = "D#Qc cV!= uBFG *Lq5 H5dc ai3U mh#Y jwt$ !6wq pDwq ttPR 5#yp WGj$ 3D$J MhED SNpD wi3K gips rpEQ e"
+[add.new_model.cells]
+body = "body_tallfemale"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800230/c90800230.g4md"  # face55_nose02
+head_texture_path = "_face/20_EDIT/c90800230/c90800230.g4tx"
+skin_color = "#FBDED3"  # the code's skin colour
+exmesh_1 = "h908002301"  # crc32("h908002301"): hairF015
+exmesh_2 = "h908002302"  # crc32("h908002302"): hairB040
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c02023300"  # template: Roland Climbstein's card
+order = 337
+position = "fw"
+element = "wind"
+stats = { kick = 268, control = 245, technique = 214, pressure = 160, physical = 150, intelligence = 172, agility = 148, freedom = 139 }
+moves = [
+    { move = "whs00600", level = 1 },                     # Legendary Wolf / Aullido de lobo
+    { move = "whs03400", level = 20 },                    # Cross Fire (wind) / Fuego cruzado
+    { move = "who00290", level = 38 },                    # Aurora Dribble / Regate aurora
+    { move = "whd00550", level = 60 },                    # Snow Angel / Ángel de nieve
+    { move = "who00220", level = 80 },                    # Dash Storm / Entrada tormentosa
+    { move = "whs03360", level = 100 },                   # Icebreaker / Lanza gélida
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks00080", level = 20 },                    # slot 9, the aura slot: Chione
+  ]

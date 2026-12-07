@@ -1,0 +1,15 @@
+type = "VRFW.Game.TableEdit"
+# The clubhouse map w50i901: a row of its own, copied from w50i001, so the scene never touches the story's map.
+# Its files below this folder are built, frozen and git-ignored (`_frozen_assets.tsv` beside the files (family `clubhouse`)).
+schema = 1
+game_path = "common/map/map_data"
+list = "m_MapInfoList"
+
+[[add]]
+id = 0xA2394F1C  # w50i901
+from = 0xADE87493  # w50i001
+cells = { map_name = "w50i901", base_path = "common/map/w/w50i901/", file_path = "w50i901.objbin" }
+
+[[VRFW.Game.File]]
+folder = "w50i901"
+game_path = "map/w/w50i901"

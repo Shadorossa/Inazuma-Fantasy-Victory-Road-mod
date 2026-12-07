@@ -15,10 +15,6 @@ BasicQOL.shop_filter.KEY_INV = 2870353710
 BasicQOL.shop_filter.BUTTON = 3170216173 -- keyboard Tab, the bank's filter key (free on the shop list layer)
 -- the game's text of the filter key prompt beside the tabs
 BasicQOL.shop_filter.BTN_TEXT = 2352215829
--- unnamed menu commands of the retail list rebuild (CallBackSort): bind the tab bar to the list, focus a row, mark a row
-BasicQOL.shop_filter.LIST_BIND_TABS = 1262569306
-BasicQOL.shop_filter.LIST_FOCUS_ROW = 306610847
-BasicQOL.shop_filter.FOCUS_MARK = 1778826357
 BasicQOL.shop_filter.CMD_SET = 3248164896
 BasicQOL.shop_filter.CMD_RESET = 281933370
 -- shop slot type (tab, 0x118BCA0) -> inventory type of the item filter window
@@ -72,15 +68,14 @@ function BasicQOL.shop_filter.icon(slot)
   funcLuaMenuCommand(3405944500, BasicQOL.shop_filter.ATTACH, 1037529311, on, 0)
   funcLuaMenuCommand(1505208242, BasicQOL.shop_filter.ATTACH, 950238781, on, 0)
   if on then
-    local s = funcLuaCommand(4074371074, BasicQOL.shop_filter.BTN_TEXT)
-    funcLuaMenuCommand(1083631230, BasicQOL.shop_filter.ATTACH, 950238781, s, 0)
+    funcLuaMenuCommand(1083631230, BasicQOL.shop_filter.ATTACH, 950238781, VRFW.host.text(BasicQOL.shop_filter.BTN_TEXT), 0)
   end
 end
 
 function BasicQOL.shop_filter.refresh()
-  funcLuaMenuCommand(BasicQOL.shop_filter.LIST_BIND_TABS, BasicQOL.shop_filter.TABS, BasicQOL.shop_filter.LIST)
-  funcLuaMenuCommand(BasicQOL.shop_filter.LIST_FOCUS_ROW, BasicQOL.shop_filter.LIST, 0)
-  funcLuaMenuCommand(BasicQOL.shop_filter.FOCUS_MARK, 3747827324, 0, true)
+  funcLuaMenuCommand(VRFW.commands.LIST_BIND_TABS, BasicQOL.shop_filter.TABS, BasicQOL.shop_filter.LIST)
+  funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_ROW, BasicQOL.shop_filter.LIST, 0)
+  funcLuaMenuCommand(VRFW.commands.FOCUS_SET, 3747827324, 0, true)
 end
 
 function BasicQOL.shop_filter.can_open()
@@ -92,9 +87,7 @@ function BasicQOL.shop_filter.can_open()
   if inv == nil then
     return nil
   end
-  -- both menu control schemes (a list screen runs MENU_CTRL_WITH_ANALOG_MOVE_FOCUS)
-  if funcLuaCommand(4265778440, 1332654303, BasicQOL.shop_filter.BUTTON) ~= true
-    and funcLuaCommand(4265778440, 2748927068, BasicQOL.shop_filter.BUTTON) ~= true then
+  if not BasicQOL.menu_key.held(BasicQOL.shop_filter.BUTTON) then
     return nil
   end
   local why = nil
@@ -282,8 +275,8 @@ BasicQOL.shop_filter.wrap("UpdateTabNameByShopSlotType", function(orig)
   end
 end)
 
--- frame-calls: polls the filter key on both menu controllers each Step (no engine input event yet); loop left: the
--- staff banner is checked every 20 Steps and hidden again (the show after its open is not identified).
+-- frame-calls: the filter key is asked of the game only on input news (BasicQOL.menu_key); loop left: the staff
+-- banner is checked every 20 Steps and hidden again (the show after its open is not identified).
 BasicQOL.shop_filter.wrap("Step", function(orig)
   return function(...)
     local r = table.pack(orig(...))

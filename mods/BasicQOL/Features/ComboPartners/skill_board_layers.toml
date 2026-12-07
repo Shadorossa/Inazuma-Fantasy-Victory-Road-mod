@@ -1,0 +1,32 @@
+type = "VRFW.Menu"
+if_mod = "VictoryRoadDeluxe"
+# The combo partner picker on VictoryRoadDeluxe's skill board (graft basicqol_combo_partners, basicqol_cp_skill_board.lua;
+# its X action is skill_board_action.toml): the picker's list (Basic QOL's passive editor backdrop and the picker's own frame and rows, named as the objects
+# because the list frame attaches its rows to the layer basicqol_cp_row) and the move detail's partner row
+# (basicqol_cp_face, 4 instances). Every layer opens and closes with the screen (its layer group, default flags) and is
+# hidden at its setup; the hook file draws it (2026-12-04: the picker opened its list by hand, outside the screen's close).
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "basicqol_cp_face", object = "basicqol_cp_face", count = 4, after = "victoryroaddeluxe_skill_board_move_panel_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_skill_board_move_panel_row" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "basicqol_passive_list_back", object = "basicqol_passive_list_back", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_cp_face", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "basicqol_cp_face" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "basicqol_cp_list", object = "basicqol_cp_list", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_passive_list_back", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "basicqol_passive_list_back" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "basicqol_cp_row", object = "basicqol_cp_row", count = 9, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_cp_list", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "basicqol_cp_list" }] }
+
+# The backdrop's and the list frame's atlases (the face frame's soccer11_20 and the «?» face's icon_common are the board's).
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+resources = [
+    "#/menu/20_cmn/cmn02/cmn02_01/cmn02_01.g4tx",
+    "#/menu/102_team/team08/team08_01/team08_01.g4tx",
+]

@@ -8,14 +8,11 @@ local TN = BasicQOL.team_name
 TN.STEM = "soccer_team_dock_menu"
 TN.NAME_FRAME = @crc:team01_04_p1_team_name_frame@
 TN.NAME_TEXT = @crc:_text_team01@
-TN.KEYBOARD_OPEN = 962493425      -- the game's keyboard (keyboard_input_menu)
 TN.KEYBOARD_TITLE = 1956827977
 TN.LENGTH_ARG = 6                 -- the keyboard call's argument that holds the length
 TN.TEXT_SIZE = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@
-TN.TEXT_STYLE = 2333948100        -- (layer, idx, node, style): sets a text font style
 TN.SETTINGS = @crc:CMND_BASICQOL_TEAM_NAME_SETTINGS@
 TN.RETAIL_LENGTH = 12
-TN.INSTANCE_COUNT = 1175615627 -- (layer) -> the instances the layer has
 
 function TN.log(...)
   TN.logger = TN.logger or VRFW.logger.new("BasicQOL team name")
@@ -51,7 +48,7 @@ function TN.installFilter()
     return
   end
   TN.hooked = true
-  VRFW.host.hook_command(TN.KEYBOARD_OPEN, function(nxt, ...)
+  VRFW.host.hook_command(VRFW.commands.KEYBOARD_OPEN, function(nxt, ...)
     local args = table.pack(...)
     if TN.armed and args[4] == TN.KEYBOARD_TITLE and type(args[TN.LENGTH_ARG]) == "number" then
       TN.armed = false
@@ -81,18 +78,18 @@ function TN.fit()
   if room == nil or room <= 0 then
     return
   end
-  local open = VRFW.host.menu_command(TN.INSTANCE_COUNT, TN.NAME_FRAME)
+  local open = VRFW.host.menu_command(VRFW.commands.GET_CREATE_LAYER_NUM, TN.NAME_FRAME)
   if type(open) ~= "number" or open < 1 then
     return
   end
-  VRFW.host.menu_command(TN.TEXT_STYLE, TN.NAME_FRAME, 0, TN.NAME_TEXT, TN.baseStyle)
+  VRFW.host.menu_command(VRFW.commands.TEXT_STYLE, TN.NAME_FRAME, 0, TN.NAME_TEXT, TN.baseStyle)
   local w = width()
   if w == nil or w <= room then
     return
   end
   local first = w
   for i, style in ipairs(TN.fitStyles) do
-    VRFW.host.menu_command(TN.TEXT_STYLE, TN.NAME_FRAME, 0, TN.NAME_TEXT, style)
+    VRFW.host.menu_command(VRFW.commands.TEXT_STYLE, TN.NAME_FRAME, 0, TN.NAME_TEXT, style)
     w = width()
     if w == nil or w <= room or i == #TN.fitStyles then
       TN.log("name width", first, "room", room, "-> fit style", i, "width", w)

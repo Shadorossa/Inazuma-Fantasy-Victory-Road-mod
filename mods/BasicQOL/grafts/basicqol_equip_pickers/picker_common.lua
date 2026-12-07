@@ -5,8 +5,6 @@ local Pickers = BasicQOL.equip_pickers
 
 -- The pickers' own atlas (Interface/Images/equip_pickers/image.toml), named by its game path.
 Pickers.ART = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
--- The retail parameter that names the dock an equip screen equips.
-Pickers.DOCK_PARAM = 3357163798
 
 --- The rules of VRFW.equip_grid both pickers share, with the screen's own fields `own` added.
 function Pickers.rules(own)
@@ -29,8 +27,8 @@ end
 
 --- The dock the screen equips (0 when the parameter is not set); read before the retail OnInit.
 function Pickers.dock()
-  if VRFW.host.command(VRFW.commands.PARAM_HAS, Pickers.DOCK_PARAM) then
-    return VRFW.host.command(VRFW.commands.PARAM_GET, Pickers.DOCK_PARAM) or 0
+  if VRFW.host.command(VRFW.commands.PARAM_HAS, VRFW.menu_keys.LINEUP_TEAM_SET) then
+    return VRFW.host.command(VRFW.commands.PARAM_GET, VRFW.menu_keys.LINEUP_TEAM_SET) or 0
   end
   return 0
 end

@@ -1,5 +1,5 @@
 -- BasicQOL pre-match X skip: the state every pre-match menu shares (parameter store keys), the black cover and the
--- direct jump (Match/Prematch/Scripts/prematch_skip.lua answers the commands). Included at the top of each file of this graft.
+-- direct jump (Features/Prematch/Scripts/prematch_skip.lua answers the commands). Included at the top of each file of this graft.
 BasicQOL = BasicQOL or {}
 BasicQOL.prematch_skip = BasicQOL.prematch_skip or {}
 local S = BasicQOL.prematch_skip

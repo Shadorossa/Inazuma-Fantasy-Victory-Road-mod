@@ -57,6 +57,7 @@ do
   local T = {
     screen = "soccer_team_dock_menu",
     INFO = 3310366658,       -- -> usable, template count, slot
+    LIST = 1242687117,       -- -> the templates that hold a team ("1,2,..."), their count
     USE = 2519165795,         -- (template, owner, 1 = online squad) -> team set; nil, refusal code
     MENU = 1943806982,       -- (1 = the dock opened, 0 = it closed) -> ready
     OWNER = "team_dock",
@@ -64,18 +65,18 @@ do
     WALK_RIGHT = 3033167124,
     DOCK_NUMBER = 1308042914,        -- team01_05_team_dock_no
     NUMBER_PRIMITIVES = { 409314241, 2171400827 },     -- its number: plain, active team
-    TEXT_GET = 4074371074,           -- (text id) -> text
     PLAY_SOUND = 1917805374,
     SOUND_REFUSED = 2086672038,      -- sy0003
     SOUND_OPEN = 3848881948,         -- sy0000
     MENU_ID = 937147172,             -- soccer_team_dock_menu
-    REFUSED_TEXT = { [4] = 3173859381 },   -- refusal code -> text row
-    REFUSED_TEXT_OTHER = 145370551,
+    REFUSED_TEXT = { [4] = "basicqol_template_refused_busy" },   -- refusal code -> text row
+    REFUSED_TEXT_OTHER = "basicqol_template_refused_error",
     ACTIVE_SET = 3713813716,         -- CMND_GET_VS_USE_TEAM_SET -> the team set of the active team
     LIST_KEY = 3147328756,           -- CMD_FUNC6 (pad R3, keyboard N)
     CURSOR = 2296367164,             -- cmn05_01_cursor
     SET_LAYER_VISIBLE = 711242136,
     FORMATION_MENU = 2049316981,     -- the lineup screen and the player page a card opens
+    BASE_GUIDE = 1138543975,   -- the top menu's button guide, handed to the bank while it is up
     MOD = "BasicQOL", BANK_CONFIG = "template_bank.",   -- the mod and the [config] table of the template bank
     count = 0, opened = false, log = nil, jump = nil, redraw = nil, list = nil, press = nil,
     flows = setmetatable({}, {__mode = "k"}),
@@ -123,21 +124,21 @@ do
     return L ~= nil and BasicQOL.template_numbers.of_team_set(L.n5) or nil
   end
 
-  --- The template on screen and the template count while the templates can be walked on this dock; nil otherwise. The
-  --- header's squad list strip reads it.
+  --- The template on screen and how many templates hold a team while the templates can be walked on this dock; nil
+  --- otherwise. The header's squad list hint reads it (on the dock's events, never per frame).
   function BasicQOL.team_templates.status()
     if not ready() then
       return nil
     end
-    local shown = template_shown()
-    return shown, T.count
+    local _, saved = VRFW.host.command(T.LIST)
+    return template_shown(), saved
   end
 
   local function refuse(template, code)
     log("template", template, "refused, code", tostring(code))
     VRFW.host.command(T.PLAY_SOUND, T.SOUND_REFUSED)
-    local text = VRFW.host.command(T.TEXT_GET, T.REFUSED_TEXT[code] or T.REFUSED_TEXT_OTHER)
-    if type(text) == "string" and text ~= "" then
+    local text = VRFW.host.text(T.REFUSED_TEXT[code] or T.REFUSED_TEXT_OTHER)
+    if text ~= "" then
       VRFW.menu_input.set(T.MENU_ID, false)
       VRFW.question.notice(text)
       VRFW.menu_input.set(T.MENU_ID, true)
@@ -193,20 +194,29 @@ do
   end
 
   -- Opens the template bank over the dock with the shown and the active template and waits until it closes; answers
-  -- the template picked, nil for Back or when the bank did not open.
+  -- the template picked (nil for Back or when the bank did not open) and whether the bank wrote a template (a paste or
+  -- an import: the shown team is drawn again). The top menu's button guide (the one footer on
+  -- screen, where the dock writes its keys) is cleared and handed to the bank, as the game hands it to «Banco»; the
+  -- caller writes the dock's keys back after.
   local function open_bank(shown, active)
-    local name, shown_key, active_key, result_key = bank_config("menu"), bank_config("shown_param"),
-      bank_config("active_param"), bank_config("result_param")
+    local name, shown_key, active_key, result_key, changed_key = bank_config("menu"), bank_config("shown_param"),
+      bank_config("active_param"), bank_config("result_param"), bank_config("changed_param")
     local open_wait = tonumber(bank_config("open_wait")) or 0
     if type(name) ~= "string" or type(shown_key) ~= "string" or type(active_key) ~= "string"
-        or type(result_key) ~= "string" then
+        or type(result_key) ~= "string" or type(changed_key) ~= "string" then
       log("template bank: [config.template_bank] lacks its menu or parameter names")
-      return nil
+      return nil, false
     end
-    local menu, result = VRFW.crc32(name), VRFW.crc32(result_key)
+    local menu, result, changed = VRFW.crc32(name), VRFW.crc32(result_key), VRFW.crc32(changed_key)
     VRFW.param.replace(VRFW.crc32(shown_key), shown)
     VRFW.param.replace(VRFW.crc32(active_key), active)
     VRFW.param.clear(result)
+    VRFW.param.clear(changed)
+    local parent = rawget(_ENV, "g_parentMenuId")
+    if type(parent) == "number" and parent ~= 0 then
+      funcLuaMenuCommand(VRFW.commands.GUIDE_RESET, parent, T.BASE_GUIDE, 0)
+      VRFW.param.replace(VRFW.menu_keys.GUIDE_OWNER, parent)
+    end
     VRFW.host.command(VRFW.commands.OPEN_MENU_OBJECT, menu)
     local waited = 0
     while not bank_up(menu) and waited < open_wait do
@@ -217,9 +227,12 @@ do
     while bank_up(menu) do
       coroutine.yield()
     end
+    VRFW.param.clear(VRFW.menu_keys.GUIDE_OWNER)
     local pick = math.floor(tonumber(VRFW.param.take(result)) or 0)
-    log("template bank", opened and "closed" or "never came up", "after", waited, "frames to open, pick", pick)
-    return opened and pick >= 1 and pick <= T.count and pick or nil
+    local wrote = tonumber(VRFW.param.take(changed)) == 1
+    log("template bank", opened and "closed" or "never came up", "after", waited, "frames to open, pick", pick,
+      wrote and "(a template was written)" or "")
+    return opened and pick >= 1 and pick <= T.count and pick or nil, opened and wrote
   end
 
   -- The template bank (BasicQOL's screen basicqol_template_bank_menu): a pick shows that template as L1 / R1 would reach it.
@@ -230,12 +243,14 @@ do
     funcLuaMenuCommand(T.SET_LAYER_VISIBLE, T.CURSOR, 0, false, T.MENU_ID)
     VRFW.host.command(T.PLAY_SOUND, T.SOUND_OPEN)
     log("template bank open: shown", shown, "active", active, "of", T.count)
-    local picked = open_bank(shown, active)
+    local picked, wrote = open_bank(shown, active)
     funcLuaMenuCommand(T.SET_LAYER_VISIBLE, T.CURSOR, 0, true, T.MENU_ID)
-    SetupButtonGuide()
+    SetupButtonGuideText()   -- the dock's keys in the top menu's guide again (the bank wrote its own there)
     if picked ~= nil and picked ~= shown then
       T.jump = picked
       OnFunction(VRFW.menu_keys.NEXT_DOCK, T.WALK_RIGHT)
+    elseif wrote then
+      BasicQOL.team_templates.redraw_shown()
     end
     VRFW.menu_input.set(T.MENU_ID, true)
   end
@@ -254,7 +269,7 @@ do
 
   VRFW.host.on(T.screen, "OnInit", {id = "BasicQOL.team_templates.open", phase = "after", fn = function()
     T.list, T.jump = nil, nil
-    T.press = VRFW.keys.new_press()
+    T.press = BasicQOL.menu_key.new_press()
     T.press.reset()
     T.opened = ready() and VRFW.host.command(T.MENU, 1) == true
     log("open", T.opened and "templates " .. T.count or "retail docks", "shown", tostring(template_shown()))
@@ -315,8 +330,8 @@ do
   VRFW.host.on(T.screen, "OnEnter", {id = "BasicQOL.team_templates.flow", phase = "around", fn = tracked})
   VRFW.host.on(T.screen, "OnDecideFocus", {id = "BasicQOL.team_templates.flow", phase = "around", fn = tracked})
 
-  -- frame-calls: polls the list key each Step (T.press, no engine input event yet); the template bank opens only on
-  -- a press, a running list resumes its coroutine.
+  -- frame-calls: the list key (T.press) is asked of the game only on input news (BasicQOL.menu_key); the template
+  -- bank opens only on a press, a running list resumes its coroutine.
   VRFW.host.on(T.screen, "Step", {id = "BasicQOL.team_templates.list", phase = "after", fn = function()
     if T.list ~= nil then
       resume_list()

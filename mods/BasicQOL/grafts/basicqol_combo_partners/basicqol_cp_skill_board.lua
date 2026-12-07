@@ -1,6 +1,6 @@
 -- BasicQOL's combo partner picker on VictoryRoadDeluxe's skill board (victoryroaddeluxe_skill_board_menu), which takes
 -- the place of the retail ability board while that mod is on. The board offers extension points (its parts/host.lua):
--- Techniques/ComboPartners/skill_board_action.toml (if_mod = "VictoryRoadDeluxe") declares this file's X action and move detail
+-- Features/ComboPartners/skill_board_action.toml (if_mod = "VictoryRoadDeluxe") declares this file's X action and move detail
 -- entry on them; skill_board_layers.toml adds the picker's layers and the partner row to the screen. The picker, its save blob and its texts are this
 -- mod's; the shared picker is basicqol_cp_core.lua, which graft.toml includes below.
 --   X on a move row whose move needs partners: the partner list over the board, then the confirm popup with the
@@ -135,13 +135,13 @@ do
       VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, mesh, false, i)
     end
     for _, locator in ipairs(F.ROW_LOCATORS) do
-      VRFW.host.menu_command(R.INSTANCE_MESH_VISIBLE, L, locator, false, i)
+      VRFW.host.menu_command(R.NODE_VISIBLE, L, locator, false, i)
     end
     for _, number in ipairs(F.ROW_NUMBERS) do
-      VRFW.host.menu_command(R.INSTANCE_NUMBER_VISIBLE, L, i, number, false)
+      VRFW.host.menu_command(R.PRIM_VISIBLE, L, i, number, false)
     end
     for _, text in ipairs(F.ROW_TEXTS) do
-      VRFW.host.menu_command(R.INSTANCE_TEXT_VISIBLE, L, text, false, i)
+      VRFW.host.menu_command(R.TEXT_VISIBLE, L, text, false, i)
     end
     P.face(L, i, e, R.FACE, R.FACE_SLOT)
     VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, R.FACE, true, i)
@@ -190,7 +190,7 @@ do
     local P = BasicQOL.combo_partners
     local squad = {}
     for _, m in ipairs(P.dock_members(board.dock()) or {}) do
-      local chara = VRFW.host.command(P.CHARA_INFO, m.hdl, 1)
+      local chara = VRFW.host.command(VRFW.commands.CHARA_STATUS, m.hdl, 1)
       squad[#squad + 1] = {hdl = m.hdl, chara = P.U32(chara)}
     end
     local partners = {}

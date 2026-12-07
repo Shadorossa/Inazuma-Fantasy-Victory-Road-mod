@@ -1,0 +1,132 @@
+type = "VRFW.Menu"
+# Switched off (owner 2026-12-05): read only while the hidden row card_level_name (options.toml) is on, default 0.
+if_option = "card_level_name"
+# The level badge of the player cards (docs/mods/basicqol.md «Player level badge»): BasicQOL's flat badge (image.toml)
+# on the quad and number of the retail Chronicle level sync plate (object cmn01_26_level_sync_icon) in the card's
+# top-right corner, on the team roster, both player banks and the pre-match team screens, tinted with the menus'
+# contrast colour. Drawn by Patches/300_player_level_badge.lua.
+# * Layers `basicqol_player_level_badge` (one per pitch card, team00_01_chara_card_for_soccer) and
+#   `basicqol_player_level_badge_list` (one per bank card, team00_01_chara_card_for_list; 72: Basic QOL's 8-column grid),
+#   in the screen's layer group with the default flags: the screen opens and closes them with its cards, and the script
+#   hides each one at its setup until its card is filled. A badge the script opened by hand was outside the screen's
+#   close: the screen never played its close, and a menu closed without animation (the free-match list, by the class
+#   select) stayed in State 4 for ever, so the match never loaded (2026-12-04). The coach card (for_leader) and the
+#   dragged card (for_move) carry none.
+# * Card instance i carries badge instance i (`attach` with `indexed`): one row per card size, on _pos_base01 (large)
+#   and _pos_base02 (small); the script turns on the row of the size the card shows.
+# * The number is the plate's own number primitive (font num_menu01, as on the Chronicle command screen).
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "basicqol_player_level_badge"
+from = "cmn01_26_level_sync_icon"
+priority = 655
+# the plate's material forms the colour preset basicqol_level_badge_tint (the script tints it with the contrast colour,
+# CMND_MATERIAL_COLOR names a preset of this block)
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "basicqol_level_badge_tint", values = [{ crc = "sync_base01_mat_01" }] },
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/20_cmn/cmn01/cmn01_26/cmn01_26.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn01/cmn01_26/cmn01_26.g4pkm" } } },
+]
+
+# The pitch cards: the team dock, the formation screens and the pre-match team screens.
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_team_dock_menu", after = "team00_01_chara_card_for_soccer" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+layer = "team00_01_chara_card_for_soccer"
+attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_formation_menu", after = "team00_01_chara_card_for_soccer" }, { group = "team_dock_formation_menu", after = "team00_01_chara_card_for_soccer" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+layer = "team00_01_chara_card_for_soccer"
+attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_mydock_menu"
+add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_vs_mydock_menu", after = "team00_01_chara_card_for_soccer" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_mydock_menu"
+layer = "team00_01_chara_card_for_soccer"
+attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_vs_team_menu"
+add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "vs_route_town_vs_team_menu", after = "team00_01_chara_card_for_soccer" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_vs_team_menu"
+layer = "team00_01_chara_card_for_soccer"
+attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_vs_cpu_list_menu", after = "team00_01_chara_card_for_soccer" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+layer = "team00_01_chara_card_for_soccer"
+attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_class_select_menu"
+add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "vs_route_town_class_select_menu", after = "team00_01_chara_card_for_soccer" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_class_select_menu"
+layer = "team00_01_chara_card_for_soccer"
+attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_battle_setting_flow_vs_menu"
+add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "team00_01_chara_card_for_soccer" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_battle_setting_flow_vs_menu"
+layer = "team00_01_chara_card_for_soccer"
+attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+
+# The team dock's bank: its pitch cards and its list cards.
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "chara_bank_menu", after = "team00_01_chara_card_for_soccer" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+layer = "team00_01_chara_card_for_soccer"
+attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+add_layer = { name = "basicqol_player_level_badge_list", object = "basicqol_player_level_badge", count = 72, after = "team00_01_chara_card_for_list", groups = [{ group = "chara_bank_menu", after = "team00_01_chara_card_for_list" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+layer = "team00_01_chara_card_for_list"
+attach = [{ layer = "basicqol_player_level_badge_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge_list", joint = "_pos_base02", indexed = true }]
+
+# The player bank from the main menu: its list cards.
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu_for_search"
+add_layer = { name = "basicqol_player_level_badge_list", object = "basicqol_player_level_badge", count = 72, after = "team00_01_chara_card_for_list", groups = [{ group = "chara_bank_menu_for_search", after = "team00_01_chara_card_for_list" }] }
+resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu_for_search"
+layer = "team00_01_chara_card_for_list"
+attach = [{ layer = "basicqol_player_level_badge_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge_list", joint = "_pos_base02", indexed = true }]

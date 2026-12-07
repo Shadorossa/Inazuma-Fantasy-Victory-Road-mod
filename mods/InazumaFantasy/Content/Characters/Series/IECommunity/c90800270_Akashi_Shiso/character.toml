@@ -1,0 +1,137 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Akashi Shiso: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; Black Field left out (no such move in the
+# game; owner 2026-12-04); the supporter gave no description: a short one from her passive.
+[[add]]
+id = "akashi_shiso"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 341
+gender = "female"
+name = { all = "Akashi Shiso" }
+short = { all = "Akashi Shiso" }
+upper = "AKASHI SHISO"
+description = { all = """
+When the dragon empress awakens in the second
+half, her whole team runs with the wind.""", es = """
+Cuando la emperatriz dragón despierta en la segunda
+parte, todo su equipo corre con el viento.""", fr = """
+Quand l'impératrice dragon s'éveille en seconde
+mi-temps, toute son équipe court avec le vent.""", de = """
+Erwacht die Drachenkaiserin in der zweiten
+Halbzeit, läuft ihr ganzes Team mit dem Wind.""", it = """
+Quando l'imperatrice drago si risveglia nel secondo
+tempo, tutta la squadra corre con il vento.""", pt = """
+Quando a imperatriz dragão desperta no segundo
+tempo, todo o seu time corre com o vento.""", ja = """
+後半に竜の女帝が目覚めると、
+チーム全員が
+風のように駆ける。""", zh_hans = """
+当龙之女帝在下半场觉醒，
+全队都会乘风奔驰。""", zh_hant = """
+當龍之女帝在下半場覺醒，
+全隊都會乘風奔馳。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAC01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 52)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800270_Akashi_Shiso/Model, Models/h90800270N, Content/Characters/Series/IECommunity/c90800270_Akashi_Shiso/c90800270_Akashi_Shiso.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "D&sj enqq uMFE EWe= JTYC 7VDJ Bj-= qpEy 6AMq pT7! pdXQ A$8u EC#j UiqD 8A-D wk&D wi6W =eCw rp6# Y"
+[add.new_model.cells]
+body = "body_female"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800270/c90800270.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800270/c90800270.g4tx"
+skin_color = "#FBFBFB"  # the code's skin colour
+exmesh_1 = "h908002701"  # crc32("h908002701"): hairF034
+exmesh_2 = "h908002702"  # crc32("h908002702"): hairB037
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 341
+position = "fw"
+element = "wind"
+stats = { kick = 579, control = 344, technique = 281, pressure = 281, physical = 270, intelligence = 307, agility = 260, luck = 303, freedom = 126 }
+moves = [
+    { move = "who00200", level = 1 },                     # Heaven's Time
+    { move = "whs03290", level = 20 },                    # Last Resort D
+    { move = "whs10160", level = 38 },                    # Meteoric Fire Tornado V
+    { move = "whs03130", level = 60 },                    # Time Trance
+    { move = "whs10010", level = 80 },                    # Spring Thunderclap
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wko00900", level = 20 },                    # slot 9, the aura slot: Qinglong (for The Tempest, owner 2026-12-04)
+  ]
+
+# Her own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Akashi Shiso: Awakening of the Dragon Empress — in the second half, move speed +10 % for her whole team
+[[add.embed.add]]
+id = "c90800270_dragon_empress"
+blocks = ["akashi_half_2", "akashi_movespeed_team_10", "akashi_card_c90800270"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.akashi_shiso"
+passive = "c90800270_dragon_empress"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Awakening of the Dragon Empress
+[[add.embed.VRFW.Half]]
+id = "akashi_half_2"
+halves = [2]
+
+[[add.embed.VRFW.MoveSpeed]]
+id = "akashi_movespeed_team_10"
+percent = 10
+target = "team"
+
+[[add.embed.VRFW.GamePassive]]
+id = "akashi_card_c90800270"
+passive = "own_c90800270"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Awakening of the Dragon Empress[C]\\nIn the 2nd half:\\nteam move speed [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Despertar de la emperatriz dragón[C]\\nEn la 2.ª parte:\\nvelocidad de movimiento del equipo [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Éveil de l'impératrice dragon[C]\\nEn 2e mi-temps :\\nvitesse de déplacement de l'équipe [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Erwachen der Drachenkaiserin[C]\\nIn der 2. Halbzeit:\\nLaufgeschwindigkeit des Teams [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Risveglio dell'imperatrice drago[C]\\nNel 2º tempo:\\nvelocità di movimento della squadra [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Despertar da Imperatriz Dragão[C]\\nNo 2.º tempo:\\nvelocidade de movimento do time [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]竜の女帝の目覚め[C]\\n後半：\\nチームの移動速度[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]龙之女帝的觉醒[C]\\n下半场：\\n全队移动速度[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]龍之女帝的覺醒[C]\\n下半場：\\n全隊移動速度[CPASSIVE01]+10%[C]"

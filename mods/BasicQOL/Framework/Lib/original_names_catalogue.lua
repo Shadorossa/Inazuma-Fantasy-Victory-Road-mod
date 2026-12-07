@@ -18,15 +18,23 @@ local function truthy(v)
   return v == true or (type(v) == "number" and v ~= 0)
 end
 
+-- the character table's columns M.charas reads besides its `in_<game>` ones
+local CHARA_COLUMNS = { "id", "name", "name_text", "short_name_text", "upper_name_text", "series", "team_1", "team_2",
+                        "team_3", "serial_no", "flag_31" }
+
 function M.charas(ja_rows, strip)
   local games = {}
-  for i, n in ipairs(VRFW.table.columns(CHARA_TABLE)) do
+  local columns = {}
+  for _, n in ipairs(CHARA_COLUMNS) do columns[#columns + 1] = n end
+  for _, n in ipairs(VRFW.table.columns(CHARA_TABLE)) do
     if n:match("^in_") then
-      games[#games + 1] = i
+      games[#games + 1] = n
+      columns[#columns + 1] = n
     end
   end
   local out = {}
-  for _, r in ipairs(VRFW.table.rows(CHARA_TABLE)) do
+  -- only the columns read here: the whole table as Lua rows (every cell by name and by position) cost most of a build
+  for _, r in ipairs(VRFW.table.rows(CHARA_TABLE, columns)) do
     local name_text = u32(r.name_text)
     local person
     local t = ja_rows and name_text ~= 0 and ja_rows[name_text]
@@ -40,8 +48,8 @@ function M.charas(ja_rows, strip)
     local key = r.name
     local suffixed = type(key) == "string" and key:find("_", 1, true) ~= nil
     local in_games = {}
-    for k, i in ipairs(games) do
-      if truthy(r[i]) then
+    for k, n in ipairs(games) do
+      if truthy(r[n]) then
         in_games[k] = true
       end
     end

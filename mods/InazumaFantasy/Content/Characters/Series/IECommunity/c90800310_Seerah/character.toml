@@ -1,0 +1,147 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Seerah: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; keshin Clearbunny for Sacred Lance
+# Clarabunny; no miximax (owner 2026-12-04).
+[[add]]
+id = "seerah"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 345
+gender = "female"
+name = { all = "Seerah" }
+short = { all = "Seerah" }
+upper = "SEERAH"
+description = { all = """
+Her commanding presence earned her the nickname
+«Empress of the Pitch». Cold at first, soft at heart.""", es = """
+Su presencia imponente le valió el apodo de
+«Emperatriz del campo». Fría al principio, tierna por dentro.""", fr = """
+Sa présence imposante lui a valu le surnom
+d'« Impératrice du terrain ». Froide d'abord, tendre au fond.""", de = """
+Ihre gebieterische Art brachte ihr den Namen
+«Kaiserin des Platzes» ein. Erst kühl, doch im Herzen sanft.""", it = """
+La sua presenza imponente le è valsa il soprannome
+di «Imperatrice del campo». Fredda all'inizio, dolce dentro.""", pt = """
+A sua presença imponente lhe rendeu o apelido de
+«Imperatriz do Campo». Fria no início, terna por dentro.""", ja = """
+堂々とした存在感から
+「ピッチの女帝」と呼ばれる少女。
+冷たく見えて、心は優しい。""", zh_hans = """
+凭借威严的气场，
+被称为「球场女帝」的少女。
+初看冷漠，内心温柔。""", zh_hant = """
+憑藉威嚴的氣場，
+被稱為「球場女帝」的少女。
+初看冷漠，內心溫柔。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAD02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 55)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800310_Seerah/Model, Models/h90800310N, Content/Characters/Series/IECommunity/c90800310_Seerah/c90800310_Seerah.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "D&!d DM!7 x?pJ ->eV LenQ nrG7 hU>= r3Mx AFwq tnwk B4cQ 5ybp WGpw GiqD #jxD SNpD wi6X eD59 rpF? D"
+[add.new_model.cells]
+body = "body_female"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800310/c90800310.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800310/c90800310.g4tx"
+skin_color = "#FBD6C8"  # the code's skin colour
+exmesh_1 = "h908003101"  # crc32("h908003101"): hairF001
+exmesh_2 = "h908003102"  # crc32("h908003102"): hairB035
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 345
+position = "fw"
+element = "mountain"
+stats = { kick = 386, control = 310, technique = 303, pressure = 145, physical = 104, intelligence = 200, agility = 133, freedom = 136 }
+moves = [
+    { move = "whs02150", level = 1 },                     # Flower Plower
+    { move = "whs01070", level = 20 },                    # Odin Sword
+    { move = "whs02100", level = 38 },                    # Supermassive Shot
+    { move = "who10170", level = 60 },                    # Amp Beat
+    { move = "whd01090", level = 80 },                    # Floral Fiesta
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks02020", level = 20 },                    # slot 9, the aura slot: Clearbunny (for Sacred Lance Clarabunny, owner 2026-12-04)
+  ]
+
+# Her own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Seerah: Empress's Realm — her Technique +5 % for each teammate on the pitch (up to 10: +50 %)
+[[add.embed.add]]
+id = "c90800310_empress_realm"
+blocks = ["seerah_count_teammates", "seerah_stat_technique_5", "seerah_card_c90800310"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.seerah"
+passive = "c90800310_empress_realm"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Empress's Realm
+[[add.embed.VRFW.Trait]]
+id = "seerah_trait_player"
+positions = ["gk", "df", "mf", "fw"]
+
+[[add.embed.VRFW.Count]]
+id = "seerah_count_teammates"
+trait = "seerah_trait_player"
+side = "team"
+max = 10
+
+[[add.embed.VRFW.Stat]]
+id = "seerah_stat_technique_5"
+stats = ["technique"]
+mode = "percent"
+value = 5
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "seerah_card_c90800310"
+passive = "own_c90800310"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Empress's Realm[C]\\nFor each teammate on the pitch:\\nher Technique [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Reino de la emperatriz[C]\\nPor cada compañera o compañero en el campo:\\nsu Técnica [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Royaume de l'impératrice[C]\\nPour chaque coéquipier sur le terrain :\\nsa Technique [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Reich der Kaiserin[C]\\nFür jeden Mitspieler auf dem Platz:\\nihre Technik [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Regno dell'imperatrice[C]\\nPer ogni compagno in campo:\\nla sua Tecnica [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Reino da Imperatriz[C]\\nPara cada colega em campo:\\na sua Técnica [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]女帝の領域[C]\\nフィールドの味方1人につき：\\n自身のテクニック[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]女帝的领域[C]\\n场上每有一名队友：\\n自身技巧[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]女帝的領域[C]\\n場上每有一名隊友：\\n自身技巧[CPASSIVE01]+5%[C]"

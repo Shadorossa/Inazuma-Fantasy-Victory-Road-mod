@@ -1,0 +1,439 @@
+type = "VRFW.Image"
+# The focus frame of the move rows (soccer11_09 `_sp_list_focus01`) with a tab rising round the badge strip that this
+# mod raises over the row's top edge (Features/SkillsMenu/skills_menu.toml): one sprite per retail frame (its cap: round,
+# keshin, keshin armed, plain) and per badge count 0-3, all 524 x 86, the frame quad's size here. Count 0 is the retail frame
+# moved 22 rows down; with badges the frame's top line opens under the tab and the tab's sides and top come from the
+# retail plain frame (sp_list_focus04), so every line keeps the game's own pixels. The frame sprite of a row is picked by
+# VRFW.move_frame from options.toml [config.move_frame] (docs/mods/basicqol.md «Move row focus frame»).
+# Tab: badge quad x 168 (slot k 34 units left per slot) to 206, top 49, line 3 units outside it.
+schema = 1
+atlas = "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "tab1_left"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [20, 0, 42, 28] }]
+
+[[VRFW.ImageRecipe]]
+id = "tab1_right"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [500, 0, 522, 28] }]
+
+[[VRFW.ImageRecipe]]
+id = "tab2_left"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [20, 0, 59, 28] }]
+
+[[VRFW.ImageRecipe]]
+id = "tab2_right"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [483, 0, 522, 28] }]
+
+[[VRFW.ImageRecipe]]
+id = "tab3_left"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [20, 0, 76, 28] }]
+
+[[VRFW.ImageRecipe]]
+id = "tab3_right"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+ops = [{ op = "crop", box = [466, 0, 522, 28] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus01"
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_badges0"
+canvas = [524, 86]
+ops = [{ op = "paste", image = "sp_list_focus01", at = [0, 22] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_right"
+from = "sp_list_focus01"
+ops = [{ op = "crop", box = [476, 0, 524, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_left1"
+from = "sp_list_focus01"
+ops = [{ op = "crop", box = [0, 0, 440, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_under1"
+from = "sp_list_focus01"
+ops = [{ op = "crop", box = [440, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_badges1"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus01_left1", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus01_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus01_under1", at = [440, 28] },
+    { op = "paste", image = "tab1_left", at = [436, 0] },
+    { op = "paste", image = "tab1_right", at = [458, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_left2"
+from = "sp_list_focus01"
+ops = [{ op = "crop", box = [0, 0, 406, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_under2"
+from = "sp_list_focus01"
+ops = [{ op = "crop", box = [406, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_badges2"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus01_left2", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus01_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus01_under2", at = [406, 28] },
+    { op = "paste", image = "tab2_left", at = [402, 0] },
+    { op = "paste", image = "tab2_right", at = [441, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_left3"
+from = "sp_list_focus01"
+ops = [{ op = "crop", box = [0, 0, 372, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_under3"
+from = "sp_list_focus01"
+ops = [{ op = "crop", box = [372, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus01_badges3"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus01_left3", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus01_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus01_under3", at = [372, 28] },
+    { op = "paste", image = "tab3_left", at = [368, 0] },
+    { op = "paste", image = "tab3_right", at = [424, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus02"
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_badges0"
+canvas = [524, 86]
+ops = [{ op = "paste", image = "sp_list_focus02", at = [0, 22] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_right"
+from = "sp_list_focus02"
+ops = [{ op = "crop", box = [476, 0, 524, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_left1"
+from = "sp_list_focus02"
+ops = [{ op = "crop", box = [0, 0, 440, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_under1"
+from = "sp_list_focus02"
+ops = [{ op = "crop", box = [440, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_badges1"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus02_left1", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus02_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus02_under1", at = [440, 28] },
+    { op = "paste", image = "tab1_left", at = [436, 0] },
+    { op = "paste", image = "tab1_right", at = [458, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_left2"
+from = "sp_list_focus02"
+ops = [{ op = "crop", box = [0, 0, 406, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_under2"
+from = "sp_list_focus02"
+ops = [{ op = "crop", box = [406, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_badges2"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus02_left2", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus02_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus02_under2", at = [406, 28] },
+    { op = "paste", image = "tab2_left", at = [402, 0] },
+    { op = "paste", image = "tab2_right", at = [441, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_left3"
+from = "sp_list_focus02"
+ops = [{ op = "crop", box = [0, 0, 372, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_under3"
+from = "sp_list_focus02"
+ops = [{ op = "crop", box = [372, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus02_badges3"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus02_left3", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus02_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus02_under3", at = [372, 28] },
+    { op = "paste", image = "tab3_left", at = [368, 0] },
+    { op = "paste", image = "tab3_right", at = [424, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus03"
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_badges0"
+canvas = [524, 86]
+ops = [{ op = "paste", image = "sp_list_focus03", at = [0, 22] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_right"
+from = "sp_list_focus03"
+ops = [{ op = "crop", box = [476, 0, 524, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_left1"
+from = "sp_list_focus03"
+ops = [{ op = "crop", box = [0, 0, 440, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_under1"
+from = "sp_list_focus03"
+ops = [{ op = "crop", box = [440, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_badges1"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus03_left1", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus03_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus03_under1", at = [440, 28] },
+    { op = "paste", image = "tab1_left", at = [436, 0] },
+    { op = "paste", image = "tab1_right", at = [458, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_left2"
+from = "sp_list_focus03"
+ops = [{ op = "crop", box = [0, 0, 406, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_under2"
+from = "sp_list_focus03"
+ops = [{ op = "crop", box = [406, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_badges2"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus03_left2", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus03_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus03_under2", at = [406, 28] },
+    { op = "paste", image = "tab2_left", at = [402, 0] },
+    { op = "paste", image = "tab2_right", at = [441, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_left3"
+from = "sp_list_focus03"
+ops = [{ op = "crop", box = [0, 0, 372, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_under3"
+from = "sp_list_focus03"
+ops = [{ op = "crop", box = [372, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus03_badges3"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus03_left3", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus03_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus03_under3", at = [372, 28] },
+    { op = "paste", image = "tab3_left", at = [368, 0] },
+    { op = "paste", image = "tab3_right", at = [424, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "sp_list_focus04"
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_badges0"
+canvas = [524, 86]
+ops = [{ op = "paste", image = "sp_list_focus04", at = [0, 22] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_right"
+from = "sp_list_focus04"
+ops = [{ op = "crop", box = [476, 0, 524, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_left1"
+from = "sp_list_focus04"
+ops = [{ op = "crop", box = [0, 0, 440, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_under1"
+from = "sp_list_focus04"
+ops = [{ op = "crop", box = [440, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_badges1"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus04_left1", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus04_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus04_under1", at = [440, 28] },
+    { op = "paste", image = "tab1_left", at = [436, 0] },
+    { op = "paste", image = "tab1_right", at = [458, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_left2"
+from = "sp_list_focus04"
+ops = [{ op = "crop", box = [0, 0, 406, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_under2"
+from = "sp_list_focus04"
+ops = [{ op = "crop", box = [406, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_badges2"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus04_left2", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus04_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus04_under2", at = [406, 28] },
+    { op = "paste", image = "tab2_left", at = [402, 0] },
+    { op = "paste", image = "tab2_right", at = [441, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_left3"
+from = "sp_list_focus04"
+ops = [{ op = "crop", box = [0, 0, 372, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_under3"
+from = "sp_list_focus04"
+ops = [{ op = "crop", box = [372, 6, 476, 64] }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_list_focus04_badges3"
+canvas = [524, 86]
+ops = [
+    { op = "paste", image = "sp_list_focus04_left3", at = [0, 22] },
+    { op = "paste", image = "sp_list_focus04_right", at = [476, 22] },
+    { op = "paste", image = "sp_list_focus04_under3", at = [372, 28] },
+    { op = "paste", image = "tab3_left", at = [368, 0] },
+    { op = "paste", image = "tab3_right", at = [424, 0] },
+]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus01_badges0"
+recipe = "sp_list_focus01_badges0"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus01_badges1"
+recipe = "sp_list_focus01_badges1"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus01_badges2"
+recipe = "sp_list_focus01_badges2"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus01_badges3"
+recipe = "sp_list_focus01_badges3"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus02_badges0"
+recipe = "sp_list_focus02_badges0"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus02_badges1"
+recipe = "sp_list_focus02_badges1"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus02_badges2"
+recipe = "sp_list_focus02_badges2"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus02_badges3"
+recipe = "sp_list_focus02_badges3"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus03_badges0"
+recipe = "sp_list_focus03_badges0"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus03_badges1"
+recipe = "sp_list_focus03_badges1"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus03_badges2"
+recipe = "sp_list_focus03_badges2"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus03_badges3"
+recipe = "sp_list_focus03_badges3"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus04_badges0"
+recipe = "sp_list_focus04_badges0"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus04_badges1"
+recipe = "sp_list_focus04_badges1"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus04_badges2"
+recipe = "sp_list_focus04_badges2"
+size = [524, 86]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_sp_list_focus04_badges3"
+recipe = "sp_list_focus04_badges3"
+size = [524, 86]
+

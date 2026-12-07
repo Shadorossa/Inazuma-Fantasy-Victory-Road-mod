@@ -1,0 +1,30 @@
+type = "VRFW.Menu"
+# Player plate page keys (Features/MenuPolish/Patches/personal_plate_menu/120_page_keys.lua): two copies of the status base, stripped to their
+# Q / E glyphs, attached to it; the Lua places them beside the page dots.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "basicqol_page_keys"
+from = "soccer11_05_formation_status_base"
+remove = [
+    { parameter = "NullLayerName" },
+    { parameter = "_touch_arw01_l" },
+    { parameter = "_touch_arw01_r" },
+]
+
+# Attach rows on the retail status base: NullLayerName [trace, _pos_base01, layer, instance], as crc32 of the names
+# basicqol_page_keys0 / 1, _pos_base01 and basicqol_page_keys.
+[[VRFW.MenuObjectSet]]
+object = "soccer11_05_formation_status_base"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x0DDB2F82, 0x5A709C12, 0xB92FCC9C, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7ADC1F14, 0x5A709C12, 0xB92FCC9C, 1] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "basicqol_page_keys", object = "basicqol_page_keys", count = 2, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_05_formation_status_base", groups = [{ group = "personal_plate_menu", after = "soccer11_05_formation_status_base" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "basicqol_page_keys", object = "basicqol_page_keys", count = 2, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_05_formation_status_base", groups = [{ group = "personal_plate_menu", after = "soccer11_05_formation_status_base" }] }

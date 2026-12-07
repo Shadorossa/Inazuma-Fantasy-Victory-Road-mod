@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Abel Eden: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; the mode form of Abel Eden
+# (c90800160_Abel_Eden), reached with the mode change «Divinity Unleashed» (VictoryRoadDeluxe part:
+# Parts/4VictoryRoadDeluxe of this folder); his passive Divine Blessing is Abel's
+# (c90800160_Abel_Eden/character.toml).
+[[add]]
+id = "abel_eden_divinity_unleashed"
+template = "c01000280"  # template: Derek Swing (midfielder of Joseph King's team)
+order = 331
+gender = "male"
+name = { all = "Abel Eden" }
+short = { all = "Abel Eden" }
+upper = "ABEL EDEN"
+description = { all = """
+Abel Eden with his divinity unleashed:
+the Angel of Kuraito Academy at full power.""", es = """
+Abel Eden con su divinidad desatada:
+el Ángel de la Academia Kuraito al máximo.""", fr = """
+Abel Eden, sa divinité libérée :
+l'Ange de l'académie Kuraito à pleine puissance.""", de = """
+Abel Eden mit entfesselter Göttlichkeit:
+der Engel der Kuraito-Akademie in voller Kraft.""", it = """
+Abel Eden con la sua divinità scatenata:
+l'Angelo dell'Accademia Kuraito al massimo.""", pt = """
+Abel Eden com a sua divindade liberada:
+o Anjo da Academia Kuraito no seu auge.""", ja = """
+神性を解き放ったアベル・エデン。
+全力を出した
+クライト学園の天使。""", zh_hans = """
+神性解放的亚伯·伊甸，
+全力以赴的克莱托学园天使。""", zh_hant = """
+神性解放的亞伯·伊甸，
+全力以赴的克萊托學園天使。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAW01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 44)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800170_Abel_Eden__divinity_unleashed/Model, Models/h90800170N, Content/Characters/Series/IECommunity/c90800170_Abel_Eden__divinity_unleashed/c90800170_Abel_Eden__divinity_unleashed.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000280"
+avatar_code = "Dxue iVHF c?7J pN=3 a7d$ si98 j8tY !>8p $C7u 9=s4 Ws3Q FpTp WGu? M>$6 7Ad5 Cf5k >eEn gBps rp3C Q"
+[add.new_model.cells]
+body = "body_male"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800170/c90800170.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800170/c90800170.g4tx"
+skin_color = "#F3C3A7"  # the code's skin colour
+exmesh_1 = "h908001701"  # crc32("h908001701"): hairF043
+exmesh_2 = "h908001702"  # crc32("h908001702"): hairB017
+exmesh_3 = "h908001703"  # crc32("h908001703"): accessory010
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000280"  # template: Derek Swing's card
+order = 331
+position = "mf"
+element = "wind"
+stats = { kick = 342, control = 374, technique = 277, pressure = 236, physical = 239, intelligence = 322, agility = 240, freedom = 132 }
+moves = [
+    { move = "who00200", level = 1 },                     # Heaven's Time
+    { move = "whs90236", level = 20 },                    # Angel Flight (Content/Techniques/Hissatsu)
+    { move = "who00850", level = 38 },                    # Athena's Anthem
+    { move = "whs02900", level = 60 },                    # God Alone Knows
+  ]

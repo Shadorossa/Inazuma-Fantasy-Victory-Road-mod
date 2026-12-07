@@ -1,0 +1,624 @@
+type = "VRFW.Menu"
+# Top bar shortcuts (docs/framework/top-bar.md): the bar's layers on every hub, the hub rules, the title hand-off, the
+# state plates' atlas (Features/TopBar/betterqol_topbar) and the mode icons. Built once by the old generator; edited by hand now.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrfw_topbar_back"
+from = "cmn01_10_new_icon"
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 1006 } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_topbar_plate"
+from = "cmn01_10_new_icon"
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 1007 } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_topbar_icon"
+from = "cmn01_10_new_icon"
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 1008 } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_topbar_hint"
+from = "cmn03_01_cmd_back"
+remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 1009 } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_topbar_drop_plate"
+from = "cmn01_10_new_icon"
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 1010 } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_topbar_drop_icon"
+from = "cmn01_10_new_icon"
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 1011 } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_topbar_drop_label"
+from = "cmn03_01_cmd_back"
+remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 1012 } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_top_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_top_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_top_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_top_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_top_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_top_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "market_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "market_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "market_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "market_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "market_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "market_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "play_guide_top_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "play_guide_top_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "play_guide_top_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "play_guide_top_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "play_guide_top_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "play_guide_top_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chronicle_mode_top_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "chronicle_mode_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chronicle_mode_top_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "chronicle_mode_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "chronicle_mode_top_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "chronicle_mode_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chronicle_mode_top_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "chronicle_mode_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chronicle_mode_top_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "chronicle_mode_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chronicle_mode_top_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "chronicle_mode_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victory_road_top_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victory_road_top_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "victory_road_top_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victory_road_top_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victory_road_top_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victory_road_top_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "bb_stadium_top_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "team_dock_common_top_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "team_dock_common_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "team_dock_common_top_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "team_dock_common_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "team_dock_common_top_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_icon", groups = [{ group = "team_dock_common_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "team_dock_common_top_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "team_dock_common_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "team_dock_common_top_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "team_dock_common_top_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "kizuna_town_mainmenu"
+add_layer = { name = "vrfw_topbar_back", object = "vrfw_topbar_back", count = 1, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "kizuna_town_mainmenu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "vrfw_topbar_back", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_back" }] }
+
+[[VRFW.MenuPatch]]
+menu = "kizuna_town_mainmenu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "kizuna_town_mainmenu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "kizuna_town_mainmenu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "kizuna_town_mainmenu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "kizuna_town_mainmenu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+# The framework's pose row screen (mods/VRFW/Features/MenuEngine/Menus/pose_row.toml): the row shows only on a style whose layout says
+# `top_bar = true` (the Logros carousel; the gate VRFW.pose_row.top_bar_shown the screen's script sets)
+[[VRFW.MenuPatch]]
+menu = "vrfw_pose_row_menu"
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 11, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vrfw_pose_row_menu"
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 10, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "vrfw_pose_row_menu"
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vrfw_pose_row_menu"
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vrfw_pose_row_menu"
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vrfw_pose_row_menu"
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+# The bar's shared layers (docs/framework/top-bar.md §19): added to every screen whose [[VRFW.ExtensionPoint]] top_bar
+# host has shared_layers = true (the game-mode screens of VictoryRoadDeluxe), so a screen asks for the bar
+# with data only. Room for the shortcuts and the screen's own actions (14 icons, plates one more); the back strip is the
+# standalone one only: the screen's own actions sit directly on the bar like the shortcuts.
+[[VRFW.MenuTopBarLayer]]
+add_layer = { name = "vrfw_topbar_back", object = "vrfw_topbar_back", count = 1, align = [1, 8], scale = 0.2, after = "mainmenu90_01_header", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuTopBarLayer]]
+add_layer = { name = "vrfw_topbar_plate", object = "vrfw_topbar_plate", count = 15, align = [1, 8], scale = 0.2, after = "vrfw_topbar_back", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_back" }] }
+
+[[VRFW.MenuTopBarLayer]]
+add_layer = { name = "vrfw_topbar_icon", object = "vrfw_topbar_icon", count = 14, align = [1, 8], scale = 0.2, after = "vrfw_topbar_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_plate" }] }
+resources = ["#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx", "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx", "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"]
+
+[[VRFW.MenuTopBarLayer]]
+add_layer = { name = "vrfw_topbar_hint", object = "vrfw_topbar_hint", count = 1, align = [1, 8], after = "vrfw_topbar_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_icon" }] }
+
+[[VRFW.MenuTopBarLayer]]
+add_layer = { name = "vrfw_topbar_drop_plate", object = "vrfw_topbar_drop_plate", count = 2, align = [1, 8], scale = 0.2, after = "vrfw_topbar_hint", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_hint" }] }
+
+[[VRFW.MenuTopBarLayer]]
+add_layer = { name = "vrfw_topbar_drop_icon", object = "vrfw_topbar_drop_icon", count = 6, align = [1, 8], scale = 0.2, after = "vrfw_topbar_drop_plate", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_plate" }] }
+
+[[VRFW.MenuTopBarLayer]]
+add_layer = { name = "vrfw_topbar_drop_label", object = "vrfw_topbar_drop_label", count = 6, align = [1, 8], after = "vrfw_topbar_drop_icon", groups = [{ group = "common", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_topbar_drop_icon" }] }
+
+[[VRFW.ExtensionPoint]]
+id = "soccer_top_menu"
+dpad = false
+open = true
+rank_centre = true
+open_yield = ["soccer_team_dock_menu", "team_dock_menu", "team_dock_formation_menu", "personal_plate_menu"]
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "market_menu"
+dpad = false
+open = false
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "item_menu"
+dpad = false
+open = false
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "play_guide_top_menu"
+dpad = false
+open = true
+open_yield = ["soccer_team_dock_menu", "team_dock_menu", "team_dock_formation_menu", "personal_plate_menu"]
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "chronicle_mode_top_menu"
+dpad = false
+open = true
+open_yield = ["soccer_team_dock_menu", "team_dock_menu", "team_dock_formation_menu", "personal_plate_menu"]
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "victory_road_top_menu"
+dpad = false
+open = true
+open_yield = ["soccer_team_dock_menu", "team_dock_menu", "team_dock_formation_menu", "personal_plate_menu"]
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "bb_stadium_top_menu"
+dpad = false
+open = true
+open_yield = ["soccer_team_dock_menu", "team_dock_menu", "team_dock_formation_menu", "personal_plate_menu"]
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "team_dock_common_top_menu"
+dpad = false
+open = false
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "information_top_menu"
+dpad = false
+open = true
+open_yield = ["soccer_team_dock_menu", "team_dock_menu", "team_dock_formation_menu", "personal_plate_menu"]
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "shop_menu_buy"
+dpad = false
+open = true
+open_yield = ["soccer_team_dock_menu", "team_dock_menu", "team_dock_formation_menu", "personal_plate_menu"]
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "kizuna_town_mainmenu"
+gate = "BasicQOL.top_bar.on_board"
+standalone = "mainmenu01_06_base_button_guide"
+dpad = false
+open = true
+open_yield = ["soccer_team_dock_menu", "team_dock_menu", "team_dock_formation_menu", "personal_plate_menu"]
+top_bar = true
+
+[[VRFW.ExtensionPoint]]
+id = "vrfw_pose_row_menu"
+gate = "VRFW.pose_row.top_bar_shown"
+dpad = false
+open = true
+top_bar = true
+
+# The rank plate keeps its place in the compact header: header-local x of _pos_atc_rank01 (960 / 0.55 + 42).
+[VRFW.MenuTopBarRank]
+centre_x = 1787.4546
+
+[VRFW.MenuTopBarTitle]
+go = "basicqol_topbar_go"
+
+[VRFW.TopBarStyle]
+PlatesAtlas = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx"
+
+[[add]]
+host = "top_bar"
+id = "competition"
+text.es = "Modo Competición"
+text.en = "Competition Mode"
+text.fr = "Mode Compétition"
+text.de = "Wettbewerbsmodus"
+text.it = "Modalità Competizione"
+text.pt = "Modo Competição"
+text.ja = "対戦モード"
+text.zh_hans = "对战模式"
+text.zh_hant = "對戰模式"
+icon = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx:betterqol_tb_comp"
+order = 10
+action = { title = "2477753773", direct = { vs = true, title_mode = 1 } }
+menus = ["soccer_top_menu"]
+
+[[add]]
+host = "top_bar"
+id = "battle_bay"
+text.es = "Estadio BB"
+text.en = "BB Stadium"
+text.fr = "Stade BB"
+text.de = "BB-Stadion"
+text.it = "Stadio BB"
+text.pt = "Estádio BB"
+text.ja = "ＢＢスタジアム"
+text.zh_hans = "BB竞技馆"
+text.zh_hant = "BB競技館"
+icon = "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx:header_logo_bb01"
+icon_aspect = 2.3125
+order = 20
+action = { group = "battle_bay" }
+menus = ["bb_stadium_top_menu", "enjoy_team_select_menu"]
+
+[[add]]
+host = "top_bar"
+id = "bb_campaign"
+group = "battle_bay"
+text.es = "Campaña"
+text.en = "Campaign"
+text.fr = "Campagne"
+text.de = "Kampagne"
+text.it = "Campagna"
+text.pt = "Campanha"
+text.ja = "キャンペーン"
+text.zh_hans = "战役"
+text.zh_hant = "戰役"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
+icon_aspect = 2.0455
+order = 10
+action = { title = "bb_stadium", path = ["bb_row.4154438766"], direct = { menu = "bb_stadium_top_menu", title_mode = 2 } }
+menus = []
+
+[[add]]
+host = "top_bar"
+id = "bb_1v1"
+group = "battle_bay"
+text = "1v1"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m28_on"
+icon_aspect = 2.0455
+order = 20
+action = { title = "bb_stadium", path = ["bb_row.786045682"], direct = { menu = "bb_stadium_top_menu", title_mode = 2 } }
+menus = []
+
+[[add]]
+host = "top_bar"
+id = "bb_online"
+group = "battle_bay"
+text.es = "Online"
+text.en = "Online"
+text.fr = "En ligne"
+text.de = "Online"
+text.it = "Online"
+text.pt = "Online"
+text.ja = "オンライン"
+text.zh_hans = "在线"
+text.zh_hant = "線上"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m27_on"
+icon_aspect = 2.0455
+order = 30
+action = { title = "bb_stadium", path = ["bb_row.106494436"], direct = { menu = "bb_stadium_top_menu", title_mode = 2 } }
+menus = []
+
+[[add]]
+host = "top_bar"
+id = "chronicle"
+text.es = "Modo Crónica"
+text.en = "Chronicle Mode"
+text.fr = "Mode Chronique"
+text.de = "Chronik-Modus"
+text.it = "Modalità Cronache"
+text.pt = "Modo Crônica"
+text.ja = "クロニクルモード"
+text.zh_hans = "编年史模式"
+text.zh_hant = "編年史模式"
+icon = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx:betterqol_tb_chronicle"
+order = 5
+action = { title = "130186018", direct = { menu = "chronicle_mode_top_menu" } }
+menus = ["chronicle_mode_top_menu", "vs_route_town_menu", "vs_route_town_menu_future", "vs_route_town_menu_future_clear", "vs_route_town_menu_victory"]
+
+[[add]]
+host = "top_bar"
+id = "my_team"
+text.es = "Mi equipo"
+text.en = "My Team"
+text.fr = "Mon équipe"
+text.de = "Mein Team"
+text.it = "La mia squadra"
+text.pt = "Meu time"
+text.ja = "マイチーム"
+text.zh_hans = "我的队伍"
+text.zh_hant = "我的隊伍"
+icon = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx:betterqol_tb_team"
+order = 60
+action = { title = "1438851263", direct = { menu = "soccer_team_dock_menu" } }
+menus = ["soccer_team_dock_menu"]
+
+[[add]]
+host = "top_bar"
+id = "market"
+text.es = "Mercado"
+text.en = "Market"
+text.fr = "Marché"
+text.de = "Markt"
+text.it = "Mercato"
+text.pt = "Mercado"
+text.ja = "マーケット"
+text.zh_hans = "市场"
+text.zh_hant = "市場"
+icon = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx:betterqol_tb_market"
+order = 70
+action = { title = "market", direct = { menu = "market_menu" } }
+menus = ["market_menu"]
+
+# The album is a page of «Caseta del club» (title item 1188921684): the Caseta takes the step `album` and opens it.
+# The icon is the one of the album's row in the Caseta; `direct` into the Caseta is to verify in game.
+[[add]]
+host = "top_bar"
+id = "album"
+text = "BasicQOL.Album.Row"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx:icon_list_s05_on"
+icon_aspect = 1.4706
+order = 80
+action = { title = "1188921684", path = ["album"], direct = { menu = "play_guide_top_menu" } }
+menus = ["basicqol_album_menu"]

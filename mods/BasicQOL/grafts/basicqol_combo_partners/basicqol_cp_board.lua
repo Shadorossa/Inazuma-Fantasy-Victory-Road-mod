@@ -6,15 +6,7 @@ do
   BasicQOL.combo_partners.CURSOR = @crc:cmn05_01_cursor_ability_learning@ -- cmn05_01_cursor_ability_learning
   -- the board's OnFunction id of the X key
   BasicQOL.combo_partners.FN_X = 3091144369
-  -- unnamed menu commands: (layer) -> focused instance; (node index) -> the node's move and its state
-  BasicQOL.combo_partners.FOCUS_INDEX = 2603265800
-  BasicQOL.combo_partners.NODE_INFO = 4147077179
   BasicQOL.combo_partners.PRIO = {BG = 600, LIST = 601, ITEM = 602}
-  -- the team dock's parameters the screen's OnInit reads (and clears)
-  BasicQOL.combo_partners.P_CHARA = 4161869490
-  BasicQOL.combo_partners.P_DOCK_NO = 3357163798
-  BasicQOL.combo_partners.P_DOCK_TYPE = 4081600465
-  BasicQOL.combo_partners.P_FORMATION = 813466851
   BasicQOL.combo_partners.co = nil
   local OWNER = "BasicQOL.combo_partners"
 
@@ -43,11 +35,11 @@ do
 
   -- Returns the focused node.
   function BasicQOL.combo_partners.focused()
-    local idx = VRFW.host.menu_command(BasicQOL.combo_partners.FOCUS_INDEX, BasicQOL.combo_partners.RING)
+    local idx = VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, BasicQOL.combo_partners.RING)
     if idx == nil or type(idx) ~= "number" or idx < 0 then
       return nil
     end
-    local r = {VRFW.host.menu_command(BasicQOL.combo_partners.NODE_INFO, idx)}
+    local r = {VRFW.host.menu_command(VRFW.commands.BOARD_NODE_INFO, idx)}
     if not r[1] then
       return nil
     end
@@ -125,16 +117,16 @@ do
   function BasicQOL.combo_partners.guide_commands()
     local P = BasicQOL.combo_partners
     return {menu = {
-      [P.GUIDE_TEXTS] = function(nxt, cmd, menu, layer, a, b, c, ...)
+      [VRFW.commands.GUIDE_TEXTS] = function(nxt, cmd, menu, layer, a, b, c, ...)
         if layer ~= P.GUIDE or type(a) ~= "table" or type(b) ~= "table" or type(c) ~= "table" then
           return nxt(cmd, menu, layer, a, b, c, ...)
         end
         local t, g, o = {table.unpack(a)}, {table.unpack(b)}, {table.unpack(c)}
-        t[#t + 1], g[#g + 1] = P.TX_BTN, P.GL_FUNC4
+        t[#t + 1], g[#g + 1] = P.TX_BTN, VRFW.menu_keys.GLYPH_FUNC4
         o[#o + 1] = (#c > 0 and type(c[#c]) == "number") and (c[#c] + 18) or 18
         return nxt(cmd, menu, layer, t, g, o, ...)
       end,
-      [P.GUIDE_KEYS] = function(nxt, cmd, menu, layer, a, ...)
+      [VRFW.commands.GUIDE_KEYS] = function(nxt, cmd, menu, layer, a, ...)
         if layer ~= P.GUIDE or type(a) ~= "table" then
           return nxt(cmd, menu, layer, a, ...)
         end
@@ -183,7 +175,7 @@ do
     if (BasicQOL.combo_partners.mode ~= 0 and BasicQOL.combo_partners.mode ~= 1) or BasicQOL.combo_partners.busy() then
       return
     end
-    local idx = VRFW.host.menu_command(BasicQOL.combo_partners.FOCUS_INDEX, BasicQOL.combo_partners.RING)
+    local idx = VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, BasicQOL.combo_partners.RING)
     if idx == nil or idx == BasicQOL.combo_partners.last_idx then
       return
     end
@@ -210,8 +202,8 @@ do
     BasicQOL.combo_partners.h, BasicQOL.combo_partners.dock_no, BasicQOL.combo_partners.dock_type, BasicQOL.combo_partners.formation = nil, nil, nil, nil
     BasicQOL.combo_partners.co, BasicQOL.combo_partners.mode, BasicQOL.combo_partners.last_idx, BasicQOL.combo_partners.guide_x = nil, nil, nil, false
     pcall(function()
-      BasicQOL.combo_partners.seen(BasicQOL.combo_partners.peek(BasicQOL.combo_partners.P_CHARA), BasicQOL.combo_partners.peek(BasicQOL.combo_partners.P_DOCK_NO), BasicQOL.combo_partners.peek(BasicQOL.combo_partners.P_DOCK_TYPE),
-        BasicQOL.combo_partners.peek(BasicQOL.combo_partners.P_FORMATION))
+      BasicQOL.combo_partners.seen(BasicQOL.combo_partners.peek(VRFW.menu_keys.BOARD_PLAYER), BasicQOL.combo_partners.peek(VRFW.menu_keys.LINEUP_TEAM_SET), BasicQOL.combo_partners.peek(VRFW.menu_keys.LINEUP_TEAM_TYPE),
+        BasicQOL.combo_partners.peek(VRFW.menu_keys.FORMATION))
     end)
     return prev(...)
   end)

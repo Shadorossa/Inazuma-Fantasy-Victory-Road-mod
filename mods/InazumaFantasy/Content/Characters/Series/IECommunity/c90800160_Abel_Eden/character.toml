@@ -1,0 +1,147 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Abel Eden: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; his mode change «Divinity Unleashed» is
+# c90800170_Abel_Eden__divinity_unleashed.
+[[add]]
+id = "abel_eden"
+template = "c01000280"  # template: Derek Swing (midfielder of Joseph King's team)
+order = 330
+gender = "male"
+name = { all = "Abel Eden" }
+short = { all = "Abel Eden" }
+upper = "ABEL EDEN"
+description = { all = """
+The Angel of Kuraito Academy, beautiful
+yet graceful as he moves around the pitch.""", es = """
+El Ángel de la Academia Kuraito, bello
+y elegante cuando se mueve por el campo.""", fr = """
+L'Ange de l'académie Kuraito, beau
+et gracieux quand il parcourt le terrain.""", de = """
+Der Engel der Kuraito-Akademie: schön
+und anmutig, wenn er über das Feld zieht.""", it = """
+L'Angelo dell'Accademia Kuraito, bello
+e aggraziato quando si muove in campo.""", pt = """
+O Anjo da Academia Kuraito, belo
+e gracioso quando se move pelo campo.""", ja = """
+クライト学園の天使。
+フィールドを舞う姿は
+美しく優雅。""", zh_hans = """
+克莱托学园的天使，
+在球场上的身姿美丽而优雅。""", zh_hant = """
+克萊托學園的天使，
+在球場上的身姿美麗而優雅。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAW01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 44)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800160_Abel_Eden/Model, Models/h90800160N, Content/Characters/Series/IECommunity/c90800160_Abel_Eden/c90800160_Abel_Eden.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000280"
+avatar_code = "Dxue iVHF f>7J pNJ9 a7pD eqD? j8tY !>8p $C7u 9=s4 C#yY FpTp WGun 5>$6 7Ad5 Cf5k >eEn gBps rpAm Y"
+[add.new_model.cells]
+body = "body_male"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800160/c90800160.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800160/c90800160.g4tx"
+skin_color = "#F3C3A7"  # the code's skin colour
+exmesh_1 = "h908001601"  # crc32("h908001601"): hairF043
+exmesh_2 = "h908001602"  # crc32("h908001602"): hairB033
+exmesh_3 = "h908001603"  # crc32("h908001603"): accessory010
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000280"  # template: Derek Swing's card
+order = 330
+position = "mf"
+element = "wind"
+stats = { kick = 292, control = 324, technique = 227, pressure = 186, physical = 189, intelligence = 272, agility = 190, freedom = 137 }
+moves = [
+    { move = "who01420", level = 1 },                     # Divine Dummy
+    { move = "whs90236", level = 20 },                    # Angel Flight (Content/Techniques/Hissatsu)
+    { move = "who00850", level = 38 },                    # Athena's Anthem
+    { move = "whd00190", level = 60 },                    # Divine Stamp
+  ]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Abel Eden: Divine Blessing — for each element among his team's midfielders (him included), Kick, Control and Technique +5 % for the team's midfielders; his mode form Divinity Unleashed carries the same passive
+[[add.embed.add]]
+id = "c90800160_divine_blessing"
+blocks = ["abel_count_mf_elements", "abel_stat_mf_5", "abel_card_c90800160"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.abel_eden"
+passive = "c90800160_divine_blessing"
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.abel_eden_divinity_unleashed"
+passive = "c90800160_divine_blessing"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Divine Blessing
+[[add.embed.VRFW.Trait]]
+id = "abel_trait_mf"
+positions = ["mf"]
+
+[[add.embed.VRFW.Count]]
+id = "abel_count_mf_elements"
+trait = "abel_trait_mf"
+side = "team"
+others = false
+distinct = "element"
+max = 5
+
+[[add.embed.VRFW.Stat]]
+id = "abel_stat_mf_5"
+stats = ["kick", "control", "technique"]
+mode = "percent"
+value = 5
+target = "team"
+positions = ["mf"]
+
+[[add.embed.VRFW.GamePassive]]
+id = "abel_card_c90800160"
+passive = "own_c90800160"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Divine Blessing[C]\\nFor each element among his team's midfielders:\\nmidfielders' Kick, Control and Technique [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Bendición divina[C]\\nPor cada elemento entre los centrocampistas de su equipo:\\nDisparo, Control y Técnica de los centrocampistas [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Bénédiction divine[C]\\nPour chaque élément parmi les milieux de son équipe :\\nFrappe, Contrôle et Technique des milieux [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Göttlicher Segen[C]\\nFür jedes Element unter den Mittelfeldspielern seines Teams:\\nSchuss, Kontrolle und Technik der Mittelfeldspieler [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Benedizione divina[C]\\nPer ogni elemento tra i centrocampisti della sua squadra:\\nTiro, Controllo e Tecnica dei centrocampisti [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Bênção Divina[C]\\nPara cada elemento entre os meio-campistas do seu time:\\nChute, Controle e Técnica dos meio-campistas [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]神の祝福[C]\\n味方MFの属性の種類1つにつき：\\nMFのキック・コントロール・テクニック[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]神之祝福[C]\\n己方中场每有一种属性：\\n中场的踢球、控球、技巧[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]神之祝福[C]\\n己方中場每有一種屬性：\\n中場的踢球、控球、技巧[CPASSIVE01]+5%[C]"

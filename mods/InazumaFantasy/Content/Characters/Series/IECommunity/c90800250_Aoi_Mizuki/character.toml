@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Aoi Mizuki: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked.
+[[add]]
+id = "aoi_mizuki"
+template = "c01000210"  # template: Joseph King (goalkeeper)
+order = 339
+gender = "female"
+name = { all = "Aoi Mizuki" }
+short = { all = "Aoi Mizuki" }
+upper = "AOI MIZUKI"
+description = { all = """
+An impulsive, very energetic girl, but one
+who is determined when she's in goal.""", es = """
+Una chica impulsiva y llena de energía,
+pero muy decidida cuando está en la portería.""", fr = """
+Une fille impulsive et pleine d'énergie,
+mais déterminée quand elle garde les buts.""", de = """
+Ein impulsives, sehr energiegeladenes Mädchen,
+das im Tor aber voll entschlossen ist.""", it = """
+Una ragazza impulsiva e piena di energia,
+ma determinata quando è in porta.""", pt = """
+Uma garota impulsiva e cheia de energia,
+mas determinada quando está no gol.""", ja = """
+衝動的でとても元気な少女。
+だがゴールを守る時は
+強い決意を見せる。""", zh_hans = """
+冲动又充满活力的女孩，
+但站在球门前时
+却无比坚定。""", zh_hant = """
+衝動又充滿活力的女孩，
+但站在球門前時
+卻無比堅定。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAF02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 59)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800250_Aoi_Mizuki/Model, Models/h90800250N, Content/Characters/Series/IECommunity/c90800250_Aoi_Mizuki/c90800250_Aoi_Mizuki.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000210"
+avatar_code = "D&rc 95HF f5E9 nTqd $epD eqD? kdsX qPyD N8Mq tnwk B4yQ F-Wp WGr9 +QY5 9jxD wqpD wqE7 rEsD rpEr H"
+[add.new_model.cells]
+body = "body_female"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800250/c90800250.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800250/c90800250.g4tx"
+skin_color = "#F3C3A7"  # the code's skin colour
+exmesh_1 = "h908002501"  # crc32("h908002501"): hairF006
+exmesh_2 = "h908002502"  # crc32("h908002502"): hairB016
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000210"  # template: Joseph King's card
+order = 339
+position = "gk"
+element = "wind"
+stats = { kick = 250, control = 250, technique = 250, pressure = 250, physical = 250, intelligence = 250, agility = 250, freedom = 140 }
+moves = [
+    { move = "whk00010", level = 1 },                     # God Hand
+    { move = "whk01620", level = 20 },                    # Majin The Wave
+    { move = "whk01560", level = 38 },                    # Diamond Hand
+  ]

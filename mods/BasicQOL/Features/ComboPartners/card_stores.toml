@@ -1,0 +1,12 @@
+type = "VRFW.Framework.CardStore"
+# The combo partners (Scripts/combo_partners.lua) keep each player's chosen partners under his card id and name the
+# partners by card id: both follow a fold of cards to the card it became; a player the new card already has stays in
+# `orphans` (docs/framework/card-id.md «Stores that follow a fold»).
+schema = 1
+
+[[add]]
+id = "skill_partners"
+file = "{saves}/slot*/BasicQOL/skill_partners.json"
+format = "json"
+maps = [{ at = "players", orphans = "orphans" }]
+values = [{ at = "players.*.moves.*.*" }]

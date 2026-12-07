@@ -317,26 +317,39 @@ end
 
 -- True while the game refuses to enter Commander mode: not online, not already in it or spectating, and the running
 -- match (game, difficulty) has no clear bit and no mod opened the gate. Any query without an answer keeps the guide.
-local function HCG_Refused()
-  if VRFW.host.command(3395500693, "play.coach_mode") == 0 then
-    return true
+-- The answer is kept until a menu changes (VRFW.menu.presence.version): the rule, the match and the gate change only
+-- across menus, and while the game refuses, Commander mode cannot start (the guide's apply ran it ~120 times a second).
+local HCG_Refused = (function()          -- its own function: its state takes none of the chunk's locals
+  local kept, kept_under = false, nil
+  local function ask()
+    if VRFW.host.command(3395500693, "play.coach_mode") == 0 then
+      return true
+    end
+    if type(CheckExistsObserver) == "function" and CheckExistsObserver() == true then
+      return false
+    end
+    if VRFW.host.command(HCG_COMMANDER_ON) ~= false or VRFW.host.command(HCG_SPECTATOR_ON) ~= false then
+      return false
+    end
+    local has_game, game = VRFW.host.command(HCG_MATCH_GAME)
+    local has_difficulty, difficulty = VRFW.host.command(HCG_MATCH_DIFFICULTY)
+    if not has_game or type(game) ~= "number" or game == 0 or not has_difficulty or type(difficulty) ~= "number" then
+      return false
+    end
+    if VRFW.host.command(1652784029, HCG_GATE_TABLE, 0) == 0 then
+      return false
+    end
+    return VRFW.host.command(989257499, game, difficulty) == false
   end
-  if type(CheckExistsObserver) == "function" and CheckExistsObserver() == true then
-    return false
+  return function()
+    local presence = VRFW.menu ~= nil and VRFW.menu.presence or nil
+    local key = presence ~= nil and presence.version() or nil
+    if key == nil or key ~= kept_under then
+      kept, kept_under = ask() == true, key
+    end
+    return kept
   end
-  if VRFW.host.command(HCG_COMMANDER_ON) ~= false or VRFW.host.command(HCG_SPECTATOR_ON) ~= false then
-    return false
-  end
-  local has_game, game = VRFW.host.command(HCG_MATCH_GAME)
-  local has_difficulty, difficulty = VRFW.host.command(HCG_MATCH_DIFFICULTY)
-  if not has_game or type(game) ~= "number" or game == 0 or not has_difficulty or type(difficulty) ~= "number" then
-    return false
-  end
-  if VRFW.host.command(1652784029, HCG_GATE_TABLE, 0) == 0 then
-    return false
-  end
-  return VRFW.host.command(989257499, game, difficulty) == false
-end
+end)()
 
 local hcg_apply = KeepLayerHidden("BasicQOL.hud_layout.coach_guide", HCG_LAYER, {instances = {HCG_INSTANCE}, when = HCG_Refused})
 

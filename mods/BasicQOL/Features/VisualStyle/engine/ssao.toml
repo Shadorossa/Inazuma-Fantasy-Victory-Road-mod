@@ -1,0 +1,15 @@
+type = "VRFW.Framework.Param"
+if_option = "ssao"
+# «Oclusión ambiental» (options.toml `ssao`, read at the start; a TRIAL, default off): the game's own SSAO stage,
+# which its data leaves off on every platform. Turns on the post-effect switch isSSAO (CPostEffectGlobalParam +0x11B)
+# and the scene switch enableSSAO of the base light data (CLightData; its ssao* values stay retail: 8 samples,
+# radius 0.15, up to 40 m). NOT proven by code: no consumer of either switch was found by static RE, only the cut-in
+# cameras turn SSAO on (changeCameraPostEffectSSAO 1) and the DX11 SSAO programs ship. The option preset's SSAO block
+# is left alone: nothing reads it at run time (docs/mods/basicqol.md «Graphics»).
+schema = 1
+
+[edit."posteffect/posteffect_data".CPostEffectGlobalParam]
+isSSAO = 1
+
+[edit."light/light_data".CLightData]
+enableSSAO = 1

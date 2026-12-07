@@ -1,17 +1,25 @@
 -- The members of the active squad in squad order, with each one's card, base character, main position and level.
---- Library: the active squad of BasicQOL's scripts (game global basicqol_party, Techniques/TechPreview/tech_preview.toml).
+--- Library: the active squad of BasicQOL's scripts (game global basicqol_party, Features/TechPreview/tech_preview.toml).
 
 local M = {}
 
 local u32 = VRFW.ids.unsigned
 local Squads = VRFW.squads
 
---- The members of the active squad: a list of { hdl, param, base, position, slot, level }, or nil and why.
-function M.members()
+--- The logical team set of the active squad (the party's vsUseTeamSet, CMND_GET_VS_USE_TEAM_SET), or nil and why.
+function M.set()
   local party = VRFW.game.global("basicqol_party")
   if party == nil then return nil, "no party" end
   local logical = Squads.active(party)
   if logical == nil or logical >= Squads.layout().set_count then return nil, "no active squad" end
+  return logical, party
+end
+
+--- The members of the active squad: a list of { hdl, param, base, position, slot, level, staff }, or nil and why.
+--- `staff`: a coach or manager, by his roster slot (VRFW.teams.config) or his card (chara_param coach / manager flag).
+function M.members()
+  local logical, party = M.set()
+  if logical == nil then return nil, party end
   local team = Squads.squad(logical, party)
   if team == nil then return nil, "no squad data" end
   local out = {}
@@ -20,8 +28,9 @@ function M.members()
     if okr and type(r) == "table" and type(r.param) == "number" then
       local okc, card = pcall(VRFW.character.card, r.param)
       card = okc and card or nil
+      local staff = VRFW.teams.config.is_staff(member.slot) or (card ~= nil and (card.coach == true or card.manager == true))
       out[#out + 1] = { hdl = member.handle, param = u32(r.param), base = card and card.base or nil,
-        position = card and tonumber(card.position) or 0, slot = member.slot, level = tonumber(r.level) or 0 }
+        position = card and tonumber(card.position) or 0, slot = member.slot, level = tonumber(r.level) or 0, staff = staff }
     end
   end
   if #out == 0 then return nil, "the active squad is empty" end

@@ -1,0 +1,24 @@
+# The tiles of the BasicQOL match HUD's passive strip (hud_passives.lua): the plate each kind of tile sits on and the
+# colour preset its tint goes through, written into the Lua by graft.toml (op key `tables`; `{ crc = "<name>" }` is the
+# CRC-32 of the name, docs/internal/graft-compiler.md). The tints themselves are the player's tunables: options.toml
+# [config.hud_layout] passives_<kind>_tint_*.
+
+[tile]
+# The tile's own atlas (soccer00_51.g4tx: the game's plates teambuff_base01..03 and the strip's own plates,
+# PassiveEditor/match_passive_strip.image.toml) and the texture slot of its base quad _teambuff_base01.
+atlas = { crc = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx" }
+base_slot = { crc = "teambuff_base01" }
+# The colour preset of the added tile object basicqol_hud_passive_tile (PassiveEditor/match_passive_strip.toml): the
+# base's material.
+tint = { crc = "basicqol_hud_tile_tint" }
+
+# The plate of each kind of tile: a passive of his card, a passive another script grants him for a while (a totem reel
+# result: cyan, owner 2026-12-05), a granted harm (a passive declaring hud_plate = "malus", an injury: red, owner
+# 2026-12-05), a move of the passive category (a Talent: purple, owner 2026-12-05) and the «|» bar between the two
+# sides. A granted passive's `hud_plate` names one of these kinds (unknown or empty: granted).
+[plates]
+own = { crc = "teambuff_base01" }
+granted = { crc = "basicqol_hud_tile_granted" }
+malus = { crc = "basicqol_hud_tile_malus" }
+move = { crc = "basicqol_hud_tile_talent" }
+separator = { crc = "teambuff_base01" }

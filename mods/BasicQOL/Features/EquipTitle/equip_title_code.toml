@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+# «Equipamiento» title row (graft basicqol_equip_title, docs/mods/basicqol.md «Title row»): the game's title list writes
+# a pick on the card only while the learning board is open, so the screen writes it through the game's own setter.
+schema = 2
+
+# SetEquipTitle(handle, title): the card's worn title (0 = none), the call the title list's decide makes.
+[[VRFW.Function]]
+name = "BasicQOL.SetEquipTitle"
+game = "Chara.SetEquipTitle"
+
+# (handle, title | 0) -> true when written | false, why (Features/EquipTitle/Scripts/equip_title.lua)
+[[VRFW.Command]]
+name = "CMND_BASICQOL_SET_EQUIP_TITLE"
+handler = "BasicQOL.EquipTitle.Set"
+needs = ["BasicQOL.SetEquipTitle"]

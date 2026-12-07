@@ -1,0 +1,134 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Parker French: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Moves as the supporter
+# asked; stats picked at random by the owner's choice, in the range of the other community forwards.
+[[add]]
+id = "parker_french"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 308
+gender = "male"
+name = { all = "Parker French" }
+short = { all = "Parker" }
+upper = "PARKER FRENCH"
+description = { all = """
+A player of the
+Inazuma Fantasy community.""", es = """
+Un jugador de la comunidad
+de Inazuma Fantasy.""", fr = """
+Un joueur de la communauté
+d'Inazuma Fantasy.""", de = """
+Ein Spieler der
+Inazuma-Fantasy-Community.""", it = """
+Un giocatore della comunità
+di Inazuma Fantasy.""", pt = """
+Um jogador da comunidade
+de Inazuma Fantasy.""", ja = """
+Inazuma Fantasyの
+コミュニティの選手。""", zh_hans = """
+Inazuma Fantasy
+社区的球员。""", zh_hant = """
+Inazuma Fantasy
+社群的球員。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800090_Parker_French/Model, Content/Characters/Series/IECommunity/c90800090_Parker_French/Models/h908000901, Content/Characters/Series/IECommunity/c90800090_Parker_French/c90800090_Parker_French.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "DuXu jw!= vsqC auk5 HepD cqD? DW$+ jFW$ EHwq tnwk QiHR 6jMp WGrp Une9 sgfD wqpD wi5E k&3H rpDj p"
+[add.new_model.cells]
+body = "body_tall"  # body_tall (skeleton c000301): the retail twin of the code's body type edit_body_tall, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800090/c90800090.g4md"  # face55_nose02
+head_texture_path = "_face/20_EDIT/c90800090/c90800090.g4tx"
+skin_color = "#FBDED3"  # the code's skin colour (3, 10, 63)
+exmesh_1 = "h908000901"  # crc32("h908000901"): hairU024
+exmesh_2 = 0  # one hair model
+exmesh_3 = 0  # one hair model
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 308
+position = "fw"
+element = "fire"
+stats = { kick = 262, control = 241, technique = 208, pressure = 158, physical = 149, intelligence = 177, agility = 152, freedom = 140 }
+moves = [
+    { move = "whs02290", level = 1 },                     # Werewolf Howl
+    { move = "whs10110", level = 20 },                    # Meteoric Fire Tornado
+    { move = "whd00610", level = 38 },                    # Racing Flame
+    { move = 0x00000000, level = 0 },                     # (empty, slot 4)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 5)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wko00810", level = 20 },                    # slot 9, the aura slot: Jigoku no Gouen Igni / Fiery Hellhound Dire Wolf (Wolfram Vulpeen's spirit, its move Burning Claws)
+  ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Parker French: Hunter's Howl — each goal he scores, his team's tension +15 (built like Finn's Shining Saves)
+[[add.embed.add]]
+id = "c90800090_hunters_howl"
+blocks = ["parker_french_when_goal_by_self", "parker_french_tension_15", "parker_french_card_c90800090"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.parker_french"
+passive = "c90800090_hunters_howl"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Parker French: Hunter's Howl
+[[add.embed.VRFW.Trigger]]
+id = "parker_french_when_goal_by_self"
+on = "match:goal"
+by = "self"
+
+[[add.embed.VRFW.Tension]]
+id = "parker_french_tension_15"
+units = 15
+team = "carrier"
+
+[[add.embed.VRFW.GamePassive]]
+id = "parker_french_card_c90800090"
+passive = "own_c90800090"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hunter's Howl[C]\\nOn each goal he scores:\\nteam tension [CPASSIVE01]+15[C]"
+description.es = "[CPASSIVE01]Aullido del cazador[C]\\nCon cada gol que marca:\\ntensión del equipo [CPASSIVE01]+15[C]"
+description.fr = "[CPASSIVE01]Hurlement du chasseur[C]\\nÀ chaque but qu'il marque :\\ntension de l'équipe [CPASSIVE01]+15[C]"
+description.de = "[CPASSIVE01]Heulen des Jägers[C]\\nBei jedem Tor, das er schießt:\\nSpannung des Teams [CPASSIVE01]+15[C]"
+description.it = "[CPASSIVE01]Ululato del cacciatore[C]\\nA ogni gol che segna:\\ntensione della squadra [CPASSIVE01]+15[C]"
+description.pt = "[CPASSIVE01]Uivo do caçador[C]\\nA cada gol que marca:\\ntensão do time [CPASSIVE01]+15[C]"
+description.ja = "[CPASSIVE01]ハンターの遠吠え[C]\\n自分がゴールを決めるたび：\\n自チームのテンション[CPASSIVE01]+15[C]"
+description.zh_hans = "[CPASSIVE01]猎人之嚎[C]\\n自己每次进球：\\n己方的士气[CPASSIVE01]+15[C]"
+description.zh_hant = "[CPASSIVE01]獵人之嚎[C]\\n自己每次進球：\\n己方的士氣[CPASSIVE01]+15[C]"

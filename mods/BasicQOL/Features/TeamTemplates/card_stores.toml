@@ -1,0 +1,32 @@
+type = "VRFW.Framework.CardStore"
+# The team templates (Scripts/team_templates.lua, format lib/template_store.lua) keep the card id of every member place
+# of a stored template, of the last copy with the most stored templates and of the team set a rival replaced: a fold of
+# cards moves each to the card it became; the template's handles follow it when the template is used (S.follow), and a
+# card that already stands in that team leaves the place empty (docs/framework/card-id.md «Stores that follow a fold»).
+# `sets` names the team set each keeps as hex: a migration step game_save_team_stores_crc rewrites a team field there
+# (a removed formation, BasicQOL migration 0027).
+schema = 1
+
+[[add]]
+id = "team_templates"
+file = "{saves}/slot*/BasicQOL/team_templates.json"
+format = "json"
+older = { file = "{saves}/slot*/BasicQOL/team_templates.bin", format = "team_templates_v1" }
+values = [{ at = "templates.*.members.*" }]
+sets = ["templates.*.set"]
+
+[[add]]
+id = "team_templates_best"
+file = "{saves}/slot*/BasicQOL/team_templates.best.json"
+format = "json"
+older = { file = "{saves}/slot*/BasicQOL/team_templates.best.bin", format = "team_templates_v1" }
+values = [{ at = "templates.*.members.*" }]
+sets = ["templates.*.set"]
+
+[[add]]
+id = "team_templates_rival"
+file = "{saves}/slot*/BasicQOL/team_templates.rival.json"
+format = "json"
+older = { file = "{saves}/slot*/BasicQOL/team_templates.rival", format = "team_templates_rival_v1" }
+values = [{ at = "members.*" }]
+sets = ["set"]

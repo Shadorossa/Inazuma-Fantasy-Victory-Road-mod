@@ -1,0 +1,19 @@
+type = "VRFW.Menu.ScreenArt"
+schema = 1
+
+# The team template bank's look (docs/mods/basicqol.md B4, Menus/template_bank), the game's: the two panels are the
+# player bank's own list base (team14_01, as VRFW's card box draws it); the window, its title bar, gold edge and rule,
+# the active cell's gold plate and ring are sprites of BasicQOL's atlas basicqol_template_bank
+# (Images/basicqol_template_bank). The pitch and its cards are the team dock's own lineup layers (VRFW.lineup).
+[[add]]
+Screen = "template_bank"
+Atlas = "#/menu/220_img/basicqol_template_bank/basicqol_template_bank.g4tx"
+
+[add.Sprites]
+shade = "basicqol_template_bank_shade"
+window = "basicqol_template_bank_window"
+edge = "basicqol_template_bank_edge"
+bar = "basicqol_template_bank_bar"
+active = "basicqol_template_bank_active"
+active_ring = "basicqol_template_bank_active_ring"
+panel = { Atlas = "#/menu/102_team/team14/team14_01/team14_01.g4tx", Sprite = "bank_list_search_base01" }

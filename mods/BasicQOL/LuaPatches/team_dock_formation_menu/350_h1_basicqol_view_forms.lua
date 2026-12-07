@@ -10,7 +10,7 @@ do
     SET_MODEL = VRFW.commands.MODEL_SET,
     LAYER = 189137238,         -- team02_01_attach_formation_frame
     READY = VRFW.commands.MODEL_COMPLETE,
-    POSE = 180466856, POSE_ANIM = 2263925137,
+    POSE = VRFW.commands.MODEL_PLAY_MOTION, POSE_ANIM = 2263925137,
     POSE_UPD = 953552931, POSE_UPD_ARG = 3459069566,
     GUIDE = 1138543975,        -- mainmenu01_06_base_button_guide
     BTN_TEXT = 3261976177,
@@ -18,11 +18,10 @@ do
     BTN_KEY = 2779567902,
     HEAD_TEXT = 1638840503,
     -- call a function of another menu (menu, name, ...); unnamed: set the button guide entries / key commands
-    CALL_MENU_FUNCTION = VRFW.commands.CROSS_CALL, GUIDE_SET = 2209673388, GUIDE_KEYS = 452337289,
+    CALL_MENU_FUNCTION = VRFW.commands.CROSS_CALL, GUIDE_SET = VRFW.commands.GUIDE_TEXTS, GUIDE_KEYS = VRFW.commands.GUIDE_KEYS,
     -- the retail guide entries kept around the form key: texts and their key glyphs
     GUIDE_TEXTS = {2948285224, 2492731275, 986889694}, GUIDE_GLYPHS = {3891651141, 3705319142},
-    TEXT_GET = 4074371074,     -- CMND_TEXT_GET
-    NAMES = {[0] = 2594847293, [1] = 3987540651, [2] = 1956928273, [3] = 61041543, [4] = 2647129636},
+    NAMES = {[0] = "basicqol_view_forms_form0", [1] = "basicqol_view_forms_form1", [2] = "basicqol_view_forms_form2", [3] = "basicqol_view_forms_form3", [4] = "basicqol_view_forms_form4"},
     SE = 1917805374, SE_SWITCH = 2629173176, -- sy0009
     ARMOUR_FORMS = {[2] = true, [3] = true, [4] = true},
     WAIT = 120,
@@ -41,7 +40,7 @@ do
       [2] = 383570894, [3] = 3193853699,
       [4] = 3193853699},
     KEY_TILE_SPRITE = 1374131864,
-    LAYER_COUNT = 1175615627, IS_OPEN = 2640875187, OPEN_LAYER = 629267548, VISIBLE = 711242136,
+    LAYER_COUNT = 1175615627, VISIBLE = 711242136,
     POSITION = 1389957207, SCALE = 3778714801, SET_TEXT = 1083631230, FIT_PLATE = 1172899594, PRIORITY = 1491630496,
     SPRITE = VRFW.commands.SET_SPRITE, MESH_VISIBLE = 3405944500,
     CONFIG = 1799646162,
@@ -51,6 +50,10 @@ do
     badgeWanted = false, badgeHooked = false, badgeForm = nil, badgeConfig = nil, viewed = false,
   }
   FV.ATLAS_CRC = VRFW.crc32(FV.ATLAS)
+  -- The indicator's layers open and close with the screen (view_forms.toml: default flags) and start hidden at every
+  -- setup; the indicator's paint shows them while «Ver apariencia» shows a player with forms (it never calls
+  -- VRFW.paint.show). Until 2026-12-04 the graft opened them by hand, outside the screen's close.
+  VRFW.paint.hidden({FV.TILES, FV.BADGE})
 
   local function H()
     return VRFW.host
@@ -125,19 +128,15 @@ do
     return m
   end
 
-  local function Text(id)
-    local t = VRFW.host.command(FV.TEXT_GET, id)
-    return type(t) == "string" and t or ""
-  end
 
   function FV.header()
     local parent = 3902542018
     if g_parentMenuId ~= 0 and g_parentMenuId ~= nil then
       parent = g_parentMenuId
     end
-    local text = Text(FV.HEAD_TEXT)
+    local text = VRFW.host.text(FV.HEAD_TEXT)
     if #FV.forms > 1 then
-      local name = FV.NAMES[FV.current()] and Text(FV.NAMES[FV.current()]) or ""
+      local name = FV.NAMES[FV.current()] and VRFW.host.text(FV.NAMES[FV.current()]) or ""
       if name ~= "" then
         text = text .. " · " .. name
       end
@@ -161,7 +160,7 @@ do
     return true
   end
 
-  -- the indicator layout of options.toml [config.view_forms] (Techniques/ViewForms/Scripts/view_forms.lua), asked once; nil = no indicator
+  -- the indicator layout of options.toml [config.view_forms] (Features/ViewForms/Scripts/view_forms.lua), asked once; nil = no indicator
   function FV.badgeSettings()
     if FV.badgeConfig == nil then
       local answer = VRFW.host.command(FV.CONFIG)
@@ -200,7 +199,7 @@ do
     end
     VRFW.host.menu_command(FV.SPRITE, FV.TILES, FV.ATLAS_CRC, FV.KEY_TILE_SPRITE, FV.QUAD_NODE, 0, FV.KEY_TILE)
     -- Reads the key's glyph.
-    local glyph = Text(FV.BTN_ICON)
+    local glyph = VRFW.host.text(FV.BTN_ICON)
     if glyph == "" then
       glyph = "<CMD_BASICQOL_VIEW_FORMS>"
     end
@@ -252,13 +251,8 @@ do
     FV.reportOpen(true, "at " .. tostring(c.badge_x) .. "," .. tostring(c.badge_y) .. " from options.toml")
   end
 
-  -- Opens the indicator's closed instances and gives each one the indicator's paint, once per screen.
+  -- Gives each of the indicator's instances the indicator's paint, once.
   function FV.hookBadge()
-    for _, part in ipairs(FV.badgeParts()) do
-      if VRFW.host.menu_command(FV.IS_OPEN, part[1], part[2]) ~= true then
-        VRFW.host.menu_command(FV.OPEN_LAYER, part[1], part[2])
-      end
-    end
     if FV.badgeHooked then
       return
     end

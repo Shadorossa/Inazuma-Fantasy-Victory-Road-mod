@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Chii Ayame: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Stats, moves, spirit and the description as the supporter asked; the supporter gave no description and no
+# passive: a short description from her moves.
+[[add]]
+id = "chii_ayame"
+template = "c01000280"  # template: Derek Swing (midfielder of Joseph King's team)
+order = 336
+gender = "female"
+name = { all = "Chii Ayame" }
+short = { all = "Chii Ayame" }
+upper = "CHII AYAME"
+description = { all = """
+A midfielder who dances between ribbons
+and penguins, always one step ahead.""", es = """
+Una centrocampista que baila entre cintas
+y pingüinos, siempre un paso por delante.""", fr = """
+Une milieu qui danse entre rubans
+et manchots, toujours un pas d'avance.""", de = """
+Eine Mittelfeldspielerin, die zwischen Bändern
+und Pinguinen tanzt, stets einen Schritt voraus.""", it = """
+Una centrocampista che danza tra nastri
+e pinguini, sempre un passo avanti.""", pt = """
+Uma meio-campista que dança entre fitas
+e pinguins, sempre um passo à frente.""", ja = """
+リボンとペンギンの間を舞う
+ミッドフィルダー。
+いつも一歩先を行く。""", zh_hans = """
+在丝带与企鹅之间起舞的中场，
+总是领先一步。""", zh_hant = """
+在絲帶與企鵝之間起舞的中場，
+總是領先一步。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAB02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 51)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
+# (Content/Characters/Series/IECommunity/c90800220_Chii_Ayame/Model, Models/h90800220N, Content/Characters/Series/IECommunity/c90800220_Chii_Ayame/c90800220_Chii_Ayame.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000280"
+avatar_code = "D&qe sMGX uS7E nNwe C5pD eqD? jhtX PPyD N8Mq tn#n F4yQ G-JK YHt? +DqD #cfD wqpD wqEP qcK* rpAG 5"
+[add.new_model.cells]
+body = "body_female"  # the retail twin of the code's editor body, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800220/c90800220.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800220/c90800220.g4tx"
+skin_color = "#FBD8C4"  # the code's skin colour
+exmesh_1 = "h908002201"  # crc32("h908002201"): hairF005
+exmesh_2 = "h908002202"  # crc32("h908002202"): hairB036
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000280"  # template: Derek Swing's card
+order = 336
+position = "mf"
+element = "wind"
+stats = { kick = 281, control = 272, technique = 357, pressure = 281, physical = 254, intelligence = 312, agility = 315, freedom = 131 }
+moves = [
+    { move = "whs95000", level = 1 },                     # Inferno Penguin (VictoryRoadDeluxe)
+    { move = "who00440", level = 20 },                    # Ribbon Shower
+    { move = "whd95110", level = 38 },                    # Goopy Gloopy Goo (Fireworks, VictoryRoadDeluxe)
+    { move = "whs03270", level = 60 },                    # Last Resort
+    { move = "who01400", level = 80 },                    # Flash Dash
+    { move = "whs90021", level = 100 },                   # Celestial Emperor Penguin (Content/Techniques/Hissatsu)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks00870", level = 20 },                    # slot 9, the aura slot: Metis
+  ]

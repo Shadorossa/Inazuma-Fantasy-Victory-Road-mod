@@ -1,0 +1,797 @@
+type = "VRFW.Animation"
+# Switched off (owner 2026-12-05): read only while the hidden row supertactics_3ds (options.toml) is on, default 0.
+# The embedded declarations below (effects, effect files, opening sound, event_start table edit) take this gate too.
+if_option = "supertactics_3ds"
+schema = 2
+owner = "match"
+
+# every built 3DS supertactic's event (the clips in tactics_3ds/ are frozen built data,
+# `_frozen_assets.tsv` beside the files (family `supertactics_3ds`); their generator stays in the scratch repo)
+
+# wht30020: galaxy wht0013 (ev65_80020)
+[[add]]
+id = "tactic_wht30020"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80020"
+telop = "wht30020"
+seats = 5
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30020_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30030: galaxy wht0025 (ev65_80030)
+[[add]]
+id = "tactic_wht30030"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80030"
+telop = "wht30030"
+seats = 4
+opponents = 1
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30030_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30130: galaxy wht0015 (ev65_80130)
+[[add]]
+id = "tactic_wht30130"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80130"
+telop = "wht30130"
+opponents = 5
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30130_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02", s07 = "s02", s08 = "s02" } },
+]
+
+# wht30140: galaxy wht0001 (ev65_80140)
+[[add]]
+id = "tactic_wht30140"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80140"
+telop = "wht30140"
+seats = 5
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30140_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30140_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30140_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "ega0001"], copies = { s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30140_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30150: galaxy wht0002 (ev65_80150)
+[[add]]
+id = "tactic_wht30150"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80150"
+telop = "wht30150"
+seats = 5
+opponents = 3
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30150_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02", s07 = "s02", s08 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30160: galaxy wht0003 (ev65_80160)
+[[add]]
+id = "tactic_wht30160"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80160"
+telop = "wht30160"
+seats = 6
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30160_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30160_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30170: galaxy wht0005 (ev65_80170)
+[[add]]
+id = "tactic_wht30170"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80170"
+telop = "wht30170"
+seats = 4
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30170_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30180: galaxy wht0006 (ev65_80180)
+[[add]]
+id = "tactic_wht30180"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80180"
+telop = "wht30180"
+seats = 6
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30180_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" } },
+]
+
+# wht30190: galaxy wht0007 (ev65_80190)
+[[add]]
+id = "tactic_wht30190"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80190"
+telop = "wht30190"
+seats = 6
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30190_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30190_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30200: galaxy wht0004 (ev65_80200)
+[[add]]
+id = "tactic_wht30200"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80200"
+telop = "wht30200"
+seats = 5
+opponents = 2
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30200_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30200_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s06 = "s02", s07 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30200_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30210: galaxy wht0017 (ev65_80210)
+[[add]]
+id = "tactic_wht30210"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80210"
+telop = "wht30210"
+seats = 6
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30210_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0050.glb", action = "c0050", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0060.glb", action = "c0060", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0070.glb", action = "c0070", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30220: galaxy wht0018 (ev65_80220)
+[[add]]
+id = "tactic_wht30220"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80220"
+telop = "wht30220"
+seats = 5
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30220_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30220_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30220_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30220_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s00", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30230: galaxy wht0019 (ev65_80230)
+[[add]]
+id = "tactic_wht30230"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80230"
+telop = "wht30230"
+seats = 10
+opponents = 1
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30230_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s06 = "s02", s07 = "s02", s08 = "s02", s09 = "s02", s10 = "s02", s11 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30230_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30240: galaxy wht0022 (ev65_80240)
+[[add]]
+id = "tactic_wht30240"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80240"
+telop = "wht30240"
+seats = 4
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30240_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0050.glb", action = "c0050", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0060.glb", action = "c0060", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0070.glb", action = "c0070", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0080.glb", action = "c0080", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0090.glb", action = "c0090", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30250: galaxy wht0023 (ev65_80250)
+[[add]]
+id = "tactic_wht30250"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80250"
+telop = "wht30250"
+seats = 4
+opponents = 1
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30250_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30260: galaxy wht0024 (ev65_80260)
+[[add]]
+id = "tactic_wht30260"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80260"
+telop = "wht30260"
+seats = 5
+opponents = 3
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30260_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30260_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s06 = "s02", s07 = "s02", s08 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+# wht30270: galaxy wht0026 (ev65_80270)
+[[add]]
+id = "tactic_wht30270"
+base = "BasicQOL.tactic_charge"
+game_id = "ev65_80270"
+telop = "wht30270"
+seats = 6
+opponents = 4
+sound_cue = "BasicQOL_tactic_opening_me"
+cuts = [
+    { glb = "tactics_3ds/wht30270_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" } },
+    { glb = "tactics_3ds/wht30270_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s07 = "s02", s08 = "s02", s09 = "s02", s10 = "s02" } },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30030"
+cut = "c0010"
+actor = "s05"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [70, 78], offset = [-0.0895, 0.1106, -0.1524], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30140"
+cut = "c0010"
+actor = "s00"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [43, 51], offset = [0.0695, 0.2361, 0.0868], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [66, 74], offset = [0.0907, -0.0988, 0.0086], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [35, 44], offset = [-0.0603, -0.0365, 0.032], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30160"
+cut = "c0010"
+actor = "s00"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [124, 132], offset = [-0.0515, -0.0233, -0.2917], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30160"
+cut = "c0010"
+actor = "s01"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [129, 137], offset = [-0.2353, -0.0772, 0.2145], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [88, 96], offset = [0.1628, -0.2611, -0.1084], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30160"
+cut = "c0010"
+actor = "s04"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [97, 106], offset = [-0.0991, -0.1095, 0.058], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30170"
+cut = "c0010"
+actor = "s00"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [0, 5], offset = [0.0518, 0.2525, -0.1445], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [8, 16], offset = [-0.0084, 0.0442, 0.0172], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [85, 93], offset = [0.0167, -0.0252, -0.0136], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [8, 16], offset = [0.1164, -0.1502, -0.0408], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [341, 350], offset = [0.1312, -0.1814, 0.0776], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30170"
+cut = "c0010"
+actor = "s02"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [275, 284], offset = [0.0481, -0.1224, -0.0862], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [270, 278], offset = [0.2473, -0.093, 0.0877], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [296, 304], offset = [0.1166, -0.0012, 0.1301], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30170"
+cut = "c0010"
+actor = "s04"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [175, 203], offset = [0.0998, 0.0851, -0.0326], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30190"
+cut = "c0010"
+actor = "s02"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [3, 41], offset = [0.1131, 0.0219, 0.006], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [26, 35], offset = [-0.1094, -0.0224, 0.0168], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [40, 48], offset = [-0.1075, -0.2617, 0.0056], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [76, 84], offset = [-0.1103, -0.1228, -0.1713], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30200"
+cut = "c0010"
+actor = "s05"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [33, 41], offset = [-0.0456, 0.015, 0.0083], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [53, 61], offset = [-0.1532, -0.0798, 0.0803], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30230"
+cut = "c0010"
+actor = "s11"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [3, 57], offset = [0.0301, 0.1656, -0.0872], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [176, 192], offset = [0.1288, 0.2236, -0.1381], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [238, 247], offset = [0.134, 0.067, -0.1997], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30250"
+cut = "c0010"
+actor = "s02"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [38, 46], offset = [0.0795, 0.1057, 0.0243], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30260"
+cut = "c0010"
+actor = "s02"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [93, 104], offset = [-0.1536, -0.0082, -0.0317], blend = 4 },
+]
+
+[[VRFW.AnimationPose.embed]]
+type = "VRFW.Effect"
+schema = 1
+
+# every built 3DS supertactic's effect meshes as a G4 object: the objects in ev65/ are frozen built data
+# (`_frozen_assets.tsv` beside the files (family `supertactics_3ds`)), served to the game's effect/event/ev65 folder below
+
+# wht30020: galaxy wht0013 (ev65_80020)
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80020"
+object = "ev65800200"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30030: galaxy wht0025 (ev65_80030)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80030"
+object = "ev65800300"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30130: galaxy wht0015 (ev65_80130)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80130"
+object = "ev65801300"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30140: galaxy wht0001 (ev65_80140)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80140"
+object = "ev65801400"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80140"
+object = "ev65801400"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80140"
+object = "ev65801400"
+cut = "c0030"
+clips = { c0030 = "c0030" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80140"
+object = "ev65801400"
+cut = "c0040"
+clips = { c0040 = "c0040" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30150: galaxy wht0002 (ev65_80150)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80150"
+object = "ev65801500"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30160: galaxy wht0003 (ev65_80160)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80160"
+object = "ev65801600"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80160"
+object = "ev65801600"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30170: galaxy wht0005 (ev65_80170)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80170"
+object = "ev65801700"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30180: galaxy wht0006 (ev65_80180)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80180"
+object = "ev65801800"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30190: galaxy wht0007 (ev65_80190)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80190"
+object = "ev65801900"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80190"
+object = "ev65801900"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30200: galaxy wht0004 (ev65_80200)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80200"
+object = "ev65802000"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80200"
+object = "ev65802000"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80200"
+object = "ev65802000"
+cut = "c0030"
+clips = { c0030 = "c0030" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30210: galaxy wht0017 (ev65_80210)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80210"
+object = "ev65802100"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80210"
+object = "ev65802100"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80210"
+object = "ev65802100"
+cut = "c0030"
+clips = { c0030 = "c0030" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80210"
+object = "ev65802100"
+cut = "c0040"
+clips = { c0040 = "c0040" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80210"
+object = "ev65802100"
+cut = "c0050"
+clips = { c0050 = "c0050" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80210"
+object = "ev65802100"
+cut = "c0060"
+clips = { c0060 = "c0060" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80210"
+object = "ev65802100"
+cut = "c0070"
+clips = { c0070 = "c0070" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30220: galaxy wht0018 (ev65_80220)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80220"
+object = "ev65802200"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80220"
+object = "ev65802200"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80220"
+object = "ev65802200"
+cut = "c0030"
+clips = { c0030 = "c0030" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80220"
+object = "ev65802200"
+cut = "c0040"
+clips = { c0040 = "c0040" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30230: galaxy wht0019 (ev65_80230)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80230"
+object = "ev65802300"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80230"
+object = "ev65802300"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30240: galaxy wht0022 (ev65_80240)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0030"
+clips = { c0030 = "c0030" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0040"
+clips = { c0040 = "c0040" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0050"
+clips = { c0050 = "c0050" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0060"
+clips = { c0060 = "c0060" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0070"
+clips = { c0070 = "c0070" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0080"
+clips = { c0080 = "c0080" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80240"
+object = "ev65802400"
+cut = "c0090"
+clips = { c0090 = "c0090" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30250: galaxy wht0023 (ev65_80250)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80250"
+object = "ev65802500"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30260: galaxy wht0024 (ev65_80260)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80260"
+object = "ev65802600"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80260"
+object = "ev65802600"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# wht30270: galaxy wht0026 (ev65_80270)
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80270"
+object = "ev65802700"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.AnimationPose.embed.VRFW.EffectEventEffect]]
+event = "ev65_80270"
+object = "ev65802700"
+cut = "c0020"
+clips = { c0020 = "c0020" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# The 17 effect objects above, one folder each, in the game's event effect folder.
+[[VRFW.AnimationPose.embed.VRFW.Game.File]]
+folder = "ev65"
+game_path = "effect/event/ev65"
+
+[[VRFW.AnimationPose.embed]]
+type = "VRFW.Sound"
+schema = 2
+# The 3DS tactics replace the first shot of ev65_20060: its sounds up to frame 66; the sound starting at frame 67 opens the next shot.
+
+[[VRFW.AnimationPose.embed.add]]
+kind = "sfx"
+id = "BasicQOL_tactic_opening_me"
+from = "ev65_20060_me"
+bank = "waza_stream"
+segments = [[0, 66]]
+
+[[VRFW.AnimationPose.embed]]
+type = "VRFW.Game.TableEdit"
+schema = 1
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+# each 3DS supertactic starts with its own event (Animations/tactics_3ds.toml of this part)
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30020"
+cells = { event_start = "ev65_80020" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30030"
+cells = { event_start = "ev65_80030" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30130"
+cells = { event_start = "ev65_80130" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30140"
+cells = { event_start = "ev65_80140" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30150"
+cells = { event_start = "ev65_80150" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30160"
+cells = { event_start = "ev65_80160" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30170"
+cells = { event_start = "ev65_80170" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30180"
+cells = { event_start = "ev65_80180" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30190"
+cells = { event_start = "ev65_80190" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30200"
+cells = { event_start = "ev65_80200" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30210"
+cells = { event_start = "ev65_80210" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30220"
+cells = { event_start = "ev65_80220" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30230"
+cells = { event_start = "ev65_80230" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30240"
+cells = { event_start = "ev65_80240" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30250"
+cells = { event_start = "ev65_80250" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30260"
+cells = { event_start = "ev65_80260" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30270"
+cells = { event_start = "ev65_80270" }
+
+# a stable key for the game event this file clones (no game move or aura command owns it)
+[[VRFW.AnimationEventName]]
+id = "tactic_charge"
+event = "ev65_20060"

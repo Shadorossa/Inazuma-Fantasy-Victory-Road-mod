@@ -96,9 +96,11 @@ local hl_plate_action = {}        -- instance index (0..3) -> action id of its l
 local hl_plate_ready = {}         -- instance index -> its layer instance has been set up
 local hl_plate_scale_sent = {}    -- instance index -> last layer scale sent (nil: none yet)
 local hl_zone = 0                 -- frames left of the zone signal
-local HL_TYPE_OFFSET = 1493879504 --[[type of set vs, _pos_vs01 0 -> -330 while the move list is open]]
+-- The technique page's slides (anime types of soccer08_07): `offset` = _pos_vs01 0 -> -330 while the move list is open,
+-- `offset02` = _pos_base01 0 -> -288 in a duel's move choice; state 2 is their rest pose (page in place).
+local HL_HELD_SLIDES = { [1493879504] = true, [2898379319] = true }
+local HL_SLIDE_REST = 2
 local hl_list_open = false        -- last UpdateAnimeMoveOffsetCmdBase answer (= retail flag3)
-local hl_anchor = false           -- the list slide is held at its rest pose
 
 local hl_swapped = false
 local hl_menu_dx = 0
@@ -368,25 +370,13 @@ local function HL_Wrap(name, after)
   end)
 end
 
--- Wraps a function that the engine calls by name every frame.
-local function HL_WrapDash(name)
-  VRFW.host.wrap_once(name, "BasicQOL.hud_layout.dash", function(previous, a1, ...)
-    return previous(false, ...)
-  end)
-end
-
-HL_WrapDash("SetDashButtonGuideStatus")
-HL_WrapDash("SetDashAttackButtonGuideStatus")
-
-local HL_FOCUS_FIELD = 2211469663
-local hl_prevAttach = rawget(_ENV, "SetAttachButtonGuideStatus")
-if type(hl_prevAttach) == "function" then
-  rawset(_ENV, "SetAttachButtonGuideStatus", function(a1, a2, a3, ...)
-    if a1 == HL_FOCUS_FIELD then
-      return hl_prevAttach(a1, a2, false, ...)
-    end
-    return hl_prevAttach(a1, a2, a3, ...)
-  end)
+-- The dash guides (attack and defence instances, full dash) and the focus field guide never show: hidden through
+-- VRFW.attach_guide, so layers that follow them (VictoryRoadDeluxe's skill move prompt) still hear the game.
+for _, hidden in ipairs({
+  { 2227367080, 0 }, { 2227367080, 1 },
+  { 158102487, 0 }, { 2211469663, 0 },
+}) do
+  VRFW.attach_guide.hide(hidden[1], hidden[2], "BasicQOL.hud_layout")
 end
 
 local hl_prevCursor = rawget(_ENV, "SetCursorSpeedUpButtonGuideStatus")
@@ -409,57 +399,28 @@ if type(hl_prevSlotGuide) == "function" then
   end)
 end
 
--- Syncs the anchor of the move list when it opens.
-local function HL_ListAnchorSync(changed)
-  local play = rawget(_ENV, "PlayAnimeMoveOffsetCmdBase")
-  if type(play) ~= "function" then
-    return
-  end
-  local want = hl_list_open
-  if want then
-    if changed or not hl_anchor then
-      play(HL_TYPE_OFFSET, 2, true)
-    end
-  elseif hl_anchor then
-    if hl_list_open then
-      play(HL_TYPE_OFFSET, 0, true)
-    else
-      play(HL_TYPE_OFFSET, 2, true)
-    end
-  end
-  if want ~= hl_anchor then
-    HL_Log("move list " .. (want and "held at the closed anchor" or "slide released"))
-  end
-  hl_anchor = want
-end
-
--- the engine calls it by name when the move list opens / closes (and the LB tactics menu)
+-- the engine calls it by name when the move list opens / closes (and the LB tactics menu): panel scale on / back to 1
 local hl_prevOffset = rawget(_ENV, "UpdateAnimeMoveOffsetCmdBase")
 if type(hl_prevOffset) == "function" then
   rawset(_ENV, "UpdateAnimeMoveOffsetCmdBase", function(a1, ...)
     local r = Pack(hl_prevOffset(a1, ...))
     local open = a1 == true
-    local changed = open ~= hl_list_open
-    hl_list_open = open
-    if changed then
-      HL_PlacePanel()               -- open / close event: panel scale on / back to 1
-    end
-    local ok, err = pcall(HL_ListAnchorSync, changed)
-    if not ok then
-      HL_Log("UpdateAnimeMoveOffsetCmdBase error " .. tostring(err))
+    if open ~= hl_list_open then
+      hl_list_open = open
+      HL_PlacePanel()
     end
     return table.unpack(r, 1, r.n)
   end)
 end
 
--- Handles the answering side's move choice (OnStartOpponentSkillSelect).
-local HL_TYPE_VS_OFFSET = 2898379319 --[[type of set vs, _pos_base01 0 -> -288 in the answering choice]]
-HL_Wrap("OnStartOpponentSkillSelect", function()
-  local play = rawget(_ENV, "PlayAnimeMoveOffsetCmdBase")
-  if type(play) == "function" then
-    play(HL_TYPE_VS_OFFSET, 2, true)
-    HL_Log("answering choice held at the closed anchor")
+-- The page's two slides never move it: every retail request of the move list slide (`offset`, UpdateAnimeMoveOffsetCmdBase)
+-- or of the duel slide (`offset02`: OnStartOpponentSkillSelect, and OnPlayCommandSkillI through
+-- UpdateAnimeMoveVsOffsetCmdBase in a focus battle) goes through PlayAnimeMoveOffsetCmdBase, which lands it at its rest pose.
+VRFW.host.wrap_once("PlayAnimeMoveOffsetCmdBase", "BasicQOL.hud_layout.command", function(previous, anime, state, skip, ...)
+  if HL_HELD_SLIDES[anime] then
+    return previous(anime, HL_SLIDE_REST, true, ...)
   end
+  return previous(anime, state, skip, ...)
 end)
 
 HL_Wrap("SetupBaseCmdInfo", function(index, action)
@@ -476,7 +437,6 @@ end)
 -- Retail OnInit resets flag3 (list closed).
 HL_Wrap("OnInit", function()
   hl_list_open = false
-  hl_anchor = false
 end)
 
 HL_Wrap("OnSetupLayer", function(a1, a2)
@@ -523,7 +483,6 @@ HL_Wrap("PostStep", function()
   if not hl_so_swapped then
     HL_SwapSkillOpen()
   end
-  HL_ListAnchorSync(false)
   if hl_zone > 0 then
     hl_zone = hl_zone - 1
   end

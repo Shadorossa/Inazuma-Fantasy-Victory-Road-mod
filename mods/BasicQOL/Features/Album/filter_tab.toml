@@ -1,0 +1,15 @@
+type = "VRFW.Menu.CharaFilterTab"
+schema = 1
+
+# The player filter window the album opens (VRFW.chara_filter_window) lists two more row groups in the declared tab:
+# «Club» (in my club / not yet) and «Added by» (the mod that adds each player). They are list kinds: only a window a
+# script's player list opens shows them, never the bank's; the album tests them itself (Scripts/album.lua).
+[[add]]
+id = "album_club"
+rows = "club"
+text = "BasicQOL.Album.FilterClub"
+
+[[add]]
+id = "album_mods"
+rows = "mods"
+text = "BasicQOL.Album.FilterMods"

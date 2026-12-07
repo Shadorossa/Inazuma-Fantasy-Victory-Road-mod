@@ -1,0 +1,8 @@
+type = "VRFW.Framework.Param"
+# «Calidad de sombras» Alta: the PC option preset gives its shadow maps 4086 texels, a typo of 4096 (the exe's own
+# default for the level is 4096; Baja 1024, Normal 2048). Always on. The «Ultra» level of the row is options.toml's
+# [[VRFW.OptionExtend]] (docs/mods/basicqol.md «Graphics»).
+schema = 1
+
+[edit."global_param/option_preset".COptionPresetParam_DX11]
+param2_shadowSize = 4096

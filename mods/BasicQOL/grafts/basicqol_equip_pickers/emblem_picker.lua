@@ -18,13 +18,13 @@ Emblem.ICON_MESH = @crc:_icon_emblem_dmy01@
 Emblem.ICON_SLOT = @crc:icon_emblem_dmy01@
 Emblem.C = {
   POS = @crc:CMND_SET_LAYER_LOCAL_POS@, VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
-  TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE, MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@, TEXT_GET = @crc:CMND_TEXT_GET@,
+  TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE, MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,
   CONFIG_GET = @crc:CMND_VRFW_CONFIG_GET@, NAMES = @crc:CMND_BASICQOL_EMBLEM_NAMES@,
-  TOTAL = @crc:CMND_BASICQOL_EMBLEM_TOTAL@, ITEM_NAME = @crc:CMND_GET_ITEM_PARAM@, EMBLEM = 3190452549,
+  TOTAL = @crc:CMND_BASICQOL_EMBLEM_TOTAL@, ITEM_NAME = @crc:CMND_GET_ITEM_PARAM@, EMBLEM = VRFW.commands.SET_ICON_TEXTURE,
 }
 -- The texts of the info line (Framework/Texts/equip_pickers.toml).
-Emblem.TEXT_WORN = @crc:BasicQOL.emblem_worn@
-Emblem.TEXT_UNLOCKED = @crc:BasicQOL.emblem_unlocked@
+Emblem.TEXT_WORN = "BasicQOL.emblem_worn"
+Emblem.TEXT_UNLOCKED = "BasicQOL.emblem_unlocked"
 Emblem.dock = 0
 
 Emblem.RULES = BasicQOL.equip_pickers.rules({
@@ -39,6 +39,9 @@ Emblem.RULES = BasicQOL.equip_pickers.rules({
   mod_tabs = { list_command = @crc:CMND_VRFW_EMBLEM_TABS@, select_command = @crc:CMND_VRFW_EMBLEM_TAB_SELECT@ },
   -- LB / RB (keyboard Z / C) step through every tab (Interface/Menus/equip_pickers/emblem.toml binds them on the list layer).
   tab_keys = { previous = @crc:BasicQOL.emblem_tab_previous@, next = @crc:BasicQOL.emblem_tab_next@ },
+  -- A tile's emblem is asked for again only when its emblem changes: the engine applies it once its texture is in, and
+  -- every tile asked again every frame (owner log 2026-12-05: ~27,000 traced emblem requests).
+  keep_icons = true,
 })
 
 function Emblem.RULES.draw_icon(layer, instance, emblem)
@@ -75,13 +78,8 @@ function Emblem.places()
 end
 
 --- A text of the menu text table in the game's language, its {1}, {2}... filled with `...`.
-local function filled(text_id, ...)
-  local s = VRFW.host.command(Emblem.C.TEXT_GET, text_id)
-  s = type(s) == "string" and s or ""
-  for i, value in ipairs({ ... }) do
-    s = s:gsub("{" .. i .. "}", tostring(value))
-  end
-  return s
+local function filled(text_name, ...)
+  return VRFW.text_fold.fill_template(VRFW.host.text(text_name), ...)
 end
 
 --- The team (else the emblem item's own name) and the series of `emblem`.

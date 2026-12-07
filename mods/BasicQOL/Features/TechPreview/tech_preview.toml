@@ -1,0 +1,98 @@
+type = "VRFW.Game.Code"
+# Technique cut-in preview: the active squad read for the performers (logic scripts\tech_preview.lua).
+schema = 2
+
+# The party block [[g_gameRoot]+ROOT_PARTY]: the squads and the active one.
+[[VRFW.Global]]
+name = "basicqol_party"
+base = "game_root"
+chain = ["ROOT_PARTY"]
+
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TECH_PREVIEW"
+handler = "BasicQOL.TechPreview.Plan"
+needs = ["Party.LogicalToPhysical", "basicqol_party"]
+
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TECH_PREVIEW_CFG"
+handler = "BasicQOL.TechPreview.Config"
+
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TECH_PREVIEW_CAST"
+handler = "BasicQOL.TechPreview.Cast"
+needs = ["Party.LogicalToPhysical", "basicqol_party"]
+
+[[VRFW.Command.embed]]
+type = "VRFW.Menu.Input"
+schema = 1
+
+[[VRFW.Command.embed.VRFW.Menu.InputAction]]
+id = "BasicQOL.TechPreview.Play"
+command = "CMD_BASICQOL_TECH_PREVIEW"
+ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS", "MENU_CTRL_SEPARATE_CROSS_KEY"]
+category = "basic"
+label = "basicqol_tech_preview_action"
+pad = "RS"
+keyboard = "P"
+screens = ["ability_list_menu", "ability_list_menu_on_bluebg"]  # graft basicqol_tech_preview
+# the list row: where a mod shows a model for the focused row (VictoryRoadDeluxe's aura tabs), the shared button opens
+# that model's viewer instead (VRFW.focus.acts; owner 2026-12-07: «Ver técnica en las técnicas, mover modelo donde hay modelo»)
+focus = "row"
+
+[[VRFW.Command.embed]]
+type = "VRFW.Menu"
+schema = 2
+
+# The key reaches «Habilidades» as an input row of the list's input layers (the layers of the retail FUNC4 rows, both
+# scripts of ability_list_menu): CMD_BASICQOL_TECH_PREVIEW -> CMD_FUNCTION BasicQOL.TechPreview.Play, taken in the
+# screen's OnFunction by graft basicqol_tech_preview, on the controller the list runs. Never polled: the poll asked
+# MENU_CTRL only and R3 did nothing (owner 2026-12-06); a press no row takes moves the mouse pointer (key-hosts.md).
+[[VRFW.Command.embed.VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_commands = [
+    { layer = "team08_01_ability_list", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
+    { layer = "team05_03_ability_list", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
+    { layer = "team08_02_ability_list_item", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
+]
+
+# The rest of the cast (partners, opponents, the ball, keshins) is held by instances of a copy of the carrier's model
+# layer: over the menus an event draws only a model a menu holds. No opening group (flags[1] = 0): the graft opens each
+# instance it fills and closes it after.
+[[VRFW.Command.embed.VRFW.MenuPatch]]
+menu = "chara_model_only_view_menu"
+add_layer = { name = "basicqol_tp_cast", object = "rpg99_99_chara_model_only_view", count = 8, groups = [{ group = "chara_model_only_view_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.Command.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.Command.embed.add]]
+id = "basicqol_tech_preview_action"
+text.en = "Preview special move"
+text.es = "Previsualizar supertécnica"
+text.fr = "Aperçu de la technique spéciale"
+text.de = "Spezialtechnik-Vorschau"
+text.it = "Anteprima tecnica speciale"
+text.pt = "Pré-visualizar técnica especial"
+text.ja = "必殺技をプレビュー"
+text.zh_hans = "预览必杀技"
+text.zh_hant = "預覽必殺技"
+
+# the guide entry's glyph (its text id is the footer prompt's icon): the key tag of CMD_BASICQOL_TECH_PREVIEW.
+[[VRFW.Command.embed.add]]
+id = "basicqol_tech_preview_key"
+text = "<CMD_BASICQOL_TECH_PREVIEW>"
+
+# the guide entry's label, right of the glyph, in the «Habilidades» button guide.
+[[VRFW.Command.embed.add]]
+id = "basicqol_tech_preview"
+text.en = "Preview"
+text.es = "Previsualizar"
+text.fr = "Aperçu"
+text.de = "Vorschau"
+text.it = "Anteprima"
+text.pt = "Pré-visualizar"
+text.ja = "プレビュー"
+text.zh_hans = "预览"
+text.zh_hant = "預覽"

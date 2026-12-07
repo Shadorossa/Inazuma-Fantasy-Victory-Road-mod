@@ -1,0 +1,49 @@
+type = "VRFW.Game.Text"
+# Shop stock view texts (Features/ShopFilters/Patches/shop_menu_buy/910_stock_view.lua): the button guide names the view in force.
+
+schema = 2
+table = "menu_text"
+
+# every row listed (the stock view is off)
+[[add]]
+id = "basicqol_shop_stock_view_all"
+text.en = "Limited: all"
+text.es = "Limitados: todos"
+text.fr = "Limités : tous"
+text.de = "Begrenzt: alle"
+text.it = "Limitati: tutti"
+text.pt = "Limitados: todos"
+text.ja = "数量限定：すべて"
+text.zh_hans = "限量：全部"
+text.zh_hant = "限量：全部"
+
+# rows whose purchase limit is reached are hidden
+[[add]]
+id = "basicqol_shop_stock_view_sold_out"
+text.en = "Limited: hide sold out"
+text.es = "Limitados: ocultar agotados"
+text.fr = "Limités : masquer épuisés"
+text.de = "Begrenzt: Ausverkauftes aus"
+text.it = "Limitati: nascondi esauriti"
+text.pt = "Limitados: ocultar esgotados"
+text.ja = "数量限定：売り切れを隠す"
+text.zh_hans = "限量：隐藏售罄"
+text.zh_hant = "限量：隱藏售罄"
+
+# only the limited rows never bought stay (rows without a limit always stay)
+[[add]]
+id = "basicqol_shop_stock_view_unbought"
+text.en = "Limited: not bought yet"
+text.es = "Limitados: sin comprar"
+text.fr = "Limités : pas encore achetés"
+text.de = "Begrenzt: noch nicht gekauft"
+text.it = "Limitati: non ancora acquistati"
+text.pt = "Limitados: ainda não comprados"
+text.ja = "数量限定：未購入のみ"
+text.zh_hans = "限量：仅未购买"
+text.zh_hant = "限量：僅未購買"
+
+# the button guide's key glyph: the markup of the stock view command (H on a keyboard, SELECT on a pad)
+[[add]]
+id = "basicqol_shop_stock_view_key"
+text = "<CMD_BASICQOL_SHOP_STOCK_VIEW>"

@@ -1,0 +1,68 @@
+type = "VRFW.Menu"
+# The added parts of the match HUD's passive strip (soccer_team_buff_icon_list_menu; graft basicqol_match_hud,
+# hud_passives.lua): the controlled player's round face (a copy of the game's aura player icon) and its armour top layer, his passive tiles
+# (copies of the game's team buff tile with a colour preset, below) and the «|» bar
+# between his side and the team side (one more tile copy, drawn thin). `count` is the most tiles the strip adds; the
+# graft reads it from the layer. Like the game's own buff tiles, every added layer is in the menu's layer group with the
+# game's default flags (opened and closed with the menu, with its animations) and hangs on the row anchor's joint
+# _atc_teambuff01 (the last patch below), so the engine carries it with the anchor as it carries the game's tiles.
+schema = 2
+
+# The added tiles and the bar: the game's team buff tile with a colour preset on its base. CMND_MATERIAL_COLOR names a
+# colour preset of the object (a CMenuChangeMaterialColor row), and the game's tile has none: until 2026-12-05 the
+# strip's tints (options.toml passives_<kind>_tint_*) named the base's material and changed nothing (grey tiles).
+[[VRFW.MenuObject]]
+name = "basicqol_hud_passive_tile"
+from = "soccer00_51_team_buff_icon"
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "basicqol_hud_tile_tint", values = [{ crc = "teambuff_base01_mat_01" }] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "basicqol_hud_own_passive", object = "basicqol_hud_passive_tile", count = 10, after = "soccer00_51_team_buff_icon_technical_combo", groups = [
+    { group = "soccer_team_buff_icon_list_menu" },
+] }
+
+# The controlled player's round face: the game's aura player icon without its index attach (CMenuAttachLocator
+# NullLayerIndexName _atc_gauge01 -> soccer00_54_aura_recast_gauge). With that row the copy took the aura recast gauge
+# of the game's aura entry 0 (its ring and aura type icon), so his face showed another player's running aura.
+[[VRFW.MenuObject]]
+name = "basicqol_hud_controlled_face"
+from = "soccer00_53_aura_buff_chara_icon"
+drop_index_attach = true
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "basicqol_hud_controlled_face", object = "basicqol_hud_controlled_face", count = 1, after = "soccer00_53_aura_buff_chara_icon", groups = [
+    { group = "soccer_team_buff_icon_list_menu" },
+] }
+
+# The top layer of the face of a player in an armour that is not his own (docs/framework/armour-face.md): one more copy of
+# the round face, drawn after the face, its plate hidden and its face slot showing the armour kit bust's top layer (the
+# armour's crown, horns or helmet rim over his hair). The graft places it on the face and shows it only when there is one.
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "basicqol_hud_controlled_face_top", object = "basicqol_hud_controlled_face", count = 1, after = "basicqol_hud_controlled_face", groups = [
+    { group = "soccer_team_buff_icon_list_menu" },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "basicqol_hud_side_separator", object = "basicqol_hud_passive_tile", count = 1, after = "basicqol_hud_own_passive", groups = [
+    { group = "soccer_team_buff_icon_list_menu" },
+] }
+
+# The added layers hang on the row anchor's joint, as retail hangs every game buff tile and aura icon there (one
+# CMenuAttachLocator row per instance, every instance of each layer). The graft places them in that joint's pixels with
+# the game tiles' formula.
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+layer = "soccer00_50_team_buff_icon_attach_locator"
+attach = [
+    { layer = "basicqol_hud_own_passive", joint = "_atc_teambuff01" },
+    { layer = "basicqol_hud_controlled_face", joint = "_atc_teambuff01" },
+    { layer = "basicqol_hud_controlled_face_top", joint = "_atc_teambuff01" },
+    { layer = "basicqol_hud_side_separator", joint = "_atc_teambuff01" },
+]

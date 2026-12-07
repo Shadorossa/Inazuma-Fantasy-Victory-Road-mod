@@ -1,0 +1,85 @@
+type = "VRFW.Image"
+# BasicQOL technique books: the move list rows, the «Habilidades» carousel and the technique book items show a book per
+# move category (the item icons at 128 px, Content/Items/TechniqueBooks/technique_books_items.toml).
+schema = 1
+atlas = "#/menu/200_icon/basicqol_own/basicqol_technique_books.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "shot"
+png = "technique_book_shot.png"
+ops = [{ op = "resize", size = [96, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "dribble"
+png = "technique_book_dribble.png"
+ops = [{ op = "resize", size = [96, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "block"
+png = "technique_book_block.png"
+ops = [{ op = "resize", size = [96, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "keeper"
+png = "technique_book_keeper.png"
+ops = [{ op = "resize", size = [96, 96] }]
+
+[[VRFW.ImageRecipe]]
+id = "item_shot"
+png = "technique_book_shot.png"
+ops = [{ op = "resize", size = [128, 128] }]
+
+[[VRFW.ImageRecipe]]
+id = "item_dribble"
+png = "technique_book_dribble.png"
+ops = [{ op = "resize", size = [128, 128] }]
+
+[[VRFW.ImageRecipe]]
+id = "item_block"
+png = "technique_book_block.png"
+ops = [{ op = "resize", size = [128, 128] }]
+
+[[VRFW.ImageRecipe]]
+id = "item_keeper"
+png = "technique_book_keeper.png"
+ops = [{ op = "resize", size = [128, 128] }]
+
+[[VRFW.ImageTexture]]
+id = "basicqol_technique_book_shot"
+recipe = "item_shot"
+size = [128, 128]
+
+[[VRFW.ImageTexture]]
+id = "basicqol_technique_book_dribble"
+recipe = "item_dribble"
+size = [128, 128]
+
+[[VRFW.ImageTexture]]
+id = "basicqol_technique_book_block"
+recipe = "item_block"
+size = [128, 128]
+
+[[VRFW.ImageTexture]]
+id = "basicqol_technique_book_keeper"
+recipe = "item_keeper"
+size = [128, 128]
+
+[[VRFW.ImageTexture]]
+id = "icon_sp_area01"
+recipe = "shot"
+size = [96, 96]
+
+[[VRFW.ImageTexture]]
+id = "icon_sp_area02"
+recipe = "dribble"
+size = [96, 96]
+
+[[VRFW.ImageTexture]]
+id = "icon_sp_area03"
+recipe = "block"
+size = [96, 96]
+
+[[VRFW.ImageTexture]]
+id = "icon_sp_area04"
+recipe = "keeper"
+size = [96, 96]

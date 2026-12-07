@@ -1,0 +1,18 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The rival list's page dots: the formation status base without its arrows. The screen opens and closes them with its
+# group (default flags: a row opened by hand held the closing screen for ever); hidden at setup until the row shows them.
+[[VRFW.MenuObject]]
+name = "basicqol_rival_pager"
+from = "soccer11_05_formation_status_base"
+remove = [
+    { parameter = "NullLayerName" },
+    { parameter = "_touch_arw01_l" },
+    { parameter = "_touch_arw01_r" },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_mydock_menu"
+add_layer = { name = "basicqol_rival_pager", object = "basicqol_rival_pager", count = 34, align = [0, 0], scale = 1, after = "mainmenu90_31_doc_item", groups = [{ group = "soccer_vs_mydock_menu", after = "mainmenu90_31_doc_item" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_05/<LG>/soccer11_05.g4tx"]

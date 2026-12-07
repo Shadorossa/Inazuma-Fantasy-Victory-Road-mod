@@ -1,0 +1,134 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Mary Time: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
+# description as the supporter asked; his passive Fish Out of Water: Content/Characters/Passives (VRFW Stat `area`).
+[[add]]
+id = "mary_time"
+template = "c01000210"  # template: Joseph King (goalkeeper)
+order = 310
+gender = "male"
+name = { all = "Mary Time" }
+short = { all = "Mary Time" }
+upper = "MARY TIME"
+description = { all = """
+The ultimate fish in terms
+of attack and defense.""", es = """
+El pez definitivo en
+ataque y defensa.""", fr = """
+Le poisson ultime en
+attaque comme en défense.""", de = """
+Der ultimative Fisch in
+Angriff und Verteidigung.""", it = """
+Il pesce definitivo in
+attacco e difesa.""", pt = """
+O peixe definitivo em
+ataque e defesa.""", ja = """
+攻守ともに
+究極の魚。""", zh_hans = """
+攻守兼备的
+终极之鱼。""", zh_hant = """
+攻守兼備的
+終極之魚。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the retail twin of the
+# code's body type, a head model with the face texture baked from the code and the hair as an extra mesh
+# (Content/Characters/Series/IECommunity/c90800110_Mary_Time/Model, Content/Characters/Series/IECommunity/c90800110_Mary_Time/Models/h908001101, Content/Characters/Series/IECommunity/c90800110_Mary_Time/c90800110_Mary_Time.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+from = "c01000210"
+avatar_code = "DwK3 94Hs jesE rJpd $ep! Fq8G G8tX qpTw qHMq tnwk B4yL GpWp QG$? +aDB BbxD wr&6 WQAu rHR> rp7e P"
+[add.new_model.cells]
+body = "body_small"  # body_small (skeleton c000201): the retail twin of the code's body type edit_body_small, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800110/c90800110.g4md"  # face53_nose05
+head_texture_path = "_face/20_EDIT/c90800110/c90800110.g4tx"
+skin_color = "#86B3A2"  # the code's skin colour
+exmesh_1 = "h908001101"  # crc32("h908001101"): hairU045
+exmesh_2 = 0  # one hair model: a hairU style with no front hair
+exmesh_3 = 0
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000210"  # template: Joseph King's card
+order = 310
+position = "gk"
+element = "wind"
+stats = { kick = 250, control = 250, technique = 250, pressure = 250, physical = 250, intelligence = 250, agility = 250, freedom = 140 }
+moves = [
+    { move = "whd10040", level = 1 },                     # Deep Diver (block)
+    { move = "who10060", level = 20 },                    # Niagara Falls (dribble)
+    { move = "whs95010", level = 38 },                    # Ocean Birth (shot; VictoryRoadDeluxe CrossSeries)
+    { move = "whk01620", level = 60 },                    # Majin the Wave (catch)
+  ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Mary Time: Fish Out of Water — Agility +10 % in his own penalty box, Kick +10 % outside it
+[[add.embed.add]]
+id = "c90800110_fish_out_of_water"
+blocks = ["mary_time_stat_agility_10_in_own_box", "mary_time_stat_kick_10_out_of_own_box", "mary_time_card_c90800110"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.mary_time"
+passive = "c90800110_fish_out_of_water"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Mary Time: Fish Out of Water (the box is the game's own, read in the match: VRFW Stat `area`)
+[[add.embed.VRFW.Stat]]
+id = "mary_time_stat_agility_10_in_own_box"
+value = 10
+mode = "percent"
+stats = ["agility"]
+area = "own_penalty_box"
+
+[[add.embed.VRFW.Stat]]
+id = "mary_time_stat_kick_10_out_of_own_box"
+value = 10
+mode = "percent"
+stats = ["kick"]
+area = "own_penalty_box"
+area_outside = true
+
+[[add.embed.VRFW.GamePassive]]
+id = "mary_time_card_c90800110"
+passive = "own_c90800110"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fish Out of Water[C]\\nIn his own penalty box: Agility [CPASSIVE01]+10%[C]\\nOutside it: Kick [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Pez fuera del agua[C]\\nEn su propia área: Agilidad [CPASSIVE01]+10 %[C]\\nFuera de ella: Tiro [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Poisson hors de l'eau[C]\\nDans sa surface de réparation : Agilité [CPASSIVE01]+10 %[C]\\nEn dehors : Tir [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Fisch auf dem Trockenen[C]\\nIm eigenen Strafraum: Agilität [CPASSIVE01]+10 %[C]\\nAußerhalb: Schuss [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Pesce fuor d'acqua[C]\\nNella propria area: Agilità [CPASSIVE01]+10%[C]\\nFuori da essa: Tiro [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Peixe fora de água[C]\\nNa sua própria área: Agilidade [CPASSIVE01]+10%[C]\\nFora dela: Chute [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]陸に上がった魚[C]\\n自陣ペナルティエリア内：[CPASSIVE01]スピード[C][CPASSIVE01]+10％[C]\\nエリア外：[CPASSIVE01]キック[C][CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]离水之鱼[C]\\n在己方禁区内：敏捷 [CPASSIVE01]+10%[C]\\n禁区外：脚力 [CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]離水之魚[C]\\n在己方禁區內：敏捷 [CPASSIVE01]+10%[C]\\n禁區外：腳力 [CPASSIVE01]+10%[C]"

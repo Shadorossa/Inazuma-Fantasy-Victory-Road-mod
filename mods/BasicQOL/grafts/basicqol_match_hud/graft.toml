@@ -1,7 +1,8 @@
 # BasicQOL match HUD: display-only moves, scales and hides of the game's HUD layers (command cluster, guides, LB tactics
 # ring, Commander mode guide, area banners and their time line, zone bar, buff row), the zone stopwatch and the small zone
 # title hidden, the Commander mode guide hidden while the mode is refused, the rival's gauges kept shown, and the pitch
-# minimap turned horizontal right under the rival's TENSION bar and kizuna % plate, the shot chain prompt as a small
+# minimap (vertical, or horizontal by the option row minimap_orientation) right under the rival's TENSION bar and
+# kizuna % plate, the shot chain prompt as a small
 # line under the move name banner, and the area activation banner under the «ZONA DE ÁREA» title.
 # Every layout value is read from options.toml [config.hud_layout] (hud_config.lua, included in each file). Wrappers of
 # the game's globals only; engine calls only inside callbacks. Must run after any patch that replaces OnInit /
@@ -12,13 +13,13 @@ module = "lua_bridge"
 mod = "BasicQOL"
 requires = []
 conflicts = []
-wraps = ["IsBlind", "OnInit", "OnSetupLayer", "OnOpenLayer", "PostStep", "Step", "UpdateAnimeMoveOffsetCmdBase", "OnStartOpponentSkillSelect", "SetupBaseCmdInfo", "ResetBaseCmdInfo", "SetupAreaTitle", "SetupZoneExecChara", "SetDashButtonGuideStatus",
-         "SetDashAttackButtonGuideStatus", "SetCursorSpeedUpButtonGuideStatus", "SetRunAuraSlotButtonGuideStatus",
-         "SetAttachButtonGuideStatus", "UpdateZoneLimitTimer", "SetupChangeCoachAIModeButton",
+wraps = ["IsBlind", "OnInit", "OnSetupLayer", "OnOpenLayer", "PostStep", "Step", "UpdateAnimeMoveOffsetCmdBase", "PlayAnimeMoveOffsetCmdBase", "SetupBaseCmdInfo", "ResetBaseCmdInfo", "SetupAreaTitle", "SetupZoneExecChara",
+         "SetCursorSpeedUpButtonGuideStatus", "SetRunAuraSlotButtonGuideStatus",
+         "UpdateZoneLimitTimer", "SetupChangeCoachAIModeButton",
          "UpdateViewChangeCoachAIModeButton", "SetVisibleChangeCoachAIModeButton",
          "UpdateFocusCountDownTimer", "UpdateSkillDecideCountDownTimer", "OnEndShootChainTelop", "OpenShootBlockTelop",
          "CloseShootBlockTelop"]
-description = "BasicQOL: match HUD guides moved and scaled, dash guides hidden, LB ring at the left, passive strip centred (the controlled player's side: face and the tiles that reach only him, a «|» bar, the team side: the tiles that reach more players; sides from the passives' data) with the aura icons at the left, zone stopwatch hidden, Commander guide hidden while refused, rival gauges shown, minimap horizontal under the rival TENSION bar and kizuna plate, shot chain prompt small under the move name banner, area activation banner under the zone title"
+description = "BasicQOL: match HUD guides moved and scaled, dash guides hidden, LB ring at the left, passive strip centred (the controlled player's side: face and the tiles that reach only him, a «|» bar, the team side: the tiles that reach more players; sides from the passives' data) with the aura icons at the left, zone stopwatch hidden, Commander guide hidden while refused, rival gauges shown, minimap vertical or horizontal (option row) under the rival TENSION bar and kizuna plate, shot chain prompt small under the move name banner, area activation banner under the zone title"
 
 [[files]]
 stem = "soccer_command_action_menu"
@@ -168,6 +169,7 @@ stem = "soccer_team_buff_icon_list_menu"
   type = "bytecode_child"
   source = "hud_passives.lua"
   include = { "@CONFIG@" = "hud_config.lua" }
+  tables = { "@TILE@" = "passive_strip_layout.toml#tile", "@PLATES@" = "passive_strip_layout.toml#plates" }
   marker = "basicqol match hud passives"
 
 [[files]]

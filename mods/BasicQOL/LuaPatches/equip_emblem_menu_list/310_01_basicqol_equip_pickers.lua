@@ -7,8 +7,6 @@ local Pickers = BasicQOL.equip_pickers
 
 -- The pickers' own atlas (Interface/Images/equip_pickers/image.toml), named by its game path.
 Pickers.ART = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
--- The retail parameter that names the dock an equip screen equips.
-Pickers.DOCK_PARAM = 3357163798
 
 --- The rules of VRFW.equip_grid both pickers share, with the screen's own fields `own` added.
 function Pickers.rules(own)
@@ -31,8 +29,8 @@ end
 
 --- The dock the screen equips (0 when the parameter is not set); read before the retail OnInit.
 function Pickers.dock()
-  if VRFW.host.command(VRFW.commands.PARAM_HAS, Pickers.DOCK_PARAM) then
-    return VRFW.host.command(VRFW.commands.PARAM_GET, Pickers.DOCK_PARAM) or 0
+  if VRFW.host.command(VRFW.commands.PARAM_HAS, VRFW.menu_keys.LINEUP_TEAM_SET) then
+    return VRFW.host.command(VRFW.commands.PARAM_GET, VRFW.menu_keys.LINEUP_TEAM_SET) or 0
   end
   return 0
 end
@@ -59,13 +57,13 @@ Emblem.ICON_MESH = 3281704751
 Emblem.ICON_SLOT = 255812047
 Emblem.C = {
   POS = 1389957207, VISIBLE = 711242136, SET_TEXT = 1083631230,
-  TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE, MESH_VISIBLE = 3405944500, TEXT_GET = 4074371074,
+  TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE, MESH_VISIBLE = 3405944500,
   CONFIG_GET = 1517091621, NAMES = 2413929266,
-  TOTAL = 3221031724, ITEM_NAME = 1883585771, EMBLEM = 3190452549,
+  TOTAL = 3221031724, ITEM_NAME = 1883585771, EMBLEM = VRFW.commands.SET_ICON_TEXTURE,
 }
 -- The texts of the info line (Framework/Texts/equip_pickers.toml).
-Emblem.TEXT_WORN = 3192743223
-Emblem.TEXT_UNLOCKED = 3019946257
+Emblem.TEXT_WORN = "BasicQOL.emblem_worn"
+Emblem.TEXT_UNLOCKED = "BasicQOL.emblem_unlocked"
 Emblem.dock = 0
 
 Emblem.RULES = BasicQOL.equip_pickers.rules({
@@ -80,6 +78,9 @@ Emblem.RULES = BasicQOL.equip_pickers.rules({
   mod_tabs = { list_command = 3482062517, select_command = 3034686315 },
   -- LB / RB (keyboard Z / C) step through every tab (Interface/Menus/equip_pickers/emblem.toml binds them on the list layer).
   tab_keys = { previous = 1937024946, next = 266770751 },
+  -- A tile's emblem is asked for again only when its emblem changes: the engine applies it once its texture is in, and
+  -- every tile asked again every frame (owner log 2026-12-05: ~27,000 traced emblem requests).
+  keep_icons = true,
 })
 
 function Emblem.RULES.draw_icon(layer, instance, emblem)
@@ -116,13 +117,8 @@ function Emblem.places()
 end
 
 --- A text of the menu text table in the game's language, its {1}, {2}... filled with `...`.
-local function filled(text_id, ...)
-  local s = VRFW.host.command(Emblem.C.TEXT_GET, text_id)
-  s = type(s) == "string" and s or ""
-  for i, value in ipairs({ ... }) do
-    s = s:gsub("{" .. i .. "}", tostring(value))
-  end
-  return s
+local function filled(text_name, ...)
+  return VRFW.text_fold.fill_template(VRFW.host.text(text_name), ...)
 end
 
 --- The team (else the emblem item's own name) and the series of `emblem`.

@@ -3,10 +3,6 @@ BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}
 -- menu parameters: the direction asked (1 = next, 2 = previous) and the host (1 = this Mercado waits for its entry)
 BasicQOL.shop_cycle_key = @crc:basicqol_shop_cycle_dir@
 BasicQOL.shop_host_key = @crc:basicqol_shop_cycle_host@
--- unnamed menu commands: show a menu again, set an object's visibility, set the button guide entries / key glyphs
-BasicQOL.shop_menu_show = 66378409
-BasicQOL.shop_object_visible = 2171393651
-BasicQOL.shop_guide_set, BasicQOL.shop_guide_keys = 2209673388, 452337289
 -- the game's text of the Mercado title
 BasicQOL.shop_market_title = 605995789
 BasicQOL.shop_market_list = @crc:shop01_21_market_list_item@
@@ -53,20 +49,20 @@ end
 function BasicQOL.shop_market_muted(c, a, b)
   if a == BasicQOL.shop_market_menu then
     -- CMND_MAKE_ACHIEVE_MESSAGE is the retail name of the command that sets a menu active
-    return c == BasicQOL.shop_menu_show or (c == @crc:CMND_MAKE_ACHIEVE_MESSAGE@ and b == true)
-      or c == BasicQOL.shop_guide_set or c == BasicQOL.shop_guide_keys
+    return c == VRFW.commands.MENU_RESUME or (c == @crc:CMND_MAKE_ACHIEVE_MESSAGE@ and b == true)
+      or c == VRFW.commands.GUIDE_TEXTS or c == VRFW.commands.GUIDE_KEYS
   end
   if a == BasicQOL.shop_header then
     return c == @crc:CMND_SET_MENU_TEXT_STRING@ --[[title text «Mercado»]] or c == @crc:CMND_SET_MESH_VISIBLE@ --[[hide the header icon]]
   end
-  return c == BasicQOL.shop_object_visible and a == BasicQOL.shop_guide and b == true
+  return c == VRFW.commands.LAYER_VISIBLE_ALL and a == BasicQOL.shop_guide and b == true
 end
 
 local OWNER = "BasicQOL.shop_shortcuts_market"
 
 -- while an entry left with L2 / R2 comes back, the retail lines that bring the Mercado back are muted
-VRFW.host.hook_command({BasicQOL.shop_menu_show, @crc:CMND_MAKE_ACHIEVE_MESSAGE@, BasicQOL.shop_guide_set,
-    BasicQOL.shop_guide_keys, @crc:CMND_SET_MENU_TEXT_STRING@, @crc:CMND_SET_MESH_VISIBLE@, BasicQOL.shop_object_visible},
+VRFW.host.hook_command({VRFW.commands.MENU_RESUME, @crc:CMND_MAKE_ACHIEVE_MESSAGE@, VRFW.commands.GUIDE_TEXTS,
+    VRFW.commands.GUIDE_KEYS, @crc:CMND_SET_MENU_TEXT_STRING@, @crc:CMND_SET_MESH_VISIBLE@, VRFW.commands.LAYER_VISIBLE_ALL},
     function(nxt, c, a, b, ...)
   if BasicQOL.shop_market.depth > 0 and BasicQOL.shop_market_muted(c, a, b) and BasicQOL.shop_market_hold() then
     BasicQOL.shop_market.muted = BasicQOL.shop_market.muted + 1
@@ -95,12 +91,11 @@ function BasicQOL.shop_market_ready()
 end
 
 function BasicQOL.shop_market_restore()
-  local text_get = funcLuaCommand(@crc:CMND_TEXT_GET@, BasicQOL.shop_market_title)
-  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, BasicQOL.shop_header, @crc:_text_sub_title02@, text_get, 0)
+  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, BasicQOL.shop_header, @crc:_text_sub_title02@, VRFW.host.text(BasicQOL.shop_market_title), 0)
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, BasicQOL.shop_header, @crc:_icon_header_main_dmy01@, false, 0)
-  funcLuaMenuCommand(BasicQOL.shop_object_visible, BasicQOL.shop_guide, true)
+  funcLuaMenuCommand(VRFW.commands.LAYER_VISIBLE_ALL, BasicQOL.shop_guide, true)
   funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, BasicQOL.shop_market_menu, true)
-  funcLuaMenuCommand(BasicQOL.shop_menu_show, BasicQOL.shop_market_menu)
+  funcLuaMenuCommand(VRFW.commands.MENU_RESUME, BasicQOL.shop_market_menu)
   if type(UpdateButtonGuide) == "function" then
     pcall(UpdateButtonGuide)
   end

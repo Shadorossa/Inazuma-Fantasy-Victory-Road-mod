@@ -8,8 +8,6 @@ BasicQOL.shop_filter.SHOWN = -1
 BasicQOL.shop_filter.REDRAW = {}
 
 local FILTER_LIST = 758265787
--- unnamed menu command: redraw a list (list, keep focus)
-local LIST_REDRAW = 4114514990
 -- the menu parameter that names the menu which opened this window (the shop graft writes it)
 local OPENER_PARAM = 2640949932
 -- the window's two counter primitives: items shown and items in the tab
@@ -18,7 +16,7 @@ local SHOWN_COUNTER, TOTAL_COUNTER = 2872982514, 119370028
 local ROW_TOGGLE, ROWS_CLEAR = 1319857620, 1708665184
 
 function BasicQOL.shop_filter.redraw()
-  funcLuaMenuCommand(LIST_REDRAW, FILTER_LIST, false)
+  funcLuaMenuCommand(VRFW.commands.LIST_REFRESH, FILTER_LIST, false)
   UpdateItemCount()
 end
 

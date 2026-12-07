@@ -1,0 +1,13 @@
+type = "VRFW.Framework.Migration"
+# The player cards' level badge and name plate are switched off (owner 2026-12-05: «desactívalo pero no lo borres»;
+# options.toml row card_level_name, hidden, default 0): a value a player stored for the row goes, so the row's default
+# (off) holds for everyone and the files of Features/SmallCards/PlayerLevelBadge stay unread.
+schema = 1
+number = 26
+id = "BasicQOL.card_level_name_row_hidden"
+description = "The hidden player card level and name row loses its stored value"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "BasicQOL.card_level_name"

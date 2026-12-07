@@ -1,0 +1,24 @@
+type = "VRFW.Rule"
+if_option = "extra_time"
+schema = 1
+
+[[add]]
+# The 5-a-side friendly as the match row plays it, with extra time when level at full time, then the tie-break of the row «tie_break».
+id = "friendly_5v5_extra_time"
+name = "5-a-side friendly (extra time)"  # fallback; text key ruleset_friendly_5v5_extra_time
+version = 1
+
+[add.time]
+half_minutes = "row"
+halves = "row"
+
+[add.teams]
+players = "row"
+
+[add.end]
+extra_time = true
+extra_time_halves = 2
+extra_time_minutes = "${config.extra_time.small_minutes}"
+golden_goal = false
+# Features/Gameplay/Scripts/advantage_judgement.lua plays the shoot-out this asks for, or turns it into the game's Advantage Judgement (row «tie_break»).
+penalties = true

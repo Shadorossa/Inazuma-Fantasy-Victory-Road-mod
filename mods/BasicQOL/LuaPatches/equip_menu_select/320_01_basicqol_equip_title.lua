@@ -3,7 +3,8 @@
 -- ===== BasicQOL equip_title BEGIN ===== (grafts/basicqol_equip_title) «Equipamiento» (equip_menu_select) lists the
 -- game's own title row (row type 5, dead code in retail) above the player card outside the story, first in the cursor
 -- order (title, the four slots, «Elegir atuendo», «Mejor equipamiento»): the laurel plate with the title the player wears; Accept opens the game's title list (ability_list_menu, the skill board's title picker),
--- whose pick the engine writes on the card (equipTitleId; the same title again takes it off). It names none of the
+-- whose pick (sent back by title_list_pick.lua) this screen writes on the card (equipTitleId; the same title again
+-- takes it off), as the game's own list does only beside the learning board. It names none of the
 -- script's main-chunk locals (story flag, type table, player): VRFW's graft of this script owns them and serves them
 -- through VRFW.equip_select; naming one here would make the build redefine every retail function and wipe VRFW's rows.
 do
@@ -26,17 +27,23 @@ do
   T.TEXT = 2185013762
   T.TOUCH = 688754292
   T.ICON = 4025646555
-  T.TEXT_SLOT = 2330352497     -- menu_text «Elegir título»
+  T.TEXT_SLOT = "basicqol_equip_title_slot"     -- menu_text «Elegir título»
   T.ITEM_RANK = 6                                   -- ITEM_PARAM field: the title's rank (2 and up = gold plate)
   T.LIST_MENU = "ability_list_menu"
   T.LIST_SCRIPT = "ability_list_menu_on_bluebg"
   T.LIST_TITLES = 250                               -- list kind of the titles (the board's OpenAbilityListMenu)
-  T.P_CHARA = 4161869490                            -- list param: the player whose title is picked
   T.P_KIND = 1498333934                             -- list param: the first tab kind
   -- the list's other tab and tab-index params a skill board left behind (ability_list_menu_on_bluebg OnInit reads them)
   T.P_STALE = {773844157, 3225916244, 3074466754, 690239073, 1579353847, 3341440845, 2552568759, 19679757}
   T.CURSOR = 3313461902                           -- the rows' cursor attach (retail UpdateEquipItemInfo)
+  T.FN_REMOVE = 4109882573                          -- the retail remove key's function id (OnFunction, Y)
+  T.SOUND = 1917805374
+  T.SOUND_REFUSED = 2086672038                    -- retail: the remove key on an empty slot
+  T.SET_TITLE = 3456707231 -- (handle, title) -> true when written (Features/EquipTitle/equip_title_code.toml)
+  T.EVENT_PICKED = "BasicQOL.equip_title_picked"    -- (title) sent by the title list on Accept (title_list_pick.lua)
+  T.OWNER = "BasicQOL.equip_title"
   T.co = nil
+  T.picked = nil                                    -- the title the open list handed back (nil = none)
   T.text_x = nil
   T.start_set = false                               -- this visit's first focus already moved past the title row
 
@@ -79,30 +86,58 @@ do
       funcLuaMenuCommand(VRFW.commands.NODE_POSITION, T.L_ROW, i, T.TEXT, 0, x)
     end
     if type(title) ~= "number" or title == 0 then
-      local s = VRFW.host.command(4074371074, T.TEXT_SLOT)
-      funcLuaMenuCommand(1083631230, T.L_ROW, T.TEXT, type(s) == "string" and s or "", i)
+      funcLuaMenuCommand(1083631230, T.L_ROW, T.TEXT, VRFW.host.text(T.TEXT_SLOT), i)
     end
     funcLuaMenuCommand(3405944500, T.L_ROW, T.ICON, false, i)
     funcLuaMenuCommand(VRFW.commands.TOUCH_ENABLE, T.L_ROW, i, T.TOUCH, true)
   end
 
+  -- The game's own title pick (AbilityListMenu decide 0x100AA40, which writes it only while the learning board is
+  -- open): the worn title again takes it off, another one is worn; the title taken off goes back to the bag when the
+  -- bag holds none of it (a card's own default title). The card keeps it in its saved record (equipTitleId).
+  function T.wear(before, picked)
+    local after = picked == before and 0 or picked
+    local done = VRFW.host.command(T.SET_TITLE, VRFW.equip_select.player(), after)
+    if done ~= true then
+      T.log("title not written", picked, tostring(done))
+      funcLuaCommand(T.SOUND, T.SOUND_REFUSED)
+      return
+    end
+    if before ~= 0 and before ~= after then
+      local have = funcLuaCommand(2011560392, before)
+      if type(have) == "number" and have <= 0 then
+        funcLuaCommand(1897915498, before, 1)
+      end
+    end
+  end
+
   -- Coroutine: the game's title list for the shown player as a child of the screen (the learning board's
-  -- OpenAbilityListMenu: the list kind before the open, read at the list's OnInit; the player after it), then the
-  -- screen back by the slot lists' own return path (OnChangeLayerGroup of this group: footer guide, 3D model) and
-  -- redrawn with the pick. The focus stays on the title row.
+  -- OpenAbilityListMenu: the list kind before the open, read at the list's OnInit; the player after it); Accept or a
+  -- click there sends the title back (T.EVENT_PICKED) and closes the list; then the pick is worn and the screen comes
+  -- back by the slot lists' own return path (OnChangeLayerGroup of this group: footer guide, 3D model), redrawn with
+  -- it. The focus stays on the title row.
   function T.pick()
-    local before = GetEquipTitleID()
+    local before = VRFW.ids.unsigned(GetEquipTitleID() or 0)
     for _, key in ipairs(T.P_STALE) do
       funcLuaCommand(VRFW.commands.PARAM_DELETE, key)
     end
+    T.picked = nil
+    VRFW.menu_event.on(T.EVENT_PICKED, T.MENU, T.OWNER, function(title)
+      T.picked = type(title) == "number" and VRFW.ids.unsigned(title) or nil
+    end)
     local opened = VRFW.menu_over.run({
       menu = T.LIST_MENU,
       script = T.LIST_SCRIPT,
       screen = T.MENU,
       params = {{T.P_KIND, T.LIST_TITLES}},
-      after = {{T.P_CHARA, VRFW.equip_select.player()}},
+      after = {{VRFW.menu_keys.BOARD_PLAYER, VRFW.equip_select.player()}},
     })
-    T.log("list", opened and "closed" or "never came up", "title", before, "->", GetEquipTitleID())
+    VRFW.menu_event.off(T.OWNER)
+    if T.picked ~= nil and T.picked ~= 0 then
+      T.wear(before, T.picked)
+    end
+    T.log("list", opened and "closed" or "never came up", "picked", T.picked or 0, "title", before, "->", GetEquipTitleID())
+    T.picked = nil
     OnChangeLayerGroup(T.GROUP)
     UpdateEquipCondition()
   end
@@ -124,6 +159,7 @@ do
     T.prev_create_equip_type_table = CreateEquipTypeTable
     T.prev_update_equip_list_item = UpdateEquipListItem
     T.prev_on_decide_focus = OnDecideFocus
+    T.prev_on_function = OnFunction
     T.prev_step = Step
     T.prev_on_setup_layer = OnSetupLayer
     T.prev_on_open_layer = OnOpenLayer
@@ -195,6 +231,32 @@ do
     return T.prev_on_decide_focus(a1, a2)
   end
   if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnDecideFocus, T.prev_on_decide_focus) end
+
+  -- The retail remove key reads the focused row instance as the equipment slot, true only while rows and slots share
+  -- their order; with the title row first every slot sits one instance down. The remove runs with the focused row
+  -- answered as its slot (its row type); the title row has no item to remove (retail: the refusal sound).
+  function OnFunction(a1, a2)
+    if a1 ~= T.FN_REMOVE or VRFW.equip_select.story() or T.row_index() < 0 then
+      return T.prev_on_function(a1, a2)
+    end
+    local row = funcLuaMenuCommand(VRFW.commands.FOCUS_INDEX, T.L_ROW)
+    if type(row) ~= "number" then
+      return T.prev_on_function(a1, a2)
+    end
+    local slot = GetEquipType(row)
+    if slot == T.TYPE then
+      funcLuaCommand(T.SOUND, T.SOUND_REFUSED)
+      return
+    end
+    local function focused_slot(nxt, cmd, layer, ...)
+      if layer == T.L_ROW then
+        return slot
+      end
+      return nxt(cmd, layer, ...)
+    end
+    return VRFW.host.with_commands({menu = {[VRFW.commands.FOCUS_INDEX] = focused_slot}}, T.prev_on_function, a1, a2)
+  end
+  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnFunction, T.prev_on_function) end
 
   -- the title list coroutine runs from the screen's steps while it is up
   function Step(...)

@@ -1,0 +1,43 @@
+type = "VRFW.Game.LuaPatch"
+# Switched off (owner 2026-12-05): read only while the hidden row card_level_name (options.toml) is on, default 0.
+if_option = "card_level_name"
+schema = 1
+# The player level badge and name plate (300_player_level_badge.lua beside this file) in every script that fills the
+# player cards of the roster, the player banks and the pre-match team screens (../player_level_badge.toml,
+# ../name_plate.toml).
+
+[[add]]
+script = "soccer_team_dock_menu"
+
+[[add]]
+script = "soccer_formation_menu"
+
+[[add]]
+script = "team_dock_formation_menu"
+
+[[add]]
+script = "chara_bank_menu"
+
+[[add]]
+script = "chara_bank_menu_for_search"
+
+[[add]]
+script = "soccer_vs_mydock_menu"
+
+[[add]]
+script = "vs_route_town_vs_team_menu"
+
+[[add]]
+script = "vs_route_town_vs_enemy_formation_menu"
+
+[[add]]
+script = "soccer_vs_cpu_list_menu"
+
+[[add]]
+script = "vs_route_town_class_select_menu"
+
+[[add]]
+script = "soccer_battle_setting_flow_vs_menu"
+
+[[add]]
+script = "soccer_battle_setting_flow_formation_menu"

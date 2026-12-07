@@ -1,0 +1,137 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Nineb: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
+# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves, spirit and
+# the description as the supporter asked; his passive ShapeShifter: Content/Characters/Passives.
+[[add]]
+id = "nineb"
+template = "c01000280"  # template: Derek Swing (midfielder of Joseph King's team)
+order = 314
+gender = "male"
+name = { all = "Nineb" }
+short = { all = "Nineb" }
+upper = "NINEB"
+description = { all = """
+Mercenary from the future, he can mimic
+anyone like a true shapeshifter!""", es = """
+Mercenario del futuro, ¡puede imitar
+a cualquiera como un auténtico cambiaformas!""", fr = """
+Mercenaire venu du futur, il peut imiter
+n'importe qui, tel un vrai métamorphe !""", de = """
+Ein Söldner aus der Zukunft, der wie ein echter
+Gestaltwandler jeden nachahmen kann!""", it = """
+Mercenario dal futuro, sa imitare
+chiunque come un vero mutaforma!""", pt = """
+Mercenário do futuro, consegue imitar
+qualquer um como um verdadeiro metamorfo!""", ja = """
+未来から来た傭兵。
+本物の変身者のように
+誰にでも成りすませる！""", zh_hans = """
+来自未来的雇佣兵，
+能像真正的变形者一样
+模仿任何人！""", zh_hant = """
+來自未來的傭兵，
+能像真正的變形者一樣
+模仿任何人！""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800150_Nineb/Model, Models/h90800150N, Content/Characters/Series/IECommunity/c90800150_Nineb/c90800150_Nineb.looks.toml; scratch avatar baker, docs/guides/community-character.md).
+[add.new_model]
+from = "c01000280"
+avatar_code = "Dx#B Uwu8 V?=E A5kj !=nQ nr3f PWCe ryMw rG<F RjML Q&BQ 5kLp WGgs yss4 N#x5 SNpE 9N9x cDFs rp7m q"
+[add.new_model.cells]
+body = "body_male"  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800150/c90800150.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800150/c90800150.g4tx"
+skin_color = "#C77454"  # the code's skin colour
+exmesh_1 = "h908001501"  # crc32("h908001501"): hairF007
+exmesh_2 = "h908001502"  # crc32("h908001502"): hairB003
+exmesh_3 = 0  # two hair models
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000280"  # template: Derek Swing's card
+order = 314
+position = "mf"
+element = "fire"
+stats = { kick = 290, control = 260, technique = 217, pressure = 196, physical = 189, intelligence = 230, agility = 180, freedom = 139 }
+moves = [
+    { move = "whs01330", level = 1 },                     # X Blast
+    { move = "whd01250", level = 20 },                    # Copy Cut
+    { move = "whs03230", level = 38 },                    # Starstriker
+    { move = "who00930", level = 60 },                    # Heart Beat
+    { move = "whs01430", level = 80 },                    # Celestial Smash
+    { move = "whd01120", level = 100 },                   # Skytree Hop
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wko00810", level = 20 },                    # slot 9, the aura slot: Dire Wolf (Wolfram Vulpeen's spirit, as Mr_Lupo)
+  ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Nineb: ShapeShifter — while he is in a miximax form, move speed +10 % for his whole team, him included
+[[add.embed.add]]
+id = "c90800150_shapeshifter"
+blocks = ["nineb_aura_miximax_self", "nineb_movespeed_team_10", "nineb_card_c90800150"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.nineb"
+passive = "c90800150_shapeshifter"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Nineb: ShapeShifter
+[[add.embed.VRFW.AuraActive]]
+id = "nineb_aura_miximax_self"
+kinds = ["miximax"]
+who = "self"
+
+[[add.embed.VRFW.MoveSpeed]]
+id = "nineb_movespeed_team_10"
+percent = 10
+target = "team"
+
+[[add.embed.VRFW.GamePassive]]
+id = "nineb_card_c90800150"
+passive = "own_c90800150"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]ShapeShifter[C]\\nWhile in his [CR]Miximax[C] form:\\nteam move speed [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Cambiaformas[C]\\nCon su [CR]Miximax[C] activo:\\nvelocidad de movimiento del equipo [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Métamorphe[C]\\nPendant son [CR]Miximax[C] :\\nvitesse de déplacement de l'équipe [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Gestaltwandler[C]\\nWährend seines [CR]Miximax[C]:\\nLaufgeschwindigkeit des Teams [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Mutaforma[C]\\nDurante il suo [CR]Miximax[C]:\\nvelocità di movimento della squadra [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Metamorfo[C]\\nCom o seu [CR]Miximax[C] ativo:\\nvelocidade de movimento do time [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]シェイプシフター[C]\\n自身の[CR]ミキシマックス[C]中：\\nチームの移動速度[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]变形者[C]\\n自身[CR]极限合体[C]期间：\\n全队移动速度[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]變形者[C]\\n自身[CR]極限合體[C]期間：\\n全隊移動速度[CPASSIVE01]+10%[C]"

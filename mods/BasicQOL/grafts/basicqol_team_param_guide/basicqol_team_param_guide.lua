@@ -12,7 +12,6 @@ guide.TEXT = @crc:_text_guide01@
 guide.BUTTON_STYLE = @crc:fs_48_cc_2d0_btn@
 guide.TEXT_STYLE = @crc:fs_guide01@
 -- Retail ids whose names are not known: named here by what they are.
-guide.SET_TEXT_STYLE = 2333948100     -- menu command (layer, instance, text node, font style)
 guide.DEFAULT_TEXT = 1938000735       -- menu_text: the retail entry text, with its colour tags
 guide.HAS_OWN_TEXT = 2149480449       -- () -> true when the screen sets its own entry text
 
@@ -26,15 +25,13 @@ local function restyle(index)
   local menu = funcLuaMenuCommand
   menu(@crc:CMND_SET_MESH_VISIBLE@, guide.LAYER, guide.PILL, false, index)
   menu(@crc:CMND_SET_MESH_VISIBLE@, guide.LAYER, guide.BUILD_ICON, false, index)
-  menu(guide.SET_TEXT_STYLE, guide.LAYER, index, guide.BUTTON, guide.BUTTON_STYLE)
-  menu(guide.SET_TEXT_STYLE, guide.LAYER, index, guide.TEXT, guide.TEXT_STYLE)
+  menu(VRFW.commands.TEXT_STYLE, guide.LAYER, index, guide.BUTTON, guide.BUTTON_STYLE)
+  menu(VRFW.commands.TEXT_STYLE, guide.LAYER, index, guide.TEXT, guide.TEXT_STYLE)
   if not funcLuaCommand(guide.HAS_OWN_TEXT) then
-    local s = funcLuaCommand(@crc:CMND_TEXT_GET@, guide.DEFAULT_TEXT)
-    if type(s) == "string" then
-      menu(@crc:CMND_SET_MENU_TEXT_STRING@, guide.LAYER, guide.TEXT, plain(s), index)
-    end
+    menu(@crc:CMND_SET_MENU_TEXT_STRING@, guide.LAYER, guide.TEXT, plain(VRFW.host.text(guide.DEFAULT_TEXT)), index)
   end
   menu(@crc:CMND_UPDATE_TEXT_PLATE@, guide.LAYER, index, guide.TEXT)
+  guide.styled[index] = true
 end
 
 -- Retail shows the pill and the build icon again on every dock change; a parent menu shows the layer of its child;
@@ -62,6 +59,9 @@ local function on_command(next_command, id, layer, a, b, ...)
   return table.unpack(results, 1, results.n)
 end
 
+-- Instances of the guide layer restyled since their last setup: an open with no setup keeps what the instance held.
+guide.styled = {}
+
 -- Instances of the guide layer a script closed: the team dock closes it in its own OnSetupLayer when the screen sets no
 -- entry text; restyling the closed instance went with a close / setup loop of that layer every frame (owner log).
 guide.closed = {}
@@ -76,16 +76,23 @@ end
 
 -- OnSetupLayer: restyles the instance unless the screen's own setup just closed it.
 local function on_setup_layer(layer, index)
-  if layer == guide.LAYER and not guide.closed[index or 0] then
+  if layer ~= guide.LAYER then
+    return
+  end
+  guide.styled[index or 0] = nil
+  if not guide.closed[index or 0] then
     restyle(index)
   end
 end
 
--- OnOpenLayer: the instance is open again, whoever opened it.
+-- OnOpenLayer: the instance is open again, whoever opened it; restyled unless it still holds its style (the team dock
+-- closes and opens it every frame with no setup: owner log 2026-12-05, about 40,000 opens in 10 minutes).
 local function on_open_layer(layer, index)
   if layer == guide.LAYER then
     guide.closed[index or 0] = nil
-    restyle(index)
+    if not guide.styled[index or 0] then
+      restyle(index)
+    end
   end
 end
 

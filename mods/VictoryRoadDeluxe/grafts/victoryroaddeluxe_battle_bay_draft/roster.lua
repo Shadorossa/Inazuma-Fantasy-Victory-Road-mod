@@ -42,7 +42,7 @@ VictoryRoadDeluxe.battle_bay_roster = {
   CHARA_INFO = @crc:CMND_GET_CHARA_INFO@ --[[CMND_GET_CHARA_INFO (param, 8) = chara_param rarity]],
   RARITY_DEFAULT = 4, RARITY_MAX = 7,
   FORM_INFO = @crc:CMND_GET_SOCCER_FORMATION_INFO@ --[[CMND_GET_SOCCER_FORMATION_INFO (5 / 6, formation, slot)]],
-  CARD_CMD = 2339877830 --[[the retail card draw]],
+  CARD_CMD = VRFW.commands.FILL_PLAYER_CARD,
   SUB_WINDOW = @crc:sub_window_group@,
   CLICK = @crc:CMD_VRFW_MOUSE_LEFT@,
   STARTERS = 11, BENCH_END = 16, STAFF_SLOT = 19, CARD_COUNT = 20,
@@ -640,7 +640,7 @@ function VictoryRoadDeluxe.battle_bay_roster_busy()
     -- The Tournament grid's own panel or pick (graft victoryroaddeluxe_battle_bay_tournament) holds the grid.
     or (type(VictoryRoadDeluxe.battle_bay_tournament_grid) == "table" and VictoryRoadDeluxe.battle_bay_tournament_grid.co ~= nil)
     or (type(VRFW.battle_bay_pages) == "table" and VRFW.battle_bay_pages.pend ~= nil)
-    or funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, B.DIFFWIN) == true
+    or VRFW.host.layers.open(B.DIFFWIN) == true
     or funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, R.SUB_WINDOW) == true
     or plate_exists()
 end
@@ -906,7 +906,7 @@ end
 
 function VictoryRoadDeluxe.battle_bay_roster_mouse()
   local R = VictoryRoadDeluxe.battle_bay_roster
-  local click = funcLuaCommand(@crc:CMND_CHECK_INPUT_CMD@, @crc:MENU_CTRL@, R.CLICK) == true
+  local click = VRFW.input_news.down(R.CLICK, @crc:MENU_CTRL@)
   local edge = click and not R.prev_click
   R.prev_click = click
   if not edge or R.state ~= "view" then
@@ -935,7 +935,7 @@ end
 function VictoryRoadDeluxe.battle_bay_roster_step()
   local R = VictoryRoadDeluxe.battle_bay_roster
   R.frame = R.frame + 1
-  if R.ylock and funcLuaCommand(@crc:CMND_CHECK_INPUT_CMD@, @crc:MENU_CTRL@, R.K_FUNC3) ~= true then
+  if R.ylock and not VRFW.input_news.down(R.K_FUNC3, @crc:MENU_CTRL@) then
     R.ylock = false
   end
   if R.cam_again ~= nil then
@@ -1025,7 +1025,7 @@ do
     if a1 == B.GRID and R.state == nil and B.mode == nil then
       pcall(function()
         local can = VictoryRoadDeluxe.battle_bay_roster_tile_ok()
-        if can ~= R.tile_ok and funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, B.DIFFWIN) ~= true then
+        if can ~= R.tile_ok and VRFW.host.layers.open(B.DIFFWIN) ~= true then
           UpdateButtonGuide(B.MENU, R.GUIDE_LAYER, false)
         end
       end)
@@ -1033,7 +1033,7 @@ do
     return table.unpack(r, 1, r.n)
   end })
 
-  -- frame-calls: with the roster closed only the release of a locked key is read; while it is open the view asks whether the plate still exists each frame (loop left: no close event reaches this script) and the mouse is polled (no engine input event yet)
+  -- frame-calls: with the roster closed only the release of a locked key is read; while it is open the view asks whether the plate still exists each frame (loop left: no close event reaches this script) and the click key is read only in a frame with input news
   Wrap("VictoryRoadDeluxe.battle_bay_draft_roster", "Step", { around = function(step, ...)
     local r = table.pack(step(...))
     local R = VictoryRoadDeluxe.battle_bay_roster

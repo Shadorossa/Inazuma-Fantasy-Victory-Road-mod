@@ -47,10 +47,10 @@ local RN = {
   ASK = {@crc:inarogue_ir_run_new_ask@},
 }
 local VS = {
-  TEAM_MENU = 831645521,       -- vs_route_town_vs_team_menu
-  ENEMY_MENU = 747772244,      -- vs_route_town_vs_enemy_formation_menu
-  KEY = 1572442148,
-  KEY_RESULT = 827505213,
+  TEAM_MENU = @crc:vs_route_town_vs_team_menu@,       -- vs_route_town_vs_team_menu
+  ENEMY_MENU = @crc:vs_route_town_vs_enemy_formation_menu@,      -- vs_route_town_vs_enemy_formation_menu
+  KEY = @crc:inarogue_ir_vs_node@,
+  KEY_RESULT = @crc:inarogue_ir_vs_result@,
 }
 local SAVE = {BUSY = @crc:CMND_VRFW_SLOT_BUSY@, AUTO = @crc:CMND_SYSTEM_AUTO_SAVE@, FRAMES = 45, TRIES = 3}
 local KEY_MAP_RESULT = @crc:evt_rogue_map_result@   -- 0 back, 2 abandoned, 3 a match is reserved (launched here)
@@ -62,7 +62,6 @@ local RL_NEXT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_NEXT_PHASE@   -- () 
 local RL_OUTRO = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_OUTRO@
 local RL_SUMMARY = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_SUMMARY@  -- () -> text ("" = none)
 local RL_OFFER = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_OFFER@
-local RL_CHARA_NAME = @crc:CMND_GET_CHARA_INFO@   -- (param, 0) -> ok, name
 -- Run command ids; the options command returns ok (cleared) for op 6.
 local RL_OPTIONS = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_OPTIONS@
 local RL_LAUNCH = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_LAUNCH@     -- (op 0 read / 1 set / 2 clear) -> pending
@@ -86,7 +85,7 @@ local KEY_RESULT = 3558246415
 local LT = {
   CMD = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_LOOT@,
   SALT_BOSS = 2,
-  CAN_ADD = 765340069, ADD = @crc:CMND_ADD_ITEM_ONLY@, ITEM_GET = @crc:sysmes_item_get@,
+  ADD = @crc:CMND_ADD_ITEM_ONLY@, ITEM_GET = @crc:sysmes_item_get@,
   BOSS = {@crc:inarogue_ir_loot_boss@},
   FORM = {@crc:inarogue_rmap_form@},
   FULL = {@crc:inarogue_rmap_full@},
@@ -94,7 +93,7 @@ local LT = {
   USE_MOVE = {@crc:inarogue_rmap_use_move@},
 }
 
-local L_MID = 4042532538
+local L_MID = @crc:mainmenu90_11_chronicle_top_list_item_middle@
 local L_SMALL = @crc:mainmenu90_12_list_item_small@       -- mainmenu90_12_list_item_small (7 instances in the setting, 1 used)
 local L_LOC = 234014212
 local L_HEADER = @crc:mainmenu90_01_header@      -- mainmenu90_01_header
@@ -119,7 +118,6 @@ local C = {
   ANIME = @crc:CMND_PLAY_ANIME_TYPE@,         -- CMND_PLAY_ANIME_TYPE (layer, idx, type, event 0 in / 2 out, set)
   FOCUS_ENABLE = @crc:CMND_SET_ENABLE_CTRL_FOCUS@,  -- (layer, bool)
   FOCUS_ACTIVE = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@,   -- (layer) -> bool
-  FOCUS_CMD = 2559269762,
   CURSOR_LOC = @crc:CMND_SET_CURSOR_LOCATOR@,     -- (layer, crc32("cursor"), idx, count)
   DRAW_PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@, -- CMND_SET_DRAW_PRIORITY (layer, idx, prio, bool)
   SE = @crc:CMND_SND_PLAY_SE@,
@@ -129,7 +127,7 @@ local C = {
 }
 local CUR = @crc:cursor@
 local T_ACTIVE, T_FOCUS, T_BUTTON = @crc:Active@, @crc:Focus@, @crc:button@
-local SIGNAL_LABEL = 1946981877
+local SIGNAL_LABEL = @crc:signal@
 local G_ACCEPT, I_ENTER, K_ENTER = 1847312674 --[[Aceptar]], 2750714971 --[[<CMD_ENTER>]], @crc:CMD_ENTER@
 local SE_OK, SE_DECIDE, SE_BACK = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@
 
@@ -147,7 +145,7 @@ local SHOP_LABEL = {@crc:inarogue_ir_shop_label@}
 local ITEMS = {}
 local ITEM_DEFS = {}
 local TEX_SMALL = {tex = 2405639780 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx]],
-                   on = @crc:list_icon_dmy_s01_on@, ok = 3688370359, off = @crc:list_icon_dmy_s01_off@}
+                   on = @crc:list_icon_dmy_s01_on@, ok = @crc:list_icon_dmy_s01_ok@, off = @crc:list_icon_dmy_s01_off@}
 
 local ARC = {
   CX = 960, ROW_W = 1280, GAP = 22, SLANT = 14 * (874 / 524) / 85,
@@ -188,8 +186,15 @@ local LAYOUT = {
   mouse = false,
   mem = {},
   closed = false,              -- Close() ran: the menu is going away
-  guard = 0,
+  guard = nil,                 -- VRFW.key_repeat.wait of LAYOUT_GUARD_FRAMES (real time) after a screen change: input ignored
 }
+local LAYOUT_GUARD_FRAMES = 12   -- frames at 60 fps the screen ignores input after it is laid out
+
+-- True once the guard after a layout ran its time (no guard yet: over).
+local function GuardOver()
+  return LAYOUT.guard == nil or LAYOUT.guard:over()
+end
+
 -- Help texts are in menu_text.toml (es and en) and editable there.
 local HELP_LABEL = {@crc:inarogue_ir_help_label@}
 local HELP = {
@@ -215,11 +220,7 @@ end
 --@lib vrfw_menu_kit.lua#Int
 
 local function T(t, ...)
-  local s = Call(@crc:CMND_TEXT_GET@, t[1])
-  if type(s) ~= "string" or s == "" then
-    s = t[2] or ""
-  end
-  return VRFW.text_fold.fill_template(s, ...)
+  return VRFW.text_fold.fill_template(VRFW.host.text(t[1]), ...)
 end
 
 local function HasRogueLoader()
@@ -256,8 +257,7 @@ local function ItemText(it)
     end
     return T(run.active and TXT.CONTINUE or TXT.START)
   elseif it.id == "team" then
-    local s = Call(@crc:CMND_TEXT_GET@, TEAM_ROW.LABEL)
-    return type(s) == "string" and s or ""
+    return VRFW.host.text(TEAM_ROW.LABEL)
   elseif it.id == "help" then
     return T(HELP_LABEL)
   elseif it.id == "shop" then
@@ -592,7 +592,7 @@ local function OpenChild(menu, missing, stay_hidden)
   UpdateGuideLine()
   UpdateButtonGuide()
   VRFW.menu_input.set(MENU, true)
-  LAYOUT.guard = 12
+  LAYOUT.guard = VRFW.key_repeat.wait(LAYOUT_GUARD_FRAMES)
 end
 
 local function OpenAlbum()
@@ -723,7 +723,7 @@ function IRM.Leave()
   UpdateGuideLine()
   UpdateButtonGuide()
   VRFW.menu_input.set(MENU, true)
-  LAYOUT.guard = 12
+  LAYOUT.guard = VRFW.key_repeat.wait(LAYOUT_GUARD_FRAMES)
   if how == false and type(why) == "string" and why ~= "" then
     Message(why)
   end
@@ -852,15 +852,16 @@ function OnInit()
   Log("open", run.active, "match_after", match_after, "played", played)
 end
 
+--@lib victoryroaddeluxe_inarogue_screen.lua#Header
+--@lib victoryroaddeluxe_inarogue_screen.lua#Coroutine
+
 function OnSetupLayer(a1, a2)
   if a1 == VictoryRoadDeluxe.InaRogue.welcome.TILE then          -- the welcome gacha's tiles: shown only by its summary
     funcLuaMenuCommand(C.LAYER_VISIBLE, a1, a2, VictoryRoadDeluxe.InaRogue.welcome.open == true)
     return
   end
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx]], @crc:_header_gtxt_title02_01@, @crc:icon_header_main_dmy01@, @crc:icon_header_sub_dmy01@, @crc:mode_base01@, @crc:_header_gtxt_title02_01@, @crc:_icon_header_main_dmy01@, @crc:_icon_header_sub_dmy01@, @crc:_mode_base_dmy01@)
-    SwapSoccerTopCommonHeaderMenuModeIconTexture(@crc:mode_base02@)
-    UpdateHeader(3586861540)
+    SetupRogueHeader(a1)
     funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, 359090089 --[[#/menu/220_img/rogue/rogue_mode.g4tx]], 3611235591 --[[rogue_mode_plate: INAROGUE's phoenix plate]], @crc:mode_base01@, 0, 0)
     funcLuaMenuCommand(C.TEXT, a1, @crc:_text_sub_title02@, TXT.HEADER)
   elseif a1 == L_BG then
@@ -1029,7 +1030,7 @@ local function Nav(dir)
 end
 
 function LAYOUT.pointer_step()
-  if vrfw_co ~= nil or LAYOUT.closed or LAYOUT.guard > 0 or VictoryRoadDeluxe.InaRogue.welcome.open then
+  if vrfw_co ~= nil or LAYOUT.closed or not GuardOver() or VictoryRoadDeluxe.InaRogue.welcome.open then
     LAYOUT.ptr_idle = true
     return
   end
@@ -1096,8 +1097,8 @@ function OnChangeFocus(a1, a2)
   if LAYOUT.busy or not funcLuaMenuCommand(C.FOCUS_ACTIVE, a1) then
     return
   end
-  local ret = funcLuaMenuCommand(VRFW.commands.FOCUSED_INSTANCE, a1)
-  if type(ret) ~= "number" or ret < 0 or ret >= LayerCount(a1) then
+  local ret = VRFW.focus.get(a1)
+  if ret == nil or ret >= LayerCount(a1) then
     return
   end
   local _, k = ItemOf(a1, ret)
@@ -1126,7 +1127,7 @@ local function DecideFocus(a1, a2)
   if VictoryRoadDeluxe.InaRogue.welcome.input() then           -- the welcome gacha's summary closes
     return
   end
-  if vrfw_co ~= nil or LAYOUT.guard > 0 or (a1 ~= L_MID and a1 ~= L_SMALL) then
+  if vrfw_co ~= nil or not GuardOver() or (a1 ~= L_MID and a1 ~= L_SMALL) then
     return
   end
   if LAYOUT.ptr ~= nil and LAYOUT.ptr.owns() then
@@ -1134,7 +1135,7 @@ local function DecideFocus(a1, a2)
   end
   local idx = a2
   if type(idx) ~= "number" or idx < 0 or idx >= LayerCount(a1) then
-    idx = funcLuaMenuCommand(VRFW.commands.FOCUSED_INSTANCE, a1)
+    idx = VRFW.focus.get(a1)
   end
   local _, k = ItemOf(a1, idx)
   if k == nil then
@@ -1169,7 +1170,7 @@ function OnBack(a1)
   if VictoryRoadDeluxe.InaRogue.welcome.input() then           -- the welcome gacha's summary closes
     return 1
   end
-  if vrfw_co ~= nil or LAYOUT.guard > 0 then
+  if vrfw_co ~= nil or not GuardOver() then
     return 1
   end
   funcLuaCommand(C.SE, SE_BACK)
@@ -1181,14 +1182,18 @@ function OnBack(a1)
   return 1
 end
 
--- frame-calls: own screen: polls the pointer each Step (no engine input event yet); rows are placed over the first
--- 60 Steps after the open only.
+-- frame-calls: own screen: the pointer is read only in a frame with input news (VRFW.input_news, VRFW.pointer); rows
+-- are placed over the first 60 Steps after the open only.
 function Step()
-  if LAYOUT.guard > 0 then
-    LAYOUT.guard = LAYOUT.guard - 1
+  if LAYOUT.guard ~= nil then
+    LAYOUT.guard:start()
   end
-  if funcLuaMenuCommand(VRFW.commands.POINTER_MOVED) == true then
-    LAYOUT.mouse = true
+  local news = VRFW.input_news.version()
+  if news ~= LAYOUT.news then
+    LAYOUT.news = news
+    if funcLuaMenuCommand(VRFW.commands.POINTER_MOVED) == true then
+      LAYOUT.mouse = true
+    end
   end
   if LAYOUT.frames < 60 then
     LAYOUT.frames = LAYOUT.frames + 1
@@ -1198,19 +1203,5 @@ function Step()
   if save_watch ~= nil then
     pcall(SaveStep)
   end
-  if vrfw_co ~= nil then
-    if coroutine.status(vrfw_co) == "dead" then
-      vrfw_co = nil
-    else
-      local ok, err = coroutine.resume(vrfw_co)
-      if not ok then
-        PRINT("inarogue_menu: " .. tostring(err))
-        Log("error", tostring(err))
-        vrfw_co = nil
-        VRFW.menu_input.set(MENU, true)
-      elseif coroutine.status(vrfw_co) == "dead" then
-        vrfw_co = nil
-      end
-    end
-  end
+  ResumeCo("inarogue_menu")
 end

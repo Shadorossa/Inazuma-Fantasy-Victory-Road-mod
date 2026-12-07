@@ -9,7 +9,7 @@ Builder = "free_match_base_forms"
 
 [[VRFW.Framework.DataCompilerCompiler]]
 Builder = "free_match_shuffles"
-Settings = { output = "Modes/Chronicle/free_match_shuffles_lists.toml", key_prefix = "chronicle_deluxe_fms_" }
+Settings = { output = "Features/FreeMatch/free_match_shuffles_lists.toml", key_prefix = "chronicle_deluxe_fms_" }
 
 [[VRFW.Framework.DataCompilerCompiler]]
 Builder = "heroic_battles"
@@ -19,8 +19,8 @@ ReadOrder = "Chronicle"
 teams_output = "Modes/Chronicle/heroic.toml"
 prizes_output = "Modes/Chronicle/Tables/soccer_prize_config.toml"
 texts_output = "Modes/Chronicle/Texts/heroic_challenges.toml"
-kits_output = "Teams/Kits/Chronicle/rival_kits.toml"
-kit_icon_redirect_output = "Teams/Kits/Chronicle/kit_icons/kit_icons.toml"
+kits_output = "Content/Teams/Kits/Chronicle/rival_kits.toml"
+kit_icon_redirect_output = "Content/Teams/Kits/Chronicle/kit_icons/kit_icons.toml"
 side_nodes = "Modes/Chronicle/side_nodes.toml"
 chain_files = "Modes/Chronicle/chain_{chain}_team.toml"
 team_rules_option = "heroic_requirements"
@@ -28,7 +28,7 @@ text_key_prefix = "chronicle_deluxe_heroic_"
 challenge_name_prefix = "Heroic_"
 icon_sheet = "#/menu/200_icon/02_icon_item/icon_item07.g4tx"
 own_icon_sheet = "#/menu/200_icon/02_icon_item/chronicle_deluxe_kit_icons.g4tx"
-icon_png_folder = "Teams/Kits/Chronicle/kit_icons"
+icon_png_folder = "Content/Teams/Kits/Chronicle/kit_icons"
 text_templates = "Modes/Chronicle/DataCompilers/heroic_texts.toml"
 story_aura_prizes = "Modes/Chronicle/DataCompilers/story_aura_prizes.toml"
 kits_default_lang = "es"
@@ -51,5 +51,5 @@ Builder = "rival_equipment"
 Config = ["rival_equipment"]
 ReadOrder = "Chronicle"
 [VRFW.Framework.DataCompilerCompiler.Settings]
-output = "Match/equipments.toml"
+output = "Content/Match/equipments.toml"
 opponents = "Modes/Chronicle/Tables/soccer_opponent_info.toml"

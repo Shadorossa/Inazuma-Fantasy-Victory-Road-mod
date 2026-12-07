@@ -17,7 +17,6 @@
     LIVE_VIEW = @crc:CMND_VRFW_ANIM_LIVE_VIEW@,                     -- (zoom, pan x, pan y): 1, 0, 0 is the event's framing
     FORM_MODEL = @crc:CMND_VRFW_FORM_MODEL@,                        -- (handle, form) -> look model id (0 none)
     FORM_CLEAR = @crc:CMND_VRFW_FORM_CLEAR@,                        -- ()
-    MODE_IS = @crc:CMND_VRFW_MODE_IS@,                              -- Answers whether a mode is on.
     RESERVE_EVENT = @crc:CMND_RESERVE_EVENT@,
     BGM_PAUSE = @crc:CMND_BGM_PAUSE@, BGM_STOP = @crc:CMND_BGM_STOP@, BGM_RESUME = @crc:CMND_BGM_RESUME@,
     BRIGHT_IS_FADE = @crc:CMND_BRIGHT_IS_FADE@,
@@ -59,7 +58,8 @@
   -- The commands of setup_chara_model the model-only view must not repeat.
   local SCENE_MODEL_SKIP = {[SCENE.MODEL_SHADOW] = true, [SCENE.OPEN_LAYER] = true}
   -- The motion the partner's model takes in the model-only view before its model change.
-  local SCENE_MOTION = {COMMAND = 180466856, STANDING = 2263925137}
+  -- (its command, VRFW.commands.MODEL_PLAY_MOTION, is read where it plays: VRFW.commands is built after the chunk loads)
+  local SCENE_MOTION = {STANDING = 2263925137}
   local SCENE_FPS = 60
   local SCENE_MAX_FRAMES = SCENE_FPS * 180    -- the menus come back after 3 minutes whatever the player says
   local SCENE_PRELOAD_STEPS = 240             -- coroutine steps the partner's model may take to load
@@ -124,7 +124,7 @@
       return nil, "not the menu-scene team dock"
     end
     for _, mode in ipairs(SCENE_FIELD_MODES) do
-      local ok, on = VRFW.host.try_command(SCENE.MODE_IS, mode)
+      local ok, on = pcall(VRFW.mode.is, mode)    -- kept until a menu changes
       if ok and on == true then
         return nil, "a field behind the dock: mode " .. mode
       end
@@ -232,7 +232,7 @@
       local id = command[1]
       if command[2] == L_STATUS and not SCENE_MODEL_SKIP[id] then
         if id == SCENE.MODEL_CHANGE then
-          model_view("VictoryRoadDeluxe.miximax_scene_model.run_command", SCENE_MOTION.COMMAND, SCENE_MOTION.STANDING, 0, 0)
+          model_view("VictoryRoadDeluxe.miximax_scene_model.run_command", VRFW.commands.MODEL_PLAY_MOTION, SCENE_MOTION.STANDING, 0, 0)
           model_view("VictoryRoadDeluxe.miximax_scene_model.run_command", id, 0, 9)
         else
           model_view("VictoryRoadDeluxe.miximax_scene_model.run_command", id, table.unpack(command, 4, command.n))

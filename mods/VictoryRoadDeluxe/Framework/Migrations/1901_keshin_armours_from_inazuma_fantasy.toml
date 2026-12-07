@@ -1,0 +1,23 @@
+type = "VRFW.Framework.Migration"
+# The armours of the keshin Victoria (kvct02), Sir Rabby (Robin, krobin01) and Victory Genie (Nike, knik02) moved from
+# InazumaFantasy to VictoryRoadDeluxe (owner 2026-12-04: the keshin live in VictoryRoadDeluxe): their transform, armed
+# command, armour character (card, model, look rows) and model keep their numbers under the VictoryRoadDeluxe name.
+schema = 1
+number = 1901
+id = "VictoryRoadDeluxe.keshin_armours_from_inazuma_fantasy"
+description = "The armours of the keshin Victoria, Sir Rabby and Victory Genie move from InazumaFantasy to VictoryRoadDeluxe: their ids keep their numbers"
+phase = "data"
+
+# Every key part of the moved armours in the id registries and every save's id map; keep_source: the old number is the
+# one the saves hold.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.*"
+to = "VictoryRoadDeluxe.*"
+names = [
+    "was_fantasy_k002010", "victoria_normal_armour", "victoria_normal_armour_card", "evt_kvct02", "evt_kvct02_model", "kvct02",
+    "was_fantasy_k002050", "robin_armour", "robin_armour_card", "evt_krobin01", "evt_krobin01_model", "krobin01",
+    "was_fantasy_k002060", "nike_armour", "nike_armour_card", "evt_knik02", "evt_knik02_model", "knik02",
+]
+if_target = "keep_source"

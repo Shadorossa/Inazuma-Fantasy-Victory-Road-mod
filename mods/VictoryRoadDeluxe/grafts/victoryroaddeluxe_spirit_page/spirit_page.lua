@@ -1,22 +1,25 @@
--- The Spirit page of the player page: one card for the player's Spirit (else his Mix) with its band, portrait, own move,
--- gauges and armour badge; L3 switches between the two halves. Declared by the Spirit part
--- (mods/VictoryRoadDeluxe/Techniques/Hypertechniques/Spirit/spirit_page), which delegates its page change and hide here.
+-- The Spirit page of the player page: the player's Spirit and Mix side by side (owner 2026-12-05, variant C), each a cut
+-- band with its portrait, own move and gauges, the armour badge under the Spirit band. Declared by the Spirit part
+-- (mods/VictoryRoadDeluxe/Content/Techniques/Hypertechniques/Spirit/spirit_page), which delegates its page change and hide here.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.spirit_page = type(VictoryRoadDeluxe.spirit_page) == "table" and VictoryRoadDeluxe.spirit_page or {}
 @SPIRIT_CARD@
 ;(function()
   local S = VictoryRoadDeluxe.spirit_page
+  S.STEM = "personal_plate_menu"                                 -- the player page menu this block runs in (graft.toml)
   S.LAYOUT = @LAYOUT@
   local L = S.LAYOUT.layers
-  S.C = {LIST_VISIBLE = 2171393651, TENSION_SCALE = 3413028567}   -- (list, on); (team info, global) -> the team's tension scale
+  S.C = {LIST_VISIBLE = VRFW.commands.LAYER_VISIBLE_ALL, TENSION_SCALE = 3413028567}   -- (list, on); (team info, global) -> the team's tension scale
   S.PRIM_TENSION, S.PRIM_POWER = 3424269865, 2223127589          -- the move window's tension and power number primitives
   S.NAME_STYLE_AURA = 11                                         -- SKILL_NAME style of an aura window's title
-  S.SKILL_LAYER_POINT = 1803124851                               -- the move detail's attach point while no fill named one
-  S.mix_view = S.mix_view == true                                -- L3 or the chosen form shows the Mix half
+  S.SKILL_LAYER_POINT = @crc:soccer11_15_skill_detail_check_button_guide@                               -- the move detail's attach point while no fill named one
   S.on = false                                                   -- whether the page's attach rows are switched on now
   S.plate_type = 0                                               -- SetPersonalPlateType (the rpg locator set)
   S.shown_type = nil                                             -- the plate's page type
   S.pending = nil                                                -- {chara, left, settle}: a card drawn again next frames
+  S.attached = nil                                               -- the attach row set this page wrote last (S.attach)
+  S.drawn = nil                                                  -- what the page shows now (S.draw_key), nil = nothing
+  S.stale = false                                                -- a menu opened or closed since the last draw
   S.in_show = false
 
   local logger = nil
@@ -35,18 +38,36 @@ VictoryRoadDeluxe.spirit_page = type(VictoryRoadDeluxe.spirit_page) == "table" a
     return VRFW.host.layer_exists(layer)
   end
 
-  -- Opens instance `inst` of `layer` once (a layer opened here is usable from the next frame).
+  -- The page's own layers: the plate opens and closes them with the screen (default group flags, Menus/spirit_page.toml)
+  -- and each instance is hidden at its setup (VRFW.paint.hidden): their layout defaults (template move rows, «Armadura»
+  -- badge, tension gauges, the card's window) never draw off the Spirit page. The page shows and hides them only through
+  -- S.show_instance, so every later setup of an instance takes the page's state again.
+  S.own = {}
+  local own_layers = {}
+  for _, name in ipairs({"card", "row", "face", "tension", "armour_tag", "peg_pool"}) do
+    if L[name] ~= nil then
+      S.own[L[name]] = true
+      own_layers[#own_layers + 1] = L[name]
+    end
+  end
+  VRFW.paint.hidden(own_layers)
+
+  -- Opens instance `inst` of retail window `layer` once (a layer opened here is usable from the next frame); the page's
+  -- own layers are never opened here (one opened outside the screen's close would hold the closing plate).
   function S.open(layer, inst)
-    if S.exists(layer) and VRFW.host.menu_command(@crc:CMND_IS_OPEN_LAYER@, layer, inst) ~= true then
+    if not S.own[layer] and S.exists(layer) and VRFW.host.layers.open(layer, inst) ~= true then
       VRFW.host.menu_command(@crc:CMND_OPEN_LAYER@, layer, inst)
       S.opened = true
     end
   end
 
+  -- Shows (on true) or hides instance `inst` of the page's own layer `layer`.
+  function S.show_instance(layer, inst, on)
+    VRFW.paint.show(layer, inst, on)
+  end
+
   function S.hide_instance(layer, inst)
-    if S.exists(layer) and VRFW.host.layers.open(layer, inst) and VRFW.host.layers.shown(layer, inst) then
-      VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, layer, inst, false)
-    end
+    S.show_instance(layer, inst, false)
   end
 
   function S.mesh(layer, mesh, on)
@@ -63,8 +84,7 @@ VictoryRoadDeluxe.spirit_page = type(VictoryRoadDeluxe.spirit_page) == "table" a
 
   -- The text of menu text id `id` ("" when it has none).
   function S.text(id)
-    local s = VRFW.host.command(@crc:CMND_TEXT_GET@, id)
-    return type(s) == "string" and s or ""
+    return VRFW.host.text(id)
   end
 
   -- The team whose tension scale the gauges use (the match's), nil outside a match.
@@ -94,11 +114,16 @@ VictoryRoadDeluxe.spirit_page = type(VictoryRoadDeluxe.spirit_page) == "table" a
     return VRFW.host.command(VRFW.commands.SKILL_NAME, name_id)
   end
 
-  -- «Name (kind)»: the aura kind of `skill` after its name.
-  function S.with_kind(name, skill)
+  -- The page's name of the aura kind of `skill` ([kind_texts]; "" when it has none).
+  function S.kind_text(skill)
     local t = VictoryRoadDeluxe.spirit_card.aura_type(skill)
     local id = t ~= nil and S.LAYOUT.kind_texts[t] or nil
-    local kind = id ~= nil and S.text(id) or ""
+    return id ~= nil and S.text(id) or ""
+  end
+
+  -- «Name (kind)»: the aura kind of `skill` after its name.
+  function S.with_kind(name, skill)
+    local kind = S.kind_text(skill)
     if kind == "" then
       return name
     end
@@ -135,10 +160,10 @@ end)()
 @SPIRIT_PAGE_CARD@
 end)()
 ;(function()
-@SPIRIT_PAGE_WINDOWS@
+@SPIRIT_PAGE_CUT@
 end)()
 ;(function()
-@SPIRIT_PAGE_FORMS@
+@SPIRIT_PAGE_WINDOWS@
 end)()
 ;(function()
   local S = VictoryRoadDeluxe.spirit_page
@@ -148,49 +173,74 @@ end)()
   -- The page's layers hidden (the plate opens every layer of the menu; they show only on the Spirit page).
   function S.hide_layer()
     pcall(S.hide_extras)
-    for _, layer in ipairs({L.card, L.row, L.face}) do
-      if S.exists(layer) and VRFW.host.layers.shown(layer, 0) then
-        VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, layer, 0, false)
-      end
-    end
+    S.hide_instance(L.card, 0)
     -- The move row's own badge slots (the shout badge) hide with the row.
     pcall(VRFW.move_badges.follow_rows)
   end
 
+  -- What a draw of card `chara` shows: the card, the plate's locator set and the halves with the levels they still need.
+  local function DrawKey(chara, halves)
+    return string.format("%s:%s:%s:%s:%s:%s", tostring(chara), tostring(S.plate_type), tostring(halves.aura),
+      tostring(halves.mix), tostring(halves.aura_need), tostring(halves.mix_need))
+  end
+
+  -- The page's draw goes stale when a menu opens or closes anywhere (an edit made on another screen: skill board,
+  -- training, team change); subscribed once, from the first draw (a callback).
+  local listening = false
+  local function Listen()
+    if listening then
+      return
+    end
+    listening = true
+    local presence = VRFW.menu and VRFW.menu.presence
+    if presence == nil or not presence.on_change("VictoryRoadDeluxe.spirit_page@" .. tostring(S):gsub("^table: ", ""),
+        function() S.stale = true end) then
+      S.log("no menu news reaches the plate: the Spirit page draws at every page refresh")
+      S.deaf = true
+    end
+  end
+
+  -- True when the page already shows card `chara` as it is now: a refresh of the same card draws nothing again. The
+  -- formation screen refreshes the plate at every focus event (with the mouse over a card, every frame: owner log
+  -- 2026-12-06, ~9 full draws of the page a frame for 7 s).
+  function S.current(chara)
+    if not S.on or S.drawn == nil or S.pending ~= nil or S.stale or S.deaf or chara == 0 then
+      return false
+    end
+    local halves = S.slots.of(chara) or {aura = 0, mix = 0}
+    return S.drawn == DrawKey(chara, halves)
+  end
+
   local function ShowInner(chara, retry)
+    Listen()
     S.hide_windows()
     S.attach(true)
     S.on = true
     S.opened = false
-    local view = S.form_view ~= nil and S.form_view(chara) or nil
-    if view ~= nil then
-      S.mix_view = view
-    end
-    local skill = S.slots.shown(chara)
-    local shown, how
-    if skill ~= 0 then
-      shown, how = S.show_skill(skill, chara)
-      if not shown then
-        local left = retry ~= nil and retry.left or RETRY_FRAMES
-        if left > 0 then
-          S.hide_layer()
-          S.pending = {chara = chara, left = left - 1, settle = retry ~= nil and retry.settle or nil}
-          return
-        end
-        S.log("card failed", string.format("%08X", skill), tostring(how))
+    S.drawn, S.stale = nil, false
+    local halves = S.slots.of(chara) or {aura = 0, mix = 0}
+    local shown, how = S.show_card(chara, halves)
+    if not shown then
+      local left = retry ~= nil and retry.left or RETRY_FRAMES
+      if left > 0 then
+        S.hide_layer()
+        S.pending = {chara = chara, left = left - 1, settle = retry ~= nil and retry.settle or nil}
+        return
       end
-    else
-      shown, how = S.show_empty(), "empty"
+      S.log("card failed", string.format("%08X / %08X", halves.aura, halves.mix), tostring(how))
     end
     if shown then
       if S.opened and (retry == nil or not retry.settle) then
         -- a layer opened in this draw is usable next frame: drawn once more
         S.pending = {chara = chara, left = RETRY_FRAMES, settle = true}
       end
+      S.drawn = DrawKey(chara, halves)
       return
     end
     S.hide_layer()
+    local skill = halves.aura ~= 0 and halves.aura or halves.mix
     how = S.show_fallback(skill, chara)
+    S.drawn = DrawKey(chara, halves)
     S.log("show", VRFW.ids.unsigned(chara), string.format("%08X", skill), how)
   end
 
@@ -211,6 +261,7 @@ end)()
   -- Nothing of the page, the retail attach rows back.
   function S.hide()
     S.pending = nil
+    S.drawn = nil
     S.hide_layer()
     if not S.on then
       return
@@ -227,6 +278,12 @@ end)()
 
   -- The page change (chained by the player page block): the page draws on its type, hides on every other.
   function S.page_change(fname, under, a1, a2, ...)
+    -- the Spirit page of the card it already shows: the game's page change (positions, its offset animation, every
+    -- status child hidden) and the draw would only be made again
+    if a2 == S.page_type() and a2 == S.shown_type and fname ~= "ChangePersonalPlatePageByCharaParamId"
+        and S.current(S.selected_chara(a1)) then
+      return
+    end
     local r = table.pack(under(a1, a2, ...))
     S.shown_type = a2
     if a2 ~= S.page_type() then
@@ -244,47 +301,6 @@ end)()
     return table.unpack(r, 1, r.n)
   end
 
-  -- The relayed L3 (VictoryRoadDeluxe.on_plate_key, the screen's L3 row): switches a player with both halves between
-  -- them; true = the key is taken.
-  function S.switch_key()
-    if not OnPage() then
-      return false
-    end
-    local chara = S.selected_chara(nil)
-    if chara == 0 or not S.slots.can_switch(chara) then
-      return false
-    end
-    S.mix_view = not S.mix_view
-    VRFW.host.command(@crc:CMND_SND_PLAY_SE@, S.LAYOUT.switch.sound)
-    S.show(chara)
-    return true
-  end
-  VRFW.host.install_at_init(function()
-    if type(VictoryRoadDeluxe.on_plate_key) == "function" then
-      VictoryRoadDeluxe.on_plate_key("VictoryRoadDeluxe.spirit_page.l3", VictoryRoadDeluxe.PLATE_KEY_L3, S.switch_key)
-    end
-  end)
-
-  -- The page's layers stay hidden off the page: a callback of one of them (the plate opens every layer of the menu) marks
-  -- the guard due and the next PostStep hides them once, not every frame and not once per callback of a burst. The
-  -- callbacks of the plate's other layers leave it alone (they marked it due ~60 times a frame, audit 2026-11-29 P1).
-  S.guard_due = true
-  local OWN = {}
-  for _, name in ipairs({"card", "row", "face", "tension", "armour_tag", "peg_pool"}) do
-    if L[name] ~= nil then
-      OWN[L[name]] = true
-    end
-  end
-  local function Guard()
-    if not S.guard_due or S.in_show then
-      return
-    end
-    S.guard_due = false
-    if not OnPage() then
-      S.hide_layer()
-    end
-  end
-
   local function Retry()
     local p = S.pending
     if p == nil or S.in_show then
@@ -297,42 +313,18 @@ end)()
     S.show(p.chara, p)
   end
 
-  -- PostStep's results, once the guard and the retry ran (no table per call: PostStep runs many times a frame)
+  -- PostStep's results, once a pending card draw ran (no table per call: PostStep runs many times a frame)
   local function AfterPostStep(...)
-    pcall(Guard)
-    pcall(Retry)
+    if S.pending ~= nil then
+      pcall(Retry)
+    end
     return ...
-  end
-  -- a wrapped function's results, with the guard marked due
-  local function GuardDue(...)
-    S.guard_due = true
-    return ...
-  end
-
-  for _, fname in ipairs({"OnSetupLayer", "OnOpenLayer", "OnOpenEndLayer", "OnCloseLayer"}) do
-    VRFW.host.wrap(fname, function(orig)
-      return function(layer, ...)
-        if OWN[layer] then
-          return GuardDue(orig(layer, ...))
-        end
-        return orig(layer, ...)
-      end
-    end)
   end
   VRFW.host.wrap("PostStep", function(orig)
     return function(...)
       return AfterPostStep(orig(...))
     end
   end)
-
-  -- The plate's own visibility passes may show every layer again: the guard is due after each.
-  for _, fname in ipairs({"SetVisiblePersonalPlateLayerAll", "SetVisibleStatusBaseChildLayerAll"}) do
-    VRFW.host.wrap(fname, function(orig)
-      return function(...)
-        return GuardDue(orig(...))
-      end
-    end)
-  end
 
   VRFW.host.wrap("SetPersonalPlateType", function(orig)
     return function(kind, ...)
@@ -342,37 +334,34 @@ end)()
   end)
 
   -- The status base opens with the page's attach rows off.
-  VRFW.host.wrap("OnSetupStatusBaseLayer", function(orig)
-    return function(layer, inst, ...)
-      local r = table.pack(orig(layer, inst, ...))
+  VRFW.host.on(S.STEM, "OnSetupStatusBaseLayer", {id = "VictoryRoadDeluxe.spirit_page_setup", phase = "after",
+    fn = function(_, layer, inst)
       if layer == L.status and (inst == nil or inst == 0) then
         S.on = false
         S.pending = nil
-        S.card_base, S.face_base = nil, nil  -- a new plate: the card's and the header's own places are read again
+        S.drawn = nil
+        S.attached = nil                    -- the game wrote the attach rows again (personal_plate_inc)
+        S.bases = nil                       -- a new plate: the layout places of the card's pieces are read again
         pcall(S.hide_layer)
         for _, a in ipairs(S.LAYOUT.attach) do
           VRFW.host.menu_command(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, L.status, 0, a.rows[3], false)
         end
       end
-      return table.unpack(r, 1, r.n)
-    end
-  end)
+    end})
 
-  -- The retail page refresh draws the Spirit page instead on its type.
-  VRFW.host.wrap("UpdatePageInfo", function(orig)
-    return function(...)
-      if S.shown_type ~= nil and S.shown_type == S.page_type() then
-        local chara = S.selected_chara(nil)
-        if chara == 0 then
-          S.hide()
-        else
-          S.show(chara)
-        end
-        return
+  -- The retail page refresh draws the Spirit page instead on its type (the retail refresh does not run then).
+  VRFW.host.on(S.STEM, "UpdatePageInfo", {id = "VictoryRoadDeluxe.spirit_page_draw", phase = "before", fn = function()
+    if S.shown_type ~= nil and S.shown_type == S.page_type() then
+      local chara = S.selected_chara(nil)
+      if chara == 0 then
+        S.hide()
+      elseif not S.current(chara) then
+        S.show(chara)
       end
-      local r = table.pack(orig(...))
-      S.hide()
-      return table.unpack(r, 1, r.n)
+      return VRFW.host.HALT
     end
-  end)
+  end})
+  VRFW.host.on(S.STEM, "UpdatePageInfo", {id = "VictoryRoadDeluxe.spirit_page_draw", phase = "after", fn = function()
+    S.hide()
+  end})
 end)()

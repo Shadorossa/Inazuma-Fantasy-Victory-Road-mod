@@ -1,0 +1,45 @@
+type = "VRFW.Image"
+# The stat icons the game lacks: Suerte's dice (owner pick C, 2026-12-05), one hand-drawn shape in two looks.
+# * victoryroaddeluxe_stat_icon_luck: the retail icon_common icon_parameter01..07 style (80 x 80, a flat white
+#   silhouette with cut-out details; the menu tints it like the retail ones): the training window's Suerte row
+#   (graft victoryroaddeluxe_training_menu) and the skill board's stat card header.
+# * victoryroaddeluxe_stat_icon_luck_card: the item card's coloured stat icon style (victoryroaddeluxe_item_card_stat01..07,
+#   88 x 88: pale yellow fill, orange edge, brown drop shadow), made from the same PNG by the recipes below: the player
+#   page's stats grid and the skill board's training rows ([chart_numbers.stats] luck of the player page layout).
+# Under 200_icon, like icon_common, so no theme recolours it. Loaded by the screens' resources (Training, PlayerPage and
+# SkillBoard Menus).
+schema = 1
+atlas = "#/menu/200_icon/victoryroaddeluxe_stat_icons/victoryroaddeluxe_stat_icons.g4tx"
+
+# The card look's glyph: the item card icons' fill and 2 px edge colours.
+[[VRFW.ImageRecipe]]
+id = "luck_card_glyph"
+png = "victoryroaddeluxe_stat_icon_luck.png"
+ops = [{ op = "fill", rgb = [255, 245, 145] }, { op = "outline", width = 2, rgb = [255, 156, 0] }]
+
+# Its shadow: the glyph's shape in the item card icons' shadow colour at 60 %.
+[[VRFW.ImageRecipe]]
+id = "luck_card_shadow"
+from = "luck_card_glyph"
+ops = [{ op = "fill", rgb = [25, 15, 1] }, { op = "alpha_scale", mul = 153, div = 255 }]
+
+# The 88 x 88 card icon: the shadow 4 px right and down of the glyph, the glyph centred like the item card icons.
+[[VRFW.ImageRecipe]]
+id = "luck_card"
+canvas = [88, 88]
+ops = [{ op = "paste", image = "luck_card_shadow", at = [8, 8] }, { op = "paste", image = "luck_card_glyph", at = [4, 4] }]
+
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_stat_icons"
+size = [168, 88]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_stat_icon_luck"
+png = "victoryroaddeluxe_stat_icon_luck.png"
+size = [80, 80]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_stat_icon_luck_card"
+recipe = "luck_card"
+x = 80
+size = [88, 88]

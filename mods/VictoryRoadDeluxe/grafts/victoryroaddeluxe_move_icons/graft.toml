@@ -1,6 +1,6 @@
 # Victory Road Deluxe move tags: every badge of a special move's tag set (the technique engine's CMND_VRFW_MOVE_ICONS:
 # long shot, counter shot, shot block) side by side in every move list, and the tag above the single-move detail card
-# (a long + counter shot shows both words). Sprites: mods/VictoryRoadDeluxe/Techniques/Rules/Sprites/move_tags.toml.
+# (a long + counter shot shows both words). Sprites: mods/VictoryRoadDeluxe/Content/Techniques/Rules/Sprites/move_tags.toml.
 #   * soccer_common: the VictoryRoadDeluxe.move_icons library; each badge of the set is registered in the VRFW move
 #     badges (graft vrfw_move_badges: a provider with a badge in VRFW.move_badge_providers, priority in options.toml
 #     [config.move_badges]), which draw the rows side by side; the set covers the game's own badge. It also registers
@@ -43,7 +43,6 @@ stem = "chara_edit_parts_menu_status"
   source = "move_icons_chara_edit.lua"
   include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
   marker = "move_icons"
-  crc = "none"
 
 [[files]]
 path = "common/script/lua/menu/chara_edit_parts_menu_status_ability_learning.lua.bin"
@@ -53,4 +52,3 @@ path = "common/script/lua/menu/chara_edit_parts_menu_status_ability_learning.lua
   source = "move_icons_chara_edit.lua"
   include = { "@EARLY_WRAP@" = "../library/vrfw_early_wrap.lua" }
   marker = "move_icons"
-  crc = "none"

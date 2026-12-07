@@ -25,11 +25,13 @@
   end
 
   function G.dots()
+    G.ptrPages = nil                       -- a page change: the pointer reads the pages again if no dots are drawn
     if not On() or G.ptype == nil or not Exists(G.STATUS) then
       return
     end
     local lit = G.slot(G.ptype)
     local pages = G.slot_pages()
+    G.ptrPages = pages                     -- the pointer's dot zones are the dots drawn here (parts/pointer.lua)
     for i = 1, 6 do
       local on = pages[i] ~= nil
       Cmd(C.MESH, G.STATUS, G.DOT_OFF[i], on, 0)
@@ -50,7 +52,7 @@
       G.dotShift = shift
       G.dot_place(G.STATUS, shift)
       for k = 0, 1 do
-        if Exists(G.DOTS) and G.ready[G.DOTS * 16 + k] and Cmd(C.IS_OPEN, G.DOTS, k) == true then
+        if Exists(G.DOTS) and G.ready[G.DOTS * 16 + k] and Opened(G.DOTS, k) == true then
           Cmd(C.POS, G.DOTS, G.DOT_X[k + 1] + shift - 1362 - 1358, 540 + 34, 0, k)
         end
       end
@@ -60,7 +62,7 @@
     end
     for k = 0, 1 do
       if not up then
-        if Cmd(C.IS_OPEN, G.DOTS, k) == true then
+        if Opened(G.DOTS, k) == true then
           Cmd(C.VIS, G.DOTS, k, false)
         end
       elseif Ready(G.DOTS, k) then
@@ -73,8 +75,8 @@
           for _, m in ipairs(G.DOTS_HIDE) do
             Cmd(C.MESH, G.DOTS, m, false, k)
           end
-          Cmd(C.TEXT_VIS, G.DOTS, 355816102, false, k)
-          Cmd(C.TEXT_VIS, G.DOTS, 59628764, false, k)
+          Cmd(C.TEXT_VIS, G.DOTS, @crc:_text_btn_l01@, false, k)
+          Cmd(C.TEXT_VIS, G.DOTS, @crc:_text_btn_r01@, false, k)
           -- Places the copy's _page01_off at copy-local (1362, -949) from the status base root.
           Cmd(C.POS, G.DOTS, G.DOT_X[k + 1] + shift - 1362 - 1358, 540 + 34, 0, k)   -- y 915
         end
@@ -105,9 +107,9 @@
     if not Exists(G.TAG) or not Exists(G.PAGE) or type(VRFW.ui_plates) ~= "table" then
       return
     end
-    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Cmd(C.IS_OPEN, G.PAGE, 0) == true
+    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Opened(G.PAGE, 0) == true
     if not up then
-      if Cmd(C.IS_OPEN, G.TAG, 0) == true then
+      if Opened(G.TAG, 0) == true then
         Cmd(C.VIS, G.TAG, 0, false)
       end
       return
@@ -163,12 +165,12 @@
   end
 
   function G.type_tag_hide()
-    if Exists(G.TTAG) and Cmd(C.IS_OPEN, G.TTAG, 0) == true then
+    if Exists(G.TTAG) and Opened(G.TTAG, 0) == true then
       Cmd(C.VIS, G.TTAG, 0, false)
     end
     if Exists(G.TICON) then
       for i = 0, G.TT_BOX.max - 1 do
-        if Cmd(C.IS_OPEN, G.TICON, i) == true then
+        if Opened(G.TICON, i) == true then
           Cmd(C.VIS, G.TICON, i, false)
         end
       end
@@ -201,7 +203,7 @@
     if not On() or not Exists(L) or not Exists(I) or not Exists(G.PAGE) then
       return
     end
-    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Cmd(C.IS_OPEN, G.PAGE, 0) == true
+    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Opened(G.PAGE, 0) == true
     local icons = G.ttIcons or {}
     if not up or #icons == 0 or G.in_office() then
       G.type_tag_hide()
@@ -218,15 +220,15 @@
     if not G.ready[L * 16] then
       G.ready[L * 16] = true
       Cmd(C.TRACE, G.PAGE, 0, L, true)
-      for _, m in ipairs({G.N_TOP, G.N_SIDE, 2043683848}) do
+      for _, m in ipairs({G.N_TOP, G.N_SIDE, @crc:_hp_bar02@}) do
         Cmd(C.MESH, L, m, false, 0)
       end
     end
     for i = 0, G.TT_BOX.max - 1 do
-      if not G.ready[I * 16 + i] and Cmd(C.IS_OPEN, I, i) == true then
+      if not G.ready[I * 16 + i] and Opened(I, i) == true then
         G.ready[I * 16 + i] = true
         Cmd(C.TRACE, G.PAGE, 0, G.TICON_TRACE[i], true)
-        for _, m in ipairs({G.N_TOP, G.N_SIDE, 2043683848}) do
+        for _, m in ipairs({G.N_TOP, G.N_SIDE, @crc:_hp_bar02@}) do
           Cmd(C.MESH, I, m, false, i)
         end
       end
@@ -247,7 +249,7 @@
         if i < n then
           local x = G.TT_X + (b.pad + run / 2 + i * (b.icon + b.gap)) * sc
           G.type_tag_place(I, i, icons[i + 1], x, bottom - (b.h + b.icon) / 2 * sc, b.icon * sc, b.icon * sc)
-        elseif Cmd(C.IS_OPEN, I, i) == true then
+        elseif Opened(I, i) == true then
           Cmd(C.VIS, I, i, false)
         end
       end
@@ -255,5 +257,12 @@
     Cmd(C.VIS, L, 0, true)
     for i = 0, #icons - 1 do
       Cmd(C.VIS, I, i, true)
+    end
+  end
+
+  -- A setup of the type tag's layers puts their defaults back: the tag is placed again.
+  G.on_screen_setup.type_tag = function(layer)
+    if layer == G.TTAG or layer == G.TICON then
+      G.ttShown = nil
     end
   end

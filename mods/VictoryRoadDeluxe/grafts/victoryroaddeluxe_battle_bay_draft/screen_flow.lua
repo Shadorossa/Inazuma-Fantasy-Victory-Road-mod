@@ -340,7 +340,7 @@ function VictoryRoadDeluxe.battle_bay_draft_decide()
   elseif B.mode == "start" then
     VictoryRoadDeluxe.battle_bay_draft_finish()
     return
-  elseif B.mode == "quit" then
+  elseif B.mode == "quit" or B.mode == "auto" then
     return
   end
   funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0010@ --[[decide]])
@@ -370,7 +370,7 @@ function VictoryRoadDeluxe.battle_bay_draft_back()
     VictoryRoadDeluxe.battle_bay_draft_guide(VictoryRoadDeluxe.battle_bay_draft_text(what) .. ": " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PICK_ONE))
     VictoryRoadDeluxe.battle_bay_draft_log("pick open: back refused", B.mode, B.k, B.tslot)
     return
-  elseif B.mode == "quit" then
+  elseif B.mode == "quit" or B.mode == "auto" then
     return
   elseif B.mode == "pitch" then
     VictoryRoadDeluxe.battle_bay_draft_quit_open(nil)
@@ -430,6 +430,79 @@ function VictoryRoadDeluxe.battle_bay_draft_quit_step()
   VictoryRoadDeluxe.battle_bay_draft_show_guide()
 end
 
+-- Select on the pitch while places are open: the question «pick the remaining players automatically?»
+function VictoryRoadDeluxe.battle_bay_draft_auto_key()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  if B.mode ~= "pitch" or B.pk ~= nil or VictoryRoadDeluxe.battle_bay_draft_filled() >= #B.slots then
+    funcLuaCommand(@crc:CMND_SND_PLAY_SE@, B.SE_NG)
+    return
+  end
+  B.mode = "auto"
+  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0010@ --[[decide]])
+  B.autoCo = coroutine.create(VictoryRoadDeluxe.battle_bay_draft_auto_ask)
+  VictoryRoadDeluxe.battle_bay_draft_auto_step()
+end
+
+function VictoryRoadDeluxe.battle_bay_draft_auto_ask()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, B.MENU, false)
+  local yes = VRFW.question.ask(VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_AUTO_ASK),
+    {on_open = function() funcLuaCommand(2529383714, 1) end}) -- the cursor starts on No
+  funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, B.MENU, true)
+  return yes
+end
+
+-- Step while the question is open; Yes fills every open place by the script's rule, No leaves the pitch as it was.
+function VictoryRoadDeluxe.battle_bay_draft_auto_step()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  if B.autoCo == nil then
+    return
+  end
+  local ok, yes = coroutine.resume(B.autoCo)
+  if ok and coroutine.status(B.autoCo) ~= "dead" then
+    return
+  end
+  B.autoCo = nil
+  if not ok then
+    VictoryRoadDeluxe.battle_bay_draft_log("auto window error", tostring(yes))
+    VRFW.host.try_menu_command(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, B.MENU, true)
+    yes = false
+  end
+  if B.mode ~= "auto" then
+    return
+  end
+  B.mode = "pitch"
+  if yes == true then
+    VictoryRoadDeluxe.battle_bay_draft_auto_fill()
+  end
+  VictoryRoadDeluxe.battle_bay_draft_cursor()
+  VictoryRoadDeluxe.battle_bay_draft_show_guide()
+end
+
+-- the script picks every open place; the places it filled are drawn, then the tactics' packs or Start follow
+function VictoryRoadDeluxe.battle_bay_draft_auto_fill()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  local ok, fin = funcLuaCommand(B.AUTO)
+  if ok ~= true then
+    VictoryRoadDeluxe.battle_bay_draft_log("automatic picks refused by the script")
+    funcLuaCommand(@crc:CMND_SND_PLAY_SE@, B.SE_NG)
+    return
+  end
+  for k = 0, #B.slots - 1 do
+    local q = table.pack(funcLuaCommand(B.SLOT_INFO, k))
+    local rec = B.slots[k + 1]
+    if q[1] == true and type(q[6]) == "number" and q[6] ~= rec.param then
+      rec.param = q[6]
+      VictoryRoadDeluxe.battle_bay_draft_draw_slot(k)
+    end
+  end
+  VictoryRoadDeluxe.battle_bay_draft_log("automatic picks:", VictoryRoadDeluxe.battle_bay_draft_filled(), "of", #B.slots)
+  if fin == true then
+    B.nextTactic = VictoryRoadDeluxe.battle_bay_draft_tactic_next() ~= nil
+    B.mode = B.nextTactic and "pitch" or "start"
+  end
+end
+
 -- Leaves the Draft screen.
 function VictoryRoadDeluxe.battle_bay_draft_exit(abandon)
   local B = VictoryRoadDeluxe.battle_bay_draft
@@ -475,7 +548,7 @@ function VictoryRoadDeluxe.battle_bay_draft_step()
           pcall(VictoryRoadDeluxe.battle_bay_draft_draw_candidate, i) -- the plain cards at the pack's spots (no pack)
         end
       elseif B.mode == "tactics" then
-        B.mode, B.cands = "pitch", {} -- no tactic pack: X opens it again
+        B.mode, B.cands = "pitch", {} -- no tactic pack: Enter or a click on the plates opens it again
         pcall(VictoryRoadDeluxe.battle_bay_draft_show_guide)
       end
       pcall(VictoryRoadDeluxe.battle_bay_draft_cursor)
@@ -487,6 +560,9 @@ function VictoryRoadDeluxe.battle_bay_draft_step()
   end
   if B.quitCo ~= nil then
     VictoryRoadDeluxe.battle_bay_draft_quit_step()
+  end
+  if B.autoCo ~= nil then
+    VictoryRoadDeluxe.battle_bay_draft_auto_step()
   end
   if B.filterCo ~= nil then
     VictoryRoadDeluxe.battle_bay_draft_filters_step()

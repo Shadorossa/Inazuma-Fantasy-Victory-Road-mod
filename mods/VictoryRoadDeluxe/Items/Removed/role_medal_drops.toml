@@ -1,9 +1,0 @@
-type = "VRFW.Match.Drop"
-schema = 1
-
-# The role medals (the coach's abl_000002 and the manager's abl_000003) are no longer won (owner 2026-11-30): the team
-# slot gives the role (Characters/PlayerSets/Scripts/board_role.lua), so no match or hero drop gives one. The copies a save holds stay in its
-# inventory; one stack serves every wearer, and a save with no stack gets one copy the first time a slot gives the role.
-# Not `all_sources`: the run time refusal of every grant would refuse that copy too.
-[[remove]]
-items = ["abl_000002", "abl_000003"]

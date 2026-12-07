@@ -42,7 +42,7 @@
       for _, l in ipairs({G.EQ_ICON, G.EQ_DOTS, G.EQ_YPAGE}) do
         if l ~= nil and Exists(l) then
           for k = 0, IC.icon_instances_max - 1 do
-            if Cmd(C.IS_OPEN, l, k) == true then
+            if Opened(l, k) == true then
               Cmd(C.VIS, l, k, false)
             end
           end

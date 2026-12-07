@@ -56,15 +56,15 @@ local TEXT = {
     no_free_copy = @crc:VictoryRoadDeluxe.SkillBoardNoFreeCopy@,
   },
 }
-local SOUND = {OK = 3848881948, MOVE = 541750771, DECIDE = 4235359837, BACK = 202039849, REFUSED = 2086672038, REMOVE = 2339718859}
+local SOUND = {OK = @crc:sy0000@, MOVE = 541750771, DECIDE = @crc:sy0010@, BACK = @crc:sy0006@, REFUSED = @crc:sy0003@, REMOVE = 2339718859}
 local ROW_NODE = {
-  TEXT = 456522680 --[[_text_item01]],
+  TEXT = @crc:_text_item01@,
   FONT = 1254616204,
   BASE = 970690259 --[[_item_list_base01]],
-  ICON = 303536660 --[[_icon_item_dmy01]],
+  ICON = @crc:_icon_item_dmy01@,
   KIND_ICON = 3515732558 --[[_icon_equip01]],
   KIND_TEXT = 3830297508 --[[_gtxt_item01]],
-  SECOND_SET = 3571920478 --[[_pos_list02]],
+  SECOND_SET = @crc:_pos_list02@,
   THIRD_SET = 2749374152 --[[_pos_list03]],
 }
 local L_PLATE = @crc:victoryroaddeluxe_skill_board_row_plate@
@@ -79,23 +79,23 @@ Board.PLATE_FOCUS_PAINT = "VictoryRoadDeluxe.skill_board.plate_focus"   -- the p
 local row_open = {}         -- list row -> whether it has opened
 local rows_covered = false
 Board.ROW_FOCUS_MESH = 155463921    -- _item_list_focus01, the list row's plain focus rectangle
-Board.PLATE_FOCUS_MESH = 148027488   -- _sp_list_focus01, the move plate's own focus frame (VRFW_UI.MovePlate FOCUS)
+Board.PLATE_FOCUS_MESH = @crc:_sp_list_focus01@   -- _sp_list_focus01, the move plate's own focus frame (VRFW_UI.MovePlate FOCUS)
 local L_DETAIL = @crc:team02_02_skill_detail_info@
 Board.MOVE_DETAIL_LAYER = L_DETAIL
 local L_LEVEL_LOCK = @crc:team13_26b_open_level_lock@
 local LEVEL_LOCK_NUMBERS = {2772869257, 4268123864}
 -- The game's aura detail windows by aura type, and the page that holds each type's description.
-local AURA_LAYER = {[0] = 2651268807 --[[keshin]], 395833588 --[[keshin armed]], 3679282495 --[[Mix-Max]],
+local AURA_LAYER = {[0] = 2651268807 --[[keshin]], 395833588 --[[keshin armed]], @crc:team00_30_aura_mixi_max_detail_info@ --[[Mix-Max]],
   576015315 --[[soul or totem]], 3635526425 --[[bond transform]], 1305553269 --[[awakening power]], 3131422953 --[[mode change]]}
 local AURA_DESCRIPTION_PAGE = {[0] = 2, 0, 1, 1, 0, 0, 0}
+-- The engine's named commands (filled at build). The commands only VRFW names (VRFW.commands) are read at their call
+-- sites: VRFW's patch files build VRFW.commands after this chunk's body runs (docs/framework/recipes.md).
 local MENU_COMMAND = {
-  TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, TEXT_ALPHA = @crc:CMND_SET_MENU_TEXT_ALPHA@, TEXT_VISIBLE = 2735666188,
-  FONT = 2333948100, MESH = @crc:CMND_SET_MESH_VISIBLE@, LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,
-  PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@, EXIST = @crc:CMND_IS_EXIST_LAYER@, IS_OPEN = @crc:CMND_IS_OPEN_LAYER@,
-  OPEN = @crc:CMND_OPEN_LAYER@, IS_VISIBLE = @crc:CMND_IS_LAYER_VISIBLE@, FOCUS_INDEX = 2603265800,
-  CURSOR = @crc:CMND_SET_CURSOR_LOCATOR@, FIRST_ROW_UP = 2559269762, PRIM_INDEX = @crc:CMND_SEARCH_PRIM_INDEX@,
-  NUMBER = 3609943765, NUMBER_VISIBLE = 1233047821, SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,
-  TEXT_GET = @crc:CMND_TEXT_GET@, OPEN_MENU = @crc:CMND_OPEN_MENU_OBJECT@, EXIST_MENU = @crc:CMND_IS_EXIST_MENU_OBJECT@,
+  TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, TEXT_ALPHA = @crc:CMND_SET_MENU_TEXT_ALPHA@,
+  MESH = @crc:CMND_SET_MESH_VISIBLE@, LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,
+  PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@, EXIST = @crc:CMND_IS_EXIST_LAYER@, OPEN = @crc:CMND_OPEN_LAYER@, IS_VISIBLE = @crc:CMND_IS_LAYER_VISIBLE@,
+  CURSOR = @crc:CMND_SET_CURSOR_LOCATOR@, PRIM_INDEX = @crc:CMND_SEARCH_PRIM_INDEX@, SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,
+  OPEN_MENU = @crc:CMND_OPEN_MENU_OBJECT@, EXIST_MENU = @crc:CMND_IS_EXIST_MENU@,
   SOUND = @crc:CMND_SND_PLAY_SE@,
 }
 local GREY = "[CGRAYOUT04]"
@@ -123,16 +123,9 @@ function Board.sound(name)
   funcLuaCommand(MENU_COMMAND.SOUND, SOUND[name] or SOUND.OK)
 end
 
---- The menu_text row `id` with <VALUE> replaced by `value`, or "" when the row is missing.
-function Board.text(id, value)
-  local s = VRFW.host.command(MENU_COMMAND.TEXT_GET, id)
-  if type(s) ~= "string" then
-    return ""
-  end
-  if value ~= nil then
-    s = s:gsub("<VALUE>", function() return tostring(value) end)
-  end
-  return s
+--- The menu_text row `id` with {1}, {2}... filled from the arguments, or "" when the row is missing.
+function Board.text(id, ...)
+  return VRFW.text_fold.fill_template(VRFW.host.text(id), ...)
 end
 
 local function read_board()
@@ -228,8 +221,8 @@ function Board.focused_row()
   if focus_layer == L_BTN then
     return nil
   end
-  local row = funcLuaMenuCommand(MENU_COMMAND.FOCUS_INDEX, L_ROW)
-  return type(row) == "number" and row >= 0 and row < Board.ROWS and row or nil
+  local row = VRFW.focus.get(L_ROW)
+  return row ~= nil and row < Board.ROWS and row or nil
 end
 
 local function half_text(format, move, selected)
@@ -243,7 +236,7 @@ end
 
 local function open_layer(layer, instance)
   instance = instance or 0
-  if funcLuaMenuCommand(MENU_COMMAND.EXIST, layer) and not funcLuaMenuCommand(MENU_COMMAND.IS_OPEN, layer, instance) then
+  if funcLuaMenuCommand(MENU_COMMAND.EXIST, layer) and not VRFW.host.layers.open(layer, instance) then
     funcLuaMenuCommand(MENU_COMMAND.OPEN, layer, instance)
   end
 end
@@ -279,7 +272,7 @@ local function draw_spirit_row()
   funcLuaMenuCommand(MENU_COMMAND.TEXT, L_ROW, ROW_NODE.TEXT, s, 0)
   funcLuaMenuCommand(MENU_COMMAND.TEXT_ALPHA, L_ROW, 0, ROW_NODE.TEXT, 1)
   funcLuaMenuCommand(MENU_COMMAND.MESH, L_ROW, ROW_NODE.BASE, true, 0)
-  funcLuaMenuCommand(MENU_COMMAND.TEXT_VISIBLE, L_ROW, ROW_NODE.TEXT, true, 0)
+  funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L_ROW, ROW_NODE.TEXT, true, 0)
 end
 
 -- A move row is the shared move plate on its own layer over the list row; the row's own text comes back when the plate fails.
@@ -294,7 +287,7 @@ local function draw_move_row(row)
     Board.log("row plate failed", row, VRFW.ids.hex_text(move), tostring(why))
   end
   funcLuaMenuCommand(MENU_COMMAND.MESH, L_ROW, ROW_NODE.BASE, not ok, row)
-  funcLuaMenuCommand(MENU_COMMAND.TEXT_VISIBLE, L_ROW, ROW_NODE.TEXT, not ok, row)
+  funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L_ROW, ROW_NODE.TEXT, not ok, row)
   if not ok then
     funcLuaMenuCommand(MENU_COMMAND.TEXT, L_ROW, ROW_NODE.TEXT, move ~= 0 and VRFW.ui_plates.move_plate.name(move) or "", row)
   end
@@ -405,14 +398,14 @@ local function show_level_lock(need, locked)
     return
   end
   open_layer(L_LEVEL_LOCK)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, 1517329426 --[[_pos_base01]], locked, 0)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, 3279539624 --[[_pos_base02]], not locked, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, @crc:_pos_base01@, locked, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, @crc:_pos_base02@, not locked, 0)
   funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_LEVEL_LOCK, 3335603165 --[[_pos_num01]], true, 0)
   for _, number in ipairs(LEVEL_LOCK_NUMBERS) do
     local index = funcLuaMenuCommand(MENU_COMMAND.PRIM_INDEX, L_LEVEL_LOCK, 0, number)
     if type(index) == "number" and index >= 0 then
-      funcLuaMenuCommand(MENU_COMMAND.NUMBER, L_LEVEL_LOCK, 0, index, need)
-      funcLuaMenuCommand(MENU_COMMAND.NUMBER_VISIBLE, L_LEVEL_LOCK, 0, number, true)
+      funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, L_LEVEL_LOCK, 0, index, need)
+      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L_LEVEL_LOCK, 0, number, true)
     end
   end
   funcLuaMenuCommand(MENU_COMMAND.LAYER_VISIBLE, L_LEVEL_LOCK, 0, true)
@@ -449,7 +442,7 @@ local function show_aura(move, team_info)
   end
   UpdateAuraSkillDetailInfo(move, chara, nil, team_info, page, true)
   funcLuaMenuCommand(MENU_COMMAND.MESH, layer, 443104220 --[[card frame]], false, 0)
-  funcLuaMenuCommand(MENU_COMMAND.MESH, layer, 1013569271 --[[_ai_use01]], false, 0)
+  funcLuaMenuCommand(MENU_COMMAND.MESH, layer, @crc:_ai_use01@, false, 0)
   funcLuaMenuCommand(MENU_COMMAND.LAYER_VISIBLE, layer, 0, true)
 end
 
@@ -547,7 +540,7 @@ function Board.show_focus()
   end
   local row = Board.focused_row()
   if row ~= nil then
-    funcLuaMenuCommand(MENU_COMMAND.CURSOR, L_ROW, 3313461902 --[[cursor]], row, Board.ROWS + 1)
+    funcLuaMenuCommand(MENU_COMMAND.CURSOR, L_ROW, @crc:cursor@, row, Board.ROWS + 1)
   end
   -- the Spirit / Mix row's half goes back to the Spirit half when the focus leaves the row
   if row ~= 0 and spirit_half ~= 0 then
@@ -577,7 +570,7 @@ local card_pieces = {}
 --- CMND_SET_LAYER_LOCAL_POS is then in the card's pixels from the card's free attach point (y up).
 function Board.hang_on_card(layer)
   card_pieces[layer] = true
-  if funcLuaMenuCommand(MENU_COMMAND.EXIST, L_CARD_LARGE) and funcLuaMenuCommand(MENU_COMMAND.IS_OPEN, L_CARD_LARGE, 0) then
+  if funcLuaMenuCommand(MENU_COMMAND.EXIST, L_CARD_LARGE) and VRFW.host.layers.open(L_CARD_LARGE, 0) then
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, L_CARD_LARGE, 0, layer, true)
   end
 end
@@ -596,6 +589,15 @@ function Board.refresh()
   Board.draw_rows()
   update_chara_status()
   Board.show_focus()
+end
+
+--- The shown player wears another card look (VRFW.card_style.on_look_change, parts/card_skin_button.lua): his card, the
+--- header plate (its band and rarity title, VRFW.card_style.header_band) and the personal plate behind it are drawn
+--- again in the new look, once, on the wear.
+function Board.look_changed()
+  update_chara_card()
+  update_chara_status()
+  swap_plate_texture(Board.chara())
 end
 
 function Board.player_changed()
@@ -640,9 +642,18 @@ local function refuse()
   Board.sound("REFUSED")
 end
 
+--- Whether menu `menu` exists: VRFW.menu.presence keeps the answer until a menu opens or closes somewhere, so a wait for
+--- a child menu sends no game command in the frames nothing changes.
+function Board.menu_exists(menu)
+  return VRFW.menu.presence.ask(MENU_COMMAND.EXIST_MENU, menu)
+end
+
 --- Opens menu `menu` over the board and waits until it is closed (inside the action coroutine); the board takes no input meanwhile and the focused row keeps the focus.
 --- With `held` (a function), the wait also ends while the menu is still open once held() answers true: the menu stays
---- on screen over the board, which resumes in the same step (no frame drawn), and true is answered.
+--- on screen over the board as a cover and true is answered; the board stays hidden and stopped under it until
+--- Board.close_cover gives it back (the creation flow's bank opens over the cover, never over the board). Showing the
+--- board here opened its layers again under the cover: its move plates drew over the list and its 3D model was built
+--- again after the bank had hidden the old one, behind the bank (owner 2026-12-06).
 function Board.open_child_menu(menu, held)
   local row = Board.focused_row()
   VRFW.menu_input.set(Board.MENU, false)
@@ -657,29 +668,35 @@ function Board.open_child_menu(menu, held)
   funcLuaCommand(MENU_COMMAND.OPEN_MENU, menu, menu)
   coroutine.yield()
   local still_open = false
-  while funcLuaMenuCommand(MENU_COMMAND.EXIST_MENU, menu) do
+  while Board.menu_exists(menu) do
     if held ~= nil and held() then
       still_open = true
       break
     end
     coroutine.yield()
   end
-  funcLuaMenuCommand(VRFW.commands.MENU_SHOW_RESUME, Board.MENU)
-  if not still_open then
-    coroutine.yield()
+  if still_open then
+    Board.under_cover = true
+    return true
   end
-  return still_open
+  funcLuaMenuCommand(VRFW.commands.MENU_SHOW_RESUME, Board.MENU)
+  coroutine.yield()
+  return false
 end
 
---- Closes menu `menu` left open over the board (Board.open_child_menu with `held`) and waits until it is gone; nothing
---- when it is closed already.
+--- Closes menu `menu` left open over the board (Board.open_child_menu with `held`) and waits until it is gone (nothing
+--- to close when it is gone already, as when the creation flow's bank closed it), then shows and resumes the board the
+--- cover kept hidden.
 function Board.close_cover(menu)
-  if menu == nil or not funcLuaMenuCommand(MENU_COMMAND.EXIST_MENU, menu) then
-    return
+  if menu ~= nil and Board.menu_exists(menu) then
+    funcLuaCommand(VRFW.commands.CLOSE_MENU_OBJECT, menu)
+    while Board.menu_exists(menu) do
+      coroutine.yield()
+    end
   end
-  funcLuaCommand(VRFW.commands.CLOSE_MENU_OBJECT, menu)
-  while funcLuaMenuCommand(MENU_COMMAND.EXIST_MENU, menu) do
-    coroutine.yield()
+  if Board.under_cover then
+    Board.under_cover = false
+    funcLuaMenuCommand(VRFW.commands.MENU_SHOW_RESUME, Board.MENU)
   end
 end
 
@@ -810,9 +827,9 @@ function Board.setup_layer(layer, instance)
   elseif layer == L_ROW then
     funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_ROW, ROW_NODE.SECOND_SET, false, instance)
     funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L_ROW, ROW_NODE.THIRD_SET, false, instance)
-    funcLuaMenuCommand(MENU_COMMAND.FONT, L_ROW, instance, ROW_NODE.TEXT, ROW_NODE.FONT)
+    funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L_ROW, instance, ROW_NODE.TEXT, ROW_NODE.FONT)
     if instance == 0 then
-      funcLuaMenuCommand(MENU_COMMAND.FIRST_ROW_UP, layer, 3407457192 --[[CMD_FCS_BACK]], false)
+      funcLuaMenuCommand(VRFW.commands.FOCUS_KEY_ENABLE, layer, 3407457192 --[[CMD_FCS_BACK]], false)
     end
     return true
   elseif plate_wanted[layer] ~= nil then
@@ -848,13 +865,12 @@ function Board.open_layer(layer, instance)
   return false
 end
 
--- The layers hung on the list rows that the script opens itself: the move plates, the second and third badge slots over
--- them (Interface/Menus/SkillBoard/move_badge_slots.toml) and the Mix half's level lock (row 0 only). Plate instance 0 is the
--- Spirit half's level lock (parts/spirit_row.lua), the other plates are the move rows'.
+-- The layers hung on the list rows that the script opens itself: the move plates and the Mix half's level lock (row 0
+-- only). Plate instance 0 is the Spirit half's level lock (parts/spirit_row.lua), the other plates are the move rows'.
+-- The second and third badge slots over the plates (Interface/Menus/SkillBoard/move_badge_slots.toml) open and close
+-- with the screen (their layer group): opened here by hand they stayed outside the screen's close (2026-12-04).
 local ROW_HUNG_LAYERS = {
   {layer = L_PLATE, first = 0},
-  {layer = @crc:victoryroaddeluxe_badge_slot2_board@, first = 1},
-  {layer = @crc:victoryroaddeluxe_badge_slot3_board@, first = 1},
 }
 
 --- Opens every layer instance hung on a list row before the list makes its rows (run from the screen base's setup,
@@ -862,7 +878,7 @@ local ROW_HUNG_LAYERS = {
 --- row's own open, the plates were set up after the rows had shown, so the board's first frames showed every slot empty
 --- and the plates popped in together (owner bug 2026-11-24). Opened here, each instance is ready when its row opens and
 --- the row's fill paints it in that same call, as a retail row draws its move in its own open. Each instance stays
---- hidden until its row shows (sync_plate, VRFW.move_badges.sync_own_slot).
+--- hidden until its row shows (sync_plate); the badge slots, opened with the screen, likewise (VRFW.move_badges.sync_own_slot).
 function Board.open_row_layers()
   for _, hung in ipairs(ROW_HUNG_LAYERS) do
     for row = hung.first, Board.ROWS - 1 do

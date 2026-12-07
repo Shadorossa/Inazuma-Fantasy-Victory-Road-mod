@@ -4,8 +4,8 @@
 -- super-tactics widget with one plate per direct entry of the plates slot (CMND_VRFW_XSLOT_ENTRIES): the move's name, its
 -- type icon, the input glyph, the reason or cost pill, the portrait of the aura's character or partner and the change
 -- mode's cooldown bar. Layers: Interface/Menus/Spirit/spirit_hud.toml; places: options.toml [config.transform_cross].
--- A slot that declares [list] gets the aura list instead: the same plates as a column of cards right of the LB super-tactics
--- widget, shown exactly while the retail technique menu is shown (its own open and close events, reported to the list through
+-- A slot that declares [list] gets the aura list instead: the same plates as a column of cards left of the retail technique
+-- page (RB), shown exactly while the retail technique menu is shown (its own open and close events, reported to the list through
 -- CMND_VRFW_XSLOT_LIST_SHOW), four fixed rows (an empty row keeps its place), each card's border filling while its chord is
 -- held (places: [config.aura_list], border: [config.aura_border]).
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
@@ -75,18 +75,18 @@ function VictoryRoadDeluxe.spirit_card.header(A, skill, name, inst)
   inst = inst or 0
   local band = VictoryRoadDeluxe.spirit_card.band(skill)
   if band ~= nil then
-    funcLuaMenuCommand(558735651, A, VictoryRoadDeluxe.spirit_card.TEX_T30, band, 1716659057 --[[fs_base01]], 0, inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, VictoryRoadDeluxe.spirit_card.TEX_T30, band, 1716659057, 0, inst)
   end
-  funcLuaMenuCommand(3405944500, A, 734954092 --[[_fs_base01]], true, inst)
+  funcLuaMenuCommand(3405944500, A, 734954092, true, inst)
   local t = VictoryRoadDeluxe.spirit_card.aura_type(skill)
   local icon = t ~= nil and VictoryRoadDeluxe.spirit_card.TYPE_ICON[t] or nil
   if icon ~= nil then
-    funcLuaMenuCommand(558735651, A, 2320109963 --[[icon_common.g4tx]], icon, 4285917355 --[[icon_fs_area_dmy01]], 0, inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, 2320109963 --[[icon_common.g4tx]], icon, 4285917355, 0, inst)
   end
-  funcLuaMenuCommand(3405944500, A, 1605611365 --[[_icon_fs_area_dmy01]], icon ~= nil, inst)
+  funcLuaMenuCommand(3405944500, A, 1605611365, icon ~= nil, inst)
   if type(name) == "string" then
-    funcLuaMenuCommand(1083631230, A, 2915321899 --[[_text_fs01]], name, inst)
-    funcLuaMenuCommand(2735666188, A, 2915321899, true, inst)
+    funcLuaMenuCommand(1083631230, A, 2915321899, name, inst)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, A, 2915321899, true, inst)
   end
   return icon
 end
@@ -129,7 +129,7 @@ function VictoryRoadDeluxe.spirit_card.mc_get(chara, skill)
   local m = {chara = pchara or 0, phdl = type(phdl) == "number" and phdl or 0}
   -- Keeps the text that says a change gives no swap while its partner is in the base's team (empty when the rule allows it).
   m.in_team_text = type(in_team) == "string" and in_team or ""
-  local okk, face = VRFW.host.try_command(347353059, pparam)
+  local okk, face = VRFW.host.try_command(VRFW.commands.PARAM_TO_CHARA, pparam)
   m.face = (okk and type(face) == "number" and face ~= 0) and face or m.chara
   local okn, a, b = VRFW.host.try_command(4060384944, m.chara, 10)
   m.name = (okn and type(b) == "string" and b) or (okn and type(a) == "string" and a) or nil
@@ -148,37 +148,51 @@ end
 
 VictoryRoadDeluxe.spirit_card.CHR_MESH, VictoryRoadDeluxe.spirit_card.CHR_SLOT = 478320441, 3237726902
 VictoryRoadDeluxe.spirit_card.FS_MESH, VictoryRoadDeluxe.spirit_card.FS_SLOT = 2449339029, 1051570875
-function VictoryRoadDeluxe.spirit_card.partner(A, face, ctx, inst)
+-- The portrait meshes of a card layer: the team00_30 window's two faces (aura art, partner), or one `frame` = {mesh, slot}
+-- for both (a plate's own portrait object).
+local function portrait_meshes(frame)
+  local C = VictoryRoadDeluxe.spirit_card
+  if frame ~= nil then
+    return {own = frame, partner = frame, all = {frame}}
+  end
+  local chr, fs = {mesh = C.CHR_MESH, slot = C.CHR_SLOT}, {mesh = C.FS_MESH, slot = C.FS_SLOT}
+  return {own = nil, partner = chr, all = {fs, chr}}
+end
+
+function VictoryRoadDeluxe.spirit_card.partner(A, face, ctx, inst, frame)
   inst = inst or 0
-  funcLuaMenuCommand(4176779611 --[[clear face icon]], A, inst, VictoryRoadDeluxe.spirit_card.FS_SLOT)
-  funcLuaMenuCommand(4176779611 --[[clear face icon]], A, inst, VictoryRoadDeluxe.spirit_card.CHR_SLOT)
-  funcLuaMenuCommand(3405944500 --[[MESH_VISIBLE]], A, VictoryRoadDeluxe.spirit_card.FS_MESH, false, inst)
+  local meshes = portrait_meshes(frame)
+  for _, m in ipairs(meshes.all) do
+    funcLuaMenuCommand(VRFW.commands.MODEL_SLOT_RESET, A, inst, m.slot)
+    funcLuaMenuCommand(3405944500, A, m.mesh, false, inst)
+  end
   if face == nil or face == 0 then
-    funcLuaMenuCommand(3405944500, A, VictoryRoadDeluxe.spirit_card.CHR_MESH, false, inst)
     return false
   end
+  local to = meshes.partner
   VRFW.host.try_command(2996279796, ctx or "plate_page", face)
-  local has = funcLuaMenuCommand(2208175668 --[[has a miximax face icon]], face)
+  local has = funcLuaMenuCommand(VRFW.commands.HAS_MIX_ART --[[has a miximax face icon]], face)
   -- VRFW.face_icon shows the mesh once the texture has loaded, so the cleared slot's white fill never shows.
-  VRFW.face_icon.forget(A, inst, VictoryRoadDeluxe.spirit_card.CHR_MESH)
-  VRFW.face_icon.face(A, inst, face, VictoryRoadDeluxe.spirit_card.CHR_MESH, VictoryRoadDeluxe.spirit_card.CHR_SLOT,
-    has and {art = 12} or nil)
+  VRFW.face_icon.forget(A, inst, to.mesh)
+  VRFW.face_icon.face(A, inst, face, to.mesh, to.slot, has and {art = 12} or nil)
   VictoryRoadDeluxe.spirit_card.log("partner", tostring(A), tostring(face), tostring(has))
   return true
 end
 
 VictoryRoadDeluxe.spirit_card.FACE_BY_TYPE = {[0] = {2449339029, 1051570875, 8}, [1] = {2449339029, 1051570875, 8},
   [2] = {478320441, 3237726902, 12}, [3] = {2449339029, 1051570875, 14}}
--- Draws the portrait of an aura card; with `rules.partner_frame` an aura's own face takes the partner's frame (mesh, size, crop).
+-- Draws the portrait of an aura card; `rules.frame` = {mesh, slot} draws every face (aura art or partner) on that one mesh.
 function VictoryRoadDeluxe.spirit_card.portrait(A, skill, fusion, mc, ctx, inst, rules)
   inst = inst or 0
-  funcLuaMenuCommand(3405944500, A, VictoryRoadDeluxe.spirit_card.FS_MESH, false, inst)
-  funcLuaMenuCommand(3405944500, A, VictoryRoadDeluxe.spirit_card.CHR_MESH, false, inst)
-  funcLuaMenuCommand(4176779611 --[[clear face icon]], A, inst, VictoryRoadDeluxe.spirit_card.FS_SLOT)
-  funcLuaMenuCommand(4176779611 --[[clear face icon]], A, inst, VictoryRoadDeluxe.spirit_card.CHR_SLOT)
+  local frame = rules ~= nil and rules.frame or nil
+  local meshes = portrait_meshes(frame)
+  for _, m in ipairs(meshes.all) do
+    funcLuaMenuCommand(3405944500, A, m.mesh, false, inst)
+    funcLuaMenuCommand(VRFW.commands.MODEL_SLOT_RESET, A, inst, m.slot)
+  end
   local partner = (fusion ~= nil and fusion.face) or (mc ~= nil and mc.face) or nil
   if fusion ~= nil or mc ~= nil then
-    VictoryRoadDeluxe.spirit_card.partner(A, partner, ctx, inst)
+    VictoryRoadDeluxe.spirit_card.partner(A, partner, ctx, inst, frame)
     return partner
   end
   local t = VictoryRoadDeluxe.spirit_card.aura_type(skill)
@@ -186,8 +200,8 @@ function VictoryRoadDeluxe.spirit_card.portrait(A, skill, fusion, mc, ctx, inst,
   local okc, cid = funcLuaCommand(VictoryRoadDeluxe.spirit_card.SKILL_INFO, skill, 17)
   if okc and cid ~= nil and cid ~= 0 and face ~= nil then
     local mesh, slot = face[1], face[2]
-    if rules ~= nil and rules.partner_frame then
-      mesh, slot = VictoryRoadDeluxe.spirit_card.CHR_MESH, VictoryRoadDeluxe.spirit_card.CHR_SLOT
+    if meshes.own ~= nil then
+      mesh, slot = meshes.own.mesh, meshes.own.slot
     end
     -- VRFW.face_icon shows the mesh once the texture has loaded.
     VRFW.face_icon.forget(A, inst, mesh)
@@ -226,16 +240,16 @@ end
 function VictoryRoadDeluxe.spirit_card.peg_look(L, inst, on, kind)
   local sp = on and kind == 2
   local c = on and (sp and VictoryRoadDeluxe.spirit_card.SP_RGB or VictoryRoadDeluxe.spirit_card.PEG_RGB) or VictoryRoadDeluxe.spirit_card.TENS_RGB
-  local ok1, r1 = VRFW.host.try_menu_command(558735651, L, VictoryRoadDeluxe.spirit_card.TEAM02, on and (sp and 531158437 or 555776351) or CALC_CRC("tension_on01"),
+  local ok1, r1 = VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, on and (sp and 531158437 or 555776351) or CALC_CRC("tension_on01"),
     CALC_CRC("tension_on01"), 0, inst)
-  local ok2, r2 = VRFW.host.try_menu_command(558735651, L, VictoryRoadDeluxe.spirit_card.TEAM02, on and (sp and 1218421198 or 2923724841) or CALC_CRC("gtxt_t01"),
+  local ok2, r2 = VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, on and (sp and 1218421198 or 2923724841) or CALC_CRC("gtxt_t01"),
     CALC_CRC("gtxt_t01"), 0, inst)
   VictoryRoadDeluxe.spirit_card.PEG_LOGS = (VictoryRoadDeluxe.spirit_card.PEG_LOGS or 0) + 1
   if on and VictoryRoadDeluxe.spirit_card.PEG_LOGS <= 8 then
     VictoryRoadDeluxe.spirit_card.log("peg look", string.format("layer %s inst %s kind %s squares %s/%s T %s/%s", tostring(L), tostring(inst),
       tostring(kind), tostring(ok1), tostring(r1), tostring(ok2), tostring(r2)))
   end
-  VRFW.host.try_menu_command(558735651, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_tension01"), CALC_CRC("gtxt_tension01"), 0, inst)
+  VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_tension01"), CALC_CRC("gtxt_tension01"), 0, inst)
   funcLuaMenuCommand(3405944500, L, CALC_CRC("_gtxt_tension01"), not on, inst)
   funcLuaMenuCommand(3405944500, L, CALC_CRC("_tension_off01"), not on, inst)
   funcLuaMenuCommand(3405944500, L, CALC_CRC("_gtxt_t01"), true, inst)
@@ -248,7 +262,7 @@ function VictoryRoadDeluxe.spirit_card.peg_look(L, inst, on, kind)
 end
 
 function VictoryRoadDeluxe.spirit_card.peg_pool(L, peg)
-  VRFW.host.try_menu_command(558735651, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_cmd_at01"), CALC_CRC("gtxt_cmd_at01"), 0, 0)
+  VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_cmd_at01"), CALC_CRC("gtxt_cmd_at01"), 0, 0)
   VRFW.host.try_menu_command(855211291, L, 0, 2223127589, 1, 1, 1)
 end
 
@@ -275,22 +289,17 @@ end
 
 -- Shows the badge on rules.layer when `chara` can wear an armour with keshin `skill`, else hides it.
 -- rules.band = {x, top, w, h} of the card's band in the badge layer's frame; rules.scale (default 1) and rules.prio
--- (draw priority, optional). Returns the badge point {x, y} when shown, else nil.
+-- (draw priority, optional); rules.show(layer, inst, on) shows or hides the badge instance (the screen's own layer
+-- state: the layer opens with its screen). Returns the badge point {x, y} when shown, else nil.
 function VictoryRoadDeluxe.spirit_card.armour_mark(skill, chara, rules)
   local T = rules.layer
   if T == nil or funcLuaMenuCommand(VictoryRoadDeluxe.spirit_card.EXIST_LAYER, T) ~= true then
     return nil
   end
   local armour = VictoryRoadDeluxe.spirit_card.keshin_armour(skill, chara)
-  local open = funcLuaMenuCommand(2640875187, T, 0)
   if armour == 0 then
-    if open then
-      funcLuaMenuCommand(711242136, T, 0, false)
-    end
+    rules.show(T, 0, false)
     return nil
-  end
-  if not open then
-    funcLuaMenuCommand(629267548, T, 0)
   end
   local b, s = rules.band, rules.scale or 1
   local at = {b[1] + b[3] * s / 2, b[2] - b[4] * s}
@@ -301,7 +310,7 @@ function VictoryRoadDeluxe.spirit_card.armour_mark(skill, chara, rules)
   if rules.prio ~= nil then
     VRFW.host.try_menu_command(1491630496, T, 0, rules.prio, true)
   end
-  funcLuaMenuCommand(711242136, T, 0, true)
+  rules.show(T, 0, true)
   VictoryRoadDeluxe.spirit_card.log("armour badge", string.format("%08X", skill or 0), tostring(armour),
     string.format("%.1f", at[1]), string.format("%.1f", at[2]))
   return at
@@ -309,6 +318,13 @@ end
 local HyperButtonLayer = 444446249 --[[soccer08_10_cmd_act_hiper_slot]]
 -- The attach row of each plate instance on the ring (Interface/Menus/Spirit/spirit_hud.toml).
 local PLATE_ATTACH = {3516142263, 1218265869, 1067086747, 2717836856}
+-- The pill word of a usable aura list card whose entry is pressed by holding its chord: «Hold» alone, or «Hold» with the
+-- technique's cost (`{1}`). Read once (nil until the first use).
+local HoldWord = {
+  alone = 675784331,
+  with_cost = 3283949138,
+  texts = nil,
+}
 -- Each entry of the transformation cross (in the order the mod declares its direct entries) has a plate instance.
 local ENTRY_COUNT = 4
 local ENTRY_LAST = ENTRY_COUNT - 1
@@ -348,7 +364,7 @@ local TacticsPlate = {
   on = false,     -- the plates are drawn in it: the skin, except for the aura list, whose cards wear their aura kind's plate
   layer = 2958247108,
   attach = {2841443714, 810921016, 1196596398, 3644197133},
-  name = 625330766 --[[_text_cmd01]],
+  name = 625330766,
   icon = 2424767532 --[[_icon_tactics_dmy01]],
   icon_slot = 809583586 --[[icon_tactics_dmy01]],
   grayout = 3412960572 --[[_cmd_base_t_grayout01]],
@@ -361,18 +377,22 @@ local TacticsPlate = {
 -- existing entry. A closed menu draws nothing, so the HUD shows only the retail widgets.
 -- Its places are the part's [config.transform_cross], read through CMND_VRFW_CONFIG_GET (nil until then).
 Hud.TRANSFORM_CROSS = nil
--- The aura list (the slot's [list], docs/framework/extra-slot.md §7.8.2): a column of cards right of the LB super-tactics widget,
+-- The aura list (the slot's [list], docs/framework/extra-slot.md §7.8.2): a column of cards left of the retail technique page,
 -- one fixed row per direct entry (an entry with nothing for the player leaves its row empty), shown with the retail technique
 -- menu; holding an entry's chord (RB + its D-pad direction) fills its card's border and presses it when full. `on` = the slot
--- declares the list; its places are the part's [config.aura_list] (`place`, nil until read); `anchor` is the screen centre of
--- the retail super-tactics widget, read when the technique menu opens (x from the left, y from the top); `holding` is the
+-- declares the list; its places are the part's [config.aura_list] (`place`, nil until read); `anchor` is the technique page's
+-- left end (x) and the height of its rows' centre (y), screen layout units from the left and the top, read once per opening of
+-- the technique menu at the frame after its open event (`anchor_at`, the tick from which it is read: the page's own place and
+-- scale, written by the game and Basic QOL in that event, are in the layer's global transform from then on); `holding` is the
 -- entry being held (-1 = none), `progress` its hold (0..1), `fired` whether the hold pressed it.
-Hud.list = {on = false, open = false, holding = -1, progress = 0, fired = false, place = nil, failed = false, anchor = nil}
+Hud.list = {on = false, open = false, holding = -1, progress = 0, fired = false, place = nil, failed = false, anchor = nil, anchor_at = nil}
 -- The retail technique menu (soccer_command_action_menu_inc): SetupSkillCmdInfo shows its rows while the technique mode is on
 -- (UpdateAnimeMoveOffsetCmdBase(true): RB held in open play), the player's command mode runs (IsEnableExecCharaCmdMode) or a
 -- battle asks for them (OnUpdateCtrlCharaBaseCommandActionInfo: (a3 or a4) and a5 == false). `reported` is the last open state
 -- sent to the list; the LB tactics menu (`tactics`) takes the screen from both.
 Hud.tech = {mode = false, battle = false, open = false, tactics = false, reported = nil}
+-- The menu event that tells the open state of the technique menu to the match HUD (1 open, 0 closed).
+Hud.TECH_MENU_EVENT = "VictoryRoadDeluxe.technique_menu"
 local CROSS_DIRECTION_NAME = {[1] = "up", [2] = "left", [3] = "right", [4] = "down"}
 local spirit_cross = {held = false, tactics_ring_hidden = false, reasons = nil, logged = {}, ring = {}, fit = {}, pill = {}, rows = {}, row_count = 0, config_failed = false, rects_logged = false, measure_logged = false}
 -- The ring, a copy of the retail super-tactics widget (Interface/Menus/Spirit/spirit_hud.toml).
@@ -401,7 +421,7 @@ local RING_ICONS = {
 }
 -- The two text layers of a plate (frozen built objects): layer, attach row on the plate, the text node it shows.
 local CAPTION_LEFT_TEXT, CAPTION_PILL_TEXT = 950238781, 2712285063
-local CAPTION_PILL_BAND = 2605774483 --[[_pw_guide01]]
+local CAPTION_PILL_BAND = 2605774483
 local CAPTION_TEXTS = {CAPTION_LEFT_TEXT, CAPTION_PILL_TEXT}
 local PillLayer, NameLayer = 471764223, 3255596046
 local CAPTION_PILL, CAPTION_NAME = 1, 2
@@ -418,9 +438,10 @@ local CROSS_REASON_ROWS = {
   [8] = "VictoryRoadDeluxe.spirit_cross_why_locked", [9] = "VictoryRoadDeluxe.spirit_cross_why_group", [10] = "VictoryRoadDeluxe.spirit_cross_why_limit",
   [12] = "VictoryRoadDeluxe.spirit_cross_why_limit", [13] = "VictoryRoadDeluxe.spirit_cross_why_limit", [14] = "VictoryRoadDeluxe.spirit_cross_why_armour",
   [15] = "VictoryRoadDeluxe.spirit_cross_why_locked", [16] = "VictoryRoadDeluxe.spirit_cross_why_locked", [17] = "VictoryRoadDeluxe.spirit_cross_why_duel",
+  [19] = "VictoryRoadDeluxe.spirit_cross_why_furor",
 }
 local CROSS_REASON_IDS = {
-  ["VictoryRoadDeluxe.spirit_cross_why_not_now"] = 2456688108, ["VictoryRoadDeluxe.spirit_cross_why_tension"] = 1372312810,
+  ["VictoryRoadDeluxe.spirit_cross_why_not_now"] = 2456688108, ["VictoryRoadDeluxe.spirit_cross_why_tension"] = 1372312810, ["VictoryRoadDeluxe.spirit_cross_why_furor"] = 1476995461,
   ["VictoryRoadDeluxe.spirit_cross_why_cost"] = 3676228176, ["VictoryRoadDeluxe.spirit_cross_why_wait"] = 3201752393,
   ["VictoryRoadDeluxe.spirit_cross_why_locked"] = 1689486527,
   ["VictoryRoadDeluxe.spirit_cross_why_group"] = 2992870232, ["VictoryRoadDeluxe.spirit_cross_why_limit"] = 2687844349,
@@ -442,8 +463,7 @@ local function HyperButtonReasonWord(reason, page)
   end
   local word = spirit_cross.reasons[row]
   if word == nil then
-    local ok, text = VRFW.host.try_command(4074371074, CROSS_REASON_IDS[row])
-    word = (ok and type(text) == "string") and text or ""
+    word = VRFW.host.text(CROSS_REASON_IDS[row])
     spirit_cross.reasons[row] = word
   end
   return word
@@ -484,6 +504,7 @@ function Hud.setup_layer(a1, a2)
     -- The card itself is the instance's paint (VRFW.paint), which runs again right after this setup.
     spirit_ho_set[a2 + 1] = nil
     Hud.border.swapped[a2 + 1], Hud.border.drawn[a2 + 1], Hud.border.progress[a2 + 1] = false, false, 0
+    Hud.border.press[a2 + 1] = 0   -- a set-up layer draws its art in its own colour
     if a2 == spirit_cd.inst then
       spirit_cd.swapped, spirit_cd.shown, spirit_cd.geo = false, nil, nil   -- a set-up layer has its retail sprite back
     end
@@ -501,7 +522,7 @@ function Hud.setup_layer(a1, a2)
     VRFW.host.try_menu_command(711242136, a1, a2, false)
   elseif a1 == RingLayer then
     -- The ring starts like the retail widget (its «active» animation), hidden until the aura menu opens.
-    VRFW.host.try_menu_command(3781155141, a1, a2, 1260321794 --[[active]], 0, 365840886)
+    VRFW.host.try_menu_command(3781155141, a1, a2, 1260321794, 0, 365840886)
     VRFW.host.try_menu_command(711242136, a1, a2, false)
     spirit_cross.ring = {}
     hyperButtonPos = -1
@@ -516,6 +537,17 @@ local function HyperButtonSetPos()
   for i = 1, #TacticsPlate.attach do
     VRFW.host.try_menu_command(1774843228, RingLayer, 0, TacticsPlate.attach[i], true)
   end
+end
+
+-- Returns the pill word of a card pressed by holding its chord: «Hold», or «Hold» with `cost` when the entry shows a cost.
+local function HoldPillWord(cost)
+  if HoldWord.texts == nil then
+    HoldWord.texts = {alone = VRFW.host.text(HoldWord.alone), with_cost = VRFW.host.text(HoldWord.with_cost)}
+  end
+  if cost == nil then
+    return HoldWord.texts.alone
+  end
+  return (string.gsub(HoldWord.texts.with_cost, "{1}", function() return tostring(cost) end))
 end
 
 local function HyperButtonInfo(skill, what)
@@ -538,31 +570,43 @@ local HYPER_SUB_TEXTURE = 3992937973 --[[icon_sp_sub_dmy01]]
 -- The widget's placeholder meshes at the plate's right end, white boxes when left visible
 local function HyperButtonHideDummies(L, inst, face)
   funcLuaMenuCommand(3405944500, L, HYPER_SUB_MESH, false, inst)   -- face: own layer
-  funcLuaMenuCommand(3405944500, L, 365666709 --[[_num_at_cmd_dmy01]], false, inst)
-  funcLuaMenuCommand(3405944500, L, 563708378 --[[_gtxt_cmd_at01]], false, inst)
+  funcLuaMenuCommand(3405944500, L, 365666709, false, inst)
+  funcLuaMenuCommand(3405944500, L, 563708378, false, inst)
 end
--- The card's portrait at the band's right end, inside the band
+-- The card's portrait at the band's right end: the retail move plate's own portrait object
+-- (soccer08_10_p5_aura_skill_chara_icon, Menus/spirit_hud.toml): a 156 x 156 face quad whose mask (cmd_chr_msk01) shows
+-- only its 52 high middle strip. The graft scales it evenly so that strip is the card's band
+-- ([config.transform_cross] portrait_top .. portrait_bottom), so the face fills the card and stays clipped to it.
 local HyperChara = 1501547018 --[[cr_hiper_chr_icon]]
-local HYPER_CHARA_ATTACH = 3531792463 --[[cr_hiper_chr01_r: its attach row on the plate]]
-local HYPER_CHARA_HIDE = {734954092 --[[_fs_base01]], 1605611365 --[[_icon_fs_area_dmy01]]}
-local HYPER_CHARA_TEXT = 2915321899
-local HYPER_CHARA_FACE = 478320441 --[[_icon_chr_dmy01: the portrait quad (spirit_card.CHR_MESH)]]
+local HYPER_CHARA_ATTACH = 3531792463 --[[cr_hiper_chr01_r: its attach row on the plate (the band's top right corner)]]
+-- The retail shadow under the face, wider than the card: hidden; its joint (top left corner) is measured by Hud.face_fit.
+local PORTRAIT_SHADOW = 3394247087
+local PORTRAIT_SHADOW_Y = 28                    -- that joint's height over the layer origin (layout, y up)
+local PORTRAIT_FACE_R = 78                      -- right end of the face quad _cmd_chr_dmy01 (layout)
+local PORTRAIT_WINDOW_H = 52                    -- height of the mask's window, centred on the layer origin (layout)
 Hud.FACE_H = 52
 Hud.FACE_DX, Hud.FACE_DY = 0, 0   -- extra shift of the card's band corner (plate layer units)
--- The card layer's band _fs_base01 (layout): right end, top, height (y up).
-local HYPER_CHARA_BAND_R, HYPER_CHARA_BAND_TOP, HYPER_CHARA_BAND_H = 457, 160, 88.15
 local spirit_chr_logs = 0
--- Plate band constants: the band quad (layout top 160, 88.15 high) is scaled to the plate's painted band (_cmd_base_sp01).
+-- The plate's painted band (_cmd_base_sp01): its joint's height over _pos_base01 and the band's half height.
 local PLATE_BASE, PLATE_BASE_Y, PLATE_BAND = 4282364172 --[[_cmd_base_sp01]], 28, 26
-local HYPER_CHARA_BASE = 734954092 --[[_fs_base01]]
 local POSITION_BASE = 1517329426
--- The portrait fit of each plate instance.
+-- The portrait fit of each plate instance: scale fix and vertical shift from the measured layers (Hud.face_fit).
 local spirit_face = {}
 for entry = 1, ENTRY_COUNT do
   spirit_face[entry] = {fix = 1, dy = 0}
 end
--- A spirit's own face sits in the frame of the Mix-Max partner's face.
-local PLATE_PORTRAIT_RULES = {partner_frame = true}
+-- Every face of a plate (aura art or partner) goes on the portrait object's one face quad.
+local PLATE_PORTRAIT_RULES = {frame = {mesh = 2642084783, slot = 841696129}}
+
+-- The portrait's window on the card ([config.transform_cross], plate units from the plate's origin, y up): its top, its bottom
+-- and its room from the band's right end. Nil until the config is read.
+local function portrait_fit()
+  local place = Hud.TRANSFORM_CROSS
+  if place == nil then
+    return nil
+  end
+  return place.portrait_top, place.portrait_bottom, place.portrait_inset
+end
 
 function Hud.plate_face_hide(inst)
   VRFW.host.try_menu_command(711242136, HyperChara, inst, false)
@@ -574,29 +618,22 @@ end
 local function HyperButtonPlateFacePlace(inst)
   VRFW.host.try_menu_command(1774843228, HyperButtonLayer, inst, HYPER_CHARA_ATTACH, true)
   local fc = spirit_face[inst + 1]
-  local k = Hud.FACE_H / HYPER_CHARA_BAND_H * (Hud.PLATE_SCALE or 1) * fc.fix
+  local top, bottom, inset = portrait_fit()
+  if top == nil then
+    return
+  end
+  -- One plate unit in the attach row's units; the mask window becomes the portrait window's height, scaled evenly (the
+  -- art keeps its aspect, the mask crops it), the face quad's right end inset plate units left of the band's, the mask
+  -- window's centre on the portrait window's centre (the attach row is the band's top, Hud.FACE_H / 2 over the origin).
+  local unit = (Hud.PLATE_SCALE or 1) * fc.fix
+  local k = (top - bottom) / PORTRAIT_WINDOW_H * unit
   funcLuaMenuCommand(3778714801, HyperChara, k, k, 1, inst)
-  funcLuaMenuCommand(1389957207, HyperChara, Hud.FACE_DX - HYPER_CHARA_BAND_R * k,
-    Hud.FACE_DY - HYPER_CHARA_BAND_TOP * k + fc.dy, 0, inst)
-  for i = 1, #HYPER_CHARA_HIDE do
-    funcLuaMenuCommand(3405944500, HyperChara, HYPER_CHARA_HIDE[i], false, inst)
-  end
-  -- The portrait quad is the retail aura window's 220 x 220 face, taller than the band: it is resized to the band's height
-  -- ([config.transform_cross] portrait_fill), square as its art, its right end portrait_inset plate units left of the band's.
-  local place = Hud.TRANSFORM_CROSS
-  if place ~= nil then
-    local size = HYPER_CHARA_BAND_H * place.portrait_fill
-    local inset = place.portrait_inset * HYPER_CHARA_BAND_H / Hud.FACE_H
-    funcLuaMenuCommand(2885415772 --[[node size]], HyperChara, inst, HYPER_CHARA_FACE, size, size)
-    funcLuaMenuCommand(2575768773 --[[node translation]], HyperChara, inst, HYPER_CHARA_FACE, 0, HYPER_CHARA_BAND_R - inset - size)
-    funcLuaMenuCommand(2575768773 --[[node translation]], HyperChara, inst, HYPER_CHARA_FACE, 1,
-      HYPER_CHARA_BAND_TOP - (HYPER_CHARA_BAND_H - size) / 2)
-  end
-  funcLuaMenuCommand(1083631230, HyperChara, HYPER_CHARA_TEXT, "", inst)
-  funcLuaMenuCommand(2735666188 --[[CMND_SET_MENU_TEXT_VISIBLE]], HyperChara, HYPER_CHARA_TEXT, false, inst)
+  funcLuaMenuCommand(1389957207, HyperChara, Hud.FACE_DX - inset * unit - PORTRAIT_FACE_R * k,
+    Hud.FACE_DY - (Hud.FACE_H / 2 - (top + bottom) / 2) * unit + fc.dy, 0, inst)
+  funcLuaMenuCommand(3405944500, HyperChara, PORTRAIT_SHADOW, false, inst)
 end
 
--- Fits the card's band onto the plate's painted band (global units, both layers measured).
+-- Fits the portrait's mask window onto the portrait window of the card (global units, both layers measured).
 function Hud.face_fit(inst)
   local fc = spirit_face[inst + 1]
   local function g(L, node)
@@ -609,34 +646,36 @@ function Hud.face_fit(inst)
   local _, pby = g(HyperButtonLayer, POSITION_BASE)
   local _, pty = g(HyperButtonLayer, PLATE_BASE)
   local _, fby = g(HyperChara, POSITION_BASE)
-  local _, fty = g(HyperChara, HYPER_CHARA_BASE)
+  local _, fty = g(HyperChara, PORTRAIT_SHADOW)
   if pby == nil or pty == nil or fby == nil or fty == nil then
     return
   end
   local kp = (pty - pby) / PLATE_BASE_Y          -- global per plate layer unit (y)
-  local kf = (fty - fby) / HYPER_CHARA_BAND_TOP          -- global per card layer unit (y)
+  local kf = (fty - fby) / PORTRAIT_SHADOW_Y     -- global per portrait layer unit (y)
   if math.abs(kp) < 0.001 or math.abs(kf) < 0.001 then
     return
   end
-  local want_h = 2 * PLATE_BAND * math.abs(kp)   -- the painted band's height
-  local have_h = HYPER_CHARA_BAND_H * math.abs(kf)       -- the card band's height
-  local want_top = pby + PLATE_BAND * kp         -- the painted band's top
+  local top, bottom = portrait_fit()
+  if top == nil then
+    return
+  end
+  local want_h = (top - bottom) * math.abs(kp)          -- the portrait window's height
+  local have_h = PORTRAIT_WINDOW_H * math.abs(kf)       -- the mask window's height
   local ratio = want_h / have_h
-  local dtop = (want_top - fty) / kf                 -- card layer units
-  if math.abs(ratio - 1) < 0.005 and math.abs(dtop * math.abs(kf)) < 0.5 then
+  local dmid = (pby + (top + bottom) / 2 * kp - fby) / kf  -- portrait window centre minus mask window centre, portrait layer units
+  if math.abs(ratio - 1) < 0.005 and math.abs(dmid * math.abs(kf)) < 0.5 then
     return
   end
   if math.abs(ratio - 1) >= 0.005 then
     fc.fix = fc.fix * ratio
   else
-    local k = Hud.FACE_H / HYPER_CHARA_BAND_H * (Hud.PLATE_SCALE or 1) * fc.fix
-    fc.dy = fc.dy + dtop * k
+    fc.dy = fc.dy + dmid * (top - bottom) / PORTRAIT_WINDOW_H * (Hud.PLATE_SCALE or 1) * fc.fix
   end
   HyperButtonPlateFacePlace(inst)
   if spirit_chr_logs < 24 then
     spirit_chr_logs = spirit_chr_logs + 1
     VRFW.host.try_command(3626744379, "spirit hud", "face fit", tostring(inst),
-      string.format("band %.1f / card %.1f, fix %.3f, dy %.1f", want_h, have_h, fc.fix, fc.dy))
+      string.format("band %.1f / window %.1f, fix %.3f, dy %.1f", want_h, have_h, fc.fix, fc.dy))
   end
 end
 
@@ -652,7 +691,7 @@ function Hud.plate_face(L, inst, hdl, retry, pover, skill)
   end
   local fusion, mc, own = nil, nil, skill
   local function key(param)
-    local okk, k = VRFW.host.try_command(347353059, param)
+    local okk, k = VRFW.host.try_command(VRFW.commands.PARAM_TO_CHARA, param)
     if okk and type(k) == "number" and k ~= 0 then
       return k
     end
@@ -683,7 +722,9 @@ function Hud.plate_face(L, inst, hdl, retry, pover, skill)
     return true
   end
   HyperButtonPlateFacePlace(inst)
-  local okp, shown = pcall(VictoryRoadDeluxe.spirit_card.portrait, HyperChara, own or 0, fusion, mc, "spirit_plates", inst, PLATE_PORTRAIT_RULES)
+  -- Context «hiper_plates» (VRFW appearance): the match's partner rule draws a fused base's face for his partner's key;
+  -- these plates show the Mix partner himself on purpose.
+  local okp, shown = pcall(VictoryRoadDeluxe.spirit_card.portrait, HyperChara, own or 0, fusion, mc, "hiper_plates", inst, PLATE_PORTRAIT_RULES)
   local ok = okp and shown ~= nil and shown ~= 0
   fc.key, fc.ok = key, ok
   funcLuaMenuCommand(711242136, HyperChara, inst, ok)
@@ -704,17 +745,21 @@ function Hud.plate_face(L, inst, hdl, retry, pover, skill)
   return ok
 end
 
--- The name text of a miximax / soul aura as retail UpdateSkillCmdSkillName builds it
+-- The retail menu_text row of the miximax command («Miximax Trans», glossary row mixi_trans; menu_text -493935162).
+local MIXI_TRANS_TEXT = 3801032134
+-- The name text of a miximax / soul aura: a miximax card shows only the retail «Miximax Trans» row, no partner name
+-- (owner 2026-12-05); a soul aura's name is built as retail UpdateSkillCmdSkillName builds it (its character's name).
 function Hud.aura_name(skill, name, auraType)
-  local mixi = IsAuraSkillMixiMax(auraType)
-  local soul = IsAuraSkillSoul(auraType)
-  if not (mixi or soul) then
+  if IsAuraSkillMixiMax(auraType) then
+    return VRFW.host.text(MIXI_TRANS_TEXT)
+  end
+  if not IsAuraSkillSoul(auraType) then
     return name
   end
   local s = ""
   local _, chara = funcLuaCommand(SKILL_INFO, skill, 17)
   if type(chara) == "number" and chara ~= 0 then
-    local _, n = funcLuaCommand(4060384944, chara, mixi and 10 or 0)
+    local _, n = funcLuaCommand(4060384944, chara, 0)
     if type(n) == "string" then
       s = n
     end
@@ -732,7 +777,7 @@ local HYPER_INPUT_TOP = 950238781
 local HYPER_INPUT_BOTTOM = 2712285063
 -- The layer's dark guide pill (_pw_guide01, parked off screen by the layout) becomes the modifier's pill behind the top glyph,
 -- whose centre is (0, 17) in the layout (_text_btn01: 36 x 36 at -18, 35; y up).
-local HYPER_INPUT_PILL = 2605774483 --[[_pw_guide01]]
+local HYPER_INPUT_PILL = 2605774483
 local HYPER_INPUT_TOP_X, HYPER_INPUT_TOP_Y = 0, 17
 Hud.INPUT_K = 0.8
 Hud.INPUT_DX, Hud.INPUT_DY = 0, 0  -- extra shift of the column (plate layer units)
@@ -752,16 +797,17 @@ function Hud.input_draw(inst, top, bottom)
   funcLuaMenuCommand(1389957207, HyperInput, Hud.INPUT_DX + spirit_fold.input_shift, Hud.INPUT_DY, 0, inst)
   local r1 = funcLuaMenuCommand(1083631230, HyperInput, HYPER_INPUT_TOP, top, inst)
   local r2 = funcLuaMenuCommand(1083631230, HyperInput, HYPER_INPUT_BOTTOM, bottom, inst)
-  funcLuaMenuCommand(2735666188 --[[CMND_SET_MENU_TEXT_VISIBLE]], HyperInput, HYPER_INPUT_TOP, top ~= "", inst)
-  funcLuaMenuCommand(2735666188, HyperInput, HYPER_INPUT_BOTTOM, bottom ~= "", inst)
+  funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, HyperInput, HYPER_INPUT_TOP, top ~= "", inst)
+  funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, HyperInput, HYPER_INPUT_BOTTOM, bottom ~= "", inst)
   local list = Hud.list.place
   if top ~= "" and list ~= nil then
-    local w, h = list.modifier_pill_width, list.modifier_pill_height
-    funcLuaMenuCommand(2885415772 --[[node size]], HyperInput, inst, HYPER_INPUT_PILL, w, h)
-    funcLuaMenuCommand(2575768773 --[[node translation]], HyperInput, inst, HYPER_INPUT_PILL, 0,
-      HYPER_INPUT_TOP_X + list.modifier_pill_dx - w / 2)
-    funcLuaMenuCommand(2575768773 --[[node translation]], HyperInput, inst, HYPER_INPUT_PILL, 1,
-      HYPER_INPUT_TOP_Y + list.modifier_pill_dy + h / 2)
+    -- A square: one side for both
+    local side = list.modifier_pill_size
+    funcLuaMenuCommand(VRFW.commands.NODE_SIZE, HyperInput, inst, HYPER_INPUT_PILL, side, side)
+    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, HyperInput, inst, HYPER_INPUT_PILL, 0,
+      HYPER_INPUT_TOP_X + list.modifier_pill_dx - side / 2)
+    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, HyperInput, inst, HYPER_INPUT_PILL, 1,
+      HYPER_INPUT_TOP_Y + list.modifier_pill_dy + side / 2)
   end
   funcLuaMenuCommand(3405944500, HyperInput, HYPER_INPUT_PILL, top ~= "" and list ~= nil, inst)
   funcLuaMenuCommand(711242136, HyperInput, inst, top ~= "" or bottom ~= "")
@@ -774,6 +820,18 @@ function Hud.caption_hide(inst)
   end
 end
 
+-- Sizes the pill's dark band and its word's box (its centred style shrinks a long word to the box's width) to
+-- [config.transform_cross] pill_width x pill_height, right end on the layer's origin, centred on its height.
+local function PillBoxPlace(layer, inst)
+  local place = Hud.TRANSFORM_CROSS
+  local w, h = place.pill_width, place.pill_height
+  for _, node in ipairs({CAPTION_PILL_BAND, CAPTION_PILL_TEXT}) do
+    funcLuaMenuCommand(VRFW.commands.NODE_SIZE, layer, inst, node, w, h)
+    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, layer, inst, node, 0, -w)
+    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, layer, inst, node, 1, h / 2)
+  end
+end
+
 -- Shows `text` on one text layer of plate `inst` at `scale` against the plate, `dx`, `dy` from the input column.
 local function HyperButtonCaptionLayer(index, inst, text, scale, dx, dy, red, green, blue)
   local caption = CAPTION_LAYERS[index]
@@ -783,7 +841,10 @@ local function HyperButtonCaptionLayer(index, inst, text, scale, dx, dy, red, gr
   funcLuaMenuCommand(3778714801, layer, k, k, 1, inst)
   funcLuaMenuCommand(1389957207, layer, dx + spirit_fold.input_shift, dy, 0, inst)
   for i = 1, #CAPTION_TEXTS do
-    funcLuaMenuCommand(2735666188 --[[CMND_SET_MENU_TEXT_VISIBLE]], layer, CAPTION_TEXTS[i], CAPTION_TEXTS[i] == caption.text and text ~= "", inst)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, layer, CAPTION_TEXTS[i], CAPTION_TEXTS[i] == caption.text and text ~= "", inst)
+  end
+  if caption.text == CAPTION_PILL_TEXT and text ~= "" then
+    PillBoxPlace(layer, inst)
   end
   funcLuaMenuCommand(3405944500, layer, CAPTION_PILL_BAND, caption.text == CAPTION_PILL_TEXT and text ~= "", inst)
   local set = funcLuaMenuCommand(1083631230, layer, caption.text, text, inst)
@@ -818,11 +879,9 @@ local function HyperButtonNameFit(inst, face)
   spirit_cross.fit[inst + 1] = nil
   local place = Hud.TRANSFORM_CROSS
   local room = face and place.name_room_face or place.name_room
+  -- A shown pill takes its whole band (its word shrinks inside it), so the name never runs under it.
   if pill ~= nil and pill ~= "" then
-    local okp, pill_width = VRFW.host.try_menu_command(COMMAND_TEXT_SIZE, PillLayer, inst, CAPTION_PILL_TEXT)
-    if okp and type(pill_width) == "number" and pill_width > 0 then
-      room = room - pill_width * place.text_scale - place.pill_gap
-    end
+    room = room - place.pill_width * place.text_scale - place.pill_gap
   end
   local ok, width = VRFW.host.try_menu_command(COMMAND_TEXT_SIZE, NameLayer, inst, CAPTION_LEFT_TEXT)
   if not ok or type(width) ~= "number" or width <= 0 then
@@ -846,7 +905,7 @@ end
 
 -- Returns the shown name of move `skill` (name id `nameId`): an aura's name as the aura plates write it.
 function Hud.plate_name(skill, nameId, isAura, auraType)
-  local name = funcLuaCommand(720417636, nameId)
+  local name = funcLuaCommand(VRFW.commands.SKILL_NAME, nameId)
   if isAura and type(name) == "string" then
     local okn, conv = pcall(Hud.aura_name, skill, name, auraType)
     if okn and type(conv) == "string" then
@@ -867,19 +926,19 @@ function TacticsPlate.draw(inst, usable, appear, skill, nameId, isAura, auraType
   end
   local sprite = GetSkillCategoryIcon(category, skill, 0)
   if appear then
-    funcLuaMenuCommand(3781155141, L, inst, 71445658 --[[Open]], 0)
+    funcLuaMenuCommand(3781155141, L, inst, 71445658, 0)
   end
   funcLuaMenuCommand(711242136, L, inst, true)
   funcLuaMenuCommand(1083631230, L, T.name, name, inst)
   funcLuaMenuCommand(1505208242, L, T.name, name ~= "", inst)
   funcLuaMenuCommand(1284929827, L, inst, usable)
-  funcLuaMenuCommand(2158717427 --[[node group visible]], L, T.special_marks, false, inst)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L, T.special_marks, false, inst)
   funcLuaMenuCommand(3405944500, L, T.icon, sprite ~= 0, inst)
   if sprite ~= 0 then
-    funcLuaMenuCommand(558735651 --[[swap texture]], L, RING_ICON_ATLAS, sprite, T.icon_slot, 0, inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L, RING_ICON_ATLAS, sprite, T.icon_slot, 0, inst)
   end
   funcLuaMenuCommand(3405944500, L, T.grayout, not usable, inst)
-  funcLuaMenuCommand(2484004035 --[[text grey-out rate]], L, inst, T.name, usable and 0 or 0.5)
+  funcLuaMenuCommand(VRFW.commands.TEXT_SHADE, L, inst, T.name, usable and 0 or 0.5)
   funcLuaMenuCommand(3781155141, L, inst, 1633223871, usable and 2 or 0)
   return false
 end
@@ -921,7 +980,7 @@ function Hud.draw(slot, st, hdl, skill, appear, glyph, armour, caption, pover)
   UpdateSkillCmdSkillName(L, inst, hdl, skill, nameId, category)
   spirit_fold.icon[slot + 1] = pcall(SetupCommandActionSkillInfoCategoryIcon, L, inst, skill)
   if not spirit_fold.icon[slot + 1] then
-    funcLuaMenuCommand(3405944500, L, 2164615260 --[[_icon_sp_area_dmy01]], false, inst)
+    funcLuaMenuCommand(3405944500, L, 2164615260, false, inst)
   end
   do
     local buttons = {}
@@ -972,24 +1031,24 @@ function Hud.draw(slot, st, hdl, skill, appear, glyph, armour, caption, pover)
   end
   funcLuaMenuCommand(3405944500, L, 1621112166 --[[_cmd_pw_cube01]], false, inst)
   spirit_fold.logo[slot + 1] = armour == true
-  funcLuaMenuCommand(3405944500, L, 1206374040 --[[_gtxt_cmd_armed01]], spirit_fold.logo[slot + 1], inst)
-  funcLuaMenuCommand(2158717427, L, 4081284803 --[[_pos_at01]], false, inst)
-  funcLuaMenuCommand(1233047821, L, inst, 2467766246, false)
-  funcLuaMenuCommand(1233047821, L, inst, 875648615, false)
+  funcLuaMenuCommand(3405944500, L, 1206374040, spirit_fold.logo[slot + 1], inst)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L, 4081284803, false, inst)
+  funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, inst, 2467766246, false)
+  funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, inst, 875648615, false)
   -- lit / greyed (as SetSkillCmdGrayout)
   local gray = 2300007848 --[[cmd_base_sp_grayout01]]
   if isAura then
     gray = armed and 1729705092 --[[cmd_base_sp_grayout03]] or 270402578 --[[cmd_base_sp_grayout02]]
   end
   funcLuaMenuCommand(3405944500, L, 3742978053 --[[_cmd_base_sp_grayout01]], not usable, inst)
-  funcLuaMenuCommand(558735651, L, 2804251149 --[[soccer08_10.g4tx]], gray, 2300007848 --[[cmd_base_sp_grayout01]], 0, inst)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L, 2804251149 --[[soccer08_10.g4tx]], gray, 2300007848 --[[cmd_base_sp_grayout01]], 0, inst)
   -- The plates exist only while the modifier is held, so the move row's «modifier held» frame (_sp_ring02) and its pulse stay off.
   funcLuaMenuCommand(3405944500, L, 1213120893 --[[_sp_ring02]], false, inst)
   funcLuaMenuCommand(3781155141, L, inst, 1633223871, usable and 2 or 0)
   funcLuaMenuCommand(3781155141, L, inst, 846750395, 2)
-  funcLuaMenuCommand(1380315136, L, inst, 1286797620 --[[Active]], 2, 4054903817)
+  funcLuaMenuCommand(1380315136, L, inst, 1286797620, 2, 4054903817)
   if appear then
-    funcLuaMenuCommand(3781155141, L, inst, 71445658 --[[Open]], 0, 2181236453)
+    funcLuaMenuCommand(3781155141, L, inst, 71445658, 0, 2181236453)
   end
   HyperButtonHideDummies(L, inst, face)
   return face
@@ -1059,7 +1118,7 @@ local function HyperButtonChargeBar(frac)
     return
   end
   if not spirit_cd.swapped then
-    funcLuaMenuCommand(558735651 --[[swap texture]], HyperButtonLayer, HYPER_CHARGE_TEXTURE, HYPER_CHARGE_SPRITE, HYPER_CHARGE_SLOT, 0, spirit_cd.inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, HyperButtonLayer, HYPER_CHARGE_TEXTURE, HYPER_CHARGE_SPRITE, HYPER_CHARGE_SLOT, 0, spirit_cd.inst)
     spirit_cd.swapped, spirit_cd.geo = true, nil
   end
   local span = (Hud.CHARGE_BAR_R - Hud.CHARGE_BAR_L) * (spirit_fold.width or spirit_fold.full_width) / spirit_fold.full_width
@@ -1074,9 +1133,9 @@ local function HyperButtonChargeBar(frac)
   local top = Hud.CHARGE_BAR_BOTTOM + h * 9 / HYPER_CHARGE_OPAQUE   -- opaque rows 2..8 of the quad end on the bottom
   local g = spirit_cd.geo
   if g == nil or math.abs(g[1] - w) > 0.05 or g[2] ~= top or g[3] ~= quad_h or math.abs(g[4] - left) > 0.05 then
-    funcLuaMenuCommand(2885415772 --[[node size]], HyperButtonLayer, spirit_cd.inst, HYPER_CHARGE_MESH, w, quad_h)
-    funcLuaMenuCommand(2575768773 --[[node translation]], HyperButtonLayer, spirit_cd.inst, HYPER_CHARGE_MESH, 0, left)
-    funcLuaMenuCommand(2575768773 --[[node translation]], HyperButtonLayer, spirit_cd.inst, HYPER_CHARGE_MESH, 1, top)
+    funcLuaMenuCommand(VRFW.commands.NODE_SIZE, HyperButtonLayer, spirit_cd.inst, HYPER_CHARGE_MESH, w, quad_h)
+    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, HyperButtonLayer, spirit_cd.inst, HYPER_CHARGE_MESH, 0, left)
+    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, HyperButtonLayer, spirit_cd.inst, HYPER_CHARGE_MESH, 1, top)
     spirit_cd.geo = {w, top, quad_h, left}
   end
   HyperButtonChargeShow(true)
@@ -1138,7 +1197,7 @@ Hud.SLIDE_FRAMES = 9
 Hud.SLIDE_DX = 380            -- start offset: the whole plate past its place
 -- The plate's scale is the cross's config value (set with it): the portrait and the input column follow it.
 
-local RELEASE_GUIDE = 3063505148 --[[soccer08_17b_aura_release_button_guide]]
+local RELEASE_GUIDE = 3063505148
 Hud.MODE_CHANGE_NO_RELEASE = false
 -- A running form that refuses the retail release button keeps its guide hidden.
 VRFW.host.wrap_once("UpdateVisibleAttachButtonGuide", "VictoryRoadDeluxe.spirit_hud", function(previous, a1, a2, ...)
@@ -1173,7 +1232,7 @@ end
 -- The numbers of [config.transform_cross] (options.toml).
 local CROSS_CONFIG_KEYS = {
   "centre_x", "centre_y", "ring_size", "dim_brightness", "side_gap", "plate_scale", "plate_height_scale", "vertical_gap", "text_scale",
-  "name_scale", "name_room", "name_room_face", "name_offset_x", "pill_gap", "tactics_plate_scale", "portrait_fill", "portrait_inset",
+  "name_scale", "name_room", "name_room_face", "name_offset_x", "pill_gap", "pill_width", "pill_height", "tactics_plate_scale", "portrait_top", "portrait_bottom", "portrait_inset",
 }
 -- The arrow of an entry as its direction code.
 local CROSS_DIRECTION_CODES = {up = 1, left = 2, right = 3, down = 4}
@@ -1221,8 +1280,8 @@ local function HyperButtonCrossConfig()
 end
 
 -- The numbers of [config.aura_list] (options.toml).
-local LIST_CONFIG_KEYS = {"gap_x", "offset_y", "row_gap", "plate_scale", "modifier_pill_width", "modifier_pill_height",
-  "modifier_pill_dx", "modifier_pill_dy"}
+local LIST_CONFIG_KEYS = {"gap_x", "offset_y", "row_gap", "plate_scale", "modifier_pill_size", "modifier_pill_dx",
+  "modifier_pill_dy"}
 
 -- Reads the aura list's places from the mod's config once; answers whether they are known.
 local function AuraListConfig()
@@ -1271,20 +1330,20 @@ local function HyperButtonRingShow(visible, modifier_tag)
     funcLuaMenuCommand(3778714801, RingLayer, scale, scale, 1, 0)
     -- The layer moves from its layout place to the menu's screen place (layer y grows upwards).
     funcLuaMenuCommand(1389957207, RingLayer, centre_x - SCREEN_WIDTH - RING_LAYOUT_X, SCREEN_HEIGHT - centre_y - RING_LAYOUT_Y, 0, 0)
-    funcLuaMenuCommand(2158717427 --[[node group visible]], RingLayer, RING_PULSE_GROUP, false)
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, RingLayer, RING_PULSE_GROUP, false)
     funcLuaMenuCommand(1083631230, RingLayer, RING_GLYPH, modifier_tag, 0)
-    funcLuaMenuCommand(2735666188 --[[CMND_SET_MENU_TEXT_VISIBLE]], RingLayer, RING_GLYPH, modifier_tag ~= "", 0)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, RingLayer, RING_GLYPH, modifier_tag ~= "", 0)
   end
   -- The aura list keeps the ring layer on for the cards that hang on it, but draws none of its art: no ring, no glyph, no icon.
   if visible then
     for i = 1, #RING_ART do
-      VRFW.host.try_menu_command(2158717427 --[[node group visible]], RingLayer, RING_ART[i], not Hud.list.on, 0)
+      VRFW.host.try_menu_command(VRFW.commands.NODE_VISIBLE, RingLayer, RING_ART[i], not Hud.list.on, 0)
       VRFW.host.try_menu_command(3405944500, RingLayer, RING_ART[i], not Hud.list.on, 0)
     end
   end
   -- The menu opens with the widget's own «Open» animation, played before the layer is shown as retail SetupTacticsCmdInfo does.
   if opening then
-    funcLuaMenuCommand(3781155141, RingLayer, 0, 71445658 --[[Open]], 0)
+    funcLuaMenuCommand(3781155141, RingLayer, 0, 71445658, 0)
   end
   funcLuaMenuCommand(711242136, RingLayer, 0, visible)
 end
@@ -1306,7 +1365,7 @@ local function HyperButtonRingIcon(entry, slot_skill, state)
     sprite = GetSkillCategoryIcon(category, slot_skill, 0)
   end
   if sprite ~= 0 then
-    funcLuaMenuCommand(558735651 --[[swap texture]], RingLayer, RING_ICON_ATLAS, sprite, icon[2], 0)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, RingLayer, RING_ICON_ATLAS, sprite, icon[2], 0)
     local shade = state == 1 and 1 or place.dim_brightness
     funcLuaMenuCommand(3676296427 --[[material colour]], RingLayer, 0, icon[3], shade, shade, shade)
   end
@@ -1316,14 +1375,15 @@ end
 -- Returns the screen left end of the visible band and the screen centre y of entry `entry`'s plate: the aura menu puts each plate
 -- at its arrow around the ring, as the tactics menu puts its plates around its cross.
 local function HyperButtonPlatePlace(entry, band_width, band_half_height)
-  -- The aura list stacks the cards of the existing entries in one column, in the entries' order, right of the super-tactics
-  -- widget and centred on its height (plus offset_y), row_gap apart; every entry keeps its row, an empty one stays blank.
+  -- The aura list stacks the cards of the existing entries in one column, in the entries' order, ending gap_x left of the
+  -- technique page and centred on the height of its rows (plus offset_y), row_gap apart; every entry keeps its row, an empty
+  -- one stays blank.
   if Hud.list.on then
     local list, anchor = Hud.list.place, Hud.list.anchor
     local row = entry
     local row_step = 2 * band_half_height + list.row_gap
     local top = anchor.y + list.offset_y - (ENTRY_COUNT * row_step - list.row_gap) / 2
-    return anchor.x + RING_NATIVE_SIZE / 2 + list.gap_x, top + row * row_step + band_half_height
+    return anchor.x - list.gap_x - band_width, top + row * row_step + band_half_height
   end
   local place = Hud.TRANSFORM_CROSS
   local half_ring = place.ring_size / 2
@@ -1397,23 +1457,52 @@ local function HyperButtonTacticsRingYield(menu_open)
     return
   end
   spirit_cross.tactics_ring_hidden = menu_open
-  funcLuaMenuCommand(2158717427 --[[node group visible]], 96012645 --[[soccer08_14_tactics_screen_guide]], 1517329426 --[[_pos_base01]], not menu_open, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, 96012645, 1517329426, not menu_open, 0)
 end
 
 Hud.HIDE_IN_TACTICS = true     -- no Spirit / armour plate while the LB tactics menu is up
 Hud.FACE_RETRY = {10, 30, 60, 120, 240}   -- frames after a draw when the partner face is issued again
 
--- Values of the entries command: after `hdl, held, device, count, release refused`, twelve per entry.
-local ENTRY_FIRST_VALUE, ENTRY_VALUE_COUNT = 6, 12
+-- Values of the entries command: after `hdl, held, device, count, release refused`, thirteen per entry (the last: its hold
+-- time in the aura list, ms).
+local ENTRY_FIRST_VALUE, ENTRY_VALUE_COUNT = 6, 13
+
+-- The entries feed (docs/framework/menu-event.md «Menu feeds»): the numbers of the entries command; a delivery means
+-- the command is asked again at the next step, never every frame.
+Hud.ENTRIES_FEED = "VRFW.feed:VRFW.xslot.entries"
+
+function Hud.entries_heard()
+  Hud.entries_due = true
+end
+
+-- Subscribes this VM to the entries feed once (a refusal is logged: no feed, no plates).
+function Hud.entries_listen()
+  Hud.entries_listened = true
+  local events = VRFW.menu_event
+  local ok, why = false, nil
+  if events ~= nil then
+    ok, why = events.on(Hud.ENTRIES_FEED, 0, "VictoryRoadDeluxe.spirit_hud.entries@" .. tostring(Hud):gsub("^table: ", ""), Hud.entries_heard)
+  end
+  if not ok and why ~= (events ~= nil and events.LATER or nil) then
+    hud_log("no menu feed reaches this menu (" .. tostring(why) .. "): no plates")
+  end
+end
 
 function Hud.step()
   if not HyperButtonCrossConfig() then
     return
   end
-  local r = {VRFW.host.try_command(COMMAND_ENTRIES)}
-  if r[1] ~= true then
-    r = {}
+  if not Hud.entries_listened then
+    Hud.entries_listen()
   end
+  if Hud.entries_due then
+    Hud.entries_due = false
+    Hud.entries = {VRFW.host.try_command(COMMAND_ENTRIES)}
+    if Hud.entries[1] ~= true then
+      Hud.entries = {}
+    end
+  end
+  local r = Hud.entries or {}
   hyperButtonTick = hyperButtonTick + 1
   local hdl = HyperButtonNum(r[2])
   -- The aura menu is open only while the modifier (RB) is held; the keyboard has no modifier, so its menu stays closed.
@@ -1487,12 +1576,16 @@ function Hud.step()
         modifier_tag = first
       end
     end
-    -- The plate's pill: a greyed entry's reason or the technique's cost when the mod declares one.
+    -- The plate's pill: a greyed entry's reason; on a usable entry the technique's cost when the mod declares one and, on an
+    -- aura list card pressed by holding its chord (its hold time > 0), the «Hold» word before it.
     local caption = {pill = "", reason = false}
+    local shown_cost = r[base + 5] == true and cost > 0 and cost or nil
     if state == 2 then
       caption.pill, caption.reason = HyperButtonReasonWord(reason, page), true
-    elseif state == 1 and r[base + 5] == true and cost > 0 then
-      caption.pill = tostring(cost)
+    elseif state == 1 and Hud.list.on and HyperButtonNum(r[base + 13]) > 0 then
+      caption.pill = HoldPillWord(shown_cost)
+    elseif state == 1 and shown_cost ~= nil then
+      caption.pill = tostring(shown_cost)
     end
     -- The swap (action 8) carries the other form's face and the cooldown bar.
     if state ~= 0 and action == 8 then
@@ -1565,7 +1658,11 @@ function Hud.step()
       end
     end
   end
-  -- The aura list has no place until the super-tactics widget's is read.
+  -- The aura list has no place until the technique page's is read (once per opening, the frame after the open event).
+  if Hud.list.on and Hud.list.anchor == nil and Hud.list.anchor_at ~= nil and hyperButtonTick >= Hud.list.anchor_at then
+    Hud.list.anchor_at = nil
+    Hud.list_anchor()
+  end
   if not Hud.list.on or Hud.list.anchor ~= nil then
     pcall(Hud.open_place)
   end
@@ -1577,7 +1674,10 @@ end
 local BORDER_MESHES = HyperCubes
 local BORDER_SLOTS = {2564369757, 30440679, 1993821297, 3904100818, 2679433540}
 local BORDER_PARENT = 658950130  -- the meshes' parent joint, apart from the plate's origin
-local BORDER_NUMBERS = {"thickness", "inset", "retract_per_second", "sprite_rows", "sprite_first_opaque", "sprite_opaque_rows"}
+local BORDER_NUMBERS = {
+  "thickness", "inset", "retract_per_second", "sprite_rows", "sprite_first_opaque", "sprite_opaque_rows", "press_dim",
+  "press_fade_seconds",
+}
 local BORDER_TEXTS = {"texture", "sprite"}
 -- The [config.aura_border] colour of each aura kind with its retail aura type test (soccer_common); a card whose move
 -- passes none of them takes BORDER_TECHNIQUE.
@@ -1587,7 +1687,12 @@ local BORDER_KINDS = {
   {"colour_mode_change", "IsAuraSkillModeChange"},
 }
 local BORDER_TECHNIQUE = "colour_technique"
-Hud.border = {config = nil, failed = false, swapped = {}, drawn = {}, progress = {}}
+-- The art a pressed card darkens (owner 2026-12-05): its plate band, its kind icon and its portrait; never the border meshes.
+local PRESS_ART = {
+  {HyperButtonLayer, PLATE_BASE}, {HyperButtonLayer, 2164615260}, {HyperChara, 2642084783},
+}
+-- `press` = each card's press darkening, 0 (own colour) .. 1 (press_dim darker).
+Hud.border = {config = nil, failed = false, swapped = {}, drawn = {}, progress = {}, press = {}}
 
 -- Reads [config.aura_border] once; answers whether it is known.
 local function BorderConfig()
@@ -1690,9 +1795,9 @@ local function BorderRect(inst, k, ox, oy, x0, y0, x1, y1)
   if shown then
     local quad_h = h * c.sprite_rows / c.sprite_opaque_rows
     local top = y0 + h * (c.sprite_first_opaque + c.sprite_opaque_rows) / c.sprite_opaque_rows
-    funcLuaMenuCommand(2885415772 --[[node size]], HyperButtonLayer, inst, mesh, w, quad_h)
-    funcLuaMenuCommand(2575768773 --[[node translation]], HyperButtonLayer, inst, mesh, 0, x0 - ox)
-    funcLuaMenuCommand(2575768773 --[[node translation]], HyperButtonLayer, inst, mesh, 1, top - oy)
+    funcLuaMenuCommand(VRFW.commands.NODE_SIZE, HyperButtonLayer, inst, mesh, w, quad_h)
+    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, HyperButtonLayer, inst, mesh, 0, x0 - ox)
+    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, HyperButtonLayer, inst, mesh, 1, top - oy)
   end
   funcLuaMenuCommand(3405944500, HyperButtonLayer, mesh, shown, inst)
 end
@@ -1715,7 +1820,7 @@ local function BorderDraw(inst, progress, rgb)
   end
   if not B.swapped[inst + 1] then
     for k = 1, #BORDER_MESHES do
-      funcLuaMenuCommand(558735651 --[[swap texture]], HyperButtonLayer, c.texture_id, c.sprite_id, BORDER_SLOTS[k], 0, inst)
+      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, HyperButtonLayer, c.texture_id, c.sprite_id, BORDER_SLOTS[k], 0, inst)
     end
     B.swapped[inst + 1] = true
   end
@@ -1751,6 +1856,29 @@ local function BorderDraw(inst, progress, rgb)
   B.drawn[inst + 1] = true
 end
 
+-- Multiplies card `inst`'s art (PRESS_ART) by `shade` (1 = its own colour); the border keeps its own tint.
+local function PressShade(inst, shade)
+  for i = 1, #PRESS_ART do
+    funcLuaMenuCommand(855211291, PRESS_ART[i][1], inst, PRESS_ART[i][2], shade, shade, shade)
+  end
+end
+
+-- The press darkening of card `inst` after `dt` seconds: the card whose direction is held darkens over press_fade_seconds,
+-- whether or not its hold completes; every other card, and a released one at once, shows its own colour. Commands go out
+-- only while the value changes (or the card was drawn again this tick).
+local function PressStep(inst, dt, drawn_now)
+  local B, c = Hud.border, Hud.border.config
+  local old = B.press[inst + 1] or 0
+  local d = 0
+  if Hud.list.open and inst == Hud.list.holding then
+    d = c.press_fade_seconds > 0 and math.min(1, old + dt / c.press_fade_seconds) or 1
+  end
+  if d ~= old or (d > 0 and drawn_now) then
+    B.press[inst + 1] = d
+    PressShade(inst, 1 - c.press_dim * d)
+  end
+end
+
 -- One frame of the borders: the held card follows its hold; a card released early runs back at retract_per_second (of the
 -- whole contour); a pressed card's border is gone, as is every border while the list is closed.
 function Hud.border_step()
@@ -1774,34 +1902,45 @@ function Hud.border_step()
       B.progress[inst + 1] = p
       BorderDraw(inst, p, BorderColour(last.skill or 0))
     end
+    PressStep(inst, dt, last.drawTick == hyperButtonTick)
   end
 end
 
-local TACTICS_WIDGET = 96012645 --[[soccer08_14_tactics_screen_guide: the retail super-tactics widget (LB)]]
+-- The retail technique page (soccer08_07: the Y/X/B/A cross, the technique rows hung on it and the page arrows either side).
+local TECH_PAGE = 1927855329
+-- Its left end: the left page arrow (_arrow01_l, 72 x 136, its joint the top left corner, 617 layout units left of the cross),
+-- left of every technique row of the page.
+local TECH_PAGE_LEFT = 1811606789
+-- The centre of its rows: the cross's centre.
+local TECH_PAGE_ROWS = 708999887
 
--- Reads the screen centre of the retail super-tactics widget (whatever moved it): the layer's local offset from its layout place,
--- the same layout as the ring's copy. Without it the list is not drawn (logged).
+-- Reads the technique page's left end and the height of its rows on screen (whatever moved or scaled it: the game's slide, a
+-- mod's place or scale): the global places of its nodes, which are screen layout units (x from the left edge, y up from the
+-- top edge, so negative). Without them the list is not drawn (logged).
 function Hud.list_anchor()
-  local ok, x, y = VRFW.host.try_menu_command(2834507455, TACTICS_WIDGET, 0)
-  if not ok or type(x) ~= "number" or type(y) ~= "number" then
+  local okl, left_x = VRFW.host.try_menu_command(499270986, TECH_PAGE, 0, TECH_PAGE_LEFT)
+  local okr, _, rows_y = VRFW.host.try_menu_command(499270986, TECH_PAGE, 0, TECH_PAGE_ROWS)
+  if not okl or not okr or type(left_x) ~= "number" or type(rows_y) ~= "number" then
     Hud.list.anchor = nil
-    hud_log("ERROR: the super-tactics widget's place is unknown (" .. tostring(x) .. "): the aura list is not drawn")
+    hud_log("ERROR: the technique page's place is unknown (" .. tostring(left_x) .. ", " .. tostring(rows_y) .. "): the aura list is not drawn")
     return
   end
-  Hud.list.anchor = {x = SCREEN_WIDTH + RING_LAYOUT_X + x, y = SCREEN_HEIGHT - RING_LAYOUT_Y - y}
+  Hud.list.anchor = {x = left_x, y = -rows_y}
+  hud_log("aura list anchor: technique page left end x " .. string.format("%.1f", left_x) .. ", rows centre y " .. string.format("%.1f", -rows_y))
 end
 
--- Sends the technique menu's open state to the list when it changed (CMND_VRFW_XSLOT_LIST_SHOW); an opening menu reads the anchor.
+-- Sends the technique menu's open state to the list when it changed (CMND_VRFW_XSLOT_LIST_SHOW) and as a menu event; an opening menu has its
+-- anchor read at the next frame (Hud.step).
 function Hud.tech_report()
   local open = Hud.tech.open and not Hud.tech.tactics
   if Hud.tech.reported == open then
     return
   end
   Hud.tech.reported = open
-  if open then
-    Hud.list_anchor()
-  end
+  Hud.list.anchor, Hud.list.anchor_at = nil, open and hyperButtonTick + 1 or nil
   VRFW.host.try_command(4271334510, open and 1 or 0)
+  -- the match HUD's other pieces hear it too (the Furor bar's start cost preview)
+  VRFW.menu_event.emit(Hud.TECH_MENU_EVENT, open and 1 or 0)
 end
 
 -- The technique menu's open state after one of its events.

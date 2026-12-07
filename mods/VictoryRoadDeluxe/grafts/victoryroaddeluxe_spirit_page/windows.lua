@@ -4,12 +4,19 @@
   local L, W = S.LAYOUT.layers, S.LAYOUT.windows
   local C = S.C
 
-  -- Switches the windows' attach rows on the status base: the page's own rows (on), or the retail ones back (off).
+  -- Switches the windows' attach rows on the status base: the page's own rows (on), or the retail ones back (off). The
+  -- rows are written only when the wanted set differs from the one this page wrote last (S.attached): the retail
+  -- personal_plate_inc writes these rows only in OnSetupStatusBaseLayer, after which the page forgets what it wrote.
   function S.attach(on)
     if not S.exists(L.status) then
       return
     end
     local rpg = S.plate_type == S.LAYOUT.show.rpg_plate_type
+    local want = on and "own" or (rpg and "retail_rpg" or "retail")
+    if S.attached == want then
+      return
+    end
+    S.attached = want
     local function Trace(row, active)
       VRFW.host.menu_command(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, L.status, 0, row, active)
     end
@@ -39,11 +46,13 @@
         VRFW.host.menu_command(C.LIST_VISIBLE, list, false)
       end
     end
-    for _, layer in ipairs({L.detail, L.page_guide, L.card, L.row, L.face}) do
+    for _, layer in ipairs({L.detail, L.page_guide}) do
       if S.exists(layer) then
         VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, layer, 0, false)
       end
     end
+    S.hide_instance(L.card, 0)
+    S.hide_extras()                   -- both halves, the gauges and the badge
   end
 
   -- The move window's nodes the empty drawing hid, shown again (the retail fill does not).

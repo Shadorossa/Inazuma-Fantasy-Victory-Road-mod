@@ -33,8 +33,7 @@
         return nil
       end
       if G.statNames[si] == nil then
-        local t = VRFW.host.command(@crc:CMND_TEXT_GET@, id)
-        local name = type(t) == "string" and string.match(t, "^(.-)%s*%+") or nil
+        local name = string.match(VRFW.host.text(id), "^(.-)%s*%+")
         G.statNames[si] = (name ~= nil and name ~= "") and name or false
       end
       return G.statNames[si] or nil
@@ -48,14 +47,28 @@
         return nil
       end
       if G.elementNames[element] == nil then
-        local t = VRFW.host.command(@crc:CMND_TEXT_GET@, id)
-        G.elementNames[element] = (type(t) == "string" and t ~= "") and t or false
+        local t = VRFW.host.text(id)
+        G.elementNames[element] = t ~= "" and t or false
       end
       return G.elementNames[element] or nil
     end
 
-    -- The pieces (sprites and texts) of a chip: a stat raise, a move power by element or family, or a text.
-    local function EffPieces(part, on)
+    -- The technique ball of a chip as a piece: the game's element ball of the list rows for an element of the game's icon
+    -- order (part.element as a word, part.ball as that order), else the card's own neutral ball.
+    local function BallPiece(part)
+      local E = IC.effect
+      local order = part.element ~= nil and E.elements[part.element] or part.ball
+      for _, known in pairs(E.elements) do
+        if known == order then
+          return {sprite = string.format(E.sprites.ball, order), atlas = E.ball_atlas}
+        end
+      end
+      return {sprite = E.sprites.ball_neutral}
+    end
+
+    -- The pieces (sprites and texts) of a chip: a stat raise, a move power by element or family (its technique ball,
+    -- the family's name, the value), or a text.
+    local function EffPieces(part)
       local E = IC.effect
       local p = {}
       if part.stat ~= nil then
@@ -67,15 +80,10 @@
         p[#p + 1] = {text = tostring(part.value)}
         return p
       end
-      if part.label ~= nil and (part.element ~= nil or part.family ~= nil) then
-        p[#p + 1] = {text = tostring(part.label)}
-        local el = part.element ~= nil and E.elements[part.element] or nil
-        if el ~= nil then
-          p[#p + 1] = {sprite = string.format(on and E.sprites.element or E.sprites.element_off, el)}
-        elseif part.family ~= nil then
+      if part.element ~= nil or part.ball ~= nil then
+        p[#p + 1] = BallPiece(part)
+        if part.family ~= nil then
           p[#p + 1] = {text = tostring(part.family)}
-        else
-          p[#p + 1] = {text = tostring(G.item_card_element_name(part.element) or part.element)}
         end
         p[#p + 1] = {text = tostring(part.value)}
         return p
@@ -110,7 +118,7 @@
           x = x + E.gap
         end
         if pc.sprite ~= nil then
-          local sp = Spr(pc.sprite)
+          local sp = pc.atlas ~= nil and {pc.atlas, CALC_CRC(pc.sprite)} or Spr(pc.sprite)
           out[#out + 1] = {kind = "sprite", x = x, y = y - E.icon / 2, value = {sp[1], sp[2], E.icon, E.icon}}
           x = x + E.icon
         else
@@ -146,7 +154,7 @@
       local E = IC.effect
       local x = Section(out, x0 + E.left, r1, E.sprites.bond)
       if type(F.passive) == "table" then
-        local pieces = EffPieces(F.passive, true)
+        local pieces = EffPieces(F.passive)
         local pw = PiecesWidth(pieces, "white")
         local w = math.max(pw + 2 * E.chip_pad, E.passive_w)
         Chip(out, x, r1, w, E.sprites.chip_on)
@@ -225,7 +233,7 @@
       local nat, total = {}, 0
       for i, t in ipairs(F.tiers) do
         local on = not IC.no_player and (S.nworn or 0) >= (tonumber(t.pieces) or math.huge)
-        local pieces = EffPieces(t.reward or {}, on)
+        local pieces = EffPieces(t.reward or {})
         local style = (on or IC.no_player) and "white" or "ink"   -- the off plate is light: the card's dark text
         local w = math.max(PiecesWidth(pieces, style, E.tier_scale), E.tier_min) + 2 * E.chip_pad
         nat[i] = {pieces = pieces, w = w, on = on, style = style, need = tonumber(t.pieces) or 2}
@@ -389,7 +397,7 @@
     -- Lays the card's nodes out on its rect (hosts that relayout the game's card); pending until its layer is open.
     function G.item_card()
       local L, i = IC.layer, 0
-      if not Exists(L) or Cmd(C.IS_OPEN, L, i) ~= true then
+      if not Exists(L) or Opened(L, i) ~= true then
         G.itemCardPending = true
         return
       end

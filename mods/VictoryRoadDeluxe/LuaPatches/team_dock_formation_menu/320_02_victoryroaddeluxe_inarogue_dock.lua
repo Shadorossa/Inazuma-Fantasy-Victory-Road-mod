@@ -17,6 +17,7 @@ do
     SE = 1917805374, SE_NG = 2086672038,  -- sy0003
     GET_BYTE = 2769028935, SET_BYTE = 187123515,
     F_DOCK = 2166828527,
+    STEM = "team_dock_formation_menu",                                          -- the menu this copy of the block runs in
     on = false, run = false, set = 0, frames = 0, text = "", spent = 0, budget = 0, foreign = 0, logs = 0, map = nil,
     why = 0,
     T = {
@@ -33,12 +34,7 @@ do
 
   -- Returns a menu_text row in the game's language ("" when missing).
   function IRD.tx(t, ...)
-    local s = VRFW.host.command(4074371074, t[1])
-    local ok = s ~= nil
-    if not ok or type(s) ~= "string" then
-      s = ""
-    end
-    return VRFW.text_fold.fill_template(s, ...)
+    return VRFW.text_fold.fill_template(VRFW.host.text(t[1]), ...)
   end
 
   function IRD.log(...)
@@ -82,12 +78,6 @@ do
     IRD.log("seen, request", p, "run", IRD.run, "vs set", IRD.set)
   end
 
-  -- Returns the script stem of this patch file.
-  IRD.STEM = (function()
-    local f = type(VRFW.patch) == "table" and VRFW.patch.file or nil
-    local dir = type(f) == "string" and f:match("([^/]+)/[^/]+$") or nil
-    return dir ~= nil and (dir:gsub("_%d+%.%d+[%.%d]*$", "")) or nil
-  end)()
   IRD.unwrapped = {}   -- names IRD.wrap could not wrap, logged once by IRD.flush_unwrapped
 
   function IRD.flush_unwrapped()
@@ -104,6 +94,11 @@ do
       IRD.unwrapped[#IRD.unwrapped + 1] = name
     end
     return ok
+  end
+
+  -- fn(results, ...) runs after the menu's function `name` (VRFW.host.on).
+  function IRD.after(name, fn)
+    return VRFW.host.on(IRD.STEM, name, {id = "VictoryRoadDeluxe.inarogue_dock_" .. name, phase = "after", fn = fn})
   end
 
   function IRD.bank()
@@ -167,77 +162,12 @@ do
     if not IRD.on or type(IRD.set) ~= "number" or IRD.set < 0 or IRD.set >= 16 then
       return 0
     end
-    local T = {[0] = {pos = {}, where = {}}, [1] = {pos = {}, where = {}}}
-    for team = 0, 1 do
-      for pos = 0, 19 do
-        local h = IRD.hdl(pos, team)
-        if h ~= 0 then
-          T[team].pos[pos], T[team].where[h] = h, pos
-        end
-      end
-    end
-    local function free(team, a, b)
-      for p = a, b do
-        if T[team].pos[p] == nil then
-          return p
-        end
-      end
-      return nil
-    end
-    local n = 0
-    for h, p in pairs(T[0].where) do
-      if p ~= 19 and T[1].where[h] == nil then
-        local q = p >= 16 and free(1, 16, 18) or free(1, 0, 15)
-        if q ~= nil and IRD.place(h, q, 1, IRD.set) then
-          T[1].pos[q], T[1].where[h] = h, q
-          n = n + 1
-          IRD.log("link: 11v11 pos", p, "-> 5v5 pos", q)
-        end
-      end
-    end
-    for h, p in pairs(T[1].where) do
-      if p ~= 19 and T[0].where[h] == nil then
-        local q = p >= 16 and free(0, 16, 18) or free(0, 0, 15)
-        if q ~= nil and IRD.place(h, q, 0, IRD.set) then
-          T[0].pos[q], T[0].where[h] = h, q
-          IRD.log("link: 5v5 pos", p, "-> 11v11 pos", q)
-        else
-          call(VRFW.commands.TEAM_PLACE, 16, p, IRD.set, h, 1)
-          T[1].pos[p], T[1].where[h] = nil, nil
-          IRD.log("link: 5v5-only player without room in the 11v11: back to the bank", h)
-        end
-        n = n + 1
-      end
-    end
-    for hole = 0, 4 do
-      if T[1].pos[hole] == nil then
-        local best, rank = nil, nil
-        for p = 1, 15 do
-          local h = T[1].pos[p]
-          local p0 = h ~= nil and T[0].where[h] or nil
-          if h ~= nil and (p >= 5 or (hole == 0 and p0 == 0)) then
-            local r = 1000 + p
-            if hole == 0 and p0 == 0 then
-              r = 0
-            elseif p0 ~= nil and p0 >= 1 and p0 <= 10 then
-              r = 100 + p0
-            end
-            if rank == nil or r < rank then
-              best, rank = h, r
-            end
-          end
-        end
-        if best ~= nil then
-          local from = T[1].where[best]
-          if IRD.place(best, hole, 1, IRD.set) then
-            T[1].pos[from], T[1].pos[hole], T[1].where[best] = nil, best, hole
-            n = n + 1
-            IRD.log("link: 5v5 hole", hole, "<- 5v5 pos", from, "11v11 pos", tostring(T[0].where[best]))
-          end
-        end
-      end
-    end
-    return n
+    return LinkRogueTeams({
+      hdl_at = function(team, pos) return IRD.hdl(pos, team) end,
+      place = function(h, pos, team) return IRD.place(h, pos, team, IRD.set) end,
+      to_bank = function(h, pos) call(VRFW.commands.TEAM_PLACE, 16, pos, IRD.set, h, 1) end,
+      log = IRD.log,
+    })
   end
 
   IRD.FORM11_DEFAULT, IRD.FORM5_DEFAULT = 2484170522, 712431653
@@ -304,8 +234,26 @@ do
     return IRD.tx(IRD.spent > IRD.budget and IRD.T.OVER or IRD.T.POINTS, IRD.spent, IRD.budget)
   end
 
+  -- the friendlies dock of this VM (graft victoryroaddeluxe_pachanga_dock), nil before it loaded
+  function IRD.friendly()
+    return VictoryRoadDeluxe ~= nil and VictoryRoadDeluxe.friendly_dock or nil
+  end
+
   function IRD.pachanga()
-    return (FootballReforged ~= nil and type(FootballReforged.friendly_dock) == "table") and type(FootballReforged.friendly_dock.pachanga) == "function" and FootballReforged.friendly_dock.pachanga() == true
+    local dock = IRD.friendly()
+    return dock ~= nil and dock.pachanga() == true
+  end
+
+  -- redraws the friendlies dock after its docks changed; in a friendly it hides the team switch again
+  function IRD.friendly_redraw()
+    local dock = IRD.friendly()
+    if dock == nil then
+      return
+    end
+    pcall(dock.refresh_all)
+    if dock.pachanga() then
+      pcall(dock.hide_ts)
+    end
   end
 
   -- starters of the 5v5 team (positions 0-4 of team 1)

@@ -21,7 +21,7 @@ end
 function VictoryRoadDeluxe.battle_bay_draft_panel_set_start(text)
   local P = VictoryRoadDeluxe.battle_bay_draft_options_panel
   VictoryRoadDeluxe.battle_bay_draft_panel_call("UpdateTextSubListItemLR", 0, text, text,
-    funcLuaCommand(@crc:CMND_TEXT_GET@, P.START_PROMPTS[1]), funcLuaCommand(@crc:CMND_TEXT_GET@, P.START_PROMPTS[2]))
+    VRFW.host.text(P.START_PROMPTS[1]), VRFW.host.text(P.START_PROMPTS[2]))
 end
 
 -- Shows or hides the grid menu's own cursor arrow (the panel is another menu).

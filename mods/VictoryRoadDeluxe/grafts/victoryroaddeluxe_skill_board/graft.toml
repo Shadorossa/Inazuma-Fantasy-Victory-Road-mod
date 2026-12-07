@@ -18,7 +18,8 @@ path = "common/script/lua/menu/victoryroaddeluxe_skill_board_menu.lua.bin"
   source = "skill_board_menu.lua"
   crc = "at"          # @crc:VictoryRoadDeluxe.SkillBoard*@ = menu_text rows of Framework/Texts/SkillBoard/skill_board.toml
   # The detail layout, and the slot kinds of the Spirit / Mix halves (the Spirit page's own table).
-  tables = { "@SKILL_BOARD_LAYOUT@" = "skill_board_layout.toml", "@PLAYER_SETS_LAYOUT@" = "player_sets_layout.toml", "@TRAINING_MODE_LAYOUT@" = "training_mode_layout.toml", "@STATUS_HIDDEN@" = "skill_board_layout.toml#status", "@BASE_HIDDEN@" = "skill_board_layout.toml#base", "@HEADER@" = "skill_board_layout.toml#header", "@SPIRIT_SLOT_KINDS@" = "../victoryroaddeluxe_spirit_page/spirit_page_layout.toml#slot_kinds" }
+  # The training mode's stat icons are the player page's ([chart_numbers.stats] of its layout).
+  tables = { "@SKILL_BOARD_LAYOUT@" = "skill_board_layout.toml", "@PLAYER_SETS_LAYOUT@" = "player_sets_layout.toml", "@TRAINING_MODE_LAYOUT@" = "training_mode_layout.toml", "@STATUS_HIDDEN@" = "skill_board_layout.toml#status", "@BASE_HIDDEN@" = "skill_board_layout.toml#base", "@HEADER@" = "skill_board_layout.toml#header", "@SPIRIT_SLOT_KINDS@" = "../victoryroaddeluxe_spirit_page/spirit_page_layout.toml#slot_kinds", "@PAGE_STATS@" = "../victoryroaddeluxe_player_page/player_page_layout.toml#chart_numbers.stats" }
   # The screen's parts, spliced in the order the frame names them.
   [files.ops.include]
   "@PART_DETAIL@" = "parts/detail.lua"

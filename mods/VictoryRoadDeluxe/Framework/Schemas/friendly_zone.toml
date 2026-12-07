@@ -1,12 +1,12 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of VictoryRoadDeluxe.FriendlyZone (the Zones folder): the friendly zones and their friendlies (each open one a pachanga NPC of the BasicQOL school hub). `vrfw check` validates the files with it and the ModManager draws their forms from it.
+# Declaration schema of VictoryRoadDeluxe.FriendlyZone (the Zones folder): the friendly zones and their friendlies, the data the South Cirrus scout pachangas take their stadium, music, level and kit from (the scout_pachangas builder). `vrfw check` validates the files with it and the ModManager draws their forms from it.
 schema = 1
 
 [[add]]
 label = "Friendly zones"
 label_es = "Zonas de pachangas"
-doc = "Friendly zones and their 5v5 friendlies, each open one a pachanga NPC of the BasicQOL school hub. Read by Modes/FriendlyZones/Scripts/friendly_zones.lua."
-doc_es = "Zonas de pachangas y sus pachangas 5 contra 5, que listan los jugadores de los puntos de pachanga del instituto de BasicQOL. Las lee Modes/FriendlyZones/Scripts/friendly_zones.lua."
+doc = "Friendly zones and their 5v5 friendlies: the stadium, music, levels and kits of the South Cirrus scout pachangas (the scout_pachangas builder reads them; Features/FriendlyZones/Scripts/friendly_zones.lua reads the zones, music and level rule)."
+doc_es = "Zonas de pachangas y sus pachangas 5 contra 5: el estadio, la música, los niveles y las equipaciones de las pachangas de ojeo de South Cirrus (las lee el builder scout_pachangas; Features/FriendlyZones/Scripts/friendly_zones.lua lee las zonas, la música y la regla de niveles)."
 id = "VictoryRoadDeluxe.FriendlyZone"
 version = 1
 kind_folder = "Zones"

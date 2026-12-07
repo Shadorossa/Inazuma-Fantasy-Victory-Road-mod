@@ -2,6 +2,13 @@
 -- The player's 3D model on the player page (personal_plate_menu), right of the description.
 -- * Layer victoryroaddeluxe_page_model (player_page_layout.toml): the retail minimal model layer, opened here; the page is drawn
 --   before the 3D pass (m_drawType 1), so the model shows over it.
+-- * The model layers (victoryroaddeluxe_page_model and, in a match, victoryroaddeluxe_page_model_capture) stay outside
+--   the screen's open (flags [0, 0, 0, 0, 1, 0]) and are opened by hand: only one of the two may be open (the capture
+--   one is chosen while the layer is closed, M.choose_layer), the layer opens only once the plate has shown for a few
+--   frames (no model loaded for a player scrolled past) and its close frees the model. Such a layer is also outside the
+--   screen's close, so this script closes it on the screen's close path itself: the page's close (OnCloseLayer of
+--   team11_01_personal_plate) and FinalizeMenu both run M.release, which closes an open model layer
+--   (docs/framework/paint.md §5).
 -- * The player: the handle of every plate refresh -> chara id funcLuaCommand(1131797651, hdl, 4) -> model chara
 --   347353059(id), as the team dock's UpdateViewChara3DModel does.
 -- * One build per player change (the retail SetupCharaModel: chara, register type 4, kit, stand motion 立ち1L,
@@ -76,13 +83,12 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   M.BIND_CMD = @crc:CMND_VICTORYROADDELUXE_PAGE_CAPTURE_BIND@
   M.BOUND_CMD = @crc:CMND_VICTORYROADDELUXE_PAGE_CAPTURE_BOUND@
   M.capReady = false
-  M.PLATE = 1844915256                   -- soccer11_04_formation_chara_status (the plate of this screen)
-  M.PAGE = 878737202                     -- team11_01_personal_plate
-  M.MENU = 1427722143                    -- personal_plate_menu
+  M.PLATE = @crc:soccer11_04_formation_chara_status@                   -- soccer11_04_formation_chara_status (the plate of this screen)
+  M.PAGE = @crc:team11_01_personal_plate@                     -- team11_01_personal_plate
+  M.MENU = @crc:personal_plate_menu@                    -- personal_plate_menu
   M.WAIT_MAX = 120                       -- Steps a phase may wait before it goes on anyway
-  local TEAM_DRAWER = 3752859857         -- crc32("better_menu_team_over_scene")
+  local TEAM_DRAWER = @crc:better_menu_team_over_scene@         -- crc32("better_menu_team_over_scene")
   local CMD_OPEN = @crc:CMND_OPEN_LAYER@             -- (layer)
-  local CMD_IS_OPEN = @crc:CMND_IS_OPEN_LAYER@         -- (layer[, inst])
   local CMD_LOADING = @crc:CMND_IS_LOADING_LAYER@         -- (layer)
   local CMD_IS_VISIBLE = @crc:CMND_IS_LAYER_VISIBLE@      -- (layer, inst)
   local CMD_IS_OPEN_OBJ = @crc:CMND_IS_OPEN_MENU_OBJECT@     -- (menu, layer)
@@ -146,8 +152,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return VRFW.menu.presence.version()
   end
 
-  -- screens whose 2D layers cover the 3D pass (VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_MENUS) get the model on the capture layer, and the page
-  -- close leaves the mod's layer to the menu's own close (the screen waits for personal_plate_menu to report closed)
+  -- screens whose 2D layers cover the 3D pass (VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_MENUS) get the model on the capture layer
   M.CAPTURE_MENUS = VictoryRoadDeluxe.PAGE_MODEL_CAPTURE_MENUS or {}
   function M.in_capture_menu()
     for _, menu in ipairs(M.CAPTURE_MENUS) do
@@ -244,9 +249,9 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       Cmd(@crc:CMND_SET_MESH_VISIBLE@, M.LAYER, m, false, 0)                -- CMND_SET_MESH_VISIBLE
     end
     local b = M.in_team_drawer() and M.TEAM_BOX or M.CAP_BOX
-    Cmd(2575768773, M.LAYER, 0, M.CAP_MESH, 0, b[1])       -- node position x (parent _pos_chr01 sits at 0, 0)
-    Cmd(2575768773, M.LAYER, 0, M.CAP_MESH, 1, -b[2])      -- y (up)
-    Cmd(2885415772, M.LAYER, 0, M.CAP_MESH, b[3], b[3])    -- node scale = the quad's size
+    Cmd(VRFW.commands.NODE_POSITION, M.LAYER, 0, M.CAP_MESH, 0, b[1])       -- node position x (parent _pos_chr01 sits at 0, 0)
+    Cmd(VRFW.commands.NODE_POSITION, M.LAYER, 0, M.CAP_MESH, 1, -b[2])      -- y (up)
+    Cmd(VRFW.commands.NODE_SIZE, M.LAYER, 0, M.CAP_MESH, b[3], b[3])    -- node scale = the quad's size
     local bind = VRFW.host.command(M.BIND_CMD, M.CAP_KEY, M.CAP_MESH)
     M.bindGate = bind == 1
     M.bindOn = M.bindGate or nil
@@ -319,7 +324,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   end
 
   -- the model component caches the first model's base scale: it is dropped before each new model object
-  -- (Characters/PlayerPage/menu_chara_model_comp/950_victoryroaddeluxe_model_scale.lua), so the next model is built on the same layer. VictoryRoadDeluxe.PAGE_MODEL_SWAP_IN_PLACE = false
+  -- (Features/PlayerPage/menu_chara_model_comp/950_victoryroaddeluxe_model_scale.lua), so the next model is built on the same layer. VictoryRoadDeluxe.PAGE_MODEL_SWAP_IN_PLACE = false
   -- closes and reopens the layer instead.
   M.fresh = false
   function M.mark_fresh()
@@ -418,9 +423,9 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     local number, flags = 10, 0
     if type(hdl) == "number" and hdl ~= 0 then
       if team >= 0 then
-        local slot = Num(2113285063, team, 0, hdl)           -- the member's slot in that team
+        local slot = Num(@crc:CMND_GET_TEAM_CHARA_INDEX@, team, 0, hdl)           -- the member's slot in that team
         if slot ~= nil then
-          number = Num(1720957768, team, 0, slot, 2) or 1     -- his number in that team
+          number = Num(@crc:CMND_REJECT_ALIGN_HUMAN@, team, 0, slot, 2) or 1     -- his number in that team
         end
         local has, cap = VRFW.host.command(@crc:CMND_GET_TEAM_SET_INFO@, team, 0, 8, hdl)
         if has == true and cap == true then
@@ -452,8 +457,8 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   -- the retail CheckEnableSetDirector / CheckEnableSetManager (funcLuaCommand(2361903722, hdl, badge) -> ok, has):
   -- 16 coach (abl_000002), 32 manager (abl_000003), 0 a player
   function M.staff_flags(hdl)
-    for _, s in ipairs({ {2607368153, 16}, {3966662479, 32} }) do   -- abl_000002 coach, abl_000003 manager
-      local has, on = VRFW.host.command(2361903722, hdl, s[1])
+    for _, s in ipairs({ {@crc:abl_000002@, 16}, {@crc:abl_000003@, 32} }) do   -- abl_000002 coach, abl_000003 manager
+      local has, on = VRFW.host.command(VRFW.commands.CHARA_HAS_ABILITY, hdl, s[1])
       if has == true and on == true then
         return s[2]
       end
@@ -474,7 +479,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   M.fhdl = M.fhdl or nil
   M.locked_forms = M.locked_forms or 0
   M.entryModel = false
-  M.tick, M.last = 0, -100
+  M.tick, M.form_wait = 0, nil
 
   -- The learn level card `hdl` still needs for his `slot` ("aura" or "mix"; 0 = open), from the page projection's
   -- aura_need / mix_need (VictoryRoadDeluxe.page.projection); 0 while no projection answers.
@@ -540,7 +545,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return M.forms[M.fidx or 1] or 0
   end
 
-  -- The entry of a key host (VRFW.key_hosts) this graft's form press is plugged into (Characters/PlayerPage/view_forms.toml).
+  -- The entry of a key host (VRFW.key_hosts) this graft's form press is plugged into (Features/PlayerPage/view_forms.toml).
   M.FORM_PRESS = "VictoryRoadDeluxe.page_model_view_forms_press"
 
   -- The glyph of the key that runs the form press on this menu (a key host entry); nil when none does.
@@ -553,20 +558,28 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return M.form_key_glyph() ~= nil
   end
 
+  -- A form press was taken: the key acts again after [forms] repeat_frames (frames at 60 fps, timed in real time by
+  -- VRFW.key_repeat.wait: the same pace at any frame rate).
+  function M.form_pressed()
+    M.form_wait = VRFW.key_repeat.wait(M.FORMS.repeat_frames)
+    M.form_wait:start()
+  end
+
   -- The next form of the shown player (the key or a badge click); refused with the cannot sound while only level-locked
   -- forms are left. The page sets VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY on its form pages.
   function M.form_press(why)
-    if M.phase ~= "ready" or VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY ~= true or M.tick - M.last < M.FORMS.repeat_frames then
+    if M.phase ~= "ready" or VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY ~= true
+        or (M.form_wait ~= nil and not M.form_wait:over()) then
       return false
     end
     if #M.forms <= 1 then
       if M.locked_forms > 0 then
-        M.last = M.tick
+        M.form_pressed()
         Lc(PLAY_SE, M.FORMS.cannot_sound)
       end
       return false
     end
-    M.last = M.tick
+    M.form_pressed()
     M.fidx = M.fidx % #M.forms + 1
     Lc(PLAY_SE, M.FORMS.switch_sound)
     M.line("PageModel form", tostring(why), M.fhdl, M.current_form())
@@ -592,27 +605,6 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     end
   end)
 
-  -- Shows form `f` of the shown player's list (no sound: the caller plays it); false when he has no such form or the
-  -- model is not ready.
-  function M.show_form(f)
-    if M.phase ~= "ready" or M.fhdl == nil or M.fhdl ~= M.want then
-      return false
-    end
-    if M.current_form() == f then
-      return true
-    end
-    for i, x in ipairs(M.forms) do
-      if x == f then
-        M.fidx, M.last = i, M.tick
-        M.line("PageModel form (page)", M.fhdl, f)
-        M.mark_fresh()
-        M.form_changed("page")
-        return true
-      end
-    end
-    return false
-  end
-
   -- The index of Normal in the shown player's list.
   function M.normal_form_index()
     for i, x in ipairs(M.forms) do
@@ -635,7 +627,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return true
   end
 
-  -- The form press of a key host entry on this menu (Characters/PlayerPage/view_forms.toml, VRFW.key_hosts): the next form.
+  -- The form press of a key host entry on this menu (Features/PlayerPage/view_forms.toml, VRFW.key_hosts): the next form.
   function VictoryRoadDeluxe.page_model_view_forms_press()
     return M.form_press("key")
   end
@@ -787,7 +779,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     if okU and uni == true then
       return false
     end
-    return VRFW.menu.presence.ask(@crc:CMND_IS_EXIST_MENU@, 3170360552)   -- CMND_IS_EXIST_MENU(shop_menu), kept until a menu opens or closes
+    return VRFW.menu.presence.ask(@crc:CMND_IS_EXIST_MENU@, @crc:shop_menu@)   -- CMND_IS_EXIST_MENU(shop_menu), kept until a menu opens or closes
   end
 
   -- hide_in_menus show no model; loader.log "PageModel rules hide <menu crc>" once per change.
@@ -819,7 +811,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   -- the mod's model / layer are released whenever the plate goes (hidden, page closed, menu finalized); loader.log
   -- "PageModel release <why>". The shared camera offset is given back only while it holds this script's last write and no other
   -- model screen exists; the hidden path releases once.
-  M.OTHER_MODEL_MENUS = {606230082 --[[equip_menu]], @crc:victoryroaddeluxe_skill_board_menu@}
+  M.OTHER_MODEL_MENUS = {@crc:equip_menu@, @crc:victoryroaddeluxe_skill_board_menu@}
   function M.set_cam(x, y, z)
     if M.camSaved == nil then
       local has, cx, cy, cz = VRFW.host.command(MV.CAM_GET, MV.CAM)
@@ -839,7 +831,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       return false
     end
     for _, menu in ipairs(M.OTHER_MODEL_MENUS) do
-      if Lc(@crc:CMND_IS_EXIST_MENU@, menu) == true then                  -- CMND_IS_EXIST_MENU: that screen owns the camera now
+      if VRFW.menu.presence.ask(@crc:CMND_IS_EXIST_MENU@, menu) then                  -- CMND_IS_EXIST_MENU: that screen owns the camera now
         return false
       end
     end
@@ -871,12 +863,9 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       Clear()
       did = true
     end
-    local menuCloses = (why ~= "hidden" or M.want == nil) and M.in_capture_menu()
-    if menuCloses then                    -- the page's menu closes: its own close takes the mod's layer too
-      if why ~= "hidden" then
-        M.line("PageModel release", why, "layer left to the menu, menu closed", Lc(@crc:CMND_IS_CLOSE_MENU_OBJECT@, M.MENU))
-      end
-    elseif not M.closing and VRFW.host.layer_exists(M.LAYER) and Cmd(CMD_IS_OPEN, M.LAYER) == true then
+    -- The layer is closed here on every release, the screen's close included: the menu's own close leaves out a layer
+    -- opened by hand, and an instance never closed would hold the closing screen in State 4 for ever.
+    if not M.closing and VRFW.host.layer_exists(M.LAYER) and VRFW.host.layers.open(M.LAYER) == true then
       Cmd(@crc:CMND_CLOSE_LAYER@, M.LAYER)          -- closes the page model layer victoryroaddeluxe_page_model once
       M.closing = true
       did = true
@@ -915,7 +904,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     end
     local shownNow = PlateShown()
     M.upRun = shownNow and M.upRun + 1 or 0
-    if Cmd(CMD_IS_OPEN, M.LAYER) ~= true then
+    if VRFW.host.layers.open(M.LAYER) ~= true then
       M.closing = false
       M.capReady = false
       -- the layer closed with the mod's model built: the reopened layer builds it again
@@ -1016,7 +1005,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
         VRFW.host.command(LOG, "PageModel fit", tostring(M.chara), "body " .. tostring(M.body), tostring(M.fitLog))
         -- One log line per build: the menu camera offset and where the model layer sits.
         local has, cx, cy, cz = VRFW.host.command(MV.CAM_GET, MV.CAM)
-        local gx, gy, gz = VRFW.host.menu_command(GPOS, M.LAYER, 0, 1517329426)
+        local gx, gy, gz = VRFW.host.menu_command(GPOS, M.LAYER, 0, @crc:_pos_base01@)
         M.line("PageModel cam", M.chara, "body", M.body, "view retail camofs", has, cx, cy, cz, "layer", gx, gy, gz,
           M.capture() and "capture" or "normal")
         pcall(M.cap_swap, "ready")
@@ -1134,8 +1123,8 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     if type(mh) ~= "number" or mh == 0 then
       return nil
     end
-    local okm, mx, my, mz = Lc(798245126, mh)
-    local has, ex, ey, ez = Lc(2225733338, MV.CAM)
+    local okm, mx, my, mz = Lc(@crc:CMND_GET_SCN_CHARA_POS@, mh)
+    local has, ex, ey, ez = Lc(VRFW.commands.CAMERA_EYE, MV.CAM)
     if okm == false or type(mx) ~= "number" or has == false or type(ex) ~= "number" then
       return nil
     end

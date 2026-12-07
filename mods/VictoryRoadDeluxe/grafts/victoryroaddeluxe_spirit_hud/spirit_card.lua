@@ -27,16 +27,16 @@ function VictoryRoadDeluxe.spirit_card.is_mode_change(skill)
 end
 
 VictoryRoadDeluxe.spirit_card.BANDS = {
-  [0] = {1716659057, 4284183243, 2287747677, 372824062, 1631577960},   -- fs_base     keshin
-  [1] = {1742805750, 4276636492, 2314173402, 395046521, 1619844847},   -- fsa_base    keshin armed
-  [2] = {3558327990, 1293850380, 974759834, 2759668281, 3547988655},   -- mixi_base   miximax
-  [3] = {2619781135, 87024053, 1915277603, 3964421248, 2605413398},
-  [4] = {1514509020, 3276587878, 3024876528, 707749459, 1562924741},   -- kizuna_base kizuna trans
-  [5] = {4250578944, 1683218874, 324325676, 2368750735, 4197938201},   -- power_base  awakening power
-  [6] = {3293713115, 1566262113, 710702071, 3023627860, 3275740866},   -- mode_base   mode change
+  [0] = {@crc:fs_base01@, @crc:fs_base02@, @crc:fs_base03@, @crc:fs_base04@, @crc:fs_base05@},   -- fs_base     keshin
+  [1] = {@crc:fsa_base01@, @crc:fsa_base02@, @crc:fsa_base03@, @crc:fsa_base04@, @crc:fsa_base05@},   -- fsa_base    keshin armed
+  [2] = {@crc:mixi_base01@, @crc:mixi_base02@, @crc:mixi_base03@, @crc:mixi_base04@, @crc:mixi_base05@},   -- mixi_base   miximax
+  [3] = {@crc:soul_base01@, @crc:soul_base02@, @crc:soul_base03@, @crc:soul_base04@, @crc:soul_base05@},
+  [4] = {@crc:kizuna_base01@, @crc:kizuna_base02@, @crc:kizuna_base03@, @crc:kizuna_base04@, @crc:kizuna_base05@},   -- kizuna_base kizuna trans
+  [5] = {@crc:power_base01@, @crc:power_base02@, @crc:power_base03@, @crc:power_base04@, @crc:power_base05@},   -- power_base  awakening power
+  [6] = {@crc:mode_base01@, @crc:mode_base02@, 710702071, @crc:mode_base04@, @crc:mode_base05@},   -- mode_base   mode change
 }
 -- Aura-type icon of the band's left slot (icon_common.g4tx onto icon_fs_area_dmy01).
-VictoryRoadDeluxe.spirit_card.TYPE_ICON = {[0] = 1815339204, 4114264446, 2185069032, 310549625, 1703259375, 88220938, 1917130140}
+VictoryRoadDeluxe.spirit_card.TYPE_ICON = {[0] = 1815339204, 4114264446, @crc:icon_sp_area07@, 310549625, 1703259375, 88220938, 1917130140}
 VictoryRoadDeluxe.spirit_card.TEX_T30 = 2815298114         -- #/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx
 
 -- Returns the band sprite of an aura skill.
@@ -62,18 +62,18 @@ function VictoryRoadDeluxe.spirit_card.header(A, skill, name, inst)
   inst = inst or 0
   local band = VictoryRoadDeluxe.spirit_card.band(skill)
   if band ~= nil then
-    funcLuaMenuCommand(558735651, A, VictoryRoadDeluxe.spirit_card.TEX_T30, band, 1716659057 --[[fs_base01]], 0, inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, VictoryRoadDeluxe.spirit_card.TEX_T30, band, @crc:fs_base01@, 0, inst)
   end
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, 734954092 --[[_fs_base01]], true, inst)
+  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, @crc:_fs_base01@, true, inst)
   local t = VictoryRoadDeluxe.spirit_card.aura_type(skill)
   local icon = t ~= nil and VictoryRoadDeluxe.spirit_card.TYPE_ICON[t] or nil
   if icon ~= nil then
-    funcLuaMenuCommand(558735651, A, 2320109963 --[[icon_common.g4tx]], icon, 4285917355 --[[icon_fs_area_dmy01]], 0, inst)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, A, 2320109963 --[[icon_common.g4tx]], icon, @crc:icon_fs_area_dmy01@, 0, inst)
   end
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, 1605611365 --[[_icon_fs_area_dmy01]], icon ~= nil, inst)
+  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, @crc:_icon_fs_area_dmy01@, icon ~= nil, inst)
   if type(name) == "string" then
-    funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, A, 2915321899 --[[_text_fs01]], name, inst)
-    funcLuaMenuCommand(2735666188, A, 2915321899, true, inst)
+    funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, A, @crc:_text_fs01@, name, inst)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, A, @crc:_text_fs01@, true, inst)
   end
   return icon
 end
@@ -116,7 +116,7 @@ function VictoryRoadDeluxe.spirit_card.mc_get(chara, skill)
   local m = {chara = pchara or 0, phdl = type(phdl) == "number" and phdl or 0}
   -- Keeps the text that says a change gives no swap while its partner is in the base's team (empty when the rule allows it).
   m.in_team_text = type(in_team) == "string" and in_team or ""
-  local okk, face = VRFW.host.try_command(347353059, pparam)
+  local okk, face = VRFW.host.try_command(VRFW.commands.PARAM_TO_CHARA, pparam)
   m.face = (okk and type(face) == "number" and face ~= 0) and face or m.chara
   local okn, a, b = VRFW.host.try_command(@crc:CMND_GET_CHARA_INFO@, m.chara, 10)
   m.name = (okn and type(b) == "string" and b) or (okn and type(a) == "string" and a) or nil
@@ -133,39 +133,53 @@ function VictoryRoadDeluxe.spirit_card.title(name, fusion, mc)
   return name
 end
 
-VictoryRoadDeluxe.spirit_card.CHR_MESH, VictoryRoadDeluxe.spirit_card.CHR_SLOT = 478320441, 3237726902
+VictoryRoadDeluxe.spirit_card.CHR_MESH, VictoryRoadDeluxe.spirit_card.CHR_SLOT = @crc:_icon_chr_dmy01@, @crc:icon_chr_dmy01@
 VictoryRoadDeluxe.spirit_card.FS_MESH, VictoryRoadDeluxe.spirit_card.FS_SLOT = 2449339029, 1051570875
-function VictoryRoadDeluxe.spirit_card.partner(A, face, ctx, inst)
+-- The portrait meshes of a card layer: the team00_30 window's two faces (aura art, partner), or one `frame` = {mesh, slot}
+-- for both (a plate's own portrait object).
+local function portrait_meshes(frame)
+  local C = VictoryRoadDeluxe.spirit_card
+  if frame ~= nil then
+    return {own = frame, partner = frame, all = {frame}}
+  end
+  local chr, fs = {mesh = C.CHR_MESH, slot = C.CHR_SLOT}, {mesh = C.FS_MESH, slot = C.FS_SLOT}
+  return {own = nil, partner = chr, all = {fs, chr}}
+end
+
+function VictoryRoadDeluxe.spirit_card.partner(A, face, ctx, inst, frame)
   inst = inst or 0
-  funcLuaMenuCommand(4176779611 --[[clear face icon]], A, inst, VictoryRoadDeluxe.spirit_card.FS_SLOT)
-  funcLuaMenuCommand(4176779611 --[[clear face icon]], A, inst, VictoryRoadDeluxe.spirit_card.CHR_SLOT)
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@ --[[MESH_VISIBLE]], A, VictoryRoadDeluxe.spirit_card.FS_MESH, false, inst)
+  local meshes = portrait_meshes(frame)
+  for _, m in ipairs(meshes.all) do
+    funcLuaMenuCommand(VRFW.commands.MODEL_SLOT_RESET, A, inst, m.slot)
+    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, m.mesh, false, inst)
+  end
   if face == nil or face == 0 then
-    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, VictoryRoadDeluxe.spirit_card.CHR_MESH, false, inst)
     return false
   end
+  local to = meshes.partner
   VRFW.host.try_command(@crc:CMND_VRFW_APPEARANCE@, ctx or "plate_page", face)
-  local has = funcLuaMenuCommand(2208175668 --[[has a miximax face icon]], face)
+  local has = funcLuaMenuCommand(VRFW.commands.HAS_MIX_ART --[[has a miximax face icon]], face)
   -- VRFW.face_icon shows the mesh once the texture has loaded, so the cleared slot's white fill never shows.
-  VRFW.face_icon.forget(A, inst, VictoryRoadDeluxe.spirit_card.CHR_MESH)
-  VRFW.face_icon.face(A, inst, face, VictoryRoadDeluxe.spirit_card.CHR_MESH, VictoryRoadDeluxe.spirit_card.CHR_SLOT,
-    has and {art = 12} or nil)
+  VRFW.face_icon.forget(A, inst, to.mesh)
+  VRFW.face_icon.face(A, inst, face, to.mesh, to.slot, has and {art = 12} or nil)
   VictoryRoadDeluxe.spirit_card.log("partner", tostring(A), tostring(face), tostring(has))
   return true
 end
 
 VictoryRoadDeluxe.spirit_card.FACE_BY_TYPE = {[0] = {2449339029, 1051570875, 8}, [1] = {2449339029, 1051570875, 8},
-  [2] = {478320441, 3237726902, 12}, [3] = {2449339029, 1051570875, 14}}
--- Draws the portrait of an aura card; with `rules.partner_frame` an aura's own face takes the partner's frame (mesh, size, crop).
+  [2] = {@crc:_icon_chr_dmy01@, @crc:icon_chr_dmy01@, 12}, [3] = {2449339029, 1051570875, 14}}
+-- Draws the portrait of an aura card; `rules.frame` = {mesh, slot} draws every face (aura art or partner) on that one mesh.
 function VictoryRoadDeluxe.spirit_card.portrait(A, skill, fusion, mc, ctx, inst, rules)
   inst = inst or 0
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, VictoryRoadDeluxe.spirit_card.FS_MESH, false, inst)
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, VictoryRoadDeluxe.spirit_card.CHR_MESH, false, inst)
-  funcLuaMenuCommand(4176779611 --[[clear face icon]], A, inst, VictoryRoadDeluxe.spirit_card.FS_SLOT)
-  funcLuaMenuCommand(4176779611 --[[clear face icon]], A, inst, VictoryRoadDeluxe.spirit_card.CHR_SLOT)
+  local frame = rules ~= nil and rules.frame or nil
+  local meshes = portrait_meshes(frame)
+  for _, m in ipairs(meshes.all) do
+    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, A, m.mesh, false, inst)
+    funcLuaMenuCommand(VRFW.commands.MODEL_SLOT_RESET, A, inst, m.slot)
+  end
   local partner = (fusion ~= nil and fusion.face) or (mc ~= nil and mc.face) or nil
   if fusion ~= nil or mc ~= nil then
-    VictoryRoadDeluxe.spirit_card.partner(A, partner, ctx, inst)
+    VictoryRoadDeluxe.spirit_card.partner(A, partner, ctx, inst, frame)
     return partner
   end
   local t = VictoryRoadDeluxe.spirit_card.aura_type(skill)
@@ -173,8 +187,8 @@ function VictoryRoadDeluxe.spirit_card.portrait(A, skill, fusion, mc, ctx, inst,
   local okc, cid = funcLuaCommand(VictoryRoadDeluxe.spirit_card.SKILL_INFO, skill, 17)
   if okc and cid ~= nil and cid ~= 0 and face ~= nil then
     local mesh, slot = face[1], face[2]
-    if rules ~= nil and rules.partner_frame then
-      mesh, slot = VictoryRoadDeluxe.spirit_card.CHR_MESH, VictoryRoadDeluxe.spirit_card.CHR_SLOT
+    if meshes.own ~= nil then
+      mesh, slot = meshes.own.mesh, meshes.own.slot
     end
     -- VRFW.face_icon shows the mesh once the texture has loaded.
     VRFW.face_icon.forget(A, inst, mesh)
@@ -213,16 +227,16 @@ end
 function VictoryRoadDeluxe.spirit_card.peg_look(L, inst, on, kind)
   local sp = on and kind == 2
   local c = on and (sp and VictoryRoadDeluxe.spirit_card.SP_RGB or VictoryRoadDeluxe.spirit_card.PEG_RGB) or VictoryRoadDeluxe.spirit_card.TENS_RGB
-  local ok1, r1 = VRFW.host.try_menu_command(558735651, L, VictoryRoadDeluxe.spirit_card.TEAM02, on and (sp and @crc:victoryroaddeluxe_spirit_points_square@ or @crc:victoryroaddeluxe_spirit_peg_square@) or CALC_CRC("tension_on01"),
+  local ok1, r1 = VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, on and (sp and @crc:victoryroaddeluxe_spirit_points_square@ or @crc:victoryroaddeluxe_spirit_peg_square@) or CALC_CRC("tension_on01"),
     CALC_CRC("tension_on01"), 0, inst)
-  local ok2, r2 = VRFW.host.try_menu_command(558735651, L, VictoryRoadDeluxe.spirit_card.TEAM02, on and (sp and @crc:victoryroaddeluxe_spirit_points_label@ or @crc:victoryroaddeluxe_spirit_peg_label@) or CALC_CRC("gtxt_t01"),
+  local ok2, r2 = VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, on and (sp and @crc:victoryroaddeluxe_spirit_points_label@ or @crc:victoryroaddeluxe_spirit_peg_label@) or CALC_CRC("gtxt_t01"),
     CALC_CRC("gtxt_t01"), 0, inst)
   VictoryRoadDeluxe.spirit_card.PEG_LOGS = (VictoryRoadDeluxe.spirit_card.PEG_LOGS or 0) + 1
   if on and VictoryRoadDeluxe.spirit_card.PEG_LOGS <= 8 then
     VictoryRoadDeluxe.spirit_card.log("peg look", string.format("layer %s inst %s kind %s squares %s/%s T %s/%s", tostring(L), tostring(inst),
       tostring(kind), tostring(ok1), tostring(r1), tostring(ok2), tostring(r2)))
   end
-  VRFW.host.try_menu_command(558735651, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_tension01"), CALC_CRC("gtxt_tension01"), 0, inst)
+  VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_tension01"), CALC_CRC("gtxt_tension01"), 0, inst)
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, L, CALC_CRC("_gtxt_tension01"), not on, inst)
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, L, CALC_CRC("_tension_off01"), not on, inst)
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, L, CALC_CRC("_gtxt_t01"), true, inst)
@@ -235,7 +249,7 @@ function VictoryRoadDeluxe.spirit_card.peg_look(L, inst, on, kind)
 end
 
 function VictoryRoadDeluxe.spirit_card.peg_pool(L, peg)
-  VRFW.host.try_menu_command(558735651, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_cmd_at01"), CALC_CRC("gtxt_cmd_at01"), 0, 0)
+  VRFW.host.try_menu_command(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.spirit_card.TEAM02, CALC_CRC("gtxt_cmd_at01"), CALC_CRC("gtxt_cmd_at01"), 0, 0)
   VRFW.host.try_menu_command(@crc:CMND_SET_PRIM_COLOR@, L, 0, 2223127589, 1, 1, 1)
 end
 
@@ -247,9 +261,9 @@ function VictoryRoadDeluxe.spirit_card.steps(cost, scale)
 end
 -- The armour badge of a keshin card: the retail framed badge _gtxt_cmd_armed01 on its own layer, centred on the
 -- bottom edge of the card's band.
-VictoryRoadDeluxe.spirit_card.ARMOUR_BADGE = 1206374040              -- _gtxt_cmd_armed01
+VictoryRoadDeluxe.spirit_card.ARMOUR_BADGE = @crc:_gtxt_cmd_armed01@              -- _gtxt_cmd_armed01
 VictoryRoadDeluxe.spirit_card.ARMOUR_BADGE_K = 0.8                   -- size factor on the retail 120 x 48 badge
-VictoryRoadDeluxe.spirit_card.EXIST_LAYER = 262659071                -- (layer) -> layer declared on this menu
+VictoryRoadDeluxe.spirit_card.EXIST_LAYER = @crc:CMND_IS_EXIST_LAYER@                -- (layer) -> layer declared on this menu
 
 -- Returns the armour `chara` can wear with keshin `skill` (0 = none or not a keshin), from the mod's armour data.
 function VictoryRoadDeluxe.spirit_card.keshin_armour(skill, chara)
@@ -262,22 +276,17 @@ end
 
 -- Shows the badge on rules.layer when `chara` can wear an armour with keshin `skill`, else hides it.
 -- rules.band = {x, top, w, h} of the card's band in the badge layer's frame; rules.scale (default 1) and rules.prio
--- (draw priority, optional). Returns the badge point {x, y} when shown, else nil.
+-- (draw priority, optional); rules.show(layer, inst, on) shows or hides the badge instance (the screen's own layer
+-- state: the layer opens with its screen). Returns the badge point {x, y} when shown, else nil.
 function VictoryRoadDeluxe.spirit_card.armour_mark(skill, chara, rules)
   local T = rules.layer
   if T == nil or funcLuaMenuCommand(VictoryRoadDeluxe.spirit_card.EXIST_LAYER, T) ~= true then
     return nil
   end
   local armour = VictoryRoadDeluxe.spirit_card.keshin_armour(skill, chara)
-  local open = funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, T, 0)
   if armour == 0 then
-    if open then
-      funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, T, 0, false)
-    end
+    rules.show(T, 0, false)
     return nil
-  end
-  if not open then
-    funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, T, 0)
   end
   local b, s = rules.band, rules.scale or 1
   local at = {b[1] + b[3] * s / 2, b[2] - b[4] * s}
@@ -288,7 +297,7 @@ function VictoryRoadDeluxe.spirit_card.armour_mark(skill, chara, rules)
   if rules.prio ~= nil then
     VRFW.host.try_menu_command(@crc:CMND_SET_DRAW_PRIORITY@, T, 0, rules.prio, true)
   end
-  funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, T, 0, true)
+  rules.show(T, 0, true)
   VictoryRoadDeluxe.spirit_card.log("armour badge", string.format("%08X", skill or 0), tostring(armour),
     string.format("%.1f", at[1]), string.format("%.1f", at[2]))
   return at

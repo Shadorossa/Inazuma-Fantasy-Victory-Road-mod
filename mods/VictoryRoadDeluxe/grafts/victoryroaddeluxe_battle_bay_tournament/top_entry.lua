@@ -311,7 +311,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_next_badge(info, inst)
   if rival ~= 0 then
     local _, tex = VRFW.host.command(VRFW.commands.TEAM_INFO, rival, 6 --[[crest]], 0)
     if tex ~= nil then
-      funcLuaMenuCommand(3190452549, VictoryRoadDeluxe.battle_bay_tournament.BADGE, inst, @crc:_emblem_s_dmy01@, @crc:emblem_s_dmy01@, tex, 0, true, true)
+      funcLuaMenuCommand(VRFW.commands.SET_ICON_TEXTURE, VictoryRoadDeluxe.battle_bay_tournament.BADGE, inst, @crc:_emblem_s_dmy01@, @crc:emblem_s_dmy01@, tex, 0, true, true)
     end
   end
   return true

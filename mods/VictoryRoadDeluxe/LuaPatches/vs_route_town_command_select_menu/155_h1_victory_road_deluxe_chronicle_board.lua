@@ -23,7 +23,7 @@ P.ROWS = 284009563                 -- (the battle rows)
 P.CHRONICLE_DIFFICULTY = 1
 P.RESULT = 2612514222              -- the menu's result parameter (the board reads it)
 P.C = {
-  OPEN = 629267548, VISIBLE = 711242136, SCALE = 3778714801, POS = 1389957207, MESH_VISIBLE = 3405944500,
+  SCALE = 3778714801, POS = 1389957207, MESH_VISIBLE = 3405944500,
   TEXT = 1083631230, LAYER_NUM = 1175615627,
   DRAW_PRIORITY = 1491630496,      -- (layer, instance, priority, children)
   FILL_CARD = 2329292196,
@@ -32,15 +32,13 @@ P.C = {
   TEAM_MEMBER = VRFW.commands.TEAM_SET_MEMBER,        -- (set, 0, member, what): 0 player handle, 1 formation slot
   CHARA_INFO = VRFW.commands.CHARA_STATUS,        -- (handle, 0): level
   FORMATION_INFO = 2649030357,
-  TEXT_GET = 4074371074,           -- (menu_text id)
   TEXT_OF_ID = VRFW.commands.TEXT_OF_ID,   -- (text id) -> the string (the formation's name)
-  CHECK_INPUT = 4265778440, MENU_CTRL = 1332654303,
+  MENU_CTRL = 1332654303,
   POINTER = VRFW.commands.POINTER_POSITION,      -- the pointer's screen px (y down)
   ENTER_CLICK = 1651523701,        -- mouse, Enter, A
   ENTER = 1981080283,              -- Enter, A (so a click is ENTER_CLICK without ENTER)
   SE = 1917805374, SE_DECIDE = 3848881948,
-  FOCUS_GET = VRFW.commands.FOCUS_INDEX,      -- (layer) -> the focused row index (0-based)
-  CHRONICLE_TEAM = 634509816,
+  CHRONICLE_TEAM = VRFW.commands.GAME_INFO,
   TEAM_PARAM = VRFW.commands.TEAM_INFO,      -- (team, what): 3 formation, 4 uniform, 8 member count
   FILL_MEMBER_CARD = VRFW.commands.FILL_PLAYER_CARD,
   SPRITE = VRFW.commands.SET_SPRITE,      -- (layer, texture, sprite, texture slot, 0, instance)
@@ -60,42 +58,6 @@ P.LAYOUT = {TOP_GAP = 10, NAME_HEIGHT = 30, NAME_GAP = 14, PITCH_SCALE_X = 0.6, 
   PRIORITY_PITCH = 850, PRIORITY_CARD = 852, PRIORITY_TEXT = 856, PRIORITY_MARK = 858,   -- over the panel (845), rows (847)
   -- Mark offset in pixels from the card's origin, y up.
   MARK_SCALE = 0.5, MARK_X = 104, MARK_Y = 54}
-P.CARD_NAMES = {
-  {"text_charaname", "_text_chr01"}, {"locator_base_pos_L", "_pos_base01"}, {"locator_base_pos_S", "_pos_base02"},
-  {"numprim_level_L", "num_chr_l01"}, {"numprim_level_S", "num_chr_s01"},
-  {"numprim_level_q_L", "num_chr_l01_q"}, {"numprim_level_q_S", "num_chr_s01_q"},
-  {"numprim_level_gray_L", "num_chr_l01_gray"}, {"numprim_level_gray_S", "num_chr_s01_gray"},
-  {"numprim_level_cap_L", "num_chr_l01_cup"}, {"numprim_level_cap_S", "num_chr_s01_cup"},
-  {"numprim_level_basara_L", "num_chr_l01_basara"}, {"numprim_level_basara_S", "num_chr_s01_basara"},
-  {"rate_anim_exp", "exp_gauge01"}, {"rate_group_exp", "bar"},
-  {"locator_gp_gauge_L", "_pos_gauge_gp_l01"}, {"locator_gp_gauge_S", "_pos_gauge_gp_s01"},
-  {"rate_anim_gp", "gp_gauge01"}, {"rate_group_gp", "bar"},
-  {"locator_kp_gauge_L", "_pos_gauge_kp_l01"}, {"locator_kp_gauge_S", "_pos_gauge_kp_s01"},
-  {"rate_anim_kp", "kp_gauge01"}, {"rate_group_kp", "bar"},
-  {"tex_chara_face_L", "icon_chr_dmy_l01"}, {"tex_chara_face_S", "icon_chr_dmy_s01"},
-  {"mesh_chara_face_L", "_icon_chr_dmy_l01"}, {"mesh_chara_face_S", "_icon_chr_dmy_s01"},
-  {"mesh_icon_element_L", "_icon_chr_type_dmy_l01"}, {"mesh_icon_element_S", "_icon_chr_type_dmy_s01"},
-  {"mesh_base_element_L", "_icon_base_l01"}, {"mesh_base_element_S", "_icon_base_s01"},
-  {"tex_element_L", "icon_chr_type_dmy_l01"}, {"tex_element_S", "icon_chr_type_dmy_s01"},
-  {"tex_file_element", "#/menu/200_icon/15_icon_common/icon_common.g4tx"},
-  {"mesh_icon_position_L", "_icon_chr_position_dmy_l01"}, {"mesh_icon_position_S", "_icon_chr_position_dmy_s01"},
-  {"tex_position_L", "icon_chr_position_dmy_l01"}, {"tex_position_S", "icon_chr_position_dmy_s01"},
-  {"tex_file_position", "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx"},
-  {"tex_file_rarity", "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"},
-  {"mesh_base_rarity_L", "_icon_chr_base_l01"}, {"mesh_base_rarity_S", "_icon_chr_base_s01"},
-  {"tex_base_rarity_L", "icon_chr_base01_l01"}, {"tex_base_rarity_S", "icon_chr_base01_s01"},
-  {"mesh_color_rarity_L", "_icon_chr_dmy_l01"}, {"mesh_color_rarity_S", "_icon_chr_dmy_s01"},
-  {"tex_color_rarity_L", "icon_chr_color01_l01"}, {"tex_color_rarity_S", "icon_chr_color01_s01"},
-  {"tex_gradation_rarity_L", "icon_chr_gradation_l01"}, {"tex_gradation_rarity_S", "icon_chr_gradation_s01"},
-  {"mesh_captain_L", "_icon_captain01"}, {"mesh_captain_S", "_icon_captain02"},
-  {"mesh_seasonal_flame_L", "_seasonal_frame_l01"}, {"mesh_seasonal_flame_S", "_seasonal_frame_s01"},
-  {"mesh_ai_role_setting_icon_L", "_icon_ai_role_dmy01"}, {"mesh_ai_role_setting_icon_S", "_icon_ai_role_dmy02"},
-  {"tex_ai_role_setting_icon_L", "icon_ai_role_dmy01"}, {"tex_ai_role_setting_icon_S", "icon_ai_role_dmy01"},
-  {"tex_file_ai_role", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"},
-  {"pos_leader_L", "_pos_leader01"}, {"pos_leader_S", "_pos_leader02"},
-  {"pos_gauge_exp_L", "_pos_gauge_exp_l01"}, {"pos_gauge_exp_S", "_pos_gauge_exp_s01"},
-  {"hidden_exp_gauge", "true"}, {"material_rarity_color", "rarity_color"},
-}
 -- Text object (the framework's vrfw_mp_label, the retail corner button cmn03_01).
 P.LABEL = {TEXT_NODE = 378327766, PLATE = 298211823,
   PLATE_ADD = 2853207670, TEXT_LEFT = -384, TEXT_MID_Y = 144, CHAR_WIDTH = 12.5,
@@ -120,16 +82,13 @@ P.SPRITE_CARD = {
 }
 
 local function reset()
-  P.on, P.pending, P.shown, P.opened = false, false, false, {}
+  P.on, P.pending, P.shown = false, false, false
   P.cards, P.base, P.shift, P.button, P.click_prev, P.source, P.logged = {}, {}, nil, nil, false, nil, {}
   P.named, P.row = {}, nil
 end
 reset()
 
-local function log(...)
-  P.logger = P.logger or VRFW.logger.new("VictoryRoadDeluxe.Lineup")
-  P.logger(...)
-end
+local log = VRFW.logger.new("VictoryRoadDeluxe.Lineup")
 
 local function instances(layer)
   local n = VRFW.host.menu_command(P.C.LAYER_NUM, layer)
@@ -149,7 +108,7 @@ local function name_card(slot)
   P.named[slot] = true
   local ok, err = pcall(function()
     MENU_DEF.NameSettingBegin(P.LAYER.CARD, slot)
-    for _, entry in ipairs(P.CARD_NAMES) do
+    for _, entry in ipairs(VRFW.player_card.NAMES) do
       MENU_DEF.AddName(entry[1], entry[2])
     end
     MENU_DEF.NameSettingEnd()
@@ -293,7 +252,7 @@ end
 function P.read_focused_team()
   local L = VRFW.route_board_commands.L
   local rows = L.t3
-  local index = VRFW.host.menu_command(P.C.FOCUS_GET, P.ROWS)
+  local index = VRFW.focus.get(P.ROWS)
   local row = type(rows) == "table" and type(index) == "number" and rows[index + 1] or nil
   if row ~= nil and row.difficultyType == P.CHRONICLE_DIFFICULTY and P.kind == 0 then
     local team = P.read_chronicle_team(L.n4, P.CHRONICLE_DIFFICULTY)
@@ -349,12 +308,9 @@ local function place(layer, k)
   VRFW.host.menu_command(P.C.POS, layer, b[1] + dx, b[2] + dy, 0, k)
 end
 
+-- Shows instance k of a lineup layer (the menu opens the layers with its group, hidden until shown) at its priority.
 local function open(layer, k, priority)
-  local key = layer .. ":" .. k
-  if not P.opened[key] then
-    P.opened[key] = true
-    VRFW.host.menu_command(P.C.OPEN, layer, k)
-  end
+  VRFW.paint.show(layer, k, true)
   VRFW.host.menu_command(P.C.DRAW_PRIORITY, layer, k, priority, true)
 end
 
@@ -393,10 +349,10 @@ end
 local function fill_card(slot)
   local card = P.cards[slot]
   if card == nil then
-    VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.CARD, slot, false)
+    VRFW.paint.show(P.LAYER.CARD, slot, false)
     return
   end
-  VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.CARD, slot, true)
+  VRFW.paint.show(P.LAYER.CARD, slot, true)
   name_card(slot)
   pcall(SetDisableForceCharaInvalidUseTarget)
   local filled
@@ -416,7 +372,7 @@ local function fill_card(slot)
   VRFW.host.menu_command(P.C.SCALE, P.LAYER.CARD, P.LAYOUT.CARD_SCALE, P.LAYOUT.CARD_SCALE, 1, slot)
   place(P.LAYER.CARD, slot)
   VRFW.host.menu_command(P.C.DRAW_PRIORITY, P.LAYER.CARD, slot, P.LAYOUT.PRIORITY_CARD, true)
-  VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.CARD, slot, true)
+  VRFW.paint.show(P.LAYER.CARD, slot, true)
   P.mark(slot, card.offender == true)
   return card.handle ~= nil and "dock" or "chronicle", filled
 end
@@ -426,9 +382,7 @@ function P.mark(slot, on)
     return
   end
   if not on then
-    if P.opened[P.LAYER.MARK .. ":" .. slot] then
-      VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.MARK, slot, false)
-    end
+    VRFW.paint.show(P.LAYER.MARK, slot, false)
     return
   end
   local A = P.LAYOUT
@@ -440,7 +394,7 @@ function P.mark(slot, on)
   VRFW.host.menu_command(P.C.SCALE, P.LAYER.MARK, A.MARK_SCALE, A.MARK_SCALE, 1, slot)
   P.base[P.LAYER.MARK .. ":" .. slot] = {b[1] + A.MARK_X * A.CARD_SCALE, b[2] + A.MARK_Y * A.CARD_SCALE}
   place(P.LAYER.MARK, slot)
-  VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.MARK, slot, true)
+  VRFW.paint.show(P.LAYER.MARK, slot, true)
 end
 
 -- Draws a text line.
@@ -467,7 +421,7 @@ local function text_line(k, s, scale, cx, cy, plate)
   end
   P.base[P.LAYER.TEXT .. ":" .. k] = {x, -cy - L.TEXT_MID_Y * scale}
   place(P.LAYER.TEXT, k)
-  VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.TEXT, k, s ~= "")
+  VRFW.paint.show(P.LAYER.TEXT, k, s ~= "")
 end
 
 -- Shows `s` centred at screen px (cx, cy) on the text layer's key instance, following the panel's shift; nil hides it.
@@ -476,7 +430,7 @@ function P.key_label(s, cx, cy, scale)
     return
   end
   if s == nil then
-    VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.TEXT, P.TEXT_KEY, false)
+    VRFW.paint.show(P.LAYER.TEXT, P.TEXT_KEY, false)
     return
   end
   text_line(P.TEXT_KEY, s, scale, cx, cy, false)
@@ -488,12 +442,12 @@ function P.hide()
     return
   end
   P.shown = false
-  VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.PITCH, 0, false)
+  VRFW.paint.show(P.LAYER.PITCH, 0, false)
   for slot = 0, P.STARTERS - 1 do
-    VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.CARD, slot, false)
+    VRFW.paint.show(P.LAYER.CARD, slot, false)
   end
-  VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.TEXT, P.TEXT_FORMATION, false)
-  VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.TEXT, P.TEXT_BUTTON, false)
+  VRFW.paint.show(P.LAYER.TEXT, P.TEXT_FORMATION, false)
+  VRFW.paint.show(P.LAYER.TEXT, P.TEXT_BUTTON, false)
   for slot = 0, P.STARTERS - 1 do
     P.mark(slot, false)
   end
@@ -524,7 +478,7 @@ function P.draw()
   VRFW.host.menu_command(P.C.SCALE, P.LAYER.PITCH, sx, sy, 1, 0)
   P.base[P.LAYER.PITCH .. ":0"] = {cx - G.CENTRE_X * sx, -cy - G.CENTRE_Y * sy}
   place(P.LAYER.PITCH, 0)
-  VRFW.host.menu_command(P.C.VISIBLE, P.LAYER.PITCH, 0, true)
+  VRFW.paint.show(P.LAYER.PITCH, 0, true)
   -- the starters
   P.cards = team.starters
   local kinds, refused = {}, 0
@@ -544,8 +498,7 @@ function P.draw()
   end
   -- the button
   local by = pitch_top + G.FIELD_HEIGHT * sy + A.PITCH_GAP + A.BUTTON_HEIGHT / 2
-  local label = VRFW.host.command(P.C.TEXT_GET, P.BUTTON_TEXT)
-  text_line(P.TEXT_BUTTON, type(label) == "string" and label or "", A.BUTTON_SCALE, cx, by, true)
+  text_line(P.TEXT_BUTTON, VRFW.host.text(P.BUTTON_TEXT), A.BUTTON_SCALE, cx, by, true)
   local L = P.LABEL
   P.button = {x = cx, y = by, half_w = L.PLATE_WIDTH * A.BUTTON_SCALE / 2, half_h = L.PLATE_HEIGHT * A.BUTTON_SCALE / 2}
   P.click_prev = true
@@ -568,8 +521,8 @@ function P.open_team_dock()
 end
 
 local function button_clicked()
-  local held = funcLuaCommand(P.C.CHECK_INPUT, P.C.MENU_CTRL, P.C.ENTER_CLICK) == true
-    and funcLuaCommand(P.C.CHECK_INPUT, P.C.MENU_CTRL, P.C.ENTER) ~= true
+  local held = VRFW.input_news.down(P.C.ENTER_CLICK, P.C.MENU_CTRL)
+    and not VRFW.input_news.down(P.C.ENTER, P.C.MENU_CTRL)
   local pressed = held and not P.click_prev
   P.click_prev = held
   if not pressed or P.button == nil then
@@ -588,7 +541,7 @@ local function button_clicked()
 end
 
 function P.follow_focus()
-  local index = VRFW.host.menu_command(P.C.FOCUS_GET, P.ROWS)
+  local index = VRFW.focus.get(P.ROWS)
   if index == P.row then
     return
   end
@@ -605,16 +558,19 @@ function P.step()
     if VRFW.route_board_commands.L.flag then
       return
     end
-    P.row = VRFW.host.menu_command(P.C.FOCUS_GET, P.ROWS)
+    P.row = VRFW.focus.get(P.ROWS)
     P.draw()
     return
   end
   if not P.shown then
     return
   end
-  if not VRFW.route_board_commands.L.flag then
+  -- OnChangeFocus is skipped while the board's flag is up: the focus is read once when it comes down
+  local flag = VRFW.route_board_commands.L.flag
+  if not flag and P.flag_was then
     P.follow_focus()
   end
+  P.flag_was = flag
   local dx, dy = 0, 0
   if (VRFW.route_board_commands ~= nil and VRFW.route_board_commands.panel_shift ~= nil) then
     dx, dy = VRFW.route_board_commands.panel_shift()
@@ -643,6 +599,8 @@ function P.register(stem, owns)
   local id = "VictoryRoadDeluxe.chronicle_lineup"
   VRFW.formation_card_extra = VRFW.formation_card_extra or {}
   VRFW.formation_card_extra[P.LAYER.CARD] = true
+  -- the menu opens and closes the lineup's layers with its group (team_lineup.toml); each instance shows while drawn
+  VRFW.paint.hidden({P.LAYER.PITCH, P.LAYER.CARD, P.LAYER.TEXT, P.LAYER.MARK})
   VRFW.host.on(stem, "OnInit", {id = id, phase = "before", fn = function()
     reset()
   end})
@@ -682,7 +640,7 @@ function P.register(stem, owns)
     end
     P.follow_focus()
   end})
-  -- frame-calls: loop left: while the lineup shows it asks the rows' focus (a backstop for OnChangeFocus) and the panel's position (the panel slides with no layer event) each frame, and polls the click keys (no engine input event yet)
+  -- frame-calls: loop left: while the lineup shows it asks the panel's position each frame (the panel slides with no layer event); the rows' focus is read on OnChangeFocus and once when the board's flag comes down; the click keys are read only in a frame with input news
   VRFW.host.on(stem, "Step", {id = id, phase = "after", fn = function()
     if P.on then
       P.step()
@@ -1103,7 +1061,7 @@ K.PANEL = {
   [1] = {node = 3083223061, width = 700, height = 472, slots = 5}
 }
 K.ROW_HEIGHT = 70
-K.NODE_SCALE = 2885415772         -- (layer, instance, node, width, height): a quad's size in px
+K.NODE_SCALE = VRFW.commands.NODE_SIZE         -- (layer, instance, node, width, height): a quad's size in px
 
 function K.fit_panel(layer, kind, rows, extra)
   local p = K.PANEL[kind]
@@ -1140,7 +1098,6 @@ K.GUIDE_LAYER = 1138543975
 K.CMD = {
   GET_CLEAR = 4034518619,         -- (slot, difficulty)
   GET_LOCK = 3394595467,          -- (slot, difficulty)
-  FOCUSED_ROW = VRFW.commands.FOCUS_INDEX,       -- (list layer) -> focused row, from 0
   GUIDE_EXTRA = 2190844859,       -- (parent menu, guide layer, 0, on): retail turns it on for a guide with two entries
   SOUND = 1917805374,
   SOUND_DECIDE = 3848881948,
@@ -1149,7 +1106,8 @@ K.CMD = {
 
 -- Returns the focused battle row.
 function K.focused_row()
-  return VRFW.route_board_commands.L.t3[VRFW.host.menu_command(K.CMD.FOCUSED_ROW, K.ROWS) + 1]
+  local index = VRFW.focus.get(K.ROWS)
+  return index ~= nil and VRFW.route_board_commands.L.t3[index + 1] or nil
 end
 
 -- Returns whether a row is an open, not yet beaten Chronicle battle.

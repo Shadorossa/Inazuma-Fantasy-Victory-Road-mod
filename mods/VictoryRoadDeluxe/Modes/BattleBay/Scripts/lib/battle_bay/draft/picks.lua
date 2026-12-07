@@ -16,6 +16,8 @@ local new_draft = Shared.new_draft
 local draft_slots = Shared.draft_slots
 local moves_doc = Shared.moves_doc
 local moves_from_doc = Shared.moves_from_doc
+local person_of = Shared.person_of
+local persons_by_pos = Shared.persons_by_pos
 
 -- staff kinds take their candidates from the staff list, every other place from the players
 local function is_staff_kind(pos)
@@ -72,20 +74,22 @@ local function done(d)
   return filled(d) == d.n
 end
 
--- per position: the players still free minus the open places of that position
+-- the persons picked for the places of `slots` that take from the same list as a place of kind `pos` (players or staff)
+local function picked_persons(d, slots, pos)
+  local out = {}
+  for kk = 1, d.n do
+    local id = d.picks[kk]
+    if id and slots[kk] and is_staff_kind(slots[kk].pos) == is_staff_kind(pos) then
+      out[person_of(id)] = true
+    end
+  end
+  return out
+end
+
+-- per position: the persons still free minus the open places of that position
 local function spare_players(d, pool)
   local slots = draft_slots(d, pool)
-  local picked, left = {}, {}
-  for kk = 1, d.n do
-    if d.picks[kk] then
-      picked[d.picks[kk]] = true
-    end
-  end
-  for _, p in ipairs(pool.players) do
-    if not picked[p.param] then
-      left[p.pos] = (left[p.pos] or 0) + 1
-    end
-  end
+  local left = persons_by_pos(pool.players, picked_persons(d, slots, POS_ANY))
   for kk, s in ipairs(slots) do
     if not d.picks[kk] and s.pos >= POS_GK and s.pos <= POS_DF then
       left[s.pos] = (left[s.pos] or 0) - 1
@@ -94,8 +98,33 @@ local function spare_players(d, pool)
   return left
 end
 
+-- up to `n` cards of the entries `cards` for which `take(p)` holds, one per person: every person as likely, whatever
+-- number of versions he has, then one of his versions at random
+local function draw_persons(rng, cards, take, n)
+  local by, persons = {}, {}
+  for _, p in ipairs(cards) do
+    if take(p) then
+      local l = by[p.chara]
+      if not l then
+        l = {}
+        by[p.chara] = l
+        persons[#persons + 1] = p.chara
+      end
+      l[#l + 1] = p.param
+    end
+  end
+  rng:shuffle(persons)
+  local out = {}
+  for i = 1, math.min(n, #persons) do
+    local l = by[persons[i]]
+    out[i] = l[rng:int(1, #l)]
+  end
+  return out
+end
+
 local function candidates(d, pool, k)
-  local spec = draft_slots(d, pool)[k]
+  local slots = draft_slots(d, pool)
+  local spec = slots[k]
   if not spec or d.picks[k] then
     return {}
   end
@@ -105,6 +134,8 @@ local function candidates(d, pool, k)
       picked[d.picks[kk]] = true
     end
   end
+  -- one person per team: a person picked for a place of the same list offers none of his versions
+  local persons = picked_persons(d, slots, spec.pos)
   local source = is_staff_kind(spec.pos) and (pool.staff or {}) or pool.players
   local of = {}
   for _, p in ipairs(source) do
@@ -113,39 +144,33 @@ local function candidates(d, pool, k)
   -- a bench place cannot take the last player of a position that still has open places
   local spare = spec.pos == POS_ANY and spare_players(d, pool) or nil
   local function fits(p)
-    return (spec.pos == POS_ANY or p.pos == spec.pos) and not picked[p.param]
+    return (spec.pos == POS_ANY or p.pos == spec.pos) and not picked[p.param] and not persons[p.chara]
       and (spare == nil or (spare[p.pos] or 0) > 0)
   end
-  local offer, in_offer = {}, {}
+  local offer, offered = {}, {}
   for _, id in ipairs(d.offers[k] or {}) do
-    if not picked[id] and (spare == nil or (of[id] and fits(of[id]))) then
+    local p = of[id]
+    local ch = p and p.chara or person_of(id)
+    if not picked[id] and not persons[ch] and not offered[ch] and (spare == nil or (p and fits(p))) then
       offer[#offer + 1] = id
-      in_offer[id] = true
+      offered[ch] = true
     end
   end
   if #offer < CANDIDATES then
-    local fresh = {}
-    for _, p in ipairs(source) do
-      if fits(p) and not d.shown[p.param] and not in_offer[p.param] then
-        fresh[#fresh + 1] = p.param
-      end
-    end
-    d.rng:shuffle(fresh)
     local need = CANDIDATES - #offer
-    for i = #fresh, need + 1, -1 do
-      fresh[i] = nil
-    end
+    local fresh = draw_persons(d.rng, source, function(p)
+      return fits(p) and not d.shown[p.param] and not offered[p.chara]
+    end, need)
     if #fresh < need then
-      local seen = {}
-      for _, p in ipairs(source) do
-        if fits(p) and d.shown[p.param] and not in_offer[p.param] then
-          seen[#seen + 1] = p.param
-        end
+      local got = {}
+      for _, id in ipairs(fresh) do
+        got[of[id].chara] = true
       end
-      d.rng:shuffle(seen)
-      local more = need - #fresh
-      for i = 1, math.min(more, #seen) do
-        fresh[#fresh + 1] = seen[i]
+      local seen = draw_persons(d.rng, source, function(p)
+        return fits(p) and d.shown[p.param] and not offered[p.chara] and not got[p.chara]
+      end, need - #fresh)
+      for _, id in ipairs(seen) do
+        fresh[#fresh + 1] = id
       end
     end
     for _, id in ipairs(fresh) do

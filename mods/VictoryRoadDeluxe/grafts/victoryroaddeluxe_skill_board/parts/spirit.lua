@@ -5,7 +5,7 @@
 -- game's own character bank (VRFW.bank_pick: its filters and name search, the refused partners greyed); for a miximax
 -- his set and the move too: the pressed partner's sets show first (bank sets, M1) and, as CharacterReforged did, his
 -- page beside the list turns to the move rows of the set picked, the
--- cursor keeps to the moves the base may learn, and the question shows the pair panel (Techniques/Hypertechniques/Spirit/
+-- cursor keeps to the moves the base may learn, and the question shows the pair panel (Content/Techniques/Hypertechniques/Spirit/
 -- general_window: both cards, the Mix-Max glyph, the move and the stats the pair adds).
 local SPIRIT = {
   SLOT_OF = @crc:CMND_VICTORYROADDELUXE_SLOT_OF@,                        -- (move) -> kind, keshin, carrier (1 miximax, 2 change mode), both
@@ -60,14 +60,6 @@ local function unsigned(v)
   return VRFW.ids.unsigned(tonumber(v) or 0)
 end
 
--- The menu_text row `id` with every <KEY> of `values` replaced.
-local function spirit_text(id, values)
-  local s = Board.text(id)
-  for key, value in pairs(values or {}) do
-    s = s:gsub("<" .. key .. ">", function() return value end)
-  end
-  return s
-end
 
 local function chara_name(character)
   local name = VRFW.host.command(VRFW.commands.CHARA_NAME, character)
@@ -96,7 +88,7 @@ end
 -- when there is none (PICK.FAILED when the command failed). A refused candidate with a refusal text of his own shows
 -- that text when pressed.
 -- `cover`: the move list still open over the board (Board.open_child_menu with `held`), closed by the bank pick once
--- the bank is up, or here when there is no candidate. `step`: optional {moves, confirm, sets} of VRFW.bank_pick.run (the
+-- the bank is up, or here when there is no candidate; the board, hidden under it, comes back here either way. `step`: optional {moves, confirm, sets} of VRFW.bank_pick.run (the
 -- partner's set and move picked in the bank); the row then carries the picked move as `move` and the set he wore for
 -- it as `set` (0 = his current build).
 local function pick_partner(command, cover, step)
@@ -128,6 +120,8 @@ local function pick_partner(command, cover, step)
   local pick, move, set = VRFW.bank_pick.run({base = chara, cards = allowed, refusal = Board.text(SPIRIT_TEXT.PARTNER_REFUSED),
     refusals = refusals, screen = VRFW.crc32(Board.STEM), cover = cover, models = Board.MODEL.models, layers = Board.MODEL.layers,
     moves = step and step.moves, confirm = step and step.confirm, sets = step and step.sets})
+  -- the bank closed the cover once its card list was up: the board comes back now, after the bank
+  Board.close_cover(cover)
   local hdl = unsigned(pick)
   if not is_allowed[hdl] or (step ~= nil and unsigned(move) == 0) then
     return false
@@ -185,7 +179,7 @@ local function make_change(cover)
   if not partner then
     return
   end
-  if not VRFW.question.ask(spirit_text(SPIRIT_TEXT.ASK_CHANGE, {NAME = chara_name(partner.chara)})) then
+  if not VRFW.question.ask(Board.text(SPIRIT_TEXT.ASK_CHANGE, chara_name(partner.chara))) then
     Board.sound("BACK")
     return
   end
@@ -273,7 +267,7 @@ end
 --- Undoes the pair of the shown player's Mix half after a yes (inside the screen's action coroutine): answers true
 --- when it was undone (the Spirit part empties the Mix slot with it).
 function Board.spirit_undo_pair(clear, partner_chara)
-  if not VRFW.question.ask(spirit_text(SPIRIT_TEXT.ASK_UNDO, {NAME = chara_name(partner_chara)})) then
+  if not VRFW.question.ask(Board.text(SPIRIT_TEXT.ASK_UNDO, chara_name(partner_chara))) then
     Board.sound("BACK")
     return false
   end

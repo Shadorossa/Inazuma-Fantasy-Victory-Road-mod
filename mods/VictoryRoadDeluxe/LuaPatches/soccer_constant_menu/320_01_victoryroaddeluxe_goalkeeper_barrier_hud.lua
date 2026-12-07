@@ -60,6 +60,12 @@ local barrier_hud = {
   fill_logged = {false, false},
   tries = {0, 0},         -- per instance: probes made
   state = {nil, nil},     -- per side: what it draws, logged on a change
+  -- The barrier script's menu feed: own %, rival % (-1 = none), share %, own / rival keeper bar known (1 / 0).
+  FEED = "VRFW.feed:VictoryRoadDeluxe.keeper_barrier",
+  feed = {},              -- the last delivered numbers
+  heard = false,          -- a delivery came: the barrier is read from it; the command only hands the keeper bar over
+  listened = false,       -- the feed subscription was asked (once per VM)
+  sent = {nil, nil},      -- per side: the keeper bar rate last handed to the script
 }
 -- The source gauge's frame quad _hp_base01.
 local BARRIER_SOURCE_X, BARRIER_SOURCE_Y, BARRIER_SOURCE_W, BARRIER_SOURCE_H = 94, -816, 476, 44
@@ -77,6 +83,54 @@ function Barrier.Log(...)
 end
 
 -- Returns the barrier of side 1 (own) or 2 (rival).
+-- The feed's delivery: the barriers changed (no numbers: no match).
+function Barrier.Feed(...)
+  local feed, n = barrier_hud.feed, select("#", ...)
+  for i = 1, n do
+    feed[i] = select(i, ...)
+  end
+  for i = #feed, n + 1, -1 do
+    feed[i] = nil
+  end
+  barrier_hud.heard = true
+end
+
+-- Subscribes this VM to the feed once; until a delivery comes (or in a VM no feed reaches) the barrier is asked.
+function Barrier.Listen()
+  barrier_hud.listened = true
+  local events = VRFW.menu_event
+  local owner = "VictoryRoadDeluxe.goalkeeper_barrier_hud@" .. tostring(barrier_hud):gsub("^table: ", "")
+  local ok, why = false, nil
+  if events ~= nil then
+    ok, why = events.on(barrier_hud.FEED, 0, owner, Barrier.Feed)
+  end
+  if not ok and why ~= (events ~= nil and events.LATER or nil) then
+    Barrier.Log("no menu feed reaches this menu: the barrier is asked every frame")
+  end
+end
+
+-- The barrier % of a side (1 own, 2 rival) from the feed; the keeper bar goes to the script only when it changed or
+-- the script does not know it.
+function Barrier.FedValue(side, bar_rate)
+  local feed = barrier_hud.feed
+  if feed[1] == nil then
+    barrier_hud.sent[side] = nil
+    return nil
+  end
+  if bar_rate ~= nil and (bar_rate ~= barrier_hud.sent[side] or feed[3 + side] ~= 1) then
+    barrier_hud.sent[side] = bar_rate
+    VRFW.host.command(VictoryRoadDeluxe.GoalkeeperBarrier.hud.CMD, side == 1 and -1 or -2, bar_rate)
+  end
+  local percent, share = feed[side], feed[3]
+  if type(share) == "number" and share > 0 and share <= 100 then
+    VictoryRoadDeluxe.GoalkeeperBarrier.hud.SHARE[side] = share
+  end
+  if type(percent) ~= "number" or percent < 0 then
+    return nil
+  end
+  return math.max(0, math.min(100, percent))
+end
+
 function Barrier.Value(side)
   if type(funcLuaCommand) ~= "function" then
     return nil
@@ -85,6 +139,12 @@ function Barrier.Value(side)
   local has_bar, bar_rate = VRFW.host.command(VictoryRoadDeluxe.GoalkeeperBarrier.hud.BAR_RATE, side == 1 and 3 or 4)
   if not has_bar or type(bar_rate) ~= "number" then
     bar_rate = nil
+  end
+  if not barrier_hud.listened then
+    Barrier.Listen()
+  end
+  if barrier_hud.heard then
+    return Barrier.FedValue(side, bar_rate)
   end
   local has, percent, _, _, _, share = VRFW.host.command(VictoryRoadDeluxe.GoalkeeperBarrier.hud.CMD, side == 1 and -1 or -2, bar_rate)
   if has ~= true or type(percent) ~= "number" then
@@ -283,7 +343,7 @@ function Barrier.Sprite(i, width)
   local sprite = VictoryRoadDeluxe.GoalkeeperBarrier.hud.SPRITES[i][step]
   if VictoryRoadDeluxe.GoalkeeperBarrier.hud.SPRITE[i + 1] ~= sprite then
     VictoryRoadDeluxe.GoalkeeperBarrier.hud.SPRITE[i + 1] = sprite
-    VRFW.host.menu_command(558735651 --[[swap texture]], BARRIER_LAYER, BARRIER_ATLAS, sprite, BARRIER_TEXTURE_SLOT, 0, i)
+    VRFW.host.menu_command(VRFW.commands.SET_SPRITE, BARRIER_LAYER, BARRIER_ATLAS, sprite, BARRIER_TEXTURE_SLOT, 0, i)
   end
   return true
 end
@@ -296,7 +356,7 @@ function Barrier.HideOne(i)
 end
 
 function Barrier.Step()
-  if VRFW.host.menu_command(2640875187, BARRIER_KEEPER_BARS, 0) ~= true then
+  if VRFW.host.layers.open(BARRIER_KEEPER_BARS, 0) ~= true then
     Barrier.HideOne(0)
     Barrier.HideOne(1)
     return
@@ -322,7 +382,7 @@ function Barrier.Step()
     Barrier.HideOne(1)
     return
   end
-  if VRFW.host.menu_command(2640875187, BARRIER_LAYER) ~= true then
+  if VRFW.host.layers.open(BARRIER_LAYER) ~= true then
     barrier_ready = {false, false, init = false}
     barrier_hud.probe, barrier_hud.place, barrier_hud.tries = {nil, nil}, {nil, nil}, {0, 0}
     VictoryRoadDeluxe.GoalkeeperBarrier.hud.MAPPING = {nil, nil}

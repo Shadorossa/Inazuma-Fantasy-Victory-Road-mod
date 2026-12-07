@@ -44,21 +44,8 @@ local CARD_LIMIT = 5            -- the most cards a page draws (the art and shad
 -- The star layers (Interface/Menus/karma_tower.toml victoryroaddeluxe_karma_tower_star_01 ...): one model each, so the stars of the shown
 -- format stay loaded and hidden and a switch only shows another one. How many the pool takes: StarPoolSize.
 local STAR_LAYER = "victoryroaddeluxe_karma_tower_star_%02d"
--- The list item's plates, icons and texts: hidden on the anchor and the text lines (a text line shows its `on` text).
-local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@,
-  @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_icon_dmy_s01_ok@}
-local TEXT_ON, TEXT_OFF = @crc:_text_list01_on@, @crc:_text_list01_off@
-local CURSOR_LOCATOR = @crc:cursor@
--- The header as the game's own screens set it up (the modes scene's): one title on the bar, the framework's mode plate.
-local HEADER = {
-  atlas = "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
-  title = @crc:_header_gtxt_title02_01@, main_icon = @crc:icon_header_main_dmy01@, sub_icon = @crc:icon_header_sub_dmy01@,
-  mode_base = @crc:mode_base01@, main_icon_node = @crc:_icon_header_main_dmy01@, sub_icon_node = @crc:_icon_header_sub_dmy01@,
-  mode_base_node = @crc:_mode_base_dmy01@, mode_plate = @crc:mode_base07@,
-  sub_titles = {@crc:_text_sub_title01@, @crc:_text_sub_title02@, @crc:_text_sub_title03@},
-  kind = 3586861540,                            -- the header kind the game's save screen gives UpdateHeader
-}
-local SE = {move = @crc:sy0000@, decide = @crc:sy0010@, back = @crc:sy0006@, buzzer = @crc:sy0003@}
+--@lib victoryroaddeluxe_mode_screen.lua#ScreenRows
+HEADER.sub_titles = {@crc:_text_sub_title01@, @crc:_text_sub_title02@, @crc:_text_sub_title03@}
 local CMD = {position = @crc:CMND_SET_LAYER_LOCAL_POS@, visible = @crc:CMND_SET_LAYER_VISIBLE@,
   text = @crc:CMND_SET_MENU_TEXT_STRING@, text_visible = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
   mesh_visible = @crc:CMND_SET_MESH_VISIBLE@, attach_trace = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@,
@@ -142,7 +129,7 @@ local fade = {pending = false, at = nil, frame = 0}
 local function ReadLayout(read)
   for _, key in ipairs(LAYOUT_KEYS) do
     if read[key] == nil then
-      Log.warn("VictoryRoadDeluxe Parts/KarmaTower/options.toml [config.karma_tower.screen] has no", key, ": the screen closes")
+      Log.warn("VictoryRoadDeluxe options.toml [config.karma_tower.screen] has no", key, ": the screen closes")
       return nil
     end
   end
@@ -302,13 +289,7 @@ local function StarTower()
   return shown.tower
 end
 
--- the text of key `key` (a text key string), or ""
-local function TextOf(key)
-  if type(key) ~= "string" or key == "" then
-    return ""
-  end
-  return Kit.text(VRFW.ids.crc32(key)) or ""
-end
+--@lib victoryroaddeluxe_mode_screen.lua#TextOf
 
 -- the tower's name: its declared name, else its chain's title
 local function TowerName(k)
@@ -322,28 +303,7 @@ end
 
 -- ---- drawing pieces ------------------------------------------------------------------------------------------------
 
--- the atlas and the sprite of an `<atlas>:<sprite>` reference (split at the last colon)
-local function SpriteReference(reference)
-  return tostring(reference or ""):match("^(.+):([^:]+)$")
-end
-
--- a quad of the next instance of `layer`: sprite `sprite` of atlas `atlas`, centred on (x, y), tinted `colour`
-local function Quad(layer, atlas, sprite, x, y, w, h, colour, alpha)
-  local idx = Kit.quad(layer, atlas, sprite, x - w / 2, y - h / 2, w, h, {alpha = alpha or 1})
-  if idx ~= nil then
-    Kit.colour(layer, idx, colour or WHITE)
-  end
-  return idx
-end
-
--- a quad of art reference `reference` (`<atlas>:<sprite>`)
-local function Art(layer, reference, x, y, w, h, colour, alpha)
-  local atlas, sprite = SpriteReference(reference)
-  if atlas == nil then
-    return nil
-  end
-  return Quad(layer, atlas, sprite, x, y, w, h, colour, alpha)
-end
+--@lib victoryroaddeluxe_mode_screen.lua#Quads
 
 -- a quad of the framework's plain shape `shape` (square, circle, ...)
 local function Plain(layer, shape, x, y, w, h, colour, alpha)
@@ -368,35 +328,7 @@ local function CardBody(x, y, w, h, colour)
   return Plain(L.card, "square", x, y, w, h, colour)
 end
 
--- the drawn width of `text` on text line `idx` at size 1: the game's measure of the list text, else its character
--- units times text_unit_px
-local function TextWidth(idx, text)
-  return VRFW.text_fold.measure(L.text, idx, TEXT_ON, text) or VRFW.text_fold.width(text, layout.text_unit_px)
-end
-
--- the next text line showing `text` from (x, y) (its left edge, its vertical centre) at size `scale`, shrunk to stay
--- inside `room` pixels when it is given (a long name never runs past its card)
-local function Line(text, x, y, scale, room)
-  if text == nil or text == "" then
-    return
-  end
-  local idx = Kit.slot(L.text)
-  if idx == nil then
-    return
-  end
-  scale = scale or 1
-  if room ~= nil then
-    local width = TextWidth(idx, text)
-    if width * scale > room and width > 0 then
-      scale = math.max(0, room) / width
-    end
-  end
-  Kit.show(L.text, idx)
-  Kit.scale(L.text, idx, scale, scale)
-  funcLuaMenuCommand(CMD.text, L.text, TEXT_ON, text, idx)
-  funcLuaMenuCommand(CMD.text_visible, L.text, TEXT_ON, true, idx)
-  Kit.place(L.text, idx, x - layout.text_offset * scale, y)
-end
+--@lib victoryroaddeluxe_mode_screen.lua#Lines
 
 -- the focus look of the card centred on (x, y): the glow behind it and, on the towers page, the game's cursor at its
 -- left edge (on the floors page the focused floor's node glows instead)
@@ -1103,14 +1035,7 @@ local function ShowSquad()
   end
 end
 
--- the header as the screen sets it up (its title on the bar, the framework's mode plate)
-local function SetupHeader()
-  SetupSoccerTopCommonHeaderLayerInfo(L.header, VRFW.ids.crc32(HEADER.atlas), HEADER.title, HEADER.main_icon,
-    HEADER.sub_icon, HEADER.mode_base, HEADER.title, HEADER.main_icon_node, HEADER.sub_icon_node, HEADER.mode_base_node)
-  SwapSoccerTopCommonHeaderMenuModeIconTexture(HEADER.mode_plate)
-  UpdateHeader(HEADER.kind)
-  funcLuaMenuCommand(CMD.text, L.header, L.header_text, Kit.text(T.title), 0)
-end
+--@lib victoryroaddeluxe_mode_screen.lua#Header
 
 -- the screen's own layers drawn or not while an action's menu stands over it (its background and header stay)
 local function OwnLayersShown(on)
@@ -1359,9 +1284,7 @@ local KEY_MOVES = {[FN.left] = function() Move(-1, 0) end, [FN.right] = function
   [FN.squad] = Squad, [FN.previous] = function() SwitchFormat(-1) end, [FN.next] = function() SwitchFormat(1) end,
   [FN.group_previous] = function() SwitchGroup(-1) end, [FN.group_next] = function() SwitchGroup(1) end}
 
-local function Busy()
-  return not state.ready or state.closing
-end
+--@lib victoryroaddeluxe_mode_screen.lua#Busy
 
 -- The screen's own actions handed to the shortcut bar (docs/framework/top-bar.md §19): each opens its game menu over
 -- the screen; refused (buzzer) while the screen is busy.
@@ -1548,24 +1471,7 @@ function OnOpenLayer(a1, a2)
   end
 end
 
--- A key of the anchor: the id comes first or second.
-function OnFunction(a1, a2)
-  if Busy() then
-    return 1
-  end
-  local move = KEY_MOVES[a1] or KEY_MOVES[a2]
-  if move ~= nil then
-    move()
-  end
-  return 1
-end
-
--- The footer's guides answer through their own commands.
-function OnEnter(a1)
-  if L_KEY_GUIDES[a1] then
-    return 1
-  end
-end
+--@lib victoryroaddeluxe_mode_screen.lua#Keys
 
 -- Back: from the floors to the towers, from the towers out of the mode.
 function OnBack()
@@ -1604,7 +1510,7 @@ local function EndMode()
   end
 end
 
--- frame-calls: own screen: polls the pointer each frame (no engine input event yet); the model cards and the fade step only while one waits, and DrawAll runs only when dirty
+-- frame-calls: own screen: the pointer is read only in a frame with input news (VRFW.pointer); the model cards and the fade step only while one waits, and DrawAll runs only when dirty
 function Step()
   Star.step()
   RootFade()

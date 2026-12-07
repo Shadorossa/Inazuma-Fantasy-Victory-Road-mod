@@ -1,0 +1,32 @@
+type = "VRFW.Framework.Migration"
+# 1401 (spirits to points) again, for the player slots it never reached: until 2026-12-05 its file pattern named only
+# the `_<n>` Steam files, so a player slot 1 (the lock on another slot) recorded it with nothing done and kept its
+# spirits. The same steps on every player slot that lacks this record; a save 1401 already converted has no spirit
+# left (every entry and «new» mark is zero), so the step changes nothing and adds no point there.
+schema = 1
+number = 1402
+id = "VictoryRoadDeluxe.spirits_to_points_every_player_slot"
+description = "The player spirits 1401 left in a player slot 1 become Passion Points and Friendship Points too"
+phase = "game_save"
+after = ["VictoryRoadDeluxe.spirits_to_points"]
+slots = ["player"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_spirits_to_points"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+store = "{saves}/slot*/VictoryRoadDeluxe.json"
+key = "spirits_converted"
+lists = { normalSpiritInfo = [1, 2, 3, 4, 5, 6], seasonalNormalSpiritInfo = [1, 2, 3, 4, 5, 6], heroSpiritInfo = [6], basaraSpiritInfo = [6] }
+clear = [
+    "m_globalChrSpiritNormalNewFlag",
+    "m_globalChrSpiritGrowingNewFlag",
+    "m_globalChrSpiritAdvancedNewFlag",
+    "m_globalChrSpiritTopNewFlag",
+    "m_globalChrSpiritLegendaryNewFlag",
+    "m_globalChrSpiritHeroNewFlag",
+    "m_globalChrSpiritBasaraNewFlag",
+]

@@ -2,8 +2,10 @@
 -- card skin panel (its glyph is the game's key tag of the action VRFW.CardSkin.Open, so it follows the device: SELECT on
 -- a pad, K on the keyboard) and a small card of the shown player in the look he wears, with VRFW's «Card look» label
 -- under the card (docs/framework/card-skins.md). Shown only while some mod declares a card skin, the player is an owned
--- card and the game is not online; the medal row is then centred on the card (Board.medal_shift). It also tells VRFW
--- which card the board shows (VRFW.card_skin_menu.show_card), so the open key opens the panel for him. Its three layers
+-- card and the game is not online; the medal row is then centred on the card (Board.medal_shift). The open key is a
+-- command of the board's focus layers (Menus/player_sets.toml: CMD_VRFW_CARD_SKIN -> function [card_skin_button] open):
+-- the engine sends it to OnFunction while the board has the input, and it opens the skin screen for the shown player
+-- (VRFW.card_skin_menu.open) as the board's action. Its three layers
 -- (the glyph, the label, the small card) hang on the large card with the medal, so their places are in the card's pixels
 -- and the engine carries them with the card. Layout: player_sets_layout.toml [card_skin_button]; layers:
 -- Interface/Menus/SkillBoard/player_sets.toml.
@@ -21,7 +23,7 @@ local function card_skin_button_part()
   -- What the button shows: for which player, whether it shows, the card drawn (player, look, place), the pieces' places.
   -- `opened`: the instances the menu opened ("layer:instance"), recorded at their OnOpenLayer (Board.open_layer below).
   local state = {chara = nil, owned = false, declared = nil, card_at = nil, covered = false, on = false,
-    placed = {}, opened = {}, failed = false, told = nil}
+    placed = {}, opened = {}, failed = false}
 
   local function open(layer, instance)
     return state.opened[layer .. ":" .. instance] == true
@@ -94,19 +96,8 @@ local function card_skin_button_part()
     end
   end
 
-  -- Tells VRFW which card the board shows, once per player: the open key then opens the panel for him, also after L1 /
-  -- R1 turned the player.
-  local function tell(chara)
-    local card = type(chara) == "number" and chara or 0
-    if state.told ~= card then
-      state.told = card
-      VRFW.card_skin_menu.show_card(Board.MENU, card)
-    end
-  end
-
   local function draw()
     local chara = Board.chara()
-    tell(chara)
     local was_on = state.on
     local mx, my, half = Board.role_medal_at()
     if mx == nil or not wanted(chara) then
@@ -194,6 +185,31 @@ local function card_skin_button_part()
     forget(layer, instance)
     pcall(draw)
     return true
+  end
+
+  -- The shown player's card look changed (a wear on the skin screen): the board draws him again in it.
+  local LOOK_OWNER = "VictoryRoadDeluxe.skill_board.card_look"
+  local function look_changed(handle)
+    if handle == Board.chara() then
+      Board.look_changed()
+    end
+  end
+
+  -- The open key (the board's function [card_skin_button] open): the skin screen of the shown player, as the board's
+  -- action, with the board's input off under it (no cursor or player switch under the screen). Nothing while the button
+  -- has nothing to offer (no skin declared, not an owned card, online, the rows covered by a list or the training).
+  local on_function = Board.on_function
+  function Board.on_function(key, ...)
+    if key ~= B.open then
+      return on_function(key, ...)
+    end
+    local chara = Board.chara()
+    if Board.busy() or Board.closing or not wanted(chara) then
+      return
+    end
+    -- A wear on the skin screen redraws the shown player's look on the board, header included (event, once a wear).
+    VRFW.card_style.on_look_change(LOOK_OWNER, look_changed)
+    Board.run(VRFW.menu_input.while_off, Board.MENU, VRFW.card_skin_menu.open, chara)
   end
 
   local cover_changed = Board.sets_cover_changed

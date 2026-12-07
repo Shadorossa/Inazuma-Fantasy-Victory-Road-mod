@@ -19,7 +19,7 @@ do
   B.page = 0                    -- the shown page of the Personal Teams section (0-based)
   B.TEAM_TYPE = 0               -- the 11-a-side team of a team set
   B.MEMBERS = 29                -- member indexes of a team set (the team dock's 29 slots)
-  B.TACTICS = 3                 -- tactics slots of a team set
+  B.TACTICS = 4                 -- tactics slots of a team set (the fourth: VRFW's fourth tactic slot)
   B.STATUS_CARD = 4             -- the character status field of a player's chara_param
   B.FIELD_FORMATION, B.FIELD_EMBLEM, B.FIELD_NAME, B.FIELD_UNIFORM, B.FIELD_CAPTAIN, B.FIELD_TACTIC = 4, 5, 6, 7, 8, 9
 

@@ -248,10 +248,6 @@ function VictoryRoadDeluxe.battle_bay_tournament_draw(page, animate)
   VictoryRoadDeluxe.battle_bay_tournament_state.view, VictoryRoadDeluxe.battle_bay_tournament_state.page = v, v.page
   VictoryRoadDeluxe.battle_bay_tournament_state.hub_zones = nil
   VictoryRoadDeluxe.battle_bay_tournament_begin()
-  -- The stadium dimmed under the page (the box pool's first quad, behind everything it draws).
-  if VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg and v.kind ~= "groups" then
-    VictoryRoadDeluxe.battle_bay_tournament_quad(VictoryRoadDeluxe.battle_bay_tournament.L.box, VictoryRoadDeluxe.battle_bay_tournament.SPR_DIM, VictoryRoadDeluxe.battle_bay_tournament.G.CX, 540, VictoryRoadDeluxe.battle_bay_tournament.G.W, 1080, VictoryRoadDeluxe.battle_bay_tournament.WHITE, VictoryRoadDeluxe.battle_bay_tournament.G.PRIO_DIM)
-  end
   local ok, err = pcall(function()
     if v.kind == "results" then
       VictoryRoadDeluxe.battle_bay_tournament_draw_results(v)
@@ -329,23 +325,9 @@ function VictoryRoadDeluxe.battle_bay_tournament_open(page)
   local sy = (G.BG_BOTTOM - G.BG_TOP) / G.BG_H
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.SCALE, VictoryRoadDeluxe.battle_bay_tournament.L.bg, 1, sy, 1, 0)
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.POS, VictoryRoadDeluxe.battle_bay_tournament.L.bg, 0, -(G.BG_TOP - G.BG_Y * sy), 0, 0)
-  -- Stadium at the back (G.PRIO_STADIUM)
   VictoryRoadDeluxe.battle_bay_tournament_state.strip = {}
-  VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg = false
-  local nst = 0
-  if type(nst) == "number" and nst >= 1 then
-    bbt_open_layer(VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 0)
-    funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.SCALE, VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 1, 1, 1, 0)
-    funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.POS, VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 0, 0, 0, 0)
-    VRFW.host.menu_command(@crc:CMND_SET_DRAW_PRIORITY@, VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 0, G.PRIO_STADIUM, true)
-    VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg = true
-  end
-  -- Every instance opened once and hidden until a page draws it.
-  VictoryRoadDeluxe.battle_bay_tournament_each_instance(function(l, i)
-    bbt_open_layer(l, i)
-    VictoryRoadDeluxe.battle_bay_tournament_hide(l, i)
-  end)
-  bbt_open_layer(VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, 0)
+  -- Every pool instance (open with the menu, hidden at its setup) stays hidden until a page draws it.
+  VictoryRoadDeluxe.battle_bay_tournament_each_instance(VictoryRoadDeluxe.battle_bay_tournament_hide)
   -- The input anchor is a button object
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.POS, VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, -4000, 4000, 0, 0)
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.VISIBLE, VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, 0, false)
@@ -384,14 +366,8 @@ function VictoryRoadDeluxe.battle_bay_tournament_close()
   VictoryRoadDeluxe.battle_bay_tournament_groups_hide()   -- the group-stage child menu
   VictoryRoadDeluxe.battle_bay_tournament_tree_hide("the overlay closed")
   VictoryRoadDeluxe.battle_bay_tournament_each_instance(function(l, i)
-    bbt_close_layer(l, i)
+    funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.VISIBLE, l, i, false)
   end)
-  bbt_close_layer(VictoryRoadDeluxe.battle_bay_tournament.L.bg, 0)
-  if VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg then
-    bbt_close_layer(VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 0)
-    VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg = false
-  end
-  bbt_close_layer(VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, 0)
   VictoryRoadDeluxe.battle_bay_tournament_state.emb = {}
   funcLuaMenuCommand(@crc:CMND_SET_ENABLE_CTRL_FOCUS@, VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, false)
   VictoryRoadDeluxe.battle_bay_tournament_state.open = false
@@ -517,7 +493,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
     if type(BrightFadeAllMenu) == "function" then
       BrightFadeAllMenu(@crc:fade_menu_encount_campaign@, true)
     end
-    funcLuaCommand(769636339 --[[the scene end wait, seconds]], 0.5)
+    funcLuaCommand(VRFW.commands.SCENE_END_WAIT --[[the scene end wait, seconds]], 0.5)
     if VictoryRoadDeluxe.battle_bay_tournament_host.menu ~= @crc:soccer_top_menu@ then
       funcLuaCommand(@crc:CMND_CLOSE_MENU_OBJECT@, VictoryRoadDeluxe.battle_bay_tournament_host.menu, true)
     end

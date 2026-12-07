@@ -17,7 +17,7 @@
     if empty and not G.emptyHidden then
       G.emptyHidden = true
       for _, l in ipairs({G.PAGE, G.PLATE, G.STATUS, G.BAND, G.SLANT, G.TAG}) do
-        if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+        if Exists(l) and Opened(l, 0) == true then
           Cmd(C.VIS, l, 0, false)
         end
       end
@@ -31,7 +31,7 @@
     elseif not empty and G.emptyHidden then
       G.emptyHidden = false
       for _, l in ipairs({G.PAGE, G.PLATE, G.STATUS}) do
-        if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+        if Exists(l) and Opened(l, 0) == true then
           Cmd(C.VIS, l, 0, true)
         end
       end
@@ -43,7 +43,7 @@
 
   function G.equip_grid(L, mine)
     for k = 0, 4 do
-      if Cmd(C.IS_OPEN, L, k) == true then
+      if Opened(L, k) == true then
         if k <= 3 then
           local sc = mine and G.EQUIP_SCALE or 1
           Cmd(C.SCALE, L, sc, sc, 1, k)

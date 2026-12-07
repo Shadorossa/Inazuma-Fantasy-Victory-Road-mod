@@ -1,0 +1,47 @@
+type = "VRFW.Framework.Migration"
+# The South Cirrus school mode moved from BasicQOL (Interface/MainMenu/SchoolHub) to VictoryRoadDeluxe Modes/SouthCirrus
+# (owner 2026-12-03: every game mode lives in VictoryRoadDeluxe). Its ids take the VictoryRoadDeluxe name: the scene,
+# the field mode and the main menu entry (BasicQOL.school_hub), the stall sellers' people source, the texts. The row
+# «People on screen in walk modes» keeps its value, the config.toml overrides of the school's view from above move with
+# it, and each save slot keeps the walker's place in the school.
+schema = 1
+number = 1701
+id = "VictoryRoadDeluxe.south_cirrus_from_basicqol"
+description = "The South Cirrus school moves from BasicQOL to VictoryRoadDeluxe: ids, the walk_people row, the school_overhead config and the kept place keep their values"
+phase = "data"
+
+# The ids of the school's own things: same number where one was given.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "BasicQOL.*"
+to = "VictoryRoadDeluxe.*"
+names = [
+    "school_hub", "stall_sellers", "SchoolHub", "SchoolHubFlavor", "SchoolHubLocked", "SchoolHubTabMap",
+    "SchoolHubTabSettings", "SchoolHubTabOnline", "SchoolHubLeave", "SchoolHubOptions", "SchoolHubOnlineSoon",
+]
+if_target = "keep_source"
+
+# «People on screen in walk modes»: the player's choice keeps its value.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_option_row"
+from = "BasicQOL.walk_people"
+to = "VictoryRoadDeluxe.walk_people"
+if_target = "keep_target"
+
+# The player's overrides of the school's view from above ([config.school_overhead]).
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.BasicQOL.school_overhead"
+to = "mods.VictoryRoadDeluxe.school_overhead"
+if_target = "keep_target"
+
+# The walker's kept place in the school (VRFW save of each slot, menu_scene.place.<scene key>); its stamp is the
+# scene's entry, which did not change.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/slot*/VRFW.json"
+from = 'data."menu_scene.place.BasicQOL.school_hub"'
+to = 'data."menu_scene.place.VictoryRoadDeluxe.school_hub"'
+if_target = "keep_target"

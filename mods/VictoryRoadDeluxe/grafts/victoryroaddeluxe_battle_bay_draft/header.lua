@@ -26,6 +26,14 @@ end
 function VictoryRoadDeluxe.battle_bay_header_step()
   local H = VictoryRoadDeluxe.battle_bay_header
   local held = type(H.held) == "function" and H.held() == true
+  -- the grid is asked again only after a menu opened or closed somewhere (or the hold changed); with no menu news
+  -- reaching this script (version nil) it is asked every frame
+  local version = VRFW.menu.presence.version()
+  local seen = version ~= nil and (tostring(version) .. (held and ":held" or "")) or nil
+  if seen ~= nil and seen == H.seen then
+    return
+  end
+  H.seen = seen
   if not held and funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, H.GRID) == true then
     if not H.on then
       -- The logo's place on screen (y up), read once per opening so its left edge stays where it was.
@@ -60,7 +68,7 @@ do
     end
     return nxt(id, layer, tag, text, ...)
   end, "VictoryRoadDeluxe.battle_bay_header", {menu = true})
-  -- frame-calls: loop left: asks CMND_IS_EXIST_MENU_OBJECT of the team grid each frame (VRFW.menu.presence asks through funcLuaCommand, this command goes through the menu dispatcher); the logo and title writes run only when the grid opens or closes
+  -- frame-calls: asks the team grid only after a menu opened or closed somewhere (VRFW.menu.presence.version); idle frames call nothing
   Wrap("VictoryRoadDeluxe.battle_bay_header", "Step", { around = function(step, ...)
     local r = table.pack(step(...))
     local ok, err = pcall(VictoryRoadDeluxe.battle_bay_header_step)

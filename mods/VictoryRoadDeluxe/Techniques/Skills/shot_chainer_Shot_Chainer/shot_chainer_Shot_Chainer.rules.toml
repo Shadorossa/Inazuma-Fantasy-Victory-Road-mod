@@ -1,9 +1,0 @@
-type = "VRFW.Rule.Behaviour"
-read_order = "Talents"
-schema = 1
-
-[[add]]
-id = "talent_shot_chainer_power"
-on = "match:move_power"
-when = { carries = ["VictoryRoadDeluxe.shot_chainer"], chain = { chained = true, after_team = "own" } }
-do = { power_mult = "${config.talents.shot_chainer.power_mult}" }

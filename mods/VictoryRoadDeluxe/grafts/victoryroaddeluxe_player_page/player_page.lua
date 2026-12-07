@@ -32,11 +32,11 @@ end)()
 VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 ;(function()
   local G = VictoryRoadDeluxe.player_page
-  G.PAGE = 878737202                     -- team11_01_personal_plate (drawType 1 in this screen)
+  G.PAGE = @crc:team11_01_personal_plate@                     -- team11_01_personal_plate (drawType 1 in this screen)
   G.BAND = @crc:victoryroaddeluxe_page_band@
   G.BAR = @crc:victoryroaddeluxe_page_stat_bar@
   -- The host's own layer names (host_plate.lua and host_equip.lua).
-  G.H = VictoryRoadDeluxe.PLAYER_PAGE_HOST or {plate = 1844915256, status = 730911947, graph = 1572892955, radar = 3868632847, pages = true}
+  G.H = VictoryRoadDeluxe.PLAYER_PAGE_HOST or {plate = @crc:soccer11_04_formation_chara_status@, status = @crc:soccer11_05_formation_status_base@, graph = 1572892955, radar = 3868632847, pages = true}
   -- A screen with only the item card (inventory, shops) wraps only the points the card needs.
   local item_only_points = G.H.item_only and {SetupItemPositionIcon = true, ClearItemPositionIcon = true, OnSetupLayer = true,
     OnOpenLayer = true, OnBack = true, FuncOnBack = true, PostStep = true, [G.H.frame_hook or "Step"] = true} or nil
@@ -59,6 +59,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local wrapped = make(orig)
       return function(...)
         G.layoutDue = true                 -- the screen set up, opened, closed, focused or changed something
+        G.dueBy = name
         return wrapped(...)
       end
     end, {level = 2})
@@ -94,25 +95,25 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.M_POLY = {3874402962, 2948969189}    -- soccer11_07: _graph01, _parameter_base_icon01
   G.SLANT = @crc:victoryroaddeluxe_page_slant@
   -- The rarity banner mesh and node of the header layout on the slant copy.
-  G.SLANT_RARITY = 1052197874
+  G.SLANT_RARITY = @crc:_player_rarity01@
   -- The rarity banner is kept out of reach.
   G.SLANT_RARITY_NODE = 1457835367
   G.HIDDEN_SCALE = 0.01
   G.DOTS = @crc:victoryroaddeluxe_page_dots@
   G.DOT_TRACE = {[0] = @crc:victoryroaddeluxe_page_dots0@, @crc:victoryroaddeluxe_page_dots1@,
     @crc:victoryroaddeluxe_page_dots2@, @crc:victoryroaddeluxe_page_dots3@}   -- 7, 8 and the passives page's sub-page dots
-  G.DOT_OFF = {3784855471, 2788701567, 2606243023, 695779551, 1007698216, 2986517796}
-  G.DOT_ON = {2540064569, 2996782795, 2245255383, 1030719410, 2696462091, 4121092084}
+  G.DOT_OFF = {@crc:_page01_off@, @crc:_page02_off@, @crc:_page03_off@, @crc:_page04_off@, @crc:_page02_on_rpg@, @crc:_gtxt_parameters01_rpg@}
+  G.DOT_ON = {@crc:_page01_on@, @crc:_page01_on_rpg@, @crc:_page02_on@, @crc:_page03_on@, @crc:_page04_on@, @crc:_gtxt_parameters02_rpg@}
   G.DOTS_MAX = 8
   G.DOT_X = {1489, 1517}                 -- slots 7 / 8 (layout: x0 1321, pitch 28)
   G.DOT_PITCH = G.DOT_X[2] - G.DOT_X[1]
   -- The Q and E glyphs' joints (_text_btn_l01 and _text_btn_r01) and their layout x (player_page_layout.toml).
-  G.KEY_NODES = {355816102, 59628764}
+  G.KEY_NODES = {@crc:_text_btn_l01@, @crc:_text_btn_r01@}
   G.KEY_X = {-77, 195}
-  G.DOTS_LOCS = {3407216458, 1377611504, 622567014, 3145665477, 1753514051, 790952595, 442049775, 1056264686,
-    2946906320, 1437140403}              -- every _pos_page* / _pos_equip* / arrow locator of the copies
-  G.M_DOT_OFF1, G.M_DOT_ON1 = 3784855471, 2540064569
-  G.DOTS_HIDE = {2788701567, 2606243023, 695779551}
+  G.DOTS_LOCS = {@crc:_pos_page01@, @crc:_pos_page02@, @crc:_pos_page03@, @crc:_pos_page04@, @crc:_pos_page01_rpg@, @crc:_pos_page02_rpg@, @crc:_pos_equip01@, @crc:_pos_equip01_rpg@,
+    @crc:_pos_arrow01_l@, @crc:_pos_arrow01_r@}              -- every _pos_page* / _pos_equip* / arrow locator of the copies
+  G.M_DOT_OFF1, G.M_DOT_ON1 = @crc:_page01_off@, @crc:_page01_on@
+  G.DOTS_HIDE = {@crc:_page02_off@, @crc:_page03_off@, @crc:_page04_off@}
   G.hdl = G.hdl or nil
   G.rateInit = {}
   -- Equipamiento (type 0).
@@ -122,39 +123,36 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.SP_BAND = @crc:victoryroaddeluxe_page_band_body@
   G.BAND_ON = {[9] = true, [5] = true, [0] = true, [1] = true, [2] = true, [3] = true, [6] = true}
   G.STAT_FILL = {"fw", "fw_mf", "df_mf", "gk", "gk_df", "gk_df", "fw_mf", "all"}
-  G.N_SIDE, G.N_TOP = 2609329121, 1257514352
+  G.N_SIDE, G.N_TOP = @crc:_hp_empty01@, @crc:_gtxt_stamina01@
   G.TAG = @crc:victoryroaddeluxe_page_archetype@
   G.SP_SLANTBOX = @crc:victoryroaddeluxe_page_archetype_box@
   G.BUILD_GUIDE = 634073741              -- mainmenu01_19_show_common_drop_chara_build_type_guide
   -- over the transfer office (its own model and description) none of ours
-  G.SHOP_MENU = 3170360552               -- shop_menu
-  G.SKILL, G.SKILL_BLANK = 1580043721, 3216046680                  -- soccer11_09 (+ _p1 blank) x 6
+  G.SHOP_MENU = @crc:shop_menu@               -- shop_menu
+  G.SKILL, G.SKILL_BLANK = @crc:soccer11_09_formation_chara_skill@, 3216046680                  -- soccer11_09 (+ _p1 blank) x 6
   G.SLOT_NODES = {1833019645, 4098423111, 2203044305}
   G.SLOT_RETAIL = {{-18, -79}, {-18, -203}, {-18, -327}}
-  G.SK_HIDE_MESH = {4282364172, 559600405, 1206374040, 148027488}
-  G.SK_HIDE_NODE = {4081284803, 2244819350}
-  G.SK_TEXT = 3359986143
-  G.FOCUS_ACTIVE, G.FOCUS_IDX = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@, 2603265800
-  G.SP_FRAME = 538967808
+  G.SK_HIDE_MESH = {4282364172, @crc:_icon_sp_sub_dmy01@, @crc:_gtxt_cmd_armed01@, @crc:_sp_list_focus01@}
+  G.SK_HIDE_NODE = {@crc:_pos_at01@, 2244819350}
+  G.SK_TEXT = @crc:_text_sp01@
+  G.FOCUS_ACTIVE = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@
+  G.SP_FRAME = @crc:hp_base01@
   -- The mod's own page atlas (Interface/Images/PlayerPage/image.toml).
   G.TX_OWN = VRFW.crc32("#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx")
-  G.M_ARROWS = {1811606789, 2448805990}
+  G.M_ARROWS = {@crc:_arrow01_l@, @crc:_arrow01_r@}
   G.EQUIP_SCALE = 0.72                   -- 409 px wide (inside the white card)
   -- Every page title mesh of the status base (all hidden).
-  G.M_TITLES = {254458604, 2518936406, 301770119, 1621221814}
+  G.M_TITLES = {@crc:_gtxt_parameters01@, @crc:_gtxt_parameters02@, @crc:_gtxt_teampassives01@, @crc:_gtxt_sixthsense01@}
   G.M_SLOTS = {@crc:_cmd_slot01@, @crc:_cmd_slot02@, @crc:_cmd_slot03@, @crc:_cmd_slot01_rpg@, @crc:_cmd_slot02_rpg@,
     @crc:_cmd_slot03_rpg@}
   G.GROUP_ROW = {0, 1, 3, 5, 6, 4, 2, 7}
   G.STAT = {0, 2, 5, 6, 4, 3, 1, 8}
-  local C = {OPEN = @crc:CMND_OPEN_LAYER@, IS_OPEN = @crc:CMND_IS_OPEN_LAYER@, LOADING = @crc:CMND_IS_LOADING_LAYER@, VIS = @crc:CMND_SET_LAYER_VISIBLE@,
+  local C = {LOADING = @crc:CMND_IS_LOADING_LAYER@, VIS = @crc:CMND_SET_LAYER_VISIBLE@,
     IS_VIS = @crc:CMND_IS_LAYER_VISIBLE@, POS = @crc:CMND_SET_LAYER_LOCAL_POS@, SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, MESH = @crc:CMND_SET_MESH_VISIBLE@, TRACE = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@,
-    RATE_INIT = 541357333, RATE = 1595998683, TEXT_VIS = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
-    SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, NODE_POS = 2575768773, NODE_SCALE = 2885415772}
-  -- The page's loader.log lines (VRFW.logger, made at the first line).
-  local function Log(...)
-    G.logger = G.logger or VRFW.logger.new("VictoryRoadDeluxe")
-    G.logger(...)
-  end
+    RATE_INIT = VRFW.commands.GROUP_RESET, RATE = VRFW.commands.GROUP_RATE, TEXT_VIS = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
+    SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, NODE_POS = VRFW.commands.NODE_POSITION, NODE_SCALE = VRFW.commands.NODE_SIZE}
+  -- The page's loader.log lines (VRFW.logger).
+  local Log = VRFW.logger.new("VictoryRoadDeluxe")
   G.ptype = G.ptype or nil
   G.vals = G.vals or nil
   G.ready = G.ready or {}
@@ -198,19 +196,125 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return a, b
   end
 
-  -- Returns whether a layer that this block opens is ready.
+  -- The layers the screen opens for this block (the host's `screen_layers`, default group flags) are open whenever their
+  -- group is and closed with the screen: a layer opened by hand was outside the screen's close and held the closing
+  -- screen for ever (free match list, 2026-12-04). An instance the block has not used is hidden: VRFW.paint hides it at
+  -- its setup (the item card's layers hide themselves, parts/item_card_layers.lua). Ready shows an instance at its first
+  -- use, as the open by hand did; the host's close hides the used ones again (G.host_close_ours).
+  G.SCREEN = {}                           -- layer -> true for the host's screen_layers
+  G.PAINTED = {}                          -- layer -> true for those VRFW.paint hides (not the item card's)
+  G.used = G.used or {}                   -- layer -> { [instance] = true } of every instance Ready used
+  local painted = {}
+  local self_hidden = {}
+  for _, l in ipairs(G.H.self_hidden_layers or {}) do
+    self_hidden[l] = true
+  end
+  for _, l in ipairs(G.H.screen_layers or {}) do
+    G.SCREEN[l] = true
+    if not self_hidden[l] then
+      G.PAINTED[l] = true
+      painted[#painted + 1] = l
+    end
+  end
+  VRFW.paint.hidden(painted)
+  -- True while instance k of layer l is open and, for a screen layer of the block, used by it (an unused one is hidden).
+  local function Opened(l, k)
+    if G.SCREEN[l] and not (G.used[l] ~= nil and G.used[l][k or 0]) then
+      return false
+    end
+    return VRFW.host.layers.open(l, k) == true
+  end
+  -- Every setup of a screen layer's instance puts the layout's defaults back: what the block drew on it is drawn again
+  -- (its parts' marks of a done draw go, G.on_screen_setup) by the next layout pass.
+  G.on_screen_setup = G.on_screen_setup or {}
+  -- The page's first paint after each open: one loader.log line with the frames from the page's setup or open to the
+  -- first complete layout pass and what the passes between waited on (owner 2026-12-05: the panel showed the game's
+  -- template rows for a moment). G.visit lives from the page's setup or open to that line.
+  G.VISIT_WAITS_MAX = 8
+  function G.visit_start(by)
+    if G.H.pages and G.visit == nil then
+      G.visit = {start = G.frameSteps or 0, by = by, waits = {}, seen = {}, passes = 0}
+    end
+  end
+  function G.visit_wait(why)
+    local v = G.visit
+    if v ~= nil and not v.seen[why] and #v.waits < G.VISIT_WAITS_MAX then
+      v.seen[why] = true
+      v.waits[#v.waits + 1] = (G.frameSteps or 0) - v.start .. ":" .. why
+    end
+  end
+  -- After a layout pass: the reasons it was not the page's complete paint, or the line once it was.
+  function G.visit_pass()
+    local v = G.visit
+    if v == nil then
+      return
+    end
+    v.passes = v.passes + 1
+    if not On() then
+      G.visit_wait("pages off")
+    elseif G.ptype == nil then
+      G.visit_wait("page type")
+    elseif G.pageShown ~= true then
+      G.visit_wait("page hidden")
+    elseif not G.layoutDue then
+      G.visit = nil
+      Log("PlayerPage first paint", "frames", (G.frameSteps or 0) - v.start, "from", v.by, "passes", v.passes,
+        "page", tostring(G.ptype), "refills", v.refills or 0, "waited", #v.waits > 0 and table.concat(v.waits, " ") or "nothing")
+    end
+  end
+  VRFW.paint.every("VictoryRoadDeluxe.player_page.screen_setup", function(layer, inst)
+    if layer == G.PAGE and inst == 0 then
+      G.visit_start("page setup")
+      G.pageFilled = false                -- a new page: its open waits for its first page change (G.fill_wait_opened)
+    end
+    if G.H.pages and On() then
+      G.hide_child_at_setup(layer, inst)  -- the layout's defaults never drawn: a page change shows it filled
+    end
+    if G.SCREEN[layer] and type(inst) == "number" and inst >= 0 and inst < 16 then
+      G.ready[layer * 16 + inst] = false
+      G.layoutDue = true
+      for _, fn in pairs(G.on_screen_setup) do
+        pcall(fn, layer, inst)
+      end
+    end
+  end)
+  -- The page's own setup marks: the slant as at its open, a bar may show before its next draw, the form badge hides
+  -- again off the form pages.
+  G.on_screen_setup.page = function(layer, inst)
+    if layer == G.SLANT then
+      G.slant_opened(inst)
+    end
+    if layer == G.BAR then
+      G.barsHidden = false
+    end
+    G.fb_opened(layer)
+  end
+  -- Returns whether a layer instance the block draws is open and loaded; a screen layer's instance is shown at its first
+  -- use. An instance the screen has not opened yet answers false: its setup marks the layout due.
   local function Ready(l, k)
     if G.hostShut then
-      return false                         -- the host menu is closing, nothing of ours (re)opened
+      return false                         -- the host menu is closing, nothing of ours shown again
     end
-    if Cmd(C.IS_OPEN, l, k) ~= true then
+    if G.SCREEN[l] then
+      G.used[l] = G.used[l] or {}
+      if not G.used[l][k] then
+        G.used[l][k] = true
+        if l == G.BAR then
+          G.barsHidden = false             -- a bar shown may show before its first draw
+        end
+        if G.PAINTED[l] then
+          VRFW.paint.show(l, k, true)      -- an item card layer is shown by its own draw
+        end
+      end
+    end
+    if VRFW.host.layers.open(l, k) ~= true then
       G.ready[l * 16 + k] = false
-      Cmd(C.OPEN, l, k)
-      G.layoutWaits = true                 -- asked again next frame, until the layer is open and loaded
+      G.visit_wait(string.format("not open %08X/%d", l, k))
       return false
     end
     if Cmd(C.LOADING, l) == true then
       G.layoutWaits = true
+      G.visit_wait(string.format("loading %08X", l))
       return false
     end
     return true
@@ -255,14 +359,14 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- unzoomed only while the plate shows (a hidden plate gets its layers back from the retail show).
   function G.zoom_view()
     local z = G.model_zoomed()
-    if z and Exists(G.STATUS) and Cmd(C.IS_OPEN, G.STATUS, 0) == true then
+    if z and Exists(G.STATUS) and Opened(G.STATUS, 0) == true then
       if Cmd(C.IS_VIS, G.STATUS, 0) == true then
         Cmd(C.VIS, G.STATUS, 0, false)
       end
       G.zoomHid = true
     elseif not z and G.zoomHid then
       G.zoomHid = false
-      if Exists(G.STATUS) and Cmd(C.IS_OPEN, G.STATUS, 0) == true and Cmd(C.IS_VIS, G.PLATE, 0) == true then
+      if Exists(G.STATUS) and Opened(G.STATUS, 0) == true and Cmd(C.IS_VIS, G.PLATE, 0) == true then
         Cmd(C.VIS, G.STATUS, 0, true)
       end
     end
@@ -272,7 +376,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     on = on and not G.in_office() and not G.model_zoomed()   -- over the transfer office: its own description only; none while zoomed
     Cmd(VRFW.commands.NODE_VISIBLE, G.PLATE, G.N_EXPLAIN, on, 0)
     Cmd(C.TEXT_VIS, G.PLATE, G.N_EXPLAIN, on, 0)
-    if Cmd(C.IS_OPEN, G.BAND, 0) == true then
+    if Opened(G.BAND, 0) == true then
       Cmd(C.MESH, G.BAND, G.M_FLAVOR, on, 0)
     end
   end
@@ -295,18 +399,165 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       Cmd(C.MESH, G.PAGE, m, false, 0)
     end
     HidePoly()
-    Decor(ptype)
-    Description(desc)
-    G.equip()
-    G.bars()
-    G.dots()
-    pcall(G.moves)
     G.try("passive_refresh")             -- the passives page's strips on or off (parts/passives.lua)
+    if stats then
+      G.try("chart_ink")                 -- the fill before this page change ran under the last page: no ink then
+    end
+    if moves then
+      G.try("move_rows_refill")
+    end
+    if stats and G.graphStale ~= nil then  -- the chart fill a player change left while another page showed
+      local p = G.graphStale
+      G.graphStale = nil
+      pcall(UpdateCharaParameterGraphByCharaStHdl, table.unpack(p, 1, p.n))
+    end
+    -- The page laid out once, after its fills (the decor, description, equipment, bars, dots and moves are layout
+    -- pieces): the frame's layout pass then runs only when something after this page change marks it due again. A player
+    -- change laid the whole page out twice in one frame before, here and at the frame's pass (owner log 2026-12-06).
+    if not G.hostShut then
+      G.layout_pass()
+    end
+  end
+
+  -- The six move rows are filled only where they show (the moves page, type 1): the game fills them at every page and
+  -- player change (UpdatePageInfo -> UpdateFormationCharaSkill, and each row's OnOpenLayer), on PERFIL and ATRIBUTOS
+  -- too, which hide them: six row fills with the badge and lock passes of every mod per player change while paging the
+  -- Player Bank (owner log 2026-12-03). A fill while another page shows is left for the moves page (G.rowsStale), which
+  -- fills the rows when it comes up (G.apply).
+  function G.move_rows_shown()
+    return not G.H.pages or not On() or G.ptype == nil or G.ptype == 1
+  end
+  function G.move_rows_refill()
+    if G.rowsStale and type(UpdateFormationCharaSkill) == "function" then
+      G.rowsStale = false
+      UpdateFormationCharaSkill()
+    end
+  end
+  if G.H.pages then
+    PlayerPageWrap("SetupFormationCharaSkill", function(orig)
+      return function(slot, ...)
+        if G.move_rows_shown() then
+          return orig(slot, ...)
+        end
+        G.rowsStale = true
+        return false                       -- no row counted (UpdateFormationCharaSkill); the moves page fills them
+      end
+    end)
+  end
+
+  -- The page's content waits for its first page change: the game fills the page only at the page layer's open end
+  -- (retail OnOpenEndLayer -> UpdatePersonalPlatePage -> ChangePageInfo -> ChangePersonalPlatePageByCharaHdl), so
+  -- through the open the status base's children (move rows with their tension bars and plates, the chart, the
+  -- equipment, passive and six-sense items) showed the previous player's rows or the layout's template boxes (owner
+  -- 2026-12-05: «Materia oscura», «Armadura», white boxes for a frame on entering the dock's player panel). From the
+  -- page's open to its first page change they stay hidden with the game's own hide (the one every page change starts
+  -- with); the page change shows what its page holds. A child layer the screen opens inside that window is hidden too.
+  -- A page change that came between the page's setup and its open (G.pageFilled) leaves the open alone.
+  -- A child's setup puts the layout's defaults back (template boxes, «Armadura» rows, tension bars), shown: hidden at
+  -- its open it had still been drawn once (owner 2026-12-05: one frame of the raw panel on every screen with the page,
+  -- after the open-time hides). So each child instance is hidden at its setup (G.hide_child_at_setup), before any
+  -- frame can draw it, as VRFW.paint.hidden does for the block's own layers; only a page change shows it, filled. A
+  -- child that opens after the page's last page change (the team dock hands the plate its player right after the page
+  -- layer's open, before the children open) was not shown by it, and its open shows the layout's defaults again: it is
+  -- hidden at that open too, and the page's last page change runs again once for all such children (G.change_again,
+  -- same function, player and page): at the page's open end while the page is opening, else on the next frame's pass.
+  -- The game's UpdatePersonalPlatePage is not that replay: it returns at once unless the page's menu object is open
+  -- (CMND_IS_OPEN_MENU_OBJECT) and recomputes player and page through the dock's ChangePageInfo; a57b0ef405 ran it on
+  -- the next frame, mid-open, and the raw children stayed on screen (owner 2026-12-05). It still fills, at the open
+  -- end, a page that got no page change (G.fill_wait_open_end).
+  G.fillWait, G.pageFilled, G.refillDue, G.pageOpening = false, false, false, false
+  G.lastChange = nil                      -- {fname, a1, a2} of the page's last page change (G.filled)
+  -- The status base's children: the layers SetVisibleStatusBaseChildLayerAll hides and the page change shows.
+  G.FILL_CHILDREN = {}
+  local children = table.pack(G.EQUIP, G.SKILL, G.SKILL_BLANK, G.GRAPH, G.RADAR,
+    @crc:soccer11_20_formation_team_passive@,   -- the team passive item (retail OnOpenLayer -> UpdatePassiveLayer)
+    @crc:team00_28_six_sense_detail_info@)      -- the six-sense item (retail OnOpenLayer -> UpdateSixSenseLayer)
+  for i = 1, children.n do               -- a host without a radar or chart leaves a hole in the list
+    if children[i] ~= nil then
+      G.FILL_CHILDREN[children[i]] = true
+    end
+  end
+  function G.hide_unfilled()
+    if type(SetVisibleStatusBaseChildLayerAll) == "function" then
+      SetVisibleStatusBaseChildLayerAll(false)
+    end
+  end
+  -- A page change (fname with player a1 and page a2) showed and filled every open child; it is the one G.change_again
+  -- runs again.
+  function G.filled(fname, a1, a2)
+    G.fillWait, G.pageFilled, G.refillDue = false, true, false
+    G.lastChange = {fname = fname, a1 = a1, a2 = a2}
+  end
+  -- The setup of a child instance: hidden until a page change shows it (its first frame shows nothing).
+  function G.hide_child_at_setup(layer, inst)
+    if G.FILL_CHILDREN[layer] then
+      Cmd(C.VIS, layer, inst, false)
+    end
+  end
+  -- A layer opened: the page's open starts the wait unless its page was already filled (an instance kept from the
+  -- last visit shows the previous player until then); inside the wait any opened child is hidden again. A child
+  -- instance opened after the page's fill is hidden and asks for one replay of the page change (G.change_again).
+  function G.fill_wait_opened(layer, inst)
+    if layer == G.PAGE then
+      G.pageOpening, G.openFrame, G.refillNoted, G.refillChildren = true, G.frameSteps or 0, false, 0
+      if not G.pageFilled then
+        G.fillWait = true
+      end
+    end
+    if G.fillWait then
+      G.hide_unfilled()
+    elseif G.pageFilled and G.FILL_CHILDREN[layer] then
+      Cmd(C.VIS, layer, inst or 0, false)
+      G.refillDue = true
+      G.refillChildren = (G.refillChildren or 0) + 1
+      if G.visit ~= nil then
+        G.visit.refills = (G.visit.refills or 0) + 1
+      end
+    end
+  end
+  -- Runs the page's last page change again (same function, player and page): it shows and fills every open child.
+  -- One loader.log line per page open: where it ran, how many children waited, frames since the page's open.
+  function G.change_again(at)
+    G.refillDue = false
+    local c = G.lastChange
+    local f = c ~= nil and _ENV[c.fname] or nil
+    if not G.refillNoted then
+      G.refillNoted = true
+      Log("PlayerPage refill", "at", at, "children", G.refillChildren or 0, "frames", (G.frameSteps or 0) - (G.openFrame or 0),
+        "by", c ~= nil and c.fname or "none", "page", c ~= nil and tostring(c.a2) or "none")
+    end
+    G.refillChildren = 0
+    if type(f) == "function" then
+      f(c.a1, c.a2)
+    end
+  end
+  -- The page's open end, after the game's own (which fills a page without a player): a page still waiting for its
+  -- first page change is filled with the game's page refresh; children opened after the page's fill get the replay.
+  function G.fill_wait_open_end(layer)
+    if layer ~= G.PAGE then
+      return
+    end
+    G.pageOpening = false
+    if G.fillWait then
+      if type(UpdatePersonalPlatePage) == "function" then
+        UpdatePersonalPlatePage()
+      end
+    elseif G.refillDue then
+      G.change_again("page open end")
+    end
+  end
+  -- The frame pass after a child's open on a page already open (one replay for all of them); while the page opens,
+  -- its open end does it.
+  function G.refill_due_run()
+    if G.refillDue and not G.pageOpening then
+      G.change_again("frame")
+    end
   end
 
   -- Page types 8 and 9 are type 1 adjusted.
   PlayerPageWrap("ChangePersonalPlatePageByCharaHdl", function(orig)
     return function(a1, a2, ...)
+      G.filled("ChangePersonalPlatePageByCharaHdl", a1, a2)
       if not On() or not G.H.pages then
         return orig(a1, a2, ...)
       end
@@ -321,6 +572,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end)
   PlayerPageWrap("ChangePersonalPlatePageByCharaParamId", function(orig)
     return function(a1, a2, ...)
+      G.filled("ChangePersonalPlatePageByCharaParamId", a1, a2)
       if not On() or not G.H.pages then
         return orig(a1, a2, ...)
       end
@@ -332,8 +584,19 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end)
 
   -- the radar's values -> the bars (whichever page shows the radar)
+  -- The game fills the radar, its numbers and labels at every player change (UpdateStatusInfoAndGraph), on PERFIL and
+  -- SUPERTECNICAS too, which hide the chart (G.apply): about 800 commands a player change while paging the Player Bank
+  -- (owner log 2026-12-03, line 4353). A fill while the chart is off the page is kept (G.graphStale, the last one wins)
+  -- and run when ATRIBUTOS comes up (G.apply).
   PlayerPageWrap("UpdateCharaParameterGraphByCharaStHdl", function(orig)
     return function(a1, a2, a3, ...)
+      if a1 == G.RADAR and G.H.pages and On() and G.ptype ~= nil and not G.filling and not G.chart_on_page() then
+        G.graphStale = Pack(a1, a2, a3, ...)
+        return
+      end
+      if a1 == G.RADAR then
+        G.graphStale = nil
+      end
       local r = Pack(orig(a1, a2, a3, ...))
       if On() and a1 == G.RADAR and not G.hostShut then
         -- Draws the chart for hosts.
@@ -377,7 +640,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end)
 
   -- Runs every frame; the menus' answers are kept until a menu opens or closes somewhere (VRFW.menu.presence).
-  G.IDLE_MENUS = {449578137 --[[general_window]], 1810526795 --[[ability_learning_board_menu]],
+  G.IDLE_MENUS = {@crc:general_window@, @crc:ability_learning_board_menu@,
     @crc:ability_list_menu@, @crc:chara_bank_menu_for_search@}
   function G.host_idle()
     for _, m in ipairs(G.IDLE_MENUS) do
@@ -426,30 +689,35 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.closingAsk = false
     return G.host_closing()
   end
-  -- CMND_CLOSE_LAYER(layer, instance) closes one instance (default 0). Only the instances a layer has are asked
-  -- (VRFW.host.layers.count, read before the first close): probing 64 per layer sent ~20 k commands in one frame
-  -- (owner census 2026-11-30, 975_03:4247), each close dropping the kept layer answers.
+  -- The host's close hides the instances the block used (G.used, set by Ready); the screen's own close closes them with
+  -- their group. Only those are asked: every created instance of a layer (VRFW.host.layers.count) was asked before,
+  -- 3768 commands in the closing frame for 13 open instances (owner log 2026-12-03 16:25:17, 975_03:4547).
   function G.host_close_ours(why)
     local n, inst = 0, 0
     for _, l in ipairs(G.HOST_LAYERS) do
-      if Exists(l) then
-        local open = false
-        for k = 0, VRFW.host.layers.count(l) - 1 do
-          if Cmd(C.IS_OPEN, l, k) == true then
-            Cmd(C.VIS, l, k, false)
-            Cmd(@crc:CMND_CLOSE_LAYER@ --[[CMND_CLOSE_LAYER]], l, k)
-            open = true
-            inst = inst + 1
-          end
+      local instances = {}
+      for k in pairs(G.used[l] or {}) do
+        instances[#instances + 1] = k
+      end
+      table.sort(instances)
+      G.used[l] = nil
+      local shown = false
+      for _, k in ipairs(instances) do
+        if G.PAINTED[l] then
+          VRFW.paint.show(l, k, false)
+        elseif Exists(l) and VRFW.host.layers.open(l, k) == true then
+          Cmd(C.VIS, l, k, false)
         end
-        if open then
-          n = n + 1
-        end
+        shown = true
+        inst = inst + 1
+      end
+      if shown then
+        n = n + 1
       end
     end
     G.ready = {}
     G.rateInit = {}
-    Log("PlayerPage host closed ours", tostring(why), n, "layers", inst, "instances")
+    Log("PlayerPage host hid ours", tostring(why), n, "layers", inst, "instances")
   end
   -- Shuts the block down when the host menu closes.
   function G.host_shut(why)
@@ -462,7 +730,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end
   function G.host_hide()
     for _, l in ipairs({G.BAND, G.SLANT, G.TAG}) do
-      if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+      if Exists(l) and Opened(l, 0) == true then
         Cmd(C.VIS, l, 0, false)
       end
     end
@@ -491,7 +759,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           G.hostIdle, G.layoutDue = why, true
           Log(why and ("PlayerPage host idle " .. why) or "PlayerPage host active")
           -- A dialog (general_window) only pauses this block (the added layers stay under its dimmer).
-          if why and why ~= string.format("menu %08X", 449578137 --[[general_window]]) then
+          if why and why ~= string.format("menu %08X", @crc:general_window@) then
             G.try("host_hide")
           end
         end
@@ -511,7 +779,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         G.ptype = G.H.fixed                -- a host without pages: the chart page's look
       end
       -- the page's own show / hide and the transfer office over it come with no callback of this screen: read once a frame
-      local shown = Exists(G.PAGE) and VRFW.host.layers.open(G.PAGE, 0) and VRFW.host.layers.shown(G.PAGE, 0)
+      local shown = Exists(G.PAGE) and Opened(G.PAGE, 0) and VRFW.host.layers.shown(G.PAGE, 0)
       local office = G.in_office()
       if shown ~= G.pageShown or office ~= G.officeShown then
         if G.H.pages and (shown == true) ~= (G.pageShown == true) and VRFW.menu_event ~= nil then
@@ -520,14 +788,14 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         end
         G.pageShown, G.officeShown, G.layoutDue = shown, office, true
       end
+      if G.H.pages and On() then
+        G.try("refill_due_run")              -- children opened after the page's fill: shown and filled before the layout
+      end
       if G.layoutDue then
-        G.layoutDue, G.layoutWaits = false, false
-        local okL, errL = pcall(G.frame_layout)
-        if not okL and not G.layoutErr then
-          G.layoutErr = true
-          Log("PlayerPage layout error", tostring(errL))
-        end
-        G.layoutDue = G.layoutDue or G.layoutWaits
+        pcall(G.layout_run_noted)            -- what marked this run due is still in G.dueBy here
+        G.layout_pass()
+      else
+        G.layoutRun = 0
       end
       if On() then
         if G.H.pages then
@@ -551,6 +819,31 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
   end
 
+  -- The layout pass runs on events, not every frame: one that runs G.LAYOUT_RUN_LOG frames in a row is a loop, logged
+  -- once with what marked it due last (a wrapped host function, else a piece still waiting for a layer to load).
+  G.LAYOUT_RUN_LOG = 120
+  function G.layout_run_noted()
+    G.layoutRun = (G.layoutRun or 0) + 1
+    if G.layoutRun == G.LAYOUT_RUN_LOG and not G.layoutRunLogged then
+      G.layoutRunLogged = true
+      Log("PlayerPage layout ran every frame", G.LAYOUT_RUN_LOG, "frames; last due by", tostring(G.dueBy),
+        "waits", tostring(G.layoutWaits))
+    end
+  end
+
+  -- One layout pass: the frame's (G.layoutDue) or a page change's (G.apply). A piece still waiting for a layer marks
+  -- the next frame's pass due.
+  function G.layout_pass()
+    G.layoutDue, G.layoutWaits, G.dueBy = false, false, nil
+    local okL, errL = pcall(G.frame_layout)
+    if not okL and not G.layoutErr then
+      G.layoutErr = true
+      Log("PlayerPage layout error", tostring(errL))
+    end
+    G.layoutDue = G.layoutDue or G.layoutWaits
+    G.visit_pass()
+  end
+
   -- The layout pieces: they write what the screen's set-up, page and player changes undo, so they run when one of those
   -- may have happened (G.layoutDue), not every frame.
   function G.frame_layout()
@@ -558,7 +851,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       G.try("empty")
     end
     -- the six-sense decoration _sixth_base01 off on every page and on the hosts' status base
-    if On() and Exists(G.STATUS) and Cmd(C.IS_OPEN, G.STATUS, 0) == true then
+    if On() and Exists(G.STATUS) and Opened(G.STATUS, 0) == true then
       Cmd(C.MESH, G.STATUS, @crc:_sixth_base01@, false, 0)
     end
     G.try("band")
@@ -566,7 +859,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.try("tag")
     G.try("type_tag")
     G.try("hide_unplaced_gauge_copies")
-    if On() and Exists(G.BUILD_GUIDE) and Cmd(C.IS_OPEN, G.BUILD_GUIDE, 0) == true then
+    if On() and Exists(G.BUILD_GUIDE) and Opened(G.BUILD_GUIDE, 0) == true then
       Cmd(C.VIS, G.BUILD_GUIDE, 0, false)
     end
     if G.H.pages then
@@ -625,13 +918,20 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         pcall(G.slant_opened, a2)
       end
       local r = Pack(orig(a1, a2, ...))       -- the original first
+      if G.H.pages and On() then
+        pcall(G.fill_wait_opened, a1, a2)     -- hidden until the page's first page change (G.filled)
+      end
       if a1 == G.PAGE and G.H.pages then      -- the page is up: the form key and badge live (parts/forms.lua)
+        G.visit_start("page open")
         G.pageUp = true
         pcall(G.form_key_set, "page opened")
         pcall(G.form_follow, "page opened")
       end
       if G.H.pages and (a1 == G.SKILL or a1 == G.SKILL_BLANK) and On() and G.ptype == 1 then
-        pcall(G.moves)
+        pcall(G.moves_opened, a1, a2)
+      end
+      if a1 == G.BAR then
+        G.barsHidden = false
       end
       pcall(G.forget_gauge_copy, a1, a2)
       pcall(G.fb_opened, a1)
@@ -641,6 +941,18 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       return table.unpack(r, 1, r.n)
     end
   end)
+
+  if G.H.pages then
+    PlayerPageWrap("OnOpenEndLayer", function(orig)
+      return function(a1, ...)
+        local r = Pack(orig(a1, ...))         -- the original first: it fills a page without a player
+        if On() then
+          pcall(G.fill_wait_open_end, a1)     -- a page whose children opened after its fill is filled again
+        end
+        return table.unpack(r, 1, r.n)
+      end
+    end)
+  end
 
   local IC = not G.H.pages and type(G.H.item_card) == "table" and G.H.item_card or nil
   -- The item card pieces exist only on a host without pages that declares an item card (the equipment port).
@@ -686,6 +998,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       G.closingAsk = true                   -- a layer closed: the host may be closing (G.host_closing_now)
       if a1 == G.PAGE then
         G.pageUp = false                    -- covered or closed: no form key, no badge until it opens again
+        G.visit = nil                       -- a first paint not reached is measured again from the next open
+        G.fillWait, G.refillDue, G.pageOpening = false, false, false   -- the next open waits for its own page change
         pcall(G.form_key_set, "page closed")
         pcall(G.fb_hide)
         pcall(G.stat_radar_close)
@@ -696,7 +1010,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         G.movesOn = true                    -- next page: the slot nodes back to retail
         pcall(G.type_tag_hide)
         for _, l in ipairs({G.BAND, G.SLANT, G.TAG}) do
-          if Cmd(C.IS_OPEN, l, 0) == true then
+          if Opened(l, 0) == true then
             Cmd(C.VIS, l, 0, false)
           end
         end
@@ -708,7 +1022,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   if G.H.pages then
     function G.dock_offset(l, i)
-      local OFS, DEF = 902337421, 753088835       -- offset01, Default
+      local OFS, DEF = 902337421, @crc:Default@       -- offset01, Default
       local id = Cmd(1352645570, l, OFS, i)
       if Cmd(@crc:CMND_IS_END_ANIME@, l, id, DEF, 0, i) ~= true then   -- CMND_IS_END_ANIME of the state-0 clip
         Cmd(1380315136, l, i, OFS, 0, DEF)

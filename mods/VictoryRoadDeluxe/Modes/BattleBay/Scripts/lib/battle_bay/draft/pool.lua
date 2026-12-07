@@ -12,6 +12,8 @@ local fail = Shared.fail
 local CFG = Shared.CFG
 local DECL = Shared.DECL
 local TEAM = Shared.TEAM
+-- cards a pool walk looks at between two job steps (VRFW.job.step: in the pool job the frame may end there)
+local STEP_CARDS = 256
 
 function D.team()
   if TEAM == 0 or not VRFW.is_on("CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_INFO") then
@@ -147,6 +149,9 @@ local function eligible(squad, params, rule, st)
       st.unknown = st.unknown + 1
     elseif rule.exclude[p] then
       st.excluded = st.excluded + 1
+    elseif rule.left_out[p] then
+      local why = rule.left_out[p]
+      st.left_out[why] = (st.left_out[why] or 0) + 1
     elseif inf.card ~= nil and rule.special[inf.card] then
       st.special = st.special + 1
     elseif inf.pos < POS_GK or inf.pos > POS_DF then
@@ -158,21 +163,24 @@ local function eligible(squad, params, rule, st)
   return out
 end
 
--- the draftable cards of the persons in no Battle Bay squad (chara_param order, { param, k } as `eligible`): every
--- card of a person (chara_gender male / female) with a position, no staff flag, no special card nor [draft] exclude
-local function unlisted(lists, params, keys, order, rule)
+-- the draftable cards in no Battle Bay squad (chara_param order, { param, k } as `eligible`), whatever mod adds them: every
+-- card of a person (chara_gender male / female) with a position, no staff flag, no special card, no card `left_out`
+-- gives nor [draft] exclude; a card of a person a squad lists is one more version of that person (one person per team:
+-- picks.lua `candidates`)
+local function unlisted(lists, params, order, rule)
   local listed = {}
   for _, list in ipairs(lists) do
     for _, e in ipairs(list) do
-      listed[keys[e[1]] or e[1]] = true
+      listed[e[1]] = true
     end
   end
   local male, female = Shared.GENDER_MALE, Shared.GENDER_FEMALE
   local out = {}
   for k, p in ipairs(order) do
+    if k % STEP_CARDS == 0 then VRFW.job.step() end
     local inf = params[p]
-    if not listed[keys[p] or p] and (inf.gender == male or inf.gender == female) and not inf.coach
-        and not inf.manager and not rule.exclude[p] and not (inf.card ~= nil and rule.special[inf.card])
+    if not listed[p] and (inf.gender == male or inf.gender == female) and not inf.coach
+        and not inf.manager and not rule.exclude[p] and not rule.left_out[p] and not (inf.card ~= nil and rule.special[inf.card])
         and inf.pos >= POS_GK and inf.pos <= POS_DF then
       out[#out + 1] = { p, k, 0 }
     end
@@ -180,70 +188,72 @@ local function unlisted(lists, params, keys, order, rule)
   return out
 end
 
+local function by_position(a, b)
+  if a.pos ~= b.pos then
+    return a.pos < b.pos
+  end
+  return a.param < b.param
+end
+
+-- one entry per card of `lists` (its first squad gives the crest and the loadout row), every version of a person kept;
+-- answers the entries and how many persons they hold
 local function pool_from(lists, params, keys)
-  local count, first, order = {}, {}, {}
+  local first, order = {}, {}
   for t, list in ipairs(lists) do
     for _, e in ipairs(list) do
       local p = e[1]
-      count[p] = (count[p] or 0) + 1
       if not first[p] then
-        first[p] = { t, e[2], e[3] }
+        first[p] = { t, e[3] }
         order[#order + 1] = p
       end
     end
   end
-  local best, nbest = {}, 0
-  for _, p in ipairs(order) do
-    local n, f = count[p], first[p]
+  local out, persons, npersons = {}, {}, 0
+  for k, p in ipairs(order) do
+    if k % STEP_CARDS == 0 then VRFW.job.step() end
+    local inf, f = params[p], first[p]
     local ch = keys[p] or p
-    local b = best[ch]
-    local better = not b or n > b.n or (n == b.n and (f[1] < b.t or (f[1] == b.t and f[2] < b.k)))
-    if better then
-      if not b then
-        nbest = nbest + 1
-      end
-      best[ch] = { n = n, t = f[1], k = f[2], p = p, lo = f[3] }
+    if not persons[ch] then
+      persons[ch] = true
+      npersons = npersons + 1
     end
+    out[#out + 1] = { param = p, pos = inf.pos, chara = ch, element = inf.element, loadout = f[2], team = lists[f[1]].team }
   end
-  local out = {}
-  for ch, b in pairs(best) do
-    local inf = params[b.p]
-    out[#out + 1] = { param = b.p, pos = inf.pos, chara = ch, element = inf.element, loadout = b.lo,
-      team = lists[b.t].team }
-  end
-  table.sort(out, function(a, b)
-    if a.pos ~= b.pos then
-      return a.pos < b.pos
-    end
-    return a.param < b.param
-  end)
-  return out, #order - nbest
+  table.sort(out, by_position)
+  return out, npersons
 end
 
-local function staff_from(params, keys, rule)
-  local out, seen = {}, {}
-  for p, inf in pairs(params) do
-    local pos = (inf.coach and STAFF.coach) or (inf.manager and STAFF.manager) or nil
-    if pos and not rule.exclude[p] and not (inf.card ~= nil and rule.special[inf.card]) then
-      local ch = pos .. ":" .. tostring(keys[p] or p)
-      local b = seen[ch]
-      if not b or p < b.param then
-        if b then
-          b.param = p
-        else
-          b = { param = p, pos = pos, chara = keys[p] or p, element = inf.element }
-          seen[ch] = b
-          out[#out + 1] = b
-        end
+-- how many persons of `list` ({ pos, chara } entries) each position has and how many in all, the persons of `skip`
+-- (chara -> true) left out: a person with cards of two positions counts in both, once in all
+local function persons_by_pos(list, skip)
+  local seen, by, total = {}, {}, 0
+  for _, p in ipairs(list) do
+    if not (skip and skip[p.chara]) then
+      local k = p.pos .. ":" .. tostring(p.chara)
+      if not seen[k] then
+        seen[k] = true
+        by[p.pos] = (by[p.pos] or 0) + 1
+      end
+      if not seen[p.chara] then
+        seen[p.chara] = true
+        total = total + 1
       end
     end
   end
-  table.sort(out, function(a, b)
-    if a.pos ~= b.pos then
-      return a.pos < b.pos
+  return by, total
+end
+
+-- every coach / manager card (chara_param order), no special card, no card `left_out` gives nor [draft] exclude
+local function staff_from(params, keys, order, rule)
+  local out = {}
+  for _, p in ipairs(order) do
+    local inf = params[p]
+    local pos = (inf.coach and STAFF.coach) or (inf.manager and STAFF.manager) or nil
+    if pos and not rule.exclude[p] and not rule.left_out[p] and not (inf.card ~= nil and rule.special[inf.card]) then
+      out[#out + 1] = { param = p, pos = pos, chara = keys[p] or p, element = inf.element }
     end
-    return a.param < b.param
-  end)
+  end
+  table.sort(out, by_position)
   return out
 end
 
@@ -265,6 +275,38 @@ local function static_tables()
   return STATIC
 end
 
+-- the cards the Draft never offers by their data, card -> why: "form" = the variant card of a served aura row of a
+-- [draft] exclude_aura_types type (armour and miximax forms, aura_skill_config), else the reason VRFW.real_players
+-- gives for a character that is no real player (no_face: the default face, no_player_body, no_profile); read once
+local LEFT_OUT = nil
+local function left_out(params, order)
+  if LEFT_OUT then
+    return LEFT_OUT
+  end
+  local out = {}
+  if #CFG.exclude_aura_types > 0 then
+    local ok, list = pcall(VRFW.character.select, { aura_variant = { aura_type = CFG.exclude_aura_types } })
+    if not ok or type(list) ~= "table" then
+      fail("[draft] exclude_aura_types: the aura variant cards are not readable (" .. tostring(list) .. ")")
+    end
+    for _, c in ipairs(list) do
+      out[VRFW.ids.unsigned(c)] = "form"
+    end
+  end
+  for k, p in ipairs(order) do
+    if k % STEP_CARDS == 0 then VRFW.job.step() end
+    local base = params[p].base
+    if not out[p] and base ~= 0 then
+      local real, why = VRFW.real_players.of_character(base)
+      if real == false then
+        out[p] = why
+      end
+    end
+  end
+  LEFT_OUT = out
+  return out
+end
+
 local function index_players(pool)
   local by = {}
   for _, p in ipairs(pool.players) do
@@ -276,6 +318,11 @@ local function index_players(pool)
   pool.by = by
 end
 
+-- the person of card `param` (VRFW.persons), the card itself when it has no character
+local function person_of(param)
+  return static_tables().keys[param] or param
+end
+
 -- The names the later parts of the Draft read.
 Shared.position_class = position_class
 Shared.formation_lists = formation_lists
@@ -284,6 +331,9 @@ Shared.slot_specs = slot_specs
 Shared.eligible = eligible
 Shared.pool_from = pool_from
 Shared.unlisted = unlisted
+Shared.persons_by_pos = persons_by_pos
+Shared.person_of = person_of
 Shared.staff_from = staff_from
 Shared.static_tables = static_tables
+Shared.left_out = left_out
 Shared.index_players = index_players

@@ -8,14 +8,16 @@
 -- the card. Rules and storage are the training runtime (CMND_VICTORYROADDELUXE_TRAINING_*);
 -- layers: Menus/SkillBoard/training_mode.toml; values: training_mode_layout.toml.
 Board.TRAINING = @TRAINING_MODE_LAYOUT@
+-- The player page's stat icons (its [chart_numbers.stats]): the gauges show the same icons as the page's stat rows.
+Board.PAGE_STATS = @PAGE_STATS@
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
 local function training_mode_part()
   local TL = Board.TRAINING
   local L, N = TL.layers, TL.counts
   local CMD = {
-    EXIST = @crc:CMND_IS_EXIST_LAYER@, IS_OPEN = @crc:CMND_IS_OPEN_LAYER@, IS_VISIBLE = @crc:CMND_IS_LAYER_VISIBLE@,
+    EXIST = @crc:CMND_IS_EXIST_LAYER@, IS_VISIBLE = @crc:CMND_IS_LAYER_VISIBLE@,
     LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@,
-    MESH = @crc:CMND_SET_MESH_VISIBLE@, IS_MESH = @crc:CMND_IS_MESH_VISIBLE@, TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, TEXT_GET = @crc:CMND_TEXT_GET@,
+    MESH = @crc:CMND_SET_MESH_VISIBLE@, IS_MESH = @crc:CMND_IS_MESH_VISIBLE@, TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
     TEXT_WIDTH = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@, MODEL_ALPHA = @crc:CMND_SET_LAYER_MODEL_ALPHA@,
     MESH_GLOBAL = @crc:CMND_GET_MESH_GLOBAL_POSITION@, LOCAL_POS = @crc:CMND_SET_LAYER_LOCAL_POS@,
     LOCAL_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, GROUP_INDEX = @crc:CMND_GET_GROUP_INDEX@,
@@ -33,6 +35,7 @@ local function training_mode_part()
     POSITION = @crc:CMND_VICTORYROADDELUXE_TRAINING_POSITION@,   -- (handle) -> ok, chosen, main, sub, trained, next, previous
     SET_POSITION = @crc:CMND_VICTORYROADDELUXE_TRAINING_SET_POSITION@,   -- (handle, position) -> ok, available
     STAT_USE = @crc:CMND_VRFW_STAT_USE@,                         -- (stat, k) -> true, text, figure, atlas, icon | false
+    ORB_AT = @crc:CMND_VRFW_ITEM_LEVEL_USE_AT@,                  -- (k) -> item, levels per unit | nothing past the last
   }
   local K = Board.SETS.keys
   local POSITION_ROW = 0
@@ -40,19 +43,107 @@ local function training_mode_part()
   -- The mode's state: whether it is on, the shown player, his info, stats and positions, the selected stat, the row to
   -- stat map, the bar scale, the hold counters, the open instances, the board layers it covered.
   local M = {on = false, handle = 0, name = "", info = {ok = false}, stats = {}, position = {ok = false},
-    selected = 0, map = {}, scale = nil, hint = nil, big_steps = false, frame = 0, last_direction = 0,
-    last_frame = -100, repeats = 0, ready = {}, gauge_icon = {}, cursor_at = nil, covered = nil, dark_icons = nil,
-    saved_notice = false, uses_at = nil, uses_over = {}, uses_logged = {}}
+    selected = 0, map = {}, scale = nil, hint = nil, big_steps = false, held = {}, ready = {}, gauge_icon = {}, cursor_at = nil, covered = nil,
+    saved_notice = false, uses_at = nil, uses_over = {}, uses_logged = {}, drawn = {}, layers = {}, widths = {},
+    uses = {}, use_place = {}, card_bottom = nil, settling = false, settled_at = nil, orb = nil, orbs = nil, orb_icon = {}, level = 0, level_cap = 0}
   local counts = {[L.panel] = 1, [L.row] = N.rows, [L.gauge] = N.rows, [L.arrow] = 2 * N.arrow_rows,
     [L.keys] = N.keys, [L.card] = 1, [L.talent] = N.rows}
   local priorities = {[L.panel] = TL.priority.panel, [L.row] = TL.priority.row, [L.gauge] = TL.priority.gauge,
     [L.arrow] = TL.priority.arrow, [L.keys] = TL.priority.keys, [L.card] = TL.priority.card,
     [L.talent] = TL.priority.talent}
-  counts[L.head], priorities[L.head] = #TL.head.segments + 2, TL.priority.head      -- segments, outline, total ([head])
+  counts[L.head], priorities[L.head] = #TL.head.segments + 5, TL.priority.head   -- segments, track, total, pill, caption, preview
   counts[L.use_line], priorities[L.use_line] = TL.uses.columns * TL.uses.rows, TL.priority.use   -- the use cells ([uses])
+  counts[L.orb], priorities[L.orb] = N.orbs, TL.priority.orb                                      -- the level orbs ([orbs])
 
+  -- ------------------------------------------------------------------------------------------- the drawn state
+  -- What the mode last set on its own layers' open instances (M.drawn[layer][instance][target] = value): a redraw
+  -- sends a setter only when its value differs, so a step or a player switch costs the changed parts, not the whole
+  -- screen again. An instance's entry goes when the instance is set up or opened (the open resets its layout) and with
+  -- the screen (Board.init). Each setter: the argument position of the instance, then those naming its target; the
+  -- other arguments are the value. Built at the first setter: the chunk runs before the patch files that make
+  -- VRFW.commands (_all/002_commands.lua), so the table cannot name them at load.
+  local SETTERS
+  local function setters()
+    if SETTERS ~= nil then
+      return SETTERS
+    end
+    SETTERS = {
+      [CMD.LAYER_VISIBLE] = {2}, [CMD.NUMBERS_VISIBLE] = {2}, [CMD.MODEL_ALPHA] = {2, 3},
+      [CMD.MESH] = {4, 2}, [CMD.TEXT] = {4, 2}, [CMD.LOCAL_POS] = {5}, [CMD.LOCAL_SCALE] = {5},
+      [VRFW.commands.NODE_POSITION] = {2, 3, 4}, [VRFW.commands.NODE_SIZE] = {2, 3},
+      [VRFW.commands.TEXT_STYLE] = {2, 3}, [VRFW.commands.TEXT_COLOUR] = {2, 3},
+      [VRFW.commands.TEXT_VISIBLE] = {4, 2}, [VRFW.commands.NODE_VISIBLE] = {4, 2},
+      [VRFW.commands.PRIM_VISIBLE] = {2, 3}, [VRFW.commands.PRIM_VALUE] = {2, 3},
+      [VRFW.commands.SET_SPRITE] = {6, 4, 5}, [VRFW.commands.GROUP_RATE] = {5, 2},
+    }
+    return SETTERS
+  end
+
+  local function drawn_of(layer, instance)
+    local of_layer = M.drawn[layer]
+    if of_layer == nil then
+      of_layer = {}
+      M.drawn[layer] = of_layer
+    end
+    local of_instance = of_layer[instance]
+    if of_instance == nil then
+      of_instance = {}
+      of_layer[instance] = of_instance
+    end
+    return of_instance
+  end
+
+  local function forget(layer, instance)
+    if M.drawn[layer] ~= nil then
+      M.drawn[layer][instance] = nil
+    end
+  end
+
+  -- Sends setter `id` through `send` (funcLuaMenuCommand or VRFW.host.try_menu_command) unless the mode's open
+  -- instance it targets already shows that value; any other command goes through as it is, with its answers.
+  local function put(send, id, layer, ...)
+    local spec = setters()[id]
+    if spec == nil or counts[layer] == nil then
+      return send(id, layer, ...)
+    end
+    local args = table.pack(layer, ...)
+    local instance = args[spec[1]]
+    if not ((M.ready[layer] or {})[instance] == true) then
+      return send(id, layer, ...)
+    end
+    local target, value, named = {id}, {}, {[1] = true, [spec[1]] = true}
+    for k = 2, #spec do
+      target[#target + 1] = tostring(args[spec[k]])
+      named[spec[k]] = true
+    end
+    for k = 1, args.n do
+      if not named[k] then
+        value[#value + 1] = tostring(args[k])
+      end
+    end
+    local slot, key, shown = drawn_of(layer, instance), table.concat(target, "|"), table.concat(value, "|")
+    if slot[key] == shown then
+      return
+    end
+    local ok = send(id, layer, ...)
+    if send ~= VRFW.host.try_menu_command or ok ~= false then
+      slot[key] = shown
+    end
+    return ok
+  end
+
+  local function F(id, ...)
+    return put(funcLuaMenuCommand, id, ...)
+  end
+
+  -- Whether `layer` is in the screen (fixed for the screen's life: asked once).
   local function exists(layer)
-    return funcLuaMenuCommand(CMD.EXIST, layer) == true
+    local known = M.layers[layer]
+    if known == nil then
+      known = F(CMD.EXIST, layer) == true
+      M.layers[layer] = known
+    end
+    return known
   end
 
   local function ready(layer, instance)
@@ -60,20 +151,20 @@ local function training_mode_part()
   end
 
   local function show(layer, instance, visible)
-    funcLuaMenuCommand(CMD.LAYER_VISIBLE, layer, instance, visible == true)
+    F(CMD.LAYER_VISIBLE, layer, instance, visible == true)
   end
 
   local function node_at(layer, instance, node, x, y)
-    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, layer, instance, node, 0, x)
-    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, layer, instance, node, 1, y)
+    F(VRFW.commands.NODE_POSITION, layer, instance, node, 0, x)
+    F(VRFW.commands.NODE_POSITION, layer, instance, node, 1, y)
   end
 
   local function node_size(layer, instance, node, width, height)
-    funcLuaMenuCommand(VRFW.commands.NODE_SIZE, layer, instance, node, width, height)
+    F(VRFW.commands.NODE_SIZE, layer, instance, node, width, height)
   end
 
   local function alpha(layer, instance, value)
-    VRFW.host.try_menu_command(CMD.MODEL_ALPHA, layer, instance, 0, value)
+    put(VRFW.host.try_menu_command, CMD.MODEL_ALPHA, layer, instance, 0, value)
   end
 
   local function sound(id)
@@ -93,8 +184,8 @@ local function training_mode_part()
     return type(v) == "number" and math.floor(v + 0.5) or 0
   end
 
-  local function text(id, a, b)
-    return Board.sets_text(id, {VALUE = a, A = a, B = b})
+  local function text(id, ...)
+    return Board.sets_text(id, ...)
   end
 
   local function stat_name(stat)
@@ -235,6 +326,7 @@ local function training_mode_part()
     local name = VRFW.host.command(CMD.CHARA_NAME, M.handle)
     M.name = type(name) == "string" and name or ""
     VRFW.host.command(RUNTIME.INFO, M.handle, fresh and 1 or 0)
+    M.level, M.level_cap = VRFW.item_level_use.level(M.handle)   -- the level orbs show below the cap
     read_info()
     M.stats = {}
     if M.info.ok then
@@ -276,7 +368,7 @@ local function training_mode_part()
       M.covered = {}
       for _, item in ipairs(items) do
         if exists(item[1]) then
-          local visible = funcLuaMenuCommand(CMD.IS_VISIBLE, item[1], item[2])
+          local visible = F(CMD.IS_VISIBLE, item[1], item[2])
           M.covered[#M.covered + 1] = {item[1], item[2], visible ~= false}
           show(item[1], item[2], false)
         end
@@ -306,22 +398,11 @@ local function training_mode_part()
     end
   end
 
-  local function open_all()
-    Board.sets_open_layer(L.panel, 0)
-    for layer, count in pairs(counts) do
-      if layer ~= L.panel then
-        for instance = 0, count - 1 do
-          Board.sets_open_layer(layer, instance)
-        end
-      end
-    end
-  end
-
   local function hide_all()
     for layer, count in pairs(counts) do
       if exists(layer) then
         for instance = 0, count - 1 do
-          if funcLuaMenuCommand(CMD.IS_OPEN, layer, instance) then
+          if VRFW.host.layers.open(layer, instance) then
             show(layer, instance, false)
           end
         end
@@ -334,17 +415,17 @@ local function training_mode_part()
     local label, count = Board.SETS.list.cursor, N.rows
     local at = nil
     if on then
-      at = M.selected == ON_POSITION and POSITION_ROW or row_of(M.selected)
+      at = M.orb == nil and (M.selected == ON_POSITION and POSITION_ROW or row_of(M.selected)) or nil
       show(L_CURSOR, 0, true)
     end
     if at == M.cursor_at then
       return
     end
     if on and M.cursor_at == nil then
-      funcLuaMenuCommand(CMD.CURSOR, L_ROW, label, Board.ROWS + 1, Board.ROWS + 1)
+      F(CMD.CURSOR, L_ROW, label, Board.ROWS + 1, Board.ROWS + 1)
     end
     M.cursor_at = at
-    funcLuaMenuCommand(CMD.CURSOR, L.row, label, at or count, count)
+    F(CMD.CURSOR, L.row, label, at or count, count)
   end
 
   -- ----------------------------------------------------------------------------------------------------- the rows
@@ -355,10 +436,10 @@ local function training_mode_part()
       return
     end
     for k, locator in ipairs(R.list_locators) do
-      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L.row, locator, k == 1, row)
+      F(VRFW.commands.NODE_VISIBLE, L.row, locator, k == 1, row)
     end
     for _, mesh in ipairs(R.hidden_meshes) do
-      funcLuaMenuCommand(CMD.MESH, L.row, mesh, false, row)
+      F(CMD.MESH, L.row, mesh, false, row)
     end
     -- the plate cut to the name, and the focus frame exactly over it (the retail frame is the full plate's size)
     local box = R.plate_box
@@ -366,10 +447,10 @@ local function training_mode_part()
       node_at(L.row, row, node, box[1], box[2])
       node_size(L.row, row, node, box[3], box[4])
     end
-    funcLuaMenuCommand(CMD.MESH, L.row, R.focus, stat == M.selected, row)
-    funcLuaMenuCommand(CMD.MESH, L.row, R.plate, true, row)
-    funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L.row, row, R.text, R.style)
-    funcLuaMenuCommand(CMD.TEXT, L.row, R.text, stat_name(stat), row)
+    F(CMD.MESH, L.row, R.focus, stat == M.selected, row)
+    F(CMD.MESH, L.row, R.plate, true, row)
+    F(VRFW.commands.TEXT_STYLE, L.row, row, R.text, R.style)
+    F(CMD.TEXT, L.row, R.text, stat_name(stat), row)
     alpha(L.row, row, row_alpha(stat))
     show(L.row, row, true)
   end
@@ -386,11 +467,29 @@ local function training_mode_part()
     return n
   end
 
+  -- The engine's width of `s` in `node` of `layer`'s `instance` (its current style), or nil when it measures none.
+  -- The text nodes a width is asked of keep one style each, so an answer is kept per node kind and text
+  -- (M.widths[kind][s]) for the screen's life.
+  local function measure(kind, layer, instance, node, s)
+    local known = M.widths[kind]
+    if known == nil then
+      known = {}
+      M.widths[kind] = known
+    end
+    if known[s] == nil then
+      local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, layer, instance, node, s)
+      width = ok and tonumber(width) or nil
+      if width == nil or width <= 0 then
+        return nil
+      end
+      known[s] = width
+    end
+    return known[s]
+  end
+
   -- The engine's width of `s` in the position row's text node (row units), or nil.
   local function text_width(s)
-    local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, L.row, POSITION_ROW, TL.row.text, s)
-    width = ok and tonumber(width) or nil
-    return (width ~= nil and width > 0) and width or nil
+    return measure("position", L.row, POSITION_ROW, TL.row.text, s)
   end
 
   -- The game's position badge of position code `code` (the one the player card shows), or nil.
@@ -415,14 +514,14 @@ local function training_mode_part()
       return
     end
     for k, locator in ipairs(R.list_locators) do
-      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L.row, locator, k == 1, row)
+      F(VRFW.commands.NODE_VISIBLE, L.row, locator, k == 1, row)
     end
     for _, mesh in ipairs(R.hidden_meshes) do
-      funcLuaMenuCommand(CMD.MESH, L.row, mesh, false, row)
+      F(CMD.MESH, L.row, mesh, false, row)
     end
-    funcLuaMenuCommand(CMD.MESH, L.row, R.focus, false, row)
-    funcLuaMenuCommand(CMD.MESH, L.row, R.plate, false, row)
-    funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L.row, row, R.text, R.style)
+    F(CMD.MESH, L.row, R.focus, false, row)
+    F(CMD.MESH, L.row, R.plate, false, row)
+    F(VRFW.commands.TEXT_STYLE, L.row, row, R.text, R.style)
     local sprite = position_sprite(M.position.chosen)
     local label = Board.sets_text(TL.texts.position_label)
     local wide, narrow = text_width("x x"), text_width("xx")
@@ -446,13 +545,13 @@ local function training_mode_part()
     local lead = math.max(0, math.floor((P.centre_x - P.text_x - total / 2) / space + 0.5))
     local left = P.text_x + lead * space
     M.position.line_left, M.position.line_right = left, left + total
-    funcLuaMenuCommand(CMD.TEXT, L.row, R.text, string.rep(" ", lead) .. line, row)
+    F(CMD.TEXT, L.row, R.text, string.rep(" ", lead) .. line, row)
     if sprite ~= nil then
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.row, VRFW.crc32(VRFW.atlases.POSITION_ICONS), sprite, P.icon_slot, 0,
+      F(VRFW.commands.SET_SPRITE, L.row, VRFW.crc32(VRFW.atlases.POSITION_ICONS), sprite, P.icon_slot, 0,
         row)
       node_at(L.row, row, P.icon_mesh, left + before + (gap_width - icon_width) / 2, P.line_dy + icon_height / 2)
       node_size(L.row, row, P.icon_mesh, icon_width, icon_height)
-      funcLuaMenuCommand(CMD.MESH, L.row, P.icon_mesh, true, row)
+      F(CMD.MESH, L.row, P.icon_mesh, true, row)
     end
     alpha(L.row, row, M.selected == ON_POSITION and 1.0 or P.dim_alpha)
     show(L.row, row, true)
@@ -461,11 +560,10 @@ local function training_mode_part()
   -- The key ring glyph of key ring `ring` (0 the -1 key on the left, 1 the +1 key on the right) at x, y.
   local function place_key_ring(ring, x, y)
     local R = TL.key_rings
-    local glyph = VRFW.host.command(CMD.TEXT_GET, ring == 0 and R.glyph_left or R.glyph_right)
-    funcLuaMenuCommand(CMD.TEXT, L.keys, R.text, type(glyph) == "string" and glyph or "", ring)
-    funcLuaMenuCommand(VRFW.commands.GROUP_RATE, L.keys, R.rate, 0, 0, ring)
-    funcLuaMenuCommand(CMD.LOCAL_SCALE, L.keys, R.scale, R.scale, 1, ring)
-    funcLuaMenuCommand(CMD.LOCAL_POS, L.keys, x, y, 0, ring)
+    F(CMD.TEXT, L.keys, R.text, VRFW.host.text(ring == 0 and R.glyph_left or R.glyph_right), ring)
+    F(VRFW.commands.GROUP_RATE, L.keys, R.rate, 0, 0, ring)
+    F(CMD.LOCAL_SCALE, L.keys, R.scale, R.scale, 1, ring)
+    F(CMD.LOCAL_POS, L.keys, x, y, 0, ring)
   end
 
   -- The position row's key rings beside the position line (hidden when it can not be switched).
@@ -506,51 +604,129 @@ local function training_mode_part()
     end
   end
 
-  -- ---------------------------------------------------------------------------------------------------- the gauges
-  local function set_number(row, number, value, visible)
-    local index = funcLuaMenuCommand(CMD.PRIM_INDEX, L.gauge, row, number)
-    if index ~= nil then
-      funcLuaMenuCommand(VRFW.commands.PRIM_VALUE, L.gauge, row, index, value, true)
+  -- ------------------------------------------------------------------------------------------------ the level orbs
+  -- The level-use items (VRFW.Item.LevelUse, CMND_VRFW_ITEM_LEVEL_USE_AT, fewest levels per unit first): {item, levels};
+  -- fixed while the game runs, asked once per screen, at most the orb layer's count ([counts] orbs).
+  local function orb_items()
+    if M.orbs ~= nil then
+      return M.orbs
     end
-    funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L.gauge, row, number, visible)
+    M.orbs = {}
+    local k = 1
+    while true do
+      local item, levels = VRFW.host.command(RUNTIME.ORB_AT, k)
+      if type(item) ~= "number" then
+        break
+      end
+      if k > N.orbs then
+        Board.log("training mode: ERROR more level-use items than the orb layer's", N.orbs,
+          "icons ([counts] orbs and the orb layer's count)")
+        break
+      end
+      M.orbs[k] = {item = VRFW.ids.unsigned(item), levels = integer(levels)}
+      k = k + 1
+    end
+    return M.orbs
   end
 
-  -- The dark copy of retail stat icon `icon` (a sprite of the mod's atlas), or nil when it has none.
-  local function dark_icon(icon)
-    if M.dark_icons == nil then
-      local I = TL.icons
-      M.dark_icons = {}
-      for n = 1, I.retail_count do
-        local name = string.format(I.retail_format, n)
-        M.dark_icons[VRFW.crc32(name)] = VRFW.crc32(I.dark_prefix .. name)
+  local function orb_stock(item)
+    return integer(VRFW.host.command(VRFW.commands.GET_ITEM_NUM, item, false))
+  end
+
+  local function item_name(item)
+    local name = VRFW.host.command(VRFW.commands.GET_ITEM_PARAM, item, 0)
+    return type(name) == "string" and name or ""
+  end
+
+  -- Whether the orbs show: the mode is on, a level-use item exists and the player is below his level cap.
+  local function orbs_shown()
+    return M.on and exists(L.orb) and #orb_items() > 0 and M.level < M.level_cap
+  end
+
+  -- Orb instance `instance`'s icon: the plain blank sprite on its quad (the game puts an item icon only on a quad whose
+  -- sprite is set), then, once the instance finished loading, the game's item icon command, asked once per item and
+  -- setup (an icon asked on a still-loading instance never shows; docs/framework/level-picker.md section 7).
+  local function orb_icon(instance, item)
+    if M.orb_icon[instance] == item then
+      return
+    end
+    M.orb_icon[instance] = item
+    local O = TL.orbs
+    local atlas, sprite = VRFW.screen_art.plain("blank")
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.orb, atlas, sprite, O.icon_slot, 0, instance)
+    VRFW.paint.loaded(L.orb, instance, "VictoryRoadDeluxe.training_orb_icon", function(layer, inst)
+      VRFW.host.menu_command(VRFW.commands.SET_ITEM_ICON, layer, inst, O.icon_mesh, O.icon_slot, item)
+    end, VRFW.commands.IS_LOADING_LAYER)
+  end
+
+  -- The orb row over the player's card, centred on the position line and [orbs] rise above it: each orb's icon, its
+  -- count (dimmed at none) and the focus frame on the focused one; hidden at the level cap.
+  local function draw_orbs()
+    if not exists(L.orb) then
+      return
+    end
+    local O, items = TL.orbs, orb_items()
+    local x, y = global_position(L.gauge, POSITION_ROW, TL.gauge.origin)
+    local visible = orbs_shown() and x ~= nil
+    local left, right = M.position.line_left, M.position.line_right
+    local middle = left ~= nil and (left + right) / 2 or TL.position_row.centre_x
+    local centre = visible and x - TL.gauge.origin_x + middle or 0
+    local top = visible and y + TL.position_row.line_dy + O.rise + O.icon / 2 or 0
+    for k = 1, N.orbs do
+      local instance, orb = k - 1, items[k]
+      if ready(L.orb, instance) and visible and orb ~= nil then
+        local owned = orb_stock(orb.item)
+        F(CMD.LOCAL_POS, L.orb, centre + (k - (#items + 1) / 2) * O.pitch - O.icon / 2, top, 0, instance)
+        orb_icon(instance, orb.item)
+        F(VRFW.commands.TEXT_STYLE, L.orb, instance, O.count_text, O.count_style)
+        F(CMD.TEXT, L.orb, O.count_text, text(TL.texts.orb_count, owned), instance)
+        F(CMD.MESH, L.orb, O.focus, M.orb == k, instance)
+        alpha(L.orb, instance, owned > 0 and 1.0 or O.empty_alpha)
+        show(L.orb, instance, true)
+      elseif ready(L.orb, instance) then
+        show(L.orb, instance, false)
       end
     end
-    return M.dark_icons[icon]
   end
 
-  -- The stat icon of gauge `row` (the dark copy of the retail glyph; a stat without a glyph shows none), set only when
-  -- the row's stat changes or the layer was opened again.
+  -- ---------------------------------------------------------------------------------------------------- the gauges
+  local function set_number(row, number, value, visible)
+    -- the primitive index of a number node is fixed while the instance stays open (kept with its drawn state)
+    local slot = drawn_of(L.gauge, row)
+    local index = slot["index|" .. tostring(number)]
+    if index == nil then
+      index = F(CMD.PRIM_INDEX, L.gauge, row, number)
+      slot["index|" .. tostring(number)] = index
+    end
+    if index ~= nil then
+      F(VRFW.commands.PRIM_VALUE, L.gauge, row, index, value, true)
+    end
+    F(VRFW.commands.PRIM_VISIBLE, L.gauge, row, number, visible)
+  end
+
+  -- The stat icon of gauge `row`: the player page's icon of the stat (the item card atlas's stat sprite, coloured by the
+  -- theme as on the player page; [chart_numbers.stats] of the player page layout, Luck its own dice `luck`). Set only
+  -- when the row's stat changes or the layer was opened again.
   local function gauge_icon(row, stat)
-    local G = TL.gauge
+    local G, S = TL.gauge, Board.PAGE_STATS
     if M.gauge_icon[row] == stat then
       return
     end
     M.gauge_icon[row] = stat
-    local ok, icon = false, 0
-    if stat < TL.icons.retail_count then
-      ok, icon = pcall(MENU_DEF.GetStatusParamIconName, stat)
+    local word = S.words[stat + 1]
+    local n = word ~= nil and S.icons[word] or nil
+    local atlas, sprite
+    if n ~= nil then
+      atlas, sprite = S.icon_atlas, VRFW.crc32(string.format(S.icon_sprite, n))
+    elseif stat == S.luck.stat then
+      atlas, sprite = S.luck.atlas, S.luck.sprite
     end
-    if not ok or type(icon) ~= "number" or icon == 0 then
-      funcLuaMenuCommand(CMD.MESH, L.gauge, G.icon_mesh, false, row)
+    if sprite == nil then
+      F(CMD.MESH, L.gauge, G.icon_mesh, false, row)
       return
     end
-    local dark = dark_icon(icon)
-    if dark ~= nil then
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.gauge, TL.atlas.own, dark, G.icon_slot, 0, row)
-    else
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.gauge, G.icon_atlas, icon, G.icon_slot, 0, row)
-    end
-    funcLuaMenuCommand(CMD.MESH, L.gauge, G.icon_mesh, true, row)
+    F(VRFW.commands.SET_SPRITE, L.gauge, atlas, sprite, G.icon_slot, 0, row)
+    F(CMD.MESH, L.gauge, G.icon_mesh, true, row)
   end
 
   -- The column's backing (gauge instance 0): only its navy pill shows, stretched over the eight stat rows.
@@ -568,13 +744,13 @@ local function training_mode_part()
     end
     local pitch = math.abs(top - bottom) / last / G.scale
     local height = TL.row.plate_box[4] / G.scale
-    funcLuaMenuCommand(CMD.MESH, L.gauge, G.icon_mesh, false, row)
-    funcLuaMenuCommand(CMD.MESH, L.gauge, G.slash, false, row)
+    F(CMD.MESH, L.gauge, G.icon_mesh, false, row)
+    F(CMD.MESH, L.gauge, G.slash, false, row)
     for _, number in ipairs({G.number_current, G.number_next, G.number_max}) do
       set_number(row, number, 0, false)
     end
-    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, L.gauge, row, G.bar, 0, B.parked_x)
-    funcLuaMenuCommand(CMD.MESH, L.gauge, G.pill, true, row)
+    F(VRFW.commands.NODE_POSITION, L.gauge, row, G.bar, 0, B.parked_x)
+    F(CMD.MESH, L.gauge, G.pill, true, row)
     node_at(L.gauge, row, G.pill, (B.x0 - G.origin_x) / G.scale, (row - 1) * pitch + height / 2)
     node_size(L.gauge, row, G.pill, (B.x1 - B.x0) / G.scale, (N.stat_rows - 1) * pitch + height)
     alpha(L.gauge, row, 1.0)
@@ -599,16 +775,16 @@ local function training_mode_part()
     local r0 = math.max(0, math.min(1, trained / M.scale))
     local r1 = math.max(0, math.min(1, s.final / M.scale))
     for _, mesh in ipairs(T.hidden) do
-      funcLuaMenuCommand(CMD.MESH, L.talent, mesh, false, row)
+      F(CMD.MESH, L.talent, mesh, false, row)
     end
-    funcLuaMenuCommand(CMD.NUMBERS_VISIBLE, L.talent, row, false)
+    F(CMD.NUMBERS_VISIBLE, L.talent, row, false)
     local stretch_x = (G.bar_x[2] - G.bar_x[1]) / G.track_size[1]
     local stretch_y = G.bar_height / G.track_size[2]
     node_at(L.talent, row, G.bar, G.bar_x[1] - G.track_at[1] * stretch_x, G.bar_top - G.track_at[2] * stretch_y)
     node_size(L.talent, row, G.bar, stretch_x, stretch_y)
     node_at(L.talent, row, T.quad, T.fill_at[1] + T.fill_w * r0, T.fill_at[2] - (G.track_size[2] - T.height) / 2)
     node_size(L.talent, row, T.quad, math.max(T.fill_w * (r1 - r0), 0), T.height)
-    funcLuaMenuCommand(CMD.MESH, L.talent, T.quad, true, row)
+    F(CMD.MESH, L.talent, T.quad, true, row)
     alpha(L.talent, row, row_alpha(stat))
     show(L.talent, row, true)
   end
@@ -634,12 +810,12 @@ local function training_mode_part()
     set_number(row, G.number_max, math.max(0, top), true)
     local rate = math.max(0, math.min(1, value / M.scale))
     local rate_saved = math.max(0, math.min(1, saved / M.scale))
-    funcLuaMenuCommand(VRFW.commands.GROUP_RATE, L.gauge, G.rate, 0, rate, row, false, G.rate_group)
-    funcLuaMenuCommand(VRFW.commands.GROUP_RATE, L.gauge, G.rate_lowered, 0, math.max(rate, rate_saved), row, false,
+    F(VRFW.commands.GROUP_RATE, L.gauge, G.rate, 0, rate, row, false, G.rate_group)
+    F(VRFW.commands.GROUP_RATE, L.gauge, G.rate_lowered, 0, math.max(rate, rate_saved), row, false,
       G.rate_group)
     alpha(L.gauge, row, row_alpha(stat))
     gauge_icon(row, stat)
-    funcLuaMenuCommand(CMD.MESH, L.gauge, G.pill, false, row)
+    F(CMD.MESH, L.gauge, G.pill, false, row)
     local stretch_x = (G.bar_x[2] - G.bar_x[1]) / G.track_size[1]
     local stretch_y = G.bar_height / G.track_size[2]
     node_at(L.gauge, row, G.bar, G.bar_x[1] - G.track_at[1] * stretch_x, G.bar_top - G.track_at[2] * stretch_y)
@@ -681,17 +857,17 @@ local function training_mode_part()
       return
     end
     local up = instance < N.arrow_rows
-    VRFW.host.try_menu_command(CMD.NUMBERS_VISIBLE, L.arrow, instance, false)
+    put(VRFW.host.try_menu_command, CMD.NUMBERS_VISIBLE, L.arrow, instance, false)
     for _, style in ipairs(A.number_styles) do
-      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L.arrow, instance, style, false)
+      F(VRFW.commands.PRIM_VISIBLE, L.arrow, instance, style, false)
     end
-    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L.arrow, A.number, false, instance)
+    F(VRFW.commands.NODE_VISIBLE, L.arrow, A.number, false, instance)
     for _, side in ipairs(A.sides) do
-      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L.arrow, side, false, instance)
+      F(VRFW.commands.NODE_VISIBLE, L.arrow, side, false, instance)
     end
-    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L.arrow, up and A.up or A.down, true, instance)
+    F(VRFW.commands.NODE_VISIBLE, L.arrow, up and A.up or A.down, true, instance)
     local sprite = up and A.up_sprite or A.down_sprite
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.arrow, A.atlas, sprite[1], sprite[2], 0, instance)
+    F(VRFW.commands.SET_SPRITE, L.arrow, A.atlas, sprite[1], sprite[2], 0, instance)
     show(L.arrow, instance, true)
   end
 
@@ -722,7 +898,7 @@ local function training_mode_part()
     if not on and M.card_meshes == nil then
       M.card_meshes = {}
       for _, mesh in ipairs(meshes) do
-        M.card_meshes[mesh] = funcLuaMenuCommand(CMD.IS_MESH, layer, mesh, 0) == true
+        M.card_meshes[mesh] = F(CMD.IS_MESH, layer, mesh, 0) == true
       end
     end
     local kept = M.card_meshes
@@ -733,21 +909,43 @@ local function training_mode_part()
       M.card_meshes = nil
     end
     for _, locator in ipairs(C.hidden_locators) do
-      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, layer, locator, on, 0)
+      F(VRFW.commands.NODE_VISIBLE, layer, locator, on, 0)
     end
     for _, mesh in ipairs(meshes) do
-      funcLuaMenuCommand(CMD.MESH, layer, mesh, on and kept[mesh] == true, 0)
+      F(CMD.MESH, layer, mesh, on and kept[mesh] == true, 0)
     end
     for _, node in ipairs(C.hidden_texts) do
-      funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, layer, node, on, 0)
+      F(VRFW.commands.TEXT_VISIBLE, layer, node, on, 0)
     end
     for _, number in ipairs(C.hidden_numbers) do
-      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, layer, 0, number, on)
+      F(VRFW.commands.PRIM_VISIBLE, layer, 0, number, on)
     end
   end
 
   -- The card's geometry: the detail locator placed so the name lands right of the icon, the band and icon placed back
   -- from it (`on`), or the window's own joints again. The window's flavour text stays empty while the card shows.
+  -- The move window's draw priority while the stat card shows: [priority] band, and at least one over the page's band
+  -- (the black page), so the purple header draws on top of the page; its own priority is put back on exit.
+  local function band_priority(on)
+    local layer = Board.MOVE_DETAIL_LAYER
+    if on and M.band_priority == nil then
+      local own = funcLuaMenuCommand(VRFW.commands.GET_DRAW_PRIORITY, layer, 0)
+      local page = exists(L.page_band) and funcLuaMenuCommand(VRFW.commands.GET_DRAW_PRIORITY, L.page_band, 0) or nil
+      local want = math.max(TL.priority.band, type(page) == "number" and page + 1 or 0)
+      if want >= TL.priority.head_track then
+        Board.log("training mode: ERROR the page band's draw priority", page, "puts the card's header over its bar",
+          "([priority] head_track", TL.priority.head_track .. ")")
+      end
+      M.band_priority = type(own) == "number" and own or false
+      funcLuaMenuCommand(CMD.PRIORITY, layer, 0, want, true)
+    elseif not on and M.band_priority ~= nil then
+      if M.band_priority then
+        funcLuaMenuCommand(CMD.PRIORITY, layer, 0, M.band_priority, true)
+      end
+      M.band_priority = nil
+    end
+  end
+
   local function card_layout(on)
     local C, layer = TL.card, Board.MOVE_DETAIL_LAYER
     local locator_x = C.x0 + C.pad + C.icon + C.gap - C.name_x
@@ -755,23 +953,38 @@ local function training_mode_part()
       local base, places = DETAIL.layers.base, DETAIL.places
       node_at(base, 0, places.detail_locator, locator_x, places.detail.compact[2])
     end
+    band_priority(on)
+    -- the header overhangs the page: overhang_top above its top, overhang_side past each side
+    local top, side = C.overhang_top, C.overhang_side
     for _, band in ipairs(C.bands) do
       local d = C.band_default
-      node_at(layer, 0, band, on and C.x0 - locator_x or d[1], on and C.band_y or d[2])
-      node_size(layer, 0, band, on and C.x1 - C.x0 or d[3], on and C.band_height or d[4])
+      node_at(layer, 0, band, on and C.x0 - side - locator_x or d[1], on and C.band_y + top or d[2])
+      node_size(layer, 0, band, on and C.x1 - C.x0 + 2 * side or d[3], on and C.band_height or d[4])
     end
-    local icon = on and {C.x0 + C.pad - locator_x, C.icon_y, C.icon, C.icon} or C.icon_default
+    local icon = on and {C.x0 + C.pad - locator_x, C.icon_y + top, C.icon, C.icon} or C.icon_default
     node_at(layer, 0, C.icon_mesh, icon[1], icon[2])
     node_size(layer, 0, C.icon_mesh, icon[3], icon[4])
-    local name = on and C.name_at or C.name_default
+    local name = on and {C.name_at[1], C.name_at[2] + top, C.name_at[3], C.name_at[4]} or C.name_default
     node_at(layer, 0, C.name, name[1], name[2])
     node_size(layer, 0, C.name, name[3], name[4])
-    funcLuaMenuCommand(CMD.TEXT, layer, C.flavor, "", 0)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, layer, C.flavor, not on, 0)
+    F(CMD.TEXT, layer, C.flavor, "", 0)
+    F(VRFW.commands.TEXT_VISIBLE, layer, C.flavor, not on, 0)
+  end
+
+  -- The white page under the header, down to the card's content (M.card_bottom, from the header's top), screen px.
+  local function white_card_height()
+    return (M.card_bottom or TL.card.band_height) - TL.card.overhang_top
+  end
+
+  --- The right page's white card while the training mode shows: the host's rect `rect` (x0, page top, x1) down to the
+  --- stat card's content, so no row of the card hangs below it.
+  function Board.training_card(rect)
+    return {rect[1], rect[2], rect[3], rect[2] + white_card_height()}
   end
 
   -- The host's white card under the stat card (CharacterReforged's EVT_PPG_HOST.card): the card instance's pill from the
-  -- header's top-left over the card's width and height, placed from the instance's origin node (both in global units).
+  -- header's top-left over the card's width and its content's height, placed from the instance's origin node (both in
+  -- global units).
   local function draw_white_card()
     local C, G = TL.card, TL.gauge
     if not (exists(L.card) and ready(L.card, 0)) then
@@ -789,13 +1002,14 @@ local function training_mode_part()
       show(L.card, 0, false)
       return
     end
-    funcLuaMenuCommand(CMD.MESH, L.card, G.icon_mesh, false, 0)
-    funcLuaMenuCommand(CMD.MESH, L.card, G.slash, false, 0)
-    funcLuaMenuCommand(CMD.NUMBERS_VISIBLE, L.card, 0, false)
-    funcLuaMenuCommand(VRFW.commands.NODE_POSITION, L.card, 0, G.bar, 0, TL.backing.parked_x)
-    funcLuaMenuCommand(CMD.MESH, L.card, G.pill, true, 0)
-    node_at(L.card, 0, G.pill, band_x - origin_x, band_y - origin_y)
-    node_size(L.card, 0, G.pill, C.x1 - C.x0, C.white_card_height)
+    F(CMD.MESH, L.card, G.icon_mesh, false, 0)
+    F(CMD.MESH, L.card, G.slash, false, 0)
+    F(CMD.NUMBERS_VISIBLE, L.card, 0, false)
+    F(VRFW.commands.NODE_POSITION, L.card, 0, G.bar, 0, TL.backing.parked_x)
+    F(CMD.MESH, L.card, G.pill, true, 0)
+    -- the page's top-left: the header's, less its overhang (global units, y up)
+    node_at(L.card, 0, G.pill, band_x + C.overhang_side - origin_x, band_y - C.overhang_top - origin_y)
+    node_size(L.card, 0, G.pill, C.x1 - C.x0, white_card_height())
     show(L.card, 0, true)
   end
 
@@ -803,22 +1017,24 @@ local function training_mode_part()
   -- sprites, the same in every theme, so its texts take fixed colours: [card_text]).
   local function card_text(layer, instance, node, line, style, colour)
     if style ~= nil then                         -- nil: the node keeps its own style
-      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, layer, instance, node, style)
+      F(VRFW.commands.TEXT_STYLE, layer, instance, node, style)
     end
-    funcLuaMenuCommand(CMD.TEXT, layer, node, line, instance)
-    funcLuaMenuCommand(VRFW.commands.TEXT_COLOUR, layer, instance, node, true, colour)
+    F(CMD.TEXT, layer, node, line, instance)
+    F(VRFW.commands.TEXT_COLOUR, layer, instance, node, true, VRFW.text_colour(colour))
   end
 
-  -- A text box: node `node` of `layer`'s `instance` at (x, y) from the instance's origin (screen px, y down), w x h.
-  local function text_box(layer, instance, node, x, y, w, h)
-    node_at(layer, instance, node, x, -y)
-    node_size(layer, instance, node, w, h)
+  -- A text box's size: node `node` of `layer`'s `instance`, `size` = [width, height] (screen px); its place is the
+  -- layout's (a text node does not move by node translation).
+  local function text_size(layer, instance, node, size)
+    node_size(layer, instance, node, size[1], size[2])
   end
 
-  -- A number as the game writes it: rounded to `decimals`, no trailing zeros.
-  local function figure_text(value, decimals)
-    local scale = 10 ^ decimals
-    return string.format(TL.uses.figure_format, math.floor(value * scale + 0.5) / scale)
+  -- A use's number: rounded to [uses] decimals, written by `format` ([uses] rule_format / amount_format) with the
+  -- language's decimal mark ([texts] decimal_mark).
+  local function figure_text(value, format)
+    local scale = 10 ^ TL.uses.decimals
+    local figure = string.format(format, math.floor(value * scale + 0.5) / scale)
+    return (figure:gsub("%.", Board.sets_text(TL.texts.decimal_mark), 1))
   end
 
   -- The parts of a card object (a copy of the retail equipment plate): its `shown` locators on, the rest of its
@@ -829,16 +1045,19 @@ local function training_mode_part()
       for _, shown in ipairs(P.shown_locators) do
         on = on or shown == locator
       end
-      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, layer, locator, on, instance)
+      F(VRFW.commands.NODE_VISIBLE, layer, locator, on, instance)
     end
     for _, mesh in ipairs(P.hidden_meshes) do
-      funcLuaMenuCommand(CMD.MESH, layer, mesh, false, instance)
+      F(CMD.MESH, layer, mesh, false, instance)
     end
   end
 
   -- ------------------------------------------------------------------------------------------- the header's bar
-  -- The head instances ([head]): one per segment, then the gold outline, then the total.
-  local function outline_instance()
+  -- The head instances ([head]): one per segment, then the track, the total, the pill, the caption and the Freedom
+  -- preview. A text node does
+  -- not move at run time (Menus/training_mode.toml places the head layout's text boxes): each instance stands at its
+  -- first text box's top-left and its plates are placed from there.
+  local function track_instance()
     return #TL.head.segments
   end
 
@@ -846,108 +1065,158 @@ local function training_mode_part()
     return #TL.head.segments + 1
   end
 
-  -- The left edges and widths of the bar's segments: `values[k]` a number (shown) or false (gone). A shown segment
-  -- takes its value's share of `width`, never under `min`: a segment whose share is under it takes `min` and the
-  -- others share what is left in proportion to their values (equally when they are all zero), until none is under it.
-  local function segment_widths(values, width, min)
-    local fixed, share = {}, {}
-    while true do
-      local left, sum, free = width, 0, 0
-      for k = 1, #values do
-        if values[k] and fixed[k] then
-          left = left - min
-        elseif values[k] then
-          sum, free = sum + values[k], free + 1
-        end
-      end
-      local grew = false
-      for k = 1, #values do
-        if values[k] and fixed[k] then
-          share[k] = min
-        elseif values[k] then
-          share[k] = sum > 0 and left * values[k] / sum or left / free
-          if share[k] < min then
-            fixed[k], grew = true, true
-          end
-        end
-      end
-      if not grew then
-        break
-      end
-    end
-    local xs, ws, at = {}, {}, 0
-    for k = 1, #values do
-      if values[k] then
-        local x = math.floor(at + 0.5)
-        at = at + share[k]
-        xs[k], ws[k] = x, math.floor(at + 0.5) - x
-      end
-    end
-    return xs, ws
+  local function panel_instance()
+    return #TL.head.segments + 2
   end
 
-  -- The header's bar and total (owner design 2026-11-30): `parts` = {base, trained, talent} of the shown stat (nil on
-  -- the position row: the bar is the Libertad alone, no total), `free` the player's unspent Freedom, `total` the final
-  -- value. Each piece's place from the header's top-left goes to M.head_at; place_card_parts moves the instances there.
-  local function draw_head(parts, free, total)
-    local H, T, TO = TL.head, TL.card_text, TL.total
-    if not exists(L.head) then
+  local function caption_instance()
+    return #TL.head.segments + 3
+  end
+
+  local function preview_instance()
+    return #TL.head.segments + 4
+  end
+
+  -- A head instance's mesh `mesh` as a box: [x, y] from the instance (screen px, y down), w x h.
+  local function head_box(instance, mesh, x, y, w, h)
+    node_at(L.head, instance, mesh, x, -y)
+    node_size(L.head, instance, mesh, w, h)
+  end
+
+  -- The striped Freedom preview right of the segments, from `at` (the final value) over what the player's unspent
+  -- Freedom `free` would add, up to the track's end `span`; hidden at none.
+  local function draw_preview(at, free, span, shown)
+    local H = TL.head
+    local preview = preview_instance()
+    if not ready(L.head, preview) then
       return
     end
-    local values = {}
-    for k = 1, #H.segments - 1 do
-      values[k] = parts ~= nil and math.max(0, parts[k] or 0) or false
+    local x = math.floor(at * H.track_w / span + 0.5)
+    local w = math.floor(math.min(span, at + free) * H.track_w / span + 0.5) - x
+    if not shown or w <= 0 then
+      show(L.head, preview, false)
+      return
     end
-    values[#H.segments] = free > 0 and free or false
-    local maxed = parts ~= nil and free <= 0
-    local xs, ws = segment_widths(values, H.bar_w, H.min_segment_w)
-    M.head_at = {}
+    M.head_at[preview] = {H.track_x + x, H.track_y}
+    head_box(preview, H.fill, 0, 0, w, H.track_h)
+    F(CMD.MESH, L.head, H.fill, true, preview)
+    show(L.head, preview, true)
+  end
+
+  -- The bar's segments and their legend entries: `parts` = {base, trained, talent} of the shown stat (nil: hidden),
+  -- each part's share of the track `span` long (the stat's cap) in its colour, its square and «name value» under it
+  -- (dark on the white card), then the Freedom preview. A segment instance stands at its legend name's top-left; its
+  -- bar part and square are placed from there.
+  local function draw_segments(parts, span, free)
+    local H, T = TL.head, TL.card_text
+    local at = 0
     for k, segment in ipairs(H.segments) do
       local instance = k - 1
-      if ready(L.head, instance) and values[k] then
-        M.head_at[instance] = {H.bar_x + xs[k], H.bar_top}
-        node_at(L.head, instance, H.fill, 0, 0)
-        node_size(L.head, instance, H.fill, ws[k], H.bar_h)
-        funcLuaMenuCommand(CMD.MESH, L.head, H.fill, true, instance)
-        text_box(L.head, instance, H.label_text, 0, H.label_y, ws[k], H.label_h)
-        text_box(L.head, instance, H.value_text, 0, H.value_y, ws[k], H.value_h)
-        card_text(L.head, instance, H.label_text, Board.sets_text(segment.label), H.label_style, T.label)
-        card_text(L.head, instance, H.value_text, tostring(values[k]), H.value_style, T.value)
+      if ready(L.head, instance) and parts ~= nil then
+        local value = math.max(0, parts[k] or 0)
+        local x = math.floor(at * H.track_w / span + 0.5)
+        at = math.min(span, at + value)
+        local w = math.floor(at * H.track_w / span + 0.5) - x
+        local name_x = H.legend_x[k] + H.legend_square + H.legend_gap
+        M.head_at[instance] = {name_x, H.legend_y}
+        head_box(instance, H.fill, H.track_x + x - name_x, H.track_y - H.legend_y, w, H.track_h)
+        F(CMD.MESH, L.head, H.fill, w > 0, instance)
+        head_box(instance, H.legend_mesh, H.legend_x[k] - name_x, (H.legend_h - H.legend_square) / 2, H.legend_square,
+          H.legend_square)
+        F(CMD.MESH, L.head, H.legend_mesh, true, instance)
+        text_size(L.head, instance, H.label_text, {H.legend_w, H.legend_h})
+        card_text(L.head, instance, H.label_text,
+          Board.sets_text(TL.texts.use_label, Board.sets_text(segment.label), tostring(value)), H.legend_style,
+          T.box_label)
         show(L.head, instance, true)
       elseif ready(L.head, instance) then
         show(L.head, instance, false)
       end
     end
-    local outline = outline_instance()
-    if ready(L.head, outline) and maxed then
-      M.head_at[outline] = {H.bar_x - H.outline_pad, H.bar_top - H.outline_pad}
-      node_at(L.head, outline, H.fill, 0, 0)
-      node_size(L.head, outline, H.fill, H.bar_w + 2 * H.outline_pad, H.bar_h + 2 * H.outline_pad)
-      funcLuaMenuCommand(CMD.MESH, L.head, H.fill, true, outline)
-      show(L.head, outline, true)
-    elseif ready(L.head, outline) then
-      show(L.head, outline, false)
+    draw_preview(at, free, span, parts ~= nil)
+    local track = track_instance()
+    if ready(L.head, track) and parts ~= nil then
+      M.head_at[track] = {H.track_x, H.track_y}
+      head_box(track, H.fill, 0, 0, H.track_w, H.track_h)
+      F(CMD.MESH, L.head, H.fill, true, track)
+      show(L.head, track, true)
+    elseif ready(L.head, track) then
+      show(L.head, track, false)
     end
+  end
+
+  -- The header's total ([total]): «Total» (or «✓ Máximo» once the Freedom is spent) over the final value, the cap
+  -- beside it; hidden without a stat.
+  local function draw_total(total, cap, maxed)
+    local H, T, TO = TL.head, TL.card_text, TL.total
     local cell = total_instance()
-    if ready(L.head, cell) and parts ~= nil then
-      M.head_at[cell] = {TO.x, 0}
-      funcLuaMenuCommand(CMD.MESH, L.head, H.fill, false, cell)
-      text_box(L.head, cell, H.label_text, 0, TO.label_y, TO.w, TO.label_h)
-      text_box(L.head, cell, H.value_text, 0, TO.value_y, TO.w, TO.value_h)
-      card_text(L.head, cell, H.label_text, Board.sets_text(maxed and TL.texts.max_label or TL.texts.total_label),
-        TO.label_style, maxed and T.max_label or T.label)
-      card_text(L.head, cell, H.value_text, tostring(total), TO.value_style, T.value)
-      show(L.head, cell, true)
-    elseif ready(L.head, cell) then
-      show(L.head, cell, false)
+    if not ready(L.head, cell) then
+      return
     end
+    if total == nil then
+      show(L.head, cell, false)
+      return
+    end
+    M.head_at[cell] = {TO.x, TO.y}
+    F(CMD.MESH, L.head, H.fill, false, cell)
+    text_size(L.head, cell, H.label_text, TO.label_size)
+    text_size(L.head, cell, H.value_text, TO.value_size)
+    text_size(L.head, cell, H.spare_text, TO.cap_size)
+    card_text(L.head, cell, H.label_text, Board.sets_text(maxed and TL.texts.max_label or TL.texts.total_label),
+      TO.label_style, maxed and T.max_label or T.label)
+    card_text(L.head, cell, H.value_text, tostring(total), TO.value_style, T.value)
+    card_text(L.head, cell, H.spare_text, string.format(TO.cap_format, cap), TO.cap_style, T.label)
+    show(L.head, cell, true)
+  end
+
+  -- The panel ([panel]): the pill «+ Libertad disponible N» while the player has Freedom left (its instance at the
+  -- text's top-left, the lilac fill placed from there, the text dark violet), the caption over the uses while a stat
+  -- with uses shows.
+  local function draw_pill(free, shown)
+    local H, P, T = TL.head, TL.panel, TL.card_text
+    local pill, caption = panel_instance(), caption_instance()
+    if ready(L.head, pill) and free > 0 then
+      M.head_at[pill] = {P.pill_x, P.pill_y + P.pill_text_y}
+      head_box(pill, H.fill, 0, -P.pill_text_y, P.pill_w, P.pill_h)
+      F(CMD.MESH, L.head, H.fill, true, pill)
+      text_size(L.head, pill, H.label_text, {P.pill_w, P.pill_text_h})
+      card_text(L.head, pill, H.label_text, Board.sets_text(TL.texts.free_available, tostring(free)), P.pill_style,
+        T.pill_text)
+      show(L.head, pill, true)
+    elseif ready(L.head, pill) then
+      show(L.head, pill, false)
+    end
+    if ready(L.head, caption) and shown then
+      M.head_at[caption] = {P.caption_x, P.caption_y}
+      F(CMD.MESH, L.head, H.fill, false, caption)
+      text_size(L.head, caption, H.label_text, {P.caption_w, P.caption_h})
+      card_text(L.head, caption, H.label_text, Board.sets_text(TL.texts.element_bonus), P.caption_style, T.box_label)
+      show(L.head, caption, true)
+    elseif ready(L.head, caption) then
+      show(L.head, caption, false)
+    end
+  end
+
+  -- The panel's pieces (owner sketch v2, 2026-12-03): `parts` = {base, trained, talent} of the shown stat (nil on the
+  -- position row: no bar, no total), `free` the player's unspent Freedom, `total` the final value, `cap` the stat's
+  -- highest value (the bar's track), `captioned` whether uses show under the caption. Each piece's place from the
+  -- header's top-left goes to M.head_at; place_card_parts moves the instances there.
+  local function draw_head(parts, free, total, cap, captioned)
+    if not exists(L.head) then
+      return
+    end
+    M.head_at = {}
+    local span = math.max(cap or 0, total or 0, 1)
+    draw_segments(parts, span, free)
+    draw_total(parts ~= nil and total or nil, math.max(cap or 0, total or 0), parts ~= nil and free <= 0)
+    draw_pill(free, parts ~= nil and captioned)
     M.uses_at = nil
   end
 
   -- ------------------------------------------------------------------------------------------------ the stat uses
   -- The header's pieces and the use cells, placed from the header's global top-left (it settles after its layout: the
-  -- pieces move again only when it moved or they were drawn again): head instance k at M.head_at[k], use cell k (from
-  -- 0) in column k % columns of row k // columns ([uses]).
+  -- pieces move again only when it moved or they were drawn again): head instance k at M.head_at[k], a drawn use cell
+  -- at its {column, row} of M.use_place ([uses]).
   local function place_card_parts()
     local x, y = global_position(Board.MOVE_DETAIL_LAYER, 0, TL.card.bands[1])
     if x == nil then
@@ -961,96 +1230,103 @@ local function training_mode_part()
     local U = TL.uses
     if exists(L.head) then
       for instance, place in pairs(M.head_at or {}) do
-        funcLuaMenuCommand(CMD.LOCAL_POS, L.head, x + place[1], y - place[2], 0, instance)
+        F(CMD.LOCAL_POS, L.head, x + place[1], y - place[2], 0, instance)
       end
     end
     if exists(L.use_line) then
-      for cell = 0, U.columns * U.rows - 1 do
-        local column, row = cell % U.columns, math.floor(cell / U.columns)
-        funcLuaMenuCommand(CMD.LOCAL_POS, L.use_line, x + U.pad + column * (U.cell[1] + U.gap[1]),
-          y - U.top - row * (U.cell[2] + U.gap[2]), 0, cell)
+      for cell, place in pairs(M.use_place) do
+        F(CMD.LOCAL_POS, L.use_line, x + U.pad + place[1] * (U.cell[1] + U.gap[1]),
+          y - U.top - place[2] * (U.cell[2] + U.gap[2]), 0, cell)
       end
     end
   end
 
-  -- The engine's width of `s` in use cell `cell`'s name node (in its current style), char_width per character when the
-  -- engine measures none.
-  local function name_width(cell, s)
-    local ok, width = VRFW.host.try_menu_command(CMD.TEXT_WIDTH, L.use_line, cell, TL.uses.name_text, s)
-    width = ok and tonumber(width) or nil
-    return (width ~= nil and width > 0) and width or char_count(s) * TL.uses.char_width
-  end
-
-  -- Use cell `cell`'s left text: «name ×factor» ([texts] use_label) as it fits the name box ([uses] name_w): whole, or
-  -- the name cut to whole UTF-8 characters + the ellipsis (the factor always shows).
-  local function fit_use_label(cell, name, factor)
-    local U = TL.uses
-    local function line(n)
-      return Board.sets_text(TL.texts.use_label, {A = n, B = factor})
+  -- The uses of stat index `stat` (the mods' VRFW.Character.StatUse declarations, fixed while the game runs: asked
+  -- once per stat for the screen's life).
+  local function stat_uses(stat)
+    local uses = M.uses[stat]
+    if uses ~= nil then
+      return uses
     end
-    if name_width(cell, line(name)) <= U.name_w then
-      return line(name)
-    end
-    local cut = name
-    while #cut > 0 do
-      local last = #cut
-      while last > 1 and string.byte(cut, last) >= 128 and string.byte(cut, last) < 192 do
-        last = last - 1
-      end
-      cut = cut:sub(1, last - 1)
-      local shown = line(cut:gsub("%s+$", "") .. U.ellipsis)
-      if name_width(cell, shown) <= U.name_w then
-        return shown
-      end
-    end
-    return line(U.ellipsis)
-  end
-
-  -- The uses of stat index `stat` (nil: none, the grid hides) in the grid's cells, one each ([uses]): the use's icon,
-  -- «name ×factor» (the use's rule) in light grey and the amount it adds at the stat's final value `total` (figure x
-  -- total) in white, from the same values as the bar and the total; the cells past the uses are empty slots. Each cell
-  -- logs once per text what it drew (the owner's 2026-11-29 missing «Tiro» / «Regate»).
-  local function draw_uses(stat, total)
-    local U, T = TL.uses, TL.card_text
-    local capacity = U.columns * U.rows
-    local uses = {}
-    while stat ~= nil do
+    uses = {}
+    while true do
       local ok, name, value, atlas, icon, rule, amount = VRFW.host.command(RUNTIME.STAT_USE, stat, #uses + 1)
       if ok ~= true then
         break
       end
       uses[#uses + 1] = {name = name, value = value, atlas = atlas, icon = icon, rule = rule, amount = amount}
     end
+    M.uses[stat] = uses
+    return uses
+  end
+
+  -- The uses of stat index `stat` that add something at the stat's final value `total` (a use whose amount rounds to 0
+  -- gives no bonus and is not shown); none without a stat.
+  local function shown_uses(stat, total)
+    local shown = {}
+    if stat == nil then
+      return shown
+    end
+    for _, u in ipairs(stat_uses(stat)) do
+      if figure_text(u.value * total, TL.uses.amount_format) ~= figure_text(0, TL.uses.amount_format) then
+        shown[#shown + 1] = u
+      end
+    end
+    return shown
+  end
+
+  -- How many rows the grid takes for `count` uses ([uses] columns that fill column by column, at most `rows`).
+  local function use_rows(count)
+    local U = TL.uses
+    return math.min(U.rows, math.ceil(count / U.columns))
+  end
+
+  -- How far the card's content reaches under the header's top (screen px): the uses' last row, else the legend row and
+  -- the pill while a stat shows, else the header, plus [card] bottom_pad.
+  local function content_bottom(shown, rows)
+    local H, P, U, C = TL.head, TL.panel, TL.uses, TL.card
+    local bottom = C.band_height
+    if rows > 0 then
+      bottom = U.top + rows * U.cell[2] + (rows - 1) * U.gap[2]
+    elseif shown then
+      bottom = math.max(H.legend_y + H.legend_h, P.pill_y + P.pill_h)
+    end
+    return bottom + C.bottom_pad
+  end
+
+  -- The uses `uses` (shown_uses) in the grid's cells, one each ([uses]), filling column by column: the use's icon, its
+  -- whole name (a squeezing style shrinks it to its box), the rule (the figure, small and grey) and the amount it adds
+  -- at the stat's final value `total` (figure x total) in white, from the same values as the bar and the total; the
+  -- cells past the uses are not drawn. Each cell logs once per name what it drew (the owner's 2026-11-29 missing
+  -- «Tiro» / «Regate»).
+  local function draw_uses(stat, uses, total)
+    local U, T = TL.uses, TL.card_text
+    local capacity = U.columns * U.rows
     if #uses > capacity and not M.uses_over[stat] then
       M.uses_over[stat] = true
       Board.log("training mode: ERROR stat", stat, "has", #uses, "uses, more than the card's", capacity,
         "cells ([uses] columns x rows and the use_line layer's count)")
     end
+    local rows = use_rows(#uses)
+    M.use_place = {}
     for cell = 0, capacity - 1 do
       local u = uses[cell + 1]
-      if ready(L.use_line, cell) and stat == nil then
+      if ready(L.use_line, cell) and u == nil then
         show(L.use_line, cell, false)
       elseif ready(L.use_line, cell) then
-        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.use_line, TL.atlas.own,
-          u ~= nil and U.cell_sprite or U.empty_sprite, U.plate_slot, 0, cell)
-        funcLuaMenuCommand(CMD.MESH, L.use_line, U.plate, true, cell)
-        funcLuaMenuCommand(CMD.MESH, L.use_line, U.icon_mesh, u ~= nil, cell)
-        funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.use_line, U.name_text, u ~= nil, cell)
-        funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.use_line, U.amount_text, u ~= nil, cell)
-        if u ~= nil then
-          funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L.use_line, u.atlas, u.icon, U.icon_slot, 0, cell)
-          funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, L.use_line, cell, U.name_text, U.name_style)
-          local label = fit_use_label(cell, Board.sets_text(u.name),
-            Board.sets_text(u.rule, {VALUE = figure_text(u.value, U.decimals)}))
-          card_text(L.use_line, cell, U.name_text, label, U.name_style, T.label)
-          card_text(L.use_line, cell, U.amount_text,
-            Board.sets_text(u.amount, {VALUE = figure_text(u.value * total, U.decimals)}), U.amount_style, T.value)
-          local drawn = stat .. ":" .. cell .. ":" .. label
-          if M.uses_logged[drawn] == nil then
-            M.uses_logged[drawn] = true
-            Board.log("training mode: use cell", cell, "stat", stat, "name id", u.name, "text '" .. label .. "'",
-              "bytes", #label, "colour", string.format("%06X", T.label))
-          end
+        M.use_place[cell] = {math.floor(cell / rows), cell % rows}
+        F(VRFW.commands.SET_SPRITE, L.use_line, u.atlas, u.icon, U.icon_slot, 0, cell)
+        local name = Board.sets_text(u.name)
+        card_text(L.use_line, cell, U.name_text, name, U.name_style, T.label)
+        card_text(L.use_line, cell, U.rule_text, Board.sets_text(u.rule, figure_text(u.value, U.rule_format)),
+          U.rule_style, T.factor)
+        card_text(L.use_line, cell, U.amount_text,
+          Board.sets_text(u.amount, figure_text(u.value * total, U.amount_format)), U.amount_style, T.value)
+        local drawn = stat .. ":" .. cell .. ":" .. name
+        if M.uses_logged[drawn] == nil then
+          M.uses_logged[drawn] = true
+          Board.log("training mode: use cell", cell, "stat", stat, "name id", u.name, "text '" .. name .. "'",
+            "bytes", #name, "colour", string.format("%06X", T.label))
         end
         show(L.use_line, cell, true)
       end
@@ -1059,20 +1335,24 @@ local function training_mode_part()
     place_card_parts()
   end
 
-  -- A use cell's fixed boxes ([uses]): its plate, icon, left text and amount; the factor node stays empty (the factor
-  -- is in the left text).
+  -- A use cell's fixed boxes ([uses]): its plate (the cell sprite), icon, name, rule and amount.
   local function use_cell_layout(cell)
     local U = TL.uses
+    F(VRFW.commands.SET_SPRITE, L.use_line, TL.atlas.own, U.cell_sprite, U.plate_slot, 0, cell)
+    F(CMD.MESH, L.use_line, U.plate, true, cell)
+    F(CMD.MESH, L.use_line, U.icon_mesh, true, cell)
     node_at(L.use_line, cell, U.plate, 0, 0)
     node_size(L.use_line, cell, U.plate, U.cell[1], U.cell[2])
     node_at(L.use_line, cell, U.icon_mesh, U.icon_at[1], -U.icon_at[2])
     node_size(L.use_line, cell, U.icon_mesh, U.icon_at[3], U.icon_at[4])
-    text_box(L.use_line, cell, U.name_text, U.name_at[1], U.name_at[2], U.name_at[3], U.name_at[4])
-    text_box(L.use_line, cell, U.amount_text, U.amount_at[1], U.amount_at[2], U.amount_at[3], U.amount_at[4])
-    funcLuaMenuCommand(CMD.TEXT, L.use_line, U.rule_text, "", cell)
+    for _, box in ipairs({{U.name_text, U.name_size}, {U.rule_text, U.rule_size}, {U.amount_text, U.amount_size}}) do
+      text_size(L.use_line, cell, box[1], box[2])
+      F(VRFW.commands.TEXT_VISIBLE, L.use_line, box[1], true, cell)
+    end
   end
 
-  local function draw_card(title, icon, s, stat)
+  -- `icon`: a sprite of `atlas` (nil: the retail stat icons' atlas), 0 = none.
+  local function draw_card(title, icon, s, stat, atlas)
     local C, layer = TL.card, Board.MOVE_DETAIL_LAYER
     if not exists(layer) then
       return
@@ -1080,31 +1360,37 @@ local function training_mode_part()
     Board.hide_details()
     Board.sets_open_layer(layer)
     card_move_parts(false)
-    funcLuaMenuCommand(CMD.MESH, layer, C.bands[1], true, 0)
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.atlas.own, C.band_sprite, C.band_slot, 0, 0)
-    funcLuaMenuCommand(CMD.TEXT, layer, C.name, title, 0)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, layer, C.name, true, 0)
+    F(CMD.MESH, layer, C.bands[1], true, 0)
+    F(VRFW.commands.SET_SPRITE, layer, TL.atlas.own, C.band_sprite, C.band_slot, 0, 0)
+    F(CMD.TEXT, layer, C.name, title, 0)
+    F(VRFW.commands.TEXT_VISIBLE, layer, C.name, true, 0)
     if icon ~= 0 then
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.gauge.icon_atlas, icon, C.icon_slot, 0, 0)
+      F(VRFW.commands.SET_SPRITE, layer, atlas or TL.gauge.icon_atlas, icon, C.icon_slot, 0, 0)
     end
-    funcLuaMenuCommand(CMD.MESH, layer, C.icon_mesh, icon ~= 0, 0)
+    F(CMD.MESH, layer, C.icon_mesh, icon ~= 0, 0)
     card_layout(true)
     show(layer, 0, true)
-    draw_white_card()
+    M.settling = true                           -- the band's global position settles after this layout
     -- One set of values for the bar, the total and the uses: the trained value (base + trained points; a drained stat
     -- shows its lowered value as the base part), the carried Talents' points on top (the final value, the rows'), and
     -- the player's unspent Freedom (the runtime's «available», what a raise spends before draining a counterpart).
     local shown = M.info.ok and s ~= nil
     local free = M.info.ok and math.max(0, M.info.available or 0) or 0
-    local parts, value = nil, nil
+    local parts, value, cap = nil, nil, nil
     if shown then
       local trained_value = math.max(0, working_value(s))
       local base = math.min(s.base, trained_value)
       value = math.max(0, s.final)
       parts = {base, trained_value - base, math.max(0, value - trained_value)}
+      cap = math.max(value, s.final_top or 0)
     end
-    draw_head(parts, free, value)
-    draw_uses(shown and stat or nil, value or 0)
+    local uses = shown_uses(shown and stat or nil, value or 0)
+    local rows = use_rows(#uses)
+    M.card_bottom = content_bottom(shown, rows)
+    draw_head(parts, free, value, cap, rows > 0)
+    draw_uses(stat, uses, value or 0)
+    Board.page_card()                            -- the white card follows the content's height
+    draw_white_card()
   end
 
   local function draw_panel()
@@ -1113,18 +1399,23 @@ local function training_mode_part()
       return draw_card(title, 0, nil)
     end
     local stat = M.selected
-    local icon = 0
+    local icon, atlas = 0, nil
+    local luck = Board.PAGE_STATS.luck
     if stat < TL.icons.retail_count then
       local ok, retail = pcall(MENU_DEF.GetStatusParamIconName, stat)
       icon = ok and type(retail) == "number" and retail or 0
+    elseif stat == luck.stat then
+      icon, atlas = luck.plain_sprite, luck.atlas
     end
-    draw_card(stat_name(stat), icon, M.stats[stat], stat)
+    draw_card(stat_name(stat), icon, M.stats[stat], stat, atlas)
   end
 
   local function draw_guide()
     local T, line = TL.texts, M.hint
     if line == nil then
-      if not M.info.ok then
+      if M.orb ~= nil then
+        line = text(T.orb_guide, M.name)
+      elseif not M.info.ok then
         line = Board.sets_text(T.no_data)
       elseif M.selected == ON_POSITION and M.position.switchable then
         line = text(T.position_guide, position_name(M.position.chosen), position_name(M.position.following))
@@ -1136,6 +1427,9 @@ local function training_mode_part()
     end
     Board.sets_guide_line(line)
     local keys = {}
+    if M.orb ~= nil then
+      keys[#keys + 1] = {text = VRFW.menu_keys.TEXT_ACCEPT, glyph = K.glyph_enter, input = K.enter}
+    end
     if M.info.ok then
       if M.selected ~= ON_POSITION then
         keys[#keys + 1] = {text = VRFW.menu_keys.TEXT_ACCEPT, glyph = K.glyph_enter, input = K.enter}
@@ -1149,16 +1443,22 @@ local function training_mode_part()
 
   local function redraw(reset_scale)
     update_scale(reset_scale)
-    Board.sets_open_layer(L.panel, 0)
     show(L.panel, 0, true)
     draw_position_row()
     for row = 1, N.stat_rows do
       draw_row(row)
       draw_gauge(row)
     end
-    if M.selected == ON_POSITION then
+    if M.selected == ON_POSITION and M.orb == nil then
       pcall(draw_position_keys)
+    elseif M.orb ~= nil then
+      for ring = 0, N.keys - 1 do
+        if ready(L.keys, ring) then
+          show(L.keys, ring, false)
+        end
+      end
     end
+    draw_orbs()
     draw_backing()
     draw_arrows()
     draw_panel()
@@ -1233,12 +1533,37 @@ local function training_mode_part()
     refresh(false)
   end
 
-  -- Up / Down over the position row and the stat rows, wrapping around.
+  -- The orb to focus when the orb row takes the focus: the first the bag holds, else the first.
+  local function first_orb()
+    for k, orb in ipairs(orb_items()) do
+      if orb_stock(orb.item) > 0 then
+        return k
+      end
+    end
+    return 1
+  end
+
+  -- Up / Down over the orb row (while it shows), the position row and the stat rows, wrapping around; the orb row
+  -- stands above the position row (on it the selection stays the position row's).
   local function move_row(direction)
     M.hint = nil
-    local at = M.selected == ON_POSITION and POSITION_ROW or row_of(M.selected)
-    local row = (at - POSITION_ROW + direction) % (N.stat_rows + 1) + POSITION_ROW
-    M.selected = row == POSITION_ROW and ON_POSITION or stat_of(row)
+    local orbs = orbs_shown() and 1 or 0
+    local at = M.orb ~= nil and -1 or (M.selected == ON_POSITION and POSITION_ROW or row_of(M.selected))
+    local row = (at + orbs + direction) % (N.stat_rows + 1 + orbs) - orbs
+    M.orb = row == -1 and first_orb() or nil
+    M.selected = (row == -1 or row == POSITION_ROW) and ON_POSITION or stat_of(row)
+    sound(TL.sounds.cursor)
+    redraw(false)
+  end
+
+  -- Left / Right on the orb row: the next shown orb, no wrap.
+  local function move_orb(direction)
+    local target = M.orb + direction
+    if target < 1 or target > #orb_items() then
+      Board.sound("REFUSED")
+      return
+    end
+    M.orb, M.hint = target, nil
     sound(TL.sounds.cursor)
     redraw(false)
   end
@@ -1284,23 +1609,63 @@ local function training_mode_part()
     return nil
   end
 
-  -- Left / Right on a stat row: one point, or a big step while held or with the big steps on.
-  local function step(direction)
+  -- The mode's keys (names of the board's key table, Board.SETS.keys) and the ones that repeat while held ([keys]).
+  local KEY_NAMES = {"enter", "click", "back", "right_click", "func1", "func2", "func4", "up", "down", "left", "right",
+    "previous_page", "next_page", "mouse_left"}
+  local REPEATING = {}
+  for _, name in ipairs(TL.keys.repeating) do
+    REPEATING[name] = true
+  end
+
+  -- The beat of key `name` (VRFW.key_repeat), made on its first read.
+  local function key_beat(name)
+    local beat = M.held[name]
+    if beat == nil then
+      beat = VRFW.key_repeat.new()
+      M.held[name] = beat
+    end
+    return beat
+  end
+
+  -- This frame's presses: {[name] = 0} on the frame a key goes down, {[name] = n} on the n-th repeat of a held
+  -- repeating key (VRFW.key_repeat: real time, the same pace at any frame rate). A menu input answers true for as long
+  -- as the key is held (Board.sets_key, the game's CHECK_INPUT_CMD), so a key acts only on its press and its repeats.
+  local function read_presses()
+    local presses = {}
+    for _, name in ipairs(KEY_NAMES) do
+      presses[name] = key_beat(name):beat(Board.sets_key(K[name]) or nil, REPEATING[name] == true)
+    end
+    return presses
+  end
+
+  -- Takes the keys held now as already pressed (the Accept that opened the mode acts on nothing).
+  local function hold_keys()
+    for _, name in ipairs(KEY_NAMES) do
+      key_beat(name):hold(Board.sets_key(K[name]) or nil)
+    end
+  end
+
+  -- Left / Right on a stat row: one point, or a big step from the key's [keys] hold_repeats-th repeat on (`repeats`:
+  -- how many times the held key repeated, 0 on its press) or with the big steps on. On the position row only the press
+  -- switches (a held key would switch back and forth); the switch may ask first, so the keys held after it count as
+  -- already pressed.
+  local function step(direction, repeats)
+    if M.orb ~= nil then
+      return move_orb(direction)
+    end
     if M.selected == ON_POSITION then
-      return switch_position()
+      if repeats == 0 then
+        switch_position()
+        hold_keys()
+      end
+      return
     end
     if not M.info.ok then
       Board.sound("REFUSED")
       return
     end
     local KS = TL.keys
-    if direction == M.last_direction and M.frame - M.last_frame <= KS.hold_gap then
-      M.repeats = M.repeats + 1
-    else
-      M.repeats = 0
-    end
-    M.last_direction, M.last_frame = direction, M.frame
-    local amount = (M.big_steps or M.repeats >= KS.hold_repeats) and KS.big_step or 1
+    local amount = (M.big_steps or repeats >= KS.hold_repeats) and KS.big_step or 1
     local s = M.stats[M.selected]
     local ok, stop, reached = VRFW.host.command(RUNTIME.SET, M.handle, M.selected, s.delta + direction * amount)
     if type(reached) ~= "number" or integer(reached) == s.delta then
@@ -1331,6 +1696,69 @@ local function training_mode_part()
     Board.next_member(direction)
     keep_covered()
     load_player(true)
+    if not orbs_shown() then
+      M.orb = nil
+    end
+    redraw(true)
+  end
+
+  -- Accept / click on orb `k`: the level picker (VRFW.level_picker, its pick window with the orb's icon on the cost
+  -- row) offers from one orb up to what the bag holds and what the player needs to reach his level cap (the last orb
+  -- may pass it: he stops at the cap); unsaved training is saved or dropped first, as a player switch asks. The levels
+  -- are the inventory's own (VRFW.item_level_use.give, the retail EXP grant), the orbs leave the bag.
+  local function use_orb(k)
+    local orb = orb_items()[k]
+    if orb == nil then
+      return
+    end
+    local name = item_name(orb.item)
+    local most = math.min(orb_stock(orb.item), VRFW.item_level_use.units_to_cap(M.handle, orb.levels))
+    if most < 1 then
+      Board.sound("REFUSED")
+      M.hint = text(TL.texts.orb_none, name)
+      draw_guide()
+      return
+    end
+    if M.info.ok and M.info.dirty then
+      if VRFW.question.ask(text(TL.texts.ask_level, M.name)) then
+        if not commit() then
+          draw_guide()
+          return
+        end
+      else
+        VRFW.host.command(RUNTIME.CANCEL, M.handle)
+      end
+    end
+    local from = text(TL.texts.orb_level, M.level)
+    local steps = {}
+    for units = 1, most do
+      steps[units] = {item = orb.item, count = 1,
+        label = text(TL.texts.orb_level, math.min(M.level + units * orb.levels, M.level_cap))}
+    end
+    Board.sound("DECIDE")
+    local units = VRFW.level_picker.ask({steps = steps, item_name = item_name, cost_form = "icons",
+      overlay = {move = 0, chara = M.handle}, message = function(values)
+        return text(TL.texts.orb_confirm, values.items, M.name, values.before, from, values.target, values.after,
+          values.cost)
+      end})
+    if units ~= nil and units > 0 then
+      VRFW.item_level_use.give(M.handle, orb.levels, units)
+      VRFW.host.command(VRFW.commands.DELETE_ITEM, orb.item, units)
+      Board.log("training mode orbs", VRFW.ids.hex_text(M.handle), "used", units, "x", VRFW.ids.hex_text(orb.item),
+        "from level", M.level)
+    end
+    load_player(true)                            -- the level and the Freedom it gives
+    if units ~= nil and units > 0 then
+      update_chara_card()
+      update_chara_status()
+      Board.radar_hide()                         -- the rows show the stats; the status redraw shows the radar
+      keep_covered()
+      Board.sound("DECIDE")
+      VRFW.question.notice(text(TL.texts.orb_done, M.name, text(TL.texts.orb_level, M.level)))
+    end
+    if not orbs_shown() then
+      M.orb = nil
+    end
     redraw(true)
   end
 
@@ -1367,13 +1795,15 @@ local function training_mode_part()
   -- selects it; a click on the position row switches the position, a click on a key ring is its Left / Right.
   -- Answers true when a click landed on a control (it is then no Accept).
   local function on_touch(layer, instance, joint)
-    return funcLuaMenuCommand(CMD.IS_VISIBLE, layer, instance) ~= false
+    return F(CMD.IS_VISIBLE, layer, instance) ~= false
       and VRFW.host.menu_command(VRFW.commands.POINTER_ON_TOUCH, Board.MENU, layer, instance, joint) and true or false
   end
 
-  local function mouse_frame()
-    local click = Board.sets_key(K.mouse_left)
-    local moved = VRFW.host.menu_command(VRFW.commands.POINTER_MOVED) == true
+  -- `presses`: this frame's presses (read_presses).
+  local function mouse_frame(presses)
+    local repeats = presses.mouse_left
+    local click = repeats ~= nil
+    local moved = Board.sets_pointer_moved()
     if moved then
       Board.sets_probe_moved()
     end
@@ -1383,7 +1813,21 @@ local function training_mode_part()
     for ring = 0, N.keys - 1 do
       if ready(L.keys, ring) and on_touch(L.keys, ring, TL.touch.key_ring) then
         if click then
-          step(ring == 0 and -1 or 1)
+          step(ring == 0 and -1 or 1, repeats)
+        end
+        return click
+      end
+    end
+    for k = 1, #orb_items() do
+      if ready(L.orb, k - 1) and on_touch(L.orb, k - 1, TL.touch.row) then
+        if k ~= M.orb then
+          M.hint, M.orb, M.selected = nil, k, ON_POSITION
+          sound(TL.sounds.cursor)
+          redraw(false)
+        end
+        if click and repeats == 0 then
+          use_orb(k)
+          hold_keys()
         end
         return click
       end
@@ -1391,14 +1835,15 @@ local function training_mode_part()
     for row = POSITION_ROW, N.stat_rows do
       if ready(L.row, row) and on_touch(L.row, row, TL.touch.row) then
         local target = row == POSITION_ROW and ON_POSITION or stat_of(row)
-        if target ~= nil and target ~= M.selected then
-          M.hint = nil
+        if target ~= nil and (target ~= M.selected or M.orb ~= nil) then
+          M.hint, M.orb = nil, nil
           M.selected = target
           sound(TL.sounds.cursor)
           redraw(false)
         end
-        if click and row == POSITION_ROW and M.info.ok then
+        if click and repeats == 0 and row == POSITION_ROW and M.info.ok then
           switch_position()
+          hold_keys()
         end
         return click
       end
@@ -1406,42 +1851,73 @@ local function training_mode_part()
     return false
   end
 
-  -- The key pressed this frame, as the mode's action.
+  -- The card's white card and header pieces follow the detail band's global position, which settles some frames after
+  -- a layout: from a draw on (M.settling), each frame places them again until the band and the white card's origin
+  -- stand still for one frame; then nothing is asked until the next draw.
+  local function settle_card()
+    if not M.settling then
+      return
+    end
+    local band_x, band_y = global_position(Board.MOVE_DETAIL_LAYER, 0, TL.card.bands[1])
+    local origin_x, origin_y = global_position(L.card, 0, TL.gauge.origin)
+    local at = table.concat({tostring(band_x), tostring(band_y), tostring(origin_x), tostring(origin_y)}, ",")
+    draw_white_card()
+    place_card_parts()
+    if at == M.settled_at then
+      M.settling = false
+    end
+    M.settled_at = at
+  end
+
+  -- The key pressed this frame, as the mode's action. An action that may open a window (a question, a notice) takes
+  -- the keys held when it ends as already pressed (hold_keys), so the key that closed the window acts on nothing here.
   local function run_frame()
-    local enter, click = Board.sets_key(K.enter), Board.sets_key(K.click)
-    local on_control = mouse_frame()
-    if Board.sets_key(K.back) or Board.sets_key(K.right_click) then
-      return back() and "leave" or nil
-    elseif on_control then
+    local P = read_presses()
+    local enter, click = P.enter == 0, P.click == 0
+    if P.back == 0 or P.right_click == 0 then
+      local left = back()
+      hold_keys()
+      return left and "leave" or nil
+    elseif mouse_frame(P) then
       return nil
+    elseif M.orb ~= nil and (enter or click) then
+      use_orb(M.orb)
     elseif M.selected == ON_POSITION and (enter or click) then
       switch_position()
     elseif M.info.ok and (enter or click) then
       if save(true) then
         return "leave"
       end
-    elseif M.info.ok and Board.sets_key(K.func4) then
+    elseif M.info.ok and P.func4 == 0 then
       save(false)
-    elseif Board.sets_key(K.func1) then
+    elseif P.func1 == 0 then
       reset()
-    elseif Board.sets_key(K.up) then
+    elseif P.up ~= nil then
       move_row(-1)
-    elseif Board.sets_key(K.down) then
+      return nil
+    elseif P.down ~= nil then
       move_row(1)
-    elseif Board.sets_key(K.left) then
-      step(-1)
-    elseif Board.sets_key(K.right) then
-      step(1)
-    elseif Board.sets_key(K.previous_page) then
+      return nil
+    elseif P.left ~= nil then
+      step(-1, P.left)
+      return nil
+    elseif P.right ~= nil then
+      step(1, P.right)
+      return nil
+    elseif P.previous_page == 0 then
       switch_player(-1)
-    elseif Board.sets_key(K.next_page) then
+    elseif P.next_page == 0 then
       switch_player(1)
-    elseif Board.sets_key(K.func2) then
+    elseif P.func2 == 0 then
       M.hint = nil
       M.big_steps = not M.big_steps
       Board.sound("OK")
       draw_guide()
+      return nil
+    else
+      return nil
     end
+    hold_keys()
     return nil
   end
 
@@ -1457,16 +1933,14 @@ local function training_mode_part()
     end
     M.on = true
     Board.page_card()
-    M.hint, M.big_steps, M.cursor_at, M.gauge_icon, M.scale = nil, false, nil, {}, nil
-    M.frame, M.last_direction, M.last_frame, M.repeats = 0, 0, -100, 0
+    M.hint, M.big_steps, M.cursor_at, M.gauge_icon, M.scale, M.orb = nil, false, nil, {}, nil, nil
     Board.hide_details()
     Board.move_detail_changed(0)
     cover(true)
-    open_all()
     load_player(true)
     M.selected = stat_of(1) or 0
     Board.log("training mode on", VRFW.ids.hex_text(M.handle))
-    for _ = 1, TL.keys.open_wait do               -- the gauges bind their bars when they open
+    for _ = 1, TL.keys.open_wait do               -- the gauges bind their bars when the board opens them
       local all = true
       for row = 1, N.stat_rows do
         all = all and ready(L.gauge, row)
@@ -1478,12 +1952,10 @@ local function training_mode_part()
     end
     Board.radar_hide()                           -- the rows show the stats; the retail radar would lie under the card
     redraw(true)
-    coroutine.yield()                            -- the Accept that opened the mode must not count
+    hold_keys()                                  -- the Accept that opened the mode must not count
     while true do
       coroutine.yield()
-      M.frame = M.frame + 1
-      draw_white_card()                          -- the band's global position settles after its layout
-      place_card_parts()
+      settle_card()
       if run_frame() == "leave" then
         break
       end
@@ -1506,17 +1978,22 @@ local function training_mode_part()
     return M.on
   end
 
-  -- The mode's layers start hidden at their draw order; once open they draw while the mode is on.
+  -- The mode's layers open with the board (its layer group) and start hidden at their draw order; they draw while
+  -- the mode is on.
   local setup_layer = Board.setup_layer
   function Board.setup_layer(layer, instance)
     if counts[layer] == nil then
       return setup_layer(layer, instance)
     end
+    forget(layer, instance)
     local priority = priorities[layer]
     if layer == L.gauge and instance == POSITION_ROW then
       priority = TL.priority.backing
     end
-    funcLuaMenuCommand(CMD.PRIORITY, layer, instance, priority, true)
+    if layer == L.head and instance == track_instance() then
+      priority = TL.priority.head_track
+    end
+    F(CMD.PRIORITY, layer, instance, priority, true)
     show(layer, instance, false)
     return true
   end
@@ -1527,34 +2004,50 @@ local function training_mode_part()
       return open_layer(layer, instance)
     end
     instance = instance or 0
+    forget(layer, instance)                      -- the open resets the instance's layout
+    if layer == L.card or layer == L.head or layer == L.use_line then
+      M.settling = true
+    end
     local G = TL.gauge
     if layer == L.card then
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.card.white_card_atlas, TL.card.white_card_sprite,
+      F(VRFW.commands.SET_SPRITE, layer, TL.card.white_card_atlas, TL.card.white_card_sprite,
         TL.gauge.pill_slot, 0, instance)
     elseif layer == L.gauge and instance == POSITION_ROW then
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.atlas.own, TL.backing.sprite, TL.gauge.pill_slot, 0,
+      F(VRFW.commands.SET_SPRITE, layer, TL.atlas.own, TL.backing.sprite, TL.gauge.pill_slot, 0,
         instance)
     elseif layer == L.talent then
-      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, TL.talent.atlas, TL.talent.sprite, TL.talent.slot, 0, instance)
+      F(VRFW.commands.SET_SPRITE, layer, TL.talent.atlas, TL.talent.sprite, TL.talent.slot, 0, instance)
     elseif layer == L.gauge then
       M.gauge_icon[instance] = nil              -- the open resets the layout: the icon is set again
-      local group = funcLuaMenuCommand(CMD.GROUP_INDEX, layer, instance, G.rate_group)
-      funcLuaMenuCommand(VRFW.commands.GROUP_RESET, layer, G.rate, group, instance)
-      funcLuaMenuCommand(VRFW.commands.GROUP_RESET, layer, G.rate_lowered, group, instance)
+      local group = F(CMD.GROUP_INDEX, layer, instance, G.rate_group)
+      F(VRFW.commands.GROUP_RESET, layer, G.rate, group, instance)
+      F(VRFW.commands.GROUP_RESET, layer, G.rate_lowered, group, instance)
     end
     if layer == L.head then
-      -- a segment instance wears its segment's sprite, the outline instance the gold frame; the total has no plate
+      -- a segment instance wears its segment's colour and legend square, the track its track, the panel the pill's
+      -- fill, the preview its stripes; the total and the caption have no plate
       local H = TL.head
       card_object_parts(layer, instance, H)
       local segment = H.segments[instance + 1]
-      local sprite = segment ~= nil and segment.sprite or (instance == outline_instance() and H.outline_sprite or nil)
+      local sprite = segment ~= nil and segment.sprite or (instance == track_instance() and H.track_sprite)
+        or (instance == panel_instance() and H.pill_sprite) or (instance == preview_instance() and H.preview_sprite)
+        or nil
       if sprite ~= nil then
-        funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, H.atlas, sprite, H.fill_slot, 0, instance)
+        F(VRFW.commands.SET_SPRITE, layer, H.atlas, sprite, H.fill_slot, 0, instance)
       end
-      funcLuaMenuCommand(CMD.TEXT, layer, H.spare_text, "", instance)
+      if segment ~= nil then
+        F(VRFW.commands.SET_SPRITE, layer, H.atlas, segment.square, H.legend_slot, 0, instance)
+      end
+      for _, node in ipairs({H.label_text, H.value_text, H.spare_text}) do
+        F(CMD.TEXT, layer, node, "", instance)
+      end
     elseif layer == L.use_line then
       card_object_parts(layer, instance, TL.uses)
       use_cell_layout(instance)
+    elseif layer == L.orb then
+      card_object_parts(layer, instance, TL.orbs)
+      F(VRFW.commands.SET_SPRITE, layer, TL.atlas.own, TL.orbs.focus_sprite, TL.orbs.focus_slot, 0, instance)
+      M.orb_icon[instance] = nil                 -- the open resets the layout: the icon is asked again
     end
     M.ready[layer] = M.ready[layer] or {}
     M.ready[layer][instance] = true
@@ -1574,6 +2067,8 @@ local function training_mode_part()
       pcall(draw_white_card)
     elseif layer == L.head or layer == L.use_line then
       pcall(draw_panel)
+    elseif layer == L.orb then
+      pcall(draw_orbs)
     end
     return true
   end
@@ -1582,7 +2077,10 @@ local function training_mode_part()
   function Board.init()
     init()
     M.on, M.ready, M.saved_notice, M.covered, M.cursor_at, M.card_meshes = false, {}, false, nil, nil, nil
-    M.uses_at, M.uses_over, M.uses_logged = nil, {}, {}
+    M.uses_at, M.uses_over, M.uses_logged, M.use_place, M.card_bottom = nil, {}, {}, {}, nil
+    M.drawn, M.layers, M.widths, M.uses, M.settling, M.settled_at = {}, {}, {}, {}, false, nil
+    M.band_priority = nil
+    M.orb, M.orbs, M.orb_icon = nil, nil, {}
   end
 end
 training_mode_part()

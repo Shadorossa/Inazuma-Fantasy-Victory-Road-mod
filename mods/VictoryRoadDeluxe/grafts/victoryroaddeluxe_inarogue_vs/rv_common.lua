@@ -4,7 +4,6 @@
     SLOT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_SLOT@,         -- () -> rogueSlot, active, ...
     RUN_INFO = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_INFO@,    -- () -> exists, phase, ...
     MATCH = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_MATCH@,      -- (node) -> ok, game, diff, stadium, kind, level, rival, emblem
-    TEXT_GET = @crc:CMND_TEXT_GET@,                    -- CMND_TEXT_GET
     on = false, node = 0, game = 0, diff = 1, kind = 0, level = 0, rival = "", emblem = 0, phase = 0, team = 0,
     T = {
       TITLE = {@crc:inarogue_ir_vs_title@},
@@ -35,11 +34,7 @@
   end
 
   function rogue_vs.tx(t, ...)
-    local s = VRFW.host.command(rogue_vs.TEXT_GET, t[1])
-    if type(s) ~= "string" then
-      s = ""
-    end
-    return VRFW.text_fold.fill_template(s, ...)
+    return VRFW.text_fold.fill_template(VRFW.host.text(t[1]), ...)
   end
 
   function rogue_vs.check()

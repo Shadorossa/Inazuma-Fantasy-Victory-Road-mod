@@ -9,15 +9,15 @@
 local SPIRIT_ROW = {
   -- The row's nodes (the retail list row soccer11_08_equip_list_item).
   BASE1 = ROW_NODE.BASE, BASE2 = 2583835390 --[[_title_list_base01]],
-  POS1 = 1307475940 --[[_pos_list01]], POS2 = 3571920478 --[[_pos_list02]],
+  POS1 = @crc:_pos_list01@, POS2 = @crc:_pos_list02@,
   FOCUS1 = 155463921 --[[_item_list_focus01]], FOCUS2 = 2420990283 --[[_item_list_focus02]],
-  TEXT1 = ROW_NODE.TEXT, TEXT2 = 2185013762 --[[_text_item02]],
-  ICON1 = ROW_NODE.ICON, ICON2 = 4025646555 --[[_icon_title01]],
-  TOUCH = 688754292 --[[_touch_list01]],
+  TEXT1 = ROW_NODE.TEXT, TEXT2 = @crc:_text_item02@,
+  ICON1 = ROW_NODE.ICON, ICON2 = @crc:_icon_title01@,
+  TOUCH = @crc:_touch_list01@,
   -- The sprite slots the meshes draw and the texture slots of the icon quads.
-  SLOT1 = 2417687399 --[[item_list_base01]], SLOT2 = 1453818910 --[[title_list_base01]],
+  SLOT1 = 2417687399 --[[item_list_base01]], SLOT2 = @crc:title_list_base01@,
   FOCUS_SPRITE = 3319891473 --[[item_list_focus01: the plain frame]], FOCUS2_SLOT = 1558763435 --[[item_list_focus02]],
-  ICON_SLOT1 = 1875672568 --[[icon_item_dmy01]], ICON_SLOT2 = 3047759730 --[[icon_title01]],
+  ICON_SLOT1 = @crc:icon_item_dmy01@, ICON_SLOT2 = 3047759730 --[[icon_title01]],
   ROW_ATLAS = 1676671618 --[[#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx]],
   -- The half plates (Interface/Images/skill_board_half_plates, loaded by the menu's resources).
   PLATE_ATLAS = 3554781258 --[[#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx]],
@@ -33,9 +33,8 @@ local SPIRIT_ROW = {
   TOUCH_SPLIT = {570, 80, -283, 36},
   -- The pointer: a half's x span and the row's y span (row units, y up from the instance's origin).
   HIT_X = {{-283, -1}, {5, 287}}, HIT_Y = {-44, 36},
-  POINTER_CLICKS = {749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]},
+  POINTER_CLICKS = {@crc:CMD_VRFW_MOUSE_LEFT@, @crc:CMD_ENTER_CLICK@},
   MENU_CTRL = @crc:MENU_CTRL@,
-  CHECK_INPUT = @crc:CMND_CHECK_INPUT_CMD@,
   -- The retail aura windows' portrait art by aura type (SwapLayerFaceIconTex), the Mix-Max art only for a character
   -- that has it.
   AURA_ART = {[0] = 8, 8, 12, 14},
@@ -44,7 +43,7 @@ local SPIRIT_ROW = {
   -- The aura names as retail UpdateSkillCmdSkillName writes them: a Mix-Max's name takes its character's nickname
   -- (CMND_GET_CHARA_INFO field 10), a soul's its character's name (field 0), through the name's own tag.
   CHARA_INFO = @crc:CMND_GET_CHARA_INFO@, NICKNAME_FIELD = 10, NAME_FIELD = 0,
-  TEXT_CONVERT = @crc:CMND_TEXT_CONVERT@, AURA_NAME_TAG = 2508554842,
+  TEXT_CONVERT = @crc:CMND_TEXT_CONVERT@, AURA_NAME_TAG = @crc:CHARA_NAME@,
   -- An empty half: the aura type icon of its kind (VictoryRoadDeluxe.spirit_card.TYPE_ICON: 0 keshin, 2 Mix-Max) on its
   -- icon quad, from the common icon atlas the menu loads with its resources.
   EMPTY_ICON = {[0] = 0, [1] = 2},
@@ -343,7 +342,7 @@ function Board.spirit_row_pointer_pick()
   local R = SPIRIT_ROW
   local clicked = false
   for _, input in ipairs(R.POINTER_CLICKS) do
-    clicked = clicked or funcLuaCommand(R.CHECK_INPUT, R.MENU_CTRL, input) == true
+    clicked = clicked or VRFW.input_news.down(input, R.MENU_CTRL)
   end
   if not clicked then
     return

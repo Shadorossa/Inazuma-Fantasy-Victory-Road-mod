@@ -1,7 +1,7 @@
 -- Player page block (player_page.lua): when the item card shows, its page turns and the screen hooks that feed it.
     -- Writes the shown page into the card (its text, its icons).
     function G.item_card_text()
-      if #G.icPages == 0 or not Exists(IC.layer) or Cmd(C.IS_OPEN, IC.layer, 0) ~= true then
+      if #G.icPages == 0 or not Exists(IC.layer) or Opened(IC.layer, 0) ~= true then
         return
       end
       if IC.text_on_icons then
@@ -16,14 +16,9 @@
       G.try("item_card_page_icons")
     end
 
-    G.IC_CTRLS = {@crc:MENU_CTRL@, @crc:MENU_CTRL_WITH_ANALOG_MOVE_FOCUS@}
+    -- True while menu input `k` is on, on either menu controller (asked only in a frame with input news).
     local function Pressed(k)
-      for _, ctrl in ipairs(G.IC_CTRLS) do
-        if VRFW.host.command(@crc:CMND_CHECK_INPUT_CMD@, ctrl, k) == true then
-          return true
-        end
-      end
-      return false
+      return VRFW.input_news.down(k)
     end
 
     -- Reads the frame's input while a paged card shows (the picker's script reads it while the picker is up).
@@ -44,7 +39,7 @@
 
     function G.item_card_pageable()
       return G.item_card_paged() and G.item_card_on() and Exists(IC.layer)
-        and Cmd(C.IS_OPEN, IC.layer, 0) == true and Cmd(C.IS_VIS, IC.layer, 0) == true
+        and Opened(IC.layer, 0) == true and Cmd(C.IS_VIS, IC.layer, 0) == true
     end
 
     -- One page back (-1) or forward (1), wrapping, with the game's page switch sound.
@@ -138,7 +133,7 @@
     -- Hides the card (nothing focused or hovered).
     function G.item_card_hide()
       G.icPages, G.icShown, G.icWornSwap = {}, nil, nil
-      if IC.text_on_icons and Exists(IC.layer) and Cmd(C.IS_OPEN, IC.layer, 0) == true then
+      if IC.text_on_icons and Exists(IC.layer) and Opened(IC.layer, 0) == true then
         Cmd(C.TEXT_VIS, IC.layer, @crc:_text_parameter01@, true, 0)   -- another item: the game's own line
       end
       if IC.rows ~= false then

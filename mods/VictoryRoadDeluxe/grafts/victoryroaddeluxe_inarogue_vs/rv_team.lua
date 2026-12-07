@@ -15,7 +15,7 @@ do
       set_retail("n2", rogue_vs.game)
       set_retail("n6", rogue_vs.diff)
       set_retail("n7", 5)
-      local okT, team = funcLuaCommand(2204933160, n2, n6)   -- the game row's rival team at that difficulty
+      local okT, team = funcLuaCommand(VRFW.commands.GAME_RIVAL_TEAM, n2, n6)   -- the game row's rival team at that difficulty
       set_retail("n3", (okT and type(team) == "number") and team or 0)
       set_retail("n4", 0)
       set_retail("n5", funcLuaCommand(@crc:CMND_GET_VS_USE_TEAM_SET@))
@@ -35,20 +35,20 @@ do
       local r = table.pack(inarogue_rv_open(a1, a2, ...))
       if rogue_vs.on then
         if a1 == @crc:vsroute02_04_vs@ then
-          funcLuaMenuCommand(558735651, a1, rogue_vs.CLASS_TEX, rogue_vs.CLASS[rogue_vs.kind] or rogue_vs.CLASS_DEFAULT,
+          funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, rogue_vs.CLASS_TEX, rogue_vs.CLASS[rogue_vs.kind] or rogue_vs.CLASS_DEFAULT,
                              rogue_vs.CLASS_NODE, 0, 0)
           if rogue_vs.rival ~= "" then
             funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, @crc:_text_team02@, rogue_vs.rival)
           end
           if n3 == 0 and rogue_vs.emblem ~= 0 then   -- no team row: the rival's emblem from the run
-            funcLuaMenuCommand(3190452549, a1, 0, @crc:_icon_em_e_dmy01@, @crc:icon_em_e_dmy01@, rogue_vs.emblem)
-            funcLuaMenuCommand(3190452549, a1, 0, @crc:_icon_em_e_dmy02@, @crc:icon_em_e_dmy02@, rogue_vs.emblem)
+            funcLuaMenuCommand(VRFW.commands.SET_ICON_TEXTURE, a1, 0, @crc:_icon_em_e_dmy01@, @crc:icon_em_e_dmy01@, rogue_vs.emblem)
+            funcLuaMenuCommand(VRFW.commands.SET_ICON_TEXTURE, a1, 0, @crc:_icon_em_e_dmy02@, @crc:icon_em_e_dmy02@, rogue_vs.emblem)
           end
           if rogue_vs.level > 0 then                 -- the level the run gives the rival (the engine sets it at kick-off)
             for _, prim in ipairs({3038215778, 3097958688}) do
               local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, a1, 0, prim)
               if p then
-                funcLuaMenuCommand(3609943765, a1, 0, p, rogue_vs.level)
+                funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, a1, 0, p, rogue_vs.level)
               end
             end
           end
@@ -77,7 +77,7 @@ do
       if not okK then
         kit = 0
       end
-      local cc, lu, ru, ld, rd = 2654143900, @crc:_pos_formation01_lu@, 960402397, 2278526192, 1401860911
+      local cc, lu, ru, ld, rd = @crc:_pos_formation01_cc@, @crc:_pos_formation01_lu@, @crc:_pos_formation01_ru@, @crc:_pos_formation01_ld@, @crc:_pos_formation01_rd@
       local count = funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, a2)
       local leader = false
       -- Every card and every blank slot (a3, team00_01_p1_chara_card_blank) starts hidden.
@@ -97,9 +97,9 @@ do
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, a4, 0.85, 0.85, 1, 0)
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, @crc:team00_01_p1_chara_card_blank_for_leader@, 0.85, 0.85, 1, 0)
       for i = 0, 28 do
-        local okH, hdl = funcLuaCommand(1720957768, n5, tm, i, 0)
+        local okH, hdl = funcLuaCommand(@crc:CMND_REJECT_ALIGN_HUMAN@, n5, tm, i, 0)
         if okH then
-          local okP, pos = funcLuaCommand(1720957768, n5, tm, i, 1)
+          local okP, pos = funcLuaCommand(@crc:CMND_REJECT_ALIGN_HUMAN@, n5, tm, i, 1)
           -- Handles the 5v5 bench.
           local bench5 = type(pos) == "number" and pos >= 5 and pos <= 15
           if okP and not (pos > 19) and not IsSoccerPosNo_Reserve(pos) and not bench5 then
@@ -107,7 +107,7 @@ do
             if not okC then
               captain = false
             end
-            local lv = funcLuaCommand(1131797651, hdl, 0)
+            local lv = funcLuaCommand(VRFW.commands.CHARA_STATUS, hdl, 0)
             if pos == 19 then
               UpdateLeaderCharaByCharaStHdl(hdl, @crc:team00_01_chara_card_for_leader@, 0, lv)
               leader = true
@@ -156,7 +156,7 @@ do
       end
       VRFW.param.replace(rogue_vs.KEY_RESULT, 1)
       VRFW.menu_input.set(@crc:vs_route_town_vs_team_menu@, false)
-      funcLuaMenuCommand(2171393651, @crc:cmn05_01_cursor@, false)
+      funcLuaMenuCommand(VRFW.commands.LAYER_VISIBLE_ALL, @crc:cmn05_01_cursor@, false)
       set_retail("flag", true)
       rogue_vs.log("Empezar partido: node", rogue_vs.node)
       funcLuaCommand(@crc:CMND_CLOSE_MENU_OBJECT@, @crc:vs_route_town_vs_enemy_formation_menu@)

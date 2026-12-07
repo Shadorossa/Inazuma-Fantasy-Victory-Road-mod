@@ -1,0 +1,48 @@
+type = "VRFW.Game.Code"
+read_order = "Spirit"
+# The commands of the Spirit and Mix slots (Scripts/spirit_slots.lua): the skill board and the player pages read and write them.
+schema = 2
+
+# (move) -> kind (0 Spirit, 1 Mix, 2 an armour: the Spirit slot through its keshin, 3 a picker create entry, -1 none), keshin, carrier (1 fusion, 2 change, 0 none), both (1 = both slots take it: an awakening; kind is then 0)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SLOT_OF"
+handler = "VictoryRoadDeluxe.SpiritSlots.SlotOf"
+
+# (saved card) -> his Spirit slot move (0 = empty)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SPIRIT_GET"
+handler = "VictoryRoadDeluxe.SpiritSlots.SpiritGet"
+
+# (saved card, move | 0) -> ok, code (0 ok, 1 not a keshin / totem / awakening, 2 not written, 3 his Mix slot holds that move); for an armour store its keshin (SLOT_OF gives it)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SPIRIT_SET"
+handler = "VictoryRoadDeluxe.SpiritSlots.SpiritSet"
+
+# () -> the UI flag that lists the create entries (its crc32, 0 = none), n, their ids: the skill board sets the flag and gives a free copy of each while its Mix picker is open
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CREATE_ENTRIES"
+handler = "VictoryRoadDeluxe.SpiritSlots.CreateEntries"
+
+# (saved card) -> his Mix slot move (0 = empty)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIX_GET"
+handler = "VictoryRoadDeluxe.SpiritSlots.MixGet"
+
+# (saved card, move | 0) -> ok, code (0 ok, 1 not a miximax / change mode / awakening, 2 not written, 3 his Spirit slot holds that move)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIX_SET"
+handler = "VictoryRoadDeluxe.SpiritSlots.MixSet"
+
+# (move) -> the character of the saved player whose Spirit or Mix slot holds it and his card handle (0, 0 = nobody;
+# several: the lowest card handle): the «Habilidades» Awakening tab's model and its look's element
+# (Keshin/Graft/victoryroaddeluxe_keshin_skill_model)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SLOT_HOLDER"
+handler = "VictoryRoadDeluxe.SpiritSlots.Holder"
+
+# (keshin move) -> armour move, its card (0, 0 = none): the armour the keshin's carrier wears for it (the match's
+# VRFW.form.armour_for), else the keshin's first armour, and that armour's variant card (aura_skill_config column 13):
+# the «Habilidades» Keshin tab's armour model on Y (Keshin/Graft/victoryroaddeluxe_keshin_skill_model)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_KESHIN_ARMOUR"
+handler = "VictoryRoadDeluxe.SpiritSlots.Armour"

@@ -17,73 +17,47 @@ do
     end
   end
 
-  local function wrap(f)
-    if type(f) ~= "function" or (VictoryRoadDeluxe.friendly_equip_wrapped or {})[f] then
-      return f
-    end
-    local w = function(h, a1, a2, ...)
-      if PQ.on and PQ.CMDS[h] and a1 == PQ.dock and a2 == 0 then
-        if PQ.logs < 12 then
-          PQ.log("team 0 -> 1", h, a1, ...)
-        end
-        return f(h, a1, 1, ...)
-      end
-      return f(h, a1, a2, ...)
-    end
-    VictoryRoadDeluxe.friendly_equip_wrapped = VictoryRoadDeluxe.friendly_equip_wrapped or {}
-    VictoryRoadDeluxe.friendly_equip_wrapped[w] = true
-    return w
+  -- The team-data commands of the 5v5 dock ask for its 5-player team (argument 3 = 1).
+  local team_commands = {}
+  for id in pairs(PQ.CMDS) do
+    team_commands[#team_commands + 1] = id
   end
-
-  local function hook()
-    if type(rawget(_ENV, "funcLuaCommand")) == "function" then
-      rawset(_ENV, "funcLuaCommand", wrap(rawget(_ENV, "funcLuaCommand")))
-      return
-    end
-    local mt = getmetatable(_ENV)
-    if mt == nil then
-      mt = {}
-      setmetatable(_ENV, mt)
-    end
-    local prev = mt.__newindex
-    mt.__newindex = function(t, k, v)
-      if k == "funcLuaCommand" then
-        v = wrap(v)
+  VRFW.host.hook_command(team_commands, function(nxt, h, ...)
+    local a1, a2 = ...
+    if PQ.on and a1 == PQ.dock and a2 == 0 then
+      if PQ.logs < 12 then
+        PQ.log("team 0 -> 1", h, ...)
       end
-      if prev == nil then
-        rawset(t, k, v)
-      elseif type(prev) == "function" then
-        prev(t, k, v)
-      else
-        prev[k] = v
-      end
+      return VRFW.host.call_with_arg(nxt, 3, 1, h, ...)
     end
-  end
-  hook()
+    return nxt(h, ...)
+  end, "VictoryRoadDeluxe.pachanga_equip_team_commands")
 
   local init = rawget(_ENV, "OnInit")
   if type(init) == "function" and not (VictoryRoadDeluxe.friendly_equip_wrapped or {})[init] then
-    local w = function(...)
-      PQ.on, PQ.dock = false, nil
-      local ok = pcall(function()
-        if funcLuaCommand(@crc:CMND_GET_PLAY_GAME_MODE@) == 2 then
-          return
-        end
-        for _, k in ipairs(PQ.KEYS) do
-          if VRFW.param.has(k[2]) and VRFW.param.get(k[2]) == 1 and VRFW.param.has(k[1]) then
-            PQ.dock = VRFW.param.get(k[1])
-            PQ.on = type(PQ.dock) == "number"
+    VRFW.host.chain("OnInit", function(previous)
+      local w = function(...)
+        PQ.on, PQ.dock = false, nil
+        local ok = pcall(function()
+          if funcLuaCommand(@crc:CMND_GET_PLAY_GAME_MODE@) == 2 then
             return
           end
+          for _, k in ipairs(PQ.KEYS) do
+            if VRFW.param.has(k[2]) and VRFW.param.get(k[2]) == 1 and VRFW.param.has(k[1]) then
+              PQ.dock = VRFW.param.get(k[1])
+              PQ.on = type(PQ.dock) == "number"
+              return
+            end
+          end
+        end)
+        if ok and PQ.on then
+          PQ.log("5v5 team of dock", PQ.dock)
         end
-      end)
-      if ok and PQ.on then
-        PQ.log("5v5 team of dock", PQ.dock)
+        return previous(...)
       end
-      return init(...)
-    end
-    VictoryRoadDeluxe.friendly_equip_wrapped = VictoryRoadDeluxe.friendly_equip_wrapped or {}
-    VictoryRoadDeluxe.friendly_equip_wrapped[w] = true
-    rawset(_ENV, "OnInit", w)
+      VictoryRoadDeluxe.friendly_equip_wrapped = VictoryRoadDeluxe.friendly_equip_wrapped or {}
+      VictoryRoadDeluxe.friendly_equip_wrapped[w] = true
+      return w
+    end)
   end
 end

@@ -11,8 +11,6 @@ VictoryRoadDeluxe.battle_bay_difficulty_cursor = {
   ATTACH_TRACE = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@ --[[CMND_SET_LAYER_ATTACH_LOCATOR_TRACE (layer, idx, attach, on)]],
   CURSOR_LOCATOR = @crc:CMND_SET_CURSOR_LOCATOR@ --[[CMND_SET_CURSOR_LOCATOR (layer, attach, idx, count)]],
   LAYER_COUNT = @crc:CMND_GET_CREATE_LAYER_NUM@,
-  IS_OPEN = @crc:CMND_IS_OPEN_LAYER@,
-  FOCUS_INDEX = VRFW.commands.FOCUS_INDEX,
   released = false,
   last = nil,
 }
@@ -68,8 +66,8 @@ function VictoryRoadDeluxe.battle_bay_difficulty_cursor_back()
   C.released, C.last = false, nil
   funcLuaMenuCommand(C.ATTACH_TRACE, C.START, 0, C.CURSOR, false)
   VictoryRoadDeluxe.battle_bay_difficulty_cursor_grid(true)
-  local cur = funcLuaMenuCommand(C.FOCUS_INDEX, C.GRID)
-  if type(cur) == "number" and cur >= 0 then
+  local cur = VRFW.focus.get(C.GRID)
+  if cur ~= nil then
     funcLuaMenuCommand(C.CURSOR_LOCATOR, C.GRID, C.CURSOR, cur, VictoryRoadDeluxe.battle_bay_difficulty_cursor_count(C.GRID))
   end
   VictoryRoadDeluxe.battle_bay_difficulty_cursor_log("cursor back on the grid, tile " .. tostring(cur))
@@ -79,7 +77,7 @@ do
   Wrap("VictoryRoadDeluxe.battle_bay_draft_difficulty_cursor", "OnChangeFocus", { around = function(change, a1, a2, ...)
     local r = table.pack(change(a1, a2, ...))
     local C = VictoryRoadDeluxe.battle_bay_difficulty_cursor
-    if (a1 == C.START or a1 == C.LIST) and funcLuaMenuCommand(C.IS_OPEN, C.WINDOW) == true then
+    if (a1 == C.START or a1 == C.LIST) and VRFW.host.layers.open(C.WINDOW) == true then
       local ok, err = pcall(VictoryRoadDeluxe.battle_bay_difficulty_cursor_on, a1, type(a2) == "number" and a2 or 0)
       if not ok then
         VictoryRoadDeluxe.battle_bay_difficulty_cursor_log("error", tostring(err))

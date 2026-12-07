@@ -1,0 +1,46 @@
+type = "VRFW.Game.Code"
+read_order = "Spirit"
+# The change mode pair store of the Mix slot (Scripts/change_mode.lua).
+schema = 2
+
+# () -> cooldown s, create row id, carrier id
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_ON"
+handler = "VictoryRoadDeluxe.ChangeMode.On"
+
+# (base) -> code, n, allowed, refused: the change partner bank pick in one answer (Pairing.Pick: packed handles)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_CANDIDATES"
+handler = "VictoryRoadDeluxe.ChangeMode.Candidates"
+
+# (base, partner) -> code (0 = stored and put in the Mix slot)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_CREATE"
+handler = "VictoryRoadDeluxe.ChangeMode.Create"
+
+# (base) -> ok: forgets the change
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_CLEAR"
+handler = "VictoryRoadDeluxe.ChangeMode.Clear"
+
+# (base) -> exists, partnerParam, partnerChara, partnerHdl, inactive label, partner-in-team reason
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_GET"
+handler = "VictoryRoadDeluxe.ChangeMode.Get"
+
+# (base, partner) -> ok, code
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_PARTNER_OK"
+handler = "VictoryRoadDeluxe.ChangeMode.PartnerOk"
+
+# (character) -> the character of his mode form from the game's character/chara_mode_change pairs (0 = none): the
+# «Habilidades» Mode change tab's model (Keshin/Graft/victoryroaddeluxe_keshin_skill_model)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MODE_FORM"
+handler = "VictoryRoadDeluxe.ChangeMode.Form"
+
+# (character) -> n, move1..moveN: the board moves of the change partner of the club's player of that character (0: none):
+# the «Habilidades» Mode change tab's «Supertécnica» box (Keshin/Graft/victoryroaddeluxe_keshin_skill_model)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CHANGE_PARTNER_MOVES"
+handler = "VictoryRoadDeluxe.ChangeMode.PartnerMoves"

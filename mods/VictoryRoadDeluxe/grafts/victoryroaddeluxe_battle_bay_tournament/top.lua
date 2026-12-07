@@ -34,14 +34,15 @@ function VictoryRoadDeluxe.battle_bay_tournament_open_grid_as_campaign()
   local swapped = false
   -- the first offline grid open becomes the campaign variant; every other call passes through
   local function campaign_grid(cmd)
-    return function(c, a1, a2, ...)
+    return function(c, ...)
+      local a1, a2 = ...
       if not swapped and c == @crc:CMND_OPEN_MENU_OBJECT@ and a1 == @crc:enjoy_team_select_menu@ and a2 == @crc:enjoy_team_select_menu_offline@ then
         swapped = true
         cmd(VRFW.commands.PARAM_DELETE, 357455239 --[[the offline grid parameter]])
         VictoryRoadDeluxe.battle_bay_tournament_log("grid: the campaign variant for the tournament")
-        return cmd(c, a1, @crc:enjoy_team_select_menu_campaign@, ...)
+        return VRFW.host.call_with_arg(cmd, 3, @crc:enjoy_team_select_menu_campaign@, c, ...)
       end
-      return cmd(c, a1, a2, ...)
+      return cmd(c, ...)
     end
   end
   local ok, err = pcall(VRFW.host.with_function, "funcLuaCommand", campaign_grid, WaitExecOtherMenu, @crc:enjoy_team_select_menu@,
@@ -85,7 +86,6 @@ VictoryRoadDeluxe.battle_bay_tournament.ART = 2816727436 --[[#/menu/220_img/vict
 -- Score digits atlas (a g4tx holds at most 255 sprites)
 VictoryRoadDeluxe.battle_bay_tournament.ART_NUM = 4021109445 --[[#/menu/220_img/vrfw_bracket_num/vrfw_bracket_num.g4tx]]
 VictoryRoadDeluxe.battle_bay_tournament.SPR_CROWN = @crc:victoryroaddeluxe_battle_bay_bracket_crown@
-VictoryRoadDeluxe.battle_bay_tournament.SPR_DIM = @crc:victoryroaddeluxe_battle_bay_bracket_dim@        -- the stadium dimmed under a page (one box-pool quad)
 -- Team strips in the order of config.toml [bracket_strips] names (a plate's .strip = 1-based index), drawn
 VictoryRoadDeluxe.battle_bay_tournament.SPR_STRIP = {
   @crc:victoryroaddeluxe_battle_bay_bracket_strip_red@, @crc:victoryroaddeluxe_battle_bay_bracket_strip_orange@, @crc:victoryroaddeluxe_battle_bay_bracket_strip_yellow@, @crc:victoryroaddeluxe_battle_bay_bracket_strip_green@,
@@ -108,8 +108,8 @@ VictoryRoadDeluxe.battle_bay_tournament.TXT_ON = @crc:_text_list01_on@     -- wh
 VictoryRoadDeluxe.battle_bay_tournament.TXT_OFF = @crc:_text_list01_off@   -- blue (on the light plate)
 VictoryRoadDeluxe.battle_bay_tournament.STYLE_TXT = @crc:fs_28_w_cc_2d2_001@             -- fs_28_w_cc_2d2_001: centred white, outlined (scores, titles)
 VictoryRoadDeluxe.battle_bay_tournament.C = {
-  VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, POS = @crc:CMND_SET_LAYER_LOCAL_POS@, SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, SPRITE = 558735651, PRIM_COLOR = @crc:CMND_SET_PRIM_COLOR@,
-  MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@, TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@, TEXT_STYLE = 2333948100,
+  VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, POS = @crc:CMND_SET_LAYER_LOCAL_POS@, SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, SPRITE = VRFW.commands.SET_SPRITE, PRIM_COLOR = @crc:CMND_SET_PRIM_COLOR@,
+  MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@, TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@, TEXT_STYLE = VRFW.commands.TEXT_STYLE,
 }
 -- Geometry in screen px (y down), shared with research/mods/VictoryRoadDeluxe/_tools/bbd_bracket_art.py.
 VictoryRoadDeluxe.battle_bay_tournament.G = {
@@ -118,7 +118,7 @@ VictoryRoadDeluxe.battle_bay_tournament.G = {
   -- Background panel stretched over BG_TOP ..
   BG_Y = 178, BG_H = 724, BG_TOP = 100, BG_BOTTOM = 1036,
   -- Draw priorities (higher draws in front)
-  PRIO_STADIUM = 190, PRIO_DIM = 192, PRIO_BACK = 546,
+  PRIO_BACK = 546,
 }
 -- Top menu layers hidden under the overlay.
 VictoryRoadDeluxe.battle_bay_tournament.TOP_LAYERS = {
@@ -138,7 +138,7 @@ VictoryRoadDeluxe.battle_bay_tournament_host = {
     pcall(SwapSoccerTopCommonHeaderByHeaderType, 30, t)
   end,
   header = function()
-    pcall(SwapSoccerTopCommonHeaderByHeaderType, 30, funcLuaCommand(@crc:CMND_TEXT_GET@, 3066112094))
+    pcall(SwapSoccerTopCommonHeaderByHeaderType, 30, VRFW.host.text(3066112094))
   end,
   refocus = function()
     VictoryRoadDeluxe.battle_bay_tournament_focus_campaign_row()

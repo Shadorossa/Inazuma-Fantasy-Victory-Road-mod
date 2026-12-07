@@ -1,0 +1,12 @@
+type = "VRFW.Framework.Migration"
+# The stat tackles row is hidden and off (owner 2026-12-05: «quita la opción tmbn, que no se pueda usar»; options.toml
+# row tackle_stat_duel): a value a player stored for it goes, so the row's default (off) holds for everyone.
+schema = 1
+number = 2001
+id = "VictoryRoadDeluxe.stat_tackles_row_hidden"
+description = "The hidden stat tackles row loses its stored value"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "VictoryRoadDeluxe.tackle_stat_duel"

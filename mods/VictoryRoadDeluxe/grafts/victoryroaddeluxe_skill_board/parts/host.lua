@@ -145,7 +145,7 @@ function Board.button_setup(layer, instance)
   end
   funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, BUTTON_LABEL, entry_text(e), instance)
   funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, layer, BUTTON_KEY, "", instance)
-  funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, layer, instance, 3313461902 --[[cursor]], false)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, layer, instance, @crc:cursor@, false)
 end
 
 function Board.button_press()
@@ -179,7 +179,7 @@ Board.api = {
   dock = function() return dock_number, dock_type, formation end,
   refresh = function() return Board.refresh() end,
   sound = function(name) return Board.sound(name) end,
-  text = function(id, value) return Board.text(id, value) end,
+  text = function(id, ...) return Board.text(id, ...) end,
   menu = function() return Board.MENU end,
   run_child_menu = function(menu) return Board.run_child_menu(menu) end,
   -- The training mode on the board (call it inside "press"); it answers false when its layers are not in the screen.

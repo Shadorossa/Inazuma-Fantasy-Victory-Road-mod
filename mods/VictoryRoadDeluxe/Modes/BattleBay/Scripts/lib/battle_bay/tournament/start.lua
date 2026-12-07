@@ -249,6 +249,7 @@ end
 
 function Tn.fail(why)
   Shared.FAILED = tostring(why or "?")
+  Shared.failures = Shared.failures + 1
   warn("start failed: " .. Shared.FAILED)
 end
 

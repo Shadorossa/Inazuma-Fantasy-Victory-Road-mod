@@ -1,0 +1,134 @@
+type = "VRFW.Framework.Migration"
+# The AI levels of VictoryRoadDeluxe were removed (owner 2026-12-07, docs/plans/difficulty-rebuild.md «Removed 2026-12-07»):
+# the row «Difficulty» and its stored value stay, every level plays the game's own AI. A player's config.toml overrides
+# of the removed tables and keys have no reader, so they go; the per-level CPU rates of the pass scramble and keeper
+# recovery go too (one value for every level now). The rival's power action foul multiplier moved to its own table.
+schema = 1
+number = 2101
+id = "VictoryRoadDeluxe.ai_levels_removed"
+description = "The config overrides of the removed AI levels go; the rival power action foul multiplier moves to its own table"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.VictoryRoadDeluxe.legendary_ai.power_action_foul_mult"
+to = "mods.VictoryRoadDeluxe.rival_power_action_foul.mult"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "VictoryRoadDeluxe.legendary_ai.power_action_foul_mult"
+to = "VictoryRoadDeluxe.rival_power_action_foul.mult"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.legendary_ai"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.legendary_ai_levels"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.flick_pass"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.flick_pass_levels"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.power_shot_ai"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.power_shot_levels"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.furor_awakenings.gauge_resource"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.furor_awakenings.plan_*"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.pass_scramble.cpu_miss_rates"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.pass_scramble.cpu_read_rates"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.keeper_recovery.cpu_regen_rates"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.legendary_ai"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.legendary_ai_levels"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.flick_pass"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.flick_pass_levels"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.power_shot_ai"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.power_shot_levels"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.furor_awakenings.gauge_resource"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.furor_awakenings.plan_*"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.pass_scramble.cpu_miss_rates"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.pass_scramble.cpu_read_rates"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.keeper_recovery.cpu_regen_rates"

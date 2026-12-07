@@ -5,11 +5,13 @@ type = "VRFW.Framework.Migration"
 # (in the save or in the card box) loses the Hero / Fabled copies (their level and the items they wore with them); a
 # slot without it keeps one copy (the highest level) turned into the normal card, of saved rarity 4 (Legendary, the
 # rarity every card plays as). Copies boxed while «Rarezas» was «Quitar» fold the same way. Each folded copy unlocks,
-# for free, the look of its saved rarity on the normal card (Items/CardSkins/Cards/rarity_looks.toml, fabled_look.toml):
+# for free, the look of its saved rarity on the normal card (Content/Items/CardSkins/Cards/rarity_looks.toml, fabled_look.toml):
 # red / silver / pink Hero (5 / 6 / 7) its Hero look, Fabled (8) the Diamond look, worn when the card wore none. A copy
-# the game refuses to release (VRFW [config.card_box] release_refused_attributes) is turned, never deleted. The vanilla
+# the game refuses to release (VRFW [config.card_box] release_refused_attributes) is turned, never deleted. A deleted
+# copy's team places go to the normal card, and every store a mod declares as keyed by card id (VRFW.Framework.CardStore:
+# team docks, builds, passive choices, skins, Spirit slots, move levels, career...) follows the folded cards. The vanilla
 # save (the locked slot) is never changed (docs/framework/migrations.md «The vanilla save»). The Moment
-# cards (Characters/Rarities/MomentCards) are cards of their own and are not touched.
+# cards (Features/Rarities/MomentCards) are cards of their own and are not touched.
 # The pairs were read from the v7.2.1 chara_param (cols 0 id, 1 character, 41 special_rarity): 219 game cards. The
 # Inazuma Fantasy migration 0001 (its Idol cards to the game Idol cards) runs before this one (same phase, mod id order).
 schema = 1

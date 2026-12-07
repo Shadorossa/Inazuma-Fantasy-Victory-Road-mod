@@ -1,0 +1,121 @@
+type = "VRFW.Menu"
+read_order = "Spirit"
+schema = 2
+# The miximax pair panel (CharacterReforged's pair confirmation, ported): the partner bank's miximax question shows both
+# cards, the Mix-Max glyph, the Ideal / Normal word, the passed move on the game's move plate and the stats the pair adds.
+# The panel is its own display-only screen victoryroaddeluxe_pair_panel_menu (input priority 0: the window keeps the
+# pad), opened by the general window only for a pair question and closed with it (Patches/general_window/950_pair_panel.lua;
+# drawing: victoryroaddeluxe_pair_panel_menu.lua). The engine creates every declared instance of a menu's layers when
+# the menu opens, opened by its group or not, and each one's animation takes an entry of the one global anim registry:
+# as general_window layers the panel's 75 animated instances came with every window, a plain notice too, and a full
+# registry crashed the game at nie+0x4FFA4F (player crash 2026-12-06, instance victoryroaddeluxe_pair_text_18_).
+# Every instance is placed and sized by the screen's Lua (layout in victoryroaddeluxe_pair_panel_menu.lua M.UI).
+# * victoryroaddeluxe_pair_card x2: the game's chara card of the general window (team00_01, 212 x 132 plate).
+# * victoryroaddeluxe_pair_quad x38: the game's 36 x 36 quad (cmn01_10 _icon_new01): band, glyph, 8 stat gauges and
+#   the PE gauge (track, base, gain, rule each).
+# * victoryroaddeluxe_pair_text x28: the game's list row (save01_02), only its text node, on a copied layout.
+# * victoryroaddeluxe_pair_plate x1: the game's move plate (soccer11_09), its AT number clamp lifted.
+# * victoryroaddeluxe_badge_slot2/3_pair_plate x1: the plate's badge strip (VRFW move badges, VRFW
+#   Menus/MoveBadges/move_badge_slots.toml): its second and third badges left of the plate's badge quad, hung on the
+#   plate's _pos_base01 and registered for the plate by the graft victoryroaddeluxe_move_icons.
+
+# the game's chara card of the general window
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_pair_card"
+from = "team00_01_chara_card_for_soccer"
+free = true
+remove_block = ["MenuCollisionSetting"]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_pair_quad"
+from = "cmn01_10_new_icon"
+free = true
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_pair_text"
+from = "save01_02_list_item"
+free = true
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/51_save/save01/save01_02/save01_02.g4pkm" }, values = { 1 = "common/menu/51_save/save01/victoryroaddeluxe_pair_text/victoryroaddeluxe_pair_text.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_pair_plate"
+from = "soccer11_09_formation_chara_skill"
+set = [{ parameter = "DispMaxValue", match = { 1 = 0x93171FE6 }, values = { 2 = 9999 } }]  # the AT number: 4 digit slots in the game, clamp lifted
+free = true
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+
+[[VRFW.MenuObjectSet]]
+object = "victoryroaddeluxe_pair_plate"
+add_block = [{ block = "CMenuAttachLocator" }]
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "victoryroaddeluxe_badge_slot2_pair_plate" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "victoryroaddeluxe_badge_slot3_pair_plate" }] },
+]
+
+# the game's list row (save01_02): only its text node _text_list01_on, restyled by the Lua
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_pair_text/victoryroaddeluxe_pair_text.g4pkm"
+from = "common/menu/51_save/save01/save01_02/save01_02.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_pair_text/victoryroaddeluxe_pair_text.g4pkm"
+joint = "_text_list01_on"
+translate = [-56.0, 20.0, 0.0]
+scale = [112.0, 40.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/51_save/save01/victoryroaddeluxe_pair_text/victoryroaddeluxe_pair_text.g4pkm"
+joint = "_text_list01_off"
+translate = [-56.0, 20.0, 0.0]
+scale = [112.0, 40.0, 1.0]
+
+# The panel's screen: every layer opens and closes with it (its layer group); the script parks each instance hidden at
+# its setup and draws it once the window says where it stands.
+# Registry column c6 = 4 as the game's windows (general_window, help_window, star_group_window, skill_learning_window)
+# and chara_model_only_view_menu, not the screens' 9: a screen's layers (c6 9) draw under every general window layer
+# whatever their draw priority (owner 2026-12-07: the panel's cards at the window's 880 + 5 drew behind the band and
+# its dim, cut at the band's top edge). With 4 the panel's priorities are ordered against the window's own.
+[[VRFW.MenuScreen]]
+name = "victoryroaddeluxe_pair_panel_menu"
+like = "language_option_menu"
+set = { priority = 0, c6 = 4 }
+base = "chara_model_only_view_menu"
+script = "victoryroaddeluxe_pair_panel_menu.lua"
+
+# The glyph (icon_common), the gauge fills (the player page's atlas), the band and the rule (Images/pair_panel), the
+# gauge track (team13_16), the move plate's sprites (soccer11_09, localised) and the card fill's atlases (the general
+# window's own: rarity, element and role icons, level digits).
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "victoryroaddeluxe_pair_card", object = "victoryroaddeluxe_pair_card", count = 2 },
+    { layer = "victoryroaddeluxe_pair_quad", object = "victoryroaddeluxe_pair_quad", count = 38 },
+    { layer = "victoryroaddeluxe_pair_text", object = "victoryroaddeluxe_pair_text", count = 28 },
+    { layer = "victoryroaddeluxe_pair_plate", object = "victoryroaddeluxe_pair_plate", count = 1 },
+    { layer = "victoryroaddeluxe_badge_slot2_pair_plate", object = "vrfw_badge_slot2_plate", count = 1, align = [1, 8], scale = 0.2 },
+    { layer = "victoryroaddeluxe_badge_slot3_pair_plate", object = "vrfw_badge_slot3_plate", count = 1, align = [1, 8], scale = 0.2 },
+]
+resources = [
+    "#/menu/200_icon/15_icon_common/icon_common.g4tx",
+    "#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx",
+    "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_pair_panel.g4tx",
+    "#/menu/102_team/team13/team13_16/team13_16.g4tx",
+    "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx",
+    "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx",
+    "#/menu/200_icon/05_icon_rarity/<LG>/icon_rarity.g4tx",
+    "#/menu/200_icon/100_num/num_menu01.g4tx",
+    "#/menu/200_icon/100_num/num_menu02.g4tx",
+]
+group_base = [
+    { layer = "victoryroaddeluxe_pair_card", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_pair_quad", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_pair_text", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_pair_plate", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_badge_slot2_pair_plate", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_badge_slot3_pair_plate", flags = [0, 1, 0, 0, 1, 0] },
+]
+group = [
+    { group = "victoryroaddeluxe_pair_panel_menu", flags = [1], slice = [0, 6] },
+]

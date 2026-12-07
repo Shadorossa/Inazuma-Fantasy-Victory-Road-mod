@@ -88,10 +88,13 @@ do
     return back(a1, ...)
   end })
 
-  -- The badge's retail setup, then the running run's next match over it.
+  -- The badge's retail setup, then the running run's next match over it. The overlay's input anchor opens with the menu
+  -- (its layer group) and takes no focus until the overlay opens.
   Wrap("VictoryRoadDeluxe.battle_bay_tournament_top_wraps", "OnSetupLayer", { around = function(setup_layer, a1, a2, ...)
     local r = table.pack(setup_layer(a1, a2, ...))
-    if a1 == VictoryRoadDeluxe.battle_bay_tournament.BADGE then
+    if a1 == VictoryRoadDeluxe.battle_bay_tournament.ANCHOR and not VictoryRoadDeluxe.battle_bay_tournament_state.open then
+      funcLuaMenuCommand(@crc:CMND_SET_ENABLE_CTRL_FOCUS@, a1, false)
+    elseif a1 == VictoryRoadDeluxe.battle_bay_tournament.BADGE then
       local ok, err = pcall(VictoryRoadDeluxe.battle_bay_tournament_next_badge, VictoryRoadDeluxe.battle_bay_tournament_info(), a2)
       if not ok then
         VictoryRoadDeluxe.battle_bay_tournament_log("badge error", tostring(err))

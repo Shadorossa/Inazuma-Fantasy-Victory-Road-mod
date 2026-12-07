@@ -7,6 +7,7 @@ local POS_ANY = Shared.POS_ANY
 local POS_GK = Shared.POS_GK
 local POS_DF = Shared.POS_DF
 local STAFF = Shared.STAFF
+local persons_by_pos = Shared.persons_by_pos
 
 local function validate(pool)
   if pool.team == 0 then
@@ -28,16 +29,12 @@ local function validate(pool)
       return "slot " .. s.slot .. " position " .. s.pos
     end
   end
+  local staff_have = persons_by_pos(pool.staff or {})
   for _, kind in ipairs({ STAFF.coach, STAFF.manager }) do
-    local need, have = 0, 0
+    local need, have = 0, staff_have[kind] or 0
     for _, s in ipairs(pool.slots) do
       if s.pos == kind then
         need = need + 1
-      end
-    end
-    for _, p in ipairs(pool.staff or {}) do
-      if p.pos == kind then
-        have = have + 1
       end
     end
     if need > 0 and have < need - 1 + CANDIDATES then
@@ -52,32 +49,23 @@ local function validate(pool)
       return "starter slot " .. k .. " without a position"
     end
   end
-  local ids, charas = {}, {}
+  local ids = {}
   for _, p in ipairs(pool.players) do
     if p.param == 0 or ids[p.param] then
       return "player " .. VRFW.ids.hex_text(p.param) .. " twice or zero"
     end
     ids[p.param] = true
-    if p.chara ~= 0 then
-      if charas[p.chara] then
-        return "character " .. VRFW.ids.hex_text(p.chara) .. " twice (player " .. VRFW.ids.hex_text(p.param) .. ")"
-      end
-      charas[p.chara] = true
-    end
     if p.pos < POS_GK or p.pos > POS_DF then
       return "player " .. VRFW.ids.hex_text(p.param) .. " position " .. p.pos
     end
   end
+  -- the places count persons: the versions of one person fill one place
+  local have_by, persons = persons_by_pos(pool.players)
   for pos = POS_GK, POS_DF do
-    local need, have = 0, 0
+    local need, have = 0, have_by[pos] or 0
     for _, s in ipairs(pool.slots) do
       if s.pos == pos then
         need = need + 1
-      end
-    end
-    for _, p in ipairs(pool.players) do
-      if p.pos == pos then
-        have = have + 1
       end
     end
     if need > 0 and have < need - 1 + CANDIDATES then
@@ -90,8 +78,8 @@ local function validate(pool)
       field = field + 1
     end
   end
-  if #pool.players < field - 1 + CANDIDATES then
-    return #pool.players .. " players for " .. field .. " picks"
+  if persons < field - 1 + CANDIDATES then
+    return persons .. " persons for " .. field .. " picks"
   end
   return nil
 end

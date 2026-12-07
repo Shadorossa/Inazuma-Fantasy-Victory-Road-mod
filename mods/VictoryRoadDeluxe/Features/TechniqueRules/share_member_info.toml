@@ -1,0 +1,12 @@
+type = "VRFW.Share.MemberInfo"
+# Each member of an exported team file and the player of a player file carry his card's special move levels (Features/TechniqueRules/Scripts/hissatsu_levels.lua,
+# VictoryRoadDeluxe.MoveLevels): information only, an import never writes or raises a level.
+schema = 1
+
+[[add]]
+id = "move_levels"
+kinds = ["team", "player"]
+field = "VictoryRoadDeluxe.move_levels"
+provide = "MoveLevels"
+# what a team member converted from a team file takes (share-files.md «Team files»)
+member = { move_grades = "." }

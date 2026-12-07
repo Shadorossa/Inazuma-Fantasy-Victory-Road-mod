@@ -35,13 +35,13 @@ tiles = { type = "strings", required = true, doc = "the ids of the chain's match
 
 [add.entry.Difficulty]
 entry_table = "VictoryRoadDeluxe.SuperVictoryRoad.Difficulty"
-doc = "one difficulty of every level: picked when a run starts, kept until the run ends"
+doc = "one difficulty of every level: a chip of the screen picked before a run starts, kept until the run ends"
 unique = "id"
 id = { type = "name", required = true, doc = "the difficulty's id (a-z 0-9 _), what a mission's `difficulty` names" }
 order = { type = "int", default = 100, doc = "its place among the choices (lowest first)" }
 rank = { type = "int", default = 1, doc = "a clear at this rank completes the clear missions of every difficulty of this rank or lower" }
 title = { type = "string", required = true, doc = "the text key of its name" }
-question = { type = "string", default = "", doc = "the text key of the run's start question at this difficulty (%s = the level's name; empty: the name)" }
+hint = { type = "string", default = "", doc = "the text key of the short line under its chip on the screen: what it changes (the rival AI) and which missions it opens" }
 friendly = { type = "string", required = true, doc = "the VRFW.Match.Friendly id its matches play (its `options` fix the rival AI level)" }
 
 [add.entry.Mission]
@@ -50,7 +50,7 @@ doc = "one mission of a level: paid once per save slot, in Challenge tokens, whe
 level = { type = "string", required = true, ref = "entry:SuperVictoryRoad", doc = "the level's id" }
 id = { type = "name", required = true, doc = "the mission's id (a-z 0-9 _): its paid mark in the save slot" }
 order = { type = "int", default = 100, doc = "its place in the screen's list (lowest first)" }
-text = { type = "string", required = true, doc = "the text key of its line (%d = its value)" }
+text = { type = "string", required = true, doc = "the text key of its line ({1} = its value)" }
 tokens = { type = "int", required = true, min = 1, doc = "the Challenge tokens it pays" }
 kind = { type = "string", values = ["clear", "conceded_at_most", "scored_at_least", "boss_won_by"], required = true, doc = "clear: the run cleared; conceded_at_most: the run cleared with at most `value` goals against in all; scored_at_least: with at least `value` goals for in all; boss_won_by: the boss beaten by `value` goals or more" }
 difficulty = { type = "string", default = "", doc = "the lowest difficulty (by rank) the run must be played on (empty: any)" }

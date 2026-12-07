@@ -82,7 +82,6 @@ local TXT = {
 local UNKNOWN = "???"
 local DATE_FMT = "%02d/%02d/%04d"
 local TEAM_KEY = 2098149555          -- menu_text id of a team name = (team id + TEAM_KEY) mod 2^32
-local CMD_TEXT_GET = @crc:CMND_TEXT_GET@          -- CMND_TEXT_GET (text id) -> string of the game's language
 
 local MENU = @crc:inarogue_album_menu@
 local KEY_RESULT = 4152609444
@@ -112,15 +111,15 @@ local L_CURSOR = @crc:cmn05_01_cursor@     -- cmn05_01_cursor (hidden: the glow 
 local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  -- mainmenu01_06_base_button_guide
 local L_BTN = @crc:mainmenu01_07_button_guide@           -- mainmenu01_07_button_guide
 local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        -- mainmenu01_10_return_arrow_button_guide
-local L_BOOK = 4224974546
+local L_BOOK = @crc:rogue_album_book@
 local L_SLOT = 367115979
-local L_PLATE = 1219318468
+local L_PLATE = @crc:rogue_album_plate@
 local L_EMBLEM = 1714943796
 local L_TEXT = 196999716
 local L_OVER = 219364853
 local L_LEAF = 2138086987
 local L_INFO_BG = 1283297728
-local L_INFO = 4223626420
+local L_INFO = @crc:rogue_album_info@
 Tabs.L_BACK = 3558956955       -- inarogue_album_back x42: the rarity card base of an item / team sticker
 Tabs.L_ICON = 3699095415       -- inarogue_album_icon x42: the item icon / team crest on it
 local BOOK_LAYERS = {[L_BOOK] = 1, [L_SLOT] = 42, [L_PLATE] = 14, [L_EMBLEM] = 8,
@@ -158,8 +157,8 @@ local CARD_CURSOR2 = 1967169874
 local MARK_SCALE_X, MARK_SCALE_Y = 2.0 * G.PANEL_S, 1.0 * G.PANEL_S
 
 local C = {
-  TEXT = 1083631230,          -- CMND_SET_MENU_TEXT_STRING (layer, node, string, idx)
-  TEXT_VISIBLE = 1505208242,  -- CMND_SET_MENU_TEXT_VISIBLE (layer, text, visible, idx)
+  TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,          -- CMND_SET_MENU_TEXT_STRING (layer, node, string, idx)
+  TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@,  -- CMND_SET_MENU_TEXT_VISIBLE (layer, text, visible, idx)
   MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,  -- (layer, mesh, bool, idx)
   LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,  -- (layer, idx, bool)
   LOAD_TEX = @crc:CMND_LOAD_MENU_RES_TEXTURE@,       -- CMND_LOAD_MENU_RES_TEXTURE (path)
@@ -178,11 +177,11 @@ local FN = {
   SORT = 1628614593, UP = 840681063, DOWN = 751422936, LEFT = 1246870155,
   RIGHT = 2381967499, PAGE_PREV = 2459259182, PAGE_NEXT = 710461767,
   TEAM_PREV = 3299916175, TEAM_NEXT = 2088575462,
-  TAB_NEXT = 562489717,       -- crc32("inarogue_album_tab_next"): CMD_FUNC3, the next collection tab
+  TAB_NEXT = @crc:inarogue_album_tab_next@,       -- crc32("inarogue_album_tab_next"): CMD_FUNC3, the next collection tab
 }
 local G_SORT, G_PAGE, G_TEAM = 1844975998, 884337385, 2058233886
 local I_FUNC2, I_R1, I_R2 = 2387151820, 1596629152, 3487556099
-local K_FUNC2, K_R1, K_R2 = @crc:CMD_FUNC2@, @crc:CMD_FUNCR1@, 2704260807
+local K_FUNC2, K_R1, K_R2 = @crc:CMD_FUNC2@, @crc:CMD_FUNCR1@, @crc:CMD_FUNCR2@
 Tabs.I_FUNC3, Tabs.K_FUNC3 = 3794706590 --[[<CMD_FUNC3>: Y on a pad, V on the keyboard]], @crc:CMD_FUNC3@
 local SE_OK, SE_BACK = @crc:sy0000@, @crc:sy0006@
 local SE_PAGE = @crc:sy0000@
@@ -207,14 +206,14 @@ local CARD_HIDE = {@crc:_icon_lock01@, @crc:_icon_card01@, @crc:_leader_base01@,
                    @crc:_gtxt_leader01@, @crc:_icon_captain01@, @crc:_icon_chr_grayout01@,
                    @crc:_basara_avatar_l01@, @crc:_icon_synergy_l01@, @crc:_icon_synergy_l02@,
                    @crc:_icon_ai_role_dmy01@, @crc:_icon_chr_focus_l01@,
-                   960763094, 2508362790, 775876763,
-                   2197319787, @crc:_icon_chr_focus_s01@}
+                   @crc:_seasonal_frame_l01@, @crc:_avatar_frame_l01@, @crc:_seasonal_frame_s01@,
+                   @crc:_avatar_frame_s01@, @crc:_icon_chr_focus_s01@}
 local CARD_FACE = @crc:_icon_chr_dmy_l01@   -- portrait mesh: hidden until its texture is in (VRFW.paint.loaded)
 local FACE_PAINT = "VictoryRoadDeluxe.inarogue_album.face"   -- the paint id of a card's portrait wait
 local CMD_CARD_APPLY = 3810560722
-local ROW_MESHES = {3025401186, 486732393, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, 1516082254, 3292070381, @crc:_list_icon_dmy_s01_ok@}  -- anchor row
-local CARD_LV_MESHES = {1343488901, 1198450632, 1451641049, 3482261859,
-                        1107078292, 3639999790}
+local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@, @crc:_list_icon_dmy_s01_ok@}  -- anchor row
+local CARD_LV_MESHES = {@crc:_gtxt_lv_l01@, @crc:_gtxt_lv_s01@, @crc:_num_chr_dmy_l01@, @crc:_num_chr_dmy_l02@,
+                        @crc:_num_chr_dmy_s01@, @crc:_num_chr_dmy_s02@}
 local CARD_LV_PRIMS = {"num_chr_l01", "num_chr_s01", "num_chr_l01_q", "num_chr_s01_q", "num_chr_l01_gray",
                        "num_chr_s01_gray", "num_chr_l01_cup", "num_chr_s01_cup", "num_chr_l01_basara", "num_chr_s01_basara"}
 local CARD_NAME = @crc:_text_chr01@
@@ -237,7 +236,7 @@ local scene = {quad = {}, text = {}, card = {}}   -- what every free instance / 
 local card_ready = {}
 local flip = nil          -- page turn in progress {frame, dir, target, sel}
 local ready = false
-local open_guard = 20           -- frames (reset to 20 in OnInit)
+local open_guard = VRFW.key_repeat.wait(20)   -- 20 frames at 60 fps of real time (reset in OnInit)
 local closing = false
 local emb_pending = {}
 
@@ -254,8 +253,7 @@ local Ptr = VRFW.pointer.new()
 
 -- a menu_text row in the game's language ("" when missing)
 local function T(t)
-  local s = Call(CMD_TEXT_GET, t[1])
-  return type(s) == "string" and s or ""
+  return VRFW.host.text(t[1])
 end
 
 --@lib vrfw_menu_kit.lua#Pct
@@ -313,35 +311,28 @@ local function PageRows(p)
   return r
 end
 
-local function TeamName(tid, es)
+local function TeamName(tid)
   if tid == 0 then
     return T(TXT.others)
   end
-  local s = Call(CMD_TEXT_GET, VRFW.ids.unsigned(tid + TEAM_KEY))
-  if type(s) == "string" and s ~= "" then
-    return s
-  end
-  return es
+  return VRFW.host.text(VRFW.ids.unsigned(tid + TEAM_KEY))
 end
 
--- a text row by its key string (crc32 of the key), else `fallback`
-function Tabs.TK(key, fallback)
-  if type(key) == "string" and key ~= "" then
-    local s = Call(CMD_TEXT_GET, CRC32(key))
-    if type(s) == "string" and s ~= "" then
-      return s
-    end
+-- a text row by its key string; "" for no key
+function Tabs.TK(key)
+  if type(key) ~= "string" or key == "" then
+    return ""
   end
-  return fallback
+  return VRFW.host.text(key)
 end
 
 -- Draws a section of the Objetos / Equipos tab (op 2).
 function Tabs.collection_section(s)
-  local ok, n, found, page, key_text, title, icon = Call(RL.COLLECTION, 2, tab, s)
+  local ok, n, found, page, key_text, _, icon = Call(RL.COLLECTION, 2, tab, s)
   if ok ~= true then
     return nil
   end
-  return {count = Int(n), page = Int(page), title = Tabs.TK(key_text, type(title) == "string" and title or "?"),
+  return {count = Int(n), page = Int(page), title = Tabs.TK(key_text),
           a = Int(found), b = Int(n), icon = type(icon) == "string" and icon or ""}
 end
 
@@ -355,14 +346,14 @@ local function Section(s)
     sec_cache[s] = c
     return c
   end
-  local ok, key, n, sowned, page, towned, tcount, tid, emblem, name = Call(RL.ALBUM, 9, order, s)
+  local ok, key, n, sowned, page, towned, tcount, tid, emblem = Call(RL.ALBUM, 9, order, s)
   if ok ~= true then
     return nil
   end
   c = {key = Int(key), count = Int(n), sowned = Int(sowned), page = Int(page), towned = Int(towned),
-       tcount = Int(tcount), tid = Int(tid), emblem = Int(emblem), es = type(name) == "string" and name or "?"}
+       tcount = Int(tcount), tid = Int(tid), emblem = Int(emblem)}
   if TEAM_ORDERS[order] then
-    c.title, c.a, c.b = TeamName(c.tid, c.es), c.towned, c.tcount
+    c.title, c.a, c.b = TeamName(c.tid), c.towned, c.tcount
   elseif order == 1 then
     c.title, c.a, c.b = VRFW.text_fold.fill_template(T(TXT.sec_tier), c.key), c.sowned, c.count
   elseif order == 4 then
@@ -377,7 +368,7 @@ end
 function Tabs.collection_entry(i)
   if tab == Tabs.TAB_ITEMS then
     local ok, found, number, key, tier, max_level, price, arch1, arch2, arch_key, arch_name, icon, count, first,
-      rarity_key, rarity = Call(RL.COLLECTION, 3, tab, i)
+      rarity_key = Call(RL.COLLECTION, 3, tab, i)
     if ok ~= true then
       return nil
     end
@@ -387,9 +378,9 @@ function Tabs.collection_entry(i)
                arch2 = type(arch2) == "string" and arch2 or "", icon = type(icon) == "string" and icon or "",
                count = Int(count), first = Int(first), name = UNKNOWN, desc = ""}
     if e.owned then
-      e.name = Tabs.TK("VictoryRoadDeluxe.InaRogue.rogue_item_" .. key .. "_name", key)
-      e.desc = Tabs.TK("VictoryRoadDeluxe.InaRogue.rogue_item_" .. key .. "_desc", "")
-      e.rarity_name = Tabs.TK(rarity_key, type(rarity) == "string" and rarity or "-")
+      e.name = Tabs.TK("VictoryRoadDeluxe.InaRogue.rogue_item_" .. key .. "_name")
+      e.desc = Tabs.TK("VictoryRoadDeluxe.InaRogue.rogue_item_" .. key .. "_desc")
+      e.rarity_name = Tabs.TK(rarity_key)
     end
     return e
   end
@@ -1215,7 +1206,7 @@ function OnInit()
   order, spread, sel, flip = 0, 0, -1, nil
   tab, tab_place = Tabs.TAB_PLAYERS, {}
   closing, ready = false, false
-  open_guard = 20
+  open_guard = VRFW.key_repeat.wait(20)
   ReadBook()
   if book.count > 0 then
     sel = 0
@@ -1223,23 +1214,17 @@ function OnInit()
   Log("open", has_loader, "pages", book.pages, "cards", book.count, "owned", book.owned, "of", book.total)
 end
 
+--@lib victoryroaddeluxe_inarogue_screen.lua#Header
+--@lib victoryroaddeluxe_inarogue_screen.lua#RowAnchor
+
 function OnSetupLayer(a1, a2)
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx]], @crc:_header_gtxt_title02_01@, @crc:icon_header_main_dmy01@, @crc:icon_header_sub_dmy01@, @crc:mode_base01@, @crc:_header_gtxt_title02_01@, @crc:_icon_header_main_dmy01@, @crc:_icon_header_sub_dmy01@, @crc:_mode_base_dmy01@)
-    SwapSoccerTopCommonHeaderMenuModeIconTexture(@crc:mode_base02@)
-    UpdateHeader(3586861540)
+    SetupRogueHeader(a1)
     funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, 359090089 --[[#/menu/220_img/rogue/rogue_mode.g4tx]], 3611235591 --[[rogue_mode_plate: INAROGUE's phoenix plate]], @crc:mode_base01@, 0, 0)
     funcLuaMenuCommand(C.TEXT, a1, @crc:_text_sub_title02@, T(TXT.title))
     OpenBookLayers()
   elseif a1 == L_ROW then
-    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_list01_on@, "", a2)
-    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_list01_off@, "", a2)
-    funcLuaMenuCommand(C.TEXT_VISIBLE, a1, @crc:_text_list01_on@, false, a2)
-    funcLuaMenuCommand(C.TEXT_VISIBLE, a1, @crc:_text_list01_off@, false, a2)
-    for _, m in ipairs(ROW_MESHES) do
-      funcLuaMenuCommand(C.MESH_VISIBLE, a1, m, false, a2)
-    end
-    funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, CUR, false)
+    BlankRowAnchor(a1, a2)
   elseif a1 == L_WINBASE then
     funcLuaMenuCommand(C.MESH_VISIBLE, a1, N_ARROW, false, 0)
     funcLuaMenuCommand(C.ATTACH_TRACE, a1, 0, WIN_LABEL, true)
@@ -1358,7 +1343,7 @@ function OnEnter(a1, a2)
 end
 
 function OnBack(a1)
-  if not ready or open_guard > 0 then
+  if not ready or not open_guard:over() then
     return 1                      -- the opening input (see open_guard)
   end
   funcLuaCommand(C.SE, SE_BACK)
@@ -1382,7 +1367,7 @@ local function PollPointer()
     Ptr.rect(Tabs.tab_x(t) - Tabs.TAB_W / 2, G.IY + Tabs.TAB_Y - Tabs.TAB_H / 2, Tabs.TAB_W, Tabs.TAB_H, "tab" .. t)
   end
   local ev = Ptr.poll()
-  if flip ~= nil or closing or not ready or open_guard > 0 then
+  if flip ~= nil or closing or not ready or not open_guard:over() then
     return
   end
   if type(ev.hover) == "number" and slot_pos[ev.hover] ~= nil and slot_pos[ev.hover] ~= sel then
@@ -1411,8 +1396,8 @@ end
 -- (VRFW.layer_pulse), the card flip animates while it runs.
 function Step()
   -- The open guard counts down first.
-  if ready and open_guard > 0 then
-    open_guard = open_guard - 1
+  if ready then
+    open_guard:start()
   end
   if ready then
     StepPoll(PollPointer)

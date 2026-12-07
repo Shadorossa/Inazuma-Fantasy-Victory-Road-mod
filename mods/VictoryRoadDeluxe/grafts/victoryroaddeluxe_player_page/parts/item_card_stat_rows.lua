@@ -45,19 +45,10 @@
           bonus[g] = G.signed_stat(now[G.STAT[g] + 1])
         end
       end
-      -- « / +N» after the item's «+25»: only the points the active bonuses add to the row (affinity, set tiers: the VRFW
-      -- equipment bonus the match adds), never the worn items' own stats (owner 2026-11-30: «solo el número que suman
-      -- los bonificadores»; it was the equipment's whole add since 2026-11-28).
-      local equip = nil
-      if bonus ~= nil then
-        for g = 1, 8 do
-          if bonus[g] ~= 0 then
-            equip = equip or {}
-            equip[g] = bonus[g]
-          end
-        end
-      end
-      G.rowEquip = equip
+      -- The row label «+own / +bonus» adds up to what the focused item gives the row (owner 2026-12-04): its own stat
+      -- (G.rowItemStat) and the bonus points it brings into its slot, its affinity and the set tiers it completes
+      -- (G.rowEquip: the bonus with it worn minus the bonus with the slot empty).
+      local itemStat, equip = nil, nil
       -- The item's total per stat is its stats plus the bonus points it brings into its slot, as the header boxes show.
       local total = nil
       if item ~= nil and item ~= 0 and G.item_card_on() and IC.rows ~= false then
@@ -69,14 +60,15 @@
           if empty ~= nil and with ~= nil then
             brings = G.signed_stat(with[si + 1]) - G.signed_stat(empty[si + 1])
           end
-          local own = ItemStat(item, si) + brings
+          local stat = ItemStat(item, si)
+          local own = stat + brings
           local d = own
           if base ~= nil then
             local change = 0
             if now ~= nil and with ~= nil then
               change = G.signed_stat(with[si + 1]) - G.signed_stat(now[si + 1])
             end
-            d = ItemStat(item, si) - ItemStat(base, si) + change
+            d = stat - ItemStat(base, si) + change
           end
           for g = 1, 8 do
             if G.STAT[g] == si then
@@ -88,11 +80,19 @@
                 total = total or {}
                 total[g] = own
               end
+              if stat ~= 0 then
+                itemStat = itemStat or {}
+                itemStat[g] = stat
+              end
+              if brings ~= 0 then
+                equip = equip or {}
+                equip[g] = brings
+              end
             end
           end
         end
       end
-      G.rowTotal = total
+      G.rowTotal, G.rowItemStat, G.rowEquip = total, itemStat, equip
       -- A stat shown at the game's minimum 1 can be below it (a drained stat); G.vals hold the bonus points too.
       local raw = nil
       local page = VictoryRoadDeluxe.page
@@ -136,7 +136,7 @@
         local c = change ~= nil and change[g] or nil
         local value = shown ~= nil and shown[g] or (G.vals[g] or 0)
         local key = tostring(c) .. "/" .. tostring(value)
-        if key ~= G.rowMarkKey[g] and Exists(G.NUM) and Cmd(C.IS_OPEN, G.NUM, g - 1) == true then
+        if key ~= G.rowMarkKey[g] and Exists(G.NUM) and Opened(G.NUM, g - 1) == true then
           local k = G.GROUP_ROW[g]
           local gs, ga = G.gain_sprite(k)
           Cmd(VRFW.commands.SET_SPRITE, G.BAR, ga, gs, G.GG.SLOT_GAIN_QUAD, 0, k)
@@ -165,7 +165,7 @@
     -- Hides the icon layer's instances first..last that no part uses; false while the layer loads.
     local function HideUnused(L, first, last)
       for i = first, last do
-        if Cmd(C.IS_OPEN, L, i) == true then
+        if Opened(L, i) == true then
           Cmd(C.VIS, L, i, false)
         end
       end
@@ -201,12 +201,22 @@
       if not done then G.layoutWaits = true end   -- drawn again at the next layout pass while its layer loads
     end
 
-    -- Draws the delta labels on the icon layer's instances after the page icons, as small texts.
-    function G.item_card_delta_labels(label)
+    -- The text of a signed number: «+N» or «-N».
+    local function Signed(n)
+      return (n < 0 and "-" or "+") .. tostring(math.abs(n))
+    end
+
+    -- Draws each row's label «+own / +bonus» on the icon layer's instances after the page icons, as small texts: the
+    -- focused item's own stat (G.rowItemStat) in green / red, then the bonus points it brings (G.rowEquip) in the served
+    -- theme's contrast colour (label.equip_colour; without a theme the game's ink tag label.equip); a zero part is left
+    -- out. `shown` nil hides them (no item preview).
+    function G.item_card_delta_labels(shown)
       local L, S, R = G.EQ_ICON, IC.set_icons, IC.row_mark
+      local own = shown ~= nil and G.rowItemStat or nil
+      local bonus = shown ~= nil and G.rowEquip or nil
       local parts = {}
       for g = 1, 8 do
-        parts[g] = tostring(label ~= nil and label[g] or "") .. "/" .. tostring(G.rowEquip ~= nil and G.rowEquip[g] or "")
+        parts[g] = tostring(own ~= nil and own[g] or "") .. "/" .. tostring(bonus ~= nil and bonus[g] or "")
       end
       local key = table.concat(parts, "|")
       if key == G.labelKey or not Exists(L) then
@@ -215,32 +225,36 @@
       local k = S.page_instances or S.instances
       local last = (R.delta.first or S.instances) - 1
       local done = true
+      local rgb = G.item_card_theme_rgb(R.label.equip_colour)
+      local st = IC.effect.styles.white
       for g = 1, 8 do
-        local v = label ~= nil and label[g] or nil
-        if v ~= nil and v ~= 0 and k <= last then
+        local v = own ~= nil and own[g] or nil
+        local n = bonus ~= nil and bonus[g] or nil
+        if (v ~= nil or n ~= nil) and k <= last then
           local row = G.GROUP_ROW[g]
           local col, r = math.floor(row / 4), row % 4
           -- The bars' origin (the chart base at G.CHART_AT), as the delta segments.
           local x = G.CHART_AT[1] + G.ROW_X0[col] + R.label.dx
           local y = G.CHART_AT[2] - G.ROW_Y[r] + R.label.dy
-          local change = (v > 0 and "+" or "-") .. tostring(math.abs(v))
-          local text = (v > 0 and R.label.plus or R.label.minus) .. change .. "[C]"
-          done = G.item_card_icon_slot(k, x, y, "text", {text = text, style = "white", scale = R.label.scale}) and done
-          k = k + 1
-          -- « / +N»: the points the row's active bonuses add (G.rowEquip), its own text right after the change, in the
-          -- served theme's contrast colour (label.equip_colour); without a theme the game's ink tag label.equip.
-          local n = G.rowEquip ~= nil and G.rowEquip[g] or nil
-          if n ~= nil and k <= last then
-            local add = "/ " .. (n < 0 and "-" or "+") .. tostring(math.abs(n))
-            local rgb = G.item_card_theme_rgb(R.label.equip_colour)
-            local st = IC.effect.styles.white
-            local w = tonumber((VRFW.host.menu_command(@crc:CMND_GET_MENU_TEXT_RECT_SIZE@, IC.layer, 0, st.node, change)))
+          if v ~= nil then
+            local text = Signed(v)
+            local value = {text = (v > 0 and R.label.plus or R.label.minus) .. text .. "[C]", style = "white", scale = R.label.scale}
+            done = G.item_card_icon_slot(k, x, y, "text", value) and done
+            k = k + 1
+          end
+          if v ~= nil and n ~= nil then
+            -- The bonus part starts right after the own part.
+            local text = Signed(v)
+            local w = tonumber((VRFW.host.menu_command(@crc:CMND_GET_MENU_TEXT_RECT_SIZE@, IC.layer, 0, st.node, text)))
             if w == nil or w <= 0 then
-              w = #change * st.char_px
+              w = #text * st.char_px
             end
-            local x2 = x + (w + R.label.equip_gap) * R.label.scale
+            x = x + (w + R.label.equip_gap) * R.label.scale
+          end
+          if n ~= nil and k <= last then
+            local add = (v ~= nil and "/ " or "") .. Signed(n)
             local value = {text = rgb ~= nil and add or (R.label.equip .. add .. "[C]"), style = "white", scale = R.label.scale, rgb = rgb}
-            done = G.item_card_icon_slot(k, x2, y, "text", value) and done
+            done = G.item_card_icon_slot(k, x, y, "text", value) and done
             k = k + 1
           end
         end

@@ -1,0 +1,55 @@
+type = "VRFW.Menu"
+read_order = "Spirit"
+schema = 2
+# The partner plate on the player bank's cards: a card locked as the partner of a Mix pair wears its system's plate
+# (Characters/Pairings: badge_sprite, badge_text), drawn by Features/Spirit/Patches/bank_badge/950_partner_badge.lua.
+# * Layer `victoryroaddeluxe_partner_badge`, one instance per bank card (chara_bank_menu, chara_bank_menu_for_search),
+#   hidden at open like the retail check mark; card instance i carries plate instance i through the card object's attach
+#   row of the check mark (`team00_01_p4_check_mark`), copied for this layer.
+# * Object: the retail kizuna plate (team11_05_kizuna_trans_plate: one plate quad, one text node, no touch area) on a
+#   copied layout sized for a small card: plate 80 x 26 centred on the card's top edge, text box 72 x 24 (white, dark
+#   outline, centred). Drawn over the card (priority 654; card 652, check mark 653).
+# * The Lua swaps the plate quad's sprite (slot kizuna_base01 of team11_05.g4tx) for the system's sprite
+#   (Images/partner_badges, served by Sprites/partner_badges.toml).
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/victoryroaddeluxe_partner_badge/victoryroaddeluxe_partner_badge.g4pkm"
+from = "common/menu/102_team/team11/team11_05/team11_05.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/victoryroaddeluxe_partner_badge/victoryroaddeluxe_partner_badge.g4pkm"
+joint = "_kizuna_base01"
+translate = [-40.0, 65.0, 0.0]
+scale = [80.0, 26.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/victoryroaddeluxe_partner_badge/victoryroaddeluxe_partner_badge.g4pkm"
+joint = "_text_plate01"
+translate = [-36.0, 64.0, 0.0]
+scale = [72.0, 24.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_partner_badge"
+from = "team11_05_kizuna_trans_plate"
+priority = 654
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/team11_05/team11_05.g4pkm" }, values = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_partner_badge/victoryroaddeluxe_partner_badge.g4pkm" } },
+    { parameter = "_text_plate01", values = { 1 = 0x73C0E406 } },   # text style fs_22_w_cc_2d2_001_nr_sclw
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team11/team11_05/team11_05.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/victoryroaddeluxe_partner_badge/victoryroaddeluxe_partner_badge.g4pkm" } } },
+]
+
+# Card instance i carries plate instance i: the check mark's attach row (attach id, joint, layer) copied for the plate layer.
+[[VRFW.MenuObjectSet]]
+object = "team00_01_chara_card_for_list"
+copy = [{ parameter = "NullLayerIndexName", match = { 3 = 0x01D1DDB0 }, values = { 1 = 0x0D438292, 3 = 0x0D438292 } }]   # team00_01_p4_check_mark -> victoryroaddeluxe_partner_badge
+
+# The layer in both banks (72 instances: Basic QOL's 8-column grid; the retail grid uses 54).
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+add_layer = { name = "victoryroaddeluxe_partner_badge", object = "victoryroaddeluxe_partner_badge", count = 72, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu", flags = [0, 0, 0, 0, 1, 0], after = "team00_01_p4_check_mark" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu_for_search"
+add_layer = { name = "victoryroaddeluxe_partner_badge", object = "victoryroaddeluxe_partner_badge", count = 72, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu_for_search", flags = [0, 0, 0, 0, 1, 0], after = "team00_01_p4_check_mark" }] }

@@ -20,7 +20,7 @@ local PAGE_AVATARS = "avatars"
 local PAGES = {[PAGE_AVATARS] = true}
 
 local MENU = @crc:inarogue_shop_menu@
-local KEY_RESULT = 3345670152     -- crc32("Tienda"): 0 back
+local KEY_RESULT = @crc:Tienda@     -- crc32("Tienda"): 0 back
 
 local RL = {
   LIST = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_AVATAR_LIST@,
@@ -90,9 +90,9 @@ local C = {
   LOAD_TEX = @crc:CMND_LOAD_MENU_RES_TEXTURE@,
   ATTACH_TRACE = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@,
   OPEN_LAYER = @crc:CMND_OPEN_LAYER@,
-  GUIDE_SET = 2209673388, GUIDE_CMD = 452337289, GUIDE_OPT = 1432240275,
+  GUIDE_OPT = 1432240275,   -- the footer's texts and keys are VRFW.commands.GUIDE_TEXTS / GUIDE_KEYS, read where they are sent
   SE = @crc:CMND_SND_PLAY_SE@, CLOSE_MENU = @crc:CMND_CLOSE_MENU_OBJECT@,
-  FADE = 609722083, FADE_DONE = 2259183189,
+  FADE_DONE = @crc:CMND_BRIGHT_IS_CLOSED@,   -- the fade itself is VRFW.commands.FADE, read where it runs
   TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
   PRIM_INDEX = @crc:CMND_SEARCH_PRIM_INDEX@,    -- CMND_SEARCH_PRIM_INDEX (layer, idx, primCrc)
 }
@@ -108,7 +108,7 @@ local FN = {UP = 2864407055, DOWN = 1347867430, LEFT = 919512181, RIGHT = 361553
 local K_ENTER = @crc:CMD_ENTER@
 local SE_OK, SE_DECIDE, SE_BACK = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@
 local SE_NG = SE_BACK
-local ROW_MESHES = {3025401186, 486732393, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, 1516082254, 3292070381, @crc:_list_icon_dmy_s01_ok@}
+local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@, @crc:_list_icon_dmy_s01_ok@}
 local MODE_ICON_NODE = @crc:mode_base01@
 
 local TEX_UI = "#/menu/220_img/rogue/rogue_shop.g4tx"
@@ -153,11 +153,11 @@ local balance = 0
 local item_id = nil
 local rogue_active = false
 local ready = false
-local open_guard = 20           -- frames (reset to 20 in OnInit)
+local open_guard = VRFW.key_repeat.wait(20)   -- 20 frames at 60 fps of real time (reset in OnInit)
 -- The same guard after a level change (team grid to sub-shop).
 local LEVEL_GUARD = 30
-local CLICK_GUARD = 30
-local click_guard = 0
+local CLICK_GUARD = 30          -- frames at 60 fps of real time a decided click ignores the next clicks
+local click_guard = nil         -- VRFW.key_repeat.wait while it runs
 local anim = {}
 local save_req = nil
 local vrfw_co = nil
@@ -165,15 +165,10 @@ local Kit, Ptr, Call, Log       -- set in OnInit
 
 --@lib vrfw_menu_kit.lua#Int
 
--- Returns a text row in the game's language with {1}.. replaced.
-local function Text(key, ...)
-  return VRFW.text_fold.fill_template(Kit.text(key[1]), ...)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#Text
 
 
-local function UI(layer, idx, sprite, x, y, w, h)
-  Kit.textured_quad(layer, idx, CRC32(TEX_UI), CRC32(sprite), x, y, w, h)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#UI
 
 local function ReadItemId()
   if item_id ~= nil then
@@ -667,10 +662,7 @@ local function DrawBalance()
   end
 end
 
-local function UpdateGuideLine()
-  funcLuaMenuCommand(C.TEXT, L_GUIDE_LINE, @crc:_text_guide01@, "", 0)
-  funcLuaMenuCommand(C.LAYER_VISIBLE, L_GUIDE_LINE, 0, false)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#GuideLine
 
 local function UpdateTitle()
   local title = Text(TXT.TITLE)
@@ -681,11 +673,7 @@ local function UpdateTitle()
   funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_HEADER, 359090089 --[[#/menu/220_img/rogue/rogue_mode.g4tx]], 3611235591 --[[rogue_mode_plate: INAROGUE's phoenix plate]], MODE_ICON_NODE, 0, 0)
 end
 
-local function UpdateButtonGuide()
-  funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {VRFW.menu_keys.TEXT_ACCEPT}, {VRFW.menu_keys.GLYPH_ENTER}, {0}, {}, {})
-  funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, {K_ENTER})
-  funcLuaMenuCommand(C.GUIDE_OPT, MENU, L_BTN_GUIDE, false)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#ButtonGuide
 
 local function DrawAll()
   DrawTabs()
@@ -695,20 +683,9 @@ local function DrawAll()
   UpdateGuideLine()
 end
 
--- The menu stays off while the general window is up.
-local function Ask(text)
-  VRFW.menu_input.set(MENU, false)
-  local yes = VRFW.question.ask(text)
-  VRFW.menu_input.set(MENU, true)
-  return yes
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#Ask
 
--- The menu stays off while the general window is up.
-local function Message(text)
-  VRFW.menu_input.set(MENU, false)
-  VRFW.question.notice(text)
-  VRFW.menu_input.set(MENU, true)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#Message
 
 --@lib vrfw_menu_kit.lua#Close
 
@@ -740,7 +717,7 @@ local function OpenTeam(it)
   cam = PageOf(focus) * G.PAGE_W
   cam_to = cam
   anim, shown = {}, {}
-  open_guard = LEVEL_GUARD
+  open_guard = VRFW.key_repeat.wait(LEVEL_GUARD)
   funcLuaCommand(C.SE, SE_DECIDE)
   UpdateTitle()
   DrawAll()
@@ -755,7 +732,7 @@ local function BackToTeams()
   cam = back ~= nil and back.cam or 0
   cam_to = cam
   anim, shown = {}, {}
-  open_guard = LEVEL_GUARD
+  open_guard = VRFW.key_repeat.wait(LEVEL_GUARD)
   funcLuaCommand(C.SE, SE_BACK)
   UpdateTitle()
   DrawAll()
@@ -934,7 +911,7 @@ end
 local function PollMouse()
   DeclareZones()
   local ev = Ptr.poll()
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return
   end
   if ev.wheel ~= nil then
@@ -958,7 +935,8 @@ local function PollMouse()
     GoPage(DotStart() + tonumber(z:sub(#ZONE_DOT + 1)))
   elseif type(z) == "number" then
     SetFocus(z, false)
-    click_guard = CLICK_GUARD
+    click_guard = VRFW.key_repeat.wait(CLICK_GUARD)
+    click_guard:start()
     StartCo(Decide, "click")
   end
 end
@@ -1005,7 +983,7 @@ function OnInit()
   ReadTabs()
   lit_tab = nil
   tab, focus, anim, shown, ready = 1, 1, {}, {}, false
-  open_guard = 20
+  open_guard = VRFW.key_repeat.wait(20)
   level, cur_team, back, cache, tex_asked = "teams", nil, nil, {}, {}
   ReadList()
   cam = PageOf(focus) * G.PAGE_W
@@ -1034,23 +1012,18 @@ local function OpenOwnLayers()
   end
 end
 
+--@lib victoryroaddeluxe_inarogue_screen.lua#Header
+--@lib victoryroaddeluxe_inarogue_screen.lua#RowAnchor
+--@lib victoryroaddeluxe_inarogue_screen.lua#Coroutine
+
 function OnSetupLayer(a1, a2)
   Kit.forget()                  -- a layer that (re)opens has none of the commands sent so far
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx]], @crc:_header_gtxt_title02_01@, @crc:icon_header_main_dmy01@, @crc:icon_header_sub_dmy01@, @crc:mode_base01@, @crc:_header_gtxt_title02_01@, @crc:_icon_header_main_dmy01@, @crc:_icon_header_sub_dmy01@, @crc:_mode_base_dmy01@)
-    SwapSoccerTopCommonHeaderMenuModeIconTexture(@crc:mode_base02@)
-    UpdateHeader(3586861540)
+    SetupRogueHeader(a1)
     UpdateTitle()
     OpenOwnLayers()
   elseif a1 == L_ROW then
-    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_list01_on@, "", a2)
-    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_list01_off@, "", a2)
-    funcLuaMenuCommand(C.TEXT_VISIBLE, a1, @crc:_text_list01_on@, false, a2)
-    funcLuaMenuCommand(C.TEXT_VISIBLE, a1, @crc:_text_list01_off@, false, a2)
-    for _, m in ipairs(ROW_MESHES) do
-      funcLuaMenuCommand(C.MESH_VISIBLE, a1, m, false, a2)
-    end
-    funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, CUR, false)
+    BlankRowAnchor(a1, a2)
   elseif a1 == L_HEX or a1 == L_SHADOW or a1 == L_AV or a1 == L_PRICE or a1 == L_UI then
     Kit.hide_off_screen(a1, a2)                -- DrawAll draws what is used when the anchor opens
   elseif a1 == L_TABBAR then
@@ -1085,7 +1058,7 @@ function OnOpenLayer(a1, a2)
     ready = true
     Ptr.reset()
     if funcLuaCommand(C.FADE_DONE) then
-      funcLuaCommand(C.FADE, 0, 0.3)
+      funcLuaCommand(VRFW.commands.FADE, 0, 0.3)
     end
     StartCo(OpenFlow)
   elseif a1 == L_GUIDE_LINE then
@@ -1094,11 +1067,11 @@ function OnOpenLayer(a1, a2)
 end
 
 local function DecideFocus(a1, a2)
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return
   end
   -- The engine's decide (pad A or Enter, and the CMD_ENTER of a clicked hex) always decides the mod's cursor (focus).
-  if click_guard > 0 or Ptr.owns() then     -- a pointer click is decided by PollMouse, on the hex under it
+  if (click_guard ~= nil and not click_guard:over()) or Ptr.owns() then     -- a pointer click is decided by PollMouse, on the hex under it
     Log("decide ignored (click)", a1, a2)
     return
   end
@@ -1146,8 +1119,8 @@ function OnEnter(a1, a2)
 end
 
 function OnBack(a1)
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
-    Log("back ignored", ready, open_guard)
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
+    Log("back ignored", ready, open_guard:over())
     return 1
   end
   if level == "members" then
@@ -1176,28 +1149,14 @@ local function SaveStep()
   Log("save request")
 end
 
--- frame-calls: own screen: polls the mouse each frame (no engine input event yet); loop left: the breathing idle of the shown sprites is drawn frame by frame (no layer animation plays it yet); the save and the draws run only when due
+-- frame-calls: own screen: the mouse is read only in a frame with input news (VRFW.pointer); its zones are laid each frame without a game call; loop left: the breathing idle of the shown sprites is drawn frame by frame (no layer animation plays it yet); the save and the draws run only when due
 function Step()
-  if vrfw_co ~= nil then
-    if coroutine.status(vrfw_co) == "dead" then
-      vrfw_co = nil
-    else
-      local ok, err = coroutine.resume(vrfw_co)
-      if not ok then
-        PRINT("inarogue_shop_menu: " .. tostring(err))
-        Log("error", tostring(err))
-        vrfw_co = nil
-        VRFW.menu_input.set(MENU, true)
-      elseif coroutine.status(vrfw_co) == "dead" then
-        vrfw_co = nil
-      end
-    end
+  ResumeCo("inarogue_shop_menu")
+  if ready then
+    open_guard:start()
   end
-  if ready and open_guard > 0 then
-    open_guard = open_guard - 1
-  end
-  if click_guard > 0 then
-    click_guard = click_guard - 1
+  if click_guard ~= nil and click_guard:over() then
+    click_guard = nil
   end
   PollMouse()
   if vrfw_co == nil then

@@ -61,7 +61,6 @@ do
     SLOT = 2876583817,         -- () -> rogueSlot, active, ...
     RUN_INFO = 1422218456,    -- () -> exists, phase, ...
     MATCH = 1017984793,      -- (node) -> ok, game, diff, stadium, kind, level, rival, emblem
-    TEXT_GET = 4074371074,                    -- CMND_TEXT_GET
     on = false, node = 0, game = 0, diff = 1, kind = 0, level = 0, rival = "", emblem = 0, phase = 0, team = 0,
     T = {
       TITLE = {291237853},
@@ -92,11 +91,7 @@ do
   end
 
   function rogue_vs.tx(t, ...)
-    local s = VRFW.host.command(rogue_vs.TEXT_GET, t[1])
-    if type(s) ~= "string" then
-      s = ""
-    end
-    return VRFW.text_fold.fill_template(s, ...)
+    return VRFW.text_fold.fill_template(VRFW.host.text(t[1]), ...)
   end
 
   function rogue_vs.check()
@@ -147,7 +142,7 @@ do
       set_retail("n2", rogue_vs.game)
       set_retail("n5", 5)
       set_retail("n4", rogue_vs.diff)
-      local okT, team = funcLuaCommand(2204933160, n2, n4)
+      local okT, team = funcLuaCommand(VRFW.commands.GAME_RIVAL_TEAM, n2, n4)
       set_retail("n3", (okT and type(team) == "number") and team or 0)
       SetTeamId(n3)
       rogue_vs.log("enemy formation: node", rogue_vs.node, "game", n2, "diff", n4, "team", n3)
@@ -165,7 +160,7 @@ do
             used[p] = true
           end
         else
-          local okN, num = funcLuaCommand(2151743654, a1, 8)
+          local okN, num = funcLuaCommand(VRFW.commands.TEAM_INFO, a1, 8)
           for k = 0, ((okN and type(num) == "number") and num or 0) - 1 do
             local ok, _, p = GetTeamMemberInfo(a1, k, a2, a3)
             if ok and type(p) == "number" and p <= 18 and not (p >= 5 and p <= 15) then

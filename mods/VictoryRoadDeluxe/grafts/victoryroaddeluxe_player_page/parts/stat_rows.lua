@@ -5,29 +5,32 @@
   local ROWS = G.CHART_NUMBERS.rows                                -- player_page_layout.toml [chart_numbers.rows]
   G.GAUGE = {X = ROWS.gauge_x, W = ROWS.gauge_w, H = ROWS.gauge_h}  -- track: x from the column's left, width, height
   -- team13_16 layout.
-  G.GG = {NODE = 3407907417 --[[_pos_bar01]], TRACK_X = -64, TRACK_Y = -13, TRACK_W = 176, TRACK_H = 16,
+  G.GG = {NODE = @crc:_pos_bar01@, TRACK_X = -64, TRACK_Y = -13, TRACK_W = 176, TRACK_H = 16,
     FILL_X = -59, FILL_W = 166,
     HIDE = {156590433 --[[_num_param_dmy01]], 2421960923 --[[_num_param_dmy02]],
-      501779097 --[[_beans_bar01: the masked fill]]},             -- the icon node shows the stat's icon (RowIcon)
+      @crc:_beans_bar01@ --[[_beans_bar01: the masked fill]]},             -- the icon node shows the stat's icon (RowIcon)
     PRIMS = {3484572139, 1455097937, 1533119290},
-    TRACK_QUAD = 3904782638 --[[_beans_param_base01]], GAIN_QUAD = 3341153111 --[[_beans_bar_slash01]],
-    FILL_QUAD = 720708095 --[[_beans_bar_base01]],
+    TRACK_QUAD = @crc:_beans_param_base01@, GAIN_QUAD = @crc:_beans_bar_slash01@,
+    FILL_QUAD = @crc:_beans_bar_base01@,
     -- sprite slots of those three meshes and the retail track sprite (team13_16 atlas)
     SLOT_TRACK_QUAD = 1215825632 --[[beans_param_base01]], SLOT_GAIN_QUAD = 192955831 --[[beans_bar_slash01]],
-    SLOT_FILL_QUAD = 2201244747 --[[beans_bar_base01]], SP_TRACK = 2201244747 --[[beans_bar_base01]],
+    SLOT_FILL_QUAD = @crc:beans_bar_base01@, SP_TRACK = @crc:beans_bar_base01@,
     TX_GAUGE = 995892987 --[[#/menu/102_team/team13/team13_16/team13_16.g4tx]],
     MIN_W = 0.5,                                                   -- narrower quads are hidden (gauge units)
-    PRIM_VIS = 1233047821}
+    PRIM_VIS = VRFW.commands.PRIM_VISIBLE}
 
+  -- G.barsHidden: every bar instance is hidden since the last hide; a bar drawn or opened clears it. The hide runs
+  -- after every chart fill and page change (several a player change), so a hide of hidden bars asks the game nothing.
   local function BarsVisible(on)
-    if not Exists(G.BAR) then
+    if not Exists(G.BAR) or (not on and G.barsHidden) then
       return
     end
     for k = 0, 15 do
-      if Cmd(C.IS_OPEN, G.BAR, k) == true then
+      if Opened(G.BAR, k) then
         Cmd(C.VIS, G.BAR, k, on)
       end
     end
+    G.barsHidden = not on
   end
   G.bars_visible = BarsVisible
 
@@ -113,16 +116,22 @@
   end
 
   -- The stat icon of bar instance k (group g) left of the row's name: the item card's icon of the stat
-  -- ([chart_numbers.stats]); a stat without one (Luck) shows none. Bar units: the origin is the track's top-left.
+  -- ([chart_numbers.stats]; Luck its own dice, `luck`). Bar units: the origin is the track's top-left.
   local function RowIcon(k, g)
     local S, R = G.CHART_NUMBERS.stats, ROWS
     local word = S.words[G.STAT[g] + 1]
     local n = word ~= nil and S.icons[word] or nil
-    Cmd(C.MESH, G.BAR, R.icon_mesh, n ~= nil, k)
-    if n == nil then
+    local atlas, sprite
+    if n ~= nil then
+      atlas, sprite = S.icon_atlas, CALC_CRC(string.format(S.icon_sprite, n))
+    elseif G.STAT[g] == S.luck.stat then
+      atlas, sprite = S.luck.atlas, S.luck.sprite
+    end
+    Cmd(C.MESH, G.BAR, R.icon_mesh, sprite ~= nil, k)
+    if sprite == nil then
       return
     end
-    Cmd(VRFW.commands.SET_SPRITE, G.BAR, S.icon_atlas, CALC_CRC(string.format(S.icon_sprite, n)), R.icon_slot, 0, k)
+    Cmd(VRFW.commands.SET_SPRITE, G.BAR, atlas, sprite, R.icon_slot, 0, k)
     Cmd(C.NODE_POS, G.BAR, k, R.icon_mesh, 0, R.icon_x - G.GAUGE.X)
     Cmd(C.NODE_POS, G.BAR, k, R.icon_mesh, 1, (R.icon_size - G.GAUGE.H) / 2)
     Cmd(C.NODE_SCALE, G.BAR, k, R.icon_mesh, R.icon_size, R.icon_size)
@@ -175,7 +184,7 @@
   -- True when row instance k draws the segmented bar: the host has segments and its overlay instance is open.
   local function Segmented(k)
     local S = G.SEGMENTS
-    return S ~= nil and not G.hostShut and Cmd(C.IS_OPEN, G.BAR, k + S.overlay) == true
+    return S ~= nil and not G.hostShut and Opened(G.BAR, k + S.overlay) == true
   end
 
   -- The fill quad of bar instance i over the track fraction [a, b] (bar node units).
@@ -258,6 +267,7 @@
     Cmd(C.POS, G.BAR, G.ROW_X0[math.floor(k / 4)] + G.GAUGE.X, G.ROW_Y[k % 4] + G.GAUGE.H / 2, 0, o)
     Cmd(C.VIS, G.BAR, k, true)
     Cmd(C.VIS, G.BAR, o, true)
+    G.barsHidden = false
   end
 
   -- The equipment item preview hooks that a host sets on the page table (nil: no preview). row_state(g, value) answers
@@ -269,7 +279,7 @@
     if not On() or not Exists(G.BAR) or not Exists(G.GRAPH) then
       return
     end
-    local up = G.vals ~= nil and G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_STATS_TYPE and Cmd(C.IS_VIS, G.GRAPH, 0) == true
+    local up = G.vals ~= nil and G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_STATS_TYPE and VRFW.host.layers.shown(G.GRAPH, 0)
     if not up then
       BarsVisible(false)
       if G.delta_segment ~= nil then
@@ -287,7 +297,7 @@
     local all = true
     for k = 0, 7 do
       -- an instance set up and still open draws whatever else this menu loads (a window over it)
-      if not (G.ready[G.BAR * 16 + k] and not G.hostShut and Cmd(C.IS_OPEN, G.BAR, k) == true) and not Ready(G.BAR, k) then
+      if not (G.ready[G.BAR * 16 + k] and not G.hostShut and Opened(G.BAR, k) == true) and not Ready(G.BAR, k) then
         all = false
       end
     end
@@ -382,6 +392,7 @@
         end
         G.bar_quads(k, r, r2, sx, sy, lo == nil and gain_h or nil)
         Cmd(C.VIS, G.BAR, k, true)
+        G.barsHidden = false
         -- Draws a host's delta segment (the focused equipment item's change, G.row_state) as a screen rect over the bar.
         if lo ~= nil then
           -- The bars hang on the chart's base, placed at G.CHART_AT.
@@ -454,7 +465,7 @@
       end
     end
     -- the unconditional Talents of the moves he carries go into the final value (owner 2026-11-28; never into the
-    -- equipment total « / +N»): the same rules the match applies, through the static stats service
+    -- item label «+own / +bonus»): the same rules the match applies, through the static stats service
     -- (the points they add per row: G.talents, the bars' talent part)
     G.talents = {}
     if type(page) == "table" and page.static_stat ~= nil and type(hdl) == "number" then

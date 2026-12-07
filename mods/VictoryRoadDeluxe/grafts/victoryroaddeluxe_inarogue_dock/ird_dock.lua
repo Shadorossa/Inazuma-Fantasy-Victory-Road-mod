@@ -8,7 +8,7 @@ do
   local BLOCKED = {[2294853123] = true, [4219711668] = true, [3620553157] = true}  -- L1/R1, active team, tournament
   local GUIDE_LINE, GUIDE_NODE = @crc:mainmenu90_05_content_guide_line01@, @crc:_text_guide01@   -- mainmenu90_05_content_guide_line01 / _text_guide01
   local SET_HEADER, HEADER_TEXT = 2865764598, 1923260944 -- retail header text "Plantilla de equipo"
-  local L1R1 = {[@crc:CMD_FUNCL1@] = true, [@crc:CMD_FUNCR1@] = true, [@crc:CMD_FUNC3@] = true}   -- CMD_FUNCL1 / R1 / FUNC3 guides
+  local DOCK_SWITCH_KEYS = {@crc:CMD_FUNCL1@, @crc:CMD_FUNCR1@, @crc:CMD_FUNC3@}   -- the guide entries of the team switch and the active team
   local DOCK_MENU, COMMON_TOP = @crc:soccer_team_dock_menu@, @crc:team_dock_common_top_menu@      -- soccer_team_dock_menu / team_dock_common_top_menu
   local KEY_KIND = 4081600465                            -- retail team kind the dock opens with (1 = 5v5)
   local PLAYED = 23
@@ -18,7 +18,7 @@ do
     RESERVE = @crc:CMND_RESERVE_SOCCER@,        -- CMND_RESERVE_SOCCER (game, stadium, difficulty)
     RETURN = @crc:CMND_VRFW_BATTLE_RETURN@,
     UNIFORM = @crc:CMND_VRFW_TEAM_UNIFORM@,
-    CLOSE = @crc:CMND_CLOSE_MENU_OBJECT@, FADE = 609722083, FADE_DONE = 2259183189, FADE_BUSY = 2736534827,
+    CLOSE = @crc:CMND_CLOSE_MENU_OBJECT@, FADE = VRFW.commands.FADE, FADE_DONE = @crc:CMND_BRIGHT_IS_CLOSED@, FADE_BUSY = VRFW.commands.FADE_BUSY,
     SE_OK = @crc:sy0000@,
   }
   local TM = {
@@ -43,22 +43,16 @@ do
     end
     if n > 0 then
       IRD.log("5v5 linked to the 11v11", why, n)
-      if (FootballReforged ~= nil and type(FootballReforged.friendly_dock) == "table") and type(FootballReforged.friendly_dock.refresh_all) == "function" then
-        pcall(FootballReforged.friendly_dock.refresh_all)
-        if IRD.pachanga() and type(FootballReforged.friendly_dock.hide_ts) == "function" then
-          pcall(FootballReforged.friendly_dock.hide_ts)
-        end
-      end
+      IRD.friendly_redraw()
     end
     return n
   end
 
   local function header()
     IRD.points()
-    local base = VRFW.host.command(@crc:CMND_TEXT_GET@, HEADER_TEXT)
-    base = (type(base) == "string") and base or ""
-    if IRD.pachanga() and (FootballReforged ~= nil and type(FootballReforged.friendly_dock) == "table") and type(FootballReforged.friendly_dock.text) == "function" then
-      local ok2, p = pcall(FootballReforged.friendly_dock.text, "HEADER")
+    local base = VRFW.host.text(HEADER_TEXT)
+    if IRD.pachanga() then
+      local ok2, p = pcall(IRD.friendly().text, "HEADER")
       if ok2 and type(p) == "string" and p ~= "" then
         base = base .. " · " .. p
       end
@@ -264,7 +258,7 @@ do
             IRD.why = 2
           else
             if IRD.kind == 1 then
-              funcLuaCommand(3860611758, KEY_KIND, 0, 1, 1)   -- the retail OnInit opens the 5v5 view (n10 = 1)
+              funcLuaCommand(VRFW.commands.PARAM_SET, KEY_KIND, 0, 1, 1)   -- the retail OnInit opens the 5v5 view (n10 = 1)
             end
             if IRD.why == 5 then
               IRD.auto = true
@@ -302,63 +296,15 @@ do
   end)
 
   -- The button guide is shown without "Cambio de plantilla de equipo" (L1/R1) and "Establecer como equipo activo" (FUNC3).
-  IRD.wrap("SetupButtonGuideText", function(orig)
-    return function(...)
-      if not IRD.on then
-        return orig(...)
-      end
-      local held = nil   -- the guide's columns, sent once its input commands are known
-      local function keep_columns(nxt, cmd, ...)
-        if held ~= nil then
-          return nxt(cmd, ...)
-        end
-        held = {send = nxt, args = table.pack(cmd, ...)}
-      end
-      local function drop_inputs(nxt, cmd, ...)
-        if held == nil then
-          return nxt(cmd, ...)
-        end
-        local a = table.pack(cmd, ...)
-        local inputs = a[4]
-        if type(inputs) == "table" then
-          local drop = {}
-          for i, c in ipairs(inputs) do
-            drop[i] = L1R1[c] == true
-          end
-          local function keep(list)
-            if type(list) ~= "table" then
-              return list
-            end
-            local out = {}
-            for i, v in ipairs(list) do
-              if not drop[i] then
-                out[#out + 1] = v
-              end
-            end
-            return out
-          end
-          for k = 4, 8 do
-            held.args[k] = keep(held.args[k])
-          end
-          a[4] = keep(inputs)
-        end
-        local h = held
-        held = nil
-        h.send(table.unpack(h.args, 1, h.args.n))
-        return nxt(table.unpack(a, 1, a.n))
-      end
-      local overrides = {menu = {[VRFW.commands.GUIDE_TEXTS] = keep_columns, [VRFW.commands.GUIDE_KEYS] = drop_inputs}}
-      local r = table.pack(pcall(VRFW.host.with_commands, overrides, orig, ...))
-      if held ~= nil then
-        held.send(table.unpack(held.args, 1, held.args.n))   -- the input commands never came: the columns go out unchanged
-      end
-      if not r[1] then
-        IRD.log("button guide error", tostring(r[2]))
-        return
-      end
-      return table.unpack(r, 2, r.n)
-    end
-  end)
+  VRFW.footer_prompts.hide({name = "VictoryRoadDeluxe.inarogue_dock_guide", keys = DOCK_SWITCH_KEYS,
+    when = function() return IRD.on and IRD.guiding end})
+  VRFW.host.on(IRD.STEM, "SetupButtonGuideText", {id = "VictoryRoadDeluxe.inarogue_dock_guide_start", phase = "before",
+    fn = function() IRD.guiding = true end})
+  VRFW.host.on(IRD.STEM, "SetupButtonGuideText", {id = "VictoryRoadDeluxe.inarogue_dock_guide_end", phase = "after",
+    fn = function()
+      IRD.guiding = false
+      VRFW.footer_prompts.flush_held()   -- the input commands never came: the columns go out unchanged
+    end})
 
   IRD.wrap("OnBack", function(orig)
     return function(a1, ...)
@@ -385,76 +331,71 @@ do
     end
   end)
 
-  IRD.wrap("SwapHeaderTextBack", function(orig)
-    return function(...)
-      local r = table.pack(orig(...))
-      if IRD.on then
-        header()
-      end
-      return table.unpack(r, 1, r.n)
+  IRD.after("SwapHeaderTextBack", function()
+    if IRD.on then
+      header()
     end
   end)
 
-  -- Writes the guide line with the counters while the dock list has the focus (the cards and tactics keep their retail help).
-  -- frame-calls: loop left: the blank guide line is written again every 10 frames while the dock is at the top (the retail writes of that line are not hooked yet), and IsTeamDockTop / IsSubMenuBusy are asked each frame; the fade, the autoplay and the back run once
-  IRD.wrap("Step", function(orig)
-    return function(...)
-      local r = table.pack(orig(...))
-      if IRD.on then
-        IRD.frames = IRD.frames + 1
-        if IRD.co ~= nil then
-          local ok, err = coroutine.resume(IRD.co)
-          if not ok then
-            IRD.log("pre-match error", tostring(err))
-            IRD.co = nil
-            VRFW.menu_input.set(DOCK_MENU, true)
-          elseif coroutine.status(IRD.co) == "dead" then
-            IRD.co = nil
-          end
-        end
-        -- Once the dock is open, the black goes away (a no-op when nothing is black).
-        if not IRD.faded and not IRD.auto and not IRD.after and IRD.co == nil and IRD.frames >= 8 then
-          IRD.faded = true
-          funcLuaCommand(M.FADE, 0, 0.3)
-        end
-        if IRD.auto and IRD.co == nil and not IRD.launched and IRD.frames > 20 then
-          IRD.auto = false
-          funcLuaCommand(M.FADE, 1, 0)
-          IRD.co = coroutine.create(autoplay)
-        end
-        if IRD.after then
-          if not IRD.backing and IRD.frames > 45 then
-            IRD.backing = true
-            IRD.leaving = true
-            FuncOnBack()
-          end
-        else
-          local at_top = IRD.co == nil and (type(IsTeamDockTop) ~= "function" or IsTeamDockTop())
-              and not (type(IsSubMenuBusy) == "function" and IsSubMenuBusy())
-          if at_top and IRD.was_top == false then
-            local okF, nf = pcall(IRD.fix_forms)
-            if okF and type(nf) == "number" and nf > 0 and (FootballReforged ~= nil and type(FootballReforged.friendly_dock) == "table")
-                and type(FootballReforged.friendly_dock.refresh_all) == "function" then
-              pcall(FootballReforged.friendly_dock.refresh_all)       -- the pitch on screen follows the fixed formation
-              if IRD.pachanga() and type(FootballReforged.friendly_dock.hide_ts) == "function" then
-                pcall(FootballReforged.friendly_dock.hide_ts)
-              end
-            end
-            relink("after a sub-menu")
-            IRD.frames = 0                   -- the guide line counters follow at once
-          end
-          IRD.was_top = at_top
-          -- A blank is written so the retail line does not show either.
-          IRD.text = " "
-          if IRD.frames % 10 == 1 and IRD.text ~= "" and IRD.co == nil then
-            local top = type(IsTeamDockTop) ~= "function" or IsTeamDockTop()
-            if top and not (type(IsSubMenuBusy) == "function" and IsSubMenuBusy()) then
-              VRFW.host.menu_command(IRD.TEXT, GUIDE_LINE, GUIDE_NODE, IRD.text, 0)
-            end
-          end
+  -- While the dock is at the top its guide line stays blank: every write of that line by the game is blanked here.
+  IRD.text = " "
+  VRFW.host.hook_command(IRD.TEXT, function(nxt, id, layer, node, text, ...)
+    if IRD.on and IRD.guide_blank and layer == GUIDE_LINE and node == GUIDE_NODE then
+      return nxt(id, layer, node, IRD.text, ...)
+    end
+    return nxt(id, layer, node, text, ...)
+  end, "VictoryRoadDeluxe.ird_dock_guide", {menu = true})
+
+  -- Keeps the guide line blank while the dock list has the focus (the cards and tactics keep their retail help).
+  -- frame-calls: IsTeamDockTop / IsSubMenuBusy (Lua of the dock) are read each frame; the guide line is written once when
+  -- the dock comes back to the top (its later writes are blanked by the command hook above); the fade, the autoplay and the
+  -- back run once
+  IRD.after("Step", function()
+    if IRD.on then
+      IRD.frames = IRD.frames + 1
+      if IRD.co ~= nil then
+        local ok, err = coroutine.resume(IRD.co)
+        if not ok then
+          IRD.log("pre-match error", tostring(err))
+          IRD.co = nil
+          VRFW.menu_input.set(DOCK_MENU, true)
+        elseif coroutine.status(IRD.co) == "dead" then
+          IRD.co = nil
         end
       end
-      return table.unpack(r, 1, r.n)
+      -- Once the dock is open, the black goes away (a no-op when nothing is black).
+      if not IRD.faded and not IRD.auto and not IRD.after and IRD.co == nil and IRD.frames >= 8 then
+        IRD.faded = true
+        funcLuaCommand(M.FADE, 0, 0.3)
+      end
+      if IRD.auto and IRD.co == nil and not IRD.launched and IRD.frames > 20 then
+        IRD.auto = false
+        funcLuaCommand(M.FADE, 1, 0)
+        IRD.co = coroutine.create(autoplay)
+      end
+      if IRD.after then
+        if not IRD.backing and IRD.frames > 45 then
+          IRD.backing = true
+          IRD.leaving = true
+          FuncOnBack()
+        end
+      else
+        local at_top = IRD.co == nil and (type(IsTeamDockTop) ~= "function" or IsTeamDockTop())
+            and not (type(IsSubMenuBusy) == "function" and IsSubMenuBusy())
+        if at_top and IRD.was_top == false then
+          local okF, nf = pcall(IRD.fix_forms)
+          if okF and type(nf) == "number" and nf > 0 then
+            IRD.friendly_redraw()       -- the pitch on screen follows the fixed formation
+          end
+          relink("after a sub-menu")
+          IRD.frames = 0                   -- the guide line counters follow at once
+        end
+        if at_top and not IRD.guide_blank then
+          VRFW.host.menu_command(IRD.TEXT, GUIDE_LINE, GUIDE_NODE, IRD.text, 0)   -- the retail line does not show either
+        end
+        IRD.guide_blank = at_top
+        IRD.was_top = at_top
+      end
     end
   end)
 end

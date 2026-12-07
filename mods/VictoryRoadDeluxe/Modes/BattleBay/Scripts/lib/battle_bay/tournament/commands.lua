@@ -229,8 +229,7 @@ function VictoryRoadDeluxe.BattleBayTournamentNextLine(fmt)
     name = text("sched_rival_tbd")
   end
   local round = info.next_stage == "ko" and text("round_" .. tostring(info.next_round or 1)) or ""
-  local line = text(key):gsub("<VALUE>", function() return tostring(info.next_round or 0) end)
-  line = line:gsub("<ROUND>", function() return round end):gsub("<NAME>", function() return name end)
+  local line = VRFW.text_fold.fill_template(text(key), name, info.next_round or 0, round)
   return { text = line, rival = rival }
 end
 

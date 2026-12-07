@@ -1,0 +1,33 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of VictoryRoadDeluxe.ScoutPachanga (Modes/SouthCirrus/ScoutPachangas.toml): the South Cirrus street pachangas, written by the scout_pachangas builder (vrfw data-compile), never by hand. `vrfw check` validates the file with it and the ModManager draws its forms from it.
+schema = 1
+
+[[add]]
+label = "Scout pachangas"
+label_es = "Pachangas de ojeo"
+doc = "The South Cirrus street pachangas: every scout (a character on no team roster) in one 5v5 five, its leader standing on a walk map of the school hub. Built by the scout_pachangas builder (Modes/SouthCirrus/DataCompilers/scout_pachangas.toml); read by Features/FriendlyZones/Scripts/friendly_zones.lua."
+doc_es = "Las pachangas callejeras de South Cirrus: cada ojeable (un personaje que no está en ninguna plantilla) en un cinco de 5 contra 5, con su líder de pie en un mapa de paseo del instituto. Las genera el builder scout_pachangas (Modes/SouthCirrus/DataCompilers/scout_pachangas.toml); las lee Features/FriendlyZones/Scripts/friendly_zones.lua."
+id = "VictoryRoadDeluxe.ScoutPachanga"
+version = 1
+kind_folder = "ScoutPachangas"
+
+[add.entry.ScoutPachanga]
+doc = "a pachanga: its five's team, the friendly zone whose stadium and music it plays with, its level and the walk map its leader stands on"
+team = { type = "string", required = true, ref = "team", doc = "the pachanga's team, a VRFW.Team id of the same mod (the builder's generated team)" }
+zone = { type = "string", required = true, doc = "the VictoryRoadDeluxe.FriendlyZone whose stadium and music the match has (a zone of the leader's saga)" }
+based_on = { type = "string", required = true, doc = "the game team whose kit the five wears (the zone friendly team's based_on)" }
+level = { type = "int", required = true, min = 1, max = 999, doc = "the rival players' level: the median of the zone's friendly levels" }
+map = { type = "string", required = true, doc = "the walk map of scene school_hub the leader stands on" }
+leader = { type = "int", required = true, doc = "the card of the player who stands on the map (the five's strongest)" }
+keeper = { type = "int", required = true, doc = "the card of the five's goalkeeper (he wears the keeper kit)" }
+cards = { type = "ints", required = true, doc = "the five's cards: its places first, the bench after" }
+
+[add.entry.ScoutPachanga.id]
+type = "name"
+required = true
+doc = "the pachanga's name (a-z 0-9 _), never given twice; its win is kept in the save as won.<mod>.<name>"
+
+[add.entry.ScoutPachangaIds]
+single = true
+doc = "the builder's id counter"
+next = { type = "int", required = true, min = 1, doc = "the number of the next new pachanga" }

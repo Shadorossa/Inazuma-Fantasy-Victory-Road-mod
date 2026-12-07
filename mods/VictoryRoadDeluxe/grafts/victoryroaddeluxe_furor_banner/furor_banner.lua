@@ -39,11 +39,8 @@ local furor_banner = {
   SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
   MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,
   LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,
-  IS_OPEN = @crc:CMND_IS_OPEN_LAYER@,
   IS_LOADING = @crc:CMND_IS_LOADING_LAYER@,
   OPEN_ARRAY = @crc:CMND_OPEN_LAYER_ARRAY@,
-  TEXT_ID = @crc:CMND_VRFW_TEXT_ID@,
-  TEXT_GET = @crc:CMND_TEXT_GET@,
   -- Per-instance state (1 strip, 2 text).
   mapping = {}, probe = {}, place = {}, shown = {}, ready = {},
   PAINT = "VictoryRoadDeluxe.furor_banner",   -- the id of the strip's paint and of its atlas wait (VRFW.paint)
@@ -51,6 +48,14 @@ local furor_banner = {
   text = nil,                                 -- the banner text (read once per HUD)
   init = false,
   why = nil,
+  -- The menu feeds: the gauge (VRFW's team_momentum.lua; numbers only in a match) and the banner count (the furor
+  -- banner script; one more per phase start). The timing is asked only from a banner start until it ends.
+  GAUGE_FEED = "VRFW.feed:VRFW.team_momentum." .. VictoryRoadDeluxe.Furor.banner.KEY,
+  BANNER_FEED = "VRFW.feed:VictoryRoadDeluxe.furor_banner",
+  listened = false,                           -- the feed subscriptions were asked (once per VM)
+  deaf = false,                               -- no feed reaches this VM: every frame asks, as without the feeds
+  gauge = nil,                                -- the gauge feed's state: nil (none heard yet), true (match), false
+  active = true,                              -- a banner may show: the timing is asked
 }
 
 local Banner = {}                    -- this graft's functions
@@ -71,8 +76,37 @@ function Banner.Why(why)
   end
 end
 
+-- The gauge feed's delivery: numbers while a match runs.
+function Banner.Gauge(...)
+  furor_banner.gauge = select("#", ...) > 0
+end
+
+-- Subscribes this VM to the feeds once.
+function Banner.Listen()
+  furor_banner.listened = true
+  local events = VRFW.menu_event
+  local owner = "VictoryRoadDeluxe.furor_banner@" .. tostring(furor_banner):gsub("^table: ", "")
+  local ok, why = false, nil
+  if events ~= nil then
+    ok, why = events.on(furor_banner.GAUGE_FEED, 0, owner, Banner.Gauge)
+    if ok or why == events.LATER then
+      ok, why = events.on(furor_banner.BANNER_FEED, 0, owner, function() furor_banner.active = true end)
+    end
+  end
+  if not ok and why ~= (events ~= nil and events.LATER or nil) then
+    furor_banner.deaf = true
+    Banner.Log("no menu feed reaches this menu: the gauge and the timing are asked every frame")
+  end
+end
+
 -- Returns whether a match runs.
 function Banner.InMatch()
+  if not furor_banner.listened then
+    Banner.Listen()
+  end
+  if furor_banner.gauge ~= nil and not furor_banner.deaf then
+    return furor_banner.gauge
+  end
   for _, side in ipairs({-1, -2}) do
     local has = VRFW.host.command(VictoryRoadDeluxe.Furor.banner.CMD, VictoryRoadDeluxe.Furor.banner.KEY, side)
     if has == true then
@@ -93,12 +127,7 @@ end
 
 function Banner.Text()
   if furor_banner.text == nil then
-    local id = VRFW.host.command(furor_banner.TEXT_ID, VictoryRoadDeluxe.Furor.banner.TEXT_KEY)
-    if type(id) ~= "number" or id == 0 then
-      id = @crc:VictoryRoadDeluxe.furor_phase_banner@
-    end
-    local s = VRFW.host.command(furor_banner.TEXT_GET, id)
-    furor_banner.text = type(s) == "string" and s or ""
+    furor_banner.text = VRFW.host.text(VictoryRoadDeluxe.Furor.banner.TEXT_KEY)
     Banner.Log("text", furor_banner.text)
   end
   return furor_banner.text
@@ -304,7 +333,7 @@ function Banner.TextureReady()
 end
 
 function Banner.Step()
-  if VRFW.host.menu_command(furor_banner.IS_OPEN, furor_banner.KEEPER_BARS, 0) ~= true then
+  if VRFW.host.layers.open(furor_banner.KEEPER_BARS, 0) ~= true then
     Banner.Why("keeper bar layer closed")
     Banner.HideAll()
     return
@@ -314,7 +343,7 @@ function Banner.Step()
     Banner.HideAll()
     return
   end
-  if VRFW.host.menu_command(furor_banner.IS_OPEN, furor_banner.LAYER) ~= true then
+  if VRFW.host.layers.open(furor_banner.LAYER) ~= true then
     for slot = 1, 2 do
       furor_banner.ready[slot], furor_banner.shown[slot] = false, false
       furor_banner.mapping[slot], furor_banner.probe[slot], furor_banner.place[slot] = nil, nil, nil
@@ -348,8 +377,9 @@ function Banner.Step()
     end
     Banner.Probe(slot)
   end
-  local look = Banner.Timing()
+  local look = (furor_banner.active or furor_banner.deaf) and Banner.Timing() or nil
   if look == nil then
+    furor_banner.active = false
     Banner.Why("no banner")
     Banner.HideAll()
     for slot = 1, 2 do

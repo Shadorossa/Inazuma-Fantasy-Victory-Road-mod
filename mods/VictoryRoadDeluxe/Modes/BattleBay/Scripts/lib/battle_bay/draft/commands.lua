@@ -215,6 +215,59 @@ end
 
 local FORMATION_LIST = nil
 local SPOT_PRECISION = 100
+-- the offer's candidate (0-based) the automatic pick takes, by [config.draft] auto_pick
+local AUTO_PICK = {
+  random = function(d, offer)
+    return d.rng:int(0, #offer - 1)
+  end,
+}
+
+-- -> ok, done, places filled: every open place, in place order, takes one of the candidates its normal offer shows
+function VictoryRoadDeluxe.BattleBayDraftAuto()
+  local r = with()
+  if not r or r.phase ~= PICKING or not r.draft then
+    warn("automatic picks refused (no draft being picked)")
+    return false
+  end
+  local choose = AUTO_PICK[CFG.auto_pick]
+  if not choose then
+    warn("automatic picks: [config.draft] auto_pick = " .. tostring(CFG.auto_pick) .. " is not a known policy")
+    return false
+  end
+  local d, taken = r.draft, {}
+  for k = 1, d.n do
+    if not d.picks[k] then
+      local offer = candidates(d, r.pool, k)
+      if #offer == 0 then
+        warn("automatic picks: place " .. (k - 1) .. " has no candidate")
+        break
+      end
+      local spec, id = draft_pick(d, r.pool, k, choose(d, offer))
+      if not spec then
+        warn("automatic picks: " .. tostring(id))
+        break
+      end
+      taken[#taken + 1] = k
+    end
+  end
+  local fin, total = done(d), filled(d)
+  local ok, aerr = apply(r, draft_roster(d, r.pool))
+  if not ok then
+    restore(r)
+    for _, k in ipairs(taken) do
+      d.picks[k] = nil
+    end
+    warn("automatic picks not written: " .. tostring(aerr))
+    return false
+  end
+  if fin then
+    set_phase(r, COMPLETE)
+  end
+  info(string.format("automatic picks (%s): %d place(s), %d/%d filled", CFG.auto_pick, #taken, total, d.n))
+  sync_leader("auto")
+  return true, fin, total
+end
+
 local function two_on_one_spot(places, s)
   local seen = {}
   for k = s.start + 1, s.start + s.count do

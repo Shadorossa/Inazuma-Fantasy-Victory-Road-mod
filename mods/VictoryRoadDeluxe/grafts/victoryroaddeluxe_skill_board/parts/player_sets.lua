@@ -59,7 +59,7 @@ local function player_sets_part()
   }
   -- Extension points of the set rows and of the export / import row (Interface/Menus/SkillBoard/player_sets_hosts.toml), key CMD_FUNC2.
   local HOST = {ROW = "VictoryRoadDeluxe.player_sets.row_action", FILE = "VictoryRoadDeluxe.player_sets.file_action"}
-  -- The card builds module (Characters/PlayerSets/all_scripts/100_victoryroaddeluxe_card_builds.lua): the codec, the store and the writers.
+  -- The card builds module (Features/PlayerSets/all_scripts/100_victoryroaddeluxe_card_builds.lua): the codec, the store and the writers.
   -- The patch files build it after this chunk has run, so it is read at each use, never while the chunk loads (a
   -- nil index here stops the whole screen script).
   local Builds = setmetatable({}, {__index = function(_, key) return VictoryRoadDeluxe.card_builds[key] end})
@@ -73,8 +73,8 @@ local function player_sets_part()
     return table.unpack(answer, 2, answer.n)
   end
 
-  local function text(id, values)
-    return Board.sets_text(id, values)
+  local function text(id, ...)
+    return Board.sets_text(id, ...)
   end
 
   local function move_name(move)
@@ -754,7 +754,7 @@ local function player_sets_part()
   end
 
   local function dock_label(number)
-    return text(TEXT.DOCK_ROW, {NUMBER = number, TEAM = team_name(number)})
+    return text(TEXT.DOCK_ROW, number, team_name(number))
   end
 
   -- The build of a dock slot's value: the vanilla build is an empty one.
@@ -799,7 +799,7 @@ local function player_sets_part()
     local set = read(index)
     return {kind = "saved", index = index, set = set, grey = set == nil, stored = call(Builds.store().GET, chara, index),
       names = {move = move_name, item = item_name, equipment = equipment, locked = locked},
-      name = text(TEXT.SAVED_ROW, {NUMBER = position, NAME = set ~= nil and set.name or text(TEXT.EMPTY)})}
+      name = text(TEXT.SAVED_ROW, position, set ~= nil and set.name or text(TEXT.EMPTY))}
   end
 
   -- The cell of list row `e` in the selected column (nil past the row's last cell).
@@ -812,7 +812,7 @@ local function player_sets_part()
     local team_pages, saved_pages = dock_pages()
     local line = text(DOCK.page > team_pages and TEXT.SAVED_GUIDE or TEXT.DOCK_GUIDE)
     if team_pages + saved_pages > 1 then
-      line = line .. "          <CMD_FUNCL1>  " .. text(TEXT.PAGES, {PAGE = DOCK.page, PAGES = team_pages + saved_pages})
+      line = line .. "          <CMD_FUNCL1>  " .. text(TEXT.PAGES, DOCK.page, team_pages + saved_pages)
         .. "  <CMD_FUNCR1>"
     end
     return line

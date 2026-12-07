@@ -1,0 +1,30 @@
+type = "VRFW.Framework.Migration"
+# Inazudle is renamed Victorydle (owner 2026-12-03, Modes/Victorydle): each save slot keeps its games and its daily
+# streak. The slot document inazudle.json (the daily and free boards, the days rewarded) and its backup ring become
+# victorydle.json, and the daily service's record of the day's win (VRFW daily.json, key «VictoryRoadDeluxe.Inazudle»:
+# the streak) takes the new key. The daily draw's salt keeps the old name (options.toml [config.victorydle]), so every
+# day's secret stays the same.
+schema = 1
+number = 1802
+id = "VictoryRoadDeluxe.inazudle_renamed_victorydle_saves"
+description = "Inazudle is renamed Victorydle: each slot's games, their backups and the daily streak keep their values"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/VictoryRoadDeluxe/inazudle.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/victorydle.json"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/VictoryRoadDeluxe/.backup/inazudle.json.*"
+to = "{saves}/slot*/VictoryRoadDeluxe/.backup/victorydle.json.*"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{saves}/slot*/VRFW/daily.json"
+from = 'keys."VictoryRoadDeluxe.Inazudle"'
+to = 'keys."VictoryRoadDeluxe.Victorydle"'
+if_target = "keep_target"

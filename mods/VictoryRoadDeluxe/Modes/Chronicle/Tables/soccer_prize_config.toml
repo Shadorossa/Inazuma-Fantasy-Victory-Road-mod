@@ -977,7 +977,6 @@ cells = { REF_ITEMS = { set = [
 key = 0xD6937878  # crc32(VictoryRoadDeluxe.heroic_fbtl_cro06_080_010)
 cells = { REF_ITEMS = { set = [
     { item = 0x1C113B1D, count = 1, weight = 1, condition = 0, reserved_4 = 0 },   # emblem em060308
-    { item = 0x4F323A52, count = 1, weight = 1, condition = { text = "AAAAACEFNY12ZtgAEwIoAAYCNE8yOlIoAAYCMgAAAAEyAAAAAHg=" }, reserved_4 = 0 },   # fashion VictoryRoadDeluxe.kit_silica_eleven_alt
     { item = 0x9CC62571, count = 1, weight = 1, condition = 0, reserved_4 = 0 },   # fashion uni_u060701
   ] } }
 
@@ -1215,7 +1214,6 @@ cells = { REF_ITEMS = { set = [
 key = 0x54752A33  # crc32(VictoryRoadDeluxe.heroic_fbtl_cro08_100_010)
 cells = { REF_ITEMS = { set = [
     { item = 0xC1A0B2C0, count = 1, weight = 1, condition = 0, reserved_4 = 0 },   # emblem em080011
-    { item = 0xD22A350B, count = 1, weight = 1, condition = { text = "AAAAACEFNY12ZtgAEwIoAAYCNNIqNQsoAAYCMgAAAAEyAAAAAHg=" }, reserved_4 = 0 },   # fashion VictoryRoadDeluxe.kit_queens_guardians_alt
     { item = 0x9FC780C7, count = 1, weight = 1, condition = 0, reserved_4 = 0 },   # fashion uni_u081101
     { item = 0xAF502516, count = 1, weight = 1, condition = { text = "AAAAACEFNY12ZtgAEwIoAAYCNK9QJRYoAAYCMgAAAAEyAAAAAHg=" }, reserved_4 = 0 },   # important gd120087
   ] } }
@@ -1526,3 +1524,22 @@ cells = { REF_ITEMS = { set = [
     { item = 0xF10A9A3D, count = 1, weight = 1, condition = { text = "AAAAACEFNY12ZtgAEwIoAAYCNPEKmj0oAAYCMgAAAAEyAAAAAHg=" }, reserved_4 = 0 },   # emblem em020045
     { item = 0xD1FAE4D4, count = 1, weight = 1, condition = { text = "AAAAACEFNY12ZtgAEwIoAAYCNNH65NQoAAYCMgAAAAEyAAAAAHg=" }, reserved_4 = 0 },   # fashion uni_u021701
   ] } }
+
+[[VRFW.Game.TableKeyed.embed]]
+type = "VRFW.Shop"
+schema = 2
+# The mod items of the prize tables above, by key (their ids are each PC's item registry's).
+
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward]]
+table = "0xD6937878"  # VictoryRoadDeluxe.heroic_fbtl_cro06_080_010
+target = "match_prize"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "VictoryRoadDeluxe.kit_silica_eleven_alt"
+unlock = [{ item_missing = "VictoryRoadDeluxe.kit_silica_eleven_alt" }]
+
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward]]
+table = "0x54752A33"  # VictoryRoadDeluxe.heroic_fbtl_cro08_100_010
+target = "match_prize"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "VictoryRoadDeluxe.kit_queens_guardians_alt"
+unlock = [{ item_missing = "VictoryRoadDeluxe.kit_queens_guardians_alt" }]

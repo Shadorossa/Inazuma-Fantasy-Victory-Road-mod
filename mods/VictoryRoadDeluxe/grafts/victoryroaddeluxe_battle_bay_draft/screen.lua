@@ -56,7 +56,8 @@ VictoryRoadDeluxe.battle_bay_draft = {
   FN_RIGHT = @crc:victoryroaddeluxe_battle_bay_draft_right@,
   FN_KIT_PREVIOUS = @crc:victoryroaddeluxe_battle_bay_draft_kit_previous@, -- L1 on the anchor
   FN_KIT_NEXT = @crc:victoryroaddeluxe_battle_bay_draft_kit_next@, -- R1 on the anchor
-  FN_TACTIC = @crc:victoryroaddeluxe_battle_bay_draft_tactic_next@, -- X on the anchor: the next special tactic's pack
+  FN_AUTO = @crc:victoryroaddeluxe_battle_bay_draft_auto@, -- Select on the anchor (CMD_FUNC2): pick the open places automatically
+  AUTO = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_AUTO@,
   GUIDE = @crc:mainmenu01_06_base_button_guide_right@,
   GUIDE_TEXT = @crc:_text_guide01@,
   CURSOR = @crc:cmn05_01_cursor@,
@@ -118,6 +119,8 @@ VictoryRoadDeluxe.battle_bay_draft = {
   TXT_START = @crc:VictoryRoadDeluxe.battle_bay_draft_start@,
   TXT_START_MATCH = @crc:VictoryRoadDeluxe.battle_bay_draft_start_match@, -- the free match's question
   TXT_QUIT_ASK = @crc:VictoryRoadDeluxe.battle_bay_draft_quit_ask@,
+  TXT_AUTO_ASK = @crc:VictoryRoadDeluxe.battle_bay_draft_auto_ask@,
+  TXT_AUTO_KEY = @crc:VictoryRoadDeluxe.battle_bay_draft_auto_key@,
   TXT_PICK_ONE = @crc:VictoryRoadDeluxe.battle_bay_draft_pick_one@,
   SE_NG = @crc:sy0003@,
   TXT_KEYS = @crc:VictoryRoadDeluxe.battle_bay_draft_keys@,
@@ -197,13 +200,13 @@ VictoryRoadDeluxe.battle_bay_draft_pack = {
   MESH_QUAD = @crc:_icon_new01@,
   NODE_QUAD = @crc:icon_new01@,
   TXT_ON = @crc:_text_list01_on@, TXT_OFF = @crc:_text_list01_off@,
-  STYLE = 1911293514 --[[fs_28_w_cc_2d0_001: centred white, no outline]],
-  STYLE_NAME = 3847724198 --[[fs_28_b_cc_2d0_001: centred blue, no outline: the names on the light panel]],
+  STYLE = @crc:fs_28_w_cc_2d0_001@ --[[fs_28_w_cc_2d0_001: centred white, no outline]],
+  STYLE_NAME = @crc:fs_28_b_cc_2d0_001@ --[[fs_28_b_cc_2d0_001: centred blue, no outline: the names on the light panel]],
   STYLE_TITLE = @crc:fs_32_w_lc_2d0_001@ --[[left aligned white: the round's title on the navy header]],
   TXT_SKIP = @crc:VictoryRoadDeluxe.battle_bay_draft_pack_skip@,
   -- commands
-  VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, POS = @crc:CMND_SET_LAYER_LOCAL_POS@, SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, SPRITE = 558735651, PRIM_COLOR = @crc:CMND_SET_PRIM_COLOR@,
-  PRIM_ALPHA = @crc:CMND_SET_PRIM_ALPHA@, TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@, TEXT_STYLE = 2333948100,
+  VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, POS = @crc:CMND_SET_LAYER_LOCAL_POS@, SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, SPRITE = VRFW.commands.SET_SPRITE, PRIM_COLOR = @crc:CMND_SET_PRIM_COLOR@,
+  PRIM_ALPHA = @crc:CMND_SET_PRIM_ALPHA@, TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@, TEXT_STYLE = VRFW.commands.TEXT_STYLE,
   TEXT_ALPHA = @crc:CMND_SET_MENU_TEXT_ALPHA@, MODEL_ALPHA = @crc:CMND_SET_LAYER_MODEL_ALPHA@, PRIO = @crc:CMND_SET_DRAW_PRIORITY@, CHARA_INFO = @crc:CMND_GET_CHARA_INFO@, SE = @crc:CMND_SND_PLAY_SE@,
   -- Layout of the row under a card.
   N_CREST = 5, CREST_PX = 68, CREST_CX = 78, CREST_PAINT = "VictoryRoadDeluxe.battle_bay_draft_pack_crest",
@@ -269,12 +272,8 @@ function VictoryRoadDeluxe.battle_bay_draft_log(...)
   VictoryRoadDeluxe.battle_bay_draft_logger()(...)
 end
 
-function VictoryRoadDeluxe.battle_bay_draft_text(id, fallback)
-  local s = funcLuaCommand(@crc:CMND_TEXT_GET@, id)
-  if type(s) ~= "string" or s == "" then
-    return fallback or ""
-  end
-  return s
+function VictoryRoadDeluxe.battle_bay_draft_text(id)
+  return VRFW.host.text(id)
 end
 
 -- Reads the state of the draft script.
@@ -343,7 +342,7 @@ end
 -- Closes the team panel when it is open, since it holds the picker's 3D character.
 function VictoryRoadDeluxe.battle_bay_draft_team_panel_close()
   local B = VictoryRoadDeluxe.battle_bay_draft
-  if funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, B.TEAMINFO, 0) == true then
+  if VRFW.host.layers.open(B.TEAMINFO, 0) == true then
     funcLuaMenuCommand(@crc:CMND_CLOSE_LAYER@, B.TEAMINFO)
     return true
   end
@@ -410,8 +409,12 @@ function VictoryRoadDeluxe.battle_bay_draft_show_guide()
   if B.mode == "pitch" then
     -- Clears the controls guide because the board has none.
     VRFW.footer_prompts.set(nil, B.MENU, {}, {guide = B.GUIDE, declared = false})
+    local auto = ""
+    if VictoryRoadDeluxe.battle_bay_draft_filled() < #B.slots then
+      auto = VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_AUTO_KEY) .. "   "
+    end
     VictoryRoadDeluxe.battle_bay_draft_guide(string.format("Draft %d/%d   ", VictoryRoadDeluxe.battle_bay_draft_filled(), #B.slots)
-      .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SIDE_KEYS))
+      .. auto .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SIDE_KEYS))
   elseif B.mode == "cands" then
     local rec = B.slots[B.k + 1]
     VictoryRoadDeluxe.battle_bay_draft_guide(head .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_POS[rec and rec.pos or 0]) .. ": " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PLAYER))
@@ -420,7 +423,7 @@ function VictoryRoadDeluxe.battle_bay_draft_show_guide()
   elseif B.mode == "start" then
     VictoryRoadDeluxe.battle_bay_draft_guide(VictoryRoadDeluxe.battle_bay_draft_text(VictoryRoadDeluxe.battle_bay_draft_free() and B.TXT_START_MATCH or B.TXT_START) .. "   " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_KEYS)
       .. "   " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SIDE_KEYS))
-  elseif B.mode == "quit" then
+  elseif B.mode == "quit" or B.mode == "auto" then
     VictoryRoadDeluxe.battle_bay_draft_guide(head .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SLOT))
   end
 end

@@ -3,7 +3,7 @@ VictoryRoadDeluxe.battle_bay_draft_formation = {
   QUAD = @crc:victoryroaddeluxe_battle_bay_draft_formation_quad@, TXT = @crc:victoryroaddeluxe_battle_bay_draft_formation_text@, N_QUAD = 84, N_TXT = 20,
   FORM_INFO = @crc:CMND_GET_SOCCER_FORMATION_INFO@, TEXT_OF = VRFW.commands.TEXT_OF_ID,
   SPR_BAND = @crc:victoryroaddeluxe_battle_bay_draft_pack_band@, SPR_EDGE = @crc:victoryroaddeluxe_battle_bay_draft_pack_edge@, SPR_CARD = @crc:victoryroaddeluxe_battle_bay_draft_pack_card@, SPR_SEL = @crc:victoryroaddeluxe_battle_bay_draft_pack_sel@,
-  STYLE_ON_CHOSEN = 2029954615 --[[fs_28_k_cc_2d0_001: centred dark, no outline, on the chosen card's gold]],
+  STYLE_ON_CHOSEN = @crc:fs_28_k_cc_2d0_001@ --[[fs_28_k_cc_2d0_001: centred dark, no outline, on the chosen card's gold]],
   SPR_FRAME = @crc:victoryroaddeluxe_battle_bay_draft_pack_frame@, SPR_PITCH = @crc:victoryroaddeluxe_battle_bay_draft_pack_pitch@, SPR_DOT = @crc:victoryroaddeluxe_battle_bay_draft_pack_flash@,
   -- Quad instance indexes.
   I_BAND = 0, I_EDGE = 1, I_FRAME = 2, I_CARD = 3, I_PITCH = 9, I_DOT = 15,

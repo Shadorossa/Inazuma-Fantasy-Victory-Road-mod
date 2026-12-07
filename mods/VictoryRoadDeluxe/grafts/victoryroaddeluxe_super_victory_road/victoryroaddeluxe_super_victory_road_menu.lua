@@ -1,25 +1,28 @@
--- victoryroaddeluxe_super_victory_road_menu (plain Lua 5.2 source): the Super Victory Road screen
--- (docs/mods/victoryroaddeluxe-game-modes.md, docs/plans/mods/victoryroaddeluxe-super-victory-road.md), the root of the
--- mode's own scene: the «Game modes» card resets straight into it (start = root_menu), and so does the way back of a
--- run's match (helpers: VictoryRoadDeluxe.SuperVictoryRoad, Modes/SuperVictoryRoad/Patches/all/100_super_victory_road.lua).
--- No stadium: the game's menu background. Two pages:
--- * The level selector (the page it opens on): left, the focused level's boss captain from the waist up, a still 3D
---   model card (VRFW.model_card.pool, `static`: his stand, as the player page shows a player), with his name and the
---   boss crest; right, every level as a row (its name, the rival level, the run's progress, the best difficulty
---   cleared), the coming levels «???» with a lock and their title («Próximamente»); bottom, the focused level's rewards and the Challenge tokens held.
---   Any level opens, in any order; each keeps its own run. Up / Down (the wheel, the hover) move the focus, Accept (a
---   click) opens the level's route, Back leaves the mode.
--- * A level's route: its matches as nodes on one diagonal that rises to the boss, smaller the farther up (the chain
---   board's node perspective). Only the matches the run won and its current one show their rival (crest, name); the
---   next ones show «?», the boss a crown, until the run reaches them. Right, the focused match's panel and the level's
---   missions with their Challenge tokens. Accept (a click on the current match) plays the run's next match (with no
---   run: picks the difficulty first, which starts it), X gives the run up, Back goes back to the selector. After a match
---   the screen opens on that level's route and shows what the match did to the run (lost: the run starts again;
---   cleared: the missions paid).
--- Layers: Modes/SuperVictoryRoad/Menus/super_victory_road.toml; layout and art: [config.super_victory_road.screen].
+-- victoryroaddeluxe_super_victory_road_menu (plain Lua 5.2 source): the Super Victory Road screen, concept B «Cara a
+-- cara» (docs/mods/victoryroaddeluxe-game-modes.md, docs/plans/mods/victoryroaddeluxe-super-victory-road-ui.md), the
+-- root of the mode's own scene: the «Game modes» card resets straight into it (start = root_menu), and so do the way
+-- back of a run's match and the team dock's Back (helpers: VictoryRoadDeluxe.SuperVictoryRoad,
+-- Modes/SuperVictoryRoad/Patches/all/100_super_victory_road.lua). No stadium: the game's menu background, drawn in the
+-- background pass (the backdrop) so the poster and the 3D models stand on it. Two pages:
+-- * The level cards (the page it opens on): one big card per level (boss crest, name, rival level, the run's progress,
+--   rewards, best clear; the coming levels locked), the focused level's boss captain standing beside them (a still 3D
+--   model card of the rival pool). Up / Down (Left / Right, the wheel, the hover) move the focus, Accept (a click)
+--   opens the level's run, R2 the Challenge Shop, Back leaves the mode.
+-- * A level's run: the header chips (the level; the difficulties with the chosen one's hint, chosen with L1 / R1 before
+--   a run starts, no popup), a VS poster of the shown match (the player's own captain in his team's kit left, the
+--   rival's captain right once the run reached him, both 3D model cards turned to face each other; the match's number,
+--   the rival's element and strength, both name plates with their crests, his key players' faces) and the timeline of
+--   the run's matches (won ones green with crest and score, the current one gold «NOW», the next ones «?», the boss a
+--   crown), the goals line and the missions chip. Left / Right show another match on the poster, Accept plays the run's
+--   next match (with no run it starts one at the chosen difficulty), Y / V opens the missions sheet over the poster
+--   (each mission's progress), X the team dock (its Back comes back here), R2 the Challenge Shop, Tab / Select gives the
+--   run up (asked), Back goes back to the level cards. After a match the screen opens on that level's run and shows
+--   what the match did (lost: the run starts again; cleared: the missions paid).
+-- Layers: Modes/SuperVictoryRoad/Menus/super_victory_road.toml; layout and art: [config.super_victory_road.screen];
+-- plates: Modes/SuperVictoryRoad/Images/super_victory_road_plates.
 -- Event-driven: the screen is drawn on a key, a pointer event, a layer's opening or a texture still loading; Step runs
--- the screen's coroutine, the fade, the captain's model card (its build) and the pointer (read only in frames with
--- input news, VRFW.input_news).
+-- the screen's coroutine, the fade, the model cards (engine calls only while a model builds or is freed) and the
+-- pointer (read only in frames with input news, VRFW.input_news).
 INCLUDE("LUA_PROG_BASE")
 INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")
 
@@ -31,77 +34,89 @@ local L = {
   guide_line = @crc:mainmenu90_05_content_guide_line01@, guide_text = @crc:_text_guide01@,
   cursor = @crc:cmn05_01_cursor@, button_guide = @crc:mainmenu01_06_base_button_guide@,
   background = @crc:mainmenu90_00_background@, backdrop = @crc:victoryroaddeluxe_super_victory_road_backdrop@,
+  poster = @crc:victoryroaddeluxe_super_victory_road_poster@,
   plate = @crc:victoryroaddeluxe_super_victory_road_plate@, glow = @crc:victoryroaddeluxe_super_victory_road_glow@,
   node = @crc:victoryroaddeluxe_super_victory_road_node@, icon = @crc:victoryroaddeluxe_super_victory_road_icon@,
   mark = @crc:victoryroaddeluxe_super_victory_road_mark@, text = @crc:victoryroaddeluxe_super_victory_road_text@,
+  face = @crc:victoryroaddeluxe_super_victory_road_face@,
 }
--- the captain's model card layers (Menus/super_victory_road.toml), the pool takes the first captain_pool_cap of them
+-- the rival pool's model card layers (the boss captain on the level cards, the rival captain on the poster); the pool
+-- takes the first captain_pool_cap of them; the player's own captain has one layer of his own
 local CAPTAIN_LAYERS = {@crc:victoryroaddeluxe_super_victory_road_captain_01@,
   @crc:victoryroaddeluxe_super_victory_road_captain_02@, @crc:victoryroaddeluxe_super_victory_road_captain_03@,
   @crc:victoryroaddeluxe_super_victory_road_captain_04@}
+local OWN_LAYER = @crc:victoryroaddeluxe_super_victory_road_own_01@
 local L_KEY_GUIDES = {[@crc:mainmenu01_07_button_guide@] = true, [@crc:mainmenu01_10_return_arrow_button_guide@] = true}
 -- The instance counts of Menus/super_victory_road.toml, the pools every draw fills from the first instance on.
-local INSTANCES = {[L.plate] = 24, [L.glow] = 1, [L.node] = 16, [L.icon] = 18, [L.mark] = 32, [L.text] = 48}
--- The list item's plates, icons and texts: hidden on the anchor and the text lines (a text line shows its `on` text).
-local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@,
-  @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_icon_dmy_s01_ok@}
-local TEXT_ON, TEXT_OFF = @crc:_text_list01_on@, @crc:_text_list01_off@
-local CURSOR_LOCATOR = @crc:cursor@
--- The header as the game's own screens set it up (the modes scene's): one title on the bar, the framework's mode plate.
-local HEADER = {
-  atlas = "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
-  title = @crc:_header_gtxt_title02_01@, main_icon = @crc:icon_header_main_dmy01@, sub_icon = @crc:icon_header_sub_dmy01@,
-  mode_base = @crc:mode_base01@, main_icon_node = @crc:_icon_header_main_dmy01@, sub_icon_node = @crc:_icon_header_sub_dmy01@,
-  mode_base_node = @crc:_mode_base_dmy01@, mode_plate = @crc:mode_base07@,
-  kind = 3586861540,                            -- the header kind the game's save screen gives UpdateHeader
-}
-local SE = {move = @crc:sy0000@, decide = @crc:sy0010@, back = @crc:sy0006@, buzzer = @crc:sy0003@}
+local INSTANCES = {[L.poster] = 2, [L.plate] = 40, [L.glow] = 2, [L.node] = 16, [L.icon] = 24, [L.mark] = 24,
+  [L.text] = 72, [L.face] = 3}
+--@lib victoryroaddeluxe_mode_screen.lua#ScreenRows
+-- the game's team roster («Plantilla de equipo»), opened by a straight reset whose Back comes back here
+local DOCK = {menu = "soccer_team_dock_menu", crc = @crc:soccer_team_dock_menu@}
 local CMD = {visible = @crc:CMND_SET_LAYER_VISIBLE@, text = @crc:CMND_SET_MENU_TEXT_STRING@,
   text_visible = @crc:CMND_SET_MENU_TEXT_VISIBLE@, mesh_visible = @crc:CMND_SET_MESH_VISIBLE@,
   attach_trace = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@}
 -- the OnFunction ids of the anchor's keys (Menus/super_victory_road.toml)
 local FN = {accept = @crc:victoryroaddeluxe_super_victory_road_accept@, up = @crc:victoryroaddeluxe_super_victory_road_up@,
   down = @crc:victoryroaddeluxe_super_victory_road_down@, left = @crc:victoryroaddeluxe_super_victory_road_left@,
-  right = @crc:victoryroaddeluxe_super_victory_road_right@, abandon = @crc:victoryroaddeluxe_super_victory_road_abandon@}
-local KEY = {enter = @crc:CMD_ENTER@, abandon = @crc:CMD_FUNC2@}
+  right = @crc:victoryroaddeluxe_super_victory_road_right@, abandon = @crc:victoryroaddeluxe_super_victory_road_abandon@,
+  missions = @crc:victoryroaddeluxe_super_victory_road_missions@, team = @crc:victoryroaddeluxe_super_victory_road_team@,
+  previous = @crc:victoryroaddeluxe_super_victory_road_previous_difficulty@,
+  next = @crc:victoryroaddeluxe_super_victory_road_next_difficulty@, shop = @crc:victoryroaddeluxe_super_victory_road_shop@}
+local KEY = {enter = @crc:CMD_ENTER@, abandon = @crc:CMD_FUNC2@, missions = @crc:CMD_FUNC3@, team = @crc:CMD_FUNC4@,
+  previous = @crc:CMD_FUNCL1@, shop = @crc:CMD_FUNCR2@}
 local T = {title = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Title@,
-  play_match = @crc:VictoryRoadDeluxe.SuperVictoryRoad.PlayMatch@, number = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MatchNumber@,
-  boss = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Boss@, level = @crc:VictoryRoadDeluxe.SuperVictoryRoad.RivalLevel@,
-  hidden = @crc:VictoryRoadDeluxe.SuperVictoryRoad.RivalHidden@, run_at = @crc:VictoryRoadDeluxe.SuperVictoryRoad.RunAt@,
-  no_run = @crc:VictoryRoadDeluxe.SuperVictoryRoad.NoRun@, cleared = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Cleared@,
-  missions = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Missions@, tokens = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MissionTokens@,
-  done = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MissionDone@, held = @crc:VictoryRoadDeluxe.SuperVictoryRoad.TokensHeld@,
-  abandon = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Abandon@, abandon_ask = @crc:VictoryRoadDeluxe.SuperVictoryRoad.AbandonAsk@,
-  lost = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Lost@, cleared_notice = @crc:VictoryRoadDeluxe.SuperVictoryRoad.ClearedNotice@,
+  number = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MatchNumber@, boss = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Boss@,
+  level = @crc:VictoryRoadDeluxe.SuperVictoryRoad.RivalLevel@, hidden = @crc:VictoryRoadDeluxe.SuperVictoryRoad.RivalHidden@,
+  cleared = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Cleared@, missions = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Missions@,
+  tokens = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MissionTokens@, done = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MissionDone@,
+  held = @crc:VictoryRoadDeluxe.SuperVictoryRoad.TokensHeld@, abandon = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Abandon@,
+  abandon_ask = @crc:VictoryRoadDeluxe.SuperVictoryRoad.AbandonAsk@, lost = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Lost@,
+  cleared_notice = @crc:VictoryRoadDeluxe.SuperVictoryRoad.ClearedNotice@,
   paid = @crc:VictoryRoadDeluxe.SuperVictoryRoad.PaidNotice@, play = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Play@,
   choose = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Choose@, locked = @crc:VictoryRoadDeluxe.SuperVictoryRoad.LockedLevel@,
   unknown = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Unknown@, progress = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Progress@,
   best = @crc:VictoryRoadDeluxe.SuperVictoryRoad.BestCleared@, not_cleared = @crc:VictoryRoadDeluxe.SuperVictoryRoad.NotCleared@,
-  rewards = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Rewards@}
+  rewards = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Rewards@, vs = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Versus@,
+  your_team = @crc:VictoryRoadDeluxe.SuperVictoryRoad.YourTeam@, no_team = @crc:VictoryRoadDeluxe.SuperVictoryRoad.NoTeam@,
+  strength = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Strength@, now = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Now@,
+  route_goals = @crc:VictoryRoadDeluxe.SuperVictoryRoad.RouteGoals@,
+  missions_chip = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MissionsChip@,
+  mission_progress = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MissionProgress@,
+  mission_failed = @crc:VictoryRoadDeluxe.SuperVictoryRoad.MissionFailed@, team = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Team@,
+  difficulty = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Difficulty@, shop = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Shop@,
+  close = @crc:VictoryRoadDeluxe.SuperVictoryRoad.Close@}
 -- the [config.super_victory_road.screen] keys the screen needs
-local LAYOUT_KEYS = {"captain_box", "captain_feet", "captain_centre", "captain_height", "captain_pool_cap",
-  "captain_name", "captain_crest", "captain_crest_size", "captain_lock_size", "row_box", "row_pitch", "row_limit",
-  "row_name", "row_level", "row_progress", "row_best", "row_lock", "row_lock_size", "rewards_box", "rewards_line",
-  "rewards_held", "level_name", "node_first", "node_last", "node_size", "node_scale_far", "boss_scale", "crest_share",
-  "node_number_drop", "spine_dot", "unknown_scale", "panel_box", "panel_crest", "panel_crest_size", "panel_lines",
-  "missions_box", "missions_title", "mission_first", "mission_pitch", "mission_tokens_x", "mission_mark_x",
-  "mission_mark_size", "tokens_held", "text_large", "text_title", "text_small", "text_offset", "text_unit_px",
-  "text_margin", "glow_margin", "glow_alpha", "plate_alpha", "colour_plate", "colour_row", "colour_row_locked",
-  "colour_focus", "colour_node_cleared", "colour_node_current", "colour_node_locked", "colour_node_boss",
-  "colour_spine", "colour_spine_dim", "lock", "cleared", "crown", "fade_time", "fade_settle_frames"}
-local PAGE = {selector = "selector", route = "route"}
+local LAYOUT_KEYS = {"boss_box", "boss_centre", "boss_turn", "captain_pool_cap", "card_box", "card_pitch", "card_limit",
+  "card_crest", "card_crest_size", "card_name", "card_level", "card_progress", "card_rewards", "card_best",
+  "cards_tokens", "level_chip", "difficulty_chip", "difficulty_pitch", "hint_line", "hint_room", "run_tokens",
+  "own_half", "rival_half", "own_box", "own_turn", "rival_box", "rival_turn", "model_centre", "own_kit_flags", "vs",
+  "text_vs", "match_line", "info_line", "element_size", "element_gap", "own_plate", "rival_plate", "plate_crest",
+  "plate_crest_size", "plate_name", "key_face", "key_face_pitch", "key_face_size", "key_players", "hidden_mark",
+  "text_hidden", "band_box", "route_line", "missions_chip", "node_first", "node_last", "node_size", "boss_size",
+  "crest_share", "unknown_scale", "node_number_rise", "node_label_drop", "link_height", "ring_margin",
+  "won_mark_share", "sheet_box", "sheet_title", "sheet_first", "sheet_pitch", "sheet_text_room", "sheet_bar",
+  "sheet_progress", "sheet_tokens", "sheet_mark", "text_large", "text_title", "text_small", "text_offset",
+  "text_unit_px", "text_margin", "face_priority", "colour_link", "colour_link_dim", "colour_bar", "colour_bar_fill",
+  "colour_bar_failed", "half_blue", "half_red", "plate_blue", "plate_red", "chip_on", "chip_off", "disc_won",
+  "disc_current", "disc_hidden", "disc_boss", "ring", "band", "card", "card_focus", "sheet", "square", "lock",
+  "cleared", "crown", "element_icon", "fade_time", "fade_settle_frames"}
+local PAGE = {levels = "levels", run = "run"}
+local ZONE = {missions = "missions", difficulty = "difficulty:"}   -- pointer boxes besides the numbered cards / matches
 local WHITE = {1, 1, 1}
-local WAIT = {close_frames = 120}
+local WAIT = {close_frames = 120, release_frames = 120}
 
-local Log, Kit, Ptr, SVR, Captain
+local Log, Kit, Ptr, SVR, Rival, Own
 local layout = nil          -- [config.super_victory_road.screen]; nil when a key is missing (the screen closes)
-local rows = {}             -- the selector's rows: the levels, then the coming levels: each {level = record} or {upcoming = record}
-local shown = {page = PAGE.selector, row = 1, top = 1, node = 1}
-local zones = {}            -- the pointer boxes of the page drawn last, by id (a row, a node): {x, y, hw, hh}
+local rows = {}             -- the level cards: the levels, then the coming levels: each {level = record} or {upcoming = record}
+-- what the screen shows: the page, the focused card and the first one shown, the match on the poster, the difficulty
+-- chosen for a new run (its index), the missions sheet, the player's own team (read on each run page shown)
+local shown = {page = PAGE.levels, card = 1, top = 1, node = 1, difficulty = 1, sheet = false, own = nil}
+local zones = {}            -- the pointer boxes of the page drawn last, by id (a card, a match, a chip): {x, y, hw, hh}
 local state = {ready = false, closing = false, close_frames = 0, dirty = false}
-local over_screen = nil     -- the coroutine over the screen: a question, a notice, a match's launch
+local over_screen = nil     -- the coroutine over the screen: a question, a notice, a match's launch, the dock, the shop
 local fade = {pending = false, frame = 0}
-local Selector, Route = {}, {}
+local Cards, Run = {}, {}
 
 -- ---- reading -------------------------------------------------------------------------------------------------------
 
@@ -126,20 +141,15 @@ local function ReadRows(read)
   return out
 end
 
-local function TextOf(key)
-  if type(key) ~= "string" or key == "" then
-    return ""
-  end
-  return Kit.text(VRFW.ids.crc32(key)) or ""
-end
+--@lib victoryroaddeluxe_mode_screen.lua#TextOf
 
--- the focused row's level (nil on a coming level)
+-- the focused card's level (nil on a coming level)
 local function ShownLevel()
-  local row = rows[shown.row]
+  local row = rows[shown.card]
   return row ~= nil and row.level or nil
 end
 
--- the row's short name: its title, else the chain's title
+-- the card's short name: its title, else the chain's title
 local function RowTitle(row)
   if row.upcoming ~= nil then
     return Kit.text(T.locked)
@@ -162,40 +172,40 @@ local function DifficultyTitle(id)
   return d ~= nil and TextOf(d.title) or tostring(id or "")
 end
 
--- the node the run stands on (the next match), 1 with no run
+-- the match the run stands on (the next match), 1 with no run
 local function CurrentNode(level)
   return math.max(1, SVR.run(level).next)
 end
 
+-- the difficulty the run plays (with no run: the chosen chip's)
+local function RunDifficulty(level)
+  local run = SVR.run(level)
+  if run.next > 0 then
+    return SVR.difficulty(run.difficulty)
+  end
+  return SVR.screen().difficulties[shown.difficulty]
+end
+
+-- a card's (chara_param) character, 0 when none
+local function CharaOf(card)
+  if (card or 0) == 0 then
+    return 0
+  end
+  return math.floor(tonumber(VRFW.host.command(VRFW.commands.PARAM_TO_CHARA, card)) or 0)
+end
+
 -- ---- drawing pieces ------------------------------------------------------------------------------------------------
 
-local function SpriteReference(reference)
-  return tostring(reference or ""):match("^(.+):([^:]+)$")
+--@lib victoryroaddeluxe_mode_screen.lua#Quads
+
+-- the art `reference` filling `box` (left, top, width, height)
+local function ArtBox(layer, reference, box, colour)
+  return Art(layer, reference, box[1] + box[3] / 2, box[2] + box[4] / 2, box[3], box[4], colour)
 end
 
--- a quad of the next instance of `layer`, centred on (x, y)
-local function Quad(layer, atlas, sprite, x, y, w, h, colour, alpha)
-  local idx = Kit.quad(layer, atlas, sprite, x - w / 2, y - h / 2, w, h, {alpha = alpha or 1})
-  if idx ~= nil then
-    Kit.colour(layer, idx, colour or WHITE)
-  end
-  return idx
-end
-
-local function Art(layer, reference, x, y, w, h, colour, alpha)
-  local atlas, sprite = SpriteReference(reference)
-  if atlas == nil then
-    return nil
-  end
-  return Quad(layer, atlas, sprite, x, y, w, h, colour, alpha)
-end
-
-local function Plain(layer, shape, x, y, w, h, colour, alpha)
-  return Quad(layer, VRFW.screen_art.PLAIN, "vrfw_plain_" .. shape, x, y, w, h, colour, alpha)
-end
-
-local function PlateBox(box, colour, alpha)
-  return Plain(L.plate, "square", box[1] + box[3] / 2, box[2] + box[4] / 2, box[3], box[4], colour, alpha)
+-- a flat colour (the plain square) filling (left, top, width, height)
+local function Fill(x, y, w, h, colour)
+  return Art(L.plate, layout.square, x + w / 2, y + h / 2, w, h, colour)
 end
 
 local function Crest(emblem, x, y, size)
@@ -205,284 +215,407 @@ local function Crest(emblem, x, y, size)
   return Quad(L.icon, VRFW.atlases.EMBLEM_FOLDER .. emblem .. ".g4tx", emblem, x, y, size, size, WHITE)
 end
 
-local function TextWidth(idx, text)
-  return VRFW.text_fold.measure(L.text, idx, TEXT_ON, text) or VRFW.text_fold.width(text, layout.text_unit_px)
-end
+--@lib victoryroaddeluxe_mode_screen.lua#Lines
 
--- the next text line showing `text` from (x, y) (its left edge, or its centre when `centred`), at size `scale`, shrunk
--- to stay inside `room` pixels when it is given
-local function Line(text, x, y, scale, room, centred)
-  if text == nil or text == "" then
+-- the face of card `card` centred on (x, y), `size` px tall (VRFW.face_icon on the face layer)
+local function Face(card, x, y, size)
+  local chara = CharaOf(card)
+  if chara == 0 or VRFW.face_icon == nil then
     return
   end
-  local idx = Kit.slot(L.text)
+  local idx = Kit.slot(L.face)
   if idx == nil then
     return
   end
-  scale = scale or 1
-  local width = (room ~= nil or centred) and TextWidth(idx, text) or 0
-  if room ~= nil and width * scale > room and width > 0 then
-    scale = math.max(0, room) / width
-  end
-  if centred then
-    x = x - width * scale / 2
-  end
-  Kit.show(L.text, idx)
-  Kit.scale(L.text, idx, scale, scale)
-  funcLuaMenuCommand(CMD.text, L.text, TEXT_ON, text, idx)
-  funcLuaMenuCommand(CMD.text_visible, L.text, TEXT_ON, true, idx)
-  Kit.place(L.text, idx, x - layout.text_offset * scale, y)
+  Kit.show(L.face, idx)
+  VRFW.face_icon.card(L.face, idx, chara, x, y, size)
+  Kit.forget(L.face, idx, "pos")              -- face_icon placed it
+  Kit.set(L.face, idx, "prio", VRFW.screen_kit.C.SET_PRIO, L.face, idx, layout.face_priority, true)
 end
 
--- ---- the level selector --------------------------------------------------------------------------------------------
-
--- the captain card wanted for `level`: his boss team's captain in its kit, the stand only, his body from the waist up
-function Selector.want(level)
-  local box = layout.captain_box
-  return {card = SVR.captain(level), team = SVR.order(level).boss_team or 0, static = true,
-    box = {x = box[1], y = box[2], w = box[3], h = box[4]}, feet = layout.captain_feet,
-    centre = layout.captain_centre, height = layout.captain_height}
+local function Zone(id, x, y, w, h)
+  zones[id] = {x = x + w / 2, y = y + h / 2, hw = w / 2, hh = h / 2}
 end
 
--- The captain shown: the focused level's (on the selector only; none on a coming level), the other levels' kept loaded
--- (hidden) nearest first, so moving the focus swaps the model at once.
-function Selector.show_captain()
+-- ---- the model cards -----------------------------------------------------------------------------------------------
+
+local function Box(b)
+  return {x = b[1], y = b[2], w = b[3], h = b[4]}
+end
+
+-- the boss captain of `level` standing beside the level cards
+function Cards.want(level)
+  return {card = SVR.captain(level), team = SVR.order(level).boss_team or 0, static = true, fit = true,
+    box = Box(layout.boss_box), centre = layout.boss_centre, turn = layout.boss_turn}
+end
+
+-- the rival captain of match `k` of `level` on the poster's right (nil while the run has not reached him)
+function Run.rival_want(level, k)
+  local match = SVR.order(level).matches[k]
+  if match == nil or not SVR.revealed(level, k) then
+    return nil
+  end
+  local card = SVR.rival_captains(level)[k] or 0
+  if card == 0 then
+    return nil
+  end
+  return {card = card, team = match.team or 0, static = true, fit = true, box = Box(layout.rival_box),
+    centre = layout.model_centre, turn = layout.rival_turn}
+end
+
+-- the player's own captain on the poster's left, in his active team's kit (his own kit when the game gives none)
+function Run.own_want()
+  local own = shown.own
+  if own == nil or (own.captain or 0) == 0 then
+    return nil
+  end
+  local want = {card = own.captain, static = true, fit = true, box = Box(layout.own_box), centre = layout.model_centre,
+    turn = layout.own_turn}
+  if own.uniform ~= nil then
+    want.uniform, want.kit_flags = own.uniform, layout.own_kit_flags
+  else
+    want.team = 0
+  end
+  return want
+end
+
+-- The models of the shown page: the focused level's boss captain on the level cards (the other levels' kept loaded
+-- nearest first, so moving the focus swaps the model at once); on a run both captains of the poster's match (the
+-- other revealed matches' rivals kept loaded, nearest first).
+local function ShowModels()
   local level = ShownLevel()
-  if shown.page ~= PAGE.selector or level == nil then
-    Captain.hide()
+  if level == nil then
+    Rival.hide()
+    Own.hide()
     return
   end
   local preload = {}
-  for step = 1, #rows do
-    for _, i in ipairs({shown.row - step, shown.row + step}) do
-      if rows[i] ~= nil and rows[i].level ~= nil then
-        preload[#preload + 1] = Selector.want(rows[i].level)
+  if shown.page == PAGE.levels then
+    Own.hide()
+    for step = 1, #rows do
+      for _, i in ipairs({shown.card - step, shown.card + step}) do
+        if rows[i] ~= nil and rows[i].level ~= nil then
+          preload[#preload + 1] = Cards.want(rows[i].level)
+        end
+      end
+    end
+    Rival.set(Cards.want(level), preload)
+    return
+  end
+  local count = #SVR.order(level).matches
+  for step = 1, count do
+    for _, k in ipairs({shown.node - step, shown.node + step}) do
+      local want = Run.rival_want(level, k)
+      if want ~= nil then
+        preload[#preload + 1] = want
       end
     end
   end
-  Captain.set(Selector.want(level), preload)
+  Rival.set(Run.rival_want(level, shown.node), preload)
+  Own.set_want(Run.own_want())
 end
 
--- left: the captain's name and the boss crest (a coming level: the lock and «???»)
-function Selector.draw_captain(row)
-  local c, size = layout.captain_crest, layout.captain_crest_size
-  local name_at = layout.captain_name
-  if row.upcoming ~= nil then
-    Art(L.mark, layout.lock, c[1], c[2], layout.captain_lock_size, layout.captain_lock_size)
-    Line(Kit.text(T.locked), name_at[1], name_at[2], layout.text_large)
-    return
-  end
-  local order = SVR.order(row.level)
-  local boss = order.matches[#order.matches]
-  Crest(boss ~= nil and boss.emblem or "", c[1], c[2], size)
-  local card = SVR.captain(row.level)
-  local chara = card ~= 0 and VRFW.host.command(VRFW.commands.PARAM_TO_CHARA, card) or 0
-  local name = (tonumber(chara) or 0) ~= 0 and VRFW.host.command(VRFW.commands.CHARA_NAME, chara) or ""
-  Line(type(name) == "string" and name or "", name_at[1], name_at[2], layout.text_large,
-    layout.captain_box[1] + layout.captain_box[3] - name_at[1])
-end
+-- ---- the level cards -----------------------------------------------------------------------------------------------
 
--- the box (left, top, width, height) of row `i`, or nil when it is scrolled out
-function Selector.row_box(i)
+-- the box (left, top, width, height) of card `i`, or nil when it is scrolled out
+function Cards.box(i)
   local k = i - shown.top
-  if k < 0 or k >= layout.row_limit then
+  if k < 0 or k >= layout.card_limit then
     return nil
   end
-  local b = layout.row_box
-  return b[1], b[2] + k * layout.row_pitch, b[3], b[4]
+  local b = layout.card_box
+  return b[1], b[2] + k * layout.card_pitch, b[3], b[4]
 end
 
--- one level row: its plate (the focused one with the focus bar on its left), name, rival level, progress, best clear
-function Selector.draw_row(i, row)
-  local x, y, w, h = Selector.row_box(i)
+-- one level card: its plate (the focused one outlined), the boss crest (a coming level's lock), the name, the rival
+-- level, the run's progress, the rewards paid, the best clear
+function Cards.draw_card(i, row)
+  local x, y, w, h = Cards.box(i)
   if x == nil then
     return
   end
-  local locked = row.upcoming ~= nil
-  PlateBox({x, y, w, h}, locked and layout.colour_row_locked or layout.colour_row, layout.plate_alpha)
-  if i == shown.row then
-    Plain(L.glow, "square", x - layout.glow_margin / 2, y + h / 2, layout.glow_margin, h, layout.colour_focus,
-      layout.glow_alpha)
-  end
-  zones[i] = {x = x + w / 2, y = y + h / 2, hw = w / 2, hh = h / 2}
+  ArtBox(L.plate, i == shown.card and layout.card_focus or layout.card, {x, y, w, h})
+  Zone(i, x, y, w, h)
   local room = w - layout.text_margin
-  Line(RowTitle(row), x + layout.row_name[1], y + layout.row_name[2], layout.text_title, room - layout.row_name[1])
-  if locked then
-    Line(TextOf(row.upcoming.title), x + layout.row_level[1], y + layout.row_level[2], layout.text_small)
-    local s = layout.row_lock_size
-    Art(L.mark, layout.lock, x + layout.row_lock[1], y + layout.row_lock[2], s, s)
+  local c, size = layout.card_crest, layout.card_crest_size
+  Line(RowTitle(row), x + layout.card_name[1], y + layout.card_name[2], layout.text_large, room - layout.card_name[1])
+  if row.upcoming ~= nil then
+    Art(L.mark, layout.lock, x + c[1], y + c[2], size * 0.6, size * 0.6)
+    Line(TextOf(row.upcoming.title), x + layout.card_level[1], y + layout.card_level[2], layout.text_title)
     return
   end
   local level = row.level
-  Line(Kit.format(T.level, SVR.rival_level(level)), x + layout.row_level[1], y + layout.row_level[2], layout.text_small)
-  Line(Kit.format(T.progress, SVR.progress(level)), x + layout.row_progress[1], y + layout.row_progress[2],
-    layout.text_small)
+  local order = SVR.order(level)
+  local boss = order.matches[#order.matches]
+  Crest(boss ~= nil and boss.emblem or "", x + c[1], y + c[2], size)
+  Line(Kit.format(T.level, SVR.rival_level(level)), x + layout.card_level[1], y + layout.card_level[2], layout.text_title)
+  Line(Kit.format(T.progress, SVR.progress(level)), x + layout.card_progress[1], y + layout.card_progress[2],
+    layout.text_title)
+  Line(Kit.format(T.rewards, SVR.rewards(level)), x + layout.card_rewards[1], y + layout.card_rewards[2],
+    layout.text_small, room - layout.card_rewards[1])
   local best = SVR.best(level)
-  Line(best ~= nil and Kit.format(T.best, TextOf(best.title)) or Kit.text(T.not_cleared), x + layout.row_best[1],
-    y + layout.row_best[2], layout.text_small, room - layout.row_best[1])
+  Line(best ~= nil and Kit.format(T.best, TextOf(best.title)) or Kit.text(T.not_cleared), x + layout.card_best[1],
+    y + layout.card_best[2], layout.text_small, room - layout.card_best[1])
 end
 
--- bottom: the focused level's rewards (the tokens its missions paid, of all they pay) and the tokens held
-function Selector.draw_rewards()
-  PlateBox(layout.rewards_box, layout.colour_plate, layout.plate_alpha)
-  local level = ShownLevel()
-  local room = layout.rewards_box[1] + layout.rewards_box[3] - layout.text_margin
-  if level ~= nil then
-    local at = layout.rewards_line
-    Line(Kit.format(T.rewards, SVR.rewards(level)), at[1], at[2], layout.text_title, room - at[1])
+function Cards.draw()
+  for i, row in ipairs(rows) do
+    Cards.draw_card(i, row)
   end
-  local held = layout.rewards_held
-  Line(Kit.format(T.held, SVR.tokens_held()), held[1], held[2], layout.text_title, room - held[1])
+  local at = layout.cards_tokens
+  Line(Kit.format(T.held, SVR.tokens_held()), at[1], at[2], layout.text_title)
 end
 
-function Selector.draw()
-  local row = rows[shown.row]
-  if row ~= nil then
-    Selector.draw_captain(row)
+-- ---- a level's run: the header chips -------------------------------------------------------------------------------
+
+-- a chip (lit or dim) with `text` centred on it; its pointer box under `id` when given
+local function Chip(box, lit, text, id)
+  ArtBox(L.plate, lit and layout.chip_on or layout.chip_off, box)
+  Line(text, box[1] + box[3] / 2, box[2] + box[4] / 2, layout.text_small, box[3] - layout.text_margin * 2, true)
+  if id ~= nil then
+    Zone(id, box[1], box[2], box[3], box[4])
   end
-  for i, r in ipairs(rows) do
-    Selector.draw_row(i, r)
-  end
-  Selector.draw_rewards()
 end
 
--- ---- a level's route -----------------------------------------------------------------------------------------------
+-- The level's chip, the difficulty chips (with a run only its own; without, every difficulty, the chosen one lit) and
+-- the chosen difficulty's hint (what it changes), the tokens held.
+function Run.draw_header(level)
+  Chip(layout.level_chip, true, LevelName(level))
+  local run = SVR.run(level)
+  local b = layout.difficulty_chip
+  if run.next > 0 then
+    Chip(b, true, DifficultyTitle(run.difficulty))
+  else
+    for i, d in ipairs(SVR.screen().difficulties) do
+      local x = b[1] + (i - 1) * layout.difficulty_pitch
+      Chip({x, b[2], b[3], b[4]}, i == shown.difficulty, TextOf(d.title), ZONE.difficulty .. i)
+    end
+  end
+  local d = RunDifficulty(level)
+  if d ~= nil then
+    Line(TextOf(d.hint), layout.hint_line[1], layout.hint_line[2], layout.text_small, layout.hint_room)
+  end
+  Line(Kit.format(T.held, SVR.tokens_held()), layout.run_tokens[1], layout.run_tokens[2], layout.text_small)
+end
 
--- the centre and the size of node `k` of `count`: on the diagonal from node_first (the first match, nearest) to
--- node_last (the boss, farthest), the size shrinking towards node_scale_far; the boss node boss_scale larger
-function Route.place(k, count, boss)
+-- ---- a level's run: the VS poster ----------------------------------------------------------------------------------
+
+-- the rival's line: his name and level once the run reached him, else «unknown rival»
+function Run.rival_name(level, k, match)
+  if not SVR.revealed(level, k) or (match.rival or "") == "" then
+    return Kit.text(T.hidden)
+  end
+  return match.rival .. " · " .. Kit.format(T.level, match.level or 0)
+end
+
+-- a name plate (its art over `box`), the crest on it, the name beside it
+local function NamePlate(box, art, crest, name)
+  ArtBox(L.plate, art, box)
+  local c = layout.plate_crest
+  Crest(crest, box[1] + c[1], box[2] + c[2], layout.plate_crest_size)
+  local n = layout.plate_name
+  Line(name, box[1] + n[1], box[2] + n[2], layout.text_title, box[3] - n[1] - layout.text_margin)
+end
+
+-- the poster's middle: «VS», the match's number (the boss's mark), the rival's element and strength once revealed
+function Run.draw_middle(level, k, match, count)
+  Line(Kit.text(T.vs), layout.vs[1], layout.vs[2], layout.text_vs, nil, true)
+  local head = Kit.format(T.number, k, count)
+  if match.boss then
+    head = head .. "  " .. Kit.text(T.boss)
+  end
+  Line(head, layout.match_line[1], layout.match_line[2], layout.text_large, nil, true)
+  if not SVR.revealed(level, k) then
+    return
+  end
+  local left = Line(Kit.format(T.strength, math.floor(match.strength or 0)), layout.info_line[1], layout.info_line[2],
+    layout.text_title, nil, true)
+  local card = SVR.dossier(level, layout.key_players)[k]
+  if card ~= nil and card.element > 0 then
+    local size = layout.element_size
+    Art(L.icon, string.format(layout.element_icon, card.element), left - layout.element_gap, layout.info_line[2], size,
+      size)
+  end
+end
+
+-- the rival's key players' faces down the poster's right edge
+function Run.draw_key_players(level, k)
+  local card = SVR.dossier(level, layout.key_players)[k]
+  if card == nil or not SVR.revealed(level, k) then
+    return
+  end
+  local at = layout.key_face
+  for i, key in ipairs(card.keys) do
+    Face(key, at[1], at[2] + (i - 1) * layout.key_face_pitch, layout.key_face_size)
+  end
+end
+
+function Run.draw_poster(level)
+  local order = SVR.order(level)
+  local k = shown.node
+  local match = order.matches[k]
+  ArtBox(L.poster, layout.half_blue, layout.own_half)
+  ArtBox(L.poster, layout.half_red, layout.rival_half)
+  if match == nil or shown.sheet then
+    return
+  end
+  local own = shown.own
+  NamePlate(layout.own_plate, layout.plate_blue, own ~= nil and own.crest or "",
+    own ~= nil and own.name ~= "" and Kit.format(T.your_team, own.name) or Kit.text(T.no_team))
+  local revealed = SVR.revealed(level, k)
+  NamePlate(layout.rival_plate, layout.plate_red, revealed and match.emblem or "", Run.rival_name(level, k, match))
+  Run.draw_middle(level, k, match, #order.matches)
+  if not revealed then
+    local at = layout.hidden_mark
+    if match.boss then
+      Art(L.mark, layout.crown, at[1], at[2], layout.boss_size * 2, layout.boss_size * 2)
+    else
+      Line(Kit.text(T.unknown), at[1], at[2], layout.text_hidden, nil, true)
+    end
+    return
+  end
+  Run.draw_key_players(level, k)
+end
+
+-- ---- a level's run: the timeline -----------------------------------------------------------------------------------
+
+-- the centre and the size of match `k` of `count` on the timeline
+function Run.place(k, count, boss)
   local t = count > 1 and (k - 1) / (count - 1) or 0
   local x = layout.node_first[1] + (layout.node_last[1] - layout.node_first[1]) * t
   local y = layout.node_first[2] + (layout.node_last[2] - layout.node_first[2]) * t
-  local size = layout.node_size * (1 + (layout.node_scale_far - 1) * t)
+  return x, y, boss and layout.boss_size or layout.node_size
+end
+
+function Run.disc(st, boss)
   if boss then
-    size = size * layout.boss_scale
-  end
-  return x, y, size
-end
-
-function Route.colour(st, boss)
-  if st == SVR.NODE.cleared then
-    return layout.colour_node_cleared
+    return layout.disc_boss
+  elseif st == SVR.NODE.cleared then
+    return layout.disc_won
   elseif st == SVR.NODE.current then
-    return boss and layout.colour_node_boss or layout.colour_node_current
+    return layout.disc_current
   end
-  return boss and layout.colour_node_boss or layout.colour_node_locked
+  return layout.disc_hidden
 end
 
--- What a match shows inside a box centred on (x, y) of side `size`: its crest once the run reached it; before, the
--- boss's crown or a «?».
-function Route.face(level, k, match, x, y, size)
+-- what a match shows inside its disc: its crest once the run reached it; before, the boss's crown or a «?»
+function Run.face(level, k, match, x, y, size)
   if SVR.revealed(level, k) then
-    Crest(match.emblem, x, y, size)
+    Crest(match.emblem, x, y, size * layout.crest_share)
   elseif match.boss then
-    Art(L.mark, layout.crown, x, y, size, size)
+    Art(L.mark, layout.crown, x, y, size * layout.crest_share, size * layout.crest_share)
   else
-    Line(Kit.text(T.unknown), x, y, layout.unknown_scale * size / layout.node_size, nil, true)
+    Line(Kit.text(T.unknown), x, y, layout.unknown_scale * layout.text_title, nil, true)
   end
 end
 
-function Route.draw_spine(level, count)
-  for k = 1, count - 1 do
-    local x1, y1 = Route.place(k, count)
-    local x2, y2 = Route.place(k + 1, count)
-    local lit = SVR.node(level, k) == SVR.NODE.cleared
-    local s = layout.spine_dot
-    Plain(L.plate, "circle", (x1 + x2) / 2, (y1 + y2) / 2, s, s, lit and layout.colour_spine or layout.colour_spine_dim)
+-- the label under match `k`: its won score, «NOW» on the current one, the boss's mark
+function Run.label(level, k, match, st)
+  if st == SVR.NODE.cleared then
+    local goals_for, goals_against = SVR.score(level, k)
+    return goals_for ~= nil and string.format("%d-%d", goals_for, goals_against) or ""
+  elseif st == SVR.NODE.current then
+    return Kit.text(T.now)
   end
+  return match.boss and Kit.text(T.boss) or ""
 end
 
-function Route.draw_node(level, k, match, count)
-  local x, y, size = Route.place(k, count, match.boss)
+function Run.draw_node(level, k, match, count)
+  local x, y, size = Run.place(k, count, match.boss)
   local st = SVR.node(level, k)
   if k == shown.node then
-    local m = layout.glow_margin * 2
-    Plain(L.glow, "circle", x, y, size + m, size + m, layout.colour_focus, layout.glow_alpha)
+    local s = size + layout.ring_margin * 2
+    Art(L.glow, layout.ring, x, y, s, s)
   end
-  Plain(L.node, "circle", x, y, size, size, Route.colour(st, match.boss))
-  zones[k] = {x = x, y = y, hw = size / 2, hh = size / 2}
-  Route.face(level, k, match, x, y, size * layout.crest_share)
+  Art(L.node, Run.disc(st, match.boss), x, y, size, size)
+  Zone(k, x - size / 2, y - size / 2, size, size)
+  Run.face(level, k, match, x, y, size)
   if st == SVR.NODE.cleared then
-    Art(L.mark, layout.cleared, x + size * 0.32, y - size * 0.32, size * 0.42, size * 0.42)
-  elseif st == SVR.NODE.locked then
-    Art(L.mark, layout.lock, x + size * 0.32, y - size * 0.32, size * 0.32, size * 0.32)
+    local s = size * layout.won_mark_share
+    Art(L.mark, layout.cleared, x + size * 0.36, y - size * 0.36, s, s)
   end
-  local label = match.boss and Kit.text(T.boss) or tostring(k)
-  Line(label, x, y + size * layout.node_number_drop, layout.text_small, nil, true)
+  Line(tostring(k), x, y - size * layout.node_number_rise, layout.text_small, nil, true)
+  Line(Run.label(level, k, match, st), x, y + size * layout.node_label_drop, layout.text_small, nil, true)
 end
 
--- the difficulties `level` was cleared on, by name ("" none)
-function Route.cleared_list(level)
-  local names = {}
-  for _, d in ipairs(SVR.screen().difficulties) do
-    if SVR.cleared(level, d.id) then
-      names[#names + 1] = TextOf(d.title)
+-- the missions done of `level` and their tokens: done, of all, tokens paid, of all
+local function MissionCount(level)
+  local done = 0
+  for _, mission in ipairs(level.missions) do
+    if SVR.paid(level, mission) then
+      done = done + 1
     end
   end
-  return table.concat(names, " · ")
+  local paid, total = SVR.rewards(level)
+  return done, #level.missions, paid, total
 end
 
--- the rival line of match `k`: his name once the run reached him, else «unknown rival»
-function Route.rival(level, k, match)
-  return SVR.revealed(level, k) and (match.rival or "") ~= "" and match.rival or Kit.text(T.hidden)
+function Run.draw_timeline(level)
+  local order, run = SVR.order(level), SVR.run(level)
+  local count = #order.matches
+  ArtBox(L.plate, layout.band, layout.band_box)
+  Line(Kit.format(T.route_goals, run.scored, run.conceded), layout.route_line[1], layout.route_line[2], layout.text_small)
+  Chip(layout.missions_chip, true, Kit.format(T.missions_chip, MissionCount(level)), ZONE.missions)
+  for k = 1, count - 1 do
+    local x1, y1 = Run.place(k, count)
+    local x2 = Run.place(k + 1, count)
+    local lit = SVR.node(level, k) == SVR.NODE.cleared
+    Fill(x1, y1 - layout.link_height / 2, x2 - x1, layout.link_height, lit and layout.colour_link or layout.colour_link_dim)
+  end
+  for k, match in ipairs(order.matches) do
+    Run.draw_node(level, k, match, count)
+  end
 end
 
-function Route.draw_panel(level, order)
-  local box, lines = layout.panel_box, layout.panel_lines
-  local room = box[1] + box[3] - layout.text_margin
-  PlateBox(box, layout.colour_plate, layout.plate_alpha)
-  local match = order.matches[shown.node]
-  if match ~= nil then
-    local c = layout.panel_crest
-    Route.face(level, shown.node, match, c[1], c[2], layout.panel_crest_size)
-    local head = Kit.format(T.number, shown.node, #order.matches)
-    if match.boss then
-      head = head .. "  " .. Kit.text(T.boss)
+-- ---- a level's run: the missions sheet -----------------------------------------------------------------------------
+
+-- one mission's row from (x, y): its text, its progress bar and count (a mission out of reach says so), its tokens or
+-- the done mark
+function Run.draw_mission(level, mission, x, y)
+  Line(Kit.format(VRFW.ids.crc32(mission.text), mission.value), x, y, layout.text_small, layout.sheet_text_room)
+  local p = SVR.mission_progress(level, mission)
+  local bar = layout.sheet_bar
+  if not p.done and p.target > 0 and mission.kind ~= SVR.MISSION.boss then
+    Fill(bar[1], y - bar[3] / 2, bar[2], bar[3], layout.colour_bar)
+    local share = math.max(0, math.min(1, p.now / p.target))
+    if share > 0 then
+      Fill(bar[1], y - bar[3] / 2, bar[2] * share, bar[3], p.failed and layout.colour_bar_failed or layout.colour_bar_fill)
     end
-    Line(head, lines[1][1], lines[1][2], layout.text_small, room - lines[1][1])
-    Line(Route.rival(level, shown.node, match), lines[2][1], lines[2][2], layout.text_large, room - lines[2][1])
-    Line(Kit.format(T.level, match.level or 0), lines[3][1], lines[3][2], layout.text_title, room - lines[3][1])
+    Line(Kit.format(T.mission_progress, p.now, p.target), layout.sheet_progress[1], y + layout.sheet_progress[2],
+      layout.text_small)
   end
-  local run = SVR.run(level)
-  local run_line = run.next > 0 and Kit.format(T.run_at, DifficultyTitle(run.difficulty), run.next) or Kit.text(T.no_run)
-  Line(run_line, lines[4][1], lines[4][2], layout.text_title, room - lines[4][1])
-  local cleared = Route.cleared_list(level)
-  if cleared ~= "" then
-    Line(Kit.format(T.cleared, cleared), lines[5][1], lines[5][2], layout.text_small, room - lines[5][1])
+  if p.failed and not p.done then
+    Line(Kit.text(T.mission_failed), layout.sheet_progress[1], y + layout.sheet_progress[2], layout.text_small)
+  end
+  if p.done then
+    Line(Kit.text(T.done), layout.sheet_tokens[1], y + layout.sheet_tokens[2], layout.text_small)
+    local m = layout.sheet_mark
+    Art(L.mark, layout.cleared, m[1], y, m[2], m[2])
+  else
+    Line(Kit.format(T.tokens, mission.tokens), layout.sheet_tokens[1], y + layout.sheet_tokens[2], layout.text_small)
   end
 end
 
-function Route.draw_missions(level)
-  local box = layout.missions_box
-  PlateBox(box, layout.colour_plate, layout.plate_alpha)
-  Line(Kit.text(T.missions), layout.missions_title[1], layout.missions_title[2], layout.text_title)
-  local x, room = layout.mission_first[1], layout.mission_tokens_x - layout.mission_first[1] - layout.text_margin
+function Run.draw_sheet(level)
+  local box = layout.sheet_box
+  ArtBox(L.plate, layout.sheet, box)
+  Line(Kit.text(T.missions), layout.sheet_title[1], layout.sheet_title[2], layout.text_title)
   for i, mission in ipairs(level.missions) do
-    local y = layout.mission_first[2] + (i - 1) * layout.mission_pitch
+    local y = layout.sheet_first[2] + (i - 1) * layout.sheet_pitch
     if y > box[2] + box[4] then
       break
     end
-    Line(Kit.format(VRFW.ids.crc32(mission.text), mission.value), x, y, layout.text_small, room)
-    local paid = SVR.paid(level, mission)
-    Line(paid and Kit.text(T.done) or Kit.format(T.tokens, mission.tokens), layout.mission_tokens_x, y,
-      layout.text_small, layout.mission_mark_x - layout.mission_tokens_x - layout.mission_mark_size)
-    if paid then
-      local s = layout.mission_mark_size
-      Art(L.mark, layout.cleared, layout.mission_mark_x, y, s, s)
-    end
+    Run.draw_mission(level, mission, layout.sheet_first[1], y)
   end
-  Line(Kit.format(T.held, SVR.tokens_held()), layout.tokens_held[1], layout.tokens_held[2], layout.text_title)
 end
 
-function Route.draw(level)
-  local order = SVR.order(level)
-  Line(LevelName(level), layout.level_name[1], layout.level_name[2], layout.text_large)
-  Route.draw_spine(level, #order.matches)
-  for k, match in ipairs(order.matches) do
-    Route.draw_node(level, k, match, #order.matches)
+function Run.draw(level)
+  Run.draw_header(level)
+  Run.draw_poster(level)
+  if shown.sheet then
+    Run.draw_sheet(level)
   end
-  Route.draw_panel(level, order)
-  Route.draw_missions(level)
+  Run.draw_timeline(level)
 end
 
 -- ---- the whole screen ----------------------------------------------------------------------------------------------
@@ -490,13 +623,13 @@ end
 local function DrawGuideLine()
   local text = ""
   local level = ShownLevel()
-  if shown.page == PAGE.route and level ~= nil then
+  if shown.page == PAGE.run and level ~= nil then
     local match = SVR.order(level).matches[shown.node]
-    text = match ~= nil and Route.rival(level, shown.node, match) or LevelName(level)
+    text = match ~= nil and Run.rival_name(level, shown.node, match) or LevelName(level)
   elseif level ~= nil then
     text = LevelName(level)
-  elseif rows[shown.row] ~= nil then
-    text = TextOf(rows[shown.row].upcoming.title)
+  elseif rows[shown.card] ~= nil then
+    text = TextOf(rows[shown.card].upcoming.title)
   end
   funcLuaMenuCommand(CMD.text, L.guide_line, L.guide_text, text, 0)
 end
@@ -504,15 +637,33 @@ end
 local function SetButtonGuide()
   local entries = {}
   local level = ShownLevel()
-  if shown.page == PAGE.selector and level ~= nil then
-    entries[#entries + 1] = {text = T.choose, icon = VRFW.menu_keys.GLYPH_ENTER, command = KEY.enter}
-  elseif shown.page == PAGE.route and level ~= nil then
-    entries[#entries + 1] = {text = T.play, icon = VRFW.menu_keys.GLYPH_ENTER, command = KEY.enter}
-    if SVR.run(level).next > 0 then
-      entries[#entries + 1] = {text = T.abandon, icon = VRFW.menu_keys.GLYPH_FUNC2, command = KEY.abandon}
+  local glyph = VRFW.menu_keys
+  if shown.page == PAGE.levels then
+    if level ~= nil then
+      entries[#entries + 1] = {text = T.choose, icon = glyph.GLYPH_ENTER, command = KEY.enter}
+    end
+  elseif level ~= nil and shown.sheet then
+    entries[#entries + 1] = {text = T.close, icon = glyph.GLYPH_FUNC3, command = KEY.missions}
+  elseif level ~= nil then
+    local running = SVR.run(level).next > 0
+    entries[#entries + 1] = {text = T.play, icon = glyph.GLYPH_ENTER, command = KEY.enter}
+    entries[#entries + 1] = {text = T.missions, icon = glyph.GLYPH_FUNC3, command = KEY.missions}
+    entries[#entries + 1] = {text = T.team, icon = glyph.GLYPH_FUNC4, command = KEY.team}
+    if not running then
+      entries[#entries + 1] = {text = T.difficulty, icon = glyph.GLYPH_FUNCL1, command = KEY.previous}
+    else
+      entries[#entries + 1] = {text = T.abandon, icon = glyph.GLYPH_FUNC2, command = KEY.abandon}
     end
   end
+  entries[#entries + 1] = {text = T.shop, icon = glyph.GLYPH_FUNCR2, command = KEY.shop}
   VRFW.footer_prompts.set(SCREEN, MENU, entries, {guide = L.button_guide})
+end
+
+-- the face icons the last drawing used and this one did not are forgotten with their quads
+local function FaceHidden(layer, idx)
+  if layer == L.face and VRFW.face_icon ~= nil then
+    VRFW.face_icon.forget(L.face, idx)
+  end
 end
 
 local function DrawAll()
@@ -520,12 +671,12 @@ local function DrawAll()
   zones = {}
   funcLuaMenuCommand(CMD.visible, L.cursor, 0, false)
   local level = ShownLevel()
-  if shown.page == PAGE.route and level ~= nil then
-    Route.draw(level)
+  if shown.page == PAGE.run and level ~= nil then
+    Run.draw(level)
   else
-    Selector.draw()
+    Cards.draw()
   end
-  Kit.finish()
+  Kit.finish(FaceHidden)
   DrawGuideLine()
 end
 
@@ -547,14 +698,18 @@ local function Sound(se)
   funcLuaCommand(VRFW.commands.SND_PLAY_SE, se)
 end
 
--- Leaves the mode (Step): the captain's models are freed and the screen fades out, then the game resets back into the
--- «Game modes» scene.
+-- Leaves the mode (Step): the models are freed and the screen fades out, then the game resets back into the «Game
+-- modes» scene.
 local function Leave()
   fade.pending = false
-  Captain.hide()
+  Rival.hide()
+  Own.hide()
+  if VRFW.face_icon ~= nil then
+    VRFW.face_icon.forget(L.face)
+  end
   VRFW.reset.fade(true, layout ~= nil and layout.fade_time or 0.3)
   state.closing, state.close_frames = true, 0
-  Log("leave, page", shown.page, "row", shown.row)
+  Log("leave, page", shown.page, "card", shown.card)
 end
 
 local function EndMode()
@@ -564,7 +719,7 @@ local function EndMode()
   end
 end
 
--- the screen takes keys again (a question answered no, a launch that did not go ahead)
+-- the screen takes keys again (a question answered no, a launch that did not go ahead, the shop closed)
 local function Resume(why)
   Log("the screen takes keys again:", tostring(why))
   local level = ShownLevel()
@@ -572,6 +727,7 @@ local function Resume(why)
     shown.node = CurrentNode(level)
   end
   state.ready = true
+  ShowModels()
   Redraw()
 end
 
@@ -581,37 +737,47 @@ local function RunOverScreen(fn)
   over_screen = coroutine.create(fn)
 end
 
--- Shows page `page` (the focused row's route, or the selector); the pointer's hover is forgotten, so the press that
--- turned the page acts on nothing of the new one.
+-- inside the screen's coroutine: waits until both model cards freed their models (at most WAIT.release_frames)
+local function WaitReleased()
+  local frames = 0
+  while not (Rival.released() and Own.released()) and frames < WAIT.release_frames do
+    frames = frames + 1
+    coroutine.yield()
+  end
+end
+
+-- Shows page `page` (the focused card's run, or the level cards); the pointer's hover is forgotten, so the press that
+-- turned the page acts on nothing of the new one. A run page reads the player's own team again.
 local function ShowPage(page)
-  shown.page = page
+  shown.page, shown.sheet = page, false
   local level = ShownLevel()
-  if page == PAGE.route and level ~= nil then
+  if page == PAGE.run and level ~= nil then
     shown.node = CurrentNode(level)
+    shown.own = SVR.own()
   end
   Ptr.forget()
-  Selector.show_captain()
+  ShowModels()
   Redraw()
-  Log("page", page, "row", shown.row)
+  Log("page", page, "card", shown.card)
 end
 
--- Focuses selector row `i` (kept on screen by scrolling the rows); the captain follows.
-local function FocusRow(i)
-  if i < 1 or i > #rows or i == shown.row then
+-- Focuses level card `i` (kept on screen by scrolling the cards); the boss captain follows.
+local function FocusCard(i)
+  if i < 1 or i > #rows or i == shown.card then
     return
   end
-  shown.row = i
+  shown.card = i
   if i < shown.top then
     shown.top = i
-  elseif i >= shown.top + layout.row_limit then
-    shown.top = i - layout.row_limit + 1
+  elseif i >= shown.top + layout.card_limit then
+    shown.top = i - layout.card_limit + 1
   end
   Sound(SE.move)
-  Selector.show_captain()
+  ShowModels()
   Redraw()
 end
 
--- Focuses route node `k` of the shown level.
+-- Shows match `k` of the shown level on the poster; the rival captain follows.
 local function FocusNode(k)
   local level = ShownLevel()
   local count = level ~= nil and #SVR.order(level).matches or 0
@@ -620,34 +786,36 @@ local function FocusNode(k)
   end
   shown.node = k
   Sound(SE.move)
+  ShowModels()
   DrawAll()
 end
 
--- Plays the run's next match of `level` (with no run: the difficulty picked first starts it). Runs over the screen.
+-- Chooses difficulty chip `i` for a new run (none while a run goes on).
+local function ChooseDifficulty(i)
+  local level = ShownLevel()
+  local count = #SVR.screen().difficulties
+  if shown.page ~= PAGE.run or shown.sheet or level == nil or SVR.run(level).next > 0 or count == 0 then
+    Sound(SE.buzzer)
+    return
+  end
+  i = (i - 1) % count + 1
+  if i == shown.difficulty then
+    return
+  end
+  shown.difficulty = i
+  Sound(SE.move)
+  DrawAll()
+end
+
+-- Plays the run's next match of `level` (with no run: starts one at the chosen difficulty). Runs over the screen.
 local function PlayNext(level)
-  local order = SVR.order(level)
   if SVR.run(level).next == 0 then
-    local texts, ids = {}, {}
-    for _, d in ipairs(SVR.screen().difficulties) do
-      local q = d.question ~= "" and d.question or d.title
-      local ok, text = pcall(string.format, TextOf(q), LevelName(level))
-      texts[#texts + 1] = ok and text or TextOf(q)
-      ids[#ids + 1] = d.id
-    end
-    local picked = VRFW.question.pick(texts)
-    if picked == nil then
-      Resume("no difficulty picked")
+    local d = SVR.screen().difficulties[shown.difficulty]
+    if d == nil then
+      Resume("no difficulty")
       return
     end
-    SVR.start_run(level, ids[picked])
-  else
-    local run = SVR.run(level)
-    local match = order.matches[run.next]
-    local rival = match ~= nil and match.rival or ""
-    if not VRFW.question.ask(Kit.format(T.play_match, run.next, #order.matches, rival)) then
-      Resume("match not played")
-      return
-    end
+    SVR.start_run(level, d.id)
   end
   local result, why = SVR.play(level, function(reason) Resume(reason) end)
   if result ~= "match" then
@@ -655,16 +823,16 @@ local function PlayNext(level)
   end
 end
 
--- Accept: the selector opens the focused level's route (a coming level buzzes); the route plays the run's next match.
+-- Accept: the level cards open the focused level's run (a coming level buzzes); a run plays its next match.
 local function Accept()
   local level = ShownLevel()
-  if level == nil or #SVR.order(level).matches == 0 then
+  if level == nil or #SVR.order(level).matches == 0 or shown.sheet then
     Sound(SE.buzzer)
     return
   end
   Sound(SE.decide)
-  if shown.page == PAGE.selector then
-    ShowPage(PAGE.route)
+  if shown.page == PAGE.levels then
+    ShowPage(PAGE.run)
     return
   end
   RunOverScreen(function() PlayNext(level) end)
@@ -672,7 +840,7 @@ end
 
 local function Abandon()
   local level = ShownLevel()
-  if shown.page ~= PAGE.route or level == nil or SVR.run(level).next == 0 then
+  if shown.page ~= PAGE.run or shown.sheet or level == nil or SVR.run(level).next == 0 then
     Sound(SE.buzzer)
     return
   end
@@ -685,60 +853,137 @@ local function Abandon()
   end)
 end
 
--- A direction key: the selector's rows go up / down, the route's nodes along the diagonal.
+-- Y / V: the missions sheet opens over the poster, or closes.
+local function ToggleSheet()
+  if shown.page ~= PAGE.run or ShownLevel() == nil then
+    Sound(SE.buzzer)
+    return
+  end
+  shown.sheet = not shown.sheet
+  Sound(shown.sheet and SE.decide or SE.back)
+  Redraw()
+end
+
+-- X: the game's team roster opens (a straight reset; its Back comes back to this screen, docs/framework/modes-hub.md
+-- §54). Runs over the screen; a refused reset gives the screen its keys back.
+local function OpenDock()
+  if shown.page ~= PAGE.run or shown.sheet then
+    Sound(SE.buzzer)
+    return
+  end
+  Sound(SE.decide)
+  RunOverScreen(function()
+    Rival.hide()
+    Own.hide()
+    VRFW.reset.fade(true, layout.fade_time)
+    WaitReleased()
+    local how = "refused"
+    SVR.mark_back(ShownLevel())
+    if VRFW.direct_row.ask_root(DOCK.crc, 1, MENU) then
+      how = VRFW.reset.straight({menu = DOCK.menu, bgm_stop = true, need_carry = true,
+        log = function(text) Log("team dock:", text) end})
+    end
+    Log("team dock: straight reset", how)
+    if how ~= "refused" then
+      while true do
+        coroutine.yield()
+      end
+    end
+    VRFW.direct_row.cancel()
+    SVR.take_back()
+    VRFW.reset.fade(false, layout.fade_time)
+    Sound(SE.buzzer)
+    Resume("team dock refused")
+  end)
+end
+
+-- R2: the Challenge Shop opens over the screen (the models freed meanwhile) and the screen takes its keys back once
+-- it closes (the tokens held drawn again).
+local function OpenShop()
+  if shown.sheet then
+    Sound(SE.buzzer)
+    return
+  end
+  Sound(SE.decide)
+  RunOverScreen(function()
+    Rival.set_hold(true)
+    Own.set_hold(true)
+    WaitReleased()
+    local ok, why = VRFW.shop_redirect.open_over(SVR.screen().shop, MENU)
+    Log("challenge shop:", tostring(ok), tostring(why))
+    Rival.set_hold(false)
+    Own.set_hold(false)
+    if not ok then
+      Sound(SE.buzzer)
+    end
+    Resume("shop closed")
+  end)
+end
+
+-- A direction key: the level cards go up / down (left / right too), a run's poster shows the match left / right.
 local function Move(id)
   Ptr.key_step()
-  if shown.page == PAGE.selector then
-    if id == FN.up then
-      FocusRow(shown.row - 1)
-    elseif id == FN.down then
-      FocusRow(shown.row + 1)
-    end
-  elseif id == FN.up or id == FN.right then
-    FocusNode(shown.node + 1)
-  else
-    FocusNode(shown.node - 1)
+  local back = id == FN.up or id == FN.left
+  if shown.page == PAGE.levels then
+    FocusCard(shown.card + (back and -1 or 1))
+  elseif not shown.sheet and (id == FN.left or id == FN.right) then
+    FocusNode(shown.node + (back and -1 or 1))
   end
 end
 
--- Accept from the keys or the pad; an accept the pointer made over a row or a node is the pointer's (PollPointer acts
--- on it once).
+-- Accept from the keys or the pad; an accept the pointer made over a card, a match or a chip is the pointer's
+-- (PollPointer acts on it once).
 local function KeyAccept()
   if not (Ptr.owns() and Ptr.at() ~= nil) then
     Accept()
   end
 end
 
-local KEY_MOVES = {[FN.accept] = KeyAccept, [FN.abandon] = Abandon,
+local KEY_MOVES = {[FN.accept] = KeyAccept, [FN.abandon] = Abandon, [FN.missions] = ToggleSheet, [FN.team] = OpenDock,
+  [FN.shop] = OpenShop, [FN.previous] = function() ChooseDifficulty(shown.difficulty - 1) end,
+  [FN.next] = function() ChooseDifficulty(shown.difficulty + 1) end,
   [FN.up] = function() Move(FN.up) end, [FN.down] = function() Move(FN.down) end,
   [FN.left] = function() Move(FN.left) end, [FN.right] = function() Move(FN.right) end}
 
-local function Busy()
-  return not state.ready or state.closing
+--@lib victoryroaddeluxe_mode_screen.lua#Busy
+
+-- a pointer click on a chip: the missions chip opens the sheet, a difficulty chip chooses it
+local function ClickChip(id)
+  if id == ZONE.missions then
+    ToggleSheet()
+    return
+  end
+  local i = tonumber(tostring(id):match("^" .. ZONE.difficulty .. "(%d+)$"))
+  if i ~= nil then
+    ChooseDifficulty(i)
+  end
 end
 
--- The pointer over the page drawn last: hovering a row or a node focuses it; a click on a row opens its route, a click
--- on the run's current node plays it (any other node only takes the focus); the wheel moves the focus.
+-- The pointer over the page drawn last: hovering a card or a match focuses it; a click on a card opens its run, a
+-- click on the run's current match plays it (any other match only shows it), a click on a chip acts; the wheel moves
+-- the focus.
 local function PollPointer()
   local ev = Kit.poll_pointer(zones)
-  local selector = shown.page == PAGE.selector
+  local levels = shown.page == PAGE.levels
   if type(ev.hover) == "number" then
-    if selector then FocusRow(ev.hover) else FocusNode(ev.hover) end
+    if levels then FocusCard(ev.hover) elseif not shown.sheet then FocusNode(ev.hover) end
   end
-  if type(ev.click) == "number" then
+  if ev.click ~= nil then
     Log("pointer click", shown.page, ev.click)
-    if selector then
-      FocusRow(ev.click)
+    if type(ev.click) ~= "number" then
+      ClickChip(ev.click)
+    elseif levels then
+      FocusCard(ev.click)
       Accept()
-    elseif ev.click == CurrentNode(ShownLevel()) then
+    elseif not shown.sheet and ev.click == CurrentNode(ShownLevel()) then
       FocusNode(ev.click)
       Accept()
-    else
+    elseif not shown.sheet then
       FocusNode(ev.click)
     end
   end
   if type(ev.wheel) == "number" then
-    if selector then FocusRow(shown.row + ev.wheel) else FocusNode(shown.node - ev.wheel) end
+    if levels then FocusCard(shown.card + ev.wheel) elseif not shown.sheet then FocusNode(shown.node - ev.wheel) end
   end
 end
 
@@ -772,24 +1017,29 @@ local function BareRow(layer, idx)
   funcLuaMenuCommand(CMD.attach_trace, layer, idx, CURSOR_LOCATOR, false)
 end
 
-local function SetupHeader()
-  SetupSoccerTopCommonHeaderLayerInfo(L.header, VRFW.ids.crc32(HEADER.atlas), HEADER.title, HEADER.main_icon,
-    HEADER.sub_icon, HEADER.mode_base, HEADER.title, HEADER.main_icon_node, HEADER.sub_icon_node, HEADER.mode_base_node)
-  SwapSoccerTopCommonHeaderMenuModeIconTexture(HEADER.mode_plate)
-  UpdateHeader(HEADER.kind)
-  funcLuaMenuCommand(CMD.text, L.header, L.header_text, Kit.text(T.title), 0)
-end
+--@lib victoryroaddeluxe_mode_screen.lua#Header
 
--- The captain's pool of model cards on the first captain_pool_cap captain layers (at least one).
-local function OpenCaptainPool()
+-- The model cards: the rival pool on the first captain_pool_cap captain layers (at least one), the player's own card
+-- on his layer. No backdrop swap: this screen draws its background in the background pass all the time.
+local function OpenModelCards()
   local size = layout ~= nil and math.floor(tonumber(layout.captain_pool_cap) or 1) or 1
   size = math.max(1, math.min(size, #CAPTAIN_LAYERS))
   local layers = {}
   for i = 1, size do
     layers[i] = CAPTAIN_LAYERS[i]
   end
-  Captain = VRFW.model_card.pool({layers = layers, backdrop = L.backdrop, hide = {L.background}, log = Log})
-  Log("captain pool", size, "layer(s)")
+  Rival = VRFW.model_card.pool({layers = layers, log = Log})
+  Own = VRFW.model_card.new({layer = OWN_LAYER, log = Log})
+  Log("rival pool", size, "layer(s), own card")
+end
+
+-- the background in the background pass (the backdrop) instead of the normal pass: the poster and the models over it
+local function SetupBackground(layer)
+  if layer == L.background then
+    funcLuaMenuCommand(CMD.visible, L.background, 0, false)
+  elseif layer == L.backdrop then
+    funcLuaMenuCommand(CMD.visible, L.backdrop, 0, true)
+  end
 end
 
 function OnInit()
@@ -804,26 +1054,31 @@ function OnInit()
   local read = SVR.screen()
   layout = ReadLayout(read.layout)
   rows = layout ~= nil and ReadRows(read) or {}
-  OpenCaptainPool()
+  OpenModelCards()
   if layout == nil or #read.levels == 0 then
     Log.warn("no layout or no level: the mode ends")
     Leave()
     return
   end
-  shown.page, shown.row, shown.top = PAGE.selector, 1, 1
+  shown.page, shown.card, shown.top, shown.sheet, shown.difficulty = PAGE.levels, 1, 1, false, 1
   local outcome = SVR.outcome
+  local back = SVR.take_back()
   for i, row in ipairs(rows) do
-    if row.level ~= nil and outcome ~= nil and row.level.id == outcome.level then
-      shown.page, shown.row = PAGE.route, i
+    local id = row.level ~= nil and row.level.id or nil
+    if id ~= nil and ((outcome ~= nil and id == outcome.level) or id == back) then
+      shown.page, shown.card = PAGE.run, i
     end
   end
-  shown.top = math.max(1, shown.row - layout.row_limit + 1)
-  shown.node = CurrentNode(rows[shown.row].level)
+  shown.top = math.max(1, shown.card - layout.card_limit + 1)
+  shown.node = CurrentNode(rows[shown.card].level)
+  if shown.page == PAGE.run then
+    shown.own = SVR.own()
+  end
   if outcome ~= nil then
     SVR.outcome = nil
     over_screen = coroutine.create(function() ShowOutcome(outcome) end)
   end
-  Log("open", #read.levels, "level(s),", #rows, "row(s), page", shown.page, "row", shown.row, "node", shown.node)
+  Log("open", #read.levels, "level(s),", #rows, "card(s), page", shown.page, "card", shown.card, "match", shown.node)
 end
 
 function OnSetupLayer(a1, a2)
@@ -840,13 +1095,14 @@ end
 
 function OnOpenLayer(a1, a2)
   Kit.forget()
+  SetupBackground(a1)
   if a1 == L.row or a1 == L.text then
     funcLuaMenuCommand(VRFW.commands.SET_ON_CHANGE_FOCUS_MOUSE, a1, a2 or 0, false)
   end
   if a1 == L.row and a2 == 0 and layout ~= nil and not state.closing then
     Kit.open_list_anchor(a1, L.cursor)
-    Ptr.reset()                  -- the press that opened the screen is no click on a row
-    Selector.show_captain()
+    Ptr.reset()                  -- the press that opened the screen is no click on a card
+    ShowModels()
     Redraw()
     fade.pending, fade.frame = true, 0
     state.ready = over_screen == nil
@@ -857,31 +1113,19 @@ function OnOpenLayer(a1, a2)
   end
 end
 
-function OnFunction(a1, a2)
-  if Busy() then
-    return 1
-  end
-  local move = KEY_MOVES[a1] or KEY_MOVES[a2]
-  if move ~= nil then
-    move()
-  end
-  return 1
-end
+--@lib victoryroaddeluxe_mode_screen.lua#Keys
 
-function OnEnter(a1)
-  if L_KEY_GUIDES[a1] then
-    return 1
-  end
-end
-
--- Back: from a route to the selector, from the selector out of the mode.
+-- Back: the missions sheet closes, a run goes back to the level cards, the level cards leave the mode.
 function OnBack()
   if Busy() then
     return 1
   end
   Sound(SE.back)
-  if shown.page == PAGE.route then
-    ShowPage(PAGE.selector)
+  if shown.sheet then
+    shown.sheet = false
+    Redraw()
+  elseif shown.page == PAGE.run then
+    ShowPage(PAGE.levels)
   else
     Leave()
   end
@@ -902,14 +1146,15 @@ local function RootFade()
   Log("fade in")
 end
 
--- frame-calls: own screen: the captain's model cards step (engine calls only while a model builds or is freed), the
--- fade-in once, the screen's coroutine while one runs, the pointer (read only in frames with input news) and a redraw
--- only when dirty (the textures a drawing waits for redraw it through the kit, DrawWhenOpen)
+-- frame-calls: own screen: the model cards step (engine calls only while a model builds or is freed), the fade-in
+-- once, the screen's coroutine while one runs, the pointer (read only in frames with input news) and a redraw only
+-- when dirty (the textures a drawing waits for redraw it through the kit, DrawWhenOpen)
 function Step()
-  Captain.step()
+  Rival.step()
+  Own.step()
   if state.closing then
     state.close_frames = state.close_frames + 1
-    local done = VRFW.reset.fade_done() and Captain.released()
+    local done = VRFW.reset.fade_done() and Rival.released() and Own.released()
     if done or state.close_frames >= WAIT.close_frames then
       state.closing, state.ready = false, false
       EndMode()

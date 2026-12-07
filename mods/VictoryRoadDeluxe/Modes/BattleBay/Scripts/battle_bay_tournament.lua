@@ -32,11 +32,18 @@ local ARMED_KEY, PLAYER_TEAM_KEY = Keys.TOURNAMENT_ARMED, Keys.TOURNAMENT_PLAYER
 -- The Tournament starts drawn this session (a word of each draw's seed).
 local draws = 0
 
--- Writes the armed flag and the running run's player team for the Campaign and Draft scripts.
+-- The menu feed the Tournament grid listens to (VRFW.feed:<key>): armed, configured, pending, failed starts; sent only
+-- when one of them changed, so the grid asks the run's INFO again only then.
+local STATE_FEED = "VictoryRoadDeluxe.battle_bay_tournament_state"
+
+-- Writes the armed flag and the running run's player team for the Campaign and Draft scripts, and the grid's feed.
 local function publish()
   pcall(VRFW.state.set, ARMED_KEY, Tn.armed() and 1 or 0)
   local ok, team = pcall(Tn.player_team)
   pcall(VRFW.state.set, PLAYER_TEAM_KEY, ok and team or 0)
+  local armed = Shared.ARMED
+  pcall(VRFW.menu_feed.set, STATE_FEED, { armed ~= nil and 1 or 0, armed ~= nil and armed.configured == true and 1 or 0,
+    Shared.PENDING ~= nil and 1 or 0, Shared.failures })
 end
 
 -- Every command of the Tournament publishes the states after it answered.

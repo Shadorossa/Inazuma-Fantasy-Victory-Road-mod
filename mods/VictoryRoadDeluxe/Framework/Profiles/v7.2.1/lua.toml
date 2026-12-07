@@ -149,31 +149,31 @@ source = ["wraps:victoryroaddeluxe_move_card"]
 name = "ability_list_menu.OnAfterReceiveFilterParam"
 stem = "ability_list_menu"
 fingerprint = "fnv1a64:8e2654c7595c2112"
-source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_skill_board_pick"]
+source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_skill_board_pick", "wraps:victoryroaddeluxe_keshin_skill_model"]
 
 [[lua_function]]
 name = "ability_list_menu.OnBack"
 stem = "ability_list_menu"
 fingerprint = "fnv1a64:14ccfa18edc3c11d"
-source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_skill_board_pick"]
+source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_skill_board_pick", "wraps:victoryroaddeluxe_keshin_skill_model"]
 
 [[lua_function]]
 name = "ability_list_menu.OnChangeFocus"
 stem = "ability_list_menu"
 fingerprint = "fnv1a64:856faef0ec9094ca"
-source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_skill_board_pick"]
+source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_skill_board_pick", "wraps:victoryroaddeluxe_keshin_skill_model"]
 
 [[lua_function]]
 name = "ability_list_menu.OnFunction"
 stem = "ability_list_menu"
 fingerprint = "fnv1a64:eaaba98644c814b5"
-source = ["wraps:victoryroaddeluxe_move_card"]
+source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_keshin_skill_model"]
 
 [[lua_function]]
 name = "ability_list_menu.OnInit"
 stem = "ability_list_menu"
 fingerprint = "fnv1a64:8d265898cd7143d1"
-source = ["wraps:victoryroaddeluxe_skill_board_pick"]
+source = ["wraps:victoryroaddeluxe_skill_board_pick", "wraps:victoryroaddeluxe_keshin_skill_model"]
 
 [[lua_function]]
 name = "ability_list_menu.OpenSortSubWindow"
@@ -185,7 +185,7 @@ source = ["wraps:victoryroaddeluxe_skill_board_pick"]
 name = "ability_list_menu.UpdateButtonGuide"
 stem = "ability_list_menu"
 fingerprint = "fnv1a64:d089c807bb7e2844"
-source = ["wraps:victoryroaddeluxe_skill_board_pick"]
+source = ["wraps:victoryroaddeluxe_skill_board_pick", "wraps:victoryroaddeluxe_keshin_skill_model"]
 
 [[lua_function]]
 name = "ability_list_menu.UpdateListItem"
@@ -197,7 +197,49 @@ source = ["wraps:victoryroaddeluxe_skill_board_pick"]
 name = "ability_list_menu.UpdateSkillDetailWindow"
 stem = "ability_list_menu"
 fingerprint = "fnv1a64:35e68d238df01e56"
-source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_skill_board_pick"]
+source = ["wraps:victoryroaddeluxe_move_card", "wraps:victoryroaddeluxe_skill_board_pick", "wraps:victoryroaddeluxe_keshin_skill_model"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.OnAfterReceiveFilterParam"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:4efee905a8199ba1"
+source = ["wraps:victoryroaddeluxe_keshin_skill_model"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.OnBack"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:744f716f18a7dbe2"
+source = ["wraps:victoryroaddeluxe_keshin_skill_model"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.OnChangeFocus"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:e516785b57c85f04"
+source = ["wraps:victoryroaddeluxe_keshin_skill_model"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.OnFunction"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:6c69cc67df48b324"
+source = ["wraps:victoryroaddeluxe_keshin_skill_model"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.OnInit"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:a39785df9cffe29b"
+source = ["wraps:victoryroaddeluxe_keshin_skill_model"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.UpdateButtonGuide"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:3f80441afc1f0db2"
+source = ["wraps:victoryroaddeluxe_keshin_skill_model"]
+
+[[lua_function]]
+name = "ability_list_menu_on_bluebg.UpdateSkillDetailWindow"
+stem = "ability_list_menu_on_bluebg"
+fingerprint = "fnv1a64:dd2f896f31c901d2"
+source = ["wraps:victoryroaddeluxe_keshin_skill_model"]
 
 [[lua_function]]
 name = "bb_stadium_campaign_end_window.OnDecideFocus"
@@ -1250,12 +1292,6 @@ fingerprint = "fnv1a64:39447f09af557db6"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
-name = "common_recive_item_list_menu.PreStep"
-stem = "common_recive_item_list_menu"
-fingerprint = "fnv1a64:f3d2ecfb9a61de02"
-source = ["wraps:victoryroaddeluxe_player_page"]
-
-[[lua_function]]
 name = "common_recive_item_list_menu.Step"
 stem = "common_recive_item_list_menu"
 fingerprint = "fnv1a64:d00aa674c93a8684"
@@ -1484,12 +1520,6 @@ fingerprint = "fnv1a64:2890811a80665ee4"
 source = ["wraps:victoryroaddeluxe_battle_bay_active_team"]
 
 [[lua_function]]
-name = "equip_menu_list.EquipItem"
-stem = "equip_menu_list"
-fingerprint = "fnv1a64:4bff6b3343621e55"
-source = ["wraps:victoryroaddeluxe_player_page"]
-
-[[lua_function]]
 name = "equip_menu_list.OnBack"
 stem = "equip_menu_list"
 fingerprint = "fnv1a64:07dfc85c80c5f857"
@@ -1514,6 +1544,12 @@ fingerprint = "fnv1a64:a01f79a8d1c626be"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
+name = "equip_menu_list.OnOpenEndLayer"
+stem = "equip_menu_list"
+fingerprint = "fnv1a64:393b4023f662e018"
+source = ["wraps:victoryroaddeluxe_player_page"]
+
+[[lua_function]]
 name = "equip_menu_list.OnOpenLayer"
 stem = "equip_menu_list"
 fingerprint = "fnv1a64:2dd067de5a22abf9"
@@ -1523,12 +1559,6 @@ source = ["wraps:victoryroaddeluxe_player_page"]
 name = "equip_menu_list.OnSetupLayer"
 stem = "equip_menu_list"
 fingerprint = "fnv1a64:5ac2ade6f12e519c"
-source = ["wraps:victoryroaddeluxe_player_page"]
-
-[[lua_function]]
-name = "equip_menu_list.PreStep"
-stem = "equip_menu_list"
-fingerprint = "fnv1a64:1a059beccdac9a26"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
@@ -1652,6 +1682,12 @@ fingerprint = "fnv1a64:0f10573ebdff9732"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
+name = "information_top_menu_group_delivery_result.OnOpenEndLayer"
+stem = "information_top_menu_group_delivery_result"
+fingerprint = "fnv1a64:5b969d8b1ca4f4e0"
+source = ["wraps:victoryroaddeluxe_player_page"]
+
+[[lua_function]]
 name = "information_top_menu_group_delivery_result.OnOpenLayer"
 stem = "information_top_menu_group_delivery_result"
 fingerprint = "fnv1a64:cb5a2f0936f947b1"
@@ -1661,12 +1697,6 @@ source = ["wraps:victoryroaddeluxe_player_page"]
 name = "information_top_menu_group_delivery_result.OnSetupLayer"
 stem = "information_top_menu_group_delivery_result"
 fingerprint = "fnv1a64:6d1a9d9146244af6"
-source = ["wraps:victoryroaddeluxe_player_page"]
-
-[[lua_function]]
-name = "information_top_menu_group_delivery_result.PreStep"
-stem = "information_top_menu_group_delivery_result"
-fingerprint = "fnv1a64:f3d2ecfb9a61de02"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
@@ -1754,6 +1784,12 @@ fingerprint = "fnv1a64:087551c3b60ce721"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
+name = "personal_plate_menu.OnOpenEndLayer"
+stem = "personal_plate_menu"
+fingerprint = "fnv1a64:cc61b002343181a4"
+source = ["wraps:victoryroaddeluxe_player_page"]
+
+[[lua_function]]
 name = "personal_plate_menu.OnOpenLayer"
 stem = "personal_plate_menu"
 fingerprint = "fnv1a64:33b1bb543c2153ef"
@@ -1770,6 +1806,12 @@ name = "personal_plate_menu.PostStep"
 stem = "personal_plate_menu"
 fingerprint = "fnv1a64:9cec0fb9b11ead75"
 source = ["wraps:victoryroaddeluxe_player_model", "wraps:victoryroaddeluxe_player_page"]
+
+[[lua_function]]
+name = "personal_plate_menu.UpdateFormationCharaSkill"
+stem = "personal_plate_menu"
+fingerprint = "fnv1a64:8d479aeab81dc5c2"
+source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
 name = "prog_common.RunEvent"
@@ -1808,6 +1850,12 @@ fingerprint = "fnv1a64:330121a858df5cee"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
+name = "shop_menu_buy.OnOpenEndLayer"
+stem = "shop_menu_buy"
+fingerprint = "fnv1a64:35936ee249f5c4de"
+source = ["wraps:victoryroaddeluxe_player_page"]
+
+[[lua_function]]
 name = "shop_menu_buy.OnOpenLayer"
 stem = "shop_menu_buy"
 fingerprint = "fnv1a64:ab269c64d5c02e96"
@@ -1835,13 +1883,13 @@ source = ["wraps:victoryroaddeluxe_spirit_hud"]
 name = "soccer_battle_command_action_menu.OnSetupLayer"
 stem = "soccer_battle_command_action_menu"
 fingerprint = "fnv1a64:5a048e0e87949bea"
-source = ["wraps:victoryroaddeluxe_spirit_hud", "wraps:victoryroaddeluxe_real_skill_button"]
+source = ["wraps:victoryroaddeluxe_spirit_hud", "wraps:victoryroaddeluxe_real_skill_button", "wraps:victoryroaddeluxe_skill_move_prompt"]
 
 [[lua_function]]
 name = "soccer_battle_command_action_menu.PostStep"
 stem = "soccer_battle_command_action_menu"
 fingerprint = "fnv1a64:1c196592d5bd82e2"
-source = ["wraps:victoryroaddeluxe_spirit_hud", "wraps:victoryroaddeluxe_real_skill_button"]
+source = ["wraps:victoryroaddeluxe_spirit_hud", "wraps:victoryroaddeluxe_real_skill_button", "wraps:victoryroaddeluxe_skill_move_prompt"]
 
 [[lua_function]]
 name = "soccer_battle_menu.PostStep"
@@ -1859,19 +1907,25 @@ source = ["wraps:victoryroaddeluxe_spirit_hud"]
 name = "soccer_command_action_menu.OnSetupLayer"
 stem = "soccer_command_action_menu"
 fingerprint = "fnv1a64:5a048e0e87949bea"
-source = ["wraps:victoryroaddeluxe_spirit_hud", "wraps:victoryroaddeluxe_real_skill_button"]
+source = ["wraps:victoryroaddeluxe_spirit_hud", "wraps:victoryroaddeluxe_real_skill_button", "wraps:victoryroaddeluxe_skill_move_prompt"]
 
 [[lua_function]]
 name = "soccer_command_action_menu.PostStep"
 stem = "soccer_command_action_menu"
 fingerprint = "fnv1a64:1c196592d5bd82e2"
-source = ["wraps:victoryroaddeluxe_spirit_hud", "wraps:victoryroaddeluxe_real_skill_button"]
+source = ["wraps:victoryroaddeluxe_spirit_hud", "wraps:victoryroaddeluxe_real_skill_button", "wraps:victoryroaddeluxe_skill_move_prompt"]
 
 [[lua_function]]
 name = "soccer_formation_menu.OnInit"
 stem = "soccer_formation_menu"
 fingerprint = "fnv1a64:25c0223bb3a5819d"
 source = ["wraps:victoryroaddeluxe_pachanga_formation"]
+
+[[lua_function]]
+name = "soccer_formation_menu.UpdateFormationCharaSkill"
+stem = "soccer_formation_menu"
+fingerprint = "fnv1a64:8aaccad32fa8487d"
+source = ["wraps:victoryroaddeluxe_player_page_dock"]
 
 [[lua_function]]
 name = "soccer_inplay_menu_inc.PostStep"
@@ -2732,6 +2786,12 @@ fingerprint = "fnv1a64:ef577c1b384f1346"
 source = ["wraps:victoryroaddeluxe_pachanga_formation"]
 
 [[lua_function]]
+name = "team_dock_formation_menu.UpdateFormationCharaSkill"
+stem = "team_dock_formation_menu"
+fingerprint = "fnv1a64:4315d8e01fbe8bfb"
+source = ["wraps:victoryroaddeluxe_player_page_dock"]
+
+[[lua_function]]
 name = "title_main.DisplayWarningSentence"
 stem = "title_main"
 fingerprint = "fnv1a64:d92ae81cc8d8be6d"
@@ -3110,6 +3170,12 @@ fingerprint = "fnv1a64:c811a03252fd700b"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
+name = "use_victory_box_menu.OnOpenEndLayer"
+stem = "use_victory_box_menu"
+fingerprint = "fnv1a64:5b91b8078c1ad4c8"
+source = ["wraps:victoryroaddeluxe_player_page"]
+
+[[lua_function]]
 name = "use_victory_box_menu.OnOpenLayer"
 stem = "use_victory_box_menu"
 fingerprint = "fnv1a64:944ea8ef8d470786"
@@ -3119,12 +3185,6 @@ source = ["wraps:victoryroaddeluxe_player_page"]
 name = "use_victory_box_menu.OnSetupLayer"
 stem = "use_victory_box_menu"
 fingerprint = "fnv1a64:056de4bcbf92f2a6"
-source = ["wraps:victoryroaddeluxe_player_page"]
-
-[[lua_function]]
-name = "use_victory_box_menu.PreStep"
-stem = "use_victory_box_menu"
-fingerprint = "fnv1a64:f3d2ecfb9a61de02"
 source = ["wraps:victoryroaddeluxe_player_page"]
 
 [[lua_function]]
@@ -3260,16 +3320,20 @@ name = "CMND_BRIGHT_IS_FADE"
 source = ["crc:0x486f571b", "grafts:4"]
 
 [[command]]
+name = "CMND_BUILD_MENU_OBJECT"
+source = ["crc:0x60a9430d", "grafts:1"]
+
+[[command]]
 name = "CMND_CHARA_MODEL_CHANGE"
 source = ["crc:0x85179093", "grafts:2"]
 
 [[command]]
 name = "CMND_CHECK_INPUT_CMD"
-source = ["crc:0xfe429d08", "grafts:9"]
+source = ["crc:0xfe429d08", "grafts:1"]
 
 [[command]]
 name = "CMND_CLOSE_LAYER"
-source = ["crc:0x4be9c865", "grafts:6"]
+source = ["crc:0x4be9c865", "grafts:5"]
 
 [[command]]
 name = "CMND_CLOSE_LAYER_ARRAY"
@@ -3293,7 +3357,7 @@ source = ["crc:0xe8491b82", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_CHARA_INFO"
-source = ["crc:0xf2048eb0", "grafts:7"]
+source = ["crc:0xf2048eb0", "grafts:6"]
 
 [[command]]
 name = "CMND_GET_CHARA_TEAM_PASSIVE_INFO"
@@ -3349,7 +3413,7 @@ source = ["crc:0xd391b271", "grafts:5"]
 
 [[command]]
 name = "CMND_GET_MESH_GLOBAL_POSITION"
-source = ["crc:0x1dc2454a", "grafts:7"]
+source = ["crc:0x1dc2454a", "grafts:8"]
 
 [[command]]
 name = "CMND_GET_MESH_POSE"
@@ -3369,7 +3433,7 @@ source = ["crc:0xb314c568", "grafts:4"]
 
 [[command]]
 name = "CMND_GET_SCN_CHARA_POS"
-source = ["crc:0x2f944106", "grafts:1"]
+source = ["crc:0x2f944106", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_SOCCER_FORMATION_INFO"
@@ -3381,7 +3445,7 @@ source = ["crc:0x3af6df1b", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_SOCCER_SKILL_INFO"
-source = ["crc:0x99d09f9e", "grafts:5"]
+source = ["crc:0x99d09f9e", "grafts:6"]
 
 [[command]]
 name = "CMND_GET_SPECIAL_TACTICS_INFO"
@@ -3392,16 +3456,20 @@ name = "CMND_GET_SUB_WINDOW_RESULT"
 source = ["crc:0x531974fe", "grafts:2"]
 
 [[command]]
+name = "CMND_GET_TEAM_CHARA_INDEX"
+source = ["crc:0x7df62bc7", "grafts:2"]
+
+[[command]]
 name = "CMND_GET_TEAM_SET_INFO"
-source = ["crc:0x3d935467", "grafts:15"]
+source = ["crc:0x3d935467", "grafts:16"]
 
 [[command]]
 name = "CMND_GET_VS_USE_TEAM_SET"
-source = ["crc:0xdd5c4cd4", "grafts:10"]
+source = ["crc:0xdd5c4cd4", "grafts:11"]
 
 [[command]]
 name = "CMND_IS_CLOSE_MENU_OBJECT"
-source = ["crc:0x5ab5813a", "grafts:4"]
+source = ["crc:0x5ab5813a", "grafts:3"]
 
 [[command]]
 name = "CMND_IS_CLOSING_MENU_OBJECT"
@@ -3416,16 +3484,12 @@ name = "CMND_IS_END_ANIME"
 source = ["crc:0x72157879", "grafts:1"]
 
 [[command]]
-name = "CMND_IS_END_ANIME_TYPE"
-source = ["crc:0xbac3baa4", "grafts:1"]
-
-[[command]]
 name = "CMND_IS_EXIST_LAYER"
 source = ["crc:0x0fa7dbff", "grafts:5"]
 
 [[command]]
 name = "CMND_IS_EXIST_MENU"
-source = ["crc:0x0fc9e076", "grafts:5"]
+source = ["crc:0x0fc9e076", "grafts:6"]
 
 [[command]]
 name = "CMND_IS_EXIST_MENU_OBJECT"
@@ -3433,11 +3497,11 @@ source = ["crc:0x84fcef86", "grafts:10"]
 
 [[command]]
 name = "CMND_IS_LAYER_VISIBLE"
-source = ["crc:0x4b438a8f", "grafts:10"]
+source = ["crc:0x4b438a8f", "grafts:9"]
 
 [[command]]
 name = "CMND_IS_LOADING_LAYER"
-source = ["crc:0xb641d667", "grafts:7"]
+source = ["crc:0xb641d667", "grafts:8"]
 
 [[command]]
 name = "CMND_IS_MESH_VISIBLE"
@@ -3445,7 +3509,7 @@ source = ["crc:0x87c6526a", "grafts:2"]
 
 [[command]]
 name = "CMND_IS_OPEN_LAYER"
-source = ["crc:0x9d688eb3", "grafts:14"]
+source = ["crc:0x9d688eb3", "grafts:1"]
 
 [[command]]
 name = "CMND_IS_OPEN_MENU_OBJECT"
@@ -3457,11 +3521,11 @@ source = ["crc:0x3208a5d8", "grafts:4"]
 
 [[command]]
 name = "CMND_OPEN_LAYER"
-source = ["crc:0x2581dc5c", "grafts:17"]
+source = ["crc:0x2581dc5c", "grafts:15"]
 
 [[command]]
 name = "CMND_OPEN_LAYER_ARRAY"
-source = ["crc:0x804acf1a", "grafts:5"]
+source = ["crc:0x804acf1a", "grafts:6"]
 
 [[command]]
 name = "CMND_OPEN_MENU_OBJECT"
@@ -3481,7 +3545,7 @@ source = ["crc:0xd4814c29", "grafts:1"]
 
 [[command]]
 name = "CMND_SEARCH_PRIM_INDEX"
-source = ["crc:0x72dc82ea", "grafts:9"]
+source = ["crc:0x72dc82ea", "grafts:10"]
 
 [[command]]
 name = "CMND_SET_CHARA_MODEL_SHADOW"
@@ -3517,7 +3581,7 @@ source = ["crc:0x0b27473b", "grafts:2"]
 
 [[command]]
 name = "CMND_SET_LAYER_ATTACH_LOCATOR_TRACE"
-source = ["crc:0x69c9f55c", "grafts:14"]
+source = ["crc:0x69c9f55c", "grafts:15"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_POS"
@@ -3525,15 +3589,15 @@ source = ["crc:0x52d91057", "grafts:18"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_SCALE"
-source = ["crc:0xe13a9cb1", "grafts:16"]
+source = ["crc:0xe13a9cb1", "grafts:15"]
 
 [[command]]
 name = "CMND_SET_LAYER_MODEL_ALPHA"
-source = ["crc:0xfc393cac", "grafts:5"]
+source = ["crc:0xfc393cac", "grafts:6"]
 
 [[command]]
 name = "CMND_SET_LAYER_VISIBLE"
-source = ["crc:0x2a64b198", "grafts:29"]
+source = ["crc:0x2a64b198", "grafts:30"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_ALPHA"
@@ -3541,15 +3605,15 @@ source = ["crc:0x432a2ba7", "grafts:3"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_STRING"
-source = ["crc:0x4096e67e", "grafts:23"]
+source = ["crc:0x4096e67e", "grafts:25"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_VISIBLE"
-source = ["crc:0x59b7a7b2", "grafts:12"]
+source = ["crc:0x59b7a7b2", "grafts:13"]
 
 [[command]]
 name = "CMND_SET_MESH_VISIBLE"
-source = ["crc:0xcb0296b4", "grafts:26"]
+source = ["crc:0xcb0296b4", "grafts:28"]
 
 [[command]]
 name = "CMND_SET_ON_CHANGE_FOCUS_MOUSE"
@@ -3565,7 +3629,7 @@ source = ["crc:0x844f0c98", "grafts:3"]
 
 [[command]]
 name = "CMND_SET_PRIM_COLOR"
-source = ["crc:0x32f97d1b", "grafts:5"]
+source = ["crc:0x32f97d1b", "grafts:6"]
 
 [[command]]
 name = "CMND_SET_SCN_CHARA_REGIST_TYPE"
@@ -3594,10 +3658,6 @@ source = ["crc:0xdaf88496", "grafts:4"]
 [[command]]
 name = "CMND_TEXT_CONVERT"
 source = ["crc:0x30ebe5a1", "grafts:2"]
-
-[[command]]
-name = "CMND_TEXT_GET"
-source = ["crc:0xf2d9f802", "grafts:19"]
 
 [[command]]
 name = "CMND_UPDATE_CHARA_MODEL_POSE"

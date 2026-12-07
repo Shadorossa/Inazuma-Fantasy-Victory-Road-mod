@@ -42,12 +42,6 @@ local member_positions = {}
 local sort_order = {}
 local Board = {}
 
--- The retail plate sprites by rarity.
-local PLATE_SPRITES = {
-  3322349263 --[[status_chr_plate01_01]], 1594775413 --[[status_chr_plate01_02]], 671705059 --[[status_chr_plate01_03]],
-  3060658752 --[[status_chr_plate01_04]], 3244999382 --[[status_chr_plate01_05]], 1482920812 --[[status_chr_plate01_06]],
-  795124730 --[[status_chr_plate01_07]], 3218849387 --[[status_chr_plate01_08]], 2820343576 --[[status_chr_plate01_10]]
-}
 -- The retail order of the dock's places for L1 / R1.
 local PLACE_ORDER = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 19}
 
@@ -76,7 +70,6 @@ local L_CARD_LARGE = @crc:team00_01_chara_card@
 local L_CARD_SMALL = @crc:team00_02_chara_card@
 local L_RPG_PARAMS = @crc:soccer11_16_rpg_attack_defense_param@
 local L_SEASONAL = @crc:team11_03_seasonal_player_plate@
-local HAS_ABILITY = 2361903722    -- (handle, ability) -> ok, has
 local ABILITY_DIRECTOR = @crc:abl_000002@
 local ABILITY_COORDINATOR = @crc:abl_000003@
 local KEY_PREVIOUS_PLAYER = 1933761232
@@ -94,7 +87,8 @@ local function take_parameter(key)
 end
 
 local function has_ability(ability)
-  local ok, has = funcLuaCommand(HAS_ABILITY, chara, ability)
+  -- VRFW.commands is read at call time: VRFW's `all` patches fill it after this chunk's body runs
+  local ok, has = funcLuaCommand(VRFW.commands.CHARA_HAS_ABILITY, chara, ability)   -- (handle, ability) -> ok, has
   return ok == true and has == true
 end
 
@@ -141,7 +135,7 @@ function OnInit()
   for _, top in ipairs(header.top_menus) do
     if VRFW.host.menu_command(1038768528 --[[retail SearchRunnningTopMenu's running-menu test]], top) then
       Board.header = {top = top, text_call = header.text_call, type = header.type, icon_call = header.icon_call,
-        title = funcLuaCommand(@crc:CMND_TEXT_GET@, header.title)}
+        title = VRFW.host.text(header.title)}
       Board.header_title(nil)
       funcLuaCommand(VRFW.commands.CROSS_CALL, top, header.icon_call, false)
       break
@@ -169,10 +163,10 @@ function OnSetupLayer(a1, a2)
     return
   end
   if a1 == L_STATUS then
-    for _, locator in ipairs({3407216458 --[[_pos_page01]], 1377611504 --[[_pos_page02]], 622567014 --[[_pos_page03]],
-        3145665477 --[[_pos_page04]], 3784855471 --[[_page01_off]], 2788701567 --[[_page02_off]], 2606243023 --[[_page03_off]],
-        695779551 --[[_page04_off]], 1437140403 --[[_pos_arrow01_r]], 2946906320 --[[_pos_arrow01_l]],
-        1753514051 --[[_pos_page01_rpg]], 790952595 --[[_pos_page02_rpg]]}) do
+    for _, locator in ipairs({@crc:_pos_page01@, @crc:_pos_page02@, @crc:_pos_page03@,
+        @crc:_pos_page04@, @crc:_page01_off@, @crc:_page02_off@, @crc:_page03_off@,
+        @crc:_page04_off@, @crc:_pos_arrow01_r@, @crc:_pos_arrow01_l@,
+        @crc:_pos_page01_rpg@, @crc:_pos_page02_rpg@}) do
       funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, locator, false, a2)
     end
     -- the retail page titles (the «Equipamiento» label and its bar marker) never show on this screen
@@ -180,15 +174,15 @@ function OnSetupLayer(a1, a2)
       funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, mesh, false, a2)
     end
     -- the grey page base never shows: the board's rows and detail windows stand on the equipment base
-    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, 2682382918 --[[_sixth_base01]], false, a2)
+    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, @crc:_sixth_base01@, false, a2)
     if main_menu then
-      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, 442049775 --[[_pos_equip01]], false, a2)
+      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, @crc:_pos_equip01@, false, a2)
       for _, attach in ipairs(Board.STATUS_RADAR_ATTACHES.plain) do
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, attach, false)
       end
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, 703196151 --[[equip01]], false)
     else
-      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, 1056264686 --[[_pos_equip01_rpg]], false, a2)
+      funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, @crc:_pos_equip01_rpg@, false, a2)
       for _, attach in ipairs(Board.STATUS_RADAR_ATTACHES.rpg) do
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, attach, false)
       end
@@ -213,7 +207,7 @@ function OnSetupLayer(a1, a2)
     is_director = IsDirectorInTeamDock(dock_number, dock_type, chara)
     is_staff_place = position >= 16 and position <= 18
     update_chara_card()
-    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, 2734777837 --[[Focus]], 2, 973515837 --[[button]])
+    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, @crc:Focus@, 2, @crc:button@)
     if card_type == 1 then
       funcLuaMenuCommand(@crc:CMND_SET_DRAW_PRIORITY@, a1, a2, 652, true)
     end
@@ -233,23 +227,23 @@ function OnSetupLayer(a1, a2)
     -- the plates and badge slots hung on the rows are open before the list makes its rows, so each row paints its
     -- plate in its own open (Board.open_row_layers)
     Board.open_row_layers()
-    funcLuaMenuCommand(3252599449 --[[list count]], L_ROW, Board.ROWS)
+    funcLuaMenuCommand(VRFW.commands.FOCUS_COUNT, L_ROW, Board.ROWS)
     if member_count > 1 then
       funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, 1821189452 --[[_arrow01_l01]], true, a2)
       funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, a1, 2050337590 --[[_arrow01_r01]], true, a2)
-      funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, 3853210161 --[[_text_btn01_l]], funcLuaCommand(@crc:CMND_TEXT_GET@, 1406349308), a2)
-      funcLuaMenuCommand(2333948100 --[[font style]], a1, a2, 3853210161 --[[_text_btn01_l]], 1155652271)
-      funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, 530870098 --[[_text_btn01_r]], funcLuaCommand(@crc:CMND_TEXT_GET@, 1681049711), a2)
-      funcLuaMenuCommand(2333948100 --[[font style]], a1, a2, 530870098 --[[_text_btn01_r]], 1155652271)
+      funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, 3853210161 --[[_text_btn01_l]], VRFW.host.text(1406349308), a2)
+      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, 3853210161 --[[_text_btn01_l]], 1155652271)
+      funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, a1, 530870098 --[[_text_btn01_r]], VRFW.host.text(1681049711), a2)
+      funcLuaMenuCommand(VRFW.commands.TEXT_STYLE, a1, a2, 530870098 --[[_text_btn01_r]], 1155652271)
     end
     if guide_on_parent then
       Board.guide()
-      funcLuaMenuCommand(1432240275, parent_menu, 1138543975 --[[mainmenu01_06_base_button_guide]], false)
+      funcLuaMenuCommand(1432240275, parent_menu, @crc:mainmenu01_06_base_button_guide@, false)
     end
   elseif a1 == L_PLATE_HEADER then
     funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, main_menu and 62066836 --[[_param_plate01]] or 2595897646 --[[_param_plate02]], false, a2)
     swap_plate_texture(chara)
-    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, 1493879504 --[[offset]], 0, 2767879305 --[[param]])
+    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, @crc:offset@, 0, @crc:param@)
     if rpg_params then
       funcLuaMenuCommand(@crc:CMND_OPEN_LAYER_ARRAY@, L_RPG_PARAMS)
     end
@@ -263,7 +257,7 @@ function OnOpenLayer(a1, a2)
     return
   end
   if a1 == L_BTN then
-    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, 2734777837 --[[Focus]], 2, 973515837 --[[button]])
+    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, @crc:Focus@, 2, @crc:button@)
   elseif a1 == L_CHARA_STATUS then
     update_chara_status()
     swap_plate_texture(chara)
@@ -296,8 +290,8 @@ function OnChangeFocus(a1, a2)
 end
 
 function OnFocusLayerShift(a1, a2, a3, a4)
-  funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, 3313461902 --[[cursor]], false)
-  funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a3, a4, 3313461902 --[[cursor]], true)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, @crc:cursor@, false)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a3, a4, @crc:cursor@, true)
 end
 
 function OnChangeLayerGroup(a1)
@@ -327,12 +321,12 @@ function OnMouseMove(a1, a2)
   if a1 == L_BTN then
     if not button_hover then
       button_hover = true
-      funcLuaCommand(@crc:CMND_SND_PLAY_SE@, 2500047763 --[[sy0005]])
-      funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, 2734777837 --[[Focus]], 0, 973515837 --[[button]])
+      funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0005@)
+      funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, @crc:Focus@, 0, @crc:button@)
     end
   elseif button_hover then
     button_hover = false
-    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L_BTN, 0, 2734777837 --[[Focus]], 2, 973515837 --[[button]])
+    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L_BTN, 0, @crc:Focus@, 2, @crc:button@)
   end
 end
 
@@ -346,8 +340,8 @@ function Board.next_member(step)
   if member_count <= 1 then
     return
   end
-  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, 3791946501 --[[sy0004]])
-  funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L_BASE, 0, step < 0 and 1203080170 or 3183130249, 0, 3627544126)
+  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0004@)
+  funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L_BASE, 0, step < 0 and 1203080170 or 3183130249, 0, @crc:arrow@)
   repeat
     sort_index = (sort_index + step) % member_count
     member_index = index_of_sort(sort_index)
@@ -391,21 +385,21 @@ function update_chara_card()
     captain = IsCaptain(dock_number, dock_type, chara) or funcLuaCommand(562046683, funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4))
   end
   local title = GetCharaTitleAttr(dock_number, dock_type, chara)
-  funcLuaMenuCommand(3837561292 --[[chara card]], card_layer, 0, chara, true, director, position_kind, 0, 0, captain,
+  funcLuaMenuCommand(VRFW.commands.FILL_PLAYER_CARD_BY_STATUS, card_layer, 0, chara, true, director, position_kind, 0, 0, captain,
     card_type == 1, 0, 0, false, on_field, title, false, false, coordinator, false, false, 1, false,
     not director and not coordinator, dock_number)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, 1387831794 --[[_pos_leader01]], is_director, 0)
-  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, 3417436232 --[[_pos_leader02]], is_director, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, @crc:_pos_leader01@, is_director, 0)
+  funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, @crc:_pos_leader02@, is_director, 0)
   if dock_type == 2 then
-    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, 1721769611 --[[_icon_chr_position_dmy_l01]], false, 0)
+    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, @crc:_icon_chr_position_dmy_l01@, false, 0)
   end
   if card_type == 0 then
-    for _, mesh in ipairs({2635558741 --[[_icon_card01]], 69091055 --[[_icon_card02]], 814224422 --[[_icon_lock01]]}) do
+    for _, mesh in ipairs({@crc:_icon_card01@, @crc:_icon_card02@, @crc:_icon_lock01@}) do
       funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, mesh, false, 0)
     end
   else
     funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, 1400751930 --[[_icon_personality_s_dmy01]], false, 0)
-    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, 2942116298 --[[_icon_chr_grayout01]], false, 0)
+    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, card_layer, @crc:_icon_chr_grayout01@, false, 0)
     local at_cap = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 0) >= funcLuaCommand(@crc:CMND_GET_LV_MAX@)
     funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, card_layer, 4071435007 --[[_icon_lock_lv01]], at_cap)
   end
@@ -503,8 +497,8 @@ end
 
 function setup_chara_model(a1, a2)
   local card = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 4)
-  local model = funcLuaCommand(347353059, card)
-  funcLuaMenuCommand(59611540, a1, a2, model)
+  local model = funcLuaCommand(VRFW.commands.PARAM_TO_CHARA, card)
+  funcLuaMenuCommand(VRFW.commands.SET_MODEL_CHARA, a1, a2, model)
   local director = has_ability(ABILITY_DIRECTOR)
   local coordinator = has_ability(ABILITY_COORDINATOR)
   local in_formation = formation ~= 0
@@ -556,7 +550,7 @@ function setup_chara_model(a1, a2)
   if funcLuaCommand(3372444427, chara) then
     shoe_model = 0
   end
-  funcLuaMenuCommand(3290636356, a1, a2, uniform, slot, pose, 0, shoe_model)
+  funcLuaMenuCommand(VRFW.commands.MODEL_KIT, a1, a2, uniform, slot, pose, 0, shoe_model)
   funcLuaMenuCommand(3986622543, a1, a2, 0, 3505099195)
   if main_menu then
     funcLuaMenuCommand(@crc:CMND_CHARA_MODEL_CHANGE@, a1, a2, 0, 9, 0, L_STATUS)
@@ -569,7 +563,7 @@ function setup_chara_model(a1, a2)
 end
 
 function setup_chara_shadow(a1, a2)
-  local model = funcLuaMenuCommand(3895705890, L_STATUS, a2, a2)
+  local model = funcLuaMenuCommand(VRFW.commands.MODEL_HANDLE, L_STATUS, a2, a2)
   local found, x, y, z = funcLuaCommand(@crc:CMND_GET_SCN_CHARA_POS@, model)
   if not found then
     return
@@ -579,7 +573,7 @@ function setup_chara_shadow(a1, a2)
   if scaled then
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, a1, scale, scale, scale, a2)
   end
-  funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, 71445658 --[[Open]], 0, 973515837 --[[button]])
+  funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, a1, a2, @crc:Open@, 0, @crc:button@)
 end
 
 function create_member_table(count)
@@ -644,23 +638,11 @@ function sort_of_index(index)
   return 0
 end
 
+-- The personal plate behind the header in the look the player wears: the retail fill (LUA_PERSONAL_PLATE_INC), which
+-- VRFW.card_style draws in his card skin's look. Until 2026-12-07 a copy of it here asked his saved rarity, so the
+-- worn look's plate never showed on the board (owner report).
 function swap_plate_texture(handle)
-  local rarity = GetCharaStatusRarity(handle)
-  if rarity == nil or rarity < 0 or #PLATE_SPRITES <= rarity then
-    return
-  end
-  local texture = 3044635609
-  funcLuaMenuCommand(558735651, L_PLATE_HEADER, texture, PLATE_SPRITES[rarity + 1], 3322349263 --[[status_chr_plate01_01]], 0, 0)
-  funcLuaMenuCommand(558735651, L_PLATE_HEADER, texture, GetRarityCharaPlateTextureName(rarity), 3724358770 --[[status_chr_plate01_01_02]], 0)
-  funcLuaMenuCommand(558735651, L_PLATE_HEADER, texture, GetRarityCharaPlateMaskTextureName(rarity), 1001552350 --[[status_chr_plate01_01_msk]], 0)
-  local frame = rarity == 8 and 3848468598 --[[icon_chr_status_base02]] or 2087430604 --[[icon_chr_status_base01]]
-  funcLuaMenuCommand(558735651, L_PLATE_HEADER, texture, frame, 2087430604 --[[icon_chr_status_base01]], 0)
-  local hero_done = funcLuaMenuCommand(@crc:CMND_IS_END_ANIME_TYPE@, L_PLATE_HEADER, 0, 1372483206 --[[hero]], 1)
-  local hero = rarity >= 5
-  if hero_done == hero then
-    funcLuaMenuCommand(1586300804, L_PLATE_HEADER, 0, 1372483206 --[[hero]], 1, 0)
-    funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, L_PLATE_HEADER, 0, 1372483206 --[[hero]], hero and 1 or 2)
-  end
+  SwapPersonalPlateTexture(handle, L_PLATE_HEADER, 0)
 end
 
 @PART_DETAIL@

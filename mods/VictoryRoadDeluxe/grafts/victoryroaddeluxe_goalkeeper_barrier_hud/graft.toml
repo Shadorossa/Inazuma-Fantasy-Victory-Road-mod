@@ -5,8 +5,9 @@
 # shorter as the keeper tires, gone at 0). The layer victoryroaddeluxe_barrier (the mod's
 # content\menus\goalkeeper_barrier_hud.toml: the retail btl06_13 gauge, only its fill shown, swapped for the orange
 # victoryroaddeluxe_barrier_fill01; 2 instances hung on the keeper bar layer's locators _pos_hp01 / _pos_hp02). Value:
-# CMND_VICTORYROADDELUXE_KEEPER_BARRIER_GET(-1 own / -2 rival) of the mod's scripts\goalkeeper_barrier.lua; no answer
-# (no match) = hidden. Replaces Inazuma Fantasy's graft gk_barrier_hud (a separate
+# the menu feed VictoryRoadDeluxe.keeper_barrier of the mod's scripts\goalkeeper_barrier.lua (own / rival barrier %);
+# CMND_VICTORYROADDELUXE_KEEPER_BARRIER_GET(-1 own / -2 rival) hands it the scoreboard's keeper bar only when that
+# changed, and answers until the first delivery or where no feed reaches; none (no match) = hidden. Replaces Inazuma Fantasy's graft gk_barrier_hud (a separate
 # orange bar under the hyper gauges) since 2026-10-14. Wrapper only (UpdateScoreboardKeeperHp, every frame from
 # StepSoccerConstantMenu); nothing at chunk load but globals.
 name = "victoryroaddeluxe_goalkeeper_barrier_hud"

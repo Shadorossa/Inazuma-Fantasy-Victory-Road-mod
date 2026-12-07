@@ -1,5 +1,5 @@
 type = "VRFW.Framework.DeclSchema"
-# Schemas of the skill board's data (Techniques/SkillBoard/Scripts, docs/plans/mods/victoryroaddeluxe-board-port.md section 2.1): the rules of its rows and the levels its move slots open at.
+# Schemas of the skill board's data (Features/SkillBoard/Scripts, docs/plans/mods/victoryroaddeluxe-board-port.md section 2.1): the rules of its rows and the levels its move slots open at.
 schema = 1
 
 [[add]]
@@ -13,7 +13,6 @@ doc_es = "Cómo empieza un jugador en la tabla de habilidades y cuándo se abren
 
 [add.entry.SkillBoard]
 doc = "the skill board's rules"
-base_moves = { type = "int", min = 1, max = 6, required = true, doc = "how many moves of a card's learn list are his base moves: he knows each one from its learn level on, and they fill his first open slots when he starts" }
 slot_levels = { type = "ints", min = 1, required = true, doc = "the player level each of the six move slots opens at, slot 1 first, for a card whose learn list gives a slot no level (a card listed by a VictoryRoadDeluxe.MoveSlotLevels declaration has its own)" }
 learn_list_levels = { type = "bool", default = true, doc = "a move slot opens at the learn level of the same slot of the card's learn list (the game's chara_param, as the framework's learn levels serve it), so each card has his own levels" }
 free_slots = { type = "ints", min = 1, max = 6, default = [], doc = "the move slots that are open from level 1 for every card" }

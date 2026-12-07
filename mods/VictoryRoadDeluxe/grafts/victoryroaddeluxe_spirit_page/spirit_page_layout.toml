@@ -1,6 +1,6 @@
 # The Spirit page's layout and policy (graft victoryroaddeluxe_spirit_page, op key `tables` = @LAYOUT@): its layers, the
-# card's geometry in the frozen cr_ph_detail layout, the PEG / SP gauge, the retail windows of the fallback
-# drawing and the timings. Layers: mods/VictoryRoadDeluxe/Techniques/Hypertechniques/Spirit/Menus/spirit_page.toml.
+# card's geometry in the frozen cr_ph_detail layout, the two halves, the cut bars, the gauges, the retail windows of the
+# fallback drawing and the timings. Layers: mods/VictoryRoadDeluxe/Features/Spirit/Menus/spirit_page.toml.
 
 [layers]
 status = { crc = "soccer11_05_formation_status_base" }      # holds the attach rows of the windows
@@ -17,34 +17,107 @@ page_guide = { crc = "team00_40_change_page_guide" }       # the aura windows' p
 team00_30 = { crc = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx" }
 team02_02 = { crc = "#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx" }
 
-# The card in the face layer's frame (the frozen cr_ph_detail joints): the band's left, top, width and height, the move
-# gauge's retail place, the joint of the spare tension layer the pool gauge hangs from and the spare rows' pitch.
+# The card's frame (the frozen cr_ph_detail joints, y up): where each instance of the page's attached layers hangs
+# (cr_ph_detail _atc_cr_face01..03, _atc_cr_move01..03, and _atc_cr_tens02 for every victoryroaddeluxe_spirit_peg_pool
+# instance), the band's left and top in the face layer's own frame (cr_ph_face _fs_base01) and the move row plate's
+# left edge in the row's frame (soccer11_09 _cmd_base_sp01).
 [card]
+face_joints = [[0, 0], [0, -205], [0, -410]]
+row_joints = [[-186, 24], [-186, -181], [-186, -386]]
+pool_joint = [225, -175]
 band_left = -473
 band_top = 160
-band_width = 930
-band_height = 88
-tension_x = 225
-tension_joint = [225, -175]
-spare_row_pitch = 205
-# How far the whole card (band, move row, gauges, badges) sits under its attach point (y up): the band's top on the
-# lower panel's top edge, the move row and gauges inside the panel above the page dots (owner 2026-11-18).
+band_height = 88.15
+row_left = -267
+# How far the whole card (band, move rows, gauges, badges) sits under its attach point (y up): the bands' top on the
+# lower panel's top edge, the move rows and gauges inside the panel above the page dots (owner 2026-11-18).
 page_dy = -150
-# The band inside the lower panel with an inset at both ends (it was as wide as the panel and stuck out on the left):
-# the header moves this far right and its band quad is this much narrower; the move row and gauges stay put.
-band_dx = 32
-band_trim = 17
 badge_priority = 580                # the armour badge and the pill, over the card
-spare_faces_min_gap = 300           # face joints 1 and 3 this far apart: the built layout has the spare rows
-spare_tension_min_gap = 100         # tension joint 2 this far under face joint 1: the spare tension gauges exist
 
-# The keshin's PEG (the totem's SP) as a second gauge right of the move's own, both scaled down to fit the card.
+# The two halves side by side (owner 2026-12-05, variant C): the Spirit on the left, the Mix on the right, each a cut
+# band (its art cut, never scaled: [cut]) with its move row under it and its gauges under the row. `left` = the Spirit
+# band's left edge in the card's frame, `gap` = the space between the two bands; each half is as wide as a cut band.
+[halves]
+left = -441
+gap = 22
+row_y = 24                          # the move rows' joint y (the first row's own line)
+gauge_y = -30                       # the gauges' line under the rows (the gauge's pip row)
+gauge_inset = 6                     # the gauges' inset from their half's edges
+# The miximax's «no fusion» reason goes on the card's description line, which starts under the rows; it is pushed
+# this many lines down so it reads under the gauges.
+reason_skip_lines = 1
+
+# The cut bars: the page's band and move row plate sprites swapped for their cut twins (Menus/SpiritPage/
+# spirit_page_bars/image.toml: the left part of each game picture at its own pixels, with the picture's own ends) and
+# the quads sized to them. Every sprite set on a listed layer's slot is swapped (the retail fill, the technique looks,
+# the page itself); a sprite with no twin keeps the game's look at the quad's full size (one warning per sprite).
+# `px` = the twin's width, `sprite_px` = the game picture's width, `quad` = the layout quad's full size (units); the
+# nodes right of the cut move left by the width cut off (`move`: node and its layout x); `text` = a text box (its
+# layout size) narrowed by the width cut off less `room` (a band's name may run over the portrait's faded edge).
+[cut]
+atlas = { crc = "#/menu/102_team/victoryroaddeluxe_spirit_page/victoryroaddeluxe_spirit_page.g4tx" }
+suffix = "_vrdcut"
+
+[cut.band]
+layer = { crc = "cr_ph_face" }
+slot = { crc = "fs_base01" }
+mesh = { crc = "_fs_base01" }
+px = 808
+sprite_px = 1688
+quad = [930, 88.15]
+move = [
+    { node = { crc = "_icon_chr_dmy01" }, x = 214.6 },
+    { node = { crc = "_icon_fs_dmy01" }, x = 208 },
+]
+text = { node = { crc = "_text_fs01" }, size = [564.17, 39.67], room = 280 }
+sprites = [
+    "fs_base01", "fs_base02", "fs_base03", "fs_base04", "fs_base05",
+    "fsa_base01", "fsa_base02", "fsa_base03", "fsa_base04", "fsa_base05",
+    "mixi_base01", "mixi_base02", "mixi_base03", "mixi_base04", "mixi_base05",
+    "soul_base01", "soul_base02", "soul_base03", "soul_base04", "soul_base05",
+    "kizuna_base01", "kizuna_base02", "kizuna_base03", "kizuna_base04", "kizuna_base05",
+    "power_base01", "power_base02", "power_base03", "power_base04", "power_base05",
+    "mode_base01", "mode_base02", "mode_base03", "mode_base04", "mode_base05",
+    "sp_base_blank02",
+]
+
+[cut.row]
+layer = { crc = "cr_ph_move_row" }
+slot = { crc = "cmd_base_sp01" }
+mesh = { crc = "_cmd_base_sp01" }
+px = 890
+sprite_px = 1056
+quad = [528, 76]
+# the power tag and number, the lock and the first badge (badge slots 2 and 3 follow by the row's badge shift)
+move = [
+    { node = { crc = "_pos_at01" }, x = 0 },
+    { node = { crc = "_pos_lock01" }, x = 203 },
+    { node = { crc = "_icon_sp_sub_dmy01" }, x = 124 },
+    { node = { crc = "_gtxt_cmd_armed01" }, x = 124 },
+]
+text = { node = { crc = "_text_sp01" }, size = [344, 52], room = 0 }
+sprites = [
+    "cmd_base_sp01", "cmd_base_sp02", "cmd_base_sp03", "cmd_base_sp04", "cmd_base_sp05", "cmd_base_sp06",
+    "cmd_base_fs01", "cmd_base_fs02", "cmd_base_fs03", "cmd_base_fs04", "cmd_base_fs05",
+    "cmd_base_fsa01", "cmd_base_fsa02", "cmd_base_fsa03", "cmd_base_fsa04", "cmd_base_fsa05",
+    "cmd_base_fsp01", "cmd_base_fsp02", "cmd_base_fsp03", "cmd_base_fsp04", "cmd_base_fsp05",
+    "cmd_base_mixi01", "cmd_base_mixi02", "cmd_base_mixi03", "cmd_base_mixi04", "cmd_base_mixi05",
+    "cmd_base_soul01", "cmd_base_soul02", "cmd_base_soul03", "cmd_base_soul04", "cmd_base_soul05",
+    "cmd_base_kizuna01", "cmd_base_kizuna02", "cmd_base_kizuna03", "cmd_base_kizuna04", "cmd_base_kizuna05",
+    "cmd_base_power01", "cmd_base_power02", "cmd_base_power03", "cmd_base_power04", "cmd_base_power05",
+    "cmd_base_mode01", "cmd_base_mode02", "cmd_base_mode03", "cmd_base_mode04", "cmd_base_mode05",
+]
+
+# The gauges, scaled down to fit under a half (instances of victoryroaddeluxe_spirit_peg_pool, a cr_ph_tension copy):
+# the Spirit move's cost and the keshin's PEG / the totem's SP pool side by side under the Spirit row, the Mix move's
+# own cost in the tension look at the right end of the Mix half. `width` = a gauge's width at scale 1.
 [pool_gauge]
 scale = 0.72
 gap = 14
-right_margin = 6
-dy = 0
 width = 227
+spirit_cost = 0                     # the instances
+spirit_pool = 1
+mix_cost = 2
 
 # The aura kind after the move's name, by aura type (CMND_GET_SOCCER_SKILL_INFO field 13): the part's texts, and the game's
 # own menu texts for armour (1), bond transform (4) and awakening (7).
@@ -115,11 +188,6 @@ rows = [2809849850, 3248645642, 189679617]
 [[attach]]
 layer = { crc = "team00_30_aura_mode_change_detail_info" }
 rows = [3719784747, 2053488477, 2616284560]
-
-# L3 (the screen's L3 row, relayed by the player page block: VictoryRoadDeluxe.on_plate_key) switches the card between
-# the Spirit and the Mix move when the player has both.
-[switch]
-sound = 2500047763                  # the plate's cursor sound
 
 [show]
 retry_frames = 30                   # frames a card that did not show yet is drawn again

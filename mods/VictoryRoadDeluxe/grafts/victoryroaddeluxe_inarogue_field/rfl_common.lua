@@ -6,7 +6,7 @@
     EXIST = @crc:CMND_IS_EXIST_MENU@,                    -- CMND_IS_EXIST_MENU? (menu object)
     MENUS = {@crc:title_menu_2@, @crc:soccer_team_dock_menu@, @crc:inarogue_menu@,
              @crc:inarogue_map_menu@, @crc:inarogue_album_menu@, @crc:team_dock_common_top_menu@,
-             831645521 --[[vs_route_town_vs_team_menu (INAROGUE VS preview)]],
+             @crc:vs_route_town_vs_team_menu@ --[[vs_route_town_vs_team_menu (INAROGUE VS preview)]],
              @crc:vs_route_town_vs_enemy_formation_menu@},
     SAVE_WAIT = 45,
     SAVE_TRIES = 3,
@@ -33,7 +33,7 @@
       return true
     end
     for _, m in ipairs(RF.MENUS) do
-      if call(RF.EXIST, m) == true then
+      if VRFW.menu.presence.ask(RF.EXIST, m) then
         return true
       end
     end
@@ -50,9 +50,9 @@
 
   -- Runs the retail back to the title (rpg_save_menu.BackToTitle or the dock's FadeOutWait) with the screen already covered.
   function RF.reset()
-    VRFW.host.command(937976662, true)          -- no press-start screen (the dock's FadeOutWait does this too)
+    VRFW.host.command(VRFW.commands.SKIP_PRESS_START, true)          -- no press-start screen (the dock's FadeOutWait does this too)
     VRFW.host.command(@crc:CMND_GAME_RESET@)
-    VRFW.host.command(769636339, 0.5)
+    VRFW.host.command(VRFW.commands.SCENE_END_WAIT, 0.5)
   end
 
   -- Starts the way back.
@@ -62,7 +62,7 @@
     end
     RF.done = true
     log("story field / menu in the INAROGUE save -> INAROGUE's slot, then back to INAROGUE", where)
-    VRFW.host.command(609722083, 1, 0)
+    VRFW.host.command(VRFW.commands.FADE, 1, 0)
     if type(funcLuaMenuCommand) == "function" then
       VRFW.host.menu_command(3479138216, 0)
     end

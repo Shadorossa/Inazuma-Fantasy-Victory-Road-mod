@@ -1,5 +1,6 @@
 -- The Draft screen's loadout, left of the pitch: the retail kit unit (team00_13; L1 / R1 change the kit among the kits the
--- player owns) and the special tactic plates (soccer08_12), drafted after the players from their own packs (X).
+-- player owns) and the special tactic plates (soccer08_12), drafted after the players from their own packs (Enter on the
+-- pitch, a click on the plates).
 VictoryRoadDeluxe.battle_bay_draft_side = {
   LOADOUT = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_LOADOUT@,
   KITS = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_KITS@,
@@ -353,7 +354,7 @@ function VictoryRoadDeluxe.battle_bay_draft_tactic_open(slot)
   return true
 end
 
--- X: the next tactic slot's pack, once every player is drafted.
+-- A click on the tactic plates: the next tactic slot's pack, once every player is drafted (Enter on the pitch does the same).
 function VictoryRoadDeluxe.battle_bay_draft_tactic_key()
   local B = VictoryRoadDeluxe.battle_bay_draft
   if B.mode ~= "pitch" and B.mode ~= "start" then
@@ -408,7 +409,7 @@ end
 -- Step: the next tactic pack opens once the last one's card has landed.
 function VictoryRoadDeluxe.battle_bay_draft_side_step()
   local B = VictoryRoadDeluxe.battle_bay_draft
-  if B.nextTactic and B.pk == nil and B.mode == "pitch" and B.quitCo == nil then
+  if B.nextTactic and B.pk == nil and B.mode == "pitch" and B.quitCo == nil and B.autoCo == nil then
     B.nextTactic = false
     local slot = VictoryRoadDeluxe.battle_bay_draft_tactic_next()
     if slot ~= nil and VictoryRoadDeluxe.battle_bay_draft_filled() >= #B.slots

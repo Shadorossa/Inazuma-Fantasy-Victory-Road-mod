@@ -13,9 +13,9 @@
     if not Exists(G.BAND) or not Exists(G.PAGE) then
       return
     end
-    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Cmd(C.IS_OPEN, G.PAGE, 0) == true
+    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Opened(G.PAGE, 0) == true
     if not up then
-      if Cmd(C.IS_OPEN, G.BAND, 0) == true then
+      if Opened(G.BAND, 0) == true then
         Cmd(C.VIS, G.BAND, 0, false)
       end
       return
@@ -52,7 +52,7 @@
     Cmd(C.VIS, G.BAND, 0, true)
     -- the retail portrait frame _icon_chr_status_base01 is hidden at every layout pass (the row shows no miniface)
     Cmd(C.MESH, G.PAGE, G.M_PORTRAIT, false, 0)
-    if Exists(G.PLATE) and Cmd(C.IS_OPEN, G.PLATE, 0) == true then
+    if Exists(G.PLATE) and Opened(G.PLATE, 0) == true then
       Cmd(C.MESH, G.PLATE, G.M_PORTRAIT, false, 0)
     end
     -- the page's own band / box (not drawn in the drawType-1 pass anyway) and its radar plates stay off
@@ -89,7 +89,7 @@
 
   -- the player of the header plate on the slant copy (its rarity / position colours come with it)
   function G.slant_fill()
-    if G.hdl == nil or not Exists(G.SLANT) or Cmd(C.IS_OPEN, G.SLANT, 0) ~= true
+    if G.hdl == nil or not Exists(G.SLANT) or Opened(G.SLANT, 0) ~= true
         or type(UpdateCharaStatusPlateInfoByCharaStHdl) ~= "function" or type(VRFW.ui_plates) ~= "table" then
       return
     end
@@ -105,9 +105,9 @@
     if not Exists(G.SLANT) or not Exists(G.PAGE) or type(VRFW.ui_plates) ~= "table" then
       return
     end
-    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Cmd(C.IS_OPEN, G.PAGE, 0) == true
+    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Opened(G.PAGE, 0) == true
     if not up then
-      if Cmd(C.IS_OPEN, G.SLANT, 0) == true then
+      if Opened(G.SLANT, 0) == true then
         Cmd(C.VIS, G.SLANT, 0, false)
       end
       return

@@ -6,7 +6,9 @@ VictoryRoadDeluxe.battle_bay_tournament.START = @crc:CMND_VICTORYROADDELUXE_BATT
 VictoryRoadDeluxe.battle_bay_tournament.GRID = @crc:vs01_43_enjoy_team_select_emblem_icon@
 VictoryRoadDeluxe.battle_bay_tournament.START_BTN = @crc:cmn03_05_cmn_button_b_graphic_text@
 VictoryRoadDeluxe.battle_bay_tournament.GRID_MENU = @crc:enjoy_team_select_menu@
-VictoryRoadDeluxe.battle_bay_tournament_grid = { co = nil, frames = 0, fmt = 0, size = 16, filter = 0, double = 0, national = 0 }
+VictoryRoadDeluxe.battle_bay_tournament_grid = { co = nil, frames = 0, fmt = 0, size = 16, filter = 0, double = 0, national = 0,
+  -- the Tournament script's state feed (battle_bay_tournament.lua STATE_FEED): news of armed / configured / pending / failed
+  STATE_FEED = "VRFW.feed:VictoryRoadDeluxe.battle_bay_tournament_state" }
 -- The group-stage menu never belongs over this grid
 VictoryRoadDeluxe.battle_bay_tournament.GROUPS_MENU = @crc:victoryroaddeluxe_battle_bay_groups_menu@
 -- Option rows per mode, top to bottom, and the start button's text key.
@@ -272,6 +274,11 @@ VictoryRoadDeluxe.battle_bay_tournament_picker = {
   KEY = @crc:CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH@,
 }
 
+-- The marks and pick numbers open and close with the grid (their layer group, default flags) and stay hidden until a
+-- picked tile shows them: opened by hand outside the group, an open one held the closing grid for ever
+-- (docs/framework/paint.md §5).
+VRFW.paint.hidden({ VictoryRoadDeluxe.battle_bay_tournament_picker.MARK, VictoryRoadDeluxe.battle_bay_tournament_picker.NUMBER })
+
 -- Pick order from the scripts' list (the player's team = 1).
 function VictoryRoadDeluxe.battle_bay_tournament_grid_pick_order(pk, teams)
   pk.order = {}
@@ -286,15 +293,7 @@ end
 
 function VictoryRoadDeluxe.battle_bay_tournament_grid_pick_number(i, on, number, x, y)
   local P, M = VictoryRoadDeluxe.battle_bay_tournament_picker, VictoryRoadDeluxe.battle_bay_tournament_mode_selector
-  P.number_opened = P.number_opened or {}
-  if on and not P.number_opened[i] then
-    P.number_opened[i] = true
-    funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, P.NUMBER, i)
-  end
-  if not P.number_opened[i] then
-    return
-  end
-  funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, P.NUMBER, i, on)
+  VRFW.paint.show(P.NUMBER, i, on)
   if not on then
     return
   end
@@ -312,14 +311,13 @@ end
 function VictoryRoadDeluxe.battle_bay_tournament_grid_pick_marks(show)
   local P, pk = VictoryRoadDeluxe.battle_bay_tournament_picker, VictoryRoadDeluxe.battle_bay_tournament_grid.pick
   P.state = P.state or {}
-  P.opened = P.opened or {}
   if P.atlas == nil then
     P.atlas = VictoryRoadDeluxe.battle_bay_tournament_crc(P.ATLAS)
   end
   local tiles = funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, VictoryRoadDeluxe.battle_bay_tournament.GRID) or 0
   for i = 0, P.N - 1 do
     local on, x, y, number = false, 0, 0, 0
-    if show and pk and i < tiles and funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, VictoryRoadDeluxe.battle_bay_tournament.GRID, i) == true then
+    if show and pk and i < tiles and VRFW.host.layers.open(VictoryRoadDeluxe.battle_bay_tournament.GRID, i) == true then
       local team = VictoryRoadDeluxe.battle_bay_roster_team_of(i)
       number = team ~= 0 and pk.order[team] or nil
       if number then
@@ -332,13 +330,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick_marks(show)
     local st = on and string.format("%.0f %.0f %d", x, y, number) or "off"
     if P.state[i] ~= st then
       P.state[i] = st
-      if on and not P.opened[i] then
-        P.opened[i] = true
-        funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, P.MARK, i)
-      end
-      if P.opened[i] then
-        funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, P.MARK, i, on)
-      end
+      VRFW.paint.show(P.MARK, i, on)
       if on then
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, P.MARK, P.SIZE / P.Q, P.SIZE / P.Q, 1, i)
         funcLuaMenuCommand(VRFW.commands.SET_SPRITE, P.MARK, P.atlas, P.SPR, P.NODE_QUAD, 0, i)
@@ -397,7 +389,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
   local answer = nil
   while answer == nil do
     while pk.done == nil do
-      local key = funcLuaCommand(@crc:CMND_CHECK_INPUT_CMD@, @crc:MENU_CTRL@, VictoryRoadDeluxe.battle_bay_tournament_picker.KEY) == true
+      local key = VRFW.input_news.down(VictoryRoadDeluxe.battle_bay_tournament_picker.KEY, @crc:MENU_CTRL@)
       if key and not pk.prev then
         if pk.n >= pk.max then
           pk.done = "full"
@@ -550,7 +542,8 @@ do
     return back(a1, ...)
   end })
 
-  -- frame-calls: loop left: asks the tournament INFO every 10 or 30 frames while the grid is open (the run state has no change event to the menu yet); the start and the failure run once
+  -- frame-calls: asks the tournament INFO only when the script's state feed changed (VRFW.feed:<STATE_FEED>; without the
+  -- feed every 10 or 30 frames while the grid is open); the start and the failure run once
   Wrap("VictoryRoadDeluxe.battle_bay_tournament_grid", "Step", { around = function(step, ...)
     local r = table.pack(step(...))
     local G = VictoryRoadDeluxe.battle_bay_tournament_grid
@@ -565,11 +558,18 @@ do
     else
       -- Refresh the tournament state for the decides (scripts may be busy then)
       G.frames = G.frames + 1
+      if G.listening == nil then
+        G.listening = VRFW.menu_event.on(G.STATE_FEED, 0, "VictoryRoadDeluxe.battle_bay_tournament_grid", function()
+          G.stale = true
+        end) == true
+      end
       local info = VictoryRoadDeluxe.battle_bay_tournament_last_info or {}
       local every = (info.armed and info.configured) and 10 or 30
-      if VictoryRoadDeluxe.battle_bay_tournament_last_info == nil or G.frames % every == 1 then
+      local due = G.stale or (not G.listening and G.frames % every == 1)
+      if VictoryRoadDeluxe.battle_bay_tournament_last_info == nil or due then
         local t = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.INFO)
         if type(t) == "table" then
+          G.stale = false
           VictoryRoadDeluxe.battle_bay_tournament_last_info = t
           info = t
         end

@@ -118,18 +118,6 @@ function IRM.RunOutro()
   return true
 end
 
-local function WithName(text, param)
-  if type(text) ~= "string" then
-    return ""
-  end
-  if type(param) ~= "number" or param == 0 then
-    return text
-  end
-  local _, name = Call(RL_CHARA_NAME, param, 0)
-  name = type(name) == "string" and name or "?"
-  return (text:gsub("{name}", function() return name end))
-end
-
 local function OfferPicks(exclusive)
   if VRFW.pick_cards == nil then
     return false
@@ -147,13 +135,13 @@ local function OfferPicks(exclusive)
     if pick <= 0 then
       return true
     end
-    local code, text, _, p2 = Call(RL_OFFER, 2, pick)
+    local code, text = Call(RL_OFFER, 2, pick)
     Log("offer pick", pick, "code", Int(code))
     if Int(code) == 0 then
       funcLuaCommand(C.SE, SE_OK)
     end
     if type(text) == "string" and text ~= "" then
-      Message(WithName(text, p2))
+      Message(text)
     end
     if exclusive == true and Int(code) == 0 then
       return true
@@ -175,15 +163,15 @@ function IRM.Offers()
         Message(intro)
       end
       for i = 1, Int(n) do
-        local can, q, param = Call(RL_OFFER, 1, i)
-        if can == true and Ask(WithName(q, param)) then
-          local code, text, _, p2 = Call(RL_OFFER, 2, i)
+        local can, q = Call(RL_OFFER, 1, i)
+        if can == true and Ask(type(q) == "string" and q or "") then
+          local code, text = Call(RL_OFFER, 2, i)
           Log("offer choice", i, "code", Int(code))
           if Int(code) == 0 then
             funcLuaCommand(C.SE, SE_OK)
           end
           if type(text) == "string" and text ~= "" then
-            Message(WithName(text, p2))
+            Message(text)
           end
           if exclusive == true and Int(code) == 0 then
             break
@@ -212,12 +200,12 @@ function IRM.SpiritSpend()
     if pick == nil or pick <= 0 then
       return
     end
-    local code, text, param = Call(RL_SPIRITS, 1, pick)
+    local code, text = Call(RL_SPIRITS, 1, pick)
     Log("spirits spent on card", pick, "code", Int(code))
     if Int(code) == 0 then
       funcLuaCommand(C.SE, SE_OK)
       if type(text) == "string" and text ~= "" then
-        Message(WithName(text, param))
+        Message(text)
       end
     end
   end
@@ -372,7 +360,7 @@ function IRM.GiveLoot(l)
     Message(T(LT.FORM, tostring(l.name), l.tier, l.owned, l.total))
   elseif (l.kind == 1 or l.kind == 2) and type(l.id) == "number" and l.id ~= 0 then
     Message(T(LT.BOSS))
-    if Call(LT.CAN_ADD, l.id, 1) == false then
+    if Call(VRFW.commands.ITEM_FITS, l.id, 1) == false then
       Message(T(LT.FULL))
       return
     end

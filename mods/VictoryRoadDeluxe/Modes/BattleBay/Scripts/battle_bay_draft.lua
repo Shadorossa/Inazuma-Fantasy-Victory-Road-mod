@@ -169,6 +169,8 @@ function VictoryRoadDeluxe.BattleBayDraftSync()
   local campaign = Block.alive(block) and not Block.lent()
   local player = campaign and block.player or 0
   local phase, lost = Draft.sync(campaign, player)
+  -- the pool is built over the next frames while the player is still on the top menu: the Draft opens without it
+  Draft.prepare()
   if lost and campaign and player == Draft.team() then
     if Block.clear() then
       info("top menu sync: the saved Campaign with the Draft team ended (its drafted squad is not stored)")

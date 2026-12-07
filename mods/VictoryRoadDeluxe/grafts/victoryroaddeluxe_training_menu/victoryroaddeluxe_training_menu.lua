@@ -48,7 +48,7 @@ local function RowOf(i)
 end
 local L_WIN = 3668985814          -- win06_06_beans_lump_use_window
 local L_GAUGE = 3356371999        -- team13_16_beans_gauge (9 instances in the layout, 8 used)
-local L_BTN = 790585329           -- cmn03_10_sub_window_button
+local L_BTN = @crc:cmn03_10_sub_window_button@           -- cmn03_10_sub_window_button
 local L_GRAPH_WIN = 1437851054    -- win05_42_parameter_graph_base
 local L_GRAPH_BASE = 1572892955   -- soccer11_06_formation_status_graph_base
 local L_GRAPH_NUM = 732343773     -- soccer11_06_p1_formation_status_graph_param_num
@@ -61,9 +61,9 @@ local N_HEAD1 = 3457873883
 local N_HEAD2 = 3105736525
 local N_POS_WIN2 = 715239914
 local N_POS_BEANS = 1296624974
-local MESH_ICON = 3653430537
+local MESH_ICON = @crc:_icon_parameter_dmy01@
 local P_NUM_CUR, P_NUM_NEXT, P_NUM_MAX = 3484572139, 1455097937, 1533119290   -- gauge number primitives
-local R_GAUGE, R_GAUGE_RED, G_BAR = 1200811757, 2611748497, 1996459178         -- gauge01, gauge01_red, "bar"
+local R_GAUGE, R_GAUGE_RED, G_BAR = @crc:gauge01@, @crc:gauge01_red@, @crc:bar@         -- gauge01, gauge01_red, "bar"
 -- the CMD_FUNCTION arguments of the window's keys (Interface/Menus/training_window/menu.toml)
 local F = {UP = @crc:VictoryRoadDeluxe.training_up@, DOWN = @crc:VictoryRoadDeluxe.training_down@,
            LEFT = @crc:VictoryRoadDeluxe.training_left@, RIGHT = @crc:VictoryRoadDeluxe.training_right@,
@@ -75,23 +75,22 @@ local KEY_DOCK_NO = @crc:VictoryRoadDeluxe.training_dock_no@
 local KEY_DOCK_TYPE = @crc:VictoryRoadDeluxe.training_dock_type@
 local C = {
   TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,          -- CMND_SET_MENU_TEXT_STRING (layer, node, string, idx)
-  TEXT_GET = @crc:CMND_TEXT_GET@,      -- CMND_TEXT_GET (text id) -> string
   MODEL_ALPHA = @crc:CMND_SET_LAYER_MODEL_ALPHA@,   -- (layer, idx, 0, alpha)
   MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,  -- (layer, mesh, bool, idx)
   LOCAL_POS = @crc:CMND_SET_LAYER_LOCAL_POS@,     -- CMND_SET_LAYER_LOCAL_POS (layer, x, y, z)
   PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@,      -- CMND_SET_DRAW_PRIORITY (layer, idx, prio, bool)
   PRIM_INDEX = @crc:CMND_SEARCH_PRIM_INDEX@,    -- (layer, idx, primName) -> prim
   GROUP_INDEX = @crc:CMND_GET_GROUP_INDEX@,    -- (layer, idx, group) -> group index
-  RATE_BIND = 541357333,      -- (layer, rate, groupIndex, idx)
-  RATE_SET = 1595998683,      -- (layer, rate, 0, ratio, idx, false, group)
   CHARA_NAME = @crc:CMND_GET_CHARA_NAME_TEXT@,    -- CMND_GET_CHARA_NAME_TEXT (hdl) -> string
   TEAM_INFO = @crc:CMND_GET_TEAM_SET_INFO@,     -- CMND_GET_TEAM_SET_INFO (dock, type, 0) -> ok, memberCount
   SE = @crc:CMND_SND_PLAY_SE@,
   CLOSE_MENU = @crc:CMND_CLOSE_MENU_OBJECT@,     -- CMND_CLOSE_MENU_OBJECT
 }
-local SE_MOVE, SE_OK, SE_DECIDE, SE_BACK, SE_NG = 541750771, 3848881948, 4235359837, 202039849, 2086672038
+local SE_MOVE, SE_OK, SE_DECIDE, SE_BACK, SE_NG = 541750771, @crc:sy0000@, @crc:sy0010@, @crc:sy0006@, @crc:sy0003@
 local ICON_TEXTURE = "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"   -- its crc32 names the texture
 local ICON_NODE = 1677943612      -- icon_parameter_dmy01
+-- Suerte (row 7) has no retail icon: the white dice of the mod's stat icon atlas (Features/Training/Images/stat_icons.toml)
+local LUCK_ICON = @LUCK_ICON@
 
 local loader = false
 local players = {}
@@ -111,37 +110,17 @@ local gauges_ready = {}
 
 --@lib vrfw_menu_kit.lua#Call
 
--- Errors go to the loader log (VRFW.logger, made at the first line).
-local logger = nil
-local function Log(...)
-  logger = logger or VRFW.logger.new("victoryroaddeluxe_training_menu")
-  logger(...)
-end
+-- Errors go to the loader log (VRFW.logger, made in OnInit: VRFW's patch files build it after this chunk loads).
+local Log = nil
 
 --@lib vrfw_menu_kit.lua#Int
 
--- Returns the menu_text row `id` with <VALUE> and <A>..<D> replaced.
-local function Fill(s, a, b, c, d)
-  local map = {VALUE = a, A = a, B = b, C = c, D = d}
-  return (string.gsub(s, "<(%u+)>", function(k)
-    local v = map[k]
-    if v == nil then
-      return nil
-    end
-    return tostring(v)
-  end))
-end
-
 local function RowText0(id)
-  local s = VRFW.host.command(C.TEXT_GET, id)
-  if type(s) == "string" and s ~= "" then
-    return s
-  end
-  return ""
+  return VRFW.host.text(id)
 end
 
 local function T(key, a, b, c, d)
-  return Fill(RowText0(TX[key]), a, b, c, d)
+  return VRFW.text_fold.fill_template(RowText0(TX[key]), a, b, c, d)
 end
 
 local function StatName(i)
@@ -274,8 +253,8 @@ local function DrawGauge(k)
   SetPrim(k, P_NUM_MAX, math.max(0, top), true)
   local r = math.max(0, math.min(1, v / scale))
   local r_old = math.max(0, math.min(1, old / scale))
-  funcLuaMenuCommand(C.RATE_SET, L_GAUGE, R_GAUGE, 0, r, k, false, G_BAR)
-  funcLuaMenuCommand(C.RATE_SET, L_GAUGE, R_GAUGE_RED, 0, math.max(r, r_old), k, false, G_BAR)
+  funcLuaMenuCommand(VRFW.commands.GROUP_RATE, L_GAUGE, R_GAUGE, 0, r, k, false, G_BAR)
+  funcLuaMenuCommand(VRFW.commands.GROUP_RATE, L_GAUGE, R_GAUGE_RED, 0, math.max(r, r_old), k, false, G_BAR)
   funcLuaMenuCommand(C.MODEL_ALPHA, L_GAUGE, k, 0, RowAlpha(i))
 end
 
@@ -566,6 +545,7 @@ local function StepValue(dir)
 end
 
 function OnInit()
+  Log = VRFW.logger.new("victoryroaddeluxe_training_menu")
   SetGraphLayerNameAndIdx(L_GRAPH_BASE, 0, L_GRAPH, 0, L_GRAPH_NUM)
   loader = LoaderReady()
   local h = Param(VictoryRoadDeluxe.training_keys.CHARA)
@@ -585,8 +565,8 @@ function OnSetupLayer(a1, a2)
     funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, a1, N_POS_BEANS, false, a2)
     DrawTexts()
   elseif a1 == L_BTN then
-    funcLuaMenuCommand(C.TEXT, a1, 2921358143 --[[_text_cmd_btn01]], funcLuaCommand(C.TEXT_GET, 2750714971), 0)
-    funcLuaMenuCommand(C.TEXT, a1, 950238781 --[[_text_btn01]], T("SAVE"), 0)
+    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_cmd_btn01@, VRFW.host.text(VRFW.menu_keys.GLYPH_ENTER), 0)
+    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_btn01@, T("SAVE"), 0)
   elseif a1 == L_GRAPH_BASE then
     funcLuaMenuCommand(C.PRIORITY, a1, a2, 846, true)
   elseif a1 == L_GRAPH_NUM or a1 == L_GRAPH then
@@ -605,14 +585,16 @@ function OnOpenLayer(a1, a2)
       return
     end
     local icon = a2 < 7 and MENU_DEF.GetStatusParamIconName(a2) or 0
-    if icon ~= 0 then
+    if a2 >= 7 then
+      funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, LUCK_ICON.atlas, LUCK_ICON.plain_sprite, ICON_NODE, 0, a2)
+    elseif icon ~= 0 then
       funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, VRFW.crc32(ICON_TEXTURE), icon, ICON_NODE, 0, a2)
     else
-      funcLuaMenuCommand(C.MESH_VISIBLE, a1, MESH_ICON, false, a2)   -- row 7 = Suerte: no retail icon
+      funcLuaMenuCommand(C.MESH_VISIBLE, a1, MESH_ICON, false, a2)
     end
     local g = funcLuaMenuCommand(C.GROUP_INDEX, a1, a2, G_BAR)
-    funcLuaMenuCommand(C.RATE_BIND, a1, R_GAUGE, g, a2)
-    funcLuaMenuCommand(C.RATE_BIND, a1, R_GAUGE_RED, g, a2)
+    funcLuaMenuCommand(VRFW.commands.GROUP_RESET, a1, R_GAUGE, g, a2)
+    funcLuaMenuCommand(VRFW.commands.GROUP_RESET, a1, R_GAUGE_RED, g, a2)
     gauges_ready[a2] = true
     DrawGauge(a2)
   elseif a1 == L_GRAPH then

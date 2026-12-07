@@ -22,7 +22,7 @@ local restore_run = Shared.restore_run
 local ensure_slot = Shared.ensure_slot
 
 local PACK = nil
--- [config.draft.pack], in three parts (a command answers at most about 20 values): the keys the graft reads, in its
+-- [config.draft.pack], in four parts (a command answers at most about 20 values): the keys the graft reads, in its
 -- order, with their defaults (screen_pack.lua)
 local PACK_KEYS = {
   { "intro", 0.25 }, { "deal", 0.22 }, { "deal_stagger", 0.07 }, { "flip", 0.22 }, { "settle", 0.12 },
@@ -38,6 +38,8 @@ local PACK_SE = { { "se_open", "sy0000" }, { "se_deal", "sy0009" }, { "se_reveal
 -- the glow colour of each rarity (index 0 first): swatches of Images/battle_bay_draft_pack
 local PACK_RARITY = { "glow", "glow", "sel", "frame", "violet", "gold" }
 local PACK_RARITY_MAX = 12
+-- the pick kinds (graft screen_pack.lua Kinds) whose cards show their name under them when the section names none
+local PACK_CAPTIONS = { "player" }
 local SWATCH_PREFIX = "victoryroaddeluxe_battle_bay_draft_pack_"
 local SIDE = nil
 -- [config.draft.side]: the kit unit and the tactic plates left of the pitch (screen_loadout.lua)
@@ -75,7 +77,8 @@ local function crc_of(value, default)
   return VRFW.crc32(VRFW.strings.trim(value))
 end
 
--- The three parts of the look: 0 timings and sizes, then the sounds; 1 the effects; 2 the rarity glows (count, swatches).
+-- The four parts of the look: 0 timings and sizes, then the sounds; 1 the effects; 2 the rarity glows (count, swatches);
+-- 3 the crc32 of each pick kind that shows its names under the cards.
 local function pack_look()
   if PACK then
     return PACK
@@ -93,12 +96,20 @@ local function pack_look()
   for i = 1, glows[1] do
     glows[#glows + 1] = crc_of(SWATCH_PREFIX .. tostring(rarity[i]), SWATCH_PREFIX .. PACK_RARITY[1])
   end
-  PACK = { [0] = base, numbers("draft.pack", PACK_FX_KEYS, {}), glows }
+  local kinds = t.captions
+  if type(kinds) ~= "table" then
+    kinds = PACK_CAPTIONS
+  end
+  local captions = {}
+  for _, k in ipairs(kinds) do
+    captions[#captions + 1] = VRFW.crc32(tostring(k))
+  end
+  PACK = { [0] = base, numbers("draft.pack", PACK_FX_KEYS, {}), glows, captions }
   info("pack opening look read from [draft.pack]")
   return PACK
 end
 
--- (part 0-2) -> ok, the values of that part of the look
+-- (part 0-3) -> ok, the values of that part of the look
 function VictoryRoadDeluxe.BattleBayDraftPack(part)
   local ok, p = pcall(pack_look)
   if not ok then

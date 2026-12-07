@@ -15,9 +15,9 @@ VictoryRoadDeluxe.battle_bay_draft_sub_window = {
   ROW_TEXTURE = "#/menu/107_vs/vs01/vs01_21/<LG>/vs01_21.g4tx",
   ROW_SPRITE = "gtxt_settings01",
   ROW_MATERIAL = "gtxt_list_lr01",
-  -- the window copy that holds 3 or 4 rows, and how far up it moves so its button stays on screen
+  -- the window copy that holds 3 or 4 rows (same layer row as the retail window, so its own layout places it there;
+  -- the 4-row copy sits higher by its layout, menu.toml)
   LOCATORS = { [3] = @crc:victoryroaddeluxe_battle_bay_tournament_opts_locator@, [4] = @crc:victoryroaddeluxe_battle_bay_tournament_opts4_locator@ },
-  SHIFT_UP = { [4] = 121 },
 }
 
 -- The row count of the open panel (2 when none is open or it has 2).
@@ -27,20 +27,28 @@ function VictoryRoadDeluxe.battle_bay_panel_rows()
   return (type(n) == "number" and n > 2) and n or 2
 end
 
--- Swaps the retail 2-row window for the copy with `rows` rows, at the retail window's place, and opens the extra rows.
+-- The window copies open and close with the sub window (its layer group, default flags) and stay hidden unless the
+-- open panel has their row count: a copy opened by hand outside the group was outside the window's close too, and an
+-- open one held the closing window for ever (docs/framework/paint.md §5).
+VRFW.paint.hidden({ VictoryRoadDeluxe.battle_bay_draft_sub_window.LOCATORS[3], VictoryRoadDeluxe.battle_bay_draft_sub_window.LOCATORS[4] })
+
+-- Shows the window copy with `rows` rows (none for 2) from the window's next setup or now.
+function VictoryRoadDeluxe.battle_bay_panel_show_copy(rows)
+  for n, locator in pairs(VictoryRoadDeluxe.battle_bay_draft_sub_window.LOCATORS) do
+    VRFW.paint.show(locator, 0, n == rows)
+  end
+end
+
+-- Swaps the retail 2-row window for the copy with `rows` rows and opens the extra rows. The copy stays where its own
+-- layout puts it: the retail window's position read at OpenWindow and written onto the copy left the panel half off the
+-- left screen edge (owner 2026-12-06).
 function VictoryRoadDeluxe.battle_bay_panel_extra_rows(rows)
   local W = VictoryRoadDeluxe.battle_bay_draft_sub_window
-  local x, y = VRFW.host.menu_command(@crc:CMND_GET_LAYER_LOCAL_POS@, W.LOCATOR, 0)
-  local locator = W.LOCATORS[rows]
   funcLuaMenuCommand(@crc:CMND_CLOSE_LAYER@, W.LOCATOR, 0)
-  funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, locator, 0)
-  if type(x) == "number" and type(y) == "number" then
-    funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, locator, x, y + (W.SHIFT_UP[rows] or 0), 0)
-  end
   for row = 2, rows - 1 do
     funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, W.ROW, row)
   end
-  funcLuaMenuCommand(@crc:CMND_RUN_PHOTO_START_INFO@ --[[the list's item count]], W.ROW, rows)
+  funcLuaMenuCommand(VRFW.commands.FOCUS_COUNT, W.ROW, rows)
   funcLuaMenuCommand(@crc:CMND_SET_CURSOR_LOCATOR@, W.ROW, @crc:select_cur@, 0, rows)
   return true
 end
@@ -69,10 +77,12 @@ VRFW.host.callback_name("VictoryRoadDeluxe.battle_bay_draft_panel_dress")
 VRFW.host.callback_name("VictoryRoadDeluxe.battle_bay_draft_panel_row_text")
 
 do
-  -- A panel of 3 or 4 rows takes the window copy with that many rows once the retail window opened.
+  -- A panel of 3 or 4 rows takes the window copy with that many rows once the retail window opened (the copy is shown
+  -- from its setup); any other window shows neither copy.
   Wrap("VictoryRoadDeluxe.battle_bay_draft_sub_window", "OpenWindow", { around = function(open_window, ...)
-    local r = table.pack(open_window(...))
     local rows = VictoryRoadDeluxe.battle_bay_panel_rows()
+    VictoryRoadDeluxe.battle_bay_panel_show_copy(rows)
+    local r = table.pack(open_window(...))
     if rows > 2 then
       local ok, err = pcall(VictoryRoadDeluxe.battle_bay_panel_extra_rows, rows)
       if not ok then

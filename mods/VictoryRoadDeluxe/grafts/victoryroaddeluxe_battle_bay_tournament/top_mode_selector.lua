@@ -85,7 +85,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_setup_check()
     parts[#parts + 1] = string.format("%s %d/%d", k, got, n)
   end
   table.sort(parts)
-  local bg = funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, @crc:mainmenu90_00_background@, 0)
+  local bg = VRFW.host.layers.open(@crc:mainmenu90_00_background@, 0)
   local covered = funcLuaCommand(VRFW.commands.FADE_DONE) == true
   VictoryRoadDeluxe.battle_bay_tournament_log(string.format("top menu setup: %s; background open %s, covered %s (%s)", table.concat(parts, ", "),
     tostring(bg), tostring(covered), (short > 0 or covered) and "STUCK? pools short or screen covered" or "ok"))

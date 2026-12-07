@@ -81,6 +81,8 @@ local CFG = {
   team = Tiles.draft_id(),
   special = num_set(VRFW.config("draft.special_rarities", {})),
   exclude = num_set_u32(VRFW.config("draft.exclude", {})),
+  exclude_aura_types = VRFW.config("draft.exclude_aura_types", {}),
+  auto_pick = tostring(VRFW.config("draft.auto_pick", "random")),
   seed = tonumber(VRFW.config("campaign.seed", 0)) or 0,
 }
 

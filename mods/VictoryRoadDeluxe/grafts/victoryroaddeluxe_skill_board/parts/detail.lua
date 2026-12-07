@@ -85,7 +85,7 @@ function Board.detail_panel_hide()
   move_panel.shown = false
   local panel = DETAIL.layers.panel
   for _, shown in ipairs({{panel, 0}, {panel, DETAIL.pool.instance}, {DETAIL.layers.panel_row, 0}}) do
-    if funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, shown[1]) and funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, shown[1], shown[2]) then
+    if funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, shown[1]) and VRFW.host.layers.open(shown[1], shown[2]) then
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, shown[1], shown[2], false)
     end
   end
@@ -165,7 +165,7 @@ function Board.ai_tag_place(layer, instance)
   layer, instance = layer or DETAIL.layers.detail, instance or 0
   local tag = DETAIL.detail.ai_tag
   if funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, layer) ~= true
-      or funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, layer, instance) ~= true
+      or VRFW.host.layers.open(layer, instance) ~= true
       or funcLuaMenuCommand(@crc:CMND_IS_LAYER_VISIBLE@, layer, instance) ~= true
       or funcLuaMenuCommand(VRFW.commands.IS_MESH_VISIBLE, layer, tag, instance) ~= true then
     return nil
@@ -200,7 +200,7 @@ local function radar_visible(visible)
     if funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, layer) then
       local wanted = visible and (name ~= "stat_box" or rpg_params)
       local instance = 0
-      while funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, layer, instance) do
+      while VRFW.host.layers.open(layer, instance) do
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, layer, instance, wanted)
         instance = instance + 1
       end
@@ -223,9 +223,6 @@ function Board.radar_shown()
   return radar_state.shown
 end
 
---- Sizes the white card of the right page (the player page block's host of this screen, host_player_page.lua) for what
---- the page shows: the detail card while a row's detail or the training mode shows, the idle card while a button or
---- the role medal holds the focus. Runs every frame; without the host it does nothing.
 --- Whether the right page has its white card (the player page block's host of this screen); the training mode then
 --- draws no card of its own.
 function Board.page_card_present()
@@ -233,13 +230,33 @@ function Board.page_card_present()
   return type(host) == "table" and type(host.cards) == "table"
 end
 
+--- Sizes the white card of the right page (the player page block's host of this screen, host_player_page.lua) for what
+--- the page shows: the training mode's card down to its content (Board.training_card) while it shows, the detail card
+--- while a row's detail shows, the idle card while a button or the role medal holds the focus. Runs on the board's
+--- events; a new rect marks the player page's layout due (the page applies the rect in its layout pass only).
 function Board.page_card()
   if not Board.page_card_present() then
     return
   end
   local host = VictoryRoadDeluxe.PLAYER_PAGE_HOST
-  local detail = Board.training_active() or Board.focused_row() ~= nil
-  host.card = detail and host.cards.detail or host.cards.idle
+  local card
+  if Board.training_active() then
+    card = Board.training_card(host.cards.training)
+  else
+    card = Board.focused_row() ~= nil and host.cards.detail or host.cards.idle
+  end
+  local kept = type(host.card) == "table"
+  for k = 1, 4 do
+    kept = kept and host.card[k] == card[k]
+  end
+  if kept then
+    return
+  end
+  host.card = card
+  local page = VictoryRoadDeluxe.player_page
+  if type(page) == "table" and type(page.layout_due) == "function" then
+    page.layout_due()
+  end
 end
 
 --- The Spirit / Mix row's level lock layout and the Mix half's lock layer.

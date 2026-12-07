@@ -1,5 +1,5 @@
 # The skill board's player sets and role medal (graft victoryroaddeluxe_skill_board, op key `tables`): the layers of
-# the set list and the medal (mods/VictoryRoadDeluxe/Techniques/SkillBoard/Menus/player_sets.toml), their draw order, the list's
+# the set list and the medal (mods/VictoryRoadDeluxe/Features/SkillBoard/Menus/player_sets.toml), their draw order, the list's
 # geometry and keys, and the medal's placement over the player card. The values are CharacterReforged's skill table's.
 
 [layers]
@@ -212,6 +212,7 @@ reset = { instance = 2, dx = 46, glyph = "<CMD_FUNC3>", plate_mesh = { crc = "_w
 # The key glyph (layer skin_key), the label (layer skin_label) and the small card, hung on the card with the medal: the
 # places are in the card's pixels from its free attach point (y up).
 label_text = { crc = "vrfw_card_skin_title" }
+open = { crc = "VictoryRoadDeluxe.board_card_look" }   # the function CMD_VRFW_CARD_SKIN sends on the board (Menus/player_sets.toml)
 gap = 56
 glyph_w = 52
 card_gap = 10

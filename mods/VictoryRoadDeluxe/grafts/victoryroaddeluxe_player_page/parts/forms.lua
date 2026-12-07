@@ -27,22 +27,6 @@
     return #M.forms
   end
 
-  -- The first form of `list` the shown player has, nil when none.
-  function G.first_form(list)
-    local M = Model()
-    if type(list) ~= "table" or M == nil or M.fhdl == nil or M.fhdl ~= M.want then
-      return nil
-    end
-    for _, f in ipairs(list) do
-      for _, x in ipairs(M.forms) do
-        if x == f then
-          return f
-        end
-      end
-    end
-    return nil
-  end
-
   -- True when form `f` wears the miximax (the model graft's fused forms).
   function G.fused(f)
     local M = Model()
@@ -88,15 +72,12 @@
     return M.form_press(why)
   end
 
-  -- Everything that shows the form follows the state: ATRIBUTOS' Miximax chart, the Spirit page, the badge.
+  -- Everything that shows the form follows the state: ATRIBUTOS' Miximax chart, the badge.
   function G.form_follow(why)
     if not On() or G.FORMS == nil then
       return
     end
     G.try("stat_radar_follow", G.fused(G.shown_form() or 0), why)
-    if type(G.spirit_form_follow) == "function" then
-      G.try("spirit_form_follow", why)          -- a Spirit page piece reads the form again
-    end
     G.fbKey = nil                               -- the badge is placed again with the new form
   end
   -- The model graft's form change (another form, back to Normal, a new player's list). One line when the shown form
@@ -108,13 +89,6 @@
     end
     G.layoutDue = true                       -- the badge is placed again
     G.form_follow(why)
-  end
-
-  -- The glyph of a slot's move by its aura type, lit or dim (keshin when the type has no glyph); for a Spirit page piece.
-  function G.slot_glyph(aura_type, lit)
-    local t = G.FORMS.slot_glyphs
-    local g = (aura_type ~= nil and t[aura_type]) or t[0]
-    return g[lit and 1 or 2]
   end
 
   -- The key's glyph: the key host key that runs the model's form press on this menu (VRFW.key_hosts), else R3.
@@ -133,11 +107,11 @@
     G.fbHidden = true
     local F = G.FORMS
     for i = 0, F.key_plate_instance do
-      if Exists(F.badge) and Cmd(C.IS_OPEN, F.badge, i) == true then
+      if Exists(F.badge) and Opened(F.badge, i) == true then
         Cmd(C.VIS, F.badge, i, false)
       end
     end
-    if Exists(F.key_glyph) and Cmd(C.IS_OPEN, F.key_glyph, 0) == true then
+    if Exists(F.key_glyph) and Opened(F.key_glyph, 0) == true then
       Cmd(C.VIS, F.key_glyph, 0, false)
     end
   end
@@ -172,8 +146,8 @@
     Cmd(C.MESH, T, F.key_nodes.plate, false, 0)
   end
 
-  -- The badge on the form pages while the player has more than one form: the chosen form's glyphs and the key; a Spirit
-  -- page piece may answer its own glyphs (G.spirit_form_badge() -> glyphs, key). Hidden while the page is down.
+  -- The badge on the form pages while the player has more than one form: the chosen form's glyphs and the key. Hidden
+  -- while the page is down.
   function G.form_badge()
     if G.FORMS == nil then
       return
@@ -181,10 +155,7 @@
     local F = G.FORMS
     local glyphs, f = nil, nil
     local up = On() and G.pageUp == true and G.ptype ~= nil and G.form_page(G.ptype) and not G.in_office()
-    if up and type(G.spirit_form_badge) == "function" then
-      glyphs, f = G.try("spirit_form_badge")
-    end
-    if up and glyphs == nil and G.form_count() > 1 then
+    if up and G.form_count() > 1 then
       f = G.shown_form() or 0
       glyphs = F.glyphs[f]
     end
@@ -228,7 +199,7 @@
         G.fb_place(i, glyphs[i + 1], left + i * (s + gap), top, s)
       end
       for i = n, F.key_plate_instance - 1 do  -- a tile the form does not use
-        if Cmd(C.IS_OPEN, L, i) == true then
+        if Opened(L, i) == true then
           Cmd(C.VIS, L, i, false)
         end
       end

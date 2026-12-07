@@ -1,5 +1,5 @@
 # The paged player page (PERFIL with the 3D model, ATRIBUTOS gauges, SUPERTECNICAS) declared to VRFW.player_pages, with the header band as a 2D copy.
-# Layout and art: mods/VictoryRoadDeluxe/Characters/PlayerPage/Menus and Interface/Images/PlayerPage; docs/plans/mods/victoryroaddeluxe-player-pages.md.
+# Layout and art: mods/VictoryRoadDeluxe/Features/PlayerPage/Menus and Interface/Images/PlayerPage; docs/plans/mods/victoryroaddeluxe-player-pages.md.
 # The hosts' layer names and layout and the item card's layout and policy: player_page_layout.toml (op key `tables`).
 # The page's form state, form badge and ATRIBUTOS' Miximax chart: parts/forms.lua and parts/stat_radar.lua.
 # The same block draws the equipment item card (stats panel of the equipment screen, the effect and set pages, and the
@@ -12,12 +12,12 @@ module = "lua_bridge"
 requires = []
 conflicts = []
 wraps = ["ChangePersonalPlatePageByCharaHdl", "ChangePersonalPlatePageByCharaParamId", "UpdateCharaParameterGraphByCharaStHdl",
-         "UpdateCharaStatusPlateInfoByCharaStHdl", "PostStep", "OnOpenLayer", "OnCloseLayer", "OnChangeFocus", "SetSkillCollisionEnable",
+         "UpdateCharaStatusPlateInfoByCharaStHdl", "PostStep", "OnOpenLayer", "OnOpenEndLayer", "OnCloseLayer", "OnChangeFocus", "SetSkillCollisionEnable",
          "UpdateSkillItemHitCollision", "SetPersonalPlateType", "OnSetupPersonalPlateLayer", "OnSetupStatusBaseLayer", "SetupPersonalPlateCharaSkillItem",
          "UpdateSkillDetailInfoWindow", "OnChangeFocusCommon", "OnFunctionCommon", "OnEnterCommon",
-         "OnBack", "FuncOnBack", "OnSetupLayer", "OnInit", "OnChangeLayerGroup", "Step", "PreStep", "EquipItem",
+         "OnBack", "FuncOnBack", "OnSetupLayer", "OnInit", "OnChangeLayerGroup", "Step",
          "SetupEquipInfoWindow", "GetEquipParamText", "GetEquipParamTextOneLine", "SetVisibleEquipInfoWindow",
-         "SetupItemPositionIcon", "ClearItemPositionIcon"]
+         "SetupItemPositionIcon", "ClearItemPositionIcon", "SetupFormationCharaSkill", "UpdateFormationCharaSkill"]
 description = "Player page: PERFIL / ATRIBUTOS (gauges) / SUPERTECNICAS pages, header band as a 2D copy; the equipment item card"
 
 [[files]]

@@ -16,7 +16,7 @@ if VictoryRoadDeluxe.battle_bay_lineup_pages == nil and VRFW.player_pages ~= nil
     if not VRFW.param.has(Lineup.SHOWING_PLATE) then
       return true
     end
-    return VRFW.host.command(VRFW.commands.VRFW_MODE_IS, Lineup.MODE) ~= true
+    return not VRFW.mode.is(Lineup.MODE)          -- kept until a menu changes (the page dots ask every frame)
   end
 
   for _, page in ipairs(Lineup.HIDDEN_PAGES) do

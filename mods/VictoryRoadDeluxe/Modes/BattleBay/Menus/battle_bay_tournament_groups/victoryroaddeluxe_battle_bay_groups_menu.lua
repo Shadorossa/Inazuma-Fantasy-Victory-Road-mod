@@ -1,28 +1,28 @@
 INCLUDE("LUA_PROG_BASE")
 
-local MENU = 547324994 --[[victoryroaddeluxe_battle_bay_groups_menu]]           -- victoryroaddeluxe_battle_bay_groups_menu
-local CMD_VIEW = 3049613949       -- CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_VIEW
-local ART = 2816727436 --[[#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx]]
+-- This menu, its view command and the bracket atlas: their ids are read in OnInit (ReadNames).
+local MENU, CMD_VIEW, ART
+local ART_PATH = "#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx"
 -- The cmn01_10 quad's sprite node and mesh and its own size (px at scale 1): the screen kit's, read in OnInit.
 local NODE_QUAD, MESH_QUAD, Q
 
-local L = {
-  card = 3462892397 --[[victoryroaddeluxe_battle_bay_table_card]],   -- victoryroaddeluxe_battle_bay_table_card (546)
-  band = 2427236693 --[[victoryroaddeluxe_battle_bay_table_band]],   -- victoryroaddeluxe_battle_bay_table_band (547)
-  mark = 3188187599 --[[victoryroaddeluxe_battle_bay_table_mark]],   -- victoryroaddeluxe_battle_bay_table_mark (548)
-  row = 4194865779 --[[victoryroaddeluxe_battle_bay_table_row]],    -- victoryroaddeluxe_battle_bay_table_row (551, victoryroaddeluxe_battle_bay_tournament_row_l)
-  txt = 1645165549 --[[victoryroaddeluxe_battle_bay_table_txt]],    -- victoryroaddeluxe_battle_bay_table_txt (553, victoryroaddeluxe_battle_bay_tournament_txt)
-  face = 3714541785 --[[victoryroaddeluxe_battle_bay_table_face]],
+-- The layers of the table (names; their ids are read in OnInit).
+local L_NAME = {
+  card = "victoryroaddeluxe_battle_bay_table_card",
+  band = "victoryroaddeluxe_battle_bay_table_band",
+  mark = "victoryroaddeluxe_battle_bay_table_mark",
+  row = "victoryroaddeluxe_battle_bay_table_row",
+  txt = "victoryroaddeluxe_battle_bay_table_txt",
+  face = "victoryroaddeluxe_battle_bay_table_face",
 }
+local L = {}
 local N = {}
 local KEY_OF = {}
-for k, l in pairs(L) do
-  KEY_OF[l] = k
-end
 
 -- The commands this screen calls (VRFW.commands names), read in OnInit: the framework kit loads after this chunk.
 local C = nil
-local PLATE = { 2022529787, 2334302522, 4215821749, 1697431574 }   -- _list_base_xs01_off / _on / _ok / _ol
+local PLATE_NAME = { "_list_base_xs01_off", "_list_base_xs01_on", "_list_base_xs01_ok", "_list_base_xs01_ol" }
+local PLATE = {}
 -- The plate's crest mesh (_icon_emblem_dmy01, its crest: VRFW.team.emblem) and its white and blue name nodes
 -- (_text_list01_on / _off), named in OnInit.
 local MESH_EMBLEM, TXT_ON, TXT_OFF
@@ -40,25 +40,50 @@ local function ReadNames()
     TEXT = cmd.SET_MENU_TEXT_STRING,
     TEXT_VISIBLE = cmd.SET_MENU_TEXT_VISIBLE,
     TEXT_STYLE = cmd.TEXT_STYLE,
-    TEXT_GET = cmd.TEXT_GET,
     LAYER_NUM = cmd.GET_CREATE_LAYER_NUM,     -- (layer) -> instances created
     MODEL_ALPHA = cmd.SET_LAYER_MODEL_ALPHA,
     TEXT_ALPHA = cmd.SET_MENU_TEXT_ALPHA,
     CROSS_CALL = cmd.CROSS_CALL,              -- (menu, function name, ...): a function of another menu's Lua
     CHARA_OF_CARD = cmd.PARAM_TO_CHARA,       -- (card) -> chara id
     CHARA_NAME = cmd.CHARA_NAME,              -- (chara id) -> name
+    OWN_TILES = cmd.VICTORYROADDELUXE_BATTLE_BAY_PERSONAL_DOCKS, -- -> "team:set,…" of the Personal Teams tiles, the Active team tile's team
+    VS_SET = cmd.GET_VS_USE_TEAM_SET,         -- -> the active VS team set
+    SET_INFO = cmd.GET_TEAM_SET_INFO,         -- (set, team, field, …) -> ok, value
   }
   NODE_QUAD, MESH_QUAD, Q = kit.QUAD_SLOT, kit.QUAD_MESH, kit.QUAD_SIDE
-  MESH_EMBLEM, TXT_ON, TXT_OFF = VRFW.crc32("_icon_emblem_dmy01"), VRFW.crc32("_text_list01_on"), VRFW.crc32("_text_list01_off")
+  local id = VRFW.name_ids
+  MESH_EMBLEM, TXT_ON, TXT_OFF = id._icon_emblem_dmy01, id._text_list01_on, id._text_list01_off
+  MENU, CMD_VIEW, ART = id.victoryroaddeluxe_battle_bay_groups_menu, cmd.VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_VIEW, id[ART_PATH]
+  for k, name in pairs(L_NAME) do
+    L[k] = id[name]
+    KEY_OF[L[k]] = k
+  end
+  for k, name in pairs(PLATE_NAME) do PLATE[k] = id[name] end
 end
+-- the text styles of the table (names; their ids are read in OnInit)
+local ST_NAME = {
+  num = "fs_28_b_cc_2d0_001",   -- blue, centred, no outline
+  num_dim = "fs_28_k_cc_2d0_001",   -- W D L GF GC
+  num_me = "fs_28_w_cc_2d0_001",   -- white, the player's row
+  pts = "fs_32_b_cc_2d0_001",
+  pts_me = "fs_32_w_cc_2d0_001",
+  label = "fs_22_k_cc_2d0_001_nr_sclw",   -- column labels
+  label_l = "fs_22_k_lc_2d0_001_nr_sclw",   -- Team
+  label_pts = "fs_22_b_cc_2d0_001_sclw",   -- Points
+  label_head = "fs_22_w_cc_2d0_001_nr",   -- labels in the header band, tiny
+  title = "fs_32_w_lc_2d0_001",   -- GROUP A
+  title_c = "fs_32_w_cc_2d0_001",
+  legend = "fs_26_w_lc_2d2_001",   -- outlined white, on the background
+}
 local OUT_ALPHA = 0.45             -- a team that is out (the overlay's OUT_ALPHA)
 
 -- the sprites of victoryroaddeluxe_battle_bay_bracket.g4tx (research/mods/VictoryRoadDeluxe/_tools/bbd_bracket_art.py)
-local SP = {
-  card = 2881264912 --[[victoryroaddeluxe_battle_bay_bracket_card]], head = 442233695 --[[victoryroaddeluxe_battle_bay_bracket_head]], qual = 632799240 --[[victoryroaddeluxe_battle_bay_bracket_qual]], qual_tint = 502466266 --[[victoryroaddeluxe_battle_bay_bracket_qual_tint]], me = 7623114 --[[victoryroaddeluxe_battle_bay_bracket_row_me]], pts = 1008267974 --[[victoryroaddeluxe_battle_bay_bracket_pts]],
-  pts_me = 3589193989 --[[victoryroaddeluxe_battle_bay_bracket_pts_me]], sep = 4102962741 --[[victoryroaddeluxe_battle_bay_bracket_sep]], stroke = 2583140056 --[[victoryroaddeluxe_battle_bay_bracket_stroke]], stroke2 = 2453934973 --[[victoryroaddeluxe_battle_bay_bracket_stroke2]],
-  W = 1807720258 --[[victoryroaddeluxe_battle_bay_bracket_dot_w]], D = 4009877148 --[[victoryroaddeluxe_battle_bay_bracket_dot_d]], L = 3789182638 --[[victoryroaddeluxe_battle_bay_bracket_dot_l]], none = 2305097705 --[[victoryroaddeluxe_battle_bay_bracket_dot_none]],
+local SP_NAME = {
+  card = "victoryroaddeluxe_battle_bay_bracket_card", head = "victoryroaddeluxe_battle_bay_bracket_head", qual = "victoryroaddeluxe_battle_bay_bracket_qual", qual_tint = "victoryroaddeluxe_battle_bay_bracket_qual_tint", me = "victoryroaddeluxe_battle_bay_bracket_row_me", pts = "victoryroaddeluxe_battle_bay_bracket_pts",
+  pts_me = "victoryroaddeluxe_battle_bay_bracket_pts_me", sep = "victoryroaddeluxe_battle_bay_bracket_sep", stroke = "victoryroaddeluxe_battle_bay_bracket_stroke", stroke2 = "victoryroaddeluxe_battle_bay_bracket_stroke2",
+  W = "victoryroaddeluxe_battle_bay_bracket_dot_w", D = "victoryroaddeluxe_battle_bay_bracket_dot_d", L = "victoryroaddeluxe_battle_bay_bracket_dot_l", none = "victoryroaddeluxe_battle_bay_bracket_dot_none",
 }
+local SP = {}
 
 -- the geometry (screen px, y down, 1920 x 1080)
 local G = {
@@ -67,20 +92,7 @@ local G = {
   CARD = { W = 256, H = 256, L = 6, T = 6, R = 14, B = 18, SK = 8 },
   PLATE_H = 72, CREST_IN = 22, NAME_L = 98, NAME_PX = 32, NAME_CHAR = 0.48,
   FILL = 0.84, PAD = 6, SEP = 2, QBAR = 6, TXT_HALF = 304,
-  ST = {
-    num = 3847724198,       -- fs_28_b_cc_2d0_001 (blue, centred, no outline)
-    num_dim = 2029954615,   -- fs_28_k_cc_2d0_001 (W D L GF GC)
-    num_me = 1911293514,    -- fs_28_w_cc_2d0_001 (white, the player's row)
-    pts = 2392563157,       -- fs_32_b_cc_2d0_001
-    pts_me = 438306617,     -- fs_32_w_cc_2d0_001
-    label = 543999875,      -- fs_22_k_cc_2d0_001_nr_sclw (column labels)
-    label_l = 3591594987,   -- fs_22_k_lc_2d0_001_nr_sclw (Team)
-    label_pts = 2001536506, -- fs_22_b_cc_2d0_001_sclw (Points)
-    label_head = 1829976141, -- fs_22_w_cc_2d0_001_nr (labels in the header band, tiny)
-    title = 3945487540,     -- fs_32_w_lc_2d0_001 (GROUP A)
-    title_c = 438306617,
-    legend = 834427687,     -- fs_26_w_lc_2d2_001 (outlined white, on the background)
-  },
+
   MODES = {
     wide = { head = 50, labels = 30, pitch_max = 84, s_max = 0.8, cw = 42, ptsw = 58, pos_w = 44, pad_r = 16,
       cols = { "pj", "g", "e", "p", "gf", "gc", "dg", "pts" }, form = "col", dot = 22, dot_pitch = 28,
@@ -108,22 +120,109 @@ local function Log(...)
 end
 
 local function Text(key)
-  local t = VRFW.host.command(C.TEXT_GET, VRFW.ids.crc32("VictoryRoadDeluxe.battle_bay_tournament_" .. key))
-  return type(t) == "string" and t or ""
+  return VRFW.host.text("VictoryRoadDeluxe.battle_bay_tournament_" .. key)
 end
 
--- The title of group n (1 = A): the one group text with its <VALUE> tag replaced by the letter; empty outside 1-16.
+-- The player's own teams: the Active team tile and the Personal Teams tiles with a team dock. Their team_config rows are
+-- placeholders («Equipo activo», the computer crest, level 40); a run of one shows the team set it plays: the active VS
+-- team set or the tile's dock, read as the team dock shows it (CMND_GET_TEAM_SET_INFO name, crest and level).
+-- OWN: team id -> team set (ACTIVE = the active VS team set), asked once; LOOK: team id -> { name, emblem, level },
+-- read again at each drawing (a team changed in the team dock shows at the next drawing).
+local ACTIVE = "active"
+local SET_LEVEL = 1   -- CMND_GET_TEAM_SET_INFO field: the team's level (the team dock's «Lv.», retail GetTeamLevel)
+local OWN = nil
+local LOOK = {}
+
+local function OwnSets()
+  if OWN == nil then
+    local list, active = VRFW.host.command(C.OWN_TILES)
+    if type(list) ~= "string" then
+      return {}   -- the scripts were busy: asked again at the next drawing
+    end
+    OWN = {}
+    for team, set in list:gmatch("(%d+):(%-?%d+)") do
+      if tonumber(set) >= 0 then
+        OWN[VRFW.ids.unsigned(tonumber(team))] = tonumber(set)
+      end
+    end
+    if type(active) == "number" and active ~= 0 then
+      OWN[VRFW.ids.unsigned(active)] = ACTIVE
+    end
+  end
+  return OWN
+end
+
+local function ReadLook(team, set)
+  if set == ACTIVE then
+    set = VRFW.host.command(C.VS_SET)
+  end
+  if type(set) ~= "number" or set < 0 then
+    return nil
+  end
+  local function field(kind, ...)
+    local ok, v = VRFW.host.command(C.SET_INFO, set, 0, kind, ...)
+    if ok == true then
+      return v
+    end
+    return nil
+  end
+  local name, emblem = field(VRFW.team.NAME), tonumber(field(VRFW.team.EMBLEM, 0))
+  local level = tonumber(field(SET_LEVEL))
+  local look = { name = type(name) == "string" and name or "", emblem = emblem ~= 0 and emblem or nil,
+    level = level and level >= 1 and math.floor(level) or nil }
+  if look.name == "" then
+    look.name = VRFW.team.name(team)   -- the game answered no name for the set: the tile's own
+  end
+  return look
+end
+
+-- Reads the look of every own team again (once per drawing).
+local function ReadLooks()
+  LOOK = {}
+  for team, set in pairs(OwnSets()) do
+    local ok, look = pcall(ReadLook, team, set)
+    if ok then
+      LOOK[team] = look
+    else
+      Log("groups menu: own team look not read:", tostring(look))
+    end
+  end
+end
+
+local function LookOf(team)
+  if (team or 0) == 0 then
+    return nil
+  end
+  return LOOK[VRFW.ids.unsigned(team)]
+end
+
+-- A team's name, crest and level: an own team's from its team set, any other team's from the game's team table.
+local function TeamName(team)
+  local look = LookOf(team)
+  return look and look.name or VRFW.team.name(team)
+end
+
+local function TeamEmblem(layer, i, team, shown)
+  local look = LookOf(team)
+  if look and look.emblem then
+    VRFW.team.crest(layer, i, look.emblem, shown)
+  else
+    VRFW.team.emblem(layer, i, team, shown)
+  end
+end
+
+local function TeamLevel(team, level)
+  local look = LookOf(team)
+  return look and look.level or level
+end
+
+-- The title of group n (1 = A): the group text with {1} filled by the letter; empty outside 1-16.
 local GROUP_LETTERS = "ABCDEFGHIJKLMNOP"
 local function GroupTitle(n)
   if n < 1 or n > #GROUP_LETTERS then
     return ""
   end
-  local t = Text("group")
-  local i, j = string.find(t, "<VALUE>", 1, true)
-  if not i then
-    return t
-  end
-  return string.sub(t, 1, i - 1) .. string.sub(GROUP_LETTERS, n, n) .. string.sub(t, j + 1)
+  return VRFW.text_fold.fill_template(Text("group"), string.sub(GROUP_LETTERS, n, n))
 end
 
 local function SetSprite(l, atlas, spr, node, i)
@@ -209,7 +308,7 @@ local function TeamRowObject(r, x, y, s, maxpx, white, a)
   for _, m in ipairs(PLATE) do
     funcLuaMenuCommand(C.MESH_VISIBLE, l, m, false, i)
   end
-  local name = Fit(VRFW.team.name(r.team), math.floor(maxpx / (G.NAME_PX * s * G.NAME_CHAR)))
+  local name = Fit(TeamName(r.team), math.floor(maxpx / (G.NAME_PX * s * G.NAME_CHAR)))
   funcLuaMenuCommand(C.TEXT, l, TXT_ON, white and name or "", i)
   funcLuaMenuCommand(C.TEXT, l, TXT_OFF, white and "" or name, i)
   funcLuaMenuCommand(C.TEXT_VISIBLE, l, TXT_ON, white, i)
@@ -218,7 +317,7 @@ local function TeamRowObject(r, x, y, s, maxpx, white, a)
   VRFW.host.menu_command(C.MODEL_ALPHA, l, i, 0, a)
   VRFW.host.menu_command(C.TEXT_ALPHA, l, i, TXT_ON, a)
   VRFW.host.menu_command(C.TEXT_ALPHA, l, i, TXT_OFF, a)
-  VRFW.team.emblem(L.row, i, r.team, S.emb)
+  TeamEmblem(L.row, i, r.team, S.emb)
 end
 
 local function Row(r, x, y, s, maxpx)
@@ -568,9 +667,8 @@ local HUB_NAV = {
   { key = "hub_competition", icon = "vroad01" },
   { key = "hub_roster", icon = "uniform01" },
 }
-local P_NAV = 3771390502 --[[victoryroaddeluxe_battle_bay_league_nav]]           -- victoryroaddeluxe_battle_bay_league_nav
-local P_FOCUS = 3037182599 --[[victoryroaddeluxe_battle_bay_league_focus]]        -- victoryroaddeluxe_battle_bay_league_focus
-local P_CAL_MD = 3182532760 --[[victoryroaddeluxe_battle_bay_league_cal_md]]        -- victoryroaddeluxe_battle_bay_league_cal_md
+-- the menu parameters of the league pages (ids read in OnInit)
+local P_NAV, P_FOCUS, P_CAL_MD
 local SCORERS = { name_w = 460, gap = 24, name_s = 1.25, name_px = 22 }
 
 -- a text of the mod with <VALUE> / <VALUE2> filled (the retail text value command)
@@ -634,7 +732,7 @@ local function Crest(team, x, y, px)
   funcLuaMenuCommand(C.TEXT_VISIBLE, l, TXT_OFF, false, i)
   funcLuaMenuCommand(C.PRIM_COLOR, l, i, MESH_EMBLEM, 1, 1, 1)
   VRFW.host.menu_command(C.MODEL_ALPHA, l, i, 0, 1)
-  VRFW.team.emblem(L.row, i, team, S.emb)
+  TeamEmblem(L.row, i, team, S.emb)
 end
 
 -- a card's header title with its list-tab icon on the navy band
@@ -694,7 +792,7 @@ local function DrawNav(v, cur)
   Art("card", "victoryroaddeluxe_battle_bay_league_art_nav", N.X, N.Y, N.W, N.H)
   local cx = N.X + N.W / 2
   Crest(v.team, cx, N.CREST_Y, N.CREST)
-  Txt(Fit(VRFW.team.name(v.team), 16), cx, N.NAME_Y, 0.85, G.ST.pts_me)
+  Txt(Fit(TeamName(v.team), 16), cx, N.NAME_Y, 0.85, G.ST.pts_me)
   if v.level then
     Txt(TextValue2("hub_level", v.level), cx, N.LEVEL_Y, 1.0, G.ST.label_head)
   end
@@ -818,7 +916,7 @@ local function DrawStandings(v)
     end
     Txt(tostring(r.pos or 0), x0 + 48, yc, 0.9, r.me and G.ST.num_me or G.ST.num)
     Crest(r.team, x0 + 92, yc, P.CREST)
-    local name = Fit(VRFW.team.name(r.team), 26)
+    local name = Fit(TeamName(r.team), 26)
     if r.me then
       TxtLeft(name, x0 + 116, yc, 0.72, G.ST.title)
     else
@@ -899,7 +997,7 @@ local function DrawResultsPanel(v, x0)
     Txt(TextValue2("hub_md_short", r.md or 0), x0 + 46, yc, 0.8, G.ST.num_dim)
     Txt(Text(r.home and "hub_home_short" or "hub_away_short"), x0 + 92, yc, 0.8, G.ST.num_dim)
     Crest(r.team, x0 + 134, yc, 30)
-    TxtLeft(Fit(VRFW.team.name(r.team), 18), x0 + 158, yc, 1.0, G.ST.label_l)
+    TxtLeft(Fit(TeamName(r.team), 18), x0 + 158, yc, 1.0, G.ST.label_l)
     Rect("mark", SP.pts_me, x1 - 150, y + 6, x1 - 76, y + pitch - 6)
     Txt(string.format("%d - %d", r.gf or 0, r.ga or 0), x1 - 113, yc, 0.85, G.ST.num_me)
     Quad("mark", SP[r.r] or SP.none, x1 - 50, yc, 24, 24)
@@ -915,7 +1013,7 @@ local function DrawSquadPanel(v, x0)
   local by = y0 + P.head
   Crest(v.team, x0 + 92, by + (P.H - P.head) / 2, 112)
   local tx = x0 + 172
-  TxtLeft(Fit(VRFW.team.name(v.team), 22), tx, by + 34, 1.2, G.ST.label_l)
+  TxtLeft(Fit(TeamName(v.team), 22), tx, by + 34, 1.2, G.ST.label_l)
   if v.level then
     TxtLeft(TextValue2("hub_level", v.level), tx, by + 72, 1.0, G.ST.label_l)
   end
@@ -949,7 +1047,7 @@ local function FixtureCard(team, r, x, y)
   else
     Txt(Text("hub_vs"), cx, cy, 0.9, G.ST.pts)
   end
-  Txt(Fit(VRFW.team.name(r.team), 22), cx, y + P.FIX_H - 22, 0.95, G.ST.label)
+  Txt(Fit(TeamName(r.team), 22), cx, y + P.FIX_H - 22, 0.95, G.ST.label)
 end
 
 local function DrawCalendar(v)
@@ -1099,12 +1197,7 @@ local function DrawScorers(v)
 end
 
 local SQUAD = { W = 1320, H = 800, head = 50, PAD = 24, PITCH = 52, CREST = 34, COL_GAP = 40 }
-local POS_TEXT = { [1] = 1357096451, [2] = 3387619257, [3] = 3203254063, [4] = 545870476 }   -- VictoryRoadDeluxe.battle_bay_draft_pos_1..4
-
-local function RawText(id)
-  local t = VRFW.host.command(C.TEXT_GET, id)
-  return type(t) == "string" and t or ""
-end
+local POS_TEXT = "VictoryRoadDeluxe.battle_bay_draft_pos_"   -- + the position (1..4)
 
 local function DrawSquad(v)
   S.groups, S.mode = 0, ""
@@ -1112,7 +1205,7 @@ local function DrawSquad(v)
   local y = (G.Y0 + G.Y1) / 2 - SQUAD.H / 2
   local sk = BigCard("table", x, y, SQUAD.W, SQUAD.H)
   Crest(v.team, x + sk + 46, y + SQUAD.head / 2, SQUAD.CREST)
-  local head = Fit(VRFW.team.name(v.team), 30)
+  local head = Fit(TeamName(v.team), 30)
   if v.level then
     head = head .. "  ·  " .. TextValue2("hub_level", v.level)
   end
@@ -1138,9 +1231,9 @@ local function DrawSquad(v)
       Rect("mark", SP.sep, c.x, ry + SQUAD.PITCH - 1, c.x + colw, ry + SQUAD.PITCH + 1)
       Rect("mark", SP.pts, c.x, ry + 6, c.x + 52, ry + SQUAD.PITCH - 6)
       Txt(tostring((r.slot or 0) + 1), c.x + 26, yc, 0.9, G.ST.num)
-      local pos = POS_TEXT[r.pos or 0]
-      if pos then
-        Txt(RawText(pos), c.x + 150, yc, 0.9, G.ST.num_dim)
+      local pos = r.pos or 0
+      if pos >= 1 and pos <= 4 then
+        Txt(VRFW.host.text(POS_TEXT .. pos), c.x + 150, yc, 0.9, G.ST.num_dim)
       end
       TxtLeft(Fit(CharaName(r.card), 26), c.x + 250, yc, 1.1, G.ST.label_l)
       S.groups = S.groups + 1
@@ -1167,6 +1260,10 @@ local function Draw()
   local v = VRFW.host.command(CMD_VIEW, S.page or -1)
   if type(v) ~= "table" then
     return false
+  end
+  ReadLooks()
+  if v.level ~= nil then
+    v.level = TeamLevel(v.team, v.level)
   end
   S.used, S.miss = {}, {}
   local okd, err = pcall(function()
@@ -1251,8 +1348,19 @@ local function ReadCounts()
   end
 end
 
+-- The ids of the names declared after ReadNames (sprites, text styles, league page parameters).
+local function ReadLaterNames()
+  local id = VRFW.name_ids
+  P_NAV, P_FOCUS, P_CAL_MD = id.victoryroaddeluxe_battle_bay_league_nav, id.victoryroaddeluxe_battle_bay_league_focus,
+    id.victoryroaddeluxe_battle_bay_league_cal_md
+  for k, name in pairs(SP_NAME) do SP[k] = id[name] end
+  G.ST = {}
+  for k, name in pairs(ST_NAME) do G.ST[k] = id[name] end
+end
+
 function OnInit()
   ReadNames()
+  ReadLaterNames()
   Handshake = VRFW.child_menu.child(MENU, { prefix = "victoryroaddeluxe_battle_bay_groups_", on_redraw = OnRedraw, on_close = OnClose,
     log = function(...) Log("groups menu:", ...) end })
   S.page, S.host = Handshake.init()

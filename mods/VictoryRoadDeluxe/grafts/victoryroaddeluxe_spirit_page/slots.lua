@@ -132,24 +132,6 @@
     return 0
   end
 
-  -- Whether L3 can switch card `card`'s page between his halves (both filled).
-  function Slots.can_switch(card)
-    local value = Slots.of(card)
-    return value ~= nil and value.aura ~= 0 and value.mix ~= 0
-  end
-
-  -- The move the page shows for card `card`: his Spirit, else his Mix (the Mix first while the Mix view is on).
-  function Slots.shown(card)
-    local value = Slots.of(card)
-    if value == nil then
-      return 0
-    end
-    if value.mix ~= 0 and (value.aura == 0 or S.mix_view) then
-      return value.mix
-    end
-    return value.aura
-  end
-
   -- The mode change partner of card `card` (partner param, chara, handle, inactive label, partner-in-team text), nil
   -- without one; the card pieces read it (spirit_card.lua mc_ask).
   function S.mode_change_partner(card)

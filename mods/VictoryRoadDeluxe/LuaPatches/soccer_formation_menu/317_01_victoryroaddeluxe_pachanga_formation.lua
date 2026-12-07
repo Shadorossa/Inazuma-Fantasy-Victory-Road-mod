@@ -64,6 +64,7 @@ do
     SELECT = 2438617231,
     NO5 = {[3966159602] = true,      -- soccer11_40_synergy_attachment_button_pillar (castle)
            [212184996] = true},      -- soccer11_40_synergy_attachment_button_flag (flag)
+    STEM = "soccer_formation_menu",                                              -- the menu this copy of the block runs in
     on = false, dock = nil, opens = 0,
   }
   VictoryRoadDeluxe.friendly_formation = PF
@@ -103,25 +104,26 @@ do
       return table.unpack(r, 1, r.n)
     end, "VictoryRoadDeluxe.formation_synergy_button", menu)
   end
+  -- Global `name` becomes make(previous) once per function (VRFW.host.chain records the wrapper, so the menu host
+  -- knows its dispatcher still runs under it and does not hook the point again).
   local function wrapcb(name, make)
     local f = rawget(_ENV, name)
     if type(f) == "function" and not (VictoryRoadDeluxe.friendly_formation_wrapped or {})[f] then
-      local w = make(f)
       VictoryRoadDeluxe.friendly_formation_wrapped = VictoryRoadDeluxe.friendly_formation_wrapped or {}
-      VictoryRoadDeluxe.friendly_formation_wrapped[w] = true
-      rawset(_ENV, name, w)
-      -- recorded, so the menu host knows its dispatcher still runs under the wrapper and does not hook the point again
-      -- (unrecorded, every call of OnOpenLayer, OnEnter and OnDecideFocus went through the dispatcher twice)
-      if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(w, f) end
+      VRFW.host.chain(name, function(previous)
+        local w = make(previous)
+        VictoryRoadDeluxe.friendly_formation_wrapped[w] = true
+        return w
+      end)
     end
   end
-  wrapcb("OnOpenLayer", function(orig)
-    return function(a1, ...)
-      local r = table.pack(orig(a1, ...))
-      if PF.on and PF.NO5[a1] then
-        PF.hide()
-      end
-      return table.unpack(r, 1, r.n)
+  -- fn(results, ...) runs after the menu's function `name`.
+  local function after(name, fn)
+    VRFW.host.on(PF.STEM, name, {id = "VictoryRoadDeluxe.pachanga_formation_" .. name, phase = "after", fn = fn})
+  end
+  after("OnOpenLayer", function(_, layer)
+    if PF.on and PF.NO5[layer] then
+      PF.hide()
     end
   end)
   -- The formation picker (native MenuListViewSoccerFormation in win05_01).
@@ -129,16 +131,12 @@ do
   function PF.rows()
     return PF.COUNT
   end
-  wrapcb("OnOpenGeneralSubListLayer", function(orig)
-    return function(...)
-      local r = table.pack(orig(...))
-      if PF.on then
-        local rows = PF.rows()
-        VRFW.host.menu_command(3252599449, PF.LIST, rows)
-        VRFW.host.menu_command(3252599449, PF.ITEM, rows, rows)
-        PF.log("picker rows", rows)
-      end
-      return table.unpack(r, 1, r.n)
+  after("OnOpenGeneralSubListLayer", function()
+    if PF.on then
+      local rows = PF.rows()
+      VRFW.host.menu_command(VRFW.commands.FOCUS_COUNT, PF.LIST, rows)
+      VRFW.host.menu_command(VRFW.commands.FOCUS_COUNT, PF.ITEM, rows, rows)
+      PF.log("picker rows", rows)
     end
   end)
   for _, cb in ipairs({"OnDecideFocus", "OnEnter"}) do
@@ -160,9 +158,8 @@ do
       return orig(...)
     end
   end)
-  local init = rawget(_ENV, "OnInit")
-  if type(init) == "function" and not (VictoryRoadDeluxe.friendly_formation_wrapped or {})[init] then
-    local w = function(...)
+  wrapcb("OnInit", function(init)
+    return function(...)
       local dock, dock11, sel = nil, nil, false
       PF.on, PF.dock = false, nil
       PF.opens = PF.opens + 1
@@ -205,10 +202,6 @@ do
       end
       return table.unpack(r, 1, r.n)
     end
-    VictoryRoadDeluxe.friendly_formation_wrapped = VictoryRoadDeluxe.friendly_formation_wrapped or {}
-    VictoryRoadDeluxe.friendly_formation_wrapped[w] = true
-    rawset(_ENV, "OnInit", w)
-    if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(w, init) end
-  end
+  end)
 end
 -- ===== EVT pachanga formation END =====

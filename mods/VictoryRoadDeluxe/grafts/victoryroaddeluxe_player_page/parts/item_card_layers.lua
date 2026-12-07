@@ -25,7 +25,7 @@
       @crc:_num_equip_dmy01@, @crc:_base_have01@, @crc:_icon_have01@, @crc:_num_have_dmy01@, @crc:_item_chr_base01@,
       @crc:_item_chr_dmy01@}
     G.EQ_ICON_TEXTS = {@crc:_text_item01@, @crc:_text_parameter01@}
-    G.EQ_ICON_PRIMS = {3974820126, 3334923667}           -- the card's E / stock numbers
+    G.EQ_ICON_PRIMS = {@crc:num_equip01@, @crc:num_have01@}           -- the card's E / stock numbers
     local M_SLOT, M_ITEM = @crc:_win_item_base01@, @crc:_icon_item_dmy01@
 
     -- Shows icon instance `k` at (x, y) as a text, a sprite, a position badge, a slot icon or an item icon.
@@ -74,7 +74,8 @@
         local ck = ReadyKey(L, k) .. ":" .. st.node
         if G.icRgb[ck] ~= value.rgb then
           G.icRgb[ck] = value.rgb
-          Cmd(VRFW.commands.TEXT_COLOUR, L, k, st.node, value.rgb ~= nil, value.rgb or 0)
+          Cmd(VRFW.commands.TEXT_COLOUR, L, k, st.node, value.rgb ~= nil,
+            value.rgb ~= nil and VRFW.text_colour(value.rgb) or 0)
         end
         Cmd(C.TEXT_VIS, L, st.node, true, k)
         Cmd(C.VIS, L, k, true)
@@ -136,9 +137,7 @@
     function G.item_card_pager(n)
       if G.icPager == nil and type(VRFW.pager) == "table" and type(VRFW.pager.new) == "function" then
         G.icPager = VRFW.pager.new({layer = G.EQ_DOTS, name = "item card", style = IC.pager.style, guide = G.EQ_YPAGE,
-          prio = G.icPrioBase ~= nil and G.icPrioBase + 6 or nil, reopen = function()
-            return not G.hostShut
-          end})
+          prio = G.icPrioBase ~= nil and G.icPrioBase + 6 or nil})
       end
       local R = G.icPager
       if R == nil then
@@ -231,7 +230,7 @@
         used, done = SetIcons(used, done)
       end
       for k = used, limit - 1 do
-        if Cmd(C.IS_OPEN, L, k) == true then
+        if Opened(L, k) == true then
           Cmd(C.VIS, L, k, false)
         end
       end

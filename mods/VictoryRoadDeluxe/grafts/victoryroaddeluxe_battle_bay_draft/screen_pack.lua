@@ -37,6 +37,16 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_look()
       P.rarity_glow[i] = g[i + 2]
     end
   end
+  -- part 3: the crc32 of each pick kind whose cards show their name under them ([config.draft.pack] captions)
+  local cap = table.pack(VRFW.host.command(P.CMD, 3))
+  if cap[1] == true then
+    P.captions = {}
+    for i = 2, cap.n do
+      P.captions[VRFW.ids.unsigned(cap[i])] = true -- the command answer may come back signed
+    end
+  else
+    VictoryRoadDeluxe.battle_bay_draft_log("pack look: every pick kind shows its names (no CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_PACK answer for part 3)")
+  end
   VictoryRoadDeluxe.battle_bay_draft_log("pack look", P.intro, P.flip, P.gap, P.dim, P.scale, P.spacing, P.shine, #P.rarity_glow)
 end
 
@@ -419,13 +429,15 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_open(kind, cards, title)
   end
   local n = #cards
   local tactic = kind == "tactic"
+  -- the name under each card only for the kinds [config.draft.pack] captions lists (a tactic plate writes its own name)
+  local caption = P.captions == nil or P.captions[VRFW.ids.unsigned(VRFW.crc32(kind))] == true
   local pk = {kind = kind, cards = {}, order = {}, f = 0, phase = "anim", texts = {}, best = nil, n = n, title = title,
               w = tactic and P.TACTIC_W or P.CARD_W, h = tactic and P.TACTIC_H or P.CARD_H,
               s = tactic and math.min(P.scale, (P.spacing - P.ROW_MARGIN) / P.TACTIC_W) or P.scale}
   B.pk = pk
   for i = 0, n - 1 do
     local src = cards[i + 1]
-    local c = {i = i, param = src.param, pos = src.pos, team = src.team, rarity = src.rarity or 0, name = src.name or "",
+    local c = {i = i, param = src.param, pos = src.pos, team = src.team, rarity = src.rarity or 0, name = caption and src.name or "",
                state = nil}
     pk.cards[i + 1] = c
     local cx, cy = VictoryRoadDeluxe.battle_bay_draft_pack_spot(i, n)

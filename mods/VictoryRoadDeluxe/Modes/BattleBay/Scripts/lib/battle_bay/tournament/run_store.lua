@@ -17,6 +17,7 @@ Shared.ARMED = nil
 Shared.PENDING = nil
 Shared.PENDING_DIFF = nil
 Shared.FAILED = nil
+Shared.failures = 0   -- starts that failed this session (the grid's feed)
 Shared.POOL = nil
 Shared.POOL_LEAGUE = nil
 Shared.PLAYED = nil

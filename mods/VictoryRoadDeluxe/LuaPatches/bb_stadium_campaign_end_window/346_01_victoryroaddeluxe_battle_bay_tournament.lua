@@ -149,8 +149,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_id(key)
 end
 
 function VictoryRoadDeluxe.battle_bay_tournament_text(key)
-  local t = VRFW.host.command(4074371074, VictoryRoadDeluxe.battle_bay_tournament_id(key))
-  return t or ""
+  return VRFW.host.text("VictoryRoadDeluxe.battle_bay_tournament_" .. key)
 end
 
 -- Text with <VALUE> filled by the retail text value command.
@@ -280,7 +279,6 @@ VictoryRoadDeluxe.battle_bay_tournament_end_window = {
   TEXT_OFF = 2729666850,
   TEXT_ON = 1317518280,
   FOCUS_NEXT = 2734193315,
-  LIST_COUNT = 3252599449,
   SET_TEXT = 1083631230,
 }
 
@@ -303,9 +301,9 @@ do
       if VictoryRoadDeluxe.battle_bay_tournament_end_window_hides_layer(a1, a2) then
         funcLuaMenuCommand(711242136, a1, a2, false)
       elseif a2 == 0 then
-        funcLuaMenuCommand(W.LIST_COUNT, a1, 1)
+        funcLuaMenuCommand(VRFW.commands.FOCUS_COUNT, a1, 1)
         funcLuaMenuCommand(VRFW.commands.FOCUS_KEY_ENABLE, a1, W.FOCUS_NEXT, false)
-        local text = funcLuaCommand(4074371074, W.NEXT_TEXT)
+        local text = VRFW.host.text(W.NEXT_TEXT)
         funcLuaMenuCommand(W.SET_TEXT, a1, W.TEXT_OFF, text, a2)
         funcLuaMenuCommand(W.SET_TEXT, a1, W.TEXT_ON, text, a2)
         VictoryRoadDeluxe.battle_bay_tournament_log("end window: no match left in the run, only Next")

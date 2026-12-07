@@ -95,17 +95,17 @@ end
 
 -- Binds a rate setting of a layer so the HUD can set its value.
 local function bind_rate(layer, rate)
-  VRFW.host.menu_command(541357333 --[[bind a rate setting]], layer, Id[rate], 0)
+  VRFW.host.menu_command(VRFW.commands.GROUP_RESET, layer, Id[rate], 0)
 end
 
 -- Sets the value of a bound rate setting of a layer.
 local function set_rate(layer, rate, value)
-  VRFW.host.menu_command(1595998683 --[[set a rate setting]], layer, Id[rate], 0, value, 0, true)
+  VRFW.host.menu_command(VRFW.commands.GROUP_RATE, layer, Id[rate], 0, value, 0, true)
 end
 
 -- Draws a sprite of the mod atlas on the mesh texture slot of a layer.
 local function swap_sprite(layer, sprite, slot)
-  VRFW.host.menu_command(558735651 --[[swap a mesh texture]], layer, Id[Names.atlas], Id[sprite], Id[slot], 0, 0)
+  VRFW.host.menu_command(VRFW.commands.SET_SPRITE, layer, Id[Names.atlas], Id[sprite], Id[slot], 0, 0)
 end
 
 -- Hides one mesh of a layer.
@@ -145,7 +145,7 @@ end
 
 -- Opens a layer once and returns whether it is loaded; `setup` runs once after each open.
 local function layer_ready(bar, layer, setup)
-  if VRFW.host.menu_command(Cmd.IS_OPEN_LAYER, layer) ~= true then
+  if VRFW.host.layers.open(layer) ~= true then
     bar.ready[layer], bar.shown[layer] = false, false
     VRFW.host.menu_command(Cmd.OPEN_LAYER, layer)
     return false
@@ -213,8 +213,9 @@ local function gloss_frame(time, rate)
   return math.max(0, math.min(Layout.gloss_frames - 1, frame))
 end
 
--- Draws the tag left of a bar whose fill layer is at (x, y) with scale (scale_x, scale_y).
-local function draw_tag(bar, look, x, y, scale_x, scale_y)
+-- Draws the tag `gap` left of a bar whose fill layer is at (x, y) with scale (scale_x, scale_y), as tall as the bar's
+-- visible rows and centred on them.
+local function draw_tag(bar, look, x, y, scale_x, scale_y, gap)
   if not layer_ready(bar, bar.tag, setup_frame_only) then
     return
   end
@@ -225,7 +226,7 @@ local function draw_tag(bar, look, x, y, scale_x, scale_y)
   local height = Frame.visible_height * scale_y
   local width = look.tag_aspect * height
   local tag_x, tag_y = width / Frame.width, height / Frame.height
-  local dx, dy = to_position(Frame.left * scale_x - Duel.tag_gap - width / 2 - Frame.centre_x * tag_x,
+  local dx, dy = to_position(Frame.left * scale_x - gap - width / 2 - Frame.centre_x * tag_x,
     Frame.visible_centre_y * scale_y - Frame.centre_y * tag_y)
   place(bar.tag, x + dx, y + dy, tag_x, tag_y)
   show_layer(bar, bar.tag)
@@ -259,9 +260,9 @@ local function draw_shine(bar, rate, x, y, scale_x, scale_y, glossy)
   show_layer(bar, bar.shine)
 end
 
--- Draws a bar of `look` filled to `rate` with its fill layer at (x, y) and scale (scale_x, scale_y), its tag left of it
--- when `tagged` holds; `trail` (default `rate`) is the fill of the red part behind it.
-local function draw_bar(bar, look, rate, x, y, scale_x, scale_y, tagged, glossy, trail)
+-- Draws a bar of `look` filled to `rate` with its fill layer at (x, y) and scale (scale_x, scale_y), its tag `tag_gap`
+-- left of it (nil = no tag); `trail` (default `rate`) is the fill of the red part behind it.
+local function draw_bar(bar, look, rate, x, y, scale_x, scale_y, tag_gap, glossy, trail)
   trail = trail or rate
   if not layer_ready(bar, bar.fill, setup_fill) then
     return
@@ -277,8 +278,8 @@ local function draw_bar(bar, look, rate, x, y, scale_x, scale_y, tagged, glossy,
     set_rate(bar.fill, Names.rate_trail, trail)
   end
   show_layer(bar, bar.fill)
-  if tagged then
-    draw_tag(bar, look, x, y, scale_x, scale_y)
+  if tag_gap ~= nil then
+    draw_tag(bar, look, x, y, scale_x, scale_y, tag_gap)
   else
     hide_layer(bar, bar.tag)
   end
@@ -317,12 +318,25 @@ local function hide_bar(bar)
   end
 end
 
--- Returns the fill layer position and scale of the thin bar in stack slot `slot` (0 = right under the bubble), its frame
--- centred under the bubble.
+-- The width of the resource icon column left of the bubble bars: the widest look's tag at the thin bar's visible height.
+local icon_column = nil
+local function tag_column()
+  if icon_column == nil then
+    local height = Frame.visible_height * Thin.height / Frame.height
+    icon_column = 0
+    for _, look in pairs(Looks) do
+      icon_column = math.max(icon_column, look.tag_aspect * height)
+    end
+  end
+  return icon_column
+end
+
+-- Returns the fill layer position and scale of the thin bar in stack slot `slot` (0 = right under the bubble): the
+-- block of icon column, tag gap and bar frame is centred under the bubble.
 local function bar_position(slot)
   local scale_x, scale_y = Thin.width / Frame.width, Thin.height / Frame.height
   local below = Layout.face_radius * Bubble.scale + Layout.gap + Thin.height / 2
-  local dx, dy = to_position(0, -below - slot * Thin.stack_pitch)
+  local dx, dy = to_position((tag_column() + Layout.tag_gap) / 2, -below - slot * Thin.stack_pitch)
   local centre_x, centre_y = to_position(Frame.centre_x * scale_x, Frame.centre_y * scale_y)
   return Bubble.x + dx - centre_x, Bubble.y + dy - centre_y, scale_x, scale_y
 end
@@ -340,35 +354,84 @@ local function stamina_part_on()
   return Parts.stamina
 end
 
+-- The scripts' menu feeds (docs/framework/menu-event.md «Menu feeds»): the PE bars of the pitch players
+-- (stamina_points.lua, in the steps this bar is drawn in) and the pools that run (spirit_pools.lua). The bars are drawn
+-- from the last delivery; nothing is asked each frame.
+local Fed = { listened = false, steps_given = false, steps_asks = 0, stamina = {}, pools = {}, duel = {} }
+local FEED_STAMINA, FEED_POOLS = "VRFW.feed:VictoryRoadDeluxe.points_stamina_bars", "VRFW.feed:VictoryRoadDeluxe.points_pools"
+-- The facing bars of an aura duel (Rust, aura_duel.rs BARS_FEED): user fill, user trail, rival fill, rival trail.
+local FEED_DUEL = "VRFW.feed:VRFW.aura_duel.bars"
+
+local function heard_stamina(...)
+  local stamina, list = {}, { ... }
+  for i = 1, #list - 4, 5 do
+    stamina[list[i]] = { share = list[i + 1], multiplier = list[i + 2], sprint = list[i + 3], winded = list[i + 4] == 1 }
+  end
+  Fed.stamina = stamina
+end
+
+local function heard_duel(...)
+  Fed.duel = { ... }
+end
+
+local function heard_pools(...)
+  local pools, list = {}, { ... }
+  for i = 1, #list - 2, 3 do pools[list[i]] = { share = list[i + 1], totem = list[i + 2] == 1 } end
+  Fed.pools = pools
+end
+
+-- Subscribes this VM to both feeds once (a refusal is logged: no feed, no bars).
+local function listen()
+  Fed.listened = true
+  local events = VRFW.menu_event
+  if events == nil then
+    return
+  end
+  local owner = Names.log_tag .. "@" .. tostring(Fed):gsub("^table: ", "")
+  for _, f in ipairs({ { FEED_STAMINA, ".stamina", heard_stamina }, { FEED_POOLS, ".pools", heard_pools }, { FEED_DUEL, ".duel", heard_duel } }) do
+    local ok, why = events.on(f[1], 0, owner .. f[2], f[3])
+    if not ok and why ~= events.LATER then
+      log = log or VRFW.logger.new(Names.log_tag)
+      log.once("no_feed" .. f[2], "no menu feed reaches this menu (" .. tostring(why) .. "): no " .. f[2]:sub(2) .. " bar")
+    end
+  end
+end
+
+-- Gives the PE script the steps the thin bar's fill is drawn in (its width in layout units, points_hud.toml [frame] and
+-- [thin_bar]); asked until the script answers (a busy script answers nothing).
+local function give_steps()
+  if Fed.steps_given or Fed.steps_asks >= Layout.parts_asks then
+    return
+  end
+  Fed.steps_asks = Fed.steps_asks + 1
+  local steps = math.ceil(Frame.fill_width * Thin.width / Frame.width)
+  Fed.steps_given = VRFW.host.command(Cmd.VICTORYROADDELUXE_POINTS_BAR_STEPS, steps) == true
+end
+
 -- Returns the PE fill share, whether it shines, the sprint share (nil = none) and whether the player is winded.
 local function stamina_of(handle)
-  local ok, current, max, _, on, _, _, multiplier, sprint, winded = VRFW.host.command(Cmd.VICTORYROADDELUXE_POINTS_STAMINA, handle)
-  if ok ~= true or on ~= 1 or type(current) ~= "number" or type(max) ~= "number" or max <= 0 then
+  local s = Fed.stamina[handle]
+  if s == nil then
     return nil
   end
-  local glossy = type(multiplier) == "number" and multiplier > Layout.shine_multiplier
-  if type(sprint) ~= "number" or sprint ~= sprint or sprint < 0 then
-    sprint = nil
-  else
-    sprint = math.min(sprint, 1)
-  end
-  return share(current, max), glossy, sprint, winded == 1
+  local sprint = s.sprint >= 0 and math.min(s.sprint, 1) or nil
+  return s.share, s.multiplier > Layout.shine_multiplier, sprint, s.winded
 end
 
 -- Returns the fill share and look of the keshin, armour or totem the player has out, or nil when none is out.
 local function spirit_of(handle)
-  local ok, current, max, active, _, _, _, totem = VRFW.host.command(Cmd.VICTORYROADDELUXE_POINTS_PEG, handle)
-  if ok ~= true or active ~= 1 or type(current) ~= "number" or type(max) ~= "number" or max <= 0 then
+  local p = Fed.pools[handle]
+  if p == nil then
     return nil
   end
-  return share(current, max), totem == 1 and Looks.sp or Looks.peg
+  return p.share, p.totem and Looks.sp or Looks.peg
 end
 
 -- Returns whether the controlled player's face bubble is on screen this frame.
 local function bubble_visible()
   local balloon = Id[Names.balloon]
   return Bubble.shown and Bubble.x ~= nil and Bubble.handle ~= 0
-    and VRFW.host.menu_command(Cmd.IS_OPEN_LAYER, balloon) == true
+    and VRFW.host.layers.open(balloon) == true
     and VRFW.host.menu_command(Cmd.IS_LAYER_VISIBLE, balloon, 0) == true
 end
 
@@ -382,8 +445,8 @@ end
 
 -- Returns the facing PEG bars of an aura duel: (user fill, user trail, rival fill, rival trail), or nil when none is up.
 local function duel_pools()
-  local ok, user, user_trail, rival, rival_trail = VRFW.host.command(Cmd.VRFW_AURA_DUEL_BARS)
-  if ok ~= true or type(user) ~= "number" or type(rival) ~= "number" then
+  local user, user_trail, rival, rival_trail = Fed.duel[1], Fed.duel[2], Fed.duel[3], Fed.duel[4]
+  if type(user) ~= "number" or type(rival) ~= "number" then
     return nil
   end
   return share(user, 1), share(user_trail or user, 1), share(rival, 1), share(rival_trail or rival, 1)
@@ -400,14 +463,19 @@ local function draw_duel()
   end
   local half = (Duel.gap + Duel.bar_width) / 2
   local x, y, scale_x, scale_y = duel_bar_position(-half)
-  draw_bar(Bars.duel_user, Looks.peg, user, x, y, scale_x, scale_y, true, false, user_trail)
+  draw_bar(Bars.duel_user, Looks.peg, user, x, y, scale_x, scale_y, Duel.tag_gap, false, user_trail)
   x, y, scale_x, scale_y = duel_bar_position(half)
-  draw_bar(Bars.duel_rival, Looks.peg, rival, x, y, scale_x, scale_y, true, false, rival_trail)
+  draw_bar(Bars.duel_rival, Looks.peg, rival, x, y, scale_x, scale_y, Duel.tag_gap, false, rival_trail)
 end
 
--- Draws the bars of the pools the controlled player has in use, thin and untagged as the aura buff row's, stacked under
--- his face bubble; only the PE bar sweeps its gloss, while its drain multiplier is up.
+-- Draws the bars of the pools the controlled player has in use, thin as the aura buff row's, stacked under his face
+-- bubble, each with its resource icon (PE, PEG or SP tag) on its left; only the PE bar sweeps its gloss, while its drain
+-- multiplier is up.
 local function draw()
+  if not Fed.listened then
+    listen()
+  end
+  give_steps()
   draw_duel()
   local stamina_rate, stamina_glossy, sprint, winded, spirit_rate, spirit_look
   if bubble_visible() then
@@ -417,7 +485,7 @@ local function draw()
   local slot = 0
   if stamina_rate ~= nil then
     local x, y, scale_x, scale_y = bar_position(slot)
-    draw_bar(Bars.pe, Looks.pe, stamina_rate, x, y, scale_x, scale_y, false, stamina_glossy)
+    draw_bar(Bars.pe, Looks.pe, stamina_rate, x, y, scale_x, scale_y, Layout.tag_gap, stamina_glossy)
     draw_sprint(Bars.pe, sprint, winded, x, y, scale_x, scale_y)
     slot = slot + 1
   else
@@ -425,7 +493,7 @@ local function draw()
   end
   if spirit_rate ~= nil then
     local x, y, scale_x, scale_y = bar_position(slot)
-    draw_bar(Bars.spirit, spirit_look, spirit_rate, x, y, scale_x, scale_y, false, false)
+    draw_bar(Bars.spirit, spirit_look, spirit_rate, x, y, scale_x, scale_y, Layout.tag_gap, false)
   else
     hide_bar(Bars.spirit)
   end
@@ -489,7 +557,7 @@ local function dash_meter_step(retail_dash_meter, ...)
     return retail_dash_meter(...)
   end
   local ring = Id[Names.dash_ring]
-  if VRFW.host.menu_command(Cmd.IS_OPEN_LAYER, ring) == true then
+  if VRFW.host.layers.open(ring) == true then
     VRFW.host.menu_command(Cmd.SET_LAYER_VISIBLE, ring, 0, false)
   end
 end

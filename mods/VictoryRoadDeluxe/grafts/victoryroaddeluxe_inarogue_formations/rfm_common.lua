@@ -3,7 +3,7 @@
     OWNED = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_FORM_OWNED@,     -- (formId) -> locked, owned, rarity, ownedCount, total
     FORM_INFO = @crc:CMND_GET_SOCCER_FORMATION_INFO@,
     LIST = 3873858080,                  -- win05_01_general_sub_list_formation (focus layer of the list)
-    ITEM = 1027507646,                  -- win05_02_general_sub_list_item (one instance per visible row)
+    ITEM = @crc:win05_02_general_sub_list_item@,                  -- win05_02_general_sub_list_item (one instance per visible row)
     LIST_IDX = 1335605971,              -- () -> focused data index
     T_ON = 808187266, T_OFF = 3180095505,
     GRAY_BASE = @crc:_list_base01_gray@,
@@ -16,18 +16,12 @@
     SET_SET = @crc:CMND_SET_TEAM_SET_INFO@,               -- CMND_SET_TEAM_SET_INFO (set, team, 3, formId)
     DEFAULT = @crc:btl_fm000001@,               -- 4-4-2 Diamante (retail, always owned)
     LOCKED_DESC = @crc:VictoryRoadDeluxe.InaRogue.formation.locked@,   -- text row: rarity, owned, total
-    TEXT_GET = @crc:CMND_TEXT_GET@,              -- CMND_TEXT_GET (text id) -> the text in the game's language
     on = nil, idx = {}, tint = {}, focus = nil, logs = 0,
   }
 
   -- Returns a text row in the game's language ("" when missing).
   function RF.text(id, ...)
-    local s = VRFW.host.command(RF.TEXT_GET, id)
-    local ok = s ~= nil
-    if not ok or type(s) ~= "string" then
-      return ""
-    end
-    return VRFW.text_fold.fill_template(s, ...)
+    return VRFW.text_fold.fill_template(VRFW.host.text(id), ...)
   end
 
   function RF.log(...)

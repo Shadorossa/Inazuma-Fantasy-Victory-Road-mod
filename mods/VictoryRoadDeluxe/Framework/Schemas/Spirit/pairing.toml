@@ -3,7 +3,7 @@ read_order = "Spirit"
 # The declaration schemas of the Mix slot data read by the part's scripts: the pair rules and partner locks of each
 # pairing system (Characters/Pairings, Scripts/pairing.lua and partner_lock.lua), the miximax stat transfer
 # (Characters/StatTransfers, Scripts/lib/miximax_stat_transfer.lua) and the miximax scene (Characters/MiximaxScene,
-# Scripts/lib/miximax_scene.lua).
+# Scripts/lib/miximax_scene.lua) and the awakenings of an ideal miximax (Features/ideal_miximax.toml, Scripts/ideal_miximax.lua).
 schema = 1
 
 [[add]]
@@ -67,3 +67,16 @@ base_pack = { type = "string", doc = "game path of the base's animation pack" }
 aura_pack = { type = "string", doc = "game path of the aura's animation pack" }
 final_pack = { type = "string", doc = "game path of the closing animation pack" }
 rigs = { type = "strings", doc = "the body rig tokens the scene has packs for" }
+
+[[add]]
+id = "VictoryRoadDeluxe.Awakening.IdealMiximax"
+version = 1
+label = "Awakenings of an ideal miximax"
+label_es = "Despertares de un miximax ideal"
+doc = "The awakenings only a card with an ideal miximax (a saved fusion the game marks as ideal) may hold; when one starts, the card takes one of its ideal fusions at random."
+doc_es = "Los despertares que solo puede llevar una carta con un miximax ideal (una fusión guardada que el juego marca como ideal); al activarse, la carta toma al azar una de sus fusiones ideales."
+
+[add.entry.IdealMiximax]
+single = true
+doc = "one list; every declaration adds its awakenings"
+auras = { type = "strings", doc = "aura keys of awakenings (aura type 5) that need an ideal miximax" }

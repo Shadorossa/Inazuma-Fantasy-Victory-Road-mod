@@ -45,8 +45,8 @@ local function set_preview_part()
     return table.unpack(answer, 2, answer.n)
   end
 
-  local function text(id, values)
-    return Board.sets_text(id, values)
+  local function text(id, ...)
+    return Board.sets_text(id, ...)
   end
 
   local function integer(value)
@@ -126,7 +126,7 @@ local function set_preview_part()
         local plain = integer(call(VRFW.commands.CHARA_STATUS, chara, field, true, true))
         local with_set = math.max(0, shown + equipment_bonus(set.equip, axis) - equipment_bonus(now_equipment, axis))
         saved[axis + 1], working[axis + 1] = shown - plain, with_set - plain
-        lines[#lines + 1] = text(TEXT.STAT_LINE, {NAME = text(T.names[axis + 1]), SET = with_set, NOW = shown})
+        lines[#lines + 1] = text(TEXT.STAT_LINE, text(T.names[axis + 1]), with_set, shown)
       else
         saved[axis + 1], working[axis + 1] = 0, 0
       end
@@ -326,12 +326,12 @@ local function set_preview_part()
       local body, move = DRAW[page.kind](set, names, page.first)
       Board.sets_panel(text(TEXT.TITLES[page.kind]), text_window(body), move)
     end
-    return text(TEXT.PAGE, {NAME = name, PAGE = state.page, PAGES = #list}) .. "   " .. PREVIEW.page_glyphs
+    return text(TEXT.PAGE, name, state.page, #list) .. "   " .. PREVIEW.page_glyphs
   end
 
   -- A summary line: a part's title and what the build keeps there.
   local function summary_line(title, value)
-    return text(TEXT.SUMMARY_LINE, {NAME = text(TEXT.TITLES[title]), VALUE = value})
+    return text(TEXT.SUMMARY_LINE, text(TEXT.TITLES[title]), value)
   end
 
   -- The summary's lines of `set`: worn now (`worn`), the teams that hold the same build, the passives, the custom
@@ -343,7 +343,7 @@ local function set_preview_part()
     end
     local used = names.used_in ~= nil and names.used_in() or {}
     if #used > 1 then
-      lines[#lines + 1] = text(TEXT.USED_IN_LINE, {DOCKS = table.concat(used, ", ")})
+      lines[#lines + 1] = text(TEXT.USED_IN_LINE, table.concat(used, ", "))
     end
     local passives = {}
     for _, id in ipairs(set.passives or {}) do

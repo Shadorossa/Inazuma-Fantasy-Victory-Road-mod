@@ -120,14 +120,16 @@ do
       -- The formation cannot be changed once chosen.
       return 1
     end
-    if B.mode ~= nil and (a1 == B.FN_KIT_PREVIOUS or a1 == B.FN_KIT_NEXT or a1 == B.FN_TACTIC) then
+    if B.mode ~= nil and a1 == B.FN_AUTO then
+      local ok, err = pcall(VictoryRoadDeluxe.battle_bay_draft_auto_key)
+      if not ok then
+        VictoryRoadDeluxe.battle_bay_draft_log("auto key error", tostring(err))
+      end
+      return 1
+    end
+    if B.mode ~= nil and (a1 == B.FN_KIT_PREVIOUS or a1 == B.FN_KIT_NEXT) then
       if B.mode == "pitch" or B.mode == "start" then
-        local ok, err
-        if a1 == B.FN_TACTIC then
-          ok, err = pcall(VictoryRoadDeluxe.battle_bay_draft_tactic_key)
-        else
-          ok, err = pcall(VictoryRoadDeluxe.battle_bay_draft_kit_cycle, a1 == B.FN_KIT_NEXT and 1 or -1)
-        end
+        local ok, err = pcall(VictoryRoadDeluxe.battle_bay_draft_kit_cycle, a1 == B.FN_KIT_NEXT and 1 or -1)
         if not ok then
           VictoryRoadDeluxe.battle_bay_draft_log("loadout key error", tostring(err))
         end

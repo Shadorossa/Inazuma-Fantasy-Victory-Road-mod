@@ -1,8 +1,8 @@
 # Victory Road Deluxe totem level-up pop on the match play HUD (docs/plans/mods/victoryroaddeluxe-spirit-port.md, P5): each
 # time a totem gains a level, a small speech bubble in the colours of the aura type with «+Nv.» pops over that player's
-# head (its tail pointing down to the head) and follows him. Techniques/Hypertechniques/Soul/Scripts/souls.lua queues it;
+# head (its tail pointing down to the head) and follows him. Features/Souls/Scripts/souls.lua queues it;
 # CMND_VICTORYROADDELUXE_TOTEM_LEVEL_POP hands the text, the type's bubble sprites, timing and sizes of
-# [config.totem_level_pop]. Layer victoryroaddeluxe_totem_level_pop (Soul/Menus/soul_level_pop/soul_level_pop.toml)
+# [config.totem_level_pop], asked only when the menu feed VictoryRoadDeluxe.totem_level_pop announces a new pop. Layer victoryroaddeluxe_totem_level_pop (Soul/Menus/soul_level_pop/soul_level_pop.toml)
 # with its sprites. Both teams' players. Wrapper of PostStep only. Order 320: after the points HUD (300).
 name = "victoryroaddeluxe_totem_level_pop"
 mod = "VictoryRoadDeluxe"

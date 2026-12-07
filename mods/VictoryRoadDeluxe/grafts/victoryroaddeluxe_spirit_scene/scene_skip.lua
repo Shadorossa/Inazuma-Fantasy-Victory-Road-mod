@@ -3,7 +3,6 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 if VictoryRoadDeluxe.miximax_scene_skip == nil then
   VictoryRoadDeluxe.miximax_scene_skip = {
     STATE = @crc:CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_STATE@,   -- () -> pending, base handle, seconds
-    INPUT = @crc:CMND_CHECK_INPUT_CMD@,                         -- (group, command) -> pressed
     EVENT_SKIP = @crc:CMND_EVENT_SKIP@,
     GROUPS = {@crc:EVENT_CTRL_VISUAL@, @crc:EVENT_CTRL_TALK@},
     KEYS = {@crc:CMD_ENTER@, @crc:CMD_EVENT_SKIP_HOLD@},
@@ -12,19 +11,17 @@ if VictoryRoadDeluxe.miximax_scene_skip == nil then
   local Skip = VictoryRoadDeluxe.miximax_scene_skip
   local logger = nil
 
+  -- True while a skip key is on in an event control group (asked only in a frame with input news).
   local function pressed()
-    for _, group in ipairs(Skip.GROUPS) do
-      for _, key in ipairs(Skip.KEYS) do
-        local ok, on = VRFW.host.try_command(Skip.INPUT, group, key)
-        if ok and on == true then
-          return true
-        end
+    for _, key in ipairs(Skip.KEYS) do
+      if VRFW.input_news.down(key, Skip.GROUPS) then
+        return true
       end
     end
     return false
   end
 
-  -- frame-calls: loop left: asks the scene state (one VRFW command) each frame until a scene is skipped once; the keys are read only while a scene plays (no engine input event yet)
+  -- frame-calls: loop left: asks the scene state (one VRFW command) each frame until a scene is skipped once; the keys are read only while a scene plays and only in a frame with input news
   VRFW.host.wrap_once("Step", "VictoryRoadDeluxe.miximax_scene_skip", function(previous, ...)
     if not Skip.done then
       local ok, pending = VRFW.host.try_command(Skip.STATE)

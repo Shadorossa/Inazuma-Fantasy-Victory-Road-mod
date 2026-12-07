@@ -1,0 +1,40 @@
+type = "VRFW.Framework.CardStore"
+# The Spirit and Mix stores keep cards by card id (docs/framework/card-id.md «Stores that follow a fold»): when a fold of
+# cards turns or deletes a copy, its slots, pairs and notices follow it to the card it became; an entry the new card
+# already has stays in the store's orphans.
+schema = 1
+
+# Scripts/spirit_slots.lua: the Spirit and the Mix slot of each card
+[[add]]
+id = "spirit_slots"
+file = "{saves}/slot*/VictoryRoadDeluxe/spirit_slots.json"
+format = "json"
+maps = [
+    { at = "spirit", orphans = "orphans.spirit" },
+    { at = "mix", orphans = "orphans.mix" },
+]
+
+# Scripts/change_mode.lua: one change partner per base card
+[[add]]
+id = "mode_change"
+file = "{saves}/slot*/VictoryRoadDeluxe/mode_change.json"
+format = "json"
+maps = [{ at = "bases", orphans = "orphans" }]
+values = [{ at = "bases.*.partner_card", param = "partner_param" }]
+
+# Scripts/partner_gone.lua: the notices of a forgotten pair, by base card
+[[add]]
+id = "mix_notices"
+file = "{saves}/slot*/VictoryRoadDeluxe/mix_notices.json"
+format = "json"
+values = [{ at = "notices.*.base_card" }]
+
+# the framework's fusion store (Rust miximax::Store) of the mod whose generator is on (this one: Transforms/miximax.toml)
+[[add]]
+id = "miximax"
+file = "{saves}/slot*/VictoryRoadDeluxe/miximax.json"
+format = "json"
+values = [
+    { at = "fusions.*.base_card", param = "base_param", unique = true, orphans = "orphans" },
+    { at = "fusions.*.partner_card", param = "partner_param" },
+]

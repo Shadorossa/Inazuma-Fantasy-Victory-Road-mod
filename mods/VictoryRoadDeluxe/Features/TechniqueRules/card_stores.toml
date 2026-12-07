@@ -1,0 +1,11 @@
+type = "VRFW.Framework.CardStore"
+# The special move levels (Scripts/hissatsu_levels/store.lua) keep uses and grade per move under each player's card id:
+# a folded card's moves join the card it became (a move that card has keeps its own uses; the folded card's entry then
+# stays in `orphans`, docs/framework/card-id.md «Stores that follow a fold»).
+schema = 1
+
+[[add]]
+id = "skill_uses"
+file = "{saves}/slot*/VictoryRoadDeluxe/skill_uses.json"
+format = "json"
+maps = [{ at = "players", clash = "merge", orphans = "orphans" }]

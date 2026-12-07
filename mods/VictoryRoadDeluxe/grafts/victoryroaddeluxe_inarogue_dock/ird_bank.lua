@@ -26,16 +26,12 @@ do
     end
   end)
 
-  IRD.wrap("Step", function(orig)
-    return function(...)
-      local r = table.pack(orig(...))
-      if IRD.on then
-        IRD.frames = IRD.frames + 1
-        if IRD.frames % 30 == 0 then
-          refresh()
-        end
+  IRD.after("Step", function()
+    if IRD.on then
+      IRD.frames = IRD.frames + 1
+      if IRD.frames % 30 == 0 then
+        refresh()
       end
-      return table.unpack(r, 1, r.n)
     end
   end)
 

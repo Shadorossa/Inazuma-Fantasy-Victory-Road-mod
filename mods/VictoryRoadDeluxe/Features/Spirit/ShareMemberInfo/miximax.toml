@@ -1,0 +1,10 @@
+type = "VRFW.Share.MemberInfo"
+# Each member of an exported team file and the player of a player file carry his miximax: the partner card (by his place when he is a member of the file), the move and the partner moves he gains (Features/Spirit/Scripts/miximax.lua, VictoryRoadDeluxe.Miximax.Share).
+# Information only: an import never writes it (the importer's cards keep their own).
+schema = 1
+
+[[add]]
+id = "miximax"
+kinds = ["team", "player"]
+field = "VictoryRoadDeluxe.miximax"
+provide = "Miximax.Share"

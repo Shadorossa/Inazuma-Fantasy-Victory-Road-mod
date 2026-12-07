@@ -16,10 +16,7 @@ local KizunaUnderTension = {
   logger = nil,
 }
 
-local function log(...)
-  KizunaUnderTension.logger = KizunaUnderTension.logger or VRFW.logger.new("VictoryRoadDeluxe kizuna under tension:")
-  KizunaUnderTension.logger(...)
-end
+local log = VRFW.logger.new("VictoryRoadDeluxe kizuna under tension:")
 
 -- The tunables, read once; nil while any is missing (the plate stays where the game put it).
 local function read_tunables()
@@ -48,8 +45,8 @@ end
 -- Moves one side's kizuna layer so its plate sits right under the TENSION bar, right ends on one slant.
 local function move_side(side, c)
   local moves = KizunaUnderTension.moves[side.kizuna] or 0
-  if moves >= c.kizuna_moves_max or menu(VRFW.commands.IS_OPEN_LAYER, side.tension) ~= true
-      or menu(VRFW.commands.IS_OPEN_LAYER, side.kizuna) ~= true then
+  if moves >= c.kizuna_moves_max or VRFW.host.layers.open(side.tension) ~= true
+      or VRFW.host.layers.open(side.kizuna) ~= true then
     return
   end
   local tx, ty = menu(VRFW.commands.GET_MESH_GLOBAL_POSITION, side.tension, 0, KizunaUnderTension.MESHES.tension_bar)

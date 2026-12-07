@@ -1,0 +1,20 @@
+type = "VRFW.Menu.ThemeRule"
+# The training's own atlas (Images/training_mode) for the framework's dark theme (merged into every theme with id
+# "dark"): the stat card's header, its bar segments and outline and its use cells keep their colours in every theme
+# (owner design 2026-11-30), as the card's texts take fixed colours (training_mode_layout.toml [card_text]); the
+# theme's default would turn the coloured parts into dark plates or the accent.
+schema = 1
+theme = "dark"
+
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_training_bar_*"
+class = "keep"
+file = "victoryroaddeluxe_training/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_training_use_*"
+class = "keep"
+file = "victoryroaddeluxe_training/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_training_header"
+class = "keep"
+file = "victoryroaddeluxe_training/"

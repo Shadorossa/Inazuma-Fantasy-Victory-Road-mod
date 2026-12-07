@@ -4,8 +4,11 @@ VictoryRoadDeluxe.Furor = VictoryRoadDeluxe.Furor or {}
 VictoryRoadDeluxe.Furor.hud = VictoryRoadDeluxe.Furor.hud or {}
 VictoryRoadDeluxe.Furor.hud.KEY = "VictoryRoadDeluxe.furor_gauge"
 VictoryRoadDeluxe.Furor.hud.CMD = @crc:CMND_VRFW_TEAM_MOMENTUM@
-VictoryRoadDeluxe.Furor.hud.BAR_INNER = 160
-VictoryRoadDeluxe.Furor.hud.BAR_MIDDLE = 85.5
+-- The bars' place: fields of the part's native table (Code/scoreboard_edge.toml), the one source other mods' HUD
+-- pieces read too; a bar's crest-side inset = inward reach - REACH[side].max, its middle = middle - RISE[side].max.
+VictoryRoadDeluxe.Furor.hud.EDGE_TABLE = "VictoryRoadDeluxe/Hud.ScoreboardEdge"
+VictoryRoadDeluxe.Furor.hud.EDGE_MIDDLE = 1
+VictoryRoadDeluxe.Furor.hud.EDGE_INWARD = 2
 VictoryRoadDeluxe.Furor.hud.LOCATOR_SPAN = 670                  -- x distance from _pos_hp01 to _pos_hp02, layout units
 VictoryRoadDeluxe.Furor.hud.FPS = 60                            -- Strikers' animation frames per second
 VictoryRoadDeluxe.Furor.hud.STRIPE_FRAMES = 3                   -- Strikers frames per stripe frame (Up_tex / Down_tex IMGY keys)
@@ -14,27 +17,31 @@ VictoryRoadDeluxe.Furor.hud.GLOW_ALPHA = 0.5                    -- Base_eff's to
 VictoryRoadDeluxe.Furor.hud.STRIPE_ALPHA = 0.5                  -- Up_tex / Down_tex alpha
 VictoryRoadDeluxe.Furor.hud.SPARK_SCALE = 0.3                   -- a sparkle's scale at its start (1 at its end)
 VictoryRoadDeluxe.Furor.hud.EASE_SECONDS = 0.15
-VictoryRoadDeluxe.Furor.hud.FRAME_SECONDS = 1549797111          -- this frame's seconds (the retail command)
+VictoryRoadDeluxe.Furor.hud.FRAME_SECONDS = VRFW.commands.FRAME_SECONDS          -- this frame's seconds (the retail command)
 VictoryRoadDeluxe.Furor.hud.PROBE_STEP = 100
 VictoryRoadDeluxe.Furor.hud.PROBE_WAIT = 2
 VictoryRoadDeluxe.Furor.hud.SETTLE = 1
 VictoryRoadDeluxe.Furor.hud.SNAP = 2
 VictoryRoadDeluxe.Furor.hud.LOGS = 0
 VictoryRoadDeluxe.Furor.hud.MAX_LOGS = 40                       -- loader.log lines of this block at most
-VictoryRoadDeluxe.Furor.hud.FILL_FRAMES = 10                    -- frames after a show in which the meshes are set up every frame
-VictoryRoadDeluxe.Furor.hud.FILL_EVERY = 30
+VictoryRoadDeluxe.Furor.hud.FILL_FRAMES = 10                    -- frames after a show or a layer change in which the frame quad's look is set again
 -- Layout of the button glyph.
 VictoryRoadDeluxe.Furor.hud.PROMPT_INNER = 198
 VictoryRoadDeluxe.Furor.hud.PROMPT_SCALE = 0.66
 VictoryRoadDeluxe.Furor.hud.PROMPT_TRIES = 8                    -- placements until the glyph sits on its target, else it stays hidden
 VictoryRoadDeluxe.Furor.hud.PROBE_TRIES = 6
 VictoryRoadDeluxe.Furor.hud.UNIT_TOLERANCE = 0.02               -- relative difference of the x and y units accepted as uniform
+-- The start cost preview (Furor/gauge.toml [add.form] preview_*, start_cost_share, asked once per opening of the RB
+-- technique menu, whose open and close the Spirit HUD sends as this menu event): the grey twin of the fill windows.
+VictoryRoadDeluxe.Furor.hud.TECH_MENU_EVENT = "VictoryRoadDeluxe.technique_menu"
+VictoryRoadDeluxe.Furor.hud.PREVIEW_OWNER = "VictoryRoadDeluxe.furor_hud.preview"
+VictoryRoadDeluxe.Furor.hud.COST_ATLAS = "#/menu/02_btl/furor_gauge_cost/furor_gauge_cost.g4tx"
 -- generated BEGIN
 -- by research/tools/InazumaStrikers/furor_owner_textures_build.py (scratch repo); the trough box holds every fill-type piece
 VictoryRoadDeluxe.Furor.hud.STEPS = 48
-VictoryRoadDeluxe.Furor.hud.ATLASES = {{path = "#/menu/02_btl/furor_gauge/furor_gauge.g4tx", id = 114771192}, {path = "#/menu/02_btl/furor_gauge_up/furor_gauge_up.g4tx", id = 91847101}, {path = "#/menu/02_btl/furor_gauge_up2/furor_gauge_up2.g4tx", id = 3556234861}, {path = "#/menu/02_btl/furor_gauge_down/furor_gauge_down.g4tx", id = 4128367723}, {path = "#/menu/02_btl/furor_gauge_down2/furor_gauge_down2.g4tx", id = 1585765162}}
-VictoryRoadDeluxe.Furor.hud.ATLAS_OF = {max = 114771192, trough = 114771192, spark = 114771192, base = 114771192, glow = 114771192}
-VictoryRoadDeluxe.Furor.hud.STRIPE_ATLAS = {up = {91847101, 91847101, 3556234861, 3556234861}, down = {4128367723, 4128367723, 1585765162, 1585765162}}
+VictoryRoadDeluxe.Furor.hud.ATLASES = {"#/menu/02_btl/furor_gauge/furor_gauge.g4tx", "#/menu/02_btl/furor_gauge_up/furor_gauge_up.g4tx", "#/menu/02_btl/furor_gauge_up2/furor_gauge_up2.g4tx", "#/menu/02_btl/furor_gauge_down/furor_gauge_down.g4tx", "#/menu/02_btl/furor_gauge_down2/furor_gauge_down2.g4tx"}
+VictoryRoadDeluxe.Furor.hud.ATLAS_OF = {max = 1, trough = 1, spark = 1, base = 1, glow = 1}
+VictoryRoadDeluxe.Furor.hud.STRIPE_ATLAS = {up = {2, 2, 3, 3}, down = {4, 4, 5, 5}}
 VictoryRoadDeluxe.Furor.hud.SIZES = {max = {336.0, 66.0}, box = {306.0, 42.0}, spark = {24.0, 24.0}}
 -- layout units of crop step k (crest-side gap + k / STEPS of the fill art); fill registered in the box at side 0 (28, 5) px, side 1 (15, 6) px
 VictoryRoadDeluxe.Furor.hud.CROP = {[0] = {13.5, 19.5, 25.5, 31.5, 37.5, 43.5, 49.5, 55.5, 61.5, 67.5, 73.5, 79.5, 85.5, 91.5, 97.5, 103.5, 109.5, 115.5, 121.5, 127.5, 133.5, 139.5, 145.5, 151.5, 157.5, 163.5, 169.5, 175.5, 181.5, 187.5, 193.5, 199.5, 205.5, 211.5, 217.5, 223.5, 229.5, 235.5, 241.5, 247.5, 253.5, 259.5, 265.5, 271.5, 277.5, 283.5, 289.5, 295.5}, [1] = {11.625, 17.625, 23.625, 29.625, 35.625, 41.625, 47.625, 53.625, 59.625, 65.625, 71.625, 77.625, 83.625, 89.625, 95.625, 101.625, 107.625, 113.625, 119.625, 125.625, 131.625, 137.625, 143.625, 149.625, 155.625, 161.625, 167.625, 173.625, 179.625, 185.625, 191.625, 197.625, 203.625, 209.625, 215.625, 221.625, 227.625, 233.625, 239.625, 245.625, 251.625, 257.625, 263.625, 269.625, 275.625, 281.625, 287.625, 293.625}}
@@ -53,6 +60,20 @@ VictoryRoadDeluxe.Furor.hud.SPRITES = {
     down = {{3465876450, 1469858392, 547058382, 3204441965, 3388528635, 1358005825, 670480087, 3075058502, 3226377168, 2693337653, 3616416419, 1317499673, 964707215, 2816792108, 3504596666, 1240119040, 1055754134, 2924648967, 3646270097, 2342797814, 4238569824, 1705648346, 313331788, 2362017263, 4224628089, 1657267395, 364958805, 2239744452, 4068014418, 2462019767, 3854057505, 2091979163, 196485389, 2513613998, 3805643832, 2078070146, 215737620, 2623862917, 3949185043, 3724469872, 2868500198, 871401308, 1157085130, 3667075689, 2912162559, 882721605, 1134195667, 3542445634}, {3693132812, 1160375734, 841932064, 2890549379, 3679287317, 1111763375, 893589817, 2784756904, 3539678270, 2990325211, 3309014349, 1546837239, 724954209, 3042015682, 3260434772, 1532958958, 743975032, 3169269225, 3420456319, 2568089112, 3994476174, 1998556980, 1621922, 2658937345, 3917159063, 1886538541, 125139899, 2546624042, 3771553468, 2148196185, 4144885711, 1845804661, 419663587, 2271681344, 4032834518, 1768520300, 510544634, 2396084075, 4191578109, 3477817758, 3092019464, 558180530, 1447172132, 3357969799, 3206659345, 640216235, 1362091069, 3247489452}, {1688001385, 4254436051, 2324871749, 351678438, 1676746608, 4210577098, 2382331484, 490759117, 1783059291, 176216766, 2106059304, 3834559378, 2475264772, 233643687, 2062167601, 3823337355, 2497990429, 73093772, 1935434266, 565021053, 1454029291, 3483625553, 3097811143, 650136932, 1372028402, 3368954952, 3217628382, 796262735, 1483813337, 951498812, 1337034922, 3602438416, 2713708934, 1071348773, 1222397107, 3520404745, 2798792095, 913125390, 1097466008, 2012688123, 15736429, 2583252951, 4009656129, 1889200866, 127785588, 2660535246, 3918773080, 2032969417}, {4182500304, 1614983786, 390431484, 2300647263, 4263913417, 1731163763, 271075045, 2157402996, 4153437154, 2539119111, 3763393169, 2035909419, 241087421, 2419729950, 3879540360, 2117355314, 154367908, 2576116277, 4002110115, 3162157508, 3413999954, 1383387368, 628351102, 3138876893, 3423618379, 1427707121, 572400743, 2996910582, 3315992928, 2774630533, 3529945107, 1265623465, 1013502271, 2718712988, 3574297610, 1275209136, 990188838, 2881095863, 3703388193, 3927971394, 2636588756, 70154094, 1932085240, 3981300315, 2588598989, 54768503, 1950647265, 3841695344}}},
 }
 -- generated END
+-- ATLAS_OF / STRIPE_ATLAS name an atlas by its place in ATLASES; their ids come from the atlas paths
+do
+  local hud = VictoryRoadDeluxe.Furor.hud
+  local id = {}
+  for i, path in ipairs(hud.ATLASES) do id[i] = VRFW.crc32(path) end
+  hud.COST_ATLAS_ID = VRFW.crc32(hud.COST_ATLAS)
+  hud.ATLAS_ID_OF = {}
+  for part, i in pairs(hud.ATLAS_OF) do hud.ATLAS_ID_OF[part] = id[i] end
+  hud.STRIPE_ATLAS_ID = {}
+  for look, list in pairs(hud.STRIPE_ATLAS) do
+    hud.STRIPE_ATLAS_ID[look] = {}
+    for f, i in ipairs(list) do hud.STRIPE_ATLAS_ID[look][f] = id[i] end
+  end
+end
 -- The Strikers sparkle of a full gauge (frozen data of furor_strikers_build): UNIT = layout units per sparkle unit.
 VictoryRoadDeluxe.Furor.hud.UNIT = 1.5
 VictoryRoadDeluxe.Furor.hud.MAX_TO_CREST = {[0] = 210, [1] = 211}
@@ -84,6 +105,7 @@ local furor_hud = {
   -- Layers from bottom to top.
   LAYERS = {
     {id = @crc:furor_trough@, kind = "trough", per_side = 1},
+    {id = @crc:furor_cost@, kind = "cost", per_side = 1},
     {id = @crc:furor_gauge@, kind = "base", per_side = 1},
     {id = @crc:furor_glow@, kind = "glow", per_side = 1},
     {id = @crc:furor_stripes@, kind = "stripes", per_side = 1},
@@ -92,9 +114,6 @@ local furor_hud = {
   },
   KEEPER_BARS = @crc:soccer00_01_kp_scoreboard_kp@,
   MESH_FRAME = @crc:_hp_base01@,
-  MESH_FILL = @crc:_hp_bar02@,
-  MESH_LABEL = @crc:_gtxt_stamina01@,
-  MESH_TRAIL = @crc:_hp_empty01@,
   TEXTURE_SLOT = @crc:hp_base01@, -- the frame's texture slot
   DRAW_NODE = @crc:_hp_base01@, -- the frame quad that draws the sprite
   LOCATORS = {@crc:_pos_hp01@, @crc:_pos_hp02@},
@@ -103,11 +122,13 @@ local furor_hud = {
   SET_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,
   PRIM_ALPHA = @crc:CMND_SET_PRIM_ALPHA@ --[[CMND_SET_PRIM_ALPHA: (layer, instance, mesh, alpha)]],
   MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,
+  PRIM_COLOR = @crc:CMND_SET_PRIM_COLOR@ --[[CMND_SET_PRIM_COLOR: (layer, instance, mesh, r, g, b)]],
+  PREVIEW = @crc:CMND_VRFW_RESOURCE_FORM_PREVIEW@,
   LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,
   -- Layout of the button glyph.
   PROMPT = {
     LAYER = @crc:furor_prompt@, TEXT_NODE = @crc:_text_btn01@, ORIGIN_NODE = @crc:_dmy01@, TEXT_ROW = @crc:furor_phase_key@,
-    TEXT_GET = @crc:CMND_TEXT_GET@, SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, STYLE = @crc:fs_36_cc_2d0_btn@,
+    SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, STYLE = @crc:fs_36_cc_2d0_btn@,
   },
   prompt = {},                                -- the glyph's state: open, shown, settled, px, py, x, y, wait, tries
   -- The source gauge's frame quad _hp_base01.
@@ -117,20 +138,30 @@ local furor_hud = {
   -- per slot
   ready = {}, shown = {}, sprite = {}, mapping = {}, probe = {}, place = {},
   fill = {}, fill_logged = {},
+  layers_version = nil,                       -- VRFW.host.layers.version() after the last step's own commands
   tries = {},                                 -- probes made
   lit = {},
   alpha = {},                                 -- the alpha last set
+  tint = {},                                  -- the colour last set ({r, g, b})
+  preview = nil,                              -- while the technique menu is open: {share, rgb, blink_s, since}
   drawn = {},
   sides = {[0] = {}, [1] = {}},               -- per side: last drawn ratio, the clock when the gauge became full
   tick = 0,
   clock = 0,
   dt = 1 / 60,
   locators = nil, locators_tick = -1,
+  bars = {},                                  -- per side: {inner, middle} read from EDGE_TABLE (once)
   PAINT = "VictoryRoadDeluxe.furor_hud",       -- the id of the atlases' waits (VRFW.paint.texture)
   texture_asked = false,                      -- True once the furor atlases were requested.
   logged = {},
   init = {},                                  -- per layer: its instances hidden once after it opened
   why = nil,                                  -- the last reason the step stopped early (logged on a change)
+  -- The gauge's menu feed (VRFW's team_momentum.lua): per side (own, rival) share, phase, full; no numbers = no gauge.
+  FEED = "VRFW.feed:VRFW.team_momentum." .. VictoryRoadDeluxe.Furor.hud.KEY,
+  FEED_FIELDS = 3,
+  feed = {},                                  -- the last delivered numbers
+  heard = false,                              -- a delivery came: the gauge is read from it, not asked
+  listened = false,                           -- the feed subscription was asked (once per VM)
 }
 
 local Hud = {}                    -- this graft's functions
@@ -168,16 +199,72 @@ function Hud.Log(...)
   VictoryRoadDeluxe.Furor.hud.logger.debug(...)
 end
 
+-- The feed's delivery: the gauges changed (no numbers: no gauge).
+function Hud.Feed(...)
+  local feed, n = furor_hud.feed, select("#", ...)
+  for i = 1, n do
+    feed[i] = select(i, ...)
+  end
+  for i = #feed, n + 1, -1 do
+    feed[i] = nil
+  end
+  furor_hud.heard = true
+end
+
+-- Subscribes this VM to the gauge feed once; until a delivery comes (or in a VM no feed reaches) the gauge is asked.
+function Hud.ListenGauge()
+  furor_hud.listened = true
+  local events = VRFW.menu_event
+  local owner = "VictoryRoadDeluxe.furor_hud@" .. tostring(furor_hud):gsub("^table: ", "")
+  local ok, why = false, nil
+  if events ~= nil then
+    ok, why = events.on(furor_hud.FEED, 0, owner, Hud.Feed)
+  end
+  if not ok and why ~= (events ~= nil and events.LATER or nil) then
+    Hud.Log("no menu feed reaches this menu: the gauge is asked every frame")
+  end
+end
+
 -- Reads the value of a side (0 own, 1 rival).
 function Hud.Value(side)
   if type(funcLuaCommand) ~= "function" then
     return nil
+  end
+  if not furor_hud.listened then
+    Hud.ListenGauge()
+  end
+  if furor_hud.heard then
+    local at = side * furor_hud.FEED_FIELDS
+    local ratio = furor_hud.feed[at + 1]
+    if ratio == nil then
+      return nil
+    end
+    return ratio, furor_hud.feed[at + 2] == 1, furor_hud.feed[at + 3] == 1
   end
   local has, ratio, phase, _, _, _, full = VRFW.host.command(VictoryRoadDeluxe.Furor.hud.CMD, VictoryRoadDeluxe.Furor.hud.KEY, side == 0 and -1 or -2)
   if has ~= true or type(ratio) ~= "number" then
     return nil
   end
   return math.max(0, math.min(1, ratio)), phase == 1, full == 1
+end
+
+-- A side's bar place from its locator (crest-side inset, middle height), read once from the scoreboard edge table;
+-- nil while it has no answer.
+function Hud.Bar(side)
+  local bar = furor_hud.bars[side]
+  if bar == nil then
+    local hud = VictoryRoadDeluxe.Furor.hud
+    local get = @crc:CMND_VRFW_NATIVE_TABLE_GET@
+    local inward = VRFW.host.command(get, hud.EDGE_TABLE, side, hud.EDGE_INWARD)
+    local middle = VRFW.host.command(get, hud.EDGE_TABLE, side, hud.EDGE_MIDDLE)
+    if type(inward) ~= "number" or type(middle) ~= "number" then
+      Hud.Log("side", side, "no bar place in", hud.EDGE_TABLE)
+      return nil
+    end
+    bar = {inner = inward - hud.REACH[side].max, middle = middle - hud.RISE[side].max}
+    furor_hud.bars[side] = bar
+  end
+  return bar.inner, bar.middle
 end
 
 function Hud.Global(layer, index, node)
@@ -267,7 +354,11 @@ end
 -- Computes a slot's local position and scale for a quad `width` x `height` layout units whose crest-side end lies on the locator.
 function Hud.Target(side, width, height, map, inner, rise)
   local own_x, own_y, rival_x, rival_y = Hud.Locators()
-  if own_x == nil then
+  local bar_inner, bar_middle
+  if own_x ~= nil then
+    bar_inner, bar_middle = Hud.Bar(side)
+  end
+  if bar_inner == nil then
     return nil
   end
   local board_x = (rival_x - own_x) / VictoryRoadDeluxe.Furor.hud.LOCATOR_SPAN
@@ -275,9 +366,9 @@ function Hud.Target(side, width, height, map, inner, rise)
     return nil
   end
   local board_y = board_x * map.unit_y / map.unit_x
-  local top = VictoryRoadDeluxe.Furor.hud.BAR_MIDDLE + (rise or 0) + height / 2
+  local top = bar_middle + (rise or 0) + height / 2
   local target_x, target_y
-  inner = VictoryRoadDeluxe.Furor.hud.BAR_INNER + (inner or 0)
+  inner = bar_inner + (inner or 0)
   if side == 0 then
     target_x = own_x + (inner - width) * board_x
     target_y = own_y + top * board_y
@@ -353,13 +444,14 @@ function Hud.Prepare(slot)
   furor_hud.ready[slot] = true
   furor_hud.shown[slot] = false
   furor_hud.sprite[slot] = nil
+  furor_hud.tint[slot] = nil
   VRFW.host.menu_command(furor_hud.LAYER_VISIBLE, layer, i, false)    -- hidden until placed
   Hud.Fill(slot)
 end
 
--- Fills a slot's look.
+-- Sets a slot's frame quad look again (the gauge's material tracks can change it while an animation runs); the gauge's
+-- other quads stay off screen by the frame-only layout (VRFW hud_frame_layout.toml).
 function Hud.Fill(slot)
-  Hud.HideMeshes(slot)
   local layer, i = Hud.Slot(slot)
   VRFW.host.menu_command(furor_hud.MESH_VISIBLE, layer, furor_hud.MESH_FRAME, furor_hud.lit[slot] ~= false, i)
   furor_hud.alpha[slot] = nil
@@ -367,13 +459,6 @@ function Hud.Fill(slot)
     furor_hud.fill_logged[slot] = true
     Hud.Log("slot", slot, "frame quad drawn after the show")
   end
-end
-
-function Hud.HideMeshes(slot)
-  local layer, i = Hud.Slot(slot)
-  VRFW.host.menu_command(furor_hud.MESH_VISIBLE, layer, furor_hud.MESH_FILL, false, i)
-  VRFW.host.menu_command(furor_hud.MESH_VISIBLE, layer, furor_hud.MESH_LABEL, false, i)
-  VRFW.host.menu_command(furor_hud.MESH_VISIBLE, layer, furor_hud.MESH_TRAIL, false, i)
 end
 
 -- a shown slot's frame quad drawn or not (only on a change)
@@ -394,23 +479,30 @@ function Hud.Alpha(slot, alpha)
   end
 end
 
--- Returns whether the furor atlases (their own G4TX files, built by research/tools/InazumaStrikers/furor_owner_textures_build.py in the scratch repo, tracked in Match/Resources/Furor/Images/gauge) are in memory.
+-- Returns whether the furor atlases (their own G4TX files, built by research/tools/InazumaStrikers/furor_owner_textures_build.py in the scratch repo, tracked in Features/Furor/Images/gauge) are in memory.
 -- Each atlas is asked for once (VRFW.paint.texture); the frame code reads whether all came in.
 function Hud.TextureReady()
   if not furor_hud.texture_asked then
     furor_hud.texture_asked = true
-    for _, atlas in ipairs(VictoryRoadDeluxe.Furor.hud.ATLASES) do
-      VRFW.paint.texture(atlas.path, furor_hud.PAINT, function(path)
+    for _, path in ipairs(Hud.Atlases()) do
+      VRFW.paint.texture(path, furor_hud.PAINT, function(path)
         Hud.Log("atlas in", path)
       end)
     end
   end
-  for _, atlas in ipairs(VictoryRoadDeluxe.Furor.hud.ATLASES) do
-    if not VRFW.paint.texture_in(atlas.path) then
+  for _, path in ipairs(Hud.Atlases()) do
+    if not VRFW.paint.texture_in(path) then
       return false
     end
   end
   return true
+end
+
+-- Every atlas the bars draw from: the generated ones and the cost preview's twin.
+function Hud.Atlases()
+  local hud = VictoryRoadDeluxe.Furor.hud
+  hud.ALL_ATLASES = hud.ALL_ATLASES or {hud.COST_ATLAS, table.unpack(hud.ATLASES)}
+  return hud.ALL_ATLASES
 end
 
 -- swaps a slot's sprite (of the atlas `atlas`) only on a change
@@ -418,7 +510,7 @@ function Hud.Sprite(slot, sprite, atlas)
   if furor_hud.sprite[slot] ~= sprite then
     local layer, i = Hud.Slot(slot)
     furor_hud.sprite[slot] = sprite
-    VRFW.host.menu_command(558735651 --[[swap texture]], layer, atlas, sprite, furor_hud.TEXTURE_SLOT, 0, i)
+    VRFW.host.menu_command(VRFW.commands.SET_SPRITE, layer, atlas, sprite, furor_hud.TEXTURE_SLOT, 0, i)
   end
 end
 
@@ -450,6 +542,52 @@ function Hud.Drawn(side, ratio)
   return drawn
 end
 
+-- The crop step nearest to share `share` (0 = nothing drawn).
+function Hud.CropStep(share)
+  return math.min(VictoryRoadDeluxe.Furor.hud.STEPS, math.floor(share * VictoryRoadDeluxe.Furor.hud.STEPS + 0.5))
+end
+
+-- Is the preview in the shown half of its blink (it starts shown at the menu's opening)?
+function Hud.BlinkShown(preview)
+  return math.floor((furor_hud.clock - preview.since) / (preview.blink_s / 2)) % 2 == 0
+end
+
+-- The technique menu opened (1) or closed (0): the start cost preview is asked once, or dropped.
+function Hud.TechMenu(open)
+  furor_hud.preview = nil
+  if open ~= 1 then
+    return
+  end
+  local ok, on, share, r, g, b, blink_s = VRFW.host.try_command(furor_hud.PREVIEW, VictoryRoadDeluxe.Furor.hud.KEY)
+  if ok and on == true and type(share) == "number" and share > 0 and type(blink_s) == "number" and blink_s > 0 then
+    furor_hud.preview = {share = share, rgb = {(r or 255) / 255, (g or 255) / 255, (b or 255) / 255}, blink_s = blink_s,
+      since = furor_hud.clock}
+  end
+end
+
+-- Hears the technique menu's open and close (the subscription ends with the menu; asked again then, no game call).
+function Hud.Listen()
+  local hud = VictoryRoadDeluxe.Furor.hud
+  local by_owner = VRFW.menu_event.handlers[hud.TECH_MENU_EVENT]
+  if by_owner ~= nil and by_owner[hud.PREVIEW_OWNER] ~= nil then
+    return
+  end
+  local ok, why = VRFW.menu_event.on(hud.TECH_MENU_EVENT, 0, hud.PREVIEW_OWNER, Hud.TechMenu)
+  if not ok and why ~= VRFW.menu_event.LATER then
+    Hud.Log("technique menu event not heard: no start cost preview")
+  end
+end
+
+-- a shown slot's colour (only on a change)
+function Hud.Tint(slot, rgb)
+  local t = furor_hud.tint[slot]
+  if t == nil or t[1] ~= rgb[1] or t[2] ~= rgb[2] or t[3] ~= rgb[3] then
+    local layer, i = Hud.Slot(slot)
+    furor_hud.tint[slot] = rgb
+    VRFW.host.menu_command(furor_hud.PRIM_COLOR, layer, i, furor_hud.MESH_FRAME, rgb[1], rgb[2], rgb[3])
+  end
+end
+
 -- 0 -> 1 -> 0 over u = 0..1 (Strikers' linear TRAN keys at 0, 30 and 60)
 function Hud.Pulse(u)
   return 1 - math.abs(2 * u - 1)
@@ -458,7 +596,7 @@ end
 function Hud.Looks(side, ratio, phase, full)
   local st = furor_hud.sides[side]
   local sprites = VictoryRoadDeluxe.Furor.hud.SPRITES[side]
-  local atlas = VictoryRoadDeluxe.Furor.hud.ATLAS_OF
+  local atlas = VictoryRoadDeluxe.Furor.hud.ATLAS_ID_OF
   local sizes = VictoryRoadDeluxe.Furor.hud.SIZES
   local reach = VictoryRoadDeluxe.Furor.hud.REACH[side]
   local slot_of = furor_hud.slot_of
@@ -477,8 +615,24 @@ function Hud.Looks(side, ratio, phase, full)
   local delta = ratio - (st.last or ratio)
   st.last = ratio
   local share = maxed and 1 or ratio
+  -- the start cost preview of the own bar, in its shown half-period: the fill ends where a start would leave it and the
+  -- cost segment shows the paid part above it; a fill below the cost keeps its length and the segment shows the missing part
+  local cost = off
+  local preview = furor_hud.preview
+  if side == 0 and preview ~= nil and not phase and Hud.BlinkShown(preview) then
+    local top = math.max(share, preview.share)
+    local k = Hud.CropStep(top)
+    if k >= 1 then
+      cost = {sprite = sprites.base[k], atlas = VictoryRoadDeluxe.Furor.hud.COST_ATLAS_ID, width = VictoryRoadDeluxe.Furor.hud.CROP[side][k],
+        height = sizes.box[2], inner = reach.box, rise = box_rise, rgb = preview.rgb}
+    end
+    if share >= preview.share then
+      share = share - preview.share
+    end
+  end
+  looks[slot_of.cost[side][1]] = cost
   -- the nearest crop step; every fill-type piece is drawn at its crop's own width in the trough's box (never stretched)
-  local step = math.min(VictoryRoadDeluxe.Furor.hud.STEPS, math.floor(share * VictoryRoadDeluxe.Furor.hud.STEPS + 0.5))
+  local step = Hud.CropStep(share)
   local base, glow, stripes = off, off, off
   if step >= 1 then
     local width, height = VictoryRoadDeluxe.Furor.hud.CROP[side][step], sizes.box[2]
@@ -498,7 +652,7 @@ function Hud.Looks(side, ratio, phase, full)
     if look ~= nil then
       local frames = sprites[look]
       local f = math.floor(frame / VictoryRoadDeluxe.Furor.hud.STRIPE_FRAMES) % #frames + 1
-      stripes = {sprite = frames[f][step], atlas = VictoryRoadDeluxe.Furor.hud.STRIPE_ATLAS[look][f], width = width,
+      stripes = {sprite = frames[f][step], atlas = VictoryRoadDeluxe.Furor.hud.STRIPE_ATLAS_ID[look][f], width = width,
         height = height, inner = reach.box, rise = box_rise, alpha = VictoryRoadDeluxe.Furor.hud.STRIPE_ALPHA}
     end
   end
@@ -551,9 +705,8 @@ function Hud.PromptOpened()
   local P = furor_hud.PROMPT
   furor_hud.prompt = {}
   VRFW.host.menu_command(furor_hud.LAYER_VISIBLE, P.LAYER, 0, false)
-  local text = VRFW.host.command(P.TEXT_GET, P.TEXT_ROW)
-  if type(text) ~= "string" or text == "" then
-    Hud.Log("prompt: no text row")
+  local text = VRFW.host.text(P.TEXT_ROW)
+  if text == "" then
     return
   end
   VRFW.host.menu_command(VRFW.commands.TEXT_STYLE, P.LAYER, 0, P.TEXT_NODE, P.STYLE)
@@ -580,13 +733,17 @@ function Hud.Prompt()
   local trough = furor_hud.slot_of.trough[0][1]
   local map = furor_hud.mapping[trough]
   local own_x, own_y, rival_x = Hud.Locators()
-  if not furor_hud.shown[trough] or not map or own_x == nil then
+  local _, bar_middle
+  if own_x ~= nil then
+    _, bar_middle = Hud.Bar(0)
+  end
+  if not furor_hud.shown[trough] or not map or bar_middle == nil then
     Hud.PromptHide()
     return
   end
   local board_x = (rival_x - own_x) / VictoryRoadDeluxe.Furor.hud.LOCATOR_SPAN
   local x = own_x + VictoryRoadDeluxe.Furor.hud.PROMPT_INNER * board_x
-  local y = own_y + VictoryRoadDeluxe.Furor.hud.BAR_MIDDLE * board_x * map.unit_y / map.unit_x
+  local y = own_y + bar_middle * board_x * map.unit_y / map.unit_x
   if p.settled and math.abs(x - p.x) <= 0.5 and math.abs(y - p.y) <= 0.5 then
     if not p.shown then
       p.shown = true
@@ -618,7 +775,7 @@ function Hud.Prompt()
 end
 
 function Hud.Step()
-  if VictoryRoadDeluxe.Furor.hud.SPRITES == nil or VRFW.host.menu_command(@crc:CMND_IS_OPEN_LAYER@, furor_hud.KEEPER_BARS, 0) ~= true then
+  if VictoryRoadDeluxe.Furor.hud.SPRITES == nil or VRFW.host.layers.open(furor_hud.KEEPER_BARS, 0) ~= true then
     Hud.Why("keeper bar layer closed")
     Hud.HideAll()
     return
@@ -626,6 +783,7 @@ function Hud.Step()
   if furor_hud.slots == nil then
     Hud.Slots()
   end
+  Hud.Listen()
   furor_hud.tick = furor_hud.tick + 1
   Hud.Clock()
   local looks = {}
@@ -647,11 +805,11 @@ function Hud.Step()
     return
   end
   for index, layer in ipairs(furor_hud.LAYERS) do
-    if VRFW.host.menu_command(@crc:CMND_IS_OPEN_LAYER@, layer.id) ~= true then
+    if VRFW.host.layers.open(layer.id) ~= true then
       for slot = layer.first, layer.last do
         furor_hud.ready[slot], furor_hud.shown[slot], furor_hud.sprite[slot] = false, false, nil
         furor_hud.mapping[slot], furor_hud.probe[slot], furor_hud.place[slot] = nil, nil, nil
-        furor_hud.tries[slot], furor_hud.lit[slot], furor_hud.alpha[slot] = nil, nil, nil
+        furor_hud.tries[slot], furor_hud.lit[slot], furor_hud.alpha[slot], furor_hud.tint[slot] = nil, nil, nil, nil
       end
       furor_hud.init[index] = false
       VRFW.host.menu_command(@crc:CMND_OPEN_LAYER_ARRAY@, layer.id)
@@ -667,10 +825,17 @@ function Hud.Step()
       for slot = layer.first, layer.last do
         local _, i = Hud.Slot(slot)
         VRFW.host.menu_command(furor_hud.LAYER_VISIBLE, layer.id, i, false)
-        Hud.HideMeshes(slot)
         furor_hud.shown[slot] = false
       end
       Hud.Log("layer", index, "open: instances hidden")
+    end
+  end
+  -- a layer of the menu changed (an open, show or animation another script started): the shown slots set their frame
+  -- quad's look again for FILL_FRAMES frames
+  local version = VRFW.host.layers.version()
+  if version == nil or version ~= furor_hud.layers_version then
+    for slot in pairs(furor_hud.fill) do
+      furor_hud.fill[slot] = 0
     end
   end
   if not Hud.TextureReady() then
@@ -708,18 +873,22 @@ function Hud.Step()
           end
           local frames = furor_hud.fill[slot] or 0
           furor_hud.fill[slot] = frames + 1
-          if frames < VictoryRoadDeluxe.Furor.hud.FILL_FRAMES or frames % VictoryRoadDeluxe.Furor.hud.FILL_EVERY == 0 then
+          if frames < VictoryRoadDeluxe.Furor.hud.FILL_FRAMES then
             Hud.Fill(slot)
           end
           Hud.Lit(slot, true)
           if look.alpha ~= nil then
             Hud.Alpha(slot, look.alpha)
           end
+          if look.rgb ~= nil then
+            Hud.Tint(slot, look.rgb)
+          end
         end
       end
     end
   end
   Hud.Prompt()
+  furor_hud.layers_version = VRFW.host.layers.version()
 end
 
 -- Runs every frame of the match HUD.

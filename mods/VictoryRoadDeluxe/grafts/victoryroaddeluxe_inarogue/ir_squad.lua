@@ -140,76 +140,19 @@ local function DK_Teams(set)
   return T
 end
 
--- first free position of `team` in [a, b] (nil = none)
-local function DK_Free(T, team, a, b)
-  for p = a, b do
-    if T[team].pos[p] == nil then
-      return p
-    end
-  end
-  return nil
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#TeamLink
 
 -- Links the 5v5 team to the 11v11 team.
 local function DK_Link5(set)
   if type(set) ~= "number" or set < 0 or set >= 16 then
     return 0
   end
-  local T = DK_Teams(set)
-  local n = 0
-  for h, p in pairs(T[0].where) do
-    if p ~= 19 and T[1].where[h] == nil then
-      local q = p >= 16 and DK_Free(T, 1, 16, 18) or DK_Free(T, 1, 0, 15)
-      if q ~= nil and DK_Place(h, set, q, 1, set) then
-        T[1].pos[q], T[1].where[h] = h, q
-        n = n + 1
-        Log("link: 11v11 pos", p, "hdl", h, "-> 5v5 pos", q)
-      end
-    end
-  end
-  for h, p in pairs(T[1].where) do
-    if p ~= 19 and T[0].where[h] == nil then
-      local q = p >= 16 and DK_Free(T, 0, 16, 18) or DK_Free(T, 0, 0, 15)
-      if q ~= nil and DK_Place(h, set, q, 0, set) then
-        T[0].pos[q], T[0].where[h] = h, q
-        Log("link: 5v5 pos", p, "hdl", h, "-> 11v11 pos", q)
-      else
-        Call(VRFW.commands.TEAM_PLACE, 16, p, set, h, 1)
-        T[1].pos[p], T[1].where[h] = nil, nil
-        Log("link: 5v5-only hdl", h, "has no room in the 11v11: back to the bank")
-      end
-      n = n + 1
-    end
-  end
-  for hole = 0, 4 do
-    if T[1].pos[hole] == nil then
-      local best, rank = nil, nil
-      for p = 1, 15 do
-        local h = T[1].pos[p]
-        local p0 = h ~= nil and T[0].where[h] or nil
-        -- Handles the goal position.
-        if h ~= nil and (p >= 5 or (hole == 0 and p0 == 0)) then
-          local r = 1000 + p                                  -- any other 5v5 bench player, by 5v5 position
-          if hole == 0 and p0 == 0 then
-            r = 0                                             -- the goalkeeper hole: the 11v11 goalkeeper
-          elseif p0 ~= nil and p0 >= 1 and p0 <= 10 then
-            r = 100 + p0                                      -- an 11v11 starter, in 11v11 position order
-          end
-          if rank == nil or r < rank then
-            best, rank = h, r
-          end
-        end
-      end
-      if best ~= nil then
-        local from = T[1].where[best]
-        if DK_Place(best, set, hole, 1, set) then
-          T[1].pos[from], T[1].pos[hole], T[1].where[best] = nil, best, hole
-          n = n + 1
-          Log("link: 5v5 hole", hole, "<- 5v5 pos", from, "hdl", best, "11v11 pos", tostring(T[0].where[best]))
-        end
-      end
-    end
-  end
+  local n = LinkRogueTeams({
+    hdl_at = function(team, pos) return DK_HdlAt(set, team, pos) end,
+    place = function(h, pos, team) return DK_Place(h, set, pos, team, set) end,
+    to_bank = function(h, pos) Call(VRFW.commands.TEAM_PLACE, 16, pos, set, h, 1) end,
+    log = Log,
+  })
   if n > 0 then
     Log("link: 11v11 / 5v5 of set", set, "linked,", n, "change(s)")
   end

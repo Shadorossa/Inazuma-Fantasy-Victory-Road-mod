@@ -1,0 +1,16 @@
+type = "VRFW.Framework.Migration"
+# Inazudle is renamed Victorydle (owner 2026-12-03, Modes/Victorydle): the player's config.toml overrides of its
+# settings ([config.inazudle], [config.inazudle.screen], [config.inazudle.screen.art]) move to its new section.
+# Its save data moves in migration 1802.
+schema = 1
+number = 1801
+id = "VictoryRoadDeluxe.inazudle_renamed_victorydle"
+description = "Inazudle is renamed Victorydle: the config.toml overrides of its settings move to config.victorydle"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_save_key"
+file = "{data}/config.toml"
+from = "mods.VictoryRoadDeluxe.inazudle"
+to = "mods.VictoryRoadDeluxe.victorydle"
+if_target = "keep_target"

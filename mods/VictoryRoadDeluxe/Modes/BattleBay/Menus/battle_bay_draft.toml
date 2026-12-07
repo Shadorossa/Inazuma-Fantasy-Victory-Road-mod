@@ -1,9 +1,17 @@
 type = "VRFW.Menu"
 schema = 2
 # The Draft screen of the Estadio BB grids (graft victoryroaddeluxe_battle_bay_draft): the Draft's places and candidates
-# (the retail formation card: a card layout of another mod restyles them like the formation screens' cards), the anchor
+# (the retail formation card on VRFW's card_view surface below: a mod's card layout restyles them), the anchor
 # that holds the control focus, the pack opening's quads, texts and crests, the formation strip, the loadout beside the
 # pitch (the retail kit unit and special tactic plates, which also serve as the tactic pack's cards) and the squad viewer.
+#
+# These layers stay outside the screen's open (flags [0, 0, 0, 0, 1, 0]) and the Draft opens them by hand: they are an
+# on-demand sub-screen drawn from their own open events (OnOpenLayer marks each instance ready and draws it, the squad
+# viewer reads its frame's layout at the frame's open) and their close frees the card textures; opened with the screen
+# they would hold some 250 instances and their textures for the screen's whole life. The close stays on the screen's
+# close path: while the Draft is up the control focus lives on the anchor (its Back steps back inside the Draft), so the
+# grid can only be left after battle_bay_draft_close_layers ran (the Draft's exit, its finish, the squad viewer's finish,
+# which first closes the viewer's own cards and frame), and that closes every Draft set (docs/framework/paint.md §5).
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
@@ -12,6 +20,17 @@ add_layer = { name = "victoryroaddeluxe_battle_bay_draft_card", object = "team00
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
 add_layer = { name = "victoryroaddeluxe_battle_bay_draft_slot", object = "team00_01_chara_card_for_soccer", count = 20, after = "victoryroaddeluxe_battle_bay_draft_card", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_draft_card" }, { group = "enjoy_team_select_menu_offline", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_draft_card" }] }
+
+# The Draft's player cards (the pack's candidates, the places on the pitch and the coach, the squad viewer's cards) are
+# VRFW's card surface card_view (docs/framework/card-layout.md): a mod's card layout gives them its card and leaves out
+# the elements it hides (BasicQOL's small card: no name, no level), as on the formation screens. The formation_card
+# surface's redirect does not reach them: it rewrites the menu settings before the patches add these layers, so they
+# kept the retail card with the Draft's level 40 on it.
+[[VRFW.MenuCardSurface]]
+name = "card_view"
+layers = ["victoryroaddeluxe_battle_bay_draft_card", "victoryroaddeluxe_battle_bay_draft_slot", "victoryroaddeluxe_battle_bay_roster_card"]
+card = true
+menus = ["enjoy_team_select_menu"]
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
@@ -37,13 +56,14 @@ add_commands = [
     { layer = "victoryroaddeluxe_battle_bay_draft_anchor", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = 0xD5B442BA },   # victoryroaddeluxe_battle_bay_roster_page_next
 ]
 
-# L1 / R1: the drafted team's kit; X: the next special tactic's pack
+# L1 / R1: the drafted team's kit; Select (CMD_FUNC2): the open places picked automatically (a question first); the
+# special tactics' packs open by choosing them (Enter on the pitch once every player is drafted, a click on their plates)
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
 add_commands = [
     { layer = "victoryroaddeluxe_battle_bay_draft_anchor", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_draft_kit_previous" },
     { layer = "victoryroaddeluxe_battle_bay_draft_anchor", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_draft_kit_next" },
-    { layer = "victoryroaddeluxe_battle_bay_draft_anchor", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_draft_tactic_next" },
+    { layer = "victoryroaddeluxe_battle_bay_draft_anchor", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_draft_auto" },
 ]
 
 # the pack's art, and the game's four-point stars of its effects (team12_11 gauge_eff_star01, team12_07 photo_star02)

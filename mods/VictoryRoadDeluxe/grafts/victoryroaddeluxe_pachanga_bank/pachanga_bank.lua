@@ -9,20 +9,25 @@ do
     FIELD_MESH = @crc:_formation_field01@,
     FIELD5_MESH = @crc:_formation_field02@,     -- fr_bank5_field's field
     -- Team-data commands (set, team, and so on).
-    TEAMCMDS = {[@crc:CMND_GET_TEAM_SET_INFO@] = true, [@crc:CMND_SET_TEAM_SET_INFO@] = true, [1720957768] = true, [1721292418] = true,
-                [2113285063] = true, [1108596907] = true, [748531447] = true,
+    TEAMCMDS = {[@crc:CMND_GET_TEAM_SET_INFO@] = true, [@crc:CMND_SET_TEAM_SET_INFO@] = true, [@crc:CMND_REJECT_ALIGN_HUMAN@] = true, [VRFW.commands.TEAM_POSITION_MEMBER] = true,
+                [@crc:CMND_GET_TEAM_CHARA_INDEX@] = true, [1108596907] = true, [748531447] = true,
                 [2595549521] = true},
     FRAME_LABELS = {721783728, 2987186698, 3305892508, 1534033727, 745033641, 3043040787, 3261476485, 1389966100,
                     635306882, 1159301735, 840874737, 3782874155, 2020820369, 259290375, 2433802404, 3860320306,
                     736745326, 3001059028, 3320297026, 1271038294, 3536572652, 2781667450, 1000895961, 1286554959,
                     3584431349, 2728469603, 840841714, 1159268708, 635338881, 1389998103, 3419464109, 3168260411,
                     582173848, 1437889550, 3434948020, 3149534498, 721750195, 1543649317, 1105693035, 2223394934},
-    HIDE = {[3966159602] = true,     -- soccer11_40_synergy_attachment_button_pillar
-            [212184996] = true},     -- soccer11_40_synergy_attachment_button_flag
-    REFUSE = {[2722879973] = true, [3966159602] = true, [212184996] = true},
+    HIDE = {[@crc:soccer11_40_synergy_attachment_button_pillar@] = true,     -- soccer11_40_synergy_attachment_button_pillar
+            [@crc:soccer11_40_synergy_attachment_button_flag@] = true},     -- soccer11_40_synergy_attachment_button_flag
+    REFUSE = {[@crc:soccer11_12_formation_button@] = true, [@crc:soccer11_40_synergy_attachment_button_pillar@] = true, [@crc:soccer11_40_synergy_attachment_button_flag@] = true},
+    STEM = "chara_bank_menu",
     on = false, dock = nil, logs = 0,
   }
   VictoryRoadDeluxe.friendly_bank = PB
+  -- The 5v5 pitch opens and closes with the bank (its group row keeps the default flags) and stays hidden outside the
+  -- 5v5 view. Retail's formation UI opens the formation layer by hand when it is not open yet (OpenCommonSoccerFormationUI)
+  -- and the bank never closes it; outside the group the pitch would sit outside the bank's close and hold it.
+  VRFW.paint.hidden({PB.LAYER})
 
   function PB.log(...)
     if PB.logs < 30 then
@@ -32,48 +37,26 @@ do
     end
   end
 
-  local function wrap(f)
-    if type(f) ~= "function" or (VictoryRoadDeluxe.friendly_bank_wrapped or {})[f] then
-      return f
-    end
-    local w = function(h, a1, a2, a3, a4, a5, ...)
-      if PB.on then
-        if PB.TEAMCMDS[h] and a1 == PB.dock and a2 == 0 then
-          return f(h, a1, 1, a3, a4, a5, ...)
-        end
-        if h == VRFW.commands.TEAM_PLACE and (a5 == 0 or a5 == nil) and PB.dock ~= 2 and (a1 == PB.dock or a3 == PB.dock) then
-          PB.log("place / move on the 5v5 team", a1, a2, a3)
-          return f(h, a1, a2, a3, a4, 1, ...)
-        end
-      end
-      return f(h, a1, a2, a3, a4, a5, ...)
-    end
-    VictoryRoadDeluxe.friendly_bank_wrapped = VictoryRoadDeluxe.friendly_bank_wrapped or {}
-    VictoryRoadDeluxe.friendly_bank_wrapped[w] = true
-    return w
+  -- The team-data commands of the 5v5 dock ask for its 5-player view (argument 3 = 1); a place / move on it too
+  -- (argument 6 = 1). The arguments are forwarded exactly: the cross-call command counts trailing nils it never pushes,
+  -- so a padded call breaks the called coroutine (crash under the bank's stats key).
+  local team_commands = {VRFW.commands.TEAM_PLACE}
+  for id in pairs(PB.TEAMCMDS) do
+    team_commands[#team_commands + 1] = id
   end
-  if type(rawget(_ENV, "funcLuaCommand")) == "function" then
-    rawset(_ENV, "funcLuaCommand", wrap(rawget(_ENV, "funcLuaCommand")))
-  else
-    local mt = getmetatable(_ENV)
-    if mt == nil then
-      mt = {}
-      setmetatable(_ENV, mt)
-    end
-    local prev = mt.__newindex
-    mt.__newindex = function(t, k, v)
-      if k == "funcLuaCommand" then
-        v = wrap(v)
+  VRFW.host.hook_command(team_commands, function(nxt, h, ...)
+    if PB.on then
+      local a1, a2, a3, _, a5 = ...
+      if PB.TEAMCMDS[h] and a1 == PB.dock and a2 == 0 then
+        return VRFW.host.call_with_arg(nxt, 3, 1, h, ...)
       end
-      if prev == nil then
-        rawset(t, k, v)
-      elseif type(prev) == "function" then
-        prev(t, k, v)
-      else
-        prev[k] = v
+      if h == VRFW.commands.TEAM_PLACE and (a5 == 0 or a5 == nil) and PB.dock ~= 2 and (a1 == PB.dock or a3 == PB.dock) then
+        PB.log("place / move on the 5v5 team", a1, a2, a3)
+        return VRFW.host.call_with_arg(nxt, 6, 1, h, ...)
       end
     end
-  end
+    return nxt(h, ...)
+  end, "VictoryRoadDeluxe.pachanga_bank_team_commands")
 
   function PB.hide()
     for L in pairs(PB.HIDE) do
@@ -128,11 +111,11 @@ do
 
   function PB.free_slot(set)
     for pos = 0, 18 do
-      local ok, idx = funcLuaCommand(1721292418, set, 1, pos)
+      local ok, idx = funcLuaCommand(VRFW.commands.TEAM_POSITION_MEMBER, set, 1, pos)
       if not ok or type(idx) ~= "number" then
         idx = pos
       end
-      local ok2, h = funcLuaCommand(1720957768, set, 1, idx, 0)
+      local ok2, h = funcLuaCommand(@crc:CMND_REJECT_ALIGN_HUMAN@, set, 1, idx, 0)
       if not ok2 or h == nil or h == 0 then
         return pos
       end
@@ -140,14 +123,21 @@ do
     return -1
   end
 
+  -- Global `name` becomes make(previous) once per function, recorded by VRFW.host.chain.
   local function wrapcb(name, make)
     local f = rawget(_ENV, name)
     if type(f) == "function" and not (VictoryRoadDeluxe.friendly_bank_wrapped or {})[f] then
-      local w = make(f)
       VictoryRoadDeluxe.friendly_bank_wrapped = VictoryRoadDeluxe.friendly_bank_wrapped or {}
-      VictoryRoadDeluxe.friendly_bank_wrapped[w] = true
-      rawset(_ENV, name, w)
+      VRFW.host.chain(name, function(previous)
+        local w = make(previous)
+        VictoryRoadDeluxe.friendly_bank_wrapped[w] = true
+        return w
+      end)
     end
+  end
+  -- fn runs at `phase` ("before": fn(...); "after": fn(results, ...)) of the bank's function `name`.
+  local function on(name, phase, fn)
+    VRFW.host.on(PB.STEM, name, {id = "VictoryRoadDeluxe.pachanga_bank_" .. name .. "_" .. phase, phase = phase, fn = fn})
   end
 
   wrapcb("OnInit", function(orig)
@@ -163,6 +153,7 @@ do
       if PB.on then
         PB.guard()
       end
+      VRFW.paint.show(PB.LAYER, 0, PB.on)
       local r = table.pack(orig(...))
       if PB.on and type(OnInitFormationCommon) == "function" and type(SetFormationLayer) == "function" then
         local got, fid = VRFW.host.command(@crc:CMND_GET_TEAM_SET_INFO@, PB.dock, 1, 4)
@@ -200,25 +191,23 @@ do
     end
   end)
 
-  wrapcb("OnOpenLayer", function(orig)
-    return function(a1, a2, ...)
-      if PB.on and a1 == PB.FRAME then
-        for _, label in ipairs(PB.FRAME_LABELS) do
-          VRFW.host.menu_command(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, PB.FRAME, 0, label, false)
-        end
+  on("OnOpenLayer", "before", function(layer)
+    if PB.on and layer == PB.FRAME then
+      for _, label in ipairs(PB.FRAME_LABELS) do
+        VRFW.host.menu_command(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, PB.FRAME, 0, label, false)
       end
-      local r = table.pack(orig(a1, a2, ...))
-      if PB.on and (a1 == PB.FRAME or a1 == PB.LAYER or PB.HIDE[a1]) then
-        PB.hide()
-      end
-      if PB.on and a1 == PB.LAYER then
-        pcall(function()
-          PB.log("bank5 field open", tostring(funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, PB.LAYER)),
-            "visible", tostring(funcLuaMenuCommand(@crc:CMND_IS_LAYER_VISIBLE@, PB.LAYER, 0)),
-            "field mesh", tostring(funcLuaMenuCommand(@crc:CMND_IS_MESH_VISIBLE@, PB.LAYER, PB.FIELD5_MESH, 0)))
-        end)
-      end
-      return table.unpack(r, 1, r.n)
+    end
+  end)
+  on("OnOpenLayer", "after", function(_, layer)
+    if PB.on and (layer == PB.FRAME or layer == PB.LAYER or PB.HIDE[layer]) then
+      PB.hide()
+    end
+    if PB.on and layer == PB.LAYER then
+      pcall(function()
+        PB.log("bank5 field open", tostring(VRFW.host.layers.open(PB.LAYER)),
+          "visible", tostring(funcLuaMenuCommand(@crc:CMND_IS_LAYER_VISIBLE@, PB.LAYER, 0)),
+          "field mesh", tostring(funcLuaMenuCommand(@crc:CMND_IS_MESH_VISIBLE@, PB.LAYER, PB.FIELD5_MESH, 0)))
+      end)
     end
   end)
 
@@ -235,29 +224,21 @@ do
   end
 
   -- Handles Z and C.
-  wrapcb("UpdateTeamDockNoCommon", function(orig)
-    return function(a1, a2, ...)
-      local r = table.pack(orig(a1, a2, ...))
-      if PB.on and type(a1) == "number" and type(a2) == "number" then
-        pcall(function()
-          local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, PB.FRAME, 0, 2160862211)
-          funcLuaMenuCommand(3609943765, PB.FRAME, 0, p, a1 - a2 + 1)
-        end)
-      end
-      return table.unpack(r, 1, r.n)
+  on("UpdateTeamDockNoCommon", "after", function(_, a1, a2)
+    if PB.on and type(a1) == "number" and type(a2) == "number" then
+      pcall(function()
+        local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, PB.FRAME, 0, 2160862211)
+        funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, PB.FRAME, 0, p, a1 - a2 + 1)
+      end)
     end
   end)
-  wrapcb("UpdateTeamNameCommon", function(orig)
-    return function(a1, a2, ...)
-      local r = table.pack(orig(a1, a2, ...))
-      if PB.on then
-        pcall(function()
-          local ok, name = funcLuaCommand(@crc:CMND_GET_TEAM_SET_INFO@, a1, a2, 6)
-          funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, PB.FRAME, @crc:_text_teamname01@,
-            ok and name or "", 0)
-        end)
-      end
-      return table.unpack(r, 1, r.n)
+  on("UpdateTeamNameCommon", "after", function(_, a1, a2)
+    if PB.on then
+      pcall(function()
+        local ok, name = funcLuaCommand(@crc:CMND_GET_TEAM_SET_INFO@, a1, a2, 6)
+        funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, PB.FRAME, @crc:_text_teamname01@,
+          ok and name or "", 0)
+      end)
     end
   end)
 

@@ -45,7 +45,7 @@ do
       return true
     end
     for _, m in ipairs(RF.MENUS) do
-      if call(RF.EXIST, m) == true then
+      if VRFW.menu.presence.ask(RF.EXIST, m) then
         return true
       end
     end
@@ -62,9 +62,9 @@ do
 
   -- Runs the retail back to the title (rpg_save_menu.BackToTitle or the dock's FadeOutWait) with the screen already covered.
   function RF.reset()
-    VRFW.host.command(937976662, true)          -- no press-start screen (the dock's FadeOutWait does this too)
+    VRFW.host.command(VRFW.commands.SKIP_PRESS_START, true)          -- no press-start screen (the dock's FadeOutWait does this too)
     VRFW.host.command(3897105282)
-    VRFW.host.command(769636339, 0.5)
+    VRFW.host.command(VRFW.commands.SCENE_END_WAIT, 0.5)
   end
 
   -- Starts the way back.
@@ -74,7 +74,7 @@ do
     end
     RF.done = true
     log("story field / menu in the INAROGUE save -> INAROGUE's slot, then back to INAROGUE", where)
-    VRFW.host.command(609722083, 1, 0)
+    VRFW.host.command(VRFW.commands.FADE, 1, 0)
     if type(funcLuaMenuCommand) == "function" then
       VRFW.host.menu_command(3479138216, 0)
     end

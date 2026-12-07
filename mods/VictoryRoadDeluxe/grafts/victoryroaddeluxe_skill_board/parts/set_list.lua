@@ -11,8 +11,7 @@ local function set_list_part()
   local CMD = {
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@, MESH = @crc:CMND_SET_MESH_VISIBLE@,
     LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, PRIORITY = @crc:CMND_SET_DRAW_PRIORITY@, EXIST = @crc:CMND_IS_EXIST_LAYER@,
-    IS_OPEN = @crc:CMND_IS_OPEN_LAYER@, OPEN = @crc:CMND_OPEN_LAYER@, CURSOR = @crc:CMND_SET_CURSOR_LOCATOR@,
-    CHECK_INPUT = @crc:CMND_CHECK_INPUT_CMD@, TEXT_GET = @crc:CMND_TEXT_GET@,
+    OPEN = @crc:CMND_OPEN_LAYER@, CURSOR = @crc:CMND_SET_CURSOR_LOCATOR@,
   }
   -- The open list: its entries, first shown entry and selected entry, the mode drawing it, the export / import half (or
   -- the column of a row of cells).
@@ -22,35 +21,46 @@ local function set_list_part()
   local split_rows = {}
   local panel_parts             -- shows or hides the move window's parts the plain card leaves out (below)
 
-  --- The menu_text row `id` with each <TAG> of `values` replaced (a plain value replaces <VALUE>).
-  function Board.sets_text(id, values)
-    local s = VRFW.host.command(CMD.TEXT_GET, id)
-    if type(s) ~= "string" then
-      return ""
+  -- The menu_text rows read so far ({[id] = text}): a row's text is fixed for the screen's life (the language does not
+  -- change under an open screen), so each is asked of the game once; a redraw reads them from here.
+  local texts = {}
+  --- The menu_text row `id` with {1}, {2}... filled from the arguments.
+  function Board.sets_text(id, ...)
+    local s = texts[id]
+    if s == nil then
+      s = VRFW.host.text(id)
+      texts[id] = s
     end
-    if type(values) ~= "table" then
-      values = values ~= nil and {VALUE = values} or {}
-    end
-    for tag, value in pairs(values) do
-      local text = tostring(value)
-      s = s:gsub("<" .. tag .. ">", function() return text end)
-    end
-    return s
+    return VRFW.text_fold.fill_template(s, ...)
   end
 
-  --- True when menu input `input` (a CMD_* hash) fired this frame on either menu control.
+  -- The current input news, or nil where this VM hears none (then every read asks the game).
+  local function input_news()
+    local lib = VRFW.input_news
+    return lib ~= nil and lib.version() or nil
+  end
+
+  --- True when menu input `input` (a CMD_* hash) fired this frame on either menu control. The controls are asked only
+  --- in a frame with input news; a quiet frame answers what the last read answered (the game's answer is the same).
   function Board.sets_key(input)
-    for _, control in ipairs(K.controls) do
-      if funcLuaCommand(CMD.CHECK_INPUT, control, input) == true then
-        return true
-      end
+    return VRFW.input_news.down(input, K.controls)
+  end
+
+  --- True when the pointer moved since the last frame with input news (a pointer move is news: a quiet frame asks the
+  --- game nothing and answers false).
+  local pointer_news = nil
+  function Board.sets_pointer_moved()
+    local news = input_news()
+    if news ~= nil and news == pointer_news then
+      return false
     end
-    return false
+    pointer_news = news
+    return VRFW.host.menu_command(VRFW.commands.POINTER_MOVED) == true
   end
 
   local function open_layer(layer, instance)
     instance = instance or 0
-    if funcLuaMenuCommand(CMD.EXIST, layer) and not funcLuaMenuCommand(CMD.IS_OPEN, layer, instance) then
+    if funcLuaMenuCommand(CMD.EXIST, layer) and not VRFW.host.layers.open(layer, instance) then
       funcLuaMenuCommand(CMD.OPEN, layer, instance)
     end
   end
@@ -204,7 +214,7 @@ local function set_list_part()
   local function hide_split_layers()
     for layer, count in pairs({[L.file_button] = 2, [L.cell] = LIST.rows * LIST.columns}) do
       for h = 0, count - 1 do
-        if funcLuaMenuCommand(CMD.IS_OPEN, layer, h) then
+        if VRFW.host.layers.open(layer, h) then
           funcLuaMenuCommand(CMD.LAYER_VISIBLE, layer, h, false)
         end
       end
@@ -235,7 +245,7 @@ local function set_list_part()
     if show then
       open_layer(L.back)
     end
-    if funcLuaMenuCommand(CMD.IS_OPEN, L.back, 0) then
+    if VRFW.host.layers.open(L.back, 0) then
       dress_backdrop(show)
     end
   end
@@ -435,7 +445,7 @@ local function set_list_part()
       end
     end
     local click = Board.sets_key(K.mouse_left)
-    local moved = VRFW.host.menu_command(VRFW.commands.POINTER_MOVED) == true
+    local moved = Board.sets_pointer_moved()
     probe.moved = probe.moved or moved
     if not (click or moved) then
       return nil
@@ -699,11 +709,6 @@ local function set_list_part()
     end
     set_hot(focused_zone ~= nil and focused_zone.id or nil)
     Board.spirit_row_mouse_over(layer, instance)
-  end
-
-  --- Whether a set list is open.
-  function Board.sets_list_open()
-    return open_list ~= nil
   end
 
   -- The list layers start hidden, above the board; the export / import half resets with each list.

@@ -1,0 +1,209 @@
+type = "VRFW.Image"
+# The skill board's training mode (graft victoryroaddeluxe_skill_board, parts/training_mode.lua), as CharacterReforged's
+# training drew it: the translucent navy backing behind the column of values and gauges (one rounded panel the mode
+# stretches over the eight stat rows, so it carries a nine-slice), the stat card's purple header, its bar's track and
+# segments, the Freedom preview, the Libertad pill and its use cells (owner sketch v2, 2026-12-03; 2026-12-07); the stat rows show the player page's stat icons. The
+# board menu loads the atlas with its resources (Features/SkillBoard/Menus/training_mode.toml).
+schema = 1
+atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "training_column_backing"
+canvas = [256, 256]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [20, 48, 96] },
+    { op = "round_corners", radius = 16 },
+    { op = "alpha_scale", mul = 102, div = 255 },
+]
+
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_training"
+size = [844, 416]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_column_backing"
+recipe = "training_column_backing"
+nine_slice = [20, 20, 20, 20]
+design_size = [256, 256]
+
+# The level orbs' focus frame (training_mode_layout.toml [orbs]): the game's equipment focus frame cut to its line,
+# nine-sliced so the frame keeps its line width and round corners round a square orb.
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_orb_focus"
+x = 272
+y = 0
+recipe = "training_orb_focus"
+nine_slice = [16, 16, 16, 16]
+design_size = [552, 63]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_base_block"
+x = 660
+y = 260
+size = [40, 40]
+recipe = "training_bar_base"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_base"
+x = 664
+y = 264
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_trained_block"
+x = 704
+y = 260
+size = [40, 40]
+recipe = "training_bar_trained"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_trained"
+x = 708
+y = 264
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_header"
+y = 256
+recipe = "training_header"
+nine_slice = [16, 16, 16, 16]
+design_size = [64, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_talent_block"
+x = 748
+y = 260
+size = [40, 40]
+recipe = "training_bar_talent"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_talent"
+x = 752
+y = 264
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_free"
+y = 324
+recipe = "training_bar_free"
+nine_slice = [16, 16, 16, 16]
+design_size = [64, 64]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_use_cell"
+x = 136
+y = 324
+recipe = "training_use_cell"
+nine_slice = [10, 10, 10, 10]
+design_size = [64, 64]
+
+# The bar's Freedom preview (owner 2026-12-07): lilac diagonal stripes, stretched over the preview's width.
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_preview"
+x = 344
+y = 324
+recipe = "training_bar_preview"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_training_bar_track"
+x = 272
+y = 324
+recipe = "training_bar_track"
+nine_slice = [10, 10, 10, 10]
+design_size = [64, 64]
+
+# The stat card's bar (owner design 2026-11-30, training_mode_layout.toml [head]): its base segment blue, its trained
+# segment amber, its talent segment green (image styles victoryroaddeluxe_stat_*, the mod's options.toml). A colour is a 40 x 40 opaque block; the segment's sprite is the 32 x 32
+# inside it (no bilinear bleed).
+[[VRFW.ImageRecipe]]
+id = "training_bar_base"
+canvas = [40, 40]
+ops = [{ op = "style", name = "victoryroaddeluxe_stat_base" }]
+
+[[VRFW.ImageRecipe]]
+id = "training_bar_trained"
+canvas = [40, 40]
+ops = [{ op = "style", name = "victoryroaddeluxe_stat_trained" }]
+
+# The stat card's header (owner design 2026-11-28, training_mode_layout.toml [card]): the purple top of the black page,
+# its top corners rounded, its bottom 32 rows square (stretched by its nine-slice over the page's width).
+[[VRFW.ImageRecipe]]
+id = "training_header"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [106, 62, 196] },
+    { op = "round_corners", radius = 14, square_bottom = 32 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "training_bar_talent"
+canvas = [40, 40]
+ops = [{ op = "style", name = "victoryroaddeluxe_stat_talent" }]
+
+# The pill «+ Libertad disponible N» (owner 2026-12-07): a light lilac fill with round ends under the dark violet text
+# (training_mode_layout.toml [card_text] pill_text; a nine-slice, so the ends keep their radius at any size). Until
+# 2026-12-07 it was a hollow light grey frame: on the white card its text read faded.
+[[VRFW.ImageRecipe]]
+id = "training_bar_free"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [226, 214, 250] },
+    { op = "round_corners", radius = 14 },
+]
+
+# The Freedom preview's stripes: a dark lilac slanted stripe on a light lilac tile, the tile repeated over the sprite.
+[[VRFW.ImageRecipe]]
+id = "training_bar_preview_stripe"
+canvas = [14, 32]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [160, 120, 230] },
+    { op = "slant", lean = 6 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "training_bar_preview_tile"
+canvas = [20, 32]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [214, 196, 248] },
+    { op = "paste", image = "training_bar_preview_stripe", at = [3, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "training_bar_preview"
+from = "training_bar_preview_tile"
+ops = [{ op = "tile", size = [120, 32], at = [0, 0] }]
+
+
+# A used cell of the uses' grid ([uses]): a dark translucent plate with a thin frame.
+[[VRFW.ImageRecipe]]
+id = "training_use_cell"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [38, 44, 64] },
+    { op = "round_corners", radius = 6 },
+    { op = "outline", width = 1, rgb = [92, 102, 130] },
+    { op = "alpha_scale", mul = 220, div = 255 },
+]
+
+# The bar's track (owner sketch v2, 2026-12-03): the stat's whole cap, a dark rounded groove under the segments.
+[[VRFW.ImageRecipe]]
+id = "training_bar_track"
+canvas = [64, 64]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [38, 44, 64] },
+    { op = "round_corners", radius = 6 },
+]
+
+# The game's equipment focus frame (soccer11_08 item_list_focus01, 572 x 88 with a transparent margin) cut to its line.
+[[VRFW.ImageRecipe]]
+id = "training_orb_focus"
+game = "#/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4tx"
+sprite = "item_list_focus01"
+ops = [{ op = "alpha_crop" }]

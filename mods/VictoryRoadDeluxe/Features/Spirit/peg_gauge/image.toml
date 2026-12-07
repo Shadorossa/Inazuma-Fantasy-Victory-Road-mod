@@ -1,0 +1,101 @@
+type = "VRFW.Image"
+read_order = "Spirit"
+# The PEG / SP look of a Spirit card's gauges (graft piece spirit_card.lua, Spirit page and match HUD): the lit square of the
+# keshin's PEG (purple) and of the totem's SP (blue), and the gauge's label in each language (built pictures:
+# `_frozen_assets.tsv` beside the files (family `spirit`)). The game asks team02_02 for them: the squares through a sprite
+# redirect (the redirect beside it), the labels painted into team02_02 itself.
+schema = 1
+
+[[VRFW.ImageTexture]]
+atlas = "#/menu/102_team/victoryroaddeluxe/<LG>/victoryroaddeluxe_spirit_peg.g4tx"
+id = "victoryroaddeluxe_spirit_peg"
+size = [160, 72]
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_spirit_peg_square"
+x = 112
+png = "peg_square.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_spirit_points_square"
+x = 136
+png = "spirit_points_square.png"
+
+# The gauge's unit label goes into team02_02's own texture, grown to 612 rows (the free strip from y 536), as
+# CharacterReforged had it: the gauge's label quad draws from the game atlas itself, and a label served through a
+# sprite redirect drew a dark box instead. Each label is its PNG raised 26 px inside its 56 x 72 cell (glyph rows 30..56
+# to 4..30; recipes at the end): the game's label quad puts the cell's bottom on the number's baseline, and the raise
+# lifts the unit towards the number's top (owner 2026-12-05) on the Spirit page and in the match HUD alike.
+[[VRFW.ImageTexture]]
+atlas = "#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx"
+id = "team02_02"
+size = [920, 612]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_spirit_peg_label"
+y = 536
+recipe = "peg_label_en"
+lang = ["", "en", "zh_hans", "zh_hant"]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_spirit_peg_label"
+y = 536
+recipe = "peg_label_es"
+lang = ["es", "pt"]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_spirit_peg_label"
+y = 536
+recipe = "peg_label_fr"
+lang = "fr"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_spirit_peg_label"
+y = 536
+recipe = "peg_label_de"
+lang = "de"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_spirit_peg_label"
+y = 536
+recipe = "peg_label_it"
+lang = "it"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_spirit_points_label"
+x = 60
+y = 536
+recipe = "spirit_points_label"
+
+# A label's PNG moved up 26 px in its 56 x 72 cell (the rows above the glyphs are empty, nothing is cut).
+
+[[VRFW.ImageRecipe]]
+id = "peg_label_en"
+png = "peg_label_en.png"
+ops = [{ op = "crop", box = [0, 26, 56, 98] }]
+
+[[VRFW.ImageRecipe]]
+id = "peg_label_es"
+png = "peg_label_es.png"
+ops = [{ op = "crop", box = [0, 26, 56, 98] }]
+
+[[VRFW.ImageRecipe]]
+id = "peg_label_fr"
+png = "peg_label_fr.png"
+ops = [{ op = "crop", box = [0, 26, 56, 98] }]
+
+[[VRFW.ImageRecipe]]
+id = "peg_label_de"
+png = "peg_label_de.png"
+ops = [{ op = "crop", box = [0, 26, 56, 98] }]
+
+[[VRFW.ImageRecipe]]
+id = "peg_label_it"
+png = "peg_label_it.png"
+ops = [{ op = "crop", box = [0, 26, 56, 98] }]
+
+[[VRFW.ImageRecipe]]
+id = "spirit_points_label"
+png = "spirit_points_label.png"
+ops = [{ op = "crop", box = [0, 26, 56, 98] }]

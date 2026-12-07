@@ -18,6 +18,8 @@ local formation_places = Shared.formation_places
 local slot_specs = Shared.slot_specs
 local pool_from = Shared.pool_from
 local index_players = Shared.index_players
+local person_of = Shared.person_of
+local persons_by_pos = Shared.persons_by_pos
 local validate = Shared.validate
 
 local function locked_of(src, pending)
@@ -178,17 +180,14 @@ end
 
 -- can `players` fill the places of `slots` still open (`picks` by place index)?
 local function slots_feasible(slots, players, picks)
-  local picked, have, need = {}, {}, {}
-  local free, open = 0, 0
-  for _, id in pairs(picks) do
-    picked[id] = true
-  end
-  for _, p in ipairs(players) do
-    if not picked[p.param] then
-      have[p.pos] = (have[p.pos] or 0) + 1
-      free = free + 1
+  local picked, need = {}, {}
+  local open = 0
+  for k, id in pairs(picks) do
+    if slots[k] and slots[k].pos <= POS_DF then
+      picked[person_of(id)] = true
     end
   end
+  local have, free = persons_by_pos(players, picked)
   for k, s in ipairs(slots) do
     if not picks[k] and s.pos <= POS_DF then
       open = open + 1

@@ -1,0 +1,592 @@
+type = "VRFW.Menu"
+# Read key SpiritSoul: the menu patches apply right after the Spirit menus (Features/Spirit/Menus), in
+# the order they had when this menu sat there.
+read_order = "SpiritSoul"
+# The totem level-up pop over a player on the pitch (graft victoryroaddeluxe_totem_level_pop): one layer of 8 instances in
+# the match play HUD (soccer_inplay_menu and its battle group, where the game's face bubbles over the players live), 4 pops
+# at once, two instances each: the bubble (the quad's sprite swapped for the aura type's speech bubble of
+# the image embedded below; no text) and the text (quad hidden, the telop's own text node with the text key
+# VictoryRoadDeluxe.totem_level_pop). Its object is the game's AI-camera telop (soccer00_71: one quad and one text node)
+# with the face bubble's anchoring (top left, as soccer02_22_chara_face_balloon), so its layer position means the same as
+# the game's positions over a player. Not opened by the screen: the graft opens it.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_totem_level_pop"
+from = "soccer00_71_camera_change_telop"
+remove_block = ["MenuAnchorComponent"]
+add_block = [{ block = "MenuAnchorComponent", values = [], after = "CMenuTextPlateUpdateProperty" }]
+add = [
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalV", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointHorizontalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_anchorPointVerticalH", values = [17] },
+    { block = "MenuAnchorComponent", parameter = "m_autoCalcPos", values = [0] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_inplay_menu"
+add_layer = { name = "victoryroaddeluxe_totem_level_pop", object = "victoryroaddeluxe_totem_level_pop", count = 8, after = "soccer08_27_catch_bomb_recast_gauge", groups = [
+    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+# The speech bubbles of the totem level-up pop (graft victoryroaddeluxe_totem_level_pop): one per aura type and body width
+# ([config.totem_level_pop] bubble_widths, layout units; 2 px per unit), a rounded body with a tail at the bottom centre
+# and a fine white frame, filled with the colours of the aura type's own icon of the game (icon_common icon_sp_area05..11):
+# 0 keshin, 1 armour, 2 miximax, 3 totem, 4 bond transform, 5 awakening, 6 mode change. Sprite
+# victoryroaddeluxe_totem_bubble_<aura type>_<body width> (built picture: `_frozen_assets.tsv` beside the files (family `spirit`)).
+[[VRFW.MenuPatch.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/02_btl/victoryroaddeluxe_totem_pop/victoryroaddeluxe_totem_pop.g4tx"
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture]]
+id = "victoryroaddeluxe_totem_pop"
+png = "soul_level_pop.png"
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_36"
+x = 4
+y = 4
+size = [72, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_40"
+x = 80
+y = 4
+size = [80, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_44"
+x = 164
+y = 4
+size = [88, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_49"
+x = 256
+y = 4
+size = [98, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_54"
+x = 358
+y = 4
+size = [108, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_60"
+x = 470
+y = 4
+size = [120, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_66"
+x = 594
+y = 4
+size = [132, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_73"
+x = 730
+y = 4
+size = [146, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_80"
+x = 880
+y = 4
+size = [160, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_88"
+x = 1044
+y = 4
+size = [176, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_97"
+x = 1224
+y = 4
+size = [194, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_107"
+x = 1422
+y = 4
+size = [214, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_0_118"
+x = 1640
+y = 4
+size = [236, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_36"
+x = 4
+y = 80
+size = [72, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_40"
+x = 80
+y = 80
+size = [80, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_44"
+x = 164
+y = 80
+size = [88, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_49"
+x = 256
+y = 80
+size = [98, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_54"
+x = 358
+y = 80
+size = [108, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_60"
+x = 470
+y = 80
+size = [120, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_66"
+x = 594
+y = 80
+size = [132, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_73"
+x = 730
+y = 80
+size = [146, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_80"
+x = 880
+y = 80
+size = [160, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_88"
+x = 1044
+y = 80
+size = [176, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_97"
+x = 1224
+y = 80
+size = [194, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_107"
+x = 1422
+y = 80
+size = [214, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_1_118"
+x = 1640
+y = 80
+size = [236, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_36"
+x = 4
+y = 156
+size = [72, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_40"
+x = 80
+y = 156
+size = [80, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_44"
+x = 164
+y = 156
+size = [88, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_49"
+x = 256
+y = 156
+size = [98, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_54"
+x = 358
+y = 156
+size = [108, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_60"
+x = 470
+y = 156
+size = [120, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_66"
+x = 594
+y = 156
+size = [132, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_73"
+x = 730
+y = 156
+size = [146, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_80"
+x = 880
+y = 156
+size = [160, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_88"
+x = 1044
+y = 156
+size = [176, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_97"
+x = 1224
+y = 156
+size = [194, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_107"
+x = 1422
+y = 156
+size = [214, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_2_118"
+x = 1640
+y = 156
+size = [236, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_36"
+x = 4
+y = 232
+size = [72, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_40"
+x = 80
+y = 232
+size = [80, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_44"
+x = 164
+y = 232
+size = [88, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_49"
+x = 256
+y = 232
+size = [98, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_54"
+x = 358
+y = 232
+size = [108, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_60"
+x = 470
+y = 232
+size = [120, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_66"
+x = 594
+y = 232
+size = [132, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_73"
+x = 730
+y = 232
+size = [146, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_80"
+x = 880
+y = 232
+size = [160, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_88"
+x = 1044
+y = 232
+size = [176, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_97"
+x = 1224
+y = 232
+size = [194, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_107"
+x = 1422
+y = 232
+size = [214, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_3_118"
+x = 1640
+y = 232
+size = [236, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_36"
+x = 4
+y = 308
+size = [72, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_40"
+x = 80
+y = 308
+size = [80, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_44"
+x = 164
+y = 308
+size = [88, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_49"
+x = 256
+y = 308
+size = [98, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_54"
+x = 358
+y = 308
+size = [108, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_60"
+x = 470
+y = 308
+size = [120, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_66"
+x = 594
+y = 308
+size = [132, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_73"
+x = 730
+y = 308
+size = [146, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_80"
+x = 880
+y = 308
+size = [160, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_88"
+x = 1044
+y = 308
+size = [176, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_97"
+x = 1224
+y = 308
+size = [194, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_107"
+x = 1422
+y = 308
+size = [214, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_4_118"
+x = 1640
+y = 308
+size = [236, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_36"
+x = 4
+y = 384
+size = [72, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_40"
+x = 80
+y = 384
+size = [80, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_44"
+x = 164
+y = 384
+size = [88, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_49"
+x = 256
+y = 384
+size = [98, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_54"
+x = 358
+y = 384
+size = [108, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_60"
+x = 470
+y = 384
+size = [120, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_66"
+x = 594
+y = 384
+size = [132, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_73"
+x = 730
+y = 384
+size = [146, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_80"
+x = 880
+y = 384
+size = [160, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_88"
+x = 1044
+y = 384
+size = [176, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_97"
+x = 1224
+y = 384
+size = [194, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_107"
+x = 1422
+y = 384
+size = [214, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_5_118"
+x = 1640
+y = 384
+size = [236, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_36"
+x = 4
+y = 460
+size = [72, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_40"
+x = 80
+y = 460
+size = [80, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_44"
+x = 164
+y = 460
+size = [88, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_49"
+x = 256
+y = 460
+size = [98, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_54"
+x = 358
+y = 460
+size = [108, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_60"
+x = 470
+y = 460
+size = [120, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_66"
+x = 594
+y = 460
+size = [132, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_73"
+x = 730
+y = 460
+size = [146, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_80"
+x = 880
+y = 460
+size = [160, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_88"
+x = 1044
+y = 460
+size = [176, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_97"
+x = 1224
+y = 460
+size = [194, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_107"
+x = 1422
+y = 460
+size = [214, 72]
+
+[[VRFW.MenuPatch.embed.VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_totem_bubble_6_118"
+x = 1640
+y = 460
+size = [236, 72]

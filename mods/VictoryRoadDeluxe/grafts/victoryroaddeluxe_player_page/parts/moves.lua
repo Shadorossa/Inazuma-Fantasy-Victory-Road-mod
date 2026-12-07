@@ -6,35 +6,53 @@
   G.BADGE = {36, 46}
   G.BADGE_X, G.BADGE_CY = 1004, 25
   G.PLATE_DX, G.PLATE_DX2 = 52, 385
-  G.M_BADGE = {4182803106, 1616499480, 392094606}
-  G.SK_AT_DMY = 365666709
+  G.M_BADGE = {@crc:_cmd_slot01@, @crc:_cmd_slot02@, @crc:_cmd_slot03@}
+  G.SK_AT_DMY = @crc:_num_at_cmd_dmy01@
   G.GRAPH_NUM = 732343773                -- soccer11_06_p1_formation_status_graph_param_num
   function G.moves_layout(status, rows)
-    local s = G.MOVE_K
     for k = 1, 3 do
-      local gx, gy = G.GROUP_AT[k][1], G.GROUP_AT[k][2]
       -- Places the badge.
-      local X0, Y0 = G.BADGE_X, -(gy + G.BADGE_CY)
+      local X0, Y0 = G.BADGE_X, -(G.GROUP_AT[k][2] + G.BADGE_CY)
       Cmd(C.NODE_POS, status, 0, G.SLOT_NODES[k], 0, X0 - 1358)
       Cmd(C.NODE_POS, status, 0, G.SLOT_NODES[k], 1, Y0 + 540)
       Cmd(C.NODE_SCALE, status, 0, G.M_BADGE[k], G.BADGE[1], G.BADGE[2])
       Cmd(C.NODE_POS, status, 0, G.M_BADGE[k], 1, G.BADGE[2] / 2)
       for j = 0, 1 do
         local i = (k - 1) * 2 + j
-        local Ax, Ay = X0 + 302, Y0 + (j == 0 and 31 or -31)        -- the row's attach locator (world, y up)
-        local tx, ty = gx + G.PLATE_DX + G.PLATE_DX2 * j, -(gy + 2)   -- the plate's top-left (world, y up)
-        local px, py = tx - Ax - s * (-267), ty - Ay - s * 34
         for _, l in ipairs(rows) do
-          if Exists(l) and Cmd(C.IS_OPEN, l, i) == true then
-            Cmd(C.SCALE, l, s, s, 1, i)
-            Cmd(C.POS, l, px, py, 0, i)
-          end
-        end
-        if Exists(rows[1]) and Cmd(C.IS_OPEN, rows[1], i) == true then
-          Cmd(C.MESH, rows[1], G.SK_AT_DMY, false, i)
+          G.moves_place(l, i, l == rows[1])
         end
       end
     end
+  end
+
+  -- Places move row instance i (0-5: row k = floor(i / 2) + 1, plate j = i % 2) of layer l at its plate on the page; `first`:
+  -- l is the move layer whose attach dummy mesh hides.
+  function G.moves_place(l, i, first)
+    if not Exists(l) or not Opened(l, i) then
+      return
+    end
+    local s, k, j = G.MOVE_K, math.floor(i / 2) + 1, i % 2
+    local gx, gy = G.GROUP_AT[k][1], G.GROUP_AT[k][2]
+    local X0, Y0 = G.BADGE_X, -(gy + G.BADGE_CY)
+    local Ax, Ay = X0 + 302, Y0 + (j == 0 and 31 or -31)        -- the row's attach locator (world, y up)
+    local tx, ty = gx + G.PLATE_DX + G.PLATE_DX2 * j, -(gy + 2)   -- the plate's top-left (world, y up)
+    local px, py = tx - Ax - s * (-267), ty - Ay - s * 34
+    Cmd(C.SCALE, l, s, s, 1, i)
+    Cmd(C.POS, l, px, py, 0, i)
+    if first then
+      Cmd(C.MESH, l, G.SK_AT_DMY, false, i)
+    end
+  end
+
+  -- A move row instance opened (OnOpenLayer of the move or blank row layer): with the page's moves laid out only that
+  -- instance is placed; the rest of the pass (badges, radar and bars hidden) is the layout's, which the open marks due.
+  -- Until 2026-12-03 every row open ran the whole pass: a dozen passes per player change (owner log, Player Bank).
+  function G.moves_opened(layer, inst)
+    if not G.movesOn or type(inst) ~= "number" or inst < 0 or inst > 5 then
+      return G.moves()
+    end
+    G.moves_place(layer, inst, layer == G.SKILL)
   end
 
   -- the retail column back (the status base's slot nodes and badges, the plates at their locators)
@@ -47,7 +65,7 @@
     end
     for i = 0, 5 do
       for _, l in ipairs(rows) do
-        if Exists(l) and Cmd(C.IS_OPEN, l, i) == true then
+        if Exists(l) and Opened(l, i) == true then
           Cmd(C.POS, l, 0, 0, 0, i)
           Cmd(C.SCALE, l, 1, 1, 1, i)
         end
@@ -69,7 +87,7 @@
     end
     if not G.movesOn then                  -- earlier states undone once
       for i = 0, 5 do
-        if Cmd(C.IS_OPEN, G.SKILL, i) == true then
+        if Opened(G.SKILL, i) == true then
           Cmd(C.NODE_POS, G.SKILL, i, G.SK_HIDE_NODE[1], 0, 0)
           Cmd(C.NODE_POS, G.SKILL, i, G.SK_HIDE_NODE[2], 0, 203)
           Cmd(C.TEXT_VIS, G.SKILL, G.SK_TEXT, true, i)
@@ -89,8 +107,8 @@
   end
 
   -- On this page (instance 2r = left plate, 2r + 1 = right plate) LEFT / RIGHT = the other plate of the row, UP
-  G.NAV = {FOCUS_MARK = 1778826357, FOCUS_SET = 3466097042, PLAY_ANIME = @crc:CMND_PLAY_ANIME_TYPE@, FOCUS_ANIME = 2734777837,
-    ANIME_KIND = 973515837, ZONE = 855005857, GET_SKILL = 903078840, SOUND = @crc:CMND_SND_PLAY_SE@, CURSOR_SOUND = 2500047763,
+  G.NAV = {FOCUS_MARK = @crc:CMND_LAYER_SET_FOCUS@, FOCUS_SET = VRFW.commands.FOCUS_MOVE, PLAY_ANIME = @crc:CMND_PLAY_ANIME_TYPE@, FOCUS_ANIME = @crc:Focus@,
+    ANIME_KIND = @crc:button@, ZONE = @crc:CMND_END_BLY_DETAIL_TITLE@, GET_SKILL = VRFW.commands.CHARA_EQUIPPED_SKILL, SOUND = @crc:CMND_SND_PLAY_SE@, CURSOR_SOUND = @crc:sy0005@,
     GHOST_FRAMES = 3, COLUMNS = 2, ROWS = 3,
     DIRECTION_TOKENS = {[3483715641] = "up", [906909014] = "up", [49409691] = "down", [2207386753] = "down",
       [1684642248] = "left", [3842669522] = "left", [1644353666] = "right", [2682339866] = "right"}}
@@ -120,7 +138,7 @@
   end
 
   function G.nav_filled(i)
-    if i < 0 or i >= G.NAV.COLUMNS * G.NAV.ROWS or Cmd(C.IS_OPEN, G.SKILL, i) ~= true then
+    if i < 0 or i >= G.NAV.COLUMNS * G.NAV.ROWS or Opened(G.SKILL, i) ~= true then
       return false
     end
     local F = VictoryRoadDeluxe.PLAYER_PAGE_FANTASY_MOVES
@@ -176,7 +194,7 @@
     local N, S = G.NAV, G.nav
     S.busy, S.echo = true, false
     Cmd(N.FOCUS_MARK, G.SKILL, to, true)
-    if Cmd(G.FOCUS_IDX, G.SKILL) ~= to then
+    if VRFW.focus.get(G.SKILL) ~= to then
       Cmd(N.FOCUS_SET, G.SKILL, to)
     end
     if not S.echo and type(OnChangeFocus) == "function" then
@@ -200,7 +218,7 @@
     if layer ~= G.SKILL or not G.nav_active() then
       return false
     end
-    local index = Cmd(G.FOCUS_IDX, G.SKILL)
+    local index = VRFW.focus.get(G.SKILL)
     local dir = G.NAV.DIRECTION_TOKENS[token]
     if dir == nil then
       dir = G.nav_direction()
@@ -235,7 +253,7 @@
       if g[2] <= 0 then
         S.ghost = nil
       end
-      if Cmd(G.FOCUS_IDX, G.SKILL) ~= g[1] then
+      if VRFW.focus.get(G.SKILL) ~= g[1] then
         G.nav_unfocus(g[1])
       else
         S.ghost = nil
@@ -253,7 +271,7 @@
       S.index, S.pending, S.handled, S.lastDir, S.expect = nil, nil, false, nil, nil
       return
     end
-    local current = Cmd(G.FOCUS_IDX, G.SKILL)
+    local current = VRFW.focus.get(G.SKILL)
     if type(current) ~= "number" then
       return
     end
@@ -293,7 +311,7 @@
     end
     for i = 0, 5 do
       local shown = F.shown[i]
-      if shown ~= nil and Cmd(C.IS_OPEN, G.SKILL, i) == true then
+      if shown ~= nil and Opened(G.SKILL, i) == true then
         Cmd(G.NAV.ZONE, G.SKILL, i, shown.move ~= 0)
       end
     end

@@ -7,13 +7,10 @@ do
     MINI_CMD = 1661564938,
     FAM_CMD = 686072031,
     RULE_CMD = 2015251679,
-    TEXT_ID = 3096244543,
-    TEXT_GET = 4074371074,
     NAME_TEXT = VRFW.ui_plates.C.NAME_TEXT,            -- (name text id) -> the move's name
     SE = 1917805374,
     SE_PAGE = 1228648509,             -- sy0027 (the retail detail page switch)
     SE_MOVE = 3848881948,             -- the retail cursor move
-    CHECK = 4265778440,               -- CMND_CHECK_INPUT_CMD (ctrl, key)
     CTRLS = {1332654303, 2748927068},
     K_Y = 3421673595,
     YPAGE = 777790687,
@@ -58,8 +55,6 @@ do
     DOTS = 2133161816,
     DOT_N = 6,                        -- most pages a move shows (description, effect, families)
     EXIST = 262659071,                -- CMND_IS_EXIST_LAYER
-    OPEN = 629267548,                 -- CMND_OPEN_LAYER
-    IS_OPEN = 2640875187,             -- CMND_IS_OPEN_LAYER
     LOADING = 3057768039,
     LVIS = 711242136,                 -- CMND_SET_LAYER_VISIBLE
     POS = 1389957207,                 -- layer local position (layer, x, y, z, instance)
@@ -106,7 +101,6 @@ do
     ARMED = 1206374040,
     SUB = 559600405,
     AT_DMY = 365666709,
-    TEXT_BY_KEY = 459261927,
     TX_BADGES = 1111829486,           -- #/menu/102_team/team02/victoryroaddeluxe_move_card_badges/victoryroaddeluxe_move_card_badges.g4tx (own atlas)
     LINE = 656425078,                  -- the grey quote bar left of the description (not on a family page)
     NAME_BASE = 2074792205,
@@ -142,7 +136,7 @@ do
   }
   -- State of the two attached layers.
   local ROW = nil
-  local PLATES = {id = SKC.PLATE, n = SKC.PLATE_N, name = "family plates", opened = {}, set = {}, gone = false,
+  local PLATES = {id = SKC.PLATE, n = SKC.PLATE_N, name = "family plates", set = {},
     shown = false, plate = true, move = {}, icon = {}, labels = {}}
 
   -- the card shows a move and it is the one of the last fill; never on a screen that draws the card's text itself and
@@ -151,15 +145,8 @@ do
     return VRFW.ui_plates.card_pages_shown() and SKC.focus ~= 0 and SKC.focus == SKC.skill
   end
 
-  local function Text(key, subs)
-    local s = VRFW.host.command(SKC.TEXT_GET, SKC.T[key])
-    if type(s) ~= "string" then
-      s = ""
-    end
-    for k, v in pairs(subs or {}) do
-      s = string.gsub(s, "{" .. k .. "}", (string.gsub(tostring(v), "%%", "%%%%")))
-    end
-    return s
+  local function Text(key, ...)
+    return VRFW.text_fold.fill_template(VRFW.host.text(SKC.T[key]), ...)
   end
 
   -- the card's text for a move (defined below)
@@ -315,7 +302,7 @@ do
     if dist == "" and height == "" and dir == "" then
       return ""                                   -- a rule with no part of its own is no effect: no second page
     end
-    return Text("sentence", {dist = dist, height = height, dir = dir})
+    return Text("sentence", dist, height, dir)
   end
 
   EffectText = function(e)
@@ -337,18 +324,18 @@ do
       parts[#parts + 1] = Text("fx_lock")
     end
     if Bit(4) then
-      parts[#parts + 1] = Text("fx_pe", {pct = math.floor((e.frac or 0) * 100 + 0.5)})
+      parts[#parts + 1] = Text("fx_pe", math.floor((e.frac or 0) * 100 + 0.5))
     end
     if Bit(8) then
       local pct = math.floor((e.ppct or 0) + 0.5)
       if SKC.T["el_" .. (e.pel or "")] ~= nil then
-        parts[#parts + 1] = Text("fx_participants", {pct = pct, element = Text("el_" .. e.pel)})
+        parts[#parts + 1] = Text("fx_participants", pct, Text("el_" .. e.pel))
       else
-        parts[#parts + 1] = Text("fx_participants_any", {pct = pct})
+        parts[#parts + 1] = Text("fx_participants_any", pct)
       end
     end
     if Bit(16) then
-      parts[#parts + 1] = Text("fx_steal", {pct = math.floor((e.spct or 0) + 0.5)})
+      parts[#parts + 1] = Text("fx_steal", math.floor((e.spct or 0) + 0.5))
     end
     if Bit(32) and e.dunb == 1 then
       parts[#parts + 1] = Text("fx_unblockable")
@@ -438,25 +425,7 @@ do
     if fam.title ~= nil then
       return fam.title
     end
-    local s = ""
-    if fam.text ~= "" then
-      local id = VRFW.host.command(SKC.TEXT_ID, fam.text)
-      if type(id) == "number" and id ~= 0 then
-        local t = VRFW.host.command(SKC.TEXT_GET, id)
-        if type(t) == "string" then
-          s = t
-        end
-      end
-      if s == "" then
-        local t = VRFW.host.command(SKC.TEXT_BY_KEY, fam.text)
-        if type(t) == "string" then
-          s = t
-        end
-      end
-    end
-    if s == "" then
-      s = string.match(fam.key, "([^%.]+)$") or fam.key
-    end
+    local s = fam.text ~= "" and VRFW.host.text(fam.text) or ""
     if string.sub(fam.icon, 1, 6) == "gaiji_" then
       s = "[$" .. fam.icon .. "] " .. s
     elseif string.sub(fam.icon, 1, 2) == "[$" then
@@ -570,43 +539,27 @@ do
     end
   end
 
+  -- True while menu input `k` is on (asked only in a frame with input news).
   local function Pressed(k)
-    for _, ctrl in ipairs(SKC.CTRLS) do
-      local hit = VRFW.host.command(SKC.CHECK, ctrl, k)
-      if hit == true then
-        return true
-      end
-    end
-    return false
+    return VRFW.input_news.down(k, SKC.CTRLS)
   end
 
   local Cmd = VRFW.host.menu_command
   local Log = VRFW.logger.new("victoryroaddeluxe move card")
 
-  -- Returns whether an instance of an attached layer is ready.
-  local function Ready(Lo, k, want)
-    if Cmd(SKC.IS_OPEN, Lo.id, k) == true then
+  -- Returns whether an instance of an attached layer is open (the screen opens it with its group) and loaded.
+  local function Ready(Lo, k)
+    if VRFW.host.layers.open(Lo.id, k) == true then
       return Cmd(SKC.LOADING, Lo.id) ~= true
-    end
-    if Lo.opened[k] then
-      if not Lo.gone then
-        Lo.gone = true
-        Log(Lo.name .. " layer closed by the menu: not reopened", k)
-      end
-      return false
-    end
-    if want and not Lo.gone then
-      Lo.opened[k] = true
-      Cmd(SKC.OPEN, Lo.id, k)
     end
     return false
   end
 
-  -- Keeps every instance of the layer open, loaded and set up once (setup(k)).
+  -- Every instance of the layer loaded and set up once per setup of the instance (setup(k)).
   local function EnsureLayer(Lo, setup)
     local ready = true
     for k = 0, Lo.n - 1 do
-      if not Ready(Lo, k, true) then
+      if not Ready(Lo, k) then
         ready = false
       elseif not Lo.set[k] then
         Lo.set[k] = true
@@ -617,14 +570,20 @@ do
       Lo.logged_open = true
       Log(Lo.name .. " layer opened", Lo.n)
     end
-    return ready and not Lo.gone
+    return ready
   end
 
-  -- Hides every instance of the plate layer that is still open (the layer and its whole plate node).
+  -- Hides every instance of the plate layer that is still open (the layer and its whole plate node), once: a layer hidden
+  -- and not shown or set up since is left alone (each card fill of a move without family pages called this, 6 commands
+  -- x 13 instances, several times in a frame: owner log 2026-12-06 17:08, SET_MESH_VISIBLE x128 in one frame).
   local function HideLayer(Lo)
+    if Lo.hidden and not Lo.shown then
+      return
+    end
+    Lo.hidden = true
     -- Covers every instance that is open, whoever opened it.
     for k = 0, Lo.n - 1 do
-      if Cmd(SKC.IS_OPEN, Lo.id, k) == true then
+      if VRFW.host.layers.open(Lo.id, k) == true then
         Cmd(SKC.LVIS, Lo.id, k, false)
         Cmd(SKC.NODE_VIS, Lo.id, SKC.POS_BASE1, false, k)
         Cmd(SKC.NODE_VIS, Lo.id, SKC.POS_BASE2, false, k)
@@ -779,7 +738,7 @@ do
         PlateOff(k)
       end
     end
-    PLATES.shown = true
+    PLATES.shown, PLATES.hidden = true, false
     local icon, plain = string.match(FamilyTitle(fam), "^(%[%$[^%]]*%] )(.*)$")
     local title = (icon or "") .. Ellipsize(plain or FamilyTitle(fam), tonumber(L.name_max) or 18)
     LabelShow(SKC.NAME_K, title)
@@ -796,16 +755,11 @@ do
       HideLayer(Lo)                               -- every page but a family's: no family part stays drawn
       return false
     end
-    if Lo.gone then
-      return false
-    end
     if Cmd(SKC.EXIST, Lo.id) ~= true then
       return false
     end
     if not EnsureLayer(Lo, setup) then
-      if not Lo.gone then
-        SKC.pending = true
-      end
+      SKC.pending = true
       return false
     end
     Lo.ready = true
@@ -823,19 +777,15 @@ do
     local R = Row()
     if R == nil then
       SKC.pending = false
-    elseif R.gone then
-      if R.shown then
-        R:hide()
-      end
     elseif Cmd(SKC.EXIST, SKC.DOTS) == true then
-      -- the row's layers have no opening group: the row opens them the first time a card with pages is up
+      -- the row's layers open with the screen, hidden (Patches/100_move_card_layers.lua) until the row shows them
       if not want then
         R:hide()
       elseif R:ready() then
         local x, y = RowCentre()
         local nextPage = pages[(SKC.page + 1) % #pages + 1]
         R:show(math.min(#pages, SKC.DOT_N), SKC.page + 1, x, y, Text("guide_" .. nextPage.kind))
-      elseif not R.gone then
+      else
         SKC.pending = true
       end
     end
@@ -947,6 +897,10 @@ do
     if #pages < 2 then
       return
     end
+    if not (Pressed(SKC.K_UP) or Pressed(SKC.K_DOWN) or Pressed(SKC.K_Y)) then
+      SKC.held = 0
+      return                                      -- no page key: the cursor is not asked
+    end
     if funcLuaMenuCommand(SKC.VISIBLE, SKC.CURSOR, 0) == false then
       return                                      -- the sort / filter window is open
     end
@@ -963,8 +917,17 @@ do
     TurnTo((SKC.page + dir) % #pages, pages)
   end
 
+  -- A setup of a family plate instance puts its defaults back: it is set up and filled again by the next pass.
+  VRFW.paint.every("VictoryRoadDeluxe.move_card", function(layer, inst)
+    if layer == SKC.PLATE and type(inst) == "number" then
+      PLATES.set[inst], PLATES.move[inst], PLATES.labels[inst] = nil, nil, nil
+      PLATES.hidden = false                       -- a set-up instance may show again: the next hide covers it
+      SKC.pending = true
+    end
+  end)
+
   -- every frame after the menu's own Step (the host creates the point when the menu has none)
-  -- frame-calls: reads the page keys each frame while a card with pages is focused (no engine input event yet); loop left: the cursor's visibility is asked with them (the sort / filter window has no event here)
+  -- frame-calls: reads the page keys only in a frame with input news while a card with pages is focused; the cursor's visibility is asked only while a page key is down (the sort / filter window has no event here)
   VRFW.host.on("ability_list_menu", "Step", {id = "VictoryRoadDeluxe.move_card_step", phase = "after", create = true, fn = function()
     SKC.frame = SKC.frame + 1
     pcall(Poll)

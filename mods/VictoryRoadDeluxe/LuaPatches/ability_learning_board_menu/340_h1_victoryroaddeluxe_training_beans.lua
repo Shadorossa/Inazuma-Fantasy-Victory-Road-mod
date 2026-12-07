@@ -6,7 +6,6 @@ do
   VictoryRoadDeluxe.training_beans = VictoryRoadDeluxe.training_beans or {}
   local Beans = VictoryRoadDeluxe.training_beans
   Beans.BEANS_OFF = 3801442329
-  Beans.TEXT_GET = 4074371074              -- (text id) -> the text in the game's language
   Beans.MESSAGE = 3848978663  -- menu_text row of Framework/Texts/Training/training.toml
   Beans.BOARD_MENU = 1810526795
   Beans.BOARD_NOTICE = 1340085986
@@ -14,8 +13,8 @@ do
   Beans.NOTICE_EFFECT_DONE = 8
   Beans.PLAY_SOUND = 1917805374
   Beans.SOUND_REFUSED = 2086672038
-  Beans.WINDOW_BUSY = 898725220                     -- general window: still opening
-  Beans.WINDOW_CLOSED = 682363669                   -- general window: closed
+  Beans.WINDOW_BUSY = VRFW.commands.MESSAGE_BUSY                     -- general window: still opening
+  Beans.WINDOW_CLOSED = VRFW.commands.GENERAL_WINDOW_GONE                   -- general window: closed
   Beans.WINDOW_WAIT = 600
 
   function Beans.off()
@@ -24,8 +23,8 @@ do
   end
 
   function Beans.message_text()
-    local text = VRFW.host.command(Beans.TEXT_GET, Beans.MESSAGE)
-    if type(text) == "string" and text ~= "" then
+    local text = VRFW.host.text(Beans.MESSAGE)
+    if text ~= "" then
       return text
     end
     return nil

@@ -79,7 +79,6 @@ do
   local COMMAND = {
     BANNER = 2477985695,           -- (move) -> waiting, grade: answers once per level-up
     LEVEL_ITEMS = 3101832116, -- () -> raise item, ..., retired raise item (5th)
-    TEXT = 4074371074,
     STOCK = 2011560392,                                 -- (item, false) -> how many the bag holds
     TAKE = 425598937,                                   -- (item, count)
     GIVE = 1897915498,                                 -- (item, count), no window
@@ -108,11 +107,11 @@ do
     if waiting ~= true or type(name) ~= "string" or type(grade) ~= "number" then
       return name
     end
-    local suffix = VRFW.host.command(COMMAND.TEXT, SUFFIX)
-    if type(suffix) ~= "string" or suffix == "" then
+    local suffix = VRFW.host.text(SUFFIX)
+    if suffix == "" then
       return name
     end
-    return name .. suffix:gsub("{n}", tostring(grade + 1))
+    return name .. VRFW.text_fold.fill_template(suffix, grade + 1)
   end
 end
 -- ===== EVT victoryroaddeluxe hissatsu level banner END =====

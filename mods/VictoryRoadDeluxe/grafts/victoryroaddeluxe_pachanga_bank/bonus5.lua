@@ -6,7 +6,7 @@ VictoryRoadDeluxe = VictoryRoadDeluxe or {}
       local log = VRFW.logger.new("EVT pachanga bonus")
       local n = 0
       for i = 0, 28 do
-        local ok, h = funcLuaCommand(1720957768, dock, 1, i, 0)
+        local ok, h = funcLuaCommand(@crc:CMND_REJECT_ALIGN_HUMAN@, dock, 1, i, 0)
         if ok and type(h) == "number" and h ~= 0 then
           n = n + 1
         end

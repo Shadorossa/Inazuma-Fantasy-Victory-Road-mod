@@ -59,11 +59,11 @@ end
 local function open_core(a1, a2)
   local n5 = locals().n5
   local focus = a2 or 0
-  local ok, count = funcLuaCommand(1033065575 --[[CMND_GET_TEAM_SET_INFO?]], n5, 0, 0)
+  local ok, count = funcLuaCommand(1033065575, n5, 0, 0)
   local on = (ok ~= false and count ~= 0) and 1 or 0
   local enable = {on, on, on, on, on, on}
   local ret2 = funcLuaCommand(589837020, 1)
-  ok, count = funcLuaCommand(1033065575 --[[CMND_GET_TEAM_SET_INFO?]], n5, 0, 0, false, false, false, true)
+  ok, count = funcLuaCommand(1033065575, n5, 0, 0, false, false, false, true)
   if ok == false or count == 0 or ret2 <= 0 then
     enable[5] = 0
   end
@@ -85,9 +85,9 @@ local function open_core(a1, a2)
   funcLuaCommand(2040257363, false)
   MENU_DEF.OpenSubWindow(a1, "", #ids, ids, SIZE_BY_ROWS[#ids] or 3, 3934778541 --[[gtxt_command01]], shown, focus, false, false, 22, 0, {}, -1, {}, {}, 0, check)
   waitFalse(function()
-    return funcLuaCommand(667479479, 968210065 --[[sub_window]])
+    return funcLuaCommand(VRFW.commands.IS_OPENING_MENU_OBJECT, 968210065)
   end)
-  funcLuaCommand(63483614, 960, -267)
+  funcLuaCommand(VRFW.commands.SET_SUB_WINDOW_POSITION, 960, -267)
   waitTrue(function()
     return funcLuaCommand(3444627471, 118161610 --[[win05_11_sub_list_locator_15]])
   end)
@@ -97,8 +97,8 @@ end
 -- Runs as l7 (resumed by Step) after the list closed.
 local function training_coroutine()
   local L = locals()
-  funcLuaMenuCommand(1558704558, 937147172 --[[soccer_team_dock_menu]], false)
-  funcLuaMenuCommand(711242136, 2296367164 --[[cmn05_01_cursor]], 0, false, 937147172 --[[soccer_team_dock_menu]])
+  funcLuaMenuCommand(1558704558, 937147172, false)
+  funcLuaMenuCommand(711242136, 2296367164, 0, false, 937147172)
   set_param(VictoryRoadDeluxe.training_keys.CHARA, 0)
   set_param(KEY_DOCK_OK, 1)
   set_param(KEY_DOCK_NO, L.n5)
@@ -106,15 +106,15 @@ local function training_coroutine()
   VRFW.logger.new("VictoryRoadDeluxe")("training: team dock -> victoryroaddeluxe_training_menu", "dock", L.n5)
   funcLuaCommand(433545986, MENU)
   local n = 0
-  while not funcLuaCommand(264888438 --[[CMND_IS_EXIST_MENU?]], MENU) and n < 180 do
+  while not VRFW.menu.presence.ask(264888438, MENU) and n < 180 do
     coroutine.yield()
     n = n + 1
   end
   waitFalse(function()
-    return funcLuaMenuCommand(2231168902 --[[CMND_IS_EXIST_MENU_OBJECT?]], MENU)
+    return funcLuaMenuCommand(2231168902, MENU)
   end)
-  funcLuaMenuCommand(711242136, 2296367164 --[[cmn05_01_cursor]], 0, true, 937147172 --[[soccer_team_dock_menu]])
-  funcLuaMenuCommand(1558704558, 937147172 --[[soccer_team_dock_menu]], true)
+  funcLuaMenuCommand(711242136, 2296367164, 0, true, 937147172)
+  funcLuaMenuCommand(1558704558, 937147172, true)
   UpdateFormationInfo()
   L.l7 = nil
   L.n12 = ROW
@@ -125,14 +125,14 @@ if type(host) == "table" and type(host.on) == "function" then
   -- the menu's own OpenSelectTeamMemberControlSubWindowSoccerTeamDock with the mod's core (the retail one is not called)
   host.on(STEM, "OpenSelectTeamMemberControlSubWindowSoccerTeamDock", {id = "VictoryRoadDeluxe.training_dock.open_list",
     phase = "around", fn = function(_, a1, a2)
-      funcLuaMenuCommand(1558704558, 937147172 --[[soccer_team_dock_menu]], false)
-      funcLuaMenuCommand(711242136, 2296367164 --[[cmn05_01_cursor]], 0, false, 937147172 --[[soccer_team_dock_menu]])
+      funcLuaMenuCommand(1558704558, 937147172, false)
+      funcLuaMenuCommand(711242136, 2296367164, 0, false, 937147172)
       open_core(a1, a2)
       waitTrue(function()
-        return funcLuaCommand(1521844538, 968210065 --[[sub_window]])
+        return funcLuaCommand(1521844538, 968210065)
       end)
-      funcLuaMenuCommand(711242136, 2296367164 --[[cmn05_01_cursor]], 0, true, 937147172 --[[soccer_team_dock_menu]])
-      funcLuaMenuCommand(1558704558, 937147172 --[[soccer_team_dock_menu]], true)
+      funcLuaMenuCommand(711242136, 2296367164, 0, true, 937147172)
+      funcLuaMenuCommand(1558704558, 937147172, true)
       locals().l6 = nil
     end})
   -- The visible row is mapped back to the retail one.
@@ -144,7 +144,7 @@ if type(host) == "table" and type(host.on) == "function" then
         L.l6 = nil
         L.n12 = ROW
         L.l7 = coroutine.create(training_coroutine)
-        funcLuaCommand(320421347, 968210065 --[[sub_window]])
+        funcLuaCommand(320421347, 968210065)
         return
       end
       return nxt(a1, ...)

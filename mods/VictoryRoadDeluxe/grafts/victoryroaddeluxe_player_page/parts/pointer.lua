@@ -18,7 +18,7 @@
     local handler = nil
     for pass = 1, 2 do
       for _, m in ipairs(pass == 1 and G.BANKS or G.PARENTS) do
-        if handler == nil and Lc(@crc:CMND_IS_EXIST_MENU@, m) == true then
+        if handler == nil and VRFW.menu.presence.ask(@crc:CMND_IS_EXIST_MENU@, m) then
           handler = m
         end
       end
@@ -39,7 +39,8 @@
         end
       end
     end
-    local up = On() and G.ptype ~= nil and Exists(G.STATUS) and Cmd(C.IS_VIS, G.STATUS, 0) == true
+    -- kept answer (VRFW.host.layers): asked again only after a show, hide or layer callback, not every frame
+    local up = On() and G.ptype ~= nil and Exists(G.STATUS) and VRFW.host.layers.shown(G.STATUS, 0)
     if not up then
       G.ptrUp = false
       return
@@ -48,11 +49,21 @@
     local P = G.ptr
     if not G.ptrUp then
       G.ptrUp = true
+      G.ptrNews = nil
       P.reset()
     end
+    -- frame-calls: a hover or a click is always input news (VRFW.input_news); a quiet frame lays no zones and reads
+    -- nothing (the page dots' show_when conditions asked the game every frame: owner log 2026-12-06)
+    local news = VRFW.input_news ~= nil and VRFW.input_news.version() or nil
+    if news ~= nil and news == G.ptrNews then
+      return
+    end
+    G.ptrNews = news
     P.begin()
     local D = G.PTR_DOT
-    local pages = G.slot_pages()
+    -- the slot pages the dots were last drawn with (G.dots at every page change), kept until the next draw
+    G.ptrPages = G.ptrPages or G.slot_pages()
+    local pages = G.ptrPages
     for s = 1, G.DOTS_MAX do
       if pages[s] ~= nil then
         P.rect(D.x0 + D.dx * (s - 1) + 2, D.y, D.dx, D.h, s)

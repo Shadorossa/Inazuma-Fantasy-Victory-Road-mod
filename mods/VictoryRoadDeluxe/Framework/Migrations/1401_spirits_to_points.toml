@@ -5,17 +5,19 @@ type = "VRFW.Framework.Migration"
 # is worth 0. The spirits leave the save (their entries emptied, the «new spirit» marks
 # cleared) and their totals go to this mod's slot store under [config.spirit_conversion] key; «Plantilla de equipo»
 # pays the points in each currency of [config.spirit_conversion] currencies (Passion Points and Friendship Points)
-# and tells it once (Items/Removed). Slot files only (`_<n>`): the locked vanilla slot keeps its spirits.
+# and tells it once (Content/Removed). Player slots only (`slots`): the locked vanilla slot, a mode's reserved slot
+# (Content/Removed/spirits.toml ExceptReservedSlots) and the game's own save with VRFW's slots off keep their spirits.
 # Element and token spirits are fusion materials, not players: left as they are.
 schema = 1
 number = 1401
 id = "VictoryRoadDeluxe.spirits_to_points"
 description = "Every player spirit of a save becomes Passion Points and Friendship Points (Normal 1 ... Legendary 5, Hero 6, of each)"
 phase = "game_save"
+slots = ["player"]
 
 [[VRFW.Framework.MigrationStep]]
 kind = "game_save_spirits_to_points"
-file = "{steam_save}/002AB8F4-USERDATALIVE_*"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
 container = "002AB8F4-USERDATALIVE"
 entry = "AUTOSAVE_data.bin"
 entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]

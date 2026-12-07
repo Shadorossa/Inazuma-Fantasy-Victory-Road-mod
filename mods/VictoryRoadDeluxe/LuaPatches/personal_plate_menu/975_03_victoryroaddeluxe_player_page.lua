@@ -3,14 +3,10 @@
 ;(function()
 -- The host of the paged player page (personal_plate_menu); its data: player_page_layout.toml [plate].
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
-VictoryRoadDeluxe.PLAYER_PAGE_HOST = {name = "personal_plate_menu", plate = 1844915256, status = 730911947, graph = 1572892955, radar = 3868632847, pages = true, universe = true, menu = 1427722143, luck_rows = {soccer = {4047450161, 3839308931}, rpg = {919387844, 1942683662}}, rpg_plate_type = 2, passives = {sub_pages = {{0, 1, 2}, {3, 4}}, rows_y = {{815}, {770, 862}, {742, 808, 874}}, scale = {1.0, 1.0, 0.7}, wide = {0, 0, 790}, centre_x = 1452, attach = {x0 = 1495, pitch = 140, y = 880}, key_glyph = "<CMD_FUNC6>", sound = 2500047763, dot_x = {1622, 1650}, key_rect = {1708, 893, 44, 54}}, forms = {pages = {0, 1, 3, 5, 6}, miximax_forms = {1, 3}, badge = 1981276868, badge_traces = {1755631210, 530841340, 2259332934}, key_plate_instance = 2, key_plate = 2948553194, key_glyph = 879225579, key_nodes = {glyph = 950238781, text = 378156699, plate = 3491851413}, key_text_x = 102, fallback_glyph = "<CMD_FUNC6>", glyphs = {[0] = {1738471359}, [1] = {3551852690}, [2] = {1752923465}, [3] = {1068206320, 3551852690}, [4] = {1752923465, 3551852690}}, slot_glyphs = {[0] = {1558127238, 3981365625}, [1] = {1752923465, 1331678204}, [2] = {3551852690, 1227197834}, [3] = {1503903253, 1163009234}, [6] = {2017097843, 584548338}}, at = {1700, 262}, tile = 40, gap = 6, key_scale = 0.7, key_offset = {0, 0}}, own_passive_card = {page_type = 3, origin = {1260, 922}, top_left = {-275, 210}, panel_off = -4000, face_at = {84, 104}, face_size = 182, elements = 4, default_frame = 1, crest_alpha = 1.0, min_priority = 322, over_page = 2, value_at = {257, 30}, value_cell_centre = {0, 30}, value_over_window = 1, value_colour = "[CWG]", lineup_slots = 29, last_starter = 10, fit = {width = 540, min_squeeze = 0.8, base_size = 32, unit_px = 16, style = "fs_28_b_cc_2d0_001_sclw", sizes = {{px = 28, style = "fs_28_b_cc_2d0_001_sclw"}, {px = 22, style = "fs_22_b_cc_2d0_001_sclw"}}}, levels = {left = 1175, right = 1905, max_rows = 3, over_window = 1, header = {icon = {1175, 714, 36}, icon_inset = 2, name = {1219, 732, 686}, underline = {1219, 752, 686, 4}}, bars = {top = 760, height = 34, gap = 18, icon = 24, icon_dx = -22, count_w = 70, count_dx = 16}, effect_y = 810, columns = {gap = 20, title_y = 836, row_y = 862, row_pitch = 22, result_w = 100, pad = 6}, styles = {name = "fs_28_b_lc_2d0_001", count = "fs_28_w_cc_2d0_001_sclw", effect = "fs_22_b_cc_2d0_001_sclw", title = "fs_22_b_cc_2d0_001_sclw", condition = "fs_22_k_lc_2d0_001_nr_sclw", result = "fs_22_b_cc_2d0_001_sclw"}, colours = {effect_on = "[CG]", effect_off = "[CWG]", count_off = "[CWG]", up = "[CG]", down = "[CR]"}, cell = {left = -75, top = 43, height = 30}}}, stat_radar = {styles = {2612831244, 45479350, 563832214, 1261127012}, compare_style = 45479350, arrow_nodes = {1597519943, 1233172029}, node_visible = 2158717427, number_anim_off = 551395392, hint_flag = 4269854526}, segments = {overlay = 8, base = 958588563, trained = 485930014, gain = 2053649693}}
+VictoryRoadDeluxe.PLAYER_PAGE_HOST = {name = "personal_plate_menu", plate = 1844915256, status = 730911947, graph = 1572892955, radar = 3868632847, pages = true, universe = true, menu = 1427722143, screen_layers = {327872979, 3304757871, 2583988012, 3940551764, 260176921, 1636708520, 3377125148, 1981276868, 879225579, 2974981519, 3058397281, 4104626698, 3931496356, 2807157095}, luck_rows = {soccer = {4047450161, 3839308931}, rpg = {919387844, 1942683662}}, rpg_plate_type = 2, passives = {sub_pages = {{0, 1, 2}, {3, 4}}, rows_y = {{815}, {770, 862}, {742, 808, 874}}, scale = {1.0, 1.0, 0.7}, wide = {0, 0, 790}, centre_x = 1452, attach = {x0 = 1495, pitch = 140, y = 880}, key_glyph = "<CMD_FUNC6>", sound = 2500047763, dot_x = {1622, 1650}, key_rect = {1708, 893, 44, 54}}, forms = {pages = {0, 1, 3, 5, 6}, miximax_forms = {1, 3}, badge = 1981276868, badge_traces = {1755631210, 530841340, 2259332934}, key_plate_instance = 2, key_plate = 2948553194, key_glyph = 879225579, key_nodes = {glyph = 950238781, text = 378156699, plate = 3491851413}, key_text_x = 102, fallback_glyph = "<CMD_FUNC6>", glyphs = {[0] = {1738471359}, [1] = {3551852690}, [2] = {1752923465}, [3] = {1068206320, 3551852690}, [4] = {1752923465, 3551852690}}, at = {1700, 262}, tile = 40, gap = 6, key_scale = 0.7, key_offset = {0, 0}}, own_passive_card = {page_type = 3, origin = {1260, 922}, top_left = {-275, 210}, panel_off = -4000, face_at = {84, 104}, face_size = 182, elements = 4, default_frame = 1, crest_alpha = 1.0, min_priority = 322, over_page = 2, value_at = {257, 30}, value_cell_centre = {0, 30}, value_over_window = 1, value_colour = "[CWG]", lineup_slots = 29, last_starter = 10, fit = {width = 540, min_squeeze = 0.8, base_size = 32, unit_px = 16, style = "fs_28_b_cc_2d0_001_sclw", sizes = {{px = 28, style = "fs_28_b_cc_2d0_001_sclw"}, {px = 22, style = "fs_22_b_cc_2d0_001_sclw"}}}, levels = {left = 1175, right = 1905, max_rows = 3, over_window = 1, header = {icon = {1175, 714, 36}, icon_inset = 2, name = {1219, 732, 686}, underline = {1219, 752, 686, 4}}, bars = {top = 760, height = 34, gap = 18, icon = 24, icon_dx = -22, count_w = 70, count_dx = 16}, effect_y = 810, columns = {gap = 20, title_y = 836, row_y = 862, row_pitch = 22, result_w = 100, pad = 6}, styles = {name = "fs_28_b_lc_2d0_001", count = "fs_28_w_cc_2d0_001_sclw", effect = "fs_22_b_cc_2d0_001_sclw", title = "fs_22_b_cc_2d0_001_sclw", condition = "fs_22_k_lc_2d0_001_nr_sclw", result = "fs_22_b_cc_2d0_001_sclw"}, colours = {effect_on = "[CG]", effect_off = "[CWG]", count_off = "[CWG]", up = "[CG]", down = "[CR]"}, cell = {left = -75, top = 43, height = 30}}}, stat_radar = {styles = {2612831244, 45479350, 563832214, 1261127012}, compare_style = 45479350, arrow_nodes = {1597519943, 1233172029}, node_visible = 2158717427, number_anim_off = 551395392, hint_flag = 4269854526}, segments = {overlay = 8, base = 958588563, trained = 485930014, gain = 2053649693}}
 -- No engine call while the chunk loads.
--- The page's loader.log lines (VRFW.logger, made at the first line).
-local common_logger = nil
-local function CommonLog(...)
-  common_logger = common_logger or VRFW.logger.new("VictoryRoadDeluxe")
-  common_logger(...)
-end
+-- The page's loader.log lines (VRFW.logger).
+local CommonLog = VRFW.logger.new("VictoryRoadDeluxe")
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 if VictoryRoadDeluxe.PLATE_PAGES == nil then
   VictoryRoadDeluxe.PLATE_PAGES = true            -- false: no PERFIL / ATRIBUTOS pages (ATRIBUTOS = radar + moves)
@@ -85,9 +81,9 @@ function VictoryRoadDeluxe.player_page_pointer_page(target, dir, bank)
   local ok, err = true, nil
   if type(OnFunction) == "function" then
     if bank == true then
-      ok, err = pcall(OnFunction, 3959000859, right and 70193212 --[[next]] or 3168962645 --[[prev]])
+      ok, err = pcall(OnFunction, 3959000859, right and 70193212 or 3168962645)
     else
-      ok, err = pcall(OnFunction, right and 3033167124 --[[right]] or 2053629800 --[[left]])
+      ok, err = pcall(OnFunction, right and 3033167124 or 2053629800)
     end
   end
   if P ~= nil then
@@ -102,8 +98,8 @@ end
 VictoryRoadDeluxe.PLAYER_PAGE_FANTASY_MOVES = VictoryRoadDeluxe.PLAYER_PAGE_FANTASY_MOVES or {}
 do
   local F = VictoryRoadDeluxe.PLAYER_PAGE_FANTASY_MOVES
-  F.GET_SKILL = 903078840               -- (charaStHdl, list position 0..5) -> move (save skill_list)
-  F.LEARNABLE = 3475351727              -- (charaStHdl) -> ok, {move per slot}, {unlock level per slot}
+  F.GET_SKILL = VRFW.commands.CHARA_EQUIPPED_SKILL               -- (charaStHdl, list position 0..5) -> move (save skill_list)
+  F.LEARNABLE = VRFW.commands.LEARNABLE_SKILLS              -- (charaStHdl) -> ok, {move per slot}, {unlock level per slot}
   F.SKILL_INFO = 2580586398             -- (move, 9) -> ok, category (8 = an aura)
   F.ROW_COUNT = 6
   F.SKILL_SET = 640242939
@@ -345,95 +341,144 @@ do
     end
   end, {id = "VictoryRoadDeluxe.player_page_grade"})
 
+  -- A fill pass: one or more row fills run together (a single row fill, or the six of UpdateFormationCharaSkill). Inside
+  -- it the six rows of a card are worked out once (F.pass_rows) and the parameters the rows and the plate member read are
+  -- asked once (VRFW.param.held). Until 2026-12-03 every row fill worked out all six rows again, each with six move reads
+  -- and the plate member's parameter reads behind every one (owner log 2026-12-03 09:43, Player Bank: 896 parameter
+  -- reads in one frame from 122_plate_member). A swap (CMND_SET_SKILL) inside a pass drops the kept rows.
+  F.pass = nil
+  function F.in_pass(fn, ...)
+    if F.pass ~= nil then
+      return fn(...)
+    end
+    F.pass = {rows = {}}
+    local r = table.pack(pcall(VRFW.param.held, fn, ...))
+    F.pass = nil
+    if not r[1] then
+      error(r[2], 0)
+    end
+    return table.unpack(r, 2, r.n)
+  end
+  -- The six rows of card `card`: kept for the running fill pass (a row source answering for one focused row, F.raw_call,
+  -- is never kept).
+  function F.pass_rows(call, card)
+    local pass = F.pass
+    if pass == nil or F.raw_call ~= nil then
+      return F.rows(F.raw_call or call, card)
+    end
+    local rows = pass.rows[card]
+    if rows == nil then
+      rows = F.rows(call, card)
+      pass.rows[card] = rows
+    end
+    return rows
+  end
+  -- A move written into a card's list: the rows kept by the running pass are worked out again.
+  function F.rows_changed()
+    if F.pass ~= nil then
+      F.pass.rows = {}
+    end
+  end
+
+  local function FillRow(orig, hdl, slot, ...)
+    local call = funcLuaCommand
+    local card = F.card(hdl)
+    if card == nil then
+      F.shown[slot] = nil
+      return orig(hdl, slot, ...)
+    end
+    local okRows, rows = pcall(F.pass_rows, call, card)
+    if not okRows or type(rows) ~= "table" then
+      if not F.rows_failed then
+        F.rows_failed = true
+        CommonLog("PlayerPage fantasy moves: no rows, left empty", tostring(rows))
+      end
+      rows = {}
+    end
+    local row = rows[slot + 1] or {move = 0}
+    local move = row.move
+    local need = 0
+    if F.row_locked(row) and row.lock.move ~= 0 and not IsAura(call, row.lock.move) then
+      move, need = row.lock.move, row.lock.level
+    end
+    F.shown[slot] = {hdl = card, move = move, slot = row.slot or slot}
+    local learnable = nil
+    if need > 0 then
+      local moves, levels = {}, {}
+      for i = 1, F.ROW_COUNT do
+        moves[i] = 0
+        levels[i] = 0
+      end
+      moves[slot + 1] = move
+      levels[slot + 1] = need
+      learnable = {moves, levels}
+    end
+    -- The retail fill reads this row's move and its learn level from the projected list.
+    local status = VRFW.commands.CHARA_STATUS
+    local learn_level = VRFW.commands.VRFW_CHARACTER_LEARN_LEVEL
+    local function answer(nxt, cmd, a, b, ...)
+      if a == card then
+        -- A row of the whole set answers its own learn level, 0 for a move the owner has learned.
+        if cmd == learn_level and row.set == true and move ~= 0 and VRFW.ids.unsigned(b) == move then
+          local _, level = nxt(cmd, a, b, ...)
+          return need, level
+        end
+        if cmd == F.GET_SKILL and b == slot then
+          return need > 0 and 0 or move
+        end
+        if cmd == F.LEARNABLE then
+          if learnable ~= nil then
+            return true, learnable[1], learnable[2]
+          end
+          return false
+        end
+        -- A closed slot keeps its padlock on every character, staff included.
+        if cmd == status and b == F.STATUS_LOCK_GATE and need > 0 then
+          return 0
+        end
+        -- A move not learned yet keeps its padlock on a player drawn at or past its level (a view screen's level cap).
+        if cmd == status and b == F.STATUS_LEVEL and need > 0 then
+          local level = nxt(cmd, a, b, ...)
+          if type(level) == "number" and level >= need then
+            return need - 1
+          end
+          return level
+        end
+      end
+      return nxt(cmd, a, b, ...)
+    end
+    F.grade_row = {card = card, slot = slot, position = row.position}
+    local answered = {[F.GET_SKILL] = answer, [F.LEARNABLE] = answer}
+    if status ~= nil then
+      answered[status] = answer
+    end
+    if learn_level ~= nil and row.set == true then
+      answered[learn_level] = answer
+    end
+    local ok, r1, r2, r3 = pcall(VRFW.host.with_commands, answered, orig, hdl, slot, ...)
+    F.grade_row = nil
+    if not ok then
+      CommonLog("PlayerPage fantasy moves: row fill failed, left empty", tostring(r1))
+      return 0
+    end
+    return r1, r2, r3
+  end
+
   VRFW.host.wrap("SetupPersonalPlateCharaSkillItem", function(orig)
     return function(hdl, slot, ...)
       if type(hdl) ~= "number" or hdl == 0 or type(slot) ~= "number" or slot < 0 or slot >= F.ROW_COUNT
           or type(funcLuaCommand) ~= "function" then
         return orig(hdl, slot, ...)
       end
-      local call = funcLuaCommand
-      local card = F.card(hdl)
-      if card == nil then
-        F.shown[slot] = nil
-        return orig(hdl, slot, ...)
-      end
-      local okRows, rows = pcall(F.rows, F.raw_call or call, card)
-      if not okRows or type(rows) ~= "table" then
-        if not F.rows_failed then
-          F.rows_failed = true
-          CommonLog("PlayerPage fantasy moves: no rows, left empty", tostring(rows))
-        end
-        rows = {}
-      end
-      local row = rows[slot + 1] or {move = 0}
-      local move = row.move
-      local need = 0
-      if F.row_locked(row) and row.lock.move ~= 0 and not IsAura(call, row.lock.move) then
-        move, need = row.lock.move, row.lock.level
-      end
-      F.shown[slot] = {hdl = card, move = move, slot = row.slot or slot}
-      local learnable = nil
-      if need > 0 then
-        local moves, levels = {}, {}
-        for i = 1, F.ROW_COUNT do
-          moves[i] = 0
-          levels[i] = 0
-        end
-        moves[slot + 1] = move
-        levels[slot + 1] = need
-        learnable = {moves, levels}
-      end
-      -- The retail fill reads this row's move and its learn level from the projected list.
-      local status = VRFW.commands.CHARA_STATUS
-      local learn_level = VRFW.commands.VRFW_CHARACTER_LEARN_LEVEL
-      local function answer(nxt, cmd, a, b, ...)
-        if a == card then
-          -- A row of the whole set answers its own learn level, 0 for a move the owner has learned.
-          if cmd == learn_level and row.set == true and move ~= 0 and VRFW.ids.unsigned(b) == move then
-            local _, level = nxt(cmd, a, b, ...)
-            return need, level
-          end
-          if cmd == F.GET_SKILL and b == slot then
-            return need > 0 and 0 or move
-          end
-          if cmd == F.LEARNABLE then
-            if learnable ~= nil then
-              return true, learnable[1], learnable[2]
-            end
-            return false
-          end
-          -- A closed slot keeps its padlock on every character, staff included.
-          if cmd == status and b == F.STATUS_LOCK_GATE and need > 0 then
-            return 0
-          end
-          -- A move not learned yet keeps its padlock on a player drawn at or past its level (a view screen's level cap).
-          if cmd == status and b == F.STATUS_LEVEL and need > 0 then
-            local level = nxt(cmd, a, b, ...)
-            if type(level) == "number" and level >= need then
-              return need - 1
-            end
-            return level
-          end
-        end
-        return nxt(cmd, a, b, ...)
-      end
-      F.grade_row = {card = card, slot = slot, position = row.position}
-      local answered = {[F.GET_SKILL] = answer, [F.LEARNABLE] = answer}
-      if status ~= nil then
-        answered[status] = answer
-      end
-      if learn_level ~= nil and row.set == true then
-        answered[learn_level] = answer
-      end
-      local ok, r1, r2, r3 = pcall(VRFW.host.with_commands, answered, orig, hdl, slot, ...)
-      F.grade_row = nil
-      if not ok then
-        CommonLog("PlayerPage fantasy moves: row fill failed, left empty", tostring(r1))
-        return 0
-      end
-      return r1, r2, r3
+      return F.in_pass(FillRow, orig, hdl, slot, ...)
     end
   end)
+  -- The six row fills of a player or page change share one pass (a menu without this function is left alone).
+  VRFW.host.wrap("UpdateFormationCharaSkill", function(orig)
+    return function(...)
+      return F.in_pass(orig, ...)
+    end
+  end, {id = "VictoryRoadDeluxe.player_page_fill_pass"})
 
   -- The retail focus of a move row reads the move of the focused instance from the list.
   F.shown = F.shown or {}
@@ -456,7 +501,6 @@ do
   F.AI_USE_SET = 139872667              -- (charaStHdl, list position, allowed): writes the save
   F.SET_SKILL = 2394267160              -- (charaStHdl, move, list position): swap, writes the save
   F.LIST_POSITION_OF = 26437624
-  F.FOCUSED_INSTANCE = 2603265800       -- menu command (layer) -> focused instance
   F.AI_TOGGLE_FUNCTION = 2941571381     -- OnFunctionCommon id of the AI-use toggle
   F.DETAIL_PAGE_FUNCTION = 678847225    -- OnFunctionCommon id of the move detail's next page
   F.PLAY_SOUND = 1917805374
@@ -484,8 +528,7 @@ do
     if type(funcLuaMenuCommand) ~= "function" then
       return nil
     end
-    local instance = VRFW.host.menu_command(F.FOCUSED_INSTANCE, layer)
-    return (type(instance) == "number") and instance or nil
+    return VRFW.focus.get(layer)
   end
 
   -- While a projected row runs, the AI-use toggle is hidden for a move with no list position.
@@ -592,7 +635,9 @@ do
           VRFW.host.command(F.PLAY_SOUND, F.CANNOT_SOUND)
           return false
         end
-        return nxt(cmd, card, move, target.position, ...)
+        local results = table.pack(nxt(cmd, card, move, target.position, ...))
+        F.rows_changed()
+        return table.unpack(results, 1, results.n)
       end
       return VRFW.host.with_commands({[F.SET_SKILL] = swap}, orig, a1, a2, ...)
     end
@@ -655,6 +700,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local wrapped = make(orig)
       return function(...)
         G.layoutDue = true                 -- the screen set up, opened, closed, focused or changed something
+        G.dueBy = name
         return wrapped(...)
       end
     end, {level = 2})
@@ -671,7 +717,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.RADAR = G.H.radar                    -- the radar polygon layer
   G.EXTRA = 1008264200   -- the Luck axis label layer
   G.NUM = 732343773                      -- soccer11_06_p1_formation_status_graph_param_num
-  G.CHART_NUMBERS = {style = 2612831244, gain_style = 563832214, luck = 7, luck_arrows = {1180371782, 3746716412, 2824170090, 1539293697, 3266745275, 3048317741, 2576032421, 8549151, 2005222281, 2221927394, 493271640, 1784777422}, label_group = 3659653428, label_colour = {0.0784313725490196, 0.29411764705882354, 0.5098039215686274}, ink = "text", stats = {words = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, icons = {kick = "01", control = "02", technique = "03", intelligence = "04", pressure = "05", physical = "06", agility = "07"}, icon_atlas = 2077180352, icon_sprite = "victoryroaddeluxe_item_card_stat%s"}, rows = {icon_x = 0, icon_size = 24, gauge_x = 148, gauge_w = 156, gauge_h = 28, icon_mesh = 3653430537, icon_slot = 1677943612, talent = {sprite = 591388682, height = 28}}}      -- the numbers' style and the Luck axis (player_page_layout.toml [chart_numbers])
+  G.CHART_NUMBERS = {style = 2612831244, gain_style = 563832214, luck = 7, luck_arrows = {1180371782, 3746716412, 2824170090, 1539293697, 3266745275, 3048317741, 2576032421, 8549151, 2005222281, 2221927394, 493271640, 1784777422}, label_group = 3659653428, label_colour = {0.0784313725490196, 0.29411764705882354, 0.5098039215686274}, ink = "text", stats = {words = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, icons = {kick = "01", control = "02", technique = "03", intelligence = "04", pressure = "05", physical = "06", agility = "07"}, icon_atlas = 2077180352, icon_sprite = "victoryroaddeluxe_item_card_stat%s", luck = {stat = 8, atlas = 2138298518, sprite = 3513789197, plain_sprite = 608786871}}, rows = {icon_x = 0, icon_size = 24, gauge_x = 148, gauge_w = 156, gauge_h = 28, icon_mesh = 3653430537, icon_slot = 1677943612, talent = {sprite = 591388682, height = 28}}}      -- the numbers' style and the Luck axis (player_page_layout.toml [chart_numbers])
   if G.H.pages == false then
     -- The chart is the added layer victoryroaddeluxe_page_chart (placed by G.host_chart).
     G.GRAPH = 3440363495
@@ -730,7 +776,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.SK_HIDE_MESH = {4282364172, 559600405, 1206374040, 148027488}
   G.SK_HIDE_NODE = {4081284803, 2244819350}
   G.SK_TEXT = 3359986143
-  G.FOCUS_ACTIVE, G.FOCUS_IDX = 102308320, 2603265800
+  G.FOCUS_ACTIVE = 102308320
   G.SP_FRAME = 538967808
   -- The mod's own page atlas (Interface/Images/PlayerPage/image.toml).
   G.TX_OWN = VRFW.crc32("#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx")
@@ -742,15 +788,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     411020087}
   G.GROUP_ROW = {0, 1, 3, 5, 6, 4, 2, 7}
   G.STAT = {0, 2, 5, 6, 4, 3, 1, 8}
-  local C = {OPEN = 629267548, IS_OPEN = 2640875187, LOADING = 3057768039, VIS = 711242136,
+  local C = {LOADING = 3057768039, VIS = 711242136,
     IS_VIS = 1262717583, POS = 1389957207, SCALE = 3778714801, MESH = 3405944500, TRACE = 1774843228,
-    RATE_INIT = 541357333, RATE = 1595998683, TEXT_VIS = 1505208242,
-    SET_TEXT = 1083631230, NODE_POS = 2575768773, NODE_SCALE = 2885415772}
-  -- The page's loader.log lines (VRFW.logger, made at the first line).
-  local function Log(...)
-    G.logger = G.logger or VRFW.logger.new("VictoryRoadDeluxe")
-    G.logger(...)
-  end
+    RATE_INIT = VRFW.commands.GROUP_RESET, RATE = VRFW.commands.GROUP_RATE, TEXT_VIS = 1505208242,
+    SET_TEXT = 1083631230, NODE_POS = VRFW.commands.NODE_POSITION, NODE_SCALE = VRFW.commands.NODE_SIZE}
+  -- The page's loader.log lines (VRFW.logger).
+  local Log = VRFW.logger.new("VictoryRoadDeluxe")
   G.ptype = G.ptype or nil
   G.vals = G.vals or nil
   G.ready = G.ready or {}
@@ -820,19 +863,125 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return a, b
   end
 
-  -- Returns whether a layer that this block opens is ready.
+  -- The layers the screen opens for this block (the host's `screen_layers`, default group flags) are open whenever their
+  -- group is and closed with the screen: a layer opened by hand was outside the screen's close and held the closing
+  -- screen for ever (free match list, 2026-12-04). An instance the block has not used is hidden: VRFW.paint hides it at
+  -- its setup (the item card's layers hide themselves, parts/item_card_layers.lua). Ready shows an instance at its first
+  -- use, as the open by hand did; the host's close hides the used ones again (G.host_close_ours).
+  G.SCREEN = {}                           -- layer -> true for the host's screen_layers
+  G.PAINTED = {}                          -- layer -> true for those VRFW.paint hides (not the item card's)
+  G.used = G.used or {}                   -- layer -> { [instance] = true } of every instance Ready used
+  local painted = {}
+  local self_hidden = {}
+  for _, l in ipairs(G.H.self_hidden_layers or {}) do
+    self_hidden[l] = true
+  end
+  for _, l in ipairs(G.H.screen_layers or {}) do
+    G.SCREEN[l] = true
+    if not self_hidden[l] then
+      G.PAINTED[l] = true
+      painted[#painted + 1] = l
+    end
+  end
+  VRFW.paint.hidden(painted)
+  -- True while instance k of layer l is open and, for a screen layer of the block, used by it (an unused one is hidden).
+  local function Opened(l, k)
+    if G.SCREEN[l] and not (G.used[l] ~= nil and G.used[l][k or 0]) then
+      return false
+    end
+    return VRFW.host.layers.open(l, k) == true
+  end
+  -- Every setup of a screen layer's instance puts the layout's defaults back: what the block drew on it is drawn again
+  -- (its parts' marks of a done draw go, G.on_screen_setup) by the next layout pass.
+  G.on_screen_setup = G.on_screen_setup or {}
+  -- The page's first paint after each open: one loader.log line with the frames from the page's setup or open to the
+  -- first complete layout pass and what the passes between waited on (owner 2026-12-05: the panel showed the game's
+  -- template rows for a moment). G.visit lives from the page's setup or open to that line.
+  G.VISIT_WAITS_MAX = 8
+  function G.visit_start(by)
+    if G.H.pages and G.visit == nil then
+      G.visit = {start = G.frameSteps or 0, by = by, waits = {}, seen = {}, passes = 0}
+    end
+  end
+  function G.visit_wait(why)
+    local v = G.visit
+    if v ~= nil and not v.seen[why] and #v.waits < G.VISIT_WAITS_MAX then
+      v.seen[why] = true
+      v.waits[#v.waits + 1] = (G.frameSteps or 0) - v.start .. ":" .. why
+    end
+  end
+  -- After a layout pass: the reasons it was not the page's complete paint, or the line once it was.
+  function G.visit_pass()
+    local v = G.visit
+    if v == nil then
+      return
+    end
+    v.passes = v.passes + 1
+    if not On() then
+      G.visit_wait("pages off")
+    elseif G.ptype == nil then
+      G.visit_wait("page type")
+    elseif G.pageShown ~= true then
+      G.visit_wait("page hidden")
+    elseif not G.layoutDue then
+      G.visit = nil
+      Log("PlayerPage first paint", "frames", (G.frameSteps or 0) - v.start, "from", v.by, "passes", v.passes,
+        "page", tostring(G.ptype), "refills", v.refills or 0, "waited", #v.waits > 0 and table.concat(v.waits, " ") or "nothing")
+    end
+  end
+  VRFW.paint.every("VictoryRoadDeluxe.player_page.screen_setup", function(layer, inst)
+    if layer == G.PAGE and inst == 0 then
+      G.visit_start("page setup")
+      G.pageFilled = false                -- a new page: its open waits for its first page change (G.fill_wait_opened)
+    end
+    if G.H.pages and On() then
+      G.hide_child_at_setup(layer, inst)  -- the layout's defaults never drawn: a page change shows it filled
+    end
+    if G.SCREEN[layer] and type(inst) == "number" and inst >= 0 and inst < 16 then
+      G.ready[layer * 16 + inst] = false
+      G.layoutDue = true
+      for _, fn in pairs(G.on_screen_setup) do
+        pcall(fn, layer, inst)
+      end
+    end
+  end)
+  -- The page's own setup marks: the slant as at its open, a bar may show before its next draw, the form badge hides
+  -- again off the form pages.
+  G.on_screen_setup.page = function(layer, inst)
+    if layer == G.SLANT then
+      G.slant_opened(inst)
+    end
+    if layer == G.BAR then
+      G.barsHidden = false
+    end
+    G.fb_opened(layer)
+  end
+  -- Returns whether a layer instance the block draws is open and loaded; a screen layer's instance is shown at its first
+  -- use. An instance the screen has not opened yet answers false: its setup marks the layout due.
   local function Ready(l, k)
     if G.hostShut then
-      return false                         -- the host menu is closing, nothing of ours (re)opened
+      return false                         -- the host menu is closing, nothing of ours shown again
     end
-    if Cmd(C.IS_OPEN, l, k) ~= true then
+    if G.SCREEN[l] then
+      G.used[l] = G.used[l] or {}
+      if not G.used[l][k] then
+        G.used[l][k] = true
+        if l == G.BAR then
+          G.barsHidden = false             -- a bar shown may show before its first draw
+        end
+        if G.PAINTED[l] then
+          VRFW.paint.show(l, k, true)      -- an item card layer is shown by its own draw
+        end
+      end
+    end
+    if VRFW.host.layers.open(l, k) ~= true then
       G.ready[l * 16 + k] = false
-      Cmd(C.OPEN, l, k)
-      G.layoutWaits = true                 -- asked again next frame, until the layer is open and loaded
+      G.visit_wait(string.format("not open %08X/%d", l, k))
       return false
     end
     if Cmd(C.LOADING, l) == true then
       G.layoutWaits = true
+      G.visit_wait(string.format("loading %08X", l))
       return false
     end
     return true
@@ -853,9 +1002,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if not Exists(G.BAND) or not Exists(G.PAGE) then
       return
     end
-    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Cmd(C.IS_OPEN, G.PAGE, 0) == true
+    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Opened(G.PAGE, 0) == true
     if not up then
-      if Cmd(C.IS_OPEN, G.BAND, 0) == true then
+      if Opened(G.BAND, 0) == true then
         Cmd(C.VIS, G.BAND, 0, false)
       end
       return
@@ -892,7 +1041,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     Cmd(C.VIS, G.BAND, 0, true)
     -- the retail portrait frame _icon_chr_status_base01 is hidden at every layout pass (the row shows no miniface)
     Cmd(C.MESH, G.PAGE, G.M_PORTRAIT, false, 0)
-    if Exists(G.PLATE) and Cmd(C.IS_OPEN, G.PLATE, 0) == true then
+    if Exists(G.PLATE) and Opened(G.PLATE, 0) == true then
       Cmd(C.MESH, G.PLATE, G.M_PORTRAIT, false, 0)
     end
     -- the page's own band / box (not drawn in the drawType-1 pass anyway) and its radar plates stay off
@@ -929,7 +1078,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   -- the player of the header plate on the slant copy (its rarity / position colours come with it)
   function G.slant_fill()
-    if G.hdl == nil or not Exists(G.SLANT) or Cmd(C.IS_OPEN, G.SLANT, 0) ~= true
+    if G.hdl == nil or not Exists(G.SLANT) or Opened(G.SLANT, 0) ~= true
         or type(UpdateCharaStatusPlateInfoByCharaStHdl) ~= "function" or type(VRFW.ui_plates) ~= "table" then
       return
     end
@@ -945,9 +1094,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if not Exists(G.SLANT) or not Exists(G.PAGE) or type(VRFW.ui_plates) ~= "table" then
       return
     end
-    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Cmd(C.IS_OPEN, G.PAGE, 0) == true
+    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Opened(G.PAGE, 0) == true
     if not up then
-      if Cmd(C.IS_OPEN, G.SLANT, 0) == true then
+      if Opened(G.SLANT, 0) == true then
         Cmd(C.VIS, G.SLANT, 0, false)
       end
       return
@@ -995,11 +1144,13 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end
 
   function G.dots()
+    G.ptrPages = nil                       -- a page change: the pointer reads the pages again if no dots are drawn
     if not On() or G.ptype == nil or not Exists(G.STATUS) then
       return
     end
     local lit = G.slot(G.ptype)
     local pages = G.slot_pages()
+    G.ptrPages = pages                     -- the pointer's dot zones are the dots drawn here (parts/pointer.lua)
     for i = 1, 6 do
       local on = pages[i] ~= nil
       Cmd(C.MESH, G.STATUS, G.DOT_OFF[i], on, 0)
@@ -1020,7 +1171,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       G.dotShift = shift
       G.dot_place(G.STATUS, shift)
       for k = 0, 1 do
-        if Exists(G.DOTS) and G.ready[G.DOTS * 16 + k] and Cmd(C.IS_OPEN, G.DOTS, k) == true then
+        if Exists(G.DOTS) and G.ready[G.DOTS * 16 + k] and Opened(G.DOTS, k) == true then
           Cmd(C.POS, G.DOTS, G.DOT_X[k + 1] + shift - 1362 - 1358, 540 + 34, 0, k)
         end
       end
@@ -1030,7 +1181,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     for k = 0, 1 do
       if not up then
-        if Cmd(C.IS_OPEN, G.DOTS, k) == true then
+        if Opened(G.DOTS, k) == true then
           Cmd(C.VIS, G.DOTS, k, false)
         end
       elseif Ready(G.DOTS, k) then
@@ -1075,9 +1226,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if not Exists(G.TAG) or not Exists(G.PAGE) or type(VRFW.ui_plates) ~= "table" then
       return
     end
-    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Cmd(C.IS_OPEN, G.PAGE, 0) == true
+    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Opened(G.PAGE, 0) == true
     if not up then
-      if Cmd(C.IS_OPEN, G.TAG, 0) == true then
+      if Opened(G.TAG, 0) == true then
         Cmd(C.VIS, G.TAG, 0, false)
       end
       return
@@ -1133,12 +1284,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end
 
   function G.type_tag_hide()
-    if Exists(G.TTAG) and Cmd(C.IS_OPEN, G.TTAG, 0) == true then
+    if Exists(G.TTAG) and Opened(G.TTAG, 0) == true then
       Cmd(C.VIS, G.TTAG, 0, false)
     end
     if Exists(G.TICON) then
       for i = 0, G.TT_BOX.max - 1 do
-        if Cmd(C.IS_OPEN, G.TICON, i) == true then
+        if Opened(G.TICON, i) == true then
           Cmd(C.VIS, G.TICON, i, false)
         end
       end
@@ -1171,7 +1322,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if not On() or not Exists(L) or not Exists(I) or not Exists(G.PAGE) then
       return
     end
-    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Cmd(C.IS_OPEN, G.PAGE, 0) == true
+    local up = Cmd(C.IS_VIS, G.PAGE, 0) == true and Opened(G.PAGE, 0) == true
     local icons = G.ttIcons or {}
     if not up or #icons == 0 or G.in_office() then
       G.type_tag_hide()
@@ -1193,7 +1344,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       end
     end
     for i = 0, G.TT_BOX.max - 1 do
-      if not G.ready[I * 16 + i] and Cmd(C.IS_OPEN, I, i) == true then
+      if not G.ready[I * 16 + i] and Opened(I, i) == true then
         G.ready[I * 16 + i] = true
         Cmd(C.TRACE, G.PAGE, 0, G.TICON_TRACE[i], true)
         for _, m in ipairs({G.N_TOP, G.N_SIDE, 2043683848}) do
@@ -1217,7 +1368,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         if i < n then
           local x = G.TT_X + (b.pad + run / 2 + i * (b.icon + b.gap)) * sc
           G.type_tag_place(I, i, icons[i + 1], x, bottom - (b.h + b.icon) / 2 * sc, b.icon * sc, b.icon * sc)
-        elseif Cmd(C.IS_OPEN, I, i) == true then
+        elseif Opened(I, i) == true then
           Cmd(C.VIS, I, i, false)
         end
       end
@@ -1225,6 +1376,13 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     Cmd(C.VIS, L, 0, true)
     for i = 0, #icons - 1 do
       Cmd(C.VIS, I, i, true)
+    end
+  end
+
+  -- A setup of the type tag's layers puts their defaults back: the tag is placed again.
+  G.on_screen_setup.type_tag = function(layer)
+    if layer == G.TTAG or layer == G.TICON then
+      G.ttShown = nil
     end
   end
 
@@ -1240,31 +1398,49 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   G.SK_AT_DMY = 365666709
   G.GRAPH_NUM = 732343773                -- soccer11_06_p1_formation_status_graph_param_num
   function G.moves_layout(status, rows)
-    local s = G.MOVE_K
     for k = 1, 3 do
-      local gx, gy = G.GROUP_AT[k][1], G.GROUP_AT[k][2]
       -- Places the badge.
-      local X0, Y0 = G.BADGE_X, -(gy + G.BADGE_CY)
+      local X0, Y0 = G.BADGE_X, -(G.GROUP_AT[k][2] + G.BADGE_CY)
       Cmd(C.NODE_POS, status, 0, G.SLOT_NODES[k], 0, X0 - 1358)
       Cmd(C.NODE_POS, status, 0, G.SLOT_NODES[k], 1, Y0 + 540)
       Cmd(C.NODE_SCALE, status, 0, G.M_BADGE[k], G.BADGE[1], G.BADGE[2])
       Cmd(C.NODE_POS, status, 0, G.M_BADGE[k], 1, G.BADGE[2] / 2)
       for j = 0, 1 do
         local i = (k - 1) * 2 + j
-        local Ax, Ay = X0 + 302, Y0 + (j == 0 and 31 or -31)        -- the row's attach locator (world, y up)
-        local tx, ty = gx + G.PLATE_DX + G.PLATE_DX2 * j, -(gy + 2)   -- the plate's top-left (world, y up)
-        local px, py = tx - Ax - s * (-267), ty - Ay - s * 34
         for _, l in ipairs(rows) do
-          if Exists(l) and Cmd(C.IS_OPEN, l, i) == true then
-            Cmd(C.SCALE, l, s, s, 1, i)
-            Cmd(C.POS, l, px, py, 0, i)
-          end
-        end
-        if Exists(rows[1]) and Cmd(C.IS_OPEN, rows[1], i) == true then
-          Cmd(C.MESH, rows[1], G.SK_AT_DMY, false, i)
+          G.moves_place(l, i, l == rows[1])
         end
       end
     end
+  end
+
+  -- Places move row instance i (0-5: row k = floor(i / 2) + 1, plate j = i % 2) of layer l at its plate on the page; `first`:
+  -- l is the move layer whose attach dummy mesh hides.
+  function G.moves_place(l, i, first)
+    if not Exists(l) or not Opened(l, i) then
+      return
+    end
+    local s, k, j = G.MOVE_K, math.floor(i / 2) + 1, i % 2
+    local gx, gy = G.GROUP_AT[k][1], G.GROUP_AT[k][2]
+    local X0, Y0 = G.BADGE_X, -(gy + G.BADGE_CY)
+    local Ax, Ay = X0 + 302, Y0 + (j == 0 and 31 or -31)        -- the row's attach locator (world, y up)
+    local tx, ty = gx + G.PLATE_DX + G.PLATE_DX2 * j, -(gy + 2)   -- the plate's top-left (world, y up)
+    local px, py = tx - Ax - s * (-267), ty - Ay - s * 34
+    Cmd(C.SCALE, l, s, s, 1, i)
+    Cmd(C.POS, l, px, py, 0, i)
+    if first then
+      Cmd(C.MESH, l, G.SK_AT_DMY, false, i)
+    end
+  end
+
+  -- A move row instance opened (OnOpenLayer of the move or blank row layer): with the page's moves laid out only that
+  -- instance is placed; the rest of the pass (badges, radar and bars hidden) is the layout's, which the open marks due.
+  -- Until 2026-12-03 every row open ran the whole pass: a dozen passes per player change (owner log, Player Bank).
+  function G.moves_opened(layer, inst)
+    if not G.movesOn or type(inst) ~= "number" or inst < 0 or inst > 5 then
+      return G.moves()
+    end
+    G.moves_place(layer, inst, layer == G.SKILL)
   end
 
   -- the retail column back (the status base's slot nodes and badges, the plates at their locators)
@@ -1277,7 +1453,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     for i = 0, 5 do
       for _, l in ipairs(rows) do
-        if Exists(l) and Cmd(C.IS_OPEN, l, i) == true then
+        if Exists(l) and Opened(l, i) == true then
           Cmd(C.POS, l, 0, 0, 0, i)
           Cmd(C.SCALE, l, 1, 1, 1, i)
         end
@@ -1299,7 +1475,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     if not G.movesOn then                  -- earlier states undone once
       for i = 0, 5 do
-        if Cmd(C.IS_OPEN, G.SKILL, i) == true then
+        if Opened(G.SKILL, i) == true then
           Cmd(C.NODE_POS, G.SKILL, i, G.SK_HIDE_NODE[1], 0, 0)
           Cmd(C.NODE_POS, G.SKILL, i, G.SK_HIDE_NODE[2], 0, 203)
           Cmd(C.TEXT_VIS, G.SKILL, G.SK_TEXT, true, i)
@@ -1319,8 +1495,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end
 
   -- On this page (instance 2r = left plate, 2r + 1 = right plate) LEFT / RIGHT = the other plate of the row, UP
-  G.NAV = {FOCUS_MARK = 1778826357, FOCUS_SET = 3466097042, PLAY_ANIME = 3781155141, FOCUS_ANIME = 2734777837,
-    ANIME_KIND = 973515837, ZONE = 855005857, GET_SKILL = 903078840, SOUND = 1917805374, CURSOR_SOUND = 2500047763,
+  G.NAV = {FOCUS_MARK = 1778826357, FOCUS_SET = VRFW.commands.FOCUS_MOVE, PLAY_ANIME = 3781155141, FOCUS_ANIME = 2734777837,
+    ANIME_KIND = 973515837, ZONE = 855005857, GET_SKILL = VRFW.commands.CHARA_EQUIPPED_SKILL, SOUND = 1917805374, CURSOR_SOUND = 2500047763,
     GHOST_FRAMES = 3, COLUMNS = 2, ROWS = 3,
     DIRECTION_TOKENS = {[3483715641] = "up", [906909014] = "up", [49409691] = "down", [2207386753] = "down",
       [1684642248] = "left", [3842669522] = "left", [1644353666] = "right", [2682339866] = "right"}}
@@ -1350,7 +1526,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end
 
   function G.nav_filled(i)
-    if i < 0 or i >= G.NAV.COLUMNS * G.NAV.ROWS or Cmd(C.IS_OPEN, G.SKILL, i) ~= true then
+    if i < 0 or i >= G.NAV.COLUMNS * G.NAV.ROWS or Opened(G.SKILL, i) ~= true then
       return false
     end
     local F = VictoryRoadDeluxe.PLAYER_PAGE_FANTASY_MOVES
@@ -1406,7 +1582,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     local N, S = G.NAV, G.nav
     S.busy, S.echo = true, false
     Cmd(N.FOCUS_MARK, G.SKILL, to, true)
-    if Cmd(G.FOCUS_IDX, G.SKILL) ~= to then
+    if VRFW.focus.get(G.SKILL) ~= to then
       Cmd(N.FOCUS_SET, G.SKILL, to)
     end
     if not S.echo and type(OnChangeFocus) == "function" then
@@ -1430,7 +1606,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if layer ~= G.SKILL or not G.nav_active() then
       return false
     end
-    local index = Cmd(G.FOCUS_IDX, G.SKILL)
+    local index = VRFW.focus.get(G.SKILL)
     local dir = G.NAV.DIRECTION_TOKENS[token]
     if dir == nil then
       dir = G.nav_direction()
@@ -1465,7 +1641,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       if g[2] <= 0 then
         S.ghost = nil
       end
-      if Cmd(G.FOCUS_IDX, G.SKILL) ~= g[1] then
+      if VRFW.focus.get(G.SKILL) ~= g[1] then
         G.nav_unfocus(g[1])
       else
         S.ghost = nil
@@ -1483,7 +1659,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       S.index, S.pending, S.handled, S.lastDir, S.expect = nil, nil, false, nil, nil
       return
     end
-    local current = Cmd(G.FOCUS_IDX, G.SKILL)
+    local current = VRFW.focus.get(G.SKILL)
     if type(current) ~= "number" then
       return
     end
@@ -1523,7 +1699,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     for i = 0, 5 do
       local shown = F.shown[i]
-      if shown ~= nil and Cmd(C.IS_OPEN, G.SKILL, i) == true then
+      if shown ~= nil and Opened(G.SKILL, i) == true then
         Cmd(G.NAV.ZONE, G.SKILL, i, shown.move ~= 0)
       end
     end
@@ -1571,7 +1747,11 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 -- the plate's card shows count (VRFW.passive_rows: a slot the slot rules or his roster place keep empty is no strip),
 -- and a sub-page left without rows is dropped: one sub-page shows no sub-page dots and no key glyph.
 -- Event-driven: every row instance is painted (VRFW.paint) at its setup and painted again when the page, the sub-page,
--- an editor's focused row or the game's fill of the row (UpdatePassiveLayer) changes. The sub-page key is the R3 row of
+-- an editor's focused row or the game's fill of the row (UpdatePassiveLayer) changes, only while the page that shows
+-- the rows is up: on the other pages the rows are hidden, and their paints wait for the passives page (G.apply's
+-- passive_refresh paints every row when it comes up). Until 2026-12-06 every player change repainted all five rows
+-- twice on every page (the refresh and the game's fill of each row), each with every mod's setup paints of the row
+-- (owner log 2026-12-06 17:09:49, team dock lineup: the rows' NODE_VISIBLE through VRFW.paint in each slow frame). The sub-page key is the R3 row of
 -- the screen that shows the plate (retail CMD_FUNC6 -> CMD_FUNCTION, VictoryRoadDeluxe.PLATE_KEY_R3), relayed to this
 -- script by VictoryRoadDeluxe.on_plate_key (pointer_listen.lua): no key is polled here. While an editor focuses a row it
 -- owns the input: it asks VRFW.player_pages.next_row_page for the row of the next sub-page and focuses it.
@@ -1732,8 +1912,18 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
   end
 
-  -- The paint of row instance i (VRFW.paint): its strip on the passives page, the game's row elsewhere.
+  -- True while the paged plate shows a page other than the passives page: the rows are hidden there, so nothing paints
+  -- them (the passives page's refresh paints them all when it comes up).
+  function G.passive_rows_waiting()
+    return G.H.pages and On() and G.ptype ~= nil and G.ptype ~= G.PASSIVES_TYPE
+  end
+
+  -- The paint of row instance i (VRFW.paint): its strip on the passives page, the game's row where the passives page
+  -- shows without strips (the transfer office, a mode without passives); nothing while another page shows.
   function G.passive_row_paint(_, i)
+    if G.passive_rows_waiting() then
+      return
+    end
     if G.prShown then
       G.passive_strip(i)
     else
@@ -1781,8 +1971,10 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if G.prShown and focus ~= nil then
       G.psub = G.passive_sub_page_of(focus) or G.psub
     end
-    for i = 0, G.passive_row_count() - 1 do
-      VRFW.paint.again(G.PR, i)
+    if not G.passive_rows_waiting() then
+      for i = 0, G.passive_row_count() - 1 do
+        VRFW.paint.again(G.PR, i)
+      end
     end
     if VRFW.paint.ready(G.PLATE, 0) then
       G.passive_key_hint(G.prShown)
@@ -1831,7 +2023,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     for n, x in ipairs(Spec().dot_x) do
       local k = n + 1
       if not up or n > count then
-        if Cmd(C.IS_OPEN, G.DOTS, k) == true then
+        if Opened(G.DOTS, k) == true then
           Cmd(C.VIS, G.DOTS, k, false)
         end
       elseif Ready(G.DOTS, k) then
@@ -1911,7 +2103,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           if row == 0 then
             G.forget_passive_pages()       -- the first row of a fill: the card's shown rows are read again
           end
-          VRFW.paint.again(G.PR, row)
+          if not G.passive_rows_waiting() then
+            VRFW.paint.again(G.PR, row)   -- another page: the passives page's refresh paints the row when it comes up
+          end
           if row == G.passive_row_count() - 1 then
             G.passive_rows_log()          -- the last row of a fill (another player, a changed passive)
           end
@@ -1997,8 +2191,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     local name, effect = P.split(P.description(passive))
     if name == nil then
-      local slot_name = Command(VRFW.commands.TEXT_GET, P.SLOT_NAME)
-      name = type(slot_name) == "string" and slot_name or ""
+      name = VRFW.host.text(P.SLOT_NAME)
     end
     return {passive = passive, name = name, effect = effect, effect_id = P.effect_id(passive)}
   end
@@ -2195,12 +2388,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if known ~= true or type(value) ~= "number" or row == nil then
       return nil
     end
-    local text = Command(VRFW.commands.TEXT_GET, VRFW.crc32(row))
-    if type(text) ~= "string" or text == "" then
+    local text = VRFW.host.text(row)
+    if text == "" then
       return nil
     end
     local number = value == math.floor(value) and string.format("%d", value) or string.format("%.1f", value)
-    return Spec().value_colour .. text:gsub("{value}", number) .. "[C]"
+    return Spec().value_colour .. VRFW.text_fold.fill_template(text, number) .. "[C]"
   end
 
   -- The paint ids of the crest on the window and of the portrait mask on the face layer.
@@ -2286,7 +2479,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.own_passive_levels_window(L, levels ~= nil)
     -- Another player: the previous face off until this card's face is drawn.
     local before = G.opc
-    if G.opcFaceShown and (before == nil or before.card ~= card) and Cmd(C.IS_OPEN, K.FACE, 0) == true then
+    if G.opcFaceShown and (before == nil or before.card ~= card) and Opened(K.FACE, 0) == true then
       Cmd(C.VIS, K.FACE, 0, false)
       G.opcFaceShown = false
     end
@@ -2322,7 +2515,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     local up = w ~= nil and w.value ~= nil and G.opcShown
     if not up then
-      if G.opcValueShown and Cmd(C.IS_OPEN, K.VALUE, 0) == true then
+      if G.opcValueShown and Opened(K.VALUE, 0) == true then
         Cmd(C.VIS, K.VALUE, 0, false)
       end
       G.opcValueShown = false
@@ -2358,7 +2551,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       return
     end
     if w == nil or not G.opcShown then
-      if G.opcFaceShown and Cmd(C.IS_OPEN, K.FACE, 0) == true then
+      if G.opcFaceShown and Opened(K.FACE, 0) == true then
         Cmd(C.VIS, K.FACE, 0, false)
       end
       G.opcFaceShown = false
@@ -2406,13 +2599,13 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     G.opcShown = false
     for _, l in ipairs({K.WINDOW, K.FACE, K.VALUE}) do
-      if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+      if Exists(l) and Opened(l, 0) == true then
         Cmd(C.VIS, l, 0, false)
       end
     end
     G.opcFaceShown, G.opcValueShown, G.opcWindowShown = false, false, false
     G.own_passive_levels_hide()
-    if Exists(K.PANEL) and Cmd(C.IS_OPEN, K.PANEL, 0) == true then
+    if Exists(K.PANEL) and Opened(K.PANEL, 0) == true then
       Cmd(C.POS, K.PANEL, 0, 0, 0, 0)
     end
   end
@@ -2431,7 +2624,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     local L = K.WINDOW
     local page_up = On() and G.ptype == S.page_type and not G.in_office() and Exists(K.PANEL)
-      and Cmd(C.IS_OPEN, K.PANEL, 0) == true and Cmd(C.IS_VIS, K.PANEL, 0) == true
+      and Opened(K.PANEL, 0) == true and Cmd(C.IS_VIS, K.PANEL, 0) == true
     if G.opcHdl ~= G.hdl then
       G.opcHdl = G.hdl
       G.opcDisplay = G.hdl ~= nil and G.own_passive_card_display(G.hdl) or nil
@@ -2469,8 +2662,27 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.own_passive_levels_step(w)
   end
 
-  -- The card's layers, closed with the block's own when the host menu closes.
+  -- The card's layers, hidden with the block's own when the host menu closes.
   G.OPC_LAYERS = {G.OPC.WINDOW, G.OPC.FACE, G.OPC.VALUE}
+
+  -- A setup of a card layer puts its defaults back: the card fills, draws and shows that layer again, and a card not
+  -- up hides it again.
+  G.on_screen_setup.own_passive_card = function(layer)
+    local K, w = G.OPC, G.opc
+    if layer == K.WINDOW then
+      G.opcFilled, G.opcWindowShown, G.opcShown = false, false, true
+    elseif layer == K.FACE then
+      G.opcFaceShown = true
+      if w ~= nil then
+        w.drawn = false
+      end
+    elseif layer == K.VALUE then
+      G.opcValueShown = true
+      if w ~= nil then
+        w.value_set = false
+      end
+    end
+  end
 
 -- A piece of the player page block (player_page.lua): the level panel of the own passive card for a levels passive.
 -- A player whose own passive is a levels passive (VRFW passive engine: a Stack block of kind "levels",
@@ -2480,7 +2692,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 -- ways up («Sube», green) and the ways down («Se pierde», red), a row each: what it is on the left, what it does on the
 -- right. Outside a match the bars show the start level; in a match his live level. The face and the slanted card stay.
 -- Layers: the card's tile layer (gauge copies: the line, the icon's tile and icon, the bars and their icons) and its text
--- layer (value line cells), both in mods/VictoryRoadDeluxe/Characters/Passives/own_passive_card.toml; the sprites in
+-- layer (value line cells), both in mods/VictoryRoadDeluxe/Features/OwnPassive/own_passive_card.toml; the sprites in
 -- Interface/Images/OwnPassiveCard (texture 3); the numbers in player_page_layout.toml [plate.own_passive_card.levels].
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   G.OPL = {
@@ -2504,19 +2716,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return VRFW.host.command(...)
   end
 
-  -- The text of key `key` ("<mod>.<key>") with its {name} fields filled from `fields`; "" when the key has no text.
-  local function Text(key, fields)
+  -- The text of key `key` ("<mod>.<key>") with {1}, {2}... filled from the arguments; "" when the key has no text.
+  local function Text(key, ...)
     if type(key) ~= "string" or key == "" then
       return ""
     end
-    local text = Command(VRFW.commands.TEXT_GET, VRFW.crc32(key))
-    if type(text) ~= "string" then
-      return ""
-    end
-    for name, value in pairs(fields or {}) do
-      text = text:gsub("{" .. name .. "}", (tostring(value):gsub("%%", "%%%%")))
-    end
-    return text
+    return VRFW.text_fold.fill_template(VRFW.host.text(key), ...)
   end
 
   -- A number as the panel writes it: whole when it is whole, else with one decimal.
@@ -2606,7 +2811,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local count = string.format("%d/%d", math.min(levels.level, k), k)
       Txt(lit and count or (Colour.count_off .. count .. "[C]"), "count", cx + B.count_dx - B.count_w / 2, B.top + B.height / 2,
         B.count_w)
-      local effect = Text(levels.effect, {value = Number(levels.amounts[k] or 0)})
+      local effect = Text(levels.effect, Number(levels.amounts[k] or 0))
       Txt((lit and Colour.effect_on or Colour.effect_off) .. effect .. "[C]", "effect", x, P.effect_y, bw)
     end
     -- the two columns: the ways up and the ways down, the title centred over each, a row per way
@@ -2614,9 +2819,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     local mid = (left + right) / 2
     local columns = {
       {x0 = left, x1 = mid - Q.gap / 2, title = G.OPL.TEXTS.up, colour = Colour.up, rows = levels.ups,
-        result = function(row) return Text(G.OPL.TEXTS.step, {step = Number(row.value)}) end},
+        result = function(row) return Text(G.OPL.TEXTS.step, Number(row.value)) end},
       {x0 = mid + Q.gap / 2, x1 = right, title = G.OPL.TEXTS.down, colour = Colour.down, rows = levels.downs,
-        result = function(row) return Text(G.OPL.TEXTS.drop, {level = Number(row.value)}) end},
+        result = function(row) return Text(G.OPL.TEXTS.drop, Number(row.value)) end},
     }
     for _, col in ipairs(columns) do
       local w = col.x1 - col.x0
@@ -2660,7 +2865,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- Hides instances from..count-1 of layer L.
   local function HideFrom(L, from, count)
     for i = from, count - 1 do
-      if Cmd(C.IS_OPEN, L, i) == true then
+      if Opened(L, i) == true then
         Cmd(C.VIS, L, i, false)
       end
     end
@@ -2755,39 +2960,55 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
   end
 
-  -- The panel's layers close with the card's when the host menu closes.
+  -- The panel's layers hide with the card's when the host menu closes.
   G.OPC_LAYERS[#G.OPC_LAYERS + 1] = G.OPL.TILE
   G.OPC_LAYERS[#G.OPC_LAYERS + 1] = G.OPL.TEXT
+
+  -- A setup of a panel layer puts its defaults back: the panel is placed again, or hidden again when not up.
+  G.on_screen_setup.own_passive_levels = function(layer)
+    if layer == G.OPL.TILE or layer == G.OPL.TEXT then
+      G.oplPlaced, G.oplShown = nil, true
+    end
+  end
 
 -- A piece of the player page block (player_page.lua).
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
 
   -- The chart's ink with a served theme: the theme's [chart_numbers] ink colour (0..1), nil without a theme (the game's
-  -- own dark blue labels and numbers stay).
+  -- own dark blue labels and numbers stay). Asked once per menu script: the served theme is the one this menu opened
+  -- with (G.inkRgb, false = no theme); every chart fill and item card row asked it again before.
   function G.chart_ink_rgb()
-    local r, g, b = VRFW.host.command(1215391656, G.CHART_NUMBERS.ink)
-    if type(r) ~= "number" or type(g) ~= "number" or type(b) ~= "number" then
-      return nil
+    if G.inkRgb == nil then
+      local r, g, b = VRFW.host.command(1215391656, G.CHART_NUMBERS.ink)
+      local ok = type(r) == "number" and type(g) == "number" and type(b) == "number"
+      G.inkRgb = ok and {r / 255, g / 255, b / 255} or false
     end
-    return {r / 255, g / 255, b / 255}
+    return G.inkRgb or nil
+  end
+
+  -- True when this host shows the chart now: the paged plate shows it only on ATRIBUTOS (G.apply inks it when that page
+  -- comes up); a host without pages always.
+  function G.chart_on_page()
+    return not G.H.pages or G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_STATS_TYPE
   end
 
   -- After the game's chart fill (it tints the labels dark blue every time): the labels and the numbers take the theme's
-  -- ink, so they read on the theme's dark rows.
+  -- ink, so they read on the theme's dark rows. The paged plate fills its chart on every page and player change, also
+  -- where the chart is hidden: those fills get no ink (owner log 2026-12-03, 16 colour commands a fill).
   function G.chart_ink()
     local ink = G.chart_ink_rgb()
-    if ink == nil then
+    if ink == nil or not G.chart_on_page() then
       return
     end
     local N = G.CHART_NUMBERS
     for _, l in ipairs({G.GRAPH, G.EXTRA}) do
-      if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+      if Exists(l) and Opened(l, 0) then
         VRFW.host.menu_command(VRFW.commands.MATERIAL_COLOR, l, 0, N.label_group, ink[1], ink[2], ink[3])
       end
     end
     if Exists(G.NUM) then
       for k = 0, 7 do
-        if Cmd(C.IS_OPEN, G.NUM, k) == true then
+        if Opened(G.NUM, k) then
           for _, style in ipairs({N.style, N.gain_style}) do
             VRFW.host.menu_command(855211291, G.NUM, k, style, ink[1], ink[2], ink[3])
           end
@@ -2803,7 +3024,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       for _, l in ipairs({G.GRAPH, G.EXTRA, G.NUM}) do
         if Exists(l) then
           for k = 0, 7 do
-            if Cmd(C.IS_OPEN, l, k) == true then
+            if Opened(l, k) == true then
               Cmd(C.VIS, l, k, false)
             end
           end
@@ -2831,7 +3052,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     for _, l in ipairs({G.RETAIL_GRAPH, G.RETAIL_NUM, G.RADAR}) do        -- the retail radar pieces off
       if Exists(l) then
         for k = 0, 7 do
-          if Cmd(C.IS_OPEN, l, k) == true then
+          if Opened(l, k) == true then
             Cmd(C.VIS, l, k, false)
           end
         end
@@ -2848,30 +3069,20 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return ok and keep == true
   end
 
-  -- Shows values for a host panel that previews another build of the player (the skill table's set preview, graft pset_preview).
-  function G.show_values(vals, hdl)
-    G.override = vals
-    G.overrideDrawn = false
-    G.vals = vals
-    if vals ~= nil and hdl ~= nil and type(UpdateCharaParameterGraphByCharaStHdl) == "function" then
-      pcall(UpdateCharaParameterGraphByCharaStHdl, G.RADAR, G.RETAIL_NUM or G.NUM, hdl, G.RETAIL_GRAPH or G.GRAPH)
-    end
-  end
-
   function G.override_numbers()
     if G.override == nil or G.overrideDrawn or not Exists(G.NUM) then
       return
     end
     local style = G.CHART_NUMBERS.style
     for k = 0, 7 do
-      if Cmd(C.IS_OPEN, G.NUM, k) ~= true then
+      if Opened(G.NUM, k) ~= true then
         return
       end
     end
     for k = 0, 7 do
       local prim = Cmd(1927054058, G.NUM, k, style)
       Cmd(VRFW.commands.PRIM_VALUE, G.NUM, k, prim, G.override[k + 1] or 0)
-      Cmd(1233047821, G.NUM, k, style, true)
+      Cmd(VRFW.commands.PRIM_VISIBLE, G.NUM, k, style, true)
     end
     G.overrideDrawn = true
   end
@@ -2888,9 +3099,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- Draws the Luck axis the game never draws: its label and number show with the chart, the number without arrows.
   function G.luck_axis()
     local N = G.CHART_NUMBERS
-    local shown = G.vals ~= nil and Exists(G.GRAPH) and Cmd(C.IS_OPEN, G.GRAPH, 0) == true and Cmd(C.IS_VIS, G.GRAPH, 0) == true
-    local label = Exists(G.EXTRA) and Cmd(C.IS_OPEN, G.EXTRA, 0) == true
-    local number = Exists(G.NUM) and Cmd(C.IS_OPEN, G.NUM, N.luck) == true
+    local shown = G.vals ~= nil and Exists(G.GRAPH) and Opened(G.GRAPH, 0) == true and Cmd(C.IS_VIS, G.GRAPH, 0) == true
+    local label = Exists(G.EXTRA) and Opened(G.EXTRA, 0) == true
+    local number = Exists(G.NUM) and Opened(G.NUM, N.luck) == true
     if label then
       Cmd(C.VIS, G.EXTRA, 0, shown)
     end
@@ -2924,6 +3135,17 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
   end
 
+  -- A setup of the chart's label or numbers puts their defaults back: the Luck axis and the override numbers are
+  -- drawn again.
+  G.on_screen_setup.host_chart = function(layer)
+    if layer == G.EXTRA or layer == G.NUM then
+      G.luckDrawn = nil
+    end
+    if layer == G.NUM then
+      G.overrideDrawn = false
+    end
+  end
+
 -- A piece of the player page block (player_page.lua).
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   function G.empty()
@@ -2943,7 +3165,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if empty and not G.emptyHidden then
       G.emptyHidden = true
       for _, l in ipairs({G.PAGE, G.PLATE, G.STATUS, G.BAND, G.SLANT, G.TAG}) do
-        if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+        if Exists(l) and Opened(l, 0) == true then
           Cmd(C.VIS, l, 0, false)
         end
       end
@@ -2957,7 +3179,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     elseif not empty and G.emptyHidden then
       G.emptyHidden = false
       for _, l in ipairs({G.PAGE, G.PLATE, G.STATUS}) do
-        if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+        if Exists(l) and Opened(l, 0) == true then
           Cmd(C.VIS, l, 0, true)
         end
       end
@@ -2969,7 +3191,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   function G.equip_grid(L, mine)
     for k = 0, 4 do
-      if Cmd(C.IS_OPEN, L, k) == true then
+      if Opened(L, k) == true then
         if k <= 3 then
           local sc = mine and G.EQUIP_SCALE or 1
           Cmd(C.SCALE, L, sc, sc, 1, k)
@@ -2994,29 +3216,32 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   local ROWS = G.CHART_NUMBERS.rows                                -- player_page_layout.toml [chart_numbers.rows]
   G.GAUGE = {X = ROWS.gauge_x, W = ROWS.gauge_w, H = ROWS.gauge_h}  -- track: x from the column's left, width, height
   -- team13_16 layout.
-  G.GG = {NODE = 3407907417 --[[_pos_bar01]], TRACK_X = -64, TRACK_Y = -13, TRACK_W = 176, TRACK_H = 16,
+  G.GG = {NODE = 3407907417, TRACK_X = -64, TRACK_Y = -13, TRACK_W = 176, TRACK_H = 16,
     FILL_X = -59, FILL_W = 166,
     HIDE = {156590433 --[[_num_param_dmy01]], 2421960923 --[[_num_param_dmy02]],
       501779097 --[[_beans_bar01: the masked fill]]},             -- the icon node shows the stat's icon (RowIcon)
     PRIMS = {3484572139, 1455097937, 1533119290},
-    TRACK_QUAD = 3904782638 --[[_beans_param_base01]], GAIN_QUAD = 3341153111 --[[_beans_bar_slash01]],
-    FILL_QUAD = 720708095 --[[_beans_bar_base01]],
+    TRACK_QUAD = 3904782638, GAIN_QUAD = 3341153111,
+    FILL_QUAD = 720708095,
     -- sprite slots of those three meshes and the retail track sprite (team13_16 atlas)
     SLOT_TRACK_QUAD = 1215825632 --[[beans_param_base01]], SLOT_GAIN_QUAD = 192955831 --[[beans_bar_slash01]],
-    SLOT_FILL_QUAD = 2201244747 --[[beans_bar_base01]], SP_TRACK = 2201244747 --[[beans_bar_base01]],
+    SLOT_FILL_QUAD = 2201244747, SP_TRACK = 2201244747,
     TX_GAUGE = 995892987 --[[#/menu/102_team/team13/team13_16/team13_16.g4tx]],
     MIN_W = 0.5,                                                   -- narrower quads are hidden (gauge units)
-    PRIM_VIS = 1233047821}
+    PRIM_VIS = VRFW.commands.PRIM_VISIBLE}
 
+  -- G.barsHidden: every bar instance is hidden since the last hide; a bar drawn or opened clears it. The hide runs
+  -- after every chart fill and page change (several a player change), so a hide of hidden bars asks the game nothing.
   local function BarsVisible(on)
-    if not Exists(G.BAR) then
+    if not Exists(G.BAR) or (not on and G.barsHidden) then
       return
     end
     for k = 0, 15 do
-      if Cmd(C.IS_OPEN, G.BAR, k) == true then
+      if Opened(G.BAR, k) then
         Cmd(C.VIS, G.BAR, k, on)
       end
     end
+    G.barsHidden = not on
   end
   G.bars_visible = BarsVisible
 
@@ -3102,16 +3327,22 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end
 
   -- The stat icon of bar instance k (group g) left of the row's name: the item card's icon of the stat
-  -- ([chart_numbers.stats]); a stat without one (Luck) shows none. Bar units: the origin is the track's top-left.
+  -- ([chart_numbers.stats]; Luck its own dice, `luck`). Bar units: the origin is the track's top-left.
   local function RowIcon(k, g)
     local S, R = G.CHART_NUMBERS.stats, ROWS
     local word = S.words[G.STAT[g] + 1]
     local n = word ~= nil and S.icons[word] or nil
-    Cmd(C.MESH, G.BAR, R.icon_mesh, n ~= nil, k)
-    if n == nil then
+    local atlas, sprite
+    if n ~= nil then
+      atlas, sprite = S.icon_atlas, CALC_CRC(string.format(S.icon_sprite, n))
+    elseif G.STAT[g] == S.luck.stat then
+      atlas, sprite = S.luck.atlas, S.luck.sprite
+    end
+    Cmd(C.MESH, G.BAR, R.icon_mesh, sprite ~= nil, k)
+    if sprite == nil then
       return
     end
-    Cmd(VRFW.commands.SET_SPRITE, G.BAR, S.icon_atlas, CALC_CRC(string.format(S.icon_sprite, n)), R.icon_slot, 0, k)
+    Cmd(VRFW.commands.SET_SPRITE, G.BAR, atlas, sprite, R.icon_slot, 0, k)
     Cmd(C.NODE_POS, G.BAR, k, R.icon_mesh, 0, R.icon_x - G.GAUGE.X)
     Cmd(C.NODE_POS, G.BAR, k, R.icon_mesh, 1, (R.icon_size - G.GAUGE.H) / 2)
     Cmd(C.NODE_SCALE, G.BAR, k, R.icon_mesh, R.icon_size, R.icon_size)
@@ -3164,7 +3395,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- True when row instance k draws the segmented bar: the host has segments and its overlay instance is open.
   local function Segmented(k)
     local S = G.SEGMENTS
-    return S ~= nil and not G.hostShut and Cmd(C.IS_OPEN, G.BAR, k + S.overlay) == true
+    return S ~= nil and not G.hostShut and Opened(G.BAR, k + S.overlay) == true
   end
 
   -- The fill quad of bar instance i over the track fraction [a, b] (bar node units).
@@ -3247,6 +3478,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     Cmd(C.POS, G.BAR, G.ROW_X0[math.floor(k / 4)] + G.GAUGE.X, G.ROW_Y[k % 4] + G.GAUGE.H / 2, 0, o)
     Cmd(C.VIS, G.BAR, k, true)
     Cmd(C.VIS, G.BAR, o, true)
+    G.barsHidden = false
   end
 
   -- The equipment item preview hooks that a host sets on the page table (nil: no preview). row_state(g, value) answers
@@ -3258,7 +3490,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if not On() or not Exists(G.BAR) or not Exists(G.GRAPH) then
       return
     end
-    local up = G.vals ~= nil and G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_STATS_TYPE and Cmd(C.IS_VIS, G.GRAPH, 0) == true
+    local up = G.vals ~= nil and G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_STATS_TYPE and VRFW.host.layers.shown(G.GRAPH, 0)
     if not up then
       BarsVisible(false)
       if G.delta_segment ~= nil then
@@ -3276,7 +3508,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     local all = true
     for k = 0, 7 do
       -- an instance set up and still open draws whatever else this menu loads (a window over it)
-      if not (G.ready[G.BAR * 16 + k] and not G.hostShut and Cmd(C.IS_OPEN, G.BAR, k) == true) and not Ready(G.BAR, k) then
+      if not (G.ready[G.BAR * 16 + k] and not G.hostShut and Opened(G.BAR, k) == true) and not Ready(G.BAR, k) then
         all = false
       end
     end
@@ -3371,6 +3603,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         end
         G.bar_quads(k, r, r2, sx, sy, lo == nil and gain_h or nil)
         Cmd(C.VIS, G.BAR, k, true)
+        G.barsHidden = false
         -- Draws a host's delta segment (the focused equipment item's change, G.row_state) as a screen rect over the bar.
         if lo ~= nil then
           -- The bars hang on the chart's base, placed at G.CHART_AT.
@@ -3443,7 +3676,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       end
     end
     -- the unconditional Talents of the moves he carries go into the final value (owner 2026-11-28; never into the
-    -- equipment total « / +N»): the same rules the match applies, through the static stats service
+    -- item label «+own / +bonus»): the same rules the match applies, through the static stats service
     -- (the points they add per row: G.talents, the bars' talent part)
     G.talents = {}
     if type(page) == "table" and page.static_stat ~= nil and type(hdl) == "number" then
@@ -3517,7 +3750,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     for layer, count in pairs(G.gaugeCopyCounts) do
       if Exists(layer) then
         for instance = 0, count - 1 do
-          if not G.is_gauge_copy_placed(layer, instance) and Cmd(C.IS_OPEN, layer, instance) == true then
+          if not G.is_gauge_copy_placed(layer, instance) and Opened(layer, instance) == true then
             Cmd(C.VIS, layer, instance, false)
           end
         end
@@ -3538,12 +3771,18 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   VRFW.pointer = VRFW.pointer or {}
   --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst), position, at, poll and reset.
   VRFW.pointer.new = VRFW.pointer.new or function()
-    local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, prev = {}, edge_t = 0, REPEAT = 10}
+    local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+      news = nil, news_zones = nil}
     local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
     local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
     local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
     local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
     local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+    -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
+    local function News()
+      local news = VRFW.input_news
+      return news ~= nil and news.version() or nil
+    end
     local function M(cmd, ...)
       local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
       if ok then return a, b end
@@ -3606,25 +3845,53 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     --- Clears the hovered zone.
     function P.forget()
-      P.hot = nil
+      P.hot, P.hot_zone = nil, nil
     end
     --- Hands the cursor to the keys for this frame: pointer off, hover cleared, position remembered.
     function P.key_step()
-      P.on, P.hot = false, nil
+      P.on, P.hot, P.hot_zone = false, nil, nil
+      local news = News()
+      if news ~= nil and news == P.news then return end   -- the pointer has not moved since it was read
+      P.news = news
       local x, y = P.position()
       if x ~= nil then P.x, P.y = x, y end
     end
     --- Clears the zones, the hover and the edge state, and remembers the pointer position.
     function P.reset()
-      P.zones, P.on, P.hot, P.prev, P.edge_t = {}, false, nil, {}, 0
+      P.zones, P.on, P.hot, P.hot_zone, P.prev, P.edge_beat = {}, false, nil, nil, {}, nil
+      P.news, P.news_zones = nil, nil
       P.x, P.y = P.position()
       for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
       for _, ctrl in ipairs(CTRLS) do
         for _, c in ipairs(NAV) do Edge(c, ctrl) end
       end
     end
-    --- One frame of pointer input; answers this frame's event table.
+    -- An edge zone under the pointer gives its edge at once, then every REPEAT frames' time at 60 fps (VRFW.key_repeat:
+    -- real time, the same pace at any frame rate).
+    local function EdgeRepeat(ev, z)
+      local edge = z ~= nil and z.edge or nil
+      if P.edge_beat == nil then
+        local R = VRFW.key_repeat
+        P.edge_beat = R.new(R.frames_ms(P.REPEAT), R.frames_ms(P.REPEAT))
+      end
+      if P.edge_beat:beat(edge ~= nil and z or nil, true) ~= nil then
+        ev.edge = edge
+      end
+    end
+    -- A frame with no input news and the same zones: no key, click or move to read; the hover stays, an edge zone repeats.
+    local function quiet()
+      local ev = {changed = false, hot = P.hot}
+      local z = P.hot_zone
+      EdgeRepeat(ev, z)
+      return ev
+    end
+    --- One frame of pointer input; answers this frame's event table. The keys and the pointer are read only in a frame with input news (VRFW.input_news) or new zones; a quiet frame answers the kept hover.
     function P.poll()
+      local news = News()
+      if news ~= nil and news == P.news and P.news_zones == #P.zones then
+        return quiet()
+      end
+      P.news, P.news_zones = news, #P.zones
       local ev = {}
       local x, y = P.position()
       if x ~= nil then
@@ -3654,7 +3921,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local z = P.on and P.at() or nil
       local id = z and z.id or nil
       ev.changed = id ~= P.hot
-      P.hot, ev.hot = id, id
+      P.hot, P.hot_zone, ev.hot = id, z, id
       if z ~= nil and (ev.moved or left) then
         ev.hover = id
       end
@@ -3676,14 +3943,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       elseif In(W_UP) then
         ev.wheel = -1
       end
-      if z ~= nil and z.edge ~= nil then
-        P.edge_t = P.edge_t - 1
-        if P.edge_t <= 0 then
-          ev.edge, P.edge_t = z.edge, P.REPEAT
-        end
-      else
-        P.edge_t = 0
-      end
+      EdgeRepeat(ev, z)
       return ev
     end
     return P
@@ -3705,7 +3965,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     local handler = nil
     for pass = 1, 2 do
       for _, m in ipairs(pass == 1 and G.BANKS or G.PARENTS) do
-        if handler == nil and Lc(264888438, m) == true then
+        if handler == nil and VRFW.menu.presence.ask(264888438, m) then
           handler = m
         end
       end
@@ -3726,7 +3986,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         end
       end
     end
-    local up = On() and G.ptype ~= nil and Exists(G.STATUS) and Cmd(C.IS_VIS, G.STATUS, 0) == true
+    -- kept answer (VRFW.host.layers): asked again only after a show, hide or layer callback, not every frame
+    local up = On() and G.ptype ~= nil and Exists(G.STATUS) and VRFW.host.layers.shown(G.STATUS, 0)
     if not up then
       G.ptrUp = false
       return
@@ -3735,11 +3996,21 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     local P = G.ptr
     if not G.ptrUp then
       G.ptrUp = true
+      G.ptrNews = nil
       P.reset()
     end
+    -- frame-calls: a hover or a click is always input news (VRFW.input_news); a quiet frame lays no zones and reads
+    -- nothing (the page dots' show_when conditions asked the game every frame: owner log 2026-12-06)
+    local news = VRFW.input_news ~= nil and VRFW.input_news.version() or nil
+    if news ~= nil and news == G.ptrNews then
+      return
+    end
+    G.ptrNews = news
     P.begin()
     local D = G.PTR_DOT
-    local pages = G.slot_pages()
+    -- the slot pages the dots were last drawn with (G.dots at every page change), kept until the next draw
+    G.ptrPages = G.ptrPages or G.slot_pages()
+    local pages = G.ptrPages
     for s = 1, G.DOTS_MAX do
       if pages[s] ~= nil then
         P.rect(D.x0 + D.dx * (s - 1) + 2, D.y, D.dx, D.h, s)
@@ -3799,22 +4070,6 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return #M.forms
   end
 
-  -- The first form of `list` the shown player has, nil when none.
-  function G.first_form(list)
-    local M = Model()
-    if type(list) ~= "table" or M == nil or M.fhdl == nil or M.fhdl ~= M.want then
-      return nil
-    end
-    for _, f in ipairs(list) do
-      for _, x in ipairs(M.forms) do
-        if x == f then
-          return f
-        end
-      end
-    end
-    return nil
-  end
-
   -- True when form `f` wears the miximax (the model graft's fused forms).
   function G.fused(f)
     local M = Model()
@@ -3860,15 +4115,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return M.form_press(why)
   end
 
-  -- Everything that shows the form follows the state: ATRIBUTOS' Miximax chart, the Spirit page, the badge.
+  -- Everything that shows the form follows the state: ATRIBUTOS' Miximax chart, the badge.
   function G.form_follow(why)
     if not On() or G.FORMS == nil then
       return
     end
     G.try("stat_radar_follow", G.fused(G.shown_form() or 0), why)
-    if type(G.spirit_form_follow) == "function" then
-      G.try("spirit_form_follow", why)          -- a Spirit page piece reads the form again
-    end
     G.fbKey = nil                               -- the badge is placed again with the new form
   end
   -- The model graft's form change (another form, back to Normal, a new player's list). One line when the shown form
@@ -3880,13 +4132,6 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     G.layoutDue = true                       -- the badge is placed again
     G.form_follow(why)
-  end
-
-  -- The glyph of a slot's move by its aura type, lit or dim (keshin when the type has no glyph); for a Spirit page piece.
-  function G.slot_glyph(aura_type, lit)
-    local t = G.FORMS.slot_glyphs
-    local g = (aura_type ~= nil and t[aura_type]) or t[0]
-    return g[lit and 1 or 2]
   end
 
   -- The key's glyph: the key host key that runs the model's form press on this menu (VRFW.key_hosts), else R3.
@@ -3905,11 +4150,11 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.fbHidden = true
     local F = G.FORMS
     for i = 0, F.key_plate_instance do
-      if Exists(F.badge) and Cmd(C.IS_OPEN, F.badge, i) == true then
+      if Exists(F.badge) and Opened(F.badge, i) == true then
         Cmd(C.VIS, F.badge, i, false)
       end
     end
-    if Exists(F.key_glyph) and Cmd(C.IS_OPEN, F.key_glyph, 0) == true then
+    if Exists(F.key_glyph) and Opened(F.key_glyph, 0) == true then
       Cmd(C.VIS, F.key_glyph, 0, false)
     end
   end
@@ -3944,8 +4189,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     Cmd(C.MESH, T, F.key_nodes.plate, false, 0)
   end
 
-  -- The badge on the form pages while the player has more than one form: the chosen form's glyphs and the key; a Spirit
-  -- page piece may answer its own glyphs (G.spirit_form_badge() -> glyphs, key). Hidden while the page is down.
+  -- The badge on the form pages while the player has more than one form: the chosen form's glyphs and the key. Hidden
+  -- while the page is down.
   function G.form_badge()
     if G.FORMS == nil then
       return
@@ -3953,10 +4198,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     local F = G.FORMS
     local glyphs, f = nil, nil
     local up = On() and G.pageUp == true and G.ptype ~= nil and G.form_page(G.ptype) and not G.in_office()
-    if up and type(G.spirit_form_badge) == "function" then
-      glyphs, f = G.try("spirit_form_badge")
-    end
-    if up and glyphs == nil and G.form_count() > 1 then
+    if up and G.form_count() > 1 then
       f = G.shown_form() or 0
       glyphs = F.glyphs[f]
     end
@@ -4000,7 +4242,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         G.fb_place(i, glyphs[i + 1], left + i * (s + gap), top, s)
       end
       for i = n, F.key_plate_instance - 1 do  -- a tile the form does not use
-        if Cmd(C.IS_OPEN, L, i) == true then
+        if Opened(L, i) == true then
           Cmd(C.VIS, L, i, false)
         end
       end
@@ -4203,14 +4445,14 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- unzoomed only while the plate shows (a hidden plate gets its layers back from the retail show).
   function G.zoom_view()
     local z = G.model_zoomed()
-    if z and Exists(G.STATUS) and Cmd(C.IS_OPEN, G.STATUS, 0) == true then
+    if z and Exists(G.STATUS) and Opened(G.STATUS, 0) == true then
       if Cmd(C.IS_VIS, G.STATUS, 0) == true then
         Cmd(C.VIS, G.STATUS, 0, false)
       end
       G.zoomHid = true
     elseif not z and G.zoomHid then
       G.zoomHid = false
-      if Exists(G.STATUS) and Cmd(C.IS_OPEN, G.STATUS, 0) == true and Cmd(C.IS_VIS, G.PLATE, 0) == true then
+      if Exists(G.STATUS) and Opened(G.STATUS, 0) == true and Cmd(C.IS_VIS, G.PLATE, 0) == true then
         Cmd(C.VIS, G.STATUS, 0, true)
       end
     end
@@ -4220,7 +4462,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     on = on and not G.in_office() and not G.model_zoomed()   -- over the transfer office: its own description only; none while zoomed
     Cmd(VRFW.commands.NODE_VISIBLE, G.PLATE, G.N_EXPLAIN, on, 0)
     Cmd(C.TEXT_VIS, G.PLATE, G.N_EXPLAIN, on, 0)
-    if Cmd(C.IS_OPEN, G.BAND, 0) == true then
+    if Opened(G.BAND, 0) == true then
       Cmd(C.MESH, G.BAND, G.M_FLAVOR, on, 0)
     end
   end
@@ -4243,18 +4485,165 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       Cmd(C.MESH, G.PAGE, m, false, 0)
     end
     HidePoly()
-    Decor(ptype)
-    Description(desc)
-    G.equip()
-    G.bars()
-    G.dots()
-    pcall(G.moves)
     G.try("passive_refresh")             -- the passives page's strips on or off (parts/passives.lua)
+    if stats then
+      G.try("chart_ink")                 -- the fill before this page change ran under the last page: no ink then
+    end
+    if moves then
+      G.try("move_rows_refill")
+    end
+    if stats and G.graphStale ~= nil then  -- the chart fill a player change left while another page showed
+      local p = G.graphStale
+      G.graphStale = nil
+      pcall(UpdateCharaParameterGraphByCharaStHdl, table.unpack(p, 1, p.n))
+    end
+    -- The page laid out once, after its fills (the decor, description, equipment, bars, dots and moves are layout
+    -- pieces): the frame's layout pass then runs only when something after this page change marks it due again. A player
+    -- change laid the whole page out twice in one frame before, here and at the frame's pass (owner log 2026-12-06).
+    if not G.hostShut then
+      G.layout_pass()
+    end
+  end
+
+  -- The six move rows are filled only where they show (the moves page, type 1): the game fills them at every page and
+  -- player change (UpdatePageInfo -> UpdateFormationCharaSkill, and each row's OnOpenLayer), on PERFIL and ATRIBUTOS
+  -- too, which hide them: six row fills with the badge and lock passes of every mod per player change while paging the
+  -- Player Bank (owner log 2026-12-03). A fill while another page shows is left for the moves page (G.rowsStale), which
+  -- fills the rows when it comes up (G.apply).
+  function G.move_rows_shown()
+    return not G.H.pages or not On() or G.ptype == nil or G.ptype == 1
+  end
+  function G.move_rows_refill()
+    if G.rowsStale and type(UpdateFormationCharaSkill) == "function" then
+      G.rowsStale = false
+      UpdateFormationCharaSkill()
+    end
+  end
+  if G.H.pages then
+    PlayerPageWrap("SetupFormationCharaSkill", function(orig)
+      return function(slot, ...)
+        if G.move_rows_shown() then
+          return orig(slot, ...)
+        end
+        G.rowsStale = true
+        return false                       -- no row counted (UpdateFormationCharaSkill); the moves page fills them
+      end
+    end)
+  end
+
+  -- The page's content waits for its first page change: the game fills the page only at the page layer's open end
+  -- (retail OnOpenEndLayer -> UpdatePersonalPlatePage -> ChangePageInfo -> ChangePersonalPlatePageByCharaHdl), so
+  -- through the open the status base's children (move rows with their tension bars and plates, the chart, the
+  -- equipment, passive and six-sense items) showed the previous player's rows or the layout's template boxes (owner
+  -- 2026-12-05: «Materia oscura», «Armadura», white boxes for a frame on entering the dock's player panel). From the
+  -- page's open to its first page change they stay hidden with the game's own hide (the one every page change starts
+  -- with); the page change shows what its page holds. A child layer the screen opens inside that window is hidden too.
+  -- A page change that came between the page's setup and its open (G.pageFilled) leaves the open alone.
+  -- A child's setup puts the layout's defaults back (template boxes, «Armadura» rows, tension bars), shown: hidden at
+  -- its open it had still been drawn once (owner 2026-12-05: one frame of the raw panel on every screen with the page,
+  -- after the open-time hides). So each child instance is hidden at its setup (G.hide_child_at_setup), before any
+  -- frame can draw it, as VRFW.paint.hidden does for the block's own layers; only a page change shows it, filled. A
+  -- child that opens after the page's last page change (the team dock hands the plate its player right after the page
+  -- layer's open, before the children open) was not shown by it, and its open shows the layout's defaults again: it is
+  -- hidden at that open too, and the page's last page change runs again once for all such children (G.change_again,
+  -- same function, player and page): at the page's open end while the page is opening, else on the next frame's pass.
+  -- The game's UpdatePersonalPlatePage is not that replay: it returns at once unless the page's menu object is open
+  -- (CMND_IS_OPEN_MENU_OBJECT) and recomputes player and page through the dock's ChangePageInfo; a57b0ef405 ran it on
+  -- the next frame, mid-open, and the raw children stayed on screen (owner 2026-12-05). It still fills, at the open
+  -- end, a page that got no page change (G.fill_wait_open_end).
+  G.fillWait, G.pageFilled, G.refillDue, G.pageOpening = false, false, false, false
+  G.lastChange = nil                      -- {fname, a1, a2} of the page's last page change (G.filled)
+  -- The status base's children: the layers SetVisibleStatusBaseChildLayerAll hides and the page change shows.
+  G.FILL_CHILDREN = {}
+  local children = table.pack(G.EQUIP, G.SKILL, G.SKILL_BLANK, G.GRAPH, G.RADAR,
+    811691761,   -- the team passive item (retail OnOpenLayer -> UpdatePassiveLayer)
+    3764752959)      -- the six-sense item (retail OnOpenLayer -> UpdateSixSenseLayer)
+  for i = 1, children.n do               -- a host without a radar or chart leaves a hole in the list
+    if children[i] ~= nil then
+      G.FILL_CHILDREN[children[i]] = true
+    end
+  end
+  function G.hide_unfilled()
+    if type(SetVisibleStatusBaseChildLayerAll) == "function" then
+      SetVisibleStatusBaseChildLayerAll(false)
+    end
+  end
+  -- A page change (fname with player a1 and page a2) showed and filled every open child; it is the one G.change_again
+  -- runs again.
+  function G.filled(fname, a1, a2)
+    G.fillWait, G.pageFilled, G.refillDue = false, true, false
+    G.lastChange = {fname = fname, a1 = a1, a2 = a2}
+  end
+  -- The setup of a child instance: hidden until a page change shows it (its first frame shows nothing).
+  function G.hide_child_at_setup(layer, inst)
+    if G.FILL_CHILDREN[layer] then
+      Cmd(C.VIS, layer, inst, false)
+    end
+  end
+  -- A layer opened: the page's open starts the wait unless its page was already filled (an instance kept from the
+  -- last visit shows the previous player until then); inside the wait any opened child is hidden again. A child
+  -- instance opened after the page's fill is hidden and asks for one replay of the page change (G.change_again).
+  function G.fill_wait_opened(layer, inst)
+    if layer == G.PAGE then
+      G.pageOpening, G.openFrame, G.refillNoted, G.refillChildren = true, G.frameSteps or 0, false, 0
+      if not G.pageFilled then
+        G.fillWait = true
+      end
+    end
+    if G.fillWait then
+      G.hide_unfilled()
+    elseif G.pageFilled and G.FILL_CHILDREN[layer] then
+      Cmd(C.VIS, layer, inst or 0, false)
+      G.refillDue = true
+      G.refillChildren = (G.refillChildren or 0) + 1
+      if G.visit ~= nil then
+        G.visit.refills = (G.visit.refills or 0) + 1
+      end
+    end
+  end
+  -- Runs the page's last page change again (same function, player and page): it shows and fills every open child.
+  -- One loader.log line per page open: where it ran, how many children waited, frames since the page's open.
+  function G.change_again(at)
+    G.refillDue = false
+    local c = G.lastChange
+    local f = c ~= nil and _ENV[c.fname] or nil
+    if not G.refillNoted then
+      G.refillNoted = true
+      Log("PlayerPage refill", "at", at, "children", G.refillChildren or 0, "frames", (G.frameSteps or 0) - (G.openFrame or 0),
+        "by", c ~= nil and c.fname or "none", "page", c ~= nil and tostring(c.a2) or "none")
+    end
+    G.refillChildren = 0
+    if type(f) == "function" then
+      f(c.a1, c.a2)
+    end
+  end
+  -- The page's open end, after the game's own (which fills a page without a player): a page still waiting for its
+  -- first page change is filled with the game's page refresh; children opened after the page's fill get the replay.
+  function G.fill_wait_open_end(layer)
+    if layer ~= G.PAGE then
+      return
+    end
+    G.pageOpening = false
+    if G.fillWait then
+      if type(UpdatePersonalPlatePage) == "function" then
+        UpdatePersonalPlatePage()
+      end
+    elseif G.refillDue then
+      G.change_again("page open end")
+    end
+  end
+  -- The frame pass after a child's open on a page already open (one replay for all of them); while the page opens,
+  -- its open end does it.
+  function G.refill_due_run()
+    if G.refillDue and not G.pageOpening then
+      G.change_again("frame")
+    end
   end
 
   -- Page types 8 and 9 are type 1 adjusted.
   PlayerPageWrap("ChangePersonalPlatePageByCharaHdl", function(orig)
     return function(a1, a2, ...)
+      G.filled("ChangePersonalPlatePageByCharaHdl", a1, a2)
       if not On() or not G.H.pages then
         return orig(a1, a2, ...)
       end
@@ -4269,6 +4658,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end)
   PlayerPageWrap("ChangePersonalPlatePageByCharaParamId", function(orig)
     return function(a1, a2, ...)
+      G.filled("ChangePersonalPlatePageByCharaParamId", a1, a2)
       if not On() or not G.H.pages then
         return orig(a1, a2, ...)
       end
@@ -4280,8 +4670,19 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end)
 
   -- the radar's values -> the bars (whichever page shows the radar)
+  -- The game fills the radar, its numbers and labels at every player change (UpdateStatusInfoAndGraph), on PERFIL and
+  -- SUPERTECNICAS too, which hide the chart (G.apply): about 800 commands a player change while paging the Player Bank
+  -- (owner log 2026-12-03, line 4353). A fill while the chart is off the page is kept (G.graphStale, the last one wins)
+  -- and run when ATRIBUTOS comes up (G.apply).
   PlayerPageWrap("UpdateCharaParameterGraphByCharaStHdl", function(orig)
     return function(a1, a2, a3, ...)
+      if a1 == G.RADAR and G.H.pages and On() and G.ptype ~= nil and not G.filling and not G.chart_on_page() then
+        G.graphStale = Pack(a1, a2, a3, ...)
+        return
+      end
+      if a1 == G.RADAR then
+        G.graphStale = nil
+      end
       local r = Pack(orig(a1, a2, a3, ...))
       if On() and a1 == G.RADAR and not G.hostShut then
         -- Draws the chart for hosts.
@@ -4325,7 +4726,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end)
 
   -- Runs every frame; the menus' answers are kept until a menu opens or closes somewhere (VRFW.menu.presence).
-  G.IDLE_MENUS = {449578137 --[[general_window]], 1810526795 --[[ability_learning_board_menu]],
+  G.IDLE_MENUS = {449578137, 1810526795,
     2897322950, 1981996040}
   function G.host_idle()
     for _, m in ipairs(G.IDLE_MENUS) do
@@ -4374,30 +4775,35 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.closingAsk = false
     return G.host_closing()
   end
-  -- CMND_CLOSE_LAYER(layer, instance) closes one instance (default 0). Only the instances a layer has are asked
-  -- (VRFW.host.layers.count, read before the first close): probing 64 per layer sent ~20 k commands in one frame
-  -- (owner census 2026-11-30, 975_03:4247), each close dropping the kept layer answers.
+  -- The host's close hides the instances the block used (G.used, set by Ready); the screen's own close closes them with
+  -- their group. Only those are asked: every created instance of a layer (VRFW.host.layers.count) was asked before,
+  -- 3768 commands in the closing frame for 13 open instances (owner log 2026-12-03 16:25:17, 975_03:4547).
   function G.host_close_ours(why)
     local n, inst = 0, 0
     for _, l in ipairs(G.HOST_LAYERS) do
-      if Exists(l) then
-        local open = false
-        for k = 0, VRFW.host.layers.count(l) - 1 do
-          if Cmd(C.IS_OPEN, l, k) == true then
-            Cmd(C.VIS, l, k, false)
-            Cmd(1273612389 --[[CMND_CLOSE_LAYER]], l, k)
-            open = true
-            inst = inst + 1
-          end
+      local instances = {}
+      for k in pairs(G.used[l] or {}) do
+        instances[#instances + 1] = k
+      end
+      table.sort(instances)
+      G.used[l] = nil
+      local shown = false
+      for _, k in ipairs(instances) do
+        if G.PAINTED[l] then
+          VRFW.paint.show(l, k, false)
+        elseif Exists(l) and VRFW.host.layers.open(l, k) == true then
+          Cmd(C.VIS, l, k, false)
         end
-        if open then
-          n = n + 1
-        end
+        shown = true
+        inst = inst + 1
+      end
+      if shown then
+        n = n + 1
       end
     end
     G.ready = {}
     G.rateInit = {}
-    Log("PlayerPage host closed ours", tostring(why), n, "layers", inst, "instances")
+    Log("PlayerPage host hid ours", tostring(why), n, "layers", inst, "instances")
   end
   -- Shuts the block down when the host menu closes.
   function G.host_shut(why)
@@ -4410,7 +4816,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end
   function G.host_hide()
     for _, l in ipairs({G.BAND, G.SLANT, G.TAG}) do
-      if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+      if Exists(l) and Opened(l, 0) == true then
         Cmd(C.VIS, l, 0, false)
       end
     end
@@ -4439,7 +4845,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           G.hostIdle, G.layoutDue = why, true
           Log(why and ("PlayerPage host idle " .. why) or "PlayerPage host active")
           -- A dialog (general_window) only pauses this block (the added layers stay under its dimmer).
-          if why and why ~= string.format("menu %08X", 449578137 --[[general_window]]) then
+          if why and why ~= string.format("menu %08X", 449578137) then
             G.try("host_hide")
           end
         end
@@ -4459,7 +4865,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         G.ptype = G.H.fixed                -- a host without pages: the chart page's look
       end
       -- the page's own show / hide and the transfer office over it come with no callback of this screen: read once a frame
-      local shown = Exists(G.PAGE) and VRFW.host.layers.open(G.PAGE, 0) and VRFW.host.layers.shown(G.PAGE, 0)
+      local shown = Exists(G.PAGE) and Opened(G.PAGE, 0) and VRFW.host.layers.shown(G.PAGE, 0)
       local office = G.in_office()
       if shown ~= G.pageShown or office ~= G.officeShown then
         if G.H.pages and (shown == true) ~= (G.pageShown == true) and VRFW.menu_event ~= nil then
@@ -4468,14 +4874,14 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         end
         G.pageShown, G.officeShown, G.layoutDue = shown, office, true
       end
+      if G.H.pages and On() then
+        G.try("refill_due_run")              -- children opened after the page's fill: shown and filled before the layout
+      end
       if G.layoutDue then
-        G.layoutDue, G.layoutWaits = false, false
-        local okL, errL = pcall(G.frame_layout)
-        if not okL and not G.layoutErr then
-          G.layoutErr = true
-          Log("PlayerPage layout error", tostring(errL))
-        end
-        G.layoutDue = G.layoutDue or G.layoutWaits
+        pcall(G.layout_run_noted)            -- what marked this run due is still in G.dueBy here
+        G.layout_pass()
+      else
+        G.layoutRun = 0
       end
       if On() then
         if G.H.pages then
@@ -4499,6 +4905,31 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
   end
 
+  -- The layout pass runs on events, not every frame: one that runs G.LAYOUT_RUN_LOG frames in a row is a loop, logged
+  -- once with what marked it due last (a wrapped host function, else a piece still waiting for a layer to load).
+  G.LAYOUT_RUN_LOG = 120
+  function G.layout_run_noted()
+    G.layoutRun = (G.layoutRun or 0) + 1
+    if G.layoutRun == G.LAYOUT_RUN_LOG and not G.layoutRunLogged then
+      G.layoutRunLogged = true
+      Log("PlayerPage layout ran every frame", G.LAYOUT_RUN_LOG, "frames; last due by", tostring(G.dueBy),
+        "waits", tostring(G.layoutWaits))
+    end
+  end
+
+  -- One layout pass: the frame's (G.layoutDue) or a page change's (G.apply). A piece still waiting for a layer marks
+  -- the next frame's pass due.
+  function G.layout_pass()
+    G.layoutDue, G.layoutWaits, G.dueBy = false, false, nil
+    local okL, errL = pcall(G.frame_layout)
+    if not okL and not G.layoutErr then
+      G.layoutErr = true
+      Log("PlayerPage layout error", tostring(errL))
+    end
+    G.layoutDue = G.layoutDue or G.layoutWaits
+    G.visit_pass()
+  end
+
   -- The layout pieces: they write what the screen's set-up, page and player changes undo, so they run when one of those
   -- may have happened (G.layoutDue), not every frame.
   function G.frame_layout()
@@ -4506,7 +4937,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       G.try("empty")
     end
     -- the six-sense decoration _sixth_base01 off on every page and on the hosts' status base
-    if On() and Exists(G.STATUS) and Cmd(C.IS_OPEN, G.STATUS, 0) == true then
+    if On() and Exists(G.STATUS) and Opened(G.STATUS, 0) == true then
       Cmd(C.MESH, G.STATUS, 2682382918, false, 0)
     end
     G.try("band")
@@ -4514,7 +4945,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.try("tag")
     G.try("type_tag")
     G.try("hide_unplaced_gauge_copies")
-    if On() and Exists(G.BUILD_GUIDE) and Cmd(C.IS_OPEN, G.BUILD_GUIDE, 0) == true then
+    if On() and Exists(G.BUILD_GUIDE) and Opened(G.BUILD_GUIDE, 0) == true then
       Cmd(C.VIS, G.BUILD_GUIDE, 0, false)
     end
     if G.H.pages then
@@ -4573,13 +5004,20 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         pcall(G.slant_opened, a2)
       end
       local r = Pack(orig(a1, a2, ...))       -- the original first
+      if G.H.pages and On() then
+        pcall(G.fill_wait_opened, a1, a2)     -- hidden until the page's first page change (G.filled)
+      end
       if a1 == G.PAGE and G.H.pages then      -- the page is up: the form key and badge live (parts/forms.lua)
+        G.visit_start("page open")
         G.pageUp = true
         pcall(G.form_key_set, "page opened")
         pcall(G.form_follow, "page opened")
       end
       if G.H.pages and (a1 == G.SKILL or a1 == G.SKILL_BLANK) and On() and G.ptype == 1 then
-        pcall(G.moves)
+        pcall(G.moves_opened, a1, a2)
+      end
+      if a1 == G.BAR then
+        G.barsHidden = false
       end
       pcall(G.forget_gauge_copy, a1, a2)
       pcall(G.fb_opened, a1)
@@ -4589,6 +5027,18 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       return table.unpack(r, 1, r.n)
     end
   end)
+
+  if G.H.pages then
+    PlayerPageWrap("OnOpenEndLayer", function(orig)
+      return function(a1, ...)
+        local r = Pack(orig(a1, ...))         -- the original first: it fills a page without a player
+        if On() then
+          pcall(G.fill_wait_open_end, a1)     -- a page whose children opened after its fill is filled again
+        end
+        return table.unpack(r, 1, r.n)
+      end
+    end)
+  end
 
   local IC = not G.H.pages and type(G.H.item_card) == "table" and G.H.item_card or nil
   -- The item card pieces exist only on a host without pages that declares an item card (the equipment port).
@@ -4638,7 +5088,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       for _, l in ipairs({G.EQ_ICON, G.EQ_DOTS, G.EQ_YPAGE}) do
         if l ~= nil and Exists(l) then
           for k = 0, IC.icon_instances_max - 1 do
-            if Cmd(C.IS_OPEN, l, k) == true then
+            if Opened(l, k) == true then
               Cmd(C.VIS, l, k, false)
             end
           end
@@ -4806,7 +5256,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         local ck = ReadyKey(L, k) .. ":" .. st.node
         if G.icRgb[ck] ~= value.rgb then
           G.icRgb[ck] = value.rgb
-          Cmd(VRFW.commands.TEXT_COLOUR, L, k, st.node, value.rgb ~= nil, value.rgb or 0)
+          Cmd(VRFW.commands.TEXT_COLOUR, L, k, st.node, value.rgb ~= nil,
+            value.rgb ~= nil and VRFW.text_colour(value.rgb) or 0)
         end
         Cmd(C.TEXT_VIS, L, st.node, true, k)
         Cmd(C.VIS, L, k, true)
@@ -4868,9 +5319,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     function G.item_card_pager(n)
       if G.icPager == nil and type(VRFW.pager) == "table" and type(VRFW.pager.new) == "function" then
         G.icPager = VRFW.pager.new({layer = G.EQ_DOTS, name = "item card", style = IC.pager.style, guide = G.EQ_YPAGE,
-          prio = G.icPrioBase ~= nil and G.icPrioBase + 6 or nil, reopen = function()
-            return not G.hostShut
-          end})
+          prio = G.icPrioBase ~= nil and G.icPrioBase + 6 or nil})
       end
       local R = G.icPager
       if R == nil then
@@ -4963,7 +5412,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         used, done = SetIcons(used, done)
       end
       for k = used, limit - 1 do
-        if Cmd(C.IS_OPEN, L, k) == true then
+        if Opened(L, k) == true then
           Cmd(C.VIS, L, k, false)
         end
       end
@@ -5017,8 +5466,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         return nil
       end
       if G.statNames[si] == nil then
-        local t = VRFW.host.command(4074371074, id)
-        local name = type(t) == "string" and string.match(t, "^(.-)%s*%+") or nil
+        local name = string.match(VRFW.host.text(id), "^(.-)%s*%+")
         G.statNames[si] = (name ~= nil and name ~= "") and name or false
       end
       return G.statNames[si] or nil
@@ -5032,14 +5480,28 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         return nil
       end
       if G.elementNames[element] == nil then
-        local t = VRFW.host.command(4074371074, id)
-        G.elementNames[element] = (type(t) == "string" and t ~= "") and t or false
+        local t = VRFW.host.text(id)
+        G.elementNames[element] = t ~= "" and t or false
       end
       return G.elementNames[element] or nil
     end
 
-    -- The pieces (sprites and texts) of a chip: a stat raise, a move power by element or family, or a text.
-    local function EffPieces(part, on)
+    -- The technique ball of a chip as a piece: the game's element ball of the list rows for an element of the game's icon
+    -- order (part.element as a word, part.ball as that order), else the card's own neutral ball.
+    local function BallPiece(part)
+      local E = IC.effect
+      local order = part.element ~= nil and E.elements[part.element] or part.ball
+      for _, known in pairs(E.elements) do
+        if known == order then
+          return {sprite = string.format(E.sprites.ball, order), atlas = E.ball_atlas}
+        end
+      end
+      return {sprite = E.sprites.ball_neutral}
+    end
+
+    -- The pieces (sprites and texts) of a chip: a stat raise, a move power by element or family (its technique ball,
+    -- the family's name, the value), or a text.
+    local function EffPieces(part)
       local E = IC.effect
       local p = {}
       if part.stat ~= nil then
@@ -5051,15 +5513,10 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         p[#p + 1] = {text = tostring(part.value)}
         return p
       end
-      if part.label ~= nil and (part.element ~= nil or part.family ~= nil) then
-        p[#p + 1] = {text = tostring(part.label)}
-        local el = part.element ~= nil and E.elements[part.element] or nil
-        if el ~= nil then
-          p[#p + 1] = {sprite = string.format(on and E.sprites.element or E.sprites.element_off, el)}
-        elseif part.family ~= nil then
+      if part.element ~= nil or part.ball ~= nil then
+        p[#p + 1] = BallPiece(part)
+        if part.family ~= nil then
           p[#p + 1] = {text = tostring(part.family)}
-        else
-          p[#p + 1] = {text = tostring(G.item_card_element_name(part.element) or part.element)}
         end
         p[#p + 1] = {text = tostring(part.value)}
         return p
@@ -5094,7 +5551,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           x = x + E.gap
         end
         if pc.sprite ~= nil then
-          local sp = Spr(pc.sprite)
+          local sp = pc.atlas ~= nil and {pc.atlas, CALC_CRC(pc.sprite)} or Spr(pc.sprite)
           out[#out + 1] = {kind = "sprite", x = x, y = y - E.icon / 2, value = {sp[1], sp[2], E.icon, E.icon}}
           x = x + E.icon
         else
@@ -5130,7 +5587,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local E = IC.effect
       local x = Section(out, x0 + E.left, r1, E.sprites.bond)
       if type(F.passive) == "table" then
-        local pieces = EffPieces(F.passive, true)
+        local pieces = EffPieces(F.passive)
         local pw = PiecesWidth(pieces, "white")
         local w = math.max(pw + 2 * E.chip_pad, E.passive_w)
         Chip(out, x, r1, w, E.sprites.chip_on)
@@ -5209,7 +5666,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local nat, total = {}, 0
       for i, t in ipairs(F.tiers) do
         local on = not IC.no_player and (S.nworn or 0) >= (tonumber(t.pieces) or math.huge)
-        local pieces = EffPieces(t.reward or {}, on)
+        local pieces = EffPieces(t.reward or {})
         local style = (on or IC.no_player) and "white" or "ink"   -- the off plate is light: the card's dark text
         local w = math.max(PiecesWidth(pieces, style, E.tier_scale), E.tier_min) + 2 * E.chip_pad
         nat[i] = {pieces = pieces, w = w, on = on, style = style, need = tonumber(t.pieces) or 2}
@@ -5373,7 +5830,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     -- Lays the card's nodes out on its rect (hosts that relayout the game's card); pending until its layer is open.
     function G.item_card()
       local L, i = IC.layer, 0
-      if not Exists(L) or Cmd(C.IS_OPEN, L, i) ~= true then
+      if not Exists(L) or Opened(L, i) ~= true then
         G.itemCardPending = true
         return
       end
@@ -5445,19 +5902,10 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           bonus[g] = G.signed_stat(now[G.STAT[g] + 1])
         end
       end
-      -- « / +N» after the item's «+25»: only the points the active bonuses add to the row (affinity, set tiers: the VRFW
-      -- equipment bonus the match adds), never the worn items' own stats (owner 2026-11-30: «solo el número que suman
-      -- los bonificadores»; it was the equipment's whole add since 2026-11-28).
-      local equip = nil
-      if bonus ~= nil then
-        for g = 1, 8 do
-          if bonus[g] ~= 0 then
-            equip = equip or {}
-            equip[g] = bonus[g]
-          end
-        end
-      end
-      G.rowEquip = equip
+      -- The row label «+own / +bonus» adds up to what the focused item gives the row (owner 2026-12-04): its own stat
+      -- (G.rowItemStat) and the bonus points it brings into its slot, its affinity and the set tiers it completes
+      -- (G.rowEquip: the bonus with it worn minus the bonus with the slot empty).
+      local itemStat, equip = nil, nil
       -- The item's total per stat is its stats plus the bonus points it brings into its slot, as the header boxes show.
       local total = nil
       if item ~= nil and item ~= 0 and G.item_card_on() and IC.rows ~= false then
@@ -5469,14 +5917,15 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           if empty ~= nil and with ~= nil then
             brings = G.signed_stat(with[si + 1]) - G.signed_stat(empty[si + 1])
           end
-          local own = ItemStat(item, si) + brings
+          local stat = ItemStat(item, si)
+          local own = stat + brings
           local d = own
           if base ~= nil then
             local change = 0
             if now ~= nil and with ~= nil then
               change = G.signed_stat(with[si + 1]) - G.signed_stat(now[si + 1])
             end
-            d = ItemStat(item, si) - ItemStat(base, si) + change
+            d = stat - ItemStat(base, si) + change
           end
           for g = 1, 8 do
             if G.STAT[g] == si then
@@ -5488,11 +5937,19 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
                 total = total or {}
                 total[g] = own
               end
+              if stat ~= 0 then
+                itemStat = itemStat or {}
+                itemStat[g] = stat
+              end
+              if brings ~= 0 then
+                equip = equip or {}
+                equip[g] = brings
+              end
             end
           end
         end
       end
-      G.rowTotal = total
+      G.rowTotal, G.rowItemStat, G.rowEquip = total, itemStat, equip
       -- A stat shown at the game's minimum 1 can be below it (a drained stat); G.vals hold the bonus points too.
       local raw = nil
       local page = VictoryRoadDeluxe.page
@@ -5536,7 +5993,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         local c = change ~= nil and change[g] or nil
         local value = shown ~= nil and shown[g] or (G.vals[g] or 0)
         local key = tostring(c) .. "/" .. tostring(value)
-        if key ~= G.rowMarkKey[g] and Exists(G.NUM) and Cmd(C.IS_OPEN, G.NUM, g - 1) == true then
+        if key ~= G.rowMarkKey[g] and Exists(G.NUM) and Opened(G.NUM, g - 1) == true then
           local k = G.GROUP_ROW[g]
           local gs, ga = G.gain_sprite(k)
           Cmd(VRFW.commands.SET_SPRITE, G.BAR, ga, gs, G.GG.SLOT_GAIN_QUAD, 0, k)
@@ -5565,7 +6022,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     -- Hides the icon layer's instances first..last that no part uses; false while the layer loads.
     local function HideUnused(L, first, last)
       for i = first, last do
-        if Cmd(C.IS_OPEN, L, i) == true then
+        if Opened(L, i) == true then
           Cmd(C.VIS, L, i, false)
         end
       end
@@ -5601,12 +6058,22 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       if not done then G.layoutWaits = true end   -- drawn again at the next layout pass while its layer loads
     end
 
-    -- Draws the delta labels on the icon layer's instances after the page icons, as small texts.
-    function G.item_card_delta_labels(label)
+    -- The text of a signed number: «+N» or «-N».
+    local function Signed(n)
+      return (n < 0 and "-" or "+") .. tostring(math.abs(n))
+    end
+
+    -- Draws each row's label «+own / +bonus» on the icon layer's instances after the page icons, as small texts: the
+    -- focused item's own stat (G.rowItemStat) in green / red, then the bonus points it brings (G.rowEquip) in the served
+    -- theme's contrast colour (label.equip_colour; without a theme the game's ink tag label.equip); a zero part is left
+    -- out. `shown` nil hides them (no item preview).
+    function G.item_card_delta_labels(shown)
       local L, S, R = G.EQ_ICON, IC.set_icons, IC.row_mark
+      local own = shown ~= nil and G.rowItemStat or nil
+      local bonus = shown ~= nil and G.rowEquip or nil
       local parts = {}
       for g = 1, 8 do
-        parts[g] = tostring(label ~= nil and label[g] or "") .. "/" .. tostring(G.rowEquip ~= nil and G.rowEquip[g] or "")
+        parts[g] = tostring(own ~= nil and own[g] or "") .. "/" .. tostring(bonus ~= nil and bonus[g] or "")
       end
       local key = table.concat(parts, "|")
       if key == G.labelKey or not Exists(L) then
@@ -5615,32 +6082,36 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local k = S.page_instances or S.instances
       local last = (R.delta.first or S.instances) - 1
       local done = true
+      local rgb = G.item_card_theme_rgb(R.label.equip_colour)
+      local st = IC.effect.styles.white
       for g = 1, 8 do
-        local v = label ~= nil and label[g] or nil
-        if v ~= nil and v ~= 0 and k <= last then
+        local v = own ~= nil and own[g] or nil
+        local n = bonus ~= nil and bonus[g] or nil
+        if (v ~= nil or n ~= nil) and k <= last then
           local row = G.GROUP_ROW[g]
           local col, r = math.floor(row / 4), row % 4
           -- The bars' origin (the chart base at G.CHART_AT), as the delta segments.
           local x = G.CHART_AT[1] + G.ROW_X0[col] + R.label.dx
           local y = G.CHART_AT[2] - G.ROW_Y[r] + R.label.dy
-          local change = (v > 0 and "+" or "-") .. tostring(math.abs(v))
-          local text = (v > 0 and R.label.plus or R.label.minus) .. change .. "[C]"
-          done = G.item_card_icon_slot(k, x, y, "text", {text = text, style = "white", scale = R.label.scale}) and done
-          k = k + 1
-          -- « / +N»: the points the row's active bonuses add (G.rowEquip), its own text right after the change, in the
-          -- served theme's contrast colour (label.equip_colour); without a theme the game's ink tag label.equip.
-          local n = G.rowEquip ~= nil and G.rowEquip[g] or nil
-          if n ~= nil and k <= last then
-            local add = "/ " .. (n < 0 and "-" or "+") .. tostring(math.abs(n))
-            local rgb = G.item_card_theme_rgb(R.label.equip_colour)
-            local st = IC.effect.styles.white
-            local w = tonumber((VRFW.host.menu_command(3549540977, IC.layer, 0, st.node, change)))
+          if v ~= nil then
+            local text = Signed(v)
+            local value = {text = (v > 0 and R.label.plus or R.label.minus) .. text .. "[C]", style = "white", scale = R.label.scale}
+            done = G.item_card_icon_slot(k, x, y, "text", value) and done
+            k = k + 1
+          end
+          if v ~= nil and n ~= nil then
+            -- The bonus part starts right after the own part.
+            local text = Signed(v)
+            local w = tonumber((VRFW.host.menu_command(3549540977, IC.layer, 0, st.node, text)))
             if w == nil or w <= 0 then
-              w = #change * st.char_px
+              w = #text * st.char_px
             end
-            local x2 = x + (w + R.label.equip_gap) * R.label.scale
+            x = x + (w + R.label.equip_gap) * R.label.scale
+          end
+          if n ~= nil and k <= last then
+            local add = (v ~= nil and "/ " or "") .. Signed(n)
             local value = {text = rgb ~= nil and add or (R.label.equip .. add .. "[C]"), style = "white", scale = R.label.scale, rgb = rgb}
-            done = G.item_card_icon_slot(k, x2, y, "text", value) and done
+            done = G.item_card_icon_slot(k, x, y, "text", value) and done
             k = k + 1
           end
         end
@@ -5705,7 +6176,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 -- Player page block (player_page.lua): when the item card shows, its page turns and the screen hooks that feed it.
     -- Writes the shown page into the card (its text, its icons).
     function G.item_card_text()
-      if #G.icPages == 0 or not Exists(IC.layer) or Cmd(C.IS_OPEN, IC.layer, 0) ~= true then
+      if #G.icPages == 0 or not Exists(IC.layer) or Opened(IC.layer, 0) ~= true then
         return
       end
       if IC.text_on_icons then
@@ -5720,14 +6191,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       G.try("item_card_page_icons")
     end
 
-    G.IC_CTRLS = {1332654303, 2748927068}
+    -- True while menu input `k` is on, on either menu controller (asked only in a frame with input news).
     local function Pressed(k)
-      for _, ctrl in ipairs(G.IC_CTRLS) do
-        if VRFW.host.command(4265778440, ctrl, k) == true then
-          return true
-        end
-      end
-      return false
+      return VRFW.input_news.down(k)
     end
 
     -- Reads the frame's input while a paged card shows (the picker's script reads it while the picker is up).
@@ -5748,7 +6214,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
     function G.item_card_pageable()
       return G.item_card_paged() and G.item_card_on() and Exists(IC.layer)
-        and Cmd(C.IS_OPEN, IC.layer, 0) == true and Cmd(C.IS_VIS, IC.layer, 0) == true
+        and Opened(IC.layer, 0) == true and Cmd(C.IS_VIS, IC.layer, 0) == true
     end
 
     -- One page back (-1) or forward (1), wrapping, with the game's page switch sound.
@@ -5842,7 +6308,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     -- Hides the card (nothing focused or hovered).
     function G.item_card_hide()
       G.icPages, G.icShown, G.icWornSwap = {}, nil, nil
-      if IC.text_on_icons and Exists(IC.layer) and Cmd(C.IS_OPEN, IC.layer, 0) == true then
+      if IC.text_on_icons and Exists(IC.layer) and Opened(IC.layer, 0) == true then
         Cmd(C.TEXT_VIS, IC.layer, 3138144965, true, 0)   -- another item: the game's own line
       end
       if IC.rows ~= false then
@@ -6021,6 +6487,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       G.closingAsk = true                   -- a layer closed: the host may be closing (G.host_closing_now)
       if a1 == G.PAGE then
         G.pageUp = false                    -- covered or closed: no form key, no badge until it opens again
+        G.visit = nil                       -- a first paint not reached is measured again from the next open
+        G.fillWait, G.refillDue, G.pageOpening = false, false, false   -- the next open waits for its own page change
         pcall(G.form_key_set, "page closed")
         pcall(G.fb_hide)
         pcall(G.stat_radar_close)
@@ -6031,7 +6499,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         G.movesOn = true                    -- next page: the slot nodes back to retail
         pcall(G.type_tag_hide)
         for _, l in ipairs({G.BAND, G.SLANT, G.TAG}) do
-          if Cmd(C.IS_OPEN, l, 0) == true then
+          if Opened(l, 0) == true then
             Cmd(C.VIS, l, 0, false)
           end
         end

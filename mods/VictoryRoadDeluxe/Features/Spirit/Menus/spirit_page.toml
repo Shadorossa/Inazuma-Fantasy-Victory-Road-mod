@@ -1,0 +1,105 @@
+type = "VRFW.Menu"
+read_order = "Spirit"
+schema = 2
+# The Spirit page of the player page (graft victoryroaddeluxe_spirit_page): its layers in the two player plate menus.
+#   cr_ph_skill_detail_info            the card: the move detail window on the cr_ph_detail layout, hung on the status
+#                                      base's own attach row (GameFiles/PlayerPage cr_soccer11_05_formation_status_base);
+#                                      the anchor of both halves and the miximax's «no fusion» line
+#   cr_ph_move_row                     each half's own move as a move row (instance 0 Spirit, 1 Mix; x3)
+#   cr_ph_armour_tag                   the armour badge of a keshin, under the Spirit band
+#   cr_ph_tension                      the layout's spare-row gauges (x2, not drawn by the page)
+#   cr_ph_face                         each half's cut band, type icon, name and portrait (instance 0 Spirit, 1 Mix; x3)
+#   victoryroaddeluxe_spirit_peg_pool  the halves' gauges (x3, cr_ph_tension object): 0 the Spirit move's cost, 1 the
+#                                      keshin's PEG / the totem's SP pool, 2 the Mix move's cost
+# The built objects are frozen (Features/Spirit/Menus/SpiritPage, Features/Spirit/Menus/SpiritHud cr_ph_face); the cr_ph_* names are the ones
+# the built objects carry.
+# The layers keep their group rows' default flags: the plate opens and closes them with the screen, and the page only
+# shows and hides them (a layer opened by hand outside the group's close would hold the closing plate).
+# Both plate menus run the same retail script, personal_plate_menu (the datafile plate's cfg names it and has no script of
+# its own; the retail script commands both menus, 1427722143 and 1638665439), so the graft block, and with it the
+# VRFW.paint.hidden list that keeps these layers hidden off the Spirit page, runs in the datafile plate too.
+
+# The Spirit's move row: a copy of the ATRIBUTOS move row without its attach rows and touch areas.
+[[VRFW.MenuObject]]
+name = "cr_ph_move_row"
+from = "soccer11_09_formation_chara_skill"
+remove_block = [
+    "CMenuAttachLocator",
+    "MenuCollisionSetting",
+]
+
+# The PEG / SP gauge layer hangs where cr_ph_tension instance 0 hangs on the card (one attach row per instance).
+[[VRFW.MenuObjectSet]]
+object = "cr_ph_skill_detail_info"
+copy = [
+  { parameter = "NullLayerName", match = { 3 = { crc = "cr_ph_tension" }, 4 = 0 }, values = { 3 = { crc = "victoryroaddeluxe_spirit_peg_pool" }, 4 = 0 }, optional = true },
+  { parameter = "NullLayerName", match = { 3 = { crc = "cr_ph_tension" }, 4 = 0 }, values = { 3 = { crc = "victoryroaddeluxe_spirit_peg_pool" }, 4 = 1 }, optional = true },
+  { parameter = "NullLayerName", match = { 3 = { crc = "cr_ph_tension" }, 4 = 0 }, values = { 3 = { crc = "victoryroaddeluxe_spirit_peg_pool" }, 4 = 2 }, optional = true },
+]
+
+# ---- personal_plate_menu
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "cr_ph_move_row", object = "cr_ph_move_row", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "cr_ph_armour_tag", object = "cr_ph_armour_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "cr_ph_skill_detail_info", object = "cr_ph_skill_detail_info", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team02_02_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "team02_02_skill_detail_info" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "cr_ph_tension", object = "cr_ph_tension", count = 2, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "cr_ph_skill_detail_info" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "cr_ph_face", object = "cr_ph_face", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_30_aura_keshin_detail_info", groups = [{ group = "personal_plate_menu", after = "team00_30_aura_keshin_detail_info" }] }
+
+# after cr_ph_tension of this menu: declared after it (patches apply in file order)
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "victoryroaddeluxe_spirit_peg_pool", object = "cr_ph_tension", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_tension", groups = [{ group = "personal_plate_menu", after = "cr_ph_tension" }] }
+
+# The aura bands of the card (team00_30's atlas) and the page's cut bands and move row plates (its own atlas,
+# Menus/SpiritPage/spirit_page_bars/image.toml).
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+resources = [
+    { path = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", after = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx" },
+    { path = "#/menu/102_team/victoryroaddeluxe_spirit_page/victoryroaddeluxe_spirit_page.g4tx", after = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx" },
+]
+
+# ---- personal_plate_menu_for_datafile
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "cr_ph_move_row", object = "cr_ph_move_row", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "cr_ph_armour_tag", object = "cr_ph_armour_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "cr_ph_skill_detail_info", object = "cr_ph_skill_detail_info", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team02_02_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "team02_02_skill_detail_info" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "cr_ph_tension", object = "cr_ph_tension", count = 2, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "cr_ph_skill_detail_info" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "cr_ph_face", object = "cr_ph_face", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_30_aura_keshin_detail_info", groups = [{ group = "personal_plate_menu", after = "team00_30_aura_keshin_detail_info" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "victoryroaddeluxe_spirit_peg_pool", object = "cr_ph_tension", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_tension", groups = [{ group = "personal_plate_menu", after = "cr_ph_tension" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+resources = [
+    { path = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", after = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx" },
+    { path = "#/menu/102_team/victoryroaddeluxe_spirit_page/victoryroaddeluxe_spirit_page.g4tx", after = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx" },
+]

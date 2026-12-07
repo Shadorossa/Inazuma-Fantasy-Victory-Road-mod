@@ -19,18 +19,12 @@ do
     SET_SET = 1506470613,               -- CMND_SET_TEAM_SET_INFO (set, team, 3, formId)
     DEFAULT = 2484170522,               -- 4-4-2 Diamante (retail, always owned)
     LOCKED_DESC = 2327161042,   -- text row: rarity, owned, total
-    TEXT_GET = 4074371074,              -- CMND_TEXT_GET (text id) -> the text in the game's language
     on = nil, idx = {}, tint = {}, focus = nil, logs = 0,
   }
 
   -- Returns a text row in the game's language ("" when missing).
   function RF.text(id, ...)
-    local s = VRFW.host.command(RF.TEXT_GET, id)
-    local ok = s ~= nil
-    if not ok or type(s) ~= "string" then
-      return ""
-    end
-    return VRFW.text_fold.fill_template(s, ...)
+    return VRFW.text_fold.fill_template(VRFW.host.text(id), ...)
   end
 
   function RF.log(...)

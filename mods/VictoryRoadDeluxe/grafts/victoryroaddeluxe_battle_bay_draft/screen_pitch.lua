@@ -483,7 +483,7 @@ function VictoryRoadDeluxe.battle_bay_draft_cursor()
       return
     end
     layer, i, n = B.CARD, B.csel, B.N_CANDS
-  elseif B.mode == "pitch" or B.mode == "start" or B.mode == "quit" then
+  elseif B.mode == "pitch" or B.mode == "start" or B.mode == "quit" or B.mode == "auto" then
     local w = B.where[B.sel]
     if w == nil then
       return

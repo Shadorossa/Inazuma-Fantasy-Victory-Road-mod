@@ -7,8 +7,8 @@ do
   }
   -- Returns a text row in the game's language with {1}.. replaced.
   local function Text(api, id, ...)
-    local s = api.call(api.C.TEXT_GET, id)
-    if type(s) ~= "string" or s == "" then
+    local s = VRFW.host.text(id)
+    if s == "" then
       return nil
     end
     if select("#", ...) == 0 then

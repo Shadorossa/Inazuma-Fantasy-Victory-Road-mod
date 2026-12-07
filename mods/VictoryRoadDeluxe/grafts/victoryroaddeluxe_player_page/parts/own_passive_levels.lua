@@ -6,7 +6,7 @@
 -- ways up («Sube», green) and the ways down («Se pierde», red), a row each: what it is on the left, what it does on the
 -- right. Outside a match the bars show the start level; in a match his live level. The face and the slanted card stay.
 -- Layers: the card's tile layer (gauge copies: the line, the icon's tile and icon, the bars and their icons) and its text
--- layer (value line cells), both in mods/VictoryRoadDeluxe/Characters/Passives/own_passive_card.toml; the sprites in
+-- layer (value line cells), both in mods/VictoryRoadDeluxe/Features/OwnPassive/own_passive_card.toml; the sprites in
 -- Interface/Images/OwnPassiveCard (texture 3); the numbers in player_page_layout.toml [plate.own_passive_card.levels].
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   G.OPL = {
@@ -30,19 +30,12 @@
     return VRFW.host.command(...)
   end
 
-  -- The text of key `key` ("<mod>.<key>") with its {name} fields filled from `fields`; "" when the key has no text.
-  local function Text(key, fields)
+  -- The text of key `key` ("<mod>.<key>") with {1}, {2}... filled from the arguments; "" when the key has no text.
+  local function Text(key, ...)
     if type(key) ~= "string" or key == "" then
       return ""
     end
-    local text = Command(VRFW.commands.TEXT_GET, VRFW.crc32(key))
-    if type(text) ~= "string" then
-      return ""
-    end
-    for name, value in pairs(fields or {}) do
-      text = text:gsub("{" .. name .. "}", (tostring(value):gsub("%%", "%%%%")))
-    end
-    return text
+    return VRFW.text_fold.fill_template(VRFW.host.text(key), ...)
   end
 
   -- A number as the panel writes it: whole when it is whole, else with one decimal.
@@ -132,7 +125,7 @@
       local count = string.format("%d/%d", math.min(levels.level, k), k)
       Txt(lit and count or (Colour.count_off .. count .. "[C]"), "count", cx + B.count_dx - B.count_w / 2, B.top + B.height / 2,
         B.count_w)
-      local effect = Text(levels.effect, {value = Number(levels.amounts[k] or 0)})
+      local effect = Text(levels.effect, Number(levels.amounts[k] or 0))
       Txt((lit and Colour.effect_on or Colour.effect_off) .. effect .. "[C]", "effect", x, P.effect_y, bw)
     end
     -- the two columns: the ways up and the ways down, the title centred over each, a row per way
@@ -140,9 +133,9 @@
     local mid = (left + right) / 2
     local columns = {
       {x0 = left, x1 = mid - Q.gap / 2, title = G.OPL.TEXTS.up, colour = Colour.up, rows = levels.ups,
-        result = function(row) return Text(G.OPL.TEXTS.step, {step = Number(row.value)}) end},
+        result = function(row) return Text(G.OPL.TEXTS.step, Number(row.value)) end},
       {x0 = mid + Q.gap / 2, x1 = right, title = G.OPL.TEXTS.down, colour = Colour.down, rows = levels.downs,
-        result = function(row) return Text(G.OPL.TEXTS.drop, {level = Number(row.value)}) end},
+        result = function(row) return Text(G.OPL.TEXTS.drop, Number(row.value)) end},
     }
     for _, col in ipairs(columns) do
       local w = col.x1 - col.x0
@@ -186,7 +179,7 @@
   -- Hides instances from..count-1 of layer L.
   local function HideFrom(L, from, count)
     for i = from, count - 1 do
-      if Cmd(C.IS_OPEN, L, i) == true then
+      if Opened(L, i) == true then
         Cmd(C.VIS, L, i, false)
       end
     end
@@ -281,6 +274,13 @@
     end
   end
 
-  -- The panel's layers close with the card's when the host menu closes.
+  -- The panel's layers hide with the card's when the host menu closes.
   G.OPC_LAYERS[#G.OPC_LAYERS + 1] = G.OPL.TILE
   G.OPC_LAYERS[#G.OPC_LAYERS + 1] = G.OPL.TEXT
+
+  -- A setup of a panel layer puts its defaults back: the panel is placed again, or hidden again when not up.
+  G.on_screen_setup.own_passive_levels = function(layer)
+    if layer == G.OPL.TILE or layer == G.OPL.TEXT then
+      G.oplPlaced, G.oplShown = nil, true
+    end
+  end

@@ -22,7 +22,6 @@ VictoryRoadDeluxe.battle_bay_tournament_end_window = {
   TEXT_OFF = @crc:_text_cmd_off01@,
   TEXT_ON = @crc:_text_cmd_on01@,
   FOCUS_NEXT = @crc:CMD_FCS_NEXT@,
-  LIST_COUNT = @crc:CMND_RUN_PHOTO_START_INFO@,
   SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
 }
 
@@ -45,9 +44,9 @@ do
       if VictoryRoadDeluxe.battle_bay_tournament_end_window_hides_layer(a1, a2) then
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, a1, a2, false)
       elseif a2 == 0 then
-        funcLuaMenuCommand(W.LIST_COUNT, a1, 1)
+        funcLuaMenuCommand(VRFW.commands.FOCUS_COUNT, a1, 1)
         funcLuaMenuCommand(VRFW.commands.FOCUS_KEY_ENABLE, a1, W.FOCUS_NEXT, false)
-        local text = funcLuaCommand(@crc:CMND_TEXT_GET@, W.NEXT_TEXT)
+        local text = VRFW.host.text(W.NEXT_TEXT)
         funcLuaMenuCommand(W.SET_TEXT, a1, W.TEXT_OFF, text, a2)
         funcLuaMenuCommand(W.SET_TEXT, a1, W.TEXT_ON, text, a2)
         VictoryRoadDeluxe.battle_bay_tournament_log("end window: no match left in the run, only Next")

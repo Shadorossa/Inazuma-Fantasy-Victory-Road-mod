@@ -21,14 +21,13 @@ do
     SLOT_TABS = 3371964744,  -- (slot) -> the skill tab group of its picker ("" = every tab)
     SKILL_TABS = 2356136113,                    -- () -> n, categories (0 = registry off)
     TAB_WINDOW = 1059402324,              -- (group) -> start, count
-    CHECK_INPUT = 4265778440,                   -- (controller, command) -> held
     PLAY_SE = 1917805374,
     CLOSE_MENU = 320421347,
     MENU_EXISTS = 2231168902,
     MENU_CLOSED = 1521844538,
     SET_PRIM_COLOR = 855211291,                 -- (layer, instance, prim, r, g, b)
     BASE_PRIM_COLOR = 3648327470,   -- (layer, instance, prim) -> r, g, b of the layout
-    POINTER_INSIDE = 2418128616,    -- (menu, layer, instance, node) -> the pointer is inside the node
+    POINTER_INSIDE = VRFW.commands.POINTER_ON_TOUCH,    -- (menu, layer, instance, node) -> the pointer is inside the node
   }
   local UI = {
     STEM = "ability_list_menu",
@@ -76,11 +75,7 @@ do
   local OPEN_FRAMES = 10       -- frames that ignore the press which opened the list
   local STABLE_FRAMES = 2      -- frames a focus must hold before a click outside a known row decides it
 
-  local logger = nil
-  local function Log(...)
-    logger = logger or VRFW.logger.new("VictoryRoadDeluxe board pick")
-    logger(...)
-  end
+  local Log = VRFW.logger.new("VictoryRoadDeluxe board pick")
 
   -- Sets the skill tab window the list builds from; "" means the whole list.
   local function SetTabWindow(group)
@@ -106,9 +101,10 @@ do
 
   local function Start(slot, chara)
     Pick.slot, Pick.chara = slot, chara
+    VRFW.move_badges.list_player(UI.ITEM, chara)          -- the rows' badges show his shout
     Pick.allowed, Pick.explained, Pick.rows, Pick.detail, Pick.refused = {}, {}, {}, 0, {}
     Pick.create, Pick.dressed = {}, {}
-    Pick.frames, Pick.decided_frame, Pick.last_focus, Pick.stable = 0, -1, 0, 0
+    Pick.frames, Pick.decided_frame, Pick.last_focus, Pick.focus_frame, Pick.news = 0, -1, 0, 0, nil
     Pick.latched, Pick.popup, Pick.sort_open = true, false, false
   end
 
@@ -127,6 +123,7 @@ do
   local function Finish()
     LogRefusals()
     Pick.slot = 0
+    VRFW.move_badges.list_player(UI.ITEM, nil)
     SetTabWindow("")
   end
 
@@ -178,6 +175,12 @@ do
     return known
   end
 
+  --- True when move `move` is a create entry of the open picker: its detail card stays the retail one, stripped to its
+  --- name and icon (DressCreateDetail); every other row's card is the «Habilidades» screen's (Keshin skill_card).
+  function Pick.create_entry(move)
+    return Pick.slot ~= 0 and type(move) == "number" and IsCreateEntry(VRFW.ids.unsigned(move))
+  end
+
   -- Hides (create entry) or shows again (an item on a row that held one) the count boxes and numbers of a list row.
   local function DressCreateRow(layer, instance, create)
     if not create and not Pick.dressed[instance] then
@@ -215,8 +218,9 @@ do
     VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, CREATE_DETAIL.PAGE_GUIDE, 0, false)
   end
 
+  -- True while menu input `key` is on (asked only in a frame with input news).
   local function KeyDown(key)
-    return VRFW.host.command(C.CHECK_INPUT, UI.MENU_CTRL, key) == true
+    return VRFW.input_news.down(key, UI.MENU_CTRL)
   end
 
   -- The filter menu, the sort window or the game keyboard (a name search typed over the list) is open. The keyboard's
@@ -235,11 +239,12 @@ do
     return false
   end
 
-  -- Blocks input while a popup is open and until every latched press is released.
+  -- Blocks input while a popup is open and until every latched press is released; the second answer is true when a
+  -- popup blocks.
   local function InputBlocked()
     if PopupOpen() then
       Pick.latched = true
-      return true
+      return true, true
     end
     if Pick.latched then
       for _, key in ipairs(UI.LATCHED) do
@@ -253,8 +258,8 @@ do
   end
 
   local function FocusedMove()
-    local instance = VRFW.host.menu_command(VRFW.commands.FOCUSED_INSTANCE, UI.ITEM)
-    local move = type(instance) == "number" and Pick.rows[instance] or nil
+    local instance = VRFW.focus.get(UI.ITEM)
+    local move = instance ~= nil and Pick.rows[instance] or nil
     if move ~= nil and move ~= 0 then
       return move
     end
@@ -304,8 +309,8 @@ do
 
   -- The pointer is inside the focused row: true, false, or nil when the engine cannot tell.
   local function PointerOnFocusedRow()
-    local instance = VRFW.host.menu_command(VRFW.commands.FOCUSED_INSTANCE, UI.ITEM)
-    if type(instance) ~= "number" or instance < 0 then
+    local instance = VRFW.focus.get(UI.ITEM)
+    if instance == nil then
       return false, nil
     end
     local inside = VRFW.host.menu_command(C.POINTER_INSIDE, UI.MENU, UI.ITEM, instance, UI.TOUCH_NODE)
@@ -316,19 +321,27 @@ do
   end
 
   -- The viewer group handles Accept natively, so Step reads Accept and the click itself.
+  -- One frame of the list's input. A frame with no input news (VRFW.input_news: no key, pointer or menu changed) asks
+  -- nothing, unless the last one left a question open: a popup up, or a click waiting for its focus to settle.
   local function PollInput()
     Pick.frames = Pick.frames + 1
-    local blocked = InputBlocked()
     if Pick.frames < OPEN_FRAMES then
       return
     end
+    local news = VRFW.input_news.version()
+    if news == Pick.news then
+      return
+    end
+    Pick.news = news
+    local blocked, popup = InputBlocked()
     local focus = FocusedMove()
-    if focus == Pick.last_focus then
-      Pick.stable = Pick.stable + 1
-    else
-      Pick.last_focus, Pick.stable = focus, 0
+    if focus ~= Pick.last_focus then
+      Pick.last_focus, Pick.focus_frame = focus, Pick.frames
     end
     if blocked then
+      if popup then
+        Pick.news = nil                               -- the keyboard closes without input news: ask again next frame
+      end
       return
     end
     if KeyDown(UI.ENTER) then
@@ -337,8 +350,12 @@ do
       local inside, instance = PointerOnFocusedRow()
       if inside == true then
         Decide(instance)
-      elseif inside == nil and Pick.stable >= STABLE_FRAMES then
-        Decide(nil)
+      elseif inside == nil then
+        if Pick.frames - Pick.focus_frame >= STABLE_FRAMES then
+          Decide(nil)
+        else
+          Pick.news = nil                             -- the focus has not settled: ask again next frame
+        end
       end
     end
   end
@@ -370,7 +387,7 @@ do
     end
   end)
 
-  -- frame-calls: reads the decide keys each frame while the list picks (no engine input event yet); loop left: the popup checks (filter menu, keyboard) and the focused row are asked with them each frame
+  -- frame-calls: reads the decide keys, the popups and the focused row only in a frame with input news while the list picks; loop left: while a popup is up or a click waits for the focus to settle they are asked each frame
   VRFW.host.wrap("Step", function(game_step)
     return function(...)
       local r = table.pack(game_step(...))
@@ -384,9 +401,10 @@ do
     end
   end)
 
-  VRFW.host.wrap("UpdateListItem", function(game_update)
-    return function(layer, instance, inventory, ...)
-      local r = table.pack(game_update(layer, instance, inventory, ...))
+  -- A drawn row is dressed and shaded after the game draws it. A host handler (not a global wrapper), so the row memo
+  -- (VRFW Skills/Patches/ability_list_menu/125_row_memo.lua) skips it with the row in a frame where nothing changed.
+  VRFW.host.on(UI.STEM, "UpdateListItem", {id = "VictoryRoadDeluxe.board_pick_rows", phase = "after",
+    fn = function(_, layer, instance, inventory)
       if Pick.slot ~= 0 and layer == UI.ITEM then
         -- VRFW.commands is read here: the patch files fill it after the chunk loads
         local move = VRFW.ids.unsigned(VRFW.host.command(VRFW.commands.ITEM_TO_SKILL, inventory))
@@ -394,9 +412,7 @@ do
         DressCreateRow(layer, instance, IsCreateEntry(move))
         Shade(layer, instance, (move ~= 0 and not Allowed(move)) and VRFW.skill_board_lock.GREY or 1)
       end
-      return table.unpack(r, 1, r.n)
-    end
-  end)
+    end})
 
   VRFW.host.wrap("UpdateSkillDetailWindow", function(game_detail)
     return function(move, ...)

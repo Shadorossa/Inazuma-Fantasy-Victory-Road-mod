@@ -75,8 +75,7 @@
     end
     local name, effect = P.split(P.description(passive))
     if name == nil then
-      local slot_name = Command(VRFW.commands.TEXT_GET, P.SLOT_NAME)
-      name = type(slot_name) == "string" and slot_name or ""
+      name = VRFW.host.text(P.SLOT_NAME)
     end
     return {passive = passive, name = name, effect = effect, effect_id = P.effect_id(passive)}
   end
@@ -273,12 +272,12 @@
     if known ~= true or type(value) ~= "number" or row == nil then
       return nil
     end
-    local text = Command(VRFW.commands.TEXT_GET, VRFW.crc32(row))
-    if type(text) ~= "string" or text == "" then
+    local text = VRFW.host.text(row)
+    if text == "" then
       return nil
     end
     local number = value == math.floor(value) and string.format("%d", value) or string.format("%.1f", value)
-    return Spec().value_colour .. text:gsub("{value}", number) .. "[C]"
+    return Spec().value_colour .. VRFW.text_fold.fill_template(text, number) .. "[C]"
   end
 
   -- The paint ids of the crest on the window and of the portrait mask on the face layer.
@@ -364,7 +363,7 @@
     G.own_passive_levels_window(L, levels ~= nil)
     -- Another player: the previous face off until this card's face is drawn.
     local before = G.opc
-    if G.opcFaceShown and (before == nil or before.card ~= card) and Cmd(C.IS_OPEN, K.FACE, 0) == true then
+    if G.opcFaceShown and (before == nil or before.card ~= card) and Opened(K.FACE, 0) == true then
       Cmd(C.VIS, K.FACE, 0, false)
       G.opcFaceShown = false
     end
@@ -400,7 +399,7 @@
     end
     local up = w ~= nil and w.value ~= nil and G.opcShown
     if not up then
-      if G.opcValueShown and Cmd(C.IS_OPEN, K.VALUE, 0) == true then
+      if G.opcValueShown and Opened(K.VALUE, 0) == true then
         Cmd(C.VIS, K.VALUE, 0, false)
       end
       G.opcValueShown = false
@@ -436,7 +435,7 @@
       return
     end
     if w == nil or not G.opcShown then
-      if G.opcFaceShown and Cmd(C.IS_OPEN, K.FACE, 0) == true then
+      if G.opcFaceShown and Opened(K.FACE, 0) == true then
         Cmd(C.VIS, K.FACE, 0, false)
       end
       G.opcFaceShown = false
@@ -484,13 +483,13 @@
     end
     G.opcShown = false
     for _, l in ipairs({K.WINDOW, K.FACE, K.VALUE}) do
-      if Exists(l) and Cmd(C.IS_OPEN, l, 0) == true then
+      if Exists(l) and Opened(l, 0) == true then
         Cmd(C.VIS, l, 0, false)
       end
     end
     G.opcFaceShown, G.opcValueShown, G.opcWindowShown = false, false, false
     G.own_passive_levels_hide()
-    if Exists(K.PANEL) and Cmd(C.IS_OPEN, K.PANEL, 0) == true then
+    if Exists(K.PANEL) and Opened(K.PANEL, 0) == true then
       Cmd(C.POS, K.PANEL, 0, 0, 0, 0)
     end
   end
@@ -509,7 +508,7 @@
     end
     local L = K.WINDOW
     local page_up = On() and G.ptype == S.page_type and not G.in_office() and Exists(K.PANEL)
-      and Cmd(C.IS_OPEN, K.PANEL, 0) == true and Cmd(C.IS_VIS, K.PANEL, 0) == true
+      and Opened(K.PANEL, 0) == true and Cmd(C.IS_VIS, K.PANEL, 0) == true
     if G.opcHdl ~= G.hdl then
       G.opcHdl = G.hdl
       G.opcDisplay = G.hdl ~= nil and G.own_passive_card_display(G.hdl) or nil
@@ -547,5 +546,24 @@
     G.own_passive_levels_step(w)
   end
 
-  -- The card's layers, closed with the block's own when the host menu closes.
+  -- The card's layers, hidden with the block's own when the host menu closes.
   G.OPC_LAYERS = {G.OPC.WINDOW, G.OPC.FACE, G.OPC.VALUE}
+
+  -- A setup of a card layer puts its defaults back: the card fills, draws and shows that layer again, and a card not
+  -- up hides it again.
+  G.on_screen_setup.own_passive_card = function(layer)
+    local K, w = G.OPC, G.opc
+    if layer == K.WINDOW then
+      G.opcFilled, G.opcWindowShown, G.opcShown = false, false, true
+    elseif layer == K.FACE then
+      G.opcFaceShown = true
+      if w ~= nil then
+        w.drawn = false
+      end
+    elseif layer == K.VALUE then
+      G.opcValueShown = true
+      if w ~= nil then
+        w.value_set = false
+      end
+    end
+  end

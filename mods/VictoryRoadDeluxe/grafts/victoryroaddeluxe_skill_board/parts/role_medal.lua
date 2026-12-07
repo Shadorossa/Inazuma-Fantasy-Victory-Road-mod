@@ -1,6 +1,6 @@
 -- The role medal part of victoryroaddeluxe_skill_board_menu, ported from CharacterReforged's skill table: the ability
 -- board's coach / manager slot drawn small above the player card. It only shows the role (owner 2026-11-30): the team
--- slot gives it (Characters/PlayerSets/Scripts/board_role.lua), so it takes no focus and opens no picker; it is drawn
+-- slot gives it (Features/PlayerSets/Scripts/board_role.lua), so it takes no focus and opens no picker; it is drawn
 -- again for each player the board shows (CMND_VICTORYROADDELUXE_GET_ROLE). The medal hangs on the large card's free attach point (Board.hang_on_card), so the
 -- engine carries it through the card's open and L1 / R1 animations; the script sets its place on the card only at its
 -- events. Layout: player_sets_layout.toml [medal] and [roles].

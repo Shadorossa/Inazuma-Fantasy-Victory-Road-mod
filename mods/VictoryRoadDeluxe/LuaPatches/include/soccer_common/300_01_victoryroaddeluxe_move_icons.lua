@@ -6,10 +6,10 @@ local child_chunk = function()
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.move_icons = VictoryRoadDeluxe.move_icons or {}
 VictoryRoadDeluxe.move_icons.cache = VictoryRoadDeluxe.move_icons.cache or {}       -- skill -> mask (per VM)
+VictoryRoadDeluxe.move_icons.common_cache = VictoryRoadDeluxe.move_icons.common_cache or {} -- chara -> skill -> common (per VM)
 
 VictoryRoadDeluxe.move_icons.CMD = 3655356805
 VictoryRoadDeluxe.move_icons.COMMON = 1875260309
-VictoryRoadDeluxe.move_icons.SPRITE_CMD = 558735651
 VictoryRoadDeluxe.move_icons.MESH_VIS = 3405944500
 VictoryRoadDeluxe.move_icons.SUB_PH = 3992937973
 VictoryRoadDeluxe.move_icons.SUB_MESH = 559600405
@@ -19,6 +19,8 @@ VictoryRoadDeluxe.move_icons.SPRITE = VictoryRoadDeluxe.move_icons.SPRITE or {}
 VictoryRoadDeluxe.move_icons.SPRITE[1] = 1812000538           -- icon_sp_sub01
 VictoryRoadDeluxe.move_icons.SPRITE[2] = 2181991990           -- icon_sp_sub03
 VictoryRoadDeluxe.move_icons.SPRITE[4] = 4111056544           -- icon_sp_sub02
+-- the game has no keeper clearing badge: the mod's own, served through icon_common (Features/TechniqueRules/move_badges)
+VictoryRoadDeluxe.move_icons.SPRITE[8] = 3744463043
 -- The badges' place in the row among every mod's: options.toml [config.move_badges] (VRFW.move_badges: lower first).
 VictoryRoadDeluxe.move_icons.ORDER_KEY = {[1] = "move_badges.long_shot", [2] = "move_badges.counter_shot",
   [4] = "move_badges.shot_block", [8] = "move_badges.keeper_clear"}
@@ -82,13 +84,30 @@ function VictoryRoadDeluxe.move_icons.list(mask)
   return out
 end
 
+-- True when move `skill` of player `chara` is common to every player (no badge), asked once per move and player in
+-- this VM: every badge of every row pass asked it (owner log 2026-12-05: ~68,000 traced calls).
+function VictoryRoadDeluxe.move_icons.common(skill, chara)
+  chara = chara or 0
+  local by_chara = VictoryRoadDeluxe.move_icons.common_cache[chara]
+  if by_chara == nil then
+    by_chara = {}
+    VictoryRoadDeluxe.move_icons.common_cache[chara] = by_chara
+  end
+  local common = by_chara[skill]
+  if common == nil then
+    common = VRFW.host.command(VictoryRoadDeluxe.move_icons.COMMON, skill, chara) == true
+    by_chara[skill] = common
+  end
+  return common
+end
+
 -- True when move `skill` of player `chara` shows badge `bit` (a move common to every player shows none).
 function VictoryRoadDeluxe.move_icons.has(bit, skill, chara)
-  if VRFW.host.command(VictoryRoadDeluxe.move_icons.COMMON, skill, chara or 0) == true then
+  local mask = VictoryRoadDeluxe.move_icons.mask(skill)
+  if mask % (bit * 2) < bit then
     return false
   end
-  local mask = VictoryRoadDeluxe.move_icons.mask(skill)
-  return mask % (bit * 2) >= bit
+  return not VictoryRoadDeluxe.move_icons.common(skill, chara)
 end
 
 -- Every badge of the tag set is a VRFW move badge (a provider with a badge in VRFW.move_badge_providers), registered
@@ -112,7 +131,7 @@ if VictoryRoadDeluxe.move_icons.registered == nil then
   end
   -- The badge strip slots 2 and 3 of this mod's move plates: the technique board rows, the Builds screen's plates and
   -- the move panel row (Interface/Menus/SkillBoard/move_badge_slots.toml), the Spirit page row (Interface/Menus/Spirit/
-  -- move_badge_slots.toml) and the miximax pair panel's plate (Techniques/Hypertechniques/Spirit/Menus/pair_panel.toml).
+  -- move_badge_slots.toml) and the miximax pair panel's plate (Features/Spirit/Menus/pair_panel.toml).
   table.insert(VRFW.move_badge_providers, {
     id = "VictoryRoadDeluxe.badge_slots",
     badge_slots = {
@@ -153,10 +172,14 @@ function VictoryRoadDeluxe.move_icons_detail(L, inst, skill)
     return mask
   end
   local b = list[1]
-  funcLuaMenuCommand(VictoryRoadDeluxe.move_icons.SPRITE_CMD, L, VictoryRoadDeluxe.move_icons.CARD_SUB_TEX, VictoryRoadDeluxe.move_icons.SPRITE[b], VictoryRoadDeluxe.move_icons.SUB_PH, 0, inst)
-  funcLuaMenuCommand(VictoryRoadDeluxe.move_icons.SPRITE_CMD, L, VictoryRoadDeluxe.move_icons.CARD_TEX, both and VictoryRoadDeluxe.move_icons.TAG_LONG_COUNTER or VictoryRoadDeluxe.move_icons.TAG[b], VictoryRoadDeluxe.move_icons.TAG_PH, 0, inst)
+  funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.move_icons.CARD_SUB_TEX, VictoryRoadDeluxe.move_icons.SPRITE[b], VictoryRoadDeluxe.move_icons.SUB_PH, 0, inst)
+  -- a badge without a game tag text (the keeper clearing one) shows its icon alone
+  local tag = both and VictoryRoadDeluxe.move_icons.TAG_LONG_COUNTER or VictoryRoadDeluxe.move_icons.TAG[b]
+  if tag ~= nil then
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L, VictoryRoadDeluxe.move_icons.CARD_TEX, tag, VictoryRoadDeluxe.move_icons.TAG_PH, 0, inst)
+  end
   funcLuaMenuCommand(VictoryRoadDeluxe.move_icons.MESH_VIS, L, VictoryRoadDeluxe.move_icons.SUB_MESH, true, inst)
-  funcLuaMenuCommand(VictoryRoadDeluxe.move_icons.MESH_VIS, L, VictoryRoadDeluxe.move_icons.TAG_MESH, true, inst)
+  funcLuaMenuCommand(VictoryRoadDeluxe.move_icons.MESH_VIS, L, VictoryRoadDeluxe.move_icons.TAG_MESH, tag ~= nil, inst)
   VictoryRoadDeluxe.move_icons.log(skill, mask, L)
   return mask
 end

@@ -12,6 +12,9 @@ radar = 3868632847                          # the radar polygon layer
 pages = true
 universe = true                             # its formation include defines IsUniverseCharaMode (the players-universe temp chara)
 menu = { crc = "personal_plate_menu" }      # its close state stops the page's drawing
+# The block's own layers on this screen: in its layer group with the default flags (the screen opens and closes them),
+# each hidden at its setup until the block first draws it (player_page.lua, VRFW.paint.hidden / show).
+screen_layers = [{ crc = "victoryroaddeluxe_page_band" }, { crc = "victoryroaddeluxe_page_slant" }, { crc = "victoryroaddeluxe_page_archetype" }, { crc = "victoryroaddeluxe_page_stat_bar" }, { crc = "victoryroaddeluxe_page_dots" }, { crc = "victoryroaddeluxe_page_type_tag" }, { crc = "victoryroaddeluxe_page_type_icon" }, { crc = "victoryroaddeluxe_page_form_badge" }, { crc = "victoryroaddeluxe_page_form_key_glyph" }, { crc = "victoryroaddeluxe_own_passive_card" }, { crc = "victoryroaddeluxe_own_passive_card_face" }, { crc = "victoryroaddeluxe_own_passive_card_value" }, { crc = "victoryroaddeluxe_own_passive_card_level_tile" }, { crc = "victoryroaddeluxe_own_passive_card_level_text" }]
 # The Luck label layer's attach rows on the status base, which the retail OnSetupStatusBaseLayer never sets: they are set
 # like the radar base's rows it does set (the rpg pair on plate type rpg_plate_type, the soccer pair on any other type),
 # so Suerte's label and number sit on the same row baseline as its gauge and the other seven rows.
@@ -47,8 +50,6 @@ key_text_x = 102                            # the guide text's offset right of t
 fallback_glyph = "<CMD_FUNC6>"              # the key glyph while no «Cambiar forma» declaration covers the page
 # The glyph tiles of each form (0 Normal, 1 Miximax, 2 armour, 3 the miximax's armour, 4 the Spirit slot's armour + miximax).
 glyphs = { 0 = [{ crc = "victoryroaddeluxe_page_form_player" }], 1 = [{ crc = "victoryroaddeluxe_page_form_miximax" }], 2 = [{ crc = "victoryroaddeluxe_page_form_armour" }], 3 = [{ crc = "victoryroaddeluxe_page_form_mxarmour" }, { crc = "victoryroaddeluxe_page_form_miximax" }], 4 = [{ crc = "victoryroaddeluxe_page_form_armour" }, { crc = "victoryroaddeluxe_page_form_miximax" }] }
-# The Spirit and Mix slots' glyphs by aura type (0 keshin, 1 armour, 2 miximax, 3 totem, 6 change mode): lit, dim.
-slot_glyphs = { 0 = [{ crc = "victoryroaddeluxe_page_form_keshin" }, { crc = "victoryroaddeluxe_page_form_keshin_dim" }], 1 = [{ crc = "victoryroaddeluxe_page_form_armour" }, { crc = "victoryroaddeluxe_page_form_armour_dim" }], 2 = [{ crc = "victoryroaddeluxe_page_form_miximax" }, { crc = "victoryroaddeluxe_page_form_miximax_dim" }], 3 = [{ crc = "victoryroaddeluxe_page_form_totem" }, { crc = "victoryroaddeluxe_page_form_totem_dim" }], 6 = [{ crc = "victoryroaddeluxe_page_form_mode" }, { crc = "victoryroaddeluxe_page_form_mode_dim" }] }
 at = [1700, 262]                            # the badge row's centre (screen px)
 tile = 40                                   # tile and key plate side (screen px)
 gap = 6                                     # gap between them (screen px)
@@ -117,8 +118,8 @@ hint_flag = { crc = "victoryroaddeluxe_stat_radar_miximax_hint" }   # UI flag: 1
 
 # ATRIBUTOS' segmented bars (owner 2026-11-30, design A, like the training card; parts/stat_rows.lua G.segment_bar): base,
 # trained (the committed trained points), talent (or a temporary boost) and the running miximax's gain, each in its stat
-# bar colour (Characters/PlayerPage/Images/image.toml). Row instance k holds base + trained, instance k + overlay holds
-# talent + gain (the bar layer has 8 rows + 8 overlays, Characters/PlayerPage/Menus/layout.toml).
+# bar colour (Features/PlayerPage/Images/image.toml). Row instance k holds base + trained, instance k + overlay holds
+# talent + gain (the bar layer has 8 rows + 8 overlays, Features/PlayerPage/Menus/layout.toml).
 [plate.segments]
 overlay = 8
 base = { crc = "victoryroaddeluxe_page_gauge_base" }
@@ -135,6 +136,11 @@ radar = 2334590304
 pages = false
 fixed = 9                                   # the page type whose look a host without pages takes
 menu = { crc = "equip_menu" }               # its close state shuts the added layers
+# The block's own layers on this screen: in its layer group with the default flags (the screen opens and closes them),
+# each hidden at its setup until the block first draws it (player_page.lua, VRFW.paint.hidden / show).
+screen_layers = [{ crc = "victoryroaddeluxe_page_band" }, { crc = "victoryroaddeluxe_page_slant" }, { crc = "victoryroaddeluxe_page_archetype" }, { crc = "victoryroaddeluxe_page_chart" }, { crc = "victoryroaddeluxe_page_chart_extra" }, { crc = "victoryroaddeluxe_page_chart_numbers" }, { crc = "victoryroaddeluxe_page_stat_bar" }, { crc = "victoryroaddeluxe_item_card_icons" }, { crc = "victoryroaddeluxe_item_card_dots" }]
+# The item card's layers hide themselves at their setup and show from their own draw (parts/item_card_layers.lua).
+self_hidden_layers = [{ crc = "victoryroaddeluxe_item_card_icons" }, { crc = "victoryroaddeluxe_item_card_dots" }]
 card = [985, 535, 1920, 940]                # the stats panel at the layout's place (rows 740..875)
 
 # The game's item detail card (team05_02_equip_info_easy, traced by the status base on _atc_equip01) as one card.
@@ -184,8 +190,9 @@ margin = 2
 colour = { raise = [0.2, 0.75, 0.3], lower = [0.9, 0.2, 0.2] }   # unchanged rows keep the number's own colour
 # The delta segments over the gauges (screen pixels).
 delta = { first = 60, count = 8, band = [0.3125, 0.375], raise = "victoryroaddeluxe_item_card_delta_up", lower = "victoryroaddeluxe_item_card_delta_down", min_width = 6, gap = 3 }
-# « / +N» after a row's change = the points its active bonuses add (owner 2026-11-30), its own text instance
-# `equip_gap` px after the change: `equip_colour` = the served theme's palette key (the contrast colour's light tone,
+# A row's label «+own / +bonus» (owner 2026-12-04): the focused item's own stat (`plus` / `minus`), then « / +N» = the
+# bonus points it brings (its affinity and the set tiers it completes), its own text instance `equip_gap` px after the
+# own part (alone when the item has no own stat there): `equip_colour` = the served theme's palette key (the contrast colour's light tone,
 # readable on the dark rows); without a theme the game's ink tag `equip`. Labels take two instances a row
 # (set_icons.page_instances .. delta.first - 1 = 16).
 label = { dx = 338, dy = -22, scale = 0.42, plus = "[CG]", minus = "[CR]", equip = "[CB]", equip_colour = "accent_hi", equip_gap = 10 }
@@ -212,10 +219,13 @@ words = ["kick", "control", "technique", "pressure", "physical", "intelligence",
 icons = { kick = "01", control = "02", technique = "03", intelligence = "04", pressure = "05", physical = "06", agility = "07" }
 icon_atlas = { crc = "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx" }
 icon_sprite = "victoryroaddeluxe_item_card_stat%s"
+# Luck is no equip parameter: its stat index (CMND_VICTORYROADDELUXE_TRAINING_STAT order) and its dice icons
+# (Features/Training/Images/stat_icons.toml): `sprite` in the coloured look above, `plain_sprite` in the retail white one.
+luck = { stat = 8, atlas = { crc = "#/menu/200_icon/victoryroaddeluxe_stat_icons/victoryroaddeluxe_stat_icons.g4tx" }, sprite = { crc = "victoryroaddeluxe_stat_icon_luck_card" }, plain_sprite = { crc = "victoryroaddeluxe_stat_icon_luck" } }
 
 # The stats grid's rows (two columns of four, stat_rows.lua), x from the column's left edge (screen px): each stat's
 # icon left of its name (owner 2026-11-28), on the row bar's own icon node; the name starts after it (the names' joints
-# in Characters/PlayerPage/Menus/layout.toml, 28 to the right of the column edge), then the gauge track.
+# in Features/PlayerPage/Menus/layout.toml, 28 to the right of the column edge), then the gauge track.
 [chart_numbers.rows]
 icon_x = 0
 icon_size = 24
@@ -225,7 +235,7 @@ gauge_h = 28
 icon_mesh = { crc = "_icon_parameter_dmy01" }
 icon_slot = { crc = "icon_parameter_dmy01" }
 # The carried Talents' part of a bar (owner 2026-11-28): the points the static stats add (VRFW static stats) drawn at
-# the bar's end with the page atlas's talent sprite (its colour: Characters/PlayerPage/Images/image.toml, recipe
+# the bar's end with the page atlas's talent sprite (its colour: Features/PlayerPage/Images/image.toml, recipe
 # victoryroaddeluxe_page_gauge_talent) at `height` px, centred on the gauge; the number shows the final value.
 [chart_numbers.rows.talent]
 sprite = { crc = "victoryroaddeluxe_page_gauge_talent" }
@@ -310,6 +320,8 @@ slot_of_category = { 30 = 1, 40 = 2, 50 = 3, 60 = 4 }   # the equip slot of an i
 
 [item_card.effect]
 atlas = { crc = "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx" }
+# The game's atlas of the technique element balls the move lists draw (sprites.ball).
+ball_atlas = { crc = "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx" }
 row1 = 82
 row2 = 134
 left = 24
@@ -383,5 +395,8 @@ bar_off = "victoryroaddeluxe_item_card_bar_off"
 bar_white = "victoryroaddeluxe_item_card_bar_white"
 element = "victoryroaddeluxe_item_card_el%02d"
 element_off = "victoryroaddeluxe_item_card_el%02d_off"
+# A technique chip's ball: the game's element ball of ball_atlas (elements order), else the card's own neutral ball.
+ball = "icon_cmd_type%02d"
+ball_neutral = "victoryroaddeluxe_item_card_ball_neutral"
 position = "icon_param2_position%02d"
 position_off = "victoryroaddeluxe_item_card_pos%02d_off"

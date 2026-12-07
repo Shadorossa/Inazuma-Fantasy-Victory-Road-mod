@@ -10,7 +10,7 @@ VictoryRoadDeluxe.battle_bay_draft_filters = {
 }
 
 function VictoryRoadDeluxe.battle_bay_draft_filter_text(key)
-  return VRFW.host.command(@crc:CMND_TEXT_GET@, VRFW.ids.crc32(key)) or ""
+  return VRFW.host.text(key)
 end
 
 -- A row value's text key.

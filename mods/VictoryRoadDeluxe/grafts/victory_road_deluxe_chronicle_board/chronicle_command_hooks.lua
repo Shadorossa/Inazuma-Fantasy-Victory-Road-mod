@@ -36,7 +36,7 @@ K.PANEL = {
   [1] = {node = @crc:_list_base02@, width = 700, height = 472, slots = 5}
 }
 K.ROW_HEIGHT = 70
-K.NODE_SCALE = 2885415772         -- (layer, instance, node, width, height): a quad's size in px
+K.NODE_SCALE = VRFW.commands.NODE_SIZE         -- (layer, instance, node, width, height): a quad's size in px
 
 function K.fit_panel(layer, kind, rows, extra)
   local p = K.PANEL[kind]
@@ -73,7 +73,6 @@ K.GUIDE_LAYER = @crc:mainmenu01_06_base_button_guide@
 K.CMD = {
   GET_CLEAR = @crc:CMND_GET_CHRONICLE_CLEAR_STATUS@,         -- (slot, difficulty)
   GET_LOCK = @crc:CMND_GET_CHRONICLE_LOCK_STATUS@,          -- (slot, difficulty)
-  FOCUSED_ROW = VRFW.commands.FOCUS_INDEX,       -- (list layer) -> focused row, from 0
   GUIDE_EXTRA = 2190844859,       -- (parent menu, guide layer, 0, on): retail turns it on for a guide with two entries
   SOUND = @crc:CMND_SND_PLAY_SE@,
   SOUND_DECIDE = @crc:sy0000@,
@@ -82,7 +81,8 @@ K.CMD = {
 
 -- Returns the focused battle row.
 function K.focused_row()
-  return VRFW.route_board_commands.L.t3[VRFW.host.menu_command(K.CMD.FOCUSED_ROW, K.ROWS) + 1]
+  local index = VRFW.focus.get(K.ROWS)
+  return index ~= nil and VRFW.route_board_commands.L.t3[index + 1] or nil
 end
 
 -- Returns whether a row is an open, not yet beaten Chronicle battle.

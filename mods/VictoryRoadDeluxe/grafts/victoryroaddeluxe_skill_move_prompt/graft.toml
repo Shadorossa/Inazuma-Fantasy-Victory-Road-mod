@@ -1,0 +1,30 @@
+# The skill moves' prompt in the match HUD (owner 2026-12-05): the mirror of the game's «R1 + bolt» guide across the
+# centre of «Pase», the right stick's glyph and a player icon of the game, shown and hidden with the game's attack dash
+# guide (VRFW.attach_guide, the L2 press prompt's mechanism; owner 2026-12-06) while the row skill_moves is on and the
+# match is offline. Layer: Features/SkillMoves/skill_move_prompt.toml; policy: options.toml
+# [config.skill_move_prompt]; doc docs/mods/victoryroaddeluxe-skill-move-prompt.md. Both twin scripts of the command action
+# menu get the block: the match runs the battle twin (lua_patch picks one of the identical twins).
+name = "victoryroaddeluxe_skill_move_prompt"
+mod = "VictoryRoadDeluxe"
+order = 120
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["OnSetupLayer", "OnOpenLayer", "OnOpenEndLayer", "SetupBaseCmdInfo", "ResetBaseCmdInfo", "PostStep"]
+description = "VictoryRoadDeluxe: the skill moves' prompt (right stick + player icon) left of «Pase», mirroring the game's R1 guide"
+
+[[files]]
+stem = "soccer_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_move_prompt.lua"
+  marker = "victoryroaddeluxe_skill_move_prompt"
+
+[[files]]
+stem = "soccer_battle_command_action_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_move_prompt.lua"
+  marker = "victoryroaddeluxe_skill_move_prompt"

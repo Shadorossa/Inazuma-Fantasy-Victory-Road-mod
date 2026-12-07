@@ -4,7 +4,6 @@ local Id = VRFW.ids
 
 local U = {}
 
-local bxor = bit32.bxor
 local floor = math.floor
 local TWO32 = Id.TWO_32
 
@@ -37,9 +36,9 @@ end
 
 -- Two seed words from an address, a counter and the clock (a menu draw, not match play).
 function U.entropy(addr, n)
-  local t = Id.unsigned(VRFW.now_ms() * 1000003)
   local ah, al = U.split64(addr or 0)
-  return bxor(ah, Id.unsigned(n * 0x9E3779B9)), bxor(al, t)
+  local rng = VRFW.random("VictoryRoadDeluxe.BattleBay.entropy", { ah, al, n or 0, VRFW.now_ms() })
+  return rng:u32(), rng:u32()
 end
 
 -- Field `name` of a struct view, nil without a view.

@@ -2,8 +2,8 @@
 VictoryRoadDeluxe.page_bank = VictoryRoadDeluxe.page_bank or {hid = {}, on = false}
 do
   local B = VictoryRoadDeluxe.page_bank
-  B.PLATE_MENU = 1427722143                         -- personal_plate_menu
-  B.PAGE = 878737202                                -- team11_01_personal_plate (in personal_plate_menu)
+  B.PLATE_MENU = @crc:personal_plate_menu@                         -- personal_plate_menu
+  B.PAGE = @crc:team11_01_personal_plate@                                -- team11_01_personal_plate (in personal_plate_menu)
   B.LAYERS = {@crc:team14_03_formation_frame@, @crc:team00_01_chara_card_for_soccer@,
     @crc:team00_01_chara_card_for_leader@, @crc:team00_01_chara_card_for_move@, @crc:team00_01_p1_chara_card_blank@,
     @crc:team00_01_p1_chara_card_blank_for_leader@, @crc:soccer11_12_formation_button@,
@@ -15,6 +15,7 @@ do
   B.MAX_INST = 32
   B.frames = 0
   B.PRESENCE_SETTLE = 30                            -- frames after a menu change (as VRFW.menu.presence settles)
+  B.STEM = "@STEM@"                                 -- the bank menu this copy of the block runs in
 
   local L = VRFW.host.menu_command
   local Log = VRFW.logger.new("PageBank")
@@ -45,7 +46,7 @@ do
     for key, rec in pairs(B.hid) do
       if VRFW.host.layer_exists(rec[1]) and VRFW.host.layers.open(rec[1], rec[2]) then
         L(@crc:CMND_SET_LAYER_VISIBLE@, rec[1], rec[2], true)
-        L(855005857, rec[1], rec[2], true)
+        L(@crc:CMND_END_BLY_DETAIL_TITLE@, rec[1], rec[2], true)
       end
       B.hid[key] = nil
       n = n + 1
@@ -81,7 +82,7 @@ do
           if VRFW.host.layers.shown(l, i) then                                        -- hide it and remember it
             L(@crc:CMND_SET_LAYER_VISIBLE@, l, i, false)
             -- a hidden card's mouse zone is off too (it would take the engine focus on hover)
-            L(855005857, l, i, false)
+            L(@crc:CMND_END_BLY_DETAIL_TITLE@, l, i, false)
             B.hid[l * 64 + i] = {l, i}
             n = n + 1
           end
@@ -96,7 +97,6 @@ do
 
   B.ui = 0
   B.open = false
-  B.late = false
   B.formSusp = false
   B.leftOpen = false
 
@@ -110,7 +110,7 @@ do
     end
     if B.ui == 1 then
       if B.open and PageShown() then
-        L(1129326309, B.PLATE_MENU)                                -- suspend (the retail ClosePersonalPlate command)
+        L(VRFW.commands.MENU_HIDE_SUSPEND, B.PLATE_MENU)                                -- suspend (the retail ClosePersonalPlate command)
         pcall(AskShown)                                            -- the bank's own change of the plate: asked once
         if not B.formSusp then
           Log("formation suspend")
@@ -120,10 +120,10 @@ do
     elseif B.formSusp then
       B.formSusp = false
       if B.open and PlateUp() then
-        L(1453710531, B.PLATE_MENU)                                -- resume (the retail OpenPersonalPlate command)
+        L(VRFW.commands.MENU_SHOW_RESUME, B.PLATE_MENU)                                -- resume (the retail OpenPersonalPlate command)
         pcall(AskShown)
         if B.leftOpen then
-          VRFW.host.command(830228314, B.PLATE_MENU, "PlayOffsetAnimCharaBankPersonalPlate", true)
+          VRFW.host.command(VRFW.commands.CROSS_CALL, B.PLATE_MENU, "PlayOffsetAnimCharaBankPersonalPlate", true)
           B.leftOpen = false
         end
         Log("formation resume")
@@ -132,24 +132,26 @@ do
   end
 
 
-  -- B.install sets every wrapper
+  -- fn runs at `phase` ("before": fn(...); "after": fn(results, ...)) of the bank's function `name`.
+  local function on(name, phase, fn)
+    VRFW.host.on(B.STEM, name, {id = "VictoryRoadDeluxe.page_bank_" .. name .. "_" .. phase, phase = phase, fn = fn})
+  end
+
+  -- B.install sets every handler (the same ids replace them: safe to run again)
   function B.install()
-    -- frame-calls: loop left: B.step asks IS_EXIST / IS_OPEN / IS_VISIBLE of every lineup card layer instance each frame (~1.25 k/s)
     for _, fname in ipairs({"PostStep", "Step"}) do
       if type(_ENV[fname]) == "function" then
-        VRFW.host.wrap(fname, function(orig)
-          return function(...)
-            B.inStep = true
-            local r = table.pack(orig(...))        -- the original first
-            B.inStep = false
-            B.frames = B.frames + 1
-            -- a menu opened or closed somewhere: the plate's state asked once, when a finalized menu is surely gone
-            if B.presenceAt ~= nil and B.frames - B.presenceAt >= B.PRESENCE_SETTLE then
-              B.presenceAt = nil
-              pcall(AskShown)
-              pcall(B.sync)
-            end
-            return table.unpack(r, 1, r.n)
+        on(fname, "before", function()
+          B.inStep = true
+        end)
+        on(fname, "after", function()
+          B.inStep = false
+          B.frames = B.frames + 1
+          -- a menu opened or closed somewhere: the plate's state asked once, when a finalized menu is surely gone
+          if B.presenceAt ~= nil and B.frames - B.presenceAt >= B.PRESENCE_SETTLE then
+            B.presenceAt = nil
+            pcall(AskShown)
+            pcall(B.sync)
           end
         end)
         break
@@ -160,132 +162,74 @@ do
       B.LAYER_SET[l] = true
     end
     for _, fname in ipairs({"OnOpenLayer", "OnOpenEndLayer"}) do
-      VRFW.host.wrap(fname, function(orig)
-        return function(a1, ...)
-          local r = table.pack(orig(a1, ...))
-          if B.LAYER_SET[a1] and B.shown then   -- a lineup layer opened under the shown page: hidden as well
-            pcall(B.sync)
-          end
-          return table.unpack(r, 1, r.n)
+      on(fname, "after", function(_, layer)
+        if B.LAYER_SET[layer] and B.shown then   -- a lineup layer opened under the shown page: hidden as well
+          pcall(B.sync)
         end
       end)
     end
     for _, fname in ipairs({"FinalizeMenu", "OnCloseLayer"}) do
-      VRFW.host.wrap(fname, function(orig)
-        return function(...)
-          local r = table.pack(orig(...))
-          if next(B.hid) ~= nil and (fname == "FinalizeMenu" or not Want()) then
-            pcall(B.restore, fname)
-          end
-          return table.unpack(r, 1, r.n)
+      on(fname, "after", function()
+        if next(B.hid) ~= nil and (fname == "FinalizeMenu" or not Want()) then
+          pcall(B.restore, fname)
         end
       end)
     end
-    VRFW.host.wrap("ChangeActiveUI", function(orig)
-      return function(a1, ...)
-        local r = table.pack(orig(a1, ...))     -- the original first
-        if type(a1) == "number" and a1 ~= B.ui then
-          B.ui = a1
-          Log("ui", a1)
-        end
-        pcall(B.sync)
-        return table.unpack(r, 1, r.n)
+    on("ChangeActiveUI", "after", function(_, ui)
+      if type(ui) == "number" and ui ~= B.ui then
+        B.ui = ui
+        Log("ui", ui)
       end
+      pcall(B.sync)
     end)
     -- The retail OpenPersonalPlate (the bank's stats key, CMD_FUNC3) resumes the plate and opens it as a menu, whole:
     -- the open is what shows the plate's layers again. The plate is often up already (the team dock opened it, or the
     -- bank suspended it at its last «Hide stats»), and the resume alone shows nothing (2026-12-01: with the open left
     -- out, 9b8ba6e22, the key only flipped the guide to «Hide stats» over an empty right side). Nothing here calls into
     -- the plate's script (2026-11-30: a cross-call of the plate's GetNowPageIdx crashed the game).
-    VRFW.host.wrap("OpenPersonalPlate", function(orig)
-      return function(...)
-        local r = table.pack(orig(...))
-        B.open = true
-        B.leftOpen = B.ui == 1
-        pcall(AskShown)
-        pcall(B.sync)
-        return table.unpack(r, 1, r.n)
-      end
+    on("OpenPersonalPlate", "after", function()
+      B.open = true
+      B.leftOpen = B.ui == 1
+      pcall(AskShown)
+      pcall(B.sync)
     end)
-    VRFW.host.wrap("ClosePersonalPlate", function(orig)
-      return function(...)
-        B.open = false
-        B.formSusp = false
-        B.leftOpen = false
-        local r = table.pack(orig(...))
-        pcall(AskShown)
-        pcall(B.sync)
-        return table.unpack(r, 1, r.n)
-      end
+    on("ClosePersonalPlate", "before", function()
+      B.open = false
+      B.formSusp = false
+      B.leftOpen = false
     end)
-    VRFW.host.wrap("SetNameSearchInputEnabled", function(orig)
-      return function(a1, ...)
-        local keep = a1 == true and VictoryRoadDeluxe.PAGE_BANK_KEEP_ON_SEARCH ~= false and B.ui ~= 1 and PageShown()
-        local r = table.pack(orig(a1, ...))
-        if keep then
-          L(1453710531, B.PLATE_MENU)                                -- the retail suspend undone: the page stays
-          Log("search keep")
-        end
-        pcall(AskShown)
-        pcall(B.sync)
-        return table.unpack(r, 1, r.n)
+    on("ClosePersonalPlate", "after", function()
+      pcall(AskShown)
+      pcall(B.sync)
+    end)
+    on("SetNameSearchInputEnabled", "before", function(enabled)
+      B.keepSearch = enabled == true and VictoryRoadDeluxe.PAGE_BANK_KEEP_ON_SEARCH ~= false and B.ui ~= 1 and PageShown()
+    end)
+    on("SetNameSearchInputEnabled", "after", function()
+      if B.keepSearch then
+        B.keepSearch = false
+        L(VRFW.commands.MENU_SHOW_RESUME, B.PLATE_MENU)                                -- the retail suspend undone: the page stays
+        Log("search keep")
       end
+      pcall(AskShown)
+      pcall(B.sync)
     end)
   end
 
-  -- The bank's engine command entry is set after every patch ran
-  B.POINTER_MOVED = { [3272825600] = true, [879171363] = true }   -- the pointer-moved command ids (two game builds)
-  B.cmdWrapped = B.cmdWrapped or {}
-  local function WrapMenuCommand(f)
-    if type(f) ~= "function" or B.cmdWrapped[f] then
-      return f
-    end
-    local w = function(id, ...)
-      if not B.late then
-        B.late = true
-        local ok, err = pcall(B.install)
-        Log("install late", tostring(ok), tostring(err))
-      end
-      if B.POINTER_MOVED[id] and B.inStep and B.ui == 0 and VictoryRoadDeluxe.PAGE_BANK_POINTER_KEEP ~= false then
-        local moved = f(id, ...)
-        if moved and Want() then
-          -- Runs the retail test that follows.
-          local okx, x = pcall(f, 558229292, 10)
-          local w = VRFW.host.command(4207852906, 2)
-          if okx and type(x) == "number" and type(w) == "number" and x - w / 2 >= 0 then
-            return false                                             -- right half: no switch to the lineup
-          end
-        end
-        return moved
-      end
-      return f(id, ...)
-    end
-    B.cmdWrapped[w] = true
-    return w
-  end
-  local cur = rawget(_ENV, "funcLuaMenuCommand")
-  if type(cur) == "function" then
-    rawset(_ENV, "funcLuaMenuCommand", WrapMenuCommand(cur))
-  else
-    local mt = getmetatable(_ENV)
-    if mt == nil then
-      mt = {}
-      setmetatable(_ENV, mt)
-    end
-    local prev = mt.__newindex
-    mt.__newindex = function(t, k, v)
-      if k == "funcLuaMenuCommand" then
-        v = WrapMenuCommand(v)
-      end
-      if prev == nil then
-        rawset(t, k, v)
-      elseif type(prev) == "function" then
-        prev(t, k, v)
-      else
-        prev[k] = v
+  -- The pointer moving in the right half of the screen while the plate shows does not switch the bank to its lineup.
+  B.POINTER_MOVED = {VRFW.commands.POINTER_MOVED, 879171363}   -- the pointer-moved command ids (two game builds)
+  VRFW.host.hook_command(B.POINTER_MOVED, function(nxt, id, ...)
+    local moved = nxt(id, ...)
+    if moved and B.inStep and B.ui == 0 and VictoryRoadDeluxe.PAGE_BANK_POINTER_KEEP ~= false and Want() then
+      -- Runs the retail test that follows.
+      local okx, x = pcall(VRFW.host.menu_command, VRFW.commands.POINTER_POSITION, 10)
+      local w = VRFW.host.command(4207852906, 2)
+      if okx and type(x) == "number" and type(w) == "number" and x - w / 2 >= 0 then
+        return false                                             -- right half: no switch to the lineup
       end
     end
-  end
+    return moved
+  end, "VictoryRoadDeluxe.page_bank_pointer", {menu = true})
   B.install()
   -- at the bank's start (no engine call at load): the plate's news, a menu opened or closed anywhere (the plate itself
   -- among them), and the plate's state asked once

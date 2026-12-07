@@ -20,6 +20,7 @@ local pool_from = Shared.pool_from
 local unlisted = Shared.unlisted
 local staff_from = Shared.staff_from
 local static_tables = Shared.static_tables
+local left_out = Shared.left_out
 local index_players = Shared.index_players
 local validate = Shared.validate
 local read_rows = Shared.read_rows
@@ -73,9 +74,10 @@ local function bb_squads(draft)
   return out, conds, unread
 end
 
--- the pool and a fresh session (phase NONE).
+-- the pool and a fresh session (phase NONE). In a job (D.prepare) the frame may end between its pieces
+-- (VRFW.job.step); its tables are locals until the whole session is answered.
 local function build(quiet)
-  if not DECL or (quiet == "script load" and TEAM or D.team()) == 0 then
+  if not DECL or D.team() == 0 then
     return nil
   end
   local t0 = VRFW.now_ms()
@@ -84,25 +86,36 @@ local function build(quiet)
     local slots, params = sx.slots, sx.params
     local t1 = VRFW.now_ms()
     local squads, conds, unread = bb_squads(TEAM)
+    VRFW.job.step()
     local t2 = VRFW.now_ms()
-    local rule = { special = CFG.special, exclude = CFG.exclude }
-    local st = { squads = #squads, members = 0, staff = 0, unknown = 0, special = 0, no_position = 0, excluded = 0 }
+    local rule = { special = CFG.special, exclude = CFG.exclude, left_out = left_out(params, sx.order) }
+    local st = { squads = #squads, members = 0, staff = 0, unknown = 0, special = 0, no_position = 0, excluded = 0,
+      left_out = {} }
     local lists = {}
     for i, sq in ipairs(squads) do
       lists[i] = eligible(sq.members, params, rule, st)
       lists[i].team = sq.team
       sq.elig = lists[i]
+      VRFW.job.step()
     end
-    local free = unlisted(lists, params, sx.keys, sx.order, rule)
+    local free = unlisted(lists, params, sx.order, rule)
     lists[#lists + 1] = free
-    local players, merged = pool_from(lists, params, sx.keys)
-    info(string.format("pool derived: %d players from %d Battle Bay squads (%d members; left out: staff %d, not in "
-      .. "chara_param %d, special cards %d, no position %d, excluded %d) and %d cards of persons in no squad; variants "
-      .. "of one character merged %d, %d slots, formation %s", #players, st.squads, st.members, st.staff, st.unknown,
-      st.special, st.no_position, st.excluded, #free, merged, #slots, VRFW.ids.hex_text(DECL.formation)))
+    local players, persons = pool_from(lists, params, sx.keys)
+    info(string.format("pool derived: %d player cards of %d persons from %d Battle Bay squads (%d members; left out: "
+      .. "staff %d, not in chara_param %d, special cards %d, no position %d, excluded %d) and %d cards in no squad, %d "
+      .. "slots, formation %s", #players, persons, st.squads, st.members, st.staff, st.unknown, st.special,
+      st.no_position, st.excluded, #free, #slots, VRFW.ids.hex_text(DECL.formation)))
+    local by_why = {}
+    for _, why in pairs(rule.left_out) do
+      by_why[why] = (by_why[why] or 0) + 1
+    end
+    info(string.format("pool cards left out by card data (every card / squad members): form %d / %d, no_face %d / %d, "
+      .. "no_player_body %d / %d, no_profile %d / %d", by_why.form or 0, st.left_out.form or 0, by_why.no_face or 0,
+      st.left_out.no_face or 0, by_why.no_player_body or 0, st.left_out.no_player_body or 0, by_why.no_profile or 0,
+      st.left_out.no_profile or 0))
     info(string.format("pool build%s: tables %d ms, squads %d ms (%d team(s) without readable member rows), pool %d ms",
       quiet and (" (" .. quiet .. ")") or "", t1 - t0, t2 - t1, unread, VRFW.now_ms() - t2))
-    local staff = staff_from(params, sx.keys, rule)
+    local staff = staff_from(params, sx.keys, sx.order, rule)
     info(string.format("staff pool: %d coach / manager cards", #staff))
     local pool = { team = TEAM, formation = DECL.formation, level = DECL.level, slots = slots, players = players,
       staff = staff }
@@ -131,7 +144,29 @@ local function build(quiet)
   return nil
 end
 
+-- the job that builds the pool ahead (VRFW.job), a slice per frame, started by the top menu sync while the Draft is not
+-- open yet (owner 2026-12-06: no build at the save load, the pool waits for its first use)
+local POOL_JOB = "battle bay draft pool"
+
+--- Starts building the pool over the next frames, when it is not built, not failed and not being built already.
+function D.prepare()
+  if Shared.RT ~= nil or Shared.FAILED or VRFW.job.running(POOL_JOB) or D.team() == 0 then
+    return
+  end
+  VRFW.job.start(POOL_JOB, function()
+    local r = build("top menu")
+    if r and Shared.RT == nil then
+      Shared.RT = r
+    end
+  end)
+end
+
+-- the pool and its session, built now when it is not: a build the job started runs to its end in this call first, so
+-- no caller ever sees half a pool (Shared.RT is set only once the build is whole)
 local function with()
+  if Shared.RT == nil and not Shared.FAILED then
+    VRFW.job.finish(POOL_JOB)
+  end
   if Shared.RT == nil and not Shared.FAILED then
     Shared.RT = build()
   end
@@ -146,23 +181,22 @@ if DECL then
   else
     info("pool tables not read at load (" .. tostring(e) .. "): read by the first build")
   end
-  if ok and Shared.RT == nil and not Shared.FAILED then
-    Shared.RT = build("script load")
-  end
 end
 
+-- the pool is built at its first use (the top menu's job, the Draft's first command, or the roster of a slot that holds
+-- a draft run), never at the save load itself
 VRFW.on("save:slot_load", function(ev)
-  if Shared.RT == nil and not Shared.FAILED and D.team() ~= 0 then
-    local r = build("save load")
-    if r and Shared.RT == nil then
-      Shared.RT = r
-    end
-  end
   -- the running draft run's roster of the loaded slot back on the rows (D.slot_roster, below)
   local ok, e = pcall(D.slot_roster, type(ev) == "table" and ev.slot or nil)
   if not ok then
     err("slot_load: roster not restored: " .. tostring(e))
   end
+end)
+
+-- a reset frees the game rows a pool build half way reads: the next first use builds it again
+VRFW.on("game:reset", function()
+  VRFW.job.cancel(POOL_JOB)
+  return nil
 end)
 
 local function apply(r, want)

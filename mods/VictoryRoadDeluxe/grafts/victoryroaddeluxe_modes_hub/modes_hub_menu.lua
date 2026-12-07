@@ -56,7 +56,8 @@ local HEADER = {
   mode_plate = @crc:mode_base07@,               -- the plate of the framework's own screens (the slot screen's)
   kind = 3586861540,                            -- the header kind the game's save screen gives UpdateHeader
 }
-local SE_MOVE, SE_BACK, SE_BUZZER = @crc:sy0000@, @crc:sy0006@, @crc:sy0003@
+-- the menu sounds ([config.modes_hub] sound_<kind>), read in OnInit: kind -> the sound's id
+local SOUND_KINDS = {"move", "pick", "back", "refused"}
 -- the OnFunction ids of the row's keys (Interface/Menus/ModesHub/menu.toml)
 local FN_PREVIOUS, FN_NEXT, FN_ACCEPT = @crc:victoryroaddeluxe_modes_previous@, @crc:victoryroaddeluxe_modes_next@, @crc:victoryroaddeluxe_modes_accept@
 local FN_TAB_PREVIOUS, FN_TAB_NEXT = @crc:victoryroaddeluxe_modes_tab_previous@, @crc:victoryroaddeluxe_modes_tab_next@
@@ -88,7 +89,9 @@ local PAGE = {                                               -- (one card's cent
 -- glyph texts), the shown group's name, then the group tabs ([config.modes_hub] tab_limit of them, from TAB_FIRST).
 -- Under each arrow, on band instances icon_first and icon_first + 1, the icon of the group the arrow leads to.
 local ARROWS = {first = 6, icon_first = 22, sprites = {"vrfw_plain_arrow_l", "vrfw_plain_arrow_r"}, shown = {}, widths = {},
-  pulsing = {}}                                 -- pulsing[k] = the press factor the loader pulses arrow k at
+  pulsing = {},                                 -- pulsing[k] = the press factor the loader pulses arrow k at
+  icon_widths = {},                             -- icon_widths[k] = the width of the group icon under arrow k, nil while hidden
+  hover = nil}                                  -- the arrow (1 or 2) under the mouse pointer, drawn at its pressed size
 -- The prompts' glyphs come from VRFW.menu_keys in OnInit: the patch files that build VRFW run after this chunk.
 local PROMPTS = {first = 8, glyphs = {}}
 -- the last band instances: the options of a card's own question, top to bottom (the group tabs end before the arrows'
@@ -118,13 +121,23 @@ local BAND_JOINTS = {
 -- the focus frame, drawn on the window's story picture (`_savedata_story_img01_dmy`, a plain quad drawn over the
 -- picture), so it takes the picture's own place, size and scale (docs/framework/modes-hub.md §51)
 local WINDOW_JOINTS = {body = "_save_info_base01", frame = "_savedata_story_img01_dmy"}
+-- the colour preset of the frame quad's material (VRFW's vrfw_save01_04_card, Menus/save_slots.toml): MATERIAL_COLOR
+-- tints the white frame sprite with the contrast colour (§59)
+local FRAME_TINT = @crc:vrfw_slot_card_story_tint@
+-- The name bar behind each card's name (Menus/card_name_bar.toml, §60): bar instance i rides window instance i on the
+-- window's origin (the attach row's trace `<layer>:<joint>`), its text is the card's name and the game's text plate
+-- refit sizes the three-slice bar to it; its material preset takes the contrast colour. The layer opens with no group
+-- (Menus/menu.toml flags [0, 0, 0, 0, 1, 0], as the windows): the script opens bar i after window i, and the scene waits
+-- for the last bar's setup (`ready`) before it lays the bars out.
+local L_NAME = @crc:victoryroaddeluxe_modes_hub_card_name@
+local NAME = {text = @crc:_text_mode01@, bar = @crc:title_base01@, tint = @crc:victoryroaddeluxe_modes_hub_name_tint@,
+  trace = "victoryroaddeluxe_modes_hub_card_name:_pos_base01", ready = false}
 -- the sprite targets of the band's plates: a card's band, a prompt and the group's name draw no plate
 local PLATE_TARGETS = {"list_base_s01_on", "list_base_s01_off", "list_base_s01_ol", "list_base_s01_ok"}
 local BLANK_PLATE = "vrfw_plain_blank"          -- the blank sprite of VRFW.screen_art.PLAIN that stands for no plate
--- The materials a card's look tints (MATERIAL_COLOR): the window's picture (its grey) and the band's icon dummies (the
--- mode's white icon in the theme's colour, greyed with the card; an arrow in the same colour).
-local MATERIALS = {picture = @crc:save_info_base01_mat_01@,
-  icons = {@crc:list_icon_dmy_s01_on_mat_01@, @crc:list_icon_dmy_s01_ok_mat_01@, @crc:list_icon_dmy_s01_off_mat_01@}}
+-- The materials a card's look tints (MATERIAL_COLOR): the band's icon dummies (the mode's white icon in the theme's
+-- colour, greyed with the card; an arrow in the same colour).
+local MATERIALS = {icons = {@crc:list_icon_dmy_s01_on_mat_01@, @crc:list_icon_dmy_s01_ok_mat_01@, @crc:list_icon_dmy_s01_off_mat_01@}}
 -- The framework's own card bodies (sprites of VRFW.slot_card.ATLAS): a mode without a picture, and a locked mode.
 local OWN_CARD = {plain = {on = "vrfw_slot_card_on", off = "vrfw_slot_card_off"},
   locked = {on = "vrfw_slot_card_locked_on", off = "vrfw_slot_card_locked_off"}}
@@ -149,8 +162,6 @@ local PictureIn             -- runs when a picture comes in: the page is drawn a
 local co = nil              -- the scene's coroutine: a mode start, or the way out
 local picker = nil          -- the question asked over the focused card: {card, options (text keys), focus (0-based), fade (frames shown)}
 local tab_row = {y = 0, fitted = false, tries = 0, wait = 0, xs = {}, widths = {}}   -- the tab row in the header bar
-local frame = 0             -- frames since OnInit
-local last_decide = nil     -- the frame of the last band decision: a click the pointer and the game both report counts once
 local band_scales = {}      -- band instance -> the size the tab row last drew it at (its pointer zone follows it)
 local zone_map = nil        -- the names of the pointer's zones last logged, so the map is logged when it changes
 -- the pointer's zones as last laid: `zones` (the tracker), `news` (the input news they were laid at), `moving` (the cards
@@ -160,11 +171,34 @@ local pointer_zones = {zones = nil, news = nil, moving = false, picker = nil}
 -- the cards' and the arrows' animated look: `tween` (VRFW.tween: a card's focus 0..1 by its place, an arrow's press by
 -- "arrow1" / "arrow2"), `rgb` (the icons' and the arrows' theme colour, 0..1), `aspects` (icon sprite -> width / height),
 -- `keep` (icon sprite -> whether it keeps its own colours), `tints` (card band instance -> its icon's colour)
-local look = {tween = nil, rgb = {1, 1, 1}, aspects = {}, keep = {}, tints = {}, framed = nil}  -- framed: the window instance showing the frame
+local look = {tween = nil, rgb = {1, 1, 1}, aspects = {}, keep = {}, tints = {}, framed = nil,  -- framed: the window instance showing the frame
+  named = {}, bars = {}, frame_rgb = nil}  -- named[i]: window i shows a name (its bar is wanted); bars[i]: the bar's shown look {visible, alpha}; frame_rgb: the focus frame's colour
+
+local sounds = {}           -- sound kind -> its id ([config.modes_hub] sound_<kind>)
 
 -- a text key in the game's language ("" when no mod declares it)
 local function Text(key)
   return Kit.text(VRFW.ids.crc32(key))
+end
+
+-- the scene's menu sounds of [config.modes_hub]; a kind with no sound named there is logged and stays silent
+local function ReadSounds()
+  sounds = {}
+  for _, kind in ipairs(SOUND_KINDS) do
+    local name = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VictoryRoadDeluxe", "modes_hub.sound_" .. kind)
+    if type(name) == "string" and name ~= "" then
+      sounds[kind] = VRFW.ids.crc32(name)
+    else
+      Log.warn("VictoryRoadDeluxe options.toml [config.modes_hub] has no sound_" .. kind, ": that sound stays silent")
+    end
+  end
+end
+
+-- plays the menu sound of `kind` ("move", "pick", "back" or "refused"), once, for the interaction that asked it
+local function Sound(kind)
+  if sounds[kind] ~= nil then
+    VRFW.host.command(VRFW.commands.SND_PLAY_SE, sounds[kind])
+  end
 end
 
 -- the atlas and the sprite of an `<atlas>:<sprite>` reference (split at the last colon); nil when it names none
@@ -230,9 +264,10 @@ local function SceneLayout()
     "stack_width", "stack_gap", "stack_title_gap", "banner_dx", "banner_lift",
     "locked_label_y", "locked_label_style", "focus_frames", "focus_easing", "card_off_shade", "card_icon_height",
     "card_icon_top", "stack_icon_height", "stack_icon_top", "card_icon_colour", "arrow_x", "arrow_height",
-    "arrow_pulse", "arrow_pulse_frames", "arrow_press", "arrow_icon_height", "arrow_icon_dy",
+    "arrow_pulse", "arrow_pulse_frames", "arrow_press", "arrow_hover", "arrow_icon_height", "arrow_icon_dy",
     "shape_width", "shape_height", "shape_title_gap", "card_columns", "page_pitch", "frame_sprite", "frame_width",
-    "frame_height", "lock_line", "stack_frame_sprite", "stack_frame_height",
+    "frame_height", "frame_colour_key", "frame_colour_row", "name_bar_sprite", "name_bar_lift", "name_bar_scale",
+    "stack_name_bar_scale", "lock_line", "stack_frame_sprite", "stack_frame_height",
     "card_icon_dx", "stack_icon_dx", "cursor_gap", "lock_icon", "lock_icon_height", "lock_icon_gap", "lock_separator",
     "stack_locked_label_y", "stack_lock_scale", "stack_height"}
   for _, key in ipairs(keys) do
@@ -262,7 +297,7 @@ local function PictureCentreY()
 end
 
 -- the groups and their cards: a group's entries, or the group's own card when it has none; a group without entries
--- and without a card picture of its own (a group that only gathers other modes' cards, as Variety) is left out
+-- and without a card picture of its own (a group that only gathers other modes' cards, as Experience and Minigames) is left out
 -- puts the entries whose run is in progress (their row asks Continue / New game) first within their own column, so the
 -- cursor lands on them; the other entries keep their places and their order
 local function FrontInProgress(entries)
@@ -512,6 +547,32 @@ local function FillCardIcon(i, m)
   end
 end
 
+-- writes `text` (nil: none) as the name on the name bar of window instance `i`: the game's text plate refit sizes the
+-- bar to the text once, here; the bar shows with its card (PlaceNameBar)
+local function FillNameBar(i, text)
+  look.named[i] = text ~= nil and text ~= ""
+  if look.named[i] then
+    funcLuaMenuCommand(VRFW.commands.SET_MENU_TEXT_STRING, L_NAME, NAME.text, text, i)
+    funcLuaMenuCommand(VRFW.commands.UPDATE_TEXT_PLATE, L_NAME, i, NAME.text)
+  end
+end
+
+-- shows the name bar of window instance `i` with `alpha` while its card is shown and named, else hides it; a command
+-- only when its look changes (the attach carries the bar with the window's place and size, not its visibility or alpha)
+local function PlaceNameBar(i, shown_card, alpha)
+  local visible = shown_card and look.named[i] == true
+  local bar = look.bars[i] or {}
+  look.bars[i] = bar
+  if bar.visible ~= visible then
+    funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_NAME, i, visible)
+    bar.visible = visible
+  end
+  if visible and bar.alpha ~= alpha then
+    funcLuaMenuCommand(VRFW.commands.SET_LAYER_MODEL_ALPHA, L_NAME, i, 0, alpha)
+    bar.alpha = alpha
+  end
+end
+
 -- draws mode `m` as card `k` (0-based) of the shown page: its picture as the body (the crest or a locked mode's padlock
 -- in its middle), its white icon near the top and its name under it, a locked mode's reason on its lock line; the band
 -- on top draws no plate (BlankPlates). Every card draws its focused picture: the grey of a card without the focus is
@@ -526,7 +587,14 @@ local function FillCard(k, m)
   -- a locked card's portrait picture has the mode's name baked in, so the title box stays empty there; its landscape
   -- picture does not
   local named = m.unlocked or (i < STACK_FIRST and WideArt(m) ~= nil)
-  Card.window_title(i, named and VRFW.mode.text(m.key, "name") or "")
+  local name = named and VRFW.mode.text(m.key, "name") or ""
+  if layout == nil then
+    Card.window_title(i, name)   -- no scene layout: no name bars laid out, the window's own title box
+    return
+  end
+  -- the name is drawn on the card's name bar (§60), the window's own title box stays empty
+  Card.window_title(i, "")
+  FillNameBar(i, name)
 end
 
 -- lays window instance `i` out as a card of a column, once when the scene opens (before the carousel reads the
@@ -549,10 +617,27 @@ local function LayOutCardWindow(i, width, height, title_gap)
   return centre
 end
 
+-- r, g, b (0..1) of the menus' contrast colour: the served theme's palette key [config.modes_hub] frame_colour_key, else
+-- the stored colour of the row frame_colour_row ("#RRGGBB" kept as its 24-bit number); nil when neither answers
+local function ContrastColour()
+  local r, g, b = VRFW.host.command(VRFW.commands.VRFW_THEME_COLOR, layout.frame_colour_key)
+  if type(r) == "number" and type(g) == "number" and type(b) == "number" then
+    return r / 255, g / 255, b / 255
+  end
+  -- the row's colour also while its parent row (the theme) is off: a view argument, the stored value comes second
+  local v, stored = VRFW.host.command(VRFW.commands.VRFW_OPTION_GET, layout.frame_colour_row, 0)
+  v = type(v) == "number" and v or stored
+  if type(v) ~= "number" then
+    return nil
+  end
+  return math.floor(v / 65536) % 256 / 255, math.floor(v / 256) % 256 / 255, v % 256 / 255
+end
+
 -- lays the focus frame of window instance `i` out once when the scene opens, hidden (ShowFrame shows it): the frame
 -- sprite of the card's shape ([config.modes_hub] frame_sprite on a full card, stack_frame_sprite on a card of a column)
 -- on the window's frame quad, frame_width x the frame's height, centred on the picture whose centre is `centre`. The
--- quad is a plain sprite target of the card's own window, so the frame keeps the picture's slant and size exactly.
+-- quad is a plain sprite target of the card's own window, so the frame keeps the picture's slant and size exactly. The
+-- sprite is white: ShowFrame tints it with the contrast colour when it shows it.
 local function LayOutFrame(i, centre)
   local stacked = i >= STACK_FIRST
   local atlas, sprite = SpriteReference(stacked and layout.stack_frame_sprite or layout.frame_sprite)
@@ -567,6 +652,30 @@ local function LayOutFrame(i, centre)
   funcLuaMenuCommand(VRFW.commands.NODE_POSITION, L_WINDOW, i, node, 0, -width / 2)
   funcLuaMenuCommand(VRFW.commands.NODE_POSITION, L_WINDOW, i, node, 1, centre + height / 2)
   funcLuaMenuCommand(VRFW.commands.NODE_SIZE, L_WINDOW, i, node, width, height)
+end
+
+-- lays the name bar of window instance `i` out once when the scene opens, hidden until its card is filled and shown:
+-- hung on the window's origin, its middle name_bar_lift px over the bottom of the window's title box (where the
+-- card's name was), name_bar_scale (stack_name_bar_scale on a card of a column) of the retail label's size, the white
+-- bar sprite ([config.modes_hub] name_bar_sprite) tinted `rgb` (nil: drawn white), drawn at `priority`
+local function LayOutNameBar(i, rgb, priority)
+  funcLuaMenuCommand(VRFW.commands.SET_LAYER_ATTACH_LOCATOR_TRACE, L_WINDOW, i, VRFW.ids.crc32(NAME.trace), true)
+  funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_POS, L_NAME, 0, Card.geometry().title_bottom + layout.name_bar_lift, 0, i)
+  local scale = i >= STACK_FIRST and layout.stack_name_bar_scale or layout.name_bar_scale
+  funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_SCALE, L_NAME, scale, scale, 1, i)
+  funcLuaMenuCommand(VRFW.commands.SET_DRAW_PRIORITY, L_NAME, i, priority, true)
+  local atlas, sprite = SpriteReference(layout.name_bar_sprite)
+  if atlas == nil then
+    Log.warn("[config.modes_hub] name_bar_sprite is no sprite: the retail bar")
+  else
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_NAME, Texture(atlas), VRFW.ids.crc32(sprite), NAME.bar, 0, i)
+    if rgb ~= nil then
+      funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_NAME, i, NAME.tint, rgb[1], rgb[2], rgb[3])
+    end
+  end
+  funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_NAME, i, false)
+  look.bars[i] = {visible = false}
+  look.named[i] = false
 end
 
 -- draws no plate on band instance `i`: every plate of it is the blank sprite, whatever focus look it plays
@@ -630,7 +739,8 @@ local function FocusScale(place)
 end
 
 -- shows the focus frame on card `k` (0-based) of the shown page and on no other card (k nil: on none): the window
--- instance's own frame quad (LayOutFrame), so it moves, scales and fades with the card
+-- instance's own frame quad (LayOutFrame), so it moves, scales and fades with the card; the shown quad takes the
+-- contrast colour read when the scene opened (look.frame_rgb; nil: drawn white), as retail tints a quad it shows
 local function ShowFrame(k)
   local i = k ~= nil and Instance(k) or nil
   if i == look.framed then
@@ -641,13 +751,17 @@ local function ShowFrame(k)
   end
   if i ~= nil then
     funcLuaMenuCommand(VRFW.commands.SET_MESH_VISIBLE, L_WINDOW, Card.NODES.STORY_IMG, true, i)
+    local rgb = look.frame_rgb
+    if rgb ~= nil then
+      funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_WINDOW, i, FRAME_TINT, rgb[1], rgb[2], rgb[3])
+    end
   end
   look.framed = i
 end
 
--- tints card instance `i` (card `place` of the shown page): its picture full colour with the focus and card_off_shade
--- without, eased; its icon in the theme's colour, greyed alike. A locked mode's picture is its grey twin (CardArt), eased
--- the same way; its icon has VRFW's disabled card look (VRFW.disabled_rows.paint_card) with or without the focus, its
+-- tints card instance `i` (card `place` of the shown page): its icon in the theme's colour with the focus and
+-- card_off_shade of it without, eased. The window's picture takes no tint: the window object's only colour preset is the
+-- focus frame's (§59, §63). A locked mode's picture is its grey twin (CardArt); its icon has VRFW's disabled card look (VRFW.disabled_rows.paint_card) with or without the focus, its
 -- texts (name, padlock and lock line) as drawn.
 local function CardLook(i, place)
   if layout == nil then
@@ -655,7 +769,6 @@ local function CardLook(i, place)
   end
   local c = look.tints[i] or look.rgb
   local shade = layout.card_off_shade + (1 - layout.card_off_shade) * FocusWeight(place)
-  funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_WINDOW, i, MATERIALS.picture, shade, shade, shade)
   if not cards[pages:cards_of(pages:page()) + place + 1].mode.unlocked then
     for _, material in ipairs(MATERIALS.icons) do
       VRFW.disabled_rows.paint_card(L_ROW, i, material, c)
@@ -764,6 +877,7 @@ local function PlaceCards(shift, alpha)
     else
       placer:put(i, 0, 0, 1, 0, false)
     end
+    PlaceNameBar(i, k ~= nil and layout ~= nil, alpha)
     PlaceLockLine(i, k, shift, alpha)
   end
   ShowFrame(shown.focus)
@@ -867,7 +981,7 @@ local function HoverTab(k)
   if k ~= nil then
     TabLook(k, k == shown.tab)
     if k ~= shown.tab then
-      funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_MOVE)
+      Sound("move")
     end
   end
 end
@@ -1023,11 +1137,13 @@ local function ShowArrowIcon(k, group)
   local atlas, sprite = SpriteReference(m ~= nil and CardIcon(m) or nil)
   local visible = layout ~= nil and atlas ~= nil
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_ROW, i, visible)
+  ARROWS.icon_widths[k] = nil
   if not visible then
     return
   end
   local height = layout.arrow_icon_height
   local width = height * IconAspect(sprite)
+  ARROWS.icon_widths[k] = width
   Card.bare_band(i)
   BlankPlates(i)
   LayOutTabBand(i, width, width, height)
@@ -1103,12 +1219,34 @@ local function StepArrows()
   end
 end
 
--- the arrow on the side of `direction` (-1 left, 1 right) pops to arrow_press times its size and eases back
+-- the size arrow `k` (1 left, 2 right) rests at: arrow_hover times its size under the mouse pointer, else its own
+-- (fields of ARROWS, not locals: the chunk is near the 200 locals of a Lua function)
+function ARROWS.rest(k)
+  return ARROWS.hover == k and layout.arrow_hover or 1
+end
+
+-- the arrow on the side of `direction` (-1 left, 1 right) pops to arrow_press times its size and eases back to its rest
 local function PressArrow(direction)
   if look.tween ~= nil and layout ~= nil then
-    local key = "arrow" .. (direction < 0 and 1 or 2)
-    look.tween:snap(key, layout.arrow_press)
-    look.tween:to(key, 1)
+    local k = direction < 0 and 1 or 2
+    look.tween:snap("arrow" .. k, layout.arrow_press)
+    look.tween:to("arrow" .. k, ARROWS.rest(k))
+  end
+end
+
+-- Arrow `k` (1 or 2, nil for none) is the one under the mouse pointer: it eases to arrow_hover times its size (StepArrows
+-- pulses it there), the arrow it leaves eases back to its own size. Called from the pointer's frame only.
+function ARROWS.hover_on(k)
+  if k == ARROWS.hover or look.tween == nil then
+    return
+  end
+  local before = ARROWS.hover
+  ARROWS.hover = k
+  if before ~= nil then
+    look.tween:to("arrow" .. before, ARROWS.rest(before))
+  end
+  if k ~= nil then
+    look.tween:to("arrow" .. k, ARROWS.rest(k))
   end
 end
 
@@ -1176,6 +1314,20 @@ local function StepSlide()
   PlaceCards(slide.direction * PAGE.slide * (1 - eased), eased)
 end
 
+-- sets the arrows' and the group tabs' icon sprites again (a picture that came in is drawn); their layout does not
+-- depend on the pictures ([config.modes_hub_icon_aspect]), so it is not laid out again
+local function RepaintBandIcons()
+  if layout == nil then
+    return
+  end
+  for k, sprite in ipairs(ARROWS.sprites) do
+    Card.band_icon(ARROWS.first + k - 1, Texture(VRFW.screen_art.PLAIN), VRFW.ids.crc32(sprite), VRFW.ids.crc32(sprite))
+  end
+  for k = 0, shown.tabs - 1 do
+    TabIcon(TAB_FIRST + k, groups[k + 1])
+  end
+end
+
 -- lays the scene over the cards, the focus on card `item` (0-based)
 local function ShowCards(item)
   pages:open(#cards, item, sizes, stacks)
@@ -1192,8 +1344,10 @@ end
 local function Leave()
   VRFW.reset.fade(true)
   VRFW.reset.wait_fade()
-  -- the saves the game's menus asked for under the cards were owed to this way out (docs/framework/modes-hub.md §29)
-  Log("back to the main menu", VRFW.reset.save_owed() and "with the owed save first" or "with no save owed")
+  -- the saves the game's menus asked for under the cards and the modes' staged documents are owed to this way out
+  -- (docs/framework/modes-hub.md §29)
+  local owed, mod_data = VRFW.reset.session_save_owed()
+  Log("back to the main menu", owed and ("with the owed save first" .. (mod_data and (" (unsaved mod data: " .. mod_data .. ")") or "")) or "with no save owed")
   VRFW.reset.to_title()
 end
 
@@ -1202,10 +1356,11 @@ local function StepOpen()
   if opened then
     return
   end
-  if not (windows_ready and rows_open) then
+  if not (windows_ready and NAME.ready and rows_open) then
     open_frames = open_frames + 1
     if open_frames == OPEN_LATE_FRAMES then
-      Log.warn("the scene is not open after", OPEN_LATE_FRAMES, "frames: windows ready", windows_ready, "rows open", rows_open)
+      Log.warn("the scene is not open after", OPEN_LATE_FRAMES, "frames: windows ready", windows_ready, "name bars ready",
+        NAME.ready, "rows open", rows_open)
       VRFW.reset.fade(false)   -- nobody is left on a black screen
     end
     return
@@ -1222,13 +1377,18 @@ local function StepOpen()
     return
   end
   layout = SceneLayout()
+  local frame_rgb = nil
   if layout ~= nil then
     look.tween = VRFW.tween.new({frames = layout.focus_frames, easing = layout.focus_easing})
     local r, g, b = VRFW.host.command(VRFW.commands.VRFW_THEME_COLOR, layout.card_icon_colour)
     if type(r) == "number" and type(g) == "number" and type(b) == "number" then
       look.rgb = {r / 255, g / 255, b / 255}
     end
+    -- the focus frame's colour, read once per opening (a theme or colour change shows the next time the scene opens)
+    r, g, b = ContrastColour()
+    frame_rgb = r ~= nil and {r, g, b} or nil
   end
+  look.frame_rgb = frame_rgb
   -- the cards' bands draw over their pictures (each band carries its card's icon)
   local priority = math.max(funcLuaMenuCommand(VRFW.commands.GET_DRAW_PRIORITY, L_ROW, 0) or 0,
     funcLuaMenuCommand(VRFW.commands.GET_DRAW_PRIORITY, L_WINDOW, 0) or 0)
@@ -1245,6 +1405,7 @@ local function StepOpen()
         centre = LayOutCardWindow(i, layout.shape_width, layout.shape_height, layout.shape_title_gap)
       end
       LayOutFrame(i, centre)
+      LayOutNameBar(i, frame_rgb, priority + 1)
       placer:set_pivot(1, i, {x = 0, y = layout.row_y - PictureCentreY()})
       placer:set_pivot(2, i, {x = 0, y = -centre})
     end
@@ -1271,8 +1432,7 @@ PictureIn = function(path)
     return
   end
   Log("pictures in")
-  SetupArrows()
-  SetupTabs()
+  RepaintBandIcons()
   ShowPage(nil)
 end
 
@@ -1297,7 +1457,7 @@ local function Start(m, host, focus, option)
       coroutine.yield()   -- this scene closes (or the reset replaces this script VM)
     end
     VRFW.reset.fade(false)
-    funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_BUZZER)
+    Sound("refused")
     return
   end
   local root = m.action == "root_menu"
@@ -1311,7 +1471,7 @@ local function Start(m, host, focus, option)
     if root then
       VRFW.reset.fade(false)
     end
-    funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_BUZZER)
+    Sound("refused")
     return
   end
   Log("mode", m.key, "started:", m.action, m.arg)
@@ -1429,7 +1589,7 @@ local function MovePicker(direction)
   picker.focus = (picker.focus + direction) % #picker.options
   ChoiceLook(before, false)
   ChoiceLook(picker.focus, true)
-  funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_MOVE)
+  Sound("move")
 end
 
 -- band `k` (0-based) of the question is chosen: the card's mode starts with its option as the answer of the game's own
@@ -1437,22 +1597,24 @@ end
 local function Choose(k)
   local card, option = picker.card, picker.options[k + 1].index
   ClosePicker()
+  Sound("pick")
   Log("mode", card.mode.key, "option", option, "chosen")
   co = coroutine.create(function() Enter(card, option) end)
 end
 
--- Accept on the focused card: a locked mode answers with the error sound, its reason stays under the cards; a card
--- whose game row asks a question of its own now asks it here first.
+-- Accept on the focused card: a locked mode answers with the refusal sound, its reason stays under the cards; an open
+-- one with the pick sound, and a card whose game row asks a question of its own now asks it here first.
 local function Accept()
   local card = FocusedCard()
   if card == nil then
     return
   end
   if not card.mode.unlocked then
-    funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_BUZZER)
+    Sound("refused")
     Log("mode", card.mode.key, "is locked")
     return
   end
+  Sound("pick")
   local options = layout ~= nil and card.mode.action == "direct" and VRFW.mode.direct_row_options(card.mode) or nil
   if options ~= nil then
     return OpenPicker(card, options)
@@ -1477,7 +1639,7 @@ local function Move(direction)
     Log("move", direction, ": the group has no other card")
     return
   end
-  funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_MOVE)
+  Sound("move")
   if page_changed then
     ShowPage(direction)
   else
@@ -1488,7 +1650,7 @@ end
 -- the next (1) or the previous (-1) page
 local function Turn(direction)
   if pages:turn(direction) then
-    funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_MOVE)
+    Sound("move")
     ShowPage(direction)
   end
 end
@@ -1505,7 +1667,7 @@ local function ShowGroup(group, direction, last)
     page = page + 1
   end
   pages:show(page, last and math.huge or 0)
-  funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_MOVE)
+  Sound("move")
   ShowPage(direction or (page > before and 1 or -1))
 end
 
@@ -1525,7 +1687,7 @@ function TurnSection(direction, wrap, last)
   if shown.tabs >= 2 then
     ShowGroup(target, direction, last)
   elseif pages:show(target, last and math.huge or 0) then
-    funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_MOVE)
+    Sound("move")
     ShowPage(direction)
   end
   if pressed then
@@ -1543,7 +1705,7 @@ end
 -- focus)
 local function MoveColumn(direction)
   if pages:move_in_stack(direction) == true then
-    funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_MOVE)
+    Sound("move")
     FocusChanged()
   end
 end
@@ -1559,6 +1721,8 @@ KEY_MOVES[FN_UP], KEY_MOVES[FN_DOWN] = {MoveColumn, -1}, {MoveColumn, 1}
 -- end), Accept chooses it
 local PICKER_KEYS = {[FN_UP] = function() MovePicker(-1) end, [FN_DOWN] = function() MovePicker(1) end,
   [FN_ACCEPT] = function() Choose(picker.focus) end}
+-- the wheel walks the options as up / down do (the cards under the veil keep their page)
+PICKER_KEYS[FN_WHEEL_UP], PICKER_KEYS[FN_WHEEL_DOWN] = PICKER_KEYS[FN_UP], PICKER_KEYS[FN_DOWN]
 
 -- a mode left entered by a menu that reset without VRFW.mode.leave: the scene is up, so no mode runs any more
 local function ExitStaleMode()
@@ -1581,9 +1745,10 @@ function OnInit()
   PROMPTS.glyphs = {VRFW.menu_keys.GLYPH_FUNCL1, VRFW.menu_keys.GLYPH_FUNCR1}
   co = nil
   picker = nil
-  frame, last_decide = 0, nil
+  ARROWS.hover = nil
   open_frames = 0
   ExitStaleMode()
+  ReadSounds()
   layout = SceneLayout()
   ReadCards()
   pages = VRFW.card_pages.new(PAGE_SIZE, CARD_LIMIT, CARD_LIMIT - STACK_FIRST)
@@ -1602,7 +1767,7 @@ end
 -- a card instance the page does not use, hidden at the centre card's place), that focus jumped between them every
 -- frame and the sound repeated while the pointer rested on a card (owner 2026-11-23). The row's focus is the
 -- script's alone (OnChangeFocus): the pointer focuses a card through StepPointer, which plays the sound once, only
--- when the focused card changes. The touch areas stay, so the game's own click still reaches OnDecideFocus.
+-- when the focused card changes, and decides its clicks (the game's own click report, OnDecideFocus, decides nothing).
 local function NoEngineHover(i)
   VRFW.host.menu_command(VRFW.commands.SET_ON_CHANGE_FOCUS_MOUSE, L_ROW, i, false)
 end
@@ -1627,8 +1792,10 @@ function OnSetupLayer(a1, a2)
     for i = 1, CARD_LIMIT do
       funcLuaMenuCommand(VRFW.commands.SET_LAYER_ATTACH_LOCATOR_TRACE, a1, 0, WINDOW_LABELS[i], true)
     end
+    -- each window, then the name bar that rides it (§60): neither layer opens with a group
     for i = 0, CARD_LIMIT - 1 do
       funcLuaMenuCommand(VRFW.commands.OPEN_LAYER, L_WINDOW, i)
+      funcLuaMenuCommand(VRFW.commands.OPEN_LAYER, L_NAME, i)
     end
   elseif a1 == L_WINDOW then
     Card.blank_window(a2)    -- blank until the scene opens and fills it
@@ -1637,6 +1804,12 @@ function OnSetupLayer(a1, a2)
     funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, a1, a2, false)
     if a2 == CARD_LIMIT - 1 then
       windows_ready = true
+    end
+  elseif a1 == L_NAME then
+    -- hidden until its card is filled and placed (LayOutNameBar, PlaceNameBar): it would draw the retail blue bar
+    funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, a1, a2, false)
+    if a2 == CARD_LIMIT - 1 then
+      NAME.ready = true
     end
   end
 end
@@ -1666,13 +1839,12 @@ end
 function OnChangeFocus(a1, a2)
 end
 
--- Band `band` of the row was clicked: a card is entered at once (its focus first), a tab shows its group, an arrow or
--- an L1 / R1 prompt switches the group tab as its key does. A click both the pointer and the game report is one.
+-- Band `band` of the row was clicked (the zone under the click, OnEnter): a card is entered at once (its
+-- focus first), a tab shows its group, an arrow or an L1 / R1 prompt switches the group tab as its key does.
 local function DecideBand(band)
-  if Busy() or type(band) ~= "number" or (last_decide ~= nil and frame - last_decide <= 2) then
+  if Busy() or type(band) ~= "number" then
     return
   end
-  last_decide = frame
   if picker ~= nil then
     if band >= CHOICE.first and band < CHOICE.first + #picker.options then
       Choose(band - CHOICE.first)   -- a click on an option chooses it
@@ -1709,9 +1881,10 @@ local function LogZoneMap(P)
 end
 
 -- the pointer's zones, each named by its band instance: a question's options while one is asked, else every shown
--- card (its whole picture, from its band's place on screen), the group tabs, the L1 / R1 prompts and the shown arrows.
--- Every zone is read from where its band is drawn this frame (LAYER_GLOBAL_POSITION) at the size it was drawn at, so
--- the zones follow the cards' slide and focus size and the tabs' lit and dimmed sizes.
+-- card (its whole picture, from its band's place on screen), the group tabs, the L1 / R1 prompts and the shown arrows
+-- (each with the group icon under it). Every zone is read from where its band is drawn this frame
+-- (LAYER_GLOBAL_POSITION) at the size it was drawn at, so the zones follow the cards' slide and focus size and the
+-- tabs' lit and dimmed sizes.
 local function PointerZones()
   local P = Kit.pointer()
   P.begin()
@@ -1728,8 +1901,11 @@ local function PointerZones()
     end
     return P
   end
-  -- a card: its picture, a full card's or a column card's (its instance), named by its instance
-  local centre_y = Card.geometry().centre_y
+  -- a card: its picture, a full card's or a column card's (its instance), named by its instance. The picture's centre
+  -- is `picture_dy` px under its band's origin (y up), the point the carousel scales the card about (the band's pivot,
+  -- StepOpen), so the band drawn at `scale` has its origin picture_dy * scale over it. The name bar hangs inside the
+  -- picture (LayOutNameBar), so the box covers it too.
+  local picture_dy = PictureCentreY() - layout.row_y
   for place = 0, shown.size - 1 do
     local i = Instance(place)
     local x, y = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_ROW, i)
@@ -1739,7 +1915,7 @@ local function PointerZones()
       width, tall = layout.stack_width, layout.stack_height
     end
     if type(x) == "number" and type(y) == "number" then
-      P.box(x, -(y + centre_y * scale), width * scale / 2, tall * scale / 2, i)
+      P.box(x, -(y + picture_dy * scale), width * scale / 2, tall * scale / 2, i)
     end
   end
   -- a tab or a prompt: the cell the tab row's plan gives it (PlanTabRow: its icon or glyph width and the gap to its
@@ -1753,9 +1929,19 @@ local function PointerZones()
         layout.text_shift)
     end
   end
+  -- an arrow: one box from its top down to the bottom of the group icon under it (ShowArrowIcon: arrow_icon_dy px
+  -- under the arrow's centre), as wide as the wider of the two, so a click on the icon or between the two turns too
   for k = 1, #ARROWS.sprites do
-    if ARROWS.shown[k] then
-      Band(ARROWS.first + k - 1, ARROWS.widths[k], layout.arrow_height, 1)
+    local i = ARROWS.first + k - 1
+    local x, y = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_ROW, i)
+    if ARROWS.shown[k] and type(x) == "number" and type(y) == "number" then
+      local top, bottom, width = layout.arrow_height / 2, -layout.arrow_height / 2, ARROWS.widths[k]
+      local icon = ARROWS.icon_widths[k]
+      if icon ~= nil then
+        bottom = -(layout.arrow_icon_dy + layout.arrow_icon_height / 2)
+        width = math.max(width, icon)
+      end
+      P.box(x, -(y + (top + bottom) / 2), width / 2, (top - bottom) / 2, i)
     end
   end
   return P
@@ -1775,14 +1961,15 @@ local function PointerZonesDue(moving)
   return kept.zones
 end
 
--- one frame of the pointer: resting on a card focuses it (on an option of a question, lights it); a click decides the
--- band under it as the game's own click does
+-- one frame of the pointer: resting on a card focuses it (on an option of a question, lights it); a click is decided
+-- by the game's report of it (OnEnter), never here
 local function StepPointer(moving)
   local P = PointerZonesDue(moving)
   local event = P.poll()
   local hot = event.hot
   HoverTab((picker == nil and type(hot) == "number" and hot >= TAB_FIRST and hot < TAB_FIRST + shown.tabs)
     and hot - TAB_FIRST or nil)
+  ARROWS.hover_on((picker == nil and (hot == ARROWS.first or hot == ARROWS.first + 1)) and hot - ARROWS.first + 1 or nil)
   local hover = event.hover
   if type(hover) == "number" then
     if picker ~= nil then
@@ -1792,33 +1979,15 @@ local function StepPointer(moving)
       end
     elseif hover < CARD_LIMIT and CardAt(hover) ~= nil and CardAt(hover) ~= pages:place() then
       pages:show(pages:page(), CardAt(hover))
-      funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_MOVE)
+      Sound("move")
       FocusChanged()
     end
   end
-  if type(event.click) == "number" then
-    DecideBand(event.click)
-  end
 end
 
--- The band the game reports for a click on the row, decided by the pointer's zones while the pointer drives: the game
--- picks among the touch areas of every band instance, those of the group's name and the lock lines included, which
--- can overlap what is drawn, so its band is replaced by the zone under the pointer (nil off every zone: the click does
--- nothing). With the keys driving, or with no zones mapped, the game's band stands. One click is decided once.
-local function ClickedBand(band)
-  local P = Kit.pointer()
-  if layout == nil or not (P.on or P.owns()) then
-    return band
-  end
-  local zone = P.at(P.position())
-  return zone ~= nil and zone.id or nil
-end
-
--- A click on band `a2` of the row (the keys' Accept is the row's CMD_FUNCTION victoryroaddeluxe_modes_accept).
+-- The game's late report of a click on a band's touch area: OnEnter of the same press answers 1, which cancels it, so
+-- it decides nothing (deciding it too made one click act twice, owner 2026-12-06).
 function OnDecideFocus(a1, a2)
-  if a1 == L_ROW then
-    DecideBand(ClickedBand(a2))
-  end
 end
 
 -- A key of the row: the id comes first or second, as on the slot screen.
@@ -1826,10 +1995,10 @@ function OnFunction(a1, a2)
   if Busy() then
     return 1
   end
-  -- an Accept with the pointer's click over a zone is the pointer's (StepPointer decides it); with the button down off
+  -- an Accept with the left button down over a zone is that click's (OnEnter decides it); with the button down off
   -- every zone it is the footer's Accept guide, whose click sends the row's Accept, and enters the focused card
   local P = Kit.pointer()
-  if (a1 == FN_ACCEPT or a2 == FN_ACCEPT) and layout ~= nil and P.owns() and P.at() ~= nil then
+  if (a1 == FN_ACCEPT or a2 == FN_ACCEPT) and layout ~= nil and P.owns() and P.at(P.position()) ~= nil then
     return 1
   end
   if picker ~= nil then
@@ -1846,25 +2015,37 @@ function OnFunction(a1, a2)
   return 1
 end
 
--- The footer's guides answer through their own commands; a row's Enter (a click) is its band's decision.
+-- The footer's guides answer through their own commands. A row's Enter is the game's first report of a mouse or free
+-- cursor click (the keys' Accept is the row's CMD_FUNCTION) and the one decider of that click: with the mouse driving,
+-- the band is the pointer's zone under the click (the game picks among touch areas that overlap what is drawn: the
+-- group name, the lock lines; off every zone the click does nothing), else the game's band. Answering 1 cancels the
+-- same press's OnDecideFocus.
 function OnEnter(a1, a2)
   if L_KEY_GUIDES[a1] then
     return 1
   end
-  if a1 == L_ROW and type(a2) == "number" then
-    DecideBand(ClickedBand(a2))
+  if a1 ~= L_ROW then
+    return nil
   end
+  local band = a2
+  local P = Kit.pointer()
+  if layout ~= nil and (P.on or P.owns()) then
+    local zone = P.at(P.position())
+    band = zone ~= nil and zone.id or nil
+  end
+  DecideBand(band)
+  return 1
 end
 
 function OnBack(a1)
   if picker ~= nil then
     -- Back closes the question: the card keeps the focus
-    funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_BACK)
+    Sound("back")
     ClosePicker()
     return 1
   end
   if co == nil then
-    funcLuaCommand(VRFW.commands.SND_PLAY_SE, SE_BACK)
+    Sound("back")
     co = coroutine.create(Leave)
   end
   return 1
@@ -1872,7 +2053,6 @@ end
 
 -- frame-calls: own screen: the pointer's zones are laid only on input news or while the cards move (StepPointer); the page arrows pulse on the loader (VRFW.layer_pulse, declared on a press change); the slide, the picker fade and the tab fit run only while due
 function Step()
-  frame = frame + 1
   StepOpen()
   if opened then
     local tweening = look.tween ~= nil and look.tween:step()

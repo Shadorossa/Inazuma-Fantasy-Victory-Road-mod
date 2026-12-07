@@ -1,0 +1,33 @@
+# Recoverable keeper damage on the scoreboard (row keeper_recovery; docs/framework/keeper-recovery.md): the layers of
+# Features/KeeperRecovery/keeper_recovery_hud.toml (three copies of the keeper bar, fills only) drawn from
+# the menu feed VRFW.keeper_recovery: a red trail where a hit took permanent damage (0.3 s), the recoverable part over
+# the bar at 40 % alpha (pulsing while it flows back), a white flash where pressure or a rebound made it permanent. An
+# idle frame asks the game nothing; the menu commands run only after news or while an animation runs, and a menu
+# command only when its value changes. Wrapper only (the HUD frame hook); nothing at chunk load but globals.
+name = "victoryroaddeluxe_keeper_recovery_hud"
+mod = "VictoryRoadDeluxe"
+order = 321
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["UpdateScoreboardKeeperHp"]
+description = "Keeper recovery: the recoverable part and the red trail on each keeper bar of the scoreboard"
+
+[[files]]
+stem = "soccer_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "keeper_recovery_hud.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  marker = "VictoryRoadDeluxe keeper recovery hud"
+
+# 5v5 / pachanga / battle matches: their HUD is soccer_battle_constant_menu (own script, same block)
+[[files]]
+stem = "soccer_battle_constant_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "keeper_recovery_hud.lua"
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  marker = "VictoryRoadDeluxe keeper recovery hud"

@@ -375,7 +375,7 @@ B.CMD = {
   PIECE_SLOT = VRFW.commands.PIECE_INFO,     -- (piece index, 6) -> ok, the piece's statusFlagIndex
   TRIGGER_RUNNING = 3500708916,
   SET_TEMP_BIT = 3964465990,  -- (bit, value)
-  SET_PLAYED_DIFFICULTY = 1104380539, -- (difficulty): the byte GET 3146838638 reads back in PreStep
+  SET_PLAYED_DIFFICULTY = VRFW.commands.DIFFICULTY_HELPER, -- (difficulty): the byte GET 3146838638 reads back in PreStep
   OPEN_LAYER = 629267548,          -- (layer, instance)
 }
 B.CHRONICLE, B.ROUTE_OPEN, B.HEROIC = 1, 2, 4
@@ -411,12 +411,10 @@ end
 -- gets the writes of a Crónica win and its links opened, so VRFW's route repair and every reader of difficulty 2 agree.
 function B.open_won_routes()
   local opened = 0
-  for i = 0, VRFW.route_board.MAX_PIECES - 1 do
-    local ok, slot = funcLuaCommand(B.CMD.PIECE_SLOT, i, 6)
-    if not ok then
-      break
-    end
-    local okE, kind = GetTownMapResourceEvent(i, 1, false, false)
+  local board = VRFW.route_slots.board_pieces()
+  for i = 0, board.count - 1 do
+    local slot, kind = board.slot[i], board.event[i]
+    local okE = slot ~= nil
     -- a route node whose After is not won keeps every row locked (VRFW route_nodes: it opens with its After)
     local held = VRFW.route_nodes ~= nil and VRFW.route_nodes.held(slot)
     if okE and kind == B.NORMAL and not held and funcLuaCommand(B.CMD.GET_CLEAR, slot, B.CHRONICLE) then

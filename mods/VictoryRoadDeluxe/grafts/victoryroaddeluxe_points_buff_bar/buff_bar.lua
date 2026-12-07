@@ -6,9 +6,10 @@
 -- aura type icon on the icon's corner) is hidden: the bar stands for the running aura. The entries' players are the
 -- menu's own aura list (the retail table UpdateAuraBuffCharaIcon fills, found through its upvalues). Icon instance i
 -- carries bar and resource icon instance i (index attach rows of the icon object, as retail carries the aura ring) on
--- the joint _atc_points_bar01 at the bottom-left corner of the icon's face plate (Match/Resources/Menus/buff_bar.toml):
+-- the joint _atc_points_bar01 at the bottom-left corner of the icon's face plate (Features/MatchResources/Menus/buff_bar.toml):
 -- each part is sized and set on that joint in its pixels (y up), a gap under the plate, one stack slot under another.
--- A part's sprite, size and place are sent only when they change. Data: buff_bar.toml and the points HUD's looks.
+-- A part's sprite, size and place are sent only when they change, and once more when the game sets its layer up or opens
+-- it again (OnSetupLayer / OnOpenLayer). Data: buff_bar.toml and the points HUD's looks.
 @UPV@
 --@lib vrfw_block_helpers.lua#WrapAfter
 
@@ -35,10 +36,7 @@ local function menu(...)
   return VRFW.host.menu_command(...)
 end
 
-local function log(...)
-  BuffBar.logger = BuffBar.logger or VRFW.logger.new("VictoryRoadDeluxe buff bar:")
-  BuffBar.logger(...)
-end
+local log = VRFW.logger.new("VictoryRoadDeluxe buff bar:")
 
 -- The sizes on the joint (joint pixels): every resource icon as tall as one stack slot and as wide as its sprite's
 -- aspect gives; the bars start one icon column (the widest icon) plus `resource_gap` right of the plate's left edge and
@@ -117,7 +115,10 @@ local function listen()
   if events == nil then return end
   fed = { pools = {}, stamina = {} }
   local owner = "VictoryRoadDeluxe.points_buff_bar@" .. tostring(fed):gsub("^table: ", "")
-  if not (events.on(FEED_POOLS, 0, owner .. ".pools", heard_pools) and events.on(FEED_STAMINA, 0, owner .. ".stamina", heard_stamina)) then
+  -- LATER: the subscription is kept and made once the loader's commands run (not a refusal)
+  local ok_pools, why_pools = events.on(FEED_POOLS, 0, owner .. ".pools", heard_pools)
+  local ok_stamina, why_stamina = events.on(FEED_STAMINA, 0, owner .. ".stamina", heard_stamina)
+  if not ((ok_pools or why_pools == events.LATER) and (ok_stamina or why_stamina == events.LATER)) then
     fed = nil
     log("no menu feed reaches this menu: the pools are asked every Step")
   end
@@ -339,12 +340,66 @@ local function rows_open(all)
   return open
 end
 
+-- What instance `instance` of `part` was last sent is forgotten (every instance when `instance` is not a number): the
+-- next Step sets it up and draws it again, once.
+local function forget_drawn(part, instance)
+  local kept = { part.ready, part.shown, part.sprite, part.rate, part.slot }
+  for _, list in ipairs(kept) do
+    if type(instance) == "number" then
+      list[instance] = nil
+    else
+      for k in pairs(list) do list[k] = nil end
+    end
+  end
+end
+
+-- A layer id as an unsigned CRC-32 (the callbacks and the graft tables may give either sign), or nil.
+local function unsigned(id)
+  if type(id) == "string" then id = VRFW.crc32(id) end
+  if type(id) ~= "number" then return nil end
+  return id < 0 and id + 4294967296 or id
+end
+
+-- The game sets up or opens a layer again (the HUD layer groups reopened after an aura's cut-in, the menu's layers set
+-- up again): the instance comes back with the gauge's own sprite and rates (an empty fill under a full red trail), so
+-- the parts on that layer, or every part when the portrait that carries them is set up again, are drawn again at the
+-- next Step. One forget per engine callback, nothing per frame.
+local function relayer(layer, instance)
+  if BuffBar.rows == nil then
+    return
+  end
+  local id = unsigned(layer)
+  local carrier = id == unsigned(BuffBar.L.portrait_layer)
+  for _, row in pairs(BuffBar.rows) do
+    for _, part in pairs(row) do
+      if carrier or unsigned(part.layer) == id then
+        forget_drawn(part, instance)
+      end
+    end
+  end
+end
+
+local function listen_layers()
+  if BuffBar.layers_listened then return end
+  BuffBar.layers_listened = true
+  for _, point in ipairs({ "OnSetupLayer", "OnOpenLayer" }) do
+    local ok, why = VRFW.host.wrap_once(point, "VictoryRoadDeluxe.points_buff_bar", function(previous, layer, instance, ...)
+      relayer(layer, instance)
+      return previous(layer, instance, ...)
+    end, { create = true })
+    if not ok then
+      log("no " .. point .. " wrap (" .. tostring(why) .. "): bars are not drawn again after the game sets their layers up")
+    end
+  end
+end
+
 local function step()
   if BuffBar.failed then
     return
   end
   layers = layers or VRFW.host.layers
   listen()
+  listen_layers()
   local entries = aura_entries()
   if entries == nil then
     return

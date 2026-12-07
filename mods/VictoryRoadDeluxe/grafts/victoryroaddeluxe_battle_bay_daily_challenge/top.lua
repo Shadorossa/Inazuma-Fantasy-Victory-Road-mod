@@ -134,7 +134,7 @@ function VictoryRoadDeluxe.battle_bay_daily_challenge_play()
   if type(BrightFadeAllMenu) == "function" then
     BrightFadeAllMenu(@crc:fade_menu_encount_campaign@, true)
   end
-  funcLuaCommand(769636339 --[[the scene end wait, seconds]], 0.5)
+  funcLuaCommand(VRFW.commands.SCENE_END_WAIT --[[the scene end wait, seconds]], 0.5)
   if host.menu ~= @crc:soccer_top_menu@ then
     funcLuaCommand(@crc:CMND_CLOSE_MENU_OBJECT@, host.menu, true)
   end

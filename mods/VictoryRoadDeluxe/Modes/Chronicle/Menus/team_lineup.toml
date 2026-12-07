@@ -2,6 +2,9 @@ type = "VRFW.Menu"
 read_order = "Chronicle"
 schema = 2
 
+# The lineup's layers sit in the command menu's group with the default flags: the menu opens and closes them and
+# chronicle_lineup.lua hides each at its setup and shows it while drawn (VRFW.paint.hidden / show). Opened by hand they
+# stayed outside the menu's close and could hold it closing (2026-12-04).
 # the pitch: the retail formation field without the attach rows of the VS screen's card layers
 [[VRFW.MenuObject]]
 name = "chronicle_deluxe_lineup_pitch"
@@ -24,20 +27,20 @@ menus = ["vs_route_town_command_select_menu"]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_command_select_menu"
-add_layer = { name = "chronicle_deluxe_lineup_pitch", object = "chronicle_deluxe_lineup_pitch", count = 1, after = "vsroute01_18_legend_telop", groups = [{ group = "vs_route_town_command_select_menu", flags = [0, 0, 0, 0, 1, 0], after = "vsroute01_18_legend_telop" }] }
+add_layer = { name = "chronicle_deluxe_lineup_pitch", object = "chronicle_deluxe_lineup_pitch", count = 1, after = "vsroute01_18_legend_telop", groups = [{ group = "vs_route_town_command_select_menu", after = "vsroute01_18_legend_telop" }] }
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_command_select_menu"
-add_layer = { name = "chronicle_deluxe_lineup_card", object = "chronicle_deluxe_lineup_card", count = 11, after = "chronicle_deluxe_lineup_pitch", groups = [{ group = "vs_route_town_command_select_menu", flags = [0, 0, 0, 0, 1, 0], after = "chronicle_deluxe_lineup_pitch" }] }
+add_layer = { name = "chronicle_deluxe_lineup_card", object = "chronicle_deluxe_lineup_card", count = 11, after = "chronicle_deluxe_lineup_pitch", groups = [{ group = "vs_route_town_command_select_menu", after = "chronicle_deluxe_lineup_pitch" }] }
 
 # the texts: the formation name, the team dock button and the Deluxe fold's key glyph (chronicle_command_hooks.lua)
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_command_select_menu"
-add_layer = { name = "chronicle_deluxe_lineup_text", object = "vrfw_mp_label", count = 3, after = "chronicle_deluxe_lineup_card", groups = [{ group = "vs_route_town_command_select_menu", flags = [0, 0, 0, 0, 1, 0], after = "chronicle_deluxe_lineup_card" }] }
+add_layer = { name = "chronicle_deluxe_lineup_text", object = "vrfw_mp_label", count = 3, after = "chronicle_deluxe_lineup_card", groups = [{ group = "vs_route_town_command_select_menu", after = "chronicle_deluxe_lineup_card" }] }
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_command_select_menu"
-add_layer = { name = "chronicle_deluxe_lineup_mark", object = "cmn01_10_new_icon", count = 11, after = "chronicle_deluxe_lineup_text", groups = [{ group = "vs_route_town_command_select_menu", flags = [0, 0, 0, 0, 1, 0], after = "chronicle_deluxe_lineup_text" }] }
+add_layer = { name = "chronicle_deluxe_lineup_mark", object = "cmn01_10_new_icon", count = 11, after = "chronicle_deluxe_lineup_text", groups = [{ group = "vs_route_town_command_select_menu", after = "chronicle_deluxe_lineup_text" }] }
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_command_select_menu"

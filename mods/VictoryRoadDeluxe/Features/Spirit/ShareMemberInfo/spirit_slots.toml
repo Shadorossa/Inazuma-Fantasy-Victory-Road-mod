@@ -1,0 +1,12 @@
+type = "VRFW.Share.MemberInfo"
+# Each member of an exported team file and the player of a player file carry his Spirit and Mix slot moves (Features/Spirit/Scripts/spirit_slots.lua, VictoryRoadDeluxe.SpiritSlots.Share).
+# Information only: an import never writes it (the importer's cards keep their own).
+schema = 1
+
+[[add]]
+id = "spirit_slots"
+kinds = ["team", "player"]
+field = "VictoryRoadDeluxe.spirit_slots"
+provide = "SpiritSlots.Share"
+# what a team member converted from a team file takes (share-files.md «Team files»)
+member = { aura = "spirit", mix = "mix" }

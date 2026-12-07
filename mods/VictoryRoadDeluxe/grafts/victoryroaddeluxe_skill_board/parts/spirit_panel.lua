@@ -18,19 +18,21 @@ do
     return param, character, handle, label, in_team
   end
 
-  -- The shown player's miximax when `move` is the Mix slot's miximax entry: {partner, move, chara, phdl, face, best}.
+  -- The shown player's miximax when `move` is the Mix slot's miximax entry: {partner, move, chara, phdl, face, best,
+  -- inactive} (inactive: the reason the match gives him no fusion, "" while it does).
   local function fusion_of(move)
     local _, _, carrier = VRFW.host.command(SPIRIT.SLOT_OF, move)
     if carrier ~= CARRIER.MIXIMAX then
       return nil
     end
-    local exists, partner, passed, _, partner_chara, best, partner_handle, _, _, _, element =
+    local exists, partner, passed, _, partner_chara, best, partner_handle, _, _, in_team, element =
       VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_MIXIMAX_FUSION_GET@, chara)
     if exists ~= true then
       return nil
     end
     local f = {partner = partner or 0, move = VRFW.ids.unsigned(passed or 0), chara = partner_chara or 0, best = best == true,
-      phdl = type(partner_handle) == "number" and partner_handle or 0, element = tonumber(element) or 0}
+      phdl = type(partner_handle) == "number" and partner_handle or 0, element = tonumber(element) or 0,
+      inactive = type(in_team) == "string" and in_team or ""}
     if f.phdl == 0 then
       local handle = VRFW.host.command(SPIRIT.MIXIMAX_GET, chara)
       f.phdl = type(handle) == "number" and handle or 0
@@ -44,7 +46,7 @@ do
   local function pool_gauge(peg, open)
     local panel, instance = DETAIL.layers.panel, DETAIL.pool.instance
     if peg == nil then
-      if funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, panel, instance) then
+      if VRFW.host.layers.open(panel, instance) then
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, panel, instance, false)
       end
       return false
@@ -97,7 +99,7 @@ do
       element = move_element
     end
     local band = bands[element] or bands[1]
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, window, Card.TEX_T30, band, 1716659057 --[[fs_base01]], 0, 0)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, window, Card.TEX_T30, band, @crc:fs_base01@, 0, 0)
   end
 
   --- Draws the Spirit / Mix row's card of `move` (the focused half's); answers whether it shows.
@@ -132,10 +134,12 @@ do
     -- the panel: the Spirit's own move (a miximax: the passed move, the partner's) and the gauges
     open(L.panel)
     set_parts(L.panel, DETAIL.panel, false)
-    local best = f ~= nil and f.best
-    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L.panel, CARD.best_locator, best, 0)
-    funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, L.panel, CARD.best_text, best and Board.text(BEST_MATCH) or "", 0)
-    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.panel, CARD.best_text, best, 0)
+    -- the tag left of the portrait: why the match gives him no fusion (the partner plays the locked set beside him), else
+    -- the Best Match tag
+    local tag = f ~= nil and f.inactive ~= "" and f.inactive or (f ~= nil and f.best and Board.text(BEST_MATCH)) or ""
+    funcLuaMenuCommand(VRFW.commands.NODE_VISIBLE, L.panel, CARD.best_locator, tag ~= "", 0)
+    funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, L.panel, CARD.best_text, tag, 0)
+    funcLuaMenuCommand(VRFW.commands.TEXT_VISIBLE, L.panel, CARD.best_text, tag ~= "", 0)
     local peg, shown_move, owner = nil, 0, chara
     if f ~= nil then
       shown_move, owner = f.move, f.phdl ~= 0 and f.phdl or chara

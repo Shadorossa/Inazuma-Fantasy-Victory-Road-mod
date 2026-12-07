@@ -2,21 +2,14 @@
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
 
--- On a host whose layers open with the menu group, CMND_OPEN_LAYER does nothing
-local function bbt_open_layer(l, i)
-  if VictoryRoadDeluxe.battle_bay_tournament_host.vis_only then
-    funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, l, i, true)
-    return
-  end
-  funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, l, i)
-end
-local function bbt_close_layer(l, i)
-  if VictoryRoadDeluxe.battle_bay_tournament_host.vis_only then
-    funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, l, i, false)
-    return
-  end
-  funcLuaMenuCommand(@crc:CMND_CLOSE_LAYER@, l, i)
-end
+-- The overlay layers open and close with the top menu (their layer group, default flags) and stay hidden until the
+-- overlay draws them: a layer opened by hand outside the group was outside the menu's close too, and an open one held
+-- the closing menu for ever (docs/framework/paint.md §5).
+VRFW.paint.hidden({ VictoryRoadDeluxe.battle_bay_tournament.L.bg, VictoryRoadDeluxe.battle_bay_tournament.L.stadium,
+  VictoryRoadDeluxe.battle_bay_tournament.L.line, VictoryRoadDeluxe.battle_bay_tournament.L.row_l,
+  VictoryRoadDeluxe.battle_bay_tournament.L.row_r, VictoryRoadDeluxe.battle_bay_tournament.L.txt,
+  VictoryRoadDeluxe.battle_bay_tournament.L.icon, VictoryRoadDeluxe.battle_bay_tournament.L.box,
+  VictoryRoadDeluxe.battle_bay_tournament.ANCHOR })
 
 -- Every instance of the overlay layers (names in VictoryRoadDeluxe.battle_bay_tournament.L / N).
 function VictoryRoadDeluxe.battle_bay_tournament_each_instance(f)

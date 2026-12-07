@@ -149,8 +149,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_id(key)
 end
 
 function VictoryRoadDeluxe.battle_bay_tournament_text(key)
-  local t = VRFW.host.command(4074371074, VictoryRoadDeluxe.battle_bay_tournament_id(key))
-  return t or ""
+  return VRFW.host.text("VictoryRoadDeluxe.battle_bay_tournament_" .. key)
 end
 
 -- Text with <VALUE> filled by the retail text value command.
@@ -262,14 +261,15 @@ function VictoryRoadDeluxe.battle_bay_tournament_open_grid_as_campaign()
   local swapped = false
   -- the first offline grid open becomes the campaign variant; every other call passes through
   local function campaign_grid(cmd)
-    return function(c, a1, a2, ...)
+    return function(c, ...)
+      local a1, a2 = ...
       if not swapped and c == 433545986 and a1 == 786045682 and a2 == 534870484 then
         swapped = true
         cmd(VRFW.commands.PARAM_DELETE, 357455239 --[[the offline grid parameter]])
         VictoryRoadDeluxe.battle_bay_tournament_log("grid: the campaign variant for the tournament")
-        return cmd(c, a1, 1455139087, ...)
+        return VRFW.host.call_with_arg(cmd, 3, 1455139087, c, ...)
       end
-      return cmd(c, a1, a2, ...)
+      return cmd(c, ...)
     end
   end
   local ok, err = pcall(VRFW.host.with_function, "funcLuaCommand", campaign_grid, WaitExecOtherMenu, 786045682,
@@ -313,7 +313,6 @@ VictoryRoadDeluxe.battle_bay_tournament.ART = 2816727436 --[[#/menu/220_img/vict
 -- Score digits atlas (a g4tx holds at most 255 sprites)
 VictoryRoadDeluxe.battle_bay_tournament.ART_NUM = 4021109445 --[[#/menu/220_img/vrfw_bracket_num/vrfw_bracket_num.g4tx]]
 VictoryRoadDeluxe.battle_bay_tournament.SPR_CROWN = 1386841835
-VictoryRoadDeluxe.battle_bay_tournament.SPR_DIM = 575973397        -- the stadium dimmed under a page (one box-pool quad)
 -- Team strips in the order of config.toml [bracket_strips] names (a plate's .strip = 1-based index), drawn
 VictoryRoadDeluxe.battle_bay_tournament.SPR_STRIP = {
   600190198, 172359168, 3347358695, 3882603967,
@@ -336,8 +335,8 @@ VictoryRoadDeluxe.battle_bay_tournament.TXT_ON = 931545948     -- white (on the 
 VictoryRoadDeluxe.battle_bay_tournament.TXT_OFF = 3705682548   -- blue (on the light plate)
 VictoryRoadDeluxe.battle_bay_tournament.STYLE_TXT = 187454762             -- fs_28_w_cc_2d2_001: centred white, outlined (scores, titles)
 VictoryRoadDeluxe.battle_bay_tournament.C = {
-  VISIBLE = 711242136, POS = 1389957207, SCALE = 3778714801, SPRITE = 558735651, PRIM_COLOR = 855211291,
-  MESH_VISIBLE = 3405944500, TEXT = 1083631230, TEXT_VISIBLE = 1505208242, TEXT_STYLE = 2333948100,
+  VISIBLE = 711242136, POS = 1389957207, SCALE = 3778714801, SPRITE = VRFW.commands.SET_SPRITE, PRIM_COLOR = 855211291,
+  MESH_VISIBLE = 3405944500, TEXT = 1083631230, TEXT_VISIBLE = 1505208242, TEXT_STYLE = VRFW.commands.TEXT_STYLE,
 }
 -- Geometry in screen px (y down), shared with research/mods/VictoryRoadDeluxe/_tools/bbd_bracket_art.py.
 VictoryRoadDeluxe.battle_bay_tournament.G = {
@@ -346,7 +345,7 @@ VictoryRoadDeluxe.battle_bay_tournament.G = {
   -- Background panel stretched over BG_TOP ..
   BG_Y = 178, BG_H = 724, BG_TOP = 100, BG_BOTTOM = 1036,
   -- Draw priorities (higher draws in front)
-  PRIO_STADIUM = 190, PRIO_DIM = 192, PRIO_BACK = 546,
+  PRIO_BACK = 546,
 }
 -- Top menu layers hidden under the overlay.
 VictoryRoadDeluxe.battle_bay_tournament.TOP_LAYERS = {
@@ -366,7 +365,7 @@ VictoryRoadDeluxe.battle_bay_tournament_host = {
     pcall(SwapSoccerTopCommonHeaderByHeaderType, 30, t)
   end,
   header = function()
-    pcall(SwapSoccerTopCommonHeaderByHeaderType, 30, funcLuaCommand(4074371074, 3066112094))
+    pcall(SwapSoccerTopCommonHeaderByHeaderType, 30, VRFW.host.text(3066112094))
   end,
   refocus = function()
     VictoryRoadDeluxe.battle_bay_tournament_focus_campaign_row()
@@ -449,21 +448,14 @@ end
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
 
--- On a host whose layers open with the menu group, CMND_OPEN_LAYER does nothing
-local function bbt_open_layer(l, i)
-  if VictoryRoadDeluxe.battle_bay_tournament_host.vis_only then
-    funcLuaMenuCommand(711242136, l, i, true)
-    return
-  end
-  funcLuaMenuCommand(629267548, l, i)
-end
-local function bbt_close_layer(l, i)
-  if VictoryRoadDeluxe.battle_bay_tournament_host.vis_only then
-    funcLuaMenuCommand(711242136, l, i, false)
-    return
-  end
-  funcLuaMenuCommand(1273612389, l, i)
-end
+-- The overlay layers open and close with the top menu (their layer group, default flags) and stay hidden until the
+-- overlay draws them: a layer opened by hand outside the group was outside the menu's close too, and an open one held
+-- the closing menu for ever (docs/framework/paint.md §5).
+VRFW.paint.hidden({ VictoryRoadDeluxe.battle_bay_tournament.L.bg, VictoryRoadDeluxe.battle_bay_tournament.L.stadium,
+  VictoryRoadDeluxe.battle_bay_tournament.L.line, VictoryRoadDeluxe.battle_bay_tournament.L.row_l,
+  VictoryRoadDeluxe.battle_bay_tournament.L.row_r, VictoryRoadDeluxe.battle_bay_tournament.L.txt,
+  VictoryRoadDeluxe.battle_bay_tournament.L.icon, VictoryRoadDeluxe.battle_bay_tournament.L.box,
+  VictoryRoadDeluxe.battle_bay_tournament.ANCHOR })
 
 -- Every instance of the overlay layers (names in VictoryRoadDeluxe.battle_bay_tournament.L / N).
 function VictoryRoadDeluxe.battle_bay_tournament_each_instance(f)
@@ -892,10 +884,6 @@ function VictoryRoadDeluxe.battle_bay_tournament_draw(page, animate)
   VictoryRoadDeluxe.battle_bay_tournament_state.view, VictoryRoadDeluxe.battle_bay_tournament_state.page = v, v.page
   VictoryRoadDeluxe.battle_bay_tournament_state.hub_zones = nil
   VictoryRoadDeluxe.battle_bay_tournament_begin()
-  -- The stadium dimmed under the page (the box pool's first quad, behind everything it draws).
-  if VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg and v.kind ~= "groups" then
-    VictoryRoadDeluxe.battle_bay_tournament_quad(VictoryRoadDeluxe.battle_bay_tournament.L.box, VictoryRoadDeluxe.battle_bay_tournament.SPR_DIM, VictoryRoadDeluxe.battle_bay_tournament.G.CX, 540, VictoryRoadDeluxe.battle_bay_tournament.G.W, 1080, VictoryRoadDeluxe.battle_bay_tournament.WHITE, VictoryRoadDeluxe.battle_bay_tournament.G.PRIO_DIM)
-  end
   local ok, err = pcall(function()
     if v.kind == "results" then
       VictoryRoadDeluxe.battle_bay_tournament_draw_results(v)
@@ -973,23 +961,9 @@ function VictoryRoadDeluxe.battle_bay_tournament_open(page)
   local sy = (G.BG_BOTTOM - G.BG_TOP) / G.BG_H
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.SCALE, VictoryRoadDeluxe.battle_bay_tournament.L.bg, 1, sy, 1, 0)
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.POS, VictoryRoadDeluxe.battle_bay_tournament.L.bg, 0, -(G.BG_TOP - G.BG_Y * sy), 0, 0)
-  -- Stadium at the back (G.PRIO_STADIUM)
   VictoryRoadDeluxe.battle_bay_tournament_state.strip = {}
-  VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg = false
-  local nst = 0
-  if type(nst) == "number" and nst >= 1 then
-    bbt_open_layer(VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 0)
-    funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.SCALE, VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 1, 1, 1, 0)
-    funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.POS, VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 0, 0, 0, 0)
-    VRFW.host.menu_command(1491630496, VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 0, G.PRIO_STADIUM, true)
-    VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg = true
-  end
-  -- Every instance opened once and hidden until a page draws it.
-  VictoryRoadDeluxe.battle_bay_tournament_each_instance(function(l, i)
-    bbt_open_layer(l, i)
-    VictoryRoadDeluxe.battle_bay_tournament_hide(l, i)
-  end)
-  bbt_open_layer(VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, 0)
+  -- Every pool instance (open with the menu, hidden at its setup) stays hidden until a page draws it.
+  VictoryRoadDeluxe.battle_bay_tournament_each_instance(VictoryRoadDeluxe.battle_bay_tournament_hide)
   -- The input anchor is a button object
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.POS, VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, -4000, 4000, 0, 0)
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.VISIBLE, VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, 0, false)
@@ -1028,14 +1002,8 @@ function VictoryRoadDeluxe.battle_bay_tournament_close()
   VictoryRoadDeluxe.battle_bay_tournament_groups_hide()   -- the group-stage child menu
   VictoryRoadDeluxe.battle_bay_tournament_tree_hide("the overlay closed")
   VictoryRoadDeluxe.battle_bay_tournament_each_instance(function(l, i)
-    bbt_close_layer(l, i)
+    funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.VISIBLE, l, i, false)
   end)
-  bbt_close_layer(VictoryRoadDeluxe.battle_bay_tournament.L.bg, 0)
-  if VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg then
-    bbt_close_layer(VictoryRoadDeluxe.battle_bay_tournament.L.stadium, 0)
-    VictoryRoadDeluxe.battle_bay_tournament_state.stadium_bg = false
-  end
-  bbt_close_layer(VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, 0)
   VictoryRoadDeluxe.battle_bay_tournament_state.emb = {}
   funcLuaMenuCommand(3518307824, VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, false)
   VictoryRoadDeluxe.battle_bay_tournament_state.open = false
@@ -1161,7 +1129,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
     if type(BrightFadeAllMenu) == "function" then
       BrightFadeAllMenu(3578114327, true)
     end
-    funcLuaCommand(769636339 --[[the scene end wait, seconds]], 0.5)
+    funcLuaCommand(VRFW.commands.SCENE_END_WAIT --[[the scene end wait, seconds]], 0.5)
     if VictoryRoadDeluxe.battle_bay_tournament_host.menu ~= 811496143 then
       funcLuaCommand(320421347, VictoryRoadDeluxe.battle_bay_tournament_host.menu, true)
     end
@@ -1382,12 +1350,18 @@ end
 VRFW.pointer = VRFW.pointer or {}
 --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst), position, at, poll and reset.
 VRFW.pointer.new = VRFW.pointer.new or function()
-  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, prev = {}, edge_t = 0, REPEAT = 10}
+  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+    news = nil, news_zones = nil}
   local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
   local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
   local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
+  local function News()
+    local news = VRFW.input_news
+    return news ~= nil and news.version() or nil
+  end
   local function M(cmd, ...)
     local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
     if ok then return a, b end
@@ -1450,25 +1424,53 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   end
   --- Clears the hovered zone.
   function P.forget()
-    P.hot = nil
+    P.hot, P.hot_zone = nil, nil
   end
   --- Hands the cursor to the keys for this frame: pointer off, hover cleared, position remembered.
   function P.key_step()
-    P.on, P.hot = false, nil
+    P.on, P.hot, P.hot_zone = false, nil, nil
+    local news = News()
+    if news ~= nil and news == P.news then return end   -- the pointer has not moved since it was read
+    P.news = news
     local x, y = P.position()
     if x ~= nil then P.x, P.y = x, y end
   end
   --- Clears the zones, the hover and the edge state, and remembers the pointer position.
   function P.reset()
-    P.zones, P.on, P.hot, P.prev, P.edge_t = {}, false, nil, {}, 0
+    P.zones, P.on, P.hot, P.hot_zone, P.prev, P.edge_beat = {}, false, nil, nil, {}, nil
+    P.news, P.news_zones = nil, nil
     P.x, P.y = P.position()
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
     end
   end
-  --- One frame of pointer input; answers this frame's event table.
+  -- An edge zone under the pointer gives its edge at once, then every REPEAT frames' time at 60 fps (VRFW.key_repeat:
+  -- real time, the same pace at any frame rate).
+  local function EdgeRepeat(ev, z)
+    local edge = z ~= nil and z.edge or nil
+    if P.edge_beat == nil then
+      local R = VRFW.key_repeat
+      P.edge_beat = R.new(R.frames_ms(P.REPEAT), R.frames_ms(P.REPEAT))
+    end
+    if P.edge_beat:beat(edge ~= nil and z or nil, true) ~= nil then
+      ev.edge = edge
+    end
+  end
+  -- A frame with no input news and the same zones: no key, click or move to read; the hover stays, an edge zone repeats.
+  local function quiet()
+    local ev = {changed = false, hot = P.hot}
+    local z = P.hot_zone
+    EdgeRepeat(ev, z)
+    return ev
+  end
+  --- One frame of pointer input; answers this frame's event table. The keys and the pointer are read only in a frame with input news (VRFW.input_news) or new zones; a quiet frame answers the kept hover.
   function P.poll()
+    local news = News()
+    if news ~= nil and news == P.news and P.news_zones == #P.zones then
+      return quiet()
+    end
+    P.news, P.news_zones = news, #P.zones
     local ev = {}
     local x, y = P.position()
     if x ~= nil then
@@ -1498,7 +1500,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     local z = P.on and P.at() or nil
     local id = z and z.id or nil
     ev.changed = id ~= P.hot
-    P.hot, ev.hot = id, id
+    P.hot, P.hot_zone, ev.hot = id, z, id
     if z ~= nil and (ev.moved or left) then
       ev.hover = id
     end
@@ -1520,14 +1522,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     elseif In(W_UP) then
       ev.wheel = -1
     end
-    if z ~= nil and z.edge ~= nil then
-      P.edge_t = P.edge_t - 1
-      if P.edge_t <= 0 then
-        ev.edge, P.edge_t = z.edge, P.REPEAT
-      end
-    else
-      P.edge_t = 0
-    end
+    EdgeRepeat(ev, z)
     return ev
   end
   return P
@@ -2252,7 +2247,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_next_badge(info, inst)
   if rival ~= 0 then
     local _, tex = VRFW.host.command(VRFW.commands.TEAM_INFO, rival, 6 --[[crest]], 0)
     if tex ~= nil then
-      funcLuaMenuCommand(3190452549, VictoryRoadDeluxe.battle_bay_tournament.BADGE, inst, 2487102008, 1212643255, tex, 0, true, true)
+      funcLuaMenuCommand(VRFW.commands.SET_ICON_TEXTURE, VictoryRoadDeluxe.battle_bay_tournament.BADGE, inst, 2487102008, 1212643255, tex, 0, true, true)
     end
   end
   return true
@@ -2368,7 +2363,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_setup_check()
     parts[#parts + 1] = string.format("%s %d/%d", k, got, n)
   end
   table.sort(parts)
-  local bg = funcLuaMenuCommand(2640875187, 367379312, 0)
+  local bg = VRFW.host.layers.open(367379312, 0)
   local covered = funcLuaCommand(VRFW.commands.FADE_DONE) == true
   VictoryRoadDeluxe.battle_bay_tournament_log(string.format("top menu setup: %s; background open %s, covered %s (%s)", table.concat(parts, ", "),
     tostring(bg), tostring(covered), (short > 0 or covered) and "STUCK? pools short or screen covered" or "ok"))
@@ -2496,10 +2491,13 @@ do
     return back(a1, ...)
   end })
 
-  -- The badge's retail setup, then the running run's next match over it.
+  -- The badge's retail setup, then the running run's next match over it. The overlay's input anchor opens with the menu
+  -- (its layer group) and takes no focus until the overlay opens.
   Wrap("VictoryRoadDeluxe.battle_bay_tournament_top_wraps", "OnSetupLayer", { around = function(setup_layer, a1, a2, ...)
     local r = table.pack(setup_layer(a1, a2, ...))
-    if a1 == VictoryRoadDeluxe.battle_bay_tournament.BADGE then
+    if a1 == VictoryRoadDeluxe.battle_bay_tournament.ANCHOR and not VictoryRoadDeluxe.battle_bay_tournament_state.open then
+      funcLuaMenuCommand(3518307824, a1, false)
+    elseif a1 == VictoryRoadDeluxe.battle_bay_tournament.BADGE then
       local ok, err = pcall(VictoryRoadDeluxe.battle_bay_tournament_next_badge, VictoryRoadDeluxe.battle_bay_tournament_info(), a2)
       if not ok then
         VictoryRoadDeluxe.battle_bay_tournament_log("badge error", tostring(err))
@@ -2685,7 +2683,7 @@ VictoryRoadDeluxe.battle_bay_tournament_mode_selector = {
   TEXT_S = 0.85, KEY_S = 0.85, DIM = 0.55, LOCK = 0.6, PRIO_TXT = 697,
   Q = 36, NODE_QUAD = 1909474081, MESH_QUAD = 312193881,
   N = {},
-  shown = {}, opened = {}, atlas = nil, labels = {},
+  shown = {}, atlas = nil, labels = {},
 }
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.BG], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PILL], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TXT] = 1, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES + 1
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TEXT = 378156699
@@ -2709,20 +2707,6 @@ local function same(layer, i, state)
   end
   M.shown[k] = state
   return false
-end
-
--- Opens every selector layer instance once (they are not opened with their group).
-local function open_all()
-  local M = VictoryRoadDeluxe.battle_bay_tournament_mode_selector
-  for layer, n in pairs(M.N) do
-    for i = 0, n - 1 do
-      local k = tostring(layer) .. ":" .. i
-      if not M.opened[k] then
-        M.opened[k] = true
-        funcLuaMenuCommand(629267548, layer, i)
-      end
-    end
-  end
 end
 
 local function quad(layer, i, spr, x, y, w, h, show, g)
@@ -2796,7 +2780,6 @@ end
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PICK = { COUNT_X = -60, KEY_X = 170, LABEL_X = 262 }
 function VictoryRoadDeluxe.battle_bay_tournament_mode_pick_draw()
   local M, P, pk = VictoryRoadDeluxe.battle_bay_tournament_mode_selector, VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PICK, VictoryRoadDeluxe.battle_bay_tournament_grid.pick
-  open_all()
   quad(M.BG, 0, M.SPR_BG, M.CX, M.Y, 10, M.BG_H, false, 1)
   for i = 1, #M.MODES do
     quad(M.PILL, i - 1, M.SPR_OFF, 0, M.Y, M.PILL_W, M.PILL_H, false, 1)
@@ -2853,6 +2836,8 @@ if type(VictoryRoadDeluxe.battle_bay_header) == "table" then
 end
 
 do
+  -- The row's layers open and close with the grid (their layer group, default flags; opened by hand outside it, an open
+  -- one held the closing grid for ever) and are hidden at their setup until the pick row draws them.
   Wrap("VictoryRoadDeluxe.battle_bay_tournament_mode", "OnSetupLayer", { around = function(setup, a1, a2, ...)
     if VictoryRoadDeluxe.battle_bay_tournament_mode_setup(a1) then
       funcLuaMenuCommand(711242136, a1, a2 or 0, false)
@@ -2870,7 +2855,7 @@ do
         break
       end
     end
-    if any and funcLuaCommand(4265778440, 1332654303, M.KEY) == true then
+    if any and VRFW.input_news.down(M.KEY, 1332654303) then
       VictoryRoadDeluxe.battle_bay_tournament_mode_log("retail function", tostring(a1), "left out: the press is the pick key")
       return 1
     end

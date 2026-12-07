@@ -1,7 +1,7 @@
 # The points HUD's geometry and looks (points_hud.lua; the aura buff row's bars read [frame], [thin_bar] and
 # [looks] too: ../victoryroaddeluxe_points_buff_bar). Lengths are layout units of the 1920 x 1080 screen (y up); times
 # are frames.
-# Layers: mods/VictoryRoadDeluxe/Match/Resources/Menus/points_hud.toml and buff_bar.toml.
+# Layers: mods/VictoryRoadDeluxe/Features/MatchResources/Menus/points_hud.toml and buff_bar.toml.
 
 # The retail gauge frame _hp_base01 of btl06_13_stamina_gauge at scale 1: its centre, size, visible rows and fill rectangle.
 [frame]
@@ -29,6 +29,7 @@ face_scale = 0.82            # the face bubble's scale while the PE part is on (
 face_radius = 56             # the bubble's radius at scale 1
 face_tail = 112              # the length of the bubble's pointer at scale 1
 gap = 4                      # between the bubble's bottom and the first bar's frame
+tag_gap = 2                  # between a bar's resource icon and its frame (icon as tall as the bar's visible rows)
 shine_frames = 40            # frames of one gloss sweep of the PE bar, left to right
 shine_pause = 25             # frames between two sweeps
 shine_alpha = 1
@@ -41,7 +42,7 @@ sprint_min = 0.004           # no sprint segment shorter than this share of the 
 rate_step = 0.0005           # the smallest fill change sent to a layer
 parts_asks = 600             # frames the parts command is asked before the PE part counts as off
 
-# The two facing PEG bars of an aura duel (CMND_VRFW_AURA_DUEL_BARS), labelled, at the screen centre.
+# The two facing PEG bars of an aura duel (the menu feed VRFW.aura_duel.bars), labelled, at the screen centre.
 [duel]
 bar_width = 300
 bar_height = 20
@@ -50,8 +51,8 @@ y = 430                      # the bars' centre above the screen centre
 tag_gap = 2                  # between a tag and its bar's frame
 
 # The looks of the bars: the fill sprite (none keeps the retail fill), the tag sprite and the tag's width over its height.
-# The bubble bars draw no tag; the aura buff row draws the tag as each bar's resource icon on its left
-# (../victoryroaddeluxe_points_buff_bar), one stack slot tall.
+# The bubble bars draw the tag as each bar's resource icon on its left, as tall as the bar, the widest tag's column plus
+# the bar centred under the bubble; the aura buff row draws it one stack slot tall (../victoryroaddeluxe_points_buff_bar).
 [looks.pe]
 tag = "victoryroaddeluxe_points_pe_tag01"
 tag_aspect = 2.0

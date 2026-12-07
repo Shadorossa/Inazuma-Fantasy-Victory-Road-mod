@@ -1,0 +1,13 @@
+type = "VRFW.Script"
+# The read key of the Spirit and Mix slot scripts (Features/Spirit/Scripts) plus a word: script folders
+# run by read key, then walk order, so this folder runs right after that one, as when souls.lua was its last entry.
+read_order = "SpiritSoul"
+# The souls' levels and reel (docs/plans/mods/victoryroaddeluxe-spirit-port.md, P5): souls.lua and its library lib/souls.
+schema = 1
+
+[settings]
+# The budget of the Spirit scripts folder, which ran this script before.
+budget = 5000000
+
+[[add]]
+file = "souls.lua"

@@ -7,7 +7,6 @@ do
   local COMMAND = {
     BANNER = @crc:CMND_VICTORYROADDELUXE_HISSATSU_BANNER@,           -- (move) -> waiting, grade: answers once per level-up
     LEVEL_ITEMS = @crc:CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS@, -- () -> raise item, ..., retired raise item (5th)
-    TEXT = @crc:CMND_TEXT_GET@,
     STOCK = @crc:CMND_GET_ITEM_NUM@,                                 -- (item, false) -> how many the bag holds
     TAKE = @crc:CMND_DELETE_ITEM@,                                   -- (item, count)
     GIVE = @crc:CMND_ADD_ITEM_ONLY@,                                 -- (item, count), no window
@@ -36,10 +35,10 @@ do
     if waiting ~= true or type(name) ~= "string" or type(grade) ~= "number" then
       return name
     end
-    local suffix = VRFW.host.command(COMMAND.TEXT, SUFFIX)
-    if type(suffix) ~= "string" or suffix == "" then
+    local suffix = VRFW.host.text(SUFFIX)
+    if suffix == "" then
       return name
     end
-    return name .. suffix:gsub("{n}", tostring(grade + 1))
+    return name .. VRFW.text_fold.fill_template(suffix, grade + 1)
   end
 end

@@ -74,7 +74,7 @@ local RL = {
 local PL = {
   GET_VS = @crc:CMND_GET_VS_USE_TEAM_SET@,
   -- 193693077 places and keeps the 11v11 and 5v5 teams of the dock linked (the recruit joins both)
-  POS_IDX = 1721292418, IDX_HDL = 1720957768,
+  IDX_HDL = @crc:CMND_REJECT_ALIGN_HUMAN@,   -- the position lookup is VRFW.commands.TEAM_POSITION_MEMBER, read where it runs
 }
 local CMD_CHARA_INFO = @crc:CMND_GET_CHARA_INFO@   -- (param, 0) -> ok, name
 local ST_ARRIVED, ST_NODE, ST_MATCH = 1, 2, 3   -- stages of the node in progress (run file; audit A19)
@@ -115,9 +115,9 @@ local C = {
   ATTACH_TRACE = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@,  -- (layer, idx, label, bool)
   OPEN_LAYER = @crc:CMND_OPEN_LAYER@,
   CURSOR_LOC = @crc:CMND_SET_CURSOR_LOCATOR@,     -- (layer, label, idx, count)
-  GUIDE_SET = 2209673388, GUIDE_CMD = 452337289, GUIDE_OPT = 1432240275,
+  GUIDE_OPT = 1432240275,   -- the footer's texts and keys are VRFW.commands.GUIDE_TEXTS / GUIDE_KEYS, read where they are sent
   SE = @crc:CMND_SND_PLAY_SE@, CLOSE_MENU = @crc:CMND_CLOSE_MENU_OBJECT@,
-  FADE = 609722083, FADE_DONE = 2259183189,
+  FADE_DONE = @crc:CMND_BRIGHT_IS_CLOSED@,   -- the fade itself is VRFW.commands.FADE, read where it runs
   TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
   OPEN_MENU = @crc:CMND_OPEN_MENU_OBJECT@, EXIST_MENU = @crc:CMND_IS_EXIST_MENU_OBJECT@,
 }
@@ -132,7 +132,7 @@ local G_ACT = {fight = 2962151918 --[[inarogue_rm_act_fight: Enfrentarte]], open
 local I_ENTER, I_FUNC2 = 2750714971 --[[<CMD_ENTER>]], 2387151820 --[[<CMD_FUNC2>]]
 local K_ENTER, K_FUNC2 = @crc:CMD_ENTER@, @crc:CMD_FUNC2@
 local SE_OK, SE_DECIDE, SE_BACK = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@
-local ROW_MESHES = {3025401186, 486732393, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, 1516082254, 3292070381, @crc:_list_icon_dmy_s01_ok@}
+local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@, @crc:_list_icon_dmy_s01_ok@}
 
 -- art
 local TEX_PIECE = 933907036     -- #/menu/30_vsroute/vsroute00/vsroute00_05/<LG>/vsroute00_05.g4tx
@@ -228,9 +228,9 @@ local resume_at_open = false
 local MS = {
   HIT = @crc:CMND_SET_MENU_COLLISION_HIT_ALL@,
   HOVER = @crc:CMND_SET_ON_CHANGE_FOCUS_MOUSE@,
-  FOCUS_ENABLE = @crc:CMND_SET_ENABLE_CTRL_FOCUS@, FOCUS_ACTIVE = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@, FOCUS_IDX = 2603265800, FOCUS_SET = 3466097042,
+  FOCUS_ENABLE = @crc:CMND_SET_ENABLE_CTRL_FOCUS@, FOCUS_ACTIVE = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@,   -- the focus move is VRFW.commands.FOCUS_MOVE, read where it runs
   CHECK_INPUT = @crc:CMND_CHECK_INPUT_CMD@, MENU_CTRL = @crc:MENU_CTRL@,        -- CMND_CHECK_INPUT_CMD (ctrl, cmd) -> bool
-  WHEEL_UP = 2649361876, WHEEL_DOWN = 1098743808,
+  WHEEL_UP = @crc:CMD_VRFW_WHEEL_UP@, WHEEL_DOWN = @crc:CMD_VRFW_WHEEL_DOWN@,
   HIT_W = 84, HIT_UP = 88, HIT_DOWN = 48,               -- hit box around the platform centre (layout units, y up)
 }
 local decided = false
@@ -248,7 +248,7 @@ local RN = {
   BOX = 96, FOOT = 93,          -- cell box (3x of 32) and its feet line
   SPEED = 9,                    -- px per frame while running
   OFF_X = -66, OFF_Y = 22,      -- feet: left of the platform centre, on its surface
-  SHADOW = 3616371808, SHADOW_W = 60, SHADOW_H = 20,
+  SHADOW = @crc:mk_shadow@, SHADOW_W = 60, SHADOW_H = 20,
   UNKNOWN = 2783535388,
   DEFAULT = "mk_mark_raimon",
   AVATAR_GET = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_AVATAR_GET@,
@@ -681,7 +681,7 @@ end
 local function SyncFocus()
   local k = reach[focus] ~= nil and node_inst[reach[focus]] or nil
   if k ~= nil and funcLuaMenuCommand(MS.FOCUS_ACTIVE, L_PLAT) then
-    funcLuaMenuCommand(MS.FOCUS_SET, L_PLAT, k)
+    funcLuaMenuCommand(VRFW.commands.FOCUS_MOVE, L_PLAT, k)
   end
 end
 
@@ -770,10 +770,7 @@ local function ShowCursor()
   shown = k
 end
 
-local function UpdateGuideLine()
-  funcLuaMenuCommand(C.TEXT, L_GUIDE_LINE, @crc:_text_guide01@, "", 0)
-  funcLuaMenuCommand(C.LAYER_VISIBLE, L_GUIDE_LINE, 0, false)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#GuideLine
 
 local function UpdateMapHeader()
   funcLuaMenuCommand(C.TEXT, L_HEADER, @crc:_text_sub_title02@, "", 0)
@@ -790,8 +787,8 @@ local function UpdateButtonGuide()
     end
     texts, icons, offs, cmds = {G_QUIT, act}, {I_FUNC2, I_ENTER}, {0, 18}, {K_FUNC2, K_ENTER}
   end
-  funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, texts, icons, offs, {}, {})
-  funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, cmds)
+  funcLuaMenuCommand(VRFW.commands.GUIDE_TEXTS, MENU, L_BTN_GUIDE, texts, icons, offs, {}, {})
+  funcLuaMenuCommand(VRFW.commands.GUIDE_KEYS, MENU, L_BTN_GUIDE, cmds)
   funcLuaMenuCommand(C.GUIDE_OPT, MENU, L_BTN_GUIDE, false)
 end
 
@@ -967,20 +964,9 @@ local function RunnerStep()
   Kit.textured_quad(L_RUNNER, 1, CRC32(rn.tex), CRC32(rn.prefix .. suffix), x, y - RN.FOOT + RN.BOX / 2, RN.BOX, RN.BOX)
 end
 
--- The menu stays off while the general window is up.
-local function Ask(text)
-  VRFW.menu_input.set(MENU, false)
-  local yes = VRFW.question.ask(text)
-  VRFW.menu_input.set(MENU, true)
-  return yes
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#Ask
 
--- The menu stays off while the general window is up.
-local function Message(text)
-  VRFW.menu_input.set(MENU, false)
-  VRFW.question.notice(text)
-  VRFW.menu_input.set(MENU, true)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#Message
 
 -- Returns a text row of RT / TXT in the game's language ("" when missing).
 local function RTx(t, ...)
@@ -1065,25 +1051,13 @@ local function CreatePlayer(param, slot)
   local placed = false
   if ok == true then
     Call(VRFW.commands.TEAM_PLACE, vs, slot, 16, hdl, 0)
-    local oki, idx = Call(PL.POS_IDX, vs, 0, slot)
+    local oki, idx = Call(VRFW.commands.TEAM_POSITION_MEMBER, vs, 0, slot)
     local okh, h = Call(PL.IDX_HDL, vs, 0, oki == true and idx or slot, 0)
     placed = okh == true and h == hdl
   end
   Log("create player", param, "hdl", hdl, "slot", slot, "vs set", vs, "check", tostring(ok), tostring(code), "placed",
       tostring(placed))
   return hdl
-end
-
-local function WithName(text, param)
-  if type(text) ~= "string" then
-    return ""
-  end
-  if type(param) ~= "number" or param == 0 then
-    return text
-  end
-  local _, name = Call(CMD_CHARA_INFO, param, 0)
-  name = type(name) == "string" and name or "?"
-  return (text:gsub("{name}", function() return name end))
 end
 
 local function OfferPicks(exclusive)
@@ -1112,7 +1086,7 @@ local function OfferPicks(exclusive)
       CreatePlayer(p2, Int(slot))
     end
     if type(text) == "string" and text ~= "" then
-      Message(WithName(text, p2))
+      Message(text)
     end
     if exclusive == true and Int(code) == 0 then
       return true
@@ -1134,8 +1108,8 @@ Offers = function()
         Message(intro)
       end
       for i = 1, Int(n) do
-        local can, q, param = Call(RL.OFFER, 1, i)
-        if can == true and Ask(WithName(q, param)) then
+        local can, q = Call(RL.OFFER, 1, i)
+        if can == true and Ask(type(q) == "string" and q or "") then
           local code, text, action, p2, slot = Call(RL.OFFER, 2, i)
           Log("offer choice", i, "code", Int(code), "action", Int(action))
           if Int(code) == 0 then
@@ -1145,7 +1119,7 @@ Offers = function()
             CreatePlayer(p2, Int(slot))
           end
           if type(text) == "string" and text ~= "" then
-            Message(WithName(text, p2))
+            Message(text)
           end
           if exclusive == true and Int(code) == 0 then
             break
@@ -1510,23 +1484,18 @@ local function OpenMapLayers()
   end
 end
 
+--@lib victoryroaddeluxe_inarogue_screen.lua#Header
+--@lib victoryroaddeluxe_inarogue_screen.lua#RowAnchor
+--@lib victoryroaddeluxe_inarogue_screen.lua#Coroutine
+
 function OnSetupLayer(a1, a2)
   Kit.forget()                  -- a layer that (re)opens has none of the commands sent so far
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx]], @crc:_header_gtxt_title02_01@, @crc:icon_header_main_dmy01@, @crc:icon_header_sub_dmy01@, @crc:mode_base01@, @crc:_header_gtxt_title02_01@, @crc:_icon_header_main_dmy01@, @crc:_icon_header_sub_dmy01@, @crc:_mode_base_dmy01@)
-    SwapSoccerTopCommonHeaderMenuModeIconTexture(@crc:mode_base02@)
-    UpdateHeader(3586861540)
+    SetupRogueHeader(a1)
     UpdateMapHeader()
     OpenMapLayers()
   elseif a1 == L_ROW then
-    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_list01_on@, "", a2)
-    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_list01_off@, "", a2)
-    funcLuaMenuCommand(C.TEXT_VISIBLE, a1, @crc:_text_list01_on@, false, a2)
-    funcLuaMenuCommand(C.TEXT_VISIBLE, a1, @crc:_text_list01_off@, false, a2)
-    for _, m in ipairs(ROW_MESHES) do
-      funcLuaMenuCommand(C.MESH_VISIBLE, a1, m, false, a2)
-    end
-    funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, CUR, false)
+    BlankRowAnchor(a1, a2)
   elseif a1 == L_PIECE then
     funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, PIECE_CURSOR, false)
     funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, PIECE_HERE, false)
@@ -1572,7 +1541,7 @@ function OnOpenLayer(a1, a2)
     Ptr.reset()
     rn_ready = true
     if funcLuaCommand(C.FADE_DONE) then
-      funcLuaCommand(C.FADE, 0, 0.3)
+      funcLuaCommand(VRFW.commands.FADE, 0, 0.3)
     end
     if resume_at_open then
       resume_at_open = false
@@ -1596,8 +1565,7 @@ function OnChangeFocus(a1, a2)
   if a1 ~= L_PLAT or vrfw_co ~= nil then
     return
   end
-  local k = funcLuaMenuCommand(MS.FOCUS_IDX, L_PLAT)
-  HoverFocus(type(k) == "number" and k or a2)
+  HoverFocus(VRFW.focus.get(L_PLAT) or a2)
 end
 
 -- Handles decide.
@@ -1643,7 +1611,7 @@ function OnDecideFocus(a1, a2)
     end
     DecideAt(nil)
   elseif a1 == L_PLAT then
-    DecideAt(ReachOf(a2) ~= nil and a2 or funcLuaMenuCommand(MS.FOCUS_IDX, L_PLAT))
+    DecideAt(ReachOf(a2) ~= nil and a2 or VRFW.focus.get(L_PLAT))
   end
 end
 
@@ -1689,21 +1657,7 @@ end
 
 -- frame-calls: own screen: the pointer is read on input news (VRFW.pointer); loop left: the focused platform's pulse and the runner's walk are drawn frame by frame. The platform pulses scale, prim colour and the emblem's place together: VRFW.layer_pulse writes only the scale, and the prim colour goes through the CMenuCreatePrimitiveComponent getter 0xAE7B0, one of ~110 identical template getters with no unique pattern, so the pulse stays here
 function Step()
-  if vrfw_co ~= nil then
-    if coroutine.status(vrfw_co) == "dead" then
-      vrfw_co = nil
-    else
-      local ok, err = coroutine.resume(vrfw_co)
-      if not ok then
-        PRINT("inarogue_map_menu: " .. tostring(err))
-        Log("error", tostring(err))
-        vrfw_co = nil
-        VRFW.menu_input.set(MENU, true)
-      elseif coroutine.status(vrfw_co) == "dead" then
-        vrfw_co = nil
-      end
-    end
-  end
+  ResumeCo("inarogue_map_menu")
   PollPointer()
   decided = false
   if vrfw_co == nil then

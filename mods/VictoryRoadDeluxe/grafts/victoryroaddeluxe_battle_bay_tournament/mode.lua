@@ -18,7 +18,7 @@ VictoryRoadDeluxe.battle_bay_tournament_mode_selector = {
   TEXT_S = 0.85, KEY_S = 0.85, DIM = 0.55, LOCK = 0.6, PRIO_TXT = 697,
   Q = 36, NODE_QUAD = @crc:icon_new01@, MESH_QUAD = @crc:_icon_new01@,
   N = {},
-  shown = {}, opened = {}, atlas = nil, labels = {},
+  shown = {}, atlas = nil, labels = {},
 }
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.BG], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PILL], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TXT] = 1, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES + 1
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TEXT = @crc:_text_guide01@
@@ -42,20 +42,6 @@ local function same(layer, i, state)
   end
   M.shown[k] = state
   return false
-end
-
--- Opens every selector layer instance once (they are not opened with their group).
-local function open_all()
-  local M = VictoryRoadDeluxe.battle_bay_tournament_mode_selector
-  for layer, n in pairs(M.N) do
-    for i = 0, n - 1 do
-      local k = tostring(layer) .. ":" .. i
-      if not M.opened[k] then
-        M.opened[k] = true
-        funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, layer, i)
-      end
-    end
-  end
 end
 
 local function quad(layer, i, spr, x, y, w, h, show, g)
@@ -129,7 +115,6 @@ end
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PICK = { COUNT_X = -60, KEY_X = 170, LABEL_X = 262 }
 function VictoryRoadDeluxe.battle_bay_tournament_mode_pick_draw()
   local M, P, pk = VictoryRoadDeluxe.battle_bay_tournament_mode_selector, VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PICK, VictoryRoadDeluxe.battle_bay_tournament_grid.pick
-  open_all()
   quad(M.BG, 0, M.SPR_BG, M.CX, M.Y, 10, M.BG_H, false, 1)
   for i = 1, #M.MODES do
     quad(M.PILL, i - 1, M.SPR_OFF, 0, M.Y, M.PILL_W, M.PILL_H, false, 1)
@@ -186,6 +171,8 @@ if type(VictoryRoadDeluxe.battle_bay_header) == "table" then
 end
 
 do
+  -- The row's layers open and close with the grid (their layer group, default flags; opened by hand outside it, an open
+  -- one held the closing grid for ever) and are hidden at their setup until the pick row draws them.
   Wrap("VictoryRoadDeluxe.battle_bay_tournament_mode", "OnSetupLayer", { around = function(setup, a1, a2, ...)
     if VictoryRoadDeluxe.battle_bay_tournament_mode_setup(a1) then
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, a1, a2 or 0, false)
@@ -203,7 +190,7 @@ do
         break
       end
     end
-    if any and funcLuaCommand(@crc:CMND_CHECK_INPUT_CMD@, @crc:MENU_CTRL@, M.KEY) == true then
+    if any and VRFW.input_news.down(M.KEY, @crc:MENU_CTRL@) then
       VictoryRoadDeluxe.battle_bay_tournament_mode_log("retail function", tostring(a1), "left out: the press is the pick key")
       return 1
     end

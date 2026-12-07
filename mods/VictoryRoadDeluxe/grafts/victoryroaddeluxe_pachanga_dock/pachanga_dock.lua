@@ -12,7 +12,7 @@ do
     INFO = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_INFO@,
     VS = @crc:CMND_VRFW_FRIENDLY_VS@,           -- (op 0 take / 1 remember / 2 peek, vs) -> ok, vs
     FLAGS = @crc:CMND_VICTORYROADDELUXE_FRIENDLIES_FLAGS@,
-    EXISTS = 2947612279, GET = 3522198769, DEL = 3363400568, PUT = 3860611758,   -- menu parameter store
+    EXISTS = VRFW.commands.PARAM_HAS, GET = VRFW.commands.PARAM_GET, DEL = VRFW.commands.PARAM_DELETE, PUT = VRFW.commands.PARAM_SET,   -- menu parameter store
     KEY_KIND = VRFW.menu_keys.LINEUP_TEAM_TYPE,          -- team kind of the dock / its children (0 = 11v11, 1 = 5v5)
     KEY_PLATE_KIND = 2419482555,     -- personal_plate_menu: 1 = 5v5 formation state
     KEY_MODE = @crc:victoryroaddeluxe_friendlies_mode@,        -- type the next dock opens with (value + 1)
@@ -26,12 +26,12 @@ do
     KEY_ACTIVE_DOCK = 700666421,
     PLATE_MENU = @crc:personal_plate_menu@,
     PLATE_KIND_EVENT = "VictoryRoadDeluxe.plate_kind",   -- menu event (kind, dock) to the open player plate (graft pachanga_plate)
-    BUILD_MENU = 1621705485,           -- build a menu object (menu, menu)
-    NO5 = {[1179455358] = true,      -- team00_17_synergy_attachment_button_pillar (castle)
-           [830633104] = true},      -- team00_17_synergy_attachment_button_flag (flag)
+    BUILD_MENU = @crc:CMND_BUILD_MENU_OBJECT@,           -- build a menu object (menu, menu)
+    NO5 = {[@crc:team00_17_synergy_attachment_button_pillar@] = true,      -- team00_17_synergy_attachment_button_pillar (castle)
+           [@crc:team00_17_synergy_attachment_button_flag@] = true},      -- team00_17_synergy_attachment_button_flag (flag)
     TACTICS = {2579693296,
                @crc:soccer08_12_tactics_cmd@, -- (x3)
-               1559239586},          -- team00_11_p1_tactics_focus (x3, opens the tactics picker)
+               @crc:team00_11_p1_tactics_focus@},          -- team00_11_p1_tactics_focus (x3, opens the tactics picker)
     GET_INFO = @crc:CMND_GET_TEAM_SET_INFO@, SET_INFO = @crc:CMND_SET_TEAM_SET_INFO@,   -- CMND_GET / SET_TEAM_SET_INFO (set, team, field, ...)
     -- Default formation of a 5v5 team when it has none of the 5v5 formations (VRFW.formation).
     FORM5_DEFAULT = 712431653,
@@ -40,10 +40,10 @@ do
     EQUIP_ALL = 10,
     ROWS = "VictoryRoadDeluxe.format_rows",   -- the id of the format rows in VRFW.team_dock.half_rows
     LIST = @crc:team01_02_list_item@,
-    GUIDE_LINE = 3078308064, GUIDE_NODE = 378156699, SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
+    GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@, GUIDE_NODE = @crc:_text_guide01@, SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
     MENU_ID = @crc:soccer_team_dock_menu@,
-    TEXT_GET = @crc:CMND_TEXT_GET@, SET_HEADER = 2865764598, TEXT_HEADER = 1923260944,
-    SOUND = @crc:CMND_SND_PLAY_SE@, SE_OK = 3848881948, SE_NG = 2086672038,
+    SET_HEADER = 2865764598, TEXT_HEADER = 1923260944,
+    SOUND = @crc:CMND_SND_PLAY_SE@, SE_OK = @crc:sy0000@, SE_NG = @crc:sy0003@,
     NAME_FRAME = @crc:team01_04_p1_team_name_frame@, -- (OnEnter: the retail team name edit)
     T = {
       MATCH = @crc:victoryroaddeluxe_pt_row_match@, FIVE_A_SIDE = @crc:victoryroaddeluxe_pt_row_five_a_side@, HELP = @crc:victoryroaddeluxe_pt_row_help@,
@@ -54,10 +54,6 @@ do
       KIND_3 = @crc:victoryroaddeluxe_pt_kind_3@, KIND_LOCKED = @crc:victoryroaddeluxe_pt_kind_locked@,
       NAME_MATCH = 2223863259,
       NAME_FIVE_A_SIDE = @crc:victoryroaddeluxe_pt_header@,
-    },
-    -- Fallback texts, because the texts ship in every language (text\rows\menu_text.toml of this mod).
-    FALLBACK = {
-      KIND_11 = "11v11", KIND_7 = "7v7", KIND_5 = "5v5", KIND_3 = "3v3",
     },
     active = -1, loader = false, start = nil, logs = 0,
   }
@@ -95,20 +91,9 @@ do
     return true
   end
 
-  function PT.text(key, subs)
-    local s = nil
+  function PT.text(key, ...)
     local id = PT.T[key]
-    if id ~= nil then
-      local r = VRFW.host.command(PT.TEXT_GET, id)
-      if type(r) == "string" and r ~= "" then
-        s = r
-      end
-    end
-    s = s or PT.FALLBACK[key] or ""
-    for k, v in pairs(subs or {}) do
-      s = string.gsub(s, "{" .. k .. "}", (string.gsub(tostring(v), "%%", "%%%%")))
-    end
-    return s
+    return VRFW.text_fold.fill_template(id ~= nil and VRFW.host.text(id) or "", ...)
   end
 
   -- Reads or writes a key of the menu parameter store.
@@ -265,8 +250,8 @@ do
 
   function PT.kind_label(k)
     if type(k.text) == "number" then
-      local s = VRFW.host.command(PT.TEXT_GET, k.text)
-      if type(s) == "string" and s ~= "" then
+      local s = VRFW.host.text(k.text)
+      if s ~= "" then
         return s
       end
     elseif type(k.text) == "string" and PT.T[k.text] ~= nil then
@@ -302,8 +287,7 @@ do
   end
 
   function PT.list_index()
-    local idx = VRFW.host.menu_command(2603265800, PT.LIST)
-    return idx or nil
+    return VRFW.focus.get(PT.LIST)
   end
 
   -- CMND_IS_CTRL_FOCUS_ACTIVE
@@ -332,8 +316,7 @@ do
     if type(k.name) == "string" and PT.T[k.name] ~= nil then
       s = PT.text(k.name)
     elseif type(k.name) == "number" then
-      local r = VRFW.host.command(PT.TEXT_GET, k.name)
-      s = r or nil
+      s = VRFW.host.text(k.name)
     end
     if type(s) == "string" and s ~= "" then
       return s
@@ -425,7 +408,7 @@ do
     elseif ok and not PT.kind_on(PT.kinds()[PT.cur_col()]) then
       line = PT.text("KIND_LOCKED")  -- the cursor is on a locked type
     else
-      line = PT.text("LINE", {team = PT.describe(vs, 0)})  -- the active pachanga team is its pair: one name
+      line = PT.text("LINE", PT.describe(vs, 0))  -- the active pachanga team is its pair: one name
     end
     VRFW.host.menu_command(PT.SET_TEXT, PT.GUIDE_LINE, PT.GUIDE_NODE, line, 0)
   end
@@ -434,9 +417,7 @@ do
     if not PT.pachanga() then
       return
     end
-    local r = VRFW.host.command(PT.TEXT_GET, PT.TEXT_HEADER)
-    local base = (type(r) == "string") and r or ""
-    VRFW.host.menu_command(PT.SET_HEADER, 5, base .. " · " .. PT.text("HEADER"))
+    VRFW.host.menu_command(PT.SET_HEADER, 5, VRFW.host.text(PT.TEXT_HEADER) .. " · " .. PT.text("HEADER"))
   end
 
   -- Marks the teams in pachanga mode.
@@ -497,11 +478,11 @@ do
   function PT.starters(set)
     local c = 0
     for i = 0, 4 do
-      local ok, idx = funcLuaCommand(1721292418, set, 1, i)
+      local ok, idx = funcLuaCommand(VRFW.commands.TEAM_POSITION_MEMBER, set, 1, i)
       if not ok or type(idx) ~= "number" then
         idx = i
       end
-      local ok2, h = funcLuaCommand(1720957768, set, 1, idx, 0)
+      local ok2, h = funcLuaCommand(@crc:CMND_REJECT_ALIGN_HUMAN@, set, 1, idx, 0)
       if ok2 and type(h) == "number" and h ~= 0 then
         c = c + 1
       end
@@ -550,7 +531,7 @@ do
       local ok2, s = pcall(GetTeamName, n5, 1)
       name = (ok2 and type(s) == "string") and s or ""
     end
-    PT.message(PT.text("NOW", {n = string.format("%02d", n5 - 1), team = name}))
+    PT.message(PT.text("NOW", string.format("%02d", n5 - 1), name))
     pcall(SetActiveDockBackground, true)
     pcall(SetVisibleHeaderTeamDoc, true, n5)
     PT.log("active team (match + pachanga)", n5)
@@ -656,7 +637,7 @@ do
   end
 
   -- The card positions of the pitch are written once, in OnSetupCharaCardLayer (menu setup)
-  PT.CARD, PT.BLANK = 1973487846, 3571911991   -- team00_01_chara_card_for_soccer / team00_01_p1_chara_card_blank
+  PT.CARD, PT.BLANK = @crc:team00_01_chara_card_for_soccer@, @crc:team00_01_p1_chara_card_blank@   -- team00_01_chara_card_for_soccer / team00_01_p1_chara_card_blank
   PT.GET_POS, PT.SET_POS, PT.EXISTS_LAYER = @crc:CMND_GET_LAYER_LOCAL_POS@, @crc:CMND_SET_LAYER_LOCAL_POS@, @crc:CMND_IS_EXIST_LAYER@
   function PT.bench_rest()
     local moved = 0
@@ -679,7 +660,7 @@ do
   PT.ONLY11 = {@crc:team00_16_nickname@, @crc:vroad02_03_seasonal_cap_plate_small@}
   function PT.close11()
     for _, L in ipairs(PT.ONLY11) do
-      if funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, L) then
+      if VRFW.host.layers.open(L) then
         funcLuaMenuCommand(@crc:CMND_CLOSE_LAYER@, L)
       end
     end
@@ -711,7 +692,7 @@ do
       all[#all + 1] = L
     end
     for _, L in ipairs(all) do
-      if funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, L) then
+      if VRFW.host.layers.open(L) then
         local n = funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, L) or 1
         for i = 0, math.max(n, 1) - 1 do
           VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, L, i, true)
@@ -735,8 +716,8 @@ do
     local BAR = @crc:team01_04_team_name_bar@
     funcLuaMenuCommand(@crc:CMND_CLOSE_LAYER@, BAR)
     for _ = 1, 90 do
-      if not funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, BAR)
-          and not funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, n11) then
+      if not VRFW.host.layers.open(BAR)
+          and not VRFW.host.layers.open(n11) then
         break
       end
       coroutine.yield()
@@ -770,8 +751,7 @@ do
       PT.hide_ts()
       PT.header()
     else
-      local s = VRFW.host.command(PT.TEXT_GET, PT.TEXT_HEADER)
-      VRFW.host.menu_command(PT.SET_HEADER, 5, (type(s) == "string") and s or "")
+      VRFW.host.menu_command(PT.SET_HEADER, 5, VRFW.host.text(PT.TEXT_HEADER))
     end
     PT.flags()
   end
@@ -1202,7 +1182,7 @@ do
       local dock = PT.take(PT.KEY_DOCK)
       PT.start = nil
       if VictoryRoadDeluxe.friendly_dock_on and type(mode) == "number" and not PT.dock_claimed()
-          and funcLuaMenuCommand(2119959601) == true then
+          and funcLuaMenuCommand(VRFW.commands.IS_SCENE_ROOT) == true then
         if mode == 2 then
           PT.param(PT.KEY_KIND, 1)   -- the retail OnInit reads it: n10 = 1, 5v5 field
         end
@@ -1454,11 +1434,11 @@ do
       local ok, at, df = funcLuaCommand(@crc:CMND_GET_TEAM_SET_INFO@, a1, 1, 14)
       local L = @crc:mainmenu04_06_team_atdf@
       local p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, L, 0, 3699456408)
-      funcLuaMenuCommand(3609943765, L, 0, p, at)
+      funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, L, 0, p, at)
       p = funcLuaMenuCommand(@crc:CMND_SEARCH_PRIM_INDEX@, L, 0, 4110270132)
-      funcLuaMenuCommand(3609943765, L, 0, p, df)
-      funcLuaMenuCommand(1233047821, L, 0, 3699456408, true)
-      funcLuaMenuCommand(1233047821, L, 0, 4110270132, true)
+      funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, L, 0, p, df)
+      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, 3699456408, true)
+      funcLuaMenuCommand(VRFW.commands.PRIM_VISIBLE, L, 0, 4110270132, true)
     end
   end)
 

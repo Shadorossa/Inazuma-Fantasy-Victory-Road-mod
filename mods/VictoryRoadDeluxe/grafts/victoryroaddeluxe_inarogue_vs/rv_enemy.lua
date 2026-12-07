@@ -15,7 +15,7 @@ do
       set_retail("n2", rogue_vs.game)
       set_retail("n5", 5)
       set_retail("n4", rogue_vs.diff)
-      local okT, team = funcLuaCommand(2204933160, n2, n4)
+      local okT, team = funcLuaCommand(VRFW.commands.GAME_RIVAL_TEAM, n2, n4)
       set_retail("n3", (okT and type(team) == "number") and team or 0)
       SetTeamId(n3)
       rogue_vs.log("enemy formation: node", rogue_vs.node, "game", n2, "diff", n4, "team", n3)
@@ -33,7 +33,7 @@ do
             used[p] = true
           end
         else
-          local okN, num = funcLuaCommand(2151743654, a1, 8)
+          local okN, num = funcLuaCommand(VRFW.commands.TEAM_INFO, a1, 8)
           for k = 0, ((okN and type(num) == "number") and num or 0) - 1 do
             local ok, _, p = GetTeamMemberInfo(a1, k, a2, a3)
             if ok and type(p) == "number" and p <= 18 and not (p >= 5 and p <= 15) then

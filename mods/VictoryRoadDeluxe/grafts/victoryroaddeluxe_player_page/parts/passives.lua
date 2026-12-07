@@ -2,13 +2,17 @@
 -- the plate's card shows count (VRFW.passive_rows: a slot the slot rules or his roster place keep empty is no strip),
 -- and a sub-page left without rows is dropped: one sub-page shows no sub-page dots and no key glyph.
 -- Event-driven: every row instance is painted (VRFW.paint) at its setup and painted again when the page, the sub-page,
--- an editor's focused row or the game's fill of the row (UpdatePassiveLayer) changes. The sub-page key is the R3 row of
+-- an editor's focused row or the game's fill of the row (UpdatePassiveLayer) changes, only while the page that shows
+-- the rows is up: on the other pages the rows are hidden, and their paints wait for the passives page (G.apply's
+-- passive_refresh paints every row when it comes up). Until 2026-12-06 every player change repainted all five rows
+-- twice on every page (the refresh and the game's fill of each row), each with every mod's setup paints of the row
+-- (owner log 2026-12-06 17:09:49, team dock lineup: the rows' NODE_VISIBLE through VRFW.paint in each slow frame). The sub-page key is the R3 row of
 -- the screen that shows the plate (retail CMD_FUNC6 -> CMD_FUNCTION, VictoryRoadDeluxe.PLATE_KEY_R3), relayed to this
 -- script by VictoryRoadDeluxe.on_plate_key (pointer_listen.lua): no key is polled here. While an editor focuses a row it
 -- owns the input: it asks VRFW.player_pages.next_row_page for the row of the next sub-page and focuses it.
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   G.PR = @crc:soccer11_20_formation_team_passive@
-  G.PR_PLATE, G.PR_OL = 3143733656 --[[_passive_base01]], {2061463723, 3822461201}   -- the strip plate and its outlines
+  G.PR_PLATE, G.PR_OL = 3143733656 --[[_passive_base01]], {@crc:_passive_base01_ol01@, 3822461201}   -- the strip plate and its outlines
   G.PR_TEXT = 1868134834                 -- the strip's text node
   G.PR_NODES = {3453619769, 2497436533}  -- the white boxes of the retail row
   G.PR_BUILD, G.PR_ICONBASE = 3448691050, 3877027080
@@ -163,8 +167,18 @@
     end
   end
 
-  -- The paint of row instance i (VRFW.paint): its strip on the passives page, the game's row elsewhere.
+  -- True while the paged plate shows a page other than the passives page: the rows are hidden there, so nothing paints
+  -- them (the passives page's refresh paints them all when it comes up).
+  function G.passive_rows_waiting()
+    return G.H.pages and On() and G.ptype ~= nil and G.ptype ~= G.PASSIVES_TYPE
+  end
+
+  -- The paint of row instance i (VRFW.paint): its strip on the passives page, the game's row where the passives page
+  -- shows without strips (the transfer office, a mode without passives); nothing while another page shows.
   function G.passive_row_paint(_, i)
+    if G.passive_rows_waiting() then
+      return
+    end
     if G.prShown then
       G.passive_strip(i)
     else
@@ -212,8 +226,10 @@
     if G.prShown and focus ~= nil then
       G.psub = G.passive_sub_page_of(focus) or G.psub
     end
-    for i = 0, G.passive_row_count() - 1 do
-      VRFW.paint.again(G.PR, i)
+    if not G.passive_rows_waiting() then
+      for i = 0, G.passive_row_count() - 1 do
+        VRFW.paint.again(G.PR, i)
+      end
     end
     if VRFW.paint.ready(G.PLATE, 0) then
       G.passive_key_hint(G.prShown)
@@ -262,7 +278,7 @@
     for n, x in ipairs(Spec().dot_x) do
       local k = n + 1
       if not up or n > count then
-        if Cmd(C.IS_OPEN, G.DOTS, k) == true then
+        if Opened(G.DOTS, k) == true then
           Cmd(C.VIS, G.DOTS, k, false)
         end
       elseif Ready(G.DOTS, k) then
@@ -275,8 +291,8 @@
           for _, m in ipairs(G.DOTS_HIDE) do
             Cmd(C.MESH, G.DOTS, m, false, k)
           end
-          Cmd(C.TEXT_VIS, G.DOTS, 355816102, false, k)
-          Cmd(C.TEXT_VIS, G.DOTS, 59628764, false, k)
+          Cmd(C.TEXT_VIS, G.DOTS, @crc:_text_btn_l01@, false, k)
+          Cmd(C.TEXT_VIS, G.DOTS, @crc:_text_btn_r01@, false, k)
           Cmd(C.POS, G.DOTS, x - 1362 - 1358, 540 + 34, 0, k)
         end
         Cmd(C.MESH, G.DOTS, G.M_DOT_OFF1, true, k)
@@ -342,7 +358,9 @@
           if row == 0 then
             G.forget_passive_pages()       -- the first row of a fill: the card's shown rows are read again
           end
-          VRFW.paint.again(G.PR, row)
+          if not G.passive_rows_waiting() then
+            VRFW.paint.again(G.PR, row)   -- another page: the passives page's refresh paints the row when it comes up
+          end
           if row == G.passive_row_count() - 1 then
             G.passive_rows_log()          -- the last row of a fill (another player, a changed passive)
           end

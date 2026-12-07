@@ -1,6 +1,6 @@
 # The skill board's detail layout (graft victoryroaddeluxe_skill_board, op key `tables`): where the detail windows sit
 # for each view, the move panel that shows a move as a move row, the parts each view hides and the Spirit / Mix row's
-# level locks. Layers: mods/VictoryRoadDeluxe/Techniques/SkillBoard/Menus/menu.toml. The values are CharacterReforged's skill
+# level locks. Layers: mods/VictoryRoadDeluxe/Features/SkillBoard/Menus/menu.toml. The values are CharacterReforged's skill
 # table (the board is its port).
 
 [layers]
@@ -172,8 +172,13 @@ status = { crc = "soccer11_05_equip_status_base" }
 pages = false
 fixed = 9                                   # the page type whose look a host without pages takes
 menu = { crc = "victoryroaddeluxe_skill_board_menu" }   # its close state shuts the block's layers
+# The block's own layers on this screen: in its layer group with the default flags (the screen opens and closes them),
+# each hidden at its setup until the block first draws it (player_page.lua, VRFW.paint.hidden / show).
+screen_layers = [{ crc = "victoryroaddeluxe_page_band" }, { crc = "victoryroaddeluxe_page_slant" }, { crc = "victoryroaddeluxe_page_archetype" }]
 chart = false
 frame_hook = "Step"                         # the screen has no PostStep: the page's frame runs after its Step
-# The white card (screen x0, y0, x1, y1): `detail` while a row's detail or the training mode shows (one card for a
-# move, the Spirit / Mix row and an empty row), `idle` while a button or the role medal holds the focus.
-cards = { detail = [985, 640, 1920, 880], idle = [985, 625, 1920, 955] }
+# The white card (screen x0, y0, x1, y1): `detail` while a row's detail shows (one card for a move, the Spirit / Mix
+# row and an empty row), `training` (x0, y0, x1) while the training mode's stat card shows (its bottom follows the
+# card's content: training_mode_layout.toml [card] bottom_pad, Board.training_card), `idle` while a button or the role
+# medal holds the focus.
+cards = { detail = [985, 640, 1920, 880], training = [985, 640, 1920], idle = [985, 625, 1920, 955] }

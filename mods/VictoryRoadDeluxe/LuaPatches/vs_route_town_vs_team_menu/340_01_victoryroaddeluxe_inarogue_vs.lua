@@ -423,7 +423,6 @@ do
     SLOT = 2876583817,         -- () -> rogueSlot, active, ...
     RUN_INFO = 1422218456,    -- () -> exists, phase, ...
     MATCH = 1017984793,      -- (node) -> ok, game, diff, stadium, kind, level, rival, emblem
-    TEXT_GET = 4074371074,                    -- CMND_TEXT_GET
     on = false, node = 0, game = 0, diff = 1, kind = 0, level = 0, rival = "", emblem = 0, phase = 0, team = 0,
     T = {
       TITLE = {291237853},
@@ -454,11 +453,7 @@ do
   end
 
   function rogue_vs.tx(t, ...)
-    local s = VRFW.host.command(rogue_vs.TEXT_GET, t[1])
-    if type(s) ~= "string" then
-      s = ""
-    end
-    return VRFW.text_fold.fill_template(s, ...)
+    return VRFW.text_fold.fill_template(VRFW.host.text(t[1]), ...)
   end
 
   function rogue_vs.check()
@@ -509,7 +504,7 @@ do
       set_retail("n2", rogue_vs.game)
       set_retail("n6", rogue_vs.diff)
       set_retail("n7", 5)
-      local okT, team = funcLuaCommand(2204933160, n2, n6)   -- the game row's rival team at that difficulty
+      local okT, team = funcLuaCommand(VRFW.commands.GAME_RIVAL_TEAM, n2, n6)   -- the game row's rival team at that difficulty
       set_retail("n3", (okT and type(team) == "number") and team or 0)
       set_retail("n4", 0)
       set_retail("n5", funcLuaCommand(3713813716))
@@ -529,20 +524,20 @@ do
       local r = table.pack(inarogue_rv_open(a1, a2, ...))
       if rogue_vs.on then
         if a1 == 3443434246 then
-          funcLuaMenuCommand(558735651, a1, rogue_vs.CLASS_TEX, rogue_vs.CLASS[rogue_vs.kind] or rogue_vs.CLASS_DEFAULT,
+          funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, rogue_vs.CLASS_TEX, rogue_vs.CLASS[rogue_vs.kind] or rogue_vs.CLASS_DEFAULT,
                              rogue_vs.CLASS_NODE, 0, 0)
           if rogue_vs.rival ~= "" then
             funcLuaMenuCommand(1083631230, a1, 4019622434, rogue_vs.rival)
           end
           if n3 == 0 and rogue_vs.emblem ~= 0 then   -- no team row: the rival's emblem from the run
-            funcLuaMenuCommand(3190452549, a1, 0, 799706978, 1383164046, rogue_vs.emblem)
-            funcLuaMenuCommand(3190452549, a1, 0, 3064192728, 3413653812, rogue_vs.emblem)
+            funcLuaMenuCommand(VRFW.commands.SET_ICON_TEXTURE, a1, 0, 799706978, 1383164046, rogue_vs.emblem)
+            funcLuaMenuCommand(VRFW.commands.SET_ICON_TEXTURE, a1, 0, 3064192728, 3413653812, rogue_vs.emblem)
           end
           if rogue_vs.level > 0 then                 -- the level the run gives the rival (the engine sets it at kick-off)
             for _, prim in ipairs({3038215778, 3097958688}) do
               local p = funcLuaMenuCommand(1927054058, a1, 0, prim)
               if p then
-                funcLuaMenuCommand(3609943765, a1, 0, p, rogue_vs.level)
+                funcLuaMenuCommand(VRFW.commands.SET_PRIM_NUMBER, a1, 0, p, rogue_vs.level)
               end
             end
           end
@@ -601,7 +596,7 @@ do
             if not okC then
               captain = false
             end
-            local lv = funcLuaCommand(1131797651, hdl, 0)
+            local lv = funcLuaCommand(VRFW.commands.CHARA_STATUS, hdl, 0)
             if pos == 19 then
               UpdateLeaderCharaByCharaStHdl(hdl, 1658289671, 0, lv)
               leader = true
@@ -650,7 +645,7 @@ do
       end
       VRFW.param.replace(rogue_vs.KEY_RESULT, 1)
       VRFW.menu_input.set(831645521, false)
-      funcLuaMenuCommand(2171393651, 2296367164, false)
+      funcLuaMenuCommand(VRFW.commands.LAYER_VISIBLE_ALL, 2296367164, false)
       set_retail("flag", true)
       rogue_vs.log("Empezar partido: node", rogue_vs.node)
       funcLuaCommand(320421347, 747772244)

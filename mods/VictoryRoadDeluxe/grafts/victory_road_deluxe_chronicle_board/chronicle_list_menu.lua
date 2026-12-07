@@ -3,7 +3,7 @@ VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.chronicle_list = VictoryRoadDeluxe.chronicle_list or {}
 local T = VictoryRoadDeluxe.chronicle_list
 T.CMD = {
-  NODE_TRANSLATION = 1856671416,  -- (layer, instance, node, x, y, z)
+  NODE_TRANSLATION = VRFW.commands.NODE_TRANSLATION,  -- (layer, instance, node, x, y, z)
   NODE_SCALE = VRFW.commands.NODE_SIZE,          -- (layer, instance, node, width, height)
   MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,      -- (layer, mesh, visible, instance)
   NODE_VISIBLE = VRFW.commands.NODE_VISIBLE,  -- (layer, locator, visible[, instance])
@@ -20,10 +20,10 @@ T.INFO_ROWS = {
   [@crc:_pos_clear02@] = {socket = 363861276, socket_x = 1320, socket_y = -626, title = 3938312977, title_x = 1380, title_y = -593},  -- normal 02
   [@crc:_pos_clear03@] = {socket = 1656169866, socket_x = 1320, socket_y = -684, title = 2646266759, title_x = 1380, title_y = -651}, -- normal 03
   [@crc:_pos_clear04@] = {socket = 4241731625, socket_x = 1320, socket_y = -742, title = 64898596, title_x = 1380, title_y = -711},    -- normal 04
-  [4269145648] = {socket = 316526853, socket_x = 1320, socket_y = -800, title = 3989841672, title_x = 1380, title_y = -771},  -- normal 06
+  [@crc:_pos_clear06@] = {socket = 316526853, socket_x = 1320, socket_y = -800, title = 3989841672, title_x = 1380, title_y = -771},  -- normal 06
   [@crc:_pos_clear08_01@] = {socket = 2423024043, socket_x = 1320, socket_y = -858, title = 2766389377, title_x = 1380, title_y = -831}, -- normal 08_01
   [@crc:_pos_clear05@] = {socket = 2345959615, socket_x = 1310, socket_y = -613, title = 1960408754, title_x = 1346, title_y = -570}, -- gate 05
-  [2306002598] = {socket = 1708843411, socket_x = 1310, socket_y = -713, title = 2597787550, title_x = 1346, title_y = -670}, -- gate 07
+  [@crc:_pos_clear07@] = {socket = 1708843411, socket_x = 1310, socket_y = -713, title = 2597787550, title_x = 1346, title_y = -670}, -- gate 07
   [@crc:_pos_clear08_02@] = {socket = 157628433, socket_x = 1310, socket_y = -813, title = 1038782779, title_x = 1346, title_y = -770}   -- gate 08_02
 }
 T.INFO_FIT = {

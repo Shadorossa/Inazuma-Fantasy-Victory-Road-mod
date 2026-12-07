@@ -2,7 +2,7 @@ type = "VRFW.Mode"
 # The game's own modes as cards of the «Game modes» scene (docs/framework/modes-hub.md), beside the cards the mods
 # bring. Accept hands the scene over to the game's menu with no game reset (VRFW.reset.hand_over, docs/framework/modes-hub.md
 # §46), with the title mode its own title button sets; no mode is entered and the game's menu leaves its own way. Order decides the place among all the cards.
-# After them, the Variety tab's locked teaser cards: one per mode a release leaves out (its folder holds the real card,
+# After them, the Experience and Minigames tabs' locked teaser cards: one per mode a release leaves out (its folder holds the real card,
 # which takes the teaser's place with `replaces`), then the «???» card; they stay here, outside those mode folders.
 schema = 3
 
@@ -23,7 +23,7 @@ description.es = "Modo Competición: juega un partido con los equipos y las regl
 description.fr = "Mode Compétition : joue un match avec les équipes et les règles de ton choix."
 description.de = "Wettbewerbsmodus: Spiele ein Match mit Teams und Regeln deiner Wahl."
 description.it = "Modalità Competizione: gioca una partita con le squadre e le regole che scegli."
-description.pt = "Modo Competição: joga uma partida com as equipas e as regras que escolheres."
+description.pt = "Modo Competição: joga uma partida com os times e as regras que escolheres."
 description.ja = "対戦モード：好きなチームとルールで試合をしよう。"
 description.zh_hans = "对战模式：用你选择的队伍和规则进行比赛。"
 description.zh_hant = "對戰模式：用你選擇的隊伍和規則進行比賽。"
@@ -32,6 +32,9 @@ description.zh_hant = "對戰模式：用你選擇的隊伍和規則進行比賽
 host = "modes_hub"
 order = 10
 
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_wide"   # the group's own card, shown when none of its modes is on
+
 # the game's VS root (the Competition button of the title)
 [add.flow]
 start = { direct = { vs = true, title_mode = 1 } }
@@ -39,62 +42,96 @@ start = { direct = { vs = true, title_mode = 1 } }
 [[add]]
 id = "battle_bay"
 icon = "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx:header_logo_bb01"
-name.en = "Battle Bay"
-name.es = "Bahía Batalla"
-name.fr = "Baie Bataille"
-name.de = "Kampfbucht"
-name.it = "Baia Battaglia"
-name.pt = "Baía Batalha"
-name.ja = "BBスタジアム"
-name.zh_hans = "BB体育场"
-name.zh_hant = "BB體育場"
-description.en = "The Battle Bay stadium: campaign, 1v1 and online matches."
-description.es = "El estadio de Bahía Batalla: campaña, 1 contra 1 y partidos en línea."
-description.fr = "Le stade de la Baie Bataille : campagne, 1 contre 1 et matchs en ligne."
-description.de = "Das Stadion der Kampfbucht: Kampagne, 1-gegen-1 und Online-Spiele."
-description.it = "Lo stadio di Baia Battaglia: campagna, 1 contro 1 e partite online."
-description.pt = "O estádio da Baía Batalha: campanha, 1 contra 1 e partidas online."
-description.ja = "BBスタジアム：キャンペーン、1対1、オンライン対戦。"
-description.zh_hans = "BB体育场：战役、1对1和在线比赛。"
-description.zh_hant = "BB體育場：戰役、1對1和線上比賽。"
+name.en = "BB Stadium"
+name.es = "Estadio BB"
+name.fr = "Stade BB"
+name.de = "BB-Stadion"
+name.it = "Stadio BB"
+name.pt = "Estádio BB"
+name.ja = "ＢＢスタジアム"
+name.zh_hans = "BB竞技馆"
+name.zh_hant = "BB競技館"
+description.en = "The BB Stadium: campaign, 1v1 and online matches."
+description.es = "El Estadio BB: campaña, 1 contra 1 y partidos en línea."
+description.fr = "Le Stade BB : campagne, 1 contre 1 et matchs en ligne."
+description.de = "Das BB-Stadion: Kampagne, 1-gegen-1 und Online-Spiele."
+description.it = "Lo Stadio BB: campagna, 1 contro 1 e partite online."
+description.pt = "O Estádio BB: campanha, 1 contra 1 e partidas online."
+description.ja = "ＢＢスタジアム：キャンペーン、1対1、オンライン対戦。"
+description.zh_hans = "BB竞技馆：战役、1对1和在线比赛。"
+description.zh_hant = "BB競技館：戰役、1對1和線上比賽。"
 
 [[add.entry]]
 host = "modes_hub"
 order = 20
 
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_battle_bay_wide"   # the group's own card, shown when none of its modes is on
+
 # the Battle Bay stadium's top menu (the BB Stadium button of the title)
 [add.flow]
 start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2 } }
 
-# Variety: one tab for the modes that would each take a tab of their own (a mod's single mode: INAROGUE, Career Mode,
-# Crazy Rules, Karma Tower…). A mode joins it by putting its entry on the extension point `VictoryRoadDeluxe.variety`
-# (docs/framework/modes-hub.md section 22). The group has no card picture, so it is shown only through its entries: with
-# none on, it has no tab; its `start` is never entered.
+# Experience and Minigames: the two tabs of the modes that would each take a tab of their own (owner 2026-12-03:
+# «Variados» split in two). Experience holds the long modes (Kizuna Station, Career Mode, Tower of Karma, INAROGUE),
+# Minigames the short ones (Super Victory Road, Crazy Rules). A mode joins one by putting its entry on the
+# extension point `VictoryRoadDeluxe.experience` or `VictoryRoadDeluxe.minigames` (docs/framework/modes-hub.md section 22).
+# Neither group has a card picture, so each is shown only through its entries: with none on, it has no tab; its
+# `start` is never entered.
 [[add]]
-id = "variety"
-icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_token01"
-name.en = "Variety"
-name.es = "Variados"
-name.fr = "Variés"
-name.de = "Vielfalt"
-name.it = "Varie"
-name.pt = "Variados"
-name.ja = "いろいろ"
-name.zh_hans = "多样"
-name.zh_hant = "多樣"
-description.en = "More ways to play, brought by the mods."
-description.es = "Más formas de jugar, traídas por los mods."
-description.fr = "Plus de façons de jouer, apportées par les mods."
-description.de = "Mehr Arten zu spielen, von den Mods."
-description.it = "Altri modi di giocare, portati dalle mod."
-description.pt = "Mais formas de jogar, trazidas pelos mods."
-description.ja = "MODが追加する、いろいろな遊び方。"
-description.zh_hans = "由模组带来的更多玩法。"
-description.zh_hant = "由模組帶來的更多玩法。"
+id = "experience"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
+name.en = "Experience"
+name.es = "Experiencia"
+name.fr = "Expérience"
+name.de = "Erlebnis"
+name.it = "Esperienza"
+name.pt = "Experiência"
+name.ja = "エクスペリエンス"
+name.zh_hans = "体验"
+name.zh_hant = "體驗"
+description.en = "Modes to play at length, at your own pace."
+description.es = "Modos para jugar a fondo, a tu ritmo."
+description.fr = "Des modes à jouer en profondeur, à ton rythme."
+description.de = "Modi zum ausgiebigen Spielen, in deinem Tempo."
+description.it = "Modalità da giocare a fondo, al tuo ritmo."
+description.pt = "Modos para jogar a fundo, ao seu ritmo."
+description.ja = "自分のペースでじっくり遊べるモード。"
+description.zh_hans = "按自己的节奏尽情深入游玩的模式。"
+description.zh_hant = "按自己的節奏盡情深入遊玩的模式。"
 
 [[add.entry]]
 host = "modes_hub"
 order = 30
+
+[add.flow]
+start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
+
+[[add]]
+id = "minigames"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_token01"
+name.en = "Minigames"
+name.es = "Minijuegos"
+name.fr = "Mini-jeux"
+name.de = "Minispiele"
+name.it = "Minigiochi"
+name.pt = "Minijogos"
+name.ja = "ミニゲーム"
+name.zh_hans = "小游戏"
+name.zh_hant = "小遊戲"
+description.en = "Quick games and challenges for a short break."
+description.es = "Juegos y retos rápidos para un rato."
+description.fr = "Des jeux et des défis rapides pour une petite pause."
+description.de = "Schnelle Spiele und Herausforderungen für zwischendurch."
+description.it = "Giochi e sfide veloci per una breve pausa."
+description.pt = "Jogos e desafios rápidos para uma pausa."
+description.ja = "ちょっとした時間に遊べるミニゲームとチャレンジ。"
+description.zh_hans = "适合闲暇片刻的小游戏与挑战。"
+description.zh_hant = "適合閒暇片刻的小遊戲與挑戰。"
+
+[[add.entry]]
+host = "modes_hub"
+order = 40
 
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
@@ -117,31 +154,43 @@ label.zh_hant = "自由比賽的卡片"
 
 [[VRFW.ExtensionPoint]]
 id = "VictoryRoadDeluxe.battle_bay"
-label.en = "Battle Bay cards"
-label.es = "Tarjetas de Bahía Batalla"
-label.fr = "Cartes de la Baie Bataille"
-label.de = "Karten der Kampfbucht"
-label.it = "Carte di Baia Battaglia"
-label.pt = "Cartões da Baía Batalha"
-label.ja = "BBスタジアムのカード"
-label.zh_hans = "BB体育场的卡片"
-label.zh_hant = "BB體育場的卡片"
+label.en = "BB Stadium cards"
+label.es = "Tarjetas del Estadio BB"
+label.fr = "Cartes du Stade BB"
+label.de = "Karten des BB-Stadions"
+label.it = "Carte dello Stadio BB"
+label.pt = "Cartões do Estádio BB"
+label.ja = "ＢＢスタジアムのカード"
+label.zh_hans = "BB竞技馆的卡片"
+label.zh_hant = "BB競技館的卡片"
 
 [[VRFW.ExtensionPoint]]
-id = "VictoryRoadDeluxe.variety"
-label.en = "Variety cards"
-label.es = "Tarjetas de Variados"
-label.fr = "Cartes de Variés"
-label.de = "Karten von Vielfalt"
-label.it = "Carte di Varie"
-label.pt = "Cartões de Variados"
-label.ja = "いろいろのカード"
-label.zh_hans = "多样的卡片"
-label.zh_hant = "多樣的卡片"
+id = "VictoryRoadDeluxe.experience"
+label.en = "Experience cards"
+label.es = "Tarjetas de Experiencia"
+label.fr = "Cartes d'Expérience"
+label.de = "Karten von Erlebnis"
+label.it = "Carte di Esperienza"
+label.pt = "Cartões de Experiência"
+label.ja = "エクスペリエンスのカード"
+label.zh_hans = "体验的卡片"
+label.zh_hant = "體驗的卡片"
+
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.minigames"
+label.en = "Minigames cards"
+label.es = "Tarjetas de Minijuegos"
+label.fr = "Cartes de Mini-jeux"
+label.de = "Karten von Minispiele"
+label.it = "Carte di Minigiochi"
+label.pt = "Cartões de Minijogos"
+label.ja = "ミニゲームのカード"
+label.zh_hans = "小游戏的卡片"
+label.zh_hant = "小遊戲的卡片"
 
 # Kizuna Station: the game's own Kizuna mode (its root menu kizuna_town_top_menu, title mode 3), the first card of the
-# Variety tab, left of Super Victory Road (owner 2026-11-28); the main menu's own Kizuna button is hidden
-# (Interface/MainMenu/Menus/title_row.toml). Its name is the game's own (menu text 309104990, the title's button), its
+# Experience tab (owner 2026-11-28, tab 2026-12-03); the main menu's own Kizuna button is hidden
+# (Features/ModesHub/Menus/title_row.toml). Its name is the game's own (menu text 309104990, the title's button), its
 # line the title's balloon for that button (menu text 105078362) on one line. Its own Back to the title comes back to
 # this card (VRFW.direct_row.ask_root, docs/framework/modes-hub.md §50).
 [[add]]
@@ -167,8 +216,8 @@ description.zh_hans = "收集各种物品，打造属于自己的闪电世界！
 description.zh_hant = "收集各式物件，打造你專屬的閃電世界！邀請朋友、拜訪他人，享受與其他玩家交流的樂趣。"
 
 [[add.entry]]
-host = "VictoryRoadDeluxe.variety"
-order = 40
+host = "VictoryRoadDeluxe.experience"
+order = 10
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_kizuna_wide"   # the card's picture: the landscape card of the modes hub's slanted row
@@ -195,7 +244,7 @@ description.es = "Juega contra equipos de la CPU y enfréntate a rivales cada ve
 description.fr = "Joue contre des équipes de l’ordinateur et affronte des rivaux toujours plus forts."
 description.de = "Spiele gegen Computerteams und stelle dich immer stärkeren Gegnern."
 description.it = "Gioca contro squadre della CPU e affronta rivali sempre più forti."
-description.pt = "Joga contra equipas da CPU e enfrenta rivais cada vez mais fortes."
+description.pt = "Jogue contra times da CPU e enfrente rivais cada vez mais fortes."
 description.ja = "CPUチームと対戦して、より強い相手に挑もう。"
 description.zh_hans = "与电脑队伍比赛，挑战越来越强的对手。"
 description.zh_hant = "與電腦隊伍比賽，挑戰越來越強的對手。"
@@ -258,7 +307,7 @@ name.es = "Competir contra mis equipos"
 name.fr = "Affronter mes équipes"
 name.de = "Gegen meine Teams"
 name.it = "Sfida le mie squadre"
-name.pt = "Competir contra as minhas equipas"
+name.pt = "Competir contra os meus times"
 name.ja = "マイチームと対戦"
 name.zh_hans = "对战我的队伍"
 name.zh_hant = "對戰我的隊伍"
@@ -267,7 +316,7 @@ description.es = "Enfrenta a tus propios equipos entre sí."
 description.fr = "Fais s’affronter tes propres équipes."
 description.de = "Lass deine eigenen Teams gegeneinander antreten."
 description.it = "Fai sfidare le tue squadre tra loro."
-description.pt = "Põe as tuas próprias equipas frente a frente."
+description.pt = "Ponha os seus próprios times frente a frente."
 description.ja = "自分のチーム同士を対戦させよう。"
 description.zh_hans = "让你自己的队伍互相对战。"
 description.zh_hant = "讓你自己的隊伍互相對戰。"
@@ -297,15 +346,15 @@ name.pt = "Campanha"
 name.ja = "キャンペーン"
 name.zh_hans = "战役"
 name.zh_hant = "戰役"
-description.en = "Battle Bay's campaign against the stadium's teams."
-description.es = "La campaña de Bahía Batalla contra los equipos del estadio."
-description.fr = "La campagne de la Baie Bataille contre les équipes du stade."
-description.de = "Die Kampagne der Kampfbucht gegen die Teams des Stadions."
-description.it = "La campagna di Baia Battaglia contro le squadre dello stadio."
-description.pt = "A campanha da Baía Batalha contra as equipas do estádio."
-description.ja = "BBスタジアムのチームと戦うキャンペーン。"
-description.zh_hans = "与BB体育场队伍对战的战役。"
-description.zh_hant = "與BB體育場隊伍對戰的戰役。"
+description.en = "The BB Stadium's campaign against the stadium's teams."
+description.es = "La campaña del Estadio BB contra los equipos del estadio."
+description.fr = "La campagne du Stade BB contre les équipes du stade."
+description.de = "Die Kampagne des BB-Stadions gegen die Teams des Stadions."
+description.it = "La campagna dello Stadio BB contro le squadre dello stadio."
+description.pt = "A campanha do Estádio BB contra os times do estádio."
+description.ja = "ＢＢスタジアムのチームと戦うキャンペーン。"
+description.zh_hans = "与BB竞技馆队伍对战的战役。"
+description.zh_hant = "與BB競技館隊伍對戰的戰役。"
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.battle_bay"
@@ -392,7 +441,7 @@ description.es = "Un torneo de eliminatorias, o de grupos y eliminatorias, contr
 description.fr = "Un tournoi à élimination directe, ou par groupes puis à élimination, contre les équipes du stade."
 description.de = "Ein K.-o.-Turnier, oder Gruppen und dann K.-o.-Runden, gegen die Teams des Stadions."
 description.it = "Un torneo a eliminazione diretta, o a gironi e poi a eliminazione, contro le squadre dello stadio."
-description.pt = "Um torneio a eliminar, ou por grupos e depois a eliminar, contra as equipas do estádio."
+description.pt = "Um torneio a eliminar, ou por grupos e depois a eliminar, contra os times do estádio."
 description.ja = "スタジアムのチームとのトーナメント、またはグループリーグからのトーナメント。"
 description.zh_hans = "与体育场队伍进行的淘汰赛，或小组赛加淘汰赛。"
 description.zh_hant = "與體育場隊伍進行的淘汰賽，或小組賽加淘汰賽。"
@@ -432,7 +481,7 @@ description.es = "Una liga todos contra todos de los equipos del estadio, con su
 description.fr = "Un championnat où chaque équipe du stade affronte toutes les autres, avec son classement et son calendrier."
 description.de = "Eine Liga, in der jedes Team des Stadions gegen jedes spielt, mit Tabelle und Spielplan."
 description.it = "Un campionato tra le squadre dello stadio, tutte contro tutte, con classifica e calendario."
-description.pt = "Uma liga de todos contra todos das equipas do estádio, com a sua classificação e o seu calendário."
+description.pt = "Uma liga de todos contra todos dos times do estádio, com a sua classificação e o seu calendário."
 description.ja = "スタジアムのチームによる総当たりリーグ。順位表と日程つき。"
 description.zh_hans = "体育场队伍的循环联赛，有积分榜和赛程。"
 description.zh_hant = "體育場隊伍的循環聯賽，有積分榜和賽程。"
@@ -466,15 +515,15 @@ name.pt = "Um contra um"
 name.ja = "1対1"
 name.zh_hans = "1对1"
 name.zh_hant = "1對1"
-description.en = "A one on one match in the Battle Bay stadium."
-description.es = "Un partido uno contra uno en el estadio de Bahía Batalla."
-description.fr = "Un match un contre un dans le stade de la Baie Bataille."
-description.de = "Ein Eins-gegen-eins-Spiel im Stadion der Kampfbucht."
-description.it = "Una partita uno contro uno nello stadio di Baia Battaglia."
-description.pt = "Uma partida um contra um no estádio da Baía Batalha."
-description.ja = "BBスタジアムで1対1の試合。"
-description.zh_hans = "在BB体育场进行1对1比赛。"
-description.zh_hant = "在BB體育場進行1對1比賽。"
+description.en = "A one on one match in the BB Stadium."
+description.es = "Un partido uno contra uno en el Estadio BB."
+description.fr = "Un match un contre un dans le Stade BB."
+description.de = "Ein Eins-gegen-eins-Spiel im BB-Stadion."
+description.it = "Una partita uno contro uno nello Stadio BB."
+description.pt = "Uma partida um contra um no Estádio BB."
+description.ja = "ＢＢスタジアムで1対1の試合。"
+description.zh_hans = "在BB竞技馆进行1对1比赛。"
+description.zh_hant = "在BB競技館進行1對1比賽。"
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.battle_bay"
@@ -499,15 +548,15 @@ name.pt = "Multijogador"
 name.ja = "マルチプレイ"
 name.zh_hans = "多人游戏"
 name.zh_hant = "多人遊戲"
-description.en = "The Battle Bay stadium's online rooms."
-description.es = "Las salas en línea del estadio de Bahía Batalla."
-description.fr = "Les salons en ligne du stade de la Baie Bataille."
-description.de = "Die Online-Räume des Stadions der Kampfbucht."
-description.it = "Le stanze online dello stadio di Baia Battaglia."
-description.pt = "As salas online do estádio da Baía Batalha."
-description.ja = "BBスタジアムのオンラインルーム。"
-description.zh_hans = "BB体育场的在线房间。"
-description.zh_hant = "BB體育場的線上房間。"
+description.en = "The BB Stadium's online rooms."
+description.es = "Las salas en línea del Estadio BB."
+description.fr = "Les salons en ligne du Stade BB."
+description.de = "Die Online-Räume des BB-Stadions."
+description.it = "Le stanze online dello Stadio BB."
+description.pt = "As salas online do Estádio BB."
+description.ja = "ＢＢスタジアムのオンラインルーム。"
+description.zh_hans = "BB竞技馆的在线房间。"
+description.zh_hant = "BB競技館的線上房間。"
 
 [[add.entry]]
 host = "VictoryRoadDeluxe.battle_bay"
@@ -519,7 +568,7 @@ wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_
 [add.flow]
 start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item = "network_menu" } } }
 
-# The Career Mode placeholder card of the «Game modes» scene's Variety tab: locked
+# The Career Mode placeholder card of the «Game modes» scene's Experience tab: locked
 # ([add.unlock] locked_until) with its update's name as the lock line. Where the mode
 # ships (its folder Modes/CareerMode is there), its own card takes this place (`replaces`, owner 2026-11-30).
 
@@ -540,14 +589,14 @@ description.es = "Lleva un club por la SuperLiga, las ligas y el Fútbol Frontie
 description.fr = "Mène un club à travers la SuperLigue, les ligues et le Football Frontier."
 description.de = "Führe einen Verein durch die SuperLiga, die Ligen und den Football Frontier."
 description.it = "Guida un club tra SuperLega, campionati e Football Frontier."
-description.pt = "Leva um clube pela SuperLiga, pelas ligas e pelo Futebol Frontier."
+description.pt = "Leve um clube pela SuperLiga, pelas ligas e pelo Futebol Frontier."
 description.ja = "クラブを率いてスーパーリーグ、各リーグ、フットボールフロンティアを戦おう。"
 description.zh_hans = "率领俱乐部征战超级联赛、各联赛与足球边境大赛。"
 description.zh_hant = "率領俱樂部征戰超級聯賽、各聯賽與足球邊境大賽。"
 
 [[add.entry]]
-host = "VictoryRoadDeluxe.variety"
-order = 190
+host = "VictoryRoadDeluxe.experience"
+order = 20
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_career_locked_wide"   # the card's picture: the landscape card of the modes hub's slanted row
@@ -559,7 +608,7 @@ reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 
-# The Crazy Rules placeholder card of the «Game modes» scene's Variety tab: locked
+# The Crazy Rules placeholder card of the «Game modes» scene's Minigames tab: locked
 # ([add.unlock] locked_until) with its update's name as the lock line. Where the mode
 # ships (its folder Modes/CrazyRules is there), its own card takes this place (`replaces`, owner 2026-11-30).
 
@@ -587,20 +636,20 @@ description.zh_hant = "用顛覆足球的瘋狂規則來比賽。"
 
 # 0.6.0 (owner 2026-11-28: Crazy Rules instead of the mystery card)
 [[add.entry]]
-host = "VictoryRoadDeluxe.variety"
-order = 200
+host = "VictoryRoadDeluxe.minigames"
+order = 30
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_crazy_rules_wide"   # the card's picture: the landscape card of the modes hub's slanted row
 
 [add.unlock]
-locked_until = "0.7.0"
+locked_until = "X"
 reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 
-# The Tower of Karma placeholder card of the «Game modes» scene's Variety tab: locked
+# The Tower of Karma placeholder card of the «Game modes» scene's Experience tab: locked
 # ([add.unlock] locked_until) with its update's name as the lock line. Where the mode
 # ships (its folder Modes/KarmaTower is there), its own card takes this place (`replaces`, owner 2026-11-30).
 
@@ -621,7 +670,7 @@ description.es = "Sube torres de tres pisos que recrean una historia, cada una c
 description.fr = "Gravis des tours de trois étages qui retracent une histoire, chacune avec sa star."
 description.de = "Erklimme dreistöckige Türme, die eine Geschichte nacherzählen, jeder mit seinem eigenen Star."
 description.it = "Scala torri di tre piani che raccontano una storia, ognuna con la sua stella."
-description.pt = "Sobe torres de três andares que recriam uma história, cada uma com a sua estrela."
+description.pt = "Suba torres de três andares que recriam uma história, cada uma com a sua estrela."
 description.ja = "物語を再現する3階建ての塔に挑もう。塔ごとにスターがいる。"
 description.zh_hans = "攀登重现一段故事的三层高塔，每座塔都有自己的明星。"
 description.zh_hant = "攀登重現一段故事的三層高塔，每座塔都有自己的明星。"
@@ -629,22 +678,22 @@ description.zh_hant = "攀登重現一段故事的三層高塔，每座塔都有
 # after Career Mode (owner 2026-11-28: 0.5.5, swapped with Super Victory Road). the real `karma_tower` mode (Modes/KarmaTower) replaces this
 # teaser when it ships: drop this file then
 [[add.entry]]
-host = "VictoryRoadDeluxe.variety"
-order = 195
+host = "VictoryRoadDeluxe.experience"
+order = 30
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_karma_tower_locked_wide"   # the card's picture: the landscape card of the modes hub's slanted row
 
 [add.unlock]
-locked_until = "0.6.0"
+locked_until = "X"
 reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 
-# The InaRogue placeholder card of the «Game modes» scene's Variety tab (owner 2026-12-02: the «???» card is InaRogue, arriving in 0.8.0). It is locked
+# The InaRogue placeholder card of the «Game modes» scene's Experience tab (owner 2026-12-02: the «???» card is InaRogue, arriving in 0.8.0). It is locked
 # ([add.unlock] locked_until) with the update's name as its lock line, so the card shows a padlock and cannot be entered: no mode code is behind
-# it. The update that ships a mode replaces its entry with the mode itself.
+# it. Where the mode ships (its folder Modes/InaRogue is there), its own card takes this place (`replaces`).
 
 [[add]]
 id = "mystery_mode_0_8"
@@ -669,23 +718,23 @@ description.zh_hans = "一个尚未揭晓的神秘模式。"
 description.zh_hant = "一個尚未揭曉的神祕模式。"
 
 [[add.entry]]
-host = "VictoryRoadDeluxe.variety"
-order = 205
+host = "VictoryRoadDeluxe.experience"
+order = 40
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_mystery_mode_wide"   # the card's picture: the landscape card of the modes hub's slanted row
 
 [add.unlock]
-locked_until = "0.8.0"
+locked_until = "X"
 reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 
-# The Super Victory Road placeholder card of the «Game modes» scene's Variety tab:
+# The Super Victory Road placeholder card of the «Game modes» scene's Minigames tab:
 # locked ([add.unlock] locked_until) with its update's name as the lock line. Where the
 # mode ships (its folder Modes/SuperVictoryRoad is there), its own card takes this place (`replaces`, owner 2026-11-30);
-# a release leaves that folder out, so releases keep this card.
+# Super Victory Road ships (owner 2026-12-04); a package without that folder keeps this card.
 
 [[add]]
 id = "super_victory_road_locked"
@@ -704,22 +753,22 @@ description.es = "Sube por una torre de caminos de batalla, rival tras rival."
 description.fr = "Gravis une tour de routes de bataille, un rival après l'autre."
 description.de = "Erklimme einen Turm aus Kampfpfaden, Rivale für Rivale."
 description.it = "Sali una torre di strade di battaglia, un rivale dopo l'altro."
-description.pt = "Sobe uma torre de caminhos de batalha, rival após rival."
+description.pt = "Suba uma torre de caminhos de batalha, rival após rival."
 description.ja = "バトルロードの塔を、ライバルを倒しながら登ろう。"
 description.zh_hans = "沿着战斗之路登上高塔，一个接一个击败对手。"
 description.zh_hant = "沿著戰鬥之路登上高塔，一個接一個擊敗對手。"
 
-# the Variety tab's first locked card, right of Kizuna Station (game_modes.toml, order 40) (owner 2026-11-28: 0.4.3,
-# swapped with the Tower of Karma)
+# the Minigames tab's first card (order 10 is left to an add-on's card, the Victorydle mod's) (owner 2026-12-03: 0.4.X,
+# swapped with the Tower of Karma; tab 2026-12-03)
 [[add.entry]]
-host = "VictoryRoadDeluxe.variety"
-order = 50
+host = "VictoryRoadDeluxe.minigames"
+order = 20
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_super_victory_road_wide"   # the card's picture: the landscape card of the modes hub's slanted row
 
 [add.unlock]
-locked_until = "0.4.3"
+locked_until = "X"
 reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 
 [add.flow]

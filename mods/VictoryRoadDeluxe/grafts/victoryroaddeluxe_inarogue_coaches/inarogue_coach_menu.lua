@@ -39,9 +39,9 @@ local C = {
   LOAD_TEX = @crc:CMND_LOAD_MENU_RES_TEXTURE@,
   ATTACH_TRACE = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@,
   OPEN_LAYER = @crc:CMND_OPEN_LAYER@,
-  GUIDE_SET = 2209673388, GUIDE_CMD = 452337289, GUIDE_OPT = 1432240275,
+  GUIDE_OPT = 1432240275,   -- the footer's texts and keys are VRFW.commands.GUIDE_TEXTS / GUIDE_KEYS, read where they are sent
   SE = @crc:CMND_SND_PLAY_SE@, CLOSE_MENU = @crc:CMND_CLOSE_MENU_OBJECT@,
-  FADE = 609722083, FADE_DONE = 2259183189,
+  FADE_DONE = @crc:CMND_BRIGHT_IS_CLOSED@,   -- the fade itself is VRFW.commands.FADE, read where it runs
   TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@,
 }
 local CUR = @crc:cursor@
@@ -49,7 +49,7 @@ local FN = {UP = 2864407055, DOWN = 1347867430, LEFT = 919512181, RIGHT = 361553
 local K_ENTER = @crc:CMD_ENTER@
 local SE_OK, SE_DECIDE, SE_BACK = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@
 local SE_NG = SE_BACK
-local ROW_MESHES = {3025401186, 486732393, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, 1516082254, 3292070381, @crc:_list_icon_dmy_s01_ok@}
+local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@, @crc:_list_icon_dmy_s01_ok@}
 local MODE_ICON_NODE = @crc:mode_base01@
 
 local TEX_UI = "#/menu/220_img/rogue/rogue_coach.g4tx"
@@ -65,23 +65,18 @@ local pos = {}
 local zones = {}                -- card -> its pointer zone
 local focus = 1
 local ready = false
-local open_guard = 20           -- frames (reset to 20 in OnInit)
+local open_guard = VRFW.key_repeat.wait(20)   -- 20 frames at 60 fps of real time (reset in OnInit)
 local vrfw_co = nil
 local Kit, Ptr, Call, Log       -- set in OnInit
 
 --@lib vrfw_menu_kit.lua#Int
 
--- Returns a text row in the game's language with {1}.. replaced.
-local function Text(key, ...)
-  return VRFW.text_fold.fill_template(Kit.text(key[1]), ...)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#Text
 
 --@lib vrfw_menu_kit.lua#Pointer
 
 
-local function UI(layer, idx, sprite, x, y, w, h)
-  Kit.textured_quad(layer, idx, CRC32(TEX_UI), CRC32(sprite), x, y, w, h)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#UI
 
 local function Layout()
   pos, zones = {}, {}
@@ -156,11 +151,7 @@ local function UpdateTitle()
   funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_HEADER, 359090089 --[[#/menu/220_img/rogue/rogue_mode.g4tx]], 3611235591 --[[rogue_mode_plate: INAROGUE's phoenix plate]], MODE_ICON_NODE, 0, 0)
 end
 
-local function UpdateButtonGuide()
-  funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, {VRFW.menu_keys.TEXT_ACCEPT}, {VRFW.menu_keys.GLYPH_ENTER}, {0}, {}, {})
-  funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, {K_ENTER})
-  funcLuaMenuCommand(C.GUIDE_OPT, MENU, L_BTN_GUIDE, false)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#ButtonGuide
 
 local function DrawAll()
   Kit.textured_quad(L_BG, 0, CRC32(ART.map), CRC32("rogue_map_bg"), 960, 540, 1920, 1080)
@@ -178,12 +169,7 @@ local function DrawAll()
   UpdateGuideLine()
 end
 
--- The menu stays off while the general window is up.
-local function Message(text)
-  VRFW.menu_input.set(MENU, false)
-  VRFW.question.notice(text)
-  VRFW.menu_input.set(MENU, true)
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#Message
 
 --@lib vrfw_menu_kit.lua#Close
 
@@ -249,7 +235,7 @@ end
 
 local function PollPointer()
   local ev = Kit.poll_pointer(zones)
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return
   end
   if type(ev.hover) == "number" and ev.hover ~= focus then
@@ -270,7 +256,7 @@ function OnInit()
   funcLuaMenuCommand(C.LOAD_TEX, TEX_UI)
   funcLuaMenuCommand(C.LOAD_TEX, ART.map)
   ready = false
-  open_guard = 20
+  open_guard = VRFW.key_repeat.wait(20)
   ReadList()
   Log("open", #list, "coaches, focus", focus)
 end
@@ -289,23 +275,18 @@ local function OpenOwnLayers()
   end
 end
 
+--@lib victoryroaddeluxe_inarogue_screen.lua#Header
+--@lib victoryroaddeluxe_inarogue_screen.lua#RowAnchor
+--@lib victoryroaddeluxe_inarogue_screen.lua#Coroutine
+
 function OnSetupLayer(a1, a2)
   Kit.forget()                  -- a layer that (re)opens has none of the commands sent so far
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961 --[[#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx]], @crc:_header_gtxt_title02_01@, @crc:icon_header_main_dmy01@, @crc:icon_header_sub_dmy01@, @crc:mode_base01@, @crc:_header_gtxt_title02_01@, @crc:_icon_header_main_dmy01@, @crc:_icon_header_sub_dmy01@, @crc:_mode_base_dmy01@)
-    SwapSoccerTopCommonHeaderMenuModeIconTexture(@crc:mode_base02@)
-    UpdateHeader(3586861540)
+    SetupRogueHeader(a1)
     UpdateTitle()
     OpenOwnLayers()
   elseif a1 == L_ROW then
-    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_list01_on@, "", a2)
-    funcLuaMenuCommand(C.TEXT, a1, @crc:_text_list01_off@, "", a2)
-    funcLuaMenuCommand(C.TEXT_VISIBLE, a1, @crc:_text_list01_on@, false, a2)
-    funcLuaMenuCommand(C.TEXT_VISIBLE, a1, @crc:_text_list01_off@, false, a2)
-    for _, m in ipairs(ROW_MESHES) do
-      funcLuaMenuCommand(C.MESH_VISIBLE, a1, m, false, a2)
-    end
-    funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, CUR, false)
+    BlankRowAnchor(a1, a2)
   elseif a1 == L_CARD or a1 == L_FACE or a1 == L_TAG or a1 == L_UI then
     Kit.hide_off_screen(a1, a2)                -- DrawAll draws what is used when the anchor opens
   elseif a1 == L_GUIDE_LINE then
@@ -324,7 +305,7 @@ function OnOpenLayer(a1, a2)
     Ptr.reset()
     ready = true
     if funcLuaCommand(C.FADE_DONE) then
-      funcLuaCommand(C.FADE, 0, 0.3)
+      funcLuaCommand(VRFW.commands.FADE, 0, 0.3)
     end
   elseif a1 == L_GUIDE_LINE then
     UpdateGuideLine()
@@ -332,7 +313,7 @@ function OnOpenLayer(a1, a2)
 end
 
 local function DecideFocus(a1, a2)
-  if vrfw_co ~= nil or not ready or open_guard > 0 or Ptr.owns() then
+  if vrfw_co ~= nil or not ready or not open_guard:over() or Ptr.owns() then
     return                      -- a pointer click is the pointer's (PollPointer)
   end
   StartCo(Decide)
@@ -369,7 +350,7 @@ function OnEnter(a1, a2)
 end
 
 function OnBack(a1)
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return 1
   end
   funcLuaCommand(C.SE, SE_BACK)
@@ -377,25 +358,12 @@ function OnBack(a1)
   return 1
 end
 
--- frame-calls: own screen: polls the pointer each Step (no engine input event yet); everything else runs on events.
+-- frame-calls: own screen: the pointer is read only in a frame with input news (VRFW.pointer); everything else runs on
+-- events.
 function Step()
-  if vrfw_co ~= nil then
-    if coroutine.status(vrfw_co) == "dead" then
-      vrfw_co = nil
-    else
-      local ok, err = coroutine.resume(vrfw_co)
-      if not ok then
-        PRINT("inarogue_coach_menu: " .. tostring(err))
-        Log("error", tostring(err))
-        vrfw_co = nil
-        VRFW.menu_input.set(MENU, true)
-      elseif coroutine.status(vrfw_co) == "dead" then
-        vrfw_co = nil
-      end
-    end
-  end
-  if ready and open_guard > 0 then
-    open_guard = open_guard - 1
+  ResumeCo("inarogue_coach_menu")
+  if ready then
+    open_guard:start()
   end
   if ready then
     PollPointer()

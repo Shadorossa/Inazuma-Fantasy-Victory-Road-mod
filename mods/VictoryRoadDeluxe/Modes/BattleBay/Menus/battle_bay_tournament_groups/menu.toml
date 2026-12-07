@@ -1,6 +1,9 @@
 type = "VRFW.Menu"
 schema = 2
 
+# The overlay's layers below join the top menu's layer group with the default flags: the menu opens and closes them,
+# the graft keeps them hidden until it draws them (VRFW.paint.hidden). Opened by hand outside the group, an open one was
+# outside the menu's close and held it closing for ever (docs/framework/paint.md §5).
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
 resources = [
@@ -12,40 +15,40 @@ resources = [
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "vroad01_00_background", object = "vroad01_00_background", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+add_layer = { name = "vroad01_00_background", object = "vroad01_00_background", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "bb_stadium_top_menu" }] }
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "vroad04_01_p1_bg", object = "vroad04_01_p1_bg", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+add_layer = { name = "vroad04_01_p1_bg", object = "vroad04_01_p1_bg", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "bb_stadium_top_menu" }] }
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_line", object = "victoryroaddeluxe_battle_bay_tournament_line", count = 330, align = [1, 8], scale = 0.20000000298023224, after = "vroad04_01_p1_bg", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "vroad04_01_p1_bg" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_line", object = "victoryroaddeluxe_battle_bay_tournament_line", count = 330, align = [1, 8], scale = 0.20000000298023224, after = "vroad04_01_p1_bg", groups = [{ group = "bb_stadium_top_menu", after = "vroad04_01_p1_bg" }] }
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_row_l", object = "victoryroaddeluxe_battle_bay_tournament_row_l", count = 33, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_line", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_line" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_row_l", object = "victoryroaddeluxe_battle_bay_tournament_row_l", count = 33, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_line", groups = [{ group = "bb_stadium_top_menu", after = "victoryroaddeluxe_battle_bay_tournament_line" }] }
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_row_r", object = "victoryroaddeluxe_battle_bay_tournament_row_r", count = 32, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_l", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_row_l" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_row_r", object = "victoryroaddeluxe_battle_bay_tournament_row_r", count = 32, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_l", groups = [{ group = "bb_stadium_top_menu", after = "victoryroaddeluxe_battle_bay_tournament_row_l" }] }
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_txt", object = "victoryroaddeluxe_battle_bay_tournament_txt", count = 4, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_r", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_row_r" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_txt", object = "victoryroaddeluxe_battle_bay_tournament_txt", count = 4, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_r", groups = [{ group = "bb_stadium_top_menu", after = "victoryroaddeluxe_battle_bay_tournament_row_r" }] }
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_icon", object = "victoryroaddeluxe_battle_bay_tournament_icon", count = 1, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_txt", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_txt" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_icon", object = "victoryroaddeluxe_battle_bay_tournament_icon", count = 1, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_txt", groups = [{ group = "bb_stadium_top_menu", after = "victoryroaddeluxe_battle_bay_tournament_txt" }] }
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_box", object = "victoryroaddeluxe_battle_bay_tournament_box", count = 36, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_r", groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_row_r" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_box", object = "victoryroaddeluxe_battle_bay_tournament_box", count = 36, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_tournament_row_r", groups = [{ group = "bb_stadium_top_menu", after = "victoryroaddeluxe_battle_bay_tournament_row_r" }] }
 
 # the input anchor (off screen, as the Draft's victoryroaddeluxe_battle_bay_draft_anchor): its own focus group, keys -> the graft
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_anchor", object = "cmn03_05_cmn_button_b_graphic_text", count = 1, groups = [{ group = "bb_stadium_top_menu", flags = [0, 0, 0, 0, 1, 0] }], focus = {} }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_anchor", object = "cmn03_05_cmn_button_b_graphic_text", count = 1, groups = [{ group = "bb_stadium_top_menu" }], focus = {} }
 
 [[VRFW.MenuPatch]]
 menu = "bb_stadium_top_menu"
@@ -69,34 +72,38 @@ menu = "sub_window"
 layer = "win05_08_sub_list_item_lr"
 count = 4  # the league's options panel has the most rows
 
+# The 3- and 4-row window copies open and close with the sub window (default group flags); the draft graft's
+# sub_window.lua shows the one the open panel needs and keeps them hidden otherwise (VRFW.paint.hidden).
 [[VRFW.MenuPatch]]
 menu = "sub_window"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_opts_locator", object = "victoryroaddeluxe_battle_bay_tournament_opts_locator", count = 1, scale = 1, after = "win05_17_sub_list_locator_lr", groups = [{ group = "sub_window_group", flags = [0, 0, 0, 0, 1, 0], after = "win05_17_sub_list_locator_lr" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_opts_locator", object = "victoryroaddeluxe_battle_bay_tournament_opts_locator", count = 1, scale = 1, after = "win05_17_sub_list_locator_lr", groups = [{ group = "sub_window_group", after = "win05_17_sub_list_locator_lr" }] }
 
 [[VRFW.MenuPatch]]
 menu = "sub_window"
-add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_opts4_locator", object = "victoryroaddeluxe_battle_bay_tournament_opts4_locator", count = 1, scale = 1, after = "victoryroaddeluxe_battle_bay_tournament_opts_locator", groups = [{ group = "sub_window_group", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_tournament_opts_locator" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_tournament_opts4_locator", object = "victoryroaddeluxe_battle_bay_tournament_opts4_locator", count = 1, scale = 1, after = "victoryroaddeluxe_battle_bay_tournament_opts_locator", groups = [{ group = "sub_window_group", after = "victoryroaddeluxe_battle_bay_tournament_opts_locator" }] }
 
+# The Campaign grid's pick row (mode_bg / mode_pill / mode_txt) and the pick marks and numbers open and close with the
+# grid (default group flags) and are hidden at their setup until the tournament graft draws them (mode.lua, grid.lua).
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_mode_bg", object = "victoryroaddeluxe_battle_bay_mode_bg", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0] }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_mode_bg", object = "victoryroaddeluxe_battle_bay_mode_bg", count = 1, align = [1, 8], scale = 0.20000000298023224, groups = [{ group = "enjoy_team_select_menu_campaign" }] }
 resources = ["#/menu/220_img/victoryroaddeluxe_battle_bay_mode_art/victoryroaddeluxe_battle_bay_mode_art.g4tx"]
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_mode_pill", object = "victoryroaddeluxe_battle_bay_mode_pill", count = 3, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_mode_bg", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_mode_bg" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_mode_pill", object = "victoryroaddeluxe_battle_bay_mode_pill", count = 3, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_mode_bg", groups = [{ group = "enjoy_team_select_menu_campaign", after = "victoryroaddeluxe_battle_bay_mode_bg" }] }
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_mode_txt", object = "team00_40_change_page_guide", count = 4, after = "victoryroaddeluxe_battle_bay_mode_pill", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_mode_pill" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_mode_txt", object = "team00_40_change_page_guide", count = 4, after = "victoryroaddeluxe_battle_bay_mode_pill", groups = [{ group = "enjoy_team_select_menu_campaign", after = "victoryroaddeluxe_battle_bay_mode_pill" }] }
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_pick_mark", object = "victoryroaddeluxe_battle_bay_pick_mark", count = 40, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_mode_txt", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_mode_txt" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_pick_mark", object = "victoryroaddeluxe_battle_bay_pick_mark", count = 40, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_battle_bay_mode_txt", groups = [{ group = "enjoy_team_select_menu_campaign", after = "victoryroaddeluxe_battle_bay_mode_txt" }] }
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "victoryroaddeluxe_battle_bay_pick_number", object = "team00_40_change_page_guide", count = 40, after = "victoryroaddeluxe_battle_bay_pick_mark", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_battle_bay_pick_mark" }] }
+add_layer = { name = "victoryroaddeluxe_battle_bay_pick_number", object = "team00_40_change_page_guide", count = 40, after = "victoryroaddeluxe_battle_bay_pick_mark", groups = [{ group = "enjoy_team_select_menu_campaign", after = "victoryroaddeluxe_battle_bay_pick_mark" }] }
 
 [[VRFW.MenuPatch]]
 menu = "fade_menu_encount_campaign"
@@ -403,6 +410,12 @@ scale = [728.0, 501.0, 1.0]
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
 from = "common/menu/10_win/win05/win05_17/win05_17.g4pkm"
+
+# the 4-row window sits 121 px higher than the retail one (y up), so its start button stays on screen
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "win05_17_output"
+offset = [0.0, 121.0, 0.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"

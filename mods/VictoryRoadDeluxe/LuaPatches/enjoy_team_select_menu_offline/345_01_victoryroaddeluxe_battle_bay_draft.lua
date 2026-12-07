@@ -250,7 +250,8 @@ VictoryRoadDeluxe.battle_bay_draft = {
   FN_RIGHT = 2470498779,
   FN_KIT_PREVIOUS = 1111739402, -- L1 on the anchor
   FN_KIT_NEXT = 2766368982, -- R1 on the anchor
-  FN_TACTIC = 2201267501, -- X on the anchor: the next special tactic's pack
+  FN_AUTO = 3999219851, -- Select on the anchor (CMD_FUNC2): pick the open places automatically
+  AUTO = 493324173,
   GUIDE = 618184632,
   GUIDE_TEXT = 378156699,
   CURSOR = 2296367164,
@@ -312,6 +313,8 @@ VictoryRoadDeluxe.battle_bay_draft = {
   TXT_START = 2842006691,
   TXT_START_MATCH = 2436672215, -- the free match's question
   TXT_QUIT_ASK = 1805615234,
+  TXT_AUTO_ASK = 3210479231,
+  TXT_AUTO_KEY = 1575634742,
   TXT_PICK_ONE = 1445607810,
   SE_NG = 2086672038,
   TXT_KEYS = 2869272134,
@@ -396,8 +399,8 @@ VictoryRoadDeluxe.battle_bay_draft_pack = {
   STYLE_TITLE = 3945487540 --[[left aligned white: the round's title on the navy header]],
   TXT_SKIP = 3803392241,
   -- commands
-  VISIBLE = 711242136, POS = 1389957207, SCALE = 3778714801, SPRITE = 558735651, PRIM_COLOR = 855211291,
-  PRIM_ALPHA = 2219773080, TEXT = 1083631230, TEXT_VISIBLE = 1505208242, TEXT_STYLE = 2333948100,
+  VISIBLE = 711242136, POS = 1389957207, SCALE = 3778714801, SPRITE = VRFW.commands.SET_SPRITE, PRIM_COLOR = 855211291,
+  PRIM_ALPHA = 2219773080, TEXT = 1083631230, TEXT_VISIBLE = 1505208242, TEXT_STYLE = VRFW.commands.TEXT_STYLE,
   TEXT_ALPHA = 1126837159, MODEL_ALPHA = 4231609516, PRIO = 1491630496, CHARA_INFO = 4060384944, SE = 1917805374,
   -- Layout of the row under a card.
   N_CREST = 5, CREST_PX = 68, CREST_CX = 78, CREST_PAINT = "VictoryRoadDeluxe.battle_bay_draft_pack_crest",
@@ -463,12 +466,8 @@ function VictoryRoadDeluxe.battle_bay_draft_log(...)
   VictoryRoadDeluxe.battle_bay_draft_logger()(...)
 end
 
-function VictoryRoadDeluxe.battle_bay_draft_text(id, fallback)
-  local s = funcLuaCommand(4074371074, id)
-  if type(s) ~= "string" or s == "" then
-    return fallback or ""
-  end
-  return s
+function VictoryRoadDeluxe.battle_bay_draft_text(id)
+  return VRFW.host.text(id)
 end
 
 -- Reads the state of the draft script.
@@ -537,7 +536,7 @@ end
 -- Closes the team panel when it is open, since it holds the picker's 3D character.
 function VictoryRoadDeluxe.battle_bay_draft_team_panel_close()
   local B = VictoryRoadDeluxe.battle_bay_draft
-  if funcLuaMenuCommand(2640875187, B.TEAMINFO, 0) == true then
+  if VRFW.host.layers.open(B.TEAMINFO, 0) == true then
     funcLuaMenuCommand(1273612389, B.TEAMINFO)
     return true
   end
@@ -604,8 +603,12 @@ function VictoryRoadDeluxe.battle_bay_draft_show_guide()
   if B.mode == "pitch" then
     -- Clears the controls guide because the board has none.
     VRFW.footer_prompts.set(nil, B.MENU, {}, {guide = B.GUIDE, declared = false})
+    local auto = ""
+    if VictoryRoadDeluxe.battle_bay_draft_filled() < #B.slots then
+      auto = VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_AUTO_KEY) .. "   "
+    end
     VictoryRoadDeluxe.battle_bay_draft_guide(string.format("Draft %d/%d   ", VictoryRoadDeluxe.battle_bay_draft_filled(), #B.slots)
-      .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SIDE_KEYS))
+      .. auto .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SIDE_KEYS))
   elseif B.mode == "cands" then
     local rec = B.slots[B.k + 1]
     VictoryRoadDeluxe.battle_bay_draft_guide(head .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_POS[rec and rec.pos or 0]) .. ": " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PLAYER))
@@ -614,7 +617,7 @@ function VictoryRoadDeluxe.battle_bay_draft_show_guide()
   elseif B.mode == "start" then
     VictoryRoadDeluxe.battle_bay_draft_guide(VictoryRoadDeluxe.battle_bay_draft_text(VictoryRoadDeluxe.battle_bay_draft_free() and B.TXT_START_MATCH or B.TXT_START) .. "   " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_KEYS)
       .. "   " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SIDE_KEYS))
-  elseif B.mode == "quit" then
+  elseif B.mode == "quit" or B.mode == "auto" then
     VictoryRoadDeluxe.battle_bay_draft_guide(head .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SLOT))
   end
 end
@@ -1144,7 +1147,7 @@ function VictoryRoadDeluxe.battle_bay_draft_cursor()
       return
     end
     layer, i, n = B.CARD, B.csel, B.N_CANDS
-  elseif B.mode == "pitch" or B.mode == "start" or B.mode == "quit" then
+  elseif B.mode == "pitch" or B.mode == "start" or B.mode == "quit" or B.mode == "auto" then
     local w = B.where[B.sel]
     if w == nil then
       return
@@ -1639,7 +1642,7 @@ function VictoryRoadDeluxe.battle_bay_draft_decide()
   elseif B.mode == "start" then
     VictoryRoadDeluxe.battle_bay_draft_finish()
     return
-  elseif B.mode == "quit" then
+  elseif B.mode == "quit" or B.mode == "auto" then
     return
   end
   funcLuaCommand(1917805374, 4235359837 --[[decide]])
@@ -1669,7 +1672,7 @@ function VictoryRoadDeluxe.battle_bay_draft_back()
     VictoryRoadDeluxe.battle_bay_draft_guide(VictoryRoadDeluxe.battle_bay_draft_text(what) .. ": " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PICK_ONE))
     VictoryRoadDeluxe.battle_bay_draft_log("pick open: back refused", B.mode, B.k, B.tslot)
     return
-  elseif B.mode == "quit" then
+  elseif B.mode == "quit" or B.mode == "auto" then
     return
   elseif B.mode == "pitch" then
     VictoryRoadDeluxe.battle_bay_draft_quit_open(nil)
@@ -1729,6 +1732,79 @@ function VictoryRoadDeluxe.battle_bay_draft_quit_step()
   VictoryRoadDeluxe.battle_bay_draft_show_guide()
 end
 
+-- Select on the pitch while places are open: the question «pick the remaining players automatically?»
+function VictoryRoadDeluxe.battle_bay_draft_auto_key()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  if B.mode ~= "pitch" or B.pk ~= nil or VictoryRoadDeluxe.battle_bay_draft_filled() >= #B.slots then
+    funcLuaCommand(1917805374, B.SE_NG)
+    return
+  end
+  B.mode = "auto"
+  funcLuaCommand(1917805374, 4235359837 --[[decide]])
+  B.autoCo = coroutine.create(VictoryRoadDeluxe.battle_bay_draft_auto_ask)
+  VictoryRoadDeluxe.battle_bay_draft_auto_step()
+end
+
+function VictoryRoadDeluxe.battle_bay_draft_auto_ask()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  funcLuaMenuCommand(1558704558, B.MENU, false)
+  local yes = VRFW.question.ask(VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_AUTO_ASK),
+    {on_open = function() funcLuaCommand(2529383714, 1) end}) -- the cursor starts on No
+  funcLuaMenuCommand(1558704558, B.MENU, true)
+  return yes
+end
+
+-- Step while the question is open; Yes fills every open place by the script's rule, No leaves the pitch as it was.
+function VictoryRoadDeluxe.battle_bay_draft_auto_step()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  if B.autoCo == nil then
+    return
+  end
+  local ok, yes = coroutine.resume(B.autoCo)
+  if ok and coroutine.status(B.autoCo) ~= "dead" then
+    return
+  end
+  B.autoCo = nil
+  if not ok then
+    VictoryRoadDeluxe.battle_bay_draft_log("auto window error", tostring(yes))
+    VRFW.host.try_menu_command(1558704558, B.MENU, true)
+    yes = false
+  end
+  if B.mode ~= "auto" then
+    return
+  end
+  B.mode = "pitch"
+  if yes == true then
+    VictoryRoadDeluxe.battle_bay_draft_auto_fill()
+  end
+  VictoryRoadDeluxe.battle_bay_draft_cursor()
+  VictoryRoadDeluxe.battle_bay_draft_show_guide()
+end
+
+-- the script picks every open place; the places it filled are drawn, then the tactics' packs or Start follow
+function VictoryRoadDeluxe.battle_bay_draft_auto_fill()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  local ok, fin = funcLuaCommand(B.AUTO)
+  if ok ~= true then
+    VictoryRoadDeluxe.battle_bay_draft_log("automatic picks refused by the script")
+    funcLuaCommand(1917805374, B.SE_NG)
+    return
+  end
+  for k = 0, #B.slots - 1 do
+    local q = table.pack(funcLuaCommand(B.SLOT_INFO, k))
+    local rec = B.slots[k + 1]
+    if q[1] == true and type(q[6]) == "number" and q[6] ~= rec.param then
+      rec.param = q[6]
+      VictoryRoadDeluxe.battle_bay_draft_draw_slot(k)
+    end
+  end
+  VictoryRoadDeluxe.battle_bay_draft_log("automatic picks:", VictoryRoadDeluxe.battle_bay_draft_filled(), "of", #B.slots)
+  if fin == true then
+    B.nextTactic = VictoryRoadDeluxe.battle_bay_draft_tactic_next() ~= nil
+    B.mode = B.nextTactic and "pitch" or "start"
+  end
+end
+
 -- Leaves the Draft screen.
 function VictoryRoadDeluxe.battle_bay_draft_exit(abandon)
   local B = VictoryRoadDeluxe.battle_bay_draft
@@ -1774,7 +1850,7 @@ function VictoryRoadDeluxe.battle_bay_draft_step()
           pcall(VictoryRoadDeluxe.battle_bay_draft_draw_candidate, i) -- the plain cards at the pack's spots (no pack)
         end
       elseif B.mode == "tactics" then
-        B.mode, B.cands = "pitch", {} -- no tactic pack: X opens it again
+        B.mode, B.cands = "pitch", {} -- no tactic pack: Enter or a click on the plates opens it again
         pcall(VictoryRoadDeluxe.battle_bay_draft_show_guide)
       end
       pcall(VictoryRoadDeluxe.battle_bay_draft_cursor)
@@ -1786,6 +1862,9 @@ function VictoryRoadDeluxe.battle_bay_draft_step()
   end
   if B.quitCo ~= nil then
     VictoryRoadDeluxe.battle_bay_draft_quit_step()
+  end
+  if B.autoCo ~= nil then
+    VictoryRoadDeluxe.battle_bay_draft_auto_step()
   end
   if B.filterCo ~= nil then
     VictoryRoadDeluxe.battle_bay_draft_filters_step()
@@ -2250,12 +2329,18 @@ end
 VRFW.pointer = VRFW.pointer or {}
 --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst), position, at, poll and reset.
 VRFW.pointer.new = VRFW.pointer.new or function()
-  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, prev = {}, edge_t = 0, REPEAT = 10}
+  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+    news = nil, news_zones = nil}
   local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
   local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
   local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
+  local function News()
+    local news = VRFW.input_news
+    return news ~= nil and news.version() or nil
+  end
   local function M(cmd, ...)
     local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
     if ok then return a, b end
@@ -2318,25 +2403,53 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   end
   --- Clears the hovered zone.
   function P.forget()
-    P.hot = nil
+    P.hot, P.hot_zone = nil, nil
   end
   --- Hands the cursor to the keys for this frame: pointer off, hover cleared, position remembered.
   function P.key_step()
-    P.on, P.hot = false, nil
+    P.on, P.hot, P.hot_zone = false, nil, nil
+    local news = News()
+    if news ~= nil and news == P.news then return end   -- the pointer has not moved since it was read
+    P.news = news
     local x, y = P.position()
     if x ~= nil then P.x, P.y = x, y end
   end
   --- Clears the zones, the hover and the edge state, and remembers the pointer position.
   function P.reset()
-    P.zones, P.on, P.hot, P.prev, P.edge_t = {}, false, nil, {}, 0
+    P.zones, P.on, P.hot, P.hot_zone, P.prev, P.edge_beat = {}, false, nil, nil, {}, nil
+    P.news, P.news_zones = nil, nil
     P.x, P.y = P.position()
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
     end
   end
-  --- One frame of pointer input; answers this frame's event table.
+  -- An edge zone under the pointer gives its edge at once, then every REPEAT frames' time at 60 fps (VRFW.key_repeat:
+  -- real time, the same pace at any frame rate).
+  local function EdgeRepeat(ev, z)
+    local edge = z ~= nil and z.edge or nil
+    if P.edge_beat == nil then
+      local R = VRFW.key_repeat
+      P.edge_beat = R.new(R.frames_ms(P.REPEAT), R.frames_ms(P.REPEAT))
+    end
+    if P.edge_beat:beat(edge ~= nil and z or nil, true) ~= nil then
+      ev.edge = edge
+    end
+  end
+  -- A frame with no input news and the same zones: no key, click or move to read; the hover stays, an edge zone repeats.
+  local function quiet()
+    local ev = {changed = false, hot = P.hot}
+    local z = P.hot_zone
+    EdgeRepeat(ev, z)
+    return ev
+  end
+  --- One frame of pointer input; answers this frame's event table. The keys and the pointer are read only in a frame with input news (VRFW.input_news) or new zones; a quiet frame answers the kept hover.
   function P.poll()
+    local news = News()
+    if news ~= nil and news == P.news and P.news_zones == #P.zones then
+      return quiet()
+    end
+    P.news, P.news_zones = news, #P.zones
     local ev = {}
     local x, y = P.position()
     if x ~= nil then
@@ -2366,7 +2479,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     local z = P.on and P.at() or nil
     local id = z and z.id or nil
     ev.changed = id ~= P.hot
-    P.hot, ev.hot = id, id
+    P.hot, P.hot_zone, ev.hot = id, z, id
     if z ~= nil and (ev.moved or left) then
       ev.hover = id
     end
@@ -2388,14 +2501,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     elseif In(W_UP) then
       ev.wheel = -1
     end
-    if z ~= nil and z.edge ~= nil then
-      P.edge_t = P.edge_t - 1
-      if P.edge_t <= 0 then
-        ev.edge, P.edge_t = z.edge, P.REPEAT
-      end
-    else
-      P.edge_t = 0
-    end
+    EdgeRepeat(ev, z)
     return ev
   end
   return P
@@ -2574,6 +2680,16 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_look()
     for i = 1, g[2] do
       P.rarity_glow[i] = g[i + 2]
     end
+  end
+  -- part 3: the crc32 of each pick kind whose cards show their name under them ([config.draft.pack] captions)
+  local cap = table.pack(VRFW.host.command(P.CMD, 3))
+  if cap[1] == true then
+    P.captions = {}
+    for i = 2, cap.n do
+      P.captions[VRFW.ids.unsigned(cap[i])] = true -- the command answer may come back signed
+    end
+  else
+    VictoryRoadDeluxe.battle_bay_draft_log("pack look: every pick kind shows its names (no CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_PACK answer for part 3)")
   end
   VictoryRoadDeluxe.battle_bay_draft_log("pack look", P.intro, P.flip, P.gap, P.dim, P.scale, P.spacing, P.shine, #P.rarity_glow)
 end
@@ -2957,13 +3073,15 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_open(kind, cards, title)
   end
   local n = #cards
   local tactic = kind == "tactic"
+  -- the name under each card only for the kinds [config.draft.pack] captions lists (a tactic plate writes its own name)
+  local caption = P.captions == nil or P.captions[VRFW.ids.unsigned(VRFW.crc32(kind))] == true
   local pk = {kind = kind, cards = {}, order = {}, f = 0, phase = "anim", texts = {}, best = nil, n = n, title = title,
               w = tactic and P.TACTIC_W or P.CARD_W, h = tactic and P.TACTIC_H or P.CARD_H,
               s = tactic and math.min(P.scale, (P.spacing - P.ROW_MARGIN) / P.TACTIC_W) or P.scale}
   B.pk = pk
   for i = 0, n - 1 do
     local src = cards[i + 1]
-    local c = {i = i, param = src.param, pos = src.pos, team = src.team, rarity = src.rarity or 0, name = src.name or "",
+    local c = {i = i, param = src.param, pos = src.pos, team = src.team, rarity = src.rarity or 0, name = caption and src.name or "",
                state = nil}
     pk.cards[i + 1] = c
     local cx, cy = VictoryRoadDeluxe.battle_bay_draft_pack_spot(i, n)
@@ -3348,7 +3466,8 @@ end
 
 -- ===== EVT victoryroaddeluxe_battle_bay_draft loadout BEGIN =====
 -- The Draft screen's loadout, left of the pitch: the retail kit unit (team00_13; L1 / R1 change the kit among the kits the
--- player owns) and the special tactic plates (soccer08_12), drafted after the players from their own packs (X).
+-- player owns) and the special tactic plates (soccer08_12), drafted after the players from their own packs (Enter on the
+-- pitch, a click on the plates).
 VictoryRoadDeluxe.battle_bay_draft_side = {
   LOADOUT = 3710878308,
   KITS = 1944543666,
@@ -3702,7 +3821,7 @@ function VictoryRoadDeluxe.battle_bay_draft_tactic_open(slot)
   return true
 end
 
--- X: the next tactic slot's pack, once every player is drafted.
+-- A click on the tactic plates: the next tactic slot's pack, once every player is drafted (Enter on the pitch does the same).
 function VictoryRoadDeluxe.battle_bay_draft_tactic_key()
   local B = VictoryRoadDeluxe.battle_bay_draft
   if B.mode ~= "pitch" and B.mode ~= "start" then
@@ -3757,7 +3876,7 @@ end
 -- Step: the next tactic pack opens once the last one's card has landed.
 function VictoryRoadDeluxe.battle_bay_draft_side_step()
   local B = VictoryRoadDeluxe.battle_bay_draft
-  if B.nextTactic and B.pk == nil and B.mode == "pitch" and B.quitCo == nil then
+  if B.nextTactic and B.pk == nil and B.mode == "pitch" and B.quitCo == nil and B.autoCo == nil then
     B.nextTactic = false
     local slot = VictoryRoadDeluxe.battle_bay_draft_tactic_next()
     if slot ~= nil and VictoryRoadDeluxe.battle_bay_draft_filled() >= #B.slots
@@ -3964,14 +4083,16 @@ do
       -- The formation cannot be changed once chosen.
       return 1
     end
-    if B.mode ~= nil and (a1 == B.FN_KIT_PREVIOUS or a1 == B.FN_KIT_NEXT or a1 == B.FN_TACTIC) then
+    if B.mode ~= nil and a1 == B.FN_AUTO then
+      local ok, err = pcall(VictoryRoadDeluxe.battle_bay_draft_auto_key)
+      if not ok then
+        VictoryRoadDeluxe.battle_bay_draft_log("auto key error", tostring(err))
+      end
+      return 1
+    end
+    if B.mode ~= nil and (a1 == B.FN_KIT_PREVIOUS or a1 == B.FN_KIT_NEXT) then
       if B.mode == "pitch" or B.mode == "start" then
-        local ok, err
-        if a1 == B.FN_TACTIC then
-          ok, err = pcall(VictoryRoadDeluxe.battle_bay_draft_tactic_key)
-        else
-          ok, err = pcall(VictoryRoadDeluxe.battle_bay_draft_kit_cycle, a1 == B.FN_KIT_NEXT and 1 or -1)
-        end
+        local ok, err = pcall(VictoryRoadDeluxe.battle_bay_draft_kit_cycle, a1 == B.FN_KIT_NEXT and 1 or -1)
         if not ok then
           VictoryRoadDeluxe.battle_bay_draft_log("loadout key error", tostring(err))
         end

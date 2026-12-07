@@ -3,7 +3,7 @@
 -- The item picker of the equipment screen: tells the screen's item card which item is hovered and its L2 / R2.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.item_card_list = VictoryRoadDeluxe.item_card_list or {EVENT = "VictoryRoadDeluxe.ItemCardHover",
-  PAGE_EVENT = "VictoryRoadDeluxe.ItemCardPage", CHECK_INPUT = 4265778440,
+  PAGE_EVENT = "VictoryRoadDeluxe.ItemCardPage", STEM = "equip_menu_list",
   MENU_EXISTS = 264888438, POPUPS = {4116121052, 968210065},
   CTRLS = {1332654303, 2748927068},
   KEY_BACK = 1970176280, KEY_FORWARD = 2704260807}
@@ -11,11 +11,8 @@ VictoryRoadDeluxe.item_card_list = VictoryRoadDeluxe.item_card_list or {EVENT = 
 ;(function()
   local L = VictoryRoadDeluxe.item_card_list
 
-  -- The picker's loader.log lines (VRFW.logger, made at the first line).
-  local function Log(...)
-    L.logger = L.logger or VRFW.logger.new("VictoryRoadDeluxe")
-    L.logger(...)
-  end
+  -- The picker's loader.log lines (VRFW.logger).
+  local Log = VRFW.logger.new("VictoryRoadDeluxe")
 
   -- Sends the hovered item (0 = none, -1 = the picker closed) to the screen's item card.
   function L.tell(item)
@@ -29,13 +26,9 @@ VictoryRoadDeluxe.item_card_list = VictoryRoadDeluxe.item_card_list or {EVENT = 
     end
   end
 
+  -- True while menu input `key` is on (asked only in a frame with input news, VRFW.input_news.down).
   function L.pressed(key)
-    for _, ctrl in ipairs(L.CTRLS) do
-      if VRFW.host.command(L.CHECK_INPUT, ctrl, key) == true then
-        return true
-      end
-    end
-    return false
+    return VRFW.input_news.down(key, L.CTRLS)
   end
 
   -- The frame's L2 / R2 while an item is hovered, unless one of the picker's windows is over it.
@@ -48,7 +41,7 @@ VictoryRoadDeluxe.item_card_list = VictoryRoadDeluxe.item_card_list or {EVENT = 
       return
     end
     for _, menu in ipairs(L.POPUPS) do
-      if VRFW.host.command(L.MENU_EXISTS, menu) == true then
+      if VRFW.menu.presence.ask(L.MENU_EXISTS, menu) then
         return
       end
     end
@@ -59,46 +52,29 @@ VictoryRoadDeluxe.item_card_list = VictoryRoadDeluxe.item_card_list or {EVENT = 
 
   if not L.wrapped then
     L.wrapped = true
-    -- frame-calls: reads the L2 / R2 keys only while an item is hovered (no engine input event yet); the popup checks and the page event run only on a press
-    VRFW.host.wrap("PreStep", function(orig)
-      return function(...)
-        local r = table.pack(orig(...))
-        L.page_input()
-        return table.unpack(r, 1, r.n)
+    -- frame-calls: reads the L2 / R2 keys only while an item is hovered and only in a frame with input news; the popup checks and the page event run only on a press
+    local function after(point, fn)
+      VRFW.host.on(L.STEM, point, {id = "VictoryRoadDeluxe.item_card_list_" .. point, phase = "after", fn = fn})
+    end
+    after("PreStep", function()
+      L.page_input()
+    end)
+    after("SetupEquipInfoWindow", function(_, item)
+      L.tell(type(item) == "number" and item or 0)
+    end)
+    after("EquipItem", function(r)
+      if type(r[1]) == "boolean" and L.hover ~= nil and L.hover > 0 then
+        L.tell(L.hover)
       end
     end)
-    VRFW.host.wrap("SetupEquipInfoWindow", function(orig)
-      return function(item, ...)
-        local r = table.pack(orig(item, ...))
-        L.tell(type(item) == "number" and item or 0)
-        return table.unpack(r, 1, r.n)
+    after("SetVisibleEquipInfoWindow", function(_, on)
+      if on ~= true then
+        L.tell(0)
       end
     end)
-    VRFW.host.wrap("EquipItem", function(orig)
-      return function(...)
-        local r = table.pack(orig(...))
-        if type(r[1]) == "boolean" and L.hover ~= nil and L.hover > 0 then
-          L.tell(L.hover)
-        end
-        return table.unpack(r, 1, r.n)
-      end
-    end)
-    VRFW.host.wrap("SetVisibleEquipInfoWindow", function(orig)
-      return function(on, ...)
-        local r = table.pack(orig(on, ...))
-        if on ~= true then
-          L.tell(0)
-        end
-        return table.unpack(r, 1, r.n)
-      end
-    end)
-    VRFW.host.wrap("OnBack", function(orig)
-      return function(...)
-        local r = table.pack(orig(...))
-        L.tell(-1)
-        L.last = nil
-        return table.unpack(r, 1, r.n)
-      end
+    after("OnBack", function()
+      L.tell(-1)
+      L.last = nil
     end)
   end
 end)()

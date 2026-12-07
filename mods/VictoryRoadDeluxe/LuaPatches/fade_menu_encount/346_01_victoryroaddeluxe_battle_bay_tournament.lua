@@ -149,8 +149,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_id(key)
 end
 
 function VictoryRoadDeluxe.battle_bay_tournament_text(key)
-  local t = VRFW.host.command(4074371074, VictoryRoadDeluxe.battle_bay_tournament_id(key))
-  return t or ""
+  return VRFW.host.text("VictoryRoadDeluxe.battle_bay_tournament_" .. key)
 end
 
 -- Text with <VALUE> filled by the retail text value command.

@@ -1,0 +1,17 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of VictoryRoadDeluxe.PlayerCardScout (Features/PlayerCards/PlayerCardScouts.toml): every scout's card, written by the scout_pachangas builder (vrfw data-compile, setting cards_output), never by hand. `vrfw check` validates the file with it and the ModManager draws its forms from it.
+schema = 1
+
+[[add]]
+label = "Player card scouts"
+label_es = "Ojeables de las fichas de jugador"
+doc = "Every scout's card (a character on no team roster), sorted: the drop pool of the player cards. Built by the scout_pachangas builder (Modes/SouthCirrus/DataCompilers/scout_pachangas.toml); read by Features/PlayerCards/Scripts/player_cards.lua."
+doc_es = "La carta de cada ojeable (un personaje que no está en ninguna plantilla), ordenadas: la reserva de las fichas de jugador. Las genera el builder scout_pachangas (Modes/SouthCirrus/DataCompilers/scout_pachangas.toml); las lee Features/PlayerCards/Scripts/player_cards.lua."
+id = "VictoryRoadDeluxe.PlayerCardScout"
+version = 1
+kind_folder = "PlayerCardScouts"
+
+[add.entry.PlayerCardScouts]
+single = true
+doc = "the scouts' cards"
+cards = { type = "ints", required = true, doc = "every scout's card id, sorted" }

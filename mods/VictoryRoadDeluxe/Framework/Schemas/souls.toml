@@ -1,6 +1,6 @@
 type = "VRFW.Framework.DeclSchema"
 read_order = "Spirit"
-# The declaration schemas of the totem data (Techniques/Hypertechniques/Soul, read by Scripts/souls.lua): each totem's SP route and reel
+# The declaration schemas of the totem data (Content/Techniques/Hypertechniques/Soul, read by Scripts/souls.lua): each totem's SP route and reel
 # slots, its level-up cost group, the cost groups and the skill families of the reel. The pace of the level points is
 # [config.totems] of options.toml.
 schema = 1
@@ -37,9 +37,9 @@ doc_es = "Una familia de habilidades de la ruleta de tótem: el mecanismo que us
 
 [add.entry.TotemSkill]
 doc = "one skill family of the reel: what it does (`effect`) and its values per skill level; a later declaration of the same id replaces the earlier one"
-text = { type = "string", required = true, ref = "text_key", doc = "text key of its reel label (VictoryRoadDeluxe.<key>); {level} = the skill level" }
-icon = { type = "string", default = "", doc = "its card icon on the reel: a sprite of the game's team-buff icons (icon_teambuff15); empty = no icon" }
-effect = { type = "string", required = true, values = ["passive", "level_points", "team_stamina", "team_tension", "team_stamina_tension", "untouchable", "knockdown", "none"], doc = "passive: he carries `passive` at the skill level; level_points: his totem's level points × (1 + value / 100); team_stamina: his team's stamina + value % of each player's max (no stamina resource: `fallback`); team_tension: his team's tension + units; team_stamina_tension: both; untouchable: no block battle starts against his shot; knockdown: the nearest opponent's run speed × (1 + value / 100); none: a miss" }
+text = { type = "string", required = true, ref = "text_key", doc = "text key of its reel label (VictoryRoadDeluxe.<key>); {1} = the skill level" }
+icon = { type = "string", default = "", doc = "its card icon on the reel and the match HUD icon of the passive it grants: a sprite of the game's team-buff icons (icon_teambuff15); empty = no icon" }
+effect = { type = "string", required = true, values = ["passive", "level_points", "team_stamina", "team_tension", "team_stamina_tension", "knockdown", "none"], doc = "passive: he carries `passive` at the skill level; level_points: his totem's level points × (1 + value / 100); team_stamina: his team's stamina + value % of each player's max (no stamina resource: `fallback`); team_tension: his team's tension + units; team_stamina_tension: both; knockdown: the nearest opponent's run speed × (1 + value / 100); none: a miss" }
 passive = { type = "string", default = "", ref = "special_passive", doc = "effect passive: a passive declared with grant = true (VictoryRoadDeluxe.totem_reel_shoot_up), granted at the skill level" }
 values = { type = "numbers", default = [], min = -100, max = 1000, doc = "per skill level (level 1 first): the effect's percent" }
 units = { type = "ints", default = [], min = 0, max = 100, doc = "team_tension / team_stamina_tension: tension units per skill level" }

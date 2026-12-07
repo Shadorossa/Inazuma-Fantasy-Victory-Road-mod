@@ -1,0 +1,16 @@
+type = "VRFW.Image"
+# The keeper clearing badge (the move tag bit 8, `keeper_clear`, of the graft victoryroaddeluxe_move_icons): a move
+# that punches the ball away. The game has no badge for it; this one is drawn in the retail icon_sp_sub01..03 style
+# (96 x 96: pastel plate 10..86, a saturated glyph with a thick white edge), orange, an arrow leaving the goal (owner
+# pick D, 2026-12-05). Served in place of icon_common by move_badges.toml beside it.
+schema = 1
+atlas = "#/menu/200_icon/victoryroaddeluxe_move_badges/victoryroaddeluxe_move_badges.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_move_badges"
+size = [96, 96]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_icon_keeper_clear"
+png = "victoryroaddeluxe_icon_keeper_clear.png"
+size = [96, 96]

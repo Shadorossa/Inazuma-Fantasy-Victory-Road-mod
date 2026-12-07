@@ -1,0 +1,14 @@
+type = "VRFW.Menu"
+# The skill moves' prompt in the match HUD (graft victoryroaddeluxe_skill_move_prompt): a copy of the game's «R1 + bolt»
+# guide object (soccer08_19_skill_open_guide) in the command action menu, set up right after the guide. Its icon atlas
+# (icon_teambuff) is already one of the menu's resources. In both layer groups of the menu, as the guide is. Policy:
+# options.toml [config.skill_move_prompt].
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrd_skill_move_prompt"
+from = "soccer08_19_skill_open_guide"
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrd_skill_move_prompt", object = "vrd_skill_move_prompt", count = 1, after = "soccer08_19_skill_open_guide", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }

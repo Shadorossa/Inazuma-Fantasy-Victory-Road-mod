@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11250130"  # Arachne
+
+[edit.moves]
+who00650 = 13  # Devil Ball
+who00420 = 20  # Meteor Shower
+whd01050 = 30  # La Flamme
+whd00540 = 30  # Diabolical Cut
+
+[[edit.cards]]
+id = "c11250130"  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 231, technique = 289, pressure = 215, physical = 165, intelligence = 223, agility = 165, freedom = 180 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11250130"
+tags = ["trickster", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11250130_poisoned_dream"
+blocks = ["ievr_a_when_foul_suffered_by_self", "ievr_a_tension_minus3", "ievr_a_card_c11250130"]
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11250130"
+passive = "c11250130_poisoned_dream"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11250130"
+passive = "signature_c11250130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11250130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Poisoned Dream[C]\\nOn being fouled: rival team tension [CPASSIVE01]-3[C]"
+description.es = "[CPASSIVE01]Sueño envenenado[C]\\nAl recibir falta: tensión del rival [CPASSIVE01]-3[C]"
+description.fr = "[CPASSIVE01]Rêve empoisonné[C]\\nEn subissant une faute :\\ntension de l'équipe adverse [CPASSIVE01]-3[C]"
+description.de = "[CPASSIVE01]Vergifteter Traum[C]\\nBei erlittenem Foul:\\nSpannung des gegnerischen Teams [CPASSIVE01]-3[C]"
+description.it = "[CPASSIVE01]Sogno avvelenato[C]\\nQuando subisce fallo:\\ntensione della squadra avversaria [CPASSIVE01]-3[C]"
+description.pt = "[CPASSIVE01]Sonho Envenenado[C]\\nAo sofrer falta: tensão do time adversário [CPASSIVE01]-3[C]"
+description.ja = "[CPASSIVE01]毒に染まる夢[C]\\nファウルを受けた時：相手チームのテンション[CPASSIVE01]-3[C]"
+description.zh_hans = "[CPASSIVE01]毒梦[C]\\n被犯规时：对方的士气[CPASSIVE01]-3[C]"
+description.zh_hant = "[CPASSIVE01]毒夢[C]\\n被犯規時：對方的士氣[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250130"
+hair = "#2BA5B4"
+face = "#C77454"
+iris = "#9E0436"
+skin = "#C77354"

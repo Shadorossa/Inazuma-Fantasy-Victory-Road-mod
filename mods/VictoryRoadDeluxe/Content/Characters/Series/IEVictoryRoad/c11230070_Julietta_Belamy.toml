@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "julietta_belamy"  # Julietta Belamy
+
+[edit.moves]
+whd00700 = 1  # Dawnrise
+who01040 = 13  # Format Disk
+who00830 = 20  # Fugue Wave
+who00970 = 30  # Transporter Device
+
+[[edit.cards]]
+id = "c11230070"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 190, technique = 190, pressure = 219, physical = 270, intelligence = 255, agility = 201, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11230070"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11230070_first_light_of_the_defense"
+blocks = ["ievr_a_count_gatekeepers_team_max3", "ievr_a_techniquepower_self_block_5", "ievr_a_card_c11230070"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11230070"
+passive = "c11230070_first_light_of_the_defense"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11230070"
+passive = "signature_c11230070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11230070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]First Light of the Defense[C]\\nPer teammate from [CPASSIVE01]Gatekeepers[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Primera luz de la defensa[C]\\nPor cada aliado de [CPASSIVE01]Guardianas[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Première lueur de la défense[C]\\nPar allié de [CPASSIVE01]Gardiens[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Erstes Licht der Verteidigung[C]\\nPro Mitspieler von [CPASSIVE01]Torwächter[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Prima luce della difesa[C]\\nPer ogni alleato di [CPASSIVE01]Guardiani[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Primeira Luz da Defesa[C]\\nPor cada aliado de [CPASSIVE01]Guardiões do Portão[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]守備の第一の光[C]\\nピッチ上の[CPASSIVE01]ゲートキーパーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]防线的第一缕光[C]\\n场上每有1名[CPASSIVE01]守门人[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]防線的第一縷光[C]\\n場上每有1名[CPASSIVE01]守關者[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230070"
+hair = "#24272E"
+face = "#FFE4D3"
+iris = "#D9B1A5"
+skin = "#FFE4D3"

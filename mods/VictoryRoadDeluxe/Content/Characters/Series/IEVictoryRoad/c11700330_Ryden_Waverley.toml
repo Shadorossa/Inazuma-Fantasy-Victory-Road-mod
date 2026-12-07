@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ryden_waverley"  # Ryden Waverley
+
+[edit.moves]
+whs00210 = 13  # Cross Drive
+who00200 = 20  # Heaven's Time
+who00380 = 30  # Aikido
+who00950 = 38  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c11700330"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 244, control = 248, technique = 244, pressure = 173, physical = 211, intelligence = 215, agility = 182, freedom = 140 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700330"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ryden Waverley: Course to the Horizon
+[[edit.embed.add]]
+id = "c11700330_course_to_the_horizon"
+blocks = ["ievr_b_count_surf_club_team_max3", "ievr_b_techniquepower_self_dribble_4", "ievr_b_card_c11700330"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700330"
+passive = "c11700330_course_to_the_horizon"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700330"
+passive = "signature_c11700330"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700330"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Course to the Horizon[C]\\nPer teammate from [CPASSIVE01]Surf Club[C] on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Rumbo al horizonte[C]\\nPor cada aliado de [CPASSIVE01]Club de surf[C] en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Cap sur l'horizon[C]\\nPar allié de [CPASSIVE01]Club de surf[C] sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kurs auf den Horizont[C]\\nPro Mitspieler von [CPASSIVE01]Surfclub[C] auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Rotta verso l'orizzonte[C]\\nPer ogni alleato di [CPASSIVE01]Club di surf[C] in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Rumo ao horizonte[C]\\nPor cada aliado de [CPASSIVE01]Clube de Surfe[C] em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]水平線へ針路[C]\\nピッチ上の[CPASSIVE01]サーフィン部[C]の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]驶向地平线[C]\\n场上每有1名[CPASSIVE01]冲浪社[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]駛向地平線[C]\\n場上每有1名[CPASSIVE01]衝浪社[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700330"
+hair = "#546A78"
+face = "#B3705D"
+iris = "#A99385"
+skin = "#B3705D"

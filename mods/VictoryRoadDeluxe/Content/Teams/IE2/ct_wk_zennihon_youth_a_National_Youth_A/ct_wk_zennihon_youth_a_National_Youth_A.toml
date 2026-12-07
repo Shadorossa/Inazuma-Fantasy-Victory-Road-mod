@@ -1,0 +1,135 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+[[add]]
+id = "ct_wk_zennihon_youth_a"
+based_on = "tm_cro_ie2_2020"
+kit = "rt_slot_5v5_t1_kit"
+level = 70
+series = "IE2"
+roster = "exact"
+name = { all = "National Youth A", es = "Selección Juvenil A", ja = "全日本ユースＡ" }
+short = { all = "National Youth A", es = "Selección Juvenil A", ja = "全日本ユースＡ" }
+emblem = "VictoryRoadDeluxe.ct_wk_zennihon_youth_a"
+
+[[add.member]]  # Kakita Taishou = Crane Kik (GK)
+card = "c02023410"
+number = 1
+
+[[add.member]]  # Makiya Hiroshi = Mark Hillvalley (DF)
+card = "c01001440"
+number = 2
+
+[[add.member]]  # Kousaka Jin = Jim Hillfort (DF)
+card = "c01001230"
+number = 3
+
+[[add.member]]  # Shishiou Kou = Leonard O'Shea (DF)
+card = "c01000650"
+number = 4
+
+[[add.member]]  # Otomura Gakuya = Cadence Soundtown (MF)
+card = "c02024070"
+number = 5
+
+[[add.member]]  # Muteki Hideo = Walter Valiant (MF)
+card = "c01001040"
+number = 6
+
+[[add.member]]  # Demete Yutaka = Jonas Demetrius (FW)
+card = "c01001890"
+number = 7
+
+[[add.member]]  # Megane Kakeru = William Glass (FW)
+card = "c01000120_4"
+number = 8
+
+[[add.member]]  # Fudou Akio = Caleb Stonewall (MF)
+card = "c02023700"
+number = 9
+
+[[add.member]]  # Ichinose Kazuya = Erik Eagle (MF)
+card = "c01010910"
+number = 10
+captain = true
+
+[[add.member]]  # Kiyama Hiroto = Xene (FW)
+card = "c02021510_4"
+number = 11
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_zennihon_youth_a"
+card_moves = 4
+
+# Variant ie2_rika_l01 of this team (joined from ie2_rika_l01_National_Youth_A.toml, 2026-11-29)
+[[add]]
+id = "ie2_rika_l01"
+based_on = "VictoryRoadDeluxe.ct_wk_zennihon_youth_a"
+series = "IE2"
+same_as = "VictoryRoadDeluxe.ct_wk_zennihon_youth_a"
+key = "evt_te_049724"
+
+[[edit]]
+id = "ie2_rika_l01"
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whk00290 = 41, whk00130 = 60, whk00320 = 85 }  # Flame Breath, Wood Chopper, Clone Block
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00100 = 41, whd00320 = 69, whd00180 = 98, whk00230 = 117 }  # Sumo Stomp, Supreme Spin, Harvest, Infinite Wall
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00160 = 41, whd00060 = 41, whd00090 = 67, whs00160 = 100 }  # Afterimage, Spider Web, Shadow Stitch, Clone Shot
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00110 = 41, whd00110 = 41, whk00060 = 80, whs00250 = 106 }  # Super Armadillo, Horn Train, Counter Strike, Run Ball Run
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00410 = 41, who00320 = 73, whd00140 = 80, who00390 = 90 }  # Flame Dance, Bubble Gum, Defence Scan, Mole Shuffle
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00080 = 41, whs00140 = 64, whs00170 = 78 }  # Fake Ball, Comet Shot, Dynamite Shot
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00280 = 41, who00070 = 41, whs00310 = 98 }  # Reflect Buster, Scorching Tackle, Divine Arrows
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00100 = 70, who00130 = 115, whs00900 = 139 }  # Black Magic, Attack Scan, God Break
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00870 = 41, who00350 = 41, whd00020 = 41 }  # Triple Boost, Foul Offence 2, Killer Slide
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00130 = 41, who00040 = 58, whd00410 = 70, whs00410 = 87 }  # Spinning Shot, Illusory Ball, Flame Dance, The Phoenix
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00510 = 41, whs00810 = 75, whd00290 = 81, who00430 = 102 }  # Meteor Blade, Supernova, Photon Crash, Southern Cross

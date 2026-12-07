@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_430"  # index number 430, retail row c11500910
+template = "stan_proud"
+icon = "c11500910"
+row = "c91500910"
+voice = "none"
+
+[add.base_row]
+name_text = 0x76E755B0
+short_name_text = 0x76D3F53C
+upper_name_text = 0x45544BB7
+model = "c11500910"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_430_card"
+from = "c01000030"
+rank = 3
+element = "mountain"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500910"  # npc_face_430
+hair = "#355F49"
+face = "#E4A77B"
+iris = "#2C2B26"
+skin = "#E4A77A"
+zones = { face = "c11500910_face.png" }
+
+# Jack Wallside: own stats and own passive Wallside Stand (owner 2026-12-03): in his own half: his block power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_430"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_430_card"
+growth = "normal"
+stats = { kick = 78, control = 211, technique = 213, pressure = 273, physical = 256, intelligence = 320, agility = 193, freedom = 139 }  # own stats: the VRD stats of its template card c01000030 with its own shift (+8 physical, +8 pressure, -8 agility, -8 technique)
+
+[edit.passive]
+id = "wallside_stand"
+name.en = "Wallside Stand"
+name.es = "Firmes junto al muro"
+name.fr = "Tenir le mur"
+name.de = "Am Wall stehen"
+name.it = "Saldo sul muro"
+name.pt = "Firme junto ao muro"
+name.ja = "壁際の踏ん張り"
+name.zh_hans = "墙边坚守"
+name.zh_hant = "牆邊堅守"
+icon = "VictoryRoadDeluxe.passive_block_self_zone"
+when = "own_half"
+block_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_430"
+tags = ["wall"]

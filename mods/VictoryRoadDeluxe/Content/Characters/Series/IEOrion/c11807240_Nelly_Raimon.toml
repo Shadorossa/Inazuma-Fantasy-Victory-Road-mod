@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11807240"  # Nelly Raimon
+celebrations = ["VictoryRoadDeluxe.cross_raimon"]
+celebration_auto = "VictoryRoadDeluxe.cross_raimon"
+
+[edit.moves]
+whs00620 = 13  # Bed of Roses
+who00550 = 20  # Matador Feint
+whs02060 = 30  # Cupid's Arrow
+whs00480 = 38  # The Earth
+
+[[edit.cards]]
+id = "c11807240"  # FW/DF · fire
+growth = "normal"
+stats = { kick = 369, control = 238, technique = 227, pressure = 192, physical = 162, intelligence = 207, agility = 173, freedom = 182 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11807240"
+tags = ["striker", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nelly Raimon: Cupid's Arrow
+[[edit.embed.add]]
+id = "c11807240_cupid_s_arrow"
+blocks = ["orion_other_count_raimon_rosters_team_max3", "orion_other_techniquepower_self_shoot_5", "orion_other_card_c11807240"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11807240"
+passive = "c11807240_cupid_s_arrow"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "orion_other_count_raimon_rosters_team_max3"
+trait = "orion_other_trait_raimon_rosters"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c11807240"
+passive = "signature_c11807240"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11807240"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cupid's Arrow[C]\\nPer teammate from [CPASSIVE01]Raimon[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Flecha de Cupido[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Flèche de Cupidon[C]\\nPar allié de [CPASSIVE01]Raimon[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Amors Pfeil[C]\\nPro Mitspieler von [CPASSIVE01]Raimon[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Freccia di Cupido[C]\\nPer ogni alleato di [CPASSIVE01]Raimon[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Flecha do Cupido[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]キューピッドの矢[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]丘比特之箭[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]邱比特之箭[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807240"
+hair = "#A55038"
+face = "#F4CBAE"
+iris = "#592116"
+skin = "#F4CBAE"

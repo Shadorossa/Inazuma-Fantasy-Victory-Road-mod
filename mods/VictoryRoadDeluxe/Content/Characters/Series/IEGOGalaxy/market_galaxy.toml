@@ -1,0 +1,503 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+[[add]]
+id = "sena_arata"  # Sena Arata
+template = "nathan_adams"
+name = { all = "Sena Arata", ja = "アラタ" }
+short = { all = "Arata", ja = "アラタ" }
+description = { all = """
+An LBX Player who attends Kamui Daimon Tougou Gakuen.
+He overcomes difficult situations thanks to his natural creative power.""", es = """
+Un Jugador LBX que asiste a la Kamui Daimon Tougou Gakuen.
+Supera situaciones difíciles gracias a su poder creativo natural.""", fr = """
+Un Joueur LBX qui fréquente la Kamui Daimon Tougou Gakuen.
+Il surmonte les situations difficiles grâce à son pouvoir créatif naturel.""", de = """
+Ein LBX-Spieler, der die Kamui Daimon Tougou Gakuen besucht.
+Er meistert schwierige Situationen dank seiner natürlichen Kreativität.""", it = """
+Un Giocatore LBX che frequenta la Kamui Daimon Tougou Gakuen.
+Supera situazioni difficili grazie al suo potere creativo naturale.""", pt = """
+Um Jogador LBX que frequenta a Kamui Daimon Tougou Gakuen.
+Ele supera situações difíceis graças ao seu poder criativo natural.""", ja = """
+神威大門統合学園に通うLBXプレイヤー。
+生まれ持った発想力で困難を乗り越える。""", zh_hans = """
+就读于神威大门统合学园的LBX玩家。
+凭借天生的创造力克服困境。""", zh_hant = """
+就讀於神威大門統合學園的LBX玩家。
+憑藉天生的創造力克服困境。""" }
+upper = { all = "ARATA", ja = "アラタ" }
+row = "c06037850"
+
+[add.base_row]
+name_text = 0x1571229A
+short_name_text = 0x40D2A0FD
+upper_name_text = 0x40D2A0FD
+model = 0x75294F4A
+description_text = 0x56B025B6
+
+[[add.cards]]
+id = "market_galaxy_sena_arata_card"
+from = "c01000100_5"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs00030 = 1  # Fire Tornado
+whs01970 = 13  # Plasma Ball
+who00370 = 20  # Lightning Bolt
+whs02230 = 30  # Shell Burst
+whd01140 = 38  # Particle Accelerator
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06037850"
+hair = "#C94824"
+face = "#F4C797"
+iris = "#584A9F"
+skin = "#F4C797"
+
+[[add]]
+id = "sugawara_kenta"  # Sugawara Kenta
+template = "nathan_adams"
+name = "Sugawara Kenta"
+short = "Sugaken"
+description = { all = """
+The most powerful ruler in history to reign over
+the Junior Category of the Official Inazuma Eleven GO 2 Tournament.""", es = """
+El gobernante más poderoso de la historia que reinó sobre
+la Categoría Junior del Torneo Oficial de Inazuma Eleven GO 2.""", fr = """
+Le souverain le plus puissant de l'histoire à avoir régné sur
+la Catégorie Junior du Tournoi Officiel Inazuma Eleven GO 2.""", de = """
+Der mächtigste Herrscher der Geschichte, der über
+die Junior-Kategorie des offiziellen Inazuma Eleven GO 2-Turniers regierte.""", it = """
+Il sovrano più potente della storia a regnare
+sulla Categoria Junior del Torneo Ufficiale di Inazuma Eleven GO 2.""", pt = """
+O governante mais poderoso da história a reinar sobre
+a Categoria Júnior do Torneio Oficial de Inazuma Eleven GO 2.""", ja = """
+イナズマイレブンGO2公式大会
+ジュニア部門に君臨した史上最強の王者。""", zh_hans = """
+称霸闪电十一人GO2官方大赛
+少年组的史上最强王者。""", zh_hant = """
+稱霸閃電十一人GO2官方大賽
+少年組的史上最強王者。""" }
+row = "c06037970"
+
+[add.base_row]
+name_text = 0x15A57235
+short_name_text = 0x12722213
+upper_name_text = 0x12722213
+model = 0x46DD47FF
+description_text = 0x0FB82203
+
+[[add.cards]]
+id = "market_galaxy_sugawara_kenta_card"
+from = "c01000100_5"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs01940 = 1  # Bouncing Bunny
+whs00030 = 13  # Fire Tornado
+whs00270 = 20  # Utter Gutsiness Bat
+whs02120 = 30  # Twin Sun Smash
+who00070 = 38  # Scorching Tackle
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06037970"
+hair = "#7E584B"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"
+
+[[add]]
+id = "mecha_iriho"  # Mecha Iriho
+template = "nathan_adams"
+name = "Mecha Iriho"
+short = "Iriho"
+description = { all = """
+The enigmatic robot that reigned over
+the Master Category of the Official Inazuma Eleven GO 2 Tournament.""", es = """
+El enigmático robot que reinó sobre la
+Categoría Maestra del Torneo Oficial de Inazuma Eleven GO 2.""", fr = """
+Le robot énigmatique qui régnait sur la
+Catégorie Maître du Tournoi Officiel Inazuma Eleven GO 2.""", de = """
+Der rätselhafte Roboter, der über die
+Meister-Kategorie des offiziellen Inazuma Eleven GO 2-Turniers regierte.""", it = """
+Il robot enigmatico che regnava sulla
+Categoria Master del Torneo Ufficiale di Inazuma Eleven GO 2.""", pt = """
+O robô enigmático que reinava sobre a
+Categoria Mestre do Torneio Oficial de Inazuma Eleven GO 2.""", ja = """
+イナズマイレブンGO2公式大会
+マスター部門に君臨した謎のロボット。""", zh_hans = """
+称霸闪电十一人GO2官方大赛
+大师组的神秘机器人。""", zh_hant = """
+稱霸閃電十一人GO2官方大賽
+大師組的神秘機器人。""" }
+row = "c06037980"
+
+[add.base_row]
+name_text = 0x0CCE451A
+short_name_text = 0x3EA5A962
+upper_name_text = 0x3EA5A962
+model = 0xC1455B30
+description_text = 0x7C689C9C
+
+[[add.cards]]
+id = "market_galaxy_mecha_iriho_card"
+from = "c05028040"
+growth_pattern = 1
+cells = { c6 = 9, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs00030 = 1  # Fire Tornado
+who00970 = 13  # Transporter Device
+whd01220 = 20  # Defence Equation
+who00840 = 30  # Rising Dragon
+whs02230 = 38  # Shell Burst
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06037980"
+hair = "#131D36"
+face = "#E7E7E7"
+iris = "#798CCE"
+skin = "#E7E7E7"
+
+[[add]]
+id = "kusaba_kenta"  # Kusaba Kenta
+template = "nathan_adams"
+name = "Kusaba Kenta"
+short = "Kusaken"
+description = { all = """
+The utterly invincible ruler who reigned over
+the Junior Category of the Official GO Strikers 2013 Tournament.""", es = """
+El gobernante absolutamente invencible que reinó sobre
+la Categoría Junior del Torneo Oficial de GO Strikers 2013.""", fr = """
+Le souverain absolument invincible qui a régné sur
+la Catégorie Junior du Tournoi Officiel GO Strikers 2013.""", de = """
+Der absolut unbesiegbare Herrscher, der über
+die Junior-Kategorie des offiziellen GO Strikers 2013-Turniers regierte.""", it = """
+Il sovrano assolutamente invincibile che regnò
+sulla Categoria Junior del Torneo Ufficiale di GO Strikers 2013.""", pt = """
+O governante absolutamente invencível que reinou sobre
+a Categoria Júnior do Torneio Oficial de GO Strikers 2013.""", ja = """
+GOストライカーズ2013公式大会
+ジュニア部門に君臨した無敵の王者。""", zh_hans = """
+称霸GO前锋2013官方大赛
+少年组的无敌王者。""", zh_hant = """
+稱霸GO前鋒2013官方大賽
+少年組的無敵王者。""" }
+row = "c06037990"
+
+[add.base_row]
+name_text = 0x79405036
+short_name_text = 0x0E757325
+upper_name_text = 0x0E757325
+model = 0xD85E6A71
+description_text = 0x02B11A12
+
+[[add.cards]]
+id = "market_galaxy_kusaba_kenta_card"
+from = "c01000010_5"
+position = "df"
+sub_position = "mf"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs00030 = 1  # Fire Tornado
+whd00010 = 13  # The Wall
+whd01260 = 20  # Willy-Willy
+whd00640 = 30  # Vac Attack
+whs01940 = 38  # Bouncing Bunny
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06037990"
+hair = "#2F351B"
+face = "#F8C89A"
+iris = "#D39B76"
+skin = "#F8C89A"
+
+[[add]]
+id = "tetchan"  # Tetchan
+template = "nathan_adams"
+name = "Tetchan"
+description = { all = """
+The unrivaled ruler who reigned over the
+Master Category of the Official GO Strikers 2013 Tournament.""", es = """
+El gobernante inigualable que reinó sobre la
+Categoría Maestra del Torneo Oficial de GO Strikers 2013.""", fr = """
+Le souverain inégalé qui a régné sur la
+Catégorie Maître du Tournoi Officiel GO Strikers 2013.""", de = """
+Der unvergleichliche Herrscher, der über die
+Meister-Kategorie des offiziellen GO Strikers 2013-Turniers regierte.""", it = """
+Il sovrano ineguagliabile che regnò sulla
+Categoria Master del Torneo Ufficiale di GO Strikers 2013.""", pt = """
+O governante inigualável que reinou sobre a
+Categoria Mestre do Torneio Oficial de GO Strikers 2013.""", ja = """
+GOストライカーズ2013公式大会
+マスター部門に君臨した無双の王者。""", zh_hans = """
+称霸GO前锋2013官方大赛
+大师组的无双王者。""", zh_hant = """
+稱霸GO前鋒2013官方大賽
+大師組的無雙王者。""" }
+row = "c06038000"
+
+[add.base_row]
+name_text = 0x0EEDB5EF
+short_name_text = 0x0EEDB5EF
+upper_name_text = 0x0EEDB5EF
+model = 0x5E2EFAE1
+description_text = 0x79068B24
+
+[[add.cards]]
+id = "market_galaxy_tetchan_card"
+from = "c01000010_5"
+position = "df"
+sub_position = "mf"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs00030 = 1  # Fire Tornado
+whd01250 = 13  # Copy Cut
+who00870 = 20  # Acrobatic Keep
+whd00900 = 30  # Mystic Mist
+whs01940 = 38  # Bouncing Bunny
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06038000"
+hair = "#223949"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"
+
+[[edit]]
+id = "c06039350"  # Circulus Corona
+base_row = { voice_bank = "c06033100", flag_31 = 0 }
+
+[[edit.cards]]
+id = "market_galaxy_c06039350_card"
+from = "c06033100"
+rank = 3
+moves = [
+    { move = "whs01110", level = 1 },
+    { move = "whs02610", level = 13 },
+    { move = "who01280", level = 20 },
+    { move = "whs02630", level = 30 },
+    { move = "whs01580", level = 38 },
+    { move = "whd01370", level = 43 },
+    { move = 0x00000000, level = 0 },
+    { move = "wso000310", level = 1 },
+  ]
+
+[[edit]]
+id = "c06039360"  # Arculus Orbes
+base_row = { voice_bank = "c06033300", flag_31 = 0 }
+
+[[edit.cards]]
+id = "market_galaxy_c06039360_card"
+from = "c06033300"
+rank = 3
+moves = [
+    { move = "whs00810", level = 1 },
+    { move = "whs02620", level = 13 },
+    { move = "who01290", level = 20 },
+    { move = "whs02630", level = 30 },
+    { move = "whs01970", level = 38 },
+    { move = "whd01380", level = 43 },
+    { move = 0x00000000, level = 0 },
+    { move = "wss000350", level = 1 },
+  ]
+
+[[edit]]
+id = "VictoryRoadDeluxe.sena_arata"
+
+[[edit.cards]]
+id = "market_galaxy_sena_arata_card"
+stats = { kick = 325, control = 239, technique = 273, pressure = 162, physical = 198, intelligence = 186, agility = 154, freedom = 140 }
+
+# own passive Creative Spark (owner 2026-12-03): 2nd half: the power of his techniques +5 %
+[edit.passive]
+id = "creative_spark"
+name.en = "Creative Spark"
+name.es = "Chispa creativa"
+name.fr = "Étincelle créative"
+name.de = "Kreativer Funke"
+name.it = "Scintilla creativa"
+name.pt = "Centelha criativa"
+name.ja = "創造のひらめき"
+name.zh_hans = "创意火花"
+name.zh_hant = "創意火花"
+icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
+when = "second_half"
+technique_power = "+5%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.sena_arata"
+tags = ["striker", "trickster"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.sugawara_kenta"
+
+[[edit.cards]]
+id = "market_galaxy_sugawara_kenta_card"
+growth = "normal"
+stats = { kick = 344, control = 254, technique = 258, pressure = 201, physical = 167, intelligence = 234, agility = 176, freedom = 138 }
+
+# own passive Junior Champion (owner 2026-12-03): in the opponent's half: his shot power +6 %
+[edit.passive]
+id = "junior_champion"
+name.en = "Junior Champion"
+name.es = "Campeón júnior"
+name.fr = "Champion junior"
+name.de = "Junior-Champion"
+name.it = "Campione junior"
+name.pt = "Campeão júnior"
+name.ja = "ジュニア王者"
+name.zh_hans = "少年组王者"
+name.zh_hant = "少年組王者"
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+when = "opponent_half"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.sugawara_kenta"
+tags = ["striker", "rookie"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.mecha_iriho"
+
+[[edit.cards]]
+id = "market_galaxy_mecha_iriho_card"
+growth = "normal"
+stats = { kick = 273, control = 252, technique = 289, pressure = 209, physical = 165, intelligence = 266, agility = 182, freedom = 138 }
+
+# own passive Enigma Machine (owner 2026-12-03): last third of each half: his shot power +6 %
+[edit.passive]
+id = "enigma_machine"
+name.en = "Enigma Machine"
+name.es = "Máquina enigmática"
+name.fr = "Machine énigmatique"
+name.de = "Rätselhafte Maschine"
+name.it = "Macchina enigmatica"
+name.pt = "Máquina enigmática"
+name.ja = "謎のマシン"
+name.zh_hans = "谜之机械"
+name.zh_hant = "謎之機械"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "last_third"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.mecha_iriho"
+tags = ["striker", "mystic"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.kusaba_kenta"
+
+[[edit.cards]]
+id = "market_galaxy_kusaba_kenta_card"
+growth = "normal"
+stats = { kick = 244, control = 198, technique = 213, pressure = 242, physical = 231, intelligence = 308, agility = 196, freedom = 138 }
+
+# own passive Invincible Reign (owner 2026-12-03): in his own half: his block power +6 %
+[edit.passive]
+id = "invincible_reign"
+name.en = "Invincible Reign"
+name.es = "Reinado invencible"
+name.fr = "Règne invincible"
+name.de = "Unbesiegbare Herrschaft"
+name.it = "Regno invincibile"
+name.pt = "Reinado invencível"
+name.ja = "無敵の治世"
+name.zh_hans = "无敌统治"
+name.zh_hant = "無敵統治"
+icon = "VictoryRoadDeluxe.passive_block_self_zone"
+when = "own_half"
+block_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.kusaba_kenta"
+tags = ["wall", "brain"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.tetchan"
+
+[[edit.cards]]
+id = "market_galaxy_tetchan_card"
+growth = "normal"
+stats = { kick = 205, control = 207, technique = 193, pressure = 227, physical = 234, intelligence = 292, agility = 174, freedom = 140 }
+
+# own passive Unrivaled Ruler (owner 2026-12-03): when a teammate wins a block: tension +2 (3 times per half)
+[edit.passive]
+id = "unrivaled_ruler"
+name.en = "Unrivaled Ruler"
+name.es = "Soberano sin rival"
+name.fr = "Souverain sans égal"
+name.de = "Unerreichter Herrscher"
+name.it = "Sovrano senza rivali"
+name.pt = "Soberano sem rival"
+name.ja = "無双の覇者"
+name.zh_hans = "无双霸者"
+name.zh_hant = "無雙霸者"
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+when = "teammate_block_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.tetchan"
+tags = ["wall", "veteran"]

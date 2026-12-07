@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "steph_scorer"  # Steph Scorer
+
+[edit.moves]
+who00930 = 22  # Heart Beat
+who00730 = 26  # Hey Presto
+whs01180 = 56  # Fireball Screw
+whs00510 = 58  # Meteor Blade
+
+[[edit.cards]]
+id = "c04014550"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 250, control = 261, technique = 150, pressure = 157, physical = 190, intelligence = 182, agility = 234, freedom = 188 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014550"
+tags = ["trickster", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Steph Scorer: Fire Mist
+[[edit.embed.add]]
+id = "c04014550_fire_mist"
+blocks = ["go_techniquepower_team_block_2_fire_df", "go_card_c04014550"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014550"
+passive = "c04014550_fire_mist"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014550"
+passive = "signature_c04014550"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014550"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire Mist[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for every Fire DF teammate"
+description.es = "[CPASSIVE01]Niebla de Fuego[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C]\\npara cada compañero defensa de fuego"
+description.fr = "[CPASSIVE01]Brume de Feu[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C]\\npour chaque coéquipier défenseur Feu"
+description.de = "[CPASSIVE01]Feuer-Nebel[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C]\\nfür jeden Feuer-Verteidiger-Mitspieler"
+description.it = "[CPASSIVE01]Nebbia di Fuoco[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C]\\nper ogni compagno difensore Fuoco"
+description.pt = "[CPASSIVE01]Névoa de Fogo[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C]\\npara cada colega defesa de Fogo"
+description.ja = "[CPASSIVE01]火の霧[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]火之雾[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]火之霧[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014550"
+hair = "#483C38"
+face = "#F1B67B"
+iris = "#7D6760"
+skin = "#F1B67B"

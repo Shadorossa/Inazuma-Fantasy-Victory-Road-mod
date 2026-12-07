@@ -1,0 +1,20 @@
+type = "VRFW.Effect"
+read_order = "CrossSeries"
+schema = 1
+# Ocean Birth's event ev60_95010 plays its Cross sound effects (Sounds/): the cue of its SE track (ev80_k000140_me, a
+# retail cue other moves keep) becomes ev60_95010_1_me in both commands of the track, SE_PLAY (prepared) and
+# VOICE_PLAY (played).
+
+[[VRFW.EffectEventCommand]]
+event = "ev60_95010"
+list = "snd"
+command = "CMD_BA67E844"  # SE_PLAY
+args = ["waza_se_150", 0, "ev80_k000140_me"]
+set = ["waza_se_150", 0, "ev60_95010_1_me"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev60_95010"
+list = "snd"
+command = "CMD_3946657C"  # VOICE_PLAY
+args = ["waza_se_150", 0, "ev80_k000140_me"]
+set = ["waza_se_150", 0, "ev60_95010_1_me"]

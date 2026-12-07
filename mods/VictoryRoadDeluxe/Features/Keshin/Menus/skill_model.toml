@@ -1,0 +1,46 @@
+type = "VRFW.Menu"
+# The keshin's 3D model on the «Habilidades» screen (ability_list_menu, Keshin tab), behind the move card: graft
+# victoryroaddeluxe_keshin_skill_model (Keshin/Graft) opens, fills, places and frees it.
+# The retail minimal model layer (rpg99_99_chara_model_only_view: render + CMenuCharaModelComponent) without its
+# render-to-texture rows, on a layout of locators only (team01_01), with the camera and light of the player page's
+# model (the retail «Ver apariencia» view: eye (0, 1.5, 10.5), FOV 20, 291.7 px / m at z 0). It draws in the 3D pass:
+# over the team dock's background, under every 2D layer of the screen, so the move card covers it. The start place is a
+# default the graft moves (graft TOML `box`); m_startRotY 0 = facing the camera.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_keshin_skill_model"
+from = "rpg99_99_chara_model_only_view"
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/102_team/team01/team01_01/team01_01.g4pkm" } },
+    { parameter = "m_lightObjDataPathName", values = { 1 = "Menu_2dLight" } },
+    { parameter = "m_menuCameraNameCrc", values = { 1 = 935586083 } },
+    { parameter = "m_isRotateSelf", values = { 1 = 0 } },
+    { parameter = "m_drawPriority", values = { 1 = 30 } },
+]
+remove = [
+    { parameter = "m_isShareRenderTexture" },
+    { parameter = "m_isEnablePreBuildResource" },
+]
+add = [
+    { block = "CMenuCharaModelComponent", parameter = "m_startX", values = [1.81] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startY", values = [1.29] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startZ", values = [0.0] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startRotY", values = [0.0] },
+]
+
+# No opening group (flags[1] = 0): only the graft opens it, and only on the script ability_list_menu (the title list
+# ability_list_menu_on_bluebg never shows it).
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_keshin_skill_model", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+# The model cache's other layers (graft TOML [model] layers; owner 2026-12-06: «Sí, precarga»): the same model layer,
+# each holding one preloaded model (the focused move's neighbours), opened by the graft on first use like the first.
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_keshin_skill_model_2", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_keshin_skill_model_3", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }

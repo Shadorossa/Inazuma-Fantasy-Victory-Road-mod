@@ -1,0 +1,33 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Liebre blanca / Rabbit Run (whs02940, retail cut-in ev60_02940): its cut-in is replaced by LegendaryAd's version
+# from the community mod NeuvasTecnicas («Liebre blanca triple», owner 2026-12-05: «Mete la liebre blanca sustituyendo
+# la animación de la liebre blanca vanilla»). No new move: the retail move plays the new event ev60_82940, a copy of
+# its own event with Triple Blizzard's opening (ev60_02950 c0100, frames 0-115, whole: its effects, props and sounds)
+# in front of the four retail cuts, filmed by the author's camera (Animations/cameras/first_camera.glb, 115 frames).
+# Triple Blizzard's two teammates (seats s01, s02) are hidden in that cut: only the shooter shows (owner 2026-12-06).
+# Its sound is the spliced cue ev60_82940_me (whs02940_Rabbit_Run.sounds.toml); Triple Blizzard's effect object is
+# swapped for a copy with seven textures cleared and the ball is hidden in c0020-c0040
+# (Effects/whs02940_Rabbit_Run.effects.toml); in c0020-c0040 the shooter's eyes and mouth use the cells of Rabbit
+# Run's visible final shot (eyes 3, mouth 3, `faces`). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md.
+
+[[edit]]
+id = "whs02940"
+
+[edit.animation]
+name = "white_hare"
+from = "ev60_02940"
+id = "ev60_82940"
+sound_cue = "ev60_82940_me"  # Triple Blizzard's opening sounds, then Rabbit Run's (whs02940_Rabbit_Run.sounds.toml)
+cuts = [
+  { cut = "c0100", frames = [0, 115], from_event = "ev60_02950", slot = "c0010", whole = true, hide = ["s01", "s02"], camera = { glb = "./Animations/cameras/first_camera.glb", action = "camera:c0010", camera = "Camera", fit = "hold" } },
+  "c0010",
+  "c0020",
+  "c0030",
+  "c0040",
+]
+faces = [
+  { cut = "c0020", actor = "s00", eyes = 3, mouth = 3 },
+  { cut = "c0030", actor = "s00", eyes = 3, mouth = 3 },
+  { cut = "c0040", actor = "s00", eyes = 3, mouth = 3 },
+]

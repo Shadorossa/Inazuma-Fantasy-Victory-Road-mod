@@ -1,0 +1,106 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# American Allstars (IE3 «Dave's Ultimate Tournament», Team Ogre team 612): roster, kit and crest of the archived Chronicles Deluxe team.
+# Added from the Team Ogre line-up (left out of the archived roster, VR cards now): Jorge Ortega; Grande Díaz; Pablo Castillo; Leone Badigo
+[[add]]
+based_on = "tm_cro_ie3_1920"
+kit = { home = "IE3_unicorn", flip = true }  # Unicorn Kit worn with its away model: the closest Victory Road kit to the original Unicorn Wear (away) (research/build/taisen_route_kits.tsv).
+level = 60
+series = "IE3"
+roster = "exact"
+name = { all = "American Allstars", es = "Astros Americanos", it = "Allstars d'America", ja = "アメリカ大陸選抜" }
+short = { all = "American Allstars", es = "Astros Americanos", it = "Allstars d'America", ja = "アメリカ大陸選抜" }
+emblem = "VictoryRoadDeluxe.ct_wk_america_tairiku_senbatsu"
+
+[[add.member]]
+player = "c03031210"  # Jorge Ortega
+number = 1
+moves = { whk00630 = 1, who00610 = 1, whk00560 = 1 }
+
+[[add.member]]
+card = "c03031220"  # Thiago Torres
+number = 2
+captain = true
+moves = { whd00690 = 1, whd00620 = 1, whd00480 = 1 }
+
+[[add.member]]
+card = "c03031430"  # Tony Strider
+number = 3
+moves = { who00110 = 1, whd00690 = 1, who00060 = 1, whk00630 = 1 }
+
+[[add.member]]
+card = "c03031840"  # Monstro Ximenes
+number = 4
+moves = { whd00020 = 1, whd00630 = 1, whs00180 = 1, whd00110 = 1 }
+
+[[add.member]]
+card = "c03031890"  # Leonardo Almeida
+number = 5
+moves = { whd00660 = 1, whd00210 = 1, whd00010 = 1, whk00280 = 1 }
+
+[[add.member]]
+player = "c03031290"  # Pablo Castillo
+number = 6
+moves = { whs00100 = 1, whk00260 = 1, whd00690 = 1, whs00260 = 1 }
+
+[[add.member]]
+card = "c03031510"  # Gabriel Jax
+number = 7
+moves = { whs00780 = 1, who00560 = 1, who00430 = 1 }
+
+[[add.member]]
+card = "c03031500"  # Dylan Keats
+number = 8
+moves = { whs00980 = 1, whs00240 = 1, whs00720 = 1 }
+
+[[add.member]]
+card = "c03031310"  # Diego Oro
+number = 9
+moves = { whs00680 = 1, who00080 = 1, whs00560 = 1 }
+
+[[add.member]]
+card = "c03031900"  # Mac Robingo
+number = 10
+moves = { whs01210 = 1, who00320 = 1, whs00560 = 1 }
+
+[[add.member]]
+player = "c03031240"  # Grande Díaz
+number = 11
+moves = { whs00980 = 1, who00450 = 1, whs00720 = 1, whs00890 = 1 }
+
+[[add.member]]
+player = "c03031300"  # Leone Badigo
+number = 12
+moves = { whs01090 = 1, who00560 = 1, whs00130 = 1 }
+
+[[add.member]]
+card = "c03031470"  # Erik Eagle
+number = 13
+moves = { who00040 = 1, whd00410 = 1, whs01200 = 1 }
+
+[[add.member]]
+card = "c03031810"  # Falcão Da Silva
+number = 14
+moves = { whk00640 = 1, whk00160 = 1, whs00330 = 1, who00390 = 1 }
+
+[[add.member]]
+card = "c03031490"  # Mark Krueger
+number = 15
+moves = { whs01060 = 1, who00520 = 1, whs00680 = 1 }
+
+[[add.member]]
+card = "c03031450"  # Bobby Shearer
+number = 16
+moves = { who00520 = 1, whd00340 = 1, whs00320 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_america_tairiku_senbatsu"
+card_moves = 4

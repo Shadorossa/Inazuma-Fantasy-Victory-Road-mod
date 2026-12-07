@@ -1,0 +1,31 @@
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add]]
+id = "k000200"
+model = "k000200"
+auras = ["wkd00200"]
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wad00200"
+kind = "armour"
+owner = 0xA7DF6132
+source = { spirit = "wkd00200" }
+users = { cards = [0x0E2B6F40] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wad00201"
+kind = "armour"
+owner = 0xBEC45073
+source = { spirit = "wkd00200" }
+users = { cards = [0x17305E01] }

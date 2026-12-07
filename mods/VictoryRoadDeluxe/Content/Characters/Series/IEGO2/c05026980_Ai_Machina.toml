@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ai_machina"  # Ai Machina
+
+[edit.moves]
+whk00810 = 4  # Somersault Stamp
+whk00360 = 25  # Flower Power
+whk00790 = 39  # Crystal Barrier
+whk01020 = 53  # Negative Feedback
+
+[[edit.cards]]
+id = "c05026980"  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 139, control = 242, technique = 165, pressure = 215, physical = 180, intelligence = 242, agility = 271, freedom = 168 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026980"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05026980_wind_domino_effect"
+blocks = ["cs_when_block_won_by_teammate", "cs_by_wall", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_catch_3", "cs_card_c05026980"]
+icon = "VictoryRoadDeluxe.passive_catch_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026980"
+passive = "c05026980_wind_domino_effect"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05026980"
+passive = "signature_c05026980"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026980"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Domino Effect[C]\\nWhen a «Wall» teammate wins a block:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+3%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Efecto dominó del viento[C]\\nCuando un compañero «Muro» gana un bloqueo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+3 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Effet domino du vent[C]\\nQuand un coéquipier «Mur» remporte un blocage :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+3 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Dominoeffekt des Windes[C]\\nWenn ein «Mauer»-Mitspieler einen Block gewinnt:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+3 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Effetto domino del vento[C]\\nQuando un compagno «Muro» vince un blocco:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+3%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Efeito dominó do vento[C]\\nQuando um colega «Muralha» ganha um bloqueio:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+3%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]風のドミノ効果[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]风之多米诺效应[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]風之骨牌效應[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026980"
+hair = "#A786D7"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F5E5CB"

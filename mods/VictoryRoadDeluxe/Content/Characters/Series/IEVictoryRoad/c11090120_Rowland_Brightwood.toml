@@ -1,0 +1,86 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rowland_brightwood"  # Rowland Brightwood
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00090 = 20  # Shadow Stitch
+whd00250 = 30  # Clone Defence
+whd00440 = 38  # Perimeter Zone
+
+[[edit.cards]]
+id = "c11090120"  # DF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 193, technique = 182, pressure = 207, physical = 263, intelligence = 243, agility = 200, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11090120"
+tags = ["mystic", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rowland Brightwood: Forest of Clones
+[[edit.embed.add]]
+id = "c11090120_forest_of_clones"
+blocks = ["ievr_b_family_multiple", "ievr_b_techniquepower_self_10", "ievr_b_card_c11090120"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11090120"
+passive = "c11090120_forest_of_clones"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11090120"
+passive = "signature_c11090120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11090120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Forest of Clones[C]\\n[CPASSIVE01]Clone[C] technique power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Bosque de clones[C]\\nPoder de supertécnica [CPASSIVE01]múltiple[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Forêt de clones[C]\\nPuissance des techniques spéciales [CPASSIVE01]Puissance 3[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Wald der Klone[C]\\nStärke der [CPASSIVE01]Multi[C]-Supertechniken [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Foresta di cloni[C]\\nPotenza delle tecniche speciali [CPASSIVE01]Illusione[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Floresta de clones[C]\\nPoder das técnicas especiais [CPASSIVE01]Multi[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]分身の森[C]\\n[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]分身之森[C]\\n[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]分身之森[C]\\n[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090120"
+hair = "#524B45"
+face = "#FDC0A1"
+iris = "#292B28"
+skin = "#FCC0A1"

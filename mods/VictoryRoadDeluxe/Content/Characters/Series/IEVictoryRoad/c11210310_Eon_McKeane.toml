@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11210310"  # Eon McKeane
+
+[edit.moves]
+who00980 = 13  # Eye of the Storm
+whs01970 = 20  # Plasma Ball
+whs02230 = 30  # Shell Burst
+whd00900 = 38  # Mystic Mist
+
+[[edit.cards]]
+id = "c11210310"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 244, technique = 279, pressure = 200, physical = 201, intelligence = 246, agility = 178, freedom = 138 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11210310"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11210310_parlour_game"
+blocks = ["ievr_b_stat_team_control_2", "ievr_b_card_c11210310"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11210310"
+passive = "c11210310_parlour_game"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11210310"
+passive = "signature_c11210310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11210310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Parlour Game[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Juego de salón[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Jeu de salon[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gesellschaftsspiel[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Gioco da salotto[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Jogo de salão[C]\\nControle [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]サロンの遊戯[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]沙龙游戏[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]沙龍遊戲[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210310"
+hair = "#AF443A"
+face = "#F6C3AE"
+iris = "#FF6FF5"
+skin = "#F6C3AE"

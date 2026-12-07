@@ -1,0 +1,104 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Trinidad Raimon (go_06, 3DS team DC28CF1D; template tm_cro_legend_GO1_01)
+[[add]]
+based_on = "tm_cro_legend_GO1_01"
+level = 61
+series = "GO1"
+kit = { home = "ARES_seishou", flip = true }  # Polestar Kit worn with its away model: the closest Victory Road kit to the original Raimon's second team (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Raimon Trinity", es = "Trinidad Raimon", ja = "スリーライモンズ" }
+short = { all = "Raimon Trinity", es = "Trinidad Raimon", ja = "スリーライモンズ" }
+emblem = "VictoryRoadDeluxe.go_vladimir_m01"
+
+[[add.member]]
+player = "c04000320"  # Adarn Shame
+number = 1
+moves = { whk00010 = 1, whk00780 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04010800"  # Bjorn Thiswey
+number = 2
+moves = { whk00780 = 1, whd00780 = 1, whd00500 = 1 }
+
+[[add.member]]
+player = "c04000330"  # Ota Shape
+number = 3
+moves = { whd00850 = 1 }
+
+[[add.member]]
+player = "c04013730"  # Larga Thanlyfe
+number = 4
+
+[[add.member]]
+player = "c04000140"  # Sven Johansson
+number = 5
+moves = { who00710 = 1 }
+
+[[add.member]]
+player = "c04000340"  # Nogo Sarikid
+number = 6
+moves = { who00740 = 1 }
+
+[[add.member]]
+player = "c04010830"  # Riff Ormd
+number = 7
+moves = { who00710 = 1, who00700 = 1, who00680 = 1 }
+
+[[add.member]]
+player = "c04000120"  # Lars Dijkstra
+number = 8
+moves = { who00670 = 1 }
+
+[[add.member]]
+player = "c04000100"  # Victor Blade
+number = 9
+moves = { whs01470 = 1, whs01580 = 1 }
+
+[[add.member]]
+player = "c04000110"  # Michael Ballzack
+number = 10
+moves = { whs01650 = 1, who00760 = 1, who00870 = 1 }
+
+[[add.member]]
+player = "c04000130"  # Doug McArthur
+number = 11
+moves = { whs01610 = 1, who00780 = 1, whs00440 = 1 }
+
+[[add.member]]
+player = "c04000210"  # Montaña Tábano
+number = 12
+moves = { whk00780 = 1 }
+
+[[add.member]]
+player = "c04013670"  # Devin Hornes
+number = 13
+moves = { whs01520 = 1, who00670 = 1, whd00780 = 1 }
+
+[[add.member]]
+player = "c04014590"  # Rhys Eller
+number = 14
+moves = { whd00890 = 1, who00730 = 1 }
+
+[[add.member]]
+player = "c04013740"  # Scally Wagg
+number = 15
+moves = { who00700 = 1, whs01650 = 1, whd00800 = 1 }
+
+[[add.member]]
+player = "c04013720"  # Rumer ReVeale
+number = 16
+moves = { whs01510 = 1, who00670 = 1, whd00890 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_vladimir_m01"
+card_moves = 4

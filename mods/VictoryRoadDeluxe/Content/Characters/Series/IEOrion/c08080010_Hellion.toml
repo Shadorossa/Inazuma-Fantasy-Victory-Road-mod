@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hellion"  # Hellion
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+whs00720 = 20  # Eagle Buster
+whs03080 = 30  # Cannonball
+whd01020 = 38  # Jungle Jam
+
+[[edit.cards]]
+id = "c08080010"  # FW/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 324, control = 225, technique = 173, pressure = 161, physical = 190, intelligence = 157, agility = 182, freedom = 139 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08080010"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08080010_outback_roar"
+blocks = ["orion_other_count_ace_invaders_team_max3", "orion_other_techniquepower_self_shoot_5", "orion_other_card_c08080010"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08080010"
+passive = "c08080010_outback_roar"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08080010"
+passive = "signature_c08080010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08080010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Outback Roar[C]\\nPer teammate from [CPASSIVE01]Ace Invaders[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Rugido del Outback[C]\\nPor cada aliado de [CPASSIVE01]Navy Invader[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Rugissement de l'Outback[C]\\nPar allié de [CPASSIVE01]Navy invaders[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Gebrüll des Outbacks[C]\\nPro Mitspieler von [CPASSIVE01]Ace Invaders[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Ruggito dell'Outback[C]\\nPer ogni alleato di [CPASSIVE01]Invasori Navali[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Rugido do Outback[C]\\nPor cada aliado de [CPASSIVE01]Invasores Navais[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]アウトバックの咆哮[C]\\nピッチ上の[CPASSIVE01]ネイビー・インベーダー[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]内陆咆哮[C]\\n场上每有1名[CPASSIVE01]藏青入侵者[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]內陸咆哮[C]\\n場上每有1名[CPASSIVE01]藏青入侵者[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080010"
+hair = "#FEE286"
+face = "#FDC7A1"
+iris = "#5B8289"
+skin = "#FDC7A1"

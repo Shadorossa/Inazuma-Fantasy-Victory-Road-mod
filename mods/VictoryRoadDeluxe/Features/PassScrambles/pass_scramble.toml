@@ -1,0 +1,185 @@
+type = "VRFW.Match.PassScramble"
+# The pass scramble (row pass_scramble on Rework, docs/plans/mods/victoryroaddeluxe-pass-scramble.md,
+# docs/framework/pass-scramble.md): a contested ball no longer stops the match with «Choose!». During the ball's flight
+# the side that had it aims with the left stick at one of the two teammates the game offers and picks one option with
+# one press: A pass to the aimed teammate, B receive, X volley; no press = receive. The defending side marks one player:
+# LB the offered teammate on the left of the screen, RB the one on the right; no press = the receiver. A pass to the
+# marked teammate is a stat duel with the passer's value lowered by marked_penalty, to the other one it always goes
+# through. Receive and volley against a marked receiver are a stat duel (the option wins when its value is at least
+# decisive_margin above the rival's, a closer duel goes to the player nearer the ball); a volley while a teammate is
+# marked goes through. The numbers are the [config.pass_scramble] table of options.toml; the CPU passer's miss rate and
+# the CPU defender's read rate are one value for every level (the AI levels were removed on 2026-12-07). The window opens
+# when the game's own start check sees the contest (its retail band ahead of the ball), one window per contested ball,
+# and runs at slow_motion_rate (45 %); the aimed teammate wears VRFW's pass target marker.
+# Online and observed matches play the game's own scramble (offline only for now).
+schema = 1
+
+[[add]]
+id = "pass_scramble"
+option = "pass_scramble"
+tunables = "pass_scramble"
+default = "receive"
+default_mark = "receiver"
+aim_text = "VictoryRoadDeluxe.pass_scramble_aim"
+aim_marker = true
+
+  # A (the game's pass button): on to the teammate the left stick aims at (no aim: the better placed one). The marked
+  # teammate = the passer's Technique against the rival's Intelligence, the passer's value x (1 - marked_penalty);
+  # won = the pass goes on, lost = intercepted. The other one = it goes through (no stats). Technique against
+  # Intelligence is also the CPU passer's margin.
+  [[add.choice]]
+  id = "pass"
+  text = "VictoryRoadDeluxe.pass_scramble_pass"
+  button = "A"
+  commands = ["CMD_PASS_01"]
+  target = "stick"
+  player = "passer"
+  stat = "technique"
+  rival_stats = ["intelligence"]
+  won = "pass"
+  lost = "interception"
+  marked = "duel"
+  marked_penalty = 0.25
+  unmarked = "won"
+
+  # B: the receiver's Control against the rival's Pressure when the receiver is marked; won = he keeps it, lost = the
+  # rival takes it. A teammate marked = he keeps it.
+  [[add.choice]]
+  id = "receive"
+  text = "VictoryRoadDeluxe.pass_scramble_receive"
+  button = "B"
+  commands = ["CMD_DEFENSE_ACTION_01"]
+  player = "receiver"
+  stat = "control"
+  rival_stats = ["pressure"]
+  won = "keep"
+  lost = "interception"
+  marked = "duel"
+  unmarked = "won"
+
+  # X (the shot button): the receiver's Physical against the mean of the rival's Technique and Control when the
+  # receiver is marked; won = a volley toward the rival goal in a cone, lost = the ball drops loose ahead, the rival
+  # closer. A teammate marked = the volley goes through.
+  [[add.choice]]
+  id = "volley"
+  text = "VictoryRoadDeluxe.pass_scramble_volley"
+  button = "X"
+  commands = ["CMD_ACTION_SHOOT", "CMD_KICK_01", "CMD_KICK_02"]
+  player = "receiver"
+  stat = "physical"
+  rival_stats = ["technique", "control"]
+  won = "volley"
+  lost = "loose_ball"
+  marked = "duel"
+  unmarked = "won"
+
+  # LB / RB: the defender marks the offered teammate on that side of the screen (the game's pass target change and
+  # player change commands of the shoulder buttons)
+  [[add.mark]]
+  id = "left"
+  text = "VictoryRoadDeluxe.pass_scramble_mark_left"
+  button = "LB"
+  commands = ["CMD_PASS_TRG_CHANGE_L", "CMD_CHANGE_CTRL_CHARA_L"]
+  target = "left"
+
+  [[add.mark]]
+  id = "right"
+  text = "VictoryRoadDeluxe.pass_scramble_mark_right"
+  button = "RB"
+  commands = ["CMD_PASS_TRG_CHANGE_R", "CMD_CHANGE_CTRL_CHARA_R"]
+  target = "right"
+
+  # no press: the receiver
+  [[add.mark]]
+  id = "receiver"
+  text = "VictoryRoadDeluxe.pass_scramble_mark_receiver"
+  target = "receiver"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "pass_scramble_receive"
+text.en = "Receive"
+text.es = "Recibir"
+text.fr = "Recevoir"
+text.de = "Annehmen"
+text.it = "Ricevere"
+text.pt = "Receber"
+text.ja = "トラップ"
+text.zh_hans = "接球"
+text.zh_hant = "接球"
+
+[[add.embed.add]]
+id = "pass_scramble_volley"
+text.en = "Volley"
+text.es = "Volea"
+text.fr = "Volée"
+text.de = "Volley"
+text.it = "Tiro al volo"
+text.pt = "Voleio"
+text.ja = "ボレー"
+text.zh_hans = "凌空抽射"
+text.zh_hant = "凌空抽射"
+
+[[add.embed.add]]
+id = "pass_scramble_aim"
+text.en = "Stick: aim"
+text.es = "Stick: apuntar"
+text.fr = "Stick : viser"
+text.de = "Stick: zielen"
+text.it = "Stick: mira"
+text.pt = "Analógico: mirar"
+text.ja = "スティック：狙う"
+text.zh_hans = "摇杆：瞄准"
+text.zh_hant = "搖桿：瞄準"
+
+[[add.embed.add]]
+id = "pass_scramble_pass"
+text.en = "Pass"
+text.es = "Pase"
+text.fr = "Passe"
+text.de = "Pass"
+text.it = "Passaggio"
+text.pt = "Passe"
+text.ja = "パス"
+text.zh_hans = "传球"
+text.zh_hant = "傳球"
+
+[[add.embed.add]]
+id = "pass_scramble_mark_left"
+text.en = "Mark left"
+text.es = "Marcar izq."
+text.fr = "Marquer gauche"
+text.de = "Links decken"
+text.it = "Marca sx"
+text.pt = "Marcar esq."
+text.ja = "左をマーク"
+text.zh_hans = "盯防左侧"
+text.zh_hant = "盯防左側"
+
+[[add.embed.add]]
+id = "pass_scramble_mark_right"
+text.en = "Mark right"
+text.es = "Marcar der."
+text.fr = "Marquer droite"
+text.de = "Rechts decken"
+text.it = "Marca dx"
+text.pt = "Marcar dir."
+text.ja = "右をマーク"
+text.zh_hans = "盯防右侧"
+text.zh_hant = "盯防右側"
+
+[[add.embed.add]]
+id = "pass_scramble_mark_receiver"
+text.en = "None: receiver"
+text.es = "Nada: receptor"
+text.fr = "Rien : receveur"
+text.de = "Nichts: Empfänger"
+text.it = "Niente: ricevitore"
+text.pt = "Nada: recebedor"
+text.ja = "なし：受け手"
+text.zh_hans = "不按：接球者"
+text.zh_hant = "不按：接球者"

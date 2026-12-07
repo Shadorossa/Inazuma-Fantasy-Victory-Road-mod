@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "smokestack"  # Smokestack
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+whd00660 = 20  # Rolling Slide
+whs03080 = 30  # Cannonball
+whd00330 = 30  # Fake Bomber
+
+[[edit.cards]]
+id = "c08080080"  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 178, technique = 149, pressure = 221, physical = 207, intelligence = 234, agility = 209, freedom = 144 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08080080"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Smokestack: Steam Train
+[[edit.embed.add]]
+id = "c08080080_steam_train"
+blocks = ["orion_other_when_dash_by_teammate", "orion_other_by_wind", "orion_other_stack_max3_20s", "orion_other_movespeed_self_3", "orion_other_card_c08080080"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08080080"
+passive = "c08080080_steam_train"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08080080"
+passive = "signature_c08080080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08080080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steam Train[C]\\nWhen a Wind teammate sprints:\\nmove speed [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Tren a vapor[C]\\nCuando un compañero de viento esprinta:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Train à vapeur[C]\\nQuand un coéquipier Vent sprinte :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Dampfzug[C]\\nWenn ein Wind-Mitspieler sprintet:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Treno a vapore[C]\\nQuando un compagno Vento scatta:\\nvelocità di movimento [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Trem a vapor[C]\\nQuando um colega de Vento faz um sprint:\\nvelocidade de movimento [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]蒸気機関車[C]\\n風属性の味方のダッシュ時：移動速度[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]蒸汽列车[C]\\n风属性的队友冲刺时：移动速度[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]蒸汽列車[C]\\n風屬性的隊友衝刺時：移動速度[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080080"
+hair = "#605C41"
+face = "#AE8066"
+iris = "#896022"
+skin = "#AE8066"

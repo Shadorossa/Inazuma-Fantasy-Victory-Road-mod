@@ -1,0 +1,23 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Tsunami Boost (Sea) (Hissatsu/tsunami_boost_sea.toml): ev60860460, Remate tsunami's ev60004600
+# with the Inazuma Eleven SD sea move's look (171125300, clip 1125300), a frozen built asset beside this file listed in
+# `_frozen_assets.tsv` beside the files (family `tsunami_boost_sea`) (scratch side: D:/agents/tsunamiboost/build_sea.py and
+# make_object.py, owner-approved preview v14). Remate tsunami's meshes, clips and timing are kept. The SD sea move swaps
+# the SD base move's blue water texture for a turquoise one: the game's water texture takes it, the game's other blue
+# textures take the same colour change. The SD sea scenery is added from the SD meshes and textures: a reef (rocks
+# and corals) under the waves from the surf on, and fish (schools and flying fish) from the wave-tube shot on, absent
+# in the bicycle kick, circling slowly before the event camera and round the ball's flight in the shot's vortex. The
+# particle file stays Remate tsunami's (ev60004600.ptlb).
+
+[[VRFW.Game.File]]
+folder = "ev60860460"
+game_path = "effect/event/ev60/ev60860460"
+
+# The event loads it in place of Remate tsunami's object.
+[[VRFW.EffectEventCommand]]
+event = "ev60_86046"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60004600"]
+set = ["ev60004600", "common/effect/event/ev60/ev60860460/ev60860460.objbin"]

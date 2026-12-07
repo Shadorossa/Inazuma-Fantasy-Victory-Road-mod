@@ -1,0 +1,21 @@
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+# The Garius soul (aura type 3) of the Spirit slot: its SP at every level, its level-up cost group and its 6 reel
+# slots (fields: Framework/Schemas/souls.toml), and its menu loop: the menus' 3D preview plays the `menu_std01`
+# clip of its Galaxy pack (Menus/Loops/galaxy_aura_packs/galaxy_a000190.g4pk) on its model.
+
+[[add]]
+id = "wsd000190"  # Garyuu
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+sp = [120, 130, 150, 170, 220]
+level_costs = "fast"
+roulette = ["knockdown:3", "miss", "miss", "stamina_recovery:1", "block_up:3", "miss"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "a000190"
+model = "a000190"
+auras = ["wsd000190"]

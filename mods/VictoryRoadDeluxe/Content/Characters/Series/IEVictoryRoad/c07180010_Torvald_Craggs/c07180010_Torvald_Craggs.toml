@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_15"  # sheet number 15, head c07180010
+template = "stan_proud"
+row = "c07180010"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_15"
+short_name_text = "VictoryRoadDeluxe.chara_face_15_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_15_upper"
+model = 0x987A0A4F
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_15_card"
+from = "c01000010_5"
+rank = 3
+element = "mountain"
+position = "gk"
+sub_position = "gk"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07180010"  # face_15
+hair = "#364042"
+face = "#FAEDDA"
+iris = "#B40001"
+skin = "#FAEDDA"
+zones = { face = "c07180010_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_15"
+text.en = "Torvald Craggs"
+text.es = "Torvald Craggs"
+text.fr = "Torvald Craggs"
+text.de = "Torvald Craggs"
+text.it = "Torvald Craggs"
+text.pt = "Torvald Craggs"
+text.ja = "[岳山/たけやま] [鉄平/てっぺい]"
+text.zh_hans = "岳山 铁平"
+text.zh_hant = "岳山 鐵平"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_15_short"
+text.en = "Torvald"
+text.es = "Torvald"
+text.fr = "Torvald"
+text.de = "Torvald"
+text.it = "Torvald"
+text.pt = "Torvald"
+text.ja = "[岳山/たけやま]"
+text.zh_hans = "岳山"
+text.zh_hant = "岳山"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_15_upper"
+text.en = "TORVALD"
+text.es = "TORVALD"
+text.fr = "TORVALD"
+text.de = "TORVALD"
+text.it = "TORVALD"
+text.pt = "TORVALD"
+text.ja = "TAKEYAMA"
+text.zh_hans = "TAKEYAMA"
+text.zh_hant = "TAKEYAMA"
+
+# Torvald Craggs: own stats and own passive Crag Fortress (owner 2026-12-03): in his own half: his catch power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_15"
+
+[[edit.cards]]
+id = "unused_faces_face_15_card"
+growth = "normal"
+stats = { kick = 239, control = 216, technique = 155, pressure = 201, physical = 266, intelligence = 236, agility = 269, freedom = 139 }  # own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 intelligence, -8 kick, -8 technique)
+
+[edit.passive]
+id = "crag_fortress"
+name.en = "Crag Fortress"
+name.es = "Fortaleza del risco"
+name.fr = "Forteresse du rocher"
+name.de = "Felsfestung"
+name.it = "Fortezza di roccia"
+name.pt = "Fortaleza do penhasco"
+name.ja = "岩山の砦"
+name.zh_hans = "峭壁要塞"
+name.zh_hant = "峭壁要塞"
+icon = "VictoryRoadDeluxe.passive_catch_self_zone"
+when = "own_half"
+catch_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_15"
+tags = ["wall", "veteran"]

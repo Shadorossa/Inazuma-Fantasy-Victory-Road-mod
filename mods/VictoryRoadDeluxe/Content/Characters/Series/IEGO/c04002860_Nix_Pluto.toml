@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nix_pluto"  # Nix Pluto
+
+[edit.moves]
+who00830 = 1  # Fugue Wave
+who00720 = 20  # Dragster
+who00320 = 21  # Bubble Gum
+whs00060 = 46  # Dragon Crash
+
+[[edit.cards]]
+id = "c04002860"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 246, technique = 238, pressure = 176, physical = 173, intelligence = 194, agility = 171, freedom = 109 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002860"
+tags = ["brain", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nix Pluto: Dwarf Planet
+[[edit.embed.add]]
+id = "c04002860_dwarf_planet"
+blocks = ["go_count_universal_team_max3", "go_stat_self_technique_5", "go_card_c04002860"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002860"
+passive = "c04002860_dwarf_planet"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002860"
+passive = "signature_c04002860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dwarf Planet[C]\\nPer teammate from [CPASSIVE01]Universal[C] on the pitch:\\ntechnique [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Planeta enano[C]\\nPor cada aliado de [CPASSIVE01]Universal[C] en el campo:\\ntécnica [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Planète naine[C]\\nPar allié d'[CPASSIVE01]Universel[C] sur le terrain :\\ntechnique [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Zwergplanet[C]\\nPro Mitspieler von [CPASSIVE01]Universal[C] auf dem Platz:\\nTechnik [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Pianeta nano[C]\\nPer ogni alleato di [CPASSIVE01]Istituto Galattico[C] in campo:\\ntecnica [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Planeta anão[C]\\nPor cada aliado de [CPASSIVE01]Instituto Arakumo[C] em campo:\\ntécnica [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]準惑星[C]\\nピッチ上の[CPASSIVE01]新雲学園[C]の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]矮行星[C]\\n场上每有1名[CPASSIVE01]新云[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]矮行星[C]\\n場上每有1名[CPASSIVE01]新雲[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002860"
+hair = "#575151"
+face = "#F2B77C"
+iris = "#000000"
+skin = "#F2B77C"

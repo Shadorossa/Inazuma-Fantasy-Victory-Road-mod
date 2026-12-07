@@ -1,0 +1,117 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_18"  # sheet number 18, head c07180080
+template = "stan_proud"
+gender = "female"
+row = "c07180080"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_18"
+short_name_text = "VictoryRoadDeluxe.chara_face_18_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_18_upper"
+model = 0x49B8B106
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_18_card"
+from = "c11110510"
+rank = 3
+element = "fire"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07180080"  # face_18
+hair = "#CD6B68"
+face = "#FFDECD"
+iris = "#2679A3"
+skin = "#FFDECD"
+zones = { face = "c07180080_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_18"
+text.en = "Rubina Kindell"
+text.es = "Rubina Kindell"
+text.fr = "Rubina Kindell"
+text.de = "Rubina Kindell"
+text.it = "Rubina Kindell"
+text.pt = "Rubina Kindell"
+text.ja = "[炎城/えんじょう] [凛/りん]"
+text.zh_hans = "炎城 凛"
+text.zh_hant = "炎城 凜"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_18_short"
+text.en = "Rubina"
+text.es = "Rubina"
+text.fr = "Rubina"
+text.de = "Rubina"
+text.it = "Rubina"
+text.pt = "Rubina"
+text.ja = "[炎城/えんじょう]"
+text.zh_hans = "炎城"
+text.zh_hant = "炎城"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_18_upper"
+text.en = "RUBINA"
+text.es = "RUBINA"
+text.fr = "RUBINA"
+text.de = "RUBINA"
+text.it = "RUBINA"
+text.pt = "RUBINA"
+text.ja = "ENJO"
+text.zh_hans = "ENJO"
+text.zh_hant = "ENJO"
+
+# Rubina Kindell: own stats and own passive Kindled Spirit (owner 2026-12-03): when a teammate wins a block: tension +2 (3 times per half)
+[[edit]]
+id = "VictoryRoadDeluxe.face_18"
+
+[[edit.cards]]
+id = "unused_faces_face_18_card"
+growth = "normal"
+stats = { kick = 209, control = 188, technique = 169, pressure = 209, physical = 273, intelligence = 243, agility = 196, freedom = 140 }  # own stats: the VRD stats of its template card c11110510 with its own shift (+8 pressure, +8 physical, -8 technique, -8 control)
+
+[edit.passive]
+id = "kindled_spirit"
+name.en = "Kindled Spirit"
+name.es = "Espíritu encendido"
+name.fr = "Esprit embrasé"
+name.de = "Entfachter Geist"
+name.it = "Spirito acceso"
+name.pt = "Espírito aceso"
+name.ja = "灯る闘志"
+name.zh_hans = "燃起的斗志"
+name.zh_hant = "燃起的鬥志"
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+when = "teammate_block_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_18"
+tags = ["wall", "rebel"]

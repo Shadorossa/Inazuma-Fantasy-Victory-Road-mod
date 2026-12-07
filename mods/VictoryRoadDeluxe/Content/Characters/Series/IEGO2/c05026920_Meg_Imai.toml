@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "meg_imai"  # Meg Imai
+
+[edit.moves]
+whk00810 = 2  # Somersault Stamp
+whk00040 = 10  # Shot Pocket
+whk00410 = 37  # Wormhole
+whk01270 = 37  # Bounce Handler
+
+[[edit.cards]]
+id = "c05026920"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 173, control = 212, technique = 185, pressure = 212, physical = 212, intelligence = 209, agility = 269, freedom = 162 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026920"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Meg Imai: Hunting Instinct
+[[edit.embed.add]]
+id = "c05026920_hunting_instinct"
+blocks = ["cs_count_wall_opponents_max3", "cs_techniquepower_self_catch_2", "cs_card_c05026920"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026920"
+passive = "c05026920_hunting_instinct"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05026920"
+passive = "signature_c05026920"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026920"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hunting Instinct[C]\\nPer «Wall» opponent on the pitch: [CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Instinto de caza[C]\\nPor cada rival «Muro» en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Instinct de chasse[C]\\nPar adversaire «Mur» sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Jagdinstinkt[C]\\nPro «Mauer»-Gegner auf dem Platz: [CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C]\\n(max. 3)"
+description.it = "[CPASSIVE01]Istinto di caccia[C]\\nPer ogni avversario «Muro» in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Instinto de caça[C]\\nPor cada adversário «Muralha» em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]狩猟本能[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]狩猎本能[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]狩獵本能[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026920"
+hair = "#1E557B"
+face = "#C9966B"
+iris = "#60BEBE"
+skin = "#C9966B"

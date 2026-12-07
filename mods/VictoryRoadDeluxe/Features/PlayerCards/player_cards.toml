@@ -1,0 +1,38 @@
+type = "VRFW.Item"
+read_order = "PlayerCards"
+schema = 2
+# Player cards («Ficha de jugador», docs/mods/victoryroaddeluxe-player-cards.md): a won match may drop the card of one
+# scout of the beaten team's season. Scripts/player_cards.lua picks the scout at kick-off and arms this rule with him;
+# the rule rolls the chance inside the game's end of match (VRFW, docs/framework/drops.md §5e) and shows the card on the
+# reward page as the spirit drop. The card never enters the spirit stock (ToScript): the script keeps it in the slot store.
+
+[[VRFW.SpiritDropRule]]
+Id = "player_card"
+Armed = true
+ToScript = true
+SpiritDrop = "VictoryRoadDeluxe.player_card_rate"
+Rolls = "VictoryRoadDeluxe.player_card_one_roll"
+
+# The chance of a won match: (Percent + PerGoalMargin x the margin, at most MarginMax goals, + CleanSheet when the rival
+# scored none) x the difficulty's multiplier, at most 100 % (owner 2026-12-06: 25 %, +5 % a goal up to +15 %, +5 %).
+[VRFW.SpiritDropRule.Chance]
+Percent = 25.0
+PerGoalMargin = 5.0
+MarginMax = 3
+CleanSheet = 5.0
+# a difficulty with no row below (story, the modes' own matches)
+DifficultyDefault = 1.0
+
+# the multiplier by the played difficulty (the declared difficulty Ids, options.toml [defaults.match_difficulty])
+[VRFW.SpiritDropRule.Chance.Difficulty]
+Cronica = 1.0
+GateBattle = 1.0
+Class1 = 1.0
+RareItems = 1.25
+Class2 = 1.25
+Heroica = 1.5
+HeroicaPlus = 1.5
+Class3 = 1.5
+Legendaria = 2.0
+Class4 = 2.0
+"VictoryRoadDeluxe.Anniversary" = 2.0

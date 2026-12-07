@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ottis_quisley"  # Ottis Quisley
+
+[edit.moves]
+whk01020 = 20  # Negative Feedback
+whk00400 = 30  # Safety First
+who00200 = 30  # Heaven's Time
+whk00890 = 38  # Bridge to Nowhere
+
+[[edit.cards]]
+id = "c11700320"  # GK/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 203, technique = 169, pressure = 227, physical = 259, intelligence = 219, agility = 255, freedom = 146 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700320"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11700320_inspiring_hands"
+blocks = ["ievr_b_when_keeper_save_by_self", "ievr_b_tension_2", "ievr_b_card_c11700320"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700320"
+passive = "c11700320_inspiring_hands"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700320"
+passive = "signature_c11700320"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700320"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Inspiring Hands[C]\\nOn making a save: team tension [CPASSIVE01]+2[C]"
+description.es = "[CPASSIVE01]Manos que inspiran[C]\\nAl hacer una parada: tensión del equipo [CPASSIVE01]+2[C]"
+description.fr = "[CPASSIVE01]Mains qui inspirent[C]\\nEn faisant un arrêt : tension de son équipe [CPASSIVE01]+2[C]"
+description.de = "[CPASSIVE01]Inspirierende Hände[C]\\nBei einer Parade: Spannung seines Teams [CPASSIVE01]+2[C]"
+description.it = "[CPASSIVE01]Mani che ispirano[C]\\nQuando fa una parata:\\ntensione della sua squadra [CPASSIVE01]+2[C]"
+description.pt = "[CPASSIVE01]Mãos que inspiram[C]\\nAo fazer uma defesa: tensão do seu time [CPASSIVE01]+2[C]"
+description.ja = "[CPASSIVE01]鼓舞する手[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
+description.zh_hans = "[CPASSIVE01]激励之手[C]\\n扑救成功时：己方的士气[CPASSIVE01]+2[C]"
+description.zh_hant = "[CPASSIVE01]激勵之手[C]\\n撲救成功時：己方的士氣[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700320"
+hair = "#D4C0A3"
+face = "#FDC0A1"
+iris = "#B76E47"
+skin = "#FDC0A1"

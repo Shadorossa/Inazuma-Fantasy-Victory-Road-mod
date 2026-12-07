@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "raymond_galak"  # Raymond Galak
+
+[edit.moves]
+whd00600 = 20  # Gravestone
+whd00620 = 30  # Iron Wall
+who01030 = 38  # Sword of the King
+whd00680 = 38  # The Mountain
+
+[[edit.cards]]
+id = "c11700040"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 201, control = 185, technique = 166, pressure = 204, physical = 301, intelligence = 228, agility = 197, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700040"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11700040_zero_gravity"
+blocks = ["ievr_b_count_space_laboratory_team_max4", "ievr_b_stat_opponents_agility_minus1", "ievr_b_card_c11700040"]
+icon = "VictoryRoadDeluxe.passive_agility_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700040"
+passive = "c11700040_zero_gravity"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_b_count_space_laboratory_team_max4"
+trait = "ievr_b_trait_space_laboratory"
+side = "team"
+max = 4
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700040"
+passive = "signature_c11700040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Zero Gravity[C]\\nPer teammate from [CPASSIVE01]Space Laboratory[C] on the pitch:\\nagility [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Gravedad cero[C]\\nPor cada aliado de [CPASSIVE01]Club de astronomía[C] en el campo:\\nagilidad [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Gravité zéro[C]\\nPar allié de [CPASSIVE01]Club d'astronomie[C] sur le terrain :\\nagilité [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Schwerelosigkeit[C]\\nPro Mitspieler von [CPASSIVE01]Astronomieclub[C] auf dem Platz:\\nAgilität [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Gravità zero[C]\\nPer ogni alleato di [CPASSIVE01]Club di astronomia[C] in campo:\\nagilità [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Gravidade zero[C]\\nPor cada aliado de [CPASSIVE01]Clube de Astronomia[C] em campo:\\nagilidade [CPASSIVE01]-1%[C] para todo o time adversário (máx. 4)"
+description.ja = "[CPASSIVE01]無重力[C]\\nピッチ上の[CPASSIVE01]宇宙研究会[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]零重力[C]\\n场上每有1名[CPASSIVE01]宇宙研究会[C]的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]零重力[C]\\n場上每有1名[CPASSIVE01]宇宙研究會[C]的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700040"
+hair = "#183242"
+face = "#FECBB8"
+iris = "#75A2F9"
+skin = "#FECBB8"

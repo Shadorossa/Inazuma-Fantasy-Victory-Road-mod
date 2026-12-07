@@ -1,0 +1,43 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Cruz del Sur (A) / Southern Cross (A) (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a dribble move on
+# who00430, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
+# with the effects of Effects/southern_cross_ares.toml. Nobody learns it: its manual is sold in the Special Moves shop
+# (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "southern_cross_ares"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "who00430"
+manual = true
+name.en = "Southern Cross (A)"
+name.es = "Cruz del Sur (A)"
+name.fr = "Croix du Sud (A)"
+name.de = "Kreuz des Südens (A)"
+name.it = "Croce del Sud (A)"
+name.pt = "Cruzeiro do Sul (A)"
+name.ja = "サザンクロス（Ａ）"
+name.zh_hans = "南十字星(A)"
+name.zh_hant = "南十字星(A)"
+description.en = "Carve a blue cross of light across the pitch\nand cut through the rival's guard."
+description.es = "Traza una cruz de luz azul sobre el campo\ny atraviesa la defensa del rival."
+description.fr = "Trace une croix de lumière bleue sur le terrain\net transperce la défense adverse."
+description.de = "Zeichne ein blaues Lichtkreuz aufs Feld\nund durchbrich die gegnerische Abwehr."
+description.it = "Traccia una croce di luce blu sul campo\ne trafiggi la difesa avversaria."
+description.pt = "Trace uma cruz de luz azul no campo\ne atravesse a defesa do rival."
+description.ja = "青い光の十字を描き\n相手の守りを切り裂く！"
+description.zh_hans = "在球场上划出蓝光十字，\n突破对手的防守。"
+description.zh_hant = "在球場上劃出藍光十字，\n突破對手的防守。"
+
+[add.animation]
+telop = "southern_cross_ares"
+cuts = [
+  "c0010",
+  "c0020",
+  "c0030",
+  "c0040",
+  "c0050",
+  "c0060",
+]
+from = "ev61_00430"
+id = "ev61_88972"

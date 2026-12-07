@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "juniper_cushionne"  # Juniper Cushionne
+
+[edit.moves]
+whs01950 = 13  # Spin Meister
+who01060 = 20  # Easy Breezy Kid
+who00380 = 30  # Aikido
+who00640 = 38  # Angel Ball
+
+[[edit.cards]]
+id = "c11500480"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 246, technique = 239, pressure = 176, physical = 203, intelligence = 208, agility = 185, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11500480"
+tags = ["brain", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11500480_cushion_puff"
+blocks = ["ievr_b_count_wind_orchestra_club_team_max3", "ievr_b_stat_self_technique_4", "ievr_b_card_c11500480"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11500480"
+passive = "c11500480_cushion_puff"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11500480"
+passive = "signature_c11500480"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11500480"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cushion Puff[C]\\nPer teammate from [CPASSIVE01]Wind Orchestra Club[C] on the pitch:\\ntechnique [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Soplo de cojín[C]\\nPor cada aliado de [CPASSIVE01]Banda juvenil de viento[C] en el campo:\\ntécnica [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Souffle de coussin[C]\\nPar allié d'[CPASSIVE01]Orchestre du ven[C] sur le terrain :\\ntechnique [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kissenhauch[C]\\nPro Mitspieler von [CPASSIVE01]Blasorchester-Club[C] auf dem Platz:\\nTechnik [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Soffio di cuscino[C]\\nPer ogni alleato di [CPASSIVE01]Club dell'orchestra[C] in campo:\\ntecnica [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Sopro de almofada[C]\\nPor cada aliado de [CPASSIVE01]Clube de Sopro[C] em campo:\\ntécnica [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]クッションのひと吹き[C]\\nピッチ上の[CPASSIVE01]吹奏楽部[C]の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]软垫轻吹[C]\\n场上每有1名[CPASSIVE01]管乐社[C]的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]軟墊輕吹[C]\\n場上每有1名[CPASSIVE01]管樂社[C]的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500480"
+hair = "#A67E3B"
+face = "#F2CFB9"
+iris = "#1F1916"
+skin = "#F2CFB9"

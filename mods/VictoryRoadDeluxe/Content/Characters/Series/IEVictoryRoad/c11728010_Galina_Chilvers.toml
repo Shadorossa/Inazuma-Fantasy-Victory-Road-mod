@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "galina_chilvers"  # Galina Chilvers
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+who00840 = 20  # Rising Dragon
+who01030 = 38  # Sword of the King
+whd00200 = 38  # Mega Quake
+
+[[edit.cards]]
+id = "c11728010"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 235, technique = 223, pressure = 177, physical = 239, intelligence = 198, agility = 189, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11728010"
+tags = ["beast", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Galina Chilvers: Silk Touch
+[[edit.embed.add]]
+id = "c11728010_silk_touch"
+blocks = ["ievr_b_stat_team_control_2", "ievr_b_card_c11728010"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11728010"
+passive = "c11728010_silk_touch"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11728010"
+passive = "signature_c11728010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11728010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Silk Touch[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Tacto de seda[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Toucher de soie[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Seidenberührung[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tocco di seta[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Toque de seda[C]\\nControle [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]絹のタッチ[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]丝绸般触感[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]絲綢般觸感[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728010"
+hair = "#B8C0E6"
+face = "#D7A78B"
+iris = "#184788"
+skin = "#D7A78B"

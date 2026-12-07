@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mitya_eremin"  # Mitya Eremin
+
+[edit.moves]
+whd01290 = 1  # Warsaw
+whs00570 = 20  # Heel Kick
+whs02510 = 30  # Gold Rush
+whs00650 = 35  # Gungnir
+
+[[edit.cards]]
+id = "c06031230"  # DF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 243, control = 203, technique = 213, pressure = 227, physical = 201, intelligence = 286, agility = 188, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031230"
+tags = ["rebel", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mitya Eremin: Lone Wolf
+[[edit.embed.add]]
+id = "c06031230_lone_wolf"
+blocks = ["gx_ares_count_storm_wolves_team_max3", "gx_ares_techniquepower_self_shoot_6", "gx_ares_card_c06031230"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031230"
+passive = "c06031230_lone_wolf"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031230"
+passive = "signature_c06031230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lone Wolf[C]\\nPer teammate from [CPASSIVE01]Storm Wolves[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C] (max 3)"
+description.es = "[CPASSIVE01]Lobo solitario[C]\\nPor cada aliado de [CPASSIVE01]Storm Wolves[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Loup solitaire[C]\\nPar allié de [CPASSIVE01]Loups d'Ouzbékistan[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C] (max 3)"
+description.de = "[CPASSIVE01]Einsamer Wolf[C]\\nPro Mitspieler von [CPASSIVE01]Storm Wolves[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Lupo solitario[C]\\nPer ogni alleato di [CPASSIVE01]I Lupi della Bufera[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C] (max 3)"
+description.pt = "[CPASSIVE01]Lobo solitário[C]\\nPor cada aliado de [CPASSIVE01]Lobos da Tempestade[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+6%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]一匹狼[C]\\nピッチ上の[CPASSIVE01]ストームウルフ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]独狼[C]\\n场上每有1名[CPASSIVE01]风暴之狼[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]獨狼[C]\\n場上每有1名[CPASSIVE01]風暴之狼[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031230"
+hair = "#974A54"
+face = "#E4A363"
+iris = "#0F0F0F"
+skin = "#E4A363"

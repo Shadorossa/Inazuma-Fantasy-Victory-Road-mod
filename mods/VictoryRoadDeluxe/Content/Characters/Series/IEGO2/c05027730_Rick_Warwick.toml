@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rick_warwick"  # Rick Warwick
+
+[edit.moves]
+whs01960 = 1  # Jurassic Jaws
+whs01750 = 18  # Dragon's Tail
+who00990 = 42  # Bungee Ball Burst
+whs02110 = 55  # Falling Planet
+
+[[edit.cards]]
+id = "c05027730"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 300, control = 204, technique = 232, pressure = 177, physical = 223, intelligence = 147, agility = 171, freedom = 166 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027730"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rick Warwick: Push Forward II
+[[edit.embed.add]]
+id = "c05027730_push_forward_ii"
+blocks = ["cs_zone_opponent_half", "cs_stat_team_kick_2", "cs_card_c05027730"]
+icon = "VictoryRoadDeluxe.passive_kick_team_zone"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027730"
+passive = "c05027730_push_forward_ii"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027730"
+passive = "signature_c05027730"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027730"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Push Forward II[C]\\nIn the opponent's half:\\nkick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Empuje hacia adelante II[C]\\nEn campo rival: tiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Poussée vers l'avant II[C]\\nDans le camp adverse :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Schub nach vorn II[C]\\nIn der gegnerischen Hälfte:\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Spinta in avanti II[C]\\nNella metà campo avversaria:\\ntiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Empurrão para a frente II[C]\\nNo meio-campo adversário:\\nchute [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]前への後押し II[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]向前推进 II[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]向前推進 II[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027730"
+hair = "#211D2E"
+face = "#DAC7A9"
+iris = "#000000"
+skin = "#DAC7A9"

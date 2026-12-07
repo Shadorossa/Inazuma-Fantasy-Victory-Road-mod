@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "van_tarel"  # Van Tarel
+moves = [
+  { move = "whk01240", level = 1 },                         # Hydro Breath
+  { move = "whd01310", level = 23 },                        # Waterfall
+  { move = "whk00410", level = 38 },                        # Wormhole
+  { move = "whk01280", level = 51 },                        # Claw de Force
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wsk000100", level = 20 },                        # wsk000100
+]
+
+[[edit.cards]]
+id = "c06031610"  # GK/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 131, control = 242, technique = 205, pressure = 242, physical = 239, intelligence = 267, agility = 248, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031610"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06031610_dolphin_s_breath"
+blocks = ["gx_ares_count_naiadi_eleven_team_max3", "gx_ares_techniquepower_self_catch_5", "gx_ares_card_c06031610"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031610"
+passive = "c06031610_dolphin_s_breath"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031610"
+passive = "signature_c06031610"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031610"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dolphin's Breath[C]\\nPer teammate from [CPASSIVE01]Naiadi Eleven[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Aliento de delfín[C]\\nPor cada aliado de [CPASSIVE01]Naiadi[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Souffle du dauphin[C]\\nPar allié d'[CPASSIVE01]Onze de Naiadi[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Delfinatem[C]\\nPro Mitspieler von [CPASSIVE01]Naiadi Eleven[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Respiro del delfino[C]\\nPer ogni alleato di [CPASSIVE01]Naiadi[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Fôlego de golfinho[C]\\nPor cada aliado de [CPASSIVE01]Onze de Naiadi[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]イルカの息吹[C]\\nピッチ上の[CPASSIVE01]サザナーライレブン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]海豚之息[C]\\n场上每有1名[CPASSIVE01]萨扎纳拉十一人[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]海豚之息[C]\\n場上每有1名[CPASSIVE01]薩扎納拉十一人[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031610"
+hair = "#C6BDD2"
+face = "#B7DCE5"
+iris = "#A46C56"
+skin = "#B7DCE5"

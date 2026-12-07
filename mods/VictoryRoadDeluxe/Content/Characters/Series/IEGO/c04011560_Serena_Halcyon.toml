@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "serena_halcyon"  # Serena Halcyon
+
+[edit.moves]
+who00320 = 3  # Bubble Gum
+whs01610 = 4  # Sonic Shot
+who00740 = 20  # Easy Breezy
+who00950 = 55  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c04011560"  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 159, control = 232, technique = 252, pressure = 243, physical = 140, intelligence = 215, agility = 204, freedom = 107 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011560"
+tags = ["speedster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Serena Halcyon: Fire Rhythm
+[[edit.embed.add]]
+id = "c04011560_fire_rhythm"
+blocks = ["go_movespeed_team_2_fire", "go_card_c04011560"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011560"
+passive = "c04011560_fire_rhythm"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011560"
+passive = "signature_c04011560"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011560"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire Rhythm[C]\\nMove speed [CPASSIVE01]+2%[C] for every Fire teammate"
+description.es = "[CPASSIVE01]Ritmo de Fuego[C]\\nVelocidad de movimiento [CPASSIVE01]+2 %[C]\\npara cada compañero de fuego"
+description.fr = "[CPASSIVE01]Rythme de Feu[C]\\nVitesse de déplacement [CPASSIVE01]+2 %[C]\\npour chaque coéquipier Feu"
+description.de = "[CPASSIVE01]Feuer-Rhythmus[C]\\nLaufgeschwindigkeit [CPASSIVE01]+2 %[C]\\nfür jeden Feuer-Mitspieler"
+description.it = "[CPASSIVE01]Ritmo di Fuoco[C]\\nVelocità di movimento [CPASSIVE01]+2%[C] per ogni compagno Fuoco"
+description.pt = "[CPASSIVE01]Ritmo de Fogo[C]\\nVelocidade de movimento [CPASSIVE01]+2%[C]\\npara cada colega de Fogo"
+description.ja = "[CPASSIVE01]火のリズム[C]\\n火属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]火之节奏[C]\\n所有火属性的队友的移动速度[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]火之節奏[C]\\n所有火屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011560"
+hair = "#4B4741"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

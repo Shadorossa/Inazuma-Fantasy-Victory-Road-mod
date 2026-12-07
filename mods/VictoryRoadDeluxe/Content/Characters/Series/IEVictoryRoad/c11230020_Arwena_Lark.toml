@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "arwena_lark"  # Arwena Lark
+
+[edit.moves]
+whs00980 = 1  # Hellfire
+whs02470 = 13  # Rapid Fire
+who01150 = 20  # Menacing Glare
+whd00900 = 38  # Mystic Mist
+
+[[edit.cards]]
+id = "c11230020"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 304, control = 238, technique = 220, pressure = 177, physical = 220, intelligence = 186, agility = 181, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11230020"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11230020_unblinking_gaze"
+blocks = ["ievr_a_when_shot_start_by_self", "ievr_a_tension_minus2", "ievr_a_card_c11230020"]
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11230020"
+passive = "c11230020_unblinking_gaze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Tension]]
+id = "ievr_a_tension_minus2"
+units = -2
+team = "carrier_opponent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11230020"
+passive = "signature_c11230020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11230020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unblinking Gaze[C]\\nOn shooting: rival team tension [CPASSIVE01]-2[C]"
+description.es = "[CPASSIVE01]Mirar sin pestañear[C]\\nAl tirar a puerta: tensión del rival [CPASSIVE01]-2[C]"
+description.fr = "[CPASSIVE01]Regard sans ciller[C]\\nEn tirant au but : tension de l'équipe adverse [CPASSIVE01]-2[C]"
+description.de = "[CPASSIVE01]Unbeirrbarer Blick[C]\\nBeim Torschuss: Spannung des gegnerischen Teams [CPASSIVE01]-2[C]"
+description.it = "[CPASSIVE01]Sguardo senza battere ciglio[C]\\nQuando tira in porta:\\ntensione della squadra avversaria [CPASSIVE01]-2[C]"
+description.pt = "[CPASSIVE01]Olhar Sem Piscar[C]\\nAo chutar ao gol:\\ntensão do time adversário [CPASSIVE01]-2[C]"
+description.ja = "[CPASSIVE01]まばたきせぬ眼差し[C]\\nシュート時：相手チームのテンション[CPASSIVE01]-2[C]"
+description.zh_hans = "[CPASSIVE01]不眨眼的凝视[C]\\n射门时：对方的士气[CPASSIVE01]-2[C]"
+description.zh_hant = "[CPASSIVE01]不眨眼的凝視[C]\\n射門時：對方的士氣[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230020"
+hair = "#514A44"
+face = "#BE9577"
+iris = "#707070"
+skin = "#BE9577"

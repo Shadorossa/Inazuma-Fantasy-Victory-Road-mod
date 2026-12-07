@@ -1,0 +1,118 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "plink_powai"  # Plink Powai
+
+[[edit.cards]]
+id = "c06031650"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 173, control = 227, technique = 282, pressure = 211, physical = 186, intelligence = 224, agility = 205, freedom = 178 }
+cells = { rogue_rarity = 3 }
+
+[edit.cards.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 11  # Waterfall
+who00950 = 38  # Tornado Tunnel
+who01260 = 55  # Jackknife
+
+[[edit.cards]]
+id = "c06031650@hero5"  # special card, list of card 0x6A0F55AF
+
+[edit.cards.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 11  # Waterfall
+who00950 = 38  # Tornado Tunnel
+who01260 = 55  # Jackknife
+
+[[edit.cards]]
+id = "c06031650@hero6"  # special card, list of card 0x6A0F55AF
+
+[edit.cards.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 11  # Waterfall
+who00950 = 38  # Tornado Tunnel
+who01260 = 55  # Jackknife
+
+[[edit.cards]]
+id = "c06031650@fabled"  # special card, list of card 0x6A0F55AF
+
+[edit.cards.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 11  # Waterfall
+who00950 = 38  # Tornado Tunnel
+who01260 = 55  # Jackknife
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031650"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Plink Powai: Crosscurrent
+[[edit.embed.add]]
+id = "c06031650_crosscurrent"
+blocks = ["gx_ares_when_dash_by_teammate", "gx_ares_stack_max3_20s", "gx_ares_techniquepower_self_dribble_3", "gx_ares_card_c06031650"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031650"
+passive = "c06031650_crosscurrent"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "gx_ares_techniquepower_self_dribble_3"
+value = 3
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031650"
+passive = "signature_c06031650"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031650"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crosscurrent[C]\\nWhen a teammate sprints:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Corriente cruzada[C]\\nCuando un compañero esprinta:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Courant croisé[C]\\nQuand un coéquipier sprinte :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Gegenströmung[C]\\nWenn ein Mitspieler sprintet:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Corrente incrociata[C]\\nQuando un compagno scatta:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Corrente cruzada[C]\\nQuando um colega faz um sprint:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]交差する潮流[C]\\n味方のダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]交错洋流[C]\\n队友冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]交錯洋流[C]\\n隊友衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031650"
+hair = "#3676A2"
+face = "#B7DCE5"
+iris = "#9B6194"
+skin = "#B7DCE5"

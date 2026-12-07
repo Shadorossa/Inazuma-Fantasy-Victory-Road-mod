@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_002"  # index number 2, retail row c11500890
+template = "stan_proud"
+icon = "c11500890"
+gender = "female"
+row = "c91500890"
+voice = "none"
+
+[add.base_row]
+name_text = 0xBFFCB58F
+short_name_text = 0xBFC81503
+upper_name_text = 0x8C4FAB88
+model = "c11500890"
+description_text = 0xA0EEF123
+
+[[add.cards]]
+id = "npc_faces_npc_face_002_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500890"  # npc_face_002
+hair = "#9093B6"
+face = "#FECBB8"
+iris = "#D89D90"
+skin = "#FDCBB8"
+zones = { face = "c11500890_face.png", hair = "c11500890_hair.png" }
+
+# Diane Chantry: own stats and own passive Chantry Hymn (owner 2026-12-03): first third of each half: team tension gain +3 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_002"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_002_card"
+growth = "normal"
+stats = { kick = 232, control = 252, technique = 252, pressure = 204, physical = 159, intelligence = 242, agility = 185, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 intelligence, +8 control, -8 physical, -8 kick)
+
+[edit.passive]
+id = "chantry_hymn"
+name.en = "Chantry Hymn"
+name.es = "Himno de la capilla"
+name.fr = "Hymne de la chapelle"
+name.de = "Kapellenhymne"
+name.it = "Inno della cappella"
+name.pt = "Hino da capela"
+name.ja = "礼拝堂の賛歌"
+name.zh_hans = "礼拜堂圣歌"
+name.zh_hant = "禮拜堂聖歌"
+icon = "VictoryRoadDeluxe.passive_tension_gain_team"
+when = "first_third"
+tension_gain = "+3%"
+target = "team"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_002"
+tags = ["mystic"]

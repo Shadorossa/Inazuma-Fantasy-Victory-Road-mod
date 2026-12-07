@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "focas_quayle"  # Focas Quayle
+
+[edit.moves]
+who00750 = 20  # Frosticle
+who00200 = 30  # Heaven's Time
+whd00990 = 30  # Pterrordactyl Swoop
+who00530 = 38  # Wind God's Dance
+
+[[edit.cards]]
+id = "c11729110"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 224, control = 242, technique = 225, pressure = 174, physical = 215, intelligence = 198, agility = 186, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11729110"
+tags = ["speedster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11729110_strength_in_adversity"
+blocks = ["ievr_b_score_trailing", "ievr_b_stat_team_pressure_2", "ievr_b_card_c11729110"]
+icon = "VictoryRoadDeluxe.passive_pressure_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11729110"
+passive = "c11729110_strength_in_adversity"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11729110"
+passive = "signature_c11729110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11729110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Strength in Adversity[C]\\nWhen losing: pressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Fuerza en la adversidad[C]\\nSi va perdiendo: presión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Force dans l'adversité[C]\\nSi son équipe est menée :\\npression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Stärke in der Not[C]\\nBei Rückstand: Druck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Forza nelle avversità[C]\\nSe è in svantaggio:\\npressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Força na adversidade[C]\\nSe estiver perdendo:\\npressão [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]逆境の力[C]\\nビハインド中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]逆境之力[C]\\n落后时：全队逼抢[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]逆境之力[C]\\n落後時：全隊逼搶[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11729110"
+hair = "#9CD9B7"
+face = "#EFA679"
+iris = "#661665"
+skin = "#EFA679"

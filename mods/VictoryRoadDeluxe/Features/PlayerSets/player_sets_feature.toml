@@ -1,0 +1,127 @@
+type = "VRFW.Game.Code"
+# Player sets and the role medal of the skill board (Features/PlayerSets/Scripts). A player's saved sets live in the framework's
+# team loadout store, per team (CMND_VRFW_TEAM_LOADOUT_SET_*); the commands below are their codec, their share files and
+# the import of the old per-player file; the role commands read and change the coach / manager medal.
+schema = 2
+
+# (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5, role, kit, mix, training split, position, learned moves]) -> text, match
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE"
+handler = "VictoryRoadDeluxe.PlayerSets.Encode"
+
+# (text, handle) -> true, name, moves, spirit, equip, custom passive, passives | false, configured | false, role, kit, mix, training split | "", position, learned moves | nil
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_DECODE"
+handler = "VictoryRoadDeluxe.PlayerSets.Decode"
+
+# (m1..m6, spirit, e1..e5, custom passive, mix[, c1..c5], role) -> the matches this build fits, one per line
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_MATCH"
+handler = "VictoryRoadDeluxe.PlayerSets.Match"
+
+# () -> the old ss_player_sets.json sets as import lines, count
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_MIGRATION_PACK"
+handler = "VictoryRoadDeluxe.PlayerSets.MigrationPack"
+
+# (saved, written, kept) -> true when the old file is marked as moved
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_MIGRATION_DONE"
+handler = "VictoryRoadDeluxe.PlayerSets.MigrationDone"
+
+# (handle, player name, level, m1..m6, spirit, e1..e5, custom passive, role, set name, p1..p5, c1..c5, kit, mix[, ticket]) -> ok, file | why, area
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_EXPORT"
+handler = "VictoryRoadDeluxe.PlayerSets.Export"
+
+# () -> sets per page, pages, slots of each team (options.toml [config.player_sets])
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_PAGES"
+handler = "VictoryRoadDeluxe.PlayerSets.Pages"
+
+# () -> the area that holds the player set files
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_AREA"
+handler = "VictoryRoadDeluxe.PlayerSets.Area"
+
+# () -> count, area (the area's player set files, newest first)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_LIST"
+handler = "VictoryRoadDeluxe.PlayerSets.ImportList"
+
+# (i) -> file, label
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_ENTRY"
+handler = "VictoryRoadDeluxe.PlayerSets.ImportEntry"
+
+# (i, handle[, ticket]) -> true, set name, chara_param, checksum ok, missing, m1..m6, spirit, e1..e5, custom passive, role, p1..p5, c1..c5, kit, mix | false, why
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_IMPORT_READ"
+handler = "VictoryRoadDeluxe.PlayerSets.ImportRead"
+
+# BadgeEquip(handle, badge item) and BadgeUnequip(handle, badge): the ability board's coach / manager slot.
+[[VRFW.Function]]
+name = "VictoryRoadDeluxe.BadgeEquip"
+game = "Board.BadgeEquip"
+
+[[VRFW.Function]]
+name = "VictoryRoadDeluxe.BadgeUnequip"
+game = "Board.BadgeUnequip"
+
+# RefreshByHandle(handle, 1, 0, 0): the game's refresh of a character after a role change, as the ability board's commit
+# runs it: the 5 team passive entries follow the badge the way every load computes them (board_role.lua).
+[[VRFW.Function]]
+name = "VictoryRoadDeluxe.CharaRefresh"
+game = "Chara.RefreshByHandle"
+
+# Item.Add(out handle, item, count, flags | 0): one copy of a medal when the save holds no stack of it (board_role.lua).
+[[VRFW.Function]]
+name = "VictoryRoadDeluxe.ItemAdd"
+game = "Item.Add"
+
+# [g_gameRoot] + Game.RootItems: the inventory Board.InvRecord reads (a command names only its own mod's globals).
+[[VRFW.Global]]
+name = "VictoryRoadDeluxe.items"
+base = "game_root"
+chain = ["Game.RootItems"]
+
+# A saved player's record (its Badge read over every saved player at once by board_role.lua's team slot roles).
+[[VRFW.Struct]]
+name = "VictoryRoadDeluxe.CharaRecord"
+game = "CharaData"
+
+# (handle) -> role, badge handle, matches played, role he was created with, 0
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_GET_ROLE"
+handler = "VictoryRoadDeluxe.BoardRole.Get"
+needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "VictoryRoadDeluxe.CharaRefresh", "Board.InvRecord", "VictoryRoadDeluxe.items"]
+
+# (handle, role 0..2) -> status, role now (the matches missing on status -10)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SET_ROLE"
+handler = "VictoryRoadDeluxe.BoardRole.Set"
+needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "VictoryRoadDeluxe.CharaRefresh", "Board.InvRecord", "VictoryRoadDeluxe.items"]
+
+# (handle, team set, team) -> the role he wears after taking the one of his slot in that team | false (the staff slot check hook)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FOLLOW_SLOT_ROLE"
+handler = "VictoryRoadDeluxe.BoardRole.FollowSlot"
+needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "VictoryRoadDeluxe.CharaRefresh", "Board.InvRecord", "VictoryRoadDeluxe.items"]
+
+# (team set, team) -> how many members changed role after taking the ones of their slots in that team | false (the
+# game's whole-team check hook)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FOLLOW_TEAM_ROLES"
+handler = "VictoryRoadDeluxe.BoardRole.FollowTeam"
+needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "VictoryRoadDeluxe.CharaRefresh", "Board.InvRecord", "VictoryRoadDeluxe.items"]
+
+# EquipSlot(handle, inventory handle | 0, board slot, native): puts an item on one slot of a player's board.
+[[VRFW.Function]]
+name = "VictoryRoadDeluxe.BoardEquipSlot"
+game = "Board.EquipSlot"
+
+# (handle, operation 0 read | 1 equip, inventory handle | 0) -> status, inventory handle on the slot, its item
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_CUSTOM_PASSIVE"
+handler = "VictoryRoadDeluxe.CustomPassive.Slot"
+needs = ["VictoryRoadDeluxe.BoardEquipSlot"]

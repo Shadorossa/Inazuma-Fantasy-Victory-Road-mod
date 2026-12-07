@@ -1,0 +1,42 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Regate alegre / Cheerful Dribble (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a dribble move on
+# who00010, so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
+# with the effects of Effects/cheerful_dribble.toml. Nobody learns it: its manual is sold in the Special Moves shop
+# (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "cheerful_dribble"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "who00010"
+manual = true
+name.en = "Cheerful Dribble"
+name.es = "Regate alegre"
+name.fr = "Dribble joyeux"
+name.de = "Fröhliches Dribbling"
+name.it = "Dribbling allegro"
+name.pt = "Drible Alegre"
+name.ja = "ハッピードリブル"
+name.zh_hans = "欢乐过人"
+name.zh_hant = "歡樂過人"
+description.en = "Split into cheerful copies in a shower\nof party confetti and leave the rival behind."
+description.es = "Divídete en copias alegres bajo una lluvia\nde confeti y deja atrás al rival."
+description.fr = "Dédouble-toi sous une pluie de confettis\net laisse l'adversaire sur place."
+description.de = "Teil dich im Konfettiregen in fröhliche Kopien\nund lass den Gegner stehen."
+description.it = "Sdoppiati sotto una pioggia di coriandoli\ne lascia indietro l'avversario."
+description.pt = "Divida-se em cópias alegres sob uma chuva\nde confete e deixe o rival para trás."
+description.ja = "紙吹雪の中で分身し\n相手を置き去りにする！"
+description.zh_hans = "在彩纸雨中化出欢乐分身，\n把对手甩在身后。"
+description.zh_hant = "在彩紙雨中化出歡樂分身，\n把對手甩在身後。"
+
+[add.animation]
+telop = "cheerful_dribble"
+cuts = [
+  "c0100",
+  "c0200",
+  "c0300",
+  "c0400",
+  "c0500",
+]
+from = "ev61_00010"
+id = "ev61_80369"

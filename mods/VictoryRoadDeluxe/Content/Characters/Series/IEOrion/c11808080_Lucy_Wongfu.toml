@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "lucy_wongfu"  # Lucy Wongfu
+
+[edit.moves]
+whs00140 = 13  # Comet Shot
+whs03340 = 20  # Avenging Eagle
+who00430 = 30  # Southern Cross
+whd00380 = 38  # Sigma Zone
+
+[[edit.cards]]
+id = "c11808080"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 239, control = 230, technique = 207, pressure = 188, physical = 157, intelligence = 198, agility = 188, freedom = 142 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11808080"
+tags = ["martial", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lucy Wongfu: Sister's Flight
+[[edit.embed.add]]
+id = "c11808080_sister_s_flight"
+blocks = ["orion_other_present_avenging_acrobats_team", "orion_other_stat_self_technique_8", "orion_other_card_c11808080"]
+icon = "VictoryRoadDeluxe.passive_technique_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11808080"
+passive = "c11808080_sister_s_flight"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "orion_other_present_avenging_acrobats_team"
+trait = "orion_other_trait_avenging_acrobats"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c11808080"
+passive = "signature_c11808080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11808080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sister's Flight[C]\\nWith a teammate from [CPASSIVE01]Avenging Acrobats[C] on the pitch:\\ntechnique [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Vuelo de hermana[C]\\nCon un aliado de [CPASSIVE01]Tropa Acrobática del Fútbol[C] en el campo:\\ntécnica [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Envol de la sœur[C]\\nAvec un allié d'[CPASSIVE01]Acrobates vengeurs[C] sur le terrain :\\ntechnique [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Flug der Schwester[C]\\nMit einem Mitspieler von [CPASSIVE01]Avenging Acrobats[C] auf dem Platz:\\nTechnik [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Volo della sorella[C]\\nCon un alleato di [CPASSIVE01]Acrobati del Pallone[C] in campo:\\ntecnica [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Voo da irmã[C]\\nCom um aliado de [CPASSIVE01]Acrobatas da Bola[C] em campo:\\ntécnica [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]妹の飛翔[C]\\n[CPASSIVE01]足球雑技団[C]の味方がピッチにいる間：テクニック[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]妹妹的飞翔[C]\\n场上有[CPASSIVE01]足球杂技团[C]的队友时：技术[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]妹妹的飛翔[C]\\n場上有[CPASSIVE01]足球雜技團[C]的隊友時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808080"
+hair = "#706286"
+face = "#FFC9A3"
+iris = "#EBEE9D"
+skin = "#FFC9A3"

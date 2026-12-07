@@ -1,0 +1,7 @@
+type = "VRFW.Hissatsu"
+read_order = "CrossSeries"
+schema = 3
+# The Cross events move the root joint of characters and move models, which the game does not play: the framework serves these packs baked.
+
+[VRFW.RootMotionBake]
+Events = ["ev60_95*", "ev61_95*", "ev62_95*", "ev71_18*"]

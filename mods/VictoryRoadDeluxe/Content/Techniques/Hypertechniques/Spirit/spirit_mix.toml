@@ -1,0 +1,130 @@
+type = "VRFW.Character.ExtraSlot"
+read_order = "Spirit"
+# The Spirit and Mix slots in a match: the framework's plates slot beside the 6 special moves (docs/framework/extra-slot.md).
+# Spirit (plate 0): a keshin, a totem or an awakening. Mix (plate 1): a miximax or a change mode.
+schema = 1
+
+[[add]]
+id = "spirit_mix"
+kind = "plates"
+states = [9, 14, 16]  # open play, duel, zone
+summon_states = [9, 14, 16]
+plate_states = [9, 14, 16]
+lend_slot = "auto"
+start_timeout_s = 15
+restore_delay_s = 1.0
+cooldown_s = 15
+disguise = true
+preload = true
+row_parity = true
+aura_row = true
+
+# The aura list (owner 2026-11-24): it opens and closes with the retail technique menu (RB held in open play, or the duel's
+# technique rows), as a column of four fixed rows right of the LB super-tactics widget, one per kind, in the order below; a row
+# with nothing for the player stays empty in its place. Holding RB + the row's D-pad direction for the row's hold time on a
+# usable row starts it (its card's border fills meanwhile); a shorter press goes to the game on its release (RB + left /
+# right turns the technique page); a row with hold_ms = 0 starts on the press and the game never sees it; a greyed row does
+# not react. A stays the game's. The keyboard keeps one key per entry, pressed at once.
+[add.list]
+hold_ms = 150  # 0.15 s (owner 2026-12-05, was 0.4 s); the hold time of a row without its own, the HUD border fills with it
+
+# row 1, RB + up: the Mix slot (a miximax or a change mode), then the fusion's partner technique
+[[add.direct]]
+pages = ["mix"]
+pad = "RB+UP"
+key = "I"
+hold_ms = 0  # on the press (owner 2026-12-05): up turns no technique page
+
+# row 2, RB + left: the Spirit slot (keshin, totem or awakening), then its own technique
+[[add.direct]]
+pages = ["aura"]
+pad = "RB+LEFT"
+key = "K"
+hold_ms = 150  # 0.15 s (owner 2026-12-05): a shorter press turns the technique page
+
+# row 3, RB + down: the armour of the keshin in the Spirit slot as its own transformation (no summon first)
+[[add.direct]]
+pages = ["armour"]
+pad = "RB+DOWN"
+key = "J"
+hold_ms = 0  # on the press (owner 2026-12-05): down turns no technique page
+
+# row 4, RB + right: the group keshin he takes part in, else the keshin or totem inherited through the miximax
+[[add.direct]]
+pages = ["group", "inherited"]
+pad = "RB+RIGHT"
+key = "L"
+hold_ms = 150  # 0.15 s (owner 2026-12-05): a shorter press turns the technique page
+
+# the rival (CPU) uses his Spirit and Mix slots through the same plate decision: open play, while no aura of his runs
+[add.cpu]
+chance = 0.3
+interval_s = [3.0, 6.0]
+states = [9]
+idle_only = true
+
+# Who holds what. The user's players: the mod's own store (Scripts/spirit_slots.lua), never the retail board, then the auras
+# of their retail technique list (a character with a keshin or a totem in retail has it by default). Rivals: their team rows.
+[add.source]
+spirit_table = "SpiritSlot"
+mix_table = "MixSlot"
+team_aura = true
+compatible = true
+# Spirit: keshin (0), totem (3), awakening power (5); an armour comes through its keshin
+types = [0, 3, 5]
+# Mix: miximax (2), change mode (6), awakening power (5). Owner 2026-11-17: an awakening fits both slots (two different
+# awakenings may fill them, the same one never fills both); the awakening change (7) fits neither.
+mix_types = [2, 6, 5]
+team_commands = ["aura", "mix"]
+skill_list = true
+# the user's players' match move list leaves out the auras of their technique list; rivals keep theirs
+list_auras_out = true
+# both slots open at the learn level of the player's first Spirit or Mix move of his learn list
+learn_lock = true
+
+# around the running keshin: plate 0 its armour, its own move on plate 1 while the Mix slot is idle
+[add.spirit]
+armour = true
+# the armour entry starts the armour's own armed command, keshin out or not
+armour_kind = "direct"
+own_move = true
+inherit = true
+# The game's rule is that an armour grants no technique of its own, so the keshin's technique is greyed while its armour is on.
+armour_blocks_spirit_move = true
+# the keshin's technique takes the keshin's own card while it is out (and, greyed, under its armour)
+technique_on_spirit = true
+inherit_grace_s = 3.0
+move_hold_s = 4.0
+zone_retry_s = 2.0
+
+# the command names the match HUD graft reads
+[add.commands]
+plates = "CMND_VICTORYROADDELUXE_SPIRIT_PLATES"
+label = "CMND_VICTORYROADDELUXE_SPIRIT_PLATE_LABEL"
+swap_gauge = "CMND_VICTORYROADDELUXE_SPIRIT_SWAP_GAUGE"
+fusion_stack = "CMND_VICTORYROADDELUXE_SPIRIT_FUSION_STACK"
+fusion_partner = "CMND_VICTORYROADDELUXE_SPIRIT_FUSION_PARTNER"
+
+# the miximax of the Mix slot (Transforms/miximax.toml): its carrier command and the partner move it puts on the mix plate
+[add.fusion]
+carrier = "wmm_evt"
+carrier_text = "Miximax Trans"
+moves = 1
+
+# The change mode of the Mix slot: one change per base (Scripts/change_mode.lua). He becomes the partner card (look,
+# stats, moves) until the next press; the partner card must be out of his match team. The cooldown is the change mode
+# tunable: this file is its one source.
+[add.swap]
+carriers = "wmc_evt{k}"
+count = 1
+cooldown_s = 60.0
+permanent = true
+states = [9, 14, 16]
+free_lent_slot = true
+cpu = false
+become_partner = true
+release_button = false
+change_table = "ModeChange"
+partner_out_of_team = true
+# the partner form keeps the base's Spirit slot (his keshin and its armour), not the partner card's own aura
+inherit_spirit = true

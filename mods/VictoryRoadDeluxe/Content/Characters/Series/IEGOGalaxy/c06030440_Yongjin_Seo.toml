@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "yongjin_seo"  # Yongjin Seo
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+whd00340 = 30  # Volcano Cut
+whd00410 = 38  # Flame Dance
+whd00830 = 42  # Pincer Pinch
+
+[[edit.cards]]
+id = "c06030440"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 176, technique = 186, pressure = 220, physical = 296, intelligence = 230, agility = 207, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030440"
+tags = ["wall", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06030440_blazing_tackle"
+blocks = ["gx_ares_when_block_won_by_self", "gx_ares_stack_max3_0s_per_half", "gx_ares_present_fire_dragon_galaxy_team", "gx_ares_tension_minus1", "gx_ares_card_c06030440"]
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030440"
+passive = "c06030440_blazing_tackle"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "gx_ares_present_fire_dragon_galaxy_team"
+trait = "gx_ares_trait_fire_dragon_galaxy"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030440"
+passive = "signature_c06030440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blazing Tackle[C]\\nOn winning a block, with a teammate from [CPASSIVE01]Fire Dragon[C] on the pitch:\\nrival team tension [CPASSIVE01]-1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Entrada en llamas[C]\\nAl ganar un bloqueo, con un aliado de [CPASSIVE01]Dragones de Fuego[C] en el campo:\\ntensión del rival [CPASSIVE01]-1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Tacle enflammé[C]\\nEn remportant un blocage, avec un allié de [CPASSIVE01]Dragons de feu[C] sur le terrain :\\ntension de l'équipe adverse [CPASSIVE01]-1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Flammentackling[C]\\nBei gewonnenem Block, mit einem Mitspieler von [CPASSIVE01]Fire Dragon[C] auf dem Platz:\\nSpannung des gegnerischen Teams [CPASSIVE01]-1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Entrata in fiamme[C]\\nQuando vince un blocco, con un alleato di [CPASSIVE01]Fire Dragon[C] in campo:\\ntensione della squadra avversaria [CPASSIVE01]-1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Carrinho em chamas[C]\\nAo ganhar um bloqueio, com um aliado de [CPASSIVE01]Dragões do Fogo[C] em campo:\\ntensão do time adversário [CPASSIVE01]-1[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]炎のタックル[C]\\nブロック成功時、[CPASSIVE01]ファイアードラゴン[C]の味方がピッチにいる間：\\n相手チームのテンション[CPASSIVE01]-1[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]烈焰铲断[C]\\n拦截成功时、场上有[CPASSIVE01]火焰神龙[C]的队友时：对方的士气[CPASSIVE01]-1[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]烈焰鏟斷[C]\\n攔截成功時、場上有[CPASSIVE01]火焰神龍[C]的隊友時：對方的士氣[CPASSIVE01]-1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030440"
+hair = "#61635E"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67A"

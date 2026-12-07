@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jorna_privinski"  # Jorna Privinski
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+who00250 = 30  # Deceptor Dribble
+whd00700 = 38  # Dawnrise
+whs01590 = 38  # Will-o'-the-Wisp Shot
+
+[[edit.cards]]
+id = "c11160010"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 239, technique = 243, pressure = 200, physical = 211, intelligence = 228, agility = 186, freedom = 139 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11160010"
+tags = ["noble", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jorna Privinski: Goal Party
+[[edit.embed.add]]
+id = "c11160010_goal_party"
+blocks = ["ievr_b_when_goal_by_team", "ievr_b_tension_3", "ievr_b_card_c11160010"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11160010"
+passive = "c11160010_goal_party"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11160010"
+passive = "signature_c11160010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11160010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Goal Party[C]\\nWhen his team scores: team tension [CPASSIVE01]+3[C]"
+description.es = "[CPASSIVE01]Fiesta de gol[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+3[C]"
+description.fr = "[CPASSIVE01]Fête du but[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+3[C]"
+description.de = "[CPASSIVE01]Torparty[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+3[C]"
+description.it = "[CPASSIVE01]Festa del gol[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+3[C]"
+description.pt = "[CPASSIVE01]Festa do gol[C]\\nQuando o seu time marca: tensão do seu time [CPASSIVE01]+3[C]"
+description.ja = "[CPASSIVE01]ゴールパーティー[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
+description.zh_hans = "[CPASSIVE01]进球派对[C]\\n己方进球时：己方的士气[CPASSIVE01]+3[C]"
+description.zh_hant = "[CPASSIVE01]進球派對[C]\\n己方進球時：己方的士氣[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160010"
+hair = "#4C5E72"
+face = "#FEDACA"
+iris = "#2E7E85"
+skin = "#FFDACA"

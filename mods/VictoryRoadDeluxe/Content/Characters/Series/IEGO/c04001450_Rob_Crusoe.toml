@@ -1,0 +1,95 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rob_crusoe"  # Rob Crusoe
+
+[edit.moves]
+whd00800 = 1  # Killer Whale
+whd00750 = 13  # Whirlpool
+who00730 = 30  # Hey Presto
+who00770 = 56  # Pyroclastic
+
+[[edit.cards]]
+id = "c04001450"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 219, technique = 228, pressure = 150, physical = 209, intelligence = 207, agility = 157, freedom = 184 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001450"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rob Crusoe: Island Survivor (owner 2026-12-05): per Pirates Cove teammate on the pitch (max 3), Forest moves of his team
+# +2 % power (owner via main: Pirates Cove teammates stand in for «Board 'em!», which no game or mod passive is).
+[[edit.embed.add]]
+id = "c04001450_island_survivor"
+blocks = ["go_count_pirates_cove_team_max3", "c04001450_move_forest", "c04001450_team_power_2", "c04001450_card_signature"]
+icon = "VictoryRoadDeluxe.passive_forest_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001450"
+passive = "c04001450_island_survivor"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveElement]]
+id = "c04001450_move_forest"
+elements = ["forest"]
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "c04001450_team_power_2"
+value = 2
+target = "team"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c04001450_card_signature"
+passive = "signature_c04001450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Island Survivor[C]\\nPer teammate from [CPASSIVE01]Pirates Cove[C] on the pitch:\npower of [CPASSIVE01]Forest[C] techniques [CPASSIVE01]+2%[C] for the whole team (max 3)"
+description.es = "[CPASSIVE01]Superviviente de la Isla[C]\\nPor cada aliado de [CPASSIVE01]Cala Pirata[C] en el campo:\npoder de las supertécnicas de [CPASSIVE01]bosque[C] [CPASSIVE01]+2 %[C] para todo el equipo (máx. 3)"
+description.fr = "[CPASSIVE01]Survivant de l'île[C]\\nPar allié de [CPASSIVE01]Baie des pirates[C] sur le terrain :\npuissance des techniques spéciales [CPASSIVE01]Forêt[C] [CPASSIVE01]+2 %[C] pour toute l'équipe (max 3)"
+description.de = "[CPASSIVE01]Überlebender der Insel[C]\\nPro Mitspieler von [CPASSIVE01]Pirates Cove[C] auf dem Platz:\nStärke der [CPASSIVE01]Wald[C]-Techniken [CPASSIVE01]+2 %[C] für das ganze Team (max. 3)"
+description.it = "[CPASSIVE01]Sopravvissuto dell'isola[C]\\nPer ogni alleato di [CPASSIVE01]Accademia Baia dei Pirati[C] in campo:\npotenza delle tecniche [CPASSIVE01]Foresta[C] [CPASSIVE01]+2%[C] per tutta la squadra (max 3)"
+description.pt = "[CPASSIVE01]Sobrevivente da Ilha[C]\\nPor cada aliado de [CPASSIVE01]Instituto Kaiou[C] em campo:\npoder das técnicas de [CPASSIVE01]Floresta[C] [CPASSIVE01]+2%[C] para todo o time (máx. 3)"
+description.ja = "[CPASSIVE01]島のサバイバー[C]\\nピッチ上の[CPASSIVE01]海王学園[C]の味方1人につき：\nチーム全員の[CPASSIVE01]林[C]属性必殺技の威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]荒岛幸存者[C]\\n场上每有1名[CPASSIVE01]海王[C]的队友：全队[CPASSIVE01]林[C]属性必杀技威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]荒島倖存者[C]\\n場上每有1名[CPASSIVE01]海王[C]的隊友：全隊[CPASSIVE01]林[C]屬性必殺技威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001450"
+hair = "#576300"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

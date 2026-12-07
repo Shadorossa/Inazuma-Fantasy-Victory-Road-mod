@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tamgan_jaa"  # Tamgan Jaa
+
+[edit.moves]
+whs02500 = 1  # Tusk Force
+who01190 = 5  # Low Scythe Slice
+whs01590 = 26  # Will-o'-the-Wisp Shot
+whs00960 = 44  # Tiger Drive
+
+[[edit.cards]]
+id = "c06031110"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 262, technique = 224, pressure = 165, physical = 184, intelligence = 198, agility = 243, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031110"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06031110_tiger_claw"
+blocks = ["gx_ares_count_muay_tigers_team_max3", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c06031110"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031110"
+passive = "c06031110_tiger_claw"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031110"
+passive = "signature_c06031110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tiger Claw[C]\\nPer teammate from [CPASSIVE01]Muay Tigers[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Garra del tigre[C]\\nPor cada aliado de [CPASSIVE01]Muay Tigers[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Griffe du tigre[C]\\nPar allié de [CPASSIVE01]Tigres de Thaïlande[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Tigerkralle[C]\\nPro Mitspieler von [CPASSIVE01]Muay Tigers[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Artiglio della tigre[C]\\nPer ogni alleato di [CPASSIVE01]Le Tigri Supersoniche[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Garra do tigre[C]\\nPor cada aliado de [CPASSIVE01]Tigres Supersônicos[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]虎の爪[C]\\nピッチ上の[CPASSIVE01]マッハタイガー[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]虎爪[C]\\n场上每有1名[CPASSIVE01]凶猛之虎[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]虎爪[C]\\n場上每有1名[CPASSIVE01]兇猛之虎[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031110"
+hair = "#173955"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

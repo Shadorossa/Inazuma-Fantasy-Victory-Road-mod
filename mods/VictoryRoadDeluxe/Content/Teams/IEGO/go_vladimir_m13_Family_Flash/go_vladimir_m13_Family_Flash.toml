@@ -1,0 +1,100 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Lazos Familiares (go_06, 3DS team ACA583BF; template tm_cro_legend_GO1_01)
+[[add]]
+based_on = "tm_cro_legend_GO1_01"
+level = 79
+series = "GO1"
+kit = "GO1_kuronokishidan"  # Black Templars Kit: the closest Victory Road kit to the original Kuro Kishi Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Family Flash", es = "Lazos Familiares", ja = "ブロスイレブン" }
+short = { all = "Family Flash", es = "Lazos Familiares", ja = "ブロスイレブン" }
+emblem = "VictoryRoadDeluxe.go_vladimir_m13"
+
+[[add.member]]
+player = "c04013050"  # Charr Lightning
+number = 1
+moves = { whk00830 = 1, whk00790 = 1, whk00770 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04013020"  # Sett Lightning
+number = 2
+moves = { whs01640 = 1, whd00810 = 1, whs01590 = 1 }
+
+[[add.member]]
+player = "c04012610"  # Gordon Bolt
+number = 3
+moves = { whd00500 = 1 }
+
+[[add.member]]
+player = "c04013010"  # Dri Lightning
+number = 4
+moves = { whd00720 = 1, whd00810 = 1, whd00240 = 1, who00690 = 1 }
+
+[[add.member]]
+player = "c04013030"  # Cinqua Lightning
+number = 5
+moves = { who00730 = 1, whd00810 = 1, whd00240 = 1, who00040 = 1 }
+
+[[add.member]]
+player = "c04014990"  # Cash Tempest
+number = 6
+moves = { who00730 = 1, whd00810 = 1, who00040 = 1 }
+
+[[add.member]]
+player = "c04012970"  # Ocho Lightning
+number = 7
+moves = { who00740 = 1, whd00240 = 1, who00040 = 1 }
+
+[[add.member]]
+player = "c04013040"  # Sei Lightning
+number = 8
+moves = { who00790 = 1, who00040 = 1, who00690 = 1 }
+
+[[add.member]]
+player = "c04012990"  # Kyu Lightning
+number = 9
+moves = { who00700 = 1, whd00740 = 1, whs01530 = 1, whs01590 = 1 }
+
+[[add.member]]
+player = "c04015000"  # Ramona Tempest
+number = 10
+moves = { whs01530 = 1, who00690 = 1, whs00030 = 1 }
+
+[[add.member]]
+player = "c04013060"  # Dos Lightning
+number = 11
+moves = { who00720 = 1, who00780 = 1, who00040 = 1, whs01590 = 1 }
+
+[[add.member]]
+player = "c04012980"  # Una Lightning
+number = 12
+moves = { whd00720 = 1, whk00830 = 1, whk00790 = 1 }
+
+[[add.member]]
+player = "c04013070"  # Elf Lightning
+number = 13
+moves = { whk00830 = 1, whk00740 = 1, whk00790 = 1 }
+
+[[add.member]]
+player = "c04013000"  # Deece Lightning
+number = 14
+moves = { whd00720 = 1, who00720 = 1, whk00740 = 1, whs01590 = 1 }
+
+[[add.member]]
+player = "c04015010"  # Rolanda Tempest
+number = 15
+moves = { who00780 = 1, whs01590 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_vladimir_m13"
+card_moves = 4

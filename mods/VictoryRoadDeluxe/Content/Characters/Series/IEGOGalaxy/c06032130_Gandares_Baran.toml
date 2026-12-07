@@ -1,0 +1,130 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "gandares_baran"  # Gandares Baran
+
+[[edit.cards]]
+id = "c06032130"  # FW/MF · forest
+moves = [
+    { move = "whs02640", level = 13 },                      # Scream of Eden
+    { move = "whs01570", level = 30 },                      # Fortissimo
+    { move = "whs02330", level = 38 },                      # Double Helix
+    { move = "who01190", level = 43 },                      # Low Scythe Slice
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wss000240", level = 20 },                      # wss000240
+  ]
+growth = "normal"
+stats = { kick = 302, control = 238, technique = 255, pressure = 190, physical = 197, intelligence = 205, agility = 188, freedom = 212 }
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = "c06032130@hero6"  # special card, list of card 0x2BAF4B42
+moves = [
+    { move = "whs02640", level = 13 },                      # Scream of Eden
+    { move = "whs01570", level = 30 },                      # Fortissimo
+    { move = "whs02330", level = 38 },                      # Double Helix
+    { move = "who01190", level = 43 },                      # Low Scythe Slice
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wss000240", level = 43 },                      # wss000240
+  ]
+
+[[edit.cards]]
+id = "c06032130@hero5"  # special card, list of card 0x2BAF4B42
+moves = [
+    { move = "whs02640", level = 13 },                      # Scream of Eden
+    { move = "whs01570", level = 30 },                      # Fortissimo
+    { move = "whs02330", level = 38 },                      # Double Helix
+    { move = "who01190", level = 43 },                      # Low Scythe Slice
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wss000240", level = 43 },                      # wss000240
+  ]
+
+[[edit.cards]]
+id = "c06032130@fabled"  # special card, list of card 0x2BAF4B42
+moves = [
+    { move = "whs02640", level = 13 },                      # Scream of Eden
+    { move = "whs01570", level = 30 },                      # Fortissimo
+    { move = "whs02330", level = 38 },                      # Double Helix
+    { move = "who01190", level = 43 },                      # Low Scythe Slice
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wss000240", level = 43 },                      # wss000240
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06032130"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Gandares Baran: Gandares' Scythe
+[[edit.embed.add]]
+id = "c06032130_gandares_scythe"
+blocks = ["gx_ares_count_fertilia_eleven_team_max3", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c06032130"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06032130"
+passive = "c06032130_gandares_scythe"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06032130"
+passive = "signature_c06032130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06032130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gandares' Scythe[C]\\nPer teammate from [CPASSIVE01]Fertilia Eleven[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Hoz de Gandares[C]\\nPor cada aliado de [CPASSIVE01]Fertilia[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Faux de Gandares[C]\\nPar allié d'[CPASSIVE01]Onze de Fertilia[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Gandares' Sichel[C]\\nPro Mitspieler von [CPASSIVE01]Fertilia Eleven[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Falce di Gandares[C]\\nPer ogni alleato di [CPASSIVE01]Fertilia[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Foice de Gandares[C]\\nPor cada aliado de [CPASSIVE01]Onze de Fertilia[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]ガンダレスの鎌[C]\\nピッチ上の[CPASSIVE01]ラトニークイレブン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]甘达雷斯之镰[C]\\n场上每有1名[CPASSIVE01]拉托尼克十一人[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]甘達雷斯之鐮[C]\\n場上每有1名[CPASSIVE01]拉托尼克十一人[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032130"
+hair = "#32393B"
+face = "#E7E6E6"
+iris = "#91406A"
+skin = "#E7E6E6"

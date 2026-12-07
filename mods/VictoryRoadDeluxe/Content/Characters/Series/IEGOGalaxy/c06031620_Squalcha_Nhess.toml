@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "squalcha_nhess"  # Squalcha Nhess
+
+[edit.moves]
+whd01310 = 5  # Waterfall
+whd00240 = 18  # Land of Ice
+whd00710 = 38  # Duskfall
+whd01390 = 50  # Logicstical Sync
+
+[[edit.cards]]
+id = "c06031620"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 117, control = 204, technique = 173, pressure = 239, physical = 220, intelligence = 281, agility = 232, freedom = 12 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031620"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Squalcha Nhess: Freedom of Movement
+[[edit.embed.add]]
+id = "c06031620_freedom_of_movement"
+blocks = ["gx_ares_stat_team_agility_2", "gx_ares_card_c06031620"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031620"
+passive = "c06031620_freedom_of_movement"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031620"
+passive = "signature_c06031620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Freedom of Movement[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Libertad de movimientos[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Liberté de mouvement[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Bewegungsfreiheit[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Libertà di movimento[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Liberdade de movimentos[C]\\nAgilidade [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]動きの自由[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]行动自如[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]行動自如[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031620"
+hair = "#84698C"
+face = "#B7DCE5"
+iris = "#E0B3B6"
+skin = "#B7DCE5"

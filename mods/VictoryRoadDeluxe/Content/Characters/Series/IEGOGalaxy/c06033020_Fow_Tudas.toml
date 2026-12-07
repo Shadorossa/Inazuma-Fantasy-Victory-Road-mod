@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "fow_tudas"  # Fow Tudas
+moves = [
+  { move = "whd01370", level = 10 },                        # Phalanx
+  { move = "who00940", level = 29 },                        # Spin Out
+  { move = "whd01070", level = 41 },                        # Fire Drill
+  { move = "whd00590", level = 52 },                        # Am-Bush
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wso000320", level = 20 },                        # wso000320
+]
+
+[[edit.cards]]
+id = "c06033020"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 197, technique = 177, pressure = 259, physical = 192, intelligence = 309, agility = 235, freedom = 187 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06033020"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06033020_galactic_ambush"
+blocks = ["gx_ares_when_possession_change_by_self", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c06033020"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06033020"
+passive = "c06033020_galactic_ambush"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06033020"
+passive = "signature_c06033020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06033020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Galactic Ambush[C]\\nOn stealing the ball: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Emboscada galáctica[C]\\nAl robar el balón: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Embuscade galactique[C]\\nEn récupérant le ballon : tension de son équipe [CPASSIVE01]+1[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Galaktischer Hinterhalt[C]\\nBei Balleroberung: Spannung seines Teams [CPASSIVE01]+1[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Imboscata galattica[C]\\nQuando recupera palla:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Emboscada galáctica[C]\\nAo recuperar a bola: tensão do seu time [CPASSIVE01]+1[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]銀河の待ち伏せ[C]\\nボール奪取時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]银河伏击[C]\\n抢断成功时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]銀河伏擊[C]\\n搶斷成功時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033020"
+hair = "#B3D0CE"
+face = "#FFE1B2"
+iris = "#DFEE8F"
+skin = "#FFE1B2"

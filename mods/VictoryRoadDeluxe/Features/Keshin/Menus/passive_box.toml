@@ -1,0 +1,203 @@
+type = "VRFW.Menu"
+# The box under the move card on «Habilidades»: the keshin's passive on the Keshin tab (owner 2026-12-05) and the totem's
+# reel slots on the Totems tab (owner 2026-12-06; graft TOML [passive.kinds]). A second keshin card
+# (the retail team00_30 window: the same dark plate and width, its name band, the «Supertécnica Keshin» title style and
+# the description page) that graft victoryroaddeluxe_keshin_skill_model (passive_box.lua) fills with the keshin's
+# passive: the effect row of the aura (CMND_GET_SOCCER_SKILL_INFO field 22), its team buff icon on the band, the
+# keshin's name, «Pasiva del keshin» as title and the effect's full description. The copy drops the card's page guide
+# (the V key stays on the real card) and its armed-player list.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_keshin_passive_box"
+from = "team00_30_aura_keshin_detail_info"
+remove_block = ["CMenuAttachLocator", "MenuListViewArmedChara"]
+
+# No opening group (flags[1] = 0): only the graft opens it, on the script ability_list_menu. One instance (an instance
+# after the first was never placed nor stripped: build train 27); the totem box's cells are layers of their own (below).
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_keshin_passive_box", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "team00_30_aura_keshin_detail_info", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+# It hangs on the move cards' anchor (item01_20 _atc_spwin02, as every card of the screen), so it follows the card; the
+# graft places it under the card in that joint's pixels (y up) and moves the anchor up while it shows.
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "item01_20_detail_win_attach_locator"
+attach = [{ layer = "victoryroaddeluxe_keshin_passive_box", joint = "_atc_spwin02" }]
+
+# The top card (graft TOML [card.top]): the same plain card under the floating name band, the move's description on
+# the keshin and totem tabs, the technique page of the miximax card on the miximax tab (card_place.lua moves that page
+# into it). Drawn before the box: it never overlaps the box.
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_top_card", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_keshin_passive_box", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+# The totem box's 6 cells (graft TOML [passive.cells]): one layer each, a copy of the box's card without its plate,
+# showing only two text nodes (the slot's label and what it gives); each its own layer, so each cell is placed by its
+# layer's position (texts keep their layout place; build train 27: a second instance of a layer was never placed).
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_totem_cell_1", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_top_card", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_totem_cell_2", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_1", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_totem_cell_3", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_2", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_totem_cell_4", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_3", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_totem_cell_5", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_4", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_totem_cell_6", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_5", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+# Every copy hangs on the move cards' anchor, as the box: the graft places each in that joint's pixels.
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "item01_20_detail_win_attach_locator"
+attach = [{ layer = "victoryroaddeluxe_skill_top_card", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_totem_cell_1", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_totem_cell_2", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_totem_cell_3", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_totem_cell_4", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_totem_cell_5", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_totem_cell_6", joint = "_atc_spwin02" }]
+
+# The «Supertécnica» box's technique bars after the first (graft TOML [card.technique] bars): the box shows 1 to 6
+# technique bars (the Mode change tab: the change partner's moves, owner 2026-12-06); the first is the card's own
+# technique page, each further one a layer of its own, a copy of the box's card showing only the technique bar.
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_bar_2", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_6", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_bar_3", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_2", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_bar_4", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_3", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_bar_5", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_4", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_bar_6", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_5", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "item01_20_detail_win_attach_locator"
+attach = [{ layer = "victoryroaddeluxe_skill_bar_2", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_skill_bar_3", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_skill_bar_4", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_skill_bar_5", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_skill_bar_6", joint = "_atc_spwin02" }]
+
+# The level row under the plain move card (owner 2026-12-07, approved mockup: one row of 5 rectangles, each the level's
+# logo, what that level gives the move and the icon of the item that gives it; graft TOML [levels], level_box.lua): one
+# layer per rectangle, each a copy of the box's card the graft cuts to its plate, two text nodes and the item icon quad,
+# placed by its layer's position; before them the border of the player's level (a copy showing one quad with the plain
+# atlas' frame), drawn under the rectangles so the item icon on a rectangle's bottom edge stays over it.
+# The rectangles' object is the box's card: the retail card already carries the item icon component
+# (CMenuIconSwapComponent) the game's item icon command paints through (docs/framework/paint.md), so it is kept as is.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_level_cell"
+from = "team00_30_aura_keshin_detail_info"
+remove_block = ["CMenuAttachLocator", "MenuListViewArmedChara"]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_level_mark", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_6", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+# the border's frame sprite: VRFW's plain atlas, loaded with the screen
+resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_level_cell_1", object = "victoryroaddeluxe_level_cell", count = 1, after = "victoryroaddeluxe_level_mark", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+# the item icons: the raise item's in the retail item sheet icon_item01, the last grade item's in VictoryRoadDeluxe's
+# own sheet that icon_item01's sprite redirect serves it from (Content/Techniques/Rules/LevelItems/level_item_icons)
+resources = [
+    "#/menu/200_icon/02_icon_item/icon_item01.g4tx",
+    "#/menu/200_icon/02_icon_item/hissatsu_level_up_item_icons.g4tx",
+]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_level_cell_2", object = "victoryroaddeluxe_level_cell", count = 1, after = "victoryroaddeluxe_level_cell_1", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_level_cell_3", object = "victoryroaddeluxe_level_cell", count = 1, after = "victoryroaddeluxe_level_cell_2", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_level_cell_4", object = "victoryroaddeluxe_level_cell", count = 1, after = "victoryroaddeluxe_level_cell_3", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_level_cell_5", object = "victoryroaddeluxe_level_cell", count = 1, after = "victoryroaddeluxe_level_cell_4", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+# Every copy hangs on the move cards' anchor, as the passive box: the graft places each in that joint's pixels.
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "item01_20_detail_win_attach_locator"
+attach = [{ layer = "victoryroaddeluxe_level_cell_1", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_level_cell_2", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_level_cell_3", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_level_cell_4", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_level_cell_5", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_level_mark", joint = "_atc_spwin02" }]
+
+# The move panel of the plain move card (owner 2026-12-07; graft TOML [panel], skill_panel.lua): the move's preview
+# picture on its dark plate with the preview key in its corner (a copy showing its plate, one quad and two text
+# nodes), the purple border of the passive band (a copy showing one quad with the plain atlas' frame, tinted), the band
+# (a copy with its plate, the buff icon and one text node), the border drawn under the band, and the picture's frame
+# (one more border copy). Each placed by its layer's position on the cards' anchor.
+# The border's object: the box's card with a colour preset on the quad's material (the retail card keeps none), so
+# CMND_MATERIAL_COLOR tints the white frame (docs/framework/disabled-rows.md: MATERIAL_COLOR names a preset of the
+# object's CMenuChangeMaterialColor block).
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_band_border"
+from = "team00_30_aura_keshin_detail_info"
+remove_block = ["CMenuAttachLocator", "MenuListViewArmedChara"]
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_skill_band_tint", values = [{ crc = "passive_teambuff_icon_dmy01_mat_01" }] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_preview", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_level_cell_5", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_band_border", object = "victoryroaddeluxe_skill_band_border", count = 1, after = "victoryroaddeluxe_skill_preview", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_band", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_band_border", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+# The preview frame's border (owner 2026-12-07, the 2-column panel): one more layer of the border's object.
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_preview_border", object = "victoryroaddeluxe_skill_band_border", count = 1, after = "victoryroaddeluxe_skill_band", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "item01_20_detail_win_attach_locator"
+attach = [{ layer = "victoryroaddeluxe_skill_preview", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_skill_band_border", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_skill_band", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_skill_preview_border", joint = "_atc_spwin02" }]

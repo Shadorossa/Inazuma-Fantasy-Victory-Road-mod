@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "carlam_buer"  # Carlam Buer
+
+[edit.moves]
+whd00300 = 13  # Gravitation
+whd00540 = 20  # Diabolical Cut
+whd00120 = 30  # Hurricane Arrows
+whs00750 = 38  # Gaia Break
+
+[[edit.cards]]
+id = "c08030100"  # DF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 174, technique = 139, pressure = 221, physical = 231, intelligence = 225, agility = 208, freedom = 144 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08030100"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Carlam Buer: Infernal Gravity
+[[edit.embed.add]]
+id = "c08030100_infernal_gravity"
+blocks = ["orion_other_count_mountain_team_max3", "orion_other_movespeed_opponents_minus2", "orion_other_card_c08030100"]
+icon = "VictoryRoadDeluxe.passive_speed_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08030100"
+passive = "c08030100_infernal_gravity"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08030100"
+passive = "signature_c08030100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08030100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Infernal Gravity[C]\\nPer Mountain teammate on the pitch:\\nmove speed [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Gravedad infernal[C]\\nPor cada compañero de montaña en el campo:\\nvelocidad de movimiento [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Gravité infernale[C]\\nPar coéquipier Montagne sur le terrain :\\nvitesse de déplacement [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Höllische Schwerkraft[C]\\nPro Berg-Mitspieler auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Gravità infernale[C]\\nPer ogni compagno Montagna in campo:\\nvelocità di movimento [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Gravidade infernal[C]\\nPor cada colega de Montanha em campo:\\nvelocidade de movimento [CPASSIVE01]-2%[C] para todo o time adversário (máx. 3)"
+description.ja = "[CPASSIVE01]地獄の重力[C]\\nピッチ上の山属性の味方1人につき：\\n相手チーム全員の移動速度[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]地狱引力[C]\\n场上每有1名山属性的队友：对方全队移动速度[CPASSIVE01]-2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]地獄引力[C]\\n場上每有1名山屬性的隊友：對方全隊移動速度[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030100"
+hair = "#2D2928"
+face = "#BE8E68"
+iris = ""
+skin = "#BE8E68"

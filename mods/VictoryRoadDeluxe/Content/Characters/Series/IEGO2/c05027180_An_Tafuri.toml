@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "an_tafuri"  # An Tafuri
+
+[edit.moves]
+whd00010 = 3  # The Wall
+whd00970 = 25  # Fractal Repeller
+whd01110 = 30  # Acrobotics
+whd00910 = 38  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c05027180"  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 115, control = 177, technique = 134, pressure = 242, physical = 236, intelligence = 216, agility = 180, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027180"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027180_faith_in_the_scoreline_ii"
+blocks = ["cs_score_leading_level", "cs_techniquepower_team_shoot_2", "cs_card_c05027180"]
+icon = "VictoryRoadDeluxe.passive_shoot_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027180"
+passive = "c05027180_faith_in_the_scoreline_ii"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027180"
+passive = "signature_c05027180"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027180"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Faith in the Scoreline II[C]\\nWhen not losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Confianza en el marcador II[C]\\nSi no va perdiendo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Confiance au tableau d'affichage II[C]\\nSi son équipe n'est pas menée :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Vertrauen in den Spielstand II[C]\\nOhne Rückstand:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fiducia nel punteggio II[C]\\nSe non è in svantaggio:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Confiança no placar II[C]\\nSe não estiver perdendo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]スコアへの信頼 II[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]信赖比分 II[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]信賴比分 II[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027180"
+hair = "#826158"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

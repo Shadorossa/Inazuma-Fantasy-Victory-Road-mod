@@ -1,0 +1,19 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+[[add]]
+id = "move_model_christmas_present"  # Christmas Present's gift box (Effects/christmas_present.toml)
+template = "ev61_00390"  # template: Mole Shuffle's prop
+battle = false
+row = "ev61_003nz"
+
+[add.base_row]
+name_text = "name_ev61_003nz"  # crc32("name_ev61_003nz")
+
+[add.new_model]
+id = "mdl_ev61_003nz"  # the game's model id form
+from = "ev61_00390"
+[add.new_model.cells]
+skeleton_path = "_waza/ev61_003nz/ev61_003nz.objbin"
+

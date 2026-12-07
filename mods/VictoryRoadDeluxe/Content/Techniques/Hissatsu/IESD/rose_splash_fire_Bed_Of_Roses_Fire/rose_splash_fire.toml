@@ -1,0 +1,37 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Rose Splash (Fire) (Inazuma Eleven SD, ローズスプラッシュ（火）, SD move 171125200): Lecho de rosas (whs00620,
+# ローズスプラッシュ) with the look of InazumaFantasy's Lecho de rosas F (owner 2026-12-05) and the SD fire move's
+# sparks round the ball in the last shot (Effects/rose_splash_fire.toml).
+# Its numbers (power, TP, recast, growth) are its base's; its element is the SD fire move's (fire, SD attribute 2; the
+# base is forest) and its series (Inazuma Eleven SD) its own. It took the place of InazumaFantasy's removed Lecho de
+# rosas F (2026-12-05): Sera learns it, the advent calendar gives it, and it is sold in the Special Moves shop
+# (Content/Items/Shops/technique_shop.toml).
+
+[[add]]
+id = "rose_splash_fire"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "whs00620"
+manual = true
+element = "fire"
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.rose_splash_fire"
+name.en = "Bed of Roses (Fire)"
+name.es = "Lecho de rosas (Fuego)"
+name.fr = "Tir de la rose (Feu)"
+name.de = "Rosenwirbel (Feuer)"
+name.it = "Petali di Rosa (Fuoco)"
+name.pt = "Chuva de Rosas (Fogo)"
+name.ja = "ローズスプラッシュ（火）"
+name.zh_hans = "玫瑰飞射（火）"
+name.zh_hant = "玫瑰飛射（火）"
+description.en = "Wrap the ball in burning thorns and fiery petals\nand let a blazing rose bloom on the shot."
+description.es = "Envuelve el balón en espinas ardientes y pétalos de fuego\ny haz florecer una rosa en llamas en el tiro."
+description.fr = "Enveloppe le ballon d'épines brûlantes et de pétales de feu\net fais éclore une rose ardente sur le tir."
+description.de = "Hülle den Ball in brennende Dornen und feurige Blütenblätter\nund lass beim Schuss eine glühende Rose erblühen."
+description.it = "Avvolgi la palla in spine ardenti e petali di fuoco\ne fai sbocciare una rosa infuocata nel tiro."
+description.pt = "Envolve a bola em espinhos ardentes e pétalas de fogo\ne faz desabrochar uma rosa em chamas no chute."
+description.ja = "燃えるイバラと炎の花びらでボールをつつみ、\n灼熱のバラをさかせてシュート！"
+description.zh_hans = "以燃烧的荆棘与火焰花瓣包裹足球，\n让炽热的玫瑰在射门中绽放。"
+description.zh_hant = "以燃燒的荊棘與火焰花瓣包裹足球，\n讓熾熱的玫瑰在射門中綻放。"

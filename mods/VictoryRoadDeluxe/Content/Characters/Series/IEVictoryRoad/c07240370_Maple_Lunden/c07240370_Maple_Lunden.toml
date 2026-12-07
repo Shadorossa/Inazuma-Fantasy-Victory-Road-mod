@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_23"  # sheet number 23, head c07240370
+template = "stan_proud"
+gender = "female"
+row = "c07240370"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_23"
+short_name_text = "VictoryRoadDeluxe.chara_face_23_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_23_upper"
+model = 0x8F028C3F
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_23_card"
+from = "c05028040"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07240370"  # face_23
+hair = "#75AFA0"
+face = "#FFDECD"
+iris = "#3CA7A9"
+skin = "#FFDECD"
+zones = { face = "c07240370_face.png", hair = "c07240370_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_23"
+text.en = "Maple Lunden"
+text.es = "Maple Lunden"
+text.fr = "Maple Lunden"
+text.de = "Maple Lunden"
+text.it = "Maple Lunden"
+text.pt = "Maple Lunden"
+text.ja = "[月岡/つきおか] [楓/かえで]"
+text.zh_hans = "月冈 枫"
+text.zh_hant = "月岡 楓"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_23_short"
+text.en = "Maple"
+text.es = "Maple"
+text.fr = "Maple"
+text.de = "Maple"
+text.it = "Maple"
+text.pt = "Maple"
+text.ja = "[月岡/つきおか]"
+text.zh_hans = "月冈"
+text.zh_hant = "月岡"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_23_upper"
+text.en = "MAPLE"
+text.es = "MAPLE"
+text.fr = "MAPLE"
+text.de = "MAPLE"
+text.it = "MAPLE"
+text.pt = "MAPLE"
+text.ja = "TSUKIOKA"
+text.zh_hans = "TSUKIOKA"
+text.zh_hant = "TSUKIOKA"
+
+# Maple Lunden: own stats and own passive Maple Glide (owner 2026-12-03): with a forest teammate: his dribble power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_23"
+
+[[edit.cards]]
+id = "unused_faces_face_23_card"
+growth = "normal"
+stats = { kick = 238, control = 271, technique = 250, pressure = 211, physical = 186, intelligence = 281, agility = 202, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 technique, +8 agility, -8 pressure, -8 kick)
+
+[edit.passive]
+id = "maple_glide"
+name.en = "Maple Glide"
+name.es = "Planeo de arce"
+name.fr = "Vol d'érable"
+name.de = "Ahorngleiter"
+name.it = "Volo d'acero"
+name.pt = "Voo do bordo"
+name.ja = "カエデの舞"
+name.zh_hans = "枫叶飘舞"
+name.zh_hant = "楓葉飄舞"
+icon = "VictoryRoadDeluxe.passive_dribble_self_present"
+when = "with:forest"
+dribble_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_23"
+tags = ["trickster", "dancer"]

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "targan_snowbringer"  # Targan Snowbringer
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+who00040 = 20  # Illusory Ball
+who00380 = 30  # Aikido
+who00950 = 38  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c11190030"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 190, technique = 192, pressure = 216, physical = 266, intelligence = 252, agility = 198, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11190030"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11190030_dance_on_thin_ice"
+blocks = ["ievr_a_when_block_won_by_teammate", "ievr_a_by_wind", "ievr_a_stack_max3_30s", "ievr_a_techniquepower_self_dribble_4", "ievr_a_card_c11190030"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11190030"
+passive = "c11190030_dance_on_thin_ice"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11190030"
+passive = "signature_c11190030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11190030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dance on Thin Ice[C]\\nWhen a Wind teammate wins a block:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+4%[C] for 30 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Danza sobre hielo fino[C]\\nCuando un compañero de viento gana un bloqueo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+4 %[C] durante 30 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Danse sur la glace fine[C]\\nQuand un coéquipier Vent remporte un blocage :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Tanz auf dünnem Eis[C]\\nWenn ein Wind-Mitspieler einen Block gewinnt:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+4 %[C] für 30 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Danza sul ghiaccio sottile[C]\\nQuando un compagno Vento vince un blocco:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+4%[C] per 30 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Dança no Gelo Fino[C]\\nQuando um colega de Vento ganha um bloqueio:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+4%[C] durante 30 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]薄氷のダンス[C]\\n風属性の味方のブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]薄冰之舞[C]\\n风属性的队友拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]薄冰之舞[C]\\n風屬性的隊友攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190030"
+hair = "#AEB8BA"
+face = "#FFDCC9"
+iris = "#3B3E47"
+skin = "#FFDCC9"

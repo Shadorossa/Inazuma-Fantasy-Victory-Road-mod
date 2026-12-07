@@ -1,0 +1,70 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_33"  # sheet number 33, head c11905070
+template = "stan_proud"
+row = "c11905071"
+voice = "none"
+
+[add.new_model]
+from = "c11905060"  # row of a sibling of the head's family
+[add.new_model.cells]
+head_mesh_path = "_face/11_VICTORY/c11905070/c11905070.g4md"
+
+[[add.cards]]
+id = "unused_faces_face_33_card"
+from = "c01000010_5"
+rank = 3
+element = "mountain"
+position = "gk"
+sub_position = "gk"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11905071"  # face_33
+hair = "#3D2B24"
+face = "#E4A363"
+iris = "#C27E4E"
+skin = "#E4A363"
+zones = { face = "c11905070_face.png", hair = "c11905070_hair.png" }
+
+# Gammon Checker: own stats and own passive Checkmate Save (owner 2026-12-03): last third of each half: his catch power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_33"
+
+[[edit.cards]]
+id = "unused_faces_face_33_card"
+growth = "normal"
+stats = { kick = 239, control = 216, technique = 163, pressure = 201, physical = 266, intelligence = 236, agility = 261, freedom = 139 }  # own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 intelligence, +8 physical, -8 kick, -8 agility)
+
+[edit.passive]
+id = "checkmate_save"
+name.en = "Checkmate Save"
+name.es = "Parada jaque mate"
+name.fr = "Arrêt échec et mat"
+name.de = "Schachmatt-Parade"
+name.it = "Parata scacco matto"
+name.pt = "Defesa xeque-mate"
+name.ja = "チェックメイトセーブ"
+name.zh_hans = "将军扑救"
+name.zh_hant = "將軍撲救"
+icon = "VictoryRoadDeluxe.passive_catch_self_clock"
+when = "last_third"
+catch_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_33"
+tags = ["wall", "brain"]

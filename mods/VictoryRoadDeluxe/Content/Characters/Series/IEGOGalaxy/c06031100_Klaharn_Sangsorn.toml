@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "klaharn_sangsorn"  # Klaharn Sangsorn
+
+[edit.moves]
+who01190 = 1  # Low Scythe Slice
+whs02500 = 10  # Tusk Force
+who01150 = 30  # Menacing Glare
+whs02070 = 40  # Gigaton Head
+
+[[edit.cards]]
+id = "c06031100"  # MF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 301, control = 216, technique = 282, pressure = 136, physical = 248, intelligence = 155, agility = 185, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031100"
+tags = ["beast", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Klaharn Sangsorn: Giant's Finish
+[[edit.embed.add]]
+id = "c06031100_giant_s_finish"
+blocks = ["gx_ares_holder_muay_tigers_team", "gx_ares_techniquepower_self_chain_shoot_6", "gx_ares_card_c06031100"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031100"
+passive = "c06031100_giant_s_finish"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "gx_ares_holder_muay_tigers_team"
+trait = "gx_ares_trait_muay_tigers"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031100"
+passive = "signature_c06031100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Giant's Finish[C]\\nWhile a teammate from [CPASSIVE01]Muay Tigers[C] has the ball:\\n[CPASSIVE01]chain shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Remate de gigante[C]\\nCuando un aliado de [CPASSIVE01]Muay Tigers[C] tiene el balón:\\npoder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Reprise de géant[C]\\nQuand un allié de [CPASSIVE01]Tigres de Thaïlande[C] a le ballon :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Abschluss des Riesen[C]\\nWenn ein Mitspieler von [CPASSIVE01]Muay Tigers[C] den Ball hat:\\n[CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Conclusione del gigante[C]\\nQuando un alleato di [CPASSIVE01]Le Tigri Supersoniche[C] ha palla:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Finalização de gigante[C]\\nQuando um aliado de [CPASSIVE01]Tigres Supersônicos[C] tem a bola:\\npoder de [CPASSIVE01]chute encadeado[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]巨人のフィニッシュ[C]\\n[CPASSIVE01]マッハタイガー[C]の味方がボール保持中：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]巨人补射[C]\\n[CPASSIVE01]凶猛之虎[C]的队友持球时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]巨人補射[C]\\n[CPASSIVE01]兇猛之虎[C]的隊友持球時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031100"
+hair = "#BB8652"
+face = "#BB8652"
+iris = "#B00100"
+skin = "#BB8652"

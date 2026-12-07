@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "socrat_eiss"  # Socrat Eiss
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+whs01560 = 13  # Optimal Trajectory
+whs01710 = 38  # Snowstorm Leopard
+who00040 = 38  # Illusory Ball
+
+[[edit.cards]]
+id = "c04000650"  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 124, control = 207, technique = 292, pressure = 186, physical = 247, intelligence = 203, agility = 162, freedom = 101 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000650"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04000650_contagious_spirit"
+blocks = ["go_when_goal_by_team", "go_tension_3", "go_card_c04000650"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000650"
+passive = "c04000650_contagious_spirit"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000650"
+passive = "signature_c04000650"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000650"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Contagious Spirit[C]\\nWhen his team scores: team tension [CPASSIVE01]+3[C]"
+description.es = "[CPASSIVE01]Contagio de ánimo[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+3[C]"
+description.fr = "[CPASSIVE01]Moral contagieux[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+3[C]"
+description.de = "[CPASSIVE01]Ansteckender Mut[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+3[C]"
+description.it = "[CPASSIVE01]Morale contagioso[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+3[C]"
+description.pt = "[CPASSIVE01]Ânimo contagiante[C]\\nQuando o seu time marca: tensão do seu time [CPASSIVE01]+3[C]"
+description.ja = "[CPASSIVE01]伝染する士気[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
+description.zh_hans = "[CPASSIVE01]士气感染[C]\\n己方进球时：己方的士气[CPASSIVE01]+3[C]"
+description.zh_hant = "[CPASSIVE01]士氣感染[C]\\n己方進球時：己方的士氣[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000650"
+hair = "#9F9F9F"
+face = "#F8C89A"
+iris = "#519EA0"
+skin = "#F8C89A"

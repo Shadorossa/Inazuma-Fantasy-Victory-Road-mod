@@ -1,0 +1,19 @@
+type = "VictoryRoadDeluxe.SkillBoard"
+# The skill board's rules (Features/SkillBoard/Scripts). Each card's move slots 1-4 open at the learn levels of the same slots of
+# his learn list (the game's chara_param), and slots 5 and 6 are open from level 1 for every card. The slot levels are
+# the levels the game's ability board opens its first six slots at (slots 1-3 the base, 4-6 the first branch): a slot
+# his learn list gives no level opens at them. A VictoryRoadDeluxe.MoveSlotLevels declaration gives a card his own.
+# A card's set moves are the moves of his learn list's slots 1-6 (as many as it declares, an aura left out): a recruit
+# starts with every one on its slot, locked until the slot opens (owner 2026-12-06).
+schema = 1
+
+[[add]]
+id = "board"
+slot_levels = [1, 13, 20, 30, 38, 43]
+learn_list_levels = true
+free_slots = [5, 6]
+moves_refuse_auras = true
+# The tab groups each slot's picker shows (Features/SkillBoard/Menus/SkillTabs/board_groups.toml, the Talents folders (`<kind>/Talents/`) and the Spirit folders (`<kind>/Spirit/`) tabs).
+move_tabs = "moves"
+spirit_tabs = "spirit"
+mix_tabs = "mix"

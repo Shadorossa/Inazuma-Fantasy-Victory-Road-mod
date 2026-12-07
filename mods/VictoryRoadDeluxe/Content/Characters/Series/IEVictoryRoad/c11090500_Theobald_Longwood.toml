@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "theobald_longwood"  # Theobald Longwood
+
+[edit.moves]
+whs00210 = 13  # Cross Drive
+whs00300 = 30  # Shine Drive
+whs00050 = 38  # Inazuma-1
+whd00700 = 38  # Dawnrise
+
+[[edit.cards]]
+id = "c11090500"  # FW/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 266, control = 244, technique = 209, pressure = 178, physical = 212, intelligence = 185, agility = 184, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11090500"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11090500_forest_dawn"
+blocks = ["ievr_b_zone_opponent_half", "ievr_b_techniquepower_self_shoot_8", "ievr_b_card_c11090500"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11090500"
+passive = "c11090500_forest_dawn"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11090500"
+passive = "signature_c11090500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11090500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Forest Dawn[C]\\nIn the opponent's half: [CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Amanecer del bosque[C]\\nEn campo rival: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Aube de la forêt[C]\\nDans le camp adverse : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Morgen im Wald[C]\\nIn der gegnerischen Hälfte: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Alba nel bosco[C]\\nNella metà campo avversaria: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Aurora da floresta[C]\\nNo meio-campo adversário: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]森の夜明け[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]森林黎明[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]森林黎明[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090500"
+hair = "#B5B7B6"
+face = "#FDC0A1"
+iris = "#4BC9DF"
+skin = "#FDC0A1"

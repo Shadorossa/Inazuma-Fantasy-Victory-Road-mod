@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "charlet_namora"  # Charlet Namora
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00630 = 30  # Ultra Moon
+who00650 = 38  # Devil Ball
+whd00710 = 38  # Duskfall
+
+[[edit.cards]]
+id = "c11722100"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 244, technique = 227, pressure = 171, physical = 213, intelligence = 196, agility = 189, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11722100"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11722100_smash_at_the_net"
+blocks = ["ievr_b_when_goal_by_teammate", "ievr_b_by_table_tennis_club", "ievr_b_stack_max3_0s_per_half", "ievr_b_techniquepower_self_dribble_5", "ievr_b_card_c11722100"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11722100"
+passive = "c11722100_smash_at_the_net"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ievr_b_by_table_tennis_club"
+trait = "ievr_b_trait_table_tennis_club"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11722100"
+passive = "signature_c11722100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11722100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Smash at the Net[C]\\nWhen a teammate from [CPASSIVE01]Table Tennis Club[C] scores:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Remate en la red[C]\\nCuando un aliado de [CPASSIVE01]Club de ping-pong[C] marca:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Smash au filet[C]\\nQuand un allié de [CPASSIVE01]Club de ping-pong[C] marque :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Schmetterball am Netz[C]\\nWenn ein Mitspieler von [CPASSIVE01]Tischtennis-Club[C] ein Tor schießt:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Schiacciata a rete[C]\\nQuando un alleato di [CPASSIVE01]Club di ping pong[C] segna:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Chute à rede[C]\\nQuando um aliado de [CPASSIVE01]Clube de Tênis de Mesa[C] marca:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]ネット際のスマッシュ[C]\\n[CPASSIVE01]卓球部[C]の味方のゴール時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]网前扣杀[C]\\n[CPASSIVE01]乒乓球社[C]的队友进球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]網前扣殺[C]\\n[CPASSIVE01]桌球社[C]的隊友進球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722100"
+hair = "#4D625D"
+face = "#FFDCC9"
+iris = "#BF9A87"
+skin = "#FFDCC9"

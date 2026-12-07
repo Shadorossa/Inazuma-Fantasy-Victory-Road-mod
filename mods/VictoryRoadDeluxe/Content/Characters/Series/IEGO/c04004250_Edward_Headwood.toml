@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "edward_headwood"  # Edward Headwood
+
+[edit.moves]
+who00140 = 27  # Bewildered
+whd00780 = 34  # Cyclone Sprint
+who00040 = 52  # Illusory Ball
+who00980 = 65  # Eye of the Storm
+
+[[edit.cards]]
+id = "c04004250"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 176, control = 230, technique = 252, pressure = 159, physical = 213, intelligence = 221, agility = 155, freedom = 105 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04004250"
+tags = ["trickster", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04004250_ball_illusion"
+blocks = ["go_holder_trickster_team", "go_tensioncost_opponents_4", "go_card_c04004250"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_rival_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04004250"
+passive = "c04004250_ball_illusion"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04004250"
+passive = "signature_c04004250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04004250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ball Illusion[C]\\nWhile a «Trickster» teammate has the ball:\\ntension cost [CPASSIVE01]+4%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Ilusión de balón[C]\\nCuando un compañero «Ilusionista» tiene el balón:\\ncoste de tensión [CPASSIVE01]+4 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Illusion de ballon[C]\\nQuand un coéquipier «Illusionniste» a le ballon :\\ncoût de tension [CPASSIVE01]+4 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Ballillusion[C]\\nWenn ein «Trickser»-Mitspieler den Ball hat:\\nSpannungskosten [CPASSIVE01]+4 %[C] für das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Illusione di palla[C]\\nQuando un compagno «Illusionista» ha palla:\\ncosto tensione [CPASSIVE01]+4%[C] per tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Ilusão de bola[C]\\nQuando um colega «Ilusionista» tem a bola:\\ncusto de tensão [CPASSIVE01]+4%[C] para todo o time adversário"
+description.ja = "[CPASSIVE01]ボールの幻影[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]球之幻影[C]\\n「幻术师」的队友持球时：对方全队士气消耗[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]球之幻影[C]\\n「幻術師」的隊友持球時：對方全隊士氣消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004250"
+hair = "#383530"
+face = "#BB8652"
+iris = "#D66813"
+skin = "#BB8652"

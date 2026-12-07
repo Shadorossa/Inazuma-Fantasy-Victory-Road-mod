@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "elu_suay"  # Elu Suay
+
+[edit.moves]
+whs02090 = 1  # Accelerator Gears
+who00870 = 30  # Acrobatic Keep
+whd01130 = 38  # Electric Impedance
+who01050 = 50  # In-Line Stampede
+
+[[edit.cards]]
+id = "c06036360"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 267, technique = 263, pressure = 196, physical = 197, intelligence = 263, agility = 192, freedom = 187 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036360"
+tags = ["brain", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06036360_team_s_lungs"
+blocks = ["gx_ares_clock_last_third", "gx_ares_tensioncost_self_minus8", "gx_ares_card_c06036360"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036360"
+passive = "c06036360_team_s_lungs"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036360"
+passive = "signature_c06036360"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036360"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team's Lungs[C]\\nIn the last third of each half: tension cost [CPASSIVE01]-8%[C]"
+description.es = "[CPASSIVE01]Pulmón del equipo[C]\\nEn el último tercio de cada parte:\\ncoste de tensión [CPASSIVE01]-8 %[C]"
+description.fr = "[CPASSIVE01]Poumon de l'équipe[C]\\nDans le dernier tiers de chaque mi-temps :\\ncoût de tension [CPASSIVE01]-8 %[C]"
+description.de = "[CPASSIVE01]Lunge des Teams[C]\\nIm letzten Drittel jeder Halbzeit:\\nSpannungskosten [CPASSIVE01]-8 %[C]"
+description.it = "[CPASSIVE01]Polmone della squadra[C]\\nNell'ultimo terzo di ogni tempo:\\ncosto tensione [CPASSIVE01]-8%[C]"
+description.pt = "[CPASSIVE01]Pulmão do time[C]\\nNo último terço de cada tempo: custo de tensão [CPASSIVE01]-8%[C]"
+description.ja = "[CPASSIVE01]チームの心肺[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]球队之肺[C]\\n每个半场的最后三分之一：士气消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]球隊之肺[C]\\n每個半場的最後三分之一：士氣消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036360"
+hair = "#E7E7E7"
+face = "#E06C7F"
+iris = "#000000"
+skin = "#E7E7E7"

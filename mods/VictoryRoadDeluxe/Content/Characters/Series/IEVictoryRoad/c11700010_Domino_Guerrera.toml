@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "domino_guerrera"  # Domino Guerrera
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whd00180 = 20  # Harvest
+whd00710 = 38  # Duskfall
+who00480 = 38  # Field of Force
+
+[[edit.cards]]
+id = "c11700010"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 194, control = 189, technique = 178, pressure = 213, physical = 277, intelligence = 243, agility = 197, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700010"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Domino Guerrera: Harvest Key
+[[edit.embed.add]]
+id = "c11700010_harvest_key"
+blocks = ["ievr_a_count_trickster_any_max3", "ievr_a_techniquepower_self_block_4", "ievr_a_card_c11700010"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700010"
+passive = "c11700010_harvest_key"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_trickster_any_max3"
+trait = "ievr_a_trait_trickster"
+side = "any"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11700010"
+passive = "signature_c11700010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Harvest Key[C]\\nPer «Trickster» player on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Llave de cosecha[C]\\nPor cada jugador «Ilusionista» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Clé de la moisson[C]\\nPar joueur «Illusionniste» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Erntegriff[C]\\nPro «Trickser»-Spieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Chiave del raccolto[C]\\nPer ogni giocatore «Illusionista» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Chave da Colheita[C]\\nPor cada jogador «Ilusionista» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]刈り取りの極め[C]\\nピッチ上の「トリックスター」の選手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]收割关键[C]\\n场上每有1名「幻术师」的球员：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]收割關鍵[C]\\n場上每有1名「幻術師」的球員：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700010"
+hair = "#435154"
+face = "#D3A898"
+iris = "#000000"
+skin = "#D3A898"

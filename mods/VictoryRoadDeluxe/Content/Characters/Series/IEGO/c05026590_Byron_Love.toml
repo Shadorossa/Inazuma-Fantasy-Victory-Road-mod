@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05026590"  # Byron Love
+birthday = { month = 5, day = 17 }
+celebrations = ["VictoryRoadDeluxe.cross_afuro"]
+celebration_auto = "VictoryRoadDeluxe.cross_afuro"
+
+[edit.moves]
+who00200 = 1  # Heaven's Time
+whs00340 = 1  # God Knows
+whs00900 = 50  # God Break
+who00520 = 66  # The Ikaros
+
+[[edit.cards]]
+id = "c05026590"  # MF/FW · forest
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 301, control = 277, technique = 279, pressure = 166, physical = 151, intelligence = 263, agility = 154, freedom = 125 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026590"
+tags = ["divine", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05026590_divine_aura"
+blocks = ["go_count_divine_team_max3", "go_techniquepower_team_2_divine", "go_card_c05026590"]
+icon = "VictoryRoadDeluxe.passive_all_moves_team_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026590"
+passive = "c05026590_divine_aura"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "go_techniquepower_team_2_divine"
+value = 2
+target = "team"
+trait = "go_trait_divine"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c05026590"
+passive = "signature_c05026590"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026590"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Divine Aura[C]\\nPer «Divine» teammate on the pitch:\\ntechnique power [CPASSIVE01]+2%[C] for each of them (max 3)"
+description.es = "[CPASSIVE01]Aura divina[C]\\nPor cada compañero «Divino» en el campo:\\npoder de las supertécnicas [CPASSIVE01]+2 %[C] para cada uno (máx. 3)"
+description.fr = "[CPASSIVE01]Aura divine[C]\\nPar coéquipier «Divin» sur le terrain :\\npuissance des techniques spéciales [CPASSIVE01]+2 %[C] pour chacun d'eux (max 3)"
+description.de = "[CPASSIVE01]Göttliche Aura[C]\\nPro «Göttlich»-Mitspieler auf dem Platz:\\nTechnikstärke [CPASSIVE01]+2 %[C] für jeden von ihnen (max. 3)"
+description.it = "[CPASSIVE01]Aura divina[C]\\nPer ogni compagno «Divino» in campo:\\npotenza delle tecniche speciali [CPASSIVE01]+2%[C] per ciascuno di loro (max 3)"
+description.pt = "[CPASSIVE01]Aura divina[C]\\nPor cada colega «Divino» em campo:\\npoder das técnicas especiais [CPASSIVE01]+2%[C] para cada um deles (máx. 3)"
+description.ja = "[CPASSIVE01]神のオーラ[C]\\nピッチ上の「神」の味方1人につき：\\nその全員の必殺技の威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]神圣灵气[C]\\n场上每有1名「神圣」的队友：\\n其中每人的必杀技威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]神聖靈氣[C]\\n場上每有1名「神聖」的隊友：\\n其中每人的必殺技威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026590"
+hair = "#C8CB92"
+face = "#F8C79C"
+iris = "#B52D03"
+skin = "#F8C79C"

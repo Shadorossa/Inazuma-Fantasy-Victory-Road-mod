@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "faye_ted"  # Faye Ted
+
+[edit.moves]
+who00710 = 4  # Future Eye
+who00680 = 22  # Log Roll
+whs01960 = 30  # Jurassic Jaws
+whs02480 = 46  # Bicycle Slash
+
+[[edit.cards]]
+id = "c04015130"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 201, control = 230, technique = 321, pressure = 211, physical = 232, intelligence = 232, agility = 159, freedom = 125 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04015130"
+tags = ["brain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04015130_little_push"
+blocks = ["go_when_half_start_by_self", "go_tension_3", "go_card_c04015130"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04015130"
+passive = "c04015130_little_push"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04015130"
+passive = "signature_c04015130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04015130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Little Push[C]\\nAt the start of each half: team tension [CPASSIVE01]+3[C]"
+description.es = "[CPASSIVE01]Pequeño empujón[C]\\nAl empezar cada parte: tensión del equipo [CPASSIVE01]+3[C]"
+description.fr = "[CPASSIVE01]Petit coup de pouce[C]\\nAu début de chaque mi-temps :\\ntension de son équipe [CPASSIVE01]+3[C]"
+description.de = "[CPASSIVE01]Kleiner Schubs[C]\\nZu Beginn jeder Halbzeit: Spannung seines Teams [CPASSIVE01]+3[C]"
+description.it = "[CPASSIVE01]Piccola spinta[C]\\nAll'inizio di ogni tempo:\\ntensione della sua squadra [CPASSIVE01]+3[C]"
+description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada tempo: tensão do seu time [CPASSIVE01]+3[C]"
+description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
+description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的士气[CPASSIVE01]+3[C]"
+description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的士氣[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015130"
+hair = "#F6EFCA"
+face = "#C9956B"
+iris = "#40B6D3"
+skin = "#C9956B"

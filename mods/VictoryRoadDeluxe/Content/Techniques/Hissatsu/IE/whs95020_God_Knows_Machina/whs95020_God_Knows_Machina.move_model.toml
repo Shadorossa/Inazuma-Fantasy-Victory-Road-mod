@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "move_model_god_knows_machina"  # God Knows Machina's mechanical wings
+template = "ev60_00340"  # template: God Knows' wings
+order = 70
+battle = false
+row = "ev60_95020"
+
+[add.base_row]
+name_text = 0x5D4CDB3C  # The name text key name_ev60_95020, as in the IEVRCROSS mod.
+
+[add.new_model]
+id = "ev60_95020_model"  # crc32 of mdl_ev60_95020, the game's model id form.
+from = "ev60_00340"  # model of ev60_00340
+order = 13
+[add.new_model.cells]
+skeleton_path = "_waza/ev60_95020/ev60_95020.objbin"
+
+
+[[add]]
+id = "move_model_god_knows_machina_2"  # God Knows Machina's second model
+template = "ev60_00340"
+order = 73
+battle = false
+row = "ev60_95021"
+
+[add.base_row]
+name_text = 0x2A4BEBAA  # The name text key name_ev60_95021, as in the IEVRCROSS mod.
+
+[add.new_model]
+id = "ev60_95021_model"  # crc32 of mdl_ev60_95021, the game's model id form.
+from = "ev60_00340"  # model of ev60_00340
+order = 81
+[add.new_model.cells]
+skeleton_path = "_waza/ev60_95021/ev60_95021.objbin"
+

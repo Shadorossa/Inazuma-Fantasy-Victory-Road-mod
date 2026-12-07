@@ -1,0 +1,36 @@
+type = "VRFW.Team"
+read_order = "CrossSeries"
+schema = 3
+
+[[VRFW.FreeMatchTab]]
+Id = "cross"
+Series = "cross_chara_series"
+Text = "VictoryRoadDeluxe.CrossSeries"
+Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series10"
+IconOff = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series10_off"
+Order = 100
+Pieces = ["cross_piece"]
+VRFW.Difficulties = [
+  { Difficulty = 6, Level = 7 },
+  { Difficulty = 7, Level = 31 },
+  { Difficulty = 8, Level = 55 },
+  { Difficulty = 9 },
+]
+
+[[VRFW.FreeMatchTab.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# crc32("VictoryRoadDeluxe.CrossSeries") = the tab / season name
+[[VRFW.FreeMatchTab.embed.add]]
+id = "VictoryRoadDeluxe.CrossSeries"
+text.en = "Inazuma Eleven Cross"
+text.ja = "イナズマイレブン クロス"
+text.zh_hans = "闪电十一人 Cross"
+text.zh_hant = "閃電十一人 Cross"
+text.es = "Inazuma Eleven Cross"
+text.fr = "Inazuma Eleven Cross"
+text.de = "Inazuma Eleven Cross"
+text.it = "Inazuma Eleven Cross"
+text.pt = "Inazuma Eleven Cross"

@@ -1,0 +1,19 @@
+type = "VRFW.Animation"
+read_order = "SDSeries"
+schema = 2
+owner = "match"
+# The cut-ins of Buttobi Jet: copies of Parada en plancha's two events (the save, and the miss its fail_event plays;
+# same motion, cameras and timing) with its own banner; their effect object is swapped in Effects/buttobi_jet.toml.
+
+[[add]]
+id = "buttobi_jet"
+base = "whk01070"
+game_id = "ev63_81070"
+telop = "buttobi_jet"
+
+[[add]]
+id = "buttobi_jet_fail"
+base = "whk01070"
+base_event = "fail"
+game_id = "ev63_81071"
+telop = "buttobi_jet"

@@ -1,0 +1,106 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "falcon_al_saqir"  # Falcon Al-Saqir
+
+[edit.moves]
+whk01540 = 13  # Sun Block
+whk00350 = 20  # Double Rocket
+whk00830 = 30  # Power Spike
+whk00770 = 38  # Close Counter
+
+[[edit.cards]]
+id = "c08050010"  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 255, control = 198, technique = 178, pressure = 236, physical = 196, intelligence = 228, agility = 247, freedom = 146 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08050010"
+tags = ["captain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Falcon Al-Saqir: Dynamic Corona (owner 2026-12-05): per Fire player of his team on the pitch (max 3),
+# his save power (keeper moves: catch and punch) +5 %.
+[[edit.embed.add]]
+id = "c08050010_dynamic_corona"
+blocks = ["c08050010_count_fire_team_max3", "c08050010_save_power_5", "c08050010_card_signature"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08050010"
+passive = "c08050010_dynamic_corona"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# a Fire player (the card's element)
+[[edit.embed.VRFW.Trait]]
+id = "c08050010_trait_fire"
+elements = ["fire"]
+
+# Fire players of his team on the pitch, himself included, up to 3
+[[edit.embed.VRFW.Count]]
+id = "c08050010_count_fire_team_max3"
+trait = "c08050010_trait_fire"
+side = "team"
+max = 3
+others = false
+
+# his keeper moves (catch and punch) +5 % per counted player
+[[edit.embed.VRFW.TechniquePower]]
+id = "c08050010_save_power_5"
+value = 5
+kinds = ["catch", "punch"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c08050010_card_signature"
+passive = "signature_c08050010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08050010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dynamic Corona[C]\\nPer [CPASSIVE01]Fire[C] player of his team on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Corona dinámica[C]\\nPor cada jugador de [CPASSIVE01]fuego[C] de su equipo en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Couronne dynamique[C]\\nPar joueur [CPASSIVE01]Feu[C] de son équipe sur le terrain :\\npuissance d'[CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Dynamische Korona[C]\\nPro [CPASSIVE01]Feuer[C]-Spieler seines Teams auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Corona dinamica[C]\\nPer ogni giocatore [CPASSIVE01]Fuoco[C] della sua squadra in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Coroa dinâmica[C]\\nPor cada jogador de [CPASSIVE01]Fogo[C] do seu time em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]ダイナミックコロナ[C]\\nピッチ上の自チームの[CPASSIVE01]火[C]属性の選手1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]动感日冕[C]\\n场上己方每有1名[CPASSIVE01]火[C]属性球员：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]動感日冕[C]\\n場上己方每有1名[CPASSIVE01]火[C]屬性球員：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050010"
+hair = "#1B8B9A"
+face = "#FFD3B4"
+iris = "#9F8854"
+skin = "#FFD3B4"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05026710"  # Gammon Checker
+
+[edit.moves]
+whk00780 = 2  # Whip Crack
+whk00740 = 23  # Anchors Aweigh
+whk01020 = 30  # Negative Feedback
+whk00890 = 38  # Bridge to Nowhere
+
+[[edit.cards]]
+id = "c05026710"  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 150, control = 200, technique = 181, pressure = 247, physical = 279, intelligence = 219, agility = 255, freedom = 182 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026710"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Gammon Checker: Anchor of Good Fortune
+[[edit.embed.add]]
+id = "c05026710_anchor_of_good_fortune"
+blocks = ["cs_score_leading_level", "cs_techniquepower_team_shoot_2", "cs_card_c05026710"]
+icon = "VictoryRoadDeluxe.passive_shoot_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026710"
+passive = "c05026710_anchor_of_good_fortune"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05026710"
+passive = "signature_c05026710"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026710"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Anchor of Good Fortune[C]\\nWhen not losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ancla de buen augurio[C]\\nSi no va perdiendo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Ancre de bon augure[C]\\nSi son équipe n'est pas menée :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Anker des guten Omens[C]\\nOhne Rückstand:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ancora di buon auspicio[C]\\nSe non è in svantaggio:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Âncora de bom agouro[C]\\nSe não estiver perdendo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]吉兆の錨[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]吉兆之锚[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]吉兆之錨[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026710"
+hair = "#3D2B24"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

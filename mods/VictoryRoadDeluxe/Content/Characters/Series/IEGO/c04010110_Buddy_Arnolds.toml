@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "buddy_arnolds"  # Buddy Arnolds
+
+[edit.moves]
+whk00250 = 7  # Utter Gutsiness Catch
+whk00810 = 14  # Somersault Stamp
+whk00170 = 29  # Gigant Wall
+whk00890 = 38  # Bridge to Nowhere
+
+[[edit.cards]]
+id = "c04010110"  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 177, control = 207, technique = 205, pressure = 224, physical = 228, intelligence = 215, agility = 232, freedom = 105 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010110"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Buddy Arnolds: Eager to Help
+[[edit.embed.add]]
+id = "c04010110_eager_to_help"
+blocks = ["go_stat_team_agility_2", "go_card_c04010110"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010110"
+passive = "c04010110_eager_to_help"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010110"
+passive = "signature_c04010110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Eager to Help[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ganas de ayudar[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Envie d'aider[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Hilfsbereit[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Voglia di aiutare[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010110"
+hair = "#675653"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

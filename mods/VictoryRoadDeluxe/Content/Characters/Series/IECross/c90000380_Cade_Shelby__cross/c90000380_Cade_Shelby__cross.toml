@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "cade_shelby_cross"  # Cade Shelby (Cross)
+template = "c11010070"
+order = 82
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010070 (the team of origin)
+
+[add.new_model]
+from = "c11010070"  # model of c11010070
+order = 90
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000380/c90000380.g4md"
+
+[[add.cards]]
+from = "c11010070"  # Cade Shelby's first card (c11010070)
+order = 87
+element = "wind"
+position = "df"
+sub_position = "mf"
+growth_pattern = 0
+
+[add.cards.moves]
+whd10010 = 13  # Twirling Turtle
+whd10080 = 30  # Kraken Seaquake
+who00950 = 30  # Tornado Tunnel
+who00220 = 38  # Dash Storm
+
+[add.recruit]
+beside = "c11010070"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000380"  # cade_shelby_cross
+id = "0xF31DD4DF"
+hair = "#EADF75"
+face = "#F3C5A7"
+iris = "#163D3D"
+skin = "#F3C5A7"
+zones = { face = "c90000380_face.png", hair = "c90000380_hair.png" }
+
+# Cade Shelby (Cross look): Deep Calm — in the first third of each half: his tension cost -6 %
+[[edit]]
+id = "VictoryRoadDeluxe.cade_shelby_cross"
+
+[[edit.cards]]
+id = "c90000380_card"
+growth = "normal"
+stats = { kick = 227, control = 206, technique = 204, pressure = 235, physical = 262, intelligence = 301, agility = 190, freedom = 138 }  # own stats: Cade Shelby's VRD stats (c11010070, total 1900) with the look's flavour: +8 intelligence, +8 control, -8 kick, -8 technique (the calm thinker)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "deep_calm"
+name.en = "Deep Calm"
+name.es = "Calma profunda"
+name.fr = "Calme profond"
+name.de = "Tiefe Ruhe"
+name.it = "Calma profonda"
+name.pt = "Calma profunda"
+name.ja = "深海の静けさ"
+name.zh_hans = "深海般的冷静"
+name.zh_hant = "深海般的冷靜"
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
+when = "first_third"
+tension_cost = "-6%"
+
+# archetype tags: Cade Shelby's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.cade_shelby_cross"
+tags = ["brain", "speedster"]

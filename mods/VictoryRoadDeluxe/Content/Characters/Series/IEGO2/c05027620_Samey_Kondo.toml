@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "samey_kondo"  # Samey Kondo
+
+[edit.moves]
+whs01490 = 5  # Jumping Jack
+who00080 = 16  # Zigzag Spark
+who00840 = 20  # Rising Dragon
+whs02000 = 33  # Asteride
+
+[[edit.cards]]
+id = "c05027620"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 266, technique = 198, pressure = 170, physical = 165, intelligence = 184, agility = 217, freedom = 166 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027620"
+tags = ["acrobat", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027620_acrobat_s_wave"
+blocks = ["cs_when_goal_by_teammate", "cs_by_striker", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_4", "cs_card_c05027620"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027620"
+passive = "c05027620_acrobat_s_wave"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027620"
+passive = "signature_c05027620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Acrobat's Wave[C]\\nWhen a «Striker» teammate scores: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Ola de acróbata[C]\\nCuando un compañero «Goleador» marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Vague d'acrobate[C]\\nQuand un coéquipier «Buteur» marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Welle des Akrobaten[C]\\nWenn ein «Torjäger»-Mitspieler ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Onda dell'acrobata[C]\\nQuando un compagno «Bomber» segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Onda de acrobata[C]\\nQuando um colega «Goleador» marca:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]軽業師の波[C]\\n「ストライカー」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]杂技师之浪[C]\\n「射手」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]雜技師之浪[C]\\n「射手」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027620"
+hair = "#3F4E75"
+face = "#F1B67C"
+iris = "#2A6C8C"
+skin = "#F1B67C"

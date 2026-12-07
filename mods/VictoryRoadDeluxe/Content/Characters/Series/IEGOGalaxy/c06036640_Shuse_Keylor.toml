@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "shuse_keylor"  # Shuse Keylor
+
+[edit.moves]
+whk00040 = 19  # Shot Pocket
+whk00700 = 20  # Electric Trap
+whk00660 = 31  # Shot Trap
+whk01050 = 46  # Fist Beam
+
+[[edit.cards]]
+id = "c06036640"  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 217, technique = 189, pressure = 203, physical = 252, intelligence = 211, agility = 238, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036640"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06036640_champion_s_reflexes"
+blocks = ["gx_ares_clock_last_third", "gx_ares_techniquepower_self_catch_8", "gx_ares_card_c06036640"]
+icon = "VictoryRoadDeluxe.passive_catch_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036640"
+passive = "c06036640_champion_s_reflexes"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036640"
+passive = "signature_c06036640"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036640"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Champion's Reflexes[C]\\nIn the last third of each half: [CPASSIVE01]catch[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Reflejos de campeón[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Réflexes de champion[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Reflexe eines Champions[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Riflessi da campione[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Reflexos de campeão[C]\\nNo último terço de cada tempo: poder de [CPASSIVE01]defesa[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]王者の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]冠军反应[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]冠軍反應[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036640"
+hair = "#6077AB"
+face = "#9FB4CF"
+iris = "#000000"
+skin = "#E7E7E7"

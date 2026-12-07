@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_22"  # sheet number 22, head c07240290
+template = "stan_proud"
+gender = "female"
+row = "c07240290"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_22"
+short_name_text = "VictoryRoadDeluxe.chara_face_22_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_22_upper"
+model = 0x1043CB86
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_22_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07240290"  # face_22
+hair = "#6589BF"
+face = "#FFDECD"
+iris = "#567D8D"
+skin = "#FFDACA"
+zones = { face = "c07240290_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_22"
+text.en = "Cyra Skyler"
+text.es = "Cyra Skyler"
+text.fr = "Cyra Skyler"
+text.de = "Cyra Skyler"
+text.it = "Cyra Skyler"
+text.pt = "Cyra Skyler"
+text.ja = "[星宮/ほしみや] [空/そら]"
+text.zh_hans = "星宫 空"
+text.zh_hant = "星宮 空"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_22_short"
+text.en = "Cyra"
+text.es = "Cyra"
+text.fr = "Cyra"
+text.de = "Cyra"
+text.it = "Cyra"
+text.pt = "Cyra"
+text.ja = "[星宮/ほしみや]"
+text.zh_hans = "星宫"
+text.zh_hant = "星宮"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_22_upper"
+text.en = "CYRA"
+text.es = "CYRA"
+text.fr = "CYRA"
+text.de = "CYRA"
+text.it = "CYRA"
+text.pt = "CYRA"
+text.ja = "HOSHIMIYA"
+text.zh_hans = "HOSHIMIYA"
+text.zh_hant = "HOSHIMIYA"
+
+# Cyra Skyler: own stats and own passive Sky Runner (owner 2026-12-03): 2nd half: his move speed +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_22"
+
+[[edit.cards]]
+id = "unused_faces_face_22_card"
+growth = "normal"
+stats = { kick = 232, control = 252, technique = 252, pressure = 204, physical = 159, intelligence = 234, agility = 193, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 agility, +8 control, -8 physical, -8 kick)
+
+[edit.passive]
+id = "sky_runner"
+name.en = "Sky Runner"
+name.es = "Corredora del cielo"
+name.fr = "Coureuse céleste"
+name.de = "Himmelsläuferin"
+name.it = "Corritrice del cielo"
+name.pt = "Corredora do céu"
+name.ja = "スカイランナー"
+name.zh_hans = "天空疾行"
+name.zh_hant = "天空疾行"
+icon = "VictoryRoadDeluxe.passive_speed_self_clock"
+when = "second_half"
+move_speed = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_22"
+tags = ["speedster"]

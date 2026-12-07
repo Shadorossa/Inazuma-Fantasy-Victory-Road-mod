@@ -1,0 +1,32 @@
+type = "VRFW.Menu.Input"
+schema = 1
+# The flick-up key (row flick_touch; Features/SkillMoves/skill_moves.toml move flick_touch): R3 on the pad by default,
+# rebindable in the Controls screen's match tab. Open play only (PLAYER_SOCCER_CTRL); the skill moves' run time asks
+# the game for it while the user's player holds the ball. Not gated by the row (the row is read live): the key stays
+# listed when the row is off and does nothing then.
+
+[[VRFW.Menu.InputAction]]
+id = "VictoryRoadDeluxe.FlickTouch"
+command = "CMD_FLICK_TOUCH"
+ctrl = "PLAYER_SOCCER_CTRL"
+category = "match"
+label = "flick_touch_action"
+pad = "RS"
+keyboard = "V"
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.Menu.InputAction.embed.add]]
+id = "flick_touch_action"
+text.en = "Flick-up"
+text.es = "Toque al aire"
+text.fr = "Jonglage"
+text.de = "Jonglieren"
+text.it = "Palleggio"
+text.pt = "Embaixadinha"
+text.ja = "リフティング"
+text.zh_hans = "挑球"
+text.zh_hant = "挑球"

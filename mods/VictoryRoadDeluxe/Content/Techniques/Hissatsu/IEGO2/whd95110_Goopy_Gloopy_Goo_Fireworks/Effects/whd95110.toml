@@ -1,0 +1,34 @@
+type = "VRFW.Effect"
+read_order = "CrossSeries"
+schema = 1
+
+[[VRFW.EffectRecolor]]
+object = "ev62010600"
+copy = "ev62951100"
+textures = "none"
+materials = "none"
+# the ball aura lights: pale yellow in Cross (white in retail)
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_01"
+rgb = [0.9838, 1.0, 0.7704]
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_03"
+rgb = [0.9838, 1.0, 0.7704]
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_04"
+rgb = [0.9838, 1.0, 0.7704]
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_06"
+rgb = [0.9838, 1.0, 0.7704]
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_BallAura1_08"
+rgb = [0.9838, 1.0, 0.7704]
+
+[[VRFW.EffectEventEffect]]
+event = "ev62_95110_1"
+object = "ev62951101/ev62951101.objbin"
+cuts = ["c0011", "c0021", "c0031"]
+
+[[VRFW.Game.File]]
+folder = "ev62951101"
+game_path = "effect/event/ev62/ev62951101"

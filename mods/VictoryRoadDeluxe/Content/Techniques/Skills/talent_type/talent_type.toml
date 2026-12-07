@@ -1,0 +1,25 @@
+type = "VRFW.Game.SpriteRedirect"
+read_order = "Talents"
+# The Talent type icon (the picture atlas embedded in it): the Talents' technique look (TechniqueLooks/talents.toml) asks icon_common
+# for it in the type icon slot of the move rows and of the move detail card, where the game puts the technique type icons.
+schema = 1
+
+[[add]]
+id = "talent_type_icon"
+atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+own_atlas = "#/menu/200_icon/victoryroaddeluxe_own/victoryroaddeluxe_talent_type.g4tx"
+sprites = ["victoryroaddeluxe_talent_type"]
+
+# The Talent type icon: the round badge of every Talent's move rows and move detail card (TechniqueLooks/talents.toml), in the
+# style of the game's technique type icons icon_sp_area01..04. Built from the retail block orb (icon_sp_area03) with its
+# castle painted out, turned purple, and the Talents tab star (Images/talent_tab) drawn as its glyph: dark fill, light
+# outline, as the retail glyphs. 72 px, the retail type icon size.
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/victoryroaddeluxe_own/victoryroaddeluxe_talent_type.g4tx"
+id = "victoryroaddeluxe_talent_type"
+png = "talent_type.png"
+size = [72, 72]

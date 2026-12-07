@@ -1,0 +1,46 @@
+type = "VRFW.Menu.Input"
+schema = 1
+
+# The keyboard's skill stick (Features/SkillMoves/skill_moves.toml): the arrows and I J K L in the match controller, read
+# by the skill moves' run time while the user's player holds the ball. Keys 66-69 are the arrows (up, down, left,
+# right), 8 / 10 / 9 / 11 are I / K / J / L; none of them is bound in PLAYER_SOCCER_CTRL.
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_VRFW_SKILL_UP"
+keyboard = [2, 66]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_VRFW_SKILL_UP"
+keyboard = [2, 8]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_VRFW_SKILL_DOWN"
+keyboard = [2, 67]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_VRFW_SKILL_DOWN"
+keyboard = [2, 10]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_VRFW_SKILL_LEFT"
+keyboard = [2, 68]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_VRFW_SKILL_LEFT"
+keyboard = [2, 9]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_VRFW_SKILL_RIGHT"
+keyboard = [2, 69]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_CTRL"
+id = "CMD_VRFW_SKILL_RIGHT"
+keyboard = [2, 11]

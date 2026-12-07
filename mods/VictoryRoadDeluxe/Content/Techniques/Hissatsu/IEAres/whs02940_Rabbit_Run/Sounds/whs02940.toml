@@ -1,0 +1,11 @@
+type = "VRFW.Sound"
+schema = 2
+# Liebre blanca's cut-in (ev60_82940, LegendaryAd) opens with Triple Blizzard's first cut and then plays Rabbit Run's
+# four cuts, so its track is spliced the same way: Triple Blizzard's first 129 frames, then all of Rabbit Run's.
+
+[[add]]
+kind = "sfx"
+id = "ev60_82940_me"
+from = "ev60_02950_me"
+bank = "waza_stream"
+segments = [[0, 128], { cue = "ev60_02940_me", frames = [0, 408], bank = "waza_stream" }]

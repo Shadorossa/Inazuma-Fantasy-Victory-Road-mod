@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11806070"  # Changsu Choi
+
+[edit.moves]
+who00500 = 1  # Heel Drop
+who00670 = 15  # Pyrokinetic
+whs00580 = 20  # Dragon Cannon
+whs00670 = 63  # Land Dragon
+
+[[edit.cards]]
+id = "c11806070"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 228, technique = 284, pressure = 212, physical = 208, intelligence = 227, agility = 188, freedom = 141 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11806070"
+tags = ["cannon", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11806070_earth_dragon"
+blocks = ["gx_ares_move_whs00670", "gx_ares_techniquepower_self_12", "gx_ares_card_c11806070"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11806070"
+passive = "c11806070_earth_dragon"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "gx_ares_move_whs00670"
+moves = ["whs00670"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11806070"
+passive = "signature_c11806070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11806070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Earth Dragon[C]\\nPower of [CR]Land Dragon[C] [CPASSIVE01]+12%[C]"
+description.es = "[CPASSIVE01]Dragón de tierra[C]\\nPoder de [CR]Dragón terrestre[C] [CPASSIVE01]+12 %[C]"
+description.fr = "[CPASSIVE01]Dragon de terre[C]\\nPuissance de [CR]Éveil du dragon[C] [CPASSIVE01]+12 %[C]"
+description.de = "[CPASSIVE01]Erddrache[C]\\nStärke von [CR]Landdrache[C] [CPASSIVE01]+12 %[C]"
+description.it = "[CPASSIVE01]Drago di terra[C]\\nPotenza di [CR]Drago della Terra[C] [CPASSIVE01]+12%[C]"
+description.pt = "[CPASSIVE01]Dragão da terra[C]\\nPoder de [CR]Dragão da Terra[C] [CPASSIVE01]+12%[C]"
+description.ja = "[CPASSIVE01]大地の竜[C]\\n[CR]ドラゴングランド[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]大地之龙[C]\\n[CR]地龙咆哮[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]大地之龍[C]\\n[CR]地龍咆嘯[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11806070"
+hair = "#424F55"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

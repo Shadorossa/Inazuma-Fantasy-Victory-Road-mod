@@ -1,0 +1,31 @@
+type = "VRFW.Character"
+read_order = "Spirit"
+schema = 3
+language = "en"
+# The armoured card of the keshin Animador (wko02030): its model wears the armour part kaev2030 (Looks/armour_clothes.toml,
+# meshes in Content/Techniques/Hypertechniques/Keshin/Armours/kaev2030, built from a fan model in the scratch repo); the armed command wao02030
+# (the .command.toml beside this file) names this card. Ids: crc32 of the names in the comments.
+
+[[add]]
+id = "animador_armour"  # Animador's armour
+template = "c05020350_5000"  # template: the armoured card of wao00660 (a forest offence armour)
+order = 101
+battle = false
+row = "evt_kaev2030"
+
+[add.base_row]
+id = "animador_armour"  # evt_base_kaev2030
+
+[add.new_model]
+id = "evt_kaev2030_model"  # evt_model_kaev2030
+from = "c05020350_5000"
+order = 101
+[add.new_model.cells]
+clothes = "kaev2030"  # kaev2030
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = "animador_armour_card"  # evt_param_kaev2030
+order = 101

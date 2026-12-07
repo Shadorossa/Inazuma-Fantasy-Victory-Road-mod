@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_06"  # sheet number 6, head c07150060
+template = "stan_proud"
+row = "c07150060"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_06"
+short_name_text = "VictoryRoadDeluxe.chara_face_06_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_06_upper"
+model = 0x2FAB5839
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_06_card"
+from = "c02023370"
+rank = 3
+element = "wind"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150060"  # face_06
+hair = "#37578A"
+face = "#FFDECD"
+iris = "#747D82"
+skin = "#FFDECD"
+zones = { face = "c07150060_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_06"
+text.en = "Ferris Merrick"
+text.es = "Ferris Merrick"
+text.fr = "Ferris Merrick"
+text.de = "Ferris Merrick"
+text.it = "Ferris Merrick"
+text.pt = "Ferris Merrick"
+text.ja = "[天宮/あまみや] [翔/しょう]"
+text.zh_hans = "天宫 翔"
+text.zh_hant = "天宮 翔"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_06_short"
+text.en = "Ferris"
+text.es = "Ferris"
+text.fr = "Ferris"
+text.de = "Ferris"
+text.it = "Ferris"
+text.pt = "Ferris"
+text.ja = "[天宮/あまみや]"
+text.zh_hans = "天宫"
+text.zh_hant = "天宮"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_06_upper"
+text.en = "FERRIS"
+text.es = "FERRIS"
+text.fr = "FERRIS"
+text.de = "FERRIS"
+text.it = "FERRIS"
+text.pt = "FERRIS"
+text.ja = "AMAMIYA"
+text.zh_hans = "AMAMIYA"
+text.zh_hant = "AMAMIYA"
+
+# Ferris Merrick: own stats and own passive Whirlwind Finish (owner 2026-12-03): last third of each half: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_06"
+
+[[edit.cards]]
+id = "unused_faces_face_06_card"
+growth = "normal"
+stats = { kick = 323, control = 242, technique = 267, pressure = 247, physical = 153, intelligence = 244, agility = 153, freedom = 138 }  # own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 technique, -8 intelligence, -8 physical)
+
+[edit.passive]
+id = "whirlwind_finish"
+name.en = "Whirlwind Finish"
+name.es = "Remate torbellino"
+name.fr = "Finition tourbillon"
+name.de = "Wirbelwind-Abschluss"
+name.it = "Finale vorticoso"
+name.pt = "Chute redemoinho"
+name.ja = "旋風フィニッシュ"
+name.zh_hans = "旋风终结"
+name.zh_hant = "旋風終結"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "last_third"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_06"
+tags = ["striker"]

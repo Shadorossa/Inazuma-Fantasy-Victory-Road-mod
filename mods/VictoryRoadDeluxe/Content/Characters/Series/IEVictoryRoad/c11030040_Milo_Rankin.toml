@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "milo_rankin"  # Milo Rankin
+
+[edit.moves]
+whk10040 = 13  # Gravity Dune
+whk00040 = 20  # Shot Pocket
+whk00150 = 30  # Rocket Kobushi
+whk00900 = 38  # Gravity Point
+
+[[edit.cards]]
+id = "c11030040"  # GK/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 227, control = 201, technique = 190, pressure = 235, physical = 267, intelligence = 228, agility = 243, freedom = 144 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11030040"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11030040_keep_it_together"
+blocks = ["ievr_b_clock_last_third", "ievr_b_techniquepower_team_shoot_block_2", "ievr_b_card_c11030040"]
+icon = "VictoryRoadDeluxe.passive_shoot_block_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11030040"
+passive = "c11030040_keep_it_together"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11030040"
+passive = "signature_c11030040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11030040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Keep It Together[C]\\nIn the last third of each half:\\n[CPASSIVE01]shot block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Aguantar el tipo[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]bloqueo de tiro[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Tenir bon[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]contre de tir[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Haltung bewahren[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Schussblock[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tenere duro[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]blocco tiro[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Aguentar firme[C]\\nNo último terço de cada tempo:\\npoder de [CPASSIVE01]bloqueio de chute[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]踏ん張りどころ[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]稳住阵脚[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]穩住陣腳[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030040"
+hair = "#2A2A2A"
+face = "#E4A77B"
+iris = "#B79D6C"
+skin = "#E4A77B"

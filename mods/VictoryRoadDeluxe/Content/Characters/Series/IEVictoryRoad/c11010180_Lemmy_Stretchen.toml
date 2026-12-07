@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11010180"  # Lemmy Stretchen
+
+[edit.moves]
+whd10120 = 13  # Dark Mist
+whd00840 = 20  # Spatial Portal
+whd00540 = 30  # Diabolical Cut
+who01070 = 38  # Decoy Deploy
+
+[[edit.cards]]
+id = "c11010180"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 192, technique = 190, pressure = 221, physical = 270, intelligence = 263, agility = 194, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11010180"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lemmy Stretchen: Fog of Omen
+[[edit.embed.add]]
+id = "c11010180_fog_of_omen"
+blocks = ["ievr_a_count_fire_team_max4", "ievr_a_stat_opponents_control_minus1", "ievr_a_card_c11010180"]
+icon = "VictoryRoadDeluxe.passive_control_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11010180"
+passive = "c11010180_fog_of_omen"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_fire_team_max4"
+trait = "ievr_a_trait_fire"
+side = "team"
+max = 4
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11010180"
+passive = "signature_c11010180"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11010180"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fog of Omen[C]\\nPer Fire teammate on the pitch:\\ncontrol [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Niebla de presagio[C]\\nPor cada compañero de fuego en el campo:\\ncontrol [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Brume de présage[C]\\nPar coéquipier Feu sur le terrain :\\ncontrôle [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Nebel des bösen Omens[C]\\nPro Feuer-Mitspieler auf dem Platz:\\nKontrolle [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Nebbia del presagio[C]\\nPer ogni compagno Fuoco in campo:\\ncontrollo [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Névoa do Presságio[C]\\nPor cada colega de Fogo em campo:\\ncontrole [CPASSIVE01]-1%[C] para todo o time adversário (máx. 4)"
+description.ja = "[CPASSIVE01]予兆の霧[C]\\nピッチ上の火属性の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]预兆之雾[C]\\n场上每有1名火属性的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]預兆之霧[C]\\n場上每有1名火屬性的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010180"
+hair = "#CABEAE"
+face = "#FEE0D6"
+iris = "#78789C"
+skin = "#FDE0D6"

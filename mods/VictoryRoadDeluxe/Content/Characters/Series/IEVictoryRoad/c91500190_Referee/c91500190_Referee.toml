@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_015"  # index number 15, retail row c11500190
+template = "stan_proud"
+icon = "c11500190"
+row = "c91500190"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_36"
+short_name_text = "VictoryRoadDeluxe.chara_face_36"
+upper_name_text = "VictoryRoadDeluxe.chara_face_36"
+model = "c11500190"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_015_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500190"  # npc_face_015
+hair = "#563E3C"
+face = "#FAC2A1"
+iris = "#302424"
+skin = "#FAC2A1"
+zones = { face = "c11500190_face.png", hair = "c11500190_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_36"
+text.en = "Referee"
+text.es = "Árbitro"
+text.fr = "Arbitre"
+text.de = "Schiedsrichter"
+text.it = "Arbitro"
+text.pt = "Árbitro"
+text.ja = "[審判/しんぱん]"
+text.zh_hans = "裁判"
+text.zh_hant = "裁判"
+
+# Referee: own stats and own passive Yellow Card (owner 2026-12-03): when he wins a duel: the rival's tension -2 (3 times per half)
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_015"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_015_card"
+growth = "normal"
+stats = { kick = 232, control = 244, technique = 244, pressure = 212, physical = 167, intelligence = 242, agility = 185, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 intelligence, +8 pressure, -8 kick, -8 technique)
+
+[edit.passive]
+id = "yellow_card"
+name.en = "Yellow Card"
+name.es = "Tarjeta amarilla"
+name.fr = "Carton jaune"
+name.de = "Gelbe Karte"
+name.it = "Cartellino giallo"
+name.pt = "Cartão amarelo"
+name.ja = "イエローカード"
+name.zh_hans = "黄牌警告"
+name.zh_hant = "黃牌警告"
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+when = "duel_won"
+max = 3
+per_half = true
+tension = "-2"
+to = "carrier_opponent"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_015"
+tags = ["brain"]

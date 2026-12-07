@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_008"  # index number 8, retail row c11500210
+template = "stan_proud"
+icon = "c11500210"
+row = "c91500210"
+voice = "none"
+
+[add.base_row]
+name_text = 0x7AB2BA51
+short_name_text = 0x7A861ADD
+upper_name_text = 0x4901A456
+model = "c11500210"
+description_text = 0x65A0FEFD
+
+[[add.cards]]
+id = "npc_faces_npc_face_008_card"
+from = "c05028040"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500210"  # npc_face_008
+hair = "#2E324A"
+face = "#D3A898"
+iris = ""
+skin = "#D3A898"
+zones = { face = "c11500210_face.png", hair = "c11500210_hair.png" }
+
+# Lorien Swain: own stats and own passive Swain's Lore (owner 2026-12-03): first third of each half: his tension cost -6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_008"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_008_card"
+growth = "normal"
+stats = { kick = 238, control = 279, technique = 242, pressure = 219, physical = 178, intelligence = 289, agility = 194, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 physical, -8 kick)
+
+[edit.passive]
+id = "swains_lore"
+name.en = "Swain's Lore"
+name.es = "Saber de Swain"
+name.fr = "Savoir de Swain"
+name.de = "Swains Wissen"
+name.it = "Sapere di Swain"
+name.pt = "Saber de Swain"
+name.ja = "スウェインの知恵"
+name.zh_hans = "斯韦恩的智慧"
+name.zh_hant = "斯韋恩的智慧"
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
+when = "first_third"
+tension_cost = "-6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_008"
+tags = ["brain"]

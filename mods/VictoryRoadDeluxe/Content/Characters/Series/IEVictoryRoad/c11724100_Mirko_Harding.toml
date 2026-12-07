@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mirko_harding"  # Mirko Harding
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whk00830 = 20  # Power Spike
+whk00290 = 30  # Flame Breath
+whk00300 = 38  # Beast Fang
+
+[[edit.cards]]
+id = "c11724100"  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 209, technique = 196, pressure = 180, physical = 266, intelligence = 188, agility = 234, freedom = 147 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11724100"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11724100_front_line_of_fire"
+blocks = ["ievr_b_techniquepower_team_block_2", "ievr_b_card_c11724100"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11724100"
+passive = "c11724100_front_line_of_fire"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11724100"
+passive = "signature_c11724100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11724100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Front Line of Fire[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Primera línea de fuego[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Première ligne de feu[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Vorderste Feuerlinie[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Prima linea di fuoco[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Primeira linha de fogo[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]最前線の炎[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]第一火线[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]第一火線[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724100"
+hair = "#DF5B72"
+face = "#FEE0D6"
+iris = "#3B3A5A"
+skin = "#FEE0D6"

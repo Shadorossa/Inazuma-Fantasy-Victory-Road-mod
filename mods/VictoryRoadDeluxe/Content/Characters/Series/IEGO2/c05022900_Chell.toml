@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05022900"  # Chell
+moves = [
+  { move = "whs02330", level = 1 },                         # Double Helix
+  { move = "whs00930", level = 2 },                         # Northern Impact
+  { move = "who00020", level = 32 },                        # Flurry Dash
+  { move = "who00750", level = 60 },                        # Frosticle
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wko00910", level = 43 },                        # wko00910
+]
+
+[[edit.cards]]
+id = "c05022900"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 298, control = 244, technique = 212, pressure = 181, physical = 178, intelligence = 197, agility = 200, freedom = 164 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05022900"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Chell: Divided Frost
+[[edit.embed.add]]
+id = "c05022900_divided_frost"
+blocks = ["cs_when_goal_by_teammate", "cs_by_gihl", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_5", "cs_card_c05022900"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05022900"
+passive = "c05022900_divided_frost"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "cs_by_gihl"
+trait = "cs_trait_gihl"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05022900"
+passive = "signature_c05022900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05022900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Divided Frost[C]\\nWhen a teammate from [CPASSIVE01]Gihl[C] scores: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Escarcha dividida[C]\\nCuando un aliado de [CPASSIVE01]Gir[C] marca: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Givre partagé[C]\\nQuand un allié de [CPASSIVE01]Gihl[C] marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Geteilter Frost[C]\\nWenn ein Mitspieler von [CPASSIVE01]Gihl[C] ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Brina divisa[C]\\nQuando un alleato di [CPASSIVE01]Team Ghir[C] segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Geada dividida[C]\\nQuando um aliado de [CPASSIVE01]Time Gihl[C] marca:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]分かたれた霜[C]\\n[CPASSIVE01]ギル[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]分裂寒霜[C]\\n[CPASSIVE01]基尔队[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]分裂寒霜[C]\\n[CPASSIVE01]基爾隊[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022900"
+hair = "#9DC8D9"
+face = "#F1B67C"
+iris = "#EEA9AE"
+skin = "#F1B67C"

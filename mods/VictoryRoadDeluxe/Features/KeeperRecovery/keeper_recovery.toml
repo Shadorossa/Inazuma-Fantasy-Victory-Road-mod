@@ -1,0 +1,10 @@
+type = "VRFW.Match.KeeperRecovery"
+# Recoverable keeper damage (row keeper_recovery, owner 2026-12-05; docs/framework/keeper-recovery.md): part of each
+# shot's damage to a keeper's bar is recoverable and flows back after a quiet time; shots in a row turn it permanent.
+# Both teams, offline matches only. The numbers: [config.keeper_recovery] of options.toml.
+schema = 1
+
+[[add]]
+id = "keeper_recovery"
+option = "keeper_recovery"
+tunables = "keeper_recovery"

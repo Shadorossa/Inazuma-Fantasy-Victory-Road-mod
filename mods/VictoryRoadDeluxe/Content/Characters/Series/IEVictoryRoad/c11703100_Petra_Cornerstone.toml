@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "petra_cornerstone"  # Petra Cornerstone
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+whk00130 = 20  # Wood Chopper
+whk00010 = 30  # God Hand
+whk01090 = 38  # Double God Hand
+
+[[edit.cards]]
+id = "c11703100"  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 208, control = 205, technique = 188, pressure = 178, physical = 288, intelligence = 181, agility = 236, freedom = 147 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11703100"
+tags = ["wall", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Petra Cornerstone: Double God Hand
+[[edit.embed.add]]
+id = "c11703100_double_god_hand"
+blocks = ["ievr_a_family_godhand", "ievr_a_techniquepower_team_8", "ievr_a_card_c11703100"]
+icon = "VictoryRoadDeluxe.passive_catch_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11703100"
+passive = "c11703100_double_god_hand"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11703100"
+passive = "signature_c11703100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11703100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Double God Hand[C]\\n[CPASSIVE01]God Hand[C] technique power [CPASSIVE01]+8%[C] for the whole team"
+description.es = "[CPASSIVE01]Mano divina doble[C]\\nPoder de supertécnica [CPASSIVE01]Mano Celestial[C] [CPASSIVE01]+8 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Double Main Divine[C]\\nPuissance des techniques spéciales [CPASSIVE01]Main céleste[C] [CPASSIVE01]+8 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Doppelte Götterhand[C]\\nStärke der [CPASSIVE01]Himmelshand[C]-Supertechniken [CPASSIVE01]+8 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Doppia Mano Divina[C]\\nPotenza delle tecniche speciali [CPASSIVE01]Mano di Luce[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Mão Divina Dupla[C]\\nPoder das técnicas especiais [CPASSIVE01]Mão Fantasma[C] [CPASSIVE01]+8%[C]\\npara todo o time"
+description.ja = "[CPASSIVE01]ダブルゴッドハンド[C]\\nチーム全員の[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]双重神之手[C]\\n全队[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]雙重神之手[C]\\n全隊[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11703100"
+hair = "#65605D"
+face = "#D3A898"
+iris = "#AD6571"
+skin = "#D3A898"

@@ -1,0 +1,96 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c06037430"  # Darren LaChance
+birthday = { month = 10, day = 2 }
+VRFW.MoveGrades = [
+  { Move = 0xF2CB0879, Grade = 1 },                         # Mugen the Hand
+]
+celebrations = ["VictoryRoadDeluxe.cross_tachimukai"]
+celebration_auto = "VictoryRoadDeluxe.cross_tachimukai"
+
+[edit.moves]
+whk00480 = 1  # God Hand
+whk00470 = 1  # Majin the Hand
+whk00240 = 1  # Mugen the Hand
+whk00540 = 38  # Fiend Hand
+
+[[edit.cards]]
+id = "c06037430"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 231, technique = 177, pressure = 200, physical = 216, intelligence = 232, agility = 261, freedom = 172 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06037430"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06037430_magic_hands"
+blocks = ["go_count_own_group_team_max4", "go_techniquepower_self_catch_3", "go_card_c06037430"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06037430"
+passive = "c06037430_magic_hands"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "go_techniquepower_self_catch_3"
+value = 3
+kinds = ["catch"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c06037430"
+passive = "signature_c06037430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06037430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Magic Hands[C]\\nPer teammate from [CPASSIVE01]Sub Character[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+3%[C] (max 4)"
+description.es = "[CPASSIVE01]Manos mágicas[C]\\nPor cada compañero del equipo [CPASSIVE01]Personajes secundarios[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Mains magiques[C]\\nPar coéquipier de [CPASSIVE01]Personnage secondaire[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+3 %[C] (max 4)"
+description.de = "[CPASSIVE01]Magische Hände[C]\\nPro Mitspieler aus [CPASSIVE01]Nebencharakter[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+3 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Mani magiche[C]\\nPer ogni compagno di [CPASSIVE01]Personaggi secondari[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+3%[C] (max 4)"
+description.pt = "[CPASSIVE01]Mãos mágicas[C]\\nPor cada colega de [CPASSIVE01]Personagens Secundários[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+3%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]魔法の手[C]\\nピッチ上の[CPASSIVE01]サブキャラクター[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]魔法之手[C]\\n场上每有1名[CPASSIVE01]次要角色[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]魔法之手[C]\\n場上每有1名[CPASSIVE01]次要角色[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037430"
+hair = "#77622A"
+face = "#FDC7A1"
+iris = "#3C537D"
+skin = "#FDC7A1"

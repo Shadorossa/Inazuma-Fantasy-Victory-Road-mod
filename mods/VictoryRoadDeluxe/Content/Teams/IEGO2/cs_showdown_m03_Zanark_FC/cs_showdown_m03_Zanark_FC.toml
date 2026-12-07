@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Zanark FC (cs_04, 3DS team 0ECB4481; template bb_10_team_zanark_domain)
+[[add]]
+based_on = "bb_10_team_zanark_domain"
+level = 117
+series = "GO2"
+kit = "GO2_zanark_domain"  # Zanark's Domain Kit: the closest Victory Road kit to the original Zanark Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Zanark FC", ja = "ザナークＦＣ" }
+short = { all = "Zanark FC", ja = "ザナークＦＣ" }
+emblem = "VictoryRoadDeluxe.cs_showdown_m03"
+
+[[add.member]]
+player = "c05021410"  # Eka
+number = 1
+moves = { whk01060 = 1, whk00410 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c05021440"  # Catvari
+number = 2
+moves = { whd01070 = 1, whd00010 = 1 }
+
+[[add.member]]
+player = "c05021420"  # Dva
+number = 3
+moves = { whd01070 = 1, whs00960 = 1 }
+
+[[add.member]]
+player = "c05022640"  # Ludeau
+number = 4
+moves = { whd00850 = 1, whd00830 = 1 }
+
+[[add.member]]
+player = "c05022650"  # Dios
+number = 5
+moves = { who01070 = 1, who00780 = 1 }
+
+[[add.member]]
+player = "c05022660"  # Grigham
+number = 6
+moves = { who01070 = 1, who00020 = 1, who00530 = 1 }
+
+[[add.member]]
+player = "c05021450"  # Panca
+number = 7
+moves = { who00990 = 1, who00080 = 1 }
+
+[[add.member]]
+player = "c05021460"  # Sas
+number = 8
+moves = { who00990 = 1, whd01030 = 1 }
+
+[[add.member]]
+player = "c05021480"  # Asta
+number = 9
+moves = { who00990 = 1, whd01030 = 1, whs00960 = 1, who00790 = 1 }
+
+[[add.member]]
+player = "c05021510"  # Dasan
+number = 10
+moves = { whs02110 = 1, whs01690 = 1, who00700 = 1 }
+
+[[add.member]]
+player = "c05020800"  # Gamma
+number = 11
+moves = { whs02200 = 1, who01040 = 1 }
+
+[[add.member]]
+player = "c05020710"  # Romeo
+number = 12
+moves = { whk01030 = 1, whk00410 = 1 }
+
+[[add.member]]
+player = "c05022630"  # Driss
+number = 13
+moves = { whd00020 = 1, who00700 = 1 }
+
+[[add.member]]
+player = "c05020420"  # Oscar
+number = 14
+moves = { whd01000 = 1, whk01000 = 1, whs01650 = 1 }
+
+[[add.member]]
+player = "c05021560"  # Niyuta
+number = 15
+moves = { whs02110 = 1, who00990 = 1, whs01590 = 1 }
+
+[[add.member]]
+player = "c05021490"  # Navan
+number = 16
+moves = { whs02110 = 1, whd00640 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_showdown_m03"
+card_moves = 4

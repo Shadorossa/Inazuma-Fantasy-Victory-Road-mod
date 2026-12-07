@@ -1,0 +1,96 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c04002490"  # Harrold Houdini
+moves = [
+  { move = "whs01590", level = 1 },                         # Will-o'-the-Wisp Shot
+  { move = "who00040", level = 20 },                        # Illusory Ball
+  { move = "whd00840", level = 51 },                        # Spatial Portal
+  { move = "whs01690", level = 82 },                        # Dark Energy Star
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wko00150", level = 20 },                        # wko00150
+]
+
+[[edit.cards]]
+id = "c04002490"  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 286, control = 270, technique = 275, pressure = 170, physical = 155, intelligence = 243, agility = 171, freedom = 166 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002490"
+tags = ["trickster", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04002490_magic_web"
+blocks = ["go_count_mirage_team_max3", "go_stat_self_technique_4", "go_card_c04002490"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002490"
+passive = "c04002490_magic_web"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "go_count_mirage_team_max3"
+trait = "go_trait_mirage"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04002490"
+passive = "signature_c04002490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Magic Web[C]\\nPer teammate from [CPASSIVE01]Mirage[C] on the pitch:\\ntechnique [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Telaraña mágica[C]\\nPor cada aliado de [CPASSIVE01]Espejismo[C] en el campo:\\ntécnica [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Toile magique[C]\\nPar allié de [CPASSIVE01]Mirages[C] sur le terrain :\\ntechnique [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Magisches Netz[C]\\nPro Mitspieler von [CPASSIVE01]Mirage[C] auf dem Platz:\\nTechnik [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Ragnatela magica[C]\\nPer ogni alleato di [CPASSIVE01]Istituto Miraggio[C] in campo:\\ntecnica [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Teia mágica[C]\\nPor cada aliado de [CPASSIVE01]Instituto Genei[C] em campo:\\ntécnica [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]魔法の蜘蛛の巣[C]\\nピッチ上の[CPASSIVE01]幻影学園[C]の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]魔法蛛网[C]\\n场上每有1名[CPASSIVE01]幻影[C]的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]魔法蛛網[C]\\n場上每有1名[CPASSIVE01]幻影[C]的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002490"
+hair = "#A52B36"
+face = "#F7C79A"
+iris = "#885E48"
+skin = "#F6C79A"

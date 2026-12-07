@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "al_woo"  # Al Woo
+
+[edit.moves]
+who00430 = 8  # Southern Cross
+whd00980 = 17  # Hyper-Swiper
+who00480 = 38  # Field of Force
+who00850 = 59  # Athena's Anthem
+
+[[edit.cards]]
+id = "c05023470"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 230, technique = 302, pressure = 224, physical = 197, intelligence = 238, agility = 207, freedom = 101 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023470"
+tags = ["brain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05023470_whisper_of_the_thicket"
+blocks = ["cs_tensioncost_opponents_3", "cs_card_c05023470"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_rival"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023470"
+passive = "c05023470_whisper_of_the_thicket"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023470"
+passive = "signature_c05023470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Whisper of the Thicket[C]\\nTension cost [CPASSIVE01]+3%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Susurro de la espesura[C]\\nCoste de tensión [CPASSIVE01]+3 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Murmure du fourré[C]\\nCoût de tension [CPASSIVE01]+3 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Flüstern des Dickichts[C]\\nSpannungskosten [CPASSIVE01]+3 %[C]\\nfür das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Sussurro della boscaglia[C]\\nCosto tensione [CPASSIVE01]+3%[C] per tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Sussurro da mata[C]\\nCusto de tensão [CPASSIVE01]+3%[C] para todo o time adversário"
+description.ja = "[CPASSIVE01]茂みの囁き[C]\\n相手チーム全員のテンション消費[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]密林低语[C]\\n对方全队士气消耗[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]密林低語[C]\\n對方全隊士氣消耗[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023470"
+hair = "#8891C8"
+face = "#BA8D6C"
+iris = "#E2515F"
+skin = "#BA8D6C"

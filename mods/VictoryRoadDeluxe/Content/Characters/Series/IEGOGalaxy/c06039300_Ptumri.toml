@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ptumri"  # Ptumri
+
+[edit.moves]
+whk00410 = 20  # Wormhole
+whk00420 = 30  # Temporal Wall
+whk00800 = 38  # Shadow Catch
+whk01320 = 47  # «We Have Liftoff!»
+
+[[edit.cards]]
+id = "c06039300"  # GK/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 252, control = 219, technique = 240, pressure = 204, physical = 215, intelligence = 231, agility = 242, freedom = 170 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039300"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ptumri: Fine Touch
+[[edit.embed.add]]
+id = "c06039300_fine_touch"
+blocks = ["gx_ares_stat_team_technique_2", "gx_ares_card_c06039300"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06039300"
+passive = "c06039300_fine_touch"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06039300"
+passive = "signature_c06039300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06039300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fine Touch[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Toque fino[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Toucher fin[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Feine Ballberührung[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tocco fine[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Toque fino[C]\\nTécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]繊細なタッチ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]细腻触球[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]細膩觸球[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039300"
+hair = "#0D60A2"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

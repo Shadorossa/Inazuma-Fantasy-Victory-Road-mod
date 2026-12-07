@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "beatrice_estiletto"  # Beatrice Estiletto
+
+[edit.moves]
+whs00190 = 13  # Spiral Shot
+who00200 = 20  # Heaven's Time
+who01060 = 30  # Easy Breezy Kid
+who00640 = 38  # Angel Ball
+
+[[edit.cards]]
+id = "c11714100"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 243, control = 244, technique = 246, pressure = 177, physical = 209, intelligence = 211, agility = 181, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11714100"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Beatrice Estiletto: Clear Sky Pass
+[[edit.embed.add]]
+id = "c11714100_clear_sky_pass"
+blocks = ["ievr_a_holder_wind_team", "ievr_a_stat_self_technique_6", "ievr_a_card_c11714100"]
+icon = "VictoryRoadDeluxe.passive_technique_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11714100"
+passive = "c11714100_clear_sky_pass"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11714100"
+passive = "signature_c11714100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11714100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Clear Sky Pass[C]\\nWhile a Wind teammate has the ball: technique [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Pase de cielo claro[C]\\nCuando un compañero de viento tiene el balón:\\ntécnica [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Passe du ciel clair[C]\\nQuand un coéquipier Vent a le ballon :\\ntechnique [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Pass des klaren Himmels[C]\\nWenn ein Wind-Mitspieler den Ball hat:\\nTechnik [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Passaggio del cielo sereno[C]\\nQuando un compagno Vento ha palla: tecnica [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Passe do Céu Limpo[C]\\nQuando um colega de Vento tem a bola: técnica [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]青空のパス[C]\\n風属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]晴空传球[C]\\n风属性的队友持球时：技术[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]晴空傳球[C]\\n風屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714100"
+hair = "#3D6B8F"
+face = "#FFDCC9"
+iris = "#E9885D"
+skin = "#FFDCC9"

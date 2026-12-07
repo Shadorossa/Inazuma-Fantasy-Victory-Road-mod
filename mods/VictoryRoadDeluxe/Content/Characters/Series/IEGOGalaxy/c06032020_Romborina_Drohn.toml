@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "romborina_drohn"  # Romborina Drohn
+
+[edit.moves]
+whd01330 = 8  # Bindweed
+who01240 = 30  # Mushroom Hop
+who00960 = 31  # Guided Collide
+whd00590 = 50  # Am-Bush
+
+[[edit.cards]]
+id = "c06032020"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 176, technique = 149, pressure = 236, physical = 257, intelligence = 255, agility = 201, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06032020"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Romborina Drohn: Endless Vine
+[[edit.embed.add]]
+id = "c06032020_endless_vine"
+blocks = ["gx_ares_near_3m", "gx_ares_movespeed_opponents_minus2", "gx_ares_card_c06032020"]
+icon = "VictoryRoadDeluxe.passive_speed_rival_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06032020"
+passive = "c06032020_endless_vine"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06032020"
+passive = "signature_c06032020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06032020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Endless Vine[C]\\nMove speed [CPASSIVE01]-2%[C] for opponents within 3 m"
+description.es = "[CPASSIVE01]Enredadera sin fin[C]\\nVelocidad de movimiento [CPASSIVE01]-2 %[C]\\npara los rivales a menos de 3 m"
+description.fr = "[CPASSIVE01]Liane sans fin[C]\\nVitesse de déplacement [CPASSIVE01]-2 %[C]\\npour les adversaires à moins de 3 m"
+description.de = "[CPASSIVE01]Endlose Ranke[C]\\nLaufgeschwindigkeit [CPASSIVE01]-2 %[C]\\nfür Gegner im Umkreis von 3 m"
+description.it = "[CPASSIVE01]Rampicante infinito[C]\\nVelocità di movimento [CPASSIVE01]-2%[C]\\nper gli avversari entro 3 m"
+description.pt = "[CPASSIVE01]Trepadeira sem fim[C]\\nVelocidade de movimento [CPASSIVE01]-2%[C]\\npara os adversários a menos de 3 m"
+description.ja = "[CPASSIVE01]果てしない蔓[C]\\n3m以内の相手の移動速度[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]无尽藤蔓[C]\\n3米内对手的移动速度[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]無盡藤蔓[C]\\n3米內對手的移動速度[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032020"
+hair = "#9C4764"
+face = "#88B4A5"
+iris = "#050505"
+skin = "#88B4A5"

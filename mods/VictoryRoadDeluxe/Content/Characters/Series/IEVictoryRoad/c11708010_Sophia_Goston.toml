@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sophia_goston"  # Sophia Goston
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+who00690 = 20  # Big Ball Trick
+whs01200 = 30  # Pegasus Shot
+who00650 = 38  # Devil Ball
+
+[[edit.cards]]
+id = "c11708010"  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 243, control = 242, technique = 263, pressure = 188, physical = 207, intelligence = 221, agility = 185, freedom = 139 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11708010"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sophia Goston: Queen's Sacrifice
+[[edit.embed.add]]
+id = "c11708010_queen_s_sacrifice"
+blocks = ["ievr_a_when_foul_suffered_by_self", "ievr_a_stack_max2_30s", "ievr_a_techniquepower_self_shoot_4", "ievr_a_card_c11708010"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11708010"
+passive = "c11708010_queen_s_sacrifice"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11708010"
+passive = "signature_c11708010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11708010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Queen's Sacrifice[C]\\nOn being fouled: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] for 30 s\\n(stacks up to 2 times)"
+description.es = "[CPASSIVE01]Sacrificio de dama[C]\\nAl recibir falta: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] durante 30 s\\n(acumulable hasta 2 veces)"
+description.fr = "[CPASSIVE01]Sacrifice de la Dame[C]\\nEn subissant une faute :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 2 fois)"
+description.de = "[CPASSIVE01]Damenopfer[C]\\nBei erlittenem Foul: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] für 30 s\\n(bis zu 2× stapelbar)"
+description.it = "[CPASSIVE01]Sacrificio della Regina[C]\\nQuando subisce fallo: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] per 30 s\\n(cumulabile fino a 2 volte)"
+description.pt = "[CPASSIVE01]Sacrifício da Dama[C]\\nAo sofrer falta: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] durante 30 s\\n(acumulável até 2 vezes)"
+description.ja = "[CPASSIVE01]クイーンサクリファイス[C]\\nファウルを受けた時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大2回累積）"
+description.zh_hans = "[CPASSIVE01]弃后[C]\\n被犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续30秒，最多叠加2次）"
+description.zh_hant = "[CPASSIVE01]棄后[C]\\n被犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11708010"
+hair = "#1A202F"
+face = "#FEE0D6"
+iris = "#000000"
+skin = "#FEE0D6"

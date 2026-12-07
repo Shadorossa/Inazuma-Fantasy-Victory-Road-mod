@@ -1,0 +1,99 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mira_fiendish"  # Mira Fiendish
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+who01010 = 20  # Swallow Counter
+who00520 = 38  # The Ikaros
+whd00710 = 38  # Duskfall
+
+[[edit.cards]]
+id = "c11722060"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 244, technique = 231, pressure = 173, physical = 217, intelligence = 203, agility = 188, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11722060"
+tags = ["trickster", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mira Fiendish: Endless Rally
+[[edit.embed.add]]
+id = "c11722060_endless_rally"
+blocks = ["ievr_b_present_table_tennis_club_team", "ievr_b_stat_self_control_8", "ievr_b_card_c11722060"]
+icon = "VictoryRoadDeluxe.passive_control_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11722060"
+passive = "c11722060_endless_rally"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ievr_b_present_table_tennis_club_team"
+trait = "ievr_b_trait_table_tennis_club"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.Stat]]
+id = "ievr_b_stat_self_control_8"
+value = 8
+mode = "percent"
+stats = ["control"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11722060"
+passive = "signature_c11722060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11722060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Endless Rally[C]\\nWith a teammate from [CPASSIVE01]Table Tennis Club[C] on the pitch:\\ncontrol [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Rally infinito[C]\\nCon un aliado de [CPASSIVE01]Club de ping-pong[C] en el campo:\\ncontrol [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Échange infini[C]\\nAvec un allié de [CPASSIVE01]Club de ping-pong[C] sur le terrain :\\ncontrôle [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Endlose Ballwechsel[C]\\nMit einem Mitspieler von [CPASSIVE01]Tischtennis-Club[C] auf dem Platz:\\nKontrolle [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Scambio infinito[C]\\nCon un alleato di [CPASSIVE01]Club di ping pong[C] in campo:\\ncontrollo [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Rally infinito[C]\\nCom um aliado de [CPASSIVE01]Clube de Tênis de Mesa[C] em campo:\\ncontrolo [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]終わらないラリー[C]\\n[CPASSIVE01]卓球部[C]の味方がピッチにいる間：コントロール[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]无尽对打[C]\\n场上有[CPASSIVE01]乒乓球社[C]的队友时：控球[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]無盡對打[C]\\n場上有[CPASSIVE01]桌球社[C]的隊友時：控球[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722060"
+hair = "#4E372F"
+face = "#FECBB8"
+iris = "#955732"
+skin = "#FECBB8"

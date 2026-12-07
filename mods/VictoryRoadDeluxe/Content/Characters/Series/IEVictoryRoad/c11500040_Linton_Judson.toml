@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "linton_judson"  # Linton Judson
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whs00960 = 20  # Tiger Drive
+who01020 = 30  # Black Tide Ride
+who01030 = 38  # Sword of the King
+
+[[edit.cards]]
+id = "c11500040"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 320, control = 238, technique = 213, pressure = 176, physical = 234, intelligence = 189, agility = 180, freedom = 137 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11500040"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Linton Judson: Final Strike II
+[[edit.embed.add]]
+id = "c11500040_final_strike_ii"
+blocks = ["ievr_a_clock_last_third", "ievr_a_stat_team_kick_2", "ievr_a_card_c11500040"]
+icon = "VictoryRoadDeluxe.passive_kick_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11500040"
+passive = "c11500040_final_strike_ii"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11500040"
+passive = "signature_c11500040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11500040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Final Strike II[C]\\nIn the last third of each half:\\nkick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Remate final II[C]\\nEn el último tercio de cada parte:\\ntiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Frappe finale II[C]\\nDans le dernier tiers de chaque mi-temps :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Finaler Schuss II[C]\\nIm letzten Drittel jeder Halbzeit:\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tiro finale II[C]\\nNell'ultimo terzo di ogni tempo:\\ntiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Chute Final II[C]\\nNo último terço de cada tempo:\\nchute [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]ファイナルショットII[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]终结射门II[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]終結射門II[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500040"
+hair = "#31363A"
+face = "#FFDCC9"
+iris = "#D9A99D"
+skin = "#FFDCC8"

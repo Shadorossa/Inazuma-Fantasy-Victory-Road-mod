@@ -1,0 +1,29 @@
+type = "VRFW.Game.Code"
+# The scout pachangas' commands (Scripts/friendly_zones.lua), asked by Patches/*/950_friendly_zones.lua (the
+# pachanga NPCs of the South Cirrus school (Modes/SouthCirrus): one per scout pachanga).
+schema = 2
+
+# () -> every scout pachanga: { { key, team, map, leader, keeper, cards } } (each one a school NPC on its map)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_PEOPLE"
+handler = "VictoryRoadDeluxe.FriendlyPeople"
+
+# (key) -> rival team id, level, stadium map id, match set id (0 = the game's music), the leader's name, won
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_OF"
+handler = "VictoryRoadDeluxe.FriendlyOf"
+
+# (key) -> true: the next match is that pachanga's (its won mark is kept when its result is judged)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_ARM"
+handler = "VictoryRoadDeluxe.FriendlyArm"
+
+# (team level) -> true: the base the pachanga levels scale from (set before a pachanga is offered)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_BASE"
+handler = "VictoryRoadDeluxe.FriendlyBase"
+
+# (key) -> the pachanga's level now
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FRIENDLY_LEVEL"
+handler = "VictoryRoadDeluxe.FriendlyLevel"

@@ -1,0 +1,22 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "move_model_samurai_penguin_2"  # Samurai Penguin No. 2's blue penguins
+template = "ev60_00400"  # template: Emperor Penguin No. 2's penguins
+order = 69
+battle = false
+row = "ev60_95100"
+
+[add.base_row]
+name_text = 0x6EB8D389  # The name text key name_ev60_95100, as in the IEVRCROSS mod.
+
+[add.new_model]
+id = "ev60_95100_model"  # crc32 of mdl_ev60_95100, the game's model id form.
+from = "ev60_00400"  # model of ev60_00400
+order = 12
+[add.new_model.cells]
+skeleton_path = "_waza/ev60_95100/ev60_95100.objbin"
+

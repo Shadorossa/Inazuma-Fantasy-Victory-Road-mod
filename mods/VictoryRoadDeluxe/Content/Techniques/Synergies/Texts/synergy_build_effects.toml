@@ -1,0 +1,104 @@
+type = "VRFW.Game.Text"
+# Dock texts of VictoryRoadDeluxe's own synergy effects (Content/Techniques/Synergies/Tables/synergy_build_effects.toml): an
+# archetype effect the game applies has the game's text of the effect and the build's name joined (build 0 is
+# VictoryRoadDeluxe's «Crítico»); a granted effect has its own text. <VALUE> is the value.
+schema = 2
+table = "skill_text"
+
+# critical chance with build 0 (granted: Passives/synergy_effects.toml)
+[[add]]
+id = "VictoryRoadDeluxe.SynergyEffectCritical"
+kind = "noun"
+text.en = "Critical Chance +<VALUE> pts (Critical)"
+text.es = "Probabilidad de crítico +<VALUE> ptos. (config. Crítico)"
+text.fr = "Chance de critique +<VALUE> pts (Critique)"
+text.de = "Kritische Chance +<VALUE> Pkt. (Kritisch)"
+text.it = "Probabilità critico +<VALUE> pt. (config. Critico)"
+text.pt = "Chance de crítico +<VALUE> pts (config. Crítico)"
+text.ja = "クリティカル[率/りつ]＋<VALUE>（クリティカル）"
+text.zh_hans = "暴击率+<VALUE>（暴击）"
+text.zh_hant = "暴擊率+<VALUE>（暴擊）"
+
+# move_speed with build 1
+[[add]]
+id = "VictoryRoadDeluxe.SynergyEffectCounter"
+kind = "noun"
+text.en = "Move Speed +<VALUE>% (Counter)"
+text.es = "Velocidad de movimiento +<VALUE> % (config. Contraataque)"
+text.fr = "Vitesse +<VALUE> % (Contre)"
+text.de = "Bewegungstempo +<VALUE> % (Konter)"
+text.it = "Velocità movimento +<VALUE>% (config. Contrattacco)"
+text.pt = "Velocidade de movimento +<VALUE>% (config. Contra-Ataque)"
+text.ja = "[移動速度/いどうそくど]＋<VALUE>％（カウンター）"
+text.zh_hans = "移动速度+<VALUE>%（反击）"
+text.zh_hant = "移動速度+<VALUE>%（反擊）"
+
+# affinity with build 2
+[[add]]
+id = "VictoryRoadDeluxe.SynergyEffectBond"
+kind = "noun"
+text.en = "Elemental Affinity Effect +<VALUE>% (Bond)"
+text.es = "Efecto de afinidad elemental +<VALUE> % (config. Vínculo)"
+text.fr = "Augmentation affinités élémentaires +<VALUE> % (Lien)"
+text.de = "Elementare-Affinität-Effekt +<VALUE> % (Bindung)"
+text.it = "Effetto Affinità elementale +<VALUE>% (config. Legame)"
+text.pt = "Efeito de Afinidade dos Elementos +<VALUE>% (config. Vínculo)"
+text.ja = "[属性/ぞくせい][相性/あいしょう]の[効果上昇/こうかじょうしょう]<VALUE>％（キズナ）"
+text.zh_hans = "属性相克效果上升<VALUE>%（友情）"
+text.zh_hant = "屬性的相剋效果上升<VALUE>%（閃緣）"
+
+# tension gained with build 3 (granted: Passives/synergy_effects.toml)
+[[add]]
+id = "VictoryRoadDeluxe.SynergyEffectTension"
+kind = "noun"
+text.en = "Tension Gained +<VALUE>% (Tension)"
+text.es = "Tensión obtenida +<VALUE> % (config. Tensión)"
+text.fr = "Tension gagnée +<VALUE> % (Tension)"
+text.de = "Gewonnene Spannung +<VALUE> % (Spannung)"
+text.it = "Tensione ottenuta +<VALUE>% (config. Tensione)"
+text.pt = "Tensão obtida +<VALUE>% (config. Tensão)"
+text.ja = "テンションの[獲得量/かくとくりょう]＋<VALUE>％（テンション）"
+text.zh_hans = "士气获得量+<VALUE>%（士气）"
+text.zh_hant = "士氣獲得量+<VALUE>%（士氣）"
+
+# own fouls with build 4 (granted: Passives/synergy_effects.toml)
+[[add]]
+id = "VictoryRoadDeluxe.SynergyEffectRoughPlay"
+kind = "noun"
+text.en = "Team Foul Rate -<VALUE>% (Rough Play)"
+text.es = "Probabilidad de falta del equipo -<VALUE> % (config. Juego sucio)"
+text.fr = "Taux de fautes de l'équipe -<VALUE> % (Violent)"
+text.de = "Foulrate der Mannschaft -<VALUE> % (Grob)"
+text.it = "Prob. di fallo squadra -<VALUE>% (config. Gioc. aggr.)"
+text.pt = "Taxa de faltas do time -<VALUE>% (config. Jogo Bruto)"
+text.ja = "チームのファウル[率/りつ]－<VALUE>％（ラフプレー）"
+text.zh_hans = "本队球员的犯规率-<VALUE>%（粗野）"
+text.zh_hant = "隊伍的犯規率-<VALUE>%（粗暴）"
+
+# castle_wall_df with build 5
+[[add]]
+id = "VictoryRoadDeluxe.SynergyEffectJustice"
+kind = "noun"
+text.en = "Team Castle Wall DF +<VALUE>% (Justice)"
+text.es = "DF del muro +<VALUE> % (config. Justicia)"
+text.fr = "DÉF des remparts de l'équipe +<VALUE> % (Justice)"
+text.de = "Mannschaft-Burgmauer-VT +<VALUE> % (Gerechtigkeit)"
+text.it = "DIF muraglia squadra +<VALUE>% (config. Giustizia)"
+text.pt = "DF da Muralha do time +<VALUE>% (config. Justiça)"
+text.ja = "チームの[城壁/じょうへき]ＤＦ＋<VALUE>％（[正義/せいぎ]）"
+text.zh_hans = "本队球员的城墙DF+<VALUE>%（正义）"
+text.zh_hant = "隊伍的城牆DF+<VALUE>%（正義）"
+
+# tension per foul suffered, any build (granted: Passives/synergy_effects.toml)
+[[add]]
+id = "VictoryRoadDeluxe.SynergyEffectFouledTension"
+kind = "noun"
+text.en = "Tension +<VALUE> per Foul Suffered"
+text.es = "Tensión +<VALUE> por cada falta recibida"
+text.fr = "Tension +<VALUE> par faute subie"
+text.de = "Spannung +<VALUE> pro erlittenem Foul"
+text.it = "Tensione +<VALUE> per ogni fallo subito"
+text.pt = "Tensão +<VALUE> por cada falta sofrida"
+text.ja = "ファウルを[受/う]けるたびにテンション＋<VALUE>"
+text.zh_hans = "每次被犯规时士气+<VALUE>"
+text.zh_hant = "每次被犯規時士氣+<VALUE>"

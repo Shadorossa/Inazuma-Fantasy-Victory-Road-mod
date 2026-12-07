@@ -1,0 +1,35 @@
+type = "VRFW.Image"
+read_order = "Chronicle"
+schema = 1
+atlas = "#/menu/30_vsroute/vsroute01/vsroute01_20/vsroute01_20.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_window_top"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_20/vsroute01_20.g4tx"
+sprite = "list_base03"
+ops = [{ op = "crop", box = [0, 0, 560, 40] }]
+
+[[VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_window_middle"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_20/vsroute01_20.g4tx"
+sprite = "list_base03"
+ops = [{ op = "crop", box = [0, 40, 560, 340] }, { op = "resize", size = [560, 230] }]
+
+[[VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_window_bottom"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_20/vsroute01_20.g4tx"
+sprite = "list_base03"
+ops = [{ op = "crop", box = [0, 340, 560, 404] }]
+
+[[VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_window"
+canvas = [560, 334]
+ops = [{ op = "paste", image = "chronicle_deluxe_class_window_top", at = [0, 0] }, { op = "paste", image = "chronicle_deluxe_class_window_middle", at = [0, 40] }, { op = "paste", image = "chronicle_deluxe_class_window_bottom", at = [0, 270] }]
+
+[[VRFW.ImageSprite]]
+id = "list_base03"
+texture = "vsroute01_20"
+x = 0
+y = 0
+size = [560, 334]
+recipe = "chronicle_deluxe_class_window"

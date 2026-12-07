@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "laymark_starwyn"  # Laymark Starwyn
+
+[edit.moves]
+whs10080 = 13  # Sniper Shot
+who10040 = 20  # Endeavor Rush
+whd00770 = 30  # Thief's Eye
+whs01540 = 38  # Ballista Barrage
+
+[[edit.cards]]
+id = "c11050050"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 238, technique = 248, pressure = 196, physical = 219, intelligence = 225, agility = 184, freedom = 139 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11050050"
+tags = ["brain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Laymark Starwyn: Butler's Gaze
+[[edit.embed.add]]
+id = "c11050050_butler_s_gaze"
+blocks = ["ievr_b_holder_west_manor_team", "ievr_b_techniquepower_self_shoot_8", "ievr_b_card_c11050050"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11050050"
+passive = "c11050050_butler_s_gaze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11050050"
+passive = "signature_c11050050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11050050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Butler's Gaze[C]\\nWhile a teammate from [CPASSIVE01]West Manor[C] has the ball:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Mirada de mayordomo[C]\\nCuando un aliado de [CPASSIVE01]West Manor[C] tiene el balón:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Regard de majordome[C]\\nQuand un allié de [CPASSIVE01]West Manor[C] a le ballon :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Blick des Butlers[C]\\nWenn ein Mitspieler von [CPASSIVE01]West Manor[C] den Ball hat:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Sguardo da maggiordomo[C]\\nQuando un alleato di [CPASSIVE01]West Manor[C] ha palla:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Olhar de mordomo[C]\\nQuando um aliado de [CPASSIVE01]Nishinomiya[C] tem a bola:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]執事のまなざし[C]\\n[CPASSIVE01]西ノ宮中[C]の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]管家的目光[C]\\n[CPASSIVE01]西之宫中学[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]管家的目光[C]\\n[CPASSIVE01]西之宮中學[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050050"
+hair = "#EABE9D"
+face = "#FFCB9F"
+iris = "#993E4D"
+skin = "#FFCB9F"

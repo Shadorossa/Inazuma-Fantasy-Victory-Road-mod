@@ -1,0 +1,133 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+[[add]]
+id = "ct_iy_09"
+based_on = "tm_cro_legend_IE2_03"  # The Ice Queens (its tactics / team skills)
+formation = "ct_iy_09_formation"
+kit = "rt_slot_5v5_t1_kit"
+level = 75
+series = "IE2"
+roster = "exact"
+name = { all = "Inazuma '09", es = "Ases del Inazuma 2", ja = "イナズマ'09" }
+short = { all = "Inazuma '09", es = "Ases del Inazuma 2", ja = "イナズマ'09" }
+emblem = "VictoryRoadDeluxe.ct_iy_09"
+
+[[add.member]]  # Rocky Black (GK)
+card = "c02024010"
+number = 1
+
+[[add.member]]  # Ian Smith (DF)
+card = "c02023050"
+number = 2
+
+[[add.member]]  # Parry Waxon (DF)
+card = "c02023420"
+number = 3
+
+[[add.member]]  # Blade Healen (DF)
+card = "c02023630"
+number = 4
+
+[[add.member]]  # Hellen Hearth (DF)
+card = "c02024430"
+number = 5
+
+[[add.member]]  # Kerry Bootgaiter (MF)
+card = "c02023260"
+number = 6
+
+[[add.member]]  # Cannon Random (MF)
+card = "c02023860"
+number = 7
+
+[[add.member]]  # Cadence Soundtown (MF)
+card = "c02024070"
+number = 8
+
+[[add.member]]  # Mercury (FW)
+card = "c11902290"
+number = 9
+
+[[add.member]]  # Rihm (FW)
+card = "c02021090"
+number = 10
+
+[[add.member]]  # Wilbur Watkins (FW)
+card = "c04017410"
+number = 11
+captain = true
+
+# each player plays its card's first 4 moves (the engine reads them from the card)
+[[edit]]
+id = "ct_iy_09"
+card_moves = 4
+
+# Variant ie2_marytimes_l08 of this team (joined from ie2_marytimes_l08_Inazuma_09.toml, 2026-11-29)
+# l08: DS PracticeGame1B record 368 «Ases de Inazuma 2» Lv 75
+[[add]]
+id = "ie2_marytimes_l08"
+based_on = "VictoryRoadDeluxe.ct_iy_09"
+series = "IE2"
+kit = { home = "IE1_sengoku", flip = true }  # Shuriken Kit worn with its away model: the closest Victory Road kit to the original Shinkai no Wear (away) (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_iy_09"
+key = "evt_te_801729"
+
+[[edit]]
+id = "ie2_marytimes_l08"
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whk00280 = 41, whk00200 = 41, whk00160 = 86 }  # Table-Turner, Tsunami Wall, Wild Claw
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00430 = 41, whk00110 = 65, whd00140 = 73, whk00400 = 79 }  # Body Shield, Toughness Block, Defence Scan, Safety First
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00060 = 41, whd00250 = 41, who00100 = 61, whd00190 = 86 }  # Spider Web, Clone Defence, Black Magic, Divine Stamp
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00020 = 41, who00350 = 41, whd00220 = 68, who00300 = 70 }  # Killer Slide, Foul Offence 2, About Face, Double Touch
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00470 = 41, who00330 = 41, whs00620 = 87 }  # Sleeping Dust, Prima Donna, Bed of Roses
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00030 = 50, whd00220 = 56, who00250 = 70, who00060 = 88 }  # Whirlwind Twister, About Face, Deceptor Dribble, Rolling Hell
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00050 = 41, who00340 = 41, whk00260 = 72, whk00290 = 88 }  # Quick Draw, Armadillo Circus, Fireball Head, Flame Breath
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00410 = 41, who00320 = 73, whd00140 = 80, who00390 = 90 }  # Flame Dance, Bubble Gum, Defence Scan, Mole Shuffle
+
+[[edit.member]]  # Mercury, DS Lv 75: who00420@41 · whs00750@41 · whd00420@41
+patch = true
+level_offset = 0
+moves = { who00420 = 41, whs00750 = 41, whd00420 = 41 }  # Meteor Shower, Gaia Break, Asteroid Belt
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00740 = 41, whs00090 = 59, who00410 = 77, whs00820 = 115 }  # Cosmic Blast, Phantom Shot, Warp Drive, Space Penguin

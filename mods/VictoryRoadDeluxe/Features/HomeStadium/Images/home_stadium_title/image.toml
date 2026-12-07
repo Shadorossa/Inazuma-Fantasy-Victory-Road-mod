@@ -1,0 +1,331 @@
+type = "VRFW.Image"
+# The dock block title «ESTADIO» in the FORMACION title slot (480x72, centred). The retail gtxt_stadium01 is a whole
+# 656x80 texture of vs01_21 (no sprite of that name): same font, size and baseline as gtxt_formation01, left-aligned.
+# Each language: its ink columns cut out with all 72 rows kept (so the baseline stays), centred on a 480x72 canvas
+# like the FORMACION quad.
+schema = 1
+atlas = "#/menu/107_vs/vs01/vs01_21/<LG>/vs01_21.g4tx"
+
+[[VRFW.ImageRecipe]]
+id = "word_default"
+game = "#/menu/107_vs/vs01/vs01_21/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_default"
+from = "word_default"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_default"
+from = "word_default"
+ops = [
+    { op = "paste", image = "columns_default", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_default"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_default", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_default"
+lang = ""
+
+[[VRFW.ImageRecipe]]
+id = "word_en"
+game = "#/menu/107_vs/vs01/vs01_21/en/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_en"
+from = "word_en"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_en"
+from = "word_en"
+ops = [
+    { op = "paste", image = "columns_en", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_en"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_en", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_en"
+lang = "en"
+
+[[VRFW.ImageRecipe]]
+id = "word_es"
+game = "#/menu/107_vs/vs01/vs01_21/es/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_es"
+from = "word_es"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_es"
+from = "word_es"
+ops = [
+    { op = "paste", image = "columns_es", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_es"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_es", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_es"
+lang = "es"
+
+[[VRFW.ImageRecipe]]
+id = "word_fr"
+game = "#/menu/107_vs/vs01/vs01_21/fr/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_fr"
+from = "word_fr"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_fr"
+from = "word_fr"
+ops = [
+    { op = "paste", image = "columns_fr", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_fr"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_fr", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_fr"
+lang = "fr"
+
+[[VRFW.ImageRecipe]]
+id = "word_de"
+game = "#/menu/107_vs/vs01/vs01_21/de/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_de"
+from = "word_de"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_de"
+from = "word_de"
+ops = [
+    { op = "paste", image = "columns_de", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_de"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_de", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_de"
+lang = "de"
+
+[[VRFW.ImageRecipe]]
+id = "word_it"
+game = "#/menu/107_vs/vs01/vs01_21/it/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_it"
+from = "word_it"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_it"
+from = "word_it"
+ops = [
+    { op = "paste", image = "columns_it", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_it"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_it", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_it"
+lang = "it"
+
+[[VRFW.ImageRecipe]]
+id = "word_pt"
+game = "#/menu/107_vs/vs01/vs01_21/pt/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_pt"
+from = "word_pt"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_pt"
+from = "word_pt"
+ops = [
+    { op = "paste", image = "columns_pt", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_pt"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_pt", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_pt"
+lang = "pt"
+
+[[VRFW.ImageRecipe]]
+id = "word_zh_hans"
+game = "#/menu/107_vs/vs01/vs01_21/zh_hans/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_zh_hans"
+from = "word_zh_hans"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_zh_hans"
+from = "word_zh_hans"
+ops = [
+    { op = "paste", image = "columns_zh_hans", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_zh_hans"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_zh_hans", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_zh_hans"
+lang = "zh_hans"
+
+[[VRFW.ImageRecipe]]
+id = "word_zh_hant"
+game = "#/menu/107_vs/vs01/vs01_21/zh_hant/vs01_21.g4tx"
+texture = "gtxt_stadium01"
+ops = [{ op = "crop", box = [0, 0, 656, 72] }]
+
+# a near-invisible mark (alpha 1) on every row of the columns that hold ink
+[[VRFW.ImageRecipe]]
+id = "columns_zh_hant"
+from = "word_zh_hant"
+ops = [
+    { op = "resize", size = [656, 1] },
+    { op = "resize", size = [656, 72] },
+    { op = "alpha_levels", lo = 0, hi = 1 },
+    { op = "alpha_scale", mul = 1, div = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "ink_zh_hant"
+from = "word_zh_hant"
+ops = [
+    { op = "paste", image = "columns_zh_hant", at = [0, 0] },
+    { op = "alpha_crop" },
+    { op = "alpha_levels", lo = 1, hi = 255 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "title_zh_hant"
+canvas = [480, 72]
+ops = [{ op = "paste", image = "ink_zh_hant", centre = [240.0, 36.0] }]
+
+[[VRFW.ImageSprite]]
+id = "victoryroaddeluxe_gtxt_home_stadium01"
+recipe = "title_zh_hant"
+lang = "zh_hant"

@@ -1,0 +1,158 @@
+type = "VRFW.Shop.Gacha"
+read_order = "Chronicle"
+schema = 1
+
+[[VRFW.GachaPool]]
+id = "kizuna_coin_gacha"
+node = "galaxy_kizuna_gacha"
+command = "chronicle_deluxe_gacha_command"
+banner = "chronicle_deluxe_gacha_banner01"
+title = "chronicle_deluxe_gacha_title"
+draws = [1, 12]
+draw_commands = ["chronicle_deluxe_gacha_draw_1", "chronicle_deluxe_gacha_draw_12"]
+cost_item = "tk_st000001"
+no_cost_text = "chronicle_deluxe_gacha_no_stars"
+count_text = "chronicle_deluxe_gacha_stars"
+cost_count = 5
+level = 10
+extensible = true
+cards = [
+  # Chrono Storm / Raimon (Chrono Stone) (20)
+  "0x7B6E90BE",
+  "0x4958F23C",
+  "0x061964FB",
+  "0x342F0679",
+  "0x07DB0ECC",
+  "0x7AACFA89",
+  "0xB3B71AB6",
+  "0x35ED6C4E",
+  "0x63B7CBC8",
+  "0x489A980B",
+  "0x1F0255BA",
+  "0x5181A94A",
+  "0x1EC03F8D",
+  "0xAAAC2BF7",
+  "0x2D343738",
+  "0x89AF6C09",
+  "0xF03C73D9",
+  "0x7FAECAFA",
+  "0x2E980459",
+  "0x00472781",
+  # Protocolo Omega 3.0 (11)
+  "0x78EA44D0",
+  "0x2EB0E356",
+  "0x53C71713",
+  "0x059DB095",
+  "0x4ADC2652",
+  "0x37ABD217",
+  "0xB033CED8",
+  "0x1C8681D4",
+  "0xA928FF99",
+  "0x79282EE7",
+  "0x60331FA6",
+  # Cascada Perfecta (16)
+  "0x7C673862",
+  "0x574A6BA1",
+  "0x4E515AE0",
+  "0x0110CC27",
+  "0x180BFD66",
+  "0x3326AEA5",
+  "0x2A3D9FE4",
+  "0xB4BEB26A",
+  "0xADA5832B",
+  "0x64BE6314",
+  "0x7DA55255",
+  "0x56880196",
+  "0x4F9330D7",
+  "0x00D2A610",
+  "0x19C99751",
+  "0x32E4C492",
+  # Zanark Outsiders (13)
+  "0x4BE18345",
+  "0x78158BF0",
+  "0xA8155A8E",
+  "0x610EBAB1",
+  "0xB10E6BCF",
+  "0x36967700",
+  "0x1DBB24C3",
+  "0x52FAB204",
+  "0x5338D833",
+  "0x4A23E972",
+  "0x05627FB5",
+  "0x1C794EF4",
+  "0x37541D37",
+  # Other Mix-Max forms (9)
+  "0x5043C37D",
+  "0x54CEBFCF",
+  "0xF02D50E0",
+  "0x4DD58E8E",
+  "0x02941849",
+  "0x7FE3EC0C",
+  "0x7594D2B5",
+  "0x7A0B2949",
+  "0xBF2CF1A2",   # c90529480 Juleb / Juleb (the player of the look c05029480)
+]
+
+[[VRFW.GachaPool.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.GachaPool.embed.add]]
+id = "chronicle_deluxe_gacha_draw_1"
+text = "x1 - {1}[$gaiji_chronicle_deluxe_bond_star]"
+
+[[VRFW.GachaPool.embed.add]]
+id = "chronicle_deluxe_gacha_draw_12"
+text = "x12 - {1}[$gaiji_chronicle_deluxe_bond_star]"
+
+# the framework's fallback text of a command row without its own
+[[VRFW.GachaPool.embed.add]]
+id = "chronicle_deluxe_gacha_command"
+text.en = "Use Bond Stars"
+text.es = "Usar Estrellas de vínculo"
+text.fr = "Utiliser des Étoiles de lien"
+text.de = "Bindungssterne einsetzen"
+text.it = "Usa Stelle Legame"
+text.pt = "Usar Estrelas de Vínculo"
+text.ja = "キズナスターを使う"
+text.zh_hans = "使用友情辉星"
+text.zh_hant = "使用閃緣之星"
+
+# the pool's name where a player is told how to get a card (BasicQOL's album)
+[[VRFW.GachaPool.embed.add]]
+id = "chronicle_deluxe_gacha_title"
+text.en = "Bond Stars gacha"
+text.es = "Gacha de Estrellas de vínculo"
+text.fr = "Gacha des Étoiles de lien"
+text.de = "Bindungssterne-Gacha"
+text.it = "Gacha delle Stelle Legame"
+text.pt = "Gacha das Estrelas de Vínculo"
+text.ja = "キズナスターガチャ"
+text.zh_hans = "友情辉星扭蛋"
+text.zh_hant = "閃緣之星扭蛋"
+
+[[VRFW.GachaPool.embed.add]]
+id = "chronicle_deluxe_gacha_no_stars"
+text.en = "You don't have enough Bond Stars."
+text.es = "No tienes suficientes Estrellas de vínculo."
+text.fr = "Tu n'as pas assez d'Étoiles de lien."
+text.de = "Du hast nicht genug Bindungssterne."
+text.it = "Non hai abbastanza Stelle Legame."
+text.pt = "Você não tem Estrelas de Vínculo suficientes."
+text.ja = "キズナスターが足りません。"
+text.zh_hans = "友情辉星不足。"
+text.zh_hant = "閃緣之星不足。"
+
+# the command row's second line: how many bond stars the player has ({1})
+[[VRFW.GachaPool.embed.add]]
+id = "chronicle_deluxe_gacha_stars"
+text.en = "Bond Stars: {1}"
+text.es = "Estrellas de vínculo: {1}"
+text.fr = "Étoiles de lien : {1}"
+text.de = "Bindungssterne: {1}"
+text.it = "Stelle Legame: {1}"
+text.pt = "Estrelas de Vínculo: {1}"
+text.ja = "キズナスター：{1}"
+text.zh_hans = "友情辉星：{1}"
+text.zh_hant = "閃緣之星：{1}"

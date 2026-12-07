@@ -1,0 +1,11 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# «Tensión+»: once a match, each carrier raises his team's tension gauge maximum (add_tension_max, per carrier).
+[[add]]
+id = "talent_tension_plus_max"
+on = "match:actor_tick"
+once_per_match = true
+when = { carries = ["VictoryRoadDeluxe.tension_plus"] }
+do = { add_tension_max = "${config.talents.tension_plus.max_points}" }

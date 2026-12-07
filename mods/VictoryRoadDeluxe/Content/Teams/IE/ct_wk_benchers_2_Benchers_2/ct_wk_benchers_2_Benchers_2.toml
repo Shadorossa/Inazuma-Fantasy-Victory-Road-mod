@@ -1,0 +1,160 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) Benchers 2 (IE, «Sonny Raimon's route» #3; report status: missing).
+[[add]]
+id = "ct_wk_benchers_2"
+based_on = "tm_cro_ie1_1320"
+kit = "rt_slot_5v5_t1_kit"
+level = 50
+series = "IE1"
+roster = "exact"
+name = { all = "Benchers 2", es = "Chupabanquillos 2", ja = "ベンチーズ２" }
+short = { all = "Benchers 2", es = "Chupabanquillos 2", ja = "ベンチーズ２" }
+emblem = "VictoryRoadDeluxe.ct_wk_benchers_2"
+
+[[add.member]]  # Tamakura Geki = Ian Sights (GK)
+card = "c02023120"
+number = 1
+captain = true
+
+[[add.member]]  # Tsuuten Hikari = Amy Spires (DF)
+card = "c02024530"
+number = 2
+
+[[add.member]]  # Takigawa Kazuma = Winston Falls (MF)
+card = "c01001350"
+number = 3
+
+[[add.member]]  # Dandou Masanori = Simon Calier ({'IE': 'MF', 'IE2': 'GK'})
+card = "c01001720"
+number = 4
+
+[[add.member]]  # Shirokuma Hyouji = Martin Ursus (DF)
+card = "c02023330"
+number = 5
+
+[[add.member]]  # Tomooka Naruto = Saul Tunk (MF)
+card = "c01002330"
+number = 6
+
+[[add.member]]  # Aki Tamamatsu = Gus Heeley (FW)
+card = "c01001930"
+number = 7
+
+[[add.member]]  # Hasebe Seiji = Mitch Grumble (MF)
+card = "c01002150"
+number = 8
+
+[[add.member]]  # Fuji Chihiro = Ben Nevis (DF)
+card = "c01001560"
+number = 9
+
+[[add.member]]  # Souma Zenki = Zenn Wildhorse (FW)
+card = "c02023730"
+number = 10
+
+[[add.member]]  # Oyadomari Nagase = Bevan Breakfast (DF)
+card = "c02024130"
+number = 11
+
+[[add.member]]  # Kido Yamon = Kevin Castle (GK)
+card = "c01001360"
+number = 12
+
+[[add.member]]  # Heraku Resu = Harry Closs (DF)
+card = "c01001940"
+number = 13
+
+[[add.member]]  # Yoneyama Uehito = Homer Grower (DF)
+card = "c01001530"
+number = 14
+
+[[add.member]]  # Nakai Yousuke = Eren Middleton (DF)
+card = "c01001750"
+number = 15
+
+[[add.member]]  # Medo Usa = Ned Yousef (MF)
+card = "c01001960"
+number = 16
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_benchers_2"
+card_moves = 4
+
+# Variant ie1_sonny_u03 of this team (joined from ie1_sonny_u03_Benchers_2.toml, 2026-11-29)
+# u03: DS PracticeGame1 record 62 «Chupabanquillos 2» Lv 50
+[[add]]
+id = "ie1_sonny_u03"
+based_on = "VictoryRoadDeluxe.ct_wk_benchers_2"
+roster = "exact"
+series = "IE1"
+same_as = "VictoryRoadDeluxe.ct_wk_benchers_2"
+key = "evt_te_821552"
+
+[[add.member]]
+player = "c01001360"  # Kevin Castle
+number = 1
+level_offset = 2
+moves = { whd00030 = 1, whd00150 = 38, whk00020 = 48, whk00140 = 80 }
+
+[[add.member]]
+player = "c01001940"  # Harry Closs
+number = 2
+level_offset = 8
+moves = { whd00100 = 1, whd00040 = 45, who00210 = 53, whd00200 = 78 }
+
+[[add.member]]
+player = "c01001530"  # Homer Grower
+number = 3
+moves = { who00170 = 1, whd00130 = 40, whd00220 = 62, who00180 = 90 }
+
+[[add.member]]
+player = "c01001750"  # Eren Middleton
+number = 4
+moves = { whd00150 = 1, whd00210 = 42, who00040 = 55, whs00270 = 74 }
+
+[[add.member]]
+player = "c01001960"  # Ned Yousef
+number = 5
+level_offset = 8
+moves = { whs00120 = 1, whd00060 = 1, who00060 = 44, whs00200 = 60 }
+
+[[add.member]]
+player = "c01001560"  # Ben Nevis
+number = 6
+moves = { whs00220 = 1, whd00140 = 39, whs00330 = 48, who00180 = 56 }
+
+[[add.member]]
+player = "c01001350"  # Winston Falls
+number = 7
+captain = true
+moves = { whd00160 = 1, who00160 = 1, whd00060 = 48, whd00090 = 67 }
+
+[[add.member]]
+player = "c01001730"  # Brody Gloom
+number = 8
+moves = { who00050 = 1, who00210 = 1, whd00150 = 49, whk00050 = 85 }
+
+[[add.member]]
+player = "c01001740"  # Victor Talis
+number = 9
+moves = { who00030 = 1, whd00130 = 41, whs00170 = 68, whd00120 = 90 }
+
+[[add.member]]
+player = "c01001930"  # Gus Heeley
+number = 10
+level_offset = 8
+moves = { who00100 = 1, whd00210 = 1, whd00190 = 57, whs00310 = 68 }
+
+[[add.member]]
+player = "c01001320"  # John Reynolds
+number = 11
+moves = { whs00170 = 1, who00020 = 33, whs00160 = 42, who00160 = 58 }

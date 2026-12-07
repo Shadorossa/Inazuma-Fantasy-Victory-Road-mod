@@ -1,0 +1,31 @@
+type = "VRFW.Menu.Input"
+read_order = "Furor"
+if_option = "furor"
+# Furor › the furor button: open play, the focus duel and the shot zone (each state's own controller).
+schema = 1
+
+[[VRFW.Menu.InputAction]]
+id = "VictoryRoadDeluxe.FurorPhase"
+command = "CMD_FUROR_PHASE"
+ctrl = ["PLAYER_SOCCER_CTRL", "PLAYER_SOCCER_FOCUS_CTRL", "PLAYER_SOCCER_ZONE_CTRL"]
+category = "match"
+label = "furor_phase_action"
+pad = "LS"
+keyboard = "R"
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.Menu.InputAction.embed.add]]
+id = "furor_phase_action"
+text.en = "Fired up phase"
+text.es = "Fase de furor"
+text.fr = "Phase de fureur"
+text.de = "Furor-Phase"
+text.it = "Fase di furore"
+text.pt = "Fase de furor"
+text.ja = "ヒーロータイム"
+text.zh_hans = "怒火时刻"
+text.zh_hant = "怒火時刻"

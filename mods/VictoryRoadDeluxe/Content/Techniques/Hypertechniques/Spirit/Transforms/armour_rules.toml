@@ -1,0 +1,14 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+# Keshin armour: any player armours up with the armour of the keshin in his Spirit slot (owner rule 2026-11-16).
+schema = 2
+
+[rules]
+# every player whose body group has a mesh for the armour (Content/Techniques/Hypertechniques/Keshin/Armours, Looks/armour_clothes.toml)
+armour_wearers = "anyone"
+# the body groups no armour mesh fits
+armour_no_mesh_groups = [17]
+# the armoured player is still the wearer (his own card), not the armour card
+armour_identity = "wearer"
+# the armour that comes from the keshin neither checks nor pays the tension at its start
+armour_from_keshin_free = true

@@ -1,0 +1,25 @@
+type = "VictoryRoadDeluxe.Character.Pairing"
+read_order = "Spirit"
+# The pair rules every pairing system (miximax, change mode) starts from; each system's file changes only what differs.
+schema = 1
+
+[VictoryRoadDeluxe.PairRules.default]
+# the base and the partner are two cards of the same character: refused unless true
+same_character = false
+# a card is the partner of at most one base (the first stored pair keeps him)
+one_partner_per_base = true
+# a base may also be the partner of another pair (and a partner a base)
+base_may_be_partner = false
+# card rarities that may not be the base / the partner
+base_rarities_denied = []
+partner_rarities_denied = []
+# partner moves the player picks with a new pair (0 = none: the pair works as the retail aura does)
+moves = 0
+# the pair works while its partner plays in the base's team (false = the match refuses it while he does:
+# miximax counts only the partner's set the pair locks, change mode the partner's card); no system leaves a card in a
+# team out of the partner list
+partner_may_be_in_team = true
+# the partner list offers every card of each character (true = only one card per character)
+one_card_per_character = false
+# a premade pair of this system (the game's own Mix-Max and mode change rows) fits every version of its owners
+premade_any_version = true

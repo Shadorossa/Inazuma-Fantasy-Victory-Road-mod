@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Byron Love's Moment card (owner 2026-11-23, kept as a card of its own when the rarities went on 2026-11-28; no
+# rarity, no stat bonus): his Inazuma Eleven 3 moment with Fire Dragon, Chaos Break («el remate caótico», whs01250) in
+# the card art. A card of Byron himself added as a copy of his IE3 Fire Dragon card 0x9E23A289 (his base row, model,
+# names and voice); with Inazuma Fantasy loaded, its file byron_love_moment_card.toml (`if_mod`) hands the card to the Fire Dragon Byron
+# (character byron_love_idol: his IE3 face and head). His era kit is the Fire Dragon kit (moment_kit below,
+# Features/EraKits/era_kit_defaults.toml lists this card). A reward only: the achievement «deluxe_battle_all_s»
+# (Content/Achievements/achievements.toml) signs it once per save slot: one copy only (a card the club holds counts as
+# given). Its animated holographic card frame: Content/Items/CardSkins/Cards/Styles/byron_chaos_frame.toml.
+[[edit]]
+id = "c01001900"  # Byron Love
+
+[[edit.cards]]
+id = "c01001900_moment_card"  # crc32("c01001900_moment_card")
+from = "c01001900"  # Byron's IE3 Fire Dragon card
+moment_kit = "f_dragon_wear"  # F. Dragon Wear (Fire Dragon), his IE3 kit
+# Card 0x9E23A289's stats in Content/Characters/Series/IE/ with the look's own shift, same total (owner 2026-12-03): a card
+# added with `from` copies its template as the game has it, so the Momento card writes its own.
+stats = { kick = 302, control = 254, technique = 282, pressure = 203, physical = 153, intelligence = 263, agility = 158, freedom = 101 }  # own stats: Byron Love's card 0x9E23A289 VRD stats, same total, with the look's own shift (+8 kick, +8 technique, -8 pressure, -8 agility: Chaos Break, the fire striker)
+moves = [
+    { move = "whs00340", level = 1 },                     # God Knows (ja ゴッドノウズ)
+    { move = "whs00310", level = 1 },                     # Divine Arrows (ja ディバインアロー)
+    { move = "whs00900", level = 13 },                    # God Break (ja ゴッドブレイク)
+    { move = "whs01250", level = 22 },                    # Chaos Break (ja カオスブレイク), three-player combo
+    { move = "whs01100", level = 30 },                    # The Dawn (ja ザ・バース, The Birth), two-player combo
+    { move = "who00200", level = 38 },                    # Heaven's Time (ja ヘブンズタイム)
+    { move = 0, level = 0 },                              # (empty)
+    { move = 0, level = 0 },                              # (empty)
+    { move = 0, level = 0 },                              # (empty: no keshin / Spirit)
+  ]

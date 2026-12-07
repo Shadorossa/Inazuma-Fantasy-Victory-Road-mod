@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tris_baylor"  # Tris Baylor
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whd00690 = 20  # Zigzag Flame
+who00790 = 30  # Criss-Cross
+whd00540 = 38  # Diabolical Cut
+
+[[edit.cards]]
+id = "c11726010"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 192, technique = 171, pressure = 200, physical = 279, intelligence = 235, agility = 200, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11726010"
+tags = ["speedster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11726010_track_lightning"
+blocks = ["ievr_a_when_dash_by_teammate", "ievr_a_stack_max3_20s", "ievr_a_techniquepower_self_shoot_3", "ievr_a_card_c11726010"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11726010"
+passive = "c11726010_track_lightning"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11726010"
+passive = "signature_c11726010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11726010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Track Lightning[C]\\nWhen a teammate sprints: [CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Relámpago de pista[C]\\nCuando un compañero esprinta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Éclair de Piste[C]\\nQuand un coéquipier sprinte :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Bahnblitz[C]\\nWenn ein Mitspieler sprintet:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Fulmine di Pista[C]\\nQuando un compagno scatta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Relâmpago da Pista[C]\\nQuando um colega faz um sprint:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]トラックの稲妻[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]赛道闪电[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]賽道閃電[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726010"
+hair = "#A9B7B7"
+face = "#F2C5A6"
+iris = "#000000"
+skin = "#F2C5A6"

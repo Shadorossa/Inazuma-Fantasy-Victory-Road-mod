@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "blendon_frugel"  # Blendon Frugel
+
+[edit.moves]
+whd00120 = 20  # Hurricane Arrows
+whd00790 = 30  # Ozone Flayer
+whd00530 = 38  # Perfect Tower
+whs10130 = 48  # Heavenly Thunder
+
+[[edit.cards]]
+id = "c11716050"  # DF/GK · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 182, technique = 169, pressure = 221, physical = 275, intelligence = 240, agility = 198, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11716050"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11716050_garden_breeze"
+blocks = ["ievr_b_techniquepower_team_block_3_wind_df", "ievr_b_card_c11716050"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11716050"
+passive = "c11716050_garden_breeze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11716050"
+passive = "signature_c11716050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11716050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Garden Breeze[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+3%[C] for every Wind DF teammate"
+description.es = "[CPASSIVE01]Brisa del jardín[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C]\\npara cada compañero defensa de viento"
+description.fr = "[CPASSIVE01]Brise du jardin[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier défenseur Vent"
+description.de = "[CPASSIVE01]Gartenbrise[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Wind-Verteidiger-Mitspieler"
+description.it = "[CPASSIVE01]Brezza del giardino[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C]\\nper ogni compagno difensore Vento"
+description.pt = "[CPASSIVE01]Brisa do jardim[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C]\\npara cada colega defesa de Vento"
+description.ja = "[CPASSIVE01]庭のそよ風[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]庭院微风[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]庭院微風[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716050"
+hair = "#5E4E4F"
+face = "#FFDCC9"
+iris = "#DB47A5"
+skin = "#FFDCC9"

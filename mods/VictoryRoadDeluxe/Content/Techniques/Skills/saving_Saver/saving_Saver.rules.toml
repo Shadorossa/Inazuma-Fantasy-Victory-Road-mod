@@ -1,0 +1,9 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_saving_cost"
+on = "match:tension_pay:skill"
+when = { carries = ["VictoryRoadDeluxe.saving"] }
+do = { cost_mult = "${config.talents.saving.cost_mult}" }

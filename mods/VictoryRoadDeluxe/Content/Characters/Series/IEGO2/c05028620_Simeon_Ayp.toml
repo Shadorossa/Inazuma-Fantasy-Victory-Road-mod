@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05028620"  # Simeon Ayp
+moves = [
+  { move = "whs02230", level = 12 },                        # Shell Burst
+  { move = "who01070", level = 23 },                        # Decoy Deploy
+  { move = "who00980", level = 46 },                        # Eye of the Storm
+  { move = "whs01990", level = 66 },                        # Dragon Drive
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00800", level = 20 },                        # wks00800
+]
+
+[[edit.cards]]
+id = "c05028620"  # FW/MF · mountain
+growth = "normal"
+stats = { kick = 320, control = 257, technique = 262, pressure = 219, physical = 182, intelligence = 244, agility = 155, freedom = 109 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028620"
+tags = ["captain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05028620_herd_leader_iron_gaze"
+blocks = ["cs_tensioncost_opponents_3", "cs_card_c05028620"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_rival"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028620"
+passive = "c05028620_herd_leader_iron_gaze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028620"
+passive = "signature_c05028620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Herd Leader, Iron Gaze[C]\\nTension cost [CPASSIVE01]+3%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Cabeza de rebaño, mirada de hierro[C]\\nCoste de tensión [CPASSIVE01]+3 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Chef du troupeau, regard de fer[C]\\nCoût de tension [CPASSIVE01]+3 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Leittier mit eisernem Blick[C]\\nSpannungskosten [CPASSIVE01]+3 %[C]\\nfür das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Capo del gregge, sguardo di ferro[C]\\nCosto tensione [CPASSIVE01]+3%[C] per tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Líder do rebanho, olhar de ferro[C]\\nCusto de tensão [CPASSIVE01]+3%[C] para todo o time adversário"
+description.ja = "[CPASSIVE01]群れの頭、鉄の眼差し[C]\\n相手チーム全員のテンション消費[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]羊群之首，钢铁目光[C]\\n对方全队士气消耗[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]羊群之首，鋼鐵目光[C]\\n對方全隊士氣消耗[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028620"
+hair = "#E1F5F6"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

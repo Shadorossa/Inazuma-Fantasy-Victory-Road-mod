@@ -1,0 +1,12 @@
+type = "VRFW.Game.LuaPatch"
+schema = 1
+# The move card's layers (Menus/move_card.toml) open and close with the «Habilidades» list's layer group, each instance
+# hidden at its setup until the card shows it (100_move_card_layers.lua). Both scripts of ability_list_menu declare them:
+# ability_list_menu_on_bluebg (the title list of «Equipamiento») has no move card, and an instance it opened unhidden
+# drew the layer's default over the title plate.
+
+[[add]]
+script = "ability_list_menu"
+
+[[add]]
+script = "ability_list_menu_on_bluebg"

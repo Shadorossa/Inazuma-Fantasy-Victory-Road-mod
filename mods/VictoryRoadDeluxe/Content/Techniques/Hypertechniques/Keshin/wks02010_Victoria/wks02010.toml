@@ -1,0 +1,29 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+# The armed form of the keshin Victoria (wks02010): no owner, VictoryRoadDeluxe's armour_wearers = "anyone" gives it to every bearer with a mesh.
+
+[[add]]
+id = "was_fantasy_k002010"
+kind = "armour"
+source = { spirit = "wks02010" }
+
+# Its menu loop (owner 2026-12-06: the Victory Road keshins get a keshin pose that suits them, «Habilidades» Keshin
+# tab): the game ships only a one-frame stand for k002010, so it plays the Galaxy menu idle `menu_std01` of the keshin
+# k000920 (galaxy_k000920.g4pk), retargeted onto Victoria's skeleton (world-space rotation changes on the bones both share, its
+# own rest elsewhere: no deformation). Built by research/scripts/keshin_menu_retarget.py (scratch repo); its pack is
+# Animations/ (record at the end). Matched by model, so every move that shows k002010 plays it.
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "k002010"
+model = "k002010"
+clip = "menu_std01"
+pack = "common/anims/vr_keshins/menu_k002010.g4pk"
+
+# Its own game files: the menu loop pack.
+[[VRFW.Game.File]]
+folder = "Animations"
+game_path = "anims/vr_keshins"

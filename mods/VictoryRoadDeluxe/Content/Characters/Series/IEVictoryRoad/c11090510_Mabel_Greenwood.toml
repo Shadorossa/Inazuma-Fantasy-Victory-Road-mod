@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mabel_greenwood"  # Mabel Greenwood
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd00080 = 20  # Fake Ball
+whd00430 = 30  # Body Shield
+who01020 = 30  # Black Tide Ride
+
+[[edit.cards]]
+id = "c11090510"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 197, control = 186, technique = 166, pressure = 208, physical = 290, intelligence = 231, agility = 198, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11090510"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mabel Greenwood: Hard Bark
+[[edit.embed.add]]
+id = "c11090510_hard_bark"
+blocks = ["ievr_b_zone_own_half", "ievr_b_techniquepower_self_block_6", "ievr_b_card_c11090510"]
+icon = "VictoryRoadDeluxe.passive_block_self_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11090510"
+passive = "c11090510_hard_bark"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11090510"
+passive = "signature_c11090510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11090510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hard Bark[C]\\nIn his own half: [CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Corteza dura[C]\\nEn su campo: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Écorce dure[C]\\nDans son camp : puissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Harte Rinde[C]\\nIn der eigenen Hälfte: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Corteccia dura[C]\\nNella propria metà campo: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Casca dura[C]\\nNo seu meio-campo: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]硬い樹皮[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]坚硬树皮[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]堅硬樹皮[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090510"
+hair = "#6E544D"
+face = "#FEDACA"
+iris = "#91BFD6"
+skin = "#FFDACA"

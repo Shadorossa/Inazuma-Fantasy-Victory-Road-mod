@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_25"  # sheet number 25, head c07290020
+template = "stan_proud"
+gender = "female"
+row = "c07290020"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_25"
+short_name_text = "VictoryRoadDeluxe.chara_face_25_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_25_upper"
+model = 0x08A30292
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_25_card"
+from = "c01009560"
+rank = 3
+element = "forest"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07290020"  # face_25
+hair = "#7CA59D"
+face = "#FAEDD9"
+iris = "#597A96"
+skin = "#FAEDD9"
+zones = { face = "c07290020_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_25"
+text.en = "Elowen Woodbury"
+text.es = "Elowen Woodbury"
+text.fr = "Elowen Woodbury"
+text.de = "Elowen Woodbury"
+text.it = "Elowen Woodbury"
+text.pt = "Elowen Woodbury"
+text.ja = "[森園/もりぞの] [琴音/ことね]"
+text.zh_hans = "森园 琴音"
+text.zh_hant = "森園 琴音"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_25_short"
+text.en = "Elowen"
+text.es = "Elowen"
+text.fr = "Elowen"
+text.de = "Elowen"
+text.it = "Elowen"
+text.pt = "Elowen"
+text.ja = "[森園/もりぞの]"
+text.zh_hans = "森园"
+text.zh_hant = "森園"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_25_upper"
+text.en = "ELOWEN"
+text.es = "ELOWEN"
+text.fr = "ELOWEN"
+text.de = "ELOWEN"
+text.it = "ELOWEN"
+text.pt = "ELOWEN"
+text.ja = "MORIZONO"
+text.zh_hans = "MORIZONO"
+text.zh_hant = "MORIZONO"
+
+# Elowen Woodbury: own stats and own passive Elm Shelter (owner 2026-12-03): with a forest teammate: his block power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_25"
+
+[[edit.cards]]
+id = "unused_faces_face_25_card"
+growth = "normal"
+stats = { kick = 109, control = 208, technique = 193, pressure = 212, physical = 278, intelligence = 256, agility = 190, freedom = 141 }  # own stats: the VRD stats of its template card c01009560 with its own shift (+8 pressure, +8 intelligence, -8 kick, -8 technique)
+
+[edit.passive]
+id = "elm_shelter"
+name.en = "Elm Shelter"
+name.es = "Refugio del olmo"
+name.fr = "Abri de l'orme"
+name.de = "Ulmenschutz"
+name.it = "Riparo dell'olmo"
+name.pt = "Abrigo do olmo"
+name.ja = "ニレの守り"
+name.zh_hans = "榆树庇护"
+name.zh_hant = "榆樹庇護"
+icon = "VictoryRoadDeluxe.passive_block_self_present"
+when = "with:forest"
+block_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_25"
+tags = ["wall"]

@@ -1,0 +1,36 @@
+type = "VRFW.Effect"
+read_order = "Injuries"
+if_option = "injuries"
+# Injuries › the red ring under an injured player: the retail «stat down» ring (character trigger 0x91D9AF70: ega0063
+# at c_c_1_0 and its ball line ega0064) recoloured pure red. Scripts/injuries.lua holds it for the whole match
+# ([config.injuries] aura_trigger = this trigger's id).
+schema = 1
+
+[[VRFW.EffectRecolor]]
+effect = "ega0063"
+copy = "egi0063"
+hue = 0
+mode = "set"
+saturation = 1.2
+
+[[VRFW.EffectRecolor]]
+effect = "ega0064"
+copy = "egi0064"
+hue = 0
+mode = "set"
+saturation = 1.2
+
+[[VRFW.EffectCharacterTrigger]]
+id = "injury_aura"
+like = "0x91D9AF70"
+effects = { ega0063 = "injury_aura_ring", ega0064 = "injury_aura_line" }
+
+[[add]]
+id = "injury_aura_ring"
+base = "ega0063"
+object = "egi0063"
+
+[[add]]
+id = "injury_aura_line"
+base = "ega0064"
+object = "egi0064"

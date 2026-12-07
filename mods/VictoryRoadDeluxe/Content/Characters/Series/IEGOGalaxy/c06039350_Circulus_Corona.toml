@@ -1,0 +1,46 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c06039350"
+
+[[edit.cards]]
+id = "market_galaxy_c06039350_card"
+growth = "normal"
+stats = { kick = 356, control = 265, technique = 269, pressure = 190, physical = 166, intelligence = 234, agility = 177, freedom = 170 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039350"
+hair = "#FFF6BB"
+face = "#F6E5CB"
+iris = ""
+skin = "#F6E5CB"
+
+# own passive Corona Burst (owner 2026-12-03): in the opponent's half: his shot power +6 %
+[edit.passive]
+id = "corona_burst"
+name.en = "Corona Burst"
+name.es = "Estallido de corona"
+name.fr = "Éclat de couronne"
+name.de = "Koronaausbruch"
+name.it = "Esplosione della corona"
+name.pt = "Explosão da coroa"
+name.ja = "コロナバースト"
+name.zh_hans = "日冕爆发"
+name.zh_hant = "日冕爆發"
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+when = "opponent_half"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039350"
+tags = ["striker", "cosmic"]

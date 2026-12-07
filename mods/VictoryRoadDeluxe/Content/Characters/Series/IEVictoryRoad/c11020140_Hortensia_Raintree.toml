@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hortensia_raintree"  # Hortensia Raintree
+
+[edit.moves]
+whd00280 = 13  # The Tower
+whd00390 = 30  # Double Cyclone
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
+
+[[edit.cards]]
+id = "c11020140"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 194, technique = 203, pressure = 238, physical = 255, intelligence = 285, agility = 188, freedom = 143 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11020140"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hortensia Raintree: Watchtower
+[[edit.embed.add]]
+id = "c11020140_watchtower"
+blocks = ["ievr_b_present_royal_academy_opponents", "ievr_b_techniquepower_self_block_8", "ievr_b_card_c11020140"]
+icon = "VictoryRoadDeluxe.passive_block_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11020140"
+passive = "c11020140_watchtower"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11020140"
+passive = "signature_c11020140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11020140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Watchtower[C]\\nWith an opponent from [CPASSIVE01]Royal Academy[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Torre de vigilancia[C]\\nCon un rival de [CPASSIVE01]Royal Academy[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Tour de guet[C]\\nAvec un adversaire de [CPASSIVE01]Royal Academy[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Wachturm[C]\\nMit einem Gegner von [CPASSIVE01]Royal Academy[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Torre di guardia[C]\\nCon un avversario di [CPASSIVE01]Royal Academy[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Torre de vigia[C]\\nCom um adversário de [CPASSIVE01]Instituto Imperial[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]監視塔[C]\\n[CPASSIVE01]帝国学園[C]の相手がピッチにいる間：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]瞭望塔[C]\\n场上有[CPASSIVE01]帝国[C]的对手时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]瞭望塔[C]\\n場上有[CPASSIVE01]帝國[C]的對手時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020140"
+hair = "#2D3D51"
+face = "#FED5B9"
+iris = "#73B3E3"
+skin = "#FED5B9"

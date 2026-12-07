@@ -1,0 +1,217 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/soccer/synergy_flag_effect_config"
+# The synergy effects of VictoryRoadDeluxe's own (docs/mods/victoryroaddeluxe-synergy-categories.md): each a clone of
+# the retail «AT and DF first half» effect (the one effect with an exec condition list). An archetype's effect has the
+# condition 910 = the team's build is p (VRFW archetype service); an effect for any build has no condition. A clone the
+# game applies has the build's own effect as its effect data (a per-player effect of the retail vocabulary); a clone
+# that is only shown has no effect data: its [[VRFW.SynergyEffect]] passive (Passives/synergy_effects.toml) acts. Its
+# dock text is its own (Texts/synergy_build_effects.toml). Effect ids are crc32 of their keys.
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info"
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_critical_chance"   # -71541237
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_counter_move_speed"   # 182156474
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_bond_affinity"   # -115917072
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_tension_gain"   # 767451306
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_roughplay_fouls"   # 101615158
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_justice_castle_wall_df"   # 1900583513
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_fouled_tension"   # 69992743
+from = -385877103   # AT and DF first half
+
+# ---- vrd_synergy_critical_chance: build 0, granted: VRFW passive VictoryRoadDeluxe.synergy_critical_chance
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_critical_chance" }
+[[VRFW.Game.TableKeyed.set]]
+key = 4
+cells = { c0 = 910, c1 = 0 }
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_critical_chance" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 411591308
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_critical_chance" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 838539149 }   # VictoryRoadDeluxe.SynergyEffectCritical
+
+# ---- vrd_synergy_counter_move_speed: build 1
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_counter_move_speed" }
+[[VRFW.Game.TableKeyed.set]]
+key = 4
+cells = { c0 = 910, c1 = 1 }
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_counter_move_speed" }
+[[VRFW.Game.TableKeyed.set]]
+key = 411591308
+cells = { c0 = 717094926 }
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_counter_move_speed" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 2031425698 }   # VictoryRoadDeluxe.SynergyEffectCounter
+
+# ---- vrd_synergy_bond_affinity: build 2
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_bond_affinity" }
+[[VRFW.Game.TableKeyed.set]]
+key = 4
+cells = { c0 = 910, c1 = 2 }
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_bond_affinity" }
+[[VRFW.Game.TableKeyed.set]]
+key = 411591308
+cells = { c0 = 1151467993 }
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_bond_affinity" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 931842752 }   # VictoryRoadDeluxe.SynergyEffectBond
+
+# ---- vrd_synergy_tension_gain: build 3, granted: VRFW passive VictoryRoadDeluxe.synergy_tension_gain
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_tension_gain" }
+[[VRFW.Game.TableKeyed.set]]
+key = 4
+cells = { c0 = 910, c1 = 3 }
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_tension_gain" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 411591308
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_tension_gain" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 899953843 }   # VictoryRoadDeluxe.SynergyEffectTension
+
+# ---- vrd_synergy_roughplay_fouls: build 4, granted: VRFW passive VictoryRoadDeluxe.synergy_roughplay_fouls
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_roughplay_fouls" }
+[[VRFW.Game.TableKeyed.set]]
+key = 4
+cells = { c0 = 910, c1 = 4 }
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_roughplay_fouls" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 411591308
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_roughplay_fouls" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 1934771513 }   # VictoryRoadDeluxe.SynergyEffectRoughPlay
+
+# ---- vrd_synergy_justice_castle_wall_df: build 5
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_justice_castle_wall_df" }
+[[VRFW.Game.TableKeyed.set]]
+key = 4
+cells = { c0 = 910, c1 = 5 }
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_justice_castle_wall_df" }
+[[VRFW.Game.TableKeyed.set]]
+key = 411591308
+cells = { c0 = 1871663642 }
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_justice_castle_wall_df" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 1062415541 }   # VictoryRoadDeluxe.SynergyEffectJustice
+
+# ---- vrd_synergy_fouled_tension: any build, granted: VRFW passive VictoryRoadDeluxe.synergy_fouled_tension
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_fouled_tension" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 4
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_fouled_tension" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 411591308
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_fouled_tension" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 1126142844 }   # VictoryRoadDeluxe.SynergyEffectFouledTension

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "healan_masson"  # Healan Masson
+
+[edit.moves]
+whs00190 = 13  # Spiral Shot
+who00380 = 20  # Aikido
+who00750 = 30  # Frosticle
+who00950 = 38  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c11717050"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 246, technique = 247, pressure = 176, physical = 208, intelligence = 211, agility = 182, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11717050"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Healan Masson: Grip Spiral
+[[edit.embed.add]]
+id = "c11717050_grip_spiral"
+blocks = ["ievr_a_when_dash_by_teammate", "ievr_a_by_speedster", "ievr_a_stack_max3_20s", "ievr_a_stat_self_control_3", "ievr_a_card_c11717050"]
+icon = "VictoryRoadDeluxe.passive_control_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11717050"
+passive = "c11717050_grip_spiral"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11717050"
+passive = "signature_c11717050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11717050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Grip Spiral[C]\\nWhen a «Speedster» teammate sprints:\\ncontrol [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Espiral de agarre[C]\\nCuando un compañero «Velocista» esprinta:\\ncontrol [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Spirale d'emprise[C]\\nQuand un coéquipier «Sprinteur» sprinte :\\ncontrôle [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Greifspirale[C]\\nWenn ein «Sprinter»-Mitspieler sprintet:\\nKontrolle [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Spirale di presa[C]\\nQuando un compagno «Velocista» scatta:\\ncontrollo [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Espiral de Pegada[C]\\nQuando um colega «Velocista» faz um sprint:\\ncontrolo [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]組み手の螺旋[C]\\n「スピードスター」の味方のダッシュ時：\\nコントロール[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]擒拿螺旋[C]\\n「速度型」的队友冲刺时：控球[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]擒拿螺旋[C]\\n「速度型」的隊友衝刺時：控球[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11717050"
+hair = "#4E5A80"
+face = "#FDC0A1"
+iris = "#E29731"
+skin = "#FCC0A1"

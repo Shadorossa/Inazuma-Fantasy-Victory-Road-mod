@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# The Bolting Beaus (IE3 «Lucia's Ultimate Tournament», Team Ogre team 639): roster, kit and crest of the archived Chronicles Deluxe team.
+[[add]]
+based_on = "tm_cro_ie3_1920"
+kit = { home = "IE3_orpheus", flip = true }  # Orpheus Kit worn with its away model: the closest Victory Road kit to the original Orpheus Wear (away) (research/build/taisen_route_kits.tsv).
+level = 59
+series = "IE3"
+roster = "exact"
+name = { all = "The Bolting Beaus", es = "Galanes Electrizantes", it = "Dandy folgoranti", ja = "イケメンスパークス" }
+short = { all = "The Bolting Beaus", es = "Galanes Electrizantes", it = "Dandy folgoranti", ja = "イケメンスパークス" }
+emblem = "VictoryRoadDeluxe.ct_wk_ikemen_sparks"
+
+[[add.member]]
+card = "c03032320"  # Keenan DiFortune
+number = 1
+moves = { whk00220 = 1, whk00530 = 1, whk00240 = 1 }
+
+[[add.member]]
+card = "c01005800"  # Finn Attick
+number = 2
+moves = { whd00240 = 1, who00180 = 1, whd00230 = 1 }
+
+[[add.member]]
+card = "c01010840"  # Guile Crocket
+number = 3
+moves = { whd00330 = 1, whd00410 = 1, whd00340 = 1 }
+
+[[add.member]]
+card = "c02027480"  # Nev Puffer
+number = 4
+moves = { who00230 = 1, whk00650 = 1, whs01070 = 1 }
+
+[[add.member]]
+card = "c03031650"  # Marco Maserati
+number = 5
+moves = { whd00260 = 1, who00230 = 1, who00570 = 1 }
+
+[[add.member]]
+card = "c01000660"  # Cham Lion
+number = 6
+moves = { whd00050 = 1, who00260 = 1, whs01190 = 1 }
+
+[[add.member]]
+card = "c03031890"  # Leonardo Almeida
+number = 7
+moves = { whs00780 = 1, who00560 = 1, who00430 = 1 }
+
+[[add.member]]
+card = "c03032470"  # Julien Rousseau
+number = 8
+moves = { whs00620 = 1, whd00290 = 1, whs00680 = 1 }
+
+[[add.member]]
+card = "c03031700"  # Paolo Bianchi
+number = 9
+moves = { whs01070 = 1, who00300 = 1, whs00310 = 1 }
+
+[[add.member]]
+card = "c03030290"  # Dolph Hensen
+number = 10
+moves = { whs01130 = 1, whs00460 = 1, whs01190 = 1 }
+
+[[add.member]]
+card = "c03030900"  # Edgar Partinus
+number = 11
+captain = true
+moves = { whs00970 = 1, whs01140 = 1, who00630 = 1 }
+
+[[add.member]]
+card = "c02026750"  # Ace Slider
+number = 12
+moves = { who00020 = 1, whk00120 = 1, whd00230 = 1 }
+
+[[add.member]]
+card = "c01004500"  # Pete LeGume
+number = 13
+moves = { whd00340 = 1, who00290 = 1, whd00260 = 1 }
+
+[[add.member]]
+card = "c02021900"  # Roy Daring
+number = 14
+moves = { whs00160 = 1, whd00590 = 1 }
+
+[[add.member]]
+card = "c01001260"  # Phil Wingate
+number = 15
+moves = { whd00060 = 1, whd00120 = 1, whs01000 = 1 }
+
+[[add.member]]
+card = "c02020860"  # Heat
+number = 16
+moves = { who00420 = 1, whk00300 = 1, whs00770 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_ikemen_sparks"
+card_moves = 4

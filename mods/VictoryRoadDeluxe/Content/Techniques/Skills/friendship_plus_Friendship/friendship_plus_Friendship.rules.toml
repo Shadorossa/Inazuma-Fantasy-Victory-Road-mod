@@ -1,0 +1,14 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# «Amistad+»: each player of the user's side who carries it in the match adds friendship_share (25 %) to the
+# Friendship Points rows (tk_hr000008) of that match (additive: 1 carrier x1.25, 2 x1.5), once per player and match;
+# the same sink as «Pasión+» (talent_effects.toml), so it stacks with the Legendary AI and Chronicle rank scales in one
+# rounding (drops.md, MatchDropOptionScale).
+[[add]]
+id = "talent_friendship_plus_drops"
+on = "match:actor_tick"
+once_per_match = true
+when = { carries = ["VictoryRoadDeluxe.friendship_plus"], team = "user" }
+do = { drop_boost = { item = "tk_hr000008", add = "${config.talents.rewards.friendship_share}" } }

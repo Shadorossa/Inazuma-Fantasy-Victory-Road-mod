@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "snorri_sloth"  # Snorri Sloth
+
+[edit.moves]
+whd00720 = 5  # Mystifying Mist
+whd00810 = 30  # Pancake Defence
+whd01100 = 34  # Okehazama Ravine
+whd00800 = 40  # Killer Whale
+
+[[edit.cards]]
+id = "c04011480"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 171, technique = 270, pressure = 198, physical = 159, intelligence = 196, agility = 192, freedom = 101 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011480"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04011480_team_spirit"
+blocks = ["go_when_goal_by_team", "go_tension_2", "go_card_c04011480"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011480"
+passive = "c04011480_team_spirit"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011480"
+passive = "signature_c04011480"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011480"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Spirit[C]\\nWhen his team scores: team tension [CPASSIVE01]+2[C]"
+description.es = "[CPASSIVE01]Espíritu de equipo[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+2[C]"
+description.fr = "[CPASSIVE01]Esprit d'équipe[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+2[C]"
+description.de = "[CPASSIVE01]Teamgeist[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+2[C]"
+description.it = "[CPASSIVE01]Spirito di squadra[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+2[C]"
+description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando o seu time marca: tensão do seu time [CPASSIVE01]+2[C]"
+description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
+description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的士气[CPASSIVE01]+2[C]"
+description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的士氣[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011480"
+hair = "#A48A77"
+face = "#F7E5CB"
+iris = ""
+skin = "#F7E5CB"

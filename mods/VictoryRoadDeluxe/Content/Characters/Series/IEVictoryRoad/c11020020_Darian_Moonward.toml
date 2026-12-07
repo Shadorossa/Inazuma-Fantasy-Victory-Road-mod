@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "darian_moonward"  # Darian Moonward
+
+[edit.moves]
+whs10120 = 13  # Bahamut Crash
+who00730 = 20  # Hey Presto
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
+
+[[edit.cards]]
+id = "c11020020"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 252, technique = 278, pressure = 201, physical = 200, intelligence = 255, agility = 174, freedom = 138 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11020020"
+tags = ["brain", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Darian Moonward: Wave of Enthusiasm
+[[edit.embed.add]]
+id = "c11020020_wave_of_enthusiasm"
+blocks = ["ievr_b_when_goal_by_team", "ievr_b_tension_3", "ievr_b_card_c11020020"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11020020"
+passive = "c11020020_wave_of_enthusiasm"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11020020"
+passive = "signature_c11020020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11020020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wave of Enthusiasm[C]\\nWhen his team scores: team tension [CPASSIVE01]+3[C]"
+description.es = "[CPASSIVE01]Ola de entusiasmo[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+3[C]"
+description.fr = "[CPASSIVE01]Vague d'enthousiasme[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+3[C]"
+description.de = "[CPASSIVE01]Welle der Begeisterung[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+3[C]"
+description.it = "[CPASSIVE01]Ondata di entusiasmo[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+3[C]"
+description.pt = "[CPASSIVE01]Onda de entusiasmo[C]\\nQuando o seu time marca: tensão do seu time [CPASSIVE01]+3[C]"
+description.ja = "[CPASSIVE01]熱意の波[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
+description.zh_hans = "[CPASSIVE01]热情浪潮[C]\\n己方进球时：己方的士气[CPASSIVE01]+3[C]"
+description.zh_hant = "[CPASSIVE01]熱情浪潮[C]\\n己方進球時：己方的士氣[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020020"
+hair = "#385917"
+face = "#FDC0A1"
+iris = "#60B190"
+skin = "#F6BB9F"

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tahk"  # Tahk
+
+[edit.moves]
+who01070 = 12  # Decoy Deploy
+whd00970 = 19  # Fractal Repeller
+whd00200 = 38  # Mega Quake
+whs01540 = 54  # Ballista Barrage
+
+[[edit.cards]]
+id = "c05023080"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 246, technique = 267, pressure = 234, physical = 200, intelligence = 263, agility = 186, freedom = 101 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023080"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tahk: Hillside Trap
+[[edit.embed.add]]
+id = "c05023080_hillside_trap"
+blocks = ["cs_zone_own_half", "cs_stat_team_pressure_2", "cs_card_c05023080"]
+icon = "VictoryRoadDeluxe.passive_pressure_team_zone"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023080"
+passive = "c05023080_hillside_trap"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023080"
+passive = "signature_c05023080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hillside Trap[C]\\nIn his own half: pressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Trampa de ladera[C]\\nEn su campo: presión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Piège du versant[C]\\nDans son camp : pression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Falle am Hang[C]\\nIn der eigenen Hälfte:\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Trappola del pendio[C]\\nNella propria metà campo:\\npressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Armadilha da encosta[C]\\nNo seu meio-campo: pressão [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]斜面の罠[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]山坡陷阱[C]\\n在己方半场：全队逼抢[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]山坡陷阱[C]\\n在己方半場：全隊逼搶[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023080"
+hair = "#FE8345"
+face = "#DAC6A8"
+iris = "#FFE38F"
+skin = "#DAC6A8"

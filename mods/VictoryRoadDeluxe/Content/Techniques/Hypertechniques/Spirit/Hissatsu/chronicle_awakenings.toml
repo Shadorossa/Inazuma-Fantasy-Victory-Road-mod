@@ -1,0 +1,61 @@
+type = "VRFW.Hissatsu"
+read_order = "Spirit"
+schema = 3
+# The awakenings the game plays only in Chronicle scripted matches (owner 2026-12-03): aura_skill_config rows of aura
+# type 5 with no manual, played by scenario_soccer_demo_config with the game's awakening scene and their own telop
+# (menu/220_img/telop_waza/aura_power_<key>). Here they are normal awakenings: a manual (`manual = true`, a copy of the
+# first awakening manual), the «awakenings» shop row waiting to be earned, the Spirit and Mix slots; the game's effects
+# rows are kept as they are.
+
+# Mejora de cápsula / Ampoule Enhancement: Simeon Ayp (c05023300) in the Chronicle match against Ragnah
+# (fbtl_cro05_190_010, demo dev_cro05_190_010_enemy_04). Anyone may equip it (owner 2026-12-03).
+[[VRFW.HissatsuAura]]
+aura = "wap09003"
+manual = true
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+
+[VRFW.HissatsuAura.text.ja]
+description = "アンプルの力で肉体を強化し、\n眠っていた力を目覚めさせる。"
+[VRFW.HissatsuAura.text.en]
+description = "An ampoule floods the body with power,\nawakening a strength that lay dormant."
+[VRFW.HissatsuAura.text.es]
+description = "Una cápsula inunda su cuerpo de energía\ny despierta un poder que dormía."
+[VRFW.HissatsuAura.text.fr]
+description = "Une fiole emplit le corps d'énergie\net éveille une force endormie."
+[VRFW.HissatsuAura.text.de]
+description = "Eine Ampulle durchflutet den Körper mit Kraft\nund weckt eine schlummernde Stärke."
+[VRFW.HissatsuAura.text.it]
+description = "Una capsula riempie il corpo di energia\ne risveglia un potere sopito."
+[VRFW.HissatsuAura.text.pt]
+description = "Uma ampola enche o corpo de energia\ne desperta uma força adormecida."
+[VRFW.HissatsuAura.text.zh_hans]
+description = "以安瓿之力强化肉体，\n唤醒沉睡的力量。"
+[VRFW.HissatsuAura.text.zh_hant]
+description = "以安瓿之力強化肉體，\n喚醒沉睡的力量。"
+
+# Espíritu Miximax / Spirit Miximax: Mike (c05020510) against Protocol Omega (fbtl_cro05_050_010, fbtl_cro05_070_010).
+# Only a card with an ideal miximax may equip it; on activation he takes one of his ideal miximax at random
+# (Features/ideal_miximax.toml, owner 2026-12-03).
+[[VRFW.HissatsuAura]]
+aura = "wap09002"
+manual = true
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+
+[VRFW.HissatsuAura.text.ja]
+description = "ミキシマックスの相棒の魂が宿り、\n二人の力がひとつになって目覚める。"
+[VRFW.HissatsuAura.text.en]
+description = "The spirit of his Mix-Max partner dwells in him,\nand their two strengths awaken as one."
+[VRFW.HissatsuAura.text.es]
+description = "El espíritu de su compañero de Miximax\nlo habita y ambas fuerzas despiertan en una."
+[VRFW.HissatsuAura.text.fr]
+description = "L'esprit de son partenaire Mixi Max l'habite\net leurs deux forces s'éveillent en une seule."
+[VRFW.HissatsuAura.text.de]
+description = "Der Geist seines Mixi-Max-Partners wohnt in ihm,\nund ihre beiden Kräfte erwachen als eine."
+[VRFW.HissatsuAura.text.it]
+description = "Lo spirito del suo compagno di Miximax lo abita\ne le loro due forze si risvegliano in una."
+[VRFW.HissatsuAura.text.pt]
+description = "O espírito do seu parceiro de Miximax habita nele\ne as duas forças despertam como uma."
+[VRFW.HissatsuAura.text.zh_hans]
+description = "融合化身搭档的灵魂寄宿其身，\n两人的力量合而为一并觉醒。"
+[VRFW.HissatsuAura.text.zh_hant]
+description = "融合化身搭檔的靈魂寄宿其身，\n兩人的力量合而為一並覺醒。"

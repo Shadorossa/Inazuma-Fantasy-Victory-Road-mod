@@ -1,0 +1,129 @@
+type = "VRFW.Effect"
+schema = 1
+# The penguins and the effect object of Penguin the Drill Hand's cut-ins (Animations/penguin_drill_hand.toml), built
+# from the owner-approved preview (v10) by package.py in D:/agents/penguinhand; frozen built assets beside this file
+# (`_frozen_assets.tsv` beside the files (family `penguin_drill_hand`)):
+# - drill_penguins/: the penguins' motion in every cut: Penguin the Hand's choreography, a dive roll, the penguins
+#   growing into drills that spin about their long axis (the drill tip out of the head);
+# - ev63811200/: the hand's effect object ev63011200 with a steady purple jet behind each penguin and its white flash
+#   lowered;
+# - the penguins' model is the drill penguin of Penguin Volley (Models/ev63_81120, Characters/MoveModels/move_models.toml).
+
+[[VRFW.Game.File]]
+folder = "ev63811200"
+game_path = "effect/event/ev63/ev63811200"
+
+[[VRFW.Game.File]]
+folder = "drill_penguins"
+game_path = "event/ev63/ev63_81120/ev63_81120_drill"
+
+# ---- ev63_81120 (success)
+# The event loads the hand's effect object as its own copy.
+[[VRFW.EffectEventCommand]]
+event = "ev63_81120"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63011200"]
+set = ["ev63011200", "common/effect/event/ev63/ev63811200/ev63811200.objbin"]
+
+# The penguin prop is the drill penguin model.
+[[VRFW.EffectEventCommand]]
+event = "ev63_81120"
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_01120_s00_p<VARIATION>"]
+set = ["ev63_01120_s00_p<VARIATION>", "ev63_81120"]
+
+# The penguins' motion comes from drill_penguins/ in every cut.
+[[VRFW.EffectEventCommand]]
+event = "ev63_81120"
+list = "evt"
+command = "CMD_D552FA5D"  # LOAD_ACTOR_MOTION
+args = ["ev63_01120_s00_p<VARIATION>"]
+set = ["ev63_01120_s00_p<VARIATION>", "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81120"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0010"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0010", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81120"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0020"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0020", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81120"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0030"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0030", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81120"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0040"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0040", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+# ---- ev63_81121 (fail)
+# The event loads the hand's effect object as its own copy.
+[[VRFW.EffectEventCommand]]
+event = "ev63_81121"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63011200"]
+set = ["ev63011200", "common/effect/event/ev63/ev63811200/ev63811200.objbin"]
+
+# The penguin prop is the drill penguin model.
+[[VRFW.EffectEventCommand]]
+event = "ev63_81121"
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_01120_s00_p<VARIATION>"]
+set = ["ev63_01120_s00_p<VARIATION>", "ev63_81120"]
+
+# The penguins' motion comes from drill_penguins/ in every cut.
+[[VRFW.EffectEventCommand]]
+event = "ev63_81121"
+list = "evt"
+command = "CMD_D552FA5D"  # LOAD_ACTOR_MOTION
+args = ["ev63_01120_s00_p<VARIATION>"]
+set = ["ev63_01120_s00_p<VARIATION>", "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81121"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0010"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0010", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81121"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0020"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0020", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81121"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0030"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0030", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81121"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0040"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0040", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81121"
+list = "evt"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM (flags 272, 0, 0 as the base event plays the penguins)
+args = ["ev63_01120_s00_p<VARIATION>", "c0050"]
+set = ["ev63_01120_s00_p<VARIATION>", "c0050", 272, 0, 0, "common/event/ev63/ev63_81120/ev63_81120_drill/ev63_81120_<CHARA>_<CUT>.g4pk"]

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "harald_monet"  # Harald Monet
+
+[edit.moves]
+who00850 = 13  # Athena's Anthem
+who00290 = 20  # Aurora Dribble
+who00480 = 30  # Field of Force
+whs01380 = 38  # Prime Legend
+
+[[edit.cards]]
+id = "c11150130"  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 277, control = 246, technique = 281, pressure = 200, physical = 197, intelligence = 246, agility = 173, freedom = 138 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11150130"
+tags = ["divine", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11150130_tactical_eye"
+blocks = ["ievr_b_stat_team_intelligence_2", "ievr_b_card_c11150130"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11150130"
+passive = "c11150130_tactical_eye"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11150130"
+passive = "signature_c11150130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11150130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tactical Eye[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ojo táctico[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Œil tactique[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Taktisches Auge[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Occhio tattico[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Olho tático[C]\\nInteligência [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]戦術眼[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]战术之眼[C]\\n全队智慧[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]戰術之眼[C]\\n全隊智慧[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150130"
+hair = "#D6C6E3"
+face = "#FFDCC9"
+iris = "#3F1138"
+skin = "#FFDCC9"

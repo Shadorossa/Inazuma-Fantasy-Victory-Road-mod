@@ -1,0 +1,31 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Royal Academy's BATALLA LEGENDARIA line-up (free_match.toml): the retail team with Joseph King in goal. Joseph (his only
+# Ares card) swaps places with Grotley Bogwash, the retail starting goalkeeper, who takes King's bench place (slot 11).
+# Rows swap whole (card, row id, loadout, number); nobody is the captain in this team's rows. The retail row is not touched.
+[[add]]
+based_on = "tm_cro_ares_0500"  # Royal Academy
+key = "evt_te_894828"
+
+[[edit]]
+id = "VictoryRoadDeluxe.fm_royal_academy_ares_legendary"
+
+[[edit.member]]
+patch = true
+card = "c07070010"
+loadout = "victoryroaddeluxe_fm_royal_academy_ares_legendary_loadout"
+number = 1
+
+[[edit.member]]
+slot = 11
+patch = true
+card = "c07070130"
+loadout = "victoryroaddeluxe_fm_royal_academy_ares_legendary_loadout_2"
+number = 18

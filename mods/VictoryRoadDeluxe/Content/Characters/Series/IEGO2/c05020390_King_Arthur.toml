@@ -1,0 +1,103 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "king_arthur"  # King Arthur
+
+[edit.moves]
+who01030 = 15  # Sword of the King
+whs00030 = 25  # Fire Tornado
+whs01070 = 70  # Odin Sword
+who00830 = 75  # Fugue Wave
+
+[[edit.cards]]
+id = "c05020390"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 298, control = 255, technique = 234, pressure = 230, physical = 185, intelligence = 244, agility = 173, freedom = 105 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020390"
+tags = ["noble", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# King Arthur: Excalibur's Legacy (owner 2026-12-05): Sword of the King (who01030) and Excalibur (whs00970, and its SD
+# copy Excalibur (White Rose)) +10 % power for every «Noble» or «Divine» player of his team, himself included.
+[[edit.embed.add]]
+id = "c05020390_excaliburs_legacy"
+blocks = ["c05020390_move_royal_swords", "c05020390_noble_divine_power_10", "c05020390_card_signature"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020390"
+passive = "c05020390_excaliburs_legacy"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# the move used is Sword of the King or Excalibur
+[[edit.embed.VRFW.Move]]
+id = "c05020390_move_royal_swords"
+moves = ["who01030", "whs00970", "VictoryRoadDeluxe.excalibur_white_rose"]
+
+# a player with the «Noble» or the «Divine» archetype tag
+[[edit.embed.VRFW.Trait]]
+id = "c05020390_trait_noble_divine"
+tags = ["noble", "divine"]
+
+# +10 % power for the «Noble» / «Divine» players of his team (himself too)
+[[edit.embed.VRFW.TechniquePower]]
+id = "c05020390_noble_divine_power_10"
+value = 10
+target = "team"
+mode = "percent"
+trait = "c05020390_trait_noble_divine"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c05020390_card_signature"
+passive = "signature_c05020390"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020390"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Excalibur's Legacy[C]\\nPower of [CR]Sword of the King[C] and [CR]Excalibur[C] [CPASSIVE01]+10%[C]\\nfor «Noble» and «Divine» players of his team"
+description.es = "[CPASSIVE01]Legado de Excalibur[C]\nPoder de [CR]Espada real[C] y [CR]Excalibur[C] [CPASSIVE01]+10 %[C]\npara los jugadores «Noble» y «Divino» de su equipo"
+description.fr = "[CPASSIVE01]Héritage d'Excalibur[C]\nPuissance de [CR]Épée du roi[C] et d'[CR]Excalibur[C] [CPASSIVE01]+10 %[C]\npour les joueurs «Noble» et «Divin» de son équipe"
+description.de = "[CPASSIVE01]Excaliburs Vermächtnis[C]\nStärke von [CR]Königsklinge[C] und [CR]Excalibur[C] [CPASSIVE01]+10 %[C]\nfür «Adel»- und «Göttlich»-Spieler seines Teams"
+description.it = "[CPASSIVE01]Eredità di Excalibur[C]\nPotenza di [CR]Spada Reale[C] ed [CR]Excalibur[C] [CPASSIVE01]+10%[C]\nper i giocatori «Nobile» e «Divino» della sua squadra"
+description.pt = "[CPASSIVE01]Legado de Excalibur[C]\nPoder de [CR]Espada Real[C] e [CR]Excalibur[C] [CPASSIVE01]+10%[C]\npara os jogadores «Nobre» e «Divino» do seu time"
+description.ja = "[CPASSIVE01]エクスカリバーの遺産[C]\n自チームの「貴族」「神」の選手の\n[CR]王の剣[C]と[CR]エクスカリバー[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]王者之剑的遗产[C]\n己方「贵族」「神圣」球员的[CR]王之剑[C]和[CR]王者之剑[C]\n威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]誓約勝利之劍的遺產[C]\n己方「貴族」「神聖」球員的[CR]王之劍[C]和[CR]誓約勝利之劍[C]\n威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020390"
+hair = "#C0B894"
+face = "#FFE1B2"
+iris = "#816F7B"
+skin = "#FFE1B2"

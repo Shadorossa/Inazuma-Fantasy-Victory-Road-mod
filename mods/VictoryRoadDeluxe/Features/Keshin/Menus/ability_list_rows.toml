@@ -1,0 +1,51 @@
+type = "VRFW.Menu"
+# The «Habilidades» move list (ability_list_menu, both of its scripts: the screen and the skill board's picker) shows 18
+# rows instead of 9 (owner 2026-12-05: 17; 2026-12-06: the type section up and one row more). The list is drawn narrow
+# at 0.66 on every tab and one row higher (graft victoryroaddeluxe_keshin_skill_model, aura_list_layout.lua, [layout]),
+# so the 18 rows reach down to the button guide.
+# * The list layout team05_03_vrd_ability18.g4pkm is the retail team05_03 with nine more row joints after _list10
+#   (_list11 .. _list19), at the retail pitch (68), and the scissor / scroll bar grown by the added rows (1226); built once
+#   from the retail layout (same method as BasicQOL's free match list, team05_03_evt_fm10) and frozen in Menus/AbilityListRows (with the builder notes in docs/mods/victoryroaddeluxe-keshin-skill-model.md).
+# * Navigation, scrolling, the scroll bar, the cursor and the focus stay native: mViewNum is the view, mLocatorNum the
+#   row locators (view + one above + one below), the row layer and its «new» mark one instance per locator.
+# * The object names the retail atlas team05_03.g4tx with a Texture row (the copy's stem has no atlas of its own; without
+#   it the scroll bar is not drawn, BasicQOL docs).
+schema = 2
+
+[[VRFW.MenuObjectSet]]
+object = "team05_03_ability_list"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team05/team05_03/team05_03.g4pkm" }, values = { 1 = "common/menu/102_team/team05/team05_03/team05_03_vrd_ability18.g4pkm" } },
+    { parameter = "mViewNum", values = { 1 = 18 } },
+    { parameter = "mLocatorNum", values = { 1 = 20 } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team05/team05_03/team05_03.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team05/team05_03/team05_03_vrd_ability18.g4pkm" } } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "team08_02_ability_list_item"
+count = 20
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "cmn01_10_new_icon"
+count = 20
+
+# The move badge slots ride the rows one instance per row instance (VRFW Features/MenuEngine/Menus/MoveBadges/
+# move_badge_slots.toml, 11 for the retail list): one per row locator here too, or rows 12-20 draw no badge.
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "vrfw_badge_slot1_list"
+count = 20
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "vrfw_badge_slot2_list"
+count = 20
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "vrfw_badge_slot3_list"
+count = 20

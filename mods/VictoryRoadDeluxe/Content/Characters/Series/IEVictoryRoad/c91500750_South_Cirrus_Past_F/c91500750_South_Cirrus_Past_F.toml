@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_419"  # index number 419, retail row c11500750
+template = "stan_proud"
+icon = "c11500750"
+row = "c91500750"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_44"
+short_name_text = "VictoryRoadDeluxe.chara_face_44"
+upper_name_text = "VictoryRoadDeluxe.chara_face_44"
+model = "c11500750"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_419_card"
+from = "c01000010_5"
+rank = 3
+element = "mountain"
+position = "gk"
+sub_position = "gk"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500750"  # npc_face_419
+hair = "#474364"
+face = "#F2C5A6"
+iris = "#4BA3DB"
+skin = "#F2C5A6"
+zones = { face = "c11500750_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_44"
+text.en = "South Cirrus (Past) F"
+text.es = "South Cirrus (pasado) F"
+text.fr = "Nagumohara (passé) F"
+text.de = "South Cirrus (früher) F"
+text.it = "South Cirrus (passato) F"
+text.pt = "Nagumohara (passado) F"
+text.ja = "[過去/かこ]の[南雲原/なぐもはら]Ｆ"
+text.zh_hans = "过去的南云原F"
+text.zh_hant = "過去的南雲原F"
+
+# South Cirrus Past F: own stats and own passive Southern Bulwark (owner 2026-12-03): with a mountain teammate: his catch power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_419"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_419_card"
+growth = "normal"
+stats = { kick = 239, control = 216, technique = 155, pressure = 209, physical = 266, intelligence = 228, agility = 269, freedom = 139 }  # own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 pressure, -8 kick, -8 technique)
+
+[edit.passive]
+id = "southern_bulwark"
+name.en = "Southern Bulwark"
+name.es = "Baluarte del sur"
+name.fr = "Rempart du Sud"
+name.de = "Bollwerk des Südens"
+name.it = "Baluardo del sud"
+name.pt = "Baluarte do sul"
+name.ja = "南の砦"
+name.zh_hans = "南方堡垒"
+name.zh_hant = "南方堡壘"
+icon = "VictoryRoadDeluxe.passive_catch_self_present"
+when = "with:mountain"
+catch_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_419"
+tags = ["wall", "veteran"]

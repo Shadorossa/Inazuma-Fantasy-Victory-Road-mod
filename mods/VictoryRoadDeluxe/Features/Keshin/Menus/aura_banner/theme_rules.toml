@@ -1,0 +1,16 @@
+type = "VRFW.Menu.ThemeRule"
+schema = 1
+theme = "dark"
+
+# The hyper-technique cards' name bands keep the game's colours in the dark theme (owner 2026-12-06: «El shader del
+# modo oscuro no debe afectar a las tarjetas de tótems o keshins de viento»). The rounded bands (image.toml beside this
+# file: fs / fsa / soul / mixi / mode / power / kizuna, one per element) live in the mod's own atlas under
+# dx11/menu/102_team, a folder the theme includes, so no rule named them and their sprites were classified from their
+# pixels (`auto`): the pale wind bands (01) read as panels and were darkened. The retail bands they replace are kept by
+# the theme's own rules (VRFW Features/MenuEngine/Menus/themes.toml, `fs_base0*` ... in team00_30), as every element
+# art is (docs/internal/types/theme.md, «Element textures keep their colours»); the same rule by atlas identity for
+# the own atlas: every sprite of it is kept, whatever its colour.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "*"
+class = "keep"
+file = "victoryroaddeluxe_own/victoryroaddeluxe_aura_banner"

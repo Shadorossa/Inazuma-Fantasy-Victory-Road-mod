@@ -1,0 +1,24 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Blue Stardust (Halloween) (Hissatsu/blue_stardust_halloween.toml): ev61861450, Fulgor fugaz's
+# ev61014500 in the Inazuma Eleven SD Halloween move's night (171211603, clip 1211603, against the SD base move
+# 171210100, clip 1210103), a frozen built asset beside this file listed in
+# `_frozen_assets.tsv` beside the files (family `blue_stardust_halloween`) (scratch side: D:/agents/bluestardust/
+# build_halloween.py and make_object.py, owner-approved preview v2). Fulgor fugaz's meshes, clips and timing are kept.
+# Colours: the stars take the SD star change (blue to green), the ground the SD ground tint, the sky dome the SD moon's
+# hue; textures, material and vertex colours and the particle textures under own names. Added while the sky dome shows:
+# the SD moon, high and low SD clouds, and the SD bat flock (the SD bat mesh with its eight wing planes and wing-plane
+# curves, the SD flock's places and the SD camera's view of each bat) flying an arc across the upper sky, fixed to the
+# event camera, behind the moon and the low clouds. The object's particle file is its own (its textures renamed).
+
+[[VRFW.Game.File]]
+folder = "ev61861450"
+game_path = "effect/event/ev61/ev61861450"
+
+# The event loads it in place of Fulgor fugaz's object.
+[[VRFW.EffectEventCommand]]
+event = "ev61_86145"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev61014500"]
+set = ["ev61014500", "common/effect/event/ev61/ev61861450/ev61861450.objbin"]

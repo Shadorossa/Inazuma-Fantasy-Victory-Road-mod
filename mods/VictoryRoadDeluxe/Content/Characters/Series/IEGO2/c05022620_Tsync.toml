@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05022620"  # Tsync
+moves = [
+  { move = "whd00820", level = 6 },                         # Slice and Dice
+  { move = "who01160", level = 19 },                        # Burning Bomb
+  { move = "who00670", level = 21 },                        # Pyrokinetic
+  { move = "whd00870", level = 57 },                        # Solar Surprise
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wkd00890", level = 43 },                        # wkd00890
+]
+
+[[edit.cards]]
+id = "c05022620"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 138, control = 203, technique = 212, pressure = 254, physical = 201, intelligence = 300, agility = 208, freedom = 152 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05022620"
+tags = ["brain", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tsync: Hearth Aflame
+[[edit.embed.add]]
+id = "c05022620_hearth_aflame"
+blocks = ["cs_count_own_group_team_max4", "cs_stat_self_technique_2", "cs_card_c05022620"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05022620"
+passive = "c05022620_hearth_aflame"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05022620"
+passive = "signature_c05022620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05022620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hearth Aflame[C]\\nPer teammate from the [CPASSIVE01]Ragnah[C] or [CPASSIVE01]Zan[C] group on the pitch:\\ntechnique [CPASSIVE01]+2%[C] (max 4)"
+description.es = "[CPASSIVE01]Hogar encendido[C]\\nPor cada compañero del grupo del [CPASSIVE01]Ragnah[C] o [CPASSIVE01]Zan[C] en el campo:\\ntécnica [CPASSIVE01]+2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Foyer embrasé[C]\\nPar coéquipier du groupe [CPASSIVE01]Ragna[C] ou [CPASSIVE01]Zan[C] sur le terrain :\\ntechnique [CPASSIVE01]+2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Entfachter Herd[C]\\nPro Mitspieler aus der Gruppe [CPASSIVE01]Ragna[C] oder [CPASSIVE01]Zan[C] auf dem Platz:\\nTechnik [CPASSIVE01]+2 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Focolare acceso[C]\\nPer ogni compagno del gruppo [CPASSIVE01]Lagoon[C] o [CPASSIVE01]Team Zan[C] in campo:\\ntecnica [CPASSIVE01]+2%[C] (max 4)"
+description.pt = "[CPASSIVE01]Lar em chamas[C]\\nPor cada colega do grupo [CPASSIVE01]Ragna[C] ou [CPASSIVE01]Time Zan[C] em campo:\\ntécnica [CPASSIVE01]+2%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]燃える炉[C]\\nピッチ上の[CPASSIVE01]ザ・ラグーン[C]か[CPASSIVE01]ザン[C]系の味方1人につき：\\nテクニック[CPASSIVE01]+2％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]炉火正旺[C]\\n场上每有1名[CPASSIVE01]拉古那尔队[C]或[CPASSIVE01]扎队[C]系的队友：技术[CPASSIVE01]+2%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]爐火正旺[C]\\n場上每有1名[CPASSIVE01]拉古那爾隊[C]或[CPASSIVE01]扎隊[C]系的隊友：技術[CPASSIVE01]+2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022620"
+hair = "#FF6A46"
+face = "#F1B67C"
+iris = "#DF3207"
+skin = "#F1B67A"

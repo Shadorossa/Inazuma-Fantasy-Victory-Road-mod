@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_012"  # index number 12, retail row c11500980
+template = "stan_proud"
+icon = "c11500980"
+row = "c91500980"
+voice = "none"
+
+[add.base_row]
+name_text = 0x9A859FCF
+short_name_text = 0
+upper_name_text = 0
+model = "c11500980"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_012_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500980"  # npc_face_012
+hair = "#E1BE63"
+face = "#FFD4C3"
+iris = "#658281"
+skin = "#FFD4C3"
+zones = { face = "c11500980_face.png" }
+
+# Bubbly Foreign Reporter: own stats and own passive Scoop Chaser (owner 2026-12-03): with a wind teammate: his move speed +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_012"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_012_card"
+growth = "normal"
+stats = { kick = 232, control = 244, technique = 252, pressure = 204, physical = 159, intelligence = 242, agility = 193, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 agility, +8 intelligence, -8 physical, -8 kick)
+
+[edit.passive]
+id = "scoop_chaser"
+name.en = "Scoop Chaser"
+name.es = "A por la exclusiva"
+name.fr = "Chasseuse de scoops"
+name.de = "Jagd nach der Story"
+name.it = "Caccia allo scoop"
+name.pt = "Atrás do furo"
+name.ja = "スクープ追跡"
+name.zh_hans = "追逐独家"
+name.zh_hant = "追逐獨家"
+icon = "VictoryRoadDeluxe.passive_speed_self_present"
+when = "with:wind"
+move_speed = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_012"
+tags = ["speedster"]

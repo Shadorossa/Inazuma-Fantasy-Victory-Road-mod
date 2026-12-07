@@ -1,0 +1,21 @@
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+# The Gryphbang soul (aura type 3) of the Spirit slot: its SP at every level, its level-up cost group and its 6 reel
+# slots (fields: Framework/Schemas/souls.toml), and its menu loop: the menus' 3D preview plays the `menu_std01`
+# clip of its Galaxy pack (Menus/Loops/galaxy_aura_packs/galaxy_a000310.g4pk) on its model.
+
+[[add]]
+id = "wso000310"  # Gryphbang
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+sp = [110, 130, 150, 180, 250]
+level_costs = "medium"
+roulette = ["super_dash:3", "invincible:3", "miss", "dribble_up:2", "miss", "miss"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "a000310"
+model = "a000310"
+auras = ["wso000310"]

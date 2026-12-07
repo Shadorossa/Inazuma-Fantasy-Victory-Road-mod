@@ -1,0 +1,17 @@
+type = "VRFW.Game.Table"
+if_option = "beta_passing"
+schema = 1
+game_path = "action/chara_act_soccer_cfg.1.02.80.00"
+
+# Beta passing (docs/research/beta-pass-cooldown.md): the PASS action (BASE_ACT_INFO -119195248, its motion list is the
+# 26th BASE_ACT_INFO_CHR_MOT list, at = 25) picks its kick motion by conditions. Retail plays the 36-frame shot motion
+# 戦1シュート1 (686037898) for the pass tier [19, 20]; the beta never used a shot motion for a field pass (only 戦1パス1,
+# 24 frames, and 戦1パス2, 30 frames). This variant plays 戦1パス2 instead, as retail already does for the tier [19, 10].
+# The set-piece variant (row 11) stays retail.
+[[list]]
+name = "BASE_ACT_INFO_CHR_MOT"
+at = 25
+set = [
+  # 戦1パス2 (313362541) and its end key, retail 戦1シュート1 (686037898, end 1326692632)
+  { row = 2, cells = { "#0" = 313362541, END = [592195996] } },
+]

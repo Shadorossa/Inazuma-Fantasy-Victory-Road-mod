@@ -1,0 +1,439 @@
+type = "VRFW.Shop.Merge"
+schema = 1
+
+# The three unified shops (General Store, Training Shop, Special Moves), filled from every game shop's rows by item
+# category and priced in Passion Points by this rule; the engine resolves them at load (docs/framework/shop-merge.md).
+# The game shops lose the rows these shops take, and a game shop left with no visible row opens as the General Store.
+# Game shops by SHOP_INFO id (the game names none of them): 0x4E6077DA, 0x9BE09172 (Vs Shop), 0x471559B5 (BB Market),
+# 0xB13B2BD5 (Kizuna Shop), 0x5B032CEA and 0x66B2F9E6 are the Market's six bars; 0x61245112 and 0x1CF22DA7 are story shops.
+
+[[add]]
+id = "shops"
+story_shops = ["0x61245112", "0x1CF22DA7"]
+hide_spirits = true
+# no shop keeps its spirit rows: no spirit is ever given (Content/Removed), so the Fabled exchange 0x66B2F9E6 (its
+# Market bar opens shop_menu_basara_top; every row is a Fabled spirit) is hidden, its bar leaves the Market and its
+# other openers open the General Store
+# the rows of an item item_config does not have (the game cannot list them) are hidden too
+hide_unknown_items = true
+# a team's away kit (a kit whose key is another kit's key + _20) is not sold: no row, the game shops keep it hidden
+skip_away_kits = true
+extra_items = [
+    "em060317", "em110020", "em110024",
+    # the Fabled Seed is not here: the Challenge Shop sells it (Content/Items/Shops/Challenge/challenge_shop.toml)
+]
+mod_outfits = true
+# every mod's crest with a shop price (`VRFW.Emblem` `shop`) gets a row: the General Store's crest tab
+mod_emblems = true
+exclude_items = [
+    "whk00490", "whk00555",
+    # season and beta trophies (no seasons with the framework on)
+    "coi_object_k01h1001a", "coi_object_k01h1001a_S1", "coi_object_k01h1001b", "coi_object_k01h1001b_S1", "coi_object_k01h1001c", "coi_object_k01h1001c_S1",
+    # only from a DLC pack or a mailbox gift
+    "coi_facility_k01h101", "coi_object_gi801", "coi_object_k01h102", "coi_object_k01h105", "coi_object_kt000020", "coi_object_kt000021",
+]
+# every menu entry of a game shop left with no visible row (mode menus, shortcuts) opens this shop of the merge instead
+redirect_emptied_to = "general_store"
+
+[add.chronicle_rewards]
+kinds = ["EMBLEM"]
+difficulties = [4]
+
+# Every special move a player can obtain gets a row in a category with `learnable = true`, sold by a game shop or not.
+[add.learnable]
+min_rows = 5
+skills = { file = "skill_config", list = "m_skillInfoList", key = "skillIDStr", grade = "power_max", disabled = "isDisablePlayableUntilNextPatch" }
+override_bases = { file = "override_skill_config", list = "m_OverrideSkillInfoList" }
+obtained = [
+    { file = "chara_param", list = "CHARA_PARAM_INFO", columns = [11, 13, 15, 17, 19, 21, 23, 25, 27] },   # a playable spirit's moves
+    { file = "ability_learning_config", list = "ABILITY_LEARNING_BOARD_EFFECT", columns = [0] },          # ability boards
+    { file = "ability_learning_config", list = "ABILITY_LEARNING_SKILL_SET_DATA", columns = [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+    { file = "common_item_table", list = "ITBL_ITEMS", columns = [0] },                                   # item reward tables
+    { file = "soccer_prize_config", list = "ITBL_ITEMS", columns = [0] },                                 # match prizes
+    { file = "trophy_config", list = "TROPHY_REWARD", columns = [0] },                                    # trophy rewards
+    { file = "delivery_config", list = "m_DeliveryContentsDataList", columns = [1, 6] },                  # gifts
+]
+unobtainable = [
+    { reason = "the move of a keshin / armed / soul / miximax command", file = "aura_skill_config", list = "AURA_CMD_INFO", columns = [6] },
+    { reason = "a rival team's move only", file = "team_config", list = "TEAM_MEMBER_SKILL_CONFIG_INFO", columns = [1, 2, 3, 4, 5, 6] },
+]
+
+# The Special Moves shop comes first: the first category that takes an item wins, and its technique books are
+# consumables the General Store would take otherwise.
+[[add.shop]]
+name = "technique_shop"
+name_text = "VictoryRoadDeluxe.technique_shop_name"
+based_on = "0x4E6077DA"
+
+[[add.shop.category]]
+id = "shot"
+kinds = ["SPECIAL_SKILL"]
+skill_kinds = [161]
+key_prefixes = ["wh"]
+sort = "catalog"
+learnable = true
+price_by_power = true
+tab = { order = 10, text = "VictoryRoadDeluxe.technique_shop_tab_shot" }  # one tab of the Special Moves shop
+
+[[add.shop.category]]
+id = "dribble"
+kinds = ["SPECIAL_SKILL"]
+skill_kinds = [162]
+key_prefixes = ["wh"]
+sort = "catalog"
+learnable = true
+price_by_power = true
+tab = { order = 20, text = "VictoryRoadDeluxe.technique_shop_tab_dribble" }  # one tab of the Special Moves shop
+
+[[add.shop.category]]
+id = "block"
+kinds = ["SPECIAL_SKILL"]
+skill_kinds = [163]
+key_prefixes = ["wh"]
+sort = "catalog"
+learnable = true
+price_by_power = true
+tab = { order = 30, text = "VictoryRoadDeluxe.technique_shop_tab_block" }  # one tab of the Special Moves shop
+
+[[add.shop.category]]
+id = "catch"
+kinds = ["SPECIAL_SKILL"]
+skill_kinds = [164]
+key_prefixes = ["wh"]
+sort = "catalog"
+learnable = true
+price_by_power = true
+tab = { order = 40, text = "VictoryRoadDeluxe.technique_shop_tab_catch" }  # one tab of the Special Moves shop
+
+[[add.shop.category]]
+# the game's real skills (the grey rh* moves; owner 2026-12-04: sold in this shop and in the story special move shops):
+# each lists in its type's tab (shot, dribble, block, catch) after the special moves, priced by power; the story
+# shops Magic Moves (0x9FF96C65 shopping centre, 0xE8FE5CF3 Odaiba) sell the same rows at the same price, and the
+# story training shop 0x1CF22DA7 already sells them in the game
+id = "real_skills"
+kinds = ["SPECIAL_SKILL"]
+skill_kinds = [161, 162, 163, 164]
+key_prefixes = ["rh"]
+sort = "catalog"
+learnable = true
+price_by_power = true
+also_sold_in = ["0x9FF96C65", "0xE8FE5CF3"]
+
+[[add.shop.category]]
+# the Talents' manuals (their own item sub-kind, Talents/Items/SubKinds): a tab of their own, with the move
+# lists' Talents star icon (Content/Techniques/Skills/Images/talent_tab) since the catalog of tab sub-kinds does not name them
+id = "talents"
+kinds = ["SPECIAL_SKILL"]
+skill_kinds = ["VictoryRoadDeluxe.talent_manual"]
+sort = "catalog"
+learnable = true
+tab = { order = 45, text = "VictoryRoadDeluxe.talents_tab", split = 16, icon = "VictoryRoadDeluxe.talent_tab" }
+# every Talent costs 30, the X Talents 45 (docs/plans/mods/shop-economy.md): the rows the Talents add with [[edit]]
+# take this price at the shop build (docs/framework/shop-merge.md §3 «Category prices at the shop build»)
+price = 30
+prices = { "VictoryRoadDeluxe.anti_spirit_x" = 45, "VictoryRoadDeluxe.spirit_breaker_x" = 45 }
+
+[[add.shop.category]]
+# the special move upgrade book and the Ultimate Evolution Notebook (the TechniqueBooks part adds them as extra items);
+# they list in the game's consumables tab of the shop, which has its own title
+id = "technique_books"
+kinds = ["CONSUME"]
+key_prefixes = ["abl_000001", "VictoryRoadDeluxe.ultimate_evolution_manual"]
+sort = "catalog"
+# the upgrade book is a game shop row (Kizuna Shop, Vs Shop, 0xAF9EA088), so its price is this category's: three times
+# the 3 Passion Points its game cost converted to (owner 2026-11-30); the Ultimate Evolution Notebook, sold in this
+# shop alone, costs 500 (owner 2026-12-07)
+prices = { abl_000001 = 9, "VictoryRoadDeluxe.ultimate_evolution_manual" = 500 }
+
+[[add.shop]]
+name = "general_store"
+name_text = "VictoryRoadDeluxe.general_store_name"
+based_on = "0xB13B2BD5"  # Kizuna Shop
+
+[[add.shop.category]]
+id = "outfits"
+kinds = ["COSTUME"]
+include_story = true
+sort = "catalog"  # a mod outfit has no catalog number: first
+story_no_condition = true
+min_price = 28
+
+[[add.shop.category]]
+id = "tickets_kizuna"  # Kizuna area tickets and the town expansion pass
+kinds = ["IMPORTANT"]
+key_prefixes = ["gd11"]
+include_story = true
+
+[[add.shop.category]]
+id = "tickets_stadium"
+kinds = ["IMPORTANT"]
+key_prefixes = ["gd12"]
+include_story = true
+sort = "catalog"
+
+[[add.shop.category]]
+id = "tickets_other"  # every other key item a shop sells
+kinds = ["IMPORTANT"]
+include_story = true
+
+[[add.shop.category]]
+id = "consumables"
+kinds = ["CONSUME"]
+sort = "catalog"
+prices = { ex0001 = 15, ex0002 = 65, ex0003 = 120 }  # the three orbs (owner 2026-12-05)
+price_by_contents = true  # a box item (a Victory crate) costs its expected contents: [price.contents]
+
+[[add.shop.category]]
+id = "name_plates"
+kinds = ["NAME_PLATE"]
+sort = "catalog"
+sell_all = true  # every plate a retail reward table gives, at the median price of the section
+# trophy rewards and item lotteries; a plate only a tournament season gives, or no table at all, is not sold
+sell_all_given_by = [
+    { file = "trophy_config", list = "TROPHY_REWARD", columns = [0] },
+    { file = "common_item_table", list = "ITBL_ITEMS", columns = [0] },
+]
+
+[[add.shop.category]]
+id = "kits"  # team kits sold in shops
+kinds = ["FASHION"]
+include_story = true
+sort = "team"
+
+[[add.shop.category]]
+id = "emblems"  # team emblems (crests)
+kinds = ["EMBLEM"]
+include_story = true
+sort = "team"
+
+[[add.shop.category]]
+id = "kizuna_decorations"  # Kizuna town objects, facilities and animals
+kinds = ["CRAFT_OBJ", "ANIMAL"]
+include_story = true
+sort = "catalog"
+sell_all = true  # every item of these kinds, sold by a retail shop or not (median price of the section)
+
+[[add.shop.category]]
+id = "stickers"  # decorative stickers
+kinds = ["KIZUNA_LINK"]
+include_story = true
+sort = "name"  # natural order of the name: Sticker 2 before Sticker 10
+sell_all = true  # every item of these kinds, sold by a retail shop or not (median price of the section)
+
+[[add.shop.category]]
+id = "titles"
+kinds = ["TITLE"]
+sort = "catalog"
+sell_all = true  # every item of these kinds, sold by a retail shop or not (median price of the section)
+
+[[add.shop]]
+name = "training_shop"
+name_text = "VictoryRoadDeluxe.training_shop_name"
+based_on = "0x9BE09172"  # Vs Shop
+
+[[add.shop.category]]
+id = "boots"
+kinds = ["SHOES"]
+sort = "catalog"
+price_by_stats = true  # [price.stats]: the game's and the mods' equipment on one curve
+min_price = 3
+
+[[add.shop.category]]
+id = "bracelets"  # bracelets and gloves
+kinds = ["MISANGA"]
+sort = "catalog"
+price_by_stats = true  # [price.stats]: the game's and the mods' equipment on one curve
+min_price = 3
+
+[[add.shop.category]]
+id = "pendants"
+kinds = ["ACCESSORY"]
+sort = "catalog"
+price_by_stats = true  # [price.stats]: the game's and the mods' equipment on one curve
+min_price = 3
+
+[[add.shop.category]]
+id = "specials"  # the special equipment slot
+kinds = ["SPECIAL"]
+sort = "catalog"
+price_by_stats = true  # [price.stats]: the game's and the mods' equipment on one curve
+min_price = 3
+
+[[add.shop.category]]
+id = "tactics"  # special tactics
+kinds = ["SPECIAL_TACTICS"]
+sort = "catalog"
+include_story = true  # the story training shop rows, with their retail story phase condition
+sell_all = true  # every tactic, sold by a retail shop or not (median price of the section)
+
+[[add.shop.category]]
+id = "synergies"  # synergy items
+kinds = ["SYNERGY_FLAG"]
+sort = "catalog"
+price = 4  # 2 wins (the retail rows convert to 1); the mods' synergies too
+
+[[add.shop.category]]
+id = "moves_keshin_and_others"  # keshin, miximax, soul and keshin tactic moves, and the mode changes (178)
+kinds = ["SPECIAL_SKILL"]
+skill_kinds = [171, 173, 174, 175, 178]
+sort = "skill_type"  # shot / dribble / block / catch (the game's skill category order), then catalog; untyped moves last
+type_from = "wh"  # the type of a move = the skill category of the retail moves sharing its key letter after this prefix
+price = 100  # owner 2026-12-05: keshin, miximax, totems and mode changes
+
+[[add.shop.category]]
+id = "awakenings"  # the awakening moves, last in the shop (a [[VRFW.Unobtainable]] of another mod may leave them out)
+kinds = ["SPECIAL_SKILL"]
+skill_kinds = [176]
+sort = "catalog"
+price = 100  # owner 2026-12-05
+
+# Price: every row is in Passion Points; a game row's currencies are converted by `value` / `rate` and `premium`, times `scale`.
+[add.price]
+currency = "tk_bb000001"
+rate = 10
+scale = 2
+# every game shop that charges items (the story shops too) charges Passion Points alone, its rows priced by this rule
+game_shops = true
+[add.price.power]
+# one anchor per rung of the power ladder (docs/plans/mods/victoryroaddeluxe-power-tiers.md; shop-economy.md §4)
+anchors = [[60, 1], [190, 2], [260, 3], [320, 4], [380, 7], [480, 12], [580, 20], [640, 30], [770, 45], [960, 64], [1600, 100]]
+# equipment (price_by_stats): the price at the item's stat total, calibrated on the retail medians (shop-economy.md §4)
+[add.price.stats]
+anchors = [[5, 3], [20, 5], [40, 8], [70, 13]]
+
+# A box item costs the expected value of one opening, rounded up: the game draws one table of the box by the table's
+# weight, then one entry of that table by the entry's weight (nie.exe v7.2.1 0x11D9220 and 0xE94B50).
+# An entry is worth count x the price of its item in these shops, a currency its `value` / `rate` or `premium`,
+# and nothing when no shop sells it. The tables are priced after the chest drop filters of this mod, alone and with
+# each other mod's: the highest value is the price.
+[add.price.contents]
+boxes = { file = "item_emission_rarity_table_config", items = "m_itemEmissionRarityTableConfigList", tables = "m_itemEmissionRarityTableConfigInfoList" }
+tables = { file = "common_item_table", table = "ITBL_BASE", slice = "ITBL_BASE_REF_ITEMS", entry = "ITBL_ITEMS" }
+
+[add.price.value]
+tk_si000001 = 1
+tk_si000002 = 1
+tk_si000003 = 1
+tk_si000004 = 1
+tk_si000005 = 1
+tk_si000006 = 1
+tk_si000007 = 1
+tk_hr000008 = 1
+tk_hr000001 = 2
+tk_hr000002 = 2
+tk_hr000003 = 2
+tk_hr000004 = 2
+tk_hr000005 = 2
+tk_hr000006 = 2
+tk_hr000007 = 2
+tk_hr000009 = 2
+tk_vi000001 = 3
+tk_vi000002 = 3
+tk_vi000003 = 3
+tk_bb000002 = 3
+tk_bb000003 = 3
+tk_ki000001 = 3
+tk_ki000002 = 3
+tk_ki000003 = 3
+[add.price.premium]
+tk_bb000001 = 1
+tk_tnm000001 = 1
+tk_tnm000002 = 1
+tk_ki000004 = 1
+tk_ki000005 = 1
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "shop_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.general_store_name"
+kind = "noun"
+text.en = "General Store"
+text.es = "Tienda general"
+text.fr = "Boutique générale"
+text.de = "Gemischtwarenladen"
+text.it = "Negozio generale"
+text.pt = "Loja geral"
+text.ja = "よろず屋"
+text.zh_hans = "综合商店"
+text.zh_hant = "綜合商店"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.training_shop_name"
+kind = "noun"
+text.en = "Training Shop"
+text.es = "Tienda de entrenamiento"
+text.fr = "Boutique d'entraînement"
+text.de = "Trainingsladen"
+text.it = "Negozio di allenamento"
+text.pt = "Loja de treino"
+text.ja = "トレーニングショップ"
+text.zh_hans = "训练商店"
+text.zh_hant = "訓練商店"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_name"
+kind = "noun"
+text.en = "Special Moves"
+text.es = "Supertécnicas"
+text.fr = "Techniques spéciales"
+text.de = "Spezialtechniken"
+text.it = "Tecniche speciali"
+text.pt = "Técnicas Especiais"
+text.ja = "必殺技"
+text.zh_hans = "必杀技"
+text.zh_hant = "必殺技"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_tab_shot"
+kind = "noun"
+text.en = "Shot"
+text.es = "Tiro"
+text.fr = "Tir"
+text.de = "Schuss"
+text.it = "Tiro"
+text.pt = "Chute"
+text.ja = "シュート"
+text.zh_hans = "射门"
+text.zh_hant = "射門"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_tab_dribble"
+kind = "noun"
+text.en = "Dribble"
+text.es = "Regate"
+text.fr = "Dribble"
+text.de = "Dribbling"
+text.it = "Dribbling"
+text.pt = "Drible"
+text.ja = "ドリブル"
+text.zh_hans = "盘带"
+text.zh_hant = "盤帶"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_tab_block"
+kind = "noun"
+text.en = "Block"
+text.es = "Bloqueo"
+text.fr = "Défense"
+text.de = "Abwehr"
+text.it = "Difesa"
+text.pt = "Defesa"
+text.ja = "ブロック"
+text.zh_hans = "防守"
+text.zh_hant = "防守"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_tab_catch"
+kind = "noun"
+text.en = "Catch"
+text.es = "Parada"
+text.fr = "Arrêt"
+text.de = "Parade"
+text.it = "Parata"
+text.pt = "Defesa do GR"
+text.ja = "キャッチ"
+text.zh_hans = "扑救"
+text.zh_hant = "撲救"

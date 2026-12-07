@@ -1,0 +1,115 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_11"  # sheet number 11, head c07170010
+template = "stan_proud"
+gender = "female"
+row = "c07170010"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_11"
+short_name_text = "VictoryRoadDeluxe.chara_face_11_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_11_upper"
+model = 0x1A2A9D9E
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_11_card"
+from = "c03031100"
+rank = 3
+element = "fire"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07170010"  # face_11
+hair = "#D85C64"
+face = "#FFDECD"
+iris = "#7D1129"
+skin = "#FFDECD"
+zones = { face = "c07170010_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_11"
+text.en = "Rosalind Rowan"
+text.es = "Rosalind Rowan"
+text.fr = "Rosalind Rowan"
+text.de = "Rosalind Rowan"
+text.it = "Rosalind Rowan"
+text.pt = "Rosalind Rowan"
+text.ja = "[紅林/くればやし] [茜/あかね]"
+text.zh_hans = "红林 茜"
+text.zh_hant = "紅林 茜"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_11_short"
+text.en = "Rosalind"
+text.es = "Rosalind"
+text.fr = "Rosalind"
+text.de = "Rosalind"
+text.it = "Rosalind"
+text.pt = "Rosalind"
+text.ja = "[紅林/くればやし]"
+text.zh_hans = "红林"
+text.zh_hant = "紅林"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_11_upper"
+text.en = "ROSALIND"
+text.es = "ROSALIND"
+text.fr = "ROSALIND"
+text.de = "ROSALIND"
+text.it = "ROSALIND"
+text.pt = "ROSALIND"
+text.ja = "KUREBAYASHI"
+text.zh_hans = "KUREBAYASHI"
+text.zh_hant = "KUREBAYASHI"
+
+# Rosalind Rowan: own stats and own passive Rowan Blaze (owner 2026-12-03): last third of each half: team tension gain +3 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_11"
+
+[[edit.cards]]
+id = "unused_faces_face_11_card"
+growth = "normal"
+stats = { kick = 270, control = 271, technique = 263, pressure = 188, physical = 142, intelligence = 262, agility = 192, freedom = 139 }  # own stats: the VRD stats of its template card c03031100 with its own shift (+8 control, +8 intelligence, -8 physical, -8 pressure)
+
+[edit.passive]
+id = "rowan_blaze"
+name.en = "Rowan Blaze"
+name.es = "Llama de serbal"
+name.fr = "Flamme du sorbier"
+name.de = "Ebereschenglut"
+name.it = "Fiamma del sorbo"
+name.pt = "Chama da sorveira"
+name.ja = "ナナカマドの炎"
+name.zh_hans = "花楸之焰"
+name.zh_hant = "花楸之焰"
+icon = "VictoryRoadDeluxe.passive_tension_gain_team"
+when = "last_third"
+tension_gain = "+3%"
+target = "team"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_11"
+tags = ["brain"]

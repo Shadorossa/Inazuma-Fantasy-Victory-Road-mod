@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ad_k_b"
+
+[edit.moves]
+who00680 = 1  # Log Roll
+who00320 = 15  # Bubble Gum
+whs01640 = 27  # Flying Fish
+whd00800 = 35  # Killer Whale
+
+[[edit.cards]]
+id = "c04000060"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 273, technique = 193, pressure = 170, physical = 198, intelligence = 223, agility = 159, freedom = 129 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000060"
+tags = ["speedster", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04000060_coastal_waves"
+blocks = ["go_count_raimon_rosters_team_max3", "go_techniquepower_self_dribble_5", "go_card_c04000060"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000060"
+passive = "c04000060_coastal_waves"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000060"
+passive = "signature_c04000060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Coastal Waves[C]\\nPer teammate from [CPASSIVE01]Raimon[C] on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Olas de la costa[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Vagues de la côte[C]\\nPar allié de [CPASSIVE01]Raimon[C] sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Küstenwellen[C]\\nPro Mitspieler von [CPASSIVE01]Raimon[C] auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Onde della costa[C]\\nPer ogni alleato di [CPASSIVE01]Raimon[C] in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Ondas da costa[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]海岸の波[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]海岸之浪[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]海岸之浪[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000060"
+hair = "#313445"
+face = "#BB8755"
+iris = "#675348"
+skin = "#BB8755"

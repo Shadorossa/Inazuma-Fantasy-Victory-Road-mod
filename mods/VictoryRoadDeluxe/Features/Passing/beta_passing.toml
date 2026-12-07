@@ -1,0 +1,13 @@
+type = "VRFW.Framework.Param"
+if_option = "beta_passing"
+schema = 1
+
+[edit]
+# The wait before the controlled player can pass after receiving the ball: 0.0 (retail and beta 0.4 s).
+# This is the only place the value is written; the part is read only while the row «beta_passing» is on.
+[edit.game_param.CSoccerGlobalParam]
+ctrlCharaPassWaitTime = 0.0
+
+# The shortest flight time of a zone pass (the fixed pass of zone play): 0.2 s as in the beta (retail 0.7 s).
+[edit.game_param.SoccerZoneGlobalParam]
+minLenFixPassReachTime = 0.2

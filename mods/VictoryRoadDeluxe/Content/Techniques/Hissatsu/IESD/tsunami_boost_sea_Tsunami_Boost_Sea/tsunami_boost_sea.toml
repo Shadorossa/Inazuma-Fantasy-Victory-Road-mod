@@ -1,0 +1,34 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Tsunami Boost (Sea) (Inazuma Eleven SD, ツナミブースト[海], SD move 171125300): Remate tsunami (whs00460, ツナミブースト)
+# in the SD sea move's turquoise water, with its reef and its fish (Effects/tsunami_boost_sea.toml). Its numbers (power,
+# TP, recast, growth) are its base's; its element is the SD sea move's (wind, SD attribute 0, the base's own) and its
+# series (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+
+[[add]]
+id = "tsunami_boost_sea"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "whs00460"
+manual = true
+element = "wind"
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.tsunami_boost_sea"
+name.en = "Tsunami Boost (Sea)"
+name.es = "Remate tsunami (Mar)"
+name.fr = "Tir tsunami (Mer)"
+name.de = "Powersurfer (Meer)"
+name.it = "Onda Inarrestabile (Mare)"
+name.pt = "Impulso Tsunami (Mar)"
+name.ja = "ツナミブースト[海]"
+name.zh_hans = "海啸推进（海）"
+name.zh_hant = "海嘯推進（海）"
+description.en = "Surf a huge wave over a reef full of fish and\nfire a long shot that swirls the sea into a vortex."
+description.es = "Surfea una ola gigante sobre un arrecife lleno de peces\ny lanza un tiro largo que arremolina el mar."
+description.fr = "Surfe une vague géante au-dessus d'un récif plein de poissons\net décoche un tir de loin qui fait tourbillonner la mer."
+description.de = "Reite eine Riesenwelle über ein Riff voller Fische\nund feuere einen Fernschuss, der das Meer verwirbelt."
+description.it = "Cavalca un'onda gigante sopra una barriera piena di pesci\ne scaglia un tiro lungo che fa vorticare il mare."
+description.pt = "Surfe uma onda gigante sobre um recife cheio de peixes\ne dispare um chute longo que faz o mar girar."
+description.ja = "魚たちの泳ぐサンゴ礁の上で大波に乗り、\n海をうずまかせるロングシュートを放つ！"
+description.zh_hans = "在鱼群环绕的珊瑚礁上乘着巨浪，\n使出将大海卷成漩涡的远射。"
+description.zh_hant = "在魚群環繞的珊瑚礁上乘著巨浪，\n使出將大海捲成漩渦的遠射。"

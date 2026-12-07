@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_005"  # index number 5, retail row c11908020
+template = "stan_proud"
+icon = "c11908020"
+row = "c91908020"
+voice = "none"
+
+[add.base_row]
+name_text = 0xE06DD568
+short_name_text = 0xE05975E4
+upper_name_text = 0x40E1089C
+model = "c11908020"
+description_text = 0x6C405237
+
+[[add.cards]]
+id = "npc_faces_npc_face_005_card"
+from = "c01009560"
+rank = 3
+element = "forest"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91908020"  # npc_face_005
+hair = "#484349"
+face = "#E0C3A1"
+iris = ""
+skin = "#E0C3A1"
+zones = { face = "c11908020_face.png", hair = "c11908020_hair.png" }
+
+# Mister Yi: own stats and own passive Bamboo Grove (owner 2026-12-03): per forest teammate (up to 3): his block power +4 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_005"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_005_card"
+growth = "normal"
+stats = { kick = 109, control = 208, technique = 201, pressure = 212, physical = 278, intelligence = 256, agility = 182, freedom = 141 }  # own stats: the VRD stats of its template card c01009560 with its own shift (+8 intelligence, +8 pressure, -8 kick, -8 agility)
+
+[edit.passive]
+id = "bamboo_grove"
+name.en = "Bamboo Grove"
+name.es = "Bosque de bambú"
+name.fr = "Bambouseraie"
+name.de = "Bambushain"
+name.it = "Boschetto di bambù"
+name.pt = "Bosque de bambu"
+name.ja = "竹林の構え"
+name.zh_hans = "竹林之势"
+name.zh_hant = "竹林之勢"
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+when = "per:forest"
+max = 3
+block_power = "+4%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_005"
+tags = ["wall", "martial"]

@@ -1,0 +1,49 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11600070"
+
+[[edit.cards]]
+id = "market_vr_c11600070_card"
+growth = "normal"
+stats = { kick = 261, control = 198, technique = 219, pressure = 235, physical = 244, intelligence = 293, agility = 174, freedom = 138 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11600070"
+hair = "#8D7038"
+face = "#F8C89A"
+iris = "#501E03"
+skin = "#F8C89A"
+
+# own passive Master's Decree (owner 2026-12-03): when he wins a duel: the rival's tension -2 (3 times per half)
+[edit.passive]
+id = "masters_decree"
+name.en = "Master's Decree"
+name.es = "Decreto del maestro"
+name.fr = "Décret du maître"
+name.de = "Erlass des Meisters"
+name.it = "Decreto del maestro"
+name.pt = "Decreto do mestre"
+name.ja = "マスターの勅令"
+name.zh_hans = "大师的敕令"
+name.zh_hant = "大師的敕令"
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+when = "duel_won"
+max = 3
+per_half = true
+tension = "-2"
+to = "carrier_opponent"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11600070"
+tags = ["brain", "veteran"]

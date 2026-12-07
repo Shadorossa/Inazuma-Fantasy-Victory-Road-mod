@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bodhi_field"  # Bodhi Field
+
+[edit.moves]
+whd10030 = 13  # Foil Formula
+whs00290 = 20  # Kung Fu Header
+who00300 = 30  # Double Touch
+whd00230 = 30  # Shooting Star
+
+[[edit.cards]]
+id = "c11030060"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 269, control = 240, technique = 248, pressure = 186, physical = 224, intelligence = 223, agility = 182, freedom = 139 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11030060"
+tags = ["brain", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bodhi Field: Shooting Star
+[[edit.embed.add]]
+id = "c11030060_shooting_star"
+blocks = ["ievr_b_recasttime_self_minus10", "ievr_b_card_c11030060"]
+icon = "VictoryRoadDeluxe.passive_recast_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11030060"
+passive = "c11030060_shooting_star"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11030060"
+passive = "signature_c11030060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11030060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shooting Star[C]\\nRecast time [CPASSIVE01]-10%[C]"
+description.es = "[CPASSIVE01]Estrella fugaz[C]\\nTiempo de recarga [CPASSIVE01]-10 %[C]"
+description.fr = "[CPASSIVE01]Étoile filante[C]\\nTemps de recharge [CPASSIVE01]-10 %[C]"
+description.de = "[CPASSIVE01]Sternschnuppe[C]\\nAbklingzeit [CPASSIVE01]-10 %[C]"
+description.it = "[CPASSIVE01]Stella cadente[C]\\nTempo di ricarica [CPASSIVE01]-10%[C]"
+description.pt = "[CPASSIVE01]Estrela cadente[C]\\nTempo de recarga [CPASSIVE01]-10%[C]"
+description.ja = "[CPASSIVE01]流れ星[C]\\nリキャスト時間[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]流星[C]\\n冷却时间[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]流星[C]\\n冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030060"
+hair = "#C38C77"
+face = "#C38C77"
+iris = "#1E3F34"
+skin = "#C38C77"

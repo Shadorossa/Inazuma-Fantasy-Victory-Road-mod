@@ -1,0 +1,68 @@
+type = "VRFW.Game.Code"
+# The skill board's commands (Features/SkillBoard/Scripts/skill_board.lua). Slots 1-6 are the match moves, 7 the aura row, 8 the mix row.
+schema = 2
+
+# (handle) -> true, open slots, move 1..6, aura, mix | false, reason (the first read of a player starts him)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_READ"
+handler = "VictoryRoadDeluxe.SkillBoard.Read"
+
+# (handle, slot 1..6) -> the player level the slot opens at (0 = no such slot)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_SLOT_LEVEL"
+handler = "VictoryRoadDeluxe.SkillBoard.SlotLevel"
+
+# (handle) -> true, then for each move slot 1..6 its move, its set move (the learn list move of that slot, 0 = none)
+# and the level it opens at | false, reason; any character with a record, saved or not; nothing is written
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_ROWS"
+handler = "VictoryRoadDeluxe.SkillBoard.Rows"
+
+# (card, owner handle | 0) -> true, then for each move slot 1..6 the card's set move (0 = none), the level he learns it
+# at and whether the owner (the user's saved copy a view screen shows, 0 = none) has learned it | false, reason; read-only
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_FULL_SET"
+handler = "VictoryRoadDeluxe.SkillBoard.FullSet"
+
+# (handle) -> n, move 1..n: the moves the player may place
+# (handle) -> true, the learned moves his card's own list does not give "MOVE;MOVE" (hex) | false, reason
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_LEARNED"
+handler = "VictoryRoadDeluxe.SkillBoard.Learned"
+
+# (handle, moves "MOVE;MOVE" in hex) -> true, learned, forgotten | false, reason: a card build's learned moves
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_LEARNED_SET"
+handler = "VictoryRoadDeluxe.SkillBoard.LearnedSet"
+
+# (slot 1..8) -> the VRFW.Menu.SkillTab group the slot's picker shows ("" = every tab)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_SLOT_TABS"
+handler = "VictoryRoadDeluxe.SkillBoard.SlotTabs"
+
+# (handle, slot 1..8, move) -> ok, reason (locked, type, missing,
+# in_other_slot, no_free_copy, passive_limit, talent_option_off, not_owner, create, bad_slot, off, no_record), the limit
+# the reason names (the Talent limit of passive_limit, the copies of no_free_copy; 0 for the others), whether the board
+# explains the reason with a sentence (in_other_slot, no_free_copy, passive_limit, talent_option_off)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_CAN_PLACE"
+handler = "VictoryRoadDeluxe.SkillBoard.CanPlace"
+
+# (handle, slot 1..8, move | 0) -> ok, reason, the limit the reason names (a move already on another move slot swaps
+# with the slot's old move)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_PLACE"
+handler = "VictoryRoadDeluxe.SkillBoard.Place"
+
+# (handle, slot 1..8) -> ok, reason (a move slot takes its start move back, the aura and mix rows are emptied)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_RESET"
+handler = "VictoryRoadDeluxe.SkillBoard.Reset"
+
+# The game's reorder of a saved player's moves (the plate's move screen swaps two list positions through CMND_SET_SKILL)
+# is written into his board entry, so the board, the plate and the match keep the order he chose
+[[VRFW.CommandFilter]]
+name = "VictoryRoadDeluxe.SkillBoardReorder"
+command = "CMND_SET_SKILL"
+handler = "VictoryRoadDeluxe.SkillBoard.AfterSetSkill"
+phase = "after"

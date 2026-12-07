@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c06039340"  # Simeon Ayp
+
+moves = [
+  { move = "whs02230", level = 12 },                        # Shell Burst
+  { move = "who01070", level = 23 },                        # Decoy Deploy
+  { move = "who00980", level = 46 },                        # Eye of the Storm
+  { move = "whs01990", level = 66 },                        # Dragon Drive
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00800", level = 1 },                         # Evera
+]
+
+[[edit.cards]]
+id = "c06039340"  # FW/MF · mountain
+growth = "normal"
+stats = { kick = 320, control = 257, technique = 262, pressure = 219, physical = 182, intelligence = 244, agility = 155, freedom = 109 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039340"
+tags = ["captain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Simeon Ayp: Unhurried King
+[[edit.embed.add]]
+id = "c06039340_unhurried_king"
+blocks = ["cs_tensioncost_team_minus3", "cs_card_c06039340"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06039340"
+passive = "c06039340_unhurried_king"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c06039340"
+passive = "signature_c06039340"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06039340"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unhurried King[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Rey sin prisa[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Roi sans hâte[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]König ohne Eile[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Re senza fretta[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Rei sem pressa[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]急がぬ王[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]从容之王[C]\\n全队士气消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]從容之王[C]\\n全隊士氣消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039340"
+hair = "#E9F0F3"
+face = "#F1B67C"
+iris = "#5E4971"
+skin = "#ECB578"

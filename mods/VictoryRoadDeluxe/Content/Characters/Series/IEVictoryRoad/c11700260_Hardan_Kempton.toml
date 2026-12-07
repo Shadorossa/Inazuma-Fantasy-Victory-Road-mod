@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hardan_kempton"  # Hardan Kempton
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+who00690 = 20  # Big Ball Trick
+who00650 = 38  # Devil Ball
+whd00540 = 38  # Diabolical Cut
+
+[[edit.cards]]
+id = "c11700260"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 213, control = 242, technique = 234, pressure = 176, physical = 207, intelligence = 196, agility = 189, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700260"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11700260_fake_ball"
+blocks = ["ievr_a_holder_brain_opponents", "ievr_a_techniquepower_self_dribble_6", "ievr_a_card_c11700260"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700260"
+passive = "c11700260_fake_ball"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ievr_a_holder_brain_opponents"
+trait = "ievr_a_trait_brain"
+side = "opponents"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11700260"
+passive = "signature_c11700260"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700260"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fake Ball[C]\\nWhile a «Brain» opponent has the ball:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Balón falso[C]\\nCuando un rival «Cerebro» tiene el balón:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Faux Ballon[C]\\nQuand un adversaire «Cerveau» a le ballon :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Falscher Ball[C]\\nWenn ein «Stratege»-Gegner den Ball hat:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Palla Finta[C]\\nQuando un avversario «Cervello» ha palla:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Bola Falsa[C]\\nQuando um adversário «Cérebro» tem a bola:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]偽のボール[C]\\n「頭脳派」の相手がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]假球[C]\\n「智将」的对手持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]假球[C]\\n「智將」的對手持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700260"
+hair = "#5B4B4D"
+face = "#FFDCC9"
+iris = "#000000"
+skin = "#FFDCC9"

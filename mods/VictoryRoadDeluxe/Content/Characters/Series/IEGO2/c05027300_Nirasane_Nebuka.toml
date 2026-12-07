@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nirasane_nebuka"  # Nirasane Nebuka
+
+[edit.moves]
+who01150 = 1  # Menacing Glare
+whs01610 = 10  # Sonic Shot
+who00530 = 22  # Wind God's Dance
+whs01990 = 56  # Dragon Drive
+
+[[edit.cards]]
+id = "c05027300"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 296, control = 248, technique = 240, pressure = 188, physical = 189, intelligence = 209, agility = 185, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027300"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027300_legacy"
+blocks = ["cs_move_whs01990", "cs_techniquepower_self_10", "cs_card_c05027300"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027300"
+passive = "c05027300_legacy"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027300"
+passive = "signature_c05027300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Legacy[C]\\nPower of [CR]Dragon Drive[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Legado[C]\\nPoder de [CR]Rizo de dragón[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Héritage[C]\\nPuissance de [CR]Tourbillon du dragon[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Vermächtnis[C]\\nStärke von [CR]Drachendrift[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Eredità[C]\\nPotenza di [CR]Drago Draconiano[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Legado[C]\\nPoder de [CR]Espiral Dragão[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]継承[C]\\n[CR]ドラゴンブラスター[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]传承[C]\\n[CR]圣龙冲击波[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]傳承[C]\\n[CR]聖龍衝擊波[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027300"
+hair = "#4D5677"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tawny_screech"  # Tawny Screech
+
+[edit.moves]
+whs01090 = 9  # Samba Strike
+who00730 = 14  # Hey Presto
+who00970 = 35  # Transporter Device
+whd00990 = 64  # Pterrordactyl Swoop
+
+[[edit.cards]]
+id = "c04010440"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 217, control = 173, technique = 221, pressure = 265, physical = 173, intelligence = 230, agility = 177, freedom = 133 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010440"
+tags = ["trickster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tawny Screech: Sleight of Hand
+[[edit.embed.add]]
+id = "c04010440_sleight_of_hand"
+blocks = ["go_holder_trickster_team", "go_tensioncost_opponents_4", "go_card_c04010440"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_rival_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010440"
+passive = "c04010440_sleight_of_hand"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010440"
+passive = "signature_c04010440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sleight of Hand[C]\\nWhile a «Trickster» teammate has the ball:\\ntension cost [CPASSIVE01]+4%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Truco de manos[C]\\nCuando un compañero «Ilusionista» tiene el balón:\\ncoste de tensión [CPASSIVE01]+4 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Tour de passe-passe[C]\\nQuand un coéquipier «Illusionniste» a le ballon :\\ncoût de tension [CPASSIVE01]+4 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Taschenspielertrick[C]\\nWenn ein «Trickser»-Mitspieler den Ball hat:\\nSpannungskosten [CPASSIVE01]+4 %[C] für das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Gioco di prestigio[C]\\nQuando un compagno «Illusionista» ha palla:\\ncosto tensione [CPASSIVE01]+4%[C] per tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionista» tem a bola:\\ncusto de tensão [CPASSIVE01]+4%[C] para todo o time adversário"
+description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队士气消耗[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊士氣消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010440"
+hair = "#7D3F6C"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

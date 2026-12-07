@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "riggs_fornstrut"  # Riggs Fornstrut
+
+[edit.moves]
+whd10060 = 13  # The Stronghold
+who10080 = 20  # Marshal's Light
+whd00740 = 30  # Runaway Train
+whd00040 = 38  # Earthquake
+
+[[edit.cards]]
+id = "c11080140"  # MF/GK · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 227, technique = 225, pressure = 211, physical = 223, intelligence = 223, agility = 180, freedom = 139 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11080140"
+tags = ["noble", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Riggs Fornstrut: Blackboard Strategy
+[[edit.embed.add]]
+id = "c11080140_blackboard_strategy"
+blocks = ["ievr_b_stat_team_intelligence_2", "ievr_b_card_c11080140"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11080140"
+passive = "c11080140_blackboard_strategy"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11080140"
+passive = "signature_c11080140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11080140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blackboard Strategy[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Estrategia de pizarra[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Stratégie au tableau[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Tafelstrategie[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Strategia alla lavagna[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Estratégia de quadro[C]\\nInteligência [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]黒板の作戦[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]黑板战术[C]\\n全队智慧[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]黑板戰術[C]\\n全隊智慧[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080140"
+hair = "#43435B"
+face = "#B3775D"
+iris = "#26283D"
+skin = "#B3775D"

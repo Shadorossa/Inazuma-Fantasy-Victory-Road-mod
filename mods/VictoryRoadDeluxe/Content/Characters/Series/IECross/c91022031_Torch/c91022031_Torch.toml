@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "torch"  # Torch
+template = "c02020900"  # template: Torch
+order = 67
+celebrations = ["VictoryRoadDeluxe.cross_burn"]
+celebration_auto = "VictoryRoadDeluxe.cross_burn"
+team = "cross_belong_team"  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
+voice = "c02020900"
+
+[add.base_row]
+id = "torch"
+team_2 = "the_template_s_team_1_3"  # the template's team_1 (the team of origin)
+team_3 = 0
+in_ie2 = 0
+in_ie3 = 1
+
+[add.new_model]
+id = "c91022031_model"
+from = "c02020900"  # model of Torch (c02020900)
+order = 10
+[add.new_model.cells]
+clothes = "u90000150_10"
+shoes = 0xC1E211FB
+head_mesh_path = "_face/12_CROSS/c91000150/c91000150.g4md"
+
+[[add.cards]]
+id = "torch_card"  # FW/MF · fire
+from = "c02020900"  # template: Torch (c02020900)
+order = 79
+
+[add.cards.moves]
+whs95030 = 1  # Chaos Illusion
+whs00790 = 13  # Atomic Flare
+whs00940 = 20  # Fire Blizzard
+who01000 = 30  # Plasma Cut
+whd00870 = 38  # Solar Surprise
+whs00500 = 43  # Astro Break
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91022031"  # torch
+id = "0x30823413"
+hair = "#A60C0C"
+face = "#EDB991"
+iris = "#B09927"
+skin = "#EDB991"
+zones = { face = "c91000150_face.png" }
+
+# Torch: Frozen Flame — his tension cost -6 % while a Diamond Dust teammate is on the pitch
+[[edit]]
+id = "VictoryRoadDeluxe.torch"
+
+[[edit.cards]]
+id = "torch_card"
+growth = "normal"
+stats = { kick = 343, control = 259, technique = 261, pressure = 186, physical = 190, intelligence = 230, agility = 167, freedom = 138 }  # own stats: copy of c02020900 (model)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "frozen_flame"
+name.en = "Frozen Flame"
+name.es = "Llama helada"
+name.fr = "Flamme gelée"
+name.de = "Gefrorene Flamme"
+name.it = "Fiamma ghiacciata"
+name.pt = "Chama gelada"
+name.ja = "凍てつく炎"
+name.zh_hans = "冰冻之焰"
+name.zh_hant = "冰凍之焰"
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_present"
+when = "with:VictoryRoadDeluxe.alius_diamond_dust"
+tension_cost = "-6%"
+names."VictoryRoadDeluxe.alius_diamond_dust".en = "Diamond Dust"
+names."VictoryRoadDeluxe.alius_diamond_dust".es = "de |Polvo de Diamantes"
+names."VictoryRoadDeluxe.alius_diamond_dust".fr = "de |Diamond Dust"
+names."VictoryRoadDeluxe.alius_diamond_dust".de = "Diamond Dust"
+names."VictoryRoadDeluxe.alius_diamond_dust".it = "di |Diamond Dust"
+names."VictoryRoadDeluxe.alius_diamond_dust".pt = "de |Pó de Diamante"
+names."VictoryRoadDeluxe.alius_diamond_dust".ja = "ダイヤモンドダスト"
+names."VictoryRoadDeluxe.alius_diamond_dust".zh_hans = "钻石冰晶"
+names."VictoryRoadDeluxe.alius_diamond_dust".zh_hant = "鑽石冰晶"
+
+# his archetype tags
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.torch"
+tags = ["striker", "rebel"]

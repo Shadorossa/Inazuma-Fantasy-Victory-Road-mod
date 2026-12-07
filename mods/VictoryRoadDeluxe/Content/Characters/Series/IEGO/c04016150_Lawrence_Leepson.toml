@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "lawrence_leepson"  # Lawrence Leepson
+
+[edit.moves]
+whk01030 = 13  # Gyro-Blocker
+whk00410 = 20  # Wormhole
+whk00890 = 30  # Bridge to Nowhere
+whk00770 = 51  # Close Counter
+
+[[edit.cards]]
+id = "c04016150"  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 198, control = 209, technique = 215, pressure = 230, physical = 211, intelligence = 228, agility = 286, freedom = 154 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04016150"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lawrence Leepson: Substitute Relief
+[[edit.embed.add]]
+id = "c04016150_substitute_relief"
+blocks = ["go_staminarecovery_team_3", "go_card_c04016150"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04016150"
+passive = "c04016150_substitute_relief"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04016150"
+passive = "signature_c04016150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04016150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Substitute Relief[C]\\nStamina recovery [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Relevo de suplente[C]\\nRecuperación de aguante [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Relève du remplaçant[C]\\nRécupération d'endurance [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Einwechsel-Ablösung[C]\\nAusdauererholung [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cambio della riserva[C]\\nRecupero di resistenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôlego [CPASSIVE01]+3%[C] para todo o time"
+description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016150"
+hair = "#314359"
+face = "#FFE1B1"
+iris = "#FF496B"
+skin = "#FFE1B1"

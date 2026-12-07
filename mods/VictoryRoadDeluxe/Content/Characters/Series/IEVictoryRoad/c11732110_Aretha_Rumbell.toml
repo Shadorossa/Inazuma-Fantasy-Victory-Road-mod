@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "aretha_rumbell"  # Aretha Rumbell
+
+[edit.moves]
+whs01090 = 1  # Samba Strike
+whd00170 = 20  # Bamboo Pattern
+whd00400 = 30  # No Escape
+whd00910 = 38  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c11732110"  # DF/GK · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 176, technique = 159, pressure = 224, physical = 298, intelligence = 232, agility = 204, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11732110"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11732110_tuned_bamboo"
+blocks = ["ievr_a_when_block_won_by_teammate", "ievr_a_by_mountain", "ievr_a_stack_max3_30s", "ievr_a_movespeed_self_3", "ievr_a_card_c11732110"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11732110"
+passive = "c11732110_tuned_bamboo"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11732110"
+passive = "signature_c11732110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11732110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tuned Bamboo[C]\\nWhen a Mountain teammate wins a block:\\nmove speed [CPASSIVE01]+3%[C] for 30 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Bambú afinado[C]\\nCuando un compañero de montaña gana un bloqueo:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] durante 30 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Bambou Accordé[C]\\nQuand un coéquipier Montagne remporte un blocage :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] pendant 30 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Gestimmter Bambus[C]\\nWenn ein Berg-Mitspieler einen Block gewinnt:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] für 30 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Bambù Intonato[C]\\nQuando un compagno Montagna vince un blocco:\\nvelocità di movimento [CPASSIVE01]+3%[C] per 30 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Bambu Afinado[C]\\nQuando um colega de Montanha ganha um bloqueio:\\nvelocidade de movimento [CPASSIVE01]+3%[C] durante 30 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]調律された竹[C]\\n山属性の味方のブロック成功時：移動速度[CPASSIVE01]+3％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]调音竹[C]\\n山属性的队友拦截成功时：移动速度[CPASSIVE01]+3%[C]\\n（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]調音竹[C]\\n山屬性的隊友攔截成功時：移動速度[CPASSIVE01]+3%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732110"
+hair = "#E15244"
+face = "#C38C77"
+iris = "#40A2AD"
+skin = "#C38C77"

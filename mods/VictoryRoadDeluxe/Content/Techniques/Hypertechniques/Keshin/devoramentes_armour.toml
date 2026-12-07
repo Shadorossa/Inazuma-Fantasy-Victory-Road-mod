@@ -1,0 +1,32 @@
+type = "VRFW.Character"
+read_order = "Spirit"
+schema = 3
+language = "en"
+# The armoured card of the warrior spirit Devoramentes (Hissatsu/devoramentes.toml, its four variants): its model wears the
+# armour part kame0010 (Looks/devoramentes_armour.toml, meshes in Content/Techniques/Hypertechniques/Keshin/Armours/kame0010, built from the owner's
+# DevoramentesArmd.glb in the scratch repo); the armed commands (the .command.toml of each armour folder) name this card.
+# Ids: crc32 of the names in the comments.
+
+[[add]]
+id = "devoramentes_armour"  # Devoramentes's armour
+template = "c05020350_5000"  # template: the armoured card of wao00660 (a forest offence armour), as Animador's
+order = 102
+battle = false
+row = "evt_kame0010"
+
+[add.base_row]
+id = "devoramentes_armour"  # evt_base_kame0010
+
+[add.new_model]
+id = "evt_kame0010_model"  # evt_model_kame0010
+from = "c05020350_5000"
+order = 102
+[add.new_model.cells]
+clothes = "kame0010"  # kame0010
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = "devoramentes_armour_card"  # evt_param_kame0010
+order = 102

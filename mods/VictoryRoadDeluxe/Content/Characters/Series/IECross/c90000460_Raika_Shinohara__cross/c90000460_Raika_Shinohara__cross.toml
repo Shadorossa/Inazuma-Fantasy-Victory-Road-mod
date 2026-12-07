@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "raika_shinohara_cross"  # Raika Shinohara (Cross)
+template = "c11010060"
+order = 90
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010060 (the team of origin)
+
+[add.new_model]
+from = "c11010060"  # model of c11010060
+order = 98
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000460/c90000460.g4md"
+
+[[add.cards]]
+from = "c11010060"  # Raika Shinohara's first card (c11010060)
+order = 95
+element = "fire"
+position = "fw"
+sub_position = "gk"
+growth_pattern = 0
+
+[add.recruit]
+beside = "c11010060"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000460"  # raika_shinohara_cross
+id = "0x68D1EFD4"
+hair = "#FF7472"
+face = "#FFDBC9"
+iris = "#71383B"
+skin = "#FFDBC9"
+zones = { face = "c90000460_face.png", hair = "c90000460_hair.png" }
+
+# Raika Shinohara (Cross look): Rolling Finale — in the last third of each half: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.raika_shinohara_cross"
+
+[[edit.cards]]
+id = "c90000460_card"
+growth = "normal"
+stats = { kick = 348, control = 239, technique = 186, pressure = 201, physical = 220, intelligence = 200, agility = 182, freedom = 139 }  # own stats: Raika Shinohara's VRD stats (c11010060, total 1806) with the look's flavour: +8 kick, +8 physical, -8 intelligence, -8 technique (the rolling striker)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "rolling_finale"
+name.en = "Rolling Finale"
+name.es = "Final rodante"
+name.fr = "Final roulant"
+name.de = "Rollendes Finale"
+name.it = "Finale rotante"
+name.pt = "Final rolante"
+name.ja = "ローリングフィナーレ"
+name.zh_hans = "旋转终曲"
+name.zh_hant = "旋轉終曲"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "last_third"
+shot_power = "+6%"
+
+# archetype tags: Raika Shinohara's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.raika_shinohara_cross"
+tags = ["striker", "beast"]

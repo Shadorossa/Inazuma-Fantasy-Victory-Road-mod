@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mahrsa"  # Mahrsa
+
+[edit.moves]
+whs02330 = 4  # Double Helix
+who00680 = 16  # Log Roll
+whd00780 = 46  # Cyclone Sprint
+whs00600 = 50  # Legendary Wolf
+
+[[edit.cards]]
+id = "c05023160"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 248, technique = 224, pressure = 190, physical = 163, intelligence = 198, agility = 216, freedom = 123 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023160"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05023160_dune_wolf"
+blocks = ["cs_holder_speedster_team", "cs_techniquepower_self_shoot_8", "cs_card_c05023160"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023160"
+passive = "c05023160_dune_wolf"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "cs_holder_speedster_team"
+trait = "cs_trait_speedster"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023160"
+passive = "signature_c05023160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dune Wolf[C]\\nWhile a «Speedster» teammate has the ball:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Lobo de las dunas[C]\\nCuando un compañero «Velocista» tiene el balón:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Loup des dunes[C]\\nQuand un coéquipier «Sprinteur» a le ballon :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Dünenwolf[C]\\nWenn ein «Sprinter»-Mitspieler den Ball hat:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Lupo delle dune[C]\\nQuando un compagno «Velocista» ha palla:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Lobo das dunas[C]\\nQuando um colega «Velocista» tem a bola:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]砂丘の狼[C]\\n「スピードスター」の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]沙丘之狼[C]\\n「速度型」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]沙丘之狼[C]\\n「速度型」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023160"
+hair = "#B4E9D3"
+face = "#FFE1B1"
+iris = "#FFF57C"
+skin = "#FFE1B1"

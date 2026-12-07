@@ -1,0 +1,42 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Escudo nítido / Clear Shield (owner 2026-11-23, «Haz una nueva entonces»): the look LegendaryAd's NeuvasTecnicas gave the
+# retail Full Power Shield (whk00120) by an [[edit]], made a new keeper move instead so the retail move stays untouched.
+# Base whk00120, so its power, TP, recast, growth, element and category are its base's; its cut-in is a copy of the
+# base's event whose shield object has its two pixel-mosaic layers hidden (Effects/clear_shield.toml). Nobody learns it:
+# its manual is sold in the Special Moves shop (Items/Shops/new_techniques.toml). Docs:
+# docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "clear_shield"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "whk00120"
+manual = true
+name.en = "Clear Shield"
+name.es = "Escudo nítido"
+name.fr = "Bouclier limpide"
+name.de = "Klarer Schild"
+name.it = "Scudo limpido"
+name.pt = "Escudo Nítido"
+name.ja = "クリアシールド"
+name.zh_hans = "澄澈屏障"
+name.zh_hant = "澄澈屏障"
+description.en = "Raise a clean, flawless wall of power\nand stop the shot in its tracks."
+description.es = "Levanta un muro de energía limpio y perfecto\ny detén el disparo en seco."
+description.fr = "Dresse un mur d'énergie net et parfait\net arrête le tir sur place."
+description.de = "Errichte eine klare, makellose Kraftwand\nund stopp den Schuss auf der Stelle."
+description.it = "Alza un muro di energia limpido e perfetto\ne ferma il tiro sul colpo."
+description.pt = "Erga um muro de energia limpo e perfeito\ne pare o chute na hora."
+description.ja = "くもりのない完璧な力の壁を張り\nシュートをその場で止める！"
+description.zh_hans = "展开毫无瑕疵的澄澈能量墙，\n将射门当场挡下。"
+description.zh_hant = "展開毫無瑕疵的澄澈能量牆，\n將射門當場擋下。"
+
+[add.animation]
+telop = "clear_shield"
+cuts = [
+  "c0100",
+  "c0200",
+  "c0301",
+]
+from = "ev63_00120_1"
+id = "ev63_80709_1"

@@ -1,0 +1,146 @@
+type = "VRFW.Shop"
+read_order = "CrossSeries"
+schema = 2
+# This mod's own rows in the General Store: the Cross stadium tickets, the Cross teams' crests (emblems tab) and the
+# Cross kits (kits tab), the Cross rows the unified shops had before the merge into Victory Road Deluxe (scratch
+# repo, 2026-11-17), crests at the median price of the store's crests. Read after the rows of
+# general_store/ (read_order "Chronicle": the stadium tickets, the Chronicle items, the heroic kits).
+
+[[edit]]
+id = "VictoryRoadDeluxe.general_store"
+
+[[edit.entry]]
+item = "stadium_s91g001"  # Inazuma Big Ferry
+price = 14
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "stadium_s91g001b"  # Inazuma Big Ferry (verano)
+price = 14
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "stadium_s91g001c"  # Inazuma Big Ferry (festival)
+price = 14
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "stadium_s92g001"  # Estadio Costero
+price = 14
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "stadium_s93g001"  # Barco Pirata Fantasma
+price = 14
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "stadium_s94g001"  # Barco Ramen
+price = 14
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "stadium_s98g001"
+price = 14
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "stadium_s99g001"
+price = 14
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "em997991"  # Pirates
+price = 17
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "em992692"  # Chaos Circus
+price = 17
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "em999322"  # Pierrot KFC
+price = 17
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "em992340"  # Ramen
+price = 17
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "em995973"  # Shin Brainwashing
+price = 17
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "em992074"  # Shin Zeus
+price = 17
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "kit_penguin"  # Penguin
+price = 21
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "kit_shin_zeus"  # Shin Zeus
+price = 21
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "kit_full_moon_festival"  # Full Moon Summer Festival
+price = 21
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "uni_u119701"  # Pirate
+price = 21
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "uni_u119801"  # Ramen
+price = 21
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "uni_u990001"
+price = 21
+currency = "tk_bb000001"
+stock = 1
+
+[[edit.entry]]
+item = "kit_pumpkin_devil"  # Pumpkin Devil
+price = 21
+currency = "tk_bb000001"
+stock = 1
+
+# the store's bar at the top of the Market
+[[edit.embed]]
+type = "VRFW.Shop.MarketBar"
+schema = 1
+
+[[edit.embed.add]]
+id = "general_store"
+shop = "VictoryRoadDeluxe.general_store"
+order = 10

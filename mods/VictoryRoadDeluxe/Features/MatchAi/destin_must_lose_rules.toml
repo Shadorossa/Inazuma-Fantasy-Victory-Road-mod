@@ -1,0 +1,164 @@
+type = "VRFW.Rule.Behaviour"
+switch = "legendary_ai"  # acts while the row «Legendary AI» acts in the match (options.toml)
+schema = 1
+# Legendary AI › «Destin Must Lose»: the rules of the 2026-11-05 Legendary AI that are not AI profile keys (scratch
+# repository commit 1054bdc9f3: LegendaryAI scripts\legendary_ai.lua and content\rules\furor.toml; owner 2026-12-07).
+# Every rule acts only while the row «Difficulty» holds Destin Must Lose (value 5, read at each check: no restart).
+# Values: options.toml [config.destin_must_lose.fouls] and [config.destin_must_lose.furor].
+
+# ------------------------------------------------------------------------------------------------ the rival's sprint charge fouls
+
+# Its aggressive sprint charges foul at the game's chance x 0.125 (5 % of the game's 0.40 before passives); yours keep the
+# game's. Its power action fouls are their own rule (rival_power_action_foul.toml, all levels).
+[[add]]
+id = "dml_rival_charge_foul"
+on = "match:foul_chance:charge"
+when = { team = "rival", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
+do = { foul_mult = "${config.destin_must_lose.fouls.rival_dash_foul_scale}" }
+
+# ------------------------------------------------------------------------------------------------ when the rival starts its furor phase
+# Furor (Features/Furor): the phase starts only with a full gauge (VictoryRoadDeluxe.furor_gauge, the VRFW team
+# momentum service: the same function, gauge and cost as your furor button). Without the row «Furor» the gauge flags
+# are never set and nothing here starts a phase. Zones in the team frame (metres): z = 55 the attacked goal line.
+
+# The CPU's start is this file's: the Furor part's random CPU starts (Features/Furor/rules.toml) step aside.
+[[add]]
+id = "dml_furor_cpu_driven_on"
+on = "match:start"
+when = { option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
+do = { set_flag = "VictoryRoadDeluxe.furor_cpu_driven", clear_flag = ["VictoryRoadDeluxe.dml_rival_carrier", "VictoryRoadDeluxe.dml_zone_running"] }
+
+[[add]]
+id = "dml_furor_cpu_driven_off"
+on = "match:end"
+do = { clear_flag = ["VictoryRoadDeluxe.furor_cpu_driven", "VictoryRoadDeluxe.dml_rival_carrier", "VictoryRoadDeluxe.dml_zone_running"] }
+
+# The last ball carrier's side (a loose ball keeps the last one): its zone starts the phase only with its own carrier.
+[[add]]
+id = "dml_furor_rival_carrier"
+on = "match:possession"
+when = { team = "rival", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
+do = { set_flag = "VictoryRoadDeluxe.dml_rival_carrier" }
+
+[[add]]
+id = "dml_furor_user_carrier"
+on = "match:possession"
+when = { team = "user", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
+do = { clear_flag = "VictoryRoadDeluxe.dml_rival_carrier" }
+
+# A scoring chance: a rival player gets the ball 22 m or less from your goal line (its shooting range).
+[[add]]
+id = "dml_furor_attack"
+on = "match:possession"
+[add.when]
+team = "rival"
+flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
+zone = { z = ["${config.destin_must_lose.furor.attack_from_z}", 60.0], frame = "team" }
+option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
+[add.do]
+signal = "VictoryRoadDeluxe.furor_gauge.start"
+log = "destin must lose furor: attack (shooting range)"
+
+# Its shoot zone starts (state 16) with its carrier while its gauge is full: the shot comes now. A gauge that fills
+# during its zone starts it too.
+[[add]]
+id = "dml_furor_zone_running_on"
+on = "match:state_enter:16"
+when = { option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
+do = { set_flag = "VictoryRoadDeluxe.dml_zone_running" }
+
+[[add]]
+id = "dml_furor_zone_running_off"
+on = "match:state_leave:16"
+do = { clear_flag = "VictoryRoadDeluxe.dml_zone_running" }
+
+[[add]]
+id = "dml_furor_zone"
+on = "match:state_enter:16"
+[add.when]
+flag = ["VictoryRoadDeluxe.furor_gauge.rival.full", "VictoryRoadDeluxe.dml_rival_carrier"]
+option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
+[add.do]
+signal = "VictoryRoadDeluxe.furor_gauge.start_rival"
+log = "destin must lose furor: its shoot zone starts"
+
+[[add]]
+id = "dml_furor_zone_gauge_full"
+on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
+[add.when]
+team = "rival"
+flag = ["VictoryRoadDeluxe.dml_zone_running", "VictoryRoadDeluxe.dml_rival_carrier"]
+option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
+[add.do]
+signal = "VictoryRoadDeluxe.furor_gauge.start_rival"
+log = "destin must lose furor: gauge full during its shoot zone"
+
+# Behind late: from the second half's middle on, while trailing, at its next ball anywhere on the pitch.
+[[add]]
+id = "dml_furor_comeback"
+on = "match:possession"
+[add.when]
+team = "rival"
+flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
+score = "trailing"
+half = { min = "${config.destin_must_lose.furor.comeback_from_half}" }
+half_fraction_from = "${config.destin_must_lose.furor.comeback_half_fraction}"
+option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
+[add.do]
+signal = "VictoryRoadDeluxe.furor_gauge.start"
+log = "destin must lose furor: comeback (trailing late)"
+
+# The gauge fills while it is behind late: at once, not at its next ball.
+[[add]]
+id = "dml_furor_comeback_gauge_full"
+on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
+[add.when]
+team = "rival"
+score = "trailing"
+half = { min = "${config.destin_must_lose.furor.comeback_from_half}" }
+half_fraction_from = "${config.destin_must_lose.furor.comeback_half_fraction}"
+option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
+[add.do]
+signal = "VictoryRoadDeluxe.furor_gauge.start"
+log = "destin must lose furor: comeback (gauge full while trailing late)"
+
+# A key defence: one of your players gets the ball 25 m or less from its goal line (a shot coming): its keeper faces
+# weaker shots, its defenders press harder. The actor is your player, so the rival's side is named.
+[[add]]
+id = "dml_furor_defend"
+on = "match:possession"
+[add.when]
+team = "user"
+flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
+zone = { z = ["${config.destin_must_lose.furor.defend_from_z}", 60.0], frame = "team" }
+option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
+[add.do]
+signal = "VictoryRoadDeluxe.furor_gauge.start_rival"
+log = "destin must lose furor: defence (your carrier near its goal)"
+
+# Never wasted: in the last 15 % of each half a full gauge is used at its next ball (the phase goes on into the second half).
+[[add]]
+id = "dml_furor_no_waste"
+on = "match:possession"
+[add.when]
+team = "rival"
+flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
+half = { max = "${config.destin_must_lose.furor.no_waste_half_max}" }
+half_fraction_from = "${config.destin_must_lose.furor.no_waste_half_fraction}"
+option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
+[add.do]
+signal = "VictoryRoadDeluxe.furor_gauge.start"
+log = "destin must lose furor: end of half (no waste)"
+
+# The gauge fills in the last part of a half: used at once.
+[[add]]
+id = "dml_furor_no_waste_gauge_full"
+on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
+[add.when]
+team = "rival"
+half = { max = "${config.destin_must_lose.furor.no_waste_half_max}" }
+half_fraction_from = "${config.destin_must_lose.furor.no_waste_half_fraction}"
+option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
+[add.do]
+signal = "VictoryRoadDeluxe.furor_gauge.start"
+log = "destin must lose furor: end of half (gauge full late)"

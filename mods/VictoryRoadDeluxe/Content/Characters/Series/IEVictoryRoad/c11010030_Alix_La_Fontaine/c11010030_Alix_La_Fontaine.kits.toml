@@ -1,0 +1,48 @@
+type = "VRFW.Kit"
+schema = 1
+
+# Alix La Fontaine's kimono (cut-in actor c11010035 of «Gracia glacial»): one clothes model with its sandals, so no boots
+# and no base kit; the clothes rows are in outfit_wearer_skin.toml.
+[[add]]
+id = "glacial_kimono"
+game_id = "victoryroaddeluxe_uni_glacial_kimono"
+[[add.model]]
+type = 0
+fielder = "victoryroaddeluxe_u11010035"
+keeper = "victoryroaddeluxe_u11010035"
+[[add.model]]
+type = 1
+fielder = "victoryroaddeluxe_u11010035"
+keeper = "victoryroaddeluxe_u11010035"
+
+[[add.clothes]]
+# Alix La Fontaine's kimono of the «Gracia glacial» cut-in (actor c11010035, no game clothes model): her clothes row u11010030
+# with the kimono, its texture in the actor's own G4TX and its painted skin as a skin part (research/scripts/vrd_glacial_kimono_build.py).
+id = "victoryroaddeluxe_u11010035"
+from = "u11010030"
+rows = [
+    [
+    "_uniform/victoryroaddeluxe_u11010035/victoryroaddeluxe_u11010035.g4md",
+    "_face/11_VICTORY/c11010035/c11010035.g4tx",
+    4,
+    0,
+    0,
+    0,
+    "_uniform/victoryroaddeluxe_u11010035/victoryroaddeluxe_u11010035_skin.g4md",
+    "_uniform/sk000101/sk000101_10.g4tx",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+],
+]

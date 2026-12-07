@@ -1,0 +1,31 @@
+type = "VRFW.Character"
+read_order = "Spirit"
+schema = 3
+language = "en"
+# The armoured card of the keshin Warborg (wkd02040): its model wears the armour part kaev2040 (Looks/armour_clothes.toml,
+# meshes in Content/Techniques/Hypertechniques/Keshin/Armours/kaev2040, built from a fan model in the scratch repo); the armed command wad02040
+# (the .command.toml beside this file) names this card. Ids: crc32 of the names in the comments.
+
+[[add]]
+id = "warborg_armour"  # Warborg's armour
+template = "c04003230_5100"  # template: the armoured card of wad00210 (a mountain defence armour)
+order = 100
+battle = false
+row = "evt_kaev2040"
+
+[add.base_row]
+id = "warborg_armour"  # evt_base_kaev2040
+
+[add.new_model]
+id = "evt_kaev2040_model"  # evt_model_kaev2040
+from = "c04003230_5100"
+order = 100
+[add.new_model.cells]
+clothes = "kaev2040"  # kaev2040
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+id = "warborg_armour_card"  # evt_param_kaev2040
+order = 100

@@ -1,0 +1,46 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c06039360"
+
+[[edit.cards]]
+id = "market_galaxy_c06039360_card"
+growth = "normal"
+stats = { kick = 356, control = 258, technique = 247, pressure = 227, physical = 140, intelligence = 250, agility = 161, freedom = 170 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039360"
+hair = "#5E3E67"
+face = "#F6E6CC"
+iris = "#BA7935"
+skin = "#F6E6CC"
+
+# own passive Orbit Arc (owner 2026-12-03): 2nd half: the power of his techniques +5 %
+[edit.passive]
+id = "orbit_arc"
+name.en = "Orbit Arc"
+name.es = "Arco orbital"
+name.fr = "Arc orbital"
+name.de = "Orbitbogen"
+name.it = "Arco orbitale"
+name.pt = "Arco orbital"
+name.ja = "軌道の弧"
+name.zh_hans = "轨道之弧"
+name.zh_hant = "軌道之弧"
+icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
+when = "second_half"
+technique_power = "+5%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039360"
+tags = ["striker", "cosmic"]

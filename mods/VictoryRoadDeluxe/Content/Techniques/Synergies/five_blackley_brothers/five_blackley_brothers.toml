@@ -1,0 +1,71 @@
+type = "VRFW.Item"
+schema = 2
+language = "en"
+
+# New synergy sf11004 (cloned from sf10001): any three of the five Blackley brothers (pool blackley_brothers).
+
+[[add]]
+id = "five_blackley_brothers"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "sf10001"
+category = "synergy"
+icon_key = "sf11004"
+key_id = true
+name.es = "Los cinco hermanos Blackley"
+name.en = "The Five Blackley Brothers"
+name.fr = "Les cinq frères Blackley"
+name.de = "Die fünf Blackley-Brüder"
+name.it = "I cinque fratelli Blackley"
+name.pt = "Os cinco irmãos Blackley"
+name.ja = "[黒石/くろいし][五/ご][兄弟/きょうだい]"
+name.zh_hans = "黑石五兄弟"
+name.zh_hant = "黑石五兄弟"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+# (idea 1 of the teamless groups): any 3 of the five Blackley brothers, named with the Italian numbers.
+[[add.embed.VRFW.SynergyPool]]
+id = "blackley_brothers"
+charas = ["c04015030", "c04015040", "c04011140", "c04015050", "c04015060"]  # Uno, Due, Tre, Quattro, Cinque
+
+[[add.embed.add]]
+key = "sf11004"
+pool = "blackley_brothers"
+count = 3  # any 3 of the 5
+rule = "min"
+distinct = "person"
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/200_icon/30_icon_synergy/passives_synergies_icons.g4tx"
+
+[[add.embed.VRFW.ImageSprite]]
+id = "sf11004"
+texture = "passives_synergies_icons"
+x = 180
+y = 0
+size = [56, 56]
+png = "five_blackley_brothers.png"
+
+[[VRFW.ItemCurrency]]
+id = "uno_blackley_card"
+spirit = 0x5AE55B85  # chara_param of Uno Blackley c04015030
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "due_blackley_card"
+spirit = 0x15A4CD42  # chara_param of Due Blackley c04015040
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "tre_blackley_card"
+spirit = 0x9B043022  # chara_param of Tre Blackley c04011140
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "quattro_blackley_card"
+spirit = 0x0CBFFC03  # chara_param of Quattro Blackley c04015050
+rarity = 4

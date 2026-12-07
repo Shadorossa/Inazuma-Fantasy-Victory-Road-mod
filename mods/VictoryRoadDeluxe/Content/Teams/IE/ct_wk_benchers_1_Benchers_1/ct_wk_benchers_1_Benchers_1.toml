@@ -1,0 +1,160 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) Benchers 1 (IE, «Sonny Raimon's route» #3; report status: missing).
+[[add]]
+id = "ct_wk_benchers_1"
+based_on = "tm_cro_ie1_1320"
+kit = "rt_slot_5v5_t1_kit"
+level = 45
+series = "IE1"
+roster = "exact"
+name = { all = "Benchers 1", es = "Chupabanquillos 1", ja = "ベンチーズ１" }
+short = { all = "Benchers 1", es = "Chupabanquillos 1", ja = "ベンチーズ１" }
+emblem = "VictoryRoadDeluxe.ct_wk_benchers_1"
+
+[[add.member]]  # Katakura Jion = Jimbo Cellar (GK)
+card = "c02023720"
+number = 1
+captain = true
+
+[[add.member]]  # Mizubuchi Nashi = Neil Waters (DF)
+card = "c01000960"
+number = 2
+
+[[add.member]]  # Denju Atsumu = Ryan Tappin (MF)
+card = "c02023140"
+number = 3
+
+[[add.member]]  # Netto Saguri = Ollie Webb (DF)
+card = "c01001160"
+number = 4
+
+[[add.member]]  # Fushi Matsuru = Rob Crombie ({'IE': 'DF', 'IE2': 'GK'})
+card = "c01000520"
+number = 5
+
+[[add.member]]  # Gozan Sou = Roman Kandel (MF)
+card = "c02023550"
+number = 6
+
+[[add.member]]  # Dazai Umekichi = Mike Passing (FW)
+card = "c02023950"
+number = 7
+
+[[add.member]]  # Araigawa Kumami = Rocky Rackham (DF)
+card = "c01000740"
+number = 8
+
+[[add.member]]  # Jahana Sango = Coral Talent (FW)
+card = "c02024160"
+number = 9
+
+[[add.member]]  # Senba Ginko = Peony Cash (MF)
+card = "c02024540"
+number = 10
+
+[[add.member]]  # Shitsuhara Zen = Pete Bogg (MF)
+card = "c02023340"
+number = 11
+
+[[add.member]]  # Ushio Kuuya = Chad Bullford ({'IE': 'DF', 'IE2': 'GK'})
+card = "c01000760"
+number = 12
+
+[[add.member]]  # Seimo Sakuta = Mike Vox (DF)
+card = "c01001150"
+number = 13
+
+[[add.member]]  # Hirao Jin = Charles Oughtry (MF)
+card = "c01000940"
+number = 14
+
+[[add.member]]  # Shibuki Shoudai = Barry Potts (MF)
+card = "c01000350"
+number = 15
+
+[[add.member]]  # Koara Noboru = Alan Coe (MF)
+card = "c01000720"
+number = 16
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_benchers_1"
+card_moves = 4
+
+# Variant ie1_sonny_l03 of this team (joined from ie1_sonny_l03_Benchers_1.toml, 2026-11-29)
+# l03: DS PracticeGame1 record 61 «Chupabanquillos 1» Lv 45
+[[add]]
+id = "ie1_sonny_l03"
+based_on = "VictoryRoadDeluxe.ct_wk_benchers_1"
+roster = "exact"
+series = "IE1"
+same_as = "VictoryRoadDeluxe.ct_wk_benchers_1"
+key = "evt_te_454256"
+
+[[add.member]]
+player = "c01000760"  # Chad Bullford
+number = 1
+level_offset = 4
+moves = { whd00110 = 1, whk00110 = 27, whk00160 = 46, whd00100 = 80 }
+
+[[add.member]]
+player = "c01000960"  # Neil Waters
+number = 2
+moves = { whd00100 = 1, whd00140 = 24, whs00180 = 33, whd00010 = 47 }
+
+[[add.member]]
+player = "c01001150"  # Mike Vox
+number = 3
+moves = { whd00080 = 1, who00020 = 26, whd00140 = 47, whd00070 = 79 }
+
+[[add.member]]
+player = "c01000740"  # Rocky Rackham
+number = 4
+moves = { who00110 = 1, whs00070 = 18, whd00110 = 37, whd00220 = 82 }
+
+[[add.member]]
+player = "c01001160"  # Ollie Webb
+number = 5
+captain = true
+level_offset = 2
+moves = { whd00140 = 25, who00100 = 35, who00070 = 42, whs00210 = 71 }
+
+[[add.member]]
+player = "c01000940"  # Charles Oughtry
+number = 6
+moves = { whs00230 = 1, who00020 = 20, whd00140 = 30, whs00180 = 65 }
+
+[[add.member]]
+player = "c01000350"  # Barry Potts
+number = 7
+moves = { whd00020 = 1, who00030 = 29, who00110 = 40, whs00290 = 55 }
+
+[[add.member]]
+player = "c01000720"  # Alan Coe
+number = 8
+moves = { whs00330 = 1, who00190 = 30, whs00250 = 48, who00040 = 71 }
+
+[[add.member]]
+player = "c01000530"  # Chuck Dollman
+number = 9
+moves = { whs00090 = 9, who00100 = 18, whd00160 = 32, whk00150 = 76 }
+
+[[add.member]]
+player = "c01000540"  # Uxley Allen
+number = 10
+level_offset = 2
+moves = { whs00140 = 1, whs00230 = 27, whs00290 = 38, whd00150 = 47 }
+
+[[add.member]]
+player = "c01000550"  # Phil Noir
+number = 11
+level_offset = 2
+moves = { who00100 = 1, whs00230 = 21, whd00160 = 30, whs00080 = 93 }

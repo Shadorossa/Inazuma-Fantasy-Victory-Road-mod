@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tinkel_urmia"  # Tinkel Urmia
+
+[edit.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 10  # Waterfall
+whs02530 = 32  # Bubble Trouble
+who00530 = 38  # Wind God's Dance
+
+[[edit.cards]]
+id = "c06031640"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 247, technique = 304, pressure = 184, physical = 155, intelligence = 225, agility = 193, freedom = 204 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031640"
+tags = ["speedster", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tinkel Urmia: Spring Tide
+[[edit.embed.add]]
+id = "c06031640_spring_tide"
+blocks = ["gx_ares_count_naiadi_eleven_team_max3", "gx_ares_movespeed_self_5", "gx_ares_card_c06031640"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031640"
+passive = "c06031640_spring_tide"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031640"
+passive = "signature_c06031640"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031640"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Spring Tide[C]\\nPer teammate from [CPASSIVE01]Naiadi Eleven[C] on the pitch:\\nmove speed [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Marea viva[C]\\nPor cada aliado de [CPASSIVE01]Naiadi[C] en el campo:\\nvelocidad de movimiento [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Grande marée[C]\\nPar allié d'[CPASSIVE01]Onze de Naiadi[C] sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Springflut[C]\\nPro Mitspieler von [CPASSIVE01]Naiadi Eleven[C] auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Marea viva[C]\\nPer ogni alleato di [CPASSIVE01]Naiadi[C] in campo:\\nvelocità di movimento [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Maré viva[C]\\nPor cada aliado de [CPASSIVE01]Onze de Naiadi[C] em campo:\\nvelocidade de movimento [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]大潮[C]\\nピッチ上の[CPASSIVE01]サザナーライレブン[C]の味方1人につき：\\n移動速度[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]大潮[C]\\n场上每有1名[CPASSIVE01]萨扎纳拉十一人[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]大潮[C]\\n場上每有1名[CPASSIVE01]薩扎納拉十一人[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031640"
+hair = "#3F4372"
+face = "#B7DCE5"
+iris = "#79181F"
+skin = "#B7DCE5"

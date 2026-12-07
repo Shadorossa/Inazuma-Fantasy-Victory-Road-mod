@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "swae_talltree"  # Swae Talltree
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+whd00750 = 20  # Whirlpool
+who00380 = 30  # Aikido
+who00290 = 38  # Aurora Dribble
+
+[[edit.cards]]
+id = "c11140070"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 194, control = 193, technique = 180, pressure = 208, physical = 271, intelligence = 242, agility = 196, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11140070"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Swae Talltree: Low Tide
+[[edit.embed.add]]
+id = "c11140070_low_tide"
+blocks = ["ievr_b_holder_speedster_opponents", "ievr_b_techniquepower_self_block_6", "ievr_b_card_c11140070"]
+icon = "VictoryRoadDeluxe.passive_block_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11140070"
+passive = "c11140070_low_tide"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11140070"
+passive = "signature_c11140070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11140070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Low Tide[C]\\nWhile a «Speedster» opponent has the ball:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Bajamar[C]\\nCuando un rival «Velocista» tiene el balón:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Marée basse[C]\\nQuand un adversaire «Sprinteur» a le ballon :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Ebbe[C]\\nWenn ein «Sprinter»-Gegner den Ball hat:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Bassa marea[C]\\nQuando un avversario «Velocista» ha palla:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Maré baixa[C]\\nQuando um adversário «Velocista» tem a bola:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]干潮[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]退潮[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]退潮[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140070"
+hair = "#4F4957"
+face = "#F2C5A6"
+iris = "#332A3D"
+skin = "#F2C5A6"

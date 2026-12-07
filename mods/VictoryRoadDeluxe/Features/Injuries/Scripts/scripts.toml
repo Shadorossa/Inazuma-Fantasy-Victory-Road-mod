@@ -1,0 +1,10 @@
+type = "VRFW.Script"
+read_order = "Injuries"
+if_option = "injuries"
+schema = 1
+
+# the injury rule (row injuries, [config.injuries]): grants the injury passive (rule flags + its signal), holds the red
+# ring (character effect) and asks the CPU's substitutions
+[[add]]
+file = "injuries.lua"
+allow = ["effects", "flags"]

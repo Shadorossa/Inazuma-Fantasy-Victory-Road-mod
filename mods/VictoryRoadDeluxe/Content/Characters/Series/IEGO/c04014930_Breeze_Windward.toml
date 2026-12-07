@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "breeze_windward"  # Breeze Windward
+
+[edit.moves]
+who00530 = 24  # Wind God's Dance
+whs01710 = 48  # Snowstorm Leopard
+whs00340 = 67  # God Knows
+whs01690 = 82  # Dark Energy Star
+
+[[edit.cards]]
+id = "c04014930"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 338, control = 231, technique = 235, pressure = 198, physical = 140, intelligence = 201, agility = 208, freedom = 119 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014930"
+tags = ["speedster", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Breeze Windward: Eager to Help
+[[edit.embed.add]]
+id = "c04014930_eager_to_help"
+blocks = ["go_stat_team_agility_2", "go_card_c04014930"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014930"
+passive = "c04014930_eager_to_help"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014930"
+passive = "signature_c04014930"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014930"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Eager to Help[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ganas de ayudar[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Envie d'aider[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Hilfsbereit[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Voglia di aiutare[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014930"
+hair = "#DBDBCF"
+face = "#FFC988"
+iris = "#C63932"
+skin = "#FFC988"

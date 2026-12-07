@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jetaime_horitara"  # Jetaime Horitara
+
+[edit.moves]
+whk00760 = 4  # Combustion Catch
+whk00830 = 20  # Power Spike
+whk00880 = 38  # Capable Hands
+whk00020 = 51  # Power Shield
+
+[[edit.cards]]
+id = "c05027240"  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 136, control = 243, technique = 169, pressure = 216, physical = 215, intelligence = 247, agility = 258, freedom = 182 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027240"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jetaime Horitara: Wall's Sure Hand
+[[edit.embed.add]]
+id = "c05027240_wall_s_sure_hand"
+blocks = ["cs_keepershotpower_self_minus6", "cs_card_c05027240"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027240"
+passive = "c05027240_wall_s_sure_hand"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.KeeperShotPower]]
+id = "cs_keepershotpower_self_minus6"
+side = "keeper"
+percent = -6
+target = "self"
+shooter_trait = "cs_trait_wall"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027240"
+passive = "signature_c05027240"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027240"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wall's Sure Hand[C]\\nPower of shots he faces from a «Wall» opponent [CPASSIVE01]-6%[C]"
+description.es = "[CPASSIVE01]Mano certera de muro[C]\\nPoder de los tiros que recibe de un rival «Muro» [CPASSIVE01]-6 %[C]"
+description.fr = "[CPASSIVE01]Main sûre du mur[C]\\nPuissance des tirs qu'il reçoit d'un adversaire «Mur» [CPASSIVE01]-6 %[C]"
+description.de = "[CPASSIVE01]Sichere Hand der Mauer[C]\\nStärke der Schüsse auf ihn von einem «Mauer»-Gegner [CPASSIVE01]-6 %[C]"
+description.it = "[CPASSIVE01]Mano sicura del muro[C]\\nPotenza dei tiri che riceve da un avversario «Muro» [CPASSIVE01]-6%[C]"
+description.pt = "[CPASSIVE01]Mão certeira de muralha[C]\\nPoder dos chutes que sofre de um adversário «Muralha» [CPASSIVE01]-6%[C]"
+description.ja = "[CPASSIVE01]壁の確かな手[C]\\n「壁」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]铁壁的稳手[C]\\n所受「铁壁」的对手射门的威力[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]鐵壁的穩手[C]\\n所受「鐵壁」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027240"
+hair = "#AEA278"
+face = "#F1B67C"
+iris = "#6481C3"
+skin = "#F1B67C"

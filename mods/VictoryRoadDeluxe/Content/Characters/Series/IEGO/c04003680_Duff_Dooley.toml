@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "duff_dooley"  # Duff Dooley
+
+[edit.moves]
+whs02080 = 1  # Disaster Strike
+who00810 = 19  # Dance on Air
+whd00970 = 47  # Fractal Repeller
+whd01330 = 65  # Bindweed
+
+[[edit.cards]]
+id = "c04003680"  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 219, technique = 279, pressure = 216, physical = 198, intelligence = 217, agility = 173, freedom = 152 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003680"
+tags = ["beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Duff Dooley: Slow Quake
+[[edit.embed.add]]
+id = "c04003680_slow_quake"
+blocks = ["go_count_beast_any_max4", "go_stat_self_physical_3", "go_card_c04003680"]
+icon = "VictoryRoadDeluxe.passive_physical_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003680"
+passive = "c04003680_slow_quake"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04003680"
+passive = "signature_c04003680"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003680"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Slow Quake[C]\\nPer «Beast» player on the pitch: physical [CPASSIVE01]+3%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Terremoto lento[C]\\nPor cada jugador «Bestia» en el campo: físico [CPASSIVE01]+3 %[C]\\n(máx. 4)"
+description.fr = "[CPASSIVE01]Séisme lent[C]\\nPar joueur «Bête» sur le terrain : physique [CPASSIVE01]+3 %[C]\\n(max 4)"
+description.de = "[CPASSIVE01]Langsames Beben[C]\\nPro «Bestie»-Spieler auf dem Platz: Physis [CPASSIVE01]+3 %[C]\\n(max. 4)"
+description.it = "[CPASSIVE01]Terremoto lento[C]\\nPer ogni giocatore «Bestia» in campo: fisico [CPASSIVE01]+3%[C]\\n(max 4)"
+description.pt = "[CPASSIVE01]Terremoto lento[C]\\nPor cada jogador «Fera» em campo: físico [CPASSIVE01]+3%[C]\\n(máx. 4)"
+description.ja = "[CPASSIVE01]ゆるやかな地震[C]\\nピッチ上の「野獣」の選手1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]缓慢地震[C]\\n场上每有1名「野兽」的球员：体格[CPASSIVE01]+3%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]緩慢地震[C]\\n場上每有1名「野獸」的球員：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003680"
+hair = "#98B980"
+face = "#DBC6A9"
+iris = "#544038"
+skin = "#DBC6A9"

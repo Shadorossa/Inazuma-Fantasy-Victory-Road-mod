@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_10"  # sheet number 10, head c07150100
+template = "stan_proud"
+gender = "female"
+row = "c07150100"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_10"
+short_name_text = "VictoryRoadDeluxe.chara_face_10_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_10_upper"
+model = 0x78339588
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_10_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150100"  # face_10
+hair = "#476BA7"
+face = "#FECAA5"
+iris = "#000000"
+skin = "#FECAA5"
+zones = { face = "c07150100_face.png", hair = "c07150100_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_10"
+text.en = "Cloe Nimbley"
+text.es = "Cloe Nimbley"
+text.fr = "Cloe Nimbley"
+text.de = "Cloe Nimbley"
+text.it = "Cloe Nimbley"
+text.pt = "Cloe Nimbley"
+text.ja = "[雲井/くもい] [日和/ひより]"
+text.zh_hans = "云井 日和"
+text.zh_hant = "雲井 日和"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_10_short"
+text.en = "Cloe"
+text.es = "Cloe"
+text.fr = "Cloe"
+text.de = "Cloe"
+text.it = "Cloe"
+text.pt = "Cloe"
+text.ja = "[雲井/くもい]"
+text.zh_hans = "云井"
+text.zh_hant = "雲井"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_10_upper"
+text.en = "CLOE"
+text.es = "CLOE"
+text.fr = "CLOE"
+text.de = "CLOE"
+text.it = "CLOE"
+text.pt = "CLOE"
+text.ja = "KUMOI"
+text.zh_hans = "KUMOI"
+text.zh_hant = "KUMOI"
+
+# Cloe Nimbley: own stats and own passive Nimble Feet (owner 2026-12-03): first third of each half: his dribble power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_10"
+
+[[edit.cards]]
+id = "unused_faces_face_10_card"
+growth = "normal"
+stats = { kick = 240, control = 244, technique = 260, pressure = 196, physical = 159, intelligence = 234, agility = 193, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 agility, +8 technique, -8 physical, -8 pressure)
+
+[edit.passive]
+id = "nimble_feet"
+name.en = "Nimble Feet"
+name.es = "Pies ágiles"
+name.fr = "Pieds agiles"
+name.de = "Flinke Füße"
+name.it = "Piedi agili"
+name.pt = "Pés ágeis"
+name.ja = "身軽なステップ"
+name.zh_hans = "轻盈步伐"
+name.zh_hant = "輕盈步伐"
+icon = "VictoryRoadDeluxe.passive_dribble_self_clock"
+when = "first_third"
+dribble_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_10"
+tags = ["speedster", "trickster"]

@@ -1,0 +1,9 @@
+type = "VRFW.Menu"
+# The player page of a player whose birthday is today: his stats boosted, the boost drawn orange (hosts of
+# Features/PlayerPage/Menus/extension_points.toml).
+schema = 2
+
+[[add]]
+host = "VictoryRoadDeluxe.page_stat_boost"
+id = "birthday_boost"
+action = { lua = "VictoryRoadDeluxe.birthdays.page_boost" }

@@ -1,0 +1,16 @@
+type = "VRFW.Menu"
+read_order = "Equipment"
+# The equipment's answers on the player page's hosts (Features/PlayerPage/Menus/extension_points.toml): the Luck of the worn items
+# (the classic bracelets' «Suerte») on the Luck row, and the affinity and set points on the equipment screen's stats panel
+# and its item card rows, as the match adds them.
+schema = 2
+
+[[add]]
+host = "VictoryRoadDeluxe.page_luck_bonus"
+id = "equipment_luck"
+action = { command = "CMND_VRFW_EQUIPMENT_LUCK" }  # (charaStHdl) -> the worn items' Luck
+
+[[add]]
+host = "VictoryRoadDeluxe.page_stat_bonus"
+id = "equipment_stat_bonus"
+action = { command = "CMND_VRFW_EQUIPMENT_STAT_BONUS" }  # (charaStHdl, item, slot) -> the affinity and set points

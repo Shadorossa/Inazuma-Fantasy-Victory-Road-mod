@@ -1,0 +1,22 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+# The armed form of the keshin Robin (wks02050): no owner, VictoryRoadDeluxe's armour_wearers = "anyone" gives it to every bearer with a mesh.
+
+[[add]]
+id = "was_fantasy_k002050"
+kind = "armour"
+source = { spirit = "wks02050" }
+
+# Its menu loop (owner 2026-12-06: «El Robin ultraveloz de Victory Road debe usar la animación de stand by del de GO»,
+# «Habilidades» Keshin tab): the Galaxy menu idle `menu_std01` of the GO keshin Robin, caballero ultraveloz (k000760),
+# straight from its galaxy_aura_loops pack (no copy): k002050's skeleton holds every bone of k000760 and its own five
+# extra bones keep their rest. Matched by model, so every move that shows k002050 plays it.
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "k002050"
+model = "k002050"
+pack = "common/anims/galaxy_auras/galaxy_k000760.g4pk"

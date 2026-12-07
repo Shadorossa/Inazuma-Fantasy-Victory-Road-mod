@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_003"  # index number 3, retail row c11905040
+template = "stan_proud"
+icon = "c11905040"
+row = "c91905040"
+voice = "none"
+
+[add.base_row]
+name_text = 0x445DAA33
+short_name_text = 0x44690ABF
+upper_name_text = 0
+model = "c11905040"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_003_card"
+from = "c05028040"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91905040"  # npc_face_003
+hair = "#FAFAF2"
+face = "#000000"
+iris = ""
+skin = "#FDE4B5"
+zones = { face = "c11905040_face.png" }
+
+# The Benefactor: own stats and own passive Patronage (owner 2026-12-03): last third of each half: team tension gain +3 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_003"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_003_card"
+growth = "normal"
+stats = { kick = 246, control = 279, technique = 242, pressure = 219, physical = 178, intelligence = 289, agility = 186, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 physical, -8 agility)
+
+[edit.passive]
+id = "patronage"
+name.en = "Patronage"
+name.es = "Mecenazgo"
+name.fr = "Mécénat"
+name.de = "Gönnerschaft"
+name.it = "Mecenatismo"
+name.pt = "Mecenato"
+name.ja = "篤志家の支援"
+name.zh_hans = "慷慨资助"
+name.zh_hant = "慷慨資助"
+icon = "VictoryRoadDeluxe.passive_tension_gain_team"
+when = "last_third"
+tension_gain = "+3%"
+target = "team"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_003"
+tags = ["noble"]

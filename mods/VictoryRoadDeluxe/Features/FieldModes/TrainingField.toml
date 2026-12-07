@@ -1,0 +1,18 @@
+type = "VRFW.Match.FieldMode"
+read_order = "TrainingField"
+# Entered by the walkable Training Field scene (Menus/Scenes/training_field_walk.toml) while its room is loaded, left at
+# the game reset that ends the scene.
+schema = 1
+
+# The Kizuna field setup (play mode 3) puts the save's avatar in the room as the walker, alone; nothing autosaves the
+# room as the current place. Start opens the Training Field's pause menu (the retail Kizuna town pause menu with the
+# team and leave rows, Modes/SouthCirrus/TrainingField/Patches/kizuna_town_mainmenu), whose leave row goes back to the Chronicle board; every other
+# field menu opens nothing.
+[[add]]
+id = "training_field_walk"
+play_mode = 3
+walker = "avatar"
+block_autosave = true
+[add.menus]
+main_menu = "kizuna_town_mainmenu"
+default = "none"

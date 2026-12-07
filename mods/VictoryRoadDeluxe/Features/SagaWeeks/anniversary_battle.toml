@@ -1,0 +1,8 @@
+type = "VRFW.Team"
+# The anniversary battle (free-match class 8, [defaults.match_difficulty] "VictoryRoadDeluxe.Anniversary" in
+# options.toml) plays the Legendary battle's match of each game: its row takes the content of the game's row 9, then
+# the class level (Level) and its own clear bit apply.
+schema = 3
+
+[VRFW.FreeMatch]
+Copy = [{ Class = 8, From = 9 }]

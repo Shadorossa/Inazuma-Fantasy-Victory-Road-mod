@@ -1,0 +1,29 @@
+type = "VRFW.Series"
+# The «Inazuma Eleven Cross» series (docs/framework/series.md), the first after the game's nine (type 10): its bank tab,
+# and its tab on the first page of the player album's «Juego» bar, after Victory Road. Members are the characters whose
+# chara_base team_3 is the Cross belong team; exclusive = true lists them in «All» and their own tab only.
+schema = 1
+
+[[add]]
+id = "cross_chara_series"
+series_type = 10
+name.all = "Inazuma Eleven Cross"
+order = 100
+team = 0x654AA7B3  # crc32("cross_belong_team")
+exclusive = true
+icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series10"
+icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series10_off"
+album_page = 1
+
+# Its Battle Bay season (the grid's season carousel, docs/framework/bb-pages.md §2.3): the derived season of type 10
+# named after the series (the free-match tab's text, Content/Teams/IECross/free_match_tab.toml), read where that tab is.
+[[add.embed]]
+type = "VRFW.Team"
+schema = 3
+read_order = "CrossSeries"
+
+[[add.embed.VRFW.Season]]
+Id = "series_10"
+Text = "VictoryRoadDeluxe.CrossSeries"
+Icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_series10"
+Order = 100  # after Victory Road (series_09 = 90)

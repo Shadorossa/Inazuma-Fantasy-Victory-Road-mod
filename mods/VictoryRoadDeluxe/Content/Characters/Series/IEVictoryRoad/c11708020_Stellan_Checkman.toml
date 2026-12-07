@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "stellan_checkman"  # Stellan Checkman
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+who00380 = 20  # Aikido
+who01060 = 30  # Easy Breezy Kid
+who00530 = 38  # Wind God's Dance
+
+[[edit.cards]]
+id = "c11708020"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 246, technique = 234, pressure = 169, physical = 216, intelligence = 200, agility = 188, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11708020"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Stellan Checkman: Light Opening
+[[edit.embed.add]]
+id = "c11708020_light_opening"
+blocks = ["ievr_a_when_dash_by_teammate", "ievr_a_by_wind", "ievr_a_stack_max3_20s", "ievr_a_stat_self_control_3", "ievr_a_card_c11708020"]
+icon = "VictoryRoadDeluxe.passive_control_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11708020"
+passive = "c11708020_light_opening"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11708020"
+passive = "signature_c11708020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11708020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Light Opening[C]\\nWhen a Wind teammate sprints: control [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Apertura ligera[C]\\nCuando un compañero de viento esprinta:\\ncontrol [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Ouverture Légère[C]\\nQuand un coéquipier Vent sprinte :\\ncontrôle [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Leichte Eröffnung[C]\\nWenn ein Wind-Mitspieler sprintet:\\nKontrolle [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Apertura Leggera[C]\\nQuando un compagno Vento scatta:\\ncontrollo [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Abertura Leve[C]\\nQuando um colega de Vento faz um sprint:\\ncontrolo [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]軽やかな初手[C]\\n風属性の味方のダッシュ時：コントロール[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]轻盈开局[C]\\n风属性的队友冲刺时：控球[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]輕盈開局[C]\\n風屬性的隊友衝刺時：控球[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11708020"
+hair = "#C8B46F"
+face = "#FDC0A1"
+iris = "#4D6CA3"
+skin = "#FDC0A1"

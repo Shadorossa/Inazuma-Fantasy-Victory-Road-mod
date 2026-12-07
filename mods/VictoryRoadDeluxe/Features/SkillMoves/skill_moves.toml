@@ -1,0 +1,156 @@
+type = "VRFW.Match.SkillMove"
+schema = 1
+# The skill moves of VRD (row skill_moves; docs/framework/skill-move.md): the user's ball carrier does them with the
+# right stick (or the arrows / I J K L, Features/SkillMoves/skill_keys_input.toml) in open play, never a focus duel. Every
+# player can do all of them. Directions are relative to his run: forward is where the move stick points. The
+# recogniser's numbers are [config.skill_moves] of options.toml; each gesture is its own (no two overlap).
+# tension: the team's tension the move costs (points); move_s: how long it lasts (no focus duel, no other move);
+# power: the carrier's Control x this in the duel against the nearest defender ([config.skill_moves]); lose_clip: the
+# carrier's clip when the defender reads the move; defender_clip_*: the beaten defender's clip per side of the move.
+# escape: where the clip takes him (deg: 0 = forward, +90 = right; a side move: its right clip's, mirrored for the
+# left), measured from each clip's root path (start to end, c000101; the clip faces +z, its right is -x), and the arc
+# of defender bearings the move beats (arc_deg wide, centred on deg): a defender outside it wins outright (owner
+# 2026-12-03: «si le entras por detrás pero el regate es hacia delante, se la robas igual»). No escape: any side.
+
+[[add]]
+id = "side_feint"                  # Amago lateral
+option = "skill_moves"
+tunables = "skill_moves"
+gesture = "flick"
+dir = "side"
+clip_left = "skill_side_feint_left"
+clip_right = "skill_side_feint_right"
+tension = 3
+move_s = 0.95
+power = 1.0
+lose_clip = "skill_stumble"
+defender_clip_left = "skill_beaten_left"
+defender_clip_right = "skill_beaten_right"
+escape = { deg = 20, arc_deg = 150 }   # 戦1フェイント1右 root -1.00 x, +2.80 z: 20 deg to his side; front and that side
+
+[[add]]
+id = "shield"                      # Protección
+option = "skill_moves"
+tunables = "skill_moves"
+gesture = "hold"
+dir = "back"
+clip = "skill_shield"                # 戦1キープ右1: no root motion, he shields the ball where he stands: no escape
+tension = 2
+move_s = 0.6
+power = 1.1
+lose_clip = "skill_stumble"
+defender_clip_left = "skill_beaten_left"
+defender_clip_right = "skill_beaten_right"
+
+[[add]]
+id = "elastico"                    # Elástico: half circle, from one side over the front to the other
+option = "skill_moves"
+tunables = "skill_moves"
+gesture = "rotation"
+dir = "side"
+then = "side"
+min_deg = 150
+max_deg = 230
+clip = "skill_elastico"
+tension = 8
+move_s = 1.63
+power = 1.15
+lose_clip = "skill_elastico_lost"
+defender_clip_left = "skill_beaten_left"
+defender_clip_right = "skill_beaten_right"
+escape = { deg = 9, arc_deg = 180 }    # 戦1エラシコ1勝利1 root -0.70 x, +4.45 z (out, back across, then on): the front half
+
+[[add]]
+id = "nutmeg"                      # Caño
+option = "skill_moves"
+tunables = "skill_moves"
+gesture = "double_flick"
+dir = "forward"
+clip = "skill_nutmeg"
+tension = 6
+move_s = 1.4
+power = 1.1
+lose_clip = "skill_nutmeg_lost"
+defender_clip_left = "skill_beaten_left"
+defender_clip_right = "skill_beaten_right"
+escape = { deg = -4, arc_deg = 90 }    # 戦1トンネルドライブ1勝利1 root +0.51 x, +6.50 z: through the legs of a defender in front
+# the clip's ball (c_ball_1_0): a first touch of 1.1 m at frame 4 (the game's dribble carries that one), then the push
+# through the legs at frame 19 (0.32 s, his place +0.60 x, +1.39 z): it rolls on along the run (20 m/s off the foot,
+# 3 m/s at the end) while he runs round the defender, and he meets it where the clip ends (+7.36 z: 5.97 m ahead of his
+# place at the push)
+push = { at_s = 0.32, ahead_m = 6.0 }
+
+[[add]]
+id = "heel_lift"                   # Taconazo
+option = "skill_moves"
+tunables = "skill_moves"
+gesture = "sequence"
+dir = "back"
+then = "forward"
+clip = "skill_heel_lift"
+tension = 6
+move_s = 1.28
+power = 1.1
+lose_clip = "skill_heel_lift_lost"
+defender_clip_left = "skill_beaten_left"
+defender_clip_right = "skill_beaten_right"
+escape = { deg = 0, arc_deg = 120 }    # 戦1ヒールリフト1勝利1 root 0 x, +4.79 z: over a defender in front
+# the clip's ball (c_ball_1_0): off his heel at frame 19 (0.32 s, his place +0.03 z), top 3.07 m at 0.70 s, down at
+# frame 70 (1.17 s) 4.87 z ahead, where his run (4.79 z at the end) picks it up; no window (owner 2026-12-03: «Sube y
+# cae delante»). The lost clip (敗北) has no ball: a lost move keeps it down.
+lift = { at_s = 0.32, ahead_m = 4.8, height_m = 3.1 }
+
+[[add]]
+id = "feint_dash"                  # Amago y esprint: quarter circle, from one side to the front
+option = "skill_moves"
+tunables = "skill_moves"
+gesture = "rotation"
+dir = "side"
+then = "forward"
+min_deg = 60
+max_deg = 135
+clip = "skill_feint_dash"
+tension = 5
+move_s = 1.57
+power = 1.05
+lose_clip = "skill_feint_dash_lost"
+defender_clip_left = "skill_beaten_left"
+defender_clip_right = "skill_beaten_right"
+escape = { deg = 4, arc_deg = 150 }    # 戦1フェイントダッシュ1勝利1 root -0.48 x, +6.33 z (a step aside, then the dash on)
+
+[[add]]
+id = "fake_shot"                   # Amago de tiro: the pass button, then the shot button before the pass leaves
+option = "skill_moves"
+tunables = "skill_moves"
+gesture = "buttons"
+first = "CMD_PASS_01"
+then_command = "CMD_KICK_01"
+window_s = 0.25
+clip_left = "skill_fake_shot_left"      # the side the run leans to (straight up or down the screen: left)
+clip_right = "skill_fake_shot_right"
+tension = 3
+move_s = 0.9
+power = 1.0
+lose_clip = "skill_stumble"
+defender_clip_left = "skill_beaten_left"
+defender_clip_right = "skill_beaten_right"
+escape = { deg = 17, arc_deg = 120 }   # 戦1フェイント2左 入+戻 root +0.70 x, +2.33 z: forward, leaning his way; a blocker in front
+
+[[add]]
+id = "flick_touch"                 # Flick-up («Toque al aire») (row flick_touch), the key of flick_touch_input.toml
+option = "flick_touch"
+tunables = "skill_moves"
+gesture = "press"
+command = "CMD_FLICK_TOUCH"
+duel = false                       # no duel: while the ball is up a rival takes it as a loose ball
+cooldown_s = 0                     # no cooldown (owner 2026-12-03)
+clip = "flick_touch"
+tension = 0                        # free (owner 2026-12-03)
+move_s = 0.93                      # the clip: the knee touch and the foot touch of «Visto y no visto»
+# the foot touch at 0.90 s sends the ball up to land 0.6 m ahead of him (ball 2.26 m up in the cut-in); the owner's
+# window: while it is up the pass button sends a long lofted pass (the move stick aims; centred = the most advanced free
+# teammate), the shot button a volley (the game's own shot at the goal, out of the air); nothing pressed = it comes
+# back to his foot. An AI carrier passes 0.3 s after the lift (the FlickPass lever; VictoryRoadDeluxe declares none since
+# the AI levels were removed on 2026-12-07).
+lift = { at_s = 0.90, ahead_m = 0.6, height_m = 2.2 }
+window = { max_s = 1.2, pass_command = "CMD_PASS_01", shot_command = "CMD_KICK_01", aim_cone_deg = 40, min_pass_m = 15, free_m = 4, cpu_pass_s = 0.3 }

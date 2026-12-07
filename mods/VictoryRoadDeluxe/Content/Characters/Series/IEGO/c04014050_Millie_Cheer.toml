@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "millie_cheer"  # Millie Cheer
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+who00760 = 15  # Boomerang Bluff
+whs01490 = 20  # Jumping Jack
+who00860 = 33  # Seal Matrix
+
+[[edit.cards]]
+id = "c04014050"  # MF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 150, control = 243, technique = 238, pressure = 174, physical = 217, intelligence = 185, agility = 192, freedom = 135 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014050"
+tags = ["acrobat", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04014050_nimble_rebound"
+blocks = ["go_when_ball_stopped_block_by_opponent", "go_stack_max3_0s_per_half", "go_tension_2", "go_card_c04014050"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014050"
+passive = "c04014050_nimble_rebound"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014050"
+passive = "signature_c04014050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Nimble Rebound[C]\\nWhen an opponent blocks a shot: team tension [CPASSIVE01]+2[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Rebote ágil[C]\\nCuando un rival bloquea un tiro:\\ntensión del equipo [CPASSIVE01]+2[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Rebond agile[C]\\nQuand un adversaire bloque un tir :\\ntension de son équipe [CPASSIVE01]+2[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Flinker Abpraller[C]\\nWenn ein Gegner einen Schuss blockt:\\nSpannung seines Teams [CPASSIVE01]+2[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Rimbalzo agile[C]\\nQuando un avversario blocca un tiro:\\ntensione della sua squadra [CPASSIVE01]+2[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Rebote ágil[C]\\nQuando um adversário bloqueia um chute:\\ntensão do seu time [CPASSIVE01]+2[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]身軽なリバウンド[C]\\n相手のシュートブロック時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]敏捷反弹[C]\\n对手封堵射门时：己方的士气[CPASSIVE01]+2[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]敏捷反彈[C]\\n對手封堵射門時：己方的士氣[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014050"
+hair = "#67C684"
+face = "#F0CFB0"
+iris = "#96C859"
+skin = "#F0CFB0"

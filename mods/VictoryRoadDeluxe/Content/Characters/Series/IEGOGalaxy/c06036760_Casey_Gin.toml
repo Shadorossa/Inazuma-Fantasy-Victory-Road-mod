@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "casey_gin"  # Casey Gin
+
+[edit.moves]
+who00970 = 1  # Transporter Device
+who00940 = 16  # Spin Out
+whd00700 = 38  # Dawnrise
+who01250 = 52  # Holograb
+
+[[edit.cards]]
+id = "c06036760"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 250, technique = 255, pressure = 185, physical = 205, intelligence = 223, agility = 212, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036760"
+tags = ["brain", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06036760_wind_rhythm"
+blocks = ["gx_ares_count_wind_team_max3", "gx_ares_stat_self_technique_4", "gx_ares_card_c06036760"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036760"
+passive = "c06036760_wind_rhythm"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036760"
+passive = "signature_c06036760"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036760"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Rhythm[C]\\nPer Wind teammate on the pitch: technique [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Compás del viento[C]\\nPor cada compañero de viento en el campo:\\ntécnica [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Cadence du vent[C]\\nPar coéquipier Vent sur le terrain :\\ntechnique [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Takt des Windes[C]\\nPro Wind-Mitspieler auf dem Platz: Technik [CPASSIVE01]+4 %[C]\\n(max. 3)"
+description.it = "[CPASSIVE01]Ritmo del vento[C]\\nPer ogni compagno Vento in campo: tecnica [CPASSIVE01]+4%[C]\\n(max 3)"
+description.pt = "[CPASSIVE01]Compasso do vento[C]\\nPor cada colega de Vento em campo: técnica [CPASSIVE01]+4%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]風のリズム[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]风之节拍[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]風之節拍[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036760"
+hair = "#9DA2A8"
+face = "#9DA2A8"
+iris = "#877D83"
+skin = "#9DA2A8"

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "reuben_sidegate"  # Reuben Sidegate
+
+[edit.moves]
+whk00400 = 13  # Safety First
+whk00610 = 30  # Galatyn
+whd00640 = 30  # Vac Attack
+whk00790 = 38  # Crystal Barrier
+
+[[edit.cards]]
+id = "c11130510"  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 201, control = 205, technique = 176, pressure = 190, physical = 262, intelligence = 189, agility = 247, freedom = 148 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11130510"
+tags = ["wall", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11130510_lookout_who_saves_strength"
+blocks = ["ievr_a_tensioncost_team_minus3", "ievr_a_card_c11130510"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11130510"
+passive = "c11130510_lookout_who_saves_strength"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11130510"
+passive = "signature_c11130510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11130510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lookout Who Saves Strength[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Vigía que cuida las fuerzas[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Vigie qui ménage les forces[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Späher mit Kraftreserven[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Vedetta che risparmia le forze[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Vigia que Poupa Energia[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]力を温存する見張り[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]保存体力的哨兵[C]\\n全队士气消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]保存體力的哨兵[C]\\n全隊士氣消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130510"
+hair = "#3D7086"
+face = "#FDC0A1"
+iris = "#B4C5EF"
+skin = "#FDC0A1"

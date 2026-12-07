@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "figgo_balpark"  # Figgo Balpark
+
+[edit.moves]
+who00940 = 13  # Spin Out
+whd00500 = 20  # Whirlwind Force
+who01060 = 30  # Easy Breezy Kid
+whd00530 = 38  # Perfect Tower
+
+[[edit.cards]]
+id = "c11726070"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 197, control = 193, technique = 177, pressure = 204, physical = 274, intelligence = 240, agility = 196, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11726070"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11726070_wind_tower"
+blocks = ["ievr_a_holder_speedster_opponents", "ievr_a_techniquepower_self_block_4", "ievr_a_card_c11726070"]
+icon = "VictoryRoadDeluxe.passive_block_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11726070"
+passive = "c11726070_wind_tower"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11726070"
+passive = "signature_c11726070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11726070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Tower[C]\\nWhile a «Speedster» opponent has the ball:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Torre del viento[C]\\nCuando un rival «Velocista» tiene el balón:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Tour du Vent[C]\\nQuand un adversaire «Sprinteur» a le ballon :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Windturm[C]\\nWenn ein «Sprinter»-Gegner den Ball hat:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Torre del Vento[C]\\nQuando un avversario «Velocista» ha palla:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Torre do Vento[C]\\nQuando um adversário «Velocista» tem a bola:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]風の塔[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]风之塔[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]風之塔[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726070"
+hair = "#4B4C44"
+face = "#F2C5A6"
+iris = "#27241D"
+skin = "#F2C5A6"

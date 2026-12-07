@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c04001500"  # Davy Jones
+moves = [
+  { move = "whs01640", level = 1 },                         # Flying Fish
+  { move = "who00530", level = 20 },                        # Wind God's Dance
+  { move = "whd00790", level = 47 },                        # Ozone Flayer
+  { move = "whs00400", level = 62 },                        # Emperor Penguin No. 2
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00130", level = 20 },                        # wks00130
+]
+
+[[edit.cards]]
+id = "c04001500"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 277, control = 270, technique = 238, pressure = 174, physical = 207, intelligence = 212, agility = 158, freedom = 202 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001500"
+tags = ["speedster", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04001500_davy_jones_s_treasure"
+blocks = ["go_when_possession_change_by_team", "go_stack_max3_30s", "go_movespeed_self_4", "go_card_c04001500"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001500"
+passive = "c04001500_davy_jones_s_treasure"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001500"
+passive = "signature_c04001500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Davy Jones's Treasure[C]\\nWhen anyone on his team steals the ball:\\nmove speed [CPASSIVE01]+4%[C] for 30 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Tesoro del Davy Jones[C]\\nCuando alguien de su equipo roba el balón:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 30 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Trésor de Davy Jones[C]\\nQuand quelqu'un de son équipe récupère le ballon :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Davy Jones' Schatz[C]\\nWenn jemand aus seinem Team den Ball erobert:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 30 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Tesoro di Davy Jones[C]\\nQuando qualcuno della sua squadra recupera palla:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 30 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Tesouro de Davy Jones[C]\\nQuando alguém do seu time recupera a bola:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 30 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]デイヴィ・ジョーンズの宝[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]戴维·琼斯的宝藏[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]戴維·瓊斯的寶藏[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001500"
+hair = "#6D839A"
+face = "#F8C79C"
+iris = "#834A2C"
+skin = "#F8C79C"

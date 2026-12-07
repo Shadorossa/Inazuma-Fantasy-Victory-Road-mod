@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "pietro_olley"  # Pietro Olley
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+who00500 = 30  # Heel Drop
+who00520 = 38  # The Ikaros
+whd00880 = 38  # Side Swipe
+
+[[edit.cards]]
+id = "c11713040"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 242, technique = 225, pressure = 173, physical = 223, intelligence = 200, agility = 186, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11713040"
+tags = ["brain", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Pietro Olley: Touch of Confidence
+[[edit.embed.add]]
+id = "c11713040_touch_of_confidence"
+blocks = ["ievr_b_stat_team_control_2", "ievr_b_card_c11713040"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11713040"
+passive = "c11713040_touch_of_confidence"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11713040"
+passive = "signature_c11713040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11713040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Touch of Confidence[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Toque de confianza[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Touche de confiance[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Hauch von Zuversicht[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tocco di fiducia[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Toque de confiança[C]\\nControle [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]自信のひと押し[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]自信一触[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]自信一觸[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11713040"
+hair = "#B64D49"
+face = "#EFA679"
+iris = "#CB815F"
+skin = "#EFA679"

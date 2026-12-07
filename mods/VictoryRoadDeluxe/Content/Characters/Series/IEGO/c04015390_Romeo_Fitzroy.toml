@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "romeo_fitzroy"  # Romeo Fitzroy
+
+[edit.moves]
+whs01960 = 47  # Jurassic Jaws
+who00830 = 53  # Fugue Wave
+whd00880 = 60  # Side Swipe
+whs01980 = 66  # Fission and Fusion
+
+[[edit.cards]]
+id = "c04015390"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 207, technique = 311, pressure = 208, physical = 207, intelligence = 212, agility = 201, freedom = 103 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04015390"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04015390_voice_on_the_pitch"
+blocks = ["go_stat_team_intelligence_2", "go_card_c04015390"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04015390"
+passive = "c04015390_voice_on_the_pitch"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04015390"
+passive = "signature_c04015390"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04015390"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Voice on the Pitch[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Voz en el campo[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Voix sur le terrain[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Stimme auf dem Platz[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Voce in campo[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Voz em campo[C]\\nInteligência [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]フィールドの声[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]场上之声[C]\\n全队智慧[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]場上之聲[C]\\n全隊智慧[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015390"
+hair = "#BFBC77"
+face = "#F0CFB0"
+iris = "#66327D"
+skin = "#F0CFB0"

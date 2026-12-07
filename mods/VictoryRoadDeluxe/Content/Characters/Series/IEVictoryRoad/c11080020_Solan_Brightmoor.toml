@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "solan_brightmoor"  # Solan Brightmoor
+
+[edit.moves]
+who10080 = 13  # Marshal's Light
+whd00820 = 20  # Slice and Dice
+whd10060 = 30  # The Stronghold
+whs00470 = 38  # Death Zone 2
+
+[[edit.cards]]
+id = "c11080020"  # FW/GK · forest
+rank = 3
+growth = "normal"
+stats = { kick = 311, control = 230, technique = 238, pressure = 219, physical = 207, intelligence = 216, agility = 184, freedom = 136 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11080020"
+tags = ["noble", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Solan Brightmoor: Royal Fortress
+[[edit.embed.add]]
+id = "c11080020_royal_fortress"
+blocks = ["ievr_b_present_df_royal_academy_team", "ievr_b_techniquepower_self_shoot_8", "ievr_b_card_c11080020"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11080020"
+passive = "c11080020_royal_fortress"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ievr_b_present_df_royal_academy_team"
+trait = "ievr_b_trait_df_royal_academy"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11080020"
+passive = "signature_c11080020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11080020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Royal Fortress[C]\\nWith a DF teammate from [CPASSIVE01]Royal Academy[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Fortaleza real[C]\\nCon un aliado defensa de [CPASSIVE01]Royal Academy[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Forteresse royale[C]\\nAvec un allié défenseur de [CPASSIVE01]Royal Academy[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Königliche Festung[C]\\nMit einem Verteidiger-Mitspieler von [CPASSIVE01]Royal Academy[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Fortezza reale[C]\\nCon un alleato difensore di [CPASSIVE01]Royal Academy[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Fortaleza real[C]\\nCom um aliado defesa de [CPASSIVE01]Instituto Imperial[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]王家の要塞[C]\\nDFの[CPASSIVE01]帝国学園[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]王家要塞[C]\\n场上有后卫的[CPASSIVE01]帝国[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]王家要塞[C]\\n場上有後衛的[CPASSIVE01]帝國[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080020"
+hair = "#273C57"
+face = "#FFDCC9"
+iris = "#D1A9DD"
+skin = "#FFDCC9"

@@ -1,0 +1,80 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Corredoras Natas (go_07, 3DS team E5AC037B; template tm_cro_legend_GO1_01)
+[[add]]
+based_on = "tm_cro_legend_GO1_01"
+level = 69
+series = "GO1"
+kit = "solaria_zeus_kit"  # Solaria-Zeus Kit: the closest Victory Road kit to the original Rabbit Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Girl Racers", es = "Corredoras Natas", ja = "スピードギャルズ" }
+short = { all = "Girl Racers", es = "Corredoras Natas", ja = "スピードギャルズ" }
+emblem = "VictoryRoadDeluxe.go_sonny_m03"
+
+[[add.member]]
+player = "c04012100"  # Eira Dynamic
+number = 1
+moves = { whd00810 = 1, whd00240 = 1, whk00790 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04014070"  # Precious Cryan
+number = 2
+moves = { who00670 = 1, whd00780 = 1, whd00800 = 1 }
+
+[[add.member]]
+player = "c04011970"  # Stella Thee
+number = 3
+moves = { whs01610 = 1, whd00780 = 1, whd00800 = 1 }
+
+[[add.member]]
+player = "c04011420"  # Eolia Amhart
+number = 4
+moves = { whs01490 = 1, who00730 = 1, whd00810 = 1 }
+
+[[add.member]]
+player = "c04014180"  # Montana Fleetfoot
+number = 5
+moves = { who00730 = 1, who00720 = 1, whs01530 = 1 }
+
+[[add.member]]
+player = "c04010090"  # Saskia Fresh
+number = 6
+moves = { who00670 = 1, who00680 = 1, whs01650 = 1 }
+
+[[add.member]]
+player = "c04010420"  # Anne Tenney
+number = 7
+moves = { who00730 = 1, whs01640 = 1, who00780 = 1 }
+
+[[add.member]]
+player = "c04013440"  # Eska Layte
+number = 8
+moves = { whs01520 = 1, whs01490 = 1 }
+
+[[add.member]]
+player = "c04014090"  # Cynthia Electra
+number = 9
+moves = { whs01640 = 1, whd00780 = 1 }
+
+[[add.member]]
+player = "c04010690"  # Clara Schott
+number = 10
+moves = { who00670 = 1, who00730 = 1 }
+
+[[add.member]]
+player = "c04014320"  # Holly Blue
+number = 11
+moves = { who00760 = 1, whs01650 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_sonny_m03"
+card_moves = 4

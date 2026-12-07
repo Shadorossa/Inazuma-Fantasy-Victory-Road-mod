@@ -1,0 +1,42 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Freeze Punch (Inazuma Eleven SD, フリーズパンチ, SD move 171402800). Victory Road has no Freeze Punch: its save is
+# the SD move's own cut-in (its shots, cameras, ball and effects; Animations/ and Effects/freeze_punch.toml) with the
+# keeper's body from Despeje de fuego (whk00030, 熱血パンチ), the game's punch whose shots match the SD move's (the
+# keeper charges his fist and punches the ball). As in the SD move the punched ball strikes the ground, which bursts
+# into ice, and bounces straight up in front of the keeper, whose ball it stays: a catch (effect_flags 1; its
+# base is a punch, 2, whose ball is cleared). Its other numbers (power, TP, recast, growth) are its base's; its element
+# is the SD move's (wind, SD attribute 0; the base is fire) and its series (Inazuma Eleven SD) its own. Nobody learns
+# it: it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+# Its miss (fail_event, the game's miss result like every keeper miss) is the same port whose last shot is Despeje
+# de fuego's miss punch: the ball beats the keeper's fist and flies on into the goal.
+
+[[add]]
+id = "freeze_punch"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "whk00030"
+manual = true
+element = "wind"
+effect_flags = 1  # catch (passive_block [move_kinds]: catch = flag 1, punch = flag 2): the ball ends with the keeper
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.freeze_punch"
+fail_event = "VictoryRoadDeluxe.freeze_punch_fail"
+name.en = "Freeze Punch"
+name.es = "Despeje helado"
+name.fr = "Poing glacial"
+name.de = "Frostfaust"
+name.it = "Pugno glaciale"
+name.pt = "Soco congelante"
+name.ja = "フリーズパンチ"
+name.zh_hans = "冰冻拳"
+name.zh_hant = "冰凍拳"
+description.en = "Wrap your fist in an icy whirlwind and punch the ball\nonto the ground: it bursts into ice and the ball bounces back to you."
+description.es = "Envuelve el puño en un torbellino helado y estrella el balón\ncontra el suelo: estalla en hielo y el balón rebota hacia ti."
+description.fr = "Enveloppe ton poing d'un tourbillon glacé et écrase le ballon\nau sol : il éclate en glace et le ballon te revient."
+description.de = "Hülle deine Faust in einen eisigen Wirbel und schlage den Ball\nauf den Boden: Er zerspringt zu Eis und der Ball springt zu dir zurück."
+description.it = "Avvolgi il pugno in un vortice gelido e schiaccia il pallone\na terra: esplode in ghiaccio e il pallone rimbalza da te."
+description.pt = "Envolve o punho num redemoinho gelado e esmaga a bola\ncontra o chão: explode em gelo e a bola ressalta para ti."
+description.ja = "こおりのつむじ風を拳にまとい、ボールを地面にたたきつける！\n氷がくだけ、はね上がったボールをキャッチ！"
+description.zh_hans = "让拳头裹上冰冷的旋风，把球砸向地面，\n冰霜四溅，弹起的球回到你手中。"
+description.zh_hant = "讓拳頭裹上冰冷的旋風，把球砸向地面，\n冰霜四濺，彈起的球回到你手中。"

@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_08"  # sheet number 8, head c07150080
+template = "stan_proud"
+row = "c07150080"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_08"
+short_name_text = "VictoryRoadDeluxe.chara_face_08_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_08_upper"
+model = 0xB12875B7
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_08_card"
+from = "c01000100_5"
+rank = 3
+element = "fire"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150080"  # face_08
+hair = "#1F3A65"
+face = "#E5A671"
+iris = "#7089B1"
+skin = "#E5A671"
+zones = { face = "c07150080_face.png", hair = "c07150080_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_08"
+text.en = "Cinder Ashby"
+text.es = "Cinder Ashby"
+text.fr = "Cinder Ashby"
+text.de = "Cinder Ashby"
+text.it = "Cinder Ashby"
+text.pt = "Cinder Ashby"
+text.ja = "[火野/ひの] [烈/れつ]"
+text.zh_hans = "火野 烈"
+text.zh_hant = "火野 烈"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_08_short"
+text.en = "Cinder"
+text.es = "Cinder"
+text.fr = "Cinder"
+text.de = "Cinder"
+text.it = "Cinder"
+text.pt = "Cinder"
+text.ja = "[火野/ひの]"
+text.zh_hans = "火野"
+text.zh_hant = "火野"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_08_upper"
+text.en = "CINDER"
+text.es = "CINDER"
+text.fr = "CINDER"
+text.de = "CINDER"
+text.it = "CINDER"
+text.pt = "CINDER"
+text.ja = "HINO"
+text.zh_hans = "HINO"
+text.zh_hant = "HINO"
+
+# Cinder Ashby: own stats and own passive Smouldering Ember (owner 2026-12-03): per fire teammate (up to 3): his shot power +4 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_08"
+
+[[edit.cards]]
+id = "unused_faces_face_08_card"
+growth = "normal"
+stats = { kick = 336, control = 236, technique = 258, pressure = 184, physical = 216, intelligence = 197, agility = 185, freedom = 138 }  # own stats: the VRD stats of its template card c01000100_5 with its own shift (+8 kick, +8 physical, -8 intelligence, -8 control)
+
+[edit.passive]
+id = "smouldering_ember"
+name.en = "Smouldering Ember"
+name.es = "Brasa latente"
+name.fr = "Braise couvante"
+name.de = "Glimmende Glut"
+name.it = "Brace ardente"
+name.pt = "Brasa latente"
+name.ja = "くすぶる残り火"
+name.zh_hans = "余烬未熄"
+name.zh_hant = "餘燼未熄"
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+when = "per:fire"
+max = 3
+shot_power = "+4%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_08"
+tags = ["striker", "cannon"]

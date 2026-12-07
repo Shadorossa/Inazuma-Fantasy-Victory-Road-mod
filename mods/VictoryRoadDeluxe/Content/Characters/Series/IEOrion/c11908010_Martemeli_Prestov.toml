@@ -1,0 +1,46 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11908010"
+
+[[edit.cards]]
+id = "market_orion_c11908010_card"
+growth = "normal"
+stats = { kick = 304, control = 239, technique = 244, pressure = 196, physical = 150, intelligence = 228, agility = 171, freedom = 140 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908010"
+hair = "#202020"
+face = "#FDC7A1"
+iris = "#3C6B95"
+skin = "#FBC7A2"
+
+# own passive Red Star (owner 2026-12-03): last third of each half: his shot power +6 %
+[edit.passive]
+id = "red_star"
+name.en = "Red Star"
+name.es = "Estrella roja"
+name.fr = "Étoile rouge"
+name.de = "Roter Stern"
+name.it = "Stella rossa"
+name.pt = "Estrela vermelha"
+name.ja = "赤い星"
+name.zh_hans = "红星"
+name.zh_hant = "紅星"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "last_third"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11908010"
+tags = ["striker"]

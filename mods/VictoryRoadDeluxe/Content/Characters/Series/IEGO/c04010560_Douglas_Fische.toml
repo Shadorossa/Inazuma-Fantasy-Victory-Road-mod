@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "douglas_fische"  # Douglas Fische
+
+[edit.moves]
+who00700 = 19  # Grand Slam
+who01190 = 22  # Low Scythe Slice
+who00680 = 27  # Log Roll
+whd00800 = 29  # Killer Whale
+
+[[edit.cards]]
+id = "c04010560"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 166, control = 203, technique = 193, pressure = 212, physical = 227, intelligence = 239, agility = 178, freedom = 168 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010560"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04010560_good_teammate"
+blocks = ["go_stat_team_control_2", "go_card_c04010560"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010560"
+passive = "c04010560_good_teammate"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010560"
+passive = "signature_c04010560"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010560"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Good Teammate[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Buen compañero[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Bon coéquipier[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Guter Mitspieler[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Buon compagno[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControle [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010560"
+hair = "#375567"
+face = "#BA8D6C"
+iris = "#EF6C8A"
+skin = "#BA8D6C"

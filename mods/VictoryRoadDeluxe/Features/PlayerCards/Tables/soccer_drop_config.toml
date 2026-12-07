@@ -1,0 +1,18 @@
+type = "VRFW.Game.Table"
+read_order = "PlayerCards"
+schema = 1
+# The player card drop's tables (player_cards.toml): one roll, and a drop table that always gives one card. The chance
+# is the rule's own (Chance), rolled before the game's roll.
+game_path = "gamedata/soccer/soccer_drop_config"
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/soccer_drop_lottery_num_info"
+[[VRFW.Game.TableKeyed.add]]
+key = "VictoryRoadDeluxe.player_card_one_roll"
+cells = { minNum = 1, maxNum = 1 }
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/soccer_drop_spirit_drop_table"
+[[VRFW.Game.TableKeyed.add]]
+key = "VictoryRoadDeluxe.player_card_rate"
+cells = { data = { set = [ { dropRarity = 0, rarity = 0, weight = 100.0 } ] } }

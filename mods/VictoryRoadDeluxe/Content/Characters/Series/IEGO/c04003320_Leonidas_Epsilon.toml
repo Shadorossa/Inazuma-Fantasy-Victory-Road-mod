@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "leonidas_epsilon"  # Leonidas Epsilon
+
+[edit.moves]
+whk01710 = 5  # God Hand
+whk00880 = 30  # Capable Hands
+whk01210 = 50  # Burnout Burst
+whk00840 = 64  # Shot Stopper
+
+[[edit.cards]]
+id = "c04003320"  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 200, technique = 243, pressure = 163, physical = 234, intelligence = 170, agility = 242, freedom = 129 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003320"
+tags = ["wall", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04003320_captain_s_armband"
+blocks = ["go_tensioncost_team_minus3", "go_card_c04003320"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003320"
+passive = "c04003320_captain_s_armband"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04003320"
+passive = "signature_c04003320"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003320"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Captain's Armband[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Brazalete de capitán[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Brassard de capitaine[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kapitänsbinde[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fascia da capitano[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Braçadeira de capitão[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]キャプテンマーク[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]队长袖标[C]\\n全队士气消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]隊長袖標[C]\\n全隊士氣消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003320"
+hair = "#C8D2D4"
+face = "#E4A363"
+iris = "#50718A"
+skin = "#E4A363"

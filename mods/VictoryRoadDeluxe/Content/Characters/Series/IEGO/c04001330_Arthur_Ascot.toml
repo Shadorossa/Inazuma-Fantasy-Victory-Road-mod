@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "arthur_ascot"  # Arthur Ascot
+
+[edit.moves]
+whs01480 = 19  # Emperor Penguin 7
+who00790 = 22  # Criss-Cross
+who00020 = 38  # Flurry Dash
+whs00440 = 48  # Eternal Blizzard
+
+[[edit.cards]]
+id = "c04001330"  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 93, control = 242, technique = 294, pressure = 163, physical = 211, intelligence = 257, agility = 212, freedom = 111 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001330"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Arthur Ascot: Royal Bearing
+[[edit.embed.add]]
+id = "c04001330_royal_bearing"
+blocks = ["go_count_own_team_team_max3", "go_techniquepower_self_shoot_3", "go_card_c04001330"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001330"
+passive = "c04001330_royal_bearing"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001330"
+passive = "signature_c04001330"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001330"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Royal Bearing[C]\\nPer teammate from his own team on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] (max 3)"
+description.es = "[CPASSIVE01]Estampa real[C]\\nPor cada compañero de su mismo equipo en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Allure royale[C]\\nPar coéquipier de sa propre équipe sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Königliche Haltung[C]\\nPro Mitspieler aus seinem eigenen Team auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Portamento regale[C]\\nPer ogni compagno della sua squadra in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Porte real[C]\\nPor cada colega do seu próprio time em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]王者の風格[C]\\nピッチ上の同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]王者风范[C]\\n场上每有1名同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]王者風範[C]\\n場上每有1名同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001330"
+hair = "#EDE8C8"
+face = "#C9966B"
+iris = "#6F93A3"
+skin = "#C9966B"

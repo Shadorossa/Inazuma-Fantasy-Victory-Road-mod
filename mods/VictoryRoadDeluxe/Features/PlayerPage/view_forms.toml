@@ -1,0 +1,40 @@
+type = "VRFW.Menu"
+if_mod = "BasicQOL"
+schema = 2
+# The player page's form key: an entry of the «Cambiar forma» key host (VRFW.key_hosts, docs/framework/key-hosts.md;
+# default RS / G, rebindable) cycles the 3D model's forms (Normal, Miximax, armour, Miximax armour) on the form pages. Read only while
+# BasicQOL is loaded (`if_mod`); without it the model graft reads R3 itself
+# (mods/VictoryRoadDeluxe/Features/PlayerPage/Graft/victoryroaddeluxe_player_model/player_model_forms.toml).
+# The key reaches the game as an input row of the screens that show the plate, on the layers of their R3 row (as
+# Menus/plate_keys.toml): CMD_BASICQOL_VIEW_FORMS -> CMD_FUNCTION BasicQOL.view_forms, which the key host takes in the
+# screen's OnFunction and hands to the plate's script. A press no row took switched the free cursor to key mode and put
+# the mouse pointer at the top-left corner (owner bug 2026-12-05).
+
+[[add]]
+host = "BasicQOL.view_forms"
+id = "player_page"
+menus = ["personal_plate_menu"]
+action = { lua = "VictoryRoadDeluxe.page_model_view_forms_press" }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_commands = [
+    { layer = "team02_01_attach_formation_frame", input = "CMD_BASICQOL_VIEW_FORMS", command = "CMD_FUNCTION", arg = "BasicQOL.view_forms" },
+    { layer = "soccer11_01_formation_bg", input = "CMD_BASICQOL_VIEW_FORMS", command = "CMD_FUNCTION", arg = "BasicQOL.view_forms" },
+]
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+add_commands = [
+    { layer = "team14_01_chara_bank_list", input = "CMD_BASICQOL_VIEW_FORMS", command = "CMD_FUNCTION", arg = "BasicQOL.view_forms" },
+    { layer = "team00_01_chara_card_for_leader", input = "CMD_BASICQOL_VIEW_FORMS", command = "CMD_FUNCTION", arg = "BasicQOL.view_forms" },
+    { layer = "team00_01_chara_card_for_soccer", input = "CMD_BASICQOL_VIEW_FORMS", command = "CMD_FUNCTION", arg = "BasicQOL.view_forms" },
+    { layer = "soccer11_12_formation_button", input = "CMD_BASICQOL_VIEW_FORMS", command = "CMD_FUNCTION", arg = "BasicQOL.view_forms" },
+    { layer = "soccer11_19_formation_team_build_button", input = "CMD_BASICQOL_VIEW_FORMS", command = "CMD_FUNCTION", arg = "BasicQOL.view_forms" },
+]
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu_for_search"
+add_commands = [
+    { layer = "team14_01_chara_bank_list", input = "CMD_BASICQOL_VIEW_FORMS", command = "CMD_FUNCTION", arg = "BasicQOL.view_forms" },
+]

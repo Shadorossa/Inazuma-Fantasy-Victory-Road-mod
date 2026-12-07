@@ -1,0 +1,43 @@
+type = "VRFW.Menu"
+schema = 2
+# The player header's hosts: a part or another feature of the mod declares an entry ({ lua = "<global function>" }).
+
+# A piece drawn in the header's free strip: fn("fill", ctx) answers its width in px, fn("step", ctx) runs every frame
+# and asks the game nothing on a steady frame (kept answers: VRFW.host.layers) (ctx: layer, inst, hdl, x, top, height, room).
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.header"
+label.es = "Cabecera del jugador"
+label.en = "Player header"
+label.fr = "En-tête du joueur"
+label.de = "Spielerkopfzeile"
+label.it = "Intestazione del giocatore"
+label.pt = "Cabeçalho do jogador"
+label.ja = "選手ヘッダー"
+label.zh_hans = "球员标题栏"
+label.zh_hant = "球員標題欄"
+
+# The band's colour: fn(layer, inst, hdl) paints the band and answers true; with no answer the band shows the rarity.
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.header_band"
+label.es = "Color de la banda del jugador"
+label.en = "Player band colour"
+label.fr = "Couleur du bandeau du joueur"
+label.de = "Farbe des Spielerbands"
+label.it = "Colore della fascia del giocatore"
+label.pt = "Cor da faixa do jogador"
+label.ja = "選手帯の色"
+label.zh_hans = "球员横条颜色"
+label.zh_hant = "球員橫條顏色"
+
+# The rarity title (the tab on the band's top edge): fn(hdl) answers false to hide it for that card.
+[[VRFW.ExtensionPoint]]
+id = "VictoryRoadDeluxe.header_rarity"
+label.es = "Título de rareza del jugador"
+label.en = "Player rarity title"
+label.fr = "Titre de rareté du joueur"
+label.de = "Seltenheitstitel des Spielers"
+label.it = "Titolo di rarità del giocatore"
+label.pt = "Título de raridade do jogador"
+label.ja = "選手のレアリティ称号"
+label.zh_hans = "球员稀有度称号"
+label.zh_hant = "球員稀有度稱號"

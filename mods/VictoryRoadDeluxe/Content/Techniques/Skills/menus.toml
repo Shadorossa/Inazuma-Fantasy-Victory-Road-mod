@@ -1,0 +1,20 @@
+type = "VRFW.Menu.SkillTab"
+read_order = "Talents"
+# The Talents tab of the move lists: the moves of the passive category, after the four move tabs and inside the skill
+# board picker's move window. The tab plate is the game's awakening one with the Talents star icons on it
+# (Images/talent_tab, the technique shop's Talents tab icon).
+# The game's list view makes no tab of category 5: the skill tab registry gives it an own row kind
+# (docs/framework/card-types.md 2.1).
+schema = 1
+
+[[add]]
+# The passive category of the skill table (`category = "passive"` of a VRFW.Hissatsu move).
+category = "passive"
+order = 45
+group = "moves"
+icon = 42
+icon_image = "VictoryRoadDeluxe.talent_tab"
+# The Talent type icon (Sprites/talent_type.toml serves it on icon_common): the match HUD draws it on the controlled
+# player's Talents (BasicQOL, CMND_VRFW_PASSIVE_MOVES).
+hud_icon = "victoryroaddeluxe_talent_type"
+text = "VictoryRoadDeluxe.talents_tab"

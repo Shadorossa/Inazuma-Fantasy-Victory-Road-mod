@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05021950"  # Aye Nort
+moves = [
+  { move = "whs00500", level = 1 },                         # Astro Break
+  { move = "whs01610", level = 10 },                        # Sonic Shot
+  { move = "whs02120", level = 44 },                        # Twin Sun Smash
+  { move = "who01210", level = 53 },                        # Major Miner
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00720", level = 20 },                        # wks00720
+]
+
+[[edit.cards]]
+id = "c05021950"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 254, technique = 227, pressure = 147, physical = 166, intelligence = 167, agility = 223, freedom = 115 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05021950"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05021950_seam_mine"
+blocks = ["cs_zone_opponent_half", "cs_techniquepower_self_shoot_5", "cs_card_c05021950"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05021950"
+passive = "c05021950_seam_mine"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05021950"
+passive = "signature_c05021950"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05021950"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Seam Mine[C]\\nIn the opponent's half: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Mina de la veta[C]\\nEn campo rival: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Mine du filon[C]\\nDans le camp adverse : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Flözmine[C]\\nIn der gegnerischen Hälfte: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Mina della vena[C]\\nNella metà campo avversaria: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Mina do veio[C]\\nNo meio-campo adversário: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]鉱脈の地雷[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]矿脉地雷[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]礦脈地雷[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021950"
+hair = "#CBC9BD"
+face = "#F7E6CC"
+iris = "#B09933"
+skin = "#F7E6CC"

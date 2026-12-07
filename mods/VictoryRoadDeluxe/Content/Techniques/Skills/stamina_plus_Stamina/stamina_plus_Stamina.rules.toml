@@ -1,0 +1,11 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# Físico+
+[[add]]
+id = "talent_stamina_plus"
+on = "match:actor_tick"
+once_per_match = true
+when = { carries = ["VictoryRoadDeluxe.stamina_plus"] }
+do = { set_stat = { stat = "physical", mult = "${config.talents.stat_books.mult}" } }

@@ -1,0 +1,97 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nitely_whitehurst"  # Nitely Whitehurst
+
+moves = [
+  { move = "who00690", level = 51 },                        # Big Ball Trick
+  { move = "who00740", level = 52 },                        # Easy Breezy
+  { move = "whs00600", level = 61 },                        # Legendary Wolf
+  { move = "whs01690", level = 82 },                        # Dark Energy Star
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00350", level = 1 },                         # Black Knight
+]
+
+[[edit.cards]]
+id = "c04010930"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 258, technique = 228, pressure = 182, physical = 178, intelligence = 185, agility = 169, freedom = 125 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010930"
+tags = ["trickster", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04010930_wolf_specialist"
+blocks = ["go_present_miximax_team", "go_move_whs00600", "go_techniquepower_self_15", "go_card_c04010930"]
+icon = "VictoryRoadDeluxe.passive_wind_self_present"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010930"
+passive = "c04010930_wolf_specialist"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "go_present_miximax_team"
+trait = "go_trait_miximax"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010930"
+passive = "signature_c04010930"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010930"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wolf Specialist[C]\\nWith a teammate with a miximax on the pitch:\\npower of [CR]Legendary Wolf[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Especialista en Lobo[C]\\nCon un compañero con miximax en el campo:\\npoder de [CR]Aullido de lobo[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Spécialiste du Loup[C]\\nAvec un coéquipier avec un miximax sur le terrain :\\npuissance de [CR]Loup légendaire[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Wolf-Spezialist[C]\\nMit einem Mitspieler mit Miximax auf dem Platz:\\nStärke von [CR]Wolfsgeheul[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Specialista del Lupo[C]\\nCon un compagno con miximax in campo:\\npotenza di [CR]Richiamo del Lupo[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Especialista em Lobo[C]\\nCom um colega com miximax em campo:\\npoder de [CR]Lobo Lendário[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]狼のスペシャリスト[C]\\nミキシマックスを持つの味方がピッチにいる間：\\n[CR]ウルフレジェンド[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]狼之专家[C]\\n场上有拥有极限合体的队友时：[CR]饿狼传说[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]狼之專家[C]\\n場上有擁有極限合體的隊友時：[CR]狼人傳奇[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010930"
+hair = "#CFCFD5"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

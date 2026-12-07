@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_17"  # sheet number 17, head c07180050
+template = "stan_proud"
+gender = "female"
+row = "c07180050"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_17"
+short_name_text = "VictoryRoadDeluxe.chara_face_17_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_17_upper"
+model = 0xFC16CF4B
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_17_card"
+from = "c02023370"
+rank = 3
+element = "wind"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07180050"  # face_17
+hair = "#DEE5EF"
+face = "#FFDECD"
+iris = "#DE87BA"
+skin = "#FFDECD"
+zones = { face = "c07180050_face.png", hair = "c07180050_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_17"
+text.en = "Wren Halloway"
+text.es = "Wren Halloway"
+text.fr = "Wren Halloway"
+text.de = "Wren Halloway"
+text.it = "Wren Halloway"
+text.pt = "Wren Halloway"
+text.ja = "[風花/かざはな] [結衣/ゆい]"
+text.zh_hans = "风花 结衣"
+text.zh_hant = "風花 結衣"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_17_short"
+text.en = "Wren"
+text.es = "Wren"
+text.fr = "Wren"
+text.de = "Wren"
+text.it = "Wren"
+text.pt = "Wren"
+text.ja = "[風花/かざはな]"
+text.zh_hans = "风花"
+text.zh_hant = "風花"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_17_upper"
+text.en = "WREN"
+text.es = "WREN"
+text.fr = "WREN"
+text.de = "WREN"
+text.it = "WREN"
+text.pt = "WREN"
+text.ja = "KAZAHANA"
+text.zh_hans = "KAZAHANA"
+text.zh_hant = "KAZAHANA"
+
+# Wren Halloway: own stats and own passive Wren Song (owner 2026-12-03): 2nd half: the power of his techniques +5 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_17"
+
+[[edit.cards]]
+id = "unused_faces_face_17_card"
+growth = "normal"
+stats = { kick = 315, control = 242, technique = 267, pressure = 239, physical = 153, intelligence = 252, agility = 161, freedom = 138 }  # own stats: the VRD stats of its template card c02023370 with its own shift (+8 technique, +8 agility, -8 physical, -8 pressure)
+
+[edit.passive]
+id = "wren_song"
+name.en = "Wren Song"
+name.es = "Canto del chochín"
+name.fr = "Chant du roitelet"
+name.de = "Zaunkönigslied"
+name.it = "Canto dello scricciolo"
+name.pt = "Canto da carriça"
+name.ja = "ミソサザイの歌"
+name.zh_hans = "鹪鹩之歌"
+name.zh_hant = "鷦鷯之歌"
+icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
+when = "second_half"
+technique_power = "+5%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_17"
+tags = ["speedster", "acrobat"]

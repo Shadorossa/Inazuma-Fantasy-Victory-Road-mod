@@ -1,0 +1,38 @@
+type = "VRFW.Menu"
+# The shortcut bar with VictoryRoadDeluxe (owner 2026-11-24): one «Game modes» shortcut instead of BasicQOL's
+# «Competition Mode» and «Battle Bay» (its Campaign, 1v1 and Online rows), which the «Game modes» scene's cards now
+# open. It resets to the main menu, which presses its «Game modes» button: the scene opens over the clubhouse room the
+# way that button opens it (docs/framework/menu-scene.md «A root menu over the kept map»). The shortcut is its own entry
+# (`game_modes_shortcut`) that names the button (`VictoryRoadDeluxe.game_modes`, title_row.toml): one declaration of
+# «Game modes». docs/framework/modes-hub.md §43.
+schema = 2
+
+[[edit]]
+id = "top_bar/BasicQOL.competition"
+hidden = true
+
+[[edit]]
+id = "top_bar/BasicQOL.battle_bay"
+hidden = true
+
+[[edit]]
+id = "top_bar/BasicQOL.bb_campaign"
+hidden = true
+
+[[edit]]
+id = "top_bar/BasicQOL.bb_1v1"
+hidden = true
+
+[[edit]]
+id = "top_bar/BasicQOL.bb_online"
+hidden = true
+
+[[add]]
+host = "top_bar"
+id = "game_modes_shortcut"
+text = "VictoryRoadDeluxe.GameModes"
+icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:victoryroaddeluxe_tb_game_modes"
+icon_aspect = 1.825
+order = 10
+action = { title = "VictoryRoadDeluxe.game_modes" }
+menus = ["victoryroaddeluxe_modes_hub_menu"]

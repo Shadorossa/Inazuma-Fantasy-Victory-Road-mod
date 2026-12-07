@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jean_luc_janeway"  # Jean-Luc Janeway
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+who00670 = 27  # Pyrokinetic
+who01170 = 27  # Z Slash
+whs02320 = 58  # No Future
+
+[[edit.cards]]
+id = "c04000910"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 201, control = 271, technique = 277, pressure = 158, physical = 227, intelligence = 190, agility = 140, freedom = 129 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000910"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jean-Luc Janeway: Course for the Unknown
+[[edit.embed.add]]
+id = "c04000910_course_for_the_unknown"
+blocks = ["go_techniquepower_team_shoot_3_fw_milky_way_charter", "go_card_c04000910"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000910"
+passive = "c04000910_course_for_the_unknown"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "go_techniquepower_team_shoot_3_fw_milky_way_charter"
+value = 3
+kinds = ["shoot"]
+target = "team"
+trait = "go_trait_fw_milky_way_charter"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000910"
+passive = "signature_c04000910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Course for the Unknown[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+3%[C]\\nfor every FW teammate from [CPASSIVE01]Milky Way Charter[C]"
+description.es = "[CPASSIVE01]Rumbo a lo desconocido[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C]\\npara cada aliado delantero de [CPASSIVE01]Vía Láctea[C]"
+description.fr = "[CPASSIVE01]Cap sur l'inconnu[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C]\\npour chaque allié attaquant de [CPASSIVE01]Voie lactée[C]"
+description.de = "[CPASSIVE01]Kurs ins Unbekannte[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Stürmer-Mitspieler von [CPASSIVE01]Milky Way Charter[C]"
+description.it = "[CPASSIVE01]Rotta verso l'ignoto[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C]\\nper ogni alleato attaccante di [CPASSIVE01]Collegio Via Lattea[C]"
+description.pt = "[CPASSIVE01]Rumo ao desconhecido[C]\\nPoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C]\\npara cada aliado atacante de [CPASSIVE01]Tengawara[C]"
+description.ja = "[CPASSIVE01]未知への航路[C]\\nFWの[CPASSIVE01]天河原中[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]驶向未知[C]\\n所有前锋的[CPASSIVE01]天河原[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]駛向未知[C]\\n所有前鋒的[CPASSIVE01]天河原[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000910"
+hair = "#D5675A"
+face = "#F0CFB0"
+iris = "#355C61"
+skin = "#F0CFB0"

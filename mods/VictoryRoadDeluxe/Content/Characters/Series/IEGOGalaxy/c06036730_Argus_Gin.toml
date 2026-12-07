@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "argus_gin"  # Argus Gin
+
+[edit.moves]
+whd00970 = 1  # Fractal Repeller
+whd00340 = 20  # Volcano Cut
+whd01070 = 32  # Fire Drill
+whd01140 = 49  # Particle Accelerator
+
+[[edit.cards]]
+id = "c06036730"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 217, control = 220, technique = 227, pressure = 209, physical = 197, intelligence = 294, agility = 189, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036730"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Argus Gin: Team Head
+[[edit.embed.add]]
+id = "c06036730_team_head"
+blocks = ["gx_ares_stat_team_intelligence_2", "gx_ares_card_c06036730"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036730"
+passive = "c06036730_team_head"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036730"
+passive = "signature_c06036730"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036730"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Head[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cabeza de equipo[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Tête de l'équipe[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kopf der Mannschaft[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Testa della squadra[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cabeça do time[C]\\nInteligência [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]チームの頭脳[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]团队之首[C]\\n全队智慧[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]團隊之首[C]\\n全隊智慧[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036730"
+hair = "#9DA2A8"
+face = "#9DA2A8"
+iris = "#877D83"
+skin = "#9DA2A8"

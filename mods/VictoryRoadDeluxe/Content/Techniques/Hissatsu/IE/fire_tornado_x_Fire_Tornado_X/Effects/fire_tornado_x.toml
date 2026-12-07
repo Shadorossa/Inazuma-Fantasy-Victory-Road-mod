@@ -1,0 +1,104 @@
+type = "VRFW.Effect"
+schema = 1
+# The effect object of Fire Tornado X (Hissatsu/fire_tornado_x.toml): ev60860030, a recoloured copy of Tornado de
+# fuego's cut-in object ev60000300 in the palette of Mano Celestial X (whk00530, cut-in object ev63005300). Each part
+# takes the colour of the God Hand X part of the same job, measured from that object (texture mean x material colour x
+# vertex colour, alpha weighted; the method of the scratch
+# repository's fire_tornado_ball_fx.py colour_plan): the fire core round the ball -> the white core of the hand's balls,
+# the flame waves and the red glow -> the balls' red layers, the yellow glow -> the white hit light, the fire streaks ->
+# the red slashes of the X, the fire tornado round the player -> the red aura lines round the keeper, the fire chunks ->
+# the pink sparks, the kick rings -> the pale hit ring, the red screen tint -> the blue backdrop. The fake particle card
+# keeps its colour: it already has the hue of God Hand X's own (37 degrees).
+
+# The flame textures: hue set to their God Hand X part's (a turned hue sent the reddest flame pixels to magenta, which
+# God Hand X has not), saturation / value scaled by the measured ratio.
+[[VRFW.EffectRecolor]]
+object = "ev60000300"
+copy = "ev60860030"
+textures = ["whs0001_ef_01", "whs0001_ef_02", "whs0001_ef_04", "whs0001_ef_12", "whs0001_ef_14", "whs0001_ef_15",
+  "whs0001_ef_17"]
+materials = "none"
+[VRFW.EffectRecolor.per_texture.whs0001_ef_01]
+hue = 0.0
+mode = "set"
+saturation = 1.164
+value = 1.003
+[VRFW.EffectRecolor.per_texture.whs0001_ef_02]
+hue = 0.0
+mode = "set"
+saturation = 1.095
+value = 1.003
+[VRFW.EffectRecolor.per_texture.whs0001_ef_04]
+hue = 0.0
+mode = "set"
+saturation = 1.277
+value = 1.000
+[VRFW.EffectRecolor.per_texture.whs0001_ef_12]
+hue = 0.0
+mode = "set"
+saturation = 1.003
+value = 1.006
+[VRFW.EffectRecolor.per_texture.whs0001_ef_14]
+hue = 359.3
+mode = "set"
+saturation = 0.405
+value = 0.918
+[VRFW.EffectRecolor.per_texture.whs0001_ef_15]
+hue = 0.0
+mode = "set"
+saturation = 1.000
+value = 1.003
+[VRFW.EffectRecolor.per_texture.whs0001_ef_17]
+hue = 0.0
+mode = "set"
+saturation = 0.0
+value = 1.006
+
+# the flame waves, the tornado's inner swirls, the red glow and the fire particles take the red of the hand's balls
+[[VRFW.EffectRecolor]]
+object = "ev60860030"
+hue = 0.0
+mode = "set"
+textures = "none"
+materials = "none"
+vertex_colors = ["_461_ball_wave_02", "_505_ball_wave_01", "_685_aura_wave_2", "_730_aura_wave_01", "_235_uzu_02_b",
+  "_281_uzu_01_b", "_325_aura_tamaR_01"]
+particles = true
+
+# the yellow glow takes the white of the hit light
+[[VRFW.EffectRecolor]]
+object = "ev60860030"
+hue = 0.0
+mode = "set"
+saturation = 0.0
+textures = "none"
+materials = "none"
+vertex_colors = ["_640_aura_tamaY_01"]
+
+# the kick rings take the pale hit ring's colour
+[[VRFW.EffectRecolor]]
+object = "ev60860030"
+hue = 25.2
+mode = "set"
+saturation = 0.338
+value = 0.947
+textures = "none"
+materials = "none"
+vertex_colors = ["_101_leg_ring01", "_280_hit_ring01"]
+
+# the red screen tint takes the hue and saturation of the blue backdrop, at its own darkness
+[[VRFW.EffectRecolor]]
+object = "ev60860030"
+textures = "none"
+materials = "none"
+[[VRFW.EffectRecolor.tint]]
+mesh = ["_100_black_01"]
+rgb = [0.033, 0.070, 0.150]
+op = "set"
+
+# The event loads it in place of Tornado de fuego's object.
+[[VRFW.EffectEventCommand]]
+event = "ev60_86003"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60000300"]
+set = ["ev60000300", "common/effect/event/ev60/ev60860030/ev60860030.objbin"]

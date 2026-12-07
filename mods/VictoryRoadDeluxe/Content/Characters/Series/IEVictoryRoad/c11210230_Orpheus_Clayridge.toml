@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11210230"  # Orpheus Clayridge
+
+[edit.moves]
+whs02180 = 13  # Great Blaster
+whs01710 = 20  # Snowstorm Leopard
+who00950 = 30  # Tornado Tunnel
+who00750 = 30  # Frosticle
+
+[[edit.cards]]
+id = "c11210230"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 355, control = 248, technique = 246, pressure = 185, physical = 204, intelligence = 211, agility = 167, freedom = 136 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11210230"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11210230_open_air_concert"
+blocks = ["ievr_b_when_dash_by_teammate", "ievr_b_by_platos", "ievr_b_stack_max3_20s", "ievr_b_stat_self_control_4", "ievr_b_card_c11210230"]
+icon = "VictoryRoadDeluxe.passive_control_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11210230"
+passive = "c11210230_open_air_concert"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11210230"
+passive = "signature_c11210230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11210230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Open-Air Concert[C]\\nWhen a teammate from [CPASSIVE01]Platos[C] sprints:\\ncontrol [CPASSIVE01]+4%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Concierto de campo abierto[C]\\nCuando un aliado de [CPASSIVE01]Plathos[C] esprinta:\\ncontrol [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Concert en plein air[C]\\nQuand un allié de [CPASSIVE01]Platos[C] sprinte :\\ncontrôle [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Konzert unter freiem Himmel[C]\\nWenn ein Mitspieler von [CPASSIVE01]Platos[C] sprintet:\\nKontrolle [CPASSIVE01]+4 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Concerto all'aperto[C]\\nQuando un alleato di [CPASSIVE01]Platos[C] scatta:\\ncontrollo [CPASSIVE01]+4%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Concerto ao ar livre[C]\\nQuando um aliado de [CPASSIVE01]Platos[C] faz um sprint:\\ncontrolo [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]野外コンサート[C]\\n[CPASSIVE01]プラトス[C]の味方のダッシュ時：コントロール[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]露天音乐会[C]\\n[CPASSIVE01]普拉托斯[C]的队友冲刺时：控球[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]露天音樂會[C]\\n[CPASSIVE01]普拉托斯[C]的隊友衝刺時：控球[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210230"
+hair = "#E5E2EB"
+face = "#FEC6AD"
+iris = "#FF70F6"
+skin = "#FDC6AD"

@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c06037440"  # Archer Hawkins
+
+[edit.moves]
+whd00640 = 1  # Vac Attack
+whs01470 = 4  # Doomsword Slash
+who00210 = 30  # Foul Offence
+whs00100 = 40  # Hawk Shot
+
+[[edit.cards]]
+id = "c06037440"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 277, control = 193, technique = 113, pressure = 232, physical = 274, intelligence = 274, agility = 178, freedom = 131 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06037440"
+tags = ["acrobat", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06037440_hawk_in_flight"
+blocks = ["go_when_technique_result_won_by_teammate", "go_move_whs00100", "go_outcome_succeeds", "go_stack_max3_0s_per_half", "go_tension_2", "go_card_c06037440"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06037440"
+passive = "c06037440_hawk_in_flight"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "go_move_whs00100"
+moves = ["whs00100"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c06037440"
+passive = "signature_c06037440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06037440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hawk in Flight[C]\\nWhen a teammate wins with [CR]Hawk Shot[C]:\\nteam tension [CPASSIVE01]+2[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Halcón en vuelo[C]\\nCuando un compañero gana con [CR]Remate halcón[C]:\\ntensión del equipo [CPASSIVE01]+2[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Faucon en vol[C]\\nQuand un coéquipier gagne avec [CR]Tir du faucon[C] :\\ntension de son équipe [CPASSIVE01]+2[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Falke im Flug[C]\\nWenn ein Mitspieler mit [CR]Falkenflug[C] gewinnt:\\nSpannung seines Teams [CPASSIVE01]+2[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Falco in volo[C]\\nQuando un compagno vince con [CR]Tiro del Falco[C]:\\ntensione della sua squadra [CPASSIVE01]+2[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Falcão em voo[C]\\nQuando um colega ganha com [CR]Chute do Falcão[C]:\\ntensão do seu time [CPASSIVE01]+2[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]飛翔する鷹[C]\\n味方の[CR]ホークショット[C]の成功時：\\n自チームのテンション[CPASSIVE01]+2[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]飞翔之鹰[C]\\n队友的[CR]飞鹰射门[C]成功时：己方的士气[CPASSIVE01]+2[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]飛翔之鷹[C]\\n隊友的[CR]飛鷹射門[C]成功時：己方的士氣[CPASSIVE01]+2[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037440"
+hair = "#8A5F68"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67A"

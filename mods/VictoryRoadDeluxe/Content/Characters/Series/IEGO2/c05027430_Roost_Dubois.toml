@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "roost_dubois"  # Roost Dubois
+
+[edit.moves]
+whs01960 = 9  # Jurassic Jaws
+whs01940 = 13  # Bouncing Bunny
+whs01600 = 15  # Dinosaur Roar
+whs02250 = 56  # Fangtasmagoria
+
+[[edit.cards]]
+id = "c05027430"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 343, control = 200, technique = 221, pressure = 119, physical = 250, intelligence = 123, agility = 151, freedom = 164 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027430"
+tags = ["beast", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Roost Dubois: Hip Swerve II
+[[edit.embed.add]]
+id = "c05027430_hip_swerve_ii"
+blocks = ["cs_techniquepower_team_dribble_2", "cs_card_c05027430"]
+icon = "VictoryRoadDeluxe.passive_dribble_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027430"
+passive = "c05027430_hip_swerve_ii"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027430"
+passive = "signature_c05027430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hip Swerve II[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Juego de cintura II[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Jeu de hanches II[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Hüftschwung II[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Gioco di fianchi II[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Jogo de cintura II[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]腰のフェイント II[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]腰部假动作 II[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]腰部假動作 II[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027430"
+hair = "#665E5A"
+face = "#F0CFB0"
+iris = "#568677"
+skin = "#F0CFB0"

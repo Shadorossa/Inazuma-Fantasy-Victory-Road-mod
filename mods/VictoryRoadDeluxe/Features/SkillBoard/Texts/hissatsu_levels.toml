@@ -1,0 +1,152 @@
+type = "VRFW.Game.Text"
+# The texts of the technique level items used from the skill board, of the level-up banner and of the use bar
+# (menu_text rows, 9 languages).
+schema = 2
+# The game table these rows go into.
+table = "menu_text"
+
+# A grade with no evolution mark; {1} is the grade plus one.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemLevel"
+text.en = "Lv. {1}"
+text.es = "Nv. {1}"
+text.fr = "Niv. {1}"
+text.de = "St. {1}"
+text.it = "Liv. {1}"
+text.pt = "Nv. {1}"
+text.ja = "Lv.{1}"
+text.zh_hans = "Lv.{1}"
+text.zh_hant = "Lv.{1}"
+
+# The words of the item sentences, by number: {1} the move, {2} the items, {3} the grade label, {4} the new grade, {5} /
+# {6} the key glyphs and arrows around the grades (empty with one grade), {7} the cost row (every item on one row), {8} the
+# move's card line (its name and its power at the picked grade, drawn on the technique card).
+# The question before the items are used (VRFW level picker).
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemConfirm"
+text.en = "{8}\n{5} {3} → {4} {6}\n{7}"
+text.es = "{8}\n{5} {3} → {4} {6}\n{7}"
+text.fr = "{8}\n{5} {3} → {4} {6}\n{7}"
+text.de = "{8}\n{5} {3} → {4} {6}\n{7}"
+text.it = "{8}\n{5} {3} → {4} {6}\n{7}"
+text.pt = "{8}\n{5} {3} → {4} {6}\n{7}"
+text.ja = "{8}\n{5} {3} → {4} {6}\n{7}"
+text.zh_hans = "{8}\n{5} {3} → {4} {6}\n{7}"
+text.zh_hant = "{8}\n{5} {3} → {4} {6}\n{7}"
+
+# The same question for a move with no grade yet.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemConfirmFirst"
+text.en = "{8}\n{5} {4} {6}\n{7}"
+text.es = "{8}\n{5} {4} {6}\n{7}"
+text.fr = "{8}\n{5} {4} {6}\n{7}"
+text.de = "{8}\n{5} {4} {6}\n{7}"
+text.it = "{8}\n{5} {4} {6}\n{7}"
+text.pt = "{8}\n{5} {4} {6}\n{7}"
+text.ja = "{8}\n{5} {4} {6}\n{7}"
+text.zh_hans = "{8}\n{5} {4} {6}\n{7}"
+text.zh_hant = "{8}\n{5} {4} {6}\n{7}"
+
+# The notice after the item is used.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemDone"
+text.en = "{1} levelled up!\n{3} → {4}"
+text.es = "¡{1} ha subido de nivel!\n{3} → {4}"
+text.fr = "{1} a monté de niveau !\n{3} → {4}"
+text.de = "{1} ist eine Stufe aufgestiegen!\n{3} → {4}"
+text.it = "{1} è salita di livello!\n{3} → {4}"
+text.pt = "{1} subiu de nível!\n{3} → {4}"
+text.ja = "{1}が進化した！\n{3} → {4}"
+text.zh_hans = "{1}进化了！\n{3} → {4}"
+text.zh_hant = "{1}進化了！\n{3} → {4}"
+
+# The bag holds no technique manual.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemNone"
+text.en = "You don't have any {2}."
+text.es = "No tienes ningún {2}."
+text.fr = "Tu n'as aucun {2}."
+text.de = "Du hast kein {2}."
+text.it = "Non hai nessun {2}."
+text.pt = "Você não tem nenhum {2}."
+text.ja = "{2}を持っていない。"
+text.zh_hans = "你没有{2}。"
+text.zh_hant = "你沒有{2}。"
+
+# The move is one grade below the last and the bag holds no Ultimate Evolution Manual.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemNeedsLast"
+text.en = "{1} is at its second-to-last level ({3}).\nOnly the {2} can take it to the final level, and you don't have one."
+text.es = "{1} está en su penúltimo nivel ({3}).\nSolo el {2} puede llevarla al último nivel, y no tienes ninguno."
+text.fr = "{1} est à son avant-dernier niveau ({3}).\nSeul le {2} peut l'amener au dernier niveau, et tu n'en as aucun."
+text.de = "{1} ist auf der vorletzten Stufe ({3}).\nNur das {2} bringt sie auf die letzte Stufe, und du hast keins."
+text.it = "{1} è al penultimo livello ({3}).\nSolo il {2} può portarla all'ultimo livello, e non ne hai nessuno."
+text.pt = "{1} está no penúltimo nível ({3}).\nSó o {2} a pode levar ao último nível, e você não tem nenhum."
+text.ja = "{1}は最終段階の1つ手前（{3}）。\n最終段階にできるのは{2}だけだが、持っていない。"
+text.zh_hans = "{1}处于倒数第二阶段（{3}）。\n只有{2}能让它进化到最终阶段，但你没有。"
+text.zh_hant = "{1}處於倒數第二階段（{3}）。\n只有{2}能讓它進化到最終階段，但你沒有。"
+
+# The move is at its last grade.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemMax"
+text.en = "{1} is already at its maximum level ({3})."
+text.es = "{1} ya está en su nivel máximo ({3})."
+text.fr = "{1} est déjà à son niveau maximum ({3})."
+text.de = "{1} ist bereits auf der höchsten Stufe ({3})."
+text.it = "{1} è già al livello massimo ({3})."
+text.pt = "{1} já está no nível máximo ({3})."
+text.ja = "{1}はすでに最終段階（{3}）。"
+text.zh_hans = "{1}已经是最终阶段（{3}）。"
+text.zh_hant = "{1}已經是最終階段（{3}）。"
+
+# Aura and spirit moves, and moves with no grades.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemNoGrade"
+text.en = "This move can't level up."
+text.es = "Esta técnica no puede subir de nivel."
+text.fr = "Cette technique ne peut pas monter de niveau."
+text.de = "Diese Technik kann keine Stufe aufsteigen."
+text.it = "Questa tecnica non può salire di livello."
+text.pt = "Esta técnica não pode subir de nível."
+text.ja = "この技は進化できない。"
+text.zh_hans = "这个招式无法进化。"
+text.zh_hant = "這個招式無法進化。"
+
+# The level runtime did not answer or refused.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemFailed"
+text.en = "The item couldn't be used."
+text.es = "No se ha podido usar el objeto."
+text.fr = "Impossible d'utiliser l'objet."
+text.de = "Der Gegenstand konnte nicht verwendet werden."
+text.it = "Impossibile usare l'oggetto."
+text.pt = "Não foi possível usar o objeto."
+text.ja = "アイテムを使えなかった。"
+text.zh_hans = "无法使用该道具。"
+text.zh_hant = "無法使用該道具。"
+
+# Added to the move title of the level-up banner; {1} is the new level.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuLevelUpSuffix"
+text.en = " levels up to Lv.{1}"
+text.es = " sube a Nv.{1}"
+text.fr = " passe au Niv.{1}"
+text.de = " steigt auf St.{1}"
+text.it = " sale al Liv.{1}"
+text.pt = " sobe para Nv.{1}"
+text.ja = "がLv.{1}にレベルアップ"
+text.zh_hans = "升至Lv.{1}"
+text.zh_hant = "升至Lv.{1}"
+
+# The use bar when uses raise the move no further.
+[[add]]
+id = "VictoryRoadDeluxe.HissatsuUseBarMax"
+text.en = "Max."
+text.es = "Máx."
+text.fr = "Max."
+text.de = "Max."
+text.it = "Max."
+text.pt = "Máx."
+text.ja = "MAX"
+text.zh_hans = "MAX"
+text.zh_hant = "MAX"

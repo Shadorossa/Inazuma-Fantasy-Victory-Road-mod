@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c04003820"  # Scott Banyan
+VRFW.MoveGrades = [
+  { Move = 0x62BE692D, Grade = 1 },                         # Whirlwind Force
+]
+
+[edit.moves]
+whd00500 = 1  # Whirlwind Force
+whd00220 = 1  # About Face
+who00270 = 22  # Gale Dash
+whd00180 = 42  # Harvest
+
+[[edit.cards]]
+id = "c04003820"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 111, control = 204, technique = 198, pressure = 259, physical = 247, intelligence = 306, agility = 182, freedom = 107 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003820"
+tags = ["trickster", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Scott Banyan: Final Surprise
+[[edit.embed.add]]
+id = "c04003820_final_surprise"
+blocks = ["go_when_technique_result_won_by_self", "go_move_kind_dribble", "go_outcome_succeeds", "go_stack_max3_20s", "go_stat_opponents_agility_minus2", "go_card_c04003820"]
+icon = "VictoryRoadDeluxe.passive_agility_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003820"
+passive = "c04003820_final_surprise"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04003820"
+passive = "signature_c04003820"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003820"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Final Surprise[C]\\nOn winning with a [CPASSIVE01]dribble[C] technique:\\nagility [CPASSIVE01]-2%[C] for the whole rival team for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Sorpresa final[C]\\nAl ganar con una supertécnica de [CPASSIVE01]regate[C]:\\nagilidad [CPASSIVE01]-2 %[C] para todo el equipo rival durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Surprise finale[C]\\nEn gagnant avec une technique spéciale de [CPASSIVE01]dribble[C] :\\nagilité [CPASSIVE01]-2 %[C] pour toute l'équipe adverse pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Schlussüberraschung[C]\\nBei Sieg mit einer [CPASSIVE01]Dribbling[C]-Technik:\\nAgilität [CPASSIVE01]-2 %[C] für das ganze gegnerische Team für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Sorpresa finale[C]\\nQuando vince con una tecnica speciale di [CPASSIVE01]dribbling[C]:\\nagilità [CPASSIVE01]-2%[C] per tutta la squadra avversaria per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Surpresa final[C]\\nAo ganhar com uma técnica especial de [CPASSIVE01]drible[C]:\\nagilidade [CPASSIVE01]-2%[C] para todo o time adversário durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]最後のサプライズ[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：相手チーム全員のアジリティ[CPASSIVE01]-2％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]最终惊喜[C]\\n[CPASSIVE01]盘带[C]技成功时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]最終驚喜[C]\\n[CPASSIVE01]盤帶[C]技成功時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003820"
+hair = "#264351"
+face = "#F1B67C"
+iris = "#D57A0F"
+skin = "#F1B67C"

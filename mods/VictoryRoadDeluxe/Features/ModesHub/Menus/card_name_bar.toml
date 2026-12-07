@@ -1,0 +1,25 @@
+type = "VRFW.Menu"
+# The name bar of the «Game modes» cards (owner pick 2026-12-05, sketch C; docs/framework/modes-hub.md §60): the
+# retail mode-name label of the title menu (object title02_03_item_name_2: the three-slice bar _title_base01 under
+# _scl_mode01 and the text _text_mode01, sized to its text by the game's own text plate refit, CMND_UPDATE_TEXT_PLATE)
+# behind each card's name. Layer `victoryroaddeluxe_modes_hub_card_name` (Menus/menu.toml) has one instance per card
+# window; window instance i carries bar instance i on its origin (`attach`, `indexed`), so the bar moves and scales
+# with its card. The script draws the white twin of the bar (Images/victoryroaddeluxe_mode_wide_card.toml
+# victoryroaddeluxe_card_name_bar) and tints it with the contrast colour once when the scene opens.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_modes_hub_card_name"
+from = "title02_03_item_name_2"
+# the bar's material forms the colour preset victoryroaddeluxe_modes_hub_name_tint (CMND_MATERIAL_COLOR names a preset
+# of this block; the retail object has none)
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_modes_hub_name_tint", values = [{ crc = "title_base01_mat_01" }] },
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/50_title/title02/title02_03/title02_03.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/50_title/title02/title02_03/title02_03.g4pkm" } } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_modes_hub_menu"
+layer = "save01_04_savedata_detail_window"
+attach = [{ layer = "victoryroaddeluxe_modes_hub_card_name", joint = "_pos_base01", indexed = true }]

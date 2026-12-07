@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "aymer_loozit"  # Aymer Loozit
+
+[edit.moves]
+whs01750 = 17  # Dragon's Tail
+who01150 = 22  # Menacing Glare
+whs02500 = 43  # Tusk Force
+who01180 = 56  # Desert Drift
+
+[[edit.cards]]
+id = "c04010880"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 196, control = 255, technique = 244, pressure = 132, physical = 255, intelligence = 167, agility = 169, freedom = 111 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010880"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04010880_mountain_finisher"
+blocks = ["go_techniquepower_team_shoot_3_mountain_fw", "go_card_c04010880"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010880"
+passive = "c04010880_mountain_finisher"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010880"
+passive = "signature_c04010880"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010880"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mountain Finisher[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+3%[C] for every Mountain FW teammate"
+description.es = "[CPASSIVE01]Rematador de Montaña[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C]\\npara cada compañero delantero de montaña"
+description.fr = "[CPASSIVE01]Finisseur de Montagne[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier attaquant Montagne"
+description.de = "[CPASSIVE01]Berg-Vollstrecker[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Berg-Stürmer-Mitspieler"
+description.it = "[CPASSIVE01]Finalizzatore di Montagna[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C]\\nper ogni compagno attaccante Montagna"
+description.pt = "[CPASSIVE01]Finalizador de Montanha[C]\\nPoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C]\\npara cada colega atacante de Montanha"
+description.ja = "[CPASSIVE01]山のストライカー[C]\\n山属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]山之射手[C]\\n所有山属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]山之射手[C]\\n所有山屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010880"
+hair = "#6D5438"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77354"

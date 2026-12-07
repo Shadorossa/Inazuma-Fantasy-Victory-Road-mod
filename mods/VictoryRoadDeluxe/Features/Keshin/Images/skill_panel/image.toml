@@ -1,0 +1,37 @@
+type = "VRFW.Image"
+# The dark info panel of the skill menus (owner 2026-12-06: no drop shadow, corners only slightly rounded): the game's
+# panel sprite `sp_win_base01` (920 x 380: a 20 px soft shadow around an 880 x 340 body with a vertical grey gradient
+# the layers tint dark, corners of about 13 px) made again at build from the player's own game files: the body's
+# corner-free middle (x 33..887) stretched back to 880 x 340 (the gradient is vertical, so the stretch keeps it), its
+# corners cut on an anti-aliased arc of `radius` px (the one value to change), set on a transparent 920 x 380 canvas
+# where the body was, so every layout that draws the panel keeps its place and no shadow is drawn. Nine-sliced (40 px
+# borders, enough for any radius up to 20) so the corners keep their size when a panel is cut short (the
+# «Supertécnica» box, the passive box). The redirect (skill_panel.toml) serves it to the skill menus' atlases.
+schema = 1
+atlas = "#/menu/102_team/victoryroaddeluxe_skill_panel/victoryroaddeluxe_skill_panel.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_skill_panel"
+size = [920, 380]
+
+[[VRFW.ImageTexture.sprites]]
+id = "sp_win_base01"
+recipe = "skill_panel"
+size = [920, 380]
+nine_slice = [40, 40, 40, 40]
+design_size = [920, 380]
+
+[[VRFW.ImageRecipe]]
+id = "skill_panel_body"
+game = "#/menu/102_team/team00/team00_30/team00_30.g4tx"
+sprite = "sp_win_base01"
+ops = [
+    { op = "crop", box = [33, 20, 887, 360] },
+    { op = "resize", size = [880, 340] },
+    { op = "round_corners", radius = 8 },
+]
+
+[[VRFW.ImageRecipe]]
+id = "skill_panel"
+canvas = [920, 380]
+ops = [{ op = "paste", image = "skill_panel_body", at = [20, 20] }]

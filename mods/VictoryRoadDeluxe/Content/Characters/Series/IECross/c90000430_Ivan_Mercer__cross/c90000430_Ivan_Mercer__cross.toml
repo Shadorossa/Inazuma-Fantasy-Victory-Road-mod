@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "ivan_mercer_cross"  # Ivan Mercer (Cross)
+template = "ivan_mercer"
+order = 87
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11030010"  # the team_1 of c11030020 (the team of origin)
+team_3 = "the_team_1_of_c11010200"  # the team_2 of c11030020
+
+[add.new_model]
+from = "c11030020"  # model of c11030020
+order = 95
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000430/c90000430.g4md"
+
+[[add.cards]]
+from = "c11030020"  # Ivan Mercer's first card (c11030020)
+order = 92
+element = "wind"
+position = "mf"
+sub_position = "fw"
+growth_pattern = 0
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000430"  # ivan_mercer_cross
+id = "0x15A61B91"
+hair = "#769A56"
+face = "#F2C5A6"
+iris = "#91EBA5"
+skin = "#F2C5A6"
+zones = { face = "c90000430_face.png", hair = "c90000430_hair.png" }
+
+# Ivan Mercer (Cross look): Patriot Stride — with a Northbright teammate on the pitch: his move speed +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.ivan_mercer_cross"
+
+[[edit.cards]]
+id = "c90000430_card"
+growth = "normal"
+stats = { kick = 269, control = 260, technique = 263, pressure = 186, physical = 193, intelligence = 244, agility = 185, freedom = 139 }  # own stats: Ivan Mercer's VRD stats (c11030020, total 1865) with the look's flavour: +8 agility, +8 control, -8 pressure, -8 physical (the sprinter)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "patriot_stride"
+name.en = "Patriot Stride"
+name.es = "Zancada patriota"
+name.fr = "Foulée patriote"
+name.de = "Patriotenschritt"
+name.it = "Falcata patriottica"
+name.pt = "Passada patriota"
+name.ja = "愛国の疾走"
+name.zh_hans = "爱国疾驰"
+name.zh_hant = "愛國疾馳"
+icon = "VictoryRoadDeluxe.passive_speed_self_present"
+when = "with:VictoryRoadDeluxe.northbright"
+move_speed = "+6%"
+names."VictoryRoadDeluxe.northbright".en = "Northbright"
+names."VictoryRoadDeluxe.northbright".es = "de |Northbright"
+names."VictoryRoadDeluxe.northbright".fr = "de |Northbright"
+names."VictoryRoadDeluxe.northbright".de = "Northbright Academy"
+names."VictoryRoadDeluxe.northbright".it = "di |Northbright"
+names."VictoryRoadDeluxe.northbright".pt = "do |Hokuyo"
+names."VictoryRoadDeluxe.northbright".ja = "北陽学園"
+names."VictoryRoadDeluxe.northbright".zh_hans = "北阳学园"
+names."VictoryRoadDeluxe.northbright".zh_hant = "北陽學園"
+
+# archetype tags: Ivan Mercer's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.ivan_mercer_cross"
+tags = ["speedster", "striker"]

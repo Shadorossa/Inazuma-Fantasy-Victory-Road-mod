@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "proteus_flavout"  # Proteus Flavout
+
+[edit.moves]
+who00680 = 13  # Log Roll
+whk00790 = 20  # Crystal Barrier
+whk00730 = 30  # Needle Hammer
+whk00440 = 38  # Fist of Justice
+
+[[edit.cards]]
+id = "c11719040"  # GK/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 197, control = 200, technique = 165, pressure = 225, physical = 258, intelligence = 212, agility = 258, freedom = 146 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11719040"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11719040_protein_crystal"
+blocks = ["ievr_a_keepershotpower_self_minus6_2", "ievr_a_card_c11719040"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11719040"
+passive = "c11719040_protein_crystal"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.KeeperShotPower]]
+id = "ievr_a_keepershotpower_self_minus6_2"
+side = "keeper"
+percent = -6
+target = "self"
+shooter_trait = "ievr_a_trait_beast"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11719040"
+passive = "signature_c11719040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11719040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Protein Crystal[C]\\nPower of shots he faces from a «Beast» opponent [CPASSIVE01]-6%[C]"
+description.es = "[CPASSIVE01]Cristal de proteína[C]\\nPoder de los tiros que recibe de un rival «Bestia» [CPASSIVE01]-6 %[C]"
+description.fr = "[CPASSIVE01]Cristal de Protéine[C]\\nPuissance des tirs qu'il reçoit d'un adversaire «Bête» [CPASSIVE01]-6 %[C]"
+description.de = "[CPASSIVE01]Proteinkristall[C]\\nStärke der Schüsse auf ihn von einem «Bestie»-Gegner [CPASSIVE01]-6 %[C]"
+description.it = "[CPASSIVE01]Cristallo di Proteine[C]\\nPotenza dei tiri che riceve da un avversario «Bestia» [CPASSIVE01]-6%[C]"
+description.pt = "[CPASSIVE01]Cristal de Proteína[C]\\nPoder dos chutes que sofre de um adversário «Fera» [CPASSIVE01]-6%[C]"
+description.ja = "[CPASSIVE01]プロテインクリスタル[C]\\n「野獣」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]蛋白晶体[C]\\n所受「野兽」的对手射门的威力[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]蛋白晶體[C]\\n所受「野獸」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719040"
+hair = "#D4E7EB"
+face = "#FDC0A1"
+iris = "#B0A35F"
+skin = "#FDC0A1"

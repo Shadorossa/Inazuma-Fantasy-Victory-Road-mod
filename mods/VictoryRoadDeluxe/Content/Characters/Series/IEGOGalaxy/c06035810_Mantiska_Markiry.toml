@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mantiska_markiry"  # Mantiska Markiry
+
+[edit.moves]
+whk01190 = 9  # Twist 'n' Clout
+whk00410 = 23  # Wormhole
+whk01030 = 38  # Gyro-Blocker
+whk01260 = 52  # Venus Balltrap
+
+[[edit.cards]]
+id = "c06035810"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 308, control = 212, technique = 181, pressure = 176, physical = 144, intelligence = 188, agility = 238, freedom = 212 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06035810"
+tags = ["wall", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mantiska Markiry: Last Resort
+[[edit.embed.add]]
+id = "c06035810_last_resort"
+blocks = ["gx_ares_score_trailing", "gx_ares_techniquepower_self_catch_8", "gx_ares_card_c06035810"]
+icon = "VictoryRoadDeluxe.passive_catch_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06035810"
+passive = "c06035810_last_resort"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06035810"
+passive = "signature_c06035810"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06035810"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Last Resort[C]\\nWhen losing: [CPASSIVE01]catch[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Último recurso[C]\\nSi va perdiendo: poder de [CPASSIVE01]parada[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Dernier recours[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Letzter Ausweg[C]\\nBei Rückstand: [CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Ultima risorsa[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]parata[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Último recurso[C]\\nSe estiver perdendo: poder de [CPASSIVE01]defesa[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]最後の手段[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]最后手段[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]最後手段[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035810"
+hair = "#47777B"
+face = "#C0DBD2"
+iris = ""
+skin = "#C0DBD2"

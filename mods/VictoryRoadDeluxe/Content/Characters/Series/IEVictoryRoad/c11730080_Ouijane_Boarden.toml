@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ouijane_boarden"  # Ouijane Boarden
+
+[edit.moves]
+whd00340 = 20  # Volcano Cut
+whs00020 = 30  # Twin Boost
+whd00680 = 38  # The Mountain
+whs01020 = 38  # Tiger Storm
+
+[[edit.cards]]
+id = "c11730080"  # DF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 190, technique = 192, pressure = 216, physical = 269, intelligence = 257, agility = 197, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11730080"
+tags = ["mystic", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11730080_volcanic_curse"
+blocks = ["ievr_b_count_mystic_team_max3", "ievr_b_techniquepower_opponents_shoot_block_minus4", "ievr_b_card_c11730080"]
+icon = "VictoryRoadDeluxe.passive_shoot_block_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11730080"
+passive = "c11730080_volcanic_curse"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11730080"
+passive = "signature_c11730080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11730080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Volcanic Curse[C]\\nPer «Mystic» teammate on the pitch:\\n[CPASSIVE01]shot block[C] power [CPASSIVE01]-4%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Maldición volcánica[C]\\nPor cada compañero «Místico» en el campo:\\npoder de [CPASSIVE01]bloqueo de tiro[C] [CPASSIVE01]-4 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Malédiction volcanique[C]\\nPar coéquipier «Mystique» sur le terrain :\\npuissance de [CPASSIVE01]contre de tir[C] [CPASSIVE01]-4 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Vulkanfluch[C]\\nPro «Mystiker»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schussblock[C]-Stärke [CPASSIVE01]-4 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Maledizione vulcanica[C]\\nPer ogni compagno «Mistico» in campo:\\npotenza di [CPASSIVE01]blocco tiro[C] [CPASSIVE01]-4%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Maldição vulcânica[C]\\nPor cada colega «Místico» em campo:\\npoder de [CPASSIVE01]bloqueio de chute[C] [CPASSIVE01]-4%[C] para todo o time adversário (máx. 3)"
+description.ja = "[CPASSIVE01]火山の呪い[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]火山诅咒[C]\\n场上每有1名「神秘」的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]火山詛咒[C]\\n場上每有1名「神秘」的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11730080"
+hair = "#3A3A3A"
+face = "#FEDACA"
+iris = "#8440A3"
+skin = "#FFDACA"

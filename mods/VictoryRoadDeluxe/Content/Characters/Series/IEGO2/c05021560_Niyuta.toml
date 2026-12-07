@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "niyuta"  # Niyuta
+
+[edit.moves]
+whs02110 = 12  # Falling Planet
+who00990 = 20  # Bungee Ball Burst
+whs01590 = 22  # Will-o'-the-Wisp Shot
+whs02280 = 30  # Omega Assault
+
+[[edit.cards]]
+id = "c05021560"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 230, technique = 228, pressure = 198, physical = 150, intelligence = 171, agility = 200, freedom = 121 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05021560"
+tags = ["striker", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05021560_a_million_feathers"
+blocks = ["cs_when_duel_won_by_teammate", "cs_by_zanark_domain", "cs_tension_1", "cs_card_c05021560"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05021560"
+passive = "c05021560_a_million_feathers"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05021560"
+passive = "signature_c05021560"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05021560"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]A Million Feathers[C]\\nWhen a teammate from [CPASSIVE01]Zanark's Domain[C] wins a duel:\\nteam tension [CPASSIVE01]+1[C]"
+description.es = "[CPASSIVE01]Un millón de plumas[C]\\nCuando un aliado de [CPASSIVE01]Dominio de Zanark[C] gana un duelo:\\ntensión del equipo [CPASSIVE01]+1[C]"
+description.fr = "[CPASSIVE01]Un million de plumes[C]\\nQuand un allié de [CPASSIVE01]Domaine de Zanark[C] gagne un duel :\\ntension de son équipe [CPASSIVE01]+1[C]"
+description.de = "[CPASSIVE01]Eine Million Federn[C]\\nWenn ein Mitspieler von [CPASSIVE01]Zanarks Domäne[C] ein Duell gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C]"
+description.it = "[CPASSIVE01]Un milione di piume[C]\\nQuando un alleato di [CPASSIVE01]Dominio di Zanark[C] vince un duello:\\ntensione della sua squadra [CPASSIVE01]+1[C]"
+description.pt = "[CPASSIVE01]Um milhão de penas[C]\\nQuando um aliado de [CPASSIVE01]Domínio de Zanark[C] ganha um duelo:\\ntensão do seu time [CPASSIVE01]+1[C]"
+description.ja = "[CPASSIVE01]百万の羽根[C]\\n[CPASSIVE01]ザナーク・ドメイン[C]の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
+description.zh_hans = "[CPASSIVE01]百万羽毛[C]\\n[CPASSIVE01]扎纳克领域[C]的队友赢得对决时：己方的士气[CPASSIVE01]+1[C]"
+description.zh_hant = "[CPASSIVE01]百萬羽毛[C]\\n[CPASSIVE01]扎納克領域[C]的隊友贏得對決時：己方的士氣[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021560"
+hair = "#E3E1D4"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

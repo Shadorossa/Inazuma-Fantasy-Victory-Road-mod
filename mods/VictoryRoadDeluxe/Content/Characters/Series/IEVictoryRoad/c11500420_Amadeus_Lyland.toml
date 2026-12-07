@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "amadeus_lyland"  # Amadeus Lyland
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whs00320 = 20  # Back Tornado
+who00200 = 30  # Heaven's Time
+whs01160 = 30  # The Tube
+
+[[edit.cards]]
+id = "c11500420"  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 269, control = 244, technique = 208, pressure = 171, physical = 217, intelligence = 181, agility = 185, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11500420"
+tags = ["acrobat", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11500420_crest_of_the_tube"
+blocks = ["ievr_b_count_surf_club_team_max3", "ievr_b_techniquepower_self_chain_shoot_4", "ievr_b_card_c11500420"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11500420"
+passive = "c11500420_crest_of_the_tube"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11500420"
+passive = "signature_c11500420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11500420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crest of the Tube[C]\\nPer teammate from [CPASSIVE01]Surf Club[C] on the pitch:\\n[CPASSIVE01]chain shot[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Cresta del tubo[C]\\nPor cada aliado de [CPASSIVE01]Club de surf[C] en el campo:\\npoder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Crête du tube[C]\\nPar allié de [CPASSIVE01]Club de surf[C] sur le terrain :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kamm der Röhre[C]\\nPro Mitspieler von [CPASSIVE01]Surfclub[C] auf dem Platz:\\n[CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Cresta del tubo[C]\\nPer ogni alleato di [CPASSIVE01]Club di surf[C] in campo:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Crista do tubo[C]\\nPor cada aliado de [CPASSIVE01]Clube de Surfe[C] em campo:\\npoder de [CPASSIVE01]chute encadeado[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]チューブの頂[C]\\nピッチ上の[CPASSIVE01]サーフィン部[C]の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]浪管之巅[C]\\n场上每有1名[CPASSIVE01]冲浪社[C]的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]浪管之巔[C]\\n場上每有1名[CPASSIVE01]衝浪社[C]的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500420"
+hair = "#D19A41"
+face = "#FDC0A1"
+iris = "#45351C"
+skin = "#FCC0A1"

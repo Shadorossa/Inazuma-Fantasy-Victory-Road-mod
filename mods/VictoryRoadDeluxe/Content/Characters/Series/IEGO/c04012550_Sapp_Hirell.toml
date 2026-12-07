@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sapp_hirell"  # Sapp Hirell
+
+[edit.moves]
+whd00770 = 6  # Thief's Eye
+who00750 = 39  # Frosticle
+whd00280 = 43  # The Tower
+whd00840 = 56  # Spatial Portal
+
+[[edit.cards]]
+id = "c04012550"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 163, control = 203, technique = 197, pressure = 219, physical = 220, intelligence = 247, agility = 178, freedom = 115 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012550"
+tags = ["trickster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sapp Hirell: Wind Mist
+[[edit.embed.add]]
+id = "c04012550_wind_mist"
+blocks = ["go_techniquepower_team_block_2_wind_df", "go_card_c04012550"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012550"
+passive = "c04012550_wind_mist"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012550"
+passive = "signature_c04012550"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012550"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Mist[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for every Wind DF teammate"
+description.es = "[CPASSIVE01]Niebla de Viento[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C]\\npara cada compañero defensa de viento"
+description.fr = "[CPASSIVE01]Brume du Vent[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C]\\npour chaque coéquipier défenseur Vent"
+description.de = "[CPASSIVE01]Wind-Nebel[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C]\\nfür jeden Wind-Verteidiger-Mitspieler"
+description.it = "[CPASSIVE01]Nebbia del Vento[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C]\\nper ogni compagno difensore Vento"
+description.pt = "[CPASSIVE01]Névoa do Vento[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C]\\npara cada colega defesa de Vento"
+description.ja = "[CPASSIVE01]風の霧[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]风之雾[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]風之霧[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012550"
+hair = "#3A84CE"
+face = "#FFE1B1"
+iris = "#27C9D8"
+skin = "#FFE1B1"

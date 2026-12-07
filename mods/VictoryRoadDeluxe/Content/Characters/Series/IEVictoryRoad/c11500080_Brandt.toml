@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "brandt"  # Brandt
+
+[edit.moves]
+whs00320 = 13  # Back Tornado
+whs01170 = 20  # Gunshot
+whd00700 = 38  # Dawnrise
+whs01610 = 38  # Sonic Shot
+
+[[edit.cards]]
+id = "c11500080"  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 265, control = 246, technique = 217, pressure = 181, physical = 212, intelligence = 192, agility = 188, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11500080"
+tags = ["speedster", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Brandt: Tough Skin, Light Feet
+[[edit.embed.add]]
+id = "c11500080_tough_skin_light_feet"
+blocks = ["ievr_a_count_speedster_team_max3", "ievr_a_techniquepower_self_block_4", "ievr_a_card_c11500080"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11500080"
+passive = "c11500080_tough_skin_light_feet"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_speedster_team_max3"
+trait = "ievr_a_trait_speedster"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11500080"
+passive = "signature_c11500080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11500080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tough Skin, Light Feet[C]\\nPer «Speedster» teammate on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Piel dura y pies ligeros[C]\\nPor cada compañero «Velocista» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Peau dure, pieds légers[C]\\nPar coéquipier «Sprinteur» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Dicke Haut, leichte Füße[C]\\nPro «Sprinter»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Pelle dura, piedi leggeri[C]\\nPer ogni compagno «Velocista» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Pele Dura, Pés Leves[C]\\nPor cada colega «Velocista» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]鋼の肌、軽い足[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]皮糙脚轻[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]皮糙腳輕[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500080"
+hair = "#F2D989"
+face = "#F2C5A6"
+iris = "#633C3E"
+skin = "#F1C5A6"

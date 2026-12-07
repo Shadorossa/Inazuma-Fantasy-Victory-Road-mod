@@ -1,0 +1,187 @@
+type = "VRFW.Effect"
+schema = 1
+# Cinto navideño's cut-in (Asteroid Belt's event ev62_00420_1 copied as ev62_87949_1): the asteroid ring ev62004200 in
+# Christmas red and white (ev620042zl), and the finished candy cane object ev62879491 (shipped whole beside this file)
+# taking over the ring actor's tracks in every cut.
+
+[[VRFW.Game.File]]
+folder = "ev62879491"
+game_path = "effect/event/ev62/ev62879491"
+
+[[VRFW.EffectEventCommand]]
+args = ["ev62004200"]
+command = "CMD_799A1EBA"
+event = "ev62_87949_1"
+list = "eff"
+set = ["ev62004200", "common/effect/event/ev62/ev620042zl/ev620042zl.objbin"]
+
+[[VRFW.EffectRecolor]]
+copy = "ev620042zl"
+object = "ev62004200"
+textures = "none"
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_FakeParticle_01"
+rgb = [1.0, 0.631, 0.631]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_FakeParticle_02"
+rgb = [1.0, 0.631, 0.631]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1M1Flow_01"
+rgb = [1.0, 0.45, 0.45]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1M1Flow_03"
+rgb = [1.0, 0.0, 0.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_05"
+rgb = [1.0, 0.45, 0.45]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_07"
+rgb = [1.0, 0.45, 0.45]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_08"
+rgb = [1.0, 1.0, 1.0]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_10"
+rgb = [1.0, 0.45, 0.45]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_11"
+rgb = [1.0, 0.505, 0.505]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_12"
+rgb = [1.0, 0.404, 0.404]
+
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_38"
+rgb = [1.0, 0.545, 0.545]
+
+[VRFW.EffectRecolor.images]
+eff102410_11 = "textures/eff102410_11.png"
+eff102410_12 = "textures/eff102410_12.png"
+eff102410_13 = "textures/eff102410_13.png"
+eff102410_14 = "textures/eff102410_14.png"
+eff102410_15 = "textures/eff102410_15.png"
+eff102410_21 = "textures/eff102410_21.png"
+eff102410_24 = "textures/eff102410_24.png"
+eff102410_25 = "textures/eff102410_25.png"
+eff102410_32 = "textures/eff102410_32.png"
+eff102410_33 = "textures/eff102410_33.png"
+eff102410_37 = "textures/eff102410_37.png"
+eff102410_39 = "textures/eff102410_39.png"
+eff102410_41 = "textures/eff102410_41.png"
+eff102410_44 = "textures/eff102410_44.png"
+eff102410_47 = "textures/eff102410_47.png"
+
+[VRFW.EffectRecolor.per_texture.eff102410_15]
+colorize = 0.8
+hue = 2.0
+mode = "set"
+
+[VRFW.EffectRecolor.per_texture.eff102410_16]
+gradient = [[0.0, 0.0, 0.0, 0.0], [0.6, 0.3, 0.05, 0.45], [1.0, 0.75, 0.45, 1.0]]
+
+[VRFW.EffectRecolor.per_texture.eff102410_24]
+colorize = 0.75
+hue = 120.0
+mode = "set"
+value = 0.9
+
+[VRFW.EffectRecolor.per_texture.eff102410_37]
+colorize = 0.8
+hue = 2.0
+mode = "set"
+
+# A private scene actor, with the original tracks redirected to the finished candy model.
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_799A1EBA"
+args = ["ev62004200"]
+set = ["ev62879491", "common/effect/event/ev62/ev62879491/ev62879491.objbin", 1, 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_8B9492DD"
+args = ["ev62004200"]
+set = ["ev62879491"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_C5C98AD3"
+args = ["ev62004200", 0]
+set = ["ev62879491", 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0010", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0010", 272, 0, 0, "NONE", 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_AFE3804D"
+args = ["ev62004200", 1]
+set = ["ev62879491", 1]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_AFE3804D"
+args = ["ev62004200", 0]
+set = ["ev62879491", 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0020", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0020", 272, 0, 0, "NONE", 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0030", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0030", 272, 0, 0, "NONE", 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0041", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0041", 272, 0, 0, "NONE", 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0050", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0050", 272, 0, 0, "NONE", 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0060", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0060", 272, 0, 0, "NONE", 0]
+
+[[VRFW.EffectEventCommand]]
+event = "ev62_87949_1"
+list = "eff"
+command = "CMD_A9BDE997"
+args = ["ev62004200", "c0071", 272, 0, 0, "NONE", 0]
+set = ["ev62879491", "c0071", 272, 0, 0, "NONE", 0]

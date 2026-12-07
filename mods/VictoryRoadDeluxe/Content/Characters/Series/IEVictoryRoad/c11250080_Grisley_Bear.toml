@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11250080"  # Grisley Bear
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+who00070 = 20  # Scorching Tackle
+whd00620 = 30  # Iron Wall
+who00790 = 30  # Criss-Cross
+
+[[edit.cards]]
+id = "c11250080"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 331, control = 198, technique = 200, pressure = 216, physical = 240, intelligence = 135, agility = 140, freedom = 170 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11250080"
+tags = ["beast", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11250080_bear_s_hoof_on_the_slope"
+blocks = ["ievr_a_count_beast_team_max4", "ievr_a_stat_self_physical_2", "ievr_a_card_c11250080"]
+icon = "VictoryRoadDeluxe.passive_physical_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11250080"
+passive = "c11250080_bear_s_hoof_on_the_slope"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11250080"
+passive = "signature_c11250080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11250080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bear's Hoof on the Slope[C]\\nPer «Beast» teammate on the pitch: physical [CPASSIVE01]+2%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Pezuña de oso en la ladera[C]\\nPor cada compañero «Bestia» en el campo:\\nfísico [CPASSIVE01]+2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Patte d'ours sur le versant[C]\\nPar coéquipier «Bête» sur le terrain :\\nphysique [CPASSIVE01]+2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Bärenpranke am Hang[C]\\nPro «Bestie»-Mitspieler auf dem Platz: Physis [CPASSIVE01]+2 %[C]\\n(max. 4)"
+description.it = "[CPASSIVE01]Zampa d'orso sul pendio[C]\\nPer ogni compagno «Bestia» in campo: fisico [CPASSIVE01]+2%[C]\\n(max 4)"
+description.pt = "[CPASSIVE01]Pata de Urso na Encosta[C]\\nPor cada colega «Fera» em campo: físico [CPASSIVE01]+2%[C]\\n(máx. 4)"
+description.ja = "[CPASSIVE01]斜面を踏みしめる熊の足[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]山坡上的熊掌[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+2%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]山坡上的熊掌[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250080"
+hair = "#1E4457"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77454"

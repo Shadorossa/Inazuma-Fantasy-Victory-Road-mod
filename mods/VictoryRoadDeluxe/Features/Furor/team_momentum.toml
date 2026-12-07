@@ -1,0 +1,50 @@
+type = "VRFW.Match.TeamMomentum"
+read_order = "Furor"
+if_option = "furor"
+# Furor › how each team's furor gauge fills and is spent ( the VRFW team momentum service).
+schema = 1
+
+[[add]]
+id = "furor_gauge"  # key VictoryRoadDeluxe.furor_gauge
+resource = "VictoryRoadDeluxe.furor_gauge"  # content\match_resources\gauge.toml (0..100)
+fill_per_s = 0.30
+behind_per_s = 0.30
+levels = 2  # flags .level1 at 50 %, .level2 at 100 %
+start_at = 1.0  # the phase can start when the gauge is full
+phase_seconds = 24
+gains_in_phase = false
+drain_only_in_play = true
+start_action = "VictoryRoadDeluxe.FurorPhase"  # Features/Furor/Menus/phase.toml: L3 / R starts the user's phase
+
+# small gains from actions (to = actor: the actor's team; goal: the team that scored)
+[[VRFW.MomentumGain]]
+momentum = "furor_gauge"
+on = "match:goal"
+to = "other"  # the team that conceded (Strikers' comeback spirit)
+amount = 8
+
+[[VRFW.MomentumGain]]
+momentum = "furor_gauge"
+on = "match:goal"
+to = "actor"
+amount = 3
+
+[[VRFW.MomentumGain]]
+momentum = "furor_gauge"
+on = "match:keeper_save"
+amount = 4
+
+[[VRFW.MomentumGain]]
+momentum = "furor_gauge"
+on = "match:duel_won"
+amount = 1.5
+
+[[VRFW.MomentumGain]]
+momentum = "furor_gauge"
+on = "match:block_won"
+amount = 1
+
+[[VRFW.MomentumGain]]
+momentum = "furor_gauge"
+on = "match:hissatsu_result:won"
+amount = 2

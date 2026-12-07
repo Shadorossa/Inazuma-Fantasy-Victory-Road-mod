@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "wily_wimpinberg"  # Wily Wimpinberg
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+who00220 = 20  # Dash Storm
+who00380 = 30  # Aikido
+who00590 = 38  # Air Ride
+
+[[edit.cards]]
+id = "c11702100"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 247, technique = 240, pressure = 176, physical = 208, intelligence = 211, agility = 181, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11702100"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Wily Wimpinberg: First Breath
+[[edit.embed.add]]
+id = "c11702100_first_breath"
+blocks = ["ievr_a_when_half_start_by_self", "ievr_a_tension_5", "ievr_a_card_c11702100"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11702100"
+passive = "c11702100_first_breath"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11702100"
+passive = "signature_c11702100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11702100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]First Breath[C]\\nAt the start of each half: team tension [CPASSIVE01]+5[C]"
+description.es = "[CPASSIVE01]Primer aliento[C]\\nAl empezar cada parte: tensión del equipo [CPASSIVE01]+5[C]"
+description.fr = "[CPASSIVE01]Premier Souffle[C]\\nAu début de chaque mi-temps :\\ntension de son équipe [CPASSIVE01]+5[C]"
+description.de = "[CPASSIVE01]Erster Atemzug[C]\\nZu Beginn jeder Halbzeit: Spannung seines Teams [CPASSIVE01]+5[C]"
+description.it = "[CPASSIVE01]Primo Respiro[C]\\nAll'inizio di ogni tempo:\\ntensione della sua squadra [CPASSIVE01]+5[C]"
+description.pt = "[CPASSIVE01]Primeiro Fôlego[C]\\nNo início de cada tempo: tensão do seu time [CPASSIVE01]+5[C]"
+description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
+description.zh_hans = "[CPASSIVE01]第一口气[C]\\n每个半场开始时：己方的士气[CPASSIVE01]+5[C]"
+description.zh_hant = "[CPASSIVE01]第一口氣[C]\\n每個半場開始時：己方的士氣[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11702100"
+hair = "#4C4C4C"
+face = "#FED7AC"
+iris = "#D1817F"
+skin = "#FED7AC"

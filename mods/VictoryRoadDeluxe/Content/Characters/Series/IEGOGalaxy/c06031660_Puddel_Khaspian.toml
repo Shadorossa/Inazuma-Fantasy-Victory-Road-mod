@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "puddel_khaspian"  # Puddel Khaspian
+
+[edit.moves]
+who01220 = 4  # Hydro Flow
+whs02530 = 17  # Bubble Trouble
+who00440 = 31  # Ribbon Shower
+who00850 = 38  # Athena's Anthem
+
+[[edit.cards]]
+id = "c06031660"  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 238, technique = 273, pressure = 198, physical = 167, intelligence = 225, agility = 182, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06031660"
+tags = ["trickster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06031660_ribbon_bubble"
+blocks = ["gx_ares_when_technique_result_won_by_self", "gx_ares_move_kind_dribble", "gx_ares_outcome_succeeds", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c06031660"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06031660"
+passive = "c06031660_ribbon_bubble"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06031660"
+passive = "signature_c06031660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06031660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ribbon Bubble[C]\\nOn winning with a [CPASSIVE01]dribble[C] technique:\\nteam tension [CPASSIVE01]+1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Pompa de listón[C]\\nAl ganar con una supertécnica de [CPASSIVE01]regate[C]:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Bulle de ruban[C]\\nEn gagnant avec une technique spéciale de [CPASSIVE01]dribble[C] :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Bänderblase[C]\\nBei Sieg mit einer [CPASSIVE01]Dribbling[C]-Technik:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Bolla di nastro[C]\\nQuando vince con una tecnica speciale di [CPASSIVE01]dribbling[C]:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Bolha de fita[C]\\nAo ganhar com uma técnica especial de [CPASSIVE01]drible[C]:\\ntensão do seu time [CPASSIVE01]+1[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]リボンのしゃぼん玉[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]彩带泡泡[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]彩帶泡泡[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031660"
+hair = "#6CAEAA"
+face = "#B7DCE5"
+iris = "#AF1521"
+skin = "#B7DCE5"

@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "nikas_himmelstein_cross"  # Nikas Himmelstein (Cross)
+template = "c11030010"
+order = 83
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11030010"  # the team_1 of c11030010 (the team of origin)
+team_3 = "the_team_1_of_c11010200"  # the team_2 of c11030010
+
+[add.new_model]
+from = "c11030010"  # model of c11030010
+order = 91
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000390/c90000390.g4md"
+
+[[add.cards]]
+from = "c11030010"  # Nikas Himmelstein's first card (c11030010)
+order = 88
+element = "fire"
+position = "fw"
+sub_position = "df"
+growth_pattern = 0
+
+[add.recruit]
+beside = "c11030010"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000390"  # nikas_himmelstein_cross
+id = "0xEA06E59E"
+hair = "#1D2121"
+face = "#C38C77"
+iris = "#185977"
+skin = "#C38C77"
+zones = { face = "c90000390_face.png", hair = "c90000390_hair.png" }
+
+# Nikas Himmelstein (Cross look): Northern Sun — with a Northbright teammate on the pitch: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.nikas_himmelstein_cross"
+
+[[edit.cards]]
+id = "c90000390_card"
+growth = "normal"
+stats = { kick = 340, control = 269, technique = 239, pressure = 173, physical = 215, intelligence = 212, agility = 174, freedom = 138 }  # own stats: Nikas Himmelstein's VRD stats (c11030010, total 1873) with the look's flavour: +8 kick, +8 control, -8 pressure, -8 intelligence (the striker)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "northern_sun"
+name.en = "Northern Sun"
+name.es = "Sol del norte"
+name.fr = "Soleil du nord"
+name.de = "Sonne des Nordens"
+name.it = "Sole del nord"
+name.pt = "Sol do norte"
+name.ja = "北の太陽"
+name.zh_hans = "北方太阳"
+name.zh_hant = "北方太陽"
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+when = "with:VictoryRoadDeluxe.northbright"
+shot_power = "+6%"
+names."VictoryRoadDeluxe.northbright".en = "Northbright"
+names."VictoryRoadDeluxe.northbright".es = "de |Northbright"
+names."VictoryRoadDeluxe.northbright".fr = "de |Northbright"
+names."VictoryRoadDeluxe.northbright".de = "Northbright Academy"
+names."VictoryRoadDeluxe.northbright".it = "di |Northbright"
+names."VictoryRoadDeluxe.northbright".pt = "do |Hokuyo"
+names."VictoryRoadDeluxe.northbright".ja = "北陽学園"
+names."VictoryRoadDeluxe.northbright".zh_hans = "北阳学园"
+names."VictoryRoadDeluxe.northbright".zh_hant = "北陽學園"
+
+# archetype tags: Nikas Himmelstein's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.nikas_himmelstein_cross"
+tags = ["striker", "captain"]

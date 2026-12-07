@@ -1,0 +1,142 @@
+type = "VRFW.Passive"
+read_order = "Spirit"
+# The totem reel results as passives: a skill family of Content/Techniques/Hypertechniques/Soul/soul_skills.toml with effect "passive" names one
+# of these; Scripts/souls.lua grants it (grant = true: the rule flag of VRFW.passives.grant_flag = the skill level) for
+# its seconds or while the totem is out. Its match HUD icon is its family's reel card icon (soul_skills.toml `icon`), which
+# Scripts/souls.lua writes beside the grant (VRFW.passives.grant_icon_flag; BasicQOL draws it on the cyan totem plate).
+schema = 1
+# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
+# A block's value_by_level = skill levels 1-3 of Content/Techniques/Hypertechniques/Soul/soul_skills.toml.
+
+[[add]]
+id = "totem_reel_shoot_up"
+blocks = ["totem_reel_shoot_power"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.TechniquePower]]
+id = "totem_reel_shoot_power"
+kinds = ["shoot"]
+value = 10
+value_by_level = [10, 15, 25]
+
+[[add]]
+id = "totem_reel_dribble_up"
+blocks = ["totem_reel_dribble_power"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.TechniquePower]]
+id = "totem_reel_dribble_power"
+kinds = ["dribble"]
+value = 10
+value_by_level = [10, 15, 25]
+
+[[add]]
+id = "totem_reel_block_up"
+blocks = ["totem_reel_block_power"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.TechniquePower]]
+id = "totem_reel_block_power"
+kinds = ["block"]
+value = 10
+value_by_level = [10, 15, 25]
+
+[[add]]
+id = "totem_reel_catch_up"
+blocks = ["totem_reel_catch_power"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.TechniquePower]]
+id = "totem_reel_catch_power"
+kinds = ["catch"]
+value = 10
+value_by_level = [10, 15, 25]
+
+[[add]]
+id = "totem_reel_sp_saving"
+blocks = ["totem_reel_pool_cost_saving"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.PoolCost]]
+id = "totem_reel_pool_cost_saving"
+percent = -20
+value_by_level = [-20, -35, -50]
+
+[[add]]
+id = "totem_reel_numbness_plus"
+blocks = ["totem_reel_keeper_shot_shooter"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.KeeperShotPower]]
+id = "totem_reel_keeper_shot_shooter"
+side = "shooter"
+percent = 4
+value_by_level = [4, 7, 10]
+
+[[add]]
+id = "totem_reel_numbness_minus"
+blocks = ["totem_reel_keeper_shot_keeper"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.KeeperShotPower]]
+id = "totem_reel_keeper_shot_keeper"
+side = "keeper"
+percent = -4
+value_by_level = [-4, -7, -10]
+
+[[add]]
+id = "totem_reel_super_dash"
+blocks = ["totem_reel_move_speed"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.MoveSpeed]]
+id = "totem_reel_move_speed"
+percent = 20
+
+# The reel result Invencible: while he carries it, no field block of an opponent starts against his shot
+# (Scripts/souls.lua, match:block_battle, reads the flag; lib/souls/state.lua reel_flag).
+[[add]]
+id = "totem_reel_invincible"
+blocks = ["totem_reel_untouchable"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.PlayerFlag]]
+id = "totem_reel_untouchable"
+flag = "VictoryRoadDeluxe.totem_reel.untouchable"
+value = 1

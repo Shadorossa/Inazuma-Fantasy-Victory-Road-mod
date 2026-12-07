@@ -1,0 +1,29 @@
+type = "VRFW.Match.Resource"
+read_order = "Furor"
+if_option = "furor"
+# Furor › the furor gauge of each team, a VRFW team match resource, key VictoryRoadDeluxe.furor_gauge, 0..100.
+schema = 1
+
+[[add]]
+id = "furor_gauge"  # key VictoryRoadDeluxe.furor_gauge
+per = "team"
+max = 100
+start = 0.0  # empty at kick-off and at a new match
+
+[add.team]
+possession_per_s = 0.0
+decay_per_s = 0.0
+
+# the awakenings run on this gauge, never on the tension (match-resource.md §7c): a start needs a quarter of it and pays
+# that quarter; then each running awakening drains its own share (Scripts/awakenings.lua) and ends when the gauge is
+# empty, when its player presses its entry again, or when the team's furor phase starts
+[add.form]
+kinds = ["awakening_power", "awakening_change"]
+start_min_share = 0.25
+start_cost_share = 0.25
+press_ends = true
+tension_free = true  # the furor is their only cost: no tension needed nor paid
+# while the RB technique menu is open and the controlled player carries an awakening, the own bar shows what a start
+# would pay (start_cost_share) as a segment of this colour blinking with this period (shown, then hidden)
+preview_rgb = [64, 160, 255]
+preview_blink_s = 0.6

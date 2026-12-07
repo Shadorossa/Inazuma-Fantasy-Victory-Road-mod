@@ -1,0 +1,105 @@
+type = "VRFW.Passive"
+read_order = "SpiritPassives"
+if_option = "spirit_passives"
+# The spirit passives: each keshin and the passive it carries while it is out without armour.
+schema = 1
+
+# ---- families
+
+# White and Black chess pieces
+[[VRFW.SpiritFamily]]
+id = "chess"
+auras = ["wko00180", "wko00340", "wks00190", "wks00350", "wkd00200", "wkd00360", "wkd00210", "wkd00370", "wks00220", "wks00380", "wkk00230", "wkk00390"]
+
+# the Four Symbols
+[[VRFW.SpiritFamily]]
+id = "four_symbols"
+auras = ["wko00900", "wko00910", "wkd00670", "wkd00890"]
+
+# the four Plasma Shadows
+[[VRFW.SpiritFamily]]
+id = "plasma_shadow"
+auras = ["wks00720", "wko00721", "wkd00722", "wkk00723"]
+
+# The Lovers
+[[VRFW.SpiritFamily]]
+id = "lovers"
+auras = ["wks00780", "wks00980"]
+
+# ---- spirits
+
+[[add]]
+id = "chess_speed"
+blocks = ["out_chess_max3", "speed_2"]
+
+[[add]]
+id = "chess_shoot"
+blocks = ["out_chess_max3", "power_shoot_4"]
+
+[[add]]
+id = "plasma_shoot"
+blocks = ["out_plasma_shadow_max3", "power_shoot_4"]
+
+[[add]]
+id = "chained_souls"
+blocks = ["power_all_4"]
+
+[[add]]
+id = "lovers_bond"
+blocks = ["out_lovers_max1", "power_all_8"]
+
+[[add]]
+id = "genie_bond"
+blocks = ["out_wkk00510_max1", "power_shoot_10"]
+
+[[add]]
+id = "chess_rival_dribble"
+blocks = ["out_chess_max3", "power_dribble_m2_opponents"]
+
+[[add]]
+id = "chess_power"
+blocks = ["out_chess_max3", "power_all_1"]
+
+[[add]]
+id = "plasma_dribble"
+blocks = ["out_plasma_shadow_max3", "power_dribble_4"]
+
+[[add]]
+id = "four_symbols_bond"
+blocks = ["out_four_symbols_max3", "power_all_2_team"]
+
+[[add]]
+id = "chess_df_tension"
+blocks = ["out_chess_max3", "tension_cost_m2_team_df"]
+
+[[add]]
+id = "chess_block"
+blocks = ["out_chess_max3", "power_block_2"]
+
+[[add]]
+id = "chess_keeper"
+blocks = ["out_chess_max3", "power_catch_punch_2_team_gk"]
+
+[[add]]
+id = "plasma_block"
+blocks = ["out_plasma_shadow_max3", "power_block_4"]
+
+[[add]]
+id = "chess_rival_control"
+blocks = ["out_chess_max3", "stat_control_m1_opponents"]
+
+[[add]]
+id = "usurpers_comeback"
+blocks = ["on_goal_opponent", "stack_3", "power_catch_4"]
+
+[[add]]
+id = "chess_catch"
+blocks = ["out_chess_max3", "power_catch_3"]
+
+[[add]]
+id = "plasma_catch"
+blocks = ["out_plasma_shadow_max3", "power_catch_4"]
+
+[[add]]
+id = "chess_rival_fw_shoot"
+blocks = ["out_chess_max3", "power_shoot_m1_opponents_fw"]

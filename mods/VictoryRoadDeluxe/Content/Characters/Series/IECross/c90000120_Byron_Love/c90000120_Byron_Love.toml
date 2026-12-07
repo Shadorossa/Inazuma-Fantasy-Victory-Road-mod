@@ -1,0 +1,94 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "byron_love"  # Byron Love
+template = "c01001900"  # template: Byron Love
+order = 42
+celebrations = ["VictoryRoadDeluxe.cross_afuro"]
+celebration_auto = "VictoryRoadDeluxe.cross_afuro"
+team = "cross_belong_team"  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
+voice = "c01001900"
+
+[add.base_row]
+id = "byron_love"
+team_2 = "the_template_s_team_1"  # the template's team_1 (the team of origin)
+team_3 = 0x1F3FF22B  # the template's team_2
+in_ie1 = 0
+in_ie2 = 1
+in_ie3 = 0
+
+[add.new_model]
+id = "c90000120_model"
+from = "c01001900"  # model of Byron Love (c01001900)
+order = 1
+[add.new_model.cells]
+clothes = "u911001_10"  # the Shin Zeus kit (u911001_10, cross_new_kits.toml)
+shoes = 0x51BDA31D
+# no gloves: 0xF8766717 is Zeus's goalkeeper glove; a field player wears none (retail Byron: 0)
+head_mesh_path = "_face/12_CROSS/c90000120/c90000120.g4md"
+
+[[add.cards]]
+id = "byron_love_card"  # MF/FW · mountain
+element = "mountain"  # owner 2026-12-01: mountain, as his God Knows Machina (the template card is forest)
+from = "c01001900"  # template: Byron Love (c01001900)
+order = 52
+growth_pattern = 1
+
+[add.cards.moves]
+whs95020 = 1  # God Knows Machina
+whs00340 = 13  # God Knows
+who00200 = 20  # Heaven's Time
+whs00900 = 30  # God Break
+whs01250 = 38  # Chaos Break
+whs00310 = 43  # Divine Arrows
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000120"  # byron_love
+id = "0x2175C658"
+hair = "#CACB92"
+face = "#F6D5AA"
+iris = "#C44000"
+skin = "#F6D5AA"
+zones = { face = "c90000120_face.png", hair = "c90000120_hair.png" }
+
+# Byron Love (Zeus): Heaven's Time — in the 2nd half: the rival team's move speed -3 %
+[[edit]]
+id = "VictoryRoadDeluxe.byron_love"
+
+[[edit.cards]]
+id = "byron_love_card"
+growth = "normal"
+stats = { kick = 294, control = 254, technique = 282, pressure = 203, physical = 153, intelligence = 271, agility = 158, freedom = 138 }  # own stats: Byron Love's VRD stats (c01001900), same total, with the look's own shift (+8 technique, +8 intelligence, -8 pressure, -8 agility: the Cross playmaker god)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "heavens_time"
+name.en = "Heaven's Time"
+name.es = "Tiempo celestial"
+name.fr = "Temps céleste"
+name.de = "Himmlische Zeit"
+name.it = "Tempo celeste"
+name.pt = "Tempo celestial"
+name.ja = "ヘヴンズタイム"
+name.zh_hans = "天堂时间"
+name.zh_hant = "天堂時間"
+icon = "VictoryRoadDeluxe.passive_speed_rival_present"
+when = "second_half"
+move_speed = "-3%"
+target = "opponents"
+
+# his archetype tags
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.byron_love"
+tags = ["veteran", "brain"]

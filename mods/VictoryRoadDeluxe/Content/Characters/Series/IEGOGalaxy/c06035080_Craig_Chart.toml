@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "craig_chart"  # Craig Chart
+
+[edit.moves]
+whs01960 = 1  # Jurassic Jaws
+whs01600 = 22  # Dinosaur Roar
+whd01300 = 38  # Under Miner
+whs02250 = 49  # Fangtasmagoria
+
+[[edit.cards]]
+id = "c06035080"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 262, control = 223, technique = 238, pressure = 185, physical = 227, intelligence = 174, agility = 181, freedom = 12 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06035080"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Craig Chart: Feet Play
+[[edit.embed.add]]
+id = "c06035080_feet_play"
+blocks = ["gx_ares_stat_team_control_3", "gx_ares_card_c06035080"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06035080"
+passive = "c06035080_feet_play"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06035080"
+passive = "signature_c06035080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06035080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Feet Play[C]\\nControl [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Juego al pie[C]\\nControl [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Jeu au pied[C]\\nContrôle [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Flachpassspiel[C]\\nKontrolle [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Gioco palla al piede[C]\\nControllo [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Jogo de pé para pé[C]\\nControle [CPASSIVE01]+3%[C] para todo o time"
+description.ja = "[CPASSIVE01]足元のパス回し[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]脚下传递[C]\\n全队控球[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]腳下傳遞[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035080"
+hair = "#C77454"
+face = "#C77454"
+iris = "#AF8A18"
+skin = "#C77454"

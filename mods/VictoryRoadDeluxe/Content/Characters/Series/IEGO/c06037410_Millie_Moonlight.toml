@@ -1,0 +1,95 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c06037410"  # Millie Moonlight
+moves = [
+  { move = "whs00140", level = 1 },                         # Comet Shot
+  { move = "who00090", level = 7 },                         # Rodeo Clown
+  { move = "who00430", level = 21 },                        # Southern Cross
+  { move = "whs00820", level = 60 },                        # Space Penguin
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00870", level = 43 },                        # wks00870
+]
+
+[[edit.cards]]
+id = "c06037410"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 360, control = 220, technique = 261, pressure = 181, physical = 153, intelligence = 182, agility = 184, freedom = 109 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06037410"
+tags = ["acrobat", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06037410_circus_tightrope_walker"
+blocks = ["go_present_penguin_team", "go_tensioncost_self_minus8", "go_card_c06037410"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06037410"
+passive = "c06037410_circus_tightrope_walker"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "go_present_penguin_team"
+trait = "go_trait_penguin"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c06037410"
+passive = "signature_c06037410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06037410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Circus Tightrope Walker[C]\\nWith a teammate carrying a [CPASSIVE01]Emperor Penguin[C] technique on the pitch:\\ntension cost [CPASSIVE01]-8%[C]"
+description.es = "[CPASSIVE01]Equilibrista del circo[C]\\nCon un compañero con una supertécnica [CPASSIVE01]Pingüino emperador[C] en el campo:\\ncoste de tensión [CPASSIVE01]-8 %[C]"
+description.fr = "[CPASSIVE01]Équilibriste du cirque[C]\\nAvec un coéquipier avec une technique spéciale [CPASSIVE01]Manchot empereur[C] sur le terrain :\\ncoût de tension [CPASSIVE01]-8 %[C]"
+description.de = "[CPASSIVE01]Zirkusseiltänzer[C]\\nMit einem Mitspieler mit einer [CPASSIVE01]Kaiserpinguin[C]-Supertechnik auf dem Platz:\\nSpannungskosten [CPASSIVE01]-8 %[C]"
+description.it = "[CPASSIVE01]Equilibrista del circo[C]\\nCon un compagno con una tecnica speciale [CPASSIVE01]Pinguino Imperatore[C] in campo:\\ncosto tensione [CPASSIVE01]-8%[C]"
+description.pt = "[CPASSIVE01]Equilibrista do circo[C]\\nCom um colega com uma técnica especial [CPASSIVE01]Pinguins Imperiais[C] em campo:\\ncusto de tensão [CPASSIVE01]-8%[C]"
+description.ja = "[CPASSIVE01]サーカスの綱渡り[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の技を持つの味方がピッチにいる間：\\nテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]马戏团走钢丝[C]\\n场上有持有[CPASSIVE01]皇帝企鹅[C]系技能的队友时：士气消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]馬戲團走鋼絲[C]\\n場上有持有[CPASSIVE01]皇帝企鵝[C]系技能的隊友時：士氣消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037410"
+hair = "#BA9A85"
+face = "#F8C89A"
+iris = "#86645B"
+skin = "#F8C89A"

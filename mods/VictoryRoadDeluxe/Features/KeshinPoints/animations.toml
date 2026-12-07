@@ -1,0 +1,677 @@
+type = "VRFW.Animation"
+if_option = "keshin_points"
+
+schema = 2
+owner = "match"  # played by the aura rules of Transforms_team_keshin_summons.toml
+
+# Team keshin summons: the every-participant copies of the retail summon and move events, built at the start.
+# Adding a group summon takes three entries:
+#   1. here: an [[event]] copied `from` the keshin's retail summon event, `seats` = participants, a free pinned
+#      `id` (evGG_8NNNN), and one [[cut]] per added seat and cut (`event = "VictoryRoadDeluxe.<name>"`).
+#      A move that shows every participant gets its own [[event]] the same way.
+#   2. Transforms_team_keshin_summons.toml: an [[aura_rule]] with `cut_in` = that id (and `move_event`).
+#   3. only for a keshin that exists only as a group summon (Arthur, Griffin): team_keshin_cutins.toml, an [[aura]]
+#      with `cells = { event = { crc = "<id>" } }`. A `solo_summon` fusion keeps its retail event on the aura row:
+#      the aura rule plays `cut_in` instead when the group summon starts it.
+# Keys: docs/internal/types/anim.md, docs/internal/types/transform.md.
+
+# ---------------------------------------------------------------- Griffin (Grifo, 3 seats)
+
+[[add]]
+id = "griffin_trio"
+base = "wkd00270"
+game_id = "ev80_80300"
+seats = 3
+assigned = ["k000300"]
+cuts = [
+    { from = "ev80_00040", cut = "c0010", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev80_00040", cut = "c0020", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Arthur (Arturo, 2 seats)
+
+[[add]]
+id = "arthur_duo"
+base = "wks00240"  # Arthur's retail cut-in (shared with wks00540)
+game_id = "ev80_80240"
+seats = 2
+assigned = ["k000240"]  # Arthur's own keshin motion
+cuts = [
+    { from = "ev80_00060", cut = "c0010", copies = { s01 = "s00" } },
+    { from = "ev80_00060", cut = "c0020", copies = { s01 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Flamberge (Griffin's move, 3 seats)
+
+[[add]]
+id = "flamberge_trio"
+base = "whs01900"
+game_id = "ev60_81900"
+seats = 3
+cuts = [
+    { from = "ev60_01900", cut = "c0100", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev60_01900", cut = "c0200", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev60_01900", cut = "c0300", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev60_01900", cut = "c0400", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# The keshin fusions (owner 2026-12-05): every participant beside the summoner, as Griffin (3) / on his right (2);
+# c0010 never mirrored (the mirrored summon pose tilts the body), c0020 mirrored on the right seat; the ev80_00040
+# copies keep Griffin's start trims. Placement checked in game for Griffin and Arthur only.
+
+# ---------------------------------------------------------------- Great (wkk00510, 3 seats)
+
+[[add]]
+id = "great_trio"
+base = "wkd00210"  # its retail summon
+game_id = "ev80_80510"
+seats = 3
+assigned = ["k000510"]
+cuts = [
+    { from = "ev80_00050", cut = "c0010", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev80_00050", cut = "c0020", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Saia (wks00080, 2 seats)
+
+[[add]]
+id = "saia_duo"
+base = "wkd00320"  # its retail summon
+game_id = "ev80_80080"
+seats = 2
+assigned = ["k000080"]
+cuts = [
+    { from = "ev80_00020", cut = "c0010", copies = { s01 = "s00" } },
+    { from = "ev80_00020", cut = "c0020", copies = { s01 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Neptune (wks00450, 2 seats)
+
+[[add]]
+id = "neptune_duo"
+base = "wkd00320"  # its retail summon
+game_id = "ev80_80450"
+seats = 2
+assigned = ["k000450"]
+cuts = [
+    { from = "ev80_00020", cut = "c0010", copies = { s01 = "s00" } },
+    { from = "ev80_00020", cut = "c0020", copies = { s01 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Poseidon (wks00130, 2 seats)
+
+[[add]]
+id = "poseidon_duo"
+base = "wkd00320"  # its retail summon
+game_id = "ev80_80130"
+seats = 2
+assigned = ["k000130"]
+cuts = [
+    { from = "ev80_00020", cut = "c0010", copies = { s01 = "s00" } },
+    { from = "ev80_00020", cut = "c0020", copies = { s01 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Queen Redia Black (wks00380, 3 seats)
+
+[[add]]
+id = "queen_redia_black_trio"
+base = "wkd00060"  # its retail summon
+game_id = "ev80_80380"
+seats = 3
+assigned = ["k000380", "k000220"]  # the base ships no k000380 pack: Queen Redia White's (same rig) is its template
+cuts = [
+    { from = "ev80_00030", cut = "c0010", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev80_00030", cut = "c0020", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Queen Redia White (wks00220, 3 seats)
+
+[[add]]
+id = "queen_redia_white_trio"
+base = "wkd00060"  # its retail summon
+game_id = "ev80_80220"
+seats = 3
+assigned = ["k000220"]
+cuts = [
+    { from = "ev80_00030", cut = "c0010", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev80_00030", cut = "c0020", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Dream Uncle (wks00530, 2 seats)
+
+[[add]]
+id = "dream_uncle_duo"
+base = "wkd00060"  # its retail summon
+game_id = "ev80_80530"
+seats = 2
+assigned = ["k000530", "k000140"]  # the base ships no k000530 pack: Purim's (the Phantam / Purim rig family) is its template
+cuts = [
+    { from = "ev80_00030", cut = "c0010", copies = { s01 = "s00" } },
+    { from = "ev80_00030", cut = "c0020", copies = { s01 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Gazard (wks00100, 3 seats)
+
+[[add]]
+id = "gazard_trio"
+base = "wkd00270"  # its retail summon
+game_id = "ev80_80100"
+seats = 3
+assigned = ["k000100"]
+cuts = [
+    { from = "ev80_00040", cut = "c0010", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev80_00040", cut = "c0020", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Metis (wks00870, 2 seats)
+
+[[add]]
+id = "metis_duo"
+base = "wkd00270"  # its retail summon
+game_id = "ev80_80870"
+seats = 2
+assigned = ["k000870"]
+cuts = [
+    { from = "ev80_00040", cut = "c0010", copies = { s01 = "s00" } },
+    { from = "ev80_00040", cut = "c0020", copies = { s01 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Asura (wks00860, 2 seats)
+
+[[add]]
+id = "asura_duo"
+base = "wkd00210"  # its retail summon
+game_id = "ev80_80860"
+seats = 2
+assigned = ["k000860"]
+cuts = [
+    { from = "ev80_00050", cut = "c0010", copies = { s01 = "s00" } },
+    { from = "ev80_00050", cut = "c0020", copies = { s01 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Arios (wko00930, 3 seats)
+
+[[add]]
+id = "arios_trio"
+base = "wkd00210"  # its retail summon
+game_id = "ev80_80935"  # ev80_80930 is a keshin clash event
+seats = 3
+assigned = ["k000930"]
+cuts = [
+    { from = "ev80_00050", cut = "c0010", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev80_00050", cut = "c0020", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Jaggerwock (wkd00710, 3 seats)
+
+[[add]]
+id = "jaggerwock_trio"
+base = "wkd00320"  # its retail summon
+game_id = "ev80_80710"
+seats = 3
+assigned = ["k000710"]
+cuts = [
+    { from = "ev80_00020", cut = "c0010", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev80_00020", cut = "c0020", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Gyrase (wkk00260, 3 seats)
+
+[[add]]
+id = "gyrase_trio"
+base = "wkd00060"  # its retail summon
+game_id = "ev80_80260"
+seats = 3
+assigned = ["k000260"]  # the base ships k000260 for c0020 only, as retail
+cuts = [
+    { from = "ev80_00030", cut = "c0010", copies = { s01 = "s00", s02 = "s00" } },
+    { from = "ev80_00030", cut = "c0020", copies = { s01 = "s00", s02 = "s00" } },
+]
+
+# ---------------------------------------------------------------- Red Dice (wkk00520, 2 seats)
+
+[[add]]
+id = "red_dice_duo"
+base = "wkd00270"  # its retail summon
+game_id = "ev80_80520"
+seats = 2
+assigned = ["k000520"]
+cuts = [
+    { from = "ev80_00040", cut = "c0010", copies = { s01 = "s00" } },
+    { from = "ev80_00040", cut = "c0020", copies = { s01 = "s00" } },
+]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.griffin_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00040", cut = "c0010", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+trim = [3, 161]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.griffin_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev80_00040", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+# no mirror here: the mirrored summon motion of c0010 tilts the body off its placement
+trim = [5, 161]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.griffin_trio"
+cut = "c0020"
+actor = "s00"
+source = { event = "ev80_00050", cut = "c0020", actor = "s00" }
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.griffin_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00040", cut = "c0020", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.griffin_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev80_00040", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.arthur_duo"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00060", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.4]
+mirror = true
+trim = [4, 161]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.arthur_duo"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00060", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.4]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.flamberge_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev60_01900", cut = "c0100", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+trim = [3, 89]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.flamberge_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev60_01900", cut = "c0100", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+trim = [5, 89]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.flamberge_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev60_01900", cut = "c0200", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.flamberge_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev60_01900", cut = "c0200", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.flamberge_trio"
+cut = "c0030"
+actor = "s01"
+source = { event = "ev60_01900", cut = "c0300", actor = "s00" }
+mirror = true  # left foot: the body on the -X side of the ball
+yaw = 60.0
+pivot = [1.67, 0.0, 3.89]  # the mirrored ball (mirror plane x = 0)
+offset = [-3.34, 0.0, 0.0]  # back onto the real ball
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.flamberge_trio"
+cut = "c0030"
+actor = "s02"
+source = { event = "ev60_01900", cut = "c0300", actor = "s00" }
+yaw = -60.0
+pivot = [-1.67, 0.0, 3.89]  # the ball where the summoner strikes it
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.flamberge_trio"
+cut = "c0040"
+actor = "s01"
+source = { event = "ev60_01900", cut = "c0400", actor = "s00" }
+mirror = true  # left foot: the body on the -X side of the ball
+yaw = 60.0
+pivot = [1.67, 0.0, 3.89]  # the mirrored ball (mirror plane x = 0)
+offset = [-3.34, 0.0, 0.0]  # back onto the real ball
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.flamberge_trio"
+cut = "c0040"
+actor = "s02"
+source = { event = "ev60_01900", cut = "c0400", actor = "s00" }
+yaw = -60.0
+pivot = [-1.67, 0.0, 3.89]  # the ball where the summoner strikes it
+
+# ---------------------------------------------------------------- placements of the keshin fusions
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.great_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00050", cut = "c0010", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.great_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev80_00050", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.great_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00050", cut = "c0020", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.great_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev80_00050", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.saia_duo"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00020", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.saia_duo"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00020", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.neptune_duo"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00020", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.neptune_duo"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00020", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.poseidon_duo"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00020", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.poseidon_duo"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00020", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.queen_redia_black_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00030", cut = "c0010", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.queen_redia_black_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev80_00030", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.queen_redia_black_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00030", cut = "c0020", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.queen_redia_black_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev80_00030", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.queen_redia_white_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00030", cut = "c0010", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.queen_redia_white_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev80_00030", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.queen_redia_white_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00030", cut = "c0020", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.queen_redia_white_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev80_00030", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.dream_uncle_duo"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00030", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.dream_uncle_duo"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00030", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.gazard_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00040", cut = "c0010", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+trim = [3, 161]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.gazard_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev80_00040", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+trim = [5, 161]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.gazard_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00040", cut = "c0020", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.gazard_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev80_00040", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.metis_duo"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00040", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+trim = [3, 161]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.metis_duo"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00040", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.asura_duo"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00050", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.asura_duo"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00050", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.arios_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00050", cut = "c0010", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.arios_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev80_00050", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.arios_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00050", cut = "c0020", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.arios_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev80_00050", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.jaggerwock_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00020", cut = "c0010", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.jaggerwock_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev80_00020", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.jaggerwock_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00020", cut = "c0020", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.jaggerwock_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev80_00020", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.gyrase_trio"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00030", cut = "c0010", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.gyrase_trio"
+cut = "c0010"
+actor = "s02"
+source = { event = "ev80_00030", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.gyrase_trio"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00030", cut = "c0020", actor = "s00" }
+offset = [-0.8, 0.0, -0.5]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.gyrase_trio"
+cut = "c0020"
+actor = "s02"
+source = { event = "ev80_00030", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.red_dice_duo"
+cut = "c0010"
+actor = "s01"
+source = { event = "ev80_00040", cut = "c0010", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+trim = [3, 161]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.red_dice_duo"
+cut = "c0020"
+actor = "s01"
+source = { event = "ev80_00040", cut = "c0020", actor = "s00" }
+offset = [0.8, 0.0, -0.5]
+mirror = true

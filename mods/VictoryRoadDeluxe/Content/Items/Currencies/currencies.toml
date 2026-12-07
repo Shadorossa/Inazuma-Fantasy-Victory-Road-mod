@@ -1,0 +1,12 @@
+type = "VRFW.Item"
+# The one rule both shop currencies share: the order of the drop-rate list. It stays in one file because
+# `[VRFW.DropList]` First / Hide is a single part of the list (the last declaration of it wins, drop_list.rs `pick`):
+# split per currency, one half would drop the other. Each currency's own rules are in its folder
+# (FriendshipPoints/friendship_points.toml, PassionPoints/passion_points.toml).
+schema = 2
+language = "en"
+
+# The drop-rate list shows Passion Points first and no Friendship Points row.
+[VRFW.DropList]
+First = ["tk_bb000001"]
+Hide = ["tk_hr000008"]

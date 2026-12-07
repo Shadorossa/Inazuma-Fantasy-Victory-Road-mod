@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "an_min_su"  # An Min-su
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+whs03200 = 20  # Bull Rush
+who00670 = 30  # Pyrokinetic
+who00780 = 38  # Blast Mine
+
+[[edit.cards]]
+id = "c11808010"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 266, control = 232, technique = 194, pressure = 163, physical = 162, intelligence = 177, agility = 185, freedom = 142 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11808010"
+tags = ["rebel", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# An Min-su: Young Bull's Blood
+[[edit.embed.add]]
+id = "c11808010_young_bull_s_blood"
+blocks = ["orion_other_techniquepower_team_dribble_8_raging_bulls", "orion_other_card_c11808010"]
+icon = "VictoryRoadDeluxe.passive_dribble_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11808010"
+passive = "c11808010_young_bull_s_blood"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "orion_other_techniquepower_team_dribble_8_raging_bulls"
+value = 8
+kinds = ["dribble"]
+target = "team"
+trait = "orion_other_trait_raging_bulls"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c11808010"
+passive = "signature_c11808010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11808010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Young Bull's Blood[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]+8%[C]\\nfor every teammate from [CPASSIVE01]Raging Bulls[C]"
+description.es = "[CPASSIVE01]Sangre de toro nuevo[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]+8 %[C]\\npara cada aliado de [CPASSIVE01]Bisonte Rojo[C]"
+description.fr = "[CPASSIVE01]Sang du jeune taureau[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+8 %[C]\\npour chaque allié de [CPASSIVE01]Taureaux enragés[C]"
+description.de = "[CPASSIVE01]Blut des jungen Stiers[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Tobende Bullen[C]"
+description.it = "[CPASSIVE01]Sangue di giovane toro[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+8%[C]\\nper ogni alleato di [CPASSIVE01]Bisonti Rossi[C]"
+description.pt = "[CPASSIVE01]Sangue de touro novo[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]+8%[C]\\npara cada aliado de [CPASSIVE01]Bisontes Rubros[C]"
+description.ja = "[CPASSIVE01]若き雄牛の血[C]\\n[CPASSIVE01]レッドバイソン[C]の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]新牛之血[C]\\n所有[CPASSIVE01]赤红野牛[C]的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]新牛之血[C]\\n所有[CPASSIVE01]赤紅野牛[C]的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808010"
+hair = "#2C3033"
+face = "#FFC9A3"
+iris = "#000000"
+skin = "#FFC9A3"

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jasper_chatterly"  # Jasper Chatterly
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+whd00830 = 20  # Pincer Pinch
+whd00820 = 30  # Slice and Dice
+whd00530 = 38  # Perfect Tower
+
+[[edit.cards]]
+id = "c11700510"  # DF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 198, technique = 184, pressure = 204, physical = 273, intelligence = 257, agility = 193, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700510"
+tags = ["rebel", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jasper Chatterly: Fervent Super Fan
+[[edit.embed.add]]
+id = "c11700510_fervent_super_fan"
+blocks = ["ievr_a_score_trailing", "ievr_a_techniquepower_self_shoot_10", "ievr_a_card_c11700510"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700510"
+passive = "c11700510_fervent_super_fan"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11700510"
+passive = "signature_c11700510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fervent Super Fan[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Gran fan fervoroso[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Super Fan Fervent[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Glühender Superfan[C]\\nBei Rückstand: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Super Tifoso Fervente[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Superfã Fervoroso[C]\\nSe estiver perdendo: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]熱狂の大ファン[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]狂热超级粉丝[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]狂熱超級粉絲[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700510"
+hair = "#4E4244"
+face = "#FFDCC9"
+iris = "#626C8F"
+skin = "#FFDCC9"

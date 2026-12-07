@@ -1,0 +1,32 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The cherry blossoms of Senpuujin (Sakura) (Hissatsu/senpuujin_sakura.toml). The SD sakura Senpuujin (171311500) is the
+# SD Senpuujin (171305900) with the same meshes, textures and curves plus two particle systems of cherry-blossom petals
+# (sprite hanaf_02) and a wind zone: 400 petals on a disc round the tornado's foot circling slowly, 400 inside a widening
+# cone circling fast, and from SD frame 55 the shapes widen, the circling turns round and the wind blows them outward.
+# ev62860500 holds those petals alone (a frozen built asset beside this file, listed in
+# `_frozen_assets.tsv` beside the files (family `senpuujin_sakura`); scratch side D:/agents/senpuujin/build_sakura.py,
+# owner-approved preview v1): SD space is placed on the object by the two games' tornado funnels, the SD burst on the
+# spreading of Campo torbellino's tornado in the block event's last cut. Campo torbellino's own object (ev62005000)
+# plays untouched; ev62860500 has its clips (c0011-c0041 of the block, c0012-c0032 of the failed block).
+
+[[VRFW.Game.File]]
+folder = "ev62860500"
+game_path = "effect/event/ev62/ev62860500"
+
+# The block: in every cut, on the clip Campo torbellino's object plays there (the copy names its cuts c0010-c0040).
+[[VRFW.EffectEventEffect]]
+event = "ev62_86050"
+object = "effect/event/ev62/ev62860500/ev62860500.objbin"
+actor = "ev62860500"
+cuts = ["c0010", "c0020", "c0030", "c0040"]
+clips = { c0010 = "c0011", c0020 = "c0021", c0030 = "c0031", c0040 = "c0041" }
+
+# The failed block, the same way.
+[[VRFW.EffectEventEffect]]
+event = "ev62_86051"
+object = "effect/event/ev62/ev62860500/ev62860500.objbin"
+actor = "ev62860500"
+cuts = ["c0010", "c0020", "c0030"]
+clips = { c0010 = "c0012", c0020 = "c0022", c0030 = "c0032" }

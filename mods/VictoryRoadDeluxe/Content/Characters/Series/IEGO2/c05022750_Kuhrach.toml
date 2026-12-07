@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "kuhrach"  # Kuhrach
+
+[edit.moves]
+whs00030 = 5  # Fire Tornado
+whs01180 = 12  # Fireball Screw
+whs01510 = 38  # Bouncing Bomb
+whs01760 = 53  # Fire Tornado DD
+
+[[edit.cards]]
+id = "c05022750"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 228, technique = 258, pressure = 159, physical = 194, intelligence = 182, agility = 177, freedom = 105 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05022750"
+tags = ["striker", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kuhrach: Persistent Ember
+[[edit.embed.add]]
+id = "c05022750_persistent_ember"
+blocks = ["cs_score_trailing", "cs_techniquepower_self_shoot_6", "cs_card_c05022750"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05022750"
+passive = "c05022750_persistent_ember"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05022750"
+passive = "signature_c05022750"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05022750"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Persistent Ember[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Brasa insistente[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Braise tenace[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Hartnäckige Glut[C]\\nBei Rückstand: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Brace insistente[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Brasa insistente[C]\\nSe estiver perdendo: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]しつこい燠火[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]顽固余火[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]頑固餘火[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022750"
+hair = "#E4E4E6"
+face = "#E4A362"
+iris = "#73AFFE"
+skin = "#E4A362"

@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_05"  # sheet number 5, head c07150050
+template = "stan_proud"
+row = "c07150050"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_05"
+short_name_text = "VictoryRoadDeluxe.chara_face_05_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_05_upper"
+model = 0x04860BFA
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_05_card"
+from = "c05028080"
+rank = 3
+element = "wind"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150050"  # face_05
+hair = "#4C5986"
+face = "#FDC7A1"
+iris = "#787F9B"
+skin = "#FDC7A1"
+zones = { face = "c07150050_face.png", hair = "c07150050_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_05"
+text.en = "Sorrel Barrett"
+text.es = "Sorrel Barrett"
+text.fr = "Sorrel Barrett"
+text.de = "Sorrel Barrett"
+text.it = "Sorrel Barrett"
+text.pt = "Sorrel Barrett"
+text.ja = "[嵐田/あらしだ] [剛/ごう]"
+text.zh_hans = "岚田 刚"
+text.zh_hant = "嵐田 剛"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_05_short"
+text.en = "Sorrel"
+text.es = "Sorrel"
+text.fr = "Sorrel"
+text.de = "Sorrel"
+text.it = "Sorrel"
+text.pt = "Sorrel"
+text.ja = "[嵐田/あらしだ]"
+text.zh_hans = "岚田"
+text.zh_hant = "嵐田"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_05_upper"
+text.en = "SORREL"
+text.es = "SORREL"
+text.fr = "SORREL"
+text.de = "SORREL"
+text.it = "SORREL"
+text.pt = "SORREL"
+text.ja = "ARASHIDA"
+text.zh_hans = "ARASHIDA"
+text.zh_hant = "ARASHIDA"
+
+# Sorrel Barrett: own stats and own passive Barrier Gust (owner 2026-12-03): in his own half: his block power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_05"
+
+[[edit.cards]]
+id = "unused_faces_face_05_card"
+growth = "normal"
+stats = { kick = 216, control = 182, technique = 190, pressure = 252, physical = 244, intelligence = 271, agility = 239, freedom = 139 }  # own stats: the VRD stats of its template card c05028080 with its own shift (+8 pressure, +8 agility, -8 kick, -8 technique)
+
+[edit.passive]
+id = "barrier_gust"
+name.en = "Barrier Gust"
+name.es = "Ráfaga barrera"
+name.fr = "Rafale rempart"
+name.de = "Böenwall"
+name.it = "Raffica barriera"
+name.pt = "Rajada barreira"
+name.ja = "突風の壁"
+name.zh_hans = "疾风之壁"
+name.zh_hant = "疾風之壁"
+icon = "VictoryRoadDeluxe.passive_block_self_zone"
+when = "own_half"
+block_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_05"
+tags = ["wall"]

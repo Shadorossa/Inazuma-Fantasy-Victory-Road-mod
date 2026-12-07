@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_02"  # sheet number 2, head c07150020
+template = "stan_proud"
+gender = "female"
+row = "c07150020"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_02"
+short_name_text = "VictoryRoadDeluxe.chara_face_02_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_02_upper"
+model = 0x4BC79D3D
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_02_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150020"  # face_02
+hair = "#6A9AC0"
+face = "#FFDECD"
+iris = "#2E2D2B"
+skin = "#FFDECD"
+zones = { face = "c07150020_face.png", hair = "c07150020_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_02"
+text.en = "Linnea Windsor"
+text.es = "Linnea Windsor"
+text.fr = "Linnea Windsor"
+text.de = "Linnea Windsor"
+text.it = "Linnea Windsor"
+text.pt = "Linnea Windsor"
+text.ja = "[風早/かざはや] [小春/こはる]"
+text.zh_hans = "风早 小春"
+text.zh_hant = "風早 小春"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_02_short"
+text.en = "Linnea"
+text.es = "Linnea"
+text.fr = "Linnea"
+text.de = "Linnea"
+text.it = "Linnea"
+text.pt = "Linnea"
+text.ja = "[風早/かざはや]"
+text.zh_hans = "风早"
+text.zh_hant = "風早"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_02_upper"
+text.en = "LINNEA"
+text.es = "LINNEA"
+text.fr = "LINNEA"
+text.de = "LINNEA"
+text.it = "LINNEA"
+text.pt = "LINNEA"
+text.ja = "KAZAHAYA"
+text.zh_hans = "KAZAHAYA"
+text.zh_hant = "KAZAHAYA"
+
+# Linnea Windsor: own stats and own passive Windsor Breeze (owner 2026-12-03): with a wind teammate: his move speed +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_02"
+
+[[edit.cards]]
+id = "unused_faces_face_02_card"
+growth = "normal"
+stats = { kick = 232, control = 252, technique = 252, pressure = 204, physical = 159, intelligence = 234, agility = 193, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 agility, +8 control, -8 physical, -8 kick)
+
+[edit.passive]
+id = "windsor_breeze"
+name.en = "Windsor Breeze"
+name.es = "Brisa de Windsor"
+name.fr = "Brise de Windsor"
+name.de = "Windsor-Brise"
+name.it = "Brezza di Windsor"
+name.pt = "Brisa de Windsor"
+name.ja = "ウィンザーの風"
+name.zh_hans = "温莎微风"
+name.zh_hant = "溫莎微風"
+icon = "VictoryRoadDeluxe.passive_speed_self_present"
+when = "with:wind"
+move_speed = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_02"
+tags = ["speedster"]

@@ -1,0 +1,32 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# No rarity gives a stat bonus (owner 2026-11-16, kept when the rarities were removed on 2026-11-28: its own
+# per-character stats decide a card's strength): the base stats of every card, the opponents' too, are computed at
+# rarity 0 whatever its rarity, through VRFW's `Chara.StatsRarity` (docs/framework/effective-rarity.md). Keys are the
+# rarity values of game_rarities.toml that carry a bonus (1-3 the basic stages, 4 Legendary, 5-7 Hero, 8 Fabled), and
+# 11, the removed «Destacado» rarity a migrated Moment card keeps in its record; the save is never written.
+[[VRFW.Table]]
+name = "Chara.StatsRarity"
+rows = [
+  { key = [1], value = 0 },
+  { key = [2], value = 0 },
+  { key = [3], value = 0 },
+  { key = [4], value = 0 },
+  { key = [5], value = 0 },
+  { key = [6], value = 0 },
+  { key = [7], value = 0 },
+  { key = [8], value = 0 },
+  { key = [11], value = 0 },
+]
+
+# Basic QOL's team planner follows from the same removal: no copy of a player is better than another by its rarity, so
+# any owned copy of a planned player fills his slot, whatever its rarity (docs/mods/basicqol.md, «Rarity rule»).
+[[VRFW.Table.embed]]
+type = "BasicQOL.TeamPlanner"
+if_mod = "BasicQOL"
+read_order = "4BasicQOL"
+schema = 1
+
+[[VRFW.Table.embed.BasicQOL.TeamPlanner]]
+owned_rarities = "any"

@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c04003250"  # Federigo Cinco
+moves = [
+  { move = "who00730", level = 1 },                         # Hey Presto
+  { move = "whs00650", level = 22 },                        # Gungnir
+  { move = "whd01270", level = 53 },                        # Maestro's Call
+  { move = "whd01100", level = 61 },                        # Okehazama Ravine
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wkd00200", level = 20 },                        # wkd00200
+]
+
+[[edit.cards]]
+id = "c04003250"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 198, technique = 270, pressure = 208, physical = 208, intelligence = 193, agility = 173, freedom = 162 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003250"
+tags = ["brain", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Federigo Cinco: Second Wind
+[[edit.embed.add]]
+id = "c04003250_second_wind"
+blocks = ["go_staminarecovery_team_5", "go_card_c04003250"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003250"
+passive = "c04003250_second_wind"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04003250"
+passive = "signature_c04003250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Second Wind[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Segundo viento[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Second souffle[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Zweiter Atem[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Secondo fiato[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para todo o time"
+description.ja = "[CPASSIVE01]セカンドウインド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]再度振作[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]再度振作[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003250"
+hair = "#C7D1D3"
+face = "#F0B57B"
+iris = "#000000"
+skin = "#EFB57A"

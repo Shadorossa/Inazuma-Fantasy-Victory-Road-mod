@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_09"  # sheet number 9, head c07150090
+template = "stan_proud"
+row = "c07150090"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_09"
+short_name_text = "VictoryRoadDeluxe.chara_face_09_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_09_upper"
+model = 0xA83344F6
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_09_card"
+from = "c01000030"
+rank = 3
+element = "mountain"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150090"  # face_09
+hair = "#483F3A"
+face = "#A1775F"
+iris = ""
+skin = "#A1775F"
+zones = { face = "c07150090_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_09"
+text.en = "Merle Stoneham"
+text.es = "Merle Stoneham"
+text.fr = "Merle Stoneham"
+text.de = "Merle Stoneham"
+text.it = "Merle Stoneham"
+text.pt = "Merle Stoneham"
+text.ja = "[岩鞍/いわくら] [守/まもる]"
+text.zh_hans = "岩鞍 守"
+text.zh_hant = "岩鞍 守"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_09_short"
+text.en = "Merle"
+text.es = "Merle"
+text.fr = "Merle"
+text.de = "Merle"
+text.it = "Merle"
+text.pt = "Merle"
+text.ja = "[岩鞍/いわくら]"
+text.zh_hans = "岩鞍"
+text.zh_hant = "岩鞍"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_09_upper"
+text.en = "MERLE"
+text.es = "MERLE"
+text.fr = "MERLE"
+text.de = "MERLE"
+text.it = "MERLE"
+text.pt = "MERLE"
+text.ja = "IWAKURA"
+text.zh_hans = "IWAKURA"
+text.zh_hant = "IWAKURA"
+
+# Merle Stoneham: own stats and own passive Stone Hamlet (owner 2026-12-03): per mountain teammate (up to 3): his block power +4 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_09"
+
+[[edit.cards]]
+id = "unused_faces_face_09_card"
+growth = "normal"
+stats = { kick = 78, control = 211, technique = 213, pressure = 273, physical = 256, intelligence = 320, agility = 193, freedom = 139 }  # own stats: the VRD stats of its template card c01000030 with its own shift (+8 physical, +8 pressure, -8 agility, -8 technique)
+
+[edit.passive]
+id = "stone_hamlet"
+name.en = "Stone Hamlet"
+name.es = "Aldea de piedra"
+name.fr = "Hameau de pierre"
+name.de = "Steinweiler"
+name.it = "Borgo di pietra"
+name.pt = "Aldeia de pedra"
+name.ja = "石の里"
+name.zh_hans = "石之村"
+name.zh_hant = "石之村"
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+when = "per:mountain"
+max = 3
+block_power = "+4%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_09"
+tags = ["wall"]

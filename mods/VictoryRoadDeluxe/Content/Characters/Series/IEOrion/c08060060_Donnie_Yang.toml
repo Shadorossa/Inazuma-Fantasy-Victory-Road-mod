@@ -1,0 +1,96 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "donnie_yang"  # Donnie Yang
+
+[edit.moves]
+who01010 = 13  # Swallow Counter
+who00160 = 20  # Afterimage
+whs03350 = 30  # Crack Shot
+whs00640 = 38  # Double Wrath Shot
+
+[[edit.cards]]
+id = "c08060060"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 289, control = 235, technique = 230, pressure = 176, physical = 162, intelligence = 203, agility = 174, freedom = 141 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08060060"
+tags = ["speedster", "martial"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Donnie Yang: Avenging Swallow
+[[edit.embed.add]]
+id = "c08060060_avenging_swallow"
+blocks = ["orion_other_when_possession_change_by_teammate", "orion_other_by_avenging_acrobats", "orion_other_stack_max3_30s", "orion_other_techniquepower_self_shoot_4", "orion_other_card_c08060060"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08060060"
+passive = "c08060060_avenging_swallow"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Trigger]]
+id = "orion_other_when_possession_change_by_teammate"
+on = "match:possession"
+arg = "change"
+by = "teammate"
+
+[[edit.embed.VRFW.Stack]]
+id = "orion_other_stack_max3_30s"
+max = 3
+duration_s = 30
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08060060"
+passive = "signature_c08060060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08060060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Avenging Swallow[C]\\nWhen a teammate from [CPASSIVE01]Avenging Acrobats[C] steals the ball:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] for 30 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Golondrina vengadora[C]\\nCuando un aliado de [CPASSIVE01]Tropa Acrobática del Fútbol[C] roba el balón:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] durante 30 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Hirondelle vengeresse[C]\\nQuand un allié d'[CPASSIVE01]Acrobates vengeurs[C] récupère le ballon :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Rächende Schwalbe[C]\\nWenn ein Mitspieler von [CPASSIVE01]Avenging Acrobats[C] den Ball erobert:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] für 30 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Rondine vendicatrice[C]\\nQuando un alleato di [CPASSIVE01]Acrobati del Pallone[C] recupera palla:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] per 30 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Andorinha vingadora[C]\\nQuando um aliado de [CPASSIVE01]Acrobatas da Bola[C] recupera a bola:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] durante 30 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]復讐の燕[C]\\n[CPASSIVE01]足球雑技団[C]の味方のボール奪取時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]复仇之燕[C]\\n[CPASSIVE01]足球杂技团[C]的队友抢断成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]復仇之燕[C]\\n[CPASSIVE01]足球雜技團[C]的隊友搶斷成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060060"
+hair = "#55729C"
+face = "#FFC9A3"
+iris = "#D7BF3A"
+skin = "#FFC9A3"

@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_31"  # sheet number 31, head c11902030
+template = "stan_proud"
+row = "c11902030"
+voice = "none"
+
+[add.base_row]
+name_text = 0x96CB044D
+short_name_text = 0x96FFA4C1
+upper_name_text = 0x96CB044D
+model = 0x731C5C4E
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_31_card"
+from = "c05028040"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11902030"  # face_31
+hair = "#73642B"
+face = "#FDC7A1"
+iris = "#58596D"
+skin = "#FCC7A1"
+zones = { face = "c11902030_face.png" }
+
+# Darren LaChance: own stats and own passive Last Chance (owner 2026-12-03): when he wins a duel: tension +2 (3 times per half)
+[[edit]]
+id = "VictoryRoadDeluxe.face_31"
+
+[[edit.cards]]
+id = "unused_faces_face_31_card"
+growth = "normal"
+stats = { kick = 238, control = 271, technique = 250, pressure = 227, physical = 186, intelligence = 273, agility = 194, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 pressure, +8 technique, -8 intelligence, -8 kick)
+
+[edit.passive]
+id = "last_chance"
+name.en = "Last Chance"
+name.es = "Última oportunidad"
+name.fr = "Dernière chance"
+name.de = "Letzte Chance"
+name.it = "Ultima occasione"
+name.pt = "Última chance"
+name.ja = "ラストチャンス"
+name.zh_hans = "最后的机会"
+name.zh_hant = "最後的機會"
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+when = "duel_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_31"
+tags = ["trickster", "rebel"]

@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "santi_lite"  # Santi Lite
+
+[edit.moves]
+whd00640 = 1  # Vac Attack
+who01060 = 20  # Easy Breezy Kid
+who00750 = 30  # Frosticle
+who00950 = 38  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c11720010"  # MF/GK · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 230, technique = 223, pressure = 192, physical = 219, intelligence = 205, agility = 188, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11720010"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11720010_wall_of_time"
+blocks = ["ievr_b_score_trailing", "ievr_b_present_space_laboratory_team", "ievr_b_techniquepower_self_catch_8", "ievr_b_card_c11720010"]
+icon = "VictoryRoadDeluxe.passive_catch_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11720010"
+passive = "c11720010_wall_of_time"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ievr_b_present_space_laboratory_team"
+trait = "ievr_b_trait_space_laboratory"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ievr_b_techniquepower_self_catch_8"
+value = 8
+kinds = ["catch"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11720010"
+passive = "signature_c11720010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11720010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wall of Time[C]\\nWhen losing, with a teammate from [CPASSIVE01]Space Laboratory[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Pared del tiempo[C]\\nSi va perdiendo, con un aliado de [CPASSIVE01]Club de astronomía[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Mur du temps[C]\\nSi son équipe est menée, avec un allié de [CPASSIVE01]Club d'astronomie[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Mauer der Zeit[C]\\nBei Rückstand, mit einem Mitspieler von [CPASSIVE01]Astronomieclub[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Muro del tempo[C]\\nSe è in svantaggio, con un alleato di [CPASSIVE01]Club di astronomia[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Muro do tempo[C]\\nSe estiver perdendo, com um aliado de [CPASSIVE01]Clube de Astronomia[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]時の壁[C]\\nビハインド中、[CPASSIVE01]宇宙研究会[C]の味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]时间之壁[C]\\n落后时、场上有[CPASSIVE01]宇宙研究会[C]的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]時間之壁[C]\\n落後時、場上有[CPASSIVE01]宇宙研究會[C]的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11720010"
+hair = "#172518"
+face = "#D7AD9F"
+iris = "#AF6876"
+skin = "#D7AD9F"

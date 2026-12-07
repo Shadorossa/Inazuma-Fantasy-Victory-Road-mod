@@ -1,0 +1,246 @@
+type = "VRFW.Game.SpriteRedirect"
+read_order = "Chronicle"
+schema = 1
+
+[[add]]
+id = "chronicle_deluxe_vsroute01_06b"
+atlas = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+own_atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+sprites = [
+    "chronicle_deluxe_class_orb_inazuma",
+    "chronicle_deluxe_class_orb_legendary",
+    "chronicle_deluxe_class_orb_lethal_zone",
+    "chronicle_deluxe_rank_a",
+    "chronicle_deluxe_rank_b",
+    "chronicle_deluxe_rank_s",
+    "chronicle_deluxe_node_rank_none",
+    "chronicle_deluxe_node_rank_b",
+    "chronicle_deluxe_node_rank_a",
+    "chronicle_deluxe_node_rank_s",
+    "chronicle_deluxe_node_rank_won",
+    "chronicle_deluxe_node_rank_inazuma_none",
+    "chronicle_deluxe_node_rank_inazuma_b",
+    "chronicle_deluxe_node_rank_inazuma_a",
+    "chronicle_deluxe_node_rank_inazuma_s",
+    "chronicle_deluxe_node_rank_inazuma_won",
+    "chronicle_deluxe_node_rank_lethal_zone_none",
+    "chronicle_deluxe_node_rank_lethal_zone_b",
+    "chronicle_deluxe_node_rank_lethal_zone_a",
+    "chronicle_deluxe_node_rank_lethal_zone_s",
+    "chronicle_deluxe_node_rank_lethal_zone_won",
+]
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_vsroute01_06b"
+size = [272, 172]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_rank_s"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 136
+y = 0
+png = "chronicle_deluxe_rank_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_rank_a"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 0
+y = 0
+png = "chronicle_deluxe_rank_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_rank_b"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 68
+y = 0
+png = "chronicle_deluxe_rank_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_class_orb_legendary"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 204
+y = 0
+recipe = "chronicle_deluxe_legendary_orb"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_class_orb_inazuma"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 204
+y = 32
+recipe = "chronicle_deluxe_class_orb_inazuma"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_class_orb_lethal_zone"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 240
+y = 0
+recipe = "chronicle_deluxe_class_orb_lethal_zone"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_orb_base"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon02"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_orb_cyan"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon01"
+ops = [{ op = "hue", turns = -0.1 }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_orb_lime"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon03"
+ops = [{ op = "hue", turns = 0.1 }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_orb"
+from = "chronicle_deluxe_legendary_orb_base"
+ops = [{ op = "mix_gradient", image = "chronicle_deluxe_legendary_orb_cyan", weight = [-0.2, 1.4, 1.4], clamp = [0.0, 1.0] }, { op = "mix_gradient", image = "chronicle_deluxe_legendary_orb_lime", weight = [-1.2, 1.6, 1.6], clamp = [0.0, 1.0] }]
+
+# the class orbs under the names the class card atlas has them (one Orb name per class, [MatchDifficulty] Orb)
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_orb_inazuma"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon01"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_orb_lethal_zone"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon02"
+
+# The free match classes' rank hexagons (owner 2026-11-24, 34 x 34, frozen built art: Images/board_node_rank; the
+# MatchDifficulty RankBadge sets of options.toml): the Legendary battle's (the Deluxe set), INAZUMA's and ZONA LETAL's,
+# each the empty one, B, A, S and the one with a tick (VRFW [config.rank_badge]), shown in the place of
+# the free match list row's orb.
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_none"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 0
+y = 64
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_b"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 36
+y = 64
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_a"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 72
+y = 64
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_s"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 108
+y = 64
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_won"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 144
+y = 64
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_won.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_none"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 180
+y = 64
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_inazuma_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_b"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 216
+y = 64
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_inazuma_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_a"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 0
+y = 100
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_inazuma_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_s"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 36
+y = 100
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_inazuma_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_won"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 72
+y = 100
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_inazuma_won.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_none"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 108
+y = 100
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_lethal_zone_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_b"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 144
+y = 100
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_lethal_zone_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_a"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 180
+y = 100
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_lethal_zone_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_s"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 216
+y = 100
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_lethal_zone_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06b.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_won"
+texture = "chronicle_deluxe_vsroute01_06b"
+x = 0
+y = 136
+png = ":Modes/Chronicle/node_ranks/board_node_rank/chronicle_deluxe_node_rank_lethal_zone_won.png"

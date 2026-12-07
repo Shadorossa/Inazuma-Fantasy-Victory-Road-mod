@@ -1,0 +1,34 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Tenkuu Otoshi (Rainy) (Inazuma Eleven SD, 天空落とし[雨], SD move 171124600): Descenso estelar (whs01430, 天空落とし)
+# with the rain the SD rainy move adds (Effects/tenkuu_otoshi_rainy.toml); the SD move is the SD Tenkuu Otoshi otherwise
+# unchanged. Its numbers (power, TP, recast, growth) and its element (fire) are its base's, so they follow its
+# rebalance; only the series (Inazuma Eleven SD) is its own. Nobody learns it: it is sold in the Special Moves shop
+# (Content/Items/Shops/technique_shop.toml).
+
+[[add]]
+id = "tenkuu_otoshi_rainy"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "whs01430"
+manual = true
+cells = { seriesIdCrc = { crc = "sd_chara_series" } }  # the Inazuma Eleven SD series row (Tables/chara_series_config.toml)
+event = "VictoryRoadDeluxe.tenkuu_otoshi_rainy"
+name.en = "Celestial Smash (Rainy)"
+name.es = "Descenso estelar (Lluvia)"
+name.fr = "Frappe stellaire (Pluie)"
+name.de = "Planetenhagel (Regen)"
+name.it = "Scarica Stellare (Pioggia)"
+name.pt = "Rajada Estelar (Chuva)"
+name.ja = "天空落とし[雨]"
+name.zh_hans = "天空坠击（雨）"
+name.zh_hant = "天空墜擊（雨）"
+description.en = "A shot from the stars that turns into a storm:\nwater swirls round the kicker and rain lashes the sky."
+description.es = "Un tiro desde las estrellas que desata la tormenta:\nel agua gira en torno al tirador y la lluvia azota el cielo."
+description.fr = "Un tir venu des étoiles qui déchaîne l'orage :\nl'eau tourbillonne autour du tireur et la pluie fouette le ciel."
+description.de = "Ein Schuss aus den Sternen entfesselt ein Gewitter:\nWasser wirbelt um den Schützen, Regen peitscht den Himmel."
+description.it = "Un tiro dalle stelle che scatena la tempesta:\nl'acqua vortica attorno al tiratore e la pioggia sferza il cielo."
+description.pt = "Um chute vindo das estrelas que solta a tempestade:\na água gira em volta do chutador e a chuva açoita o céu."
+description.ja = "星空から放つシュートが嵐を呼ぶ！\n水が渦巻き、雨が空を打ちつける！"
+description.zh_hans = "来自星空的射门掀起风暴，\n水流环绕射手，暴雨席卷天空。"
+description.zh_hant = "來自星空的射門掀起風暴，\n水流環繞射手，暴雨席捲天空。"

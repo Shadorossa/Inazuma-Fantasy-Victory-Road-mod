@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_14"  # sheet number 14, head c07170090
+template = "stan_proud"
+gender = "female"
+row = "c07170090"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_14"
+short_name_text = "VictoryRoadDeluxe.chara_face_14_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_14_upper"
+model = 0xD2F31796
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_14_card"
+from = "c05028080"
+rank = 3
+element = "wind"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07170090"  # face_14
+hair = "#7444B2"
+face = "#FFDECD"
+iris = ""
+skin = "#FFDECD"
+zones = { face = "c07170090_face.png", hair = "c07170090_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_14"
+text.en = "Brynn Swanson"
+text.es = "Brynn Swanson"
+text.fr = "Brynn Swanson"
+text.de = "Brynn Swanson"
+text.it = "Brynn Swanson"
+text.pt = "Brynn Swanson"
+text.ja = "[白羽/しらは] [鈴/すず]"
+text.zh_hans = "白羽 铃"
+text.zh_hant = "白羽 鈴"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_14_short"
+text.en = "Brynn"
+text.es = "Brynn"
+text.fr = "Brynn"
+text.de = "Brynn"
+text.it = "Brynn"
+text.pt = "Brynn"
+text.ja = "[白羽/しらは]"
+text.zh_hans = "白羽"
+text.zh_hant = "白羽"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_14_upper"
+text.en = "BRYNN"
+text.es = "BRYNN"
+text.fr = "BRYNN"
+text.de = "BRYNN"
+text.it = "BRYNN"
+text.pt = "BRYNN"
+text.ja = "SHIRAHA"
+text.zh_hans = "SHIRAHA"
+text.zh_hant = "SHIRAHA"
+
+# Brynn Swanson: own stats and own passive Swan Guard (owner 2026-12-03): with a wind teammate: his block power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_14"
+
+[[edit.cards]]
+id = "unused_faces_face_14_card"
+growth = "normal"
+stats = { kick = 216, control = 174, technique = 198, pressure = 252, physical = 244, intelligence = 271, agility = 239, freedom = 139 }  # own stats: the VRD stats of its template card c05028080 with its own shift (+8 pressure, +8 agility, -8 kick, -8 control)
+
+[edit.passive]
+id = "swan_guard"
+name.en = "Swan Guard"
+name.es = "Guardia del cisne"
+name.fr = "Garde du cygne"
+name.de = "Schwanenwacht"
+name.it = "Guardia del cigno"
+name.pt = "Guarda do cisne"
+name.ja = "白鳥の守り"
+name.zh_hans = "天鹅守卫"
+name.zh_hant = "天鵝守衛"
+icon = "VictoryRoadDeluxe.passive_block_self_present"
+when = "with:wind"
+block_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_14"
+tags = ["wall", "acrobat"]

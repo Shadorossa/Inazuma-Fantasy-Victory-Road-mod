@@ -1,0 +1,54 @@
+type = "VRFW.Animation"
+if_option = "keshin_points"
+schema = 2
+owner = "match"  # the scenes of the duel cut-in pools of Match/DuelClips/keshin_clash.toml
+
+# Keshin clash cut-ins: the Chrono Stone / Galaxy vkk0001 («catch», the side that keeps the ball) and vkk0002
+# («punch», the side that attacks), one side per scene as in the 3DS: the player (seat s00, the duel's winner) and his
+# keshin (the <ASSIGN> actor). Sub-clip 01 (1.85 s: the keshin rises behind him and catches / punches over him), then
+# 02 (0.82 s: he holds his ground with the ball) or 02a (0.82 s: he is thrown back and the ball flies).
+# Base: the summon cut-in ev80_00010 (its <ASSIGN> keshin, its point_s00 / point_s80 at the origin, its backdrop).
+# Each .glb drives every Victory Road keshin rig by name (k000010_s00_p00 …: the 3DS motion of the same keshin
+# retargeted onto it, or the generic motion), the four body rigs and the camera of the 3DS cut; the ball is
+# ev60_00370's (point_s90 static at the origin) on the file's motion.
+# The clips are frozen built data (`_frozen_assets.tsv` beside the files (family `keshin_clash`)).
+
+[[add]]
+id = "keshin_clash_catch_holds"
+base = "wko00010"
+sound_cue = "VictoryRoadDeluxe_keshin_clash_<ASSIGN_SND>_me"  # Sounds/keshin_clash.toml
+game_id = "ev80_80910"
+cuts = [
+    { glb = "keshin_clash_vkk0001_01.glb", action = "clash", slot = "c0010", effects = true, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "keshin_clash_vkk0001_02.glb", action = "clash", slot = "c0020", effects = true, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+[[add]]
+id = "keshin_clash_catch_knocked"
+base = "wko00010"
+sound_cue = "VictoryRoadDeluxe_keshin_clash_<ASSIGN_SND>_me"  # Sounds/keshin_clash.toml
+game_id = "ev80_80920"
+cuts = [
+    { glb = "keshin_clash_vkk0001_01.glb", action = "clash", slot = "c0010", effects = true, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "keshin_clash_vkk0001_02a.glb", action = "clash", slot = "c0020", effects = true, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+[[add]]
+id = "keshin_clash_punch_holds"
+base = "wko00010"
+sound_cue = "VictoryRoadDeluxe_keshin_clash_<ASSIGN_SND>_me"  # Sounds/keshin_clash.toml
+game_id = "ev80_80930"
+cuts = [
+    { glb = "keshin_clash_vkk0002_01.glb", action = "clash", slot = "c0010", effects = true, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "keshin_clash_vkk0002_02.glb", action = "clash", slot = "c0020", effects = true, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+[[add]]
+id = "keshin_clash_punch_knocked"
+base = "wko00010"
+sound_cue = "VictoryRoadDeluxe_keshin_clash_<ASSIGN_SND>_me"  # Sounds/keshin_clash.toml
+game_id = "ev80_80940"
+cuts = [
+    { glb = "keshin_clash_vkk0002_01.glb", action = "clash", slot = "c0010", effects = true, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "keshin_clash_vkk0002_02a.glb", action = "clash", slot = "c0020", effects = true, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]

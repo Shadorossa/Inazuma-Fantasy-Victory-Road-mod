@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jacqueline_rabbit"  # Jacqueline Rabbit
+
+[edit.moves]
+whs01560 = 4  # Optimal Trajectory
+whs01940 = 13  # Bouncing Bunny
+who00140 = 17  # Bewildered
+whs01490 = 31  # Jumping Jack
+
+[[edit.cards]]
+id = "c04004350"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 166, control = 227, technique = 219, pressure = 212, physical = 197, intelligence = 171, agility = 231, freedom = 113 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04004350"
+tags = ["trickster", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jacqueline Rabbit: Bunny Hop
+[[edit.embed.add]]
+id = "c04004350_bunny_hop"
+blocks = ["go_count_inazuma_kids_fc_team_max3", "go_stat_self_agility_5", "go_card_c04004350"]
+icon = "VictoryRoadDeluxe.passive_agility_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04004350"
+passive = "c04004350_bunny_hop"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04004350"
+passive = "signature_c04004350"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04004350"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bunny Hop[C]\\nPer teammate from [CPASSIVE01]Inazuma Kids FC[C] on the pitch:\\nagility [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Salto de conejo[C]\\nPor cada aliado de [CPASSIVE01]Inazuma Kids FC[C] en el campo:\\nagilidad [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Saut de lapin[C]\\nPar allié d'[CPASSIVE01]Inazuma KFT[C] sur le terrain :\\nagilité [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Hasensprung[C]\\nPro Mitspieler von [CPASSIVE01]Inazuma Kids FC[C] auf dem Platz:\\nAgilität [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Salto del coniglio[C]\\nPer ogni alleato di [CPASSIVE01]Inazuma Kids FC[C] in campo:\\nagilità [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Salto de coelho[C]\\nPor cada aliado de [CPASSIVE01]Super Onze Mirim FC[C] em campo:\\nagilidade [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]うさぎ跳び[C]\\nピッチ上の[CPASSIVE01]稲妻ＫＦＣ[C]の味方1人につき：\\nアジリティ[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]兔子跳[C]\\n场上每有1名[CPASSIVE01]闪电KFC[C]的队友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]兔子跳[C]\\n場上每有1名[CPASSIVE01]閃電KFC[C]的隊友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004350"
+hair = "#B27030"
+face = "#FEE2B4"
+iris = "#DF6602"
+skin = "#FFE2B4"

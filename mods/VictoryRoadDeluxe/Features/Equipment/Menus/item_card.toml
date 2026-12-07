@@ -1,0 +1,189 @@
+type = "VRFW.Menu"
+read_order = "Equipment"
+schema = 2
+# The equipment item card (graft victoryroaddeluxe_player_page, parts/item_card*.lua): on the equipment screen the stats
+# panel of the player page with the card of the focused or hovered item; on the inventory, the shops and the received
+# item lists the card's pages over the game's own item card. Art: Images/ItemCard.
+
+# The card's icons, texts and chips: copies of the game's item card object with the item card atlas loaded.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_item_card_fx"
+from = "team05_02_equip_info_easy"
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team05/team05_02/team05_02.g4pkm" } } },
+]
+
+# The card's page dots: copies of the status base showing its page dots and button glyphs.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_item_card_dots"
+from = "soccer11_05_formation_status_base"
+remove = [
+    { parameter = "NullLayerName" },
+    { parameter = "_touch_arw01_l" },
+    { parameter = "_touch_arw01_r" },
+]
+
+# The page guide pill of the item-only screens («Y» and the next page's name).
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_item_card_page_guide"
+from = "team00_40_change_page_guide"
+
+# The equipment screen's stats panel: the player page's eight-axis chart base with its numbers on
+# victoryroaddeluxe_page_chart_numbers (NullLayerName index 3: the crc of that layer in place of the retail
+# soccer11_06_p1_formation_status_graph_param_num) and the gauge rows; the retail rpg attack / defence row out.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_chart"
+from = "cr_soccer11_06_9_formation_status_graph_base"
+set = [
+    { parameter = "NullLayerName", match = { 3 = 0x2BA6ADDD }, values = { 3 = 0x63AA3846 } },
+]
+remove = [
+    { parameter = "NullLayerName", match = { 3 = 0xDA780BFA } },
+]
+# The attach rows of the eight gauges (the same rows as the player page's radar base copy, Features/PlayerPage/Menus/layout.toml).
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9837AAC0, 0x5A709C12, 0xEAE00C54, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xEF309A56, 0x5A709C12, 0xEAE00C54, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7639CBEC, 0x5A709C12, 0xEAE00C54, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x013EFB7A, 0x5A709C12, 0xEAE00C54, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9F5A6ED9, 0x5A709C12, 0xEAE00C54, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE85D5E4F, 0x5A709C12, 0xEAE00C54, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x71540FF5, 0x5A709C12, 0xEAE00C54, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x06533F63, 0x5A709C12, 0xEAE00C54, 7] },
+]
+
+# The Luck axis label of the stats panel: its number is victoryroaddeluxe_page_chart_numbers instance 7.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_chart_extra"
+from = "cr_soccer11_06_9x_formation_status_graph_extra"
+set = [
+    { parameter = "NullLayerName", match = { 3 = 0x2BA6ADDD }, values = { 3 = 0x63AA3846 } },
+]
+
+# ---- equip_menu: the player page's band, header slant, archetype box and stats panel, then the item card's layers
+# All in the screen's layer group with the default flags: the screen opens and closes them. The page's layers are hidden
+# at their setup until the player page block first draws them (player_page.lua, player_page_layout.toml [equip]
+# screen_layers); the item card's icons and dots hide themselves at their setup (parts/item_card_layers.lua)
+# (docs/framework/paint.md section 5).
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_page_band", object = "victoryroaddeluxe_page_band", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team11_01_personal_plate", groups = [{ group = "common", after = "team11_01_personal_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_page_slant", object = "victoryroaddeluxe_page_slant", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "common", after = "victoryroaddeluxe_page_band" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_page_archetype", object = "victoryroaddeluxe_page_archetype", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_slant", groups = [{ group = "common", after = "victoryroaddeluxe_page_slant" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_page_chart", object = "victoryroaddeluxe_page_chart", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_archetype", groups = [{ group = "common", after = "victoryroaddeluxe_page_archetype" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_page_chart_extra", object = "victoryroaddeluxe_page_chart_extra", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_chart", groups = [{ group = "common", after = "victoryroaddeluxe_page_chart" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_page_chart_numbers", object = "cr_soccer11_06_p1_9_formation_status_graph_param_num", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_chart_extra", groups = [{ group = "common", after = "victoryroaddeluxe_page_chart_extra" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_page_stat_bar", object = "victoryroaddeluxe_page_stat_bar", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_chart_numbers", groups = [{ group = "common", after = "victoryroaddeluxe_page_chart_numbers" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_icons", object = "victoryroaddeluxe_item_card_fx", count = 92, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_stat_bar", groups = [{ group = "common", after = "victoryroaddeluxe_page_stat_bar" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_dots", object = "victoryroaddeluxe_item_card_dots", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_item_card_icons", groups = [{ group = "common", after = "victoryroaddeluxe_item_card_icons" }] }
+
+# The equipment screen loads the player page atlas (gauge fills, archetype box), the item card atlas, the stat icon
+# atlas (Luck's dice on the stats panel, Features/Training/Images/stat_icons) and the game's icon_common (the passive
+# chips' technique balls).
+[[VRFW.MenuPatch]]
+menu = "equip_menu"
+resources = ["#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx", "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx", "#/menu/200_icon/victoryroaddeluxe_stat_icons/victoryroaddeluxe_stat_icons.g4tx", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"]
+
+# ---- the item-only screens: the icon layer, the page dots and the page guide over the game's item card; the set
+# page's slot icons (soccer11_08) and the passive chips' technique balls (icon_common) are loaded with them
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_icons", object = "victoryroaddeluxe_item_card_fx", count = 44, align = ["right", "middle"], scale = 0.20000000298023224, after = "mainmenu90_01_header", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_dots", object = "victoryroaddeluxe_item_card_dots", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_item_card_icons", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_icons" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_page_guide", object = "victoryroaddeluxe_item_card_page_guide", count = 1, align = [0, 0], scale = 1, after = "victoryroaddeluxe_item_card_dots", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_dots" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "item_menu_soccer"
+add_layer = { name = "victoryroaddeluxe_item_card_icons", object = "victoryroaddeluxe_item_card_fx", count = 44, align = ["right", "middle"], scale = 0.20000000298023224, after = "mainmenu90_01_header", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu_soccer"
+add_layer = { name = "victoryroaddeluxe_item_card_dots", object = "victoryroaddeluxe_item_card_dots", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_item_card_icons", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_icons" }] }
+
+[[VRFW.MenuPatch]]
+menu = "item_menu_soccer"
+add_layer = { name = "victoryroaddeluxe_item_card_page_guide", object = "victoryroaddeluxe_item_card_page_guide", count = 1, align = [0, 0], scale = 1, after = "victoryroaddeluxe_item_card_dots", groups = [{ group = "item_menu", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_dots" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_icons", object = "victoryroaddeluxe_item_card_fx", count = 44, align = ["right", "middle"], scale = 0.20000000298023224, after = "mainmenu90_01_header", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu90_01_header" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_dots", object = "victoryroaddeluxe_item_card_dots", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_item_card_icons", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_icons" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_page_guide", object = "victoryroaddeluxe_item_card_page_guide", count = 1, align = [0, 0], scale = 1, after = "victoryroaddeluxe_item_card_dots", groups = [{ group = "shop_menu_buy", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_dots" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "use_victory_box_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_icons", object = "victoryroaddeluxe_item_card_fx", count = 44, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_21b_item_detail", groups = [{ group = "use_victory_box_menu", flags = [0, 1, 0, 0, 1, 0], after = "team00_21b_item_detail" }] }
+
+[[VRFW.MenuPatch]]
+menu = "use_victory_box_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_dots", object = "victoryroaddeluxe_item_card_dots", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_item_card_icons", groups = [{ group = "use_victory_box_menu", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_icons" }] }
+
+[[VRFW.MenuPatch]]
+menu = "use_victory_box_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_page_guide", object = "victoryroaddeluxe_item_card_page_guide", count = 1, align = [0, 0], scale = 1, after = "victoryroaddeluxe_item_card_dots", groups = [{ group = "use_victory_box_menu", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_dots" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "common_recive_item_list_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_icons", object = "victoryroaddeluxe_item_card_fx", count = 44, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_21b_item_detail", groups = [{ group = "common_recive_item_list_menu", flags = [0, 1, 0, 0, 1, 0], after = "team00_21b_item_detail" }] }
+
+[[VRFW.MenuPatch]]
+menu = "common_recive_item_list_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_dots", object = "victoryroaddeluxe_item_card_dots", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_item_card_icons", groups = [{ group = "common_recive_item_list_menu", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_icons" }] }
+
+[[VRFW.MenuPatch]]
+menu = "common_recive_item_list_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_page_guide", object = "victoryroaddeluxe_item_card_page_guide", count = 1, align = [0, 0], scale = 1, after = "victoryroaddeluxe_item_card_dots", groups = [{ group = "common_recive_item_list_menu", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_dots" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_icons", object = "victoryroaddeluxe_item_card_fx", count = 44, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_21b_item_detail", groups = [{ group = "information_top_menu_group_delivery_result", flags = [0, 1, 0, 0, 1, 0], after = "team00_21b_item_detail" }] }
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_dots", object = "victoryroaddeluxe_item_card_dots", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_item_card_icons", groups = [{ group = "information_top_menu_group_delivery_result", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_icons" }] }
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+add_layer = { name = "victoryroaddeluxe_item_card_page_guide", object = "victoryroaddeluxe_item_card_page_guide", count = 1, align = [0, 0], scale = 1, after = "victoryroaddeluxe_item_card_dots", groups = [{ group = "information_top_menu_group_delivery_result", flags = [0, 1, 0, 0, 1, 0], after = "victoryroaddeluxe_item_card_dots" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_08/<LG>/soccer11_08.g4tx", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"]

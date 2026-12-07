@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "starla_thorn_cross"  # Starla Thorn (Cross)
+template = "c11010190"
+order = 86
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010190 (the team of origin)
+
+[add.new_model]
+from = "c11010190"  # model of c11010190
+order = 94
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000420/c90000420.g4md"
+
+[[add.cards]]
+from = "c11010190"  # Starla Thorn's first card (c11010190)
+order = 91
+element = "fire"
+position = "mf"
+sub_position = "fw"
+growth_pattern = 1
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000420"  # starla_thorn_cross
+id = "0x0CBD2AD0"
+hair = "#E98E9F"
+face = "#FEE0D6"
+iris = "#1F262E"
+skin = "#FEE0D6"
+zones = { face = "c90000420_face.png", hair = "c90000420_hair.png" }
+
+# Starla Thorn (Cross look): Encore — in the last third of each half: tension gain +3 % for the whole team
+[[edit]]
+id = "VictoryRoadDeluxe.starla_thorn_cross"
+
+[[edit.cards]]
+id = "c90000420_card"
+growth = "normal"
+stats = { kick = 279, control = 246, technique = 270, pressure = 173, physical = 197, intelligence = 232, agility = 177, freedom = 139 }  # own stats: Starla Thorn's VRD stats (c11010190, total 1787) with the look's flavour: +8 technique, +8 intelligence, -8 physical, -8 pressure (the performer)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "encore"
+name.en = "Encore"
+name.es = "Bis"
+name.fr = "Rappel"
+name.de = "Zugabe"
+name.it = "Bis"
+name.pt = "Bis"
+name.ja = "アンコール"
+name.zh_hans = "安可"
+name.zh_hant = "安可"
+icon = "VictoryRoadDeluxe.passive_tension_gain_team"
+when = "last_third"
+tension_gain = "+3%"
+target = "team"
+
+# archetype tags: Starla Thorn's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.starla_thorn_cross"
+tags = ["striker", "cannon"]

@@ -1,0 +1,20 @@
+type = "VRFW.Effect"
+read_order = "CrossSeries"
+schema = 1
+# Inferno Penguin's event ev60_95000 plays its Cross sound effects (Sounds/): the cue of its SE track (ev60_00660_me,
+# a retail cue other moves keep) becomes ev60_95000_me in both commands of the track, SE_PLAY (prepared) and
+# VOICE_PLAY (played).
+
+[[VRFW.EffectEventCommand]]
+event = "ev60_95000"
+list = "snd"
+command = "CMD_BA67E844"  # SE_PLAY
+args = ["waza_se_150", 0, "ev60_00660_me"]
+set = ["waza_se_150", 0, "ev60_95000_me"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev60_95000"
+list = "snd"
+command = "CMD_3946657C"  # VOICE_PLAY
+args = ["waza_se_150", 0, "ev60_00660_me"]
+set = ["waza_se_150", 0, "ev60_95000_me"]

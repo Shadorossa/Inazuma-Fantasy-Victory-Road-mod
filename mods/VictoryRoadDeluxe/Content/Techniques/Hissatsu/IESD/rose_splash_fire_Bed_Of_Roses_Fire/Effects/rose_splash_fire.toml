@@ -1,0 +1,63 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect objects of Rose Splash (Fire) (Hissatsu/rose_splash_fire.toml). Owner 2026-12-05: it looks exactly like
+# InazumaFantasy's Lecho de rosas F (whs90001, object ev60900010: Lecho de rosas's object in orange and fire, with an
+# orange point light), except the fire sparks of the last shot (c0300), which are the SD fire Rose Splash's.
+# Both are frozen built assets beside this file, listed in the `_frozen_assets.tsv` of their folders (family
+# `rose_splash_fire`):
+# - ev60860621: Lecho de rosas F's object as InazumaFantasy ships it (same bytes, its stem renamed). It keeps the retail
+#   texture names, so the event loads its copy ev60860622 (built at install, every texture under the copy's name).
+# - ev60860620: Lecho de rosas's ev60006200 recoloured as the Inazuma Eleven SD fire Rose Splash (171125200) with the SD
+#   fire move's five spark particle systems ported to VR emitters (ev60860620.ptlb, owner 2026-11-18; scratch side:
+#   D:/agents/sdjudgement/build_sd.py, sd_particles.py, make_object.py). Here every mesh is hidden and it plays in the
+#   last shot only, so of it only the sparks of that shot show (fire_3_1 and fire_3, on joints that follow the ball as
+#   the SD systems do).
+
+[[VRFW.Game.File]]
+folder = "ev60860621"
+game_path = "effect/event/ev60/ev60860621"
+
+[[VRFW.Game.File]]
+folder = "ev60860620"
+game_path = "effect/event/ev60/ev60860620"
+
+# ---- the look: Lecho de rosas F's object under textures of its own
+[[VRFW.EffectRecolor]]
+object = "ev60860621"
+copy = "ev60860622"
+
+# The event loads it in place of Lecho de rosas's object.
+[[VRFW.EffectEventCommand]]
+event = "ev60_86062"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60006200"]
+set = ["ev60006200", "common/effect/event/ev60/ev60860622/ev60860622.objbin"]
+
+# ---- the SD fire sparks of the last shot: the SD object without its meshes
+[[VRFW.EffectRecolor]]
+object = "ev60860620"
+hide = ["_480_a_toge04", "_750_a_toge03", "_101_b_grid3", "_200_v_ball_ef4", "_222_rose_p_030_08", "_223_rose_p_030_07",
+  "_224_rose_p_030_06", "_224_rose_p_030_A01", "_224_rose_p_030_A02", "_224_rose_p_030_A03", "_224_rose_p_030_A04",
+  "_224_rose_p_030_B01", "_224_rose_p_030_B02", "_224_rose_p_030_B03", "_224_rose_p_030_B04", "_224_rose_p_030_C01",
+  "_224_rose_p_030_C02", "_224_rose_p_030_C03", "_224_rose_p_030_C04", "_224_rose_p_030_D01", "_224_rose_p_030_D02",
+  "_224_rose_p_030_D03", "_224_rose_p_030_D04", "_224_rose_p_030_E01", "_224_rose_p_030_E02", "_224_rose_p_030_E03",
+  "_224_rose_p_030_E04", "_225_rose_p_030_10", "_226_rose_p_030_09", "_250_back_ring_02_c01", "_251_back_ring_03_c01",
+  "_252_back_ring_02_c01", "_253_back_ring_02_c02", "_254_back_ring_03_c02", "_255_back_ring_02_c02",
+  "_256_back_ring_02_c02", "_256_rose_p_030_11", "_257_back_ring_02_c01", "_257_rose_p_030_12", "_258_rose_p_030_13",
+  "_259_rose_p_030_14", "_259_rose_p_030_15", "_301_rose_p_030_16", "_301_v_hikari3_ura", "_302_rose_p_030_17",
+  "_303_rose_p_030_18", "_304_rose_p_030_19", "_305_rose_p_030_20", "_330_v_hikari3_omote", "_350_grid6", "_400_grid7",
+  "_440_grid8", "_450_grid9", "_470_v_ball_ef03", "_600_e_smash_sonic1", "_650_e_smash_sonic2", "_751_e__smash_sonic4",
+  "_752_j__smash_sonic5", "_800_e_smash_sonic5", "_850_z_cone6", "_851_z_cone4", "_852_z_cone5", "_853_w_hikari12",
+  "_853_w_hikari13", "_855_w_hikari11", "_856_w_hikari14", "_891_v_ball_ef02", "_900_e_smash_sonic2_c02",
+  "_950_e_smash_sonic3_c02", "_990_j_kira_04_002", "_990_j_kira_04_003", "_990_j_kira_04_004", "_990_j_kira_04_005"]
+
+# It plays its last-shot clip in the last shot (the copy's cut c0030 = Lecho de rosas's c0300), on the point the main
+# object hangs on.
+[[VRFW.EffectEventEffect]]
+event = "ev60_86062"
+object = "effect/event/ev60/ev60860620/ev60860620.objbin"
+actor = "ev60860620"
+cuts = ["c0030"]
+clips = { c0030 = "c0300" }
+attach = { point = "point_eff", locator = "evp_eff01" }

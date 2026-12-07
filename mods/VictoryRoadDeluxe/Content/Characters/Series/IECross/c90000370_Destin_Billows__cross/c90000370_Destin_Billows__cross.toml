@@ -1,0 +1,116 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "destin_billows_cross"  # Destin Billows (Cross)
+template = "c11010010"
+order = 81
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010010 (the team of origin)
+
+[add.new_model]
+from = "c11010010"  # model of c11010010
+order = 89
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000370/c90000370.g4md"
+
+[[add.cards]]
+from = "c11010010"  # Destin Billows's first card (c11010010)
+order = 86
+element = "forest"
+position = "mf"
+sub_position = "fw"
+growth_pattern = 0
+offpitch_kit = "victoryroaddeluxe_uni_destin_billows_cross_own"  # his own clothes (his white jacket u11010010, the clothes of his model row), his face icons only
+
+# A coach card (chara_param flag_37 = 1, his template's): coaches keep their retail look, so without a rule his face
+# icons drew the game's staff tracksuit. The rule below (staff = true) gives his face icons his own clothes' bust
+# (retail uniform/u11010010_l.g4tx); his 3D model and his match look are untouched.
+[[add.embed]]
+type = "VRFW.Look"
+schema = 2
+
+[[add.embed.VRFW.LookKit]]
+game_id = "victoryroaddeluxe_uni_destin_billows_cross_own"
+[[add.embed.VRFW.LookKit.model]]
+type = 0
+fielder = "u11010010"
+keeper = "u11010010"
+[[add.embed.VRFW.LookKit.model]]
+type = 1
+fielder = "u11010010"
+keeper = "u11010010"
+
+[[add.embed]]
+type = "VRFW.Card.Look"
+schema = 1
+
+[[add.embed.add]]
+id = "destin_billows_cross_own_clothes_face"
+column = "offpitch_kit"
+on = ["face"]
+cards = ["c90000370_card"]
+staff = true
+priority = 20
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000370"  # destin_billows_cross
+id = "0x7485C810"
+hair = "#51FBDE"
+face = "#FECBB8"
+iris = "#213773"
+skin = "#FECBB8"
+zones = { face = "c90000370_face.png", hair = "c90000370_hair.png" }
+
+# Destin Billows (Cross look): Lightning Captain — in the 2nd half: duel power +5 % for the Nagumohara players of his team
+[[edit]]
+id = "VictoryRoadDeluxe.destin_billows_cross"
+
+[[edit.cards]]
+id = "c90000370_card"
+growth = "normal"
+stats = { kick = 278, control = 248, technique = 278, pressure = 196, physical = 194, intelligence = 262, agility = 172, freedom = 138 }  # own stats: Destin Billows's VRD stats (c11010010, total 1841) with the look's flavour: +8 intelligence, +8 kick, -8 agility, -8 pressure (the captain who reads the game)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "lightning_captain"
+name.en = "Lightning Captain"
+name.es = "Capitán relámpago"
+name.fr = "Capitaine éclair"
+name.de = "Blitzkapitän"
+name.it = "Capitano fulmine"
+name.pt = "Capitão relâmpago"
+name.ja = "稲妻のキャプテン"
+name.zh_hans = "闪电队长"
+name.zh_hant = "閃電隊長"
+icon = "VictoryRoadDeluxe.passive_shoot_block_team_clock"
+when = "second_half"
+duel_power = "+5%"
+target = "team"
+target_trait = "VictoryRoadDeluxe.nagumohara"
+names."VictoryRoadDeluxe.nagumohara".en = "Nagumohara"
+names."VictoryRoadDeluxe.nagumohara".es = "de |Nagumohara"
+names."VictoryRoadDeluxe.nagumohara".fr = "de |Nagumohara"
+names."VictoryRoadDeluxe.nagumohara".de = "Nagumohara"
+names."VictoryRoadDeluxe.nagumohara".it = "di |Nagumohara"
+names."VictoryRoadDeluxe.nagumohara".pt = "de |Nagumohara"
+names."VictoryRoadDeluxe.nagumohara".ja = "南雲原中"
+names."VictoryRoadDeluxe.nagumohara".zh_hans = "南云原中学"
+names."VictoryRoadDeluxe.nagumohara".zh_hant = "南雲原中學"
+
+# archetype tags: Destin Billows's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.destin_billows_cross"
+tags = ["striker", "captain"]

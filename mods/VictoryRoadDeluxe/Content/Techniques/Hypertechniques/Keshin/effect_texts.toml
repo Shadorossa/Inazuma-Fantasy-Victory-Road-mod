@@ -1,0 +1,17 @@
+type = "VRFW.Game.Text"
+# Wording of retail keshin passive effects (owner 2026-12-07): in Spanish «campo contrario» reads «campo rival»
+# («Valor de foco del equipo +10 % en campo rival»). 0x55D92E66 is the text the keshin passive box and the move panel's
+# band show (CMND_GET_COMMAND_EFFECT_INFO description); 0x7E424F1A is the same effect with its over-passive info. The
+# other languages keep retail (no equivalent wording to change).
+schema = 2
+table = "skill_text"
+
+[[edit]]
+id = 0x55D92E66
+text.es = "Valor de foco del equipo [CPASSIVE01]+<VALUE> %[C] en campo rival"
+fallback = false
+
+[[edit]]
+id = 0x7E424F1A
+text.es = "Valor de foco del equipo <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO> en campo rival"
+fallback = false

@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_414"  # index number 414, retail row c11500700
+template = "stan_proud"
+icon = "c11500700"
+row = "c91500700"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_39"
+short_name_text = "VictoryRoadDeluxe.chara_face_39"
+upper_name_text = "VictoryRoadDeluxe.chara_face_39"
+model = "c11500700"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_414_card"
+from = "c05028080"
+rank = 3
+element = "wind"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500700"  # npc_face_414
+hair = "#54627F"
+face = "#EEBC9B"
+iris = "#E0DBAB"
+skin = "#EEBC9B"
+zones = { face = "c11500700_face.png", hair = "c11500700_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_39"
+text.en = "South Cirrus (Past) A"
+text.es = "South Cirrus (pasado) A"
+text.fr = "Nagumohara (passé) A"
+text.de = "South Cirrus (früher) A"
+text.it = "South Cirrus (passato) A"
+text.pt = "Nagumohara (passado) A"
+text.ja = "[過去/かこ]の[南雲原/なぐもはら]Ａ"
+text.zh_hans = "过去的南云原A"
+text.zh_hant = "過去的南雲原A"
+
+# South Cirrus Past A: own stats and own passive Cirrus Wall (owner 2026-12-03): with a wind teammate: his block power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_414"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_414_card"
+growth = "normal"
+stats = { kick = 216, control = 182, technique = 190, pressure = 252, physical = 244, intelligence = 271, agility = 239, freedom = 139 }  # own stats: the VRD stats of its template card c05028080 with its own shift (+8 pressure, +8 agility, -8 kick, -8 technique)
+
+[edit.passive]
+id = "cirrus_wall"
+name.en = "Cirrus Wall"
+name.es = "Muro Cirrus"
+name.fr = "Mur Cirrus"
+name.de = "Cirrus-Mauer"
+name.it = "Muro Cirrus"
+name.pt = "Muro Cirrus"
+name.ja = "シーラスの壁"
+name.zh_hans = "卷云之墙"
+name.zh_hant = "捲雲之牆"
+icon = "VictoryRoadDeluxe.passive_block_self_present"
+when = "with:wind"
+block_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_414"
+tags = ["wall", "veteran"]

@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_004"  # index number 4, retail row c11906030
+template = "stan_proud"
+icon = "c11906030"
+row = "c91906030"
+voice = "none"
+
+[add.base_row]
+name_text = 0x19A9931A
+short_name_text = 0x199D3396
+upper_name_text = 0x2A1A8D1D
+model = "c11906030"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_004_card"
+from = "c01000010_5"
+rank = 3
+element = "mountain"
+position = "gk"
+sub_position = "gk"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91906030"  # npc_face_004
+hair = "#F0F0F0"
+face = "#F0F0F0"
+iris = "#4C8BC1"
+skin = "#F0F0F0"
+zones = { face = "c11906030_face.png", hair = "c11906030_hair.png" }
+
+# Ragang Gyr: own stats and own passive Iron Hide (owner 2026-12-03): per mountain teammate (up to 3): his catch power +4 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_004"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_004_card"
+growth = "normal"
+stats = { kick = 239, control = 216, technique = 155, pressure = 209, physical = 266, intelligence = 228, agility = 269, freedom = 139 }  # own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 pressure, -8 kick, -8 technique)
+
+[edit.passive]
+id = "iron_hide"
+name.en = "Iron Hide"
+name.es = "Piel de hierro"
+name.fr = "Peau de fer"
+name.de = "Eisenhaut"
+name.it = "Pelle di ferro"
+name.pt = "Pele de ferro"
+name.ja = "鉄の皮膚"
+name.zh_hans = "钢铁之躯"
+name.zh_hant = "鋼鐵之軀"
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+when = "per:mountain"
+max = 3
+catch_power = "+4%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_004"
+tags = ["wall", "beast"]

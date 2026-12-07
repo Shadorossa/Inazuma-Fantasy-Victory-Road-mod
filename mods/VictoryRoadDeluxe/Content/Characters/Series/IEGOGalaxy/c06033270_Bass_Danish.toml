@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bass_danish"  # Bass Danish
+moves = [
+  { move = "who01290", level = 14 },                        # Psi Arrow
+  { move = "whd01340", level = 30 },                        # Stealth Step
+  { move = "whd00640", level = 42 },                        # Vac Attack
+  { move = "who00800", level = 53 },                        # Ball Lightning
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wss000420", level = 20 },                        # wss000420
+]
+
+[[edit.cards]]
+id = "c06033270"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 254, control = 239, technique = 258, pressure = 181, physical = 192, intelligence = 223, agility = 224, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06033270"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bass Danish: Final Reserve
+[[edit.embed.add]]
+id = "c06033270_final_reserve"
+blocks = ["gx_ares_clock_last_third", "gx_ares_tensioncost_team_minus5", "gx_ares_card_c06033270"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06033270"
+passive = "c06033270_final_reserve"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06033270"
+passive = "signature_c06033270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06033270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Final Reserve[C]\\nIn the last third of each half:\\ntension cost [CPASSIVE01]-5%[C] for the whole team"
+description.es = "[CPASSIVE01]Reserva final[C]\\nEn el último tercio de cada parte:\\ncoste de tensión [CPASSIVE01]-5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Réserve finale[C]\\nDans le dernier tiers de chaque mi-temps :\\ncoût de tension [CPASSIVE01]-5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Letzte Reserve[C]\\nIm letzten Drittel jeder Halbzeit:\\nSpannungskosten [CPASSIVE01]-5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Riserva finale[C]\\nNell'ultimo terzo di ogni tempo:\\ncosto tensione [CPASSIVE01]-5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Reserva final[C]\\nNo último terço de cada tempo:\\ncusto de tensão [CPASSIVE01]-5%[C] para todo o time"
+description.ja = "[CPASSIVE01]最後の蓄え[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]最后储备[C]\\n每个半场的最后三分之一：全队士气消耗[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]最後儲備[C]\\n每個半場的最後三分之一：全隊士氣消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033270"
+hair = "#E3DCB0"
+face = "#AC8864"
+iris = "#8BA8B5"
+skin = "#AC8864"

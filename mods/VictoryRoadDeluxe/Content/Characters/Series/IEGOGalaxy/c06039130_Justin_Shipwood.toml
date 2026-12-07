@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "justin_shipwood"  # Justin Shipwood
+
+[edit.moves]
+whk00990 = 1  # Stomper Stopper
+whk00800 = 24  # Shadow Catch
+whk00640 = 35  # Capoeira Grab
+whk00900 = 38  # Gravity Point
+
+[[edit.cards]]
+id = "c06039130"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 173, technique = 265, pressure = 252, physical = 188, intelligence = 201, agility = 205, freedom = 170 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039130"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Justin Shipwood: Firewall
+[[edit.embed.add]]
+id = "c06039130_firewall"
+blocks = ["gx_ares_tensiongain_opponents_minus5", "gx_ares_card_c06039130"]
+icon = "VictoryRoadDeluxe.passive_tension_gain_rival"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06039130"
+passive = "c06039130_firewall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06039130"
+passive = "signature_c06039130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06039130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Firewall[C]\\nTension earned [CPASSIVE01]-5%[C] for the whole rival team"
+description.es = "[CPASSIVE01]Cortafuegos[C]\\nTensión ganada [CPASSIVE01]-5 %[C] para todo el equipo rival"
+description.fr = "[CPASSIVE01]Pare-feu[C]\\nTension gagnée [CPASSIVE01]-5 %[C] pour toute l'équipe adverse"
+description.de = "[CPASSIVE01]Brandschneise[C]\\nGewonnene Spannung [CPASSIVE01]-5 %[C]\\nfür das ganze gegnerische Team"
+description.it = "[CPASSIVE01]Tagliafuoco[C]\\nTensione guadagnata [CPASSIVE01]-5%[C]\\nper tutta la squadra avversaria"
+description.pt = "[CPASSIVE01]Corta-fogo[C]\\nTensão ganha [CPASSIVE01]-5%[C] para todo o time adversário"
+description.ja = "[CPASSIVE01]ファイアウォール[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]防火墙[C]\\n对方全队获得的士气[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]防火牆[C]\\n對方全隊獲得的士氣[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039130"
+hair = "#A5937B"
+face = "#FFE1B2"
+iris = "#030303"
+skin = "#FFE1B2"

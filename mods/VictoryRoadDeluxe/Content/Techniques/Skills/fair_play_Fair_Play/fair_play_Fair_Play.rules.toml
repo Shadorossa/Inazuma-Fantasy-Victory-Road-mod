@@ -1,0 +1,9 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_fair_play_fouls"
+on = "match:foul_chance"
+when = { carries = ["VictoryRoadDeluxe.fair_play"] }
+do = { foul_mult = "${config.talents.fair_play_foul_mult}" }

@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_412"  # index number 412, retail row c11130130
+template = "stan_proud"
+icon = "c11130130"
+row = "c91130130"
+voice = "none"
+
+[add.base_row]
+name_text = 0x96F35E4C
+short_name_text = 0x96C7FEC0
+upper_name_text = 0xA540404B
+model = "c11130130"
+description_text = 0x89E11AE0
+
+[[add.cards]]
+id = "npc_faces_npc_face_412_card"
+from = "c01000030"
+rank = 3
+element = "mountain"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91130130"  # npc_face_412
+hair = "#3A3845"
+face = "#D9936F"
+iris = "#000000"
+skin = "#D9936F"
+zones = { face = "c11130130_face.png", hair = "c11130130_hair.png" }
+
+# Saburo Mizuki: own stats and own passive Still Water (owner 2026-12-03): per mountain teammate (up to 3): his block power +4 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_412"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_412_card"
+growth = "normal"
+stats = { kick = 78, control = 211, technique = 213, pressure = 273, physical = 248, intelligence = 328, agility = 193, freedom = 139 }  # own stats: the VRD stats of its template card c01000030 with its own shift (+8 pressure, +8 intelligence, -8 technique, -8 agility)
+
+[edit.passive]
+id = "still_water"
+name.en = "Still Water"
+name.es = "Agua mansa"
+name.fr = "Eau dormante"
+name.de = "Stilles Wasser"
+name.it = "Acqua cheta"
+name.pt = "Água parada"
+name.ja = "静かな水面"
+name.zh_hans = "静水深流"
+name.zh_hant = "靜水深流"
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+when = "per:mountain"
+max = 3
+block_power = "+4%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_412"
+tags = ["wall", "mystic"]

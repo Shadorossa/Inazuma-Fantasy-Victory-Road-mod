@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "robin_o_cruise"  # Robin O'Cruise
+
+[edit.moves]
+whs02510 = 16  # Gold Rush
+whs01490 = 19  # Jumping Jack
+who00590 = 36  # Air Ride
+whd00010 = 49  # The Wall
+
+[[edit.cards]]
+id = "c04013490"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 278, technique = 279, pressure = 134, physical = 140, intelligence = 197, agility = 198, freedom = 147 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013490"
+tags = ["acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04013490_command_of_the_air"
+blocks = ["go_count_wind_team_max3", "go_techniquepower_self_shoot_4", "go_card_c04013490"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013490"
+passive = "c04013490_command_of_the_air"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013490"
+passive = "signature_c04013490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Command of the Air[C]\\nPer Wind teammate on the pitch: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Dominio del viento[C]\\nPor cada compañero de viento en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Maîtrise des airs[C]\\nPar coéquipier Vent sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Lufthoheit[C]\\nPro Wind-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Dominio aereo[C]\\nPer ogni compagno Vento in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Domínio do vento[C]\\nPor cada colega de Vento em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]空中の支配[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]制空[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]制空[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013490"
+hair = "#F7E5CB"
+face = "#F7E5CB"
+iris = "#4D473F"
+skin = "#F7E5CB"

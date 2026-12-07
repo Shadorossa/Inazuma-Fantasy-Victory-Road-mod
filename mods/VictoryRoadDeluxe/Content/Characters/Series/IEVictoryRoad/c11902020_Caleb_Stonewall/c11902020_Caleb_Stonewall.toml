@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_30"  # sheet number 30, head c11902020
+template = "stan_proud"
+row = "c11902020"
+voice = "none"
+
+[add.base_row]
+name_text = 0x8FD0350C
+short_name_text = 0x8FE49580
+upper_name_text = 0x8FD0350C
+model = 0x6A076D0F
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_30_card"
+from = "c05027040"
+rank = 3
+element = "mountain"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11902020"  # face_30
+hair = "#52412F"
+face = "#F1CE98"
+iris = "#3D5E4D"
+skin = "#F1CE98"
+zones = { face = "c11902020_face.png", hair = "c11902020_hair.png" }
+
+# Caleb Stonewall: own stats and own passive Stonewall Charge (owner 2026-12-03): in the opponent's half: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_30"
+
+[[edit.cards]]
+id = "unused_faces_face_30_card"
+growth = "normal"
+stats = { kick = 304, control = 204, technique = 238, pressure = 194, physical = 244, intelligence = 171, agility = 142, freedom = 140 }  # own stats: the VRD stats of its template card c05027040 with its own shift (+8 kick, +8 physical, -8 agility, -8 control)
+
+[edit.passive]
+id = "stonewall_charge"
+name.en = "Stonewall Charge"
+name.es = "Carga muro de piedra"
+name.fr = "Charge de pierre"
+name.de = "Steinwall-Sturm"
+name.it = "Carica di pietra"
+name.pt = "Investida de pedra"
+name.ja = "石壁の突進"
+name.zh_hans = "石墙冲锋"
+name.zh_hant = "石牆衝鋒"
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+when = "opponent_half"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_30"
+tags = ["striker", "beast"]

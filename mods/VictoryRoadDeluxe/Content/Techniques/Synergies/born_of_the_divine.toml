@@ -1,0 +1,120 @@
+type = "VRFW.Item"
+schema = 2
+language = "en"
+
+# New synergy sf11010 (cloned from sf10001): Byron Love (Zeus) + Thaddeus Bellefax (Solaria-Zeus).
+
+[[add]]
+id = "born_of_the_divine"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "sf10001"
+category = "synergy"
+icon_key = "sf11010"
+key_id = true
+name.es = "Nacido de lo divino"
+name.en = "Born of the Divine"
+name.fr = "Né du divin"
+name.de = "Vom Göttlichen geboren"
+name.it = "Nato dal divino"
+name.pt = "Nascido do divino"
+name.ja = "[神/かみ]より[生/う]まれし[者/もの]"
+name.zh_hans = "生于神明"
+name.zh_hant = "生於神明"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyPool]]
+id = "byron_love_zeus"
+charas = ["c01001900"]
+
+[[add.embed.VRFW.SynergyPool]]
+id = "thaddeus_bellefax"
+charas = ["c11150120"]
+
+[[add.embed.add]]
+key = "sf11010"
+slots = ["byron_love_zeus", "thaddeus_bellefax"]  # both persons
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/200_icon/30_icon_synergy/passives_synergies_icons.g4tx"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_divine_zeus"
+game = "#/menu/200_icon/01_icon_emblem/em010010.g4tx"
+ops = [
+  { op = "alpha_crop" },
+  { op = "resize", size = [46, 46] },
+  { op = "crop", box = [0, 0, 23, 46] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_divine_solaria"
+game = "#/menu/200_icon/01_icon_emblem/em110015.g4tx"
+ops = [
+  { op = "alpha_crop" },
+  { op = "resize", size = [46, 46] },
+  { op = "crop", box = [23, 0, 46, 46] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_divine_split"
+canvas = [46, 46]
+ops = [{ op = "paste", image = "syn_divine_zeus", at = [0, 0] }, { op = "paste", image = "syn_divine_solaria", at = [23, 0] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_divine_split_rim"
+from = "syn_divine_split"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_born_of_the_divine_icon"
+canvas = [56, 56]
+ops = [
+  { op = "paste", image = "syn_divine_split_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [27.0, 28.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [28.0, 27.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [28.0, 29.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [29.0, 28.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [26.0, 27.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [26.0, 28.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [26.0, 29.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [27.0, 26.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [27.0, 30.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [28.0, 26.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [28.0, 30.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [29.0, 26.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [29.0, 30.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [30.0, 27.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [30.0, 28.0] },
+  { op = "paste", image = "syn_divine_split_rim", centre = [30.0, 29.0] },
+  { op = "paste", image = "syn_divine_split", centre = [28.0, 28.0] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+id = "sf11010"
+texture = "passives_synergies_icons"
+x = 840
+y = 0
+size = [56, 56]
+recipe = "syn_born_of_the_divine_icon"
+
+[[VRFW.ItemCurrency]]
+id = "byron_love_card"
+spirit = 0x9E23A289  # chara_param of Byron Love c01001900
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "thaddeus_bellefax_card"
+spirit = 0xD5ACAA9D  # chara_param of Thaddeus Bellefax c11150120
+rarity = 4

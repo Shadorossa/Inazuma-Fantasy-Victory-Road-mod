@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "quip_netley"  # Quip Netley
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whd00250 = 20  # Clone Defence
+who00760 = 30  # Boomerang Bluff
+who00560 = 38  # Super Elastico
+
+[[edit.cards]]
+id = "c11140160"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 240, technique = 234, pressure = 181, physical = 217, intelligence = 207, agility = 181, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11140160"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Quip Netley: Orchestra Conductor
+[[edit.embed.add]]
+id = "c11140160_orchestra_conductor"
+blocks = ["ievr_b_holds_ball", "ievr_b_stat_team_technique_2", "ievr_b_card_c11140160"]
+icon = "VictoryRoadDeluxe.passive_technique_team_ball"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11140160"
+passive = "c11140160_orchestra_conductor"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11140160"
+passive = "signature_c11140160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11140160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Orchestra Conductor[C]\\nWith the ball: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Director de orquesta[C]\\nCon el balón: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Chef d'orchestre[C]\\nAvec le ballon :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Dirigent[C]\\nMit Ball: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Direttore d'orchestra[C]\\nCon la palla: tecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Maestro de orquestra[C]\\nCom a bola: técnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]オーケストラの指揮者[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]乐团指挥[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]樂團指揮[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140160"
+hair = "#983456"
+face = "#FDCBB2"
+iris = "#D79D8B"
+skin = "#FDCBB2"

@@ -1,0 +1,34 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# The game's Gutsy Headband: its stat shape as fractions of the equipment scale S (equipment_bonus.toml),
+# two raises summing to S and one lowering of S/7; its passive and wears block are embedded below.
+schema = 2
+
+[[edit]]
+id = "eq_sp0106201"
+element = "fire"
+passive = "item_eq_sp0106201"
+[edit.scale_stats]
+kick = 0
+control = 0
+technique = 0.5857
+pressure = 0
+physical = 0
+intelligence = 0.1714
+agility = 0.2429
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.add]]
+id = "item_eq_sp0106201"
+blocks = ["wears_eq_sp0106201", "score_trailing", "stat_kick_technique_pct_4"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[edit.embed.VRFW.Wears]]
+id = "wears_eq_sp0106201"
+items = ["eq_sp0106201"]

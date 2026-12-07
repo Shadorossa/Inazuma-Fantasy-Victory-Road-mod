@@ -1,0 +1,9 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_spirit_breaker_power"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.spirit_breaker"], move_kind = ["keshin", "armour"] }
+do = { power_mult = "${config.talents.spirit_breaker.power_mult}" }

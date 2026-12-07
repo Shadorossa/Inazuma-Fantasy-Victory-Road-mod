@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "aslei_rune"  # Aslei Rune
+
+[edit.moves]
+who00710 = 1  # Future Eye
+who00940 = 10  # Spin Out
+who01010 = 30  # Swallow Counter
+whs02190 = 58  # Splitting Hares
+
+[[edit.cards]]
+id = "c05026740"  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 257, technique = 265, pressure = 198, physical = 176, intelligence = 247, agility = 198, freedom = 162 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026740"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05026740_eye_that_sees_the_party_coming"
+blocks = ["cs_when_goal_by_team", "cs_tension_2", "cs_card_c05026740"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026740"
+passive = "c05026740_eye_that_sees_the_party_coming"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05026740"
+passive = "signature_c05026740"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026740"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Eye That Sees the Party Coming[C]\\nWhen his team scores: team tension [CPASSIVE01]+2[C]"
+description.es = "[CPASSIVE01]Ojo que anticipa la fiesta[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+2[C]"
+description.fr = "[CPASSIVE01]L'œil qui devine la fête[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+2[C]"
+description.de = "[CPASSIVE01]Auge, das das Fest vorausahnt[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+2[C]"
+description.it = "[CPASSIVE01]Occhio che anticipa la festa[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+2[C]"
+description.pt = "[CPASSIVE01]Olho que antecipa a festa[C]\\nQuando o seu time marca: tensão do seu time [CPASSIVE01]+2[C]"
+description.ja = "[CPASSIVE01]宴を見越す眼[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
+description.zh_hans = "[CPASSIVE01]预见庆典之眼[C]\\n己方进球时：己方的士气[CPASSIVE01]+2[C]"
+description.zh_hant = "[CPASSIVE01]預見慶典之眼[C]\\n己方進球時：己方的士氣[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026740"
+hair = "#A9D0B3"
+face = "#FFE1B2"
+iris = "#02C4AD"
+skin = "#FFE1B2"

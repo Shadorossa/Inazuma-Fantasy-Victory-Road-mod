@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c04001010"  # Aum Nirvana
+moves = [
+  { move = "whk00820", level = 1 },                         # Ultrasonic
+  { move = "whk00790", level = 43 },                        # Crystal Barrier
+  { move = "whk01210", level = 43 },                        # Burnout Burst
+  { move = "whk00890", level = 62 },                        # Bridge to Nowhere
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wkk00160", level = 20 },                        # wkk00160
+]
+
+[[edit.cards]]
+id = "c04001010"  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 161, control = 215, technique = 208, pressure = 220, physical = 196, intelligence = 219, agility = 255, freedom = 178 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001010"
+tags = ["wall", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Aum Nirvana: Second Wind
+[[edit.embed.add]]
+id = "c04001010_second_wind"
+blocks = ["go_staminarecovery_team_5", "go_card_c04001010"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001010"
+passive = "c04001010_second_wind"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001010"
+passive = "signature_c04001010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Second Wind[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Segundo viento[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Second souffle[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Zweiter Atem[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Secondo fiato[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para todo o time"
+description.ja = "[CPASSIVE01]セカンドウインド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]再度振作[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]再度振作[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001010"
+hair = "#61B795"
+face = "#AB8764"
+iris = "#000000"
+skin = "#AB8764"

@@ -1,0 +1,138 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) Little Team (IE2, «Oumihara's Coach's route» #3; report status: missing).
+[[add]]
+id = "ct_wk_little_team"
+based_on = "tm_cro_ie2_2020"
+kit = "rt_slot_5v5_t1_kit"
+level = 50
+series = "IE2"
+roster = "exact"
+name = { all = "Little Team", es = "Chiquis", ja = "リトルチーム" }
+short = { all = "Little Team", es = "Chiquis", ja = "リトルチーム" }
+emblem = "VictoryRoadDeluxe.ct_wk_little_team"
+
+[[add.member]]
+card = "c01010930"
+number = 1
+
+[[add.member]]  # Shourinji Ayumu = Tim Saunders (MF)
+card = "c02024270"
+number = 2
+captain = true
+
+[[add.member]]  # Kitagaki Ryouta = Robert Silver (DF)
+card = "c01002030"
+number = 3
+
+[[add.member]]  # Konpeito = Balt Decker (DF)
+card = "c01003690"
+number = 4
+
+[[add.member]]  # Cocona = Adelpha Lovelace (DF)
+card = "c02026660"
+number = 5
+
+[[add.member]]  # Omotsuki Sora = Grengo (MF)
+card = "c02021070"
+number = 6
+
+[[add.member]]  # Doumen Shuuichirou = Derek Swing (MF)
+card = "c01000280"
+number = 7
+
+[[add.member]]  # Kyan Rinka = Dora Delight (MF)
+card = "c02024080"
+number = 8
+
+[[add.member]]  # Sae = Sandra Mudd (FW)
+card = "c02026310"
+number = 9
+
+[[add.member]]  # Yokomichi = George Barros (FW)
+card = "c02025390"
+number = 10
+
+[[add.member]]  # Hiramoto = Andrew Hooper (FW)
+card = "c02028640"
+number = 11
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_little_team"
+card_moves = 4
+
+# Variant ie2_marytimes_l03 of this team (joined from ie2_marytimes_l03_Little_Team.toml, 2026-11-29)
+# l03: DS PracticeGame3B record 358 «Chiquis» Lv 50
+[[add]]
+id = "ie2_marytimes_l03"
+based_on = "VictoryRoadDeluxe.ct_wk_little_team"
+series = "IE2"
+kit = "ORION_zatsugidan"  # Avenging Acrobats Kit: the closest Victory Road kit to the original Sailor Wear (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_wk_little_team"
+key = "evt_te_164994"
+
+[[edit]]
+id = "ie2_marytimes_l03"
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00090 = 45, whk00010 = 62, whk00220 = 82, who00340 = 96 }  # Rodeo Clown, God Hand, Majin the Hand, Armadillo Circus
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00030 = 41, whs00550 = 58, whs00530 = 75, whd00250 = 88 }  # Whirlwind Twister, Gyro Head, Kung Fu Fighting, Clone Defence
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00020 = 49, who00140 = 63, whd00080 = 74, whd00220 = 84 }  # Flurry Dash, Bewildered, Fake Ball, About Face
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00210 = 55, whd00070 = 65, whd00390 = 75, whd00120 = 139 }  # Blade Attack, Cyclone, Double Cyclone, Hurricane Arrows
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00050 = 56, whd00130 = 72, who00220 = 93, whd00190 = 106 }  # Quick Draw, Spinning Cut, Dash Storm, Divine Stamp
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00410 = 41, who00240 = 59, whd00160 = 68, whs00650 = 100 }  # Warp Drive, Magic, Doppelganger, Gungnir
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00020 = 41, who00010 = 72, whs00080 = 115 }  # Killer Slide, Clone Faker, Death Zone
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00320 = 41, whd00410 = 84, who00340 = 96 }  # Bubble Gum, Flame Dance, Armadillo Circus
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00110 = 63, whs00210 = 74, whs00620 = 86, who00440 = 92 }  # Meteor Attack, Cross Drive, Bed of Roses, Ribbon Shower
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00250 = 61, whs00300 = 72, whs00280 = 86, who00390 = 98 }  # Run Ball Run, Shine Drive, Reflect Buster, Mole Shuffle
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00060 = 61, whs00530 = 69, whs00020 = 84, who00340 = 93 }  # Dragon Crash, Kung Fu Fighting, Twin Boost, Armadillo Circus

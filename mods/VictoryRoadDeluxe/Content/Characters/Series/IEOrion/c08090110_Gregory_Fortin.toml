@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "gregory_fortin"  # Gregory Fortin
+
+[edit.moves]
+whk01570 = 13  # Pinch and Save
+whk00340 = 20  # Dual Smash
+whk00460 = 30  # Ice Block
+whk00790 = 38  # Crystal Barrier
+
+[[edit.cards]]
+id = "c08090110"  # GK/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 269, control = 196, technique = 177, pressure = 235, physical = 198, intelligence = 224, agility = 244, freedom = 146 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08090110"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Gregory Fortin: Crystal Wall
+[[edit.embed.add]]
+id = "c08090110_crystal_wall"
+blocks = ["orion_other_count_pitch_perfectionists_team_max3", "orion_other_techniquepower_self_catch_5", "orion_other_card_c08090110"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08090110"
+passive = "c08090110_crystal_wall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "orion_other_count_pitch_perfectionists_team_max3"
+trait = "orion_other_trait_pitch_perfectionists"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08090110"
+passive = "signature_c08090110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08090110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crystal Wall[C]\\nPer teammate from [CPASSIVE01]Pitch Perfectionists[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Muro de cristal[C]\\nPor cada aliado de [CPASSIVE01]Chispas Perfectas[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Mur de cristal[C]\\nPar allié de [CPASSIVE01]Perfect Spark[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Kristallmauer[C]\\nPro Mitspieler von [CPASSIVE01]Pitch Perfectionists[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Muro di cristallo[C]\\nPer ogni alleato di [CPASSIVE01]Scintilla Perfetta[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Muro de cristal[C]\\nPor cada aliado de [CPASSIVE01]Centelha Consagrada[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]水晶の壁[C]\\nピッチ上の[CPASSIVE01]パーフェクトスパーク[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]水晶之墙[C]\\n场上每有1名[CPASSIVE01]完美火花[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]水晶之牆[C]\\n場上每有1名[CPASSIVE01]完美火花[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090110"
+hair = "#E2CABD"
+face = "#AE8066"
+iris = "#6E878B"
+skin = "#AE8066"

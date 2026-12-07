@@ -1,0 +1,100 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Reservas Ragnarok (cs_04, 3DS team E9736986; template bb_10_team_omega_2.0)
+[[add]]
+based_on = "bb_10_team_omega_2.0"
+level = 112
+series = "GO2"
+kit = { home = "ie3_1300_kit", flip = true }  # Devil Army Z Kit worn with its away model: the closest Victory Road kit to the original Big Star Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Ragnarok Reserves", es = "Reservas Ragnarok", ja = "ＯＰＦリザーブス" }
+short = { all = "Ragnarok Reserves", es = "Reservas Ragnarok", ja = "ＯＰＦリザーブス" }
+emblem = "VictoryRoadDeluxe.cs_showdown_m02"
+
+[[add.member]]
+player = "c05021520"  # Sata
+number = 1
+moves = { whk01060 = 1, whk00820 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c05021530"  # Sahasra
+number = 2
+moves = { whd01070 = 1, who00990 = 1, whk01060 = 1 }
+
+[[add.member]]
+player = "c05021930"  # Faiv Ess
+number = 3
+moves = { whd00820 = 1, whs00270 = 1, who00700 = 1 }
+
+[[add.member]]
+player = "c05021540"  # Ayuta
+number = 4
+moves = { who00990 = 1, whd00500 = 1, whs01970 = 1 }
+
+[[add.member]]
+player = "c05021940"  # Tu Eigh
+number = 5
+moves = { who01050 = 1, whd00730 = 1, whd00720 = 1 }
+
+[[add.member]]
+player = "c05021560"  # Niyuta
+number = 6
+moves = { whs02110 = 1, who00990 = 1, whs01590 = 1 }
+
+[[add.member]]
+player = "c05020550"  # X-Ray
+number = 7
+moves = { whs01950 = 1, whd01000 = 1, who00940 = 1 }
+
+[[add.member]]
+player = "c05021960"  # Ji Tenn
+number = 8
+moves = { whs00440 = 1, whs01610 = 1, whd00980 = 1 }
+
+[[add.member]]
+player = "c05021550"  # Laksha
+number = 9
+moves = { whs02110 = 1, whs01510 = 1, whd01070 = 1 }
+
+[[add.member]]
+player = "c05021950"  # Aye Nort
+number = 10
+moves = { whs00500 = 1, whs01610 = 1, whs02120 = 1 }
+
+[[add.member]]
+player = "c05020560"  # Delta
+number = 11
+moves = { whs01950 = 1, whd00830 = 1 }
+
+[[add.member]]
+player = "c05020520"  # Uniform
+number = 12
+moves = { whk00990 = 1, whk00040 = 1, whk00410 = 1, whk01060 = 1 }
+
+[[add.member]]
+player = "c05021920"  # Jay Yuu
+number = 13
+moves = { whk00410 = 1, whk01050 = 1, whk00760 = 1 }
+
+[[add.member]]
+player = "c05020530"  # Tango
+number = 14
+moves = { whd01000 = 1, who00940 = 1 }
+
+[[add.member]]
+player = "c05020540"  # Zulu
+number = 15
+moves = { who00940 = 1, whd01000 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_showdown_m02"
+card_moves = 4

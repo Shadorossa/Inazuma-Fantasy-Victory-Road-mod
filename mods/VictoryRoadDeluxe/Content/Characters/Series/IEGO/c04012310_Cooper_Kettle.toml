@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "cooper_kettle"  # Cooper Kettle
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+who01150 = 27  # Menacing Glare
+whs01960 = 53  # Jurassic Jaws
+who01050 = 60  # In-Line Stampede
+
+[[edit.cards]]
+id = "c04012310"  # MF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 153, control = 242, technique = 197, pressure = 181, physical = 262, intelligence = 185, agility = 185, freedom = 186 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012310"
+tags = ["beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04012310_mountain_pack"
+blocks = ["go_stat_team_physical_3_mountain", "go_card_c04012310"]
+icon = "VictoryRoadDeluxe.passive_physical_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012310"
+passive = "c04012310_mountain_pack"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012310"
+passive = "signature_c04012310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mountain Pack[C]\\nPhysical [CPASSIVE01]+3%[C] for every Mountain teammate"
+description.es = "[CPASSIVE01]Manada de Montaña[C]\\nFísico [CPASSIVE01]+3 %[C] para cada compañero de montaña"
+description.fr = "[CPASSIVE01]Meute de Montagne[C]\\nPhysique [CPASSIVE01]+3 %[C] pour chaque coéquipier Montagne"
+description.de = "[CPASSIVE01]Berg-Rudel[C]\\nPhysis [CPASSIVE01]+3 %[C] für jeden Berg-Mitspieler"
+description.it = "[CPASSIVE01]Branco di Montagna[C]\\nFisico [CPASSIVE01]+3%[C] per ogni compagno Montagna"
+description.pt = "[CPASSIVE01]Matilha de Montanha[C]\\nFísico [CPASSIVE01]+3%[C] para cada colega de Montanha"
+description.ja = "[CPASSIVE01]山の群れ[C]\\n山属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]山之群[C]\\n所有山属性的队友的体格[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]山之群[C]\\n所有山屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012310"
+hair = "#EEEAE6"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

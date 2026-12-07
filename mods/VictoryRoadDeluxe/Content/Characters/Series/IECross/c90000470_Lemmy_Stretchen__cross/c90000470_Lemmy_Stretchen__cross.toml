@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "lemmy_stretchen_cross"  # Lemmy Stretchen (Cross)
+template = "c11010180"
+order = 91
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010180 (the team of origin)
+
+[add.new_model]
+from = "c11010180"  # model of c11010180
+order = 99
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000470/c90000470.g4md"
+
+[[add.cards]]
+from = "c11010180"  # Lemmy Stretchen's first card (c11010180)
+order = 96
+element = "fire"
+position = "df"
+sub_position = "mf"
+growth_pattern = 0
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000470"  # lemmy_stretchen_cross
+id = "0x71CADE95"
+hair = "#CABEAE"
+face = "#FEE0D6"
+iris = "#78789C"
+skin = "#FDE0D6"
+zones = { face = "c90000470_face.png", hair = "c90000470_hair.png" }
+
+# Lemmy Stretchen (Cross look): Omen Reading — when a teammate wins a block: team tension +2 (up to 3 times per half)
+[[edit]]
+id = "VictoryRoadDeluxe.lemmy_stretchen_cross"
+
+[[edit.cards]]
+id = "c90000470_card"
+growth = "normal"
+stats = { kick = 220, control = 192, technique = 182, pressure = 229, physical = 270, intelligence = 271, agility = 194, freedom = 139 }  # own stats: Lemmy Stretchen's VRD stats (c11010180, total 1796) with the look's flavour: +8 pressure, +8 intelligence, -8 kick, -8 technique (the defender who reads omens)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "omen_reading"
+name.en = "Omen Reading"
+name.es = "Lectura de presagios"
+name.fr = "Lecture des présages"
+name.de = "Vorzeichen lesen"
+name.it = "Lettura dei presagi"
+name.pt = "Leitura de presságios"
+name.ja = "前兆読み"
+name.zh_hans = "解读预兆"
+name.zh_hant = "解讀預兆"
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+when = "teammate_block_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"
+
+# archetype tags: Lemmy Stretchen's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.lemmy_stretchen_cross"
+tags = ["wall", "mystic"]

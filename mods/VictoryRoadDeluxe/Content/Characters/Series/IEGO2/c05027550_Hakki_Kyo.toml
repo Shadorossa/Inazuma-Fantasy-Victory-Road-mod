@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hakki_kyo"  # Hakki Kyo
+
+[edit.moves]
+whs01500 = 2  # Katana Kick
+whs01490 = 3  # Jumping Jack
+whs00060 = 12  # Dragon Crash
+whs02480 = 39  # Bicycle Slash
+
+[[edit.cards]]
+id = "c05027550"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 251, technique = 234, pressure = 232, physical = 127, intelligence = 223, agility = 201, freedom = 152 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027550"
+tags = ["acrobat", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027550_acrobat_s_synergy"
+blocks = ["cs_count_beast_team_max4", "cs_techniquepower_self_shoot_4", "cs_card_c05027550"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027550"
+passive = "c05027550_acrobat_s_synergy"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027550"
+passive = "signature_c05027550"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027550"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Acrobat's Synergy[C]\\nPer «Beast» teammate on the pitch: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Sinergia de acróbata[C]\\nPor cada compañero «Bestia» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Synergie d'acrobate[C]\\nPar coéquipier «Bête» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 4)"
+description.de = "[CPASSIVE01]Synergie des Akrobaten[C]\\nPro «Bestie»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Sinergia dell'acrobata[C]\\nPer ogni compagno «Bestia» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 4)"
+description.pt = "[CPASSIVE01]Sinergia de acrobata[C]\\nPor cada colega «Fera» em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]軽業師のシナジー[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]杂技师的协同[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]雜技師的協同[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027550"
+hair = "#314F47"
+face = "#FFE1B2"
+iris = "#5E7F6E"
+skin = "#FFE1B2"

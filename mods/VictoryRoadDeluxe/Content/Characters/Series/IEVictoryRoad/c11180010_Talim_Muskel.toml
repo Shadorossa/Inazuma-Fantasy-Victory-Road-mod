@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "talim_muskel"  # Talim Muskel
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+who00080 = 20  # Zigzag Spark
+whd00850 = 30  # Jumbo Sandwich
+whd01130 = 38  # Electric Impedance
+
+[[edit.cards]]
+id = "c11180010"  # DF/GK · wind
+rank = 3
+growth = "normal"
+stats = { kick = 208, control = 180, technique = 176, pressure = 231, physical = 275, intelligence = 247, agility = 203, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11180010"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Talim Muskel: Human Firewall
+[[edit.embed.add]]
+id = "c11180010_human_firewall"
+blocks = ["ievr_a_count_ai_academy_team_max3", "ievr_a_stat_opponents_technique_minus3", "ievr_a_card_c11180010"]
+icon = "VictoryRoadDeluxe.passive_technique_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11180010"
+passive = "c11180010_human_firewall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ievr_a_stat_opponents_technique_minus3"
+value = -3
+mode = "percent"
+stats = ["technique"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11180010"
+passive = "signature_c11180010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11180010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Human Firewall[C]\\nPer teammate from [CPASSIVE01]AI Academy[C] on the pitch:\\ntechnique [CPASSIVE01]-3%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Cortafuegos humano[C]\\nPor cada aliado de [CPASSIVE01]Academia IA[C] en el campo:\\ntécnica [CPASSIVE01]-3 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Pare-feu humain[C]\\nPar allié d'[CPASSIVE01]AI Academy[C] sur le terrain :\\ntechnique [CPASSIVE01]-3 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Menschliche Firewall[C]\\nPro Mitspieler von [CPASSIVE01]AI Academy[C] auf dem Platz:\\nTechnik [CPASSIVE01]-3 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Firewall umano[C]\\nPer ogni alleato di [CPASSIVE01]AI Academy[C] in campo:\\ntecnica [CPASSIVE01]-3%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Firewall Humano[C]\\nPor cada aliado de [CPASSIVE01]Instituto Eiai[C] em campo:\\ntécnica [CPASSIVE01]-3%[C] para todo o time adversário (máx. 3)"
+description.ja = "[CPASSIVE01]人間ファイアウォール[C]\\nピッチ上の[CPASSIVE01]英愛学園[C]の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]人肉防火墙[C]\\n场上每有1名[CPASSIVE01]英爱学园[C]的队友：对方全队技术[CPASSIVE01]-3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]人肉防火牆[C]\\n場上每有1名[CPASSIVE01]英愛學園[C]的隊友：對方全隊技術[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180010"
+hair = "#2DA28F"
+face = "#F1B787"
+iris = "#225CB5"
+skin = "#F1B787"

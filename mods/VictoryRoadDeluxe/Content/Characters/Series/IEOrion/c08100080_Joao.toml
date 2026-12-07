@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jo_o"  # João
+
+[edit.moves]
+who00560 = 13  # Super Elastico
+whd00410 = 20  # Flame Dance
+whd00800 = 30  # Killer Whale
+whs03170 = 38  # Beyond the Sambadrome
+
+[[edit.cards]]
+id = "c08100080"  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 178, technique = 151, pressure = 221, physical = 207, intelligence = 235, agility = 208, freedom = 144 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08100080"
+tags = ["dancer", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08100080_orca_of_the_bay"
+blocks = ["orion_other_holder_the_sambassadors_team", "orion_other_techniquepower_self_dribble_6", "orion_other_card_c08100080"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08100080"
+passive = "c08100080_orca_of_the_bay"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "orion_other_holder_the_sambassadors_team"
+trait = "orion_other_trait_the_sambassadors"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08100080"
+passive = "signature_c08100080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08100080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Orca of the Bay[C]\\nWhile a teammate from [CPASSIVE01]The Sambassadors[C] has the ball:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Orca de la bahía[C]\\nCuando un aliado de [CPASSIVE01]Olé de Samba[C] tiene el balón:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Orque de la baie[C]\\nQuand un allié de [CPASSIVE01]Les Embassableurs[C] a le ballon :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Orca der Bucht[C]\\nWenn ein Mitspieler von [CPASSIVE01]The Sambassadors[C] den Ball hat:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Orca della baia[C]\\nQuando un alleato di [CPASSIVE01]Olé de Samba[C] ha palla:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Orca da baía[C]\\nQuando um aliado de [CPASSIVE01]Olé de Samba[C] tem a bola:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]湾のシャチ[C]\\n[CPASSIVE01]オーレ・デ・サンバ[C]の味方がボール保持中：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]海湾虎鲸[C]\\n[CPASSIVE01]喝彩桑巴[C]的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]海灣虎鯨[C]\\n[CPASSIVE01]喝彩森巴[C]的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100080"
+hair = "#487BCA"
+face = "#FAD3C4"
+iris = "#5B5F88"
+skin = "#FAD3C4"

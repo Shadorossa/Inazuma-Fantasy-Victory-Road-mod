@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05022680"  # Rodh
+moves = [
+  { move = "who01070", level = 14 },                        # Decoy Deploy
+  { move = "whs02330", level = 24 },                        # Double Helix
+  { move = "who00590", level = 44 },                        # Air Ride
+  { move = "who00750", level = 57 },                        # Frosticle
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00130", level = 20 },                        # wks00130
+]
+
+[[edit.cards]]
+id = "c05022680"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 170, control = 244, technique = 271, pressure = 171, physical = 204, intelligence = 208, agility = 200, freedom = 137 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05022680"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05022680_calm_river_gaze"
+blocks = ["cs_score_leading_level", "cs_techniquepower_team_shoot_2", "cs_card_c05022680"]
+icon = "VictoryRoadDeluxe.passive_shoot_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05022680"
+passive = "c05022680_calm_river_gaze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05022680"
+passive = "signature_c05022680"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05022680"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calm River Gaze[C]\\nWhen not losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Mirada de río sereno[C]\\nSi no va perdiendo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Regard de rivière sereine[C]\\nSi son équipe n'est pas menée :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Blick des ruhigen Flusses[C]\\nOhne Rückstand:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sguardo di fiume sereno[C]\\nSe non è in svantaggio:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Olhar de rio sereno[C]\\nSe não estiver perdendo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]静かな川の眼差し[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]静河之眸[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]靜河之眸[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022680"
+hair = "#F0E6CB"
+face = "#F6E5CB"
+iris = "#9A6424"
+skin = "#F6E5CB"

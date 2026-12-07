@@ -1,0 +1,95 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "riza_nagivar"  # Riza Nagivar
+
+[edit.moves]
+whs02210 = 13  # Thundertaker
+whs02110 = 20  # Falling Planet
+who00200 = 30  # Heaven's Time
+whs01710 = 30  # Snowstorm Leopard
+
+[[edit.cards]]
+id = "c11150030"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 323, control = 250, technique = 246, pressure = 196, physical = 204, intelligence = 219, agility = 173, freedom = 136 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11150030"
+tags = ["divine", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11150030_thunder_on_olympus"
+blocks = ["ievr_b_count_divine_team_max3", "ievr_b_move_whs02210", "ievr_b_techniquepower_self_5", "ievr_b_card_c11150030"]
+icon = "VictoryRoadDeluxe.passive_wind_self_count"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11150030"
+passive = "c11150030_thunder_on_olympus"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_b_count_divine_team_max3"
+trait = "ievr_b_trait_divine"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.Move]]
+id = "ievr_b_move_whs02210"
+moves = ["whs02210"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11150030"
+passive = "signature_c11150030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11150030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Thunder on Olympus[C]\\nPer «Divine» teammate on the pitch:\\npower of [CR]Thundertaker[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Trueno en el Olimpo[C]\\nPor cada compañero «Divino» en el campo:\\npoder de [CR]Tormenta eléctrica[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Tonnerre sur l'Olympe[C]\\nPar coéquipier «Divin» sur le terrain :\\npuissance de [CR]Enfant du tonnerre[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Donner auf dem Olymp[C]\\nPro «Göttlich»-Mitspieler auf dem Platz:\\nStärke von [CR]Donnerknall[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Tuono sull'Olimpo[C]\\nPer ogni compagno «Divino» in campo:\\npotenza di [CR]Cielo e Terra[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Trovão no Olimpo[C]\\nPor cada colega «Divino» em campo:\\npoder de [CR]Os Trovões do Céu e da Terra[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]オリンポスの雷鳴[C]\\nピッチ上の「神」の味方1人につき：\\n[CR]天地雷鳴[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]奥林匹斯之雷[C]\\n场上每有1名「神圣」的队友：[CR]天地雷鸣[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]奧林匹斯之雷[C]\\n場上每有1名「神聖」的隊友：[CR]天地雷鳴[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150030"
+hair = "#397B9D"
+face = "#FFDCC9"
+iris = "#4E54AA"
+skin = "#FFDCC9"

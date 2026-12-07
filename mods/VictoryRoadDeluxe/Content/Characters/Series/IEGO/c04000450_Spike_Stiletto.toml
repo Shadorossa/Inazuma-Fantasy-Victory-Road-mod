@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "spike_stiletto"  # Spike Stiletto
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+whd00730 = 39  # Hunter's Net
+whd00610 = 39  # Racing Flame
+whd00010 = 62  # The Wall
+
+[[edit.cards]]
+id = "c04000450"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 177, control = 185, technique = 292, pressure = 186, physical = 246, intelligence = 196, agility = 171, freedom = 105 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000450"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04000450_electric_edge"
+blocks = ["go_techniquepower_team_block_3_df_black_templars", "go_card_c04000450"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000450"
+passive = "c04000450_electric_edge"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "go_techniquepower_team_block_3_df_black_templars"
+value = 3
+kinds = ["block"]
+target = "team"
+trait = "go_trait_df_black_templars"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000450"
+passive = "signature_c04000450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Electric Edge[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+3%[C]\\nfor every DF teammate from [CPASSIVE01]Black Templars[C]"
+description.es = "[CPASSIVE01]Filo eléctrico[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C]\\npara cada aliado defensa de [CPASSIVE01]Caballeros Templarios[C]"
+description.fr = "[CPASSIVE01]Tranchant électrique[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C]\\npour chaque allié défenseur de [CPASSIVE01]Chevaliers noirs[C]"
+description.de = "[CPASSIVE01]Elektrische Klinge[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Verteidiger-Mitspieler von [CPASSIVE01]Schwarze Templer[C]"
+description.it = "[CPASSIVE01]Filo elettrico[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C]\\nper ogni alleato difensore di [CPASSIVE01]Cavalieri Oscuri[C]"
+description.pt = "[CPASSIVE01]Fio elétrico[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C]\\npara cada aliado defesa de [CPASSIVE01]Templários Negros[C]"
+description.ja = "[CPASSIVE01]電撃の刃[C]\\nDFの[CPASSIVE01]黒の騎士団[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]电光之刃[C]\\n所有后卫的[CPASSIVE01]漆黑骑士团[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]電光之刃[C]\\n所有後衛的[CPASSIVE01]漆黑騎士團[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000450"
+hair = "#9FD0DA"
+face = "#F1B67C"
+iris = "#BF7D66"
+skin = "#F1B67A"

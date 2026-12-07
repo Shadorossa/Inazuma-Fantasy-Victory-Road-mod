@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_07"  # sheet number 7, head c07150070
+template = "stan_proud"
+row = "c07150070"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_07"
+short_name_text = "VictoryRoadDeluxe.chara_face_07_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_07_upper"
+model = 0x36B06978
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_07_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150070"  # face_07
+hair = "#619DA8"
+face = "#FDC7A1"
+iris = "#53BFD9"
+skin = "#FCC7A1"
+zones = { face = "c07150070_face.png", hair = "c07150070_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_07"
+text.en = "Darby Dalton"
+text.es = "Darby Dalton"
+text.fr = "Darby Dalton"
+text.de = "Darby Dalton"
+text.it = "Darby Dalton"
+text.pt = "Darby Dalton"
+text.ja = "[鳥羽/とば] [颯太/そうた]"
+text.zh_hans = "鸟羽 飒太"
+text.zh_hant = "鳥羽 颯太"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_07_short"
+text.en = "Darby"
+text.es = "Darby"
+text.fr = "Darby"
+text.de = "Darby"
+text.it = "Darby"
+text.pt = "Darby"
+text.ja = "[鳥羽/とば]"
+text.zh_hans = "鸟羽"
+text.zh_hant = "鳥羽"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_07_upper"
+text.en = "DARBY"
+text.es = "DARBY"
+text.fr = "DARBY"
+text.de = "DARBY"
+text.it = "DARBY"
+text.pt = "DARBY"
+text.ja = "TOBA"
+text.zh_hans = "TOBA"
+text.zh_hant = "TOBA"
+
+# Darby Dalton: own stats and own passive Steady Start (owner 2026-12-03): first third of each half: his tension cost -6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_07"
+
+[[edit.cards]]
+id = "unused_faces_face_07_card"
+growth = "normal"
+stats = { kick = 232, control = 252, technique = 252, pressure = 204, physical = 159, intelligence = 242, agility = 185, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 intelligence, +8 control, -8 kick, -8 physical)
+
+[edit.passive]
+id = "steady_start"
+name.en = "Steady Start"
+name.es = "Arranque sereno"
+name.fr = "Départ posé"
+name.de = "Ruhiger Start"
+name.it = "Partenza calma"
+name.pt = "Arranque sereno"
+name.ja = "落ち着いた立ち上がり"
+name.zh_hans = "沉稳开局"
+name.zh_hant = "沉穩開局"
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
+when = "first_third"
+tension_cost = "-6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_07"
+tags = ["brain"]

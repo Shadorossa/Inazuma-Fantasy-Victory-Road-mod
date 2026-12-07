@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "yarden_forsman"  # Yarden Forsman
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whs00980 = 20  # Hellfire
+whs01530 = 30  # Warhead
+whs01180 = 38  # Fireball Screw
+
+[[edit.cards]]
+id = "c11728100"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 277, control = 243, technique = 194, pressure = 169, physical = 217, intelligence = 174, agility = 186, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11728100"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11728100_springboard_bomb"
+blocks = ["ievr_b_zone_opponent_half", "ievr_b_techniquepower_self_long_shoot_10", "ievr_b_card_c11728100"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11728100"
+passive = "c11728100_springboard_bomb"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11728100"
+passive = "signature_c11728100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11728100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Springboard Bomb[C]\\nIn the opponent's half: [CPASSIVE01]long shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Bombazo desde el trampolín[C]\\nEn campo rival: poder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Bombe du tremplin[C]\\nDans le camp adverse :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Bombe vom Sprungbrett[C]\\nIn der gegnerischen Hälfte:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Bomba dal trampolino[C]\\nNella metà campo avversaria:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Bomba do trampolim[C]\\nNo meio-campo adversário:\\npoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]飛び込み台からの爆弾[C]\\n敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]跳板炸弹[C]\\n在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]跳板炸彈[C]\\n在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728100"
+hair = "#BCC8A4"
+face = "#73473C"
+iris = ""
+skin = "#73473C"

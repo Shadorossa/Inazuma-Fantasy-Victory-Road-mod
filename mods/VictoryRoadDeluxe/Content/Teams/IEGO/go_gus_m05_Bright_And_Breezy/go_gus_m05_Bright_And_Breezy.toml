@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Brisa Luminosa (go_04, 3DS team 0010CCB3; template tm_cro_legend_GO1_01)
+[[add]]
+based_on = "tm_cro_legend_GO1_01"
+level = 73
+series = "GO1"
+kit = "gale_kit"  # Gale Kit: the closest Victory Road kit to the original Shippuu no Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Bright and Breezy", es = "Brisa Luminosa", ja = "ブリージスＮ" }
+short = { all = "Bright and Breezy", es = "Brisa Luminosa", ja = "ブリージスＮ" }
+emblem = "VictoryRoadDeluxe.go_gus_m05"
+
+[[add.member]]
+player = "c04002010"  # Wolfe Whyte
+number = 1
+moves = { whk00790 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04012780"  # Drakaina Eastwick
+number = 2
+moves = { whd00750 = 1, who00750 = 1 }
+
+[[add.member]]
+player = "c04012610"  # Gordon Bolt
+number = 3
+moves = { whd00500 = 1 }
+
+[[add.member]]
+player = "c04004090"  # Francis Tuffnot
+number = 4
+moves = { who00740 = 1, whs01460 = 1, whd00500 = 1, whd00240 = 1 }
+
+[[add.member]]
+player = "c04002260"  # River Willows
+number = 5
+moves = { who00040 = 1, whs01570 = 1 }
+
+[[add.member]]
+player = "c04000060"  # Adé Kébé
+number = 6
+moves = { who00680 = 1, whs01640 = 1, whd00800 = 1 }
+
+[[add.member]]
+player = "c04000120"  # Lars Dijkstra
+number = 7
+moves = { who00670 = 1, whd00820 = 1 }
+
+[[add.member]]
+player = "c04010300"  # Nieve Alba
+number = 8
+moves = { who00720 = 1, whk00790 = 1 }
+
+[[add.member]]
+player = "c04002080"  # Art Tundra
+number = 9
+moves = { who00750 = 1, whs00440 = 1, who00730 = 1, whs01710 = 1 }
+
+[[add.member]]
+player = "c03034100"  # Gaiel
+number = 10
+moves = { whs01710 = 1 }
+
+[[add.member]]
+player = "c04012220"  # Cindy Reller
+number = 11
+moves = { who00740 = 1 }
+
+[[add.member]]
+player = "c04012470"  # Dias Mondragon
+number = 12
+moves = { whk00740 = 1, who00780 = 1, whk00790 = 1 }
+
+[[add.member]]
+player = "c04014070"  # Precious Cryan
+number = 13
+moves = { who00670 = 1, whd00780 = 1, whd00800 = 1 }
+
+[[add.member]]
+player = "c04003890"  # Guy-Jean Harvestman
+number = 14
+moves = { who00530 = 1, whs01610 = 1, whd00500 = 1 }
+
+[[add.member]]
+player = "c04010600"  # Jemima Ellison
+number = 15
+moves = { who00680 = 1, whd00890 = 1, whd00720 = 1 }
+
+[[add.member]]
+player = "c03031660"  # Angelo Gabrini
+number = 16
+moves = { whd00810 = 1, whs00510 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_gus_m05"
+card_moves = 4

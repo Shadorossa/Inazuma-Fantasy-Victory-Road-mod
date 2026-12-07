@@ -1,0 +1,25 @@
+type = "VRFW.Menu"
+schema = 2
+# The skill board's right page as CharacterReforged's skill table showed it: the player page's header band, header slant
+# and archetype box over the one-row header plate (Features/PlayerPage/Menus/PlayerHeader/header.toml), and the page atlas they wear. The
+# player page block draws them on this screen (a hook file of graft victoryroaddeluxe_skill_board: player_page_hook.lua
+# with host_player_page.lua); the band's body is the white card under the detail windows. No chart layers: the board's
+# chart is the retail radar, which only the training mode and the set preview show. The layers are in the screen's layer
+# group with the default flags (the screen opens and closes them), each hidden at its setup until the block first draws it
+# (skill_board_layout.toml [player_page] screen_layers; docs/framework/paint.md section 5).
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_page_band", object = "victoryroaddeluxe_page_band", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team11_01_personal_plate", groups = [{ group = "common", after = "team11_01_personal_plate" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_page_slant", object = "victoryroaddeluxe_page_slant", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "common", after = "victoryroaddeluxe_page_band" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_page_archetype", object = "victoryroaddeluxe_page_archetype", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_slant", groups = [{ group = "common", after = "victoryroaddeluxe_page_slant" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+resources = ["#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx"]

@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bill_sye"  # Bill Sye
+
+[edit.moves]
+whd00500 = 19  # Whirlwind Force
+whd00240 = 25  # Land of Ice
+whs01540 = 55  # Ballista Barrage
+whs01950 = 57  # Spin Meister
+
+[[edit.cards]]
+id = "c04012140"  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 151, control = 196, technique = 217, pressure = 277, physical = 215, intelligence = 315, agility = 209, freedom = 107 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012140"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04012140_zephyr_specialist"
+blocks = ["go_own_set_piece", "go_move_whs01460", "go_techniquepower_self_15", "go_card_c04012140"]
+icon = "VictoryRoadDeluxe.passive_wind_self_event"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012140"
+passive = "c04012140_zephyr_specialist"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.SetPiece]]
+id = "go_own_set_piece"
+
+[[edit.embed.VRFW.Move]]
+id = "go_move_whs01460"
+moves = ["whs01460"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012140"
+passive = "signature_c04012140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Zephyr Specialist[C]\\nOn his team's set pieces:\\npower of [CR]Zephyr Shot[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Especialista en Céfiro[C]\\nEn los balones parados de su equipo:\\npoder de [CR]Tiro vendaval[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Spécialiste du Zéphyr[C]\\nSur les coups de pied arrêtés de son équipe :\\npuissance de [CR]Tir en rafales[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Zephyr-Spezialist[C]\\nBei Standards seines Teams:\\nStärke von [CR]Schallmauer-Schock[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Specialista dello Zefiro[C]\\nSui calci piazzati della sua squadra:\\npotenza di [CR]Furia del Vento[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Especialista em Zéfiro[C]\\nNas bolas paradas do seu time:\\npoder de [CR]Ventania Supersônica[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]ゼファーのスペシャリスト[C]\\n自チームのセットプレー：[CR]マッハウィンド[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]和风之专家[C]\\n己方定位球时：[CR]马赫疾风[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]和風之專家[C]\\n己方定位球時：[CR]馬赫暴風[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012140"
+hair = "#48374B"
+face = "#F7E5CB"
+iris = "#838193"
+skin = "#F6E5CB"

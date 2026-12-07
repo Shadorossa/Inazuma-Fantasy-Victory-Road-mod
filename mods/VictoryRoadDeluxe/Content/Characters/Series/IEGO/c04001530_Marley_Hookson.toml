@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "marley_hookson"  # Marley Hookson
+
+[edit.moves]
+whs01640 = 5  # Flying Fish
+whs01520 = 19  # Headbanger
+whs00570 = 19  # Heel Kick
+who00530 = 35  # Wind God's Dance
+
+[[edit.cards]]
+id = "c04001530"  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 258, technique = 236, pressure = 173, physical = 197, intelligence = 203, agility = 144, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001530"
+tags = ["striker", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Marley Hookson: Sure Hook
+[[edit.embed.add]]
+id = "c04001530_sure_hook"
+blocks = ["go_count_wall_opponents_max3", "go_techniquepower_self_shoot_4", "go_card_c04001530"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001530"
+passive = "c04001530_sure_hook"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001530"
+passive = "signature_c04001530"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001530"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sure Hook[C]\\nPer «Wall» opponent on the pitch: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Anzuelo certero[C]\\nPor cada rival «Muro» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Hameçon infaillible[C]\\nPar adversaire «Mur» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Treffsicherer Haken[C]\\nPro «Mauer»-Gegner auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Amo infallibile[C]\\nPer ogni avversario «Muro» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Anzol certeiro[C]\\nPor cada adversário «Muralha» em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]狙いの釣り針[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]精准鱼钩[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]精準魚鉤[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001530"
+hair = "#DDD8D2"
+face = "#FFC988"
+iris = "#786518"
+skin = "#FFC988"

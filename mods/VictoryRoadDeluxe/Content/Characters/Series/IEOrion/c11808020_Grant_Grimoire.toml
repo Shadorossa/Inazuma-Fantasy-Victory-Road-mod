@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "grant_grimoire"  # Grant Grimoire
+
+[edit.moves]
+whd00650 = 13  # Yo-Yo Ball
+whd00540 = 20  # Diabolical Cut
+whd00820 = 30  # Slice and Dice
+whs02020 = 38  # Dimensional Deluge
+
+[[edit.cards]]
+id = "c11808020"  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 184, technique = 165, pressure = 205, physical = 198, intelligence = 225, agility = 200, freedom = 144 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11808020"
+tags = ["mystic", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Grant Grimoire: Grimoire
+[[edit.embed.add]]
+id = "c11808020_grimoire"
+blocks = ["orion_other_count_brain_team_max3", "orion_other_stat_self_technique_3", "orion_other_card_c11808020"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11808020"
+passive = "c11808020_grimoire"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "orion_other_count_brain_team_max3"
+trait = "orion_other_trait_brain"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c11808020"
+passive = "signature_c11808020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11808020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Grimoire[C]\\nPer «Brain» teammate on the pitch: technique [CPASSIVE01]+3%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Grimorio[C]\\nPor cada compañero «Cerebro» en el campo:\\ntécnica [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Grimoire[C]\\nPar coéquipier «Cerveau» sur le terrain :\\ntechnique [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Grimoire[C]\\nPro «Stratege»-Mitspieler auf dem Platz:\\nTechnik [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Grimorio[C]\\nPer ogni compagno «Cervello» in campo: tecnica [CPASSIVE01]+3%[C]\\n(max 3)"
+description.pt = "[CPASSIVE01]Grimório[C]\\nPor cada colega «Cérebro» em campo: técnica [CPASSIVE01]+3%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]魔導書[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]魔导书[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]魔導書[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808020"
+hair = "#387C7B"
+face = "#FFC9A3"
+iris = "#BB507A"
+skin = "#FFC9A3"

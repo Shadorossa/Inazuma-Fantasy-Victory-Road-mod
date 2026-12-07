@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tendance_chausefutt"  # Tendance Chausefutt
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+who00380 = 20  # Aikido
+who00200 = 30  # Heaven's Time
+who00950 = 38  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c11702030"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 244, technique = 238, pressure = 174, physical = 215, intelligence = 205, agility = 182, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11702030"
+tags = ["speedster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tendance Chausefutt: Change of Pace
+[[edit.embed.add]]
+id = "c11702030_change_of_pace"
+blocks = ["ievr_a_when_dash_by_teammate", "ievr_a_by_speedster", "ievr_a_stack_max3_20s", "ievr_a_stat_self_technique_3", "ievr_a_card_c11702030"]
+icon = "VictoryRoadDeluxe.passive_technique_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11702030"
+passive = "c11702030_change_of_pace"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11702030"
+passive = "signature_c11702030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11702030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Change of Pace[C]\\nWhen a «Speedster» teammate sprints:\\ntechnique [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Cambio de ritmo[C]\\nCuando un compañero «Velocista» esprinta:\\ntécnica [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Changement de Rythme[C]\\nQuand un coéquipier «Sprinteur» sprinte :\\ntechnique [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Tempowechsel[C]\\nWenn ein «Sprinter»-Mitspieler sprintet:\\nTechnik [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Cambio di Ritmo[C]\\nQuando un compagno «Velocista» scatta:\\ntecnica [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Mudança de Ritmo[C]\\nQuando um colega «Velocista» faz um sprint:\\ntécnica [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]チェンジ・オブ・ペース[C]\\n「スピードスター」の味方のダッシュ時：\\nテクニック[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]变速[C]\\n「速度型」的队友冲刺时：技术[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]變速[C]\\n「速度型」的隊友衝刺時：技術[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11702030"
+hair = "#B3A84F"
+face = "#FED7AC"
+iris = "#40312C"
+skin = "#FED7AC"

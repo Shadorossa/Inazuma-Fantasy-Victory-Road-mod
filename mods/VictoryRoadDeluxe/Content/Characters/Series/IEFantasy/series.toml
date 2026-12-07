@@ -1,0 +1,41 @@
+type = "VRFW.Series"
+# «Inazuma Fantasy» (also the name of the free-match section), after the game's nine, Cross (type 10) and before
+# SD (type 13). Its tab icons: tab_icons.toml beside this file.
+# Members are the characters whose chara_base team_3 is the series' belong team (Content/Characters/Series/fantasy_belong_team_config.toml),
+# never a list of ids; exclusive = true lists them in «All» and their own tab only. A bank tab and a tab on page 2
+# of the player album's «Juego» bar (docs/framework/series.md).
+# Owned by VictoryRoadDeluxe since 2026-12-01 (owner: «VRD creates Fantasy and Fantasy uses it»); InazumaFantasy, which
+# depends on VictoryRoadDeluxe, fills it with its characters. Same id and type as before: no save or album change.
+schema = 1
+
+[[add]]
+id = "inazuma_fantasy_chara_series_fantasy"
+series_type = 11
+name.en = "Inazuma Fantasy"
+name.es = "Inazuma Fantasy"
+name.fr = "Inazuma Fantasy"
+name.de = "Inazuma Fantasy"
+name.it = "Inazuma Fantasy"
+name.pt = "Inazuma Fantasy"
+name.ja = "イナズマイレブン ファンタジー"
+name.zh_hans = "闪电十一人 Fantasy"
+name.zh_hant = "閃電十一人 Fantasy"
+order = 200
+team = "evt_belong_team_fantasy"
+exclusive = true
+icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series11"
+icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series11_off"
+album_page = 2
+
+# Its Battle Bay season (the grid's season carousel, docs/framework/bb-pages.md §2.3): the derived season of type 11
+# takes InazumaFantasy's free-match section name; read only with InazumaFantasy, whose teams fill it.
+[[add.embed]]
+type = "VRFW.Team"
+schema = 3
+if_mod = "InazumaFantasy"
+
+[[add.embed.VRFW.Season]]
+Id = "series_11"
+Text = "InazumaFantasy.free_match_section_fantasy"
+Icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_series11"
+Order = 110  # after the Cross season (series_10 = 100)

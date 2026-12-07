@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11210240"  # Rhea Loriandrin
+
+[edit.moves]
+whd01090 = 13  # Floral Fiesta
+whd00310 = 20  # Dual Storm
+who00810 = 30  # Dance on Air
+whs02190 = 38  # Splitting Hares
+
+[[edit.cards]]
+id = "c11210240"  # DF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 239, control = 181, technique = 185, pressure = 239, physical = 285, intelligence = 270, agility = 201, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11210240"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11210240_walled_garden"
+blocks = ["ievr_b_score_leading", "ievr_b_techniquepower_self_block_6", "ievr_b_card_c11210240"]
+icon = "VictoryRoadDeluxe.passive_block_self_leading"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11210240"
+passive = "c11210240_walled_garden"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11210240"
+passive = "signature_c11210240"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11210240"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Walled Garden[C]\\nWhen winning: [CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Jardín cerrado[C]\\nSi va ganando: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Jardin clos[C]\\nSi son équipe mène : puissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Umschlossener Garten[C]\\nBei Führung: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Giardino chiuso[C]\\nSe è in vantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Jardim fechado[C]\\nSe estiver ganhando: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]閉ざされた庭[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]封闭花园[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]封閉花園[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210240"
+hair = "#F48152"
+face = "#FECBB8"
+iris = "#FC0AAD"
+skin = "#FDCBB8"

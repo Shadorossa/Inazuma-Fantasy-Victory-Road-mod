@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "moka_rimmer"  # Moka Rimmer
+
+[edit.moves]
+whd00830 = 4  # Pincer Pinch
+whs02490 = 25  # Gusher Crusher
+whd00680 = 38  # The Mountain
+who01240 = 53  # Mushroom Hop
+
+[[edit.cards]]
+id = "c06036300"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 265, control = 158, technique = 251, pressure = 166, physical = 274, intelligence = 162, agility = 194, freedom = 37 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036300"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Moka Rimmer: Suffocation
+[[edit.embed.add]]
+id = "c06036300_suffocation"
+blocks = ["gx_ares_stat_team_pressure_2", "gx_ares_card_c06036300"]
+icon = "VictoryRoadDeluxe.passive_pressure_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036300"
+passive = "c06036300_suffocation"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036300"
+passive = "signature_c06036300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Suffocation[C]\\nPressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Asfixia[C]\\nPresión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Asphyxie[C]\\nPression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Erstickung[C]\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Asfissia[C]\\nPressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Asfixia[C]\\nPressão [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]窒息[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]窒息逼抢[C]\\n全队逼抢[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]窒息逼搶[C]\\n全隊逼搶[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036300"
+hair = "#C77454"
+face = "#8CBBA9"
+iris = "#000000"
+skin = "#C77454"

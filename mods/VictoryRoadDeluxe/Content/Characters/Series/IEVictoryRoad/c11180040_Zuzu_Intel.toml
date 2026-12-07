@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "zuzu_intel"  # Zuzu Intel
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00940 = 20  # Spin Out
+whs01690 = 38  # Dark Energy Star
+who00480 = 38  # Field of Force
+
+[[edit.cards]]
+id = "c11180040"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 261, control = 243, technique = 215, pressure = 177, physical = 215, intelligence = 184, agility = 188, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11180040"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11180040_energy_of_the_void"
+blocks = ["ievr_a_when_goal_by_teammate", "ievr_a_by_ai_academy", "ievr_a_stack_max3_0s_per_half", "ievr_a_stat_self_kick_4", "ievr_a_card_c11180040"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11180040"
+passive = "c11180040_energy_of_the_void"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ievr_a_by_ai_academy"
+trait = "ievr_a_trait_ai_academy"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11180040"
+passive = "signature_c11180040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11180040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Energy of the Void[C]\\nWhen a teammate from [CPASSIVE01]AI Academy[C] scores: kick [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Energía del vacío[C]\\nCuando un aliado de [CPASSIVE01]Academia IA[C] marca: tiro [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Énergie du vide[C]\\nQuand un allié d'[CPASSIVE01]AI Academy[C] marque : tir [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Energie der Leere[C]\\nWenn ein Mitspieler von [CPASSIVE01]AI Academy[C] ein Tor schießt:\\nSchuss [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Energia del vuoto[C]\\nQuando un alleato di [CPASSIVE01]AI Academy[C] segna: tiro [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Energia do Vazio[C]\\nQuando um aliado de [CPASSIVE01]Instituto Eiai[C] marca:\\nremate [CPASSIVE01]+4%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]虚空のエナジー[C]\\n[CPASSIVE01]英愛学園[C]の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]虚空能量[C]\\n[CPASSIVE01]英爱学园[C]的队友进球时：脚力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]虛空能量[C]\\n[CPASSIVE01]英愛學園[C]的隊友進球時：腳力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180040"
+hair = "#EBEEDB"
+face = "#B3705D"
+iris = "#479BFE"
+skin = "#B3705D"

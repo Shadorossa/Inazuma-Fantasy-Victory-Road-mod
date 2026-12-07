@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "caspian_hearken"  # Caspian Hearken
+
+[edit.moves]
+whs00150 = 13  # Rolling Kick
+who00630 = 20  # Ultra Moon
+whs00800 = 30  # Security Shot
+who00850 = 38  # Athena's Anthem
+
+[[edit.cards]]
+id = "c11706020"  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 244, technique = 250, pressure = 180, physical = 208, intelligence = 213, agility = 184, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11706020"
+tags = ["acrobat", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11706020_whiteboard_in_mind"
+blocks = ["ievr_b_stat_team_intelligence_2", "ievr_b_card_c11706020"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11706020"
+passive = "c11706020_whiteboard_in_mind"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11706020"
+passive = "signature_c11706020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11706020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Whiteboard in Mind[C]\\nIntelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pizarra en la cabeza[C]\\nInteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Tableau en tête[C]\\nIntelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Taktiktafel im Kopf[C]\\nIntelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Lavagna in testa[C]\\nIntelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Quadro na cabeça[C]\\nInteligência [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]頭の中の作戦板[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]脑中战术板[C]\\n全队智慧[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]腦中戰術板[C]\\n全隊智慧[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706020"
+hair = "#2E2828"
+face = "#D4A08B"
+iris = "#756955"
+skin = "#D4A08B"

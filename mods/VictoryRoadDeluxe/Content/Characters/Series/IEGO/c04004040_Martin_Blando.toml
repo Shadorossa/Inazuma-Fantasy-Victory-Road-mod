@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "martin_blando"  # Martin Blando
+
+[edit.moves]
+who00720 = 18  # Dragster
+who01060 = 20  # Easy Breezy Kid
+whd00780 = 37  # Cyclone Sprint
+whd00500 = 40  # Whirlwind Force
+
+[[edit.cards]]
+id = "c04004040"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 204, technique = 188, pressure = 165, physical = 267, intelligence = 219, agility = 181, freedom = 129 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04004040"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04004040_current_heel"
+blocks = ["go_movespeed_team_2_wind_df", "go_card_c04004040"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04004040"
+passive = "c04004040_current_heel"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "go_movespeed_team_2_wind_df"
+percent = 2
+target = "team"
+trait = "go_trait_wind_df"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04004040"
+passive = "signature_c04004040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04004040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Current Heel[C]\\nMove speed [CPASSIVE01]+2%[C] for every Wind DF teammate"
+description.es = "[CPASSIVE01]Tacón de corriente[C]\\nVelocidad de movimiento [CPASSIVE01]+2 %[C]\\npara cada compañero defensa de viento"
+description.fr = "[CPASSIVE01]Talon du courant[C]\\nVitesse de déplacement [CPASSIVE01]+2 %[C]\\npour chaque coéquipier défenseur Vent"
+description.de = "[CPASSIVE01]Strömungsferse[C]\\nLaufgeschwindigkeit [CPASSIVE01]+2 %[C]\\nfür jeden Wind-Verteidiger-Mitspieler"
+description.it = "[CPASSIVE01]Tacco di corrente[C]\\nVelocità di movimento [CPASSIVE01]+2%[C]\\nper ogni compagno difensore Vento"
+description.pt = "[CPASSIVE01]Calcanhar da corrente[C]\\nVelocidade de movimento [CPASSIVE01]+2%[C]\\npara cada colega defesa de Vento"
+description.ja = "[CPASSIVE01]潮流のヒール[C]\\n風属性のDFの味方全員の移動速度[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]激流脚跟[C]\\n所有风属性的后卫的队友的移动速度[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]激流腳跟[C]\\n所有風屬性的後衛的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004040"
+hair = "#403351"
+face = "#AC8864"
+iris = ""
+skin = "#AC8864"

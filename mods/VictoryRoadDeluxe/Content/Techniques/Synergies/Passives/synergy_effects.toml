@@ -1,0 +1,118 @@
+type = "VRFW.Passive"
+schema = 1
+# The synergy effects the game shows but does not apply (Tables/synergy_build_effects.toml, the clones without effect
+# data): each passive is granted (grant = true) to every player on the pitch of a team whose equipped synergy with the
+# effect is active, at the level of the effect's value in that synergy (VRFW [[VRFW.SynergyEffect]], embedded below;
+# docs/framework/synergy.md section 11). A block's value_by_level turns the level into the amount: level n = n.
+# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
+
+# the team's build is Critical (0); his special moves' critical chance + the level, in points
+[[add]]
+id = "synergy_critical_chance"
+blocks = ["synergy_build_critical", "synergy_critical_chance_points"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.Build]]
+id = "synergy_build_critical"
+build = 0
+
+[[add.embed.VRFW.CriticalChance]]
+id = "synergy_critical_chance_points"
+percent = 1
+value_by_level = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "vrd_synergy_critical_chance"
+passive = "VictoryRoadDeluxe.synergy_critical_chance"
+
+# the team's build is Tension (3); the tension he earns + the level, in %
+[[add]]
+id = "synergy_tension_gain"
+blocks = ["synergy_build_tension", "synergy_tension_gain_percent"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.Build]]
+id = "synergy_build_tension"
+build = 3
+
+[[add.embed.VRFW.TensionGain]]
+id = "synergy_tension_gain_percent"
+percent = 1
+value_by_level = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "vrd_synergy_tension_gain"
+passive = "VictoryRoadDeluxe.synergy_tension_gain"
+
+# the team's build is Rough Play (4); his foul rate - the level, in %
+[[add]]
+id = "synergy_roughplay_fouls"
+blocks = ["synergy_build_rough_play", "synergy_foul_rate_down"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.Build]]
+id = "synergy_build_rough_play"
+build = 4
+
+[[add.embed.VRFW.GameEffect]]
+id = "synergy_foul_rate_down"
+effect = "foul_rate_down"
+percent = 1
+value_by_level = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "vrd_synergy_roughplay_fouls"
+passive = "VictoryRoadDeluxe.synergy_roughplay_fouls"
+
+# each foul he suffers: his team + the level in tension units
+[[add]]
+id = "synergy_fouled_tension"
+blocks = ["synergy_fouled", "synergy_fouled_tension_units"]
+grant = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[add.embed.VRFW.Trigger]]
+id = "synergy_fouled"
+on = "match:foul_suffered"
+by = "self"
+
+[[add.embed.VRFW.Tension]]
+id = "synergy_fouled_tension_units"
+units = 1
+value_by_level = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+team = "carrier"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "vrd_synergy_fouled_tension"
+passive = "VictoryRoadDeluxe.synergy_fouled_tension"

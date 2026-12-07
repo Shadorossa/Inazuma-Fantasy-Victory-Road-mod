@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "micco_chantelle"  # Micco Chantelle
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+whs01320 = 20  # RC Shot
+whs01430 = 38  # Celestial Smash
+whd00430 = 38  # Body Shield
+
+[[edit.cards]]
+id = "c11707010"  # FW/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 301, control = 248, technique = 203, pressure = 159, physical = 219, intelligence = 177, agility = 177, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11707010"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11707010_quick_hand"
+blocks = ["ievr_a_when_shot_start_by_self", "ievr_a_stack_max3_20s", "ievr_a_stat_self_kick_3", "ievr_a_card_c11707010"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11707010"
+passive = "c11707010_quick_hand"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11707010"
+passive = "signature_c11707010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11707010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Quick Hand[C]\\nOn shooting: kick [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Mano rápida[C]\\nAl tirar a puerta: tiro [CPASSIVE01]+3 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Main Rapide[C]\\nEn tirant au but : tir [CPASSIVE01]+3 %[C] pendant 20 s\\n(cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Flinke Hand[C]\\nBeim Torschuss: Schuss [CPASSIVE01]+3 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Mano Rapida[C]\\nQuando tira in porta: tiro [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Mão Rápida[C]\\nAo chutar ao gol: chute [CPASSIVE01]+3%[C] durante 20 s\\n(acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]速攻の手[C]\\nシュート時：キック[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]快手[C]\\n射门时：脚力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]快手[C]\\n射門時：腳力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707010"
+hair = "#303539"
+face = "#FFDCC9"
+iris = "#7F8488"
+skin = "#FFDCC9"

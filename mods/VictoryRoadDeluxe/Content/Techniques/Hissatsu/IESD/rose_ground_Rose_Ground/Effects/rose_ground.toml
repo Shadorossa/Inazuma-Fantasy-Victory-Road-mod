@@ -1,0 +1,23 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Rose Ground (Hissatsu/rose_ground.toml): ev62860240, Paisaje helado's ev62002400 with the
+# Inazuma Eleven SD Rose Ground look (171311600, clip 1311600), a frozen built asset beside this file listed in
+# `_frozen_assets.tsv` beside the files (family `rose_ground`) (scratch side: D:/agents/roseground/rose_ground_build.py and
+# make_object.py, owner-approved preview v7). Paisaje helado's clips and timing are kept; its ice is gone: no ice
+# floor, block, cracks or smoke, the snowflakes take the SD rose petals and the ice spikes the SD magenta spikes, the
+# other textures move to the SD colours. Added from the SD rose: rows of roses round the blocked player in every shot,
+# a trail of roses behind the spike front, a burst of roses where the spikes strike and roses swirling round the
+# blocked player as he comes down. Its particle file is its own (ev62860240.ptlb: Paisaje helado's with the renamed
+# textures).
+
+[[VRFW.Game.File]]
+folder = "ev62860240"
+game_path = "effect/event/ev62/ev62860240"
+
+# The event loads it in place of Paisaje helado's object.
+[[VRFW.EffectEventCommand]]
+event = "ev62_86024"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev62002400"]
+set = ["ev62002400", "common/effect/event/ev62/ev62860240/ev62860240.objbin"]

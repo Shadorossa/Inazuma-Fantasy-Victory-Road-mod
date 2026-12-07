@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11250060"  # Bash Lancer
+moves = [
+  { move = "whs01400", level = 13 },                        # Doom Spear
+  { move = "who00780", level = 20 },                        # Blast Mine
+  { move = "whs01410", level = 30 },                        # Doom Break
+  { move = "who00480", level = 38 },                        # Field of Force
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00280", level = 43 },                        # wks00280
+]
+
+[[edit.cards]]
+id = "c11250060"  # FW/MF · forest
+growth = "normal"
+stats = { kick = 370, control = 239, technique = 257, pressure = 198, physical = 180, intelligence = 211, agility = 171, freedom = 105 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11250060"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11250060_merciless_lance"
+blocks = ["ievr_a_count_victory_road_team_max4", "ievr_a_techniquepower_self_shoot_4", "ievr_a_card_c11250060"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11250060"
+passive = "c11250060_merciless_lance"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11250060"
+passive = "signature_c11250060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11250060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Merciless Lance[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (max 4)"
+description.es = "[CPASSIVE01]Lanza sin perdón[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Lance sans pitié[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 4)"
+description.de = "[CPASSIVE01]Gnadenlose Lanze[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Lancia senza pietà[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 4)"
+description.pt = "[CPASSIVE01]Lança Sem Piedade[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]無慈悲の槍[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]无情之枪[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]無情之槍[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250060"
+hair = "#77B2B0"
+face = "#C77454"
+iris = "#A40035"
+skin = "#C77454"

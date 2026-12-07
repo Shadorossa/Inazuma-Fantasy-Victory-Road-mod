@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "lilia_charmont"  # Lilia Charmont
+
+[edit.moves]
+whk00360 = 13  # Flower Power
+whk00040 = 20  # Shot Pocket
+whk00830 = 30  # Power Spike
+whk00870 = 38  # Snakebite
+
+[[edit.cards]]
+id = "c11110110"  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 196, control = 193, technique = 158, pressure = 221, physical = 279, intelligence = 203, agility = 265, freedom = 146 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11110110"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lilia Charmont: Guard of Honour
+[[edit.embed.add]]
+id = "c11110110_guard_of_honour"
+blocks = ["ievr_b_count_orchid_academy_team_max3", "ievr_b_techniquepower_self_catch_4", "ievr_b_card_c11110110"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11110110"
+passive = "c11110110_guard_of_honour"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11110110"
+passive = "signature_c11110110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11110110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Guard of Honour[C]\\nPer teammate from [CPASSIVE01]Orchid Academy[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Guardia de honor[C]\\nPor cada aliado de [CPASSIVE01]Academia Orchid[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Garde d'honneur[C]\\nPar allié d'[CPASSIVE01]Orchid[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Ehrengarde[C]\\nPro Mitspieler von [CPASSIVE01]Orchid Academy[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Guardia d'onore[C]\\nPer ogni alleato di [CPASSIVE01]Orchid Academy[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Guarda de honra[C]\\nPor cada aliado de [CPASSIVE01]Instituto Meiran[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]儀仗兵[C]\\nピッチ上の[CPASSIVE01]銘蘭学院[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]仪仗队[C]\\n场上每有1名[CPASSIVE01]铭兰学院[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]儀仗隊[C]\\n場上每有1名[CPASSIVE01]銘蘭學院[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110110"
+hair = "#CDAE9A"
+face = "#FFE4D3"
+iris = "#A3D8DC"
+skin = "#FFE4D3"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sienna_fairborn"  # Sienna Fairborn
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whs00360 = 20  # Dirt Ball
+whs02080 = 38  # Disaster Strike
+who00560 = 38  # Super Elastico
+
+[[edit.cards]]
+id = "c11700800"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 297, control = 240, technique = 204, pressure = 165, physical = 230, intelligence = 177, agility = 182, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700800"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11700800_digital_boomerang"
+blocks = ["ievr_a_count_trickster_team_max3", "ievr_a_techniquepower_self_shoot_4", "ievr_a_card_c11700800"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700800"
+passive = "c11700800_digital_boomerang"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11700800"
+passive = "signature_c11700800"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700800"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Digital Boomerang[C]\\nPer «Trickster» teammate on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Bumerán digital[C]\\nPor cada compañero «Ilusionista» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Boomerang Numérique[C]\\nPar coéquipier «Illusionniste» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Digitaler Bumerang[C]\\nPro «Trickser»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Boomerang Digitale[C]\\nPer ogni compagno «Illusionista» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Bumerangue Digital[C]\\nPor cada colega «Ilusionista» em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]デジタルブーメラン[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]数码回旋镖[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]數位迴力鏢[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700800"
+hair = "#937C8C"
+face = "#FEDACA"
+iris = "#D9A99D"
+skin = "#FFDACA"

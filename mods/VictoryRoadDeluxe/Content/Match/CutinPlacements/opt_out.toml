@@ -1,0 +1,13 @@
+type = "VRFW.Match.CutinPlacement"
+switch = "adaptive_cutins"
+# Cut-ins that keep playing at the centre spot (docs/framework/cutin-placement.md §1). Add an event that looks wrong
+# where its performer stands (its own goal or keeper props beside the real goal, effects at fixed positions), or a
+# technique whose event is shared. Empty until the in-game test names them.
+schema = 1
+
+[[add]]
+id = "adaptive_cutins_opt_out"
+# event names (`ev60_00810`); a name also covers its `_<variant>` events (`ev63_00070` covers `ev63_00070_1`)
+skip_events = []
+# technique keys (`whs01240`)
+skip_techniques = []

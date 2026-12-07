@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_009"  # index number 9, retail row c11500220
+template = "stan_proud"
+icon = "c11500220"
+row = "c91500220"
+voice = "none"
+
+[add.base_row]
+name_text = 0x519FE992
+short_name_text = 0x51AB491E
+upper_name_text = 0x622CF795
+model = "c11500220"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_009_card"
+from = "c01000010_5"
+rank = 3
+element = "mountain"
+position = "gk"
+sub_position = "gk"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500220"  # npc_face_009
+hair = "#D3D3D3"
+face = "#F1C4A6"
+iris = "#CD9981"
+skin = "#F2C5A6"
+zones = { face = "c11500220_face.png", hair = "c11500220_hair.png" }
+
+# Guard: own stats and own passive Gatekeeper (owner 2026-12-03): in his own half: his catch power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_009"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_009_card"
+growth = "normal"
+stats = { kick = 239, control = 216, technique = 155, pressure = 209, physical = 266, intelligence = 228, agility = 269, freedom = 139 }  # own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 pressure, -8 kick, -8 technique)
+
+[edit.passive]
+id = "gatekeeper"
+name.en = "Gatekeeper"
+name.es = "Guardián de la puerta"
+name.fr = "Gardien de la porte"
+name.de = "Torwächter"
+name.it = "Guardiano della porta"
+name.pt = "Guardião do portão"
+name.ja = "門番"
+name.zh_hans = "守门人"
+name.zh_hant = "守門人"
+icon = "VictoryRoadDeluxe.passive_catch_self_zone"
+when = "own_half"
+catch_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_009"
+tags = ["wall"]

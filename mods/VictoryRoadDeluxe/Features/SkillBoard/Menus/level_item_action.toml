@@ -1,0 +1,29 @@
+type = "VRFW.Menu"
+# The technique level items on the skill board: the row action of a move row uses the item that fits the move's grade
+# (Features/SkillBoard/Patches/victoryroaddeluxe_skill_board_menu/950_skill_board_level_items.lua).
+schema = 2
+
+[[add]]
+host = "VictoryRoadDeluxe.skill_board.row_action"
+id = "hissatsu_level_item"
+text = "VictoryRoadDeluxe.HissatsuLevelItemGuide"
+order = 100
+action = { lua = "VictoryRoadDeluxe.skill_board_level_item" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# The guide entry on a move row.
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HissatsuLevelItemGuide"
+text.en = "Level up"
+text.es = "Subir nivel"
+text.fr = "Améliorer"
+text.de = "Stufe erhöhen"
+text.it = "Potenzia"
+text.pt = "Subir nível"
+text.ja = "レベルアップ"
+text.zh_hans = "升级"
+text.zh_hant = "升級"

@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05021850"  # Wun Ell
+moves = [
+  { move = "who01050", level = 12 },                        # In-Line Stampede
+  { move = "whs02120", level = 23 },                        # Twin Sun Smash
+  { move = "whd00430", level = 38 },                        # Body Shield
+  { move = "whd01110", level = 56 },                        # Acrobotics
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wko00721", level = 20 },                        # wko00721
+]
+
+[[edit.cards]]
+id = "c05021850"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 138, control = 238, technique = 232, pressure = 194, physical = 189, intelligence = 198, agility = 193, freedom = 121 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05021850"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Wun Ell: Twin Sun
+[[edit.embed.add]]
+id = "c05021850_twin_sun"
+blocks = ["cs_stat_team_technique_5_perfect_cascade", "cs_card_c05021850"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05021850"
+passive = "c05021850_twin_sun"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "cs_stat_team_technique_5_perfect_cascade"
+value = 5
+mode = "percent"
+stats = ["technique"]
+target = "team"
+trait = "cs_trait_perfect_cascade"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05021850"
+passive = "signature_c05021850"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05021850"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Twin Sun[C]\\nTechnique [CPASSIVE01]+5%[C]\\nfor every teammate from [CPASSIVE01]Perfect Cascade[C]"
+description.es = "[CPASSIVE01]Sol gemelo[C]\\nTécnica [CPASSIVE01]+5 %[C] para cada aliado de [CPASSIVE01]Cascada Perfecta[C]"
+description.fr = "[CPASSIVE01]Soleil jumeau[C]\\nTechnique [CPASSIVE01]+5 %[C]\\npour chaque allié d'[CPASSIVE01]Équipe Excellence[C]"
+description.de = "[CPASSIVE01]Zwillingssonne[C]\\nTechnik [CPASSIVE01]+5 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Perfect Cascade[C]"
+description.it = "[CPASSIVE01]Sole gemello[C]\\nTecnica [CPASSIVE01]+5%[C] per ogni alleato di [CPASSIVE01]Squadra Perfetta[C]"
+description.pt = "[CPASSIVE01]Sol gêmeo[C]\\nTécnica [CPASSIVE01]+5%[C] para cada aliado de [CPASSIVE01]Cascata Magistral[C]"
+description.ja = "[CPASSIVE01]双子の太陽[C]\\n[CPASSIVE01]パーフェクト・カスケイド[C]の味方全員のテクニック[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]双子太阳[C]\\n所有[CPASSIVE01]完美病毒[C]的队友的技术[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]雙子太陽[C]\\n所有[CPASSIVE01]完美病毒[C]的隊友的技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021850"
+hair = "#9BB463"
+face = "#F7E6CC"
+iris = "#B69582"
+skin = "#F7E6CC"

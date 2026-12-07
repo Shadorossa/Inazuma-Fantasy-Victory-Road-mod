@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sheenai"  # Sheenai
+
+[edit.moves]
+whd01090 = 1  # Floral Fiesta
+who00860 = 30  # Seal Matrix
+who01070 = 38  # Decoy Deploy
+whd01040 = 53  # Asterocks
+
+[[edit.cards]]
+id = "c05023130"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 213, technique = 188, pressure = 203, physical = 189, intelligence = 273, agility = 220, freedom = 202 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023130"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05023130_steel_petal"
+blocks = ["cs_score_trailing", "cs_techniquepower_self_block_6", "cs_card_c05023130"]
+icon = "VictoryRoadDeluxe.passive_block_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023130"
+passive = "c05023130_steel_petal"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023130"
+passive = "signature_c05023130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steel Petal[C]\\nWhen losing: [CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Pétalo de acero[C]\\nSi va perdiendo: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Pétale d'acier[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Stahlblütenblatt[C]\\nBei Rückstand: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Petalo d'acciaio[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Pétala de aço[C]\\nSe estiver perdendo: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]鋼の花弁[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]钢铁花瓣[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]鋼鐵花瓣[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023130"
+hair = "#EACCCD"
+face = "#F8E6CC"
+iris = "#F8A18E"
+skin = "#F8E6CC"

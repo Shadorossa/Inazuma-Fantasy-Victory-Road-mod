@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ripley_swaydon"  # Ripley Swaydon
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+whd00550 = 20  # Snow Angel
+whd00790 = 30  # Ozone Flayer
+whd00530 = 38  # Perfect Tower
+
+[[edit.cards]]
+id = "c11706060"  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 213, control = 196, technique = 189, pressure = 209, physical = 266, intelligence = 254, agility = 190, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11706060"
+tags = ["acrobat", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11706060_snow_and_foam_angel"
+blocks = ["ievr_b_holder_acrobat_opponents", "ievr_b_techniquepower_self_block_6", "ievr_b_card_c11706060"]
+icon = "VictoryRoadDeluxe.passive_block_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11706060"
+passive = "c11706060_snow_and_foam_angel"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ievr_b_holder_acrobat_opponents"
+trait = "ievr_b_trait_acrobat"
+side = "opponents"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11706060"
+passive = "signature_c11706060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11706060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Snow and Foam Angel[C]\\nWhile a «Acrobat» opponent has the ball:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Ángel de nieve y espuma[C]\\nCuando un rival «Acróbata» tiene el balón:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Ange de neige et d'écume[C]\\nQuand un adversaire «Acrobate» a le ballon :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Engel aus Schnee und Gischt[C]\\nWenn ein «Akrobat»-Gegner den Ball hat:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Angelo di neve e schiuma[C]\\nQuando un avversario «Acrobata» ha palla:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Anjo de neve e espuma[C]\\nQuando um adversário «Acrobata» tem a bola:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]雪と泡の天使[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]雪与浪花之天使[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]雪與浪花之天使[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706060"
+hair = "#DFD5BC"
+face = "#C38C77"
+iris = "#99D985"
+skin = "#C38C77"

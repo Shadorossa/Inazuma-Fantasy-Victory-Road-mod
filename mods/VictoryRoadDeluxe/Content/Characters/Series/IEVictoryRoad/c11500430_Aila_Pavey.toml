@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "aila_pavey"  # Aila Pavey
+
+[edit.moves]
+who00470 = 13  # Water Veil
+whs00820 = 20  # Space Penguin
+who00200 = 30  # Heaven's Time
+whs01160 = 30  # The Tube
+
+[[edit.cards]]
+id = "c11500430"  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 298, control = 244, technique = 204, pressure = 162, physical = 217, intelligence = 174, agility = 181, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11500430"
+tags = ["mystic", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11500430_afternoon_spell"
+blocks = ["ievr_b_count_occult_society_team_max3", "ievr_b_movespeed_self_4", "ievr_b_card_c11500430"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11500430"
+passive = "c11500430_afternoon_spell"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11500430"
+passive = "signature_c11500430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11500430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Afternoon Spell[C]\\nPer teammate from [CPASSIVE01]Occult Society[C] on the pitch:\\nmove speed [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Hechizo de la tarde[C]\\nPor cada aliado de [CPASSIVE01]Club de ocultismo[C] en el campo:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Sortilège de l'après-midi[C]\\nPar allié d'[CPASSIVE01]Association occulte[C] sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Nachmittagszauber[C]\\nPro Mitspieler von [CPASSIVE01]Okkultclub[C] auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Incantesimo del pomeriggio[C]\\nPer ogni alleato di [CPASSIVE01]Club dell'occulto[C] in campo:\\nvelocità di movimento [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Feitiço da tarde[C]\\nPor cada aliado de [CPASSIVE01]Clube de Ocultismo[C] em campo:\\nvelocidade de movimento [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]午後の呪文[C]\\nピッチ上の[CPASSIVE01]オカルト研究会[C]の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]午后咒语[C]\\n场上每有1名[CPASSIVE01]超自然研究会[C]的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]午後咒語[C]\\n場上每有1名[CPASSIVE01]靈異研究會[C]的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500430"
+hair = "#322F41"
+face = "#F2D7C6"
+iris = "#656178"
+skin = "#F2D7C6"

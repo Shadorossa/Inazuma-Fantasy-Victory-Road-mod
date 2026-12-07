@@ -1,0 +1,34 @@
+type = "VRFW.Effect"
+schema = 1
+# Liebre blanca's cut-in (ev60_82940, LegendaryAd's NeuvasTecnicas): the opening's Triple Blizzard object ev60029500 is
+# swapped for its copy ev600295yz with seven textures cleared (textures/, transparent pictures), and the event ball is
+# hidden in c0020-c0040 (only the ball's ACTOR_VISIBLE commands; the character's are left alone).
+
+[[VRFW.EffectEventCommand]]
+args = ["ev60029500"]
+command = "CMD_799A1EBA"
+event = "ev60_82940"
+list = "eff"
+set = ["ev60029500", "common/effect/event/ev60/ev600295yz/ev600295yz.objbin"]
+
+[[VRFW.EffectEventCommand]]
+args = ["b000001_s00_p<VARIATION>", 1]
+command = "CMD_AFE3804D"
+cuts = ["c0020", "c0030", "c0040"]
+event = "ev60_82940"
+list = "evt"
+set = ["b000001_s00_p<VARIATION>", 0]
+
+[[VRFW.EffectRecolor]]
+copy = "ev600295yz"
+object = "ev60029500"
+textures = "none"
+
+[VRFW.EffectRecolor.images]
+ev60029500_01 = "textures/ev60029500_01.png"
+ev60029500_02 = "textures/ev60029500_02.png"
+ev60029500_05 = "textures/ev60029500_01.png"
+ev60029500_06 = "textures/ev60029500_06.png"
+ev60029500_08 = "textures/ev60029500_01.png"
+ev60029500_22 = "textures/ev60029500_02.png"
+ev60029500_29 = "textures/ev60029500_01.png"

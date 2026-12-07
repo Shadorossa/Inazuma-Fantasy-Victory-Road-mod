@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "william_kidd"  # William Kidd
+
+[edit.moves]
+who00530 = 1  # Wind God's Dance
+whs01640 = 19  # Flying Fish
+who00680 = 27  # Log Roll
+whs01610 = 30  # Sonic Shot
+
+[[edit.cards]]
+id = "c04001470"  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 165, control = 297, technique = 185, pressure = 189, physical = 182, intelligence = 250, agility = 155, freedom = 105 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001470"
+tags = ["speedster", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04001470_corsair_s_dart"
+blocks = ["go_when_dash_by_self", "go_stack_max3_20s", "go_techniquepower_self_dribble_3", "go_card_c04001470"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001470"
+passive = "c04001470_corsair_s_dart"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001470"
+passive = "signature_c04001470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Corsair's Dart[C]\\nOn sprinting: [CPASSIVE01]dribble[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Dardo del corsario[C]\\nAl esprintar: poder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Dard du corsaire[C]\\nEn sprintant :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Pfeil des Korsaren[C]\\nBeim Sprinten: [CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Dardo del corsaro[C]\\nQuando scatta: potenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Dardo do corsário[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]海賊の矢[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]海盗飞镖[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]海盜飛鏢[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001470"
+hair = "#458E95"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

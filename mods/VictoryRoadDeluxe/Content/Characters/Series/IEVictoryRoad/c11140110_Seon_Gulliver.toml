@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "seon_gulliver"  # Seon Gulliver
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+who00290 = 20  # Aurora Dribble
+who00220 = 30  # Dash Storm
+who00530 = 38  # Wind God's Dance
+
+[[edit.cards]]
+id = "c11140110"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 190, technique = 188, pressure = 213, physical = 269, intelligence = 250, agility = 197, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11140110"
+tags = ["speedster", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Seon Gulliver: Offshore Breeze
+[[edit.embed.add]]
+id = "c11140110_offshore_breeze"
+blocks = ["ievr_b_count_seagull_fc_team_max3", "ievr_b_stat_self_agility_4", "ievr_b_card_c11140110"]
+icon = "VictoryRoadDeluxe.passive_agility_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11140110"
+passive = "c11140110_offshore_breeze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11140110"
+passive = "signature_c11140110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11140110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Offshore Breeze[C]\\nPer teammate from [CPASSIVE01]Seagull FC[C] on the pitch:\\nagility [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Brisa de alta mar[C]\\nPor cada aliado de [CPASSIVE01]Gaviotas FC[C] en el campo:\\nagilidad [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Brise du large[C]\\nPar allié de [CPASSIVE01]FC Mouettes[C] sur le terrain :\\nagilité [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Brise auf hoher See[C]\\nPro Mitspieler von [CPASSIVE01]Seagull FC[C] auf dem Platz:\\nAgilität [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Brezza d'alto mare[C]\\nPer ogni alleato di [CPASSIVE01]Seagull FC[C] in campo:\\nagilità [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Brisa do alto mar[C]\\nPor cada aliado de [CPASSIVE01]Gaivota FC[C] em campo:\\nagilidade [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]沖の風[C]\\nピッチ上の[CPASSIVE01]海カモメサッカークラブ[C]の味方1人につき：\\nアジリティ[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]远洋微风[C]\\n场上每有1名[CPASSIVE01]海鸥足球俱乐部[C]的队友：敏捷[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]遠洋微風[C]\\n場上每有1名[CPASSIVE01]海鷗足球俱樂部[C]的隊友：敏捷[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140110"
+hair = "#D8D6E3"
+face = "#FDCBB2"
+iris = "#3D4B54"
+skin = "#FDCBB2"

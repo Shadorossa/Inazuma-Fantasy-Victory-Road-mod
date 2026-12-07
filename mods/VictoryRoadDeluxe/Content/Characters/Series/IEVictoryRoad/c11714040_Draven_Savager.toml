@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "draven_savager"  # Draven Savager
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whs01170 = 20  # Gunshot
+who00600 = 30  # Foul Offence 3
+whs00180 = 30  # Patriot Shot
+
+[[edit.cards]]
+id = "c11714040"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 286, control = 242, technique = 204, pressure = 173, physical = 221, intelligence = 181, agility = 184, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11714040"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11714040_lightning_strike"
+blocks = ["ievr_a_score_trailing", "ievr_a_techniquepower_self_shoot_10", "ievr_a_card_c11714040"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11714040"
+passive = "c11714040_lightning_strike"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11714040"
+passive = "signature_c11714040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11714040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lightning Strike[C]\\nWhen losing: [CPASSIVE01]shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Golpe de relámpago[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Coup d'éclair[C]\\nSi son équipe est menée : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Blitzschlag[C]\\nBei Rückstand: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Colpo di fulmine[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Golpe Relâmpago[C]\\nSe estiver perdendo: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]稲妻の一撃[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]闪电一击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]閃電一擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714040"
+hair = "#4B426F"
+face = "#C38C77"
+iris = "#F57D15"
+skin = "#C38C77"

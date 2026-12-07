@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "talon_lewis"  # Talon Lewis
+
+[edit.moves]
+whs10120 = 13  # Bahamut Crash
+whs00370 = 20  # Fire Rooster
+who00600 = 30  # Foul Offence 3
+whs00920 = 30  # Steeple Shot
+
+[[edit.cards]]
+id = "c11020090"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 336, control = 244, technique = 240, pressure = 198, physical = 207, intelligence = 219, agility = 171, freedom = 136 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11020090"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11020090_dragon_unleashed"
+blocks = ["ievr_b_count_go1_team_max3", "ievr_b_techniquepower_self_shoot_3", "ievr_b_card_c11020090"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11020090"
+passive = "c11020090_dragon_unleashed"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11020090"
+passive = "signature_c11020090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11020090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dragon Unleashed[C]\\nPer teammate of the GO saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] (max 3)"
+description.es = "[CPASSIVE01]Dragón desatado[C]\\nPor cada compañero de la saga GO en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Dragon déchaîné[C]\\nPar coéquipier de la saga GO sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Entfesselter Drache[C]\\nPro Mitspieler der Saga GO auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Drago scatenato[C]\\nPer ogni compagno della saga GO in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Dragão desencadeado[C]\\nPor cada colega da saga GO em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]解き放たれた竜[C]\\nピッチ上のGOシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]脱缰之龙[C]\\n场上每有1名GO系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]脫韁之龍[C]\\n場上每有1名GO系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020090"
+hair = "#62496E"
+face = "#FEE0D6"
+iris = "#815E98"
+skin = "#FEE0D6"

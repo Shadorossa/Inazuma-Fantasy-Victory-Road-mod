@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_425"  # index number 425, retail row c11500810
+template = "stan_proud"
+icon = "c11500810"
+gender = "female"
+row = "c91500810"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_50"
+short_name_text = "VictoryRoadDeluxe.chara_face_50"
+upper_name_text = "VictoryRoadDeluxe.chara_face_50"
+model = "c11500810"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_425_card"
+from = "c05028040"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500810"  # npc_face_425
+hair = "#281B25"
+face = "#FFCBB3"
+iris = ""
+skin = "#FFCBB3"
+zones = { face = "c11500810_face.png", hair = "c11500810_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_50"
+text.en = "South Cirrus (Past) L"
+text.es = "South Cirrus (pasado) L"
+text.fr = "Nagumohara (passé) L"
+text.de = "South Cirrus (früher) L"
+text.it = "South Cirrus (passato) L"
+text.pt = "Nagumohara (passado) L"
+text.ja = "[過去/かこ]の[南雲原/なぐもはら]Ｌ"
+text.zh_hans = "过去的南云原L"
+text.zh_hant = "過去的南雲原L"
+
+# South Cirrus Past L: own stats and own passive Cirrus Current (owner 2026-12-03): with a forest teammate: his dribble power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_425"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_425_card"
+growth = "normal"
+stats = { kick = 246, control = 271, technique = 250, pressure = 211, physical = 178, intelligence = 281, agility = 202, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 technique, +8 agility, -8 pressure, -8 physical)
+
+[edit.passive]
+id = "cirrus_current"
+name.en = "Cirrus Current"
+name.es = "Corriente Cirrus"
+name.fr = "Courant Cirrus"
+name.de = "Cirrus-Strömung"
+name.it = "Corrente Cirrus"
+name.pt = "Corrente Cirrus"
+name.ja = "シーラスの流れ"
+name.zh_hans = "卷云之流"
+name.zh_hant = "捲雲之流"
+icon = "VictoryRoadDeluxe.passive_dribble_self_present"
+when = "with:forest"
+dribble_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_425"
+tags = ["brain", "veteran"]

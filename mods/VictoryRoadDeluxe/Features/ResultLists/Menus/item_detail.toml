@@ -1,0 +1,80 @@
+type = "VRFW.Menu"
+# The reward page's item panel (team00_21_item_detail at the bottom, owner's variant C): the retail panel at its size,
+# the item's icon inside the blue bar on its left, the name beside it, and the grey zone below holding the item's
+# category (an own text node, filled by Patches/soccer_result_menu_item/100_result_lists.lua) over its description
+# (the game's balloon text, here in the grey zone: its balloon art moves out of the screen). Only on this page: the
+# other screens that show team00_21_item_detail keep the retail panel.
+schema = 2
+
+[[VRFW.MenuRedirect]]
+object = "team00_21_item_detail"
+to = "victoryroaddeluxe_result_item_detail"
+menus = ["soccer_result_menu"]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_result_item_detail"
+from = "team00_21_item_detail"
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm" } },
+]
+# the category line (style: white, left, 26 px; no default text)
+add = [
+    { block = "MenuTextSetting", parameter = "_text_cate01", values = [{ crc = "fs2_26_w_lc_2d2_001_nr" }] },
+]
+
+# Layout (local, y up; the bar is x -441..411, y 139..19; the grey zone y 19..-78)
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+from = "common/menu/102_team/team00/team00_21/team00_21.g4pkm"
+joint = "_pos_base01"
+recompute = true
+
+# the icon (and its shadow) at 112 inside the bar's left end, centred on the bar (the retail 184 rose above the bar)
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+joint = "_icon_item_dmy01"
+translate = [-436.0, 135.0, 0.0]
+scale = [112.0, 112.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+joint = "_icon_item_dmy02"
+translate = [-424.0, 123.0, 0.0]
+scale = [112.0, 112.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+joint = "_icon_item_town_dmy01"
+translate = [-458.0, 157.0, 0.0]
+scale = [156.0, 156.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+joint = "_icon_item_town_dmy02"
+translate = [-446.0, 145.0, 0.0]
+scale = [156.0, 156.0, 1.0]
+
+# the name beside the icon
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+joint = "_text_item01"
+translate = [-312.0, 75.0, 0.0]
+
+# the grey zone: the category line, then the description (the balloon text box; its balloon picture out of the screen)
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+joint = "_text_cate01"
+parent = "_pos_base01"
+translate = [-424.0, 14.0, 0.0]
+scale = [846.0, 30.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+joint = "_text_detail01"
+translate = [11.0, -31.0, 0.0]
+scale = [846.0, 58.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
+joint = "_flavor_balloon01"
+offset = [20000.0, 0.0, 0.0]

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jerome_knight"  # Jerome Knight
+
+[edit.moves]
+whs01510 = 13  # Bouncing Bomb
+who01010 = 20  # Swallow Counter
+whs01530 = 30  # Warhead
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c11708040"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 255, control = 240, technique = 248, pressure = 176, physical = 213, intelligence = 209, agility = 186, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11708040"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jerome Knight: Assault Rook
+[[edit.embed.add]]
+id = "c11708040_assault_rook"
+blocks = ["ievr_a_score_trailing", "ievr_a_techniquepower_self_long_shoot_10", "ievr_a_card_c11708040"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11708040"
+passive = "c11708040_assault_rook"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11708040"
+passive = "signature_c11708040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11708040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Assault Rook[C]\\nWhen losing: [CPASSIVE01]long shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Torre de asalto[C]\\nSi va perdiendo: poder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Tour d'Assaut[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Sturmturm[C]\\nBei Rückstand: [CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Torre d'Assalto[C]\\nSe è in svantaggio:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Torre de Assalto[C]\\nSe estiver perdendo: poder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]突撃のルーク[C]\\nビハインド中：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]突击之车[C]\\n落后时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]突擊之車[C]\\n落後時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11708040"
+hair = "#781824"
+face = "#D3A898"
+iris = "#543F42"
+skin = "#D3A898"

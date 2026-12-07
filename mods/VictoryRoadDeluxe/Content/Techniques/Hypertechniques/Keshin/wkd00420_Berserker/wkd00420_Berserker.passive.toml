@@ -1,0 +1,13 @@
+type = "VRFW.Passive"
+read_order = "SpiritPassives"
+if_option = "spirit_passives"
+schema = 1
+
+# Berserker
+[[VRFW.Spirit]]
+aura = "wkd00420"
+passive = "frenzy"
+
+[[add]]
+id = "frenzy"
+blocks = ["on_duel_lost", "stack_4", "reset_block_won_self", "power_block_5"]

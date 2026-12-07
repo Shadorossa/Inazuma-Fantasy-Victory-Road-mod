@@ -1,0 +1,21 @@
+type = "VRFW.Menu.Font"
+# The smaller styles of the level part («Nv.2») of the totem reel labels on «Habilidades» (owner 2026-12-07: «el nivel
+# x ponlo un poco más pequeño, solo esa parte del texto»): the game's text markup has no size tag, so the level is its
+# own text node ([passive.cells.level] of the Keshin graft) in one of these styles, each a copy of the label style of
+# the same place in [passive.cells.label] styles at 0.77 of its size (26 -> 20, 24 -> 18, 22 -> 17).
+schema = 1
+
+[[VRFW.Menu.FontFontStyle]]
+name = "fs_vrd_totem_level_26"
+like = "fs_26_w_lc_2d0_001"
+scale = 0.77
+
+[[VRFW.Menu.FontFontStyle]]
+name = "fs_vrd_totem_level_24"
+like = "fs_24_w_lc_2d0_001"
+scale = 0.77
+
+[[VRFW.Menu.FontFontStyle]]
+name = "fs_vrd_totem_level_22"
+like = "fs_22_w_lc_2d0_001_sclw"
+scale = 0.77

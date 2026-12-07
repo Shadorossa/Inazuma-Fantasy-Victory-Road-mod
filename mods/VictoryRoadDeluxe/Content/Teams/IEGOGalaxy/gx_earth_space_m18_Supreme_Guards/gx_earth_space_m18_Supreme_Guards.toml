@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Tacos de Acero (gx_11, 3DS team 86AD0266; template tm_cro_legend_GO3_01)
+[[add]]
+based_on = "tm_cro_legend_GO3_01"
+level = 94
+series = "GO3"
+kit = { home = "rt_slot_11v11_t1_kit", flip = true }  # Tactical Royal Kit worn with its away model: the closest Victory Road kit to the original Erg Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Supreme Guards", es = "Tacos de Acero", ja = "ガードスターズ" }
+short = { all = "Supreme Guards", es = "Tacos de Acero", ja = "ガードスターズ" }
+emblem = "VictoryRoadDeluxe.gx_earth_space_m18"
+
+[[add.member]]
+player = "c05027660"  # Mai Assamu
+number = 1
+moves = { whd01270 = 1, whd00470 = 1, who00440 = 1, whd01360 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c05027950"  # Mmor Pegg
+number = 2
+moves = { whd00740 = 1, who00670 = 1, whd00820 = 1, whd00870 = 1 }
+
+[[add.member]]
+player = "c04011180"  # Rocky McCanns
+number = 3
+moves = { whd00500 = 1, whd00060 = 1, whd00130 = 1 }
+
+[[add.member]]
+player = "c04004450"  # Gus Martin
+number = 4
+moves = { whd00020 = 1, who00710 = 1, whs02010 = 1 }
+
+[[add.member]]
+player = "c04002430"  # Daffyd Blayne
+number = 5
+moves = { whd00840 = 1, who01150 = 1, whd00010 = 1 }
+
+[[add.member]]
+player = "c04014790"  # Askel Blays
+number = 6
+moves = { whd00890 = 1, who00780 = 1, who00840 = 1, whd00910 = 1 }
+
+[[add.member]]
+player = "c04003230"  # Eljas Viisi
+number = 7
+moves = { whd00880 = 1, whs02460 = 1, who01190 = 1, whd00280 = 1 }
+
+[[add.member]]
+player = "c04003450"  # Chandler Blanc
+number = 8
+moves = { who00850 = 1, whd00870 = 1, who01240 = 1 }
+
+[[add.member]]
+player = "c04003640"  # Cole Ebony
+number = 9
+moves = { whd00880 = 1, whs01580 = 1, whd01070 = 1, who00990 = 1 }
+
+[[add.member]]
+player = "c04014450"  # Luna Reid
+number = 10
+moves = { who00710 = 1, whd01080 = 1, whs02600 = 1 }
+
+[[add.member]]
+player = "c04015120"  # Cloudy Forbes
+number = 11
+moves = { who00700 = 1, who00760 = 1, whd00740 = 1 }
+
+[[add.member]]
+player = "c04004090"  # Francis Tuffnot
+number = 12
+moves = { who00740 = 1, whs01130 = 1, whd00500 = 1, who01220 = 1 }
+
+[[add.member]]
+player = "c04014520"  # Donna Hooan
+number = 13
+moves = { who00720 = 1, whd00470 = 1, whd00900 = 1, who00440 = 1 }
+
+[[add.member]]
+player = "c04015040"  # Due Blackley
+number = 14
+moves = { whd00800 = 1, who00170 = 1, who00690 = 1 }
+
+[[add.member]]
+player = "c04012070"  # Frosty Patissier
+number = 15
+moves = { who00680 = 1, who00320 = 1, whd00750 = 1 }
+
+[[add.member]]
+player = "c05027890"  # Dijea Graffin
+number = 16
+moves = { who00320 = 1, whd00020 = 1, whd01000 = 1, whd01040 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "gx_earth_space_m18"
+card_moves = 4

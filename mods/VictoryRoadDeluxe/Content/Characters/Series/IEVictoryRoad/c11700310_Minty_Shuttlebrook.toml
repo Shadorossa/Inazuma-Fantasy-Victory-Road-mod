@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "minty_shuttlebrook"  # Minty Shuttlebrook
+
+[edit.moves]
+whd00100 = 13  # Sumo Stomp
+whs01290 = 20  # Slingshot
+whs02080 = 38  # Disaster Strike
+whd00430 = 38  # Body Shield
+
+[[edit.cards]]
+id = "c11700310"  # FW/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 292, control = 243, technique = 197, pressure = 162, physical = 238, intelligence = 174, agility = 181, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700310"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Minty Shuttlebrook: Shuttlecock Sling
+[[edit.embed.add]]
+id = "c11700310_shuttlecock_sling"
+blocks = ["ievr_a_when_goal_by_teammate", "ievr_a_by_mountain", "ievr_a_stack_max3_0s_per_half", "ievr_a_stat_self_kick_4", "ievr_a_card_c11700310"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700310"
+passive = "c11700310_shuttlecock_sling"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11700310"
+passive = "signature_c11700310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shuttlecock Sling[C]\\nWhen a Mountain teammate scores: kick [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Honda de volantes[C]\\nCuando un compañero de montaña marca: tiro [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Fronde de Volants[C]\\nQuand un coéquipier Montagne marque : tir [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Federball-Schleuder[C]\\nWenn ein Berg-Mitspieler ein Tor schießt:\\nSchuss [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Fionda di Volani[C]\\nQuando un compagno Montagna segna: tiro [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Funda de Petecas[C]\\nQuando um colega de Montanha marca: chute [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]シャトルの投石器[C]\\n山属性の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]羽毛球投石机[C]\\n山属性的队友进球时：脚力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]羽毛球投石機[C]\\n山屬性的隊友進球時：腳力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700310"
+hair = "#5A587F"
+face = "#FECBB8"
+iris = "#94D5D9"
+skin = "#FECBB8"

@@ -1,0 +1,10 @@
+type = "VRFW.Script"
+# Player cards («Ficha de jugador», docs/mods/victoryroaddeluxe-player-cards.md): the scout armed at each kick-off,
+# the cards a won match drops, kept in the slot store, and the cards whose player joined the club another way.
+# Memory: VRFW.character.owned_of_character (the club's players of a character), granted by the mod's own `memory`
+# permission in mod.toml (`allow` names only effects, save, flags).
+schema = 1
+
+[[add]]
+file = "player_cards.lua"
+allow = ["save"]

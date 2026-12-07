@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+# The two Pumpkin Devil cards have no gloves cell (gloves = keeper gloves, as in retail): the kit's clothes carry
+# Cross's own hand mesh (gloves_10: bare hands home, black gloves away).
+[[add]]
+id = "david_samford_halloween"  # David Samford (Pumpkin Devil kit)
+template = "c01000310"
+order = 77
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "royal_academy"  # Royal Academy (his team of origin)
+team_3 = "the_template_s_team_2"  # the template's team_2
+
+[add.new_model]
+id = "c90000180_model"
+from = "c01000310"  # model of c01000310
+order = 85
+[add.new_model.cells]
+clothes = "u120201_10"
+shoes = 0x8F55AC59
+head_mesh_path = "_face/90_CROSS/c90000310/c90000310.g4md"
+
+[[add.cards]]
+id = "david_samford_halloween_card"
+from = "c01000310"  # David Samford's first card (c01000310)
+order = 82
+element = "forest"
+position = "fw"
+sub_position = "mf"
+growth_pattern = 1
+moment_kit = "IECross.kit_pumpkin_devil"  # the Pumpkin Devil kit (Kits/pumpkin_devil.toml)
+
+[add.recruit]
+beside = "c01000310"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000180"  # david_samford_halloween
+id = "0xF09900B1"
+hair = "#C9E5D7"
+face = "#C6A272"
+iris = "#BF5D36"
+skin = "#C6A272"
+zones = { face = "c90000310_face.png", hair = "c90000310_hair.png" }
+
+# David Samford (Pumpkin Devil): Trick or Treat — each duel he wins: rival team tension -2 (max 3 per half)
+[[edit]]
+id = "VictoryRoadDeluxe.david_samford_halloween"
+
+[[edit.cards]]
+id = "david_samford_halloween_card"
+growth = "normal"
+stats = { kick = 284, control = 243, technique = 248, pressure = 219, physical = 130, intelligence = 227, agility = 169, freedom = 140 }  # own stats: David Samford's VRD stats (c01000310, total 1804) with the look's flavour: +8 pressure, +8 intelligence, -8 kick, -8 control (the trickster in the Pumpkin Devil kit)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "trick_or_treat"
+name.en = "Trick or Treat"
+name.es = "Truco o trato"
+name.fr = "Un bonbon ou un sort"
+name.de = "Süßes oder Saures"
+name.it = "Dolcetto o scherzetto"
+name.pt = "Doçura ou travessura"
+name.ja = "トリック・オア・トリート"
+name.zh_hans = "不给糖就捣蛋"
+name.zh_hant = "不給糖就搗蛋"
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+when = "duel_won"
+max = 3
+per_half = true
+tension = "-2"
+to = "carrier_opponent"
+
+# archetype tags: David Samford's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.david_samford_halloween"
+tags = ["striker"]

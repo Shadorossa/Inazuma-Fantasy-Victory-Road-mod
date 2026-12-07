@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "cognus_sention"  # Cognus Sention
+
+[edit.moves]
+who00020 = 13  # Flurry Dash
+whd00750 = 30  # Whirlpool
+who00530 = 38  # Wind God's Dance
+who00950 = 38  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c11180110"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 194, technique = 173, pressure = 197, physical = 270, intelligence = 231, agility = 200, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11180110"
+tags = ["speedster", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11180110_tunnel_between_two_winds"
+blocks = ["ievr_a_when_dash_by_self", "ievr_a_stack_max3_20s", "ievr_a_techniquepower_self_dribble_4", "ievr_a_card_c11180110"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11180110"
+passive = "c11180110_tunnel_between_two_winds"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11180110"
+passive = "signature_c11180110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11180110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tunnel Between Two Winds[C]\\nOn sprinting: [CPASSIVE01]dribble[C] power [CPASSIVE01]+4%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Túnel entre dos vientos[C]\\nAl esprintar: poder de [CPASSIVE01]regate[C] [CPASSIVE01]+4 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Tunnel entre deux vents[C]\\nEn sprintant :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Tunnel zwischen zwei Winden[C]\\nBeim Sprinten: [CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+4 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Tunnel tra due venti[C]\\nQuando scatta: potenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+4%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Túnel entre Dois Ventos[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]二つの風の間のトンネル[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]双风之间的隧道[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]雙風之間的隧道[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180110"
+hair = "#AEE6E5"
+face = "#FDC0A1"
+iris = "#0F3651"
+skin = "#FCC0A1"

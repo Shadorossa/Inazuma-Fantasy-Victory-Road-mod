@@ -1,0 +1,21 @@
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+# The Mammoth soul (aura type 3) of the Spirit slot: its SP at every level, its level-up cost group and its 6 reel
+# slots (fields: Framework/Schemas/souls.toml), and its menu loop: the menus' 3D preview plays the `menu_std01`
+# clip of its Galaxy pack (Menus/Loops/galaxy_aura_packs/galaxy_a000130.g4pk) on its model.
+
+[[add]]
+id = "wsk000130"  # Mammoth
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+sp = [110, 140, 170, 200, 230]
+level_costs = "medium"
+roulette = ["numbness_minus:3", "catch_up:2", "miss", "miss", "catch_up:2", "numbness_minus:1"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "a000130"
+model = "a000130"
+auras = ["wsk000130"]

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ming_chow"  # Ming Chow
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+who00500 = 30  # Heel Drop
+whs00870 = 38  # Triple Boost
+whd00610 = 38  # Racing Flame
+
+[[edit.cards]]
+id = "c11060090"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 270, control = 247, technique = 262, pressure = 193, physical = 204, intelligence = 234, agility = 171, freedom = 139 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11060090"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11060090_drive_that_pushes_the_team"
+blocks = ["ievr_a_when_goal_by_teammate", "ievr_a_by_anyone", "ievr_a_stack_max3_0s_per_half", "ievr_a_tension_1", "ievr_a_card_c11060090"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11060090"
+passive = "c11060090_drive_that_pushes_the_team"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11060090"
+passive = "signature_c11060090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11060090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Drive That Pushes the Team[C]\\nWhen a teammate scores: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Impulso que empuja al equipo[C]\\nCuando un compañero marca: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Élan qui pousse l'équipe[C]\\nQuand un coéquipier marque :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Schwung, der das Team antreibt[C]\\nWenn ein Mitspieler ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Slancio che spinge la squadra[C]\\nQuando un compagno segna:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Impulso que Empurra o Time[C]\\nQuando um colega marca: tensão do seu time [CPASSIVE01]+1[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]チームを押し上げる勢い[C]\\n味方のゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]推动全队的冲劲[C]\\n队友进球时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]推動全隊的衝勁[C]\\n隊友進球時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060090"
+hair = "#8D404D"
+face = "#F2C5A6"
+iris = "#5C5B63"
+skin = "#F2C5A6"

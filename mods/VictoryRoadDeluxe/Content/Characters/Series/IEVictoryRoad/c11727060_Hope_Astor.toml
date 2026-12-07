@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hope_astor"  # Hope Astor
+
+[edit.moves]
+who00720 = 13  # Dragster
+whs00050 = 20  # Inazuma-1
+whs00010 = 30  # Inazuma Drop
+who00220 = 30  # Dash Storm
+
+[[edit.cards]]
+id = "c11727060"  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 281, control = 240, technique = 219, pressure = 184, physical = 209, intelligence = 192, agility = 185, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11727060"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11727060_goal_that_ignites"
+blocks = ["ievr_a_when_goal_by_teammate", "ievr_a_by_anyone", "ievr_a_stack_max3_0s_per_half", "ievr_a_tension_1", "ievr_a_card_c11727060"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11727060"
+passive = "c11727060_goal_that_ignites"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11727060"
+passive = "signature_c11727060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11727060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Goal That Ignites[C]\\nWhen a teammate scores: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Gol que enciende[C]\\nCuando un compañero marca: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]But qui Enflamme[C]\\nQuand un coéquipier marque :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Tor, das zündet[C]\\nWenn ein Mitspieler ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Gol che Accende[C]\\nQuando un compagno segna:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Gol que Acende[C]\\nQuando um colega marca: tensão do seu time [CPASSIVE01]+1[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]火をつけるゴール[C]\\n味方のゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]点燃全场的进球[C]\\n队友进球时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]點燃全場的進球[C]\\n隊友進球時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11727060"
+hair = "#A9E0E5"
+face = "#FEDACA"
+iris = "#E87FA8"
+skin = "#FFDACA"

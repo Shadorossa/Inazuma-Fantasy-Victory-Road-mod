@@ -1,0 +1,500 @@
+type = "VRFW.Menu"
+# The skill board's player sets and role medal (graft victoryroaddeluxe_skill_board, parts/set_list.lua, parts/player_sets.lua,
+# parts/role_medal.lua; docs/plans/mods/victoryroaddeluxe-skill-board.md). The layers are CharacterReforged's skill table's:
+#   victoryroaddeluxe_player_sets_back   the blue backdrop over the board's left column while a list is open (cmn02_01)
+#   victoryroaddeluxe_player_sets_list   the list frame on the board base's _pos_cr_sslist01: the technique list frame (team08_01) without
+#       its list view, its row anchors 102 px apart, the sixth anchor split in two for the export and import buttons
+#   victoryroaddeluxe_player_sets_row   a list row: the technique list row (team08_02) 845 px wide with a square icon quad
+#   victoryroaddeluxe_player_sets_file_button   the export and import buttons: half a list row each, on the sixth anchor
+#   victoryroaddeluxe_player_sets_cell   the Builds screen's dock cells: the export button's half row (crest on its icon quad),
+#       two a row on rows 2-6 (_list0N and _list0N_right), 10 a page; row 1 is left to the player card above them
+#   victoryroaddeluxe_player_sets_build_plate   the Builds screen's 8 move plates: 6 moves, Spirit, Mix (their own copy of the board row's move
+#       plate, so the board rows' badge slots never hang on them; their own slots: move_badge_slots.toml), placed by the
+#       script over the detail window
+#   victoryroaddeluxe_player_sets_button   the «Player sets» button on the board base's _pos_btn_atc05 (the footer button's look)
+#   victoryroaddeluxe_role_medal   the coach / manager slot of the ability board (team13_05c), hung above the player card:
+#       it only shows the role the team slot gives (no focus, no picker; owner 2026-11-30)
+#   victoryroaddeluxe_skill_board_key_hint   the focused move row's three hints (the game's page change guide, its plate
+#       and words hidden); the R2 glyph sits on the footer button's own key slot
+#   victoryroaddeluxe_skill_board_skin_key   the card skin button's key glyph (the same guide object)
+#   victoryroaddeluxe_skill_board_skin_label   the card skin button's label (the same guide object)
+#   victoryroaddeluxe_skill_board_skin_card   the card skin button's small card in the look the player wears
+# The medal row (the medal, the card skin button's glyph, label and card) hangs on the large player card's
+# free attach point _pos_atc_free01 (its origin; no retail attach row uses it), so the engine carries it through the card's
+# open and L1 / R1 animations, as retail hangs a card's pieces on it ([[VRFW.MenuPatch]] attach below: the card's object in
+# this menu, whichever card layout gives it, gets a copy of its own with one attach row per piece).
+schema = 2
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+from = "common/menu/102_team/team08/team08_01/team08_01.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_pos_base01"
+translate = [130.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_pos_list_atc01"
+translate = [0.0, -329.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list00"
+translate = [0.0, 102.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list02"
+translate = [0.0, -102.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list03"
+translate = [0.0, -204.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list04"
+translate = [0.0, -306.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list05"
+translate = [0.0, -408.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list06"
+translate = [0.0, -510.0, 0.0]
+
+# The right column of the Builds screen's cells (two cells a row on rows 1-5), as _list06_right holds the import button.
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list01_right"
+parent = "_pos_list_atc01"
+translate = [428.0, -0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list02_right"
+parent = "_pos_list_atc01"
+translate = [428.0, -102.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list03_right"
+parent = "_pos_list_atc01"
+translate = [428.0, -204.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list04_right"
+parent = "_pos_list_atc01"
+translate = [428.0, -306.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list05_right"
+parent = "_pos_list_atc01"
+translate = [428.0, -408.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list06_right"
+parent = "_pos_list_atc01"
+translate = [428.0, -510.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list07"
+translate = [0.0, -612.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list08"
+translate = [0.0, -714.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list09"
+translate = [0.0, -816.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_list10"
+translate = [0.0, -918.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm"
+joint = "_text_list_empty01"
+translate = [217.0, -170.0, 0.0]
+scale = [340.0, 60.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+from = "common/menu/102_team/team08/team08_02/team08_02.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_list_base_xs01_on"
+translate = [-98.0, 52.0, 0.0]
+scale = [845.0, 104.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_list_base_xs01_off"
+translate = [-98.0, 52.0, 0.0]
+scale = [845.0, 104.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_list_base_xs01_ol"
+translate = [-98.0, 52.0, 0.0]
+scale = [845.0, 104.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_list_base_xs01_ok"
+translate = [-98.0, 52.0, 0.0]
+scale = [845.0, 104.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_icon_cmd_type_base01"
+translate = [42.0, 36.0, 0.0]
+scale = [72.0, 72.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_icon_sp_area_dmy01"
+translate = [46.0, 32.0, 0.0]
+scale = [64.0, 64.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_icon_sixth_dmy01"
+translate = [105.0, 6.0, 0.0]
+scale = [44.0, 44.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_text_list01_off"
+translate = [158.0, 44.0, 0.0]
+scale = [528.0, 88.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_text_list01_on"
+translate = [158.0, 44.0, 0.0]
+scale = [528.0, 88.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_icon_check01"
+translate = [694.0, 28.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm"
+joint = "_touch_list01"
+translate = [-89.0, 43.0, 0.0]
+scale = [857.0, 86.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+from = "common/menu/102_team/team08/team08_02/team08_02.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_list_base_xs01_on"
+translate = [-98.0, 52.0, 0.0]
+scale = [417.0, 104.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_list_base_xs01_off"
+translate = [-98.0, 52.0, 0.0]
+scale = [417.0, 104.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_list_base_xs01_ol"
+translate = [-98.0, 52.0, 0.0]
+scale = [417.0, 104.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_list_base_xs01_ok"
+translate = [-98.0, 52.0, 0.0]
+scale = [417.0, 104.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_icon_sp_area_dmy01"
+translate = [-49.0, 23.0, 0.0]
+scale = [46.0, 46.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_text_list01_off"
+translate = [22.0, 44.0, 0.0]
+scale = [277.0, 88.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_text_list01_on"
+translate = [22.0, 44.0, 0.0]
+scale = [277.0, 88.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_pos_atc_cur"
+translate = [-42.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm"
+joint = "_touch_list01"
+translate = [-89.0, 43.0, 0.0]
+scale = [399.0, 86.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/20_cmn/cmn02/victoryroaddeluxe_player_sets_back/victoryroaddeluxe_player_sets_back.g4pkm"
+from = "common/menu/20_cmn/cmn02/cmn02_01/cmn02_01.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/20_cmn/cmn02/victoryroaddeluxe_player_sets_back/victoryroaddeluxe_player_sets_back.g4pkm"
+joint = "_bg_black00"
+scale = [971.0, 1096.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team13/victoryroaddeluxe_role_medal/victoryroaddeluxe_role_medal.g4pkm"
+from = "common/menu/102_team/team13/team13_05c/team13_05c.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team13/victoryroaddeluxe_role_medal/victoryroaddeluxe_role_medal.g4pkm"
+joint = "_pos_atc_cur01"
+parent = "_pos_base01"
+translate = [-56.0, 0.0, 0.0]
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_role_medal", object = "victoryroaddeluxe_role_medal", count = 1, after = "victoryroaddeluxe_skill_board_move_panel_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_skill_board_move_panel_row" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_player_sets_button", object = "victoryroaddeluxe_skill_board_footer_button", count = 1, after = "victoryroaddeluxe_role_medal", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_role_medal" }] }
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_key_hint"
+from = "team00_40_change_page_guide"
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_skill_board_key_hint", object = "victoryroaddeluxe_skill_board_key_hint", count = 3, after = "victoryroaddeluxe_player_sets_button", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_button" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_skill_board_skin_key", object = "victoryroaddeluxe_skill_board_key_hint", count = 1, after = "victoryroaddeluxe_skill_board_key_hint", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_skill_board_key_hint" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_skill_board_skin_label", object = "victoryroaddeluxe_skill_board_key_hint", count = 1, after = "victoryroaddeluxe_skill_board_skin_key", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_skill_board_skin_key" }] }
+
+# The medal row on the large player card's free attach point (parts/role_medal.lua, key_hints.lua, card_skin_button.lua:
+# each piece's trace is its layer's name; the script turns it on and sets the piece's place on the card).
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+layer = "team00_01_chara_card"
+attach = [
+    { layer = "victoryroaddeluxe_role_medal", joint = "_pos_atc_free01" },
+    { layer = "victoryroaddeluxe_skill_board_skin_key", joint = "_pos_atc_free01" },
+    { layer = "victoryroaddeluxe_skill_board_skin_label", joint = "_pos_atc_free01" },
+    { layer = "victoryroaddeluxe_skill_board_skin_card", joint = "_pos_atc_free01" },
+]
+
+# The card skin button's small card (parts/card_skin_button.lua): a copy of the game's formation card, the player's card
+# in the look he wears, with no touch box and no cursor locator. The formation card, not the list card: only it hangs the
+# rarity frame effects (AttachEffect ega1400a_* / ega1450a_*: the Fabled look's frame), the list card has none.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_skill_board_skin_card"
+from = "team00_01_chara_card_for_soccer"
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+
+# The board's player card and the card skin button's small card are VRFW's card surface card_view (docs/framework/
+# card-layout.md): a mod's card layout gives them its card, as it gives the formation screens theirs.
+[[VRFW.MenuCardSurface]]
+name = "card_view"
+layers = ["team00_01_chara_card", "victoryroaddeluxe_skill_board_skin_card"]
+card = true
+menus = ["victoryroaddeluxe_skill_board_menu"]
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_skill_board_skin_card", object = "victoryroaddeluxe_skill_board_skin_card", count = 1, after = "victoryroaddeluxe_skill_board_skin_label", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_skill_board_skin_label" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_player_sets_back", object = "victoryroaddeluxe_player_sets_back", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_button", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_button" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_player_sets_list", object = "victoryroaddeluxe_player_sets_list", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_back", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_back" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_player_sets_row", object = "victoryroaddeluxe_player_sets_row", count = 6, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_list", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_list" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_player_sets_file_button", object = "victoryroaddeluxe_player_sets_file_button", count = 2, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_row" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_player_sets_cell", object = "victoryroaddeluxe_player_sets_file_button", count = 10, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_file_button", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_file_button" }] }
+
+# The Builds screen's move plate: its own copy of the board row's move plate (menu.toml), so the attach rows of the
+# board rows' badge slots never reach it.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_player_sets_build_plate"
+from = "soccer11_09_formation_chara_skill"
+remove_block = [
+    "CMenuAttachLocator",
+    "MenuCollisionSetting",
+]
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x8AE3CF4E }, values = { 2 = 999 } },  # the unlock level beside the padlock can be above 99
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_row_plate/victoryroaddeluxe_skill_board_row_plate.g4pkm" } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_player_sets_build_plate", object = "victoryroaddeluxe_player_sets_build_plate", count = 8, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_cell", groups = [{ group = "victoryroaddeluxe_skill_board_menu", flags = [0, 1, 1, 0, 1, 0], after = "victoryroaddeluxe_player_sets_cell" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+resources = [
+    "#/menu/20_cmn/cmn02/cmn02_01/cmn02_01.g4tx",
+    "#/menu/102_team/team08/team08_01/team08_01.g4tx",
+    "#/menu/200_icon/victoryroaddeluxe_player_sets/victoryroaddeluxe_player_sets.g4tx",  # the export and import icons (Features/PlayerSets/Images/player_set_icons)
+]
+
+
+# R2 runs the footer button («Train») from the board's rows, its footer button and the «Player sets» button (the keyboard
+# key is the game's own for CMD_FUNCR2); the button takes Enter, Back, L1 / R1 and the cursor keys of the focus graph (menu.toml).
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_commands = [
+    { layer = "soccer11_08_equip_list_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_footer_button" },
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_footer_button" },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_ENTER", command = "CMD_ENTER" },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_BACK", command = "CMD_BACK" },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK" },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_LEFT", command = "CMD_FCS_BACK" },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_UP", command = "CMD_FCS_MTX_UP" },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x7342DAD0 },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x2AFF2704 },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_footer_button" },
+]
+
+# The card skin key (VRFW's input action VRFW.CardSkin.Open: SELECT on a pad, K on the keyboard) opens the skin screen of
+# the shown player from every focus layer of the board (parts/card_skin_button.lua, [card_skin_button] open); a menu over
+# the board (the move picker, whose SELECT is its filter) has the input then, so the key is its own there.
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_commands = [
+    { layer = "soccer11_08_equip_list_item", input = "CMD_VRFW_CARD_SKIN", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_card_look" },
+    { layer = "cmn03_07_cmn_button_equip", input = "CMD_VRFW_CARD_SKIN", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_card_look" },
+    { layer = "victoryroaddeluxe_player_sets_button", input = "CMD_VRFW_CARD_SKIN", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.board_card_look" },
+]
+
+# The board base's frozen layout (cr_team05_01_skill) keeps CharacterReforged's list and button joints.
+[[VRFW.MenuObjectSet]]
+object = "victoryroaddeluxe_skill_board_base"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x77BFF165, 0x190C849B, 0xB7AB8317, 0] },  # victoryroaddeluxe_player_sets_list on _pos_cr_sslist01
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xBFA5428D, 0x907C352B, 0x7A49EB25, 0] },  # victoryroaddeluxe_player_sets_button on _pos_btn_atc05
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_player_sets_back"
+from = "cmn02_01_bluebg"
+keep_name = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn02/cmn02_01/cmn02_01.g4pkm" }, values = { 1 = "common/menu/20_cmn/cmn02/victoryroaddeluxe_player_sets_back/victoryroaddeluxe_player_sets_back.g4pkm" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/20_cmn/cmn02/cmn02_01/cmn02_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn02/victoryroaddeluxe_player_sets_back/victoryroaddeluxe_player_sets_back.g4pkm" } } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_player_sets_list"
+from = "team08_01_ability_list"
+keep_name = true
+remove_block = [
+    "CMenuListViewAbility",
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_01/team08_01.g4pkm" }, values = { 1 = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm" } },
+    # The frame's own attach row (a tab) becomes the first list row's. An attach row is [trace, node, layer, instance]:
+    # crc32 of victoryroaddeluxe_player_sets_row0 .. 5 and of the file buttons' traces, of _list01 .. _list06 / _list06_right, of the layers.
+    { parameter = "NullLayerName", match = { 1 = 0xC58C2211, 2 = 0x61605A5B, 3 = 0xB7B5EDE0, 4 = 0 }, values = { 1 = 0x163D9F84, 2 = 0x070F650A, 3 = 0x5E3AB1C9 } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team08/team08_01/team08_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_list/victoryroaddeluxe_player_sets_list.g4pkm" } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x613AAF12, 0x9E0634B0, 0x5E3AB1C9, 1], after = { parameter = "NullLayerName", match = { 1 = 0x163D9F84, 2 = 0x070F650A, 3 = 0x5E3AB1C9, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xF833FEA8, 0xE9010426, 0x5E3AB1C9, 2], after = { parameter = "NullLayerName", match = { 1 = 0x613AAF12, 2 = 0x9E0634B0, 3 = 0x5E3AB1C9, 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x8F34CE3E, 0x77659185, 0x5E3AB1C9, 3], after = { parameter = "NullLayerName", match = { 1 = 0xF833FEA8, 2 = 0xE9010426, 3 = 0x5E3AB1C9, 4 = 2 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x11505B9D, 0x0062A113, 0x5E3AB1C9, 4], after = { parameter = "NullLayerName", match = { 1 = 0x8F34CE3E, 2 = 0x77659185, 3 = 0x5E3AB1C9, 4 = 3 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x66576B0B, 0x996BF0A9, 0x5E3AB1C9, 5], after = { parameter = "NullLayerName", match = { 1 = 0x11505B9D, 2 = 0x0062A113, 3 = 0x5E3AB1C9, 4 = 4 } } },
+    # the export and import buttons over list row 6 (_list06) and right of it (_list06_right)
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x4154EDA3, 0x996BF0A9, 0x5FFDB3BD, 0], after = { parameter = "NullLayerName", match = { 1 = 0x66576B0B, 2 = 0x996BF0A9, 3 = 0x5E3AB1C9, 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x3653DD35, 0x56307A8E, 0x5FFDB3BD, 1], after = { parameter = "NullLayerName", match = { 1 = 0x4154EDA3, 2 = 0x996BF0A9, 3 = 0x5FFDB3BD, 4 = 0 } } },
+    # the Builds screen's cells: two a row on rows 2-6 (_list0N, _list0N_right; row 1 is left to the player card, owner 2026-11-29), victoryroaddeluxe_player_sets_cell0 .. 9
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x2A58A518, 0x9E0634B0, 0x38E4FCED, 0], after = { parameter = "NullLayerName", match = { 1 = 0x3653DD35, 2 = 0x56307A8E, 3 = 0x5FFDB3BD, 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x5D5F958E, 0xA27F5E9D, 0x38E4FCED, 1], after = { parameter = "NullLayerName", match = { 1 = 0x2A58A518, 2 = 0x9E0634B0, 3 = 0x38E4FCED, 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xC456C434, 0xE9010426, 0x38E4FCED, 2], after = { parameter = "NullLayerName", match = { 1 = 0x5D5F958E, 2 = 0xA27F5E9D, 3 = 0x38E4FCED, 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xB351F4A2, 0x04085529, 0x38E4FCED, 3], after = { parameter = "NullLayerName", match = { 1 = 0xC456C434, 2 = 0xE9010426, 3 = 0x38E4FCED, 4 = 2 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x2D356101, 0x77659185, 0x38E4FCED, 4], after = { parameter = "NullLayerName", match = { 1 = 0xB351F4A2, 2 = 0x04085529, 3 = 0x38E4FCED, 4 = 3 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x5A325197, 0xC1AF6BA7, 0x38E4FCED, 5], after = { parameter = "NullLayerName", match = { 1 = 0x2D356101, 2 = 0x77659185, 3 = 0x38E4FCED, 4 = 4 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xC33B002D, 0x0062A113, 0x38E4FCED, 6], after = { parameter = "NullLayerName", match = { 1 = 0x5A325197, 2 = 0xC1AF6BA7, 3 = 0x38E4FCED, 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xB43C30BB, 0x67D86013, 0x38E4FCED, 7], after = { parameter = "NullLayerName", match = { 1 = 0xC33B002D, 2 = 0x0062A113, 3 = 0x38E4FCED, 4 = 6 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x24832D2A, 0x996BF0A9, 0x38E4FCED, 8], after = { parameter = "NullLayerName", match = { 1 = 0xB43C30BB, 2 = 0x67D86013, 3 = 0x38E4FCED, 4 = 7 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x53841DBC, 0x56307A8E, 0x38E4FCED, 9], after = { parameter = "NullLayerName", match = { 1 = 0x24832D2A, 2 = 0x996BF0A9, 3 = 0x38E4FCED, 4 = 8 } } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_player_sets_row"
+from = "team08_02_ability_list_item"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_02/team08_02.g4pkm" }, values = { 1 = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_row/victoryroaddeluxe_player_sets_row.g4pkm" } },
+    # The text styles: focused fs_filter_passive01 (white), unfocused fs_28_k_lc_2d0_001_nr (grey).
+    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = 0xF95C4E77 } },
+    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = 0x79D8048A } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_player_sets_file_button"
+from = "team08_02_ability_list_item"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_02/team08_02.g4pkm" }, values = { 1 = "common/menu/102_team/team08/victoryroaddeluxe_player_sets_file_button/victoryroaddeluxe_player_sets_file_button.g4pkm" } },
+    # The text styles: focused fs_filter_passive01 (white), unfocused fs_28_k_lc_2d0_001_nr (grey).
+    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = 0xF95C4E77 } },
+    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = 0x79D8048A } },
+]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_role_medal"
+from = "team13_05c_effect_grid_director_manager_slot"
+keep_name = true
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team13/team13_05c/team13_05c.g4pkm" }, values = { 1 = "common/menu/102_team/team13/victoryroaddeluxe_role_medal/victoryroaddeluxe_role_medal.g4pkm" } },
+]
+add_block = [
+    { block = "MenuCollisionSetting", values = [0], after = "CMenuAttachLocator" },
+]
+add = [
+    { block = "MenuCollisionSetting", parameter = "_touch_sp01", values = [0, 1, 1] },
+    # the screen's cursor (cmn05_01_cursor) on _pos_atc_cur01 while the pointer is over the slot, as on the move rows
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xC57F6A8E, 0x10D35175, 0x88DFC83C, 0] },
+]

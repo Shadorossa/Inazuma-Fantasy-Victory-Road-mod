@@ -1,0 +1,10 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+# The cut-in of an aura used again: the first time a player starts an aura (keshin, totem, armour, Miximax...) in a
+# match its cut-in plays; his next starts of that same aura start at once with no cut-in, every effect kept
+# (docs/framework/transform-runtime.md section 1.6). Both teams, the CPU too. Owner 2026-12-05.
+schema = 2
+
+[rules]
+# the row «Hyper Moves: scene only once» of options.toml (on by default), read at each aura command
+skip_repeat_cut_in_option = "repeat_aura_cut_in"

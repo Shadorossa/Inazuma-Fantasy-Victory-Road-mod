@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "graye_earlnest"  # Graye Earlnest
+
+[edit.moves]
+whs00190 = 13  # Spiral Shot
+who00750 = 20  # Frosticle
+who00200 = 30  # Heaven's Time
+who00640 = 38  # Angel Ball
+
+[[edit.cards]]
+id = "c11716070"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 243, control = 242, technique = 240, pressure = 180, physical = 212, intelligence = 211, agility = 181, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11716070"
+tags = ["noble", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11716070_heart_of_the_game"
+blocks = ["ievr_b_holds_ball", "ievr_b_stat_team_technique_2", "ievr_b_card_c11716070"]
+icon = "VictoryRoadDeluxe.passive_technique_team_ball"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11716070"
+passive = "c11716070_heart_of_the_game"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11716070"
+passive = "signature_c11716070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11716070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Heart of the Game[C]\\nWith the ball: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Corazón del juego[C]\\nCon el balón: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Cœur du jeu[C]\\nAvec le ballon :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Herz des Spiels[C]\\nMit Ball: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cuore del gioco[C]\\nCon la palla: tecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Coração do jogo[C]\\nCom a bola: técnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]試合の心臓[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]比赛核心[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]比賽核心[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716070"
+hair = "#C8D1DA"
+face = "#FFDCC9"
+iris = "#E6B340"
+skin = "#FFDCC9"

@@ -1,0 +1,30 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+# The miximax of the Mix slot: any base fuses with any partner the player picked, takes the partner's hair, skin and
+# eye colours (the palette embedded in his character, recoloured at run time into the look slots the mod root serves: Content/Techniques/Hypertechniques/Miximax/miximax_look.toml) and one partner move.
+# A retail miximax row of that exact pair keeps its own look.
+schema = 2
+
+[miximax]
+free = true
+# the «create» row (Hissatsu/miximax_carriers.toml): never a retail pair, never a retail miximax form
+carriers = ["wmm_victoryroaddeluxe_create"]
+validity = "VictoryRoadDeluxe.Miximax.Validity"
+mix_table = "VictoryRoadDeluxe/MixSlot"
+# the form of a fused player is read from the running form context
+form_source = "FormContext"
+# a retail miximax row is offered only to its own base
+owner_only_rows = true
+
+[ability_list]
+hide = ["wmm_evt"]
+create = ["wmm_victoryroaddeluxe_create"]
+create_flag = "victoryroaddeluxe_mx_list_create"
+
+[[add]]
+id = "miximax"
+kind = "miximax"
+command = "wmm_evt"
+source = { partner = "any" }
+users = { anyone = true }
+look = { hair = "partner", skin = "partner", iris = "partner" }

@@ -1,0 +1,101 @@
+type = "VRFW.Character"
+schema = 3
+# Destin Billows in the South Cirrus school uniform (c11010012, the game's card 0x073A8B76) is a normal player of
+# Victory Road Deluxe (owner 2026-11-29): bank, office, card sources, random teams and team docks list him. Only the
+# player album leaves him out (`album_hidden`, docs/framework/card-filter.md §5.3): the story protagonist's card
+# (c11010010, 0xC19FE60C) is the album's Destin Billows.
+
+[[edit]]
+id = "c11010012"  # Destin Billows (South Cirrus uniform)
+album_hidden = true
+
+[edit.moves]
+who00830 = 1  # Fugue Wave
+whs01730 = 1  # Black Ash
+whd00020 = 1  # Killer Slide
+who10160 = 11  # Look! A Rice Ball
+
+[[edit.cards]]
+id = "c11010012"  # MF/FW · forest
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 289, control = 247, technique = 297, pressure = 194, physical = 193, intelligence = 248, agility = 165, freedom = 138 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11010012"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Destin Billows: The secret weapon (owner 2026-12-05): a substitute who comes on in the 2nd half (a half-time change
+# included) gets all parameters +10 %; starters and 1st-half substitutes get nothing.
+[[edit.embed.add]]
+id = "c11010012_the_secret_weapon"
+blocks = ["c11010012_entered_half_2", "c11010012_stats_10", "c11010012_card_signature"]
+icon = "VictoryRoadDeluxe.passive_all_stats_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11010012"
+passive = "c11010012_the_secret_weapon"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# he came on in the 2nd half (starters: half 1)
+[[edit.embed.VRFW.Entered]]
+id = "c11010012_entered_half_2"
+halves = [2]
+
+[[edit.embed.VRFW.Stat]]
+id = "c11010012_stats_10"
+value = 10
+mode = "percent"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c11010012_card_signature"
+passive = "signature_c11010012"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11010012"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]The secret weapon[C]\\nIf he comes on in the 2nd half: all parameters [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]El arma secreta[C]\\nSi entra en la 2.ª parte: todos los parámetros [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]L'arme secrète[C]\\nS'il entre en 2e mi-temps : tous les paramètres [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Die Geheimwaffe[C]\\nBei Einwechslung in der 2. Halbzeit: alle Werte [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]L'arma segreta[C]\\nSe entra nel 2° tempo: tutti i parametri [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]A arma secreta[C]\\nSe entrar na 2.ª parte: todos os parâmetros [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]秘密兵器[C]\\n後半から出場すると：全パラメータ[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]秘密武器[C]\\n下半场上场时：全部参数[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]秘密武器[C]\\n下半場上場時：全部參數[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010012"
+hair = "#52FBDE"
+face = "#FECBB8"
+iris = "#4A6C9C"
+skin = "#FECBB8"

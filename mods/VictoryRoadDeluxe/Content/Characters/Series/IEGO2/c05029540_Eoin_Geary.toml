@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "eoin_geary"  # Eoin Geary
+
+[edit.moves]
+whs01640 = 5  # Flying Fish
+whd00790 = 20  # Ozone Flayer
+whd00800 = 29  # Killer Whale
+whs01480 = 48  # Emperor Penguin 7
+
+[[edit.cards]]
+id = "c05029540"  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 279, control = 250, technique = 217, pressure = 189, physical = 163, intelligence = 205, agility = 205, freedom = 129 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05029540"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05029540_gust_s_technical_signature"
+blocks = ["cs_move_whs01480", "cs_techniquepower_self_10", "cs_card_c05029540"]
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05029540"
+passive = "c05029540_gust_s_technical_signature"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05029540"
+passive = "signature_c05029540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05029540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gust's Technical Signature[C]\\nPower of [CR]Emperor Penguin 7[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Firma técnica de ráfaga[C]\\nPoder de [CR]Pingüino emperador 7[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Signature technique de la rafale[C]\\nPuissance de [CR]Manchot empereur 7[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Technische Handschrift der Böe[C]\\nStärke von [CR]Kaiserpinguin VII[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Firma tecnica della raffica[C]\\nPotenza di [CR]Pinguino Imperatore Nº 7[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Assinatura técnica de rajada[C]\\nPoder de [CR]Pinguins Imperiais 7[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]疾風の技の署名[C]\\n[CR]皇帝ペンギン７[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]疾风的技术签名[C]\\n[CR]皇帝企鹅7[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]疾風的技術簽名[C]\\n[CR]皇帝企鵝7[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029540"
+hair = "#839EBC"
+face = "#FECA88"
+iris = "#005983"
+skin = "#FFCA88"

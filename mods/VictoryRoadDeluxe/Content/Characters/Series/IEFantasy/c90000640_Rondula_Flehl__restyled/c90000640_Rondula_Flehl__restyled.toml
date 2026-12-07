@@ -1,0 +1,50 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+# Rondula Flehl in the owner's new look (no gate team).
+# Owner 2026-12-01 (0.4.2). Stats, moves, element, own passive and tags are c06031720's (her first plain card and
+# VictoryRoadDeluxe file IEGOGalaxy/c06031720_Rondula_Flehl.toml); the head is her own (Model/, rigged from the owner's Rondula.glb by
+# `head_glb_roundtrip --rig tools/VictoryRoadDeluxe/head_rig/gates_042.toml`, docs/guides/head-rig.md; its built files are git-ignored; the Fantasy section's head folder chr/_face/90_FANTASY gives it its game path and head_mesh_path).
+
+[[add]]
+id = "rondula_flehl_restyled"
+template = "c06031720"
+body = "c06031720"
+team = "evt_belong_team_fantasy"  # a member of the Fantasy series (Content/Characters/Series/IEFantasy/series.toml)
+
+
+[[add.cards]]
+from = "c06031720"
+rank = 3
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 285, control = 254, technique = 286, pressure = 184, physical = 188, intelligence = 248, agility = 189, freedom = 138 }
+cells = { rogue_rarity = 4 }
+
+[add.cards.moves]  # technique id = level, in learn order
+who01260 = 5  # Jackknife
+who00200 = 30  # Heaven's Time
+who00380 = 38  # Aikido
+whs02140 = 39  # Holy Roller
+wso000180 = 20  # her spirit (aura slot)
+
+# c06031720's own passive and archetype tags (the same person, as Neil Turner's IE3 version)
+[[edit]]
+id = "VictoryRoadDeluxe.rondula_flehl_restyled"
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.rondula_flehl_restyled"
+tags = ["captain", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Character]]
+character = "VictoryRoadDeluxe.rondula_flehl_restyled"
+passive = "c06031720_quick_recharge"

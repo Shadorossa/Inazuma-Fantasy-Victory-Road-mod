@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "dennosuke_tokuni"  # Dennosuke Tokuni
+
+[edit.moves]
+whs01490 = 2  # Jumping Jack
+whs01750 = 15  # Dragon's Tail
+who00840 = 20  # Rising Dragon
+who00860 = 21  # Seal Matrix
+
+[[edit.cards]]
+id = "c05027220"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 204, technique = 205, pressure = 223, physical = 217, intelligence = 176, agility = 176, freedom = 162 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027220"
+tags = ["acrobat", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027220_rock_s_technical_signature"
+blocks = ["cs_move_who00840", "cs_techniquepower_self_10", "cs_card_c05027220"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027220"
+passive = "c05027220_rock_s_technical_signature"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "cs_move_who00840"
+moves = ["who00840"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027220"
+passive = "signature_c05027220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rock's Technical Signature[C]\\nPower of [CR]Rising Dragon[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Firma técnica de roca[C]\\nPoder de [CR]Dragón ascendente[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Signature technique du roc[C]\\nPuissance de [CR]Envol du dragon[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Technische Handschrift des Felsens[C]\\nStärke von [CR]Kupferdrache[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Firma tecnica della roccia[C]\\nPotenza di [CR]Dragone Sorgente[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Assinatura técnica da rocha[C]\\nPoder de [CR]Ascensão do Dragão[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]岩の技の署名[C]\\n[CR]昇り龍[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]岩石的技术签名[C]\\n[CR]升龙[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]岩石的技術簽名[C]\\n[CR]昇龍[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027220"
+hair = "#FFFFFF"
+face = "#FECA88"
+iris = ""
+skin = "#FFC988"

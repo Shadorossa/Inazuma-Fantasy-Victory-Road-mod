@@ -1,0 +1,106 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Melenudos LL (cs_08, 3DS team 8E9B78EC; template tm_cro_legend_GO2_01)
+[[add]]
+based_on = "tm_cro_legend_GO2_01"
+level = 112
+series = "GO2"
+kit = { home = "IE1_sengoku", flip = true }  # Shuriken Kit worn with its away model: the closest Victory Road kit to the original Kizoku no Wear (research/build/taisen_route_kits.tsv).
+formation = "f_albatross"  # F-Albatross (F-Albatros)
+roster = "exact"
+name = { all = "The Flowing Locks W", es = "Melenudos LL", ja = "ロングヘアーズＮ" }
+short = { all = "The Flowing Locks W", es = "Melenudos LL", ja = "ロングヘアーズＮ" }
+emblem = "VictoryRoadDeluxe.cs_hidden_m01"
+
+[[add.member]]
+player = "c04011440"  # Dreama Paris
+number = 1
+moves = { whd00890 = 1, whk00360 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04002850"  # Crateris Mercury
+number = 2
+moves = { whd00870 = 1, who00740 = 1, whd00750 = 1 }
+
+[[add.member]]
+player = "c02025590"  # Chloe Glazier
+number = 3
+moves = { whd00780 = 1, whd00280 = 1, who00940 = 1 }
+
+[[add.member]]
+player = "c04011550"  # Janice Queen
+number = 4
+moves = { whs00440 = 1 }
+
+[[add.member]]
+player = "c04014820"  # Alma Verchu
+number = 5
+moves = { whs01510 = 1, whd00780 = 1 }
+
+[[add.member]]
+player = "c05027530"  # Chomo Ba
+number = 6
+moves = { who00300 = 1, whs00790 = 1 }
+
+[[add.member]]
+player = "c05020070"  # Hairy
+number = 7
+moves = { who00040 = 1, whd00500 = 1 }
+
+[[add.member]]
+player = "c02025400"  # Olivia Baker
+number = 8
+moves = { who00740 = 1, whs00030 = 1 }
+
+[[add.member]]
+player = "c04001490"  # Dakkar Nemo
+number = 9
+moves = { whs01610 = 1, whd00800 = 1, who00790 = 1 }
+
+[[add.member]]
+player = "c04011360"  # Ada Vyper
+number = 10
+moves = { whs01510 = 1, who00730 = 1 }
+
+[[add.member]]
+player = "c03038710"  # Carmen Aria
+number = 11
+moves = { whs01490 = 1, who00760 = 1, whs01740 = 1 }
+
+[[add.member]]
+player = "c04013980"  # Tarquin Chatstone
+number = 12
+moves = { whd00720 = 1 }
+
+[[add.member]]
+player = "c04013770"  # Alicia Odde
+number = 13
+moves = { whd00720 = 1, whd00280 = 1 }
+
+[[add.member]]
+player = "c04012920"  # Sepia Bartletti
+number = 14
+moves = { who00530 = 1, whs01710 = 1 }
+
+[[add.member]]
+player = "c04010660"  # Narcisse Rotondo
+number = 15
+moves = { whs01610 = 1, whs01520 = 1 }
+
+[[add.member]]
+player = "c04013690"  # Bea Jou
+number = 16
+moves = { whs02060 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_hidden_m01"
+card_moves = 4

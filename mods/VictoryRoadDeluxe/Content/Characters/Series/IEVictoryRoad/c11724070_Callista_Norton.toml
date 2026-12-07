@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "callista_norton"  # Callista Norton
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whs00960 = 20  # Tiger Drive
+whs02080 = 38  # Disaster Strike
+who01030 = 38  # Sword of the King
+
+[[edit.cards]]
+id = "c11724070"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 285, control = 235, technique = 211, pressure = 184, physical = 230, intelligence = 188, agility = 192, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11724070"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11724070_tiger_boomerang"
+blocks = ["ievr_b_move_who00760_whs00960", "ievr_b_techniquepower_self_10", "ievr_b_card_c11724070"]
+icon = "VictoryRoadDeluxe.passive_mountain_self"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11724070"
+passive = "c11724070_tiger_boomerang"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ievr_b_move_who00760_whs00960"
+moves = ["who00760", "whs00960"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11724070"
+passive = "signature_c11724070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11724070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tiger Boomerang[C]\\nPower of [CR]Boomerang Bluff[C] and [CR]Tiger Drive[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Bumerán de tigre[C]\\nPoder de [CR]Finta bumerán[C] y [CR]Remate del tigre[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Boomerang du tigre[C]\\nPuissance de [CR]Feinte du boomerang[C] et [CR]Frappe du tigre[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Tiger-Bumerang[C]\\nStärke von [CR]Bumerang-Lupfer[C] und [CR]Jadetiger[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Boomerang della tigre[C]\\nPotenza di [CR]Finta Boomerang[C] e [CR]Ruggito della Tigre[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Bumerangue do tigre[C]\\nPoder de [CR]Drible Bumerangue[C] e [CR]Ataque do Tigre[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]虎のブーメラン[C]\\n[CR]ブーメランフェイント[C]と[CR]タイガードライブ[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]猛虎回旋镖[C]\\n[CR]虚晃回旋镖[C]和[CR]猛虎驱动[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]猛虎迴旋鏢[C]\\n[CR]迴力穿越[C]和[CR]猛虎勁馳[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724070"
+hair = "#DBD9E7"
+face = "#FEE0D6"
+iris = "#993C61"
+skin = "#FEE0D6"

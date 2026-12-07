@@ -1,0 +1,15 @@
+type = "VRFW.Effect"
+schema = 1
+# The golden ball's look (golden_ball.toml): the ball itself painted gold, from the punch until a player of the side
+# takes it. No aura effect and no glow (owner 2026-12-05: «el balón pintado de dorado, no aura»).
+# The tint's colour multiplies the shaded ball (chr_toon_effstatus.pfxo: out = shaded * charaStatusColor + glow), so
+# the white panels turn gold and the black ones stay black. Light is linear: the colour is above 1 so the lit white
+# comes out a bright gold (the first [1, 0.82, 0.25] read olive), the blue stays low so it reads gold, not cream.
+# The glow (rim) keys are 0: no blob round the ball. Copy of the game's ball tint ball_aura_out15_01 (its fade-out).
+# Keys: [time, r, g, b, a].
+
+[[VRFW.EffectRecolor]]
+aura = "ball_aura_out15_01"
+copy = "ball_aura_golden_ball"
+color = [[0.0, 1.8, 1.05, 0.12, 0.0]]
+rim = [[0.0, 0.0, 0.0, 0.0, 0.0]]

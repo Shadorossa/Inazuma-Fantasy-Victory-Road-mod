@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_19"  # sheet number 19, head c07190010
+template = "stan_proud"
+row = "c07190010"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_19"
+short_name_text = "VictoryRoadDeluxe.chara_face_19_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_19_upper"
+model = 0xA51A23FF
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_19_card"
+from = "c05028040"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07190010"  # face_19
+hair = "#4B3C35"
+face = "#FDC7A1"
+iris = ""
+skin = "#FDC7A1"
+zones = { face = "c07190010_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_19"
+text.en = "Basil Thornton"
+text.es = "Basil Thornton"
+text.fr = "Basil Thornton"
+text.de = "Basil Thornton"
+text.it = "Basil Thornton"
+text.pt = "Basil Thornton"
+text.ja = "[青木/あおき] [蒼/そう]"
+text.zh_hans = "青木 苍"
+text.zh_hant = "青木 蒼"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_19_short"
+text.en = "Basil"
+text.es = "Basil"
+text.fr = "Basil"
+text.de = "Basil"
+text.it = "Basil"
+text.pt = "Basil"
+text.ja = "[青木/あおき]"
+text.zh_hans = "青木"
+text.zh_hant = "青木"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_19_upper"
+text.en = "BASIL"
+text.es = "BASIL"
+text.fr = "BASIL"
+text.de = "BASIL"
+text.it = "BASIL"
+text.pt = "BASIL"
+text.ja = "AOKI"
+text.zh_hans = "AOKI"
+text.zh_hant = "AOKI"
+
+# Basil Thornton: own stats and own passive Thorn Weave (owner 2026-12-03): in the opponent's half: his dribble power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_19"
+
+[[edit.cards]]
+id = "unused_faces_face_19_card"
+growth = "normal"
+stats = { kick = 246, control = 279, technique = 250, pressure = 211, physical = 178, intelligence = 281, agility = 194, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 technique, +8 control, -8 pressure, -8 physical)
+
+[edit.passive]
+id = "thorn_weave"
+name.en = "Thorn Weave"
+name.es = "Trenza de espinas"
+name.fr = "Tresse d'épines"
+name.de = "Dornengeflecht"
+name.it = "Intreccio di spine"
+name.pt = "Trança de espinhos"
+name.ja = "茨の編み目"
+name.zh_hans = "荆棘编织"
+name.zh_hant = "荊棘編織"
+icon = "VictoryRoadDeluxe.passive_dribble_self_ball"
+when = "opponent_half"
+dribble_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_19"
+tags = ["trickster"]

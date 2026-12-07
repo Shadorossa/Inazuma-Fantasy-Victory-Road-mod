@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "stuart_st_john"  # Stuart St John
+
+[edit.moves]
+whd00720 = 17  # Mystifying Mist
+who01060 = 30  # Easy Breezy Kid
+whd00250 = 30  # Clone Defence
+who00690 = 35  # Big Ball Trick
+
+[[edit.cards]]
+id = "c04001340"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 104, control = 220, technique = 194, pressure = 182, physical = 269, intelligence = 217, agility = 221, freedom = 103 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001340"
+tags = ["trickster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Stuart St.
+[[edit.embed.add]]
+id = "c04001340_fan_defence"
+blocks = ["go_techniquepower_team_block_2_wall", "go_card_c04001340"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001340"
+passive = "c04001340_fan_defence"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "go_techniquepower_team_block_2_wall"
+value = 2
+kinds = ["block"]
+target = "team"
+trait = "go_trait_wall"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001340"
+passive = "signature_c04001340"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001340"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fan Defence[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for every «Wall» teammate"
+description.es = "[CPASSIVE01]Defensa en abanico[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para cada compañero «Muro»"
+description.fr = "[CPASSIVE01]Défense en éventail[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C]\\npour chaque coéquipier «Mur»"
+description.de = "[CPASSIVE01]Fächerabwehr[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für jeden «Mauer»-Mitspieler"
+description.it = "[CPASSIVE01]Difesa a ventaglio[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per ogni compagno «Muro»"
+description.pt = "[CPASSIVE01]Defesa em leque[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para cada colega «Muralha»"
+description.ja = "[CPASSIVE01]扇形の守備[C]\\n「壁」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]扇形防守[C]\\n所有「铁壁」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]扇形防守[C]\\n所有「鐵壁」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001340"
+hair = "#BCAD72"
+face = "#F8C89A"
+iris = "#010302"
+skin = "#ECB990"

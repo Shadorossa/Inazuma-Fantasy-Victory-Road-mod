@@ -1,0 +1,40 @@
+type = "VRFW.Menu"
+if_mod = "BasicQOL"
+# The «Estadio local» block of «Plantilla de equipo» (owner 2026-12-06, as FootballReforged had it): a copy of the
+# FORMACIÓN box (team00_12_formation_style: title, dark box, gold text, focus frame, pointer zone, cursor locator),
+# placed right above FORMACIÓN and as wide as FORMACIÓN plus CONF. DE EQUIPO by Basic QOL's dock panel
+# (BasicQOL.add_dock_button spec.twin, spec.span). The Lua
+# (Patches/soccer_team_dock_menu/300_home_stadium.lua) puts the VS screen's stadium title in the title slot and the
+# team's stadium name in the box, and opens the stadium selector on Enter. Only with Basic QOL (it places the block);
+# without it the dock list row «Estadio local» stays.
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "home_stadium_dock_button"
+from = "team00_12_formation_style"
+
+# 0x3A06AC3D: the focus group «button» of the dock's own buttons.
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+add_layer = { name = "home_stadium_dock_button", object = "home_stadium_dock_button", count = 1, after = "team00_12_formation_style", groups = [{ group = "soccer_team_dock_menu", flags = [0, 1, 0, 0, 1, 0], after = "team00_12_formation_style" }], focus = { info = [0x3A06AC3D, 0, 0] } }
+resources = ["#/menu/107_vs/vs01/vs01_21/<LG>/vs01_21.g4tx"]
+
+# The rows of the FORMACIÓN box it copies, the four directions taken over by the dock panel (Basic QOL's dock button
+# rows). 0xF4DBDF21 is the retail rows' empty second argument; 0x88C8AE03 with 0x7A67E768 / 0xB4CA7514 is the retail
+# change of dock (L1 / R1); 0xD7CD41C5, 0xFB83B0B4, 0xDCB1DFE6 the retail FUNC1 / FUNC3 / FUNC4 functions of the dock.
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+add_commands = [
+    { layer = "home_stadium_dock_button", input = "CMD_ENTER", command = "CMD_ENTER", arg = 0xF4DBDF21, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "basicqol_dock_button_left", arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "basicqol_dock_button_right", arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_UP", command = "CMD_FUNCTION", arg = "basicqol_dock_button_up", arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "basicqol_dock_button_down", arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x88C8AE03, arg2 = 0x7A67E768, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x88C8AE03, arg2 = 0xB4CA7514, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 0xD7CD41C5, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xFB83B0B4, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0xDCB1DFE6, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", arg = 0xF4DBDF21, arg2 = 0xF4DBDF21, flag = 1 },
+    { layer = "home_stadium_dock_button", input = "CMD_BACK", command = "CMD_BACK", arg = 0xF4DBDF21, arg2 = 0xF4DBDF21, flag = 1 },
+]

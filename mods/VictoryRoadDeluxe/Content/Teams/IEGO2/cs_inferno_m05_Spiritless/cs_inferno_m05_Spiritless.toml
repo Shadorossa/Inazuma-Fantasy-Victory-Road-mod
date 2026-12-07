@@ -1,0 +1,90 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Desespiritizados (cs_02, 3DS team 727EDAF3; template tm_cro_legend_GO2_01)
+[[add]]
+based_on = "tm_cro_legend_GO2_01"
+level = 74
+series = "GO2"
+kit = { home = "ie2_rika_l06_home", flip = true }  # Southern Claw Kit worn with its away model: the closest Victory Road kit to the original Daichi no Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Spiritless", es = "Desespiritizados", ja = "ノーアバターズ" }
+short = { all = "Spiritless", es = "Desespiritizados", ja = "ノーアバターズ" }
+emblem = "VictoryRoadDeluxe.cs_inferno_m05"
+
+[[add.member]]
+player = "c04012590"  # Rufus Brunt
+number = 1
+moves = { whk01080 = 1, whk01000 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04013550"  # Pepe Bell
+number = 2
+moves = { whd00010 = 1, whd00720 = 1 }
+
+[[add.member]]
+player = "c04014360"  # Jon Gleur
+number = 3
+moves = { whd00890 = 1, whd00720 = 1 }
+
+[[add.member]]
+player = "c04010240"  # Siarti Tivi
+number = 4
+moves = { whd00890 = 1 }
+
+[[add.member]]
+player = "c04010710"  # Roland Netland
+number = 5
+moves = { who00170 = 1 }
+
+[[add.member]]
+player = "c04010150"  # Soren Uphigh
+number = 6
+moves = { who00720 = 1 }
+
+[[add.member]]
+player = "c03037930"  # Phil Harmonic
+number = 7
+moves = { who00140 = 1, whd00770 = 1, who00690 = 1 }
+
+[[add.member]]
+player = "c05027670"  # Yuki Oolong
+number = 8
+moves = { who00300 = 1 }
+
+[[add.member]]
+player = "c04012230"  # Ted Ledd
+number = 9
+moves = { whs01560 = 1, whs01510 = 1, who00680 = 1 }
+
+[[add.member]]
+player = "c05027220"  # Dennosuke Tokuni
+number = 10
+moves = { whs01490 = 1, whs01750 = 1, who00860 = 1 }
+
+[[add.member]]
+player = "c04014880"  # Len Grayves
+number = 11
+moves = { whs01640 = 1, whs01560 = 1 }
+
+[[add.member]]
+player = "c04010580"  # Otto Legge
+number = 12
+moves = { whk01080 = 1, whk00750 = 1 }
+
+[[add.member]]
+player = "c04010890"  # Kitty Spinster
+number = 13
+moves = { whs01490 = 1, whd00780 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_inferno_m05"
+card_moves = 4

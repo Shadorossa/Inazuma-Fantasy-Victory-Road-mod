@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "dandy"  # Dandy
+
+[edit.moves]
+who01040 = 11  # Format Disk
+whs01470 = 18  # Doomsword Slash
+who00670 = 36  # Pyrokinetic
+whd01040 = 52  # Asterocks
+
+[[edit.cards]]
+id = "c05024870"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 244, technique = 275, pressure = 228, physical = 194, intelligence = 261, agility = 193, freedom = 125 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05024870"
+tags = ["trickster", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05024870_free_footed_dandy"
+blocks = ["cs_techniquepower_team_dribble_2", "cs_card_c05024870"]
+icon = "VictoryRoadDeluxe.passive_dribble_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05024870"
+passive = "c05024870_free_footed_dandy"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05024870"
+passive = "signature_c05024870"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05024870"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Free-Footed Dandy[C]\\n[CPASSIVE01]Dribble[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Dandi de los pies sueltos[C]\\nPoder de [CPASSIVE01]regate[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Dandy aux pieds légers[C]\\nPuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Leichtfüßiger Dandy[C]\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Dandy dai piedi liberi[C]\\nPotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Dândi de pés soltos[C]\\nPoder de [CPASSIVE01]drible[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]軽やかな足のダンディ[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]步履轻盈的花花公子[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]步履輕盈的花花公子[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024870"
+hair = "#E5D3AF"
+face = "#F8C89A"
+iris = "#FF7C06"
+skin = "#F8C89A"

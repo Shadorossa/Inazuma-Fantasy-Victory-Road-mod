@@ -1,0 +1,11 @@
+type = "VRFW.Match.ShotPace"
+# Faster unblockable shots (row faster_unblockable_shots, docs/framework/shot-pace.md): in the shoot zone, the slow
+# motion of a shot (either team's) that no defender can block runs faster, still slow; the speed is the
+# [config.shot_pace] table of options.toml. The shot readout (AT / KP) shows as in the game.
+schema = 1
+
+[[add]]
+id = "unblockable_shot"
+shots = "unblockable"
+option = "faster_unblockable_shots"
+tunables = "shot_pace"

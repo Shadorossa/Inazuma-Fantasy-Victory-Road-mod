@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c06039270"  # Globulus Ava
+
+[edit.moves]
+whd01040 = 1  # Asterocks
+whd01290 = 23  # Warsaw
+who01290 = 30  # Psi Arrow
+whd01360 = 54  # Judgment Ray
+
+[[edit.cards]]
+id = "c06039270"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 211, control = 198, technique = 177, pressure = 232, physical = 224, intelligence = 288, agility = 231, freedom = 170 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039270"
+tags = ["wall", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Globulus Ava: Star Rock
+[[edit.embed.add]]
+id = "c06039270_star_rock"
+blocks = ["gx_ares_techniquepower_team_block_3_fire_df", "gx_ares_card_c06039270"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06039270"
+passive = "c06039270_star_rock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06039270"
+passive = "signature_c06039270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06039270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Star Rock[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+3%[C] for every Fire DF teammate"
+description.es = "[CPASSIVE01]Roca estelar[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C]\\npara cada compañero defensa de fuego"
+description.fr = "[CPASSIVE01]Roche stellaire[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier défenseur Feu"
+description.de = "[CPASSIVE01]Sternenfels[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Feuer-Verteidiger-Mitspieler"
+description.it = "[CPASSIVE01]Roccia stellare[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C]\\nper ogni compagno difensore Fuoco"
+description.pt = "[CPASSIVE01]Rocha estelar[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C]\\npara cada colega defesa de Fogo"
+description.ja = "[CPASSIVE01]星の岩[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]星辰岩[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]星辰岩[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039270"
+hair = "#678772"
+face = "#AC8864"
+iris = "#2B4531"
+skin = "#AC8864"

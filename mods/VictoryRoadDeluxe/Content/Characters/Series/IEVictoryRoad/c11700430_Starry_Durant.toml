@@ -1,0 +1,97 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "starry_durant"  # Starry Durant
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whd01000 = 20  # Tesla Coil
+whd00900 = 30  # Mystic Mist
+whd00710 = 38  # Duskfall
+
+[[edit.cards]]
+id = "c11700430"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 192, technique = 192, pressure = 225, physical = 273, intelligence = 265, agility = 198, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700430"
+tags = ["mystic", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Starry Durant: Stardust
+[[edit.embed.add]]
+id = "c11700430_stardust"
+blocks = ["ievr_b_present_brain_team", "ievr_b_move_whd00900", "ievr_b_techniquepower_self_15", "ievr_b_card_c11700430"]
+icon = "VictoryRoadDeluxe.passive_forest_self_present"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700430"
+passive = "c11700430_stardust"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ievr_b_present_brain_team"
+trait = "ievr_b_trait_brain"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.Move]]
+id = "ievr_b_move_whd00900"
+moves = ["whd00900"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700430"
+passive = "signature_c11700430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Stardust[C]\\nWith a «Brain» teammate on the pitch:\\npower of [CR]Mystic Mist[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Polvo de estrellas[C]\\nCon un compañero «Cerebro» en el campo:\\npoder de [CR]Niebla mística[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Poussière d'étoiles[C]\\nAvec un coéquipier «Cerveau» sur le terrain :\\npuissance de [CR]Brume épaisse[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Sternenstaub[C]\\nMit einem «Stratege»-Mitspieler auf dem Platz:\\nStärke von [CR]Dunstwirbel[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Polvere di stelle[C]\\nCon un compagno «Cervello» in campo:\\npotenza di [CR]Nebbia Avvolgente[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Pó de estrelas[C]\\nCom um colega «Cérebro» em campo:\\npoder de [CR]Nevoeiro Profundo[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]星屑[C]\\n「頭脳派」の味方がピッチにいる間：\\n[CR]ディープミスト[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]星尘[C]\\n场上有「智将」的队友时：[CR]深层浓雾[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]星塵[C]\\n場上有「智將」的隊友時：[CR]深層濃霧[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700430"
+hair = "#453552"
+face = "#F5CDAA"
+iris = "#FFBB7E"
+skin = "#F5CDAA"

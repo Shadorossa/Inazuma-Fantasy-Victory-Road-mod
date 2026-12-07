@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nikolai_gagarin"  # Nikolai Gagarin
+
+[edit.moves]
+who00750 = 20  # Frosticle
+who00220 = 30  # Dash Storm
+whs00440 = 30  # Eternal Blizzard
+who00590 = 38  # Air Ride
+
+[[edit.cards]]
+id = "c11806080"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 270, control = 252, technique = 223, pressure = 176, physical = 182, intelligence = 198, agility = 205, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11806080"
+tags = ["captain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nikolai Gagarin: Icy Breath
+[[edit.embed.add]]
+id = "c11806080_icy_breath"
+blocks = ["gx_ares_count_storm_wolves_team_max3", "gx_ares_movespeed_self_5", "gx_ares_card_c11806080"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11806080"
+passive = "c11806080_icy_breath"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11806080"
+passive = "signature_c11806080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11806080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Icy Breath[C]\\nPer teammate from [CPASSIVE01]Storm Wolves[C] on the pitch:\\nmove speed [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Aliento helado[C]\\nPor cada aliado de [CPASSIVE01]Storm Wolves[C] en el campo:\\nvelocidad de movimiento [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Souffle glacé[C]\\nPar allié de [CPASSIVE01]Loups d'Ouzbékistan[C] sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Eisiger Atem[C]\\nPro Mitspieler von [CPASSIVE01]Storm Wolves[C] auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Alito gelido[C]\\nPer ogni alleato di [CPASSIVE01]I Lupi della Bufera[C] in campo:\\nvelocità di movimento [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Hálito gelado[C]\\nPor cada aliado de [CPASSIVE01]Lobos da Tempestade[C] em campo:\\nvelocidade de movimento [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]凍てつく吐息[C]\\nピッチ上の[CPASSIVE01]ストームウルフ[C]の味方1人につき：\\n移動速度[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]冰冷吐息[C]\\n场上每有1名[CPASSIVE01]风暴之狼[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]冰冷吐息[C]\\n場上每有1名[CPASSIVE01]風暴之狼[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11806080"
+hair = "#B4B190"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

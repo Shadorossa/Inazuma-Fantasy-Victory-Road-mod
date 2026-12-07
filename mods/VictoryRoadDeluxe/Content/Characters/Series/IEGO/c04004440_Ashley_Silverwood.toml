@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ashley_silverwood"  # Ashley Silverwood
+
+[edit.moves]
+whd00280 = 25  # The Tower
+whd00730 = 34  # Hunter's Net
+whd00900 = 40  # Mystic Mist
+who01240 = 58  # Mushroom Hop
+
+[[edit.cards]]
+id = "c04004440"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 188, control = 184, technique = 196, pressure = 238, physical = 238, intelligence = 252, agility = 170, freedom = 145 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04004440"
+tags = ["veteran", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04004440_tower_of_memory"
+blocks = ["go_techniquepower_team_block_2_forest", "go_card_c04004440"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04004440"
+passive = "c04004440_tower_of_memory"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04004440"
+passive = "signature_c04004440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04004440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tower of Memory[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for every Forest teammate"
+description.es = "[CPASSIVE01]Torre de la memoria[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C]\\npara cada compañero de bosque"
+description.fr = "[CPASSIVE01]Tour de la mémoire[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C]\\npour chaque coéquipier Forêt"
+description.de = "[CPASSIVE01]Turm der Erinnerung[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für jeden Wald-Mitspieler"
+description.it = "[CPASSIVE01]Torre della memoria[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per ogni compagno Foresta"
+description.pt = "[CPASSIVE01]Torre da memória[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para cada colega de Floresta"
+description.ja = "[CPASSIVE01]記憶の塔[C]\\n林属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]记忆之塔[C]\\n所有林属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]記憶之塔[C]\\n所有林屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004440"
+hair = "#834E00"
+face = "#F8C89A"
+iris = "#594840"
+skin = "#F8C89A"

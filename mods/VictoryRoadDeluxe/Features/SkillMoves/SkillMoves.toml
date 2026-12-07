@@ -1,0 +1,92 @@
+type = "VRFW.Match.FieldClip"
+schema = 1
+# The clips of the skill moves (Features/SkillMoves/skill_moves.toml, docs/framework/skill-move.md): the game's own dribble
+# animations, played on the carrier on the pitch (no cut-in). The real-skill clips (戦1<move>1勝利1, bank p021) are the
+# winning sides of the game's dribble techniques; the open-play clips (bank p020) are the game's own feints and keeps.
+
+# Amago lateral (side flick): the open-play feint to each side, 0.95 s.
+[[add]]
+id = "skill_side_feint_left"
+retail = "戦1フェイント1左"
+
+[[add]]
+id = "skill_side_feint_right"
+retail = "戦1フェイント1右"
+
+# Protección (hold back): the keep, shielding the ball, 0.47 s.
+[[add]]
+id = "skill_shield"
+retail = "戦1キープ右1"
+
+# Elástico (half circle): the real skill «Paso engañoso» (rho10060), 1.63 s.
+[[add]]
+id = "skill_elastico"
+retail = "戦1エラシコ1勝利1"
+
+# Caño (double flick forward): the real skill «Caño» (rho10040, tunnel drive), 1.40 s.
+[[add]]
+id = "skill_nutmeg"
+retail = "戦1トンネルドライブ1勝利1"
+
+# Taconazo (back then forward): the real skill «Taconazo» (rho10030, heel lift), 1.28 s.
+[[add]]
+id = "skill_heel_lift"
+retail = "戦1ヒールリフト1勝利1"
+
+# Amago y esprint (quarter circle): the real skill «Amago y esprint» (rho10050, feint dash), 1.57 s.
+[[add]]
+id = "skill_feint_dash"
+retail = "戦1フェイントダッシュ1勝利1"
+
+# Amago de tiro (A then X): the open-play feint 2, the body's kick fake (owner pick), its three parts (start, loop
+# once, return) joined into one clip per side, 0.9 s.
+[[add]]
+id = "skill_fake_shot_left"
+retail_parts = ["戦1フェイント2左1入", "戦1フェイント2左1L", "戦1フェイント2左1戻"]
+
+[[add]]
+id = "skill_fake_shot_right"
+retail_parts = ["戦1フェイント2右1入", "戦1フェイント2右1L", "戦1フェイント2右1戻"]
+
+# The lost moves: the losing sides of the real skills (戦1<move>1敗北1, p021), and a stagger for the open-play moves.
+[[add]]
+id = "skill_elastico_lost"
+retail = "戦1エラシコ1敗北1"
+
+[[add]]
+id = "skill_nutmeg_lost"
+retail = "戦1トンネルドライブ1敗北1"
+
+[[add]]
+id = "skill_heel_lift_lost"
+retail = "戦1ヒールリフト1敗北1"
+
+[[add]]
+id = "skill_feint_dash_lost"
+retail = "戦1フェイントダッシュ1敗北1"
+
+# 戦1ヒットバック1 (p020): the carrier knocked back a step, for a read feint, keep or fake shot.
+[[add]]
+id = "skill_stumble"
+retail = "戦1ヒットバック1"
+
+# The beaten defender (p030): the focus duel's «fooled» reaction to each side.
+[[add]]
+id = "skill_beaten_left"
+retail = "戦1フォーカスやられ左1"
+
+[[add]]
+id = "skill_beaten_right"
+retail = "戦1フォーカスやられ右1"
+
+# Flick-up (row flick_touch): the opening of the dribble technique «Visto y no visto» (who00730,
+# event ev61_00730, seat s00, cut c0010, 30 fps). Its ball starts at the knee (1.09 m), the knee touch is at 0.33 s
+# (0.71 m) and the foot touch at 0.90 s (0.23 m), which sends the ball 2.26 m up; only these two touches are kept
+# (0 to 0.93 s, the frame after the foot touch). The build moves the cut-in's path to the player.
+[[add]]
+id = "flick_touch"
+event = "ev61_00730"
+seat = "s00"
+action = "c0010"
+from_s = 0.0
+to_s = 0.93

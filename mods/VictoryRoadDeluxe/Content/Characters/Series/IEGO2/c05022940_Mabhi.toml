@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mabhi"  # Mabhi
+
+[edit.moves]
+who01070 = 13  # Decoy Deploy
+whd00740 = 25  # Runaway Train
+whs00030 = 36  # Fire Tornado
+who00200 = 49  # Heaven's Time
+
+[[edit.cards]]
+id = "c05022940"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 242, technique = 223, pressure = 180, physical = 185, intelligence = 209, agility = 203, freedom = 135 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05022940"
+tags = ["brain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05022940_sky_time"
+blocks = ["cs_clock_last_third", "cs_tensioncost_team_minus8_gihl", "cs_card_c05022940"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05022940"
+passive = "c05022940_sky_time"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "cs_tensioncost_team_minus8_gihl"
+percent = -8
+target = "team"
+trait = "cs_trait_gihl"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05022940"
+passive = "signature_c05022940"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05022940"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sky Time[C]\\nIn the last third of each half:\\ntension cost [CPASSIVE01]-8%[C] for every teammate from [CPASSIVE01]Gihl[C]"
+description.es = "[CPASSIVE01]Tiempo del cielo[C]\\nEn el último tercio de cada parte:\\ncoste de tensión [CPASSIVE01]-8 %[C] para cada aliado de [CPASSIVE01]Gir[C]"
+description.fr = "[CPASSIVE01]Temps du ciel[C]\\nDans le dernier tiers de chaque mi-temps :\\ncoût de tension [CPASSIVE01]-8 %[C] pour chaque allié de [CPASSIVE01]Gihl[C]"
+description.de = "[CPASSIVE01]Himmelszeit[C]\\nIm letzten Drittel jeder Halbzeit:\\nSpannungskosten [CPASSIVE01]-8 %[C] für jeden Mitspieler von [CPASSIVE01]Gihl[C]"
+description.it = "[CPASSIVE01]Tempo del cielo[C]\\nNell'ultimo terzo di ogni tempo:\\ncosto tensione [CPASSIVE01]-8%[C] per ogni alleato di [CPASSIVE01]Team Ghir[C]"
+description.pt = "[CPASSIVE01]Tempo do céu[C]\\nNo último terço de cada tempo:\\ncusto de tensão [CPASSIVE01]-8%[C] para cada aliado de [CPASSIVE01]Time Gihl[C]"
+description.ja = "[CPASSIVE01]天空の時[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]ギル[C]の味方全員のテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]苍穹之时[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]基尔队[C]的队友的士气消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]蒼穹之時[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]基爾隊[C]的隊友的士氣消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022940"
+hair = "#C0CDBE"
+face = "#F0CFB0"
+iris = "#38999A"
+skin = "#F0CFB0"

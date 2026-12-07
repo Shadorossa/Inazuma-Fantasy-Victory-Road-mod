@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "talken_bigby"  # Talken Bigby
+
+[edit.moves]
+who00940 = 13  # Spin Out
+whs01010 = 20  # Thunder Beast
+whs01160 = 30  # The Tube
+who00530 = 38  # Wind God's Dance
+
+[[edit.cards]]
+id = "c11726130"  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 244, technique = 211, pressure = 171, physical = 216, intelligence = 182, agility = 188, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11726130"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11726130_lightning_beast"
+blocks = ["ievr_a_when_shot_start_by_teammate", "ievr_a_by_speedster", "ievr_a_stack_max3_20s", "ievr_a_stat_self_kick_3", "ievr_a_card_c11726130"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11726130"
+passive = "c11726130_lightning_beast"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11726130"
+passive = "signature_c11726130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11726130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lightning Beast[C]\\nWhen a «Speedster» teammate shoots:\\nkick [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Bestia relámpago[C]\\nCuando un compañero «Velocista» tira a puerta:\\ntiro [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Bête Éclair[C]\\nQuand un coéquipier «Sprinteur» tire au but :\\ntir [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Blitzbestie[C]\\nWenn ein «Sprinter»-Mitspieler aufs Tor schießt:\\nSchuss [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Bestia Fulmine[C]\\nQuando un compagno «Velocista» tira in porta:\\ntiro [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Fera Relâmpago[C]\\nQuando um colega «Velocista» chuta ao gol:\\nchute [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]稲妻の獣[C]\\n「スピードスター」の味方のシュート時：キック[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]闪电野兽[C]\\n「速度型」的队友射门时：踢力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]閃電野獸[C]\\n「速度型」的隊友射門時：踢力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726130"
+hair = "#AE9C5E"
+face = "#FDC0A1"
+iris = "#49413F"
+skin = "#FDC0A1"

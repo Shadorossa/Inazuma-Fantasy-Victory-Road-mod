@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "whaly_walker"  # Whaly Walker
+
+[edit.moves]
+whd01260 = 1  # Willy-Willy
+who00780 = 38  # Blast Mine
+whd00540 = 38  # Diabolical Cut
+whd00490 = 38  # Whale Guard
+
+[[edit.cards]]
+id = "c06030630"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 171, technique = 189, pressure = 219, physical = 293, intelligence = 224, agility = 188, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030630"
+tags = ["wall", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06030630_fisherman_s_whip"
+blocks = ["gx_ares_count_rebel_team_max4", "gx_ares_techniquepower_opponents_dribble_minus1", "gx_ares_card_c06030630"]
+icon = "VictoryRoadDeluxe.passive_dribble_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030630"
+passive = "c06030630_fisherman_s_whip"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "gx_ares_count_rebel_team_max4"
+trait = "gx_ares_trait_rebel"
+side = "team"
+max = 4
+others = true
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "gx_ares_techniquepower_opponents_dribble_minus1"
+value = -1
+kinds = ["dribble"]
+target = "opponents"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030630"
+passive = "signature_c06030630"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030630"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fisherman's Whip[C]\\nPer «Rebel» teammate on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]-1%[C] for the whole rival team (max 4)"
+description.es = "[CPASSIVE01]Látigo del pescador[C]\\nPor cada compañero «Rebelde» en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 4)"
+description.fr = "[CPASSIVE01]Fouet du pêcheur[C]\\nPar coéquipier «Rebelle» sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 4)"
+description.de = "[CPASSIVE01]Peitsche des Fischers[C]\\nPro «Rebell»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 4)"
+description.it = "[CPASSIVE01]Frusta del pescatore[C]\\nPer ogni compagno «Ribelle» in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 4)"
+description.pt = "[CPASSIVE01]Chicote do pescador[C]\\nPor cada colega «Rebelde» em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]-1%[C] para todo o time adversário (máx. 4)"
+description.ja = "[CPASSIVE01]漁師の鞭[C]\\nピッチ上の「反逆者」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-1％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]渔夫之鞭[C]\\n场上每有1名「叛逆」的队友：对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-1%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]漁夫之鞭[C]\\n場上每有1名「叛逆」的隊友：對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030630"
+hair = "#44675E"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67C"

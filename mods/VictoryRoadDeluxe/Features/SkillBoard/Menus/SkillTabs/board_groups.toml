@@ -1,0 +1,51 @@
+type = "VRFW.Menu.SkillTab"
+# The tab windows of the skill board's pickers (Features/SkillBoard/skill_board.toml names each slot's group): the move rows show the move tabs,
+# the Spirit half the keshin, totem and awakening tabs, the Mix half the awakening, Mix-Max and mode change tabs (an
+# awakening fits both slots: the two windows meet on its tab; the mode change tab is the Spirit part's own,
+# Features/Spirit/Menus/mode_change_tab.toml).
+schema = 1
+
+# Shot.
+[[add]]
+category = "shoot"
+group = "moves"
+
+# Dribble.
+[[add]]
+category = "dribble"
+group = "moves"
+
+# Block.
+[[add]]
+category = "block"
+group = "moves"
+
+# Catch.
+[[add]]
+category = "catch"
+group = "moves"
+
+# Keshin.
+[[add]]
+category = "keshin"
+group = "spirit"
+
+# Soul and totem.
+[[add]]
+category = "totem"
+order = 55
+group = "spirit"
+
+# Awakening.
+[[add]]
+category = "awakening_power"
+order = 56
+group = "spirit"
+groups = ["mix"]
+
+# Mix-Max.
+[[add]]
+category = "miximax"
+# right after the awakening tab, so the Mix window takes both
+order = 57
+group = "mix"

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nerida_neuland"  # Nerida Neuland
+
+[edit.moves]
+who00380 = 13  # Aikido
+whd00210 = 20  # Blade Attack
+whd00070 = 30  # Cyclone
+whd00310 = 38  # Dual Storm
+
+[[edit.cards]]
+id = "c11500150"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 192, technique = 180, pressure = 234, physical = 250, intelligence = 270, agility = 194, freedom = 143 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11500150"
+tags = ["speedster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11500150_arts_of_the_wind"
+blocks = ["ievr_b_count_go2_team_max3", "ievr_b_techniquepower_self_block_3", "ievr_b_card_c11500150"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11500150"
+passive = "c11500150_arts_of_the_wind"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11500150"
+passive = "signature_c11500150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11500150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Arts of the Wind[C]\\nPer teammate of the Chrono Stone saga on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+3%[C] (max 3)"
+description.es = "[CPASSIVE01]Artes del viento[C]\\nPor cada compañero de la saga Chrono Stone en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Arts du vent[C]\\nPar coéquipier de la saga Chrono Stone sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Künste des Windes[C]\\nPro Mitspieler der Saga Chrono Stone auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Arti del vento[C]\\nPer ogni compagno della saga Chrono Stone in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Artes do vento[C]\\nPor cada colega da saga Chrono Stone em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]風の技[C]\\nピッチ上のChrono Stoneシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]风之技艺[C]\\n场上每有1名Chrono Stone系列的队友：\\n[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]風之技藝[C]\\n場上每有1名Chrono Stone系列的隊友：\\n[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500150"
+hair = "#46444E"
+face = "#FEDACA"
+iris = "#515D75"
+skin = "#FFDACA"

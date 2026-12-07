@@ -1,0 +1,15 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_unfair_advantage_duel"
+on = "match:duel_power"
+when = { carries = ["VictoryRoadDeluxe.unfair_advantage"], rival = { smaller = true } }
+do = { power_mult = "${config.talents.unfair_advantage.power_mult}" }
+
+[[add]]
+id = "talent_unfair_advantage_moves"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.unfair_advantage"], move_kind = ["dribble", "block"], rival = { smaller = true } }
+do = { power_mult = "${config.talents.unfair_advantage.power_mult}" }

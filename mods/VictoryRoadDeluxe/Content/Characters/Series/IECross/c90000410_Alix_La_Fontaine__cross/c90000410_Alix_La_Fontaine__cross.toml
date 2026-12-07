@@ -1,0 +1,78 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "alix_la_fontaine_cross"  # Alix La Fontaine (Cross)
+template = "c11010030"
+order = 85
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010030 (the team of origin)
+team_3 = "the_team_2_of_c11010030"  # the team_2 of c11010030
+
+[add.new_model]
+from = "c11010030"  # model of c11010030
+order = 93
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000410/c90000410.g4md"
+
+[[add.cards]]
+from = "c11010030"  # Alix La Fontaine's first card (c11010030)
+order = 90
+element = "wind"
+position = "gk"
+sub_position = "fw"
+growth_pattern = 0
+
+[add.recruit]
+beside = "c11010030"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000410"  # alix_la_fontaine_cross
+id = "0x27907913"
+hair = "#B6DBEB"
+face = "#FEE0D6"
+iris = "#5D4663"
+skin = "#FEE0D6"
+zones = { face = "c90000410_face.png", hair = "c90000410_hair.png" }
+
+# Alix La Fontaine (Cross look): Frozen Poise — in his own half: his catch power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.alix_la_fontaine_cross"
+
+[[edit.cards]]
+id = "c90000410_card"
+growth = "normal"
+stats = { kick = 240, control = 201, technique = 224, pressure = 242, physical = 260, intelligence = 244, agility = 236, freedom = 138 }  # own stats: Alix La Fontaine's VRD stats (c11010030, total 1881) with the look's flavour: +8 physical, +8 pressure, -8 kick, -8 control (the keeper)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "frozen_poise"
+name.en = "Frozen Poise"
+name.es = "Temple helado"
+name.fr = "Grâce de glace"
+name.de = "Eisige Anmut"
+name.it = "Grazia di ghiaccio"
+name.pt = "Graça gelada"
+name.ja = "氷の気品"
+name.zh_hans = "冰之优雅"
+name.zh_hant = "冰之優雅"
+icon = "VictoryRoadDeluxe.passive_catch_self_zone"
+when = "own_half"
+catch_power = "+6%"
+
+# archetype tags: Alix La Fontaine's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.alix_la_fontaine_cross"
+tags = ["wall", "noble"]

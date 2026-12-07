@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "pelta_chincha"  # Pelta Chincha
+
+[edit.moves]
+whd01140 = 6  # Particle Accelerator
+who00680 = 12  # Log Roll
+whd00780 = 38  # Cyclone Sprint
+whd00750 = 50  # Whirlpool
+
+[[edit.cards]]
+id = "c05023330"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 155, control = 198, technique = 207, pressure = 204, physical = 239, intelligence = 252, agility = 238, freedom = 109 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023330"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05023330_burrow_escape"
+blocks = ["cs_when_duel_won_by_teammate", "cs_by_own_team", "cs_stack_max3_60s", "cs_techniquepower_self_block_4", "cs_card_c05023330"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023330"
+passive = "c05023330_burrow_escape"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023330"
+passive = "signature_c05023330"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023330"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Burrow Escape[C]\\nWhen a teammate from his own team wins a duel:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Escapada de madriguera[C]\\nCuando un compañero de su mismo equipo gana un duelo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Échappée du terrier[C]\\nQuand un coéquipier de sa propre équipe gagne un duel :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Flucht aus dem Bau[C]\\nWenn ein Mitspieler aus seinem eigenen Team ein Duell gewinnt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Fuga dalla tana[C]\\nQuando un compagno della sua squadra vince un duello:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Fuga da toca[C]\\nQuando um colega do seu próprio time ganha um duelo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]巣穴からの脱出[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]洞穴脱逃[C]\\n同队的队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]洞穴脫逃[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023330"
+hair = "#9FA5D9"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "thierry_reyes_cross"  # Thierry Reyes (Cross)
+template = "c11010040"
+order = 89
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010040 (the team of origin)
+
+[add.new_model]
+from = "c11010040"  # model of c11010040
+order = 97
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000450/c90000450.g4md"
+
+[[add.cards]]
+from = "c11010040"  # Thierry Reyes's first card (c11010040)
+order = 94
+element = "mountain"
+position = "mf"
+sub_position = "df"
+growth_pattern = 0
+
+[add.recruit]
+beside = "c11010040"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000450"  # thierry_reyes_cross
+id = "0x43FCBC17"
+hair = "#EDB177"
+face = "#DC9F80"
+iris = "#4E5062"
+skin = "#DC9F80"
+zones = { face = "c90000450_face.png", hair = "c90000450_hair.png" }
+
+# Thierry Reyes (Cross look): Afternoon Thunder — in the 2nd half: the power of his techniques +5 % (his Midday Lightning's other half)
+[[edit]]
+id = "VictoryRoadDeluxe.thierry_reyes_cross"
+
+[[edit.cards]]
+id = "c90000450_card"
+growth = "normal"
+stats = { kick = 275, control = 257, technique = 266, pressure = 172, physical = 230, intelligence = 238, agility = 176, freedom = 138 }  # own stats: Thierry Reyes's VRD stats (c11010040, total 1969) with the look's flavour: +8 kick, +8 technique, -8 pressure, -8 agility (the thunder striker)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "afternoon_thunder"
+name.en = "Afternoon Thunder"
+name.es = "Trueno de la tarde"
+name.fr = "Tonnerre de l'après-midi"
+name.de = "Nachmittagsdonner"
+name.it = "Tuono del pomeriggio"
+name.pt = "Trovão da tarde"
+name.ja = "午後の雷"
+name.zh_hans = "午后之雷"
+name.zh_hant = "午後之雷"
+icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
+when = "second_half"
+technique_power = "+5%"
+
+# archetype tags: Thierry Reyes's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.thierry_reyes_cross"
+tags = ["striker", "brain"]

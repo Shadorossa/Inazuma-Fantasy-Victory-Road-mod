@@ -1,0 +1,22 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "move_model_chaos_illusion"  # Chaos Illusion's circus bunting
+template = "ev60_00340"  # template: God Knows' wings (the model's clone_of)
+order = 71
+battle = false
+row = "ev60_95030"
+
+[add.base_row]
+name_text = 0x4457EA7D  # The name text key name_ev60_95030, as in the IEVRCROSS mod.
+
+[add.new_model]
+id = "ev60_95030_model"  # crc32 of mdl_ev60_95030, the game's model id form.
+from = "ev60_00340"  # model of ev60_00340
+order = 14
+[add.new_model.cells]
+skeleton_path = "_waza/ev60_95030/ev60_95030.objbin"
+

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rumer_reveale"  # Rumer ReVeale
+
+[edit.moves]
+whs01510 = 15  # Bouncing Bomb
+whs02470 = 19  # Rapid Fire
+who01160 = 24  # Burning Bomb
+whd00890 = 28  # Great Wall
+
+[[edit.cards]]
+id = "c04013720"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 321, control = 277, technique = 213, pressure = 123, physical = 223, intelligence = 171, agility = 167, freedom = 121 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013720"
+tags = ["speedster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04013720_pursuit"
+blocks = ["go_holder_speedster_opponents", "go_movespeed_self_4", "go_card_c04013720"]
+icon = "VictoryRoadDeluxe.passive_speed_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013720"
+passive = "c04013720_pursuit"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013720"
+passive = "signature_c04013720"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013720"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pursuit[C]\\nWhile a «Speedster» opponent has the ball:\\nmove speed [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Persecución[C]\\nCuando un rival «Velocista» tiene el balón:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Poursuite[C]\\nQuand un adversaire «Sprinteur» a le ballon :\\nvitesse de déplacement [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Verfolgung[C]\\nWenn ein «Sprinter»-Gegner den Ball hat:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Inseguimento[C]\\nQuando un avversario «Velocista» ha palla:\\nvelocità di movimento [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Perseguição[C]\\nQuando um adversário «Velocista» tem a bola:\\nvelocidade de movimento [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]追跡[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]追击[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]追擊[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013720"
+hair = "#774963"
+face = "#B63D22"
+iris = ""
+skin = "#AC8864"

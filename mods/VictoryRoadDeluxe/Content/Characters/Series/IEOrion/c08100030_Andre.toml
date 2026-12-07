@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "andr"
+
+[edit.moves]
+whs03170 = 13  # Beyond the Sambadrome
+who00590 = 20  # Air Ride
+who00220 = 30  # Dash Storm
+who00560 = 38  # Super Elastico
+
+[[edit.cards]]
+id = "c08100030"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 279, control = 235, technique = 240, pressure = 178, physical = 158, intelligence = 207, agility = 176, freedom = 141 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08100030"
+tags = ["dancer", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08100030_tamborim_beat"
+blocks = ["orion_other_when_dash_by_teammate", "orion_other_by_the_sambassadors", "orion_other_stack_max3_20s", "orion_other_movespeed_self_4", "orion_other_card_c08100030"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08100030"
+passive = "c08100030_tamborim_beat"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08100030"
+passive = "signature_c08100030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08100030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tamborim Beat[C]\\nWhen a teammate from [CPASSIVE01]The Sambassadors[C] sprints:\\nmove speed [CPASSIVE01]+4%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Ritmo de tamborim[C]\\nCuando un aliado de [CPASSIVE01]Olé de Samba[C] esprinta:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Rythme de tamborim[C]\\nQuand un allié de [CPASSIVE01]Les Embassableurs[C] sprinte :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Tamborim-Rhythmus[C]\\nWenn ein Mitspieler von [CPASSIVE01]The Sambassadors[C] sprintet:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Ritmo di tamborim[C]\\nQuando un alleato di [CPASSIVE01]Olé de Samba[C] scatta:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Ritmo de tamborim[C]\\nQuando um aliado de [CPASSIVE01]Olé de Samba[C] faz um sprint:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]タンボリンのリズム[C]\\n[CPASSIVE01]オーレ・デ・サンバ[C]の味方のダッシュ時：移動速度[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]小手鼓节奏[C]\\n[CPASSIVE01]喝彩桑巴[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]小手鼓節奏[C]\\n[CPASSIVE01]喝彩森巴[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100030"
+hair = "#FEECC4"
+face = "#FAD3C4"
+iris = "#EA6200"
+skin = "#FAD3C4"

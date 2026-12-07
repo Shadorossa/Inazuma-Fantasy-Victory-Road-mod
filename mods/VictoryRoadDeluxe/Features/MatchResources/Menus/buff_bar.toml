@@ -1,0 +1,68 @@
+# The PE and PEG bars of the aura buff row (soccer_team_buff_icon_list_menu): copies of the retail stamina gauge, one
+# per aura entry of the row (the game shows at most three), hung under the entry's player icon: the PE bar while his
+# miximax runs, under it the PEG bar while his PEG pool runs (the SP look for a totem). Left of each bar the icon of its
+# resource (PE, PEG or SP), on two more layers of the same gauge object showing only its frame mesh with the points HUD's
+# resource sprite. The PEG and SP fill sprites are the points HUD's; the PE bar draws the yellow retail hp_bar02, as the
+# player header's PE bar.
+# Placement (owner sketch 2026-11-29 summon_bar_under_icon_sketch.png, owner 2026-11-29: icon + bar as wide as the face
+# icon, flush with its left edge, a small gap under it): icon instance i carries bar and resource icon instance i, as
+# retail carries the entry's aura ring (the icon object's CMenuAttachLocator NullLayerIndexName row [aura_recast_gauge,
+# _atc_gauge01, soccer00_54_aura_recast_gauge], copied below for the four layers). They hang on the joint
+# _atc_points_bar01 added to the icon's layout at the bottom-left corner of its face plate _teambuff_base04 (translation
+# -36, 36, size 72: x -36..36, y 36..-36; the face picture's quad _icon_chr_aura_dmy01 is 120 wide but mostly clear), so
+# they follow the icon wherever the game or another mod (BasicQOL's passive strip) moves or scales it. Graft
+# victoryroaddeluxe_points_buff_bar sets each part's size and its place on that joint (gap, stack slot) from
+# buff_bar.toml. Before (2026-11-29 morning) the joint sat on the 120-wide face quad's corner and the bar was 120 wide:
+# the owner saw it wider than the icon.
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_points_buff_bar"
+from = "btl06_13_stamina_gauge"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer00/soccer00_53/soccer00_53.g4pkm"
+joint = "_atc_points_bar01"
+parent = "_pos_base01"
+translate = [-36.0, -36.0, 0.0]
+
+# Icon instance i carries bar and resource icon instance i: the aura ring's index attach row copied for each layer
+# (attach id = the layer name, joint _atc_points_bar01).
+[[VRFW.MenuObjectSet]]
+object = "soccer00_53_aura_buff_chara_icon"
+copy = [
+    # soccer00_54_aura_recast_gauge -> victoryroaddeluxe_points_buff_bar on _atc_points_bar01
+    { parameter = "NullLayerIndexName", match = { 3 = { crc = "soccer00_54_aura_recast_gauge" } }, values = { 1 = { crc = "victoryroaddeluxe_points_buff_bar" }, 2 = { crc = "_atc_points_bar01" }, 3 = { crc = "victoryroaddeluxe_points_buff_bar" } } },
+    # soccer00_54_aura_recast_gauge -> victoryroaddeluxe_points_buff_pe_bar on _atc_points_bar01
+    { parameter = "NullLayerIndexName", match = { 3 = { crc = "soccer00_54_aura_recast_gauge" } }, values = { 1 = { crc = "victoryroaddeluxe_points_buff_pe_bar" }, 2 = { crc = "_atc_points_bar01" }, 3 = { crc = "victoryroaddeluxe_points_buff_pe_bar" } } },
+    # soccer00_54_aura_recast_gauge -> victoryroaddeluxe_points_buff_resource on _atc_points_bar01
+    { parameter = "NullLayerIndexName", match = { 3 = { crc = "soccer00_54_aura_recast_gauge" } }, values = { 1 = { crc = "victoryroaddeluxe_points_buff_resource" }, 2 = { crc = "_atc_points_bar01" }, 3 = { crc = "victoryroaddeluxe_points_buff_resource" } } },
+    # soccer00_54_aura_recast_gauge -> victoryroaddeluxe_points_buff_pe_resource on _atc_points_bar01
+    { parameter = "NullLayerIndexName", match = { 3 = { crc = "soccer00_54_aura_recast_gauge" } }, values = { 1 = { crc = "victoryroaddeluxe_points_buff_pe_resource" }, 2 = { crc = "_atc_points_bar01" }, 3 = { crc = "victoryroaddeluxe_points_buff_pe_resource" } } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "victoryroaddeluxe_points_buff_bar", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "soccer00_54_aura_recast_gauge", groups = [
+    { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+resources = ["#/menu/02_btl/btl06/btl06_13/<LG>/btl06_13.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_hud.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "victoryroaddeluxe_points_buff_pe_bar", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_bar", groups = [
+    { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "victoryroaddeluxe_points_buff_resource", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_pe_bar", groups = [
+    { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "victoryroaddeluxe_points_buff_pe_resource", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_resource", groups = [
+    { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }

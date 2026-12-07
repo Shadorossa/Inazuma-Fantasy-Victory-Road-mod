@@ -1,0 +1,9 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_shot_blocker_power"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.shot_blocker"], chain = { chained = true, after_team = "rival" } }
+do = { power_mult = "${config.talents.shot_blocker.power_mult}" }

@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_21"  # sheet number 21, head c07190110
+template = "stan_proud"
+row = "c07190110"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_21"
+short_name_text = "VictoryRoadDeluxe.chara_face_21_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_21_upper"
+model = 0xA4D849C8
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_21_card"
+from = "c01000030"
+rank = 3
+element = "mountain"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07190110"  # face_21
+hair = "#3D292A"
+face = "#BE8E68"
+iris = ""
+skin = "#BE8E68"
+zones = { face = "c07190110_face.png", hair = "c07190110_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_21"
+text.en = "Bram Reefe"
+text.es = "Bram Reefe"
+text.fr = "Bram Reefe"
+text.de = "Bram Reefe"
+text.it = "Bram Reefe"
+text.pt = "Bram Reefe"
+text.ja = "[磯辺/いそべ] [岩男/いわお]"
+text.zh_hans = "矶边 岩男"
+text.zh_hant = "磯邊 岩男"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_21_short"
+text.en = "Bram"
+text.es = "Bram"
+text.fr = "Bram"
+text.de = "Bram"
+text.it = "Bram"
+text.pt = "Bram"
+text.ja = "[磯辺/いそべ]"
+text.zh_hans = "矶边"
+text.zh_hant = "磯邊"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_21_upper"
+text.en = "BRAM"
+text.es = "BRAM"
+text.fr = "BRAM"
+text.de = "BRAM"
+text.it = "BRAM"
+text.pt = "BRAM"
+text.ja = "ISOBE"
+text.zh_hans = "ISOBE"
+text.zh_hant = "ISOBE"
+
+# Bram Reefe: own stats and own passive Reef Wall (owner 2026-12-03): 2nd half: his block power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_21"
+
+[[edit.cards]]
+id = "unused_faces_face_21_card"
+growth = "normal"
+stats = { kick = 78, control = 211, technique = 213, pressure = 273, physical = 256, intelligence = 320, agility = 193, freedom = 139 }  # own stats: the VRD stats of its template card c01000030 with its own shift (+8 physical, +8 pressure, -8 agility, -8 technique)
+
+[edit.passive]
+id = "reef_wall"
+name.en = "Reef Wall"
+name.es = "Muro de arrecife"
+name.fr = "Mur de récif"
+name.de = "Riffwall"
+name.it = "Muro di scogliera"
+name.pt = "Muro de recife"
+name.ja = "岩礁の壁"
+name.zh_hans = "礁石之墙"
+name.zh_hant = "礁石之牆"
+icon = "VictoryRoadDeluxe.passive_block_self_clock"
+when = "second_half"
+block_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_21"
+tags = ["wall", "beast"]

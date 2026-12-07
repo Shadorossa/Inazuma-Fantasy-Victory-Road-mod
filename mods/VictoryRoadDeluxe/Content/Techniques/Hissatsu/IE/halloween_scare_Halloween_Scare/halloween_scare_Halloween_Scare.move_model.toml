@@ -1,0 +1,18 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+[[add]]
+id = "move_model_halloween_scare"  # Halloween Scare's pumpkin (Effects/halloween_scare.toml)
+template = "ev61_00390"  # template: Mole Shuffle's prop
+battle = false
+row = "ev61_003sb"
+
+[add.base_row]
+name_text = "name_ev61_003sb"  # crc32("name_ev61_003sb")
+
+[add.new_model]
+id = "mdl_ev61_003sb"  # the game's model id form
+from = "ev61_00390"
+[add.new_model.cells]
+skeleton_path = "_waza/ev61_003sb/ev61_003sb.objbin"

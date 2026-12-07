@@ -1,0 +1,117 @@
+type = "VRFW.Passive"
+read_order = "Critical"
+schema = 1
+# «Tras un crítico del equipo, siguiente tiro: tensión -20 %», a «Crítico» archetype passive (its game passive is the
+# VRFW.Hissatsu embed below): after a critical hit of the carrier's team, the team's next shot costs the % its game row
+# holds less tension (game_value: the row's value, the number its text shows, is the one source). The bonus is spent
+# by the shot that pays with it; one bonus per team however many carry it (unique_group).
+# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
+
+[[add]]
+id = "critical_cheaper_shot"
+blocks = ["critical_cheaper_shot_team_crit", "critical_cheaper_shot_cost", "critical_cheaper_shot_spent"]
+carried_by = ["victoryroaddeluxe_critical_cheaper_shot"]
+game_value = true
+unique_group = "critical_cheaper_shot"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# a critical hit of anyone of his team (any special move): the bonus is on (one stack, the default most)
+[[add.embed.VRFW.Trigger]]
+id = "critical_cheaper_shot_team_crit"
+on = "match:crit"
+by = "team"
+
+# the tension his team's shots cost: - 1 % per point of the game passive's value
+[[add.embed.VRFW.TensionCost]]
+id = "critical_cheaper_shot_cost"
+percent = -1
+kinds = ["shoot"]
+target = "team"
+
+# a shot of his team pays its tension: the bonus is spent, after that payment took it
+[[add.embed.VRFW.Reset]]
+id = "critical_cheaper_shot_spent"
+on = "match:tension_pay"
+by = "team"
+kinds = ["shoot"]
+after_effects = true
+
+# its game passive (the game row: the value, the texts)
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+
+# Built like the game's ps10053 (category 6 = the build 0 passives, team target 4, the critical buff icon 4, build
+# icon 0); the timing 951 leaves the effect to the passive engine; GRAND_TOTAL_INFO column 2 = the value. Its ids are
+# the CRC-32 of the keys.
+[[add.embed.VRFW.HissatsuPassiveEffectDef]]
+id = "victoryroaddeluxe_critical_cheaper_shot_effect"
+info = [6, 0, 0]
+entries = [
+  ["EXEC_TIMING_DATA", 951],
+  ["TARGET_DATA", 4],
+  ["EXEC_DATA", 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_BEG", 1],
+  ["EFFECT_DATA", 0x713C7D84, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_END"],
+  ["GRAND_TOTAL_INFO", 0x5BFB85FD, 101, 20],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_BEG", 1],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA", 4],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_END"],
+  ["GRAND_TOTAL_INFO_BUILD_TYPE_ICON_DATA_LIST_BEG", 1],
+  ["GRAND_TOTAL_INFO_BUILD_TYPE_ICON_DATA", 0],
+  ["GRAND_TOTAL_INFO_BUILD_TYPE_ICON_DATA_LIST_END"],
+]
+
+# effects: the definition above (0xF926B7C4, the CRC-32 of its id) and the value: the % less tension the next shot
+# costs, shown by the texts as <VALUE> and read by the effect (the passive above is game_value): the one place of the
+# number; desc_text: the text below (0xD680B557, the CRC-32 of its id)
+[[add.embed.VRFW.HissatsuPassive]]
+id = "victoryroaddeluxe_critical_cheaper_shot"
+from = "ps10053"
+cells = { desc_text = 0xD680B557 }
+effects = [[0xF926B7C4, 20, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A]]
+
+# the passive's text: its name is its effect
+[[add.embed.VRFW.HissatsuText]]
+id = "victoryroaddeluxe_critical_cheaper_shot_desc"
+kind = "noun"
+add = true
+es = "Tras un crítico del equipo, \\ntensión del siguiente tiro [CPASSIVE01]-<VALUE> %[C]"
+en = "After a team critical, \\nnext shot's Tension cost [CPASSIVE01]-<VALUE>%[C]"
+fr = "Après un coup critique de l'équipe, \\ntension du tir suivant [CPASSIVE01]-<VALUE> %[C]"
+de = "Nach einem kritischen Treffer der Mannschaft: \\nSpannung des nächsten Schusses [CPASSIVE01]-<VALUE> %[C]"
+it = "Dopo un colpo critico della squadra, \\nTensione del tiro successivo [CPASSIVE01]-<VALUE>%[C]"
+pt = "Após um crítico do time, \\nTensão do próximo chute [CPASSIVE01]-<VALUE>%[C]"
+ja = "チームのクリティカル[後/ご]、\\n[次/つぎ]のシュートの[消費/しょうひ]テンション[CPASSIVE01]－<VALUE>％[C]"
+zh_hans = "本队暴击后，下一次射门的士气消耗[CPASSIVE01]-<VALUE>%[C]"
+zh_hant = "隊伍暴擊後，下一次射門的士氣消耗[CPASSIVE01]-<VALUE>%[C]"
+
+# the effect's name in the «Habilidades pasivas» filter and the team passive summary (the GRAND_TOTAL_INFO text above,
+# 0x5BFB85FD, the CRC-32 of this id)
+[[add.embed.VRFW.HissatsuText]]
+id = "victoryroaddeluxe_critical_cheaper_shot_total"
+kind = "noun"
+add = true
+es = "Tras un crítico del equipo, \\ntensión del siguiente tiro <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>"
+en = "After a team critical, \\nnext shot's Tension cost <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>"
+fr = "Après un coup critique de l'équipe, \\ntension du tir suivant <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>"
+de = "Nach einem kritischen Treffer der Mannschaft: \\nSpannung des nächsten Schusses <PASSIVE_COLOR>-<VALUE> %[C] <OVER_PASSIVE_INFO>"
+it = "Dopo un colpo critico della squadra, \\nTensione del tiro successivo <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>"
+pt = "Após um crítico do time, \\nTensão do próximo chute <PASSIVE_COLOR>-<VALUE>%[C] <OVER_PASSIVE_INFO>"
+ja = "チームのクリティカル[後/ご]、\\n[次/つぎ]のシュートの[消費/しょうひ]テンション<PASSIVE_COLOR>－<VALUE>％[C]<OVER_PASSIVE_INFO>"
+zh_hans = "本队暴击后，下一次射门的士气消耗<PASSIVE_COLOR>-<VALUE>%[C]<OVER_PASSIVE_INFO>"
+zh_hant = "隊伍暴擊後，下一次射門的士氣消耗<PASSIVE_COLOR>-<VALUE>%[C]<OVER_PASSIVE_INFO>"
+
+[[add.embed]]
+type = "VRFW.Passive.Config"
+schema = 1
+
+# offered in the passive lists next to the game's own archetype passives (docs/framework/passive-config.md)
+[[add.embed.VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_critical_cheaper_shot"
+holders = ["player"]

@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "aniki"  # Aniki
+
+[edit.moves]
+whs01170 = 13  # Gunshot
+who00780 = 20  # Blast Mine
+whs00280 = 30  # Reflect Buster
+whs10040 = 38  # Force Flash
+
+[[edit.cards]]
+id = "c11500060"  # FW/GK · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 288, control = 224, technique = 201, pressure = 196, physical = 234, intelligence = 186, agility = 192, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11500060"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11500060_big_brother_s_word"
+blocks = ["ievr_a_stat_team_physical_4_back_alley_kickers", "ievr_a_card_c11500060"]
+icon = "VictoryRoadDeluxe.passive_physical_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11500060"
+passive = "c11500060_big_brother_s_word"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ievr_a_stat_team_physical_4_back_alley_kickers"
+value = 4
+mode = "percent"
+stats = ["physical"]
+target = "team"
+trait = "ievr_a_trait_back_alley_kickers"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11500060"
+passive = "signature_c11500060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11500060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Big Brother's Word[C]\\nPhysical [CPASSIVE01]+4%[C]\\nfor every teammate from [CPASSIVE01]Back Alley Kickers[C]"
+description.es = "[CPASSIVE01]Palabra del hermano mayor[C]\\nFísico [CPASSIVE01]+4 %[C]\\npara cada aliado de [CPASSIVE01]Goleadores del Callejón[C]"
+description.fr = "[CPASSIVE01]Parole du grand frère[C]\\nPhysique [CPASSIVE01]+4 %[C]\\npour chaque allié de [CPASSIVE01]Tireurs des allées sombres[C]"
+description.de = "[CPASSIVE01]Wort des großen Bruders[C]\\nPhysis [CPASSIVE01]+4 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Back Alley Kickers[C]"
+description.it = "[CPASSIVE01]Parola del fratello maggiore[C]\\nFisico [CPASSIVE01]+4%[C] per ogni alleato di [CPASSIVE01]Back Alley Kickers[C]"
+description.pt = "[CPASSIVE01]Palavra do Irmão Mais Velho[C]\\nFísico [CPASSIVE01]+4%[C] para cada aliado de [CPASSIVE01]Baderneiros do Beco[C]"
+description.ja = "[CPASSIVE01]兄貴の一言[C]\\n[CPASSIVE01]路地裏バックキックス[C]の味方全員のフィジカル[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]大哥一言[C]\\n所有[CPASSIVE01]后街狂徒[C]的队友的体格[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]大哥一言[C]\\n所有[CPASSIVE01]後街爆踢隊[C]的隊友的體格[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500060"
+hair = "#3A3845"
+face = "#D9936F"
+iris = "#000000"
+skin = "#D9936F"

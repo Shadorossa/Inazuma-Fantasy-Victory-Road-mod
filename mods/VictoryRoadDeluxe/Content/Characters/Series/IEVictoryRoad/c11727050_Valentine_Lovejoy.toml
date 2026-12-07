@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "valentine_lovejoy"  # Valentine Lovejoy
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+who01000 = 20  # Plasma Cut
+whd01050 = 30  # La Flamme
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c11727050"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 243, technique = 224, pressure = 166, physical = 223, intelligence = 194, agility = 185, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11727050"
+tags = ["brain", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Valentine Lovejoy: Burning Rose
+[[edit.embed.add]]
+id = "c11727050_burning_rose"
+blocks = ["ievr_a_count_fire_team_max3", "ievr_a_stat_self_technique_3", "ievr_a_card_c11727050"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11727050"
+passive = "c11727050_burning_rose"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11727050"
+passive = "signature_c11727050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11727050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Burning Rose[C]\\nPer Fire teammate on the pitch: technique [CPASSIVE01]+3%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Rosa ardiente[C]\\nPor cada compañero de fuego en el campo:\\ntécnica [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Rose Ardente[C]\\nPar coéquipier Feu sur le terrain : technique [CPASSIVE01]+3 %[C]\\n(max 3)"
+description.de = "[CPASSIVE01]Brennende Rose[C]\\nPro Feuer-Mitspieler auf dem Platz: Technik [CPASSIVE01]+3 %[C]\\n(max. 3)"
+description.it = "[CPASSIVE01]Rosa Ardente[C]\\nPer ogni compagno Fuoco in campo: tecnica [CPASSIVE01]+3%[C]\\n(max 3)"
+description.pt = "[CPASSIVE01]Rosa Ardente[C]\\nPor cada colega de Fogo em campo: técnica [CPASSIVE01]+3%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]燃える薔薇[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]燃烧的玫瑰[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]燃燒的玫瑰[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11727050"
+hair = "#CF5155"
+face = "#FEDACA"
+iris = "#DD8474"
+skin = "#FFDACA"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "otto_bismark"  # Otto Bismark
+
+[edit.moves]
+whs01570 = 19  # Fortissimo
+whs01590 = 20  # Will-o'-the-Wisp Shot
+who00730 = 36  # Hey Presto
+who01170 = 36  # Z Slash
+
+[[edit.cards]]
+id = "c04001730"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 153, control = 223, technique = 198, pressure = 193, physical = 240, intelligence = 251, agility = 189, freedom = 105 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001730"
+tags = ["trickster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04001730_ninja_apparition"
+blocks = ["go_when_duel_won_by_self", "go_stack_max3_60s", "go_stat_self_agility_4", "go_card_c04001730"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001730"
+passive = "c04001730_ninja_apparition"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001730"
+passive = "signature_c04001730"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001730"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ninja Apparition[C]\\nOn winning a duel: agility [CPASSIVE01]+4%[C] for 60 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Aparición del ninja[C]\\nAl ganar un duelo: agilidad [CPASSIVE01]+4 %[C] durante 60 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Apparition du ninja[C]\\nEn gagnant un duel : agilité [CPASSIVE01]+4 %[C] pendant 60 s\\n(cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Erscheinen des Ninja[C]\\nBei gewonnenem Duell: Agilität [CPASSIVE01]+4 %[C] für 60 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Apparizione del ninja[C]\\nQuando vince un duello: agilità [CPASSIVE01]+4%[C] per 60 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Aparição do ninja[C]\\nAo ganhar um duelo: agilidade [CPASSIVE01]+4%[C] durante 60 s\\n(acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]忍者の出現[C]\\nデュエル勝利時：アジリティ[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]忍者现身[C]\\n赢得对决时：敏捷[CPASSIVE01]+4%[C]（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]忍者現身[C]\\n贏得對決時：敏捷[CPASSIVE01]+4%[C]（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001730"
+hair = "#B59B6A"
+face = "#F7E6CC"
+iris = "#9A9CCD"
+skin = "#F6E6CC"

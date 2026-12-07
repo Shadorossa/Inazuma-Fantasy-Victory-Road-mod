@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05026540"  # Camellia Travis
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whd00210 = 16  # Blade Attack
+whs00020 = 23  # Twin Boost
+whd00660 = 38  # Rolling Slide
+
+[[edit.cards]]
+id = "c05026540"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 204, technique = 231, pressure = 244, physical = 224, intelligence = 301, agility = 174, freedom = 101 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026540"
+tags = ["trickster", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Camellia Travis: Sharp Camellia
+[[edit.embed.add]]
+id = "c05026540_sharp_camellia"
+blocks = ["go_when_duel_won_by_self", "go_stack_max3_60s", "go_techniquepower_self_dribble_4", "go_card_c05026540"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026540"
+passive = "c05026540_sharp_camellia"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c05026540"
+passive = "signature_c05026540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sharp Camellia[C]\\nOn winning a duel: [CPASSIVE01]dribble[C] power [CPASSIVE01]+4%[C] for 60 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Camelia afilada[C]\\nAl ganar un duelo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+4 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Camélia acéré[C]\\nEn gagnant un duel :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+4 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Scharfe Kamelie[C]\\nBei gewonnenem Duell:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+4 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Camelia affilata[C]\\nQuando vince un duello:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+4%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Camélia afiada[C]\\nAo ganhar um duelo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+4%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]鋭い椿[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]锋利山茶[C]\\n赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]鋒利山茶[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026540"
+hair = "#87708D"
+face = "#F0CFB0"
+iris = "#2E4459"
+skin = "#F0CFB0"

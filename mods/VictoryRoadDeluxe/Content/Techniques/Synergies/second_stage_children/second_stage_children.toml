@@ -1,0 +1,70 @@
+type = "VRFW.Item"
+schema = 2
+language = "en"
+
+[[add]]
+id = "second_stage_children"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "sf10001"
+category = "synergy"
+icon_key = "sf11003"
+key_id = true
+name.es = "Los chicos de la Segunda Fase"
+name.en = "Second Stage Children"
+name.fr = "Les enfants de la seconde phase"
+name.de = "Die Kinder der Zweiten Stufe"
+name.it = "I ragazzi della Seconda Fase"
+name.pt = "As crianças da Segunda Fase"
+name.ja = "セカンドステージ・チルドレン"
+name.zh_hans = "第二阶段儿童"
+name.zh_hant = "第二階段兒童"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyPool]]
+id = "second_stage"
+teams = [
+    "0x3CDF7869",   # Ragnah
+    "0x1ABB067A",   # Gir
+    "0x85423719",   # Gar
+    "0x2892DD7D",   # Zan
+    "0xE34B936A",   # Aullido Lunar
+    "0x7479FCE3",
+]
+charas = ["c05021500", "c05020110", "c05024920"]  # Zanark, Fei Rune (young), Flora: every version of them
+exclude_cards = ["c05021500_5000", "c05021500_5100", "c05020110_5000", "c05028090_5000"]  # their armour cards (Mark's face); their other versions stay
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+[[add.embed.add]]
+key = "sf11003"
+pool = "second_stage"
+count = 3  # any 3 persons of the pool
+rule = "min"
+distinct = "person"
+# one person although their name texts differ: Zanark and his Cao Cao miximax card
+same_person = [["c05021500", "c05028150"]]
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/200_icon/30_icon_synergy/passives_synergies_icons.g4tx"
+
+[[add.embed.VRFW.ImageSprite]]
+id = "sf11003"
+texture = "passives_synergies_icons"
+x = 120
+y = 0
+size = [56, 56]
+png = "second_stage_children.png"
+
+[[VRFW.ItemCurrency]]
+id = "fei_card"
+spirit = 0xBF18D266
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "zanark_card"
+spirit = 0x19B62C9E
+rarity = 4

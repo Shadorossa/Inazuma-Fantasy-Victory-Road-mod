@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "briar_bloomhurst_cross"  # Briar Bloomhurst (Cross)
+template = "c11010020"
+order = 84
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010020 (the team of origin)
+
+[add.new_model]
+from = "c11010020"  # model of c11010020
+order = 92
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000400/c90000400.g4md"
+
+[[add.cards]]
+from = "c11010020"  # Briar Bloomhurst's first card (c11010020)
+order = 89
+element = "mountain"
+position = "fw"
+sub_position = "df"
+growth_pattern = 1
+
+[add.recruit]
+beside = "c11010020"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000400"  # briar_bloomhurst_cross
+id = "0x3E8B4852"
+hair = "#31293A"
+face = "#B3705D"
+iris = "#5D5B80"
+skin = "#B3705D"
+zones = { face = "c90000400_face.png", hair = "c90000400_hair.png" }
+
+# Briar Bloomhurst (Cross look): Spring Storm — in the first third of each half: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.briar_bloomhurst_cross"
+
+[[edit.cards]]
+id = "c90000400_card"
+growth = "normal"
+stats = { kick = 341, control = 243, technique = 251, pressure = 197, physical = 215, intelligence = 219, agility = 188, freedom = 138 }  # own stats: Briar Bloomhurst's VRD stats (c11010020, total 1896) with the look's flavour: +8 kick, +8 agility, -8 intelligence, -8 pressure (the fast forward)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "spring_storm"
+name.en = "Spring Storm"
+name.es = "Tormenta primaveral"
+name.fr = "Orage printanier"
+name.de = "Frühlingssturm"
+name.it = "Tempesta di primavera"
+name.pt = "Tempestade de primavera"
+name.ja = "春の嵐"
+name.zh_hans = "春之风暴"
+name.zh_hant = "春之風暴"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "first_third"
+shot_power = "+6%"
+
+# archetype tags: Briar Bloomhurst's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.briar_bloomhurst_cross"
+tags = ["speedster", "acrobat"]

@@ -1,0 +1,79 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+# Twelve Victory Road players in their Inazuma Eleven Cross look (heads c90000360 to c90000470 of the Cross game, matched to
+# their retail faces by the expression atlas): the Cross head on his own body, a new card copied from his first card.
+# A version sits on the office page of his own character; the five whose character the game sells on no office page
+# (Kelvin Steelborne, Destin Billows, Starla Thorn, Ivan Mercer, Lemmy Stretchen) get no office row.
+# Each has a face icon of his Cross head, GameFiles/face/<row name>_l.g4tx.
+[[add]]
+id = "kelvin_steelborne_cross"  # Kelvin Steelborne (Cross)
+template = "c11010200"
+order = 80
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010200 (the team of origin)
+
+[add.new_model]
+from = "c11010200"  # model of c11010200
+order = 88
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000360/c90000360.g4md"
+
+[[add.cards]]
+from = "c11010200"  # Kelvin Steelborne's first card (c11010200)
+order = 85
+element = "mountain"
+position = "df"
+sub_position = "gk"
+growth_pattern = 0
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000360"  # kelvin_steelborne_cross
+id = "0x6D9EF951"
+hair = "#CCA4CC"
+face = "#FEE0D6"
+iris = "#A4569F"
+skin = "#FEE0D6"
+zones = { face = "c90000360_face.png", hair = "c90000360_hair.png" }
+
+# Kelvin Steelborne (Cross look): Steel Bastion — in his own half: his block power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.kelvin_steelborne_cross"
+
+[[edit.cards]]
+id = "c90000360_card"
+growth = "normal"
+stats = { kick = 211, control = 171, technique = 154, pressure = 265, physical = 301, intelligence = 265, agility = 212, freedom = 139 }  # own stats: Kelvin Steelborne's VRD stats (c11010200, total 1846) with the look's flavour: +8 physical, +8 pressure, -8 kick, -8 technique (the wall)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "steel_bastion"
+name.en = "Steel Bastion"
+name.es = "Bastión de acero"
+name.fr = "Bastion d'acier"
+name.de = "Stahlbastion"
+name.it = "Bastione d'acciaio"
+name.pt = "Bastião de aço"
+name.ja = "鋼の砦"
+name.zh_hans = "钢铁堡垒"
+name.zh_hant = "鋼鐵堡壘"
+icon = "VictoryRoadDeluxe.passive_block_self_zone"
+when = "own_half"
+block_power = "+6%"
+
+# archetype tags: Kelvin Steelborne's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.kelvin_steelborne_cross"
+tags = ["wall", "beast"]

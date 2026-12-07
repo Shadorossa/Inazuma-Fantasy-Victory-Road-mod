@@ -1,0 +1,97 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c04003080"  # Cronus Fourseasons
+moves = [
+  { move = "whs01540", level = 3 },                         # Ballista Barrage
+  { move = "who00800", level = 17 },                        # Ball Lightning
+  { move = "whd00790", level = 40 },                        # Ozone Flayer
+  { move = "whs01760", level = 62 },                        # Fire Tornado DD
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00100", level = 20 },                        # wks00100
+]
+
+[[edit.cards]]
+id = "c04003080"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 282, control = 266, technique = 281, pressure = 180, physical = 157, intelligence = 243, agility = 139, freedom = 170 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003080"
+tags = ["divine", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cronus Fourseasons: The perfect arrow (owner 2026-12-05): his long shots +10 % power.
+[[edit.embed.add]]
+id = "c04003080_the_perfect_arrow"
+blocks = ["c04003080_long_shot_power_10", "c04003080_card_signature"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003080"
+passive = "c04003080_the_perfect_arrow"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "c04003080_long_shot_power_10"
+value = 10
+kinds = ["long_shoot"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c04003080_card_signature"
+passive = "signature_c04003080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]The perfect arrow[C]\\n[CPASSIVE01]Long shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]La flecha perfecta[C]\\nPoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]La flèche parfaite[C]\\nPuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Der perfekte Pfeil[C]\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]La freccia perfetta[C]\\nPotenza di [CPASSIVE01]tiro dalla distanza[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]A flecha perfeita[C]\\nPoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]完璧な矢[C]\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]完美之箭[C]\\n[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]完美之箭[C]\\n[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003080"
+hair = "#886746"
+face = "#FFE1B2"
+iris = "#AF1201"
+skin = "#FFE1B1"

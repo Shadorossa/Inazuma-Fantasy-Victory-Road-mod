@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_018"  # index number 18, retail row c11904020
+template = "stan_proud"
+icon = "c11904020"
+gender = "female"
+row = "c91904020"
+voice = "none"
+
+[add.base_row]
+name_text = 0xAABB6AD0
+short_name_text = 0xAA8FCA5C
+upper_name_text = 0
+model = "c11904020"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_018_card"
+from = "c05028040"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91904020"  # npc_face_018
+hair = "#43352C"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F1C095"
+zones = { face = "c11904020_face.png", hair = "c11904020_hair.png" }
+
+# Mrs Han: own stats and own passive Motherly Calm (owner 2026-12-03): last third of each half: his tension cost -6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_018"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_018_card"
+growth = "normal"
+stats = { kick = 238, control = 279, technique = 242, pressure = 219, physical = 186, intelligence = 289, agility = 186, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 intelligence, +8 control, -8 kick, -8 agility)
+
+[edit.passive]
+id = "motherly_calm"
+name.en = "Motherly Calm"
+name.es = "Calma maternal"
+name.fr = "Calme maternel"
+name.de = "Mütterliche Ruhe"
+name.it = "Calma materna"
+name.pt = "Calma maternal"
+name.ja = "母のまなざし"
+name.zh_hans = "慈母的从容"
+name.zh_hant = "慈母的從容"
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
+when = "last_third"
+tension_cost = "-6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_018"
+tags = ["brain"]

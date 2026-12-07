@@ -1,0 +1,162 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05020110"  # Fei Rune
+growth_pattern = 1
+growth = "normal"
+celebrations = ["VictoryRoadDeluxe.cross_fei"]
+celebration_auto = "VictoryRoadDeluxe.cross_fei"
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = "c05020110@hero6"  # special card, list of card 0xBF18D266
+moves = [
+    { move = "whs01940", level = 7 },                       # Bouncing Bunny
+    { move = "who00810", level = 13 },                      # Dance on Air
+    { move = "whd00790", level = 40 },                      # Ozone Flayer
+    { move = "whs02190", level = 52 },                      # Splitting Hares
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00760", level = 20 },                      # wks00760
+  ]
+
+[[edit.cards]]
+id = "c05020110@hero7"  # special card, list of card 0xBF18D266
+moves = [
+    { move = "whs01940", level = 7 },                       # Bouncing Bunny
+    { move = "who00810", level = 13 },                      # Dance on Air
+    { move = "whd00790", level = 40 },                      # Ozone Flayer
+    { move = "whs02190", level = 52 },                      # Splitting Hares
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00760", level = 20 },                      # wks00760
+  ]
+
+[[edit.cards]]
+id = "c05020110@fabled"  # special card, list of card 0xBF18D266
+moves = [
+    { move = "whs01940", level = 7 },                       # Bouncing Bunny
+    { move = "who00810", level = 13 },                      # Dance on Air
+    { move = "whd00790", level = 40 },                      # Ozone Flayer
+    { move = "whs02190", level = 52 },                      # Splitting Hares
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00760", level = 20 },                      # wks00760
+  ]
+
+[[edit.cards]]
+id = "c05020110"  # FW/MF · forest
+moves = [
+    { move = "whs01940", level = 7 },                       # Bouncing Bunny
+    { move = "who00810", level = 13 },                      # Dance on Air
+    { move = "whd00790", level = 40 },                      # Ozone Flayer
+    { move = "whs02190", level = 52 },                      # Splitting Hares
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00760", level = 20 },                      # wks00760
+  ]
+stats = { kick = 274, control = 246, technique = 221, pressure = 165, physical = 188, intelligence = 181, agility = 217, freedom = 154 }
+
+[[edit.cards]]
+id = "c05020110_2"  # FW/MF · forest
+moves = [
+    { move = "whs01940", level = 7 },                       # Bouncing Bunny
+    { move = "who00810", level = 13 },                      # Dance on Air
+    { move = "whd00790", level = 40 },                      # Ozone Flayer
+    { move = "whs02190", level = 52 },                      # Splitting Hares
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00760", level = 38 },                      # wks00760
+  ]
+stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, freedom = 154 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020110"
+tags = ["captain", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Fei Rune: Four Steps Ahead
+[[edit.embed.add]]
+id = "c05020110_four_steps_ahead"
+blocks = ["cs_zone_own_half", "cs_stat_team_pressure_2", "cs_card_c05020110"]
+icon = "VictoryRoadDeluxe.passive_pressure_team_zone"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020110"
+passive = "c05020110_four_steps_ahead"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020110"
+passive = "signature_c05020110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Four Steps Ahead[C]\\nIn his own half: pressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cuatro pasos de ventaja[C]\\nEn su campo: presión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Quatre pas d'avance[C]\\nDans son camp : pression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Vier Schritte voraus[C]\\nIn der eigenen Hälfte:\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Quattro passi di vantaggio[C]\\nNella propria metà campo:\\npressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Quatro passos à frente[C]\\nNo seu meio-campo: pressão [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]四歩先のリード[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]领先四步[C]\\n在己方半场：全队逼抢[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]領先四步[C]\\n在己方半場：全隊逼搶[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020110"
+hair = "#A5F3B9"
+face = "#FFE0B1"
+iris = "#0AC0A9"
+skin = "#FFE1B3"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (`_frozen_assets.tsv` beside the files (family `cross_series`)). The voice fill of the mod
+# (Content/Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"

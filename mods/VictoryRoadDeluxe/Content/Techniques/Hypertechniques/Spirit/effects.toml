@@ -1,0 +1,31 @@
+type = "VRFW.Effect"
+read_order = "Spirit"
+# The green aura a player wears while he is in his change mode partner's form (Scripts/change_mode.lua).
+schema = 1
+
+[[VRFW.EffectRecolor]]
+effect = "ega0540a"
+copy = "egv0540a"
+hue = 125
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0541a"
+copy = "egv0541a"
+hue = 125
+mode = "set"
+
+[[VRFW.EffectCharacterTrigger]]
+id = "change_mode_aura"
+like = "0xEDB6AD9B"
+effects = { ega0540a = "change_mode_aura_a", ega0541a = "change_mode_aura_b" }
+
+[[add]]
+id = "change_mode_aura_a"
+base = "ega0540a"
+object = "egv0540a"
+
+[[add]]
+id = "change_mode_aura_b"
+base = "ega0541a"
+object = "egv0541a"

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "staton_folhard"  # Staton Folhard
+
+[edit.moves]
+who00550 = 13  # Matador Feint
+whd00260 = 20  # Circus Block
+whs00820 = 30  # Space Penguin
+whs01710 = 38  # Snowstorm Leopard
+
+[[edit.cards]]
+id = "c11160100"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 243, technique = 251, pressure = 190, physical = 201, intelligence = 224, agility = 180, freedom = 139 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11160100"
+tags = ["acrobat", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11160100_courtly_pirouette"
+blocks = ["ievr_b_when_technique_result_won_by_teammate", "ievr_b_move_kind_dribble", "ievr_b_outcome_succeeds", "ievr_b_stack_max3_20s", "ievr_b_movespeed_self_3", "ievr_b_card_c11160100"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11160100"
+passive = "c11160100_courtly_pirouette"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11160100"
+passive = "signature_c11160100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11160100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Courtly Pirouette[C]\\nWhen a teammate wins with a [CPASSIVE01]dribble[C] technique:\\nmove speed [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Pirueta cortesana[C]\\nCuando un compañero gana con una supertécnica de [CPASSIVE01]regate[C]:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Pirouette de cour[C]\\nQuand un coéquipier gagne avec une technique spéciale de [CPASSIVE01]dribble[C] :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Höfische Pirouette[C]\\nWenn ein Mitspieler mit einer [CPASSIVE01]Dribbling[C]-Technik gewinnt:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Piroetta di corte[C]\\nQuando un compagno vince con una tecnica speciale di [CPASSIVE01]dribbling[C]:\\nvelocità di movimento [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Pirueta da corte[C]\\nQuando um colega ganha com uma técnica especial de [CPASSIVE01]drible[C]:\\nvelocidade de movimento [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]宮廷のピルエット[C]\\n味方の[CPASSIVE01]ドリブル[C]技の成功時：移動速度[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]宫廷旋转[C]\\n队友的[CPASSIVE01]盘带[C]技成功时：移动速度[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]宮廷旋轉[C]\\n隊友的[CPASSIVE01]盤帶[C]技成功時：移動速度[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160100"
+hair = "#304757"
+face = "#FDC0A1"
+iris = "#6762BC"
+skin = "#FDC0A1"

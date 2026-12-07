@@ -1,0 +1,103 @@
+type = "VRFW.Shop"
+read_order = "SuperVictoryRoad"
+# The Challenge Shop (owner 2026-11-30): a shop of the unified shops, priced in Challenge tokens
+# (Content/Items/Currencies/ChallengeToken/challenge_token.toml); it sells the Skin Token (Content/Items/CardSkins/card_skin_token/card_skin_token.toml), which unlocks a Hero
+# look of a card (40 tokens, owner 2026-11-30), and the game's Fabled Seed ex0010, which unlocks the Fabled look
+# (Content/Items/CardSkins/Cards/fabled_look.toml; 80 tokens, owner 2026-12-04; no other shop sells it). Its Market bar: the embed below (locked
+# while the package has no Super Victory Road). Here, not in Modes/SuperVictoryRoad, so the shop and its currency are in every package.
+schema = 2
+language = "es"
+
+[[add]]
+id = "challenge_shop"
+based_on = "0xB13B2BD5"  # Kizuna Shop, as the General Store: its header art
+currencies = ["VictoryRoadDeluxe.challenge_token"]
+name.es = "Tienda de desafíos"
+name.en = "Challenge Shop"
+name.fr = "Boutique des défis"
+name.de = "Herausforderungsladen"
+name.it = "Negozio delle sfide"
+name.pt = "Loja de desafios"
+name.ja = "チャレンジショップ"
+name.zh_hans = "挑战商店"
+name.zh_hant = "挑戰商店"
+
+[[add.entry]]
+item = "VictoryRoadDeluxe.card_skin_token"
+price = 40
+currency = "VictoryRoadDeluxe.challenge_token"
+
+[[add.entry]]
+item = "ex0010"
+price = 80
+currency = "VictoryRoadDeluxe.challenge_token"
+
+# The Challenge Shop's bar in the Market, after the unified shops' bars (embedded in their shops' files), with the
+# art of the shop it is cloned from. Listed in every package (owner 2026-12-05); while the package has no Super Victory
+# Road (Modes/SuperVictoryRoad, left out of the install by tools/VictoryRoadDeluxe/_deploy.toml) a press says it comes
+# soon instead of opening the shop. Its own look (owner 2026-12-05, mockup D): the blue hexagon bar and the green flame
+# of the game's Market bars turned crimson, to match the red lightning of the Challenge token; the pictures are made at
+# build from the player's game files (recipes below) as two new sprites of the Market list's atlas.
+[[add.embed]]
+type = "VRFW.Shop.MarketBar"
+schema = 1
+
+[[add.embed.add]]
+id = "challenge_shop"
+shop = "VictoryRoadDeluxe.challenge_shop"
+background = "victoryroaddeluxe_challenge_bar"
+icon = "victoryroaddeluxe_challenge_icon"
+order = 40
+
+[add.embed.add.lock]
+needs_folder = "Modes/SuperVictoryRoad"
+text = "VictoryRoadDeluxe.ChallengeShopSoon"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.ChallengeShopSoon"
+text.en = "Coming soon"
+text.es = "Estará disponible próximamente"
+text.fr = "Bientôt disponible"
+text.de = "Bald verfügbar"
+text.it = "Sarà disponibile prossimamente"
+text.pt = "Estará disponível em breve"
+text.ja = "近日公開予定"
+text.zh_hans = "即将开放"
+text.zh_hant = "即將開放"
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "challenge_bar"
+game = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
+texture = "list_base_l01"
+ops = [
+    { op = "hue", turns = 0.373 },
+    { op = "saturate", factor = 1.1 },
+    { op = "dim", opacity = 0.05 },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "challenge_icon"
+game = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
+sprite = "icon_list_l05"
+ops = [{ op = "hue", turns = 0.667 }]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
+id = "victoryroaddeluxe_challenge_bar"
+recipe = "challenge_bar"
+size = [1024, 124]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/150_shop/shop01/shop01_21/shop01_21.g4tx"
+id = "victoryroaddeluxe_challenge_icon"
+recipe = "challenge_icon"
+size = [320, 216]

@@ -1,0 +1,15 @@
+type = "VRFW.Game.File"
+read_order = "Spirit"
+# The kit busts of the keshin armour clothes (the retail ka* parts and this mod's own armour clothes), one per bust name
+# the game's kit icon builder asks on the bodies of the game's characters (normal and wide body profiles), named as it
+# names them (`<texture stem'>_<A>0_l.g4tx`). A player in an armour that is not his own shows his face over his armour
+# part's bust in every match HUD face (docs/framework/armour-face.md). Beside each bust, when the armour has anything over
+# the head and hair (a crown, horns, a helmet rim), its top layer `<bust stem>_top_l.g4tx` (one sprite
+# `<bust stem>_top`), which BasicQOL's passive row draws over the face. 3D renders by vrfw-render
+# (`portrait::kit_bust` / `portrait::kit_bust_top`, example kit_bust_batch) with the scratch repo's
+# research/scripts/armour_kit_busts/; the .g4tx files ship in the release, not in git: `_frozen_assets.tsv` beside the
+# files (family `armour_kit_busts`).
+schema = 1
+
+[[add]]
+game_path = "menu/200_icon/10_icon_chr/uniform"

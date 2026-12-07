@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "eugenio_provost"  # Eugenio Provost
+
+[edit.moves]
+whk00040 = 13  # Shot Pocket
+whk01110 = 20  # Crescent Cross
+whk01050 = 30  # Fist Beam
+whk01030 = 38  # Gyro-Blocker
+
+[[edit.cards]]
+id = "c11180020"  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 197, technique = 159, pressure = 219, physical = 262, intelligence = 204, agility = 265, freedom = 147 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11180020"
+tags = ["wall", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11180020_guardian_ray"
+blocks = ["ievr_a_keepershotpower_self_minus6", "ievr_a_card_c11180020"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11180020"
+passive = "c11180020_guardian_ray"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11180020"
+passive = "signature_c11180020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11180020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Guardian Ray[C]\\nPower of shots he faces from a «Cannon» opponent [CPASSIVE01]-6%[C]"
+description.es = "[CPASSIVE01]Rayo guardián[C]\\nPoder de los tiros que recibe de un rival «Cañonero» [CPASSIVE01]-6 %[C]"
+description.fr = "[CPASSIVE01]Rayon gardien[C]\\nPuissance des tirs qu'il reçoit d'un adversaire «Canonnier» [CPASSIVE01]-6 %[C]"
+description.de = "[CPASSIVE01]Wächterstrahl[C]\\nStärke der Schüsse auf ihn von einem «Kanonier»-Gegner [CPASSIVE01]-6 %[C]"
+description.it = "[CPASSIVE01]Raggio guardiano[C]\\nPotenza dei tiri che riceve da un avversario «Cannoniere» [CPASSIVE01]-6%[C]"
+description.pt = "[CPASSIVE01]Raio Guardião[C]\\nPoder dos chutes que sofre de um adversário «Canhoneiro» [CPASSIVE01]-6%[C]"
+description.ja = "[CPASSIVE01]守護の閃光[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]守护光线[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]守護光線[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180020"
+hair = "#E38CEB"
+face = "#FEE0D6"
+iris = "#CBF47E"
+skin = "#FEE0D6"

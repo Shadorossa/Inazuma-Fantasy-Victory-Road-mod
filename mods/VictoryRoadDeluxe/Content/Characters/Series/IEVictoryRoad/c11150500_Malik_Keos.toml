@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "malik_keos"  # Malik Keos
+
+[edit.moves]
+whk00430 = 13  # Procyon Net
+who00380 = 20  # Aikido
+whk00400 = 30  # Safety First
+whk00440 = 38  # Fist of Justice
+
+[[edit.cards]]
+id = "c11150500"  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 212, technique = 207, pressure = 205, physical = 251, intelligence = 217, agility = 239, freedom = 145 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11150500"
+tags = ["divine", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Malik Keos: Procyon's Net
+[[edit.embed.add]]
+id = "c11150500_procyon_s_net"
+blocks = ["ievr_b_keepershotpower_self_minus8", "ievr_b_card_c11150500"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11150500"
+passive = "c11150500_procyon_s_net"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.KeeperShotPower]]
+id = "ievr_b_keepershotpower_self_minus8"
+side = "keeper"
+percent = -8
+target = "self"
+shooter_trait = "ievr_b_trait_raimon_rosters"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11150500"
+passive = "signature_c11150500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11150500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Procyon's Net[C]\\nPower of shots he faces from an opponent from [CPASSIVE01]Raimon[C] [CPASSIVE01]-8%[C]"
+description.es = "[CPASSIVE01]Red de Procyon[C]\\nPoder de los tiros que recibe de un rival de [CPASSIVE01]Raimon[C] [CPASSIVE01]-8 %[C]"
+description.fr = "[CPASSIVE01]Filet de Procyon[C]\\nPuissance des tirs qu'il reçoit d'un adversaire de [CPASSIVE01]Raimon[C] [CPASSIVE01]-8 %[C]"
+description.de = "[CPASSIVE01]Procyons Netz[C]\\nStärke der Schüsse auf ihn von einem Gegner von [CPASSIVE01]Raimon[C] [CPASSIVE01]-8 %[C]"
+description.it = "[CPASSIVE01]Rete di Procione[C]\\nPotenza dei tiri che riceve da un avversario di [CPASSIVE01]Raimon[C] [CPASSIVE01]-8%[C]"
+description.pt = "[CPASSIVE01]Rede de Procyon[C]\\nPoder dos chutes que sofre de um adversário de [CPASSIVE01]Raimon[C] [CPASSIVE01]-8%[C]"
+description.ja = "[CPASSIVE01]プロキオンの網[C]\\n[CPASSIVE01]雷門中[C]の相手から受けるシュートの威力[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]南河三之网[C]\\n所受[CPASSIVE01]雷门中学[C]的对手射门的威力[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]南河三之網[C]\\n所受[CPASSIVE01]雷門中學[C]的對手射門的威力[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150500"
+hair = "#CABAA0"
+face = "#F2C5A6"
+iris = "#EF8B4F"
+skin = "#F2C5A6"

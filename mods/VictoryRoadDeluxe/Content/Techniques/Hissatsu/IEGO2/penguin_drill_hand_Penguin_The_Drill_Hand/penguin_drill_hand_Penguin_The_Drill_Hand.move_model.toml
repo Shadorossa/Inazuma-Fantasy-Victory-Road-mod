@@ -1,0 +1,25 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+[[add]]
+id = "move_model_penguin_drill_hand"  # Penguin the Drill Hand's drill penguins
+template = "ev63_01120"  # template: Penguin the Hand's penguins
+order = 75
+battle = false
+row = "ev63_81120"
+
+[add.base_row]
+name_text = "name_ev63_81120"  # crc32("name_ev63_81120")
+
+[add.new_model]
+id = "mdl_ev63_81120"  # the game's model id form
+from = "ev63_01120"  # the model of Penguin the Hand's penguins
+order = 85
+[add.new_model.cells]
+skeleton_path = "_waza/ev63_81120/ev63_81120.objbin"
+
+# The two prop copies of the new techniques of 2026-11-23 (docs/plans/mods/victoryroaddeluxe-hissatsu-port.md, «New
+# techniques»): each one is a [[VRFW.EffectRecolor]] copy of Mole Shuffle's prop ev61_00390 with its own mesh, built at run
+# time from the .glb beside its effect file; its event loads it by name through these rows.
+

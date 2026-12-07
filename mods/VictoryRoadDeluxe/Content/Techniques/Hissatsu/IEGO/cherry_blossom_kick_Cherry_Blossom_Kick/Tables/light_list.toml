@@ -1,0 +1,15 @@
+type = "VRFW.Game.Table"
+schema = 1
+# Night lighting of Cherry Blossom Kick (Hissatsu/cherry_blossom_kick.toml), cuts c0010 and c0020: Effects/cherry_blossom_kick.toml points
+# the event's light list at this folder.
+file = "data/common/event/ev60/ev60_88453/ev60_88453_moon_light/light_list.cfg.bin"
+
+[new]
+order = ["EV_LI_MAP_LIGHT"]
+
+[t2b]
+encoding = "shift-jis"
+
+[[VRFW.Game.TableList]]
+id = "EV_LI_MAP_LIGHT"
+rows = [["fix", "c0010", "common/event/ev60/ev60_88453/ev60_88453_moon_light/eventmap_fix_c0010.cfg.bin"], ["fix", "c0020", "common/event/ev60/ev60_88453/ev60_88453_moon_light/eventmap_fix_c0020.cfg.bin"], ["fix", "c0030", "common/event/ev60/ev60_88453/ev60_88453_light/eventmap_fix_c0030.cfg.bin"]]

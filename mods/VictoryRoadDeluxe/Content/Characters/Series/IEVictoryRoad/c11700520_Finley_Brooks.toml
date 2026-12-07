@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "finley_brooks"  # Finley Brooks
+
+[edit.moves]
+who00740 = 13  # Easy Breezy
+whs01000 = 20  # Whirlwind Drop
+whs00990 = 30  # The Typhoon
+who00950 = 38  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c11700520"  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 309, control = 247, technique = 213, pressure = 170, physical = 213, intelligence = 189, agility = 178, freedom = 137 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700520"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Finley Brooks: Summer Whirlpool
+[[edit.embed.add]]
+id = "c11700520_summer_whirlpool"
+blocks = ["ievr_b_when_dash_by_self", "ievr_b_stack_max3_20s", "ievr_b_stat_self_agility_3", "ievr_b_card_c11700520"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700520"
+passive = "c11700520_summer_whirlpool"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700520"
+passive = "signature_c11700520"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700520"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Summer Whirlpool[C]\\nOn sprinting: agility [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Remolino de verano[C]\\nAl esprintar: agilidad [CPASSIVE01]+3 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Tourbillon d'été[C]\\nEn sprintant : agilité [CPASSIVE01]+3 %[C] pendant 20 s\\n(cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Sommerstrudel[C]\\nBeim Sprinten: Agilität [CPASSIVE01]+3 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Vortice d'estate[C]\\nQuando scatta: agilità [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Redemoinho de verão[C]\\nAo fazer um sprint: agilidade [CPASSIVE01]+3%[C] durante 20 s\\n(acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]夏の渦[C]\\nダッシュ時：アジリティ[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]夏日漩涡[C]\\n冲刺时：敏捷[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]夏日漩渦[C]\\n衝刺時：敏捷[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700520"
+hair = "#798086"
+face = "#D3A898"
+iris = "#3A5453"
+skin = "#D3A898"

@@ -1,0 +1,106 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+# Rayley Seabrook: a Cross character, extracted from Inazuma Eleven Cross by tonsy (his mod «RayleySeabrook» 1.0 for game 1.7.2, exported by a mod tool
+# version 2.3.1, file RayleySeabrook_2.3.1.zip, sent by the owner 2026-11-19). The original mod replaced Spike Pitt
+# (c01005470); here he is a character of his own: Spike Pitt is only the template of his base row (gender, year; not his voice: he has none), the model row is Cedric Freud's (kit,
+# shoes, colours: the original's choice) with the Cross head tonsy extracted (Models/c09900730, made on Cedric Freud's head) and his skin
+# colour, and the card is Riccardo Di Rigo's first card (the original's stat source) with the element, positions and
+# moves tonsy gave him. Names and description are the original's (French); the other eight languages are this port's
+# translations. The credit line closes the description in every language.
+[[add]]
+id = "rayley_seabrook"  # Rayley Seabrook
+template = "spike_pitt"  # template: Spike Pitt (the character the original mod replaced)
+order = 92
+gender = "male"
+name = { all = "Rayley Seabrook", ja = "レイリー・シーブルック", zh_hans = "雷利·西布鲁克", zh_hant = "雷利·西布魯克" }
+short = { all = "Rayley", ja = "レイリー", zh = "雷利" }
+upper = "SEABROOK"
+description = { all = """
+He joins Inazuma Japan as its manager to find out
+the truth about his brother's disappearance.""", es = """
+Se une a Inazuma Japón como mánager para descubrir
+la verdad sobre la desaparición de su hermano.""", fr = """
+Il rejoint l'équipe d'Inazuma Japan en tant que manager
+afin de découvrir la vérité sur la disparition de son frère.""", de = """
+Er kommt als Manager zu Inazuma Japan, um die Wahrheit
+über das Verschwinden seines Bruders herauszufinden.""", it = """
+Entra nell'Inazuma Japan come manager per scoprire
+la verità sulla scomparsa di suo fratello.""", pt = """
+Junta-se ao Inazuma Japan como manager para descobrir
+a verdade sobre o desaparecimento do irmão.""", ja = """
+[行方不明/ゆくえふめい]の[兄弟/きょうだい]の[真実/しんじつ]を[知/し]るため、
+マネージャーとしてイナズマジャパンに[加/くわ]わる。""", zh_hans = """
+为了查明兄弟失踪的真相，
+以经理的身份加入了闪电日本。""", zh_hant = """
+為了查明兄弟失蹤的真相，
+以經理的身分加入了閃電日本。""" }
+team = "cross_belong_team"  # crc32("cross_belong_team")
+voice = "none"
+
+[add.base_row]
+team_2 = 0  # no team of origin: the template's teams are cleared
+team_3 = 0
+
+# The extracted Cross head on Cedric Freud's model row (his kit and shoes, as the original); the skin colour is the original's.
+[add.new_model]
+from = "c11010050"  # model of c11010050 (Cedric Freud)
+order = 100
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c09900730/c09900730.g4md"
+skin_color = "#F2C5A7"
+
+# Riccardo Di Rigo's first card (the original's stats source; own stats in Characters/Roster/cross_series.toml), with the
+# original's element, positions and nine moves (slot 9 is the aura slot).
+[[add.cards]]
+from = "c04000090"  # Riccardo Di Rigo's first card (c04000090)
+order = 97
+element = "wind"
+position = "mf"
+sub_position = "df"
+
+[add.cards.moves]
+rho10060 = 1  # Deceptive Step
+who00470 = 13  # Water Veil
+whd01310 = 20  # Waterfall
+whs01200 = 30  # Pegasus Shot
+whs03100 = 38  # Shark Shooter
+whs00880 = 43  # Neo Galaxy
+whd01220 = 30  # Defence Equation
+whs01690 = 38  # Dark Energy Star
+wap01004 = 43  # slot 9, the aura slot: Elemental Catalyst
+
+# The original sold him in the game's spirit shop; here he gets an office row on the page of his card template.
+[add.recruit]
+beside = "c04000090"
+
+# Rayley Seabrook: Truth Seeker — each duel he wins: his team's tension +2 (max 3 per half)
+[[edit]]
+id = "VictoryRoadDeluxe.rayley_seabrook"
+
+[[edit.cards]]
+id = "c90000480_card"
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 238, control = 271, technique = 242, pressure = 227, physical = 186, intelligence = 289, agility = 186, freedom = 138 }  # own stats: the stats of his card template c04000090, same total, with the look's own shift (+8 intelligence, +8 pressure, -8 kick, -8 agility: the truth seeker who reads the game)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "truth_seeker"
+name.en = "Truth Seeker"
+name.es = "Buscador de la verdad"
+name.fr = "En quête de vérité"
+name.de = "Wahrheitssucher"
+name.it = "Cercatore di verità"
+name.pt = "Em busca da verdade"
+name.ja = "真実を追う者"
+name.zh_hans = "真相追寻者"
+name.zh_hant = "真相追尋者"
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+when = "duel_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"

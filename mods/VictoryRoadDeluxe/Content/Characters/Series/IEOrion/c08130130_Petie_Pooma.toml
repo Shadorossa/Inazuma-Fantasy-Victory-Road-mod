@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c08130130"  # Petie Pooma
+
+[edit.moves]
+who00080 = 13  # Zigzag Spark
+whd00410 = 20  # Flame Dance
+who00250 = 30  # Deceptor Dribble
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c08130130"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 119, control = 236, technique = 189, pressure = 140, physical = 215, intelligence = 162, agility = 151, freedom = 113 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08130130"
+tags = ["acrobat", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08130130_double_cyclone"
+blocks = ["orion_other_move_whd00390", "orion_other_techniquepower_team_10", "orion_other_card_c08130130"]
+icon = "VictoryRoadDeluxe.passive_wind_team"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08130130"
+passive = "c08130130_double_cyclone"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "orion_other_move_whd00390"
+moves = ["whd00390"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08130130"
+passive = "signature_c08130130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08130130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Double Cyclone[C]\\nPower of [CR]Double Cyclone[C] [CPASSIVE01]+10%[C] for the whole team"
+description.es = "[CPASSIVE01]Doble ciclón[C]\\nPoder de [CR]Ciclón doble[C] [CPASSIVE01]+10 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Double cyclone[C]\\nPuissance de [CR]Double Cyclone[C] [CPASSIVE01]+10 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Doppelzyklon[C]\\nStärke von [CR]Doppelwirbel[C] [CPASSIVE01]+10 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Doppio ciclone[C]\\nPotenza di [CR]Doppio Ciclone[C] [CPASSIVE01]+10%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Ciclone duplo[C]\\nPoder de [CR]Ciclone Duplo[C] [CPASSIVE01]+10%[C] para todo o time"
+description.ja = "[CPASSIVE01]ダブルサイクロン[C]\\nチーム全員の[CR]ダブルサイクロン[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]双重旋风[C]\\n全队[CR]双重气旋[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]雙重旋風[C]\\n全隊[CR]雙倍氣旋[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130130"
+hair = "#492B13"
+face = "#AE8066"
+iris = ""
+skin = "#AE8066"

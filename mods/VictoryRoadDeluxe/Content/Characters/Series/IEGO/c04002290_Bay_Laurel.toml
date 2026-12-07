@@ -1,0 +1,111 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c04002290"  # Bay Laurel
+moves = [
+  { move = "whs01550", level = 1 },                         # Triangle ZZ
+  { move = "who00790", level = 26 },                        # Criss-Cross
+  { move = "who00870", level = 48 },                        # Acrobatic Keep
+  { move = "whs01540", level = 60 },                        # Ballista Barrage
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wko00070", level = 1 },                         # wko00070
+]
+
+[[edit.cards]]
+id = "c04002290"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 254, technique = 221, pressure = 219, physical = 225, intelligence = 251, agility = 169, freedom = 190 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04002290"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bay Laurel: Controller of middle field (owner 2026-12-05): each pass he completes (match:kizuna_gain, its rival = the
+# receiver) gives the receiver all parameters +8 % for 5 s (target event_rival, a 5 s stack).
+[[edit.embed.add]]
+id = "c04002290_controller_of_middle_field"
+blocks = ["c04002290_when_pass_completed", "c04002290_for_5s", "c04002290_receiver_stats_8", "c04002290_card_signature"]
+icon = "VictoryRoadDeluxe.passive_all_stats_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04002290"
+passive = "c04002290_controller_of_middle_field"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# each pass he completes (the game's kizuna gain of a completed pass: actor = the passer, rival = the receiver)
+[[edit.embed.VRFW.Trigger]]
+id = "c04002290_when_pass_completed"
+on = "match:kizuna_gain"
+by = "self"
+
+# one stack that ends 5 s after his last completed pass
+[[edit.embed.VRFW.Stack]]
+id = "c04002290_for_5s"
+max = 1
+duration_s = 5
+
+# all parameters +8 % for the receiver of that pass
+[[edit.embed.VRFW.Stat]]
+id = "c04002290_receiver_stats_8"
+value = 8
+mode = "percent"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+target = "event_rival"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c04002290_card_signature"
+passive = "signature_c04002290"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04002290"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Controller of middle field[C]\\nEach pass he completes: all parameters [CPASSIVE01]+8%[C]\nfor the receiver, for 5 s"
+description.es = "[CPASSIVE01]Controlador del medio campo[C]\\nCada pase que completa: todos los parámetros [CPASSIVE01]+8 %[C]\npara quien lo recibe, durante 5 s"
+description.fr = "[CPASSIVE01]Maître du milieu de terrain[C]\\nChaque passe réussie : tous les paramètres [CPASSIVE01]+8 %[C]\npour le receveur, pendant 5 s"
+description.de = "[CPASSIVE01]Herrscher des Mittelfelds[C]\\nJeder angekommene Pass: alle Werte [CPASSIVE01]+8 %[C]\nfür den Empfänger, 5 s lang"
+description.it = "[CPASSIVE01]Regista del centrocampo[C]\\nOgni passaggio riuscito: tutti i parametri [CPASSIVE01]+8%[C]\nper chi lo riceve, per 5 s"
+description.pt = "[CPASSIVE01]Controlador do meio-campo[C]\\nCada passe concluído: todos os parâmetros [CPASSIVE01]+8%[C]\npara quem o recebe, durante 5 s"
+description.ja = "[CPASSIVE01]中盤の支配者[C]\\nパスが通るたびに：受け手の全パラメータ[CPASSIVE01]+8％[C]（5秒）"
+description.zh_hans = "[CPASSIVE01]中场掌控者[C]\\n每次传球成功：接球者全部参数[CPASSIVE01]+8%[C]，持续5秒"
+description.zh_hant = "[CPASSIVE01]中場掌控者[C]\\n每次傳球成功：接球者全部參數[CPASSIVE01]+8%[C]，持續5秒"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002290"
+hair = "#525274"
+face = "#F5B970"
+iris = "#5D98A8"
+skin = "#F5B970"

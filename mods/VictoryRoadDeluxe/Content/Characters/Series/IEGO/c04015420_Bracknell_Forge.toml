@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bracknell_forge"  # Bracknell Forge
+
+[edit.moves]
+whs01710 = 29  # Snowstorm Leopard
+who00770 = 51  # Pyroclastic
+who01050 = 57  # In-Line Stampede
+whs01690 = 82  # Dark Energy Star
+
+[[edit.cards]]
+id = "c04015420"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 325, control = 207, technique = 221, pressure = 173, physical = 243, intelligence = 158, agility = 209, freedom = 101 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04015420"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bracknell Forge: Fire Forge
+[[edit.embed.add]]
+id = "c04015420_fire_forge"
+blocks = ["go_techniquepower_team_shoot_3_fw_demons_horn", "go_card_c04015420"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04015420"
+passive = "c04015420_fire_forge"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "go_techniquepower_team_shoot_3_fw_demons_horn"
+value = 3
+kinds = ["shoot"]
+target = "team"
+trait = "go_trait_fw_demons_horn"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04015420"
+passive = "signature_c04015420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04015420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire Forge[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+3%[C]\\nfor every FW teammate from [CPASSIVE01]Demon's Horn[C]"
+description.es = "[CPASSIVE01]Forja de fuego[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C]\\npara cada aliado delantero de [CPASSIVE01]Cuerno Demoníaco[C]"
+description.fr = "[CPASSIVE01]Forge de feu[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C]\\npour chaque allié attaquant de [CPASSIVE01]Rage du démon[C]"
+description.de = "[CPASSIVE01]Feuerschmiede[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Stürmer-Mitspieler von [CPASSIVE01]Dämonisches Horn[C]"
+description.it = "[CPASSIVE01]Forgia di fuoco[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C]\\nper ogni alleato attaccante di [CPASSIVE01]Demoni[C]"
+description.pt = "[CPASSIVE01]Forja de fogo[C]\\nPoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C]\\npara cada aliado atacante de [CPASSIVE01]Chifre Demoníaco[C]"
+description.ja = "[CPASSIVE01]炎の鍛冶場[C]\\nFWの[CPASSIVE01]デモンズホーン[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]烈火锻造[C]\\n所有前锋的[CPASSIVE01]恶魔之角[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]烈火鍛造[C]\\n所有前鋒的[CPASSIVE01]惡魔之角[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015420"
+hair = "#353444"
+face = "#C77454"
+iris = "#A53649"
+skin = "#C77354"

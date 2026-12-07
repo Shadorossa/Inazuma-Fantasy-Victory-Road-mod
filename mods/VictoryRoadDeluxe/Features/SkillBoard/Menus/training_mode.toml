@@ -1,0 +1,305 @@
+type = "VRFW.Menu"
+# The skill board's training mode (graft victoryroaddeluxe_skill_board, parts/training_mode.lua; values in
+# training_mode_layout.toml), ported from CharacterReforged's skill table. The footer button «Train» turns the board's
+# left column into the stat rows; these layers open and close with the board (its layer group, default flags), are
+# hidden at their setup and stay hidden until the mode draws them (until 2026-12-04 the mode opened them by hand,
+# outside the board's close: a board left with one shown could never finish closing):
+#   victoryroaddeluxe_training_panel   the panel on the frozen layout cr_trn_panel (CharacterReforged's evt_trn_panel):
+#       full screen, it carries the attach locators of the rows (_atc_trnrow01-09), the gauges (_atc_trngau01-09), the
+#       trade arrows (_atc_trnup01-09, _atc_trndn01-09); its cells' locators _atc_trncell00 / 01 are unused
+#   victoryroaddeluxe_training_row     the position row (instance 0) and the eight stat rows: the retail equipment plate
+#       with the screen's cursor on its _pos_atc_cur01
+#   victoryroaddeluxe_training_gauge   the retail bean gauge of each stat row; instance 0 is the column's backing
+#   victoryroaddeluxe_training_talent  over each stat row's gauge, the carried Talents' part of its bar (a bean gauge
+#       whose bar track quad alone shows, in the player page's talent sprite; owner 2026-11-28); instance 0 unused
+#   victoryroaddeluxe_training_arrow   the retail radar arrows: instance k the raise of row k, 9 + k the drain of row k
+#   victoryroaddeluxe_training_keys    the focused row's -1 / +1 key rings (the general window's long-press button with
+#       a touch box)
+#   victoryroaddeluxe_training_card    the host's white card under the stat card (a bean gauge whose pill wears the player
+#       page's content band body)
+#   victoryroaddeluxe_training_head    the stat card's pieces: one instance per bar segment (base, trained, talent: its
+#       part of the bar and its legend entry), the bar's track, the header's total, the Libertad pill, the caption and
+#       the striped Freedom preview
+#   victoryroaddeluxe_training_use_line  the focused stat's uses (VRFW.Character.StatUse) under the caption: up to 2
+#       columns of 3 cells filled column by column (icon, name, rule, amount; no cell past the uses); the retail
+#       equipment plate on its own layout
+#   victoryroaddeluxe_training_orb     the level orb icons over the player's card (owner 2026-12-05): one per level-use
+#       item, its icon, its count and the focus frame; the retail equipment plate on its own layout with a touch box
+#   (owner sketch v2 2026-12-03; values in training_mode_layout.toml [head] / [total] / [panel] / [uses]; the mode sizes and places
+#   the plates, the layouts below place the text boxes)
+# Without the panel, row, gauge or head layer the button opens the training window instead.
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_panel", object = "victoryroaddeluxe_training_panel", count = 1, after = "victoryroaddeluxe_skill_board_move_panel_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_skill_board_move_panel_row" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_row", object = "victoryroaddeluxe_training_row", count = 9, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_training_panel", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_panel" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_gauge", object = "team13_16_beans_gauge", count = 9, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_training_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_row" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_talent", object = "team13_16_beans_gauge", count = 9, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_training_gauge", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_gauge" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_arrow", object = "soccer11_06_p1_formation_status_graph_param_num", count = 18, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_training_talent", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_talent" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_keys", object = "victoryroaddeluxe_training_key_ring", count = 2, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_arrow", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_arrow" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_card", object = "team13_16_beans_gauge", count = 1, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_keys", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_keys" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_head", object = "victoryroaddeluxe_training_head", count = 8, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_card", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_card" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_use_line", object = "victoryroaddeluxe_training_use_line", count = 6, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_head", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_head" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "victoryroaddeluxe_training_orb", object = "victoryroaddeluxe_training_orb", count = 3, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_use_line", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_use_line" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+resources = [
+    "#/menu/10_win/win04/win04_12/win04_12.g4tx",  # the key rings
+    "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx",  # the column backing and the purple band (Features/Training/Images/training_mode)
+    "#/menu/102_team/team11/team11_01/team11_01.g4tx",  # the white card's sprite (Features/PlayerPage/Images)
+    "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx",  # the stat rows' icons, the player page's (Features/Equipment/Images/ItemCard)
+    "#/menu/200_icon/victoryroaddeluxe_stat_icons/victoryroaddeluxe_stat_icons.g4tx",  # Luck's dice: its row and stat card icons (Features/Training/Images/stat_icons)
+    "#/menu/200_icon/02_icon_item/icon_item01.g4tx",  # the level orbs' item icons (the retail EXP orbs ex0001-ex0003)
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",  # the plain blank sprite the item icon command paints on
+]
+
+# The panel: the retail team passive plate (soccer11_20) on the frozen layout cr_trn_panel; row and gauge k hang on
+# _atc_trnrow / _atc_trngau 01-09 (talent part k on its gauge's locator), the raise arrows 0-8 on _atc_trnup01-09, the drain arrows 9-17 on _atc_trndn01-09,
+# the layout's _atc_trncell00 / 01 are unused.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_training_panel"
+from = "soccer11_20_formation_team_passive"
+add_block = [
+    { block = "CMenuAttachLocator", after = "CSetupMeshVisible" },
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/cr_trn_panel/cr_trn_panel.g4pkm" } },
+]
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row00" }, { crc = "_atc_trnrow01" }, { crc = "victoryroaddeluxe_training_row" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge00" }, { crc = "_atc_trngau01" }, { crc = "victoryroaddeluxe_training_gauge" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent00" }, { crc = "_atc_trngau01" }, { crc = "victoryroaddeluxe_training_talent" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row01" }, { crc = "_atc_trnrow02" }, { crc = "victoryroaddeluxe_training_row" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge01" }, { crc = "_atc_trngau02" }, { crc = "victoryroaddeluxe_training_gauge" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent01" }, { crc = "_atc_trngau02" }, { crc = "victoryroaddeluxe_training_talent" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row02" }, { crc = "_atc_trnrow03" }, { crc = "victoryroaddeluxe_training_row" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge02" }, { crc = "_atc_trngau03" }, { crc = "victoryroaddeluxe_training_gauge" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent02" }, { crc = "_atc_trngau03" }, { crc = "victoryroaddeluxe_training_talent" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row03" }, { crc = "_atc_trnrow04" }, { crc = "victoryroaddeluxe_training_row" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge03" }, { crc = "_atc_trngau04" }, { crc = "victoryroaddeluxe_training_gauge" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent03" }, { crc = "_atc_trngau04" }, { crc = "victoryroaddeluxe_training_talent" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row04" }, { crc = "_atc_trnrow05" }, { crc = "victoryroaddeluxe_training_row" }, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge04" }, { crc = "_atc_trngau05" }, { crc = "victoryroaddeluxe_training_gauge" }, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent04" }, { crc = "_atc_trngau05" }, { crc = "victoryroaddeluxe_training_talent" }, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row05" }, { crc = "_atc_trnrow06" }, { crc = "victoryroaddeluxe_training_row" }, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge05" }, { crc = "_atc_trngau06" }, { crc = "victoryroaddeluxe_training_gauge" }, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent05" }, { crc = "_atc_trngau06" }, { crc = "victoryroaddeluxe_training_talent" }, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row06" }, { crc = "_atc_trnrow07" }, { crc = "victoryroaddeluxe_training_row" }, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge06" }, { crc = "_atc_trngau07" }, { crc = "victoryroaddeluxe_training_gauge" }, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent06" }, { crc = "_atc_trngau07" }, { crc = "victoryroaddeluxe_training_talent" }, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row07" }, { crc = "_atc_trnrow08" }, { crc = "victoryroaddeluxe_training_row" }, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge07" }, { crc = "_atc_trngau08" }, { crc = "victoryroaddeluxe_training_gauge" }, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent07" }, { crc = "_atc_trngau08" }, { crc = "victoryroaddeluxe_training_talent" }, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_row08" }, { crc = "_atc_trnrow09" }, { crc = "victoryroaddeluxe_training_row" }, 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_gauge08" }, { crc = "_atc_trngau09" }, { crc = "victoryroaddeluxe_training_gauge" }, 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_talent08" }, { crc = "_atc_trngau09" }, { crc = "victoryroaddeluxe_training_talent" }, 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow00" }, { crc = "_atc_trnup01" }, { crc = "victoryroaddeluxe_training_arrow" }, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow01" }, { crc = "_atc_trnup02" }, { crc = "victoryroaddeluxe_training_arrow" }, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow02" }, { crc = "_atc_trnup03" }, { crc = "victoryroaddeluxe_training_arrow" }, 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow03" }, { crc = "_atc_trnup04" }, { crc = "victoryroaddeluxe_training_arrow" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow04" }, { crc = "_atc_trnup05" }, { crc = "victoryroaddeluxe_training_arrow" }, 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow05" }, { crc = "_atc_trnup06" }, { crc = "victoryroaddeluxe_training_arrow" }, 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow06" }, { crc = "_atc_trnup07" }, { crc = "victoryroaddeluxe_training_arrow" }, 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow07" }, { crc = "_atc_trnup08" }, { crc = "victoryroaddeluxe_training_arrow" }, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow08" }, { crc = "_atc_trnup09" }, { crc = "victoryroaddeluxe_training_arrow" }, 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow09" }, { crc = "_atc_trndn01" }, { crc = "victoryroaddeluxe_training_arrow" }, 9] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow10" }, { crc = "_atc_trndn02" }, { crc = "victoryroaddeluxe_training_arrow" }, 10] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow11" }, { crc = "_atc_trndn03" }, { crc = "victoryroaddeluxe_training_arrow" }, 11] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow12" }, { crc = "_atc_trndn04" }, { crc = "victoryroaddeluxe_training_arrow" }, 12] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow13" }, { crc = "_atc_trndn05" }, { crc = "victoryroaddeluxe_training_arrow" }, 13] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow14" }, { crc = "_atc_trndn06" }, { crc = "victoryroaddeluxe_training_arrow" }, 14] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow15" }, { crc = "_atc_trndn07" }, { crc = "victoryroaddeluxe_training_arrow" }, 15] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow16" }, { crc = "_atc_trndn08" }, { crc = "victoryroaddeluxe_training_arrow" }, 16] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "victoryroaddeluxe_training_arrow17" }, { crc = "_atc_trndn09" }, { crc = "victoryroaddeluxe_training_arrow" }, 17] },
+]
+
+# A stat row: the retail equipment plate with the screen's cursor (cmn05_01_cursor) on _pos_atc_cur01, as the board's
+# own list rows carry it; the mode moves the cursor to its focused row. Its touch box is the plate's own
+# _touch_list01 (the retail object has the joint but no collision block), so the engine answers whether the pointer is
+# on a row (parts/training_mode.lua, mouse_frame).
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_training_row"
+from = "soccer11_08_formation_chara_equip_item"
+add_block = [
+    { block = "CMenuAttachLocator", after = "CMenuIconSwapComponent" },
+    { block = "MenuCollisionSetting", values = [0], after = "CMenuAnimation" },
+]
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "cursor" }, { crc = "_pos_atc_cur01" }, { crc = "cmn05_01_cursor" }, 0] },
+    { block = "MenuCollisionSetting", parameter = "_touch_list01", values = [0, 1, 1] },
+]
+
+# A key ring: the general window's long-press button with a touch box on its plate _btn_bar_base01 (the retail
+# object has none), so a click on the -1 / +1 ring is its Left / Right.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_training_key_ring"
+from = "win04_12_long_press_button"
+add_block = [
+    { block = "MenuCollisionSetting", values = [0], after = "CMenuAnimation" },
+]
+add = [
+    { block = "MenuCollisionSetting", parameter = "_btn_bar_base01", values = [0, 1, 1] },
+]
+
+# The card's header pieces (training_mode_layout.toml [head] / [total] / [panel]): the retail equipment plate (soccer11_08)
+# on its own layout. A text node does not move by node translation at run time (only its size follows NODE_SIZE), so
+# the text boxes are placed here and each instance's origin is its first text box's top-left: _text_item01 at the
+# origin (a segment's legend name, the total's label, the pill's text, the caption), _text_item02 / _text_item03 the
+# total's value and cap at their place from its label. The plates are placed and sized by the mode.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
+joint = "_item_list_base01"
+translate = [0.0, 0.0, 0.0]
+scale = [112.0, 48.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
+joint = "_text_item01"
+translate = [0.0, 0.0, 0.0]
+scale = [150.0, 22.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
+joint = "_text_item02"
+translate = [0.0, -20.0, 0.0]
+scale = [150.0, 44.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
+joint = "_text_item03"
+translate = [154.0, -34.0, 0.0]
+scale = [140.0, 28.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_training_head"
+from = "soccer11_08_formation_chara_equip_item"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm" } },
+]
+
+# A use cell (training_mode_layout.toml [uses]): one of the 2 x 3 grid, 449 x 36, origin = its top-left: its plate,
+# the use's icon (8..32), the name (40..262), the rule right-aligned (266..346) and the amount right-aligned
+# (350..441); fixed boxes, no box over another. The text boxes are placed here (a text node does not move at run
+# time); the mode sizes them. The other plates stay hidden.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
+joint = "_title_list_base01"
+translate = [0.0, 0.0, 0.0]
+scale = [449.0, 36.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
+joint = "_icon_item_dmy01"
+translate = [8.0, -7.0, 0.0]
+scale = [24.0, 24.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
+joint = "_text_item01"
+translate = [40.0, -5.0, 0.0]
+scale = [222.0, 26.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
+joint = "_text_item02"
+translate = [266.0, -7.0, 0.0]
+scale = [80.0, 24.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
+joint = "_text_item03"
+translate = [350.0, -5.0, 0.0]
+scale = [91.0, 26.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_training_use_line"
+from = "soccer11_08_formation_chara_equip_item"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm" } },
+]
+
+# A level orb (training_mode_layout.toml [orbs]): 64 x 64, origin = its top-left: the item's icon, how many the bag
+# holds right-aligned under it, the focus frame round both (6 px out from the icon's top and sides and the count's
+# bottom) and the touch box over it. The other plates stay hidden.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
+joint = "_icon_item_dmy01"
+translate = [0.0, 0.0, 0.0]
+scale = [64.0, 64.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
+joint = "_item_list_focus01"
+translate = [-6.0, 6.0, 0.0]
+scale = [76.0, 80.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
+joint = "_text_item01"
+translate = [0.0, -46.0, 0.0]
+scale = [68.0, 22.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
+joint = "_touch_list01"
+translate = [0.0, 0.0, 0.0]
+scale = [64.0, 64.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_training_orb"
+from = "soccer11_08_formation_chara_equip_item"
+add_block = [
+    { block = "MenuCollisionSetting", values = [0], after = "CMenuAnimation" },
+]
+add = [
+    { block = "MenuCollisionSetting", parameter = "_touch_list01", values = [0, 1, 1] },
+]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm" } },
+]
+
+# The frozen built layout beside this file.
+[[VRFW.Game.File]]
+folder = "cr_trn_panel"
+game_path = "menu/00_soccer/soccer11/cr_trn_panel"

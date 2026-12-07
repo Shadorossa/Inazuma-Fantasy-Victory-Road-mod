@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ava_ehrenreich"  # Ava Ehrenreich
+
+[edit.moves]
+whs00540 = 20  # Double Grenade
+whs00920 = 30  # Steeple Shot
+whs02060 = 38  # Cupid's Arrow
+whd01590 = 48  # Last Lion of Defence
+
+[[edit.cards]]
+id = "c11724130"  # FW/GK · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 282, control = 231, technique = 189, pressure = 180, physical = 221, intelligence = 176, agility = 194, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11724130"
+tags = ["cannon", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11724130_baseline_cannon"
+blocks = ["ievr_b_present_tennis_club_team", "ievr_b_techniquepower_self_long_shoot_8", "ievr_b_card_c11724130"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11724130"
+passive = "c11724130_baseline_cannon"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ievr_b_present_tennis_club_team"
+trait = "ievr_b_trait_tennis_club"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ievr_b_techniquepower_self_long_shoot_8"
+value = 8
+kinds = ["long_shoot"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11724130"
+passive = "signature_c11724130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11724130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Baseline Cannon[C]\\nWith a teammate from [CPASSIVE01]Tennis Club[C] on the pitch:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Cañón de la línea de fondo[C]\\nCon un aliado de [CPASSIVE01]Club de tenis[C] en el campo:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Canon de fond de court[C]\\nAvec un allié de [CPASSIVE01]Club de tennis[C] sur le terrain :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Grundlinienkanone[C]\\nMit einem Mitspieler von [CPASSIVE01]Tennisclub[C] auf dem Platz:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Cannone da fondo campo[C]\\nCon un alleato di [CPASSIVE01]Club di tennis[C] in campo:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Canhão da linha de fundo[C]\\nCom um aliado de [CPASSIVE01]Clube de Tênis[C] em campo:\\npoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]ベースラインの大砲[C]\\n[CPASSIVE01]テニス部[C]の味方がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]底线重炮[C]\\n场上有[CPASSIVE01]网球社[C]的队友时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]底線重砲[C]\\n場上有[CPASSIVE01]網球社[C]的隊友時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724130"
+hair = "#D9CAA9"
+face = "#FEDACA"
+iris = "#51896E"
+skin = "#FFDACA"

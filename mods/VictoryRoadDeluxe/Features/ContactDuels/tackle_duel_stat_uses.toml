@@ -1,0 +1,59 @@
+type = "VRFW.Character.StatUse"
+# The stat tackles' uses of Control and Pressure (tackle_duel.toml beside: the carrier's Control against the tackler's
+# Pressure, one point = one point of the duel's value), shown under those stats while the row tackle_stat_duel is on
+# (docs/framework/stat-uses.md). Icons: the game's dribble and block move categories.
+schema = 1
+
+[[add]]
+id = "tackle_keep"
+stat = "control"
+name = "VictoryRoadDeluxe.StatUseTackleKeep"
+per_point = 1
+icon = "icon_sp_area02"
+colour = "#4CD964"
+option = "tackle_stat_duel"
+order = 35
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.StatUseTackleKeep"
+text.en = "Riding a tackle"
+text.es = "Aguantar segada"
+text.fr = "Résister au tacle"
+text.de = "Grätsche überstehen"
+text.it = "Resistere a scivolata"
+text.pt = "Resistir ao carrinho"
+text.ja = "スライディング回避"
+text.zh_hans = "抵挡铲球"
+text.zh_hant = "抵擋鏟球"
+
+[[add]]
+id = "tackle_win"
+stat = "pressure"
+name = "VictoryRoadDeluxe.StatUseTackleWin"
+per_point = 1
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+option = "tackle_stat_duel"
+order = 35
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.StatUseTackleWin"
+text.en = "Sliding tackle"
+text.es = "Segada"
+text.fr = "Tacle glissé"
+text.de = "Grätsche"
+text.it = "Scivolata"
+text.pt = "Carrinho"
+text.ja = "スライディング"
+text.zh_hans = "铲球"
+text.zh_hant = "鏟球"

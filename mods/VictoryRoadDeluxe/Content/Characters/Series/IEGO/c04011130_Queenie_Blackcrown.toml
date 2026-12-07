@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "queenie_blackcrown"  # Queenie Blackcrown
+
+moves = [
+  { move = "who00300", level = 17 },                        # Double Touch
+  { move = "who00780", level = 27 },                        # Blast Mine
+  { move = "whd01270", level = 47 },                        # Maestro's Call
+  { move = "whs00790", level = 55 },                        # Atomic Flare
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00380", level = 1 },                         # Black Queen
+]
+
+[[edit.cards]]
+id = "c04011130"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 278, control = 239, technique = 244, pressure = 221, physical = 204, intelligence = 216, agility = 142, freedom = 123 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04011130"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04011130_little_push"
+blocks = ["go_when_half_start_by_self", "go_tension_3", "go_card_c04011130"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04011130"
+passive = "c04011130_little_push"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04011130"
+passive = "signature_c04011130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04011130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Little Push[C]\\nAt the start of each half: team tension [CPASSIVE01]+3[C]"
+description.es = "[CPASSIVE01]Pequeño empujón[C]\\nAl empezar cada parte: tensión del equipo [CPASSIVE01]+3[C]"
+description.fr = "[CPASSIVE01]Petit coup de pouce[C]\\nAu début de chaque mi-temps :\\ntension de son équipe [CPASSIVE01]+3[C]"
+description.de = "[CPASSIVE01]Kleiner Schubs[C]\\nZu Beginn jeder Halbzeit: Spannung seines Teams [CPASSIVE01]+3[C]"
+description.it = "[CPASSIVE01]Piccola spinta[C]\\nAll'inizio di ogni tempo:\\ntensione della sua squadra [CPASSIVE01]+3[C]"
+description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada tempo: tensão do seu time [CPASSIVE01]+3[C]"
+description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
+description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的士气[CPASSIVE01]+3[C]"
+description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的士氣[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011130"
+hair = "#3E3B3E"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

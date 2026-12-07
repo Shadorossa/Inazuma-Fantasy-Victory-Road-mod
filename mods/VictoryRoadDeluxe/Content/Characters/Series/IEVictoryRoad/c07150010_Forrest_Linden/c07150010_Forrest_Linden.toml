@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_01"  # sheet number 1, head c07150010
+template = "stan_proud"
+row = "c07150010"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_01"
+short_name_text = "VictoryRoadDeluxe.chara_face_01_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_01_upper"
+model = 0x60EACEFE
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_01_card"
+from = "c05028040"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150010"  # face_01
+hair = "#467177"
+face = "#FDC7A1"
+iris = "#454638"
+skin = "#FDC7A1"
+zones = { face = "c07150010_face.png", hair = "c07150010_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_01"
+text.en = "Forrest Linden"
+text.es = "Forrest Linden"
+text.fr = "Forrest Linden"
+text.de = "Forrest Linden"
+text.it = "Forrest Linden"
+text.pt = "Forrest Linden"
+text.ja = "[森河/もりかわ] [樹/いつき]"
+text.zh_hans = "森河 树"
+text.zh_hant = "森河 樹"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_01_short"
+text.en = "Forrest"
+text.es = "Forrest"
+text.fr = "Forrest"
+text.de = "Forrest"
+text.it = "Forrest"
+text.pt = "Forrest"
+text.ja = "[森河/もりかわ]"
+text.zh_hans = "森河"
+text.zh_hant = "森河"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_01_upper"
+text.en = "FORREST"
+text.es = "FORREST"
+text.fr = "FORREST"
+text.de = "FORREST"
+text.it = "FORREST"
+text.pt = "FORREST"
+text.ja = "MORIKAWA"
+text.zh_hans = "MORIKAWA"
+text.zh_hant = "MORIKAWA"
+
+# Forrest Linden: own stats and own passive Linden Shade (owner 2026-12-03): with a forest teammate: his dribble power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_01"
+
+[[edit.cards]]
+id = "unused_faces_face_01_card"
+growth = "normal"
+stats = { kick = 238, control = 279, technique = 250, pressure = 211, physical = 186, intelligence = 281, agility = 194, freedom = 138 }  # own stats: the VRD stats of its template card c05028040 with its own shift (+8 control, +8 technique, -8 kick, -8 pressure)
+
+[edit.passive]
+id = "linden_shade"
+name.en = "Linden Shade"
+name.es = "Sombra del tilo"
+name.fr = "Ombre du tilleul"
+name.de = "Lindenschatten"
+name.it = "Ombra del tiglio"
+name.pt = "Sombra da tília"
+name.ja = "菩提樹の木陰"
+name.zh_hans = "椴树之荫"
+name.zh_hant = "椴樹之蔭"
+icon = "VictoryRoadDeluxe.passive_dribble_self_present"
+when = "with:forest"
+dribble_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_01"
+tags = ["brain", "trickster"]

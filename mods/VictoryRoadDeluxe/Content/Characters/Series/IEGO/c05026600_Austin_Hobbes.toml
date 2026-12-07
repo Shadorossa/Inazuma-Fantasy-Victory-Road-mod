@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05026600"  # Austin Hobbes
+
+[edit.moves]
+who00300 = 1  # Double Touch
+whs00960 = 1  # Tiger Drive
+whs01020 = 30  # Tiger Storm
+whs01040 = 38  # Gladius Arch
+
+[[edit.cards]]
+id = "c05026600"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 329, control = 290, technique = 259, pressure = 147, physical = 161, intelligence = 217, agility = 161, freedom = 156 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05026600"
+tags = ["striker", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Austin Hobbes: Seasoned Tiger
+[[edit.embed.add]]
+id = "c05026600_seasoned_tiger"
+blocks = ["go_count_rookie_team_max3", "go_move_whs00960", "go_techniquepower_self_5", "go_card_c05026600"]
+icon = "VictoryRoadDeluxe.passive_mountain_self_count"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05026600"
+passive = "c05026600_seasoned_tiger"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "go_move_whs00960"
+moves = ["whs00960"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c05026600"
+passive = "signature_c05026600"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05026600"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Seasoned Tiger[C]\\nPer «Rookie» teammate on the pitch:\\npower of [CR]Tiger Drive[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Tigre madurado[C]\\nPor cada compañero «Novato» en el campo:\\npoder de [CR]Remate del tigre[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Tigre aguerri[C]\\nPar coéquipier «Novice» sur le terrain :\\npuissance de [CR]Frappe du tigre[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Gereifter Tiger[C]\\nPro «Neuling»-Mitspieler auf dem Platz:\\nStärke von [CR]Jadetiger[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Tigre maturo[C]\\nPer ogni compagno «Novellino» in campo:\\npotenza di [CR]Ruggito della Tigre[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Tigre amadurecido[C]\\nPor cada colega «Novato» em campo:\\npoder de [CR]Ataque do Tigre[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]熟練の虎[C]\\nピッチ上の「ルーキー」の味方1人につき：\\n[CR]タイガードライブ[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]成熟之虎[C]\\n场上每有1名「新人」的队友：[CR]猛虎驱动[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]成熟之虎[C]\\n場上每有1名「新人」的隊友：[CR]猛虎勁馳[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026600"
+hair = "#4F5661"
+face = "#ECB67E"
+iris = "#0F2B2C"
+skin = "#F1B67A"

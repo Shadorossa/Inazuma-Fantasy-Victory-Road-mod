@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "cedric_freud_cross"  # Cedric Freud (Cross)
+template = "c11010050"
+order = 88
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010050 (the team of origin)
+
+[add.new_model]
+from = "c11010050"  # model of c11010050
+order = 96
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c90000440/c90000440.g4md"
+
+[[add.cards]]
+from = "c11010050"  # Cedric Freud's first card (c11010050)
+order = 93
+element = "forest"
+position = "mf"
+sub_position = "fw"
+growth_pattern = 0
+
+[add.recruit]
+beside = "c11010050"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000440"  # cedric_freud_cross
+id = "0x5AE78D56"
+hair = "#3F2B29"
+face = "#EEE1D9"
+iris = "#B57754"
+skin = "#EEE1D9"
+zones = { face = "c90000440_face.png", hair = "c90000440_hair.png" }
+
+# Cedric Freud (Cross look): Showtime — in the opponent's half: his dribble power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.cedric_freud_cross"
+
+[[edit.cards]]
+id = "c90000440_card"
+growth = "normal"
+stats = { kick = 278, control = 259, technique = 290, pressure = 188, physical = 200, intelligence = 254, agility = 177, freedom = 138 }  # own stats: Cedric Freud's VRD stats (c11010050, total 1959) with the look's flavour: +8 technique, +8 control, -8 pressure, -8 physical (the trickster)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "showtime"
+name.en = "Showtime"
+name.es = "Hora del espectáculo"
+name.fr = "Place au spectacle"
+name.de = "Showtime"
+name.it = "Si va in scena"
+name.pt = "Hora do espetáculo"
+name.ja = "ショータイム"
+name.zh_hans = "表演时间"
+name.zh_hant = "表演時間"
+icon = "VictoryRoadDeluxe.passive_dribble_self_ball"
+when = "opponent_half"
+dribble_power = "+6%"
+
+# archetype tags: Cedric Freud's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.cedric_freud_cross"
+tags = ["trickster", "acrobat"]

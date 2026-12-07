@@ -1,0 +1,11 @@
+type = "VRFW.TeamLoadout.Field"
+# The build texts of the card builds and player sets (Features/PlayerSets/Patches/all/100_victoryroaddeluxe_card_builds.lua, Features/PlayerSets/Scripts):
+# at each save the framework hands every stored one to VictoryRoadDeluxe.RewriteBuild, which takes off the moves of a mod
+# that is no longer installed.
+schema = 1
+
+[[add]]
+id = "builds"
+field = "VictoryRoadDeluxe.build"
+rewrite = "RewriteBuild"
+library = true

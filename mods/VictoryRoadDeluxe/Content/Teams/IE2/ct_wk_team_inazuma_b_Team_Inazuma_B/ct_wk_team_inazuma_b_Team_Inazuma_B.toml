@@ -1,0 +1,138 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Team Inazuma B (IE2, «Maniya Saito's route #7»).
+[[add]]
+id = "ct_wk_team_inazuma_b"
+based_on = "tm_cro_ie2_2020"
+kit = "rt_slot_5v5_t1_kit"
+level = 60
+series = "IE2"
+roster = "exact"
+name = { all = "Team Inazuma B", es = "Inazuma B", ja = "チーム・イナズマＢ" }
+short = { all = "Team Inazuma B", es = "Inazuma B", ja = "チーム・イナズマＢ" }
+emblem = "VictoryRoadDeluxe.ct_wk_team_inazuma_b"
+
+[[add.member]]  # Endou Mamoru = Mark Evans (GK)
+card = "c01000010_6"
+number = 1
+captain = true
+
+[[add.member]]  # Kazemaru Ichirouta = Nathan Swift (DF)
+card = "c02024300"
+number = 2
+
+[[add.member]]  # Kabeyama Heigorou = Jack Wallside (DF)
+card = "c01000030"
+number = 3
+
+[[add.member]]  # Kageno Jin = Jim Wraith (DF)
+card = "c02024240"
+number = 4
+
+[[add.member]]  # Kurimatsu Teppei = Tod Ironside (DF)
+card = "c02024250"
+number = 5
+
+[[add.member]]  # Handa Shinichi = Steve Grim (MF)
+card = "c02024260"
+number = 6
+
+[[add.member]]  # Shourinji Ayumu = Tim Saunders (MF)
+card = "c02024270"
+number = 7
+
+[[add.member]]  # Shishido Sakichi = Sam Kincaid (MF)
+card = "c02024280"
+number = 8
+
+[[add.member]]  # Matsuno Kuusuke = Maxwell Carson (FW)
+card = "c02024290"
+number = 9
+
+[[add.member]]  # Gouenji Shuuya = Axel Blaze (FW)
+card = "c01000100"
+number = 10
+
+[[add.member]]  # Someoka Ryuugo = Kevin Dragonfly (FW)
+card = "c02024310"
+number = 11
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_team_inazuma_b"
+card_moves = 4
+
+# Variant ie2_rika_w_u05 of this team (joined from ie2_rika_w_u05_Team_Inazuma_B.toml, 2026-11-29)
+# w_u05: DS PracticeGame4B record 397 «Inazuma B» Lv 60
+[[add]]
+id = "ie2_rika_w_u05"
+based_on = "VictoryRoadDeluxe.ct_wk_team_inazuma_b"
+series = "IE2"
+kit = "IE3_inazuma_japan"  # Inazuma National Kit: the closest Victory Road kit to the original Inazuma Wear (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_wk_team_inazuma_b"
+key = "evt_te_627074"
+
+[[edit]]
+id = "ie2_rika_w_u05"
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whk00010 = 41, whk00220 = 41, whk00440 = 140, whs00480 = 140 }  # God Hand, Majin the Hand, Fist of Justice, The Earth
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00020 = 41, who00010 = 65, whd00250 = 78, whs00370 = 85 }  # Flurry Dash, Clone Faker, Clone Defence, Fire Rooster
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00010 = 41, who00110 = 56, who00170 = 72, whd00350 = 140 }  # The Wall, Super Armadillo, Mole Fake, Stone Wall
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00030 = 41, whd00220 = 62, whd00090 = 74, whd00170 = 100 }  # Coil Turn, About Face, Shadow Stitch, Bamboo Pattern
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00190 = 47, whs00140 = 55, whs00270 = 68, who00340 = 80 }  # Monkey Turn, Comet Shot, Utter Gutsiness Bat, Armadillo Circus
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00080 = 41, whs00150 = 52, whd00230 = 70 }  # Zigzag Spark, Rolling Kick, Shooting Star
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00030 = 41, whs00550 = 58, whs00530 = 75, whd00250 = 88 }  # Whirlwind Twister, Gyro Head, Kung Fu Fighting, Clone Defence
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00070 = 41, who00140 = 54, whd00080 = 63, whs00010 = 77 }  # Grenade Shot, Bewildered, Fake Ball, Inazuma Drop
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00050 = 41, who00040 = 60, who00220 = 78 }  # Quick Draw, Illusory Ball, Dash Storm
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00030 = 41, who00070 = 57, whs00010 = 65, whs00450 = 140 }  # Fire Tornado, Scorching Tackle, Inazuma Drop, Fireball Storm
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00060 = 41, whs00350 = 64, whs00830 = 140, whs00840 = 92 }  # Dragon Crash, Dragon Tornado, Wyvern Crash, Wyvern Blizzard

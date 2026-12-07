@@ -1,0 +1,11 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# Agilidad+
+[[add]]
+id = "talent_speed_plus"
+on = "match:actor_tick"
+once_per_match = true
+when = { carries = ["VictoryRoadDeluxe.speed_plus"] }
+do = { set_stat = { stat = "agility", mult = "${config.talents.stat_books.mult}" } }

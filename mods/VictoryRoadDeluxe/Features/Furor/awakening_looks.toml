@@ -1,0 +1,910 @@
+type = "VRFW.Effect"
+read_order = "Furor"
+if_option = "furor"
+# Furor › the awakenings' own looks: recoloured copies of the game's awakening flames (ega0550a-0553a) and one
+# character effect trigger per look, like the game's awakening trigger 0x9627F4F7 with a body aura of another
+# colour; Transforms_awakening_looks.toml says which awakening shows which trigger.
+schema = 1
+
+# ---------------------------------------------------------------- «Sobrecarga ardiente» (wap01001): fire red
+# body aura 0xC0C96632: the red plate effAuraTex_12
+
+[[VRFW.EffectRecolor]]
+effect = "ega0550a"
+copy = "ewr0550a"
+textures = ["01"]
+materials = "all"
+hue = 2
+mode = "set"
+saturation = 1.15
+
+[[VRFW.EffectRecolor]]
+object = "ewr0550a"
+textures = ["02"]
+materials = "none"
+hue = 20
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewr0550a"
+textures = ["07"]
+materials = "none"
+hue = 8
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewr0550a"
+textures = ["12"]
+materials = "none"
+hue = 356
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0551a"
+copy = "ewr0551a"
+textures = ["01"]
+materials = "all"
+hue = 2
+mode = "set"
+saturation = 1.15
+
+[[VRFW.EffectRecolor]]
+object = "ewr0551a"
+textures = ["02"]
+materials = "none"
+hue = 20
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewr0551a"
+textures = ["07"]
+materials = "none"
+hue = 8
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0553a"
+copy = "ewr0553a"
+textures = ["01"]
+materials = "all"
+hue = 2
+mode = "set"
+saturation = 1.15
+
+[[VRFW.EffectRecolor]]
+object = "ewr0553a"
+textures = ["02"]
+materials = "none"
+hue = 20
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewr0553a"
+textures = ["07"]
+materials = "none"
+hue = 8
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0552a"
+copy = "ewr0552a"
+hue = 14
+mode = "set"
+saturation = 1.15
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_burning_overdrive"
+like = "0x9627F4F7"
+effects = { ega0550a = "awakening_burning_overdrive_0", ega0551a = "awakening_burning_overdrive_1", ega0552a = "awakening_burning_overdrive_2", ega0553a = "awakening_burning_overdrive_3" }
+body_auras = { ega0550a = "0xC0C96632" }
+
+[[add]]
+id = "awakening_burning_overdrive_0"
+base = "ega0550a"
+object = "ewr0550a"
+
+[[add]]
+id = "awakening_burning_overdrive_1"
+base = "ega0551a"
+object = "ewr0551a"
+
+[[add]]
+id = "awakening_burning_overdrive_2"
+base = "ega0552a"
+object = "ewr0552a"
+
+[[add]]
+id = "awakening_burning_overdrive_3"
+base = "ega0553a"
+object = "ewr0553a"
+
+# ---------------------------------------------------------------- «Determinación de portero» (wap01002): gold
+# body aura 0x27192971: the amber plate effAuraTex_08 (no gold plate in the game)
+
+[[VRFW.EffectRecolor]]
+effect = "ega0550a"
+copy = "ewg0550a"
+textures = ["01"]
+materials = "all"
+hue = 45
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewg0550a"
+textures = ["02"]
+materials = "none"
+hue = 52
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewg0550a"
+textures = ["07"]
+materials = "none"
+hue = 42
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewg0550a"
+textures = ["12"]
+materials = "none"
+hue = 34
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0551a"
+copy = "ewg0551a"
+textures = ["01"]
+materials = "all"
+hue = 45
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewg0551a"
+textures = ["02"]
+materials = "none"
+hue = 52
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewg0551a"
+textures = ["07"]
+materials = "none"
+hue = 42
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0553a"
+copy = "ewg0553a"
+textures = ["01"]
+materials = "all"
+hue = 45
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewg0553a"
+textures = ["02"]
+materials = "none"
+hue = 52
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewg0553a"
+textures = ["07"]
+materials = "none"
+hue = 42
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0552a"
+copy = "ewg0552a"
+hue = 48
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_keepers_grit"
+like = "0x9627F4F7"
+effects = { ega0550a = "awakening_keepers_grit_0", ega0551a = "awakening_keepers_grit_1", ega0552a = "awakening_keepers_grit_2", ega0553a = "awakening_keepers_grit_3" }
+body_auras = { ega0550a = "0x27192971" }
+
+[[add]]
+id = "awakening_keepers_grit_0"
+base = "ega0550a"
+object = "ewg0550a"
+
+[[add]]
+id = "awakening_keepers_grit_1"
+base = "ega0551a"
+object = "ewg0551a"
+
+[[add]]
+id = "awakening_keepers_grit_2"
+base = "ega0552a"
+object = "ewg0552a"
+
+[[add]]
+id = "awakening_keepers_grit_3"
+base = "ega0553a"
+object = "ewg0553a"
+
+# ---------------------------------------------------------------- «Guardián férreo» (wap01003): steel grey
+# body aura 0xC10B0C05: the white plate effAuraTex_03 (no grey plate in the game)
+
+[[VRFW.EffectRecolor]]
+effect = "ega0550a"
+copy = "ews0550a"
+textures = ["01"]
+materials = "all"
+hue = 210
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+object = "ews0550a"
+textures = ["02"]
+materials = "none"
+hue = 210
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+object = "ews0550a"
+textures = ["07"]
+materials = "none"
+hue = 205
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+object = "ews0550a"
+textures = ["12"]
+materials = "none"
+hue = 215
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+effect = "ega0551a"
+copy = "ews0551a"
+textures = ["01"]
+materials = "all"
+hue = 210
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+object = "ews0551a"
+textures = ["02"]
+materials = "none"
+hue = 210
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+object = "ews0551a"
+textures = ["07"]
+materials = "none"
+hue = 205
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+effect = "ega0553a"
+copy = "ews0553a"
+textures = ["01"]
+materials = "all"
+hue = 210
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+object = "ews0553a"
+textures = ["02"]
+materials = "none"
+hue = 210
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+object = "ews0553a"
+textures = ["07"]
+materials = "none"
+hue = 205
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectRecolor]]
+effect = "ega0552a"
+copy = "ews0552a"
+hue = 210
+mode = "set"
+saturation = 0.15
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_ironclad_guardian"
+like = "0x9627F4F7"
+effects = { ega0550a = "awakening_ironclad_guardian_0", ega0551a = "awakening_ironclad_guardian_1", ega0552a = "awakening_ironclad_guardian_2", ega0553a = "awakening_ironclad_guardian_3" }
+body_auras = { ega0550a = "0xC10B0C05" }
+
+[[add]]
+id = "awakening_ironclad_guardian_0"
+base = "ega0550a"
+object = "ews0550a"
+
+[[add]]
+id = "awakening_ironclad_guardian_1"
+base = "ega0551a"
+object = "ews0551a"
+
+[[add]]
+id = "awakening_ironclad_guardian_2"
+base = "ega0552a"
+object = "ews0552a"
+
+[[add]]
+id = "awakening_ironclad_guardian_3"
+base = "ega0553a"
+object = "ews0553a"
+
+# ---------------------------------------------------------------- «Impulso temporal» (wap01005): cyan
+# body aura 0xC28FD86B: the cyan plate effAuraTex_11
+
+[[VRFW.EffectRecolor]]
+effect = "ega0550a"
+copy = "ewc0550a"
+textures = ["01"]
+materials = "all"
+hue = 188
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewc0550a"
+textures = ["02"]
+materials = "none"
+hue = 195
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewc0550a"
+textures = ["07"]
+materials = "none"
+hue = 182
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewc0550a"
+textures = ["12"]
+materials = "none"
+hue = 200
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0551a"
+copy = "ewc0551a"
+textures = ["01"]
+materials = "all"
+hue = 188
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewc0551a"
+textures = ["02"]
+materials = "none"
+hue = 195
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewc0551a"
+textures = ["07"]
+materials = "none"
+hue = 182
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0553a"
+copy = "ewc0553a"
+textures = ["01"]
+materials = "all"
+hue = 188
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewc0553a"
+textures = ["02"]
+materials = "none"
+hue = 195
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewc0553a"
+textures = ["07"]
+materials = "none"
+hue = 182
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0552a"
+copy = "ewc0552a"
+hue = 190
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_instant_burst"
+like = "0x9627F4F7"
+effects = { ega0550a = "awakening_instant_burst_0", ega0551a = "awakening_instant_burst_1", ega0552a = "awakening_instant_burst_2", ega0553a = "awakening_instant_burst_3" }
+body_auras = { ega0550a = "0xC28FD86B" }
+
+[[add]]
+id = "awakening_instant_burst_0"
+base = "ega0550a"
+object = "ewc0550a"
+
+[[add]]
+id = "awakening_instant_burst_1"
+base = "ega0551a"
+object = "ewc0551a"
+
+[[add]]
+id = "awakening_instant_burst_2"
+base = "ega0552a"
+object = "ewc0552a"
+
+[[add]]
+id = "awakening_instant_burst_3"
+base = "ega0553a"
+object = "ewc0553a"
+
+# ---------------------------------------------------------------- «Catalizador elemental» (wap01004), fire: red
+# body aura 0xD028E83B: the red-orange plate effAuraTex_06
+
+[[VRFW.EffectRecolor]]
+effect = "ega0550a"
+copy = "ewf0550a"
+textures = ["01"]
+materials = "all"
+hue = 8
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewf0550a"
+textures = ["02"]
+materials = "none"
+hue = 24
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewf0550a"
+textures = ["07"]
+materials = "none"
+hue = 12
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewf0550a"
+textures = ["12"]
+materials = "none"
+hue = 2
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0551a"
+copy = "ewf0551a"
+textures = ["01"]
+materials = "all"
+hue = 8
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewf0551a"
+textures = ["02"]
+materials = "none"
+hue = 24
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewf0551a"
+textures = ["07"]
+materials = "none"
+hue = 12
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0553a"
+copy = "ewf0553a"
+textures = ["01"]
+materials = "all"
+hue = 8
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewf0553a"
+textures = ["02"]
+materials = "none"
+hue = 24
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewf0553a"
+textures = ["07"]
+materials = "none"
+hue = 12
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0552a"
+copy = "ewf0552a"
+hue = 18
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_catalyst_fire"
+like = "0x9627F4F7"
+effects = { ega0550a = "awakening_catalyst_fire_0", ega0551a = "awakening_catalyst_fire_1", ega0552a = "awakening_catalyst_fire_2", ega0553a = "awakening_catalyst_fire_3" }
+body_auras = { ega0550a = "0xD028E83B" }
+
+[[add]]
+id = "awakening_catalyst_fire_0"
+base = "ega0550a"
+object = "ewf0550a"
+
+[[add]]
+id = "awakening_catalyst_fire_1"
+base = "ega0551a"
+object = "ewf0551a"
+
+[[add]]
+id = "awakening_catalyst_fire_2"
+base = "ega0552a"
+object = "ewf0552a"
+
+[[add]]
+id = "awakening_catalyst_fire_3"
+base = "ega0553a"
+object = "ewf0553a"
+
+# ---------------------------------------------------------------- «Catalizador elemental» (wap01004), wind: blue
+# body aura 0x354DDA53: the blue plate effAuraTex_07
+
+[[VRFW.EffectRecolor]]
+effect = "ega0550a"
+copy = "eww0550a"
+textures = ["01"]
+materials = "all"
+hue = 205
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "eww0550a"
+textures = ["02"]
+materials = "none"
+hue = 195
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "eww0550a"
+textures = ["07"]
+materials = "none"
+hue = 210
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "eww0550a"
+textures = ["12"]
+materials = "none"
+hue = 220
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0551a"
+copy = "eww0551a"
+textures = ["01"]
+materials = "all"
+hue = 205
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "eww0551a"
+textures = ["02"]
+materials = "none"
+hue = 195
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "eww0551a"
+textures = ["07"]
+materials = "none"
+hue = 210
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0553a"
+copy = "eww0553a"
+textures = ["01"]
+materials = "all"
+hue = 205
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "eww0553a"
+textures = ["02"]
+materials = "none"
+hue = 195
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "eww0553a"
+textures = ["07"]
+materials = "none"
+hue = 210
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0552a"
+copy = "eww0552a"
+hue = 200
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_catalyst_wind"
+like = "0x9627F4F7"
+effects = { ega0550a = "awakening_catalyst_wind_0", ega0551a = "awakening_catalyst_wind_1", ega0552a = "awakening_catalyst_wind_2", ega0553a = "awakening_catalyst_wind_3" }
+body_auras = { ega0550a = "0x354DDA53" }
+
+[[add]]
+id = "awakening_catalyst_wind_0"
+base = "ega0550a"
+object = "eww0550a"
+
+[[add]]
+id = "awakening_catalyst_wind_1"
+base = "ega0551a"
+object = "eww0551a"
+
+[[add]]
+id = "awakening_catalyst_wind_2"
+base = "ega0552a"
+object = "eww0552a"
+
+[[add]]
+id = "awakening_catalyst_wind_3"
+base = "ega0553a"
+object = "eww0553a"
+
+# ---------------------------------------------------------------- «Catalizador elemental» (wap01004), forest: green
+# body aura 0x9F0431E9: the lime plate effAuraTex_10
+
+[[VRFW.EffectRecolor]]
+effect = "ega0550a"
+copy = "ewt0550a"
+textures = ["01"]
+materials = "all"
+hue = 115
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewt0550a"
+textures = ["02"]
+materials = "none"
+hue = 95
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewt0550a"
+textures = ["07"]
+materials = "none"
+hue = 110
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewt0550a"
+textures = ["12"]
+materials = "none"
+hue = 125
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0551a"
+copy = "ewt0551a"
+textures = ["01"]
+materials = "all"
+hue = 115
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewt0551a"
+textures = ["02"]
+materials = "none"
+hue = 95
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewt0551a"
+textures = ["07"]
+materials = "none"
+hue = 110
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0553a"
+copy = "ewt0553a"
+textures = ["01"]
+materials = "all"
+hue = 115
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectRecolor]]
+object = "ewt0553a"
+textures = ["02"]
+materials = "none"
+hue = 95
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewt0553a"
+textures = ["07"]
+materials = "none"
+hue = 110
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0552a"
+copy = "ewt0552a"
+hue = 105
+mode = "set"
+saturation = 1.1
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_catalyst_forest"
+like = "0x9627F4F7"
+effects = { ega0550a = "awakening_catalyst_forest_0", ega0551a = "awakening_catalyst_forest_1", ega0552a = "awakening_catalyst_forest_2", ega0553a = "awakening_catalyst_forest_3" }
+body_auras = { ega0550a = "0x9F0431E9" }
+
+[[add]]
+id = "awakening_catalyst_forest_0"
+base = "ega0550a"
+object = "ewt0550a"
+
+[[add]]
+id = "awakening_catalyst_forest_1"
+base = "ega0551a"
+object = "ewt0551a"
+
+[[add]]
+id = "awakening_catalyst_forest_2"
+base = "ega0552a"
+object = "ewt0552a"
+
+[[add]]
+id = "awakening_catalyst_forest_3"
+base = "ega0553a"
+object = "ewt0553a"
+
+# ---------------------------------------------------------------- «Catalizador elemental» (wap01004), mountain: earth orange
+# body aura 0x8AA9EE2E: the amber plate effAuraTex_08, darker row
+
+[[VRFW.EffectRecolor]]
+effect = "ega0550a"
+copy = "ewm0550a"
+textures = ["01"]
+materials = "all"
+hue = 33
+mode = "set"
+saturation = 1.0
+
+[[VRFW.EffectRecolor]]
+object = "ewm0550a"
+textures = ["02"]
+materials = "none"
+hue = 40
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewm0550a"
+textures = ["07"]
+materials = "none"
+hue = 30
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewm0550a"
+textures = ["12"]
+materials = "none"
+hue = 24
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0551a"
+copy = "ewm0551a"
+textures = ["01"]
+materials = "all"
+hue = 33
+mode = "set"
+saturation = 1.0
+
+[[VRFW.EffectRecolor]]
+object = "ewm0551a"
+textures = ["02"]
+materials = "none"
+hue = 40
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewm0551a"
+textures = ["07"]
+materials = "none"
+hue = 30
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0553a"
+copy = "ewm0553a"
+textures = ["01"]
+materials = "all"
+hue = 33
+mode = "set"
+saturation = 1.0
+
+[[VRFW.EffectRecolor]]
+object = "ewm0553a"
+textures = ["02"]
+materials = "none"
+hue = 40
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+object = "ewm0553a"
+textures = ["07"]
+materials = "none"
+hue = 30
+mode = "set"
+
+[[VRFW.EffectRecolor]]
+effect = "ega0552a"
+copy = "ewm0552a"
+hue = 36
+mode = "set"
+saturation = 1.0
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_catalyst_mountain"
+like = "0x9627F4F7"
+effects = { ega0550a = "awakening_catalyst_mountain_0", ega0551a = "awakening_catalyst_mountain_1", ega0552a = "awakening_catalyst_mountain_2", ega0553a = "awakening_catalyst_mountain_3" }
+body_auras = { ega0550a = "0x8AA9EE2E" }
+
+[[add]]
+id = "awakening_catalyst_mountain_0"
+base = "ega0550a"
+object = "ewm0550a"
+
+[[add]]
+id = "awakening_catalyst_mountain_1"
+base = "ega0551a"
+object = "ewm0551a"
+
+[[add]]
+id = "awakening_catalyst_mountain_2"
+base = "ega0552a"
+object = "ewm0552a"
+
+[[add]]
+id = "awakening_catalyst_mountain_3"
+base = "ega0553a"
+object = "ewm0553a"

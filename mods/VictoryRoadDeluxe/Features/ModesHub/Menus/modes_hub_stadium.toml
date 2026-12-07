@@ -1,0 +1,285 @@
+type = "VRFW.Menu.Scene"
+# VictoryRoadDeluxe's «Game modes» scene (docs/framework/modes-hub.md, docs/plans/modes-hub-team-photo.md): the hub's
+# cards over the active team standing as the retail champions' photo in a stadium (owner 2026-11-26: the stadium, no
+# longer the clubroom of 2026-11-24). The stadium is the active team's home stadium (owner 2026-11-26, after «only the
+# grass»: the player's own HOME stadium, this mod's home stadium of the team dock, VRFW.home_stadium): `map_from`. A
+# team with no home stadium shows `map`. A retail stadium loads as a field map, as the game's own story does with
+# s10g001 and the framework's stadium walks with every stadium (docs/plans/mods/vrd-chain-stadium-walk.md §1). The scene is loaded only for its root menu (`selectable`: never
+# the main menu's own scene; «Game modes» asks for it, CMND_VRFW_MENU_SCENE_ROOT_ENTER). The camera stands fixed on one
+# shot (the default shot = the root menu's shot, no drift: no move, no sway; no `home_shot`, which is the home entry of a
+# mode selection, `shots_select_modes`); the people are made once the cards are up, and the stadium stays black under
+# the cards until every one stands: then the stadium and its team fade in together (`actor_fade_seconds`; owner
+# 2026-11-28: no team popping in over the empty stadium).
+schema = 1
+
+[[add]]
+id = "modes_hub_stadium"
+menu = "title_menu_2"
+selectable = true
+map = "s14g001"  # with no home stadium: the Legendary Football Frontier Stadium (retail soccer_game_config: the Creatures of the Night final)
+map_from = "home_stadium"
+field_mode = "modes_hub_stadium"
+# the walker (the save's avatar) arrives behind the camera, out of the shot
+entry_x = 0.0
+entry_y = 0.0
+entry_z = 20.0
+entry_rot = 180.0
+close_menus = ["rpg_info_window", "talk_icon", "notification_log", "activity_telop_menu"]
+title_play_mode = 6  # what the game's own title start writes
+settle_frames = 1
+timeout_seconds = 10
+npc_spawn_radius = 10000.0
+people_as = "actors"
+actor_type = 2
+people = "active_team"
+people_kit = "team"
+actor_face = "default"
+actor_hold_face = true
+actor_fade_seconds = 0.6
+# a photo holds still: the poses start at most 8 frames apart (the framework's 37 made the reveal wait up to 36 frames
+# for the last pose; their builds already end apart, so the loops stay out of sync)
+actor_stagger_frames = 8
+people_seconds = 8
+people_min_seconds = 0.0
+people_quiet_seconds = 0.0
+camera = "RpgCamera"  # the field camera: the shot below drives it
+default_shot = "team_photo"
+drift_metres = 0.0  # fixed camera: no idle sway
+
+# The photo shot: the camera on the halfway line looking at the photo on the centre spot and the main stand with the
+# big screen behind it, the people in the lower half of the screen under the cards (render
+# outputs/docs/modes_hub_stadium_preview.png of the scratch repo). Every value is a first guess to tune in game.
+# The stadium's own people out (owner 2026-11-27, «son jugadores de historia»): a retail stadium's npc_setting holds the
+# story's players, and the scene's spawn radius (10000 m) makes every one of them, standing in the photo. Its
+# npc_setting is served emptied for whatever stadium this load shows (map_from); the photo's people are scene actors.
+[[VRFW.Menu.SceneEmptied]]
+scene = "modes_hub_stadium"
+files = ["npc_setting"]
+
+[[VRFW.Menu.SceneShot]]
+scene = "modes_hub_stadium"
+id = "team_photo"
+eye_x = 0.0
+eye_y = 1.25
+eye_z = 4.4
+target_x = 0.0
+target_y = 1.35
+target_z = -2.1
+fov = 42
+move_seconds = 0.0
+
+[[VRFW.Menu.SceneRootMenu]]
+scene = "modes_hub_stadium"
+menu = "victoryroaddeluxe_modes_hub_menu"
+shot = "team_photo"
+hide_layers = ["mainmenu90_00_background"]
+photo = "champions"  # the active team stands as the retail champions' photo while the hub is up
+
+# The team photo (docs/plans/modes-hub-team-photo.md §4 C1..C6, the retail rule of §1): the captain at the centre in
+# front of everyone with his arms crossed (owner 2026-12-03), six players kneeling in front on the knee of their own side, nine standing behind in their own photo
+# pose of the game's chara_menu_motion table (the three champion columns in turn), the managers and the coach at the
+# ends. A body without the photo bank p500 stands behind in its plain stand (logged once per character).
+[[VRFW.Menu.ScenePhoto]]
+scene = "modes_hub_stadium"
+id = "champions"
+rows = [6, 9]
+row_z = [-1.45, -2.35]
+spacing = 0.7
+front_gap = 0.7
+centre_x = 0.0
+# The captain stands in front of the kneeling row, in its centre gap (owner 2026-12-03: he was half hidden behind it):
+# 0.55 m before the front row, so the two kneeling players beside the gap (x = +-0.7) stay clear of him on screen.
+centre_z = -0.9
+# Room between the captain and the player behind him, used only when centre_z would put him into the first back row.
+captain_clearance = 0.15
+rot = 0.0
+# The arms-crossed stand every body holds in its p010 pack, the back rows' fallback pose (owner 2026-12-03).
+captain_clip = "VS画面ポーズ1L"
+captain_pack = "p010"
+front_clip_left = "勝利片膝左1L"
+front_clip_right = "勝利片膝右1L"
+photo_pack = "p500"
+own_pose_table = "data/common/gamedata/menu/chara_menu_motion.cfg.bin"
+own_pose_columns = ["motionNameChampACrc", "motionNameChampBCrc", "motionNameChampCCrc"]
+# Height order (owner 2026-11-26): the tallest (head mesh top with hair and horns, times the model scale) stand
+# behind, the shortest kneel in front; the captain stays at the centre, the staff at the ends.
+height_scale_table = "data/common/gamedata/character/chara_scale.cfg.bin"
+height_scale_columns = ["menu", "field"]
+back_clip_fallback = "VS画面ポーズ1L"
+back_pack = "p010"
+missing_bank_clip = "立ち1L"
+missing_bank_pack = "p010"
+staff_clip = "NPC腕組み立ち1L"
+staff_pack = "p060"
+staff_x = 3.5
+staff_z = -2.6
+# No captain_prop: the retail photo's trophy i000188 is an item model (data/common/chr/_item/i000188), and the scene
+# actors' only create is the character create: with it the «trophy» came out as a stand-in person in mixed clothes on
+# the captain's wrist (owner screenshot 2026-11-26 11:02). It comes back once an item model create exists.
+
+# The avatar editor bodies play their base skeleton's motion sets (owner 2026-11-24): their photo bank is that set's p500.
+[[VRFW.Menu.ScenePhotoBank]]
+id = "avatar_edit_c000101"
+skeleton = "c000101_edit"
+bank = "c000101"
+
+[[VRFW.Menu.ScenePhotoBank]]
+id = "avatar_edit_c000401"
+skeleton = "c000401_edit"
+bank = "c000401"
+
+# Spots: the people the scene makes (slot 1 = the save's avatar, slots 2-17 the active team's sixteen players by
+# position, 18-20 its managers, 21 its coach); while the hub is up the photo above places them, so these places only
+# count them.
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 1
+who = "avatar"
+x = 0.0
+z = 20.0
+rot = 180.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 2
+x = -9.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 3
+x = -8.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 4
+x = -7.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 5
+x = -6.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 6
+x = -5.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 7
+x = -4.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 8
+x = -3.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 9
+x = -2.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 10
+x = -1.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 11
+x = -0.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 12
+x = 0.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 13
+x = 1.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 14
+x = 2.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 15
+x = 3.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 16
+x = 4.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 17
+x = 5.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 18
+who = "manager"
+x = 6.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 19
+who = "manager"
+x = 7.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 20
+who = "manager"
+x = 8.5
+z = -8.0
+clips = ["NPC立ち1L"]
+
+[[VRFW.Menu.SceneSpot]]
+scene = "modes_hub_stadium"
+slot = 21
+who = "coach"
+x = 9.5
+z = -8.0
+clips = ["NPC立ち1L"]

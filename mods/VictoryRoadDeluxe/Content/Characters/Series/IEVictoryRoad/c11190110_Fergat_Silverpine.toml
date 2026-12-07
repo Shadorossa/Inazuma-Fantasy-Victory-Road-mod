@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "fergat_silverpine"  # Fergat Silverpine
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+who00750 = 20  # Frosticle
+who00870 = 30  # Acrobatic Keep
+who00710 = 30  # Future Eye
+
+[[edit.cards]]
+id = "c11190110"  # MF/GK · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 232, technique = 225, pressure = 203, physical = 208, intelligence = 215, agility = 194, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11190110"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11190110_frozen_vision_of_midfield"
+blocks = ["ievr_a_stat_team_control_2", "ievr_a_card_c11190110"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11190110"
+passive = "c11190110_frozen_vision_of_midfield"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11190110"
+passive = "signature_c11190110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11190110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Frozen Vision of Midfield[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Visión helada del medio campo[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Vision glacée du milieu de terrain[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Eisiger Blick auf das Mittelfeld[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Visione gelida del centrocampo[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Visão Gelada do Meio-Campo[C]\\nControle [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]中盤を見通す氷の視線[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]中场的冰冷视野[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]中場的冰冷視野[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190110"
+hair = "#E4E2D3"
+face = "#D3A898"
+iris = "#8C7D71"
+skin = "#D3A898"

@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_04"  # sheet number 4, head c07150040
+template = "stan_proud"
+row = "c07150040"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_04"
+short_name_text = "VictoryRoadDeluxe.chara_face_04_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_04_upper"
+model = 0x1D9D3ABB
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_04_card"
+from = "c02023370"
+rank = 3
+element = "wind"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150040"  # face_04
+hair = "#7993B4"
+face = "#FDC7A1"
+iris = ""
+skin = "#FDC7A1"
+zones = { face = "c07150040_face.png", hair = "c07150040_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_04"
+text.en = "Corvin Falconer"
+text.es = "Corvin Falconer"
+text.fr = "Corvin Falconer"
+text.de = "Corvin Falconer"
+text.it = "Corvin Falconer"
+text.pt = "Corvin Falconer"
+text.ja = "[鷹野/たかの] [迅/じん]"
+text.zh_hans = "鹰野 迅"
+text.zh_hant = "鷹野 迅"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_04_short"
+text.en = "Corvin"
+text.es = "Corvin"
+text.fr = "Corvin"
+text.de = "Corvin"
+text.it = "Corvin"
+text.pt = "Corvin"
+text.ja = "[鷹野/たかの]"
+text.zh_hans = "鹰野"
+text.zh_hant = "鷹野"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_04_upper"
+text.en = "CORVIN"
+text.es = "CORVIN"
+text.fr = "CORVIN"
+text.de = "CORVIN"
+text.it = "CORVIN"
+text.pt = "CORVIN"
+text.ja = "TAKANO"
+text.zh_hans = "TAKANO"
+text.zh_hant = "TAKANO"
+
+# Corvin Falconer: own stats and own passive Falcon Dive (owner 2026-12-03): first third of each half: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_04"
+
+[[edit.cards]]
+id = "unused_faces_face_04_card"
+growth = "normal"
+stats = { kick = 323, control = 242, technique = 259, pressure = 239, physical = 153, intelligence = 252, agility = 161, freedom = 138 }  # own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 agility, -8 pressure, -8 physical)
+
+[edit.passive]
+id = "falcon_dive"
+name.en = "Falcon Dive"
+name.es = "Picado de halcón"
+name.fr = "Piqué du faucon"
+name.de = "Falkensturz"
+name.it = "Picchiata del falco"
+name.pt = "Mergulho do falcão"
+name.ja = "ファルコンダイブ"
+name.zh_hans = "猎鹰俯冲"
+name.zh_hant = "獵鷹俯衝"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "first_third"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_04"
+tags = ["striker", "speedster"]

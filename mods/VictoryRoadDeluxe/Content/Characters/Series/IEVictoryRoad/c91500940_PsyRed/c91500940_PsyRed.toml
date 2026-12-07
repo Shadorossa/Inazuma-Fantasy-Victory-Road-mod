@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_010"  # index number 10, retail row c11500940
+template = "stan_proud"
+icon = "c11500940"
+row = "c91500940"
+voice = "none"
+
+[add.base_row]
+name_text = 0x0B90A1F5
+short_name_text = 0x0BA40179
+upper_name_text = 0
+model = "c11500940"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_010_card"
+from = "c01000100_5"
+rank = 3
+element = "fire"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500940"  # npc_face_010
+hair = "#AE171C"
+face = ""
+iris = ""
+skin = "#FECBB8"
+zones = { hair = "c11500940_hair.png" }
+
+# PsyRed: own stats and own passive Psychic Red (owner 2026-12-03): 2nd half: the power of his techniques +5 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_010"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_010_card"
+growth = "normal"
+stats = { kick = 336, control = 244, technique = 266, pressure = 176, physical = 200, intelligence = 205, agility = 185, freedom = 138 }  # own stats: the VRD stats of its template card c01000100_5 with its own shift (+8 technique, +8 kick, -8 pressure, -8 physical)
+
+[edit.passive]
+id = "psychic_red"
+name.en = "Psychic Red"
+name.es = "Rojo psíquico"
+name.fr = "Rouge psychique"
+name.de = "Psychisches Rot"
+name.it = "Rosso psichico"
+name.pt = "Vermelho psíquico"
+name.ja = "サイコレッド"
+name.zh_hans = "念力赤红"
+name.zh_hant = "念力赤紅"
+icon = "VictoryRoadDeluxe.passive_all_moves_self_clock"
+when = "second_half"
+technique_power = "+5%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_010"
+tags = ["mystic", "striker"]

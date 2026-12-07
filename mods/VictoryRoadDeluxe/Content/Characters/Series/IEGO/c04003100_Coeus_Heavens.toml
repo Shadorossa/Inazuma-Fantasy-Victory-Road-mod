@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "coeus_heavens"  # Coeus Heavens
+
+[edit.moves]
+whs01540 = 5  # Ballista Barrage
+whd00980 = 13  # Hyper-Swiper
+who00870 = 54  # Acrobatic Keep
+whd00790 = 60  # Ozone Flayer
+
+[[edit.cards]]
+id = "c04003100"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 252, control = 236, technique = 198, pressure = 174, physical = 200, intelligence = 170, agility = 155, freedom = 186 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003100"
+tags = ["divine", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Coeus Heavens: Open Skies
+[[edit.embed.add]]
+id = "c04003100_open_skies"
+blocks = ["go_count_divine_team_max3", "go_techniquepower_self_shoot_3", "go_card_c04003100"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003100"
+passive = "c04003100_open_skies"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04003100"
+passive = "signature_c04003100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Open Skies[C]\\nPer «Divine» teammate on the pitch: [CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Cielos abiertos[C]\\nPor cada compañero «Divino» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Ciel ouvert[C]\\nPar coéquipier «Divin» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Offener Himmel[C]\\nPro «Göttlich»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Cieli aperti[C]\\nPer ogni compagno «Divino» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Céus abertos[C]\\nPor cada colega «Divino» em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]開かれた空[C]\\nピッチ上の「神」の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]开阔天空[C]\\n场上每有1名「神圣」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]開闊天空[C]\\n場上每有1名「神聖」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003100"
+hair = "#C5C69A"
+face = "#FFE1B1"
+iris = "#3C3D68"
+skin = "#FFE1B1"

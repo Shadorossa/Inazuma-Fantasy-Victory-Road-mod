@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bigman"  # Bigman
+
+[edit.moves]
+whk01630 = 13  # Aegis Protocol
+whk00650 = 20  # The Stinger
+whk00190 = 30  # Killer Blade
+whk00430 = 38  # Procyon Net
+
+[[edit.cards]]
+id = "c08080110"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 193, technique = 169, pressure = 248, physical = 192, intelligence = 224, agility = 255, freedom = 147 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08080110"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08080110_giant_at_the_gate"
+blocks = ["orion_other_clock_last_third", "orion_other_techniquepower_team_block_2", "orion_other_card_c08080110"]
+icon = "VictoryRoadDeluxe.passive_block_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08080110"
+passive = "c08080110_giant_at_the_gate"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08080110"
+passive = "signature_c08080110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08080110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Giant at the Gate[C]\\nIn the last third of each half:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]El gigante de la puerta[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Le géant de la porte[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Der Riese im Tor[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Il gigante della porta[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]O gigante do gol[C]\\nNo último terço de cada tempo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]ゴールの巨人[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]球门巨人[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]球門巨人[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080110"
+hair = "#50BB7C"
+face = "#FDC6A2"
+iris = "#59C5F3"
+skin = "#FDC7A1"

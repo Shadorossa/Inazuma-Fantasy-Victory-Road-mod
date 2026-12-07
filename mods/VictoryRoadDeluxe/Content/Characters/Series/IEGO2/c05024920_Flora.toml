@@ -1,0 +1,135 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05024920"  # Flora
+moves = [
+  { move = "whs02150", level = 1 },                         # Flower Plower
+  { move = "who01040", level = 1 },                         # Format Disk
+  { move = "whd01090", level = 30 },                        # Floral Fiesta
+  { move = "whd00790", level = 49 },                        # Ozone Flayer
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wkd00840", level = 20 },                        # wkd00840
+]
+
+[[edit.cards]]
+id = "c05024920"  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 298, control = 234, technique = 263, pressure = 204, physical = 143, intelligence = 204, agility = 177, freedom = 109 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05024920"
+tags = ["captain", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Flora: Blooming Mix (owner 2026-12-05; name chosen by the agent): per player of her team with an active miximax on
+# the pitch (max 3, owner via main), her duel AT +5 % (attack side only, DuelPower `sides`).
+[[edit.embed.add]]
+id = "c05024920_blooming_mix"
+blocks = ["c05024920_attack_5_with_1", "c05024920_attack_5_with_2", "c05024920_attack_5_with_3", "c05024920_card_signature"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05024920"
+passive = "c05024920_blooming_mix"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# 1 or more players of her team with a miximax out now (she counts too)
+[[edit.embed.VRFW.AuraActive]]
+id = "c05024920_miximax_out_1"
+kinds = ["miximax"]
+who = "team"
+min = 1
+
+# her duel AT (attack side only) +5 % more from then on
+[[edit.embed.VRFW.DuelPower]]
+id = "c05024920_attack_5_with_1"
+percent = 5
+sides = ["attack"]
+target = "self"
+when = ["c05024920_miximax_out_1"]
+
+# 2 or more players of her team with a miximax out now (she counts too)
+[[edit.embed.VRFW.AuraActive]]
+id = "c05024920_miximax_out_2"
+kinds = ["miximax"]
+who = "team"
+min = 2
+
+# her duel AT (attack side only) +5 % more from then on
+[[edit.embed.VRFW.DuelPower]]
+id = "c05024920_attack_5_with_2"
+percent = 5
+sides = ["attack"]
+target = "self"
+when = ["c05024920_miximax_out_2"]
+
+# 3 or more players of her team with a miximax out now (she counts too)
+[[edit.embed.VRFW.AuraActive]]
+id = "c05024920_miximax_out_3"
+kinds = ["miximax"]
+who = "team"
+min = 3
+
+# her duel AT (attack side only) +5 % more from then on
+[[edit.embed.VRFW.DuelPower]]
+id = "c05024920_attack_5_with_3"
+percent = 5
+sides = ["attack"]
+target = "self"
+when = ["c05024920_miximax_out_3"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c05024920_card_signature"
+passive = "signature_c05024920"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05024920"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blooming Mix[C]\\nPer player of her team with an active [CPASSIVE01]Miximax[C] on the pitch:\\n[CPASSIVE01]AT[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Mezcla en flor[C]\\nPor cada jugador de su equipo con un [CPASSIVE01]Miximax[C] activo en el campo:\\n[CPASSIVE01]AT[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Mélange en fleur[C]\\nPar joueur de son équipe avec un [CPASSIVE01]Miximax[C] actif sur le terrain :\\n[CPASSIVE01]ATT[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Blühende Mischung[C]\\nPro Spieler ihres Teams mit aktivem [CPASSIVE01]Miximax[C] auf dem Platz:\\n[CPASSIVE01]AT[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Miscela in fiore[C]\\nPer ogni giocatore della sua squadra con un [CPASSIVE01]Miximax[C] attivo in campo:\\n[CPASSIVE01]ATT[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Mistura em flor[C]\\nPor cada jogador do seu time com um [CPASSIVE01]Miximax[C] ativo em campo:\\n[CPASSIVE01]AT[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]咲き誇るミックス[C]\\nピッチ上で[CPASSIVE01]ミキシマックス[C]中の自チームの選手1人につき：\\n[CPASSIVE01]ＡＴ[C][CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]绽放合体[C]\\n场上己方每有1名[CPASSIVE01]极限合体[C]中的球员：[CPASSIVE01]AT[C][CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]綻放合體[C]\\n場上己方每有1名[CPASSIVE01]極限合體[C]中的球員：[CPASSIVE01]AT[C][CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024920"
+hair = "#91D5D8"
+face = "#EFCEAF"
+iris = "#1A608A"
+skin = "#EFCFB0"

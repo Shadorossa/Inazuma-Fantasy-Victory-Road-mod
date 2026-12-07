@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bucky_woodchuck"  # Bucky Woodchuck
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+who00740 = 19  # Easy Breezy
+who01210 = 38  # Major Miner
+who00870 = 48  # Acrobatic Keep
+
+[[edit.cards]]
+id = "c04000270"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 147, control = 306, technique = 213, pressure = 193, physical = 132, intelligence = 263, agility = 155, freedom = 109 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000270"
+tags = ["rookie", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04000270_nimble_squirrel"
+blocks = ["go_count_raimon_rosters_team_max3", "go_movespeed_self_5", "go_card_c04000270"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000270"
+passive = "c04000270_nimble_squirrel"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000270"
+passive = "signature_c04000270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Nimble Squirrel[C]\\nPer teammate from [CPASSIVE01]Raimon[C] on the pitch:\\nmove speed [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Ardilla ágil[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] en el campo:\\nvelocidad de movimiento [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Écureuil agile[C]\\nPar allié de [CPASSIVE01]Raimon[C] sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Flinkes Eichhörnchen[C]\\nPro Mitspieler von [CPASSIVE01]Raimon[C] auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Scoiattolo agile[C]\\nPer ogni alleato di [CPASSIVE01]Raimon[C] in campo:\\nvelocità di movimento [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Esquilo ágil[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] em campo:\\nvelocidade de movimento [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]身軽なリス[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]敏捷松鼠[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]敏捷松鼠[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000270"
+hair = "#4F5C7C"
+face = "#F1B67C"
+iris = "#251710"
+skin = "#F1B67C"

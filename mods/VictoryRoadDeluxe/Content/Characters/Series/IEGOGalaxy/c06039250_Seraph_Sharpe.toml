@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "seraph_sharpe"  # Seraph Sharpe
+
+[edit.moves]
+whd00780 = 1  # Cyclone Sprint
+whd01250 = 14  # Copy Cut
+who01170 = 26  # Z Slash
+whd01080 = 35  # Overnight Fortress
+
+[[edit.cards]]
+id = "c06039250"  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 192, technique = 171, pressure = 176, physical = 244, intelligence = 211, agility = 213, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039250"
+tags = ["wall", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06039250_cyclonic_sprint"
+blocks = ["gx_ares_count_earth_eleven_team_max3", "gx_ares_techniquepower_self_block_5", "gx_ares_card_c06039250"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06039250"
+passive = "c06039250_cyclonic_sprint"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06039250"
+passive = "signature_c06039250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06039250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cyclonic Sprint[C]\\nPer teammate from [CPASSIVE01]Earth Eleven[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Sprint ciclónico[C]\\nPor cada aliado de [CPASSIVE01]Earth Eleven[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Sprint cyclonique[C]\\nPar allié de [CPASSIVE01]Le onze terrestre[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Zyklonsprint[C]\\nPro Mitspieler von [CPASSIVE01]Earth Eleven[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Scatto ciclonico[C]\\nPer ogni alleato di [CPASSIVE01]Earth Eleven[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Sprint ciclónico[C]\\nPor cada aliado de [CPASSIVE01]Onze da Terra[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]サイクロンスプリント[C]\\nピッチ上の[CPASSIVE01]アースイレブン[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]旋风冲刺[C]\\n场上每有1名[CPASSIVE01]地球十一人[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]旋風衝刺[C]\\n場上每有1名[CPASSIVE01]地球十一人[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039250"
+hair = "#724710"
+face = "#F1B67C"
+iris = "#3B8769"
+skin = "#F1B67C"

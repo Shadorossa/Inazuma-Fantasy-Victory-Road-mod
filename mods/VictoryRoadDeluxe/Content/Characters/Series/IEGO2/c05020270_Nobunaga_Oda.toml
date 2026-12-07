@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nobunaga_oda"  # Nobunaga Oda
+
+[edit.moves]
+whs02040 = 11  # Ephemeral Boost
+whs02050 = 30  # Matchlock Bullet
+who00840 = 47  # Rising Dragon
+whs01720 = 77  # Elemental Destroyer
+
+[[edit.cards]]
+id = "c05020270"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 319, control = 259, technique = 265, pressure = 188, physical = 151, intelligence = 224, agility = 201, freedom = 109 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05020270"
+tags = ["captain", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05020270_shared_ambition"
+blocks = ["cs_stat_team_kick_2", "cs_card_c05020270"]
+icon = "VictoryRoadDeluxe.passive_kick_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05020270"
+passive = "c05020270_shared_ambition"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05020270"
+passive = "signature_c05020270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05020270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shared Ambition[C]\\nKick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ambición compartida[C]\\nTiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Ambition partagée[C]\\nTir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Geteilter Ehrgeiz[C]\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ambizione condivisa[C]\\nTiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Ambição compartilhada[C]\\nChute [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]分かち合う野望[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]共同野望[C]\\n全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]共同野望[C]\\n全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020270"
+hair = "#494039"
+face = "#FFE1B2"
+iris = "#E22A29"
+skin = "#FFE1B2"

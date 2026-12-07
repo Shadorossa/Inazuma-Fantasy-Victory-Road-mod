@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "aram_manton"  # Aram Manton
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+who00220 = 20  # Dash Storm
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
+
+[[edit.cards]]
+id = "c11718050"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 246, technique = 236, pressure = 177, physical = 212, intelligence = 208, agility = 185, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11718050"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Aram Manton: Sky Step
+[[edit.embed.add]]
+id = "c11718050_sky_step"
+blocks = ["ievr_a_holder_wind_team", "ievr_a_stat_self_technique_6", "ievr_a_card_c11718050"]
+icon = "VictoryRoadDeluxe.passive_technique_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11718050"
+passive = "c11718050_sky_step"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11718050"
+passive = "signature_c11718050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11718050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sky Step[C]\\nWhile a Wind teammate has the ball: technique [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Paso de cielo[C]\\nCuando un compañero de viento tiene el balón:\\ntécnica [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Pas du ciel[C]\\nQuand un coéquipier Vent a le ballon :\\ntechnique [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Himmelsschritt[C]\\nWenn ein Wind-Mitspieler den Ball hat:\\nTechnik [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Passo del cielo[C]\\nQuando un compagno Vento ha palla: tecnica [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Passo do Céu[C]\\nQuando um colega de Vento tem a bola: técnica [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]天駆ける一歩[C]\\n風属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]天空之步[C]\\n风属性的队友持球时：技术[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]天空之步[C]\\n風屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11718050"
+hair = "#917188"
+face = "#D3A898"
+iris = "#000000"
+skin = "#D3A898"

@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "odell_farley"  # Odell Farley
+
+[edit.moves]
+who00020 = 13  # Flurry Dash
+who00530 = 30  # Wind God's Dance
+whs01000 = 30  # Whirlwind Drop
+whd00390 = 38  # Double Cyclone
+
+[[edit.cards]]
+id = "c11160130"  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 192, technique = 186, pressure = 213, physical = 259, intelligence = 247, agility = 196, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11160130"
+tags = ["speedster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Odell Farley: Ceremonial Wind
+[[edit.embed.add]]
+id = "c11160130_ceremonial_wind"
+blocks = ["ievr_b_movespeed_team_2_wind", "ievr_b_card_c11160130"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11160130"
+passive = "c11160130_ceremonial_wind"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "ievr_b_movespeed_team_2_wind"
+percent = 2
+target = "team"
+trait = "ievr_b_trait_wind"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11160130"
+passive = "signature_c11160130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11160130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ceremonial Wind[C]\\nMove speed [CPASSIVE01]+2%[C] for every Wind teammate"
+description.es = "[CPASSIVE01]Viento de ceremonia[C]\\nVelocidad de movimiento [CPASSIVE01]+2 %[C]\\npara cada compañero de viento"
+description.fr = "[CPASSIVE01]Vent de cérémonie[C]\\nVitesse de déplacement [CPASSIVE01]+2 %[C]\\npour chaque coéquipier Vent"
+description.de = "[CPASSIVE01]Zeremonienwind[C]\\nLaufgeschwindigkeit [CPASSIVE01]+2 %[C] für jeden Wind-Mitspieler"
+description.it = "[CPASSIVE01]Vento di cerimonia[C]\\nVelocità di movimento [CPASSIVE01]+2%[C] per ogni compagno Vento"
+description.pt = "[CPASSIVE01]Vento de cerimónia[C]\\nVelocidade de movimento [CPASSIVE01]+2%[C]\\npara cada colega de Vento"
+description.ja = "[CPASSIVE01]式典の風[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]典礼之风[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]典禮之風[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160130"
+hair = "#5F7290"
+face = "#FEDACA"
+iris = "#D9A99D"
+skin = "#FFDACA"

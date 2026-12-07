@@ -1,0 +1,21 @@
+type = "VRFW.Effect"
+schema = 1
+# Clear Shield's cut-in (Full Power Shield's event ev63_00120_1 copied as ev63_80709_1): the shield object ev63001200 as the
+# copy ev630012ba with its two pixel-mosaic textures (ev63001200_27, ev63001200_28, grey blocks) replaced by transparent
+# pictures, so the shield shows without those squares; everything else as the retail move. The retail move is untouched.
+
+[[VRFW.EffectEventCommand]]
+args = ["ev63001200"]
+command = "CMD_799A1EBA"
+event = "ev63_80709_1"
+list = "eff"
+set = ["ev63001200", "common/effect/event/ev63/ev630012ba/ev630012ba.objbin"]
+
+[[VRFW.EffectRecolor]]
+copy = "ev630012ba"
+object = "ev63001200"
+textures = "none"
+
+[VRFW.EffectRecolor.images]
+ev63001200_27 = "textures/ev63001200_27.png"
+ev63001200_28 = "textures/ev63001200_28.png"

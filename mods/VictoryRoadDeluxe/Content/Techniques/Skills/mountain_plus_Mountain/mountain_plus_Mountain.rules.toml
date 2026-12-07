@@ -1,0 +1,10 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# Montaña+
+[[add]]
+id = "talent_mountain_plus_power"
+on = "match:move_power"
+when = { carries = ["VictoryRoadDeluxe.mountain_plus"], move_element = "mountain" }
+do = { power_mult = 1.15 }

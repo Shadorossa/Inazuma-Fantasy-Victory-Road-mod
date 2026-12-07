@@ -1,0 +1,53 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The rain of Tenkuu Otoshi (Rainy) (Hissatsu/tenkuu_otoshi_rainy.toml). The SD rainy move (171124600) is the SD Tenkuu
+# Otoshi (171124500) with the same meshes, textures and curves plus water and a storm: three water rings and two water
+# particle systems spinning round the kicker on his way to the ball, a splash and a burst of drops at the kick, drops on
+# the camera lens from the kick on, and in the last shot a storm sky (sky dome, dark cloud walls, cloud layers, a
+# rainbow, two rain systems, sparkles, splashes). ev60861430 holds those pieces alone (a frozen built asset beside this
+# file, built from the SD move's own meshes, textures, particle modules, curves and camera in the scratch repository,
+# D:/agents/tenkuu/build_rain.py, owner-approved preview v6): each SD shot's camera is placed on the event camera, at
+# the size the camera-to-subject distances of both shots give; the storm is drawn behind Descenso estelar's own object
+# (ev60014300), which plays untouched.
+
+[[VRFW.Game.File]]
+folder = "ev60861430"
+game_path = "effect/event/ev60/ev60861430"
+
+# ---- The sunny sky of the last shot, as the SD draws it (owner 2026-12-06: «le falta el fondo soleado con el
+# arcoíris»). In SD frame 50 on (the last shot, c0300 here) the move stands in a blue sky: the sky dome BG_blue_sky
+# (rain_14, opaque, depth-written), white clouds and the rainbow in front of it, a grey cloud dome (BG_cloud_) that the
+# sky hides above the horizon, rain. The built object drew a dark storm over all of it, for two reasons fixed here:
+# * BG_cloud, a second, opaque dark cloud dome, is INACTIVE in the SD prefab (m_IsActive 0: never drawn), yet it was
+#   built in: hidden.
+# * Effect layers write no depth, so the domes draw in bucket order; sky, cloud domes, clouds and rainbow all sat in
+#   bucket 29, the grey dome (radius 160 m) after the sky (104 m). The grey dome goes first (27), then the sky (28),
+#   then the clouds, rainbow (29) and the rain (30): the SD's depth order.
+# * The SD sky's colour is rain_14 x the dome's vertex colours, one per height ring: deep blue at the zenith, cyan,
+#   white at the horizon. The built dome's vertices are white, so that gradient is baked into the picture along v
+#   (the dome's v is one value per ring: 0 at the top, 0.5 at the horizon). textures/tenkuu_rainy_rain_14.png is
+#   that picture, made from the SD rain_14 and the SD ring colours (scratch bake_sky.py; frozen).
+[[VRFW.EffectRecolor]]
+object = "ev60861430"
+textures = "none"
+materials = "none"
+hide = ["rainy_BG_cloud"]
+[VRFW.EffectRecolor.images]
+"tenkuu_rainy_rain_14" = "textures/tenkuu_rainy_rain_14.png"
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_low_rainy_BG_cloud_"
+draw_priority = 27
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_low_rainy_sky"
+draw_priority = 28
+
+# The water plays in the flight-and-kick shot and the storm in the last one, on the point Descenso estelar's object
+# hangs on; the copy names its cuts c0010-c0030, the object keeps the retail clip names.
+[[VRFW.EffectEventEffect]]
+event = "ev60_86143"
+object = "effect/event/ev60/ev60861430/ev60861430.objbin"
+actor = "ev60861430"
+cuts = ["c0020", "c0030"]
+clips = { c0020 = "c0200", c0030 = "c0300" }
+attach = { point = "point_eff", locator = "evp_eff01" }

@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05028150"  # Zanark Avalonic
+moves = [
+  { move = "whd00640", level = 1 },                         # Vac Attack
+  { move = "whs02080", level = 3 },                         # Disaster Strike
+  { move = "who00990", level = 18 },                        # Bungee Ball Burst
+  { move = "whd01070", level = 48 },                        # Fire Drill
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00690", level = 1 },                         # Zodiac
+]
+
+[[edit.cards]]
+id = "c05028150"  # FW/MF · mountain
+growth = "normal"
+stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, freedom = 143 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05028150"
+tags = ["captain", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05028150_sovereign_s_decree"
+blocks = ["cs_when_goal_by_teammate", "cs_by_zanark_domain", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_5", "cs_card_c05028150"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05028150"
+passive = "c05028150_sovereign_s_decree"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05028150"
+passive = "signature_c05028150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05028150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sovereign's Decree[C]\\nWhen a teammate from [CPASSIVE01]Zanark's Domain[C] scores:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Decreto del soberano[C]\\nCuando un aliado de [CPASSIVE01]Dominio de Zanark[C] marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Décret du souverain[C]\\nQuand un allié de [CPASSIVE01]Domaine de Zanark[C] marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Erlass des Herrschers[C]\\nWenn ein Mitspieler von [CPASSIVE01]Zanarks Domäne[C] ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Decreto del sovrano[C]\\nQuando un alleato di [CPASSIVE01]Dominio di Zanark[C] segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Decreto do soberano[C]\\nQuando um aliado de [CPASSIVE01]Domínio de Zanark[C] marca:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]支配者の勅令[C]\\n[CPASSIVE01]ザナーク・ドメイン[C]の味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]君主敕令[C]\\n[CPASSIVE01]扎纳克领域[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]君主敕令[C]\\n[CPASSIVE01]扎納克領域[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028150"
+hair = "#CECDC9"
+face = "#C77454"
+iris = "#F567B9"
+skin = "#C77454"

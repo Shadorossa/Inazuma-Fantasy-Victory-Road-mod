@@ -1,0 +1,26 @@
+type = "VRFW.Match.FieldClip"
+schema = 1
+# The clips of a stat tackle the duel decides (Features/ContactDuels/tackle_duel.toml): the carrier's jump over the
+# tackle and the losing tackler's ground time.
+
+# ev71_40010 seat s00: the game's own «Carga potente» (power charge) win, where the dribbler jumps over the defender.
+# Only the jump is kept (takeoff to landing, 1.55 to 2.40 s of the 3.37 s cut); the build moves the cut-in's path to
+# the player (he jumps where he stands and goes on ahead), then the game's own run takes over with the ball.
+[[add]]
+id = "tackle_jump"
+event = "ev71_40010"
+seat = "s00"
+action = "c0010"
+from_s = 1.55
+to_s = 2.40
+
+# 戦1スライディング1L: the slide's lying loop, held for [config.tackle_duel] down_s.
+[[add]]
+id = "tackle_down"
+retail = "戦1スライディング1L"
+loop = "stand"
+
+# 戦1スライディング1戻: the get-up after the slide.
+[[add]]
+id = "tackle_get_up"
+retail = "戦1スライディング1戻"

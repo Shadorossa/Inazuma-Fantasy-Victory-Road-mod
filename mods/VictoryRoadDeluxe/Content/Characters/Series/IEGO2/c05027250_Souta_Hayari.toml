@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "souta_hayari"  # Souta Hayari
+
+[edit.moves]
+who00700 = 3  # Grand Slam
+whd01070 = 13  # Fire Drill
+who00670 = 18  # Pyrokinetic
+who00990 = 57  # Bungee Ball Burst
+
+[[edit.cards]]
+id = "c05027250"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 255, control = 242, technique = 323, pressure = 154, physical = 230, intelligence = 204, agility = 171, freedom = 103 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027250"
+tags = ["brain", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027250_shared_roots_of_embers"
+blocks = ["cs_count_own_group_team_max4", "cs_stat_self_technique_3", "cs_card_c05027250"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027250"
+passive = "c05027250_shared_roots_of_embers"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027250"
+passive = "signature_c05027250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shared Roots of Embers[C]\\nPer teammate from [CPASSIVE01]Unaffiliated[C] on the pitch:\\ntechnique [CPASSIVE01]+3%[C] (max 4)"
+description.es = "[CPASSIVE01]Raíces compartidas de brasas[C]\\nPor cada compañero del equipo [CPASSIVE01]No afiliados[C] en el campo:\\ntécnica [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Racines partagées des braises[C]\\nPar coéquipier de [CPASSIVE01]Non-affilié[C] sur le terrain :\\ntechnique [CPASSIVE01]+3 %[C] (max 4)"
+description.de = "[CPASSIVE01]Gemeinsame Wurzeln der Glut[C]\\nPro Mitspieler aus [CPASSIVE01]Unbeteiligt[C] auf dem Platz:\\nTechnik [CPASSIVE01]+3 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Radici condivise delle braci[C]\\nPer ogni compagno di [CPASSIVE01]Non affiliati[C] in campo:\\ntecnica [CPASSIVE01]+3%[C] (max 4)"
+description.pt = "[CPASSIVE01]Raízes compartilhadas de brasas[C]\\nPor cada colega de [CPASSIVE01]Sem Afiliação[C] em campo:\\ntécnica [CPASSIVE01]+3%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]燠火の共通の根[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]余烬的共同之根[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：技术[CPASSIVE01]+3%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]餘燼的共同之根[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：技術[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027250"
+hair = "#1F2438"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

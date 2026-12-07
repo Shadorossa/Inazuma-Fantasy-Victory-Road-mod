@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "zackory_wart"  # Zackory Wart
+
+[edit.moves]
+whd00420 = 13  # Asteroid Belt
+whs01570 = 20  # Fortissimo
+whd00840 = 30  # Spatial Portal
+whs01030 = 38  # Dragon Slayer
+
+[[edit.cards]]
+id = "c11040160"  # FW/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 252, control = 248, technique = 215, pressure = 180, physical = 208, intelligence = 189, agility = 184, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11040160"
+tags = ["striker", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11040160_charging_celebration"
+blocks = ["ievr_a_when_goal_by_teammate", "ievr_a_by_anyone", "ievr_a_stack_max3_0s_per_half", "ievr_a_tension_1", "ievr_a_card_c11040160"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11040160"
+passive = "c11040160_charging_celebration"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11040160"
+passive = "signature_c11040160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11040160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Charging Celebration[C]\\nWhen a teammate scores: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Celebración que carga[C]\\nCuando un compañero marca: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Célébration Chargée[C]\\nQuand un coéquipier marque :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Aufladender Jubel[C]\\nWenn ein Mitspieler ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Festeggiamento che Carica[C]\\nQuando un compagno segna:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Comemoração que Carrega[C]\\nQuando um colega marca: tensão do seu time [CPASSIVE01]+1[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]力を溜める祝賀[C]\\n味方のゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]蓄能庆祝[C]\\n队友进球时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]蓄能慶祝[C]\\n隊友進球時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040160"
+hair = "#985447"
+face = "#EFA679"
+iris = "#CB815F"
+skin = "#EFA679"

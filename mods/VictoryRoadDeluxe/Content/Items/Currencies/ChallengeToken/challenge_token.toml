@@ -1,0 +1,78 @@
+type = "VRFW.Item"
+read_order = "SuperVictoryRoad"
+# The Challenge token (owner 2026-11-30): Super Victory Road's missions pay it (Routes/*.toml), the Challenge Shop
+# (Content/Items/Shops/Challenge/challenge_shop.toml) takes it. A plain item, so a rule, a prize or an achievement can give it.
+schema = 2
+language = "es"
+
+[[add]]
+id = "challenge_token"
+base = "tk_hr000008"
+category = "currency"
+# its id is crc32(icon_key), as every retail item's, so the game's item icon command draws it (card_skin_token.toml);
+# the menu side names it by this key ([config.super_victory_road] token_item of options.toml)
+key_id = true
+# art: Inazuma Eleven Cross's PvP ranking Top 3 token (challenge_token.png, drawn and served by the declarations embedded
+# below)
+icon_key = "tk_vrd_chal01"
+max_stack = 99999
+name.es = "Ficha de desafío"
+name.en = "Challenge Token"
+name.fr = "Jeton de défi"
+name.de = "Herausforderungsmarke"
+name.it = "Gettone sfida"
+name.pt = "Ficha de desafio"
+name.ja = "チャレンジトークン"
+name.zh_hans = "挑战代币"
+name.zh_hant = "挑戰代幣"
+description.es = "Se gana con las misiones de Super Victory Road.\nSe gasta en la tienda de desafíos."
+description.en = "Earned with the missions of Super Victory Road.\nSpend it in the Challenge Shop."
+description.fr = "Gagné avec les missions de Super Victory Road.\nÀ dépenser à la boutique des défis."
+description.de = "Gibt es für die Missionen von Super Victory Road.\nEinzulösen im Herausforderungsladen."
+description.it = "Si ottiene con le missioni di Super Victory Road.\nSi spende nel negozio delle sfide."
+description.pt = "Ganha-se com as missões do Super Victory Road.\nGasta-se na loja de desafios."
+description.ja = "スーパービクトリーロードのミッションで入手。\nチャレンジショップで使えます。"
+description.zh_hans = "完成超级胜利之路的任务获得。\n可在挑战商店使用。"
+description.zh_hant = "完成超級勝利之路的任務獲得。\n可在挑戰商店使用。"
+
+[[VRFW.ItemCurrency]]
+id = "challenge"
+item = "challenge_token"
+label.es = "Fichas de desafío"
+label.en = "Challenge Tokens"
+label.fr = "Jetons de défi"
+label.de = "Herausforderungsmarken"
+label.it = "Gettoni sfida"
+label.pt = "Fichas de desafio"
+label.ja = "チャレンジトークン"
+label.zh_hans = "挑战代币"
+label.zh_hant = "挑戰代幣"
+
+# The token's item icon: the item icon atlas of the token items serves it from the own atlas below.
+[[add.embed]]
+type = "VRFW.Game.SpriteRedirect"
+schema = 1
+
+[[add.embed.add]]
+id = "challenge_token"
+atlas = "#/menu/200_icon/02_icon_item/icon_item10.g4tx"
+own_atlas = "#/menu/200_icon/02_icon_item/victoryroaddeluxe_challenge_token_icons.g4tx"
+sprites = ["tk_vrd_chal01"]
+
+# The token's own atlas: Inazuma Eleven Cross's PvP ranking Top 3 token (Sprite/Icon_Token_PvPRanking_Top3, the
+# owner's pick 2026-12-01), at the size of the game's item icons.
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "token"
+png = "challenge_token.png"
+ops = [{ op = "resize", size = [256, 256] }]
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/02_icon_item/victoryroaddeluxe_challenge_token_icons.g4tx"
+id = "tk_vrd_chal01"
+recipe = "token"
+size = [256, 256]
+mips = 1

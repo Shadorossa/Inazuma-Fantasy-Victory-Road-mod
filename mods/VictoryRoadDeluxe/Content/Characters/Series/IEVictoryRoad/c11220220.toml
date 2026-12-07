@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11220220"  # Vector Vernam
+
+[edit.moves]
+whs02110 = 13  # Falling Planet
+who00990 = 20  # Bungee Ball Burst
+whs02020 = 30  # Dimensional Deluge
+whs01510 = 38  # Bouncing Bomb
+
+[[edit.cards]]
+id = "c11220220"  # FW/GK · fire
+rank = 3
+growth = "normal"
+stats = { kick = 342, control = 232, technique = 230, pressure = 204, physical = 212, intelligence = 211, agility = 184, freedom = 136 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11220220"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Vector Vernam: Broken Orbit
+[[edit.embed.add]]
+id = "c11220220_broken_orbit"
+blocks = ["ievr_a_holder_brain_team", "ievr_a_techniquepower_self_long_shoot_10", "ievr_a_card_c11220220"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11220220"
+passive = "c11220220_broken_orbit"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11220220"
+passive = "signature_c11220220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11220220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Broken Orbit[C]\\nWhile a «Brain» teammate has the ball:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Órbita rota[C]\\nCuando un compañero «Cerebro» tiene el balón:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Orbite brisée[C]\\nQuand un coéquipier «Cerveau» a le ballon :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Zerbrochene Umlaufbahn[C]\\nWenn ein «Stratege»-Mitspieler den Ball hat:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Orbita spezzata[C]\\nQuando un compagno «Cervello» ha palla:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Órbita Quebrada[C]\\nQuando um colega «Cérebro» tem a bola:\\npoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]砕けた軌道[C]\\n「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]破碎的轨道[C]\\n「智将」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]破碎的軌道[C]\\n「智將」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220220"
+hair = "#822520"
+face = "#FDC7A1"
+iris = "#DC0588"
+skin = "#FDC7A1"

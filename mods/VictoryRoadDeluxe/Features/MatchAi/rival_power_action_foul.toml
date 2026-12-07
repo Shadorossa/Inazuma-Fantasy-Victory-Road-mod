@@ -1,0 +1,12 @@
+type = "VRFW.Rule.Behaviour"
+schema = 1
+# The rival's power actions (Carga Potente / Bloqueo Potente in a focus duel) foul at 5 %, yours at the game's 15 %
+# (owner 2026-12-03). The game prices both at one value, focusFoulBaseRatePowerAction (retail 0.15), in Match.FoulRate:
+# the rival's chance is that x [config.rival_power_action_foul] mult; his talents and passives (foul_mult,
+# foul_rate_down) still multiply it.
+
+[[add]]
+id = "rival_power_action_foul"
+on = "match:foul_chance:power_action"
+when = { team = "rival" }
+do = { foul_mult = "${config.rival_power_action_foul.mult}" }

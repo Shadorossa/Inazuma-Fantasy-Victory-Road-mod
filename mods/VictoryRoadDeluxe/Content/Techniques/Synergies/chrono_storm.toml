@@ -1,0 +1,140 @@
+type = "VRFW.Item"
+schema = 2
+language = "en"
+
+# New synergy sf11009 (cloned from sf10001): any 3 persons of the Chrono Storm players in Miximax form + Bai Long Miximax Zhuge Liang; name = the game's team name (belong team 0xE7EAEBA2).
+
+[[add]]
+id = "chrono_storm"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "sf10001"
+category = "synergy"
+icon_key = "sf11009"
+key_id = true
+name.en = "Chrono Storm"
+name.es = "Chrono Storm"
+name.fr = "Chrono Storm"
+name.de = "Chrono Storm"
+name.it = "Chrono Storm"
+name.pt = "Tempestade Crono"
+name.ja = "クロノストーム"
+name.zh_hans = "时空风暴"
+name.zh_hant = "時空風暴"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+# the Chrono Storm players in their Miximax forms (the game's Miximax idol cards; other mods extend it) + Bai Long Miximax Zhuge Liang
+[[add.embed.VRFW.SynergyPool]]
+id = "chrono_storm_miximax"
+charas = [
+    "c05028130", "c05028130_5000", "c05028130_5200", "c05028130_5300", "c05028030",   # Arion Sherwind
+    "c05028040", "c05028040_5000",   # Riccardo Di Rigo
+    "c05028110", "c05028110_5000",   # Victor Blade
+    "c05028090", "c05028090_5000", "c05028010",   # Fei Rune
+    "c05028070",   # Jean-Pierre Lapin
+    "c05028050",   # Gabriel García
+    "c05028100",   # Ryoma Nishiki
+    "c05028120", "c05028120_5000",   # Goldie Lemmon
+    "c05028080",   # Sor
+    "c05028060",   # Sol Daystar (Zhuge Liang)
+    "c05028160", "c05028150",   # Zanark Avalonic
+    "c05028140",   # Bai Long (Zhuge Liang)
+]
+show_candidates = true
+hint = "VictoryRoadDeluxe.HintChronoStormMiximax"
+
+[[add.embed.add]]
+key = "sf11009"
+pool = "chrono_storm_miximax"
+count = 3  # any 3 persons of the pool
+rule = "min"
+distinct = "person"
+same_person = [["c05028160", "c05028150"]]  # Zanark's Miximax cards carry different name texts
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintChronoStormMiximax"
+text.en = "A Chrono Storm player in Mixi Max"
+text.es = "Un jugador de Chrono Storm en Mixi Max"
+text.fr = "Un joueur de Chrono Storm en Mixi Max"
+text.de = "Ein Chrono-Storm-Spieler im Mixi Max"
+text.it = "Un giocatore della Chrono Storm in Mixi Max"
+text.pt = "Um jogador da Tempestade Crono em Mixi Max"
+text.ja = "ミキシマックスしたクロノストームの選手"
+text.zh_hans = "极限合体的时空风暴球员"
+text.zh_hant = "極限合體的時空風暴球員"
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/200_icon/30_icon_synergy/passives_synergies_icons.g4tx"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_chrono_storm_em050242"
+game = "#/menu/200_icon/01_icon_emblem/em050242.g4tx"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [48, 48] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_chrono_storm_em050242_rim"
+from = "syn_chrono_storm_em050242"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_chrono_storm_icon"
+canvas = [56, 56]
+ops = [
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [27.0, 28.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [28.0, 27.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [28.0, 29.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [29.0, 28.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [26.0, 27.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [26.0, 28.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [26.0, 29.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [27.0, 26.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [27.0, 30.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [28.0, 26.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [28.0, 30.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [29.0, 26.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [29.0, 30.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [30.0, 27.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [30.0, 28.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242_rim", centre = [30.0, 29.0] },
+  { op = "paste", image = "syn_chrono_storm_em050242", centre = [28.0, 28.0] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+id = "sf11009"
+texture = "passives_synergies_icons"
+x = 540
+y = 0
+size = [56, 56]
+recipe = "syn_chrono_storm_icon"
+
+[[VRFW.ItemCurrency]]
+id = "arion_miximax_card"
+spirit = 0x489A980B  # chara_param of Arion Sherwind Miximax c05028130
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "sol_daystar_miximax_card"
+spirit = 0x342F0679  # chara_param of Sol Daystar Miximax c05028060
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "bai_long_miximax_card"
+spirit = 0x07DB0ECC  # chara_param of Bai Long Miximax c05028140
+rarity = 4

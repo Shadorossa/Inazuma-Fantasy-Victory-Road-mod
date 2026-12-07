@@ -1,0 +1,1954 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# The 71 equipment sets: a set counts the distinct equip slots that hold one of its members. Each set embeds its tier
+# passives and the passive blocks they are the first to name (a block an item names first sits in that item).
+schema = 2
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Thundercloud"
+members = ["eq_mi0107301", "eq_ac0107501", "eq_sp0107701", "eq_sp0108101"]
+slots = 3
+element = "wind"
+text = "VictoryRoadDeluxe.set_thundercloud"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0857 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { kick = 0.0857 }
+passives = ["set_thundercloud_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_thundercloud_3_1"
+blocks = ["set_thundercloud_3", "power_3_shoot"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TechniquePower]]
+id = "power_3_shoot"
+kinds = ["shoot"]
+value = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_thundercloud_3"
+set = "VictoryRoadDeluxe.Thundercloud"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Cloudbound"
+members = ["eq_mi0101901", "eq_ac0101001", "eq_sp0103101", "eq_sp0100901"]
+slots = 3
+element = "wind"
+text = "VictoryRoadDeluxe.set_cloudbound"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { technique = 0.0571 }
+passives = ["set_cloudbound_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_cloudbound_3_1"
+blocks = ["set_cloudbound_3", "speed_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.MoveSpeed]]
+id = "speed_2"
+percent = 2
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_cloudbound_3"
+set = "VictoryRoadDeluxe.Cloudbound"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Sun"
+members = ["eq_mi0107101", "eq_ac0107201", "eq_sp0107401", "eq_ac0102701", "eq_sh1102701"]
+slots = 4
+element = "fire"
+text = "VictoryRoadDeluxe.set_sun"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0857 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { control = 0.0857 }
+passives = ["set_sun_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_sun_3_1"
+blocks = ["set_sun_3", "on_duel_won", "tension_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_sun_3"
+set = "VictoryRoadDeluxe.Sun"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Moonlight"
+members = ["eq_sh1106601", "eq_mi0107701", "eq_sh070301", "eq_sh041201", "eq_sh051701", "VictoryRoadDeluxe.silver_pendant", "VictoryRoadDeluxe.lunar_sea_gloves", "VictoryRoadDeluxe.werewolf_gloves"]
+slots = 3
+element = "fire"
+text = "VictoryRoadDeluxe.set_moonlight"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.1143 }
+passives = ["set_moonlight_2_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_moonlight_2_1"
+blocks = ["set_moonlight_2", "power_3_dribble"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TechniquePower]]
+id = "power_3_dribble"
+kinds = ["dribble"]
+value = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_moonlight_2"
+set = "VictoryRoadDeluxe.Moonlight"
+pieces = 2
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Victory"
+members = ["eq_sh1106001", "eq_mi0103001", "eq_ac0102401", "eq_ac0105001", "eq_sp0104201", "VictoryRoadDeluxe.victory_gloves"]
+slots = 4
+element = "fire"
+text = "VictoryRoadDeluxe.set_victory"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { control = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_victory_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_victory_4_1"
+blocks = ["set_victory_4", "on_goal", "tension_5"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.Tension]]
+id = "tension_5"
+units = 5
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_victory_4"
+set = "VictoryRoadDeluxe.Victory"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Valiant"
+members = ["eq_sh1102101", "eq_mi0102901", "eq_ac0104301", "eq_sp0102001", "eq_sp0106201", "eq_sh1106301", "VictoryRoadDeluxe.courage_bracelet", "VictoryRoadDeluxe.courage_pendant"]
+slots = 4
+element = "fire"
+text = "VictoryRoadDeluxe.set_valiant"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { pressure = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { physical = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_valiant_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_valiant_4_1"
+blocks = ["set_valiant_4", "score_trailing", "stat_kick_technique_pct_6"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.Stat]]
+id = "stat_kick_technique_pct_6"
+stats = ["kick", "technique"]
+mode = "percent"
+value = 6
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_valiant_4"
+set = "VictoryRoadDeluxe.Valiant"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Hero"
+members = ["eq_sh1104301", "eq_mi0105201", "eq_mi0106901", "eq_ac0103501"]
+slots = 3
+element = "fire"
+text = "VictoryRoadDeluxe.set_hero"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0857 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_hero_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_hero_3_1"
+blocks = ["set_hero_3", "power_3_shoot"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_hero_3"
+set = "VictoryRoadDeluxe.Hero"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Destiny"
+members = ["eq_sh1104101", "eq_sh1105001", "eq_mi0106201", "eq_ac0105901"]
+slots = 3
+text = "VictoryRoadDeluxe.set_destiny"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_destiny_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_destiny_3_1"
+blocks = ["set_destiny_3", "game_focus_value_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_destiny_3"
+set = "VictoryRoadDeluxe.Destiny"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Hope"
+members = ["eq_mi0106001", "eq_mi0108101", "eq_ac0103101"]
+slots = 2
+text = "VictoryRoadDeluxe.set_hope"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0857 }
+passives = ["set_hope_2_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_hope_2_1"
+blocks = ["set_hope_2", "on_duel_won", "tension_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.Tension]]
+id = "tension_2"
+units = 2
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_hope_2"
+set = "VictoryRoadDeluxe.Hope"
+pieces = 2
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Thunder"
+members = ["eq_mi0105101", "eq_ac0105501", "eq_sp0106901", "eq_sp0107101", "eq_sp0108101", "eq_sh010101", "eq_sh040101", "eq_sh070101", "eq_sh040901", "eq_sh011401", "eq_sh110201", "eq_sh011101", "eq_sh040401", "eq_sh050201", "eq_sh030101", "eq_sh030201", "eq_sh051401", "eq_sh051501", "eq_sh080101", "VictoryRoadDeluxe.thunder_boots", "VictoryRoadDeluxe.inazuma_pendant", "VictoryRoadDeluxe.raimon_gloves", "VictoryRoadDeluxe.reserve_gloves", "VictoryRoadDeluxe.kids_gloves", "VictoryRoadDeluxe.thunder_gloves", "VictoryRoadDeluxe.sherwind_gloves", "VictoryRoadDeluxe.champion_gloves"]
+slots = 4
+element = "wind"
+text = "VictoryRoadDeluxe.set_thunder"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { kick = 0.0714 }
+passives = ["set_thunder_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_thunder_3_1"
+blocks = ["set_thunder_3", "power_3_chain_shoot"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TechniquePower]]
+id = "power_3_chain_shoot"
+kinds = ["chain_shoot"]
+value = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_thunder_3"
+set = "VictoryRoadDeluxe.Thunder"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Sleek"
+members = ["eq_sh1101201", "eq_sh045101", "eq_mi0101001", "eq_ac0104201", "eq_sp0100401", "eq_sp0101101", "eq_ac0101201", "eq_sp0100101", "eq_sp0100601", "eq_sh080901", "VictoryRoadDeluxe.smart_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_sleek"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { control = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { technique = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_sleek_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_sleek_4_1"
+blocks = ["set_sleek_4", "kind_dribble", "cost_m5"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_sleek_4"
+set = "VictoryRoadDeluxe.Sleek"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Sporty"
+members = ["eq_sh1100501", "eq_mi0101101", "eq_ac0101301", "eq_sp0101701", "eq_sp0103401", "eq_sp0104101", "eq_sp0104701", "eq_sp0105601", "VictoryRoadDeluxe.sports_shoes", "VictoryRoadDeluxe.active_bracelet", "VictoryRoadDeluxe.sports_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_sporty"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { physical = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_sporty_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_sporty_4_1"
+blocks = ["set_sporty_4", "stamina_spend_m5"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_sporty_4"
+set = "VictoryRoadDeluxe.Sporty"
+pieces = 4
+
+[[VRFW.EquipmentSet.embed.VRFW.ResourceSpend]]
+id = "stamina_spend_m5"
+resource = "VRFW.stamina"
+percent = -5
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Athlete"
+members = ["eq_sh1104901", "eq_ac0103601", "eq_sp0105701"]
+slots = 3
+text = "VictoryRoadDeluxe.set_athlete"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_athlete_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_athlete_3_1"
+blocks = ["set_athlete_3", "speed_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_athlete_3"
+set = "VictoryRoadDeluxe.Athlete"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Trendy"
+members = ["eq_sh1101601", "eq_mi0103501", "eq_ac0100901", "eq_sp0100801", "VictoryRoadDeluxe.stripe_boots", "VictoryRoadDeluxe.stripe_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_trendy"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { control = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_trendy_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_trendy_4_1"
+blocks = ["set_trendy_4", "game_drop_rate_5"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_trendy_4"
+set = "VictoryRoadDeluxe.Trendy"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Youth"
+members = ["eq_mi0100601", "eq_ac0100101"]
+slots = 2
+text = "VictoryRoadDeluxe.set_youth"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0429, agility = 0.0429 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Bond"
+members = ["eq_sh1104801", "eq_mi0100201", "eq_mi0100301", "eq_ac0106601", "eq_ac0103801", "eq_sp0100201", "VictoryRoadDeluxe.heart_pendant", "VictoryRoadDeluxe.national_boots", "VictoryRoadDeluxe.national_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_bond"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { intelligence = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { control = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_bond_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_bond_4_1"
+blocks = ["set_bond_4", "on_duel_won", "tension_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_bond_4"
+set = "VictoryRoadDeluxe.Bond"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Oath"
+members = ["eq_mi0103901", "eq_mi0104401", "eq_ac0103701", "eq_ac0106301"]
+slots = 2
+text = "VictoryRoadDeluxe.set_oath"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { pressure = 0.0571, intelligence = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Prism"
+members = ["eq_mi0106801", "eq_ac0104501"]
+slots = 2
+text = "VictoryRoadDeluxe.set_prism"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0571, intelligence = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Nimbus"
+members = ["eq_mi0106401", "eq_ac0105401"]
+slots = 2
+element = "wind"
+text = "VictoryRoadDeluxe.set_nimbus"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0571, agility = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Colorful"
+members = ["eq_mi0101201", "eq_ac0101101", "VictoryRoadDeluxe.rainbow_bracelet"]
+slots = 2
+text = "VictoryRoadDeluxe.set_colorful"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0429, agility = 0.0429 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Stormcloud"
+members = ["eq_mi0103801", "eq_ac0103201"]
+slots = 2
+element = "wind"
+text = "VictoryRoadDeluxe.set_stormcloud"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0571, agility = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Greenwood"
+members = ["eq_sh045401", "eq_sh1101001", "eq_sh071701", "eq_mi0105601", "eq_mi0103301", "eq_ac0103301", "eq_ac0105701", "eq_sh010801", "eq_sh021801", "eq_sh050401", "eq_sh045601", "VictoryRoadDeluxe.echo_boots", "VictoryRoadDeluxe.seed_bracelet", "VictoryRoadDeluxe.ivy_selective_gloves", "VictoryRoadDeluxe.verdant_gloves", "VictoryRoadDeluxe.echo_gloves", "VictoryRoadDeluxe.white_deer_gloves", "VictoryRoadDeluxe.peasant_gloves"]
+slots = 3
+element = "forest"
+text = "VictoryRoadDeluxe.set_greenwood"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { agility = 0.0714 }
+passives = ["set_greenwood_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_greenwood_3_1"
+blocks = ["set_greenwood_3", "element_forest", "power_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TechniquePower]]
+id = "power_3"
+value = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_greenwood_3"
+set = "VictoryRoadDeluxe.Greenwood"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Exotic"
+members = ["eq_mi0103601", "eq_sp0103001"]
+slots = 2
+text = "VictoryRoadDeluxe.set_exotic"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { pressure = 0.0571, agility = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Scholar"
+members = ["eq_mi0103701", "eq_sp0103301", "eq_sh040501", "eq_sh111601", "eq_sh111701", "eq_sp0104401", "eq_sp0107801", "VictoryRoadDeluxe.prodigy_gloves", "VictoryRoadDeluxe.study_pendant"]
+slots = 4
+text = "VictoryRoadDeluxe.set_scholar"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+passives = ["set_scholar_2_1"]
+stats = { intelligence = 0.0857 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { technique = 0.0571 }
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_scholar_2_1"
+blocks = ["set_scholar_2", "game_focus_value_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_scholar_2"
+set = "VictoryRoadDeluxe.Scholar"
+pieces = 2
+
+[[VRFW.EquipmentSet.embed.VRFW.GameEffect]]
+id = "game_focus_value_2"
+effect = "focus_value"
+percent = 2
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Military"
+members = ["eq_mi0104601", "eq_ac0102901", "eq_sh1102201", "eq_sh020101", "eq_sh032201", "eq_sh080801", "eq_ac0100601", "eq_ac0106201", "VictoryRoadDeluxe.combat_boots", "VictoryRoadDeluxe.combat_gloves"]
+slots = 3
+text = "VictoryRoadDeluxe.set_military"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0571, pressure = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_military_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_military_3_1"
+blocks = ["set_military_3", "on_duel_won", "tension_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_military_3"
+set = "VictoryRoadDeluxe.Military"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Castella"
+members = ["eq_ac0101701", "eq_sp0101801", "eq_sp0103801"]
+slots = 2
+text = "VictoryRoadDeluxe.set_castella"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0429, agility = 0.0429 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Umibozu"
+members = ["eq_ac0101501", "eq_sp0104501"]
+slots = 2
+text = "VictoryRoadDeluxe.set_umibozu"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { pressure = 0.0571, intelligence = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Street"
+members = ["eq_sh1101501", "eq_sh110002", "eq_sh1100401", "eq_sh1102501", "eq_sh1106501", "eq_sh1105601", "eq_sp0103501", "eq_sp0106301", "eq_sp0104801", "eq_sp0105001", "eq_sp0101301", "eq_sp0100301", "eq_sh111201", "eq_sh011301", "eq_sh111301", "eq_sp0105501", "eq_sp0106001"]
+slots = 2
+text = "VictoryRoadDeluxe.set_street"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0571, technique = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Penguin"
+members = ["eq_sh010201", "eq_sh040801", "eq_sh070701", "eq_sh110801", "eq_sp0101001", "eq_sp0107201", "VictoryRoadDeluxe.royal_gloves"]
+slots = 3
+text = "VictoryRoadDeluxe.set_penguin"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { control = 0.0857 }
+passives = ["set_penguin_2_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_penguin_2_1"
+blocks = ["set_penguin_2", "kind_shoot", "cost_m4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TensionCost]]
+id = "cost_m4"
+percent = -4
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_penguin_2"
+set = "VictoryRoadDeluxe.Penguin"
+pieces = 2
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Dragon"
+members = ["eq_sh030501", "eq_sh060101", "eq_mi0100401", "eq_sp0102501", "eq_sp0102801", "eq_sh041801", "VictoryRoadDeluxe.dragon_link_gloves", "VictoryRoadDeluxe.fire_dragon_gloves"]
+slots = 3
+element = "fire"
+text = "VictoryRoadDeluxe.set_dragon"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_dragon_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_dragon_3_1"
+blocks = ["set_dragon_3", "element_fire", "power_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_dragon_3"
+set = "VictoryRoadDeluxe.Dragon"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Pegasus"
+members = ["eq_sh1104701", "eq_sp0107601", "eq_sh030901", "eq_sh081301"]
+slots = 2
+element = "wind"
+text = "VictoryRoadDeluxe.set_pegasus"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.1143 }
+passives = ["set_pegasus_2_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_pegasus_2_1"
+blocks = ["set_pegasus_2", "power_4_long_shoot"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_pegasus_2"
+set = "VictoryRoadDeluxe.Pegasus"
+pieces = 2
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Endo"
+members = ["eq_mi0107001", "eq_mi0108001", "eq_sp0107301", "eq_sp0108001", "eq_ac0107701", "cro_eq_mi110004", "VictoryRoadDeluxe.legendary_boots"]
+slots = 4
+element = "mountain"
+text = "VictoryRoadDeluxe.set_endo"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { intelligence = 0.1429 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_endo_3_1", "set_endo_3_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_endo_3_1"
+blocks = ["set_endo_3", "kind_catch", "cost_m8"]
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_endo_3_2"
+blocks = ["set_endo_3", "on_keeper_save", "tension_5"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_endo_3"
+set = "VictoryRoadDeluxe.Endo"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Strategist"
+members = ["eq_ac0107401", "eq_sp0107501", "eq_sh020501"]
+slots = 3
+element = "wind"
+text = "VictoryRoadDeluxe.set_strategist"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { control = 0.1429 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_strategist_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_strategist_3_1"
+blocks = ["set_strategist_3", "game_focus_value_2_team"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_strategist_3"
+set = "VictoryRoadDeluxe.Strategist"
+pieces = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.GameEffect]]
+id = "game_focus_value_2_team"
+effect = "focus_value"
+percent = 2
+target = "team"
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Alius"
+members = ["eq_ac0107101", "eq_mi0103101", "eq_sh021201", "eq_sh020301", "eq_sh020701", "eq_sh021401", "eq_sh021501", "eq_sh021601", "eq_sh021301", "VictoryRoadDeluxe.genesis_gloves"]
+slots = 3
+element = "wind"
+text = "VictoryRoadDeluxe.set_alius"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.1429 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_alius_3_1", "set_alius_3_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_alius_3_1"
+blocks = ["set_alius_3", "power_5_shoot"]
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_alius_3_2"
+blocks = ["set_alius_3", "kind_shoot", "cost_10"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TechniquePower]]
+id = "power_5_shoot"
+kinds = ["shoot"]
+value = 5
+
+[[VRFW.EquipmentSet.embed.VRFW.TensionCost]]
+id = "cost_10"
+percent = 10
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_alius_3"
+set = "VictoryRoadDeluxe.Alius"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Olympus"
+members = ["eq_sh011001", "eq_sh070801", "eq_sh041701", "eq_sh111501", "eq_mi0107501", "eq_ac0107301", "eq_sp0105801", "eq_sh031101", "VictoryRoadDeluxe.mt_olympus_gloves", "VictoryRoadDeluxe.zeus_gloves"]
+slots = 4
+element = "mountain"
+text = "VictoryRoadDeluxe.set_olympus"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0857 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { agility = 0.0857 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_olympus_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_olympus_4_1"
+blocks = ["set_olympus_4", "power_4_block"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_olympus_4"
+set = "VictoryRoadDeluxe.Olympus"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Omega"
+members = ["eq_sh050101", "eq_sh052001", "eq_sp0105201", "eq_ac0104701", "eq_sh1103801", "eq_sh1105801", "eq_sh050901", "eq_sh051101", "eq_sh051201", "eq_sh051301", "eq_sp0105101", "VictoryRoadDeluxe.omega_gloves", "VictoryRoadDeluxe.omega_z_gloves", "VictoryRoadDeluxe.zan_gloves", "VictoryRoadDeluxe.gihl_gloves", "VictoryRoadDeluxe.gahl_gloves", "VictoryRoadDeluxe.ragnah_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_omega"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { pressure = 0.0857 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_omega_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_omega_3_1"
+blocks = ["set_omega_3", "kind_block", "cost_m6"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TensionCost]]
+id = "cost_m6"
+percent = -6
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_omega_3"
+set = "VictoryRoadDeluxe.Omega"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Darkness"
+members = ["eq_sh042001", "eq_sh042401", "eq_sh1106801", "eq_sh031701", "eq_mi0106101", "eq_mi0107401", "eq_mi0107201", "eq_sp0105401", "eq_sp0105301", "eq_sh031601", "eq_sh080301", "eq_sh051901", "eq_sh051801", "eq_sh030701", "eq_sh042101", "eq_ac0102501", "VictoryRoadDeluxe.terror_boots", "VictoryRoadDeluxe.tezcat_bracelet", "VictoryRoadDeluxe.gothic_pendant", "VictoryRoadDeluxe.ancient_gloves", "VictoryRoadDeluxe.zero_gloves", "VictoryRoadDeluxe.terror_gloves", "VictoryRoadDeluxe.demonic_bracelet", "VictoryRoadDeluxe.destruction_pendant", "VictoryRoadDeluxe.vampire_gloves", "VictoryRoadDeluxe.nocturnal_gloves"]
+slots = 4
+element = "forest"
+text = "VictoryRoadDeluxe.set_darkness"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.1143 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_darkness_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_darkness_3_1"
+blocks = ["set_darkness_3", "element_forest", "power_4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_darkness_3"
+set = "VictoryRoadDeluxe.Darkness"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Royalty"
+members = ["eq_sh1105701", "eq_sh1106701", "eq_sh1103201", "eq_sh1102301", "eq_ac0105101", "eq_ac0105801", "eq_sh030601", "eq_sh030801", "eq_sh031201", "eq_sh081101", "eq_ac0101801", "VictoryRoadDeluxe.gentleman_boots", "VictoryRoadDeluxe.diamond_pendant", "VictoryRoadDeluxe.gentleman_gloves", "VictoryRoadDeluxe.noble_boots", "VictoryRoadDeluxe.aristocrat_boots", "VictoryRoadDeluxe.noble_gloves", "VictoryRoadDeluxe.aristocrat_gloves"]
+slots = 3
+text = "VictoryRoadDeluxe.set_royalty"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { control = 0.0714, intelligence = 0.0714 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Shinobi"
+members = ["eq_sh1100101", "eq_sh1104401", "eq_sp0102901", "eq_sh010701"]
+slots = 2
+text = "VictoryRoadDeluxe.set_shinobi"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0714 }
+passives = ["set_shinobi_2_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_shinobi_2_1"
+blocks = ["set_shinobi_2", "on_dash", "stack_2s", "speed_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_shinobi_2"
+set = "VictoryRoadDeluxe.Shinobi"
+pieces = 2
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Training"
+members = ["eq_mi0102701", "eq_ac0104401", "eq_sp0103601", "eq_sp0104901", "eq_sp0101401", "eq_sh1101801", "eq_sh1105901", "eq_sh1101101", "eq_sh110000", "eq_ac0103401", "eq_sp0103201", "eq_sp0100501", "eq_sp0106701", "VictoryRoadDeluxe.practice_boots", "VictoryRoadDeluxe.discipline_boots", "VictoryRoadDeluxe.power_boots", "VictoryRoadDeluxe.vitality_boots", "VictoryRoadDeluxe.discipline_gloves", "VictoryRoadDeluxe.vitality_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_training"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_training_3_1"]
+stats = { pressure = 0.0571 }
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_training_3_1"
+blocks = ["set_training_3", "stamina_spend_m4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_training_3"
+set = "VictoryRoadDeluxe.Training"
+pieces = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.ResourceSpend]]
+id = "stamina_spend_m4"
+resource = "VRFW.stamina"
+percent = -4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Seagull"
+members = ["eq_sh111401", "eq_sp0106501"]
+slots = 2
+element = "wind"
+text = "VictoryRoadDeluxe.set_seagull"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0571, intelligence = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Neo"
+members = ["eq_mi0105701", "eq_mi0105801", "eq_ac0105201", "eq_ac0105601", "eq_ac0106401", "eq_sp0105901", "eq_sp0106401"]
+slots = 3
+text = "VictoryRoadDeluxe.set_neo"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { control = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { agility = 0.0714 }
+passives = ["set_neo_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_neo_3_1"
+blocks = ["set_neo_3", "recast_m4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.RecastTime]]
+id = "recast_m4"
+percent = -4
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_neo_3"
+set = "VictoryRoadDeluxe.Neo"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Guardian"
+members = ["eq_sh112301", "eq_ac0108001", "eq_ac0106901", "eq_mi0102001", "eq_mi0102101", "eq_mi0102301", "eq_mi0102401", "eq_mi0104501", "eq_mi0104701", "eq_mi0104801", "eq_mi0104901", "eq_mi0106801", "eq_mi0107901", "eq_ac0100401", "VictoryRoadDeluxe.power_boots", "VictoryRoadDeluxe.leather_bracelet"]
+slots = 3
+element = "mountain"
+text = "VictoryRoadDeluxe.set_guardian"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0857 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { intelligence = 0.0857 }
+passives = ["set_guardian_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_guardian_3_1"
+blocks = ["set_guardian_3", "power_3_catch"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TechniquePower]]
+id = "power_3_catch"
+kinds = ["catch"]
+value = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_guardian_3"
+set = "VictoryRoadDeluxe.Guardian"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.FirePath"
+members = ["eq_sh113201", "eq_mi0105001", "eq_ac0105301", "eq_mi0100401", "eq_sh060901", "eq_sh1103601", "eq_mi0104101", "VictoryRoadDeluxe.wildfire_boots", "VictoryRoadDeluxe.wildfire_gloves", "VictoryRoadDeluxe.volcano_boots", "VictoryRoadDeluxe.ash_boots", "VictoryRoadDeluxe.magmavia_eleven_gloves", "VictoryRoadDeluxe.volcano_gloves", "VictoryRoadDeluxe.ash_gloves"]
+slots = 3
+element = "fire"
+text = "VictoryRoadDeluxe.set_firepath"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.1143 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_firepath_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_firepath_3_1"
+blocks = ["set_firepath_3", "element_fire", "power_4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_firepath_3"
+set = "VictoryRoadDeluxe.FirePath"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.WindPath"
+members = ["eq_sh112901", "eq_mi0101701", "eq_ac0103001", "eq_mi0106301", "eq_sh045301", "VictoryRoadDeluxe.flurry_gloves"]
+slots = 3
+element = "wind"
+text = "VictoryRoadDeluxe.set_windpath"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.1143 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_windpath_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_windpath_3_1"
+blocks = ["set_windpath_3", "element_wind", "power_4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_windpath_3"
+set = "VictoryRoadDeluxe.WindPath"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.ForestPath"
+members = ["eq_sh113001", "eq_mi0100801", "eq_ac0106001", "eq_sp0106601", "eq_sh061101", "VictoryRoadDeluxe.sunbeam_boots", "VictoryRoadDeluxe.hunting_boots", "VictoryRoadDeluxe.fertilia_eleven_gloves", "VictoryRoadDeluxe.sunbeam_gloves", "VictoryRoadDeluxe.hunting_gloves"]
+slots = 4
+element = "forest"
+text = "VictoryRoadDeluxe.set_forestpath"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.1143 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_forestpath_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_forestpath_3_1"
+blocks = ["set_forestpath_3", "element_forest", "power_4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_forestpath_3"
+set = "VictoryRoadDeluxe.ForestPath"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.MountainPath"
+members = ["eq_sh113101", "eq_mi0100701", "eq_ac0102201", "eq_sp0103901", "eq_sh060701", "eq_sh1104501", "VictoryRoadDeluxe.terra_boots", "VictoryRoadDeluxe.terra_gloves", "VictoryRoadDeluxe.sandstorm_boots", "VictoryRoadDeluxe.erg_boots", "VictoryRoadDeluxe.silica_eleven_gloves", "VictoryRoadDeluxe.sandstorm_gloves", "VictoryRoadDeluxe.erg_gloves"]
+slots = 4
+element = "mountain"
+text = "VictoryRoadDeluxe.set_mountainpath"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.1143 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+passives = ["set_mountainpath_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_mountainpath_3_1"
+blocks = ["set_mountainpath_3", "element_mountain", "power_4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_mountainpath_3"
+set = "VictoryRoadDeluxe.MountainPath"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Tide"
+members = ["eq_sh030301", "eq_sh060201", "eq_sh041001", "eq_sh050701", "eq_sh020801", "eq_sh111001", "eq_sh060801", "eq_sh071201", "eq_mi0101401", "eq_mi0106701", "eq_ac0106101", "eq_ac0107801", "eq_ac0104601", "eq_ac0102801", "eq_ac0101401", "eq_sp0100101", "VictoryRoadDeluxe.boat_boots", "VictoryRoadDeluxe.pirates_cove_gloves", "VictoryRoadDeluxe.sailor_gloves", "VictoryRoadDeluxe.waterproof_boots", "VictoryRoadDeluxe.cascade_gloves", "VictoryRoadDeluxe.waterproof_gloves", "VictoryRoadDeluxe.current_boots", "VictoryRoadDeluxe.float_boots", "VictoryRoadDeluxe.big_waves_gloves", "VictoryRoadDeluxe.naiadi_eleven_gloves", "VictoryRoadDeluxe.current_gloves", "VictoryRoadDeluxe.float_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_tide"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { control = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_tide_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_tide_4_1"
+blocks = ["set_tide_4", "power_4_dribble"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_tide_4"
+set = "VictoryRoadDeluxe.Tide"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Frost"
+members = ["eq_sh1103501", "eq_sh020201", "eq_sh041301", "eq_sh070901", "eq_sh111901", "eq_ac0104001", "eq_ac0104101", "eq_ac0101401", "eq_sp0101601", "VictoryRoadDeluxe.alpine_gloves"]
+slots = 4
+element = "wind"
+text = "VictoryRoadDeluxe.set_frost"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { intelligence = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { technique = 0.0714 }
+passives = ["set_frost_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_frost_3_1"
+blocks = ["set_frost_3", "power_3_block"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TechniquePower]]
+id = "power_3_block"
+kinds = ["block"]
+value = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_frost_3"
+set = "VictoryRoadDeluxe.Frost"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Wild"
+members = ["eq_sh010401", "eq_sh030401", "eq_sh060401", "eq_sh060601", "eq_sh080201", "eq_sh042301", "eq_sh042201", "eq_sh031001", "eq_sh032101", "eq_mi0100101", "eq_ac0102501", "VictoryRoadDeluxe.panther_boots", "VictoryRoadDeluxe.panther_gloves", "VictoryRoadDeluxe.muay_tigers_gloves", "VictoryRoadDeluxe.storm_wolves_gloves", "VictoryRoadDeluxe.team_ogre_gloves"]
+slots = 3
+text = "VictoryRoadDeluxe.set_wild"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { pressure = 0.0714 }
+passives = ["set_wild_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_wild_3_1"
+blocks = ["set_wild_3", "on_duel_won", "tension_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_wild_3"
+set = "VictoryRoadDeluxe.Wild"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Rebel"
+members = ["eq_sh111301", "eq_sh050601", "eq_sh112501", "eq_sh041401_20", "eq_sh051601", "eq_sh112201", "eq_mi0100501", "eq_ac0100201", "eq_ac0100301", "eq_ac0100801", "eq_ac0101601", "eq_ac0102101", "eq_sp0100701", "eq_sp0102601", "eq_sp0106001", "eq_sp0104601", "VictoryRoadDeluxe.zanark_gloves", "VictoryRoadDeluxe.despairado_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_rebel"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { pressure = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_rebel_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_rebel_4_1"
+blocks = ["set_rebel_4", "score_trailing", "stat_kick_pressure_pct_5"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.Stat]]
+id = "stat_kick_pressure_pct_5"
+stats = ["kick", "pressure"]
+mode = "percent"
+value = 5
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_rebel_4"
+set = "VictoryRoadDeluxe.Rebel"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Challenger"
+members = ["eq_sh1102801", "eq_mi0100901", "eq_ac0100501", "eq_ac0102301", "eq_ac0106701", "eq_ac0108101", "eq_sp0104601", "eq_sp0102301", "VictoryRoadDeluxe.uplifting_boots", "VictoryRoadDeluxe.uplifting_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_challenger"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { pressure = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { kick = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_challenger_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_challenger_4_1"
+blocks = ["set_challenger_4", "on_duel_won", "tension_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_challenger_4"
+set = "VictoryRoadDeluxe.Challenger"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Passion"
+members = ["eq_sh1103601", "eq_sh031901", "eq_sh080501", "eq_mi0104101", "eq_mi0105901", "eq_sp0106101", "eq_sp0102301", "VictoryRoadDeluxe.devotion_boots", "VictoryRoadDeluxe.red_bracelet", "VictoryRoadDeluxe.devotion_gloves"]
+slots = 3
+element = "fire"
+text = "VictoryRoadDeluxe.set_passion"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { physical = 0.0714 }
+passives = ["set_passion_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_passion_3_1"
+blocks = ["set_passion_3", "element_fire", "power_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_passion_3"
+set = "VictoryRoadDeluxe.Passion"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Glory"
+members = ["eq_sh1103001", "eq_sh030101", "eq_sh030201", "eq_sh051401", "eq_sh051501", "eq_sh080101", "eq_sh060501", "eq_sh061701", "eq_sh110201", "eq_mi0107601", "eq_mi0104201", "eq_mi0107801", "eq_ac0104801", "eq_ac0102001", "eq_ac0107001", "eq_sp0106701", "VictoryRoadDeluxe.premium_boots", "VictoryRoadDeluxe.inazuma_pendant", "VictoryRoadDeluxe.premium_gloves", "VictoryRoadDeluxe.global_boots", "VictoryRoadDeluxe.champion_gloves", "VictoryRoadDeluxe.global_gloves", "VictoryRoadDeluxe.japanese_resistance_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_glory"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { control = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { intelligence = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_glory_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_glory_4_1"
+blocks = ["set_glory_4", "power_4_shoot"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_glory_4"
+set = "VictoryRoadDeluxe.Glory"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Cosmos"
+members = ["eq_sh040601", "eq_sh070201", "eq_sh061501", "eq_sh061401", "eq_sh040301", "eq_sh061601", "eq_sh061201", "eq_sh061301", "eq_sh081201", "eq_sh081501", "eq_mi0106601", "eq_mi0102801", "eq_ac0104901", "eq_ac0107601", "eq_ac0107901", "eq_sp0104001", "eq_sp0107901", "VictoryRoadDeluxe.milky_way_gloves", "VictoryRoadDeluxe.universal_gloves", "VictoryRoadDeluxe.falam_medius_gloves", "VictoryRoadDeluxe.ixar_fleet_gloves", "VictoryRoadDeluxe.space_rankers_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_cosmos"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { intelligence = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_cosmos_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_cosmos_4_1"
+blocks = ["set_cosmos_4", "power_4_long_shoot"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_cosmos_4"
+set = "VictoryRoadDeluxe.Cosmos"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Angel"
+members = ["eq_sh020401", "eq_sh040701", "eq_sh041901", "eq_sh031501", "eq_sh040201", "eq_sh080301", "eq_mi0106501", "eq_mi0105501", "eq_mi0102801", "eq_ac0102101", "eq_ac0106801", "eq_sp0104001", "VictoryRoadDeluxe.black_boots", "VictoryRoadDeluxe.eternal_boots", "VictoryRoadDeluxe.sacred_bracelet", "VictoryRoadDeluxe.cross_pendant", "VictoryRoadDeluxe.sacred_pendant", "VictoryRoadDeluxe.black_gloves", "VictoryRoadDeluxe.almighty_faith_gloves", "VictoryRoadDeluxe.eternal_gloves", "VictoryRoadDeluxe.angelic_bracelet"]
+slots = 4
+text = "VictoryRoadDeluxe.set_angel"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { intelligence = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { control = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_angel_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_angel_4_1"
+blocks = ["set_angel_4", "cost_m3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TensionCost]]
+id = "cost_m3"
+percent = -3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_angel_4"
+set = "VictoryRoadDeluxe.Angel"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Occult"
+members = ["eq_sh010301", "eq_sh010501", "eq_sh070601", "eq_sh041501", "eq_mi0103201", "eq_mi0104001", "eq_ac0101901", "eq_sp0104301", "eq_sp0107801", "VictoryRoadDeluxe.mirage_gloves"]
+slots = 4
+element = "forest"
+text = "VictoryRoadDeluxe.set_occult"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { intelligence = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_occult_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_occult_4_1"
+blocks = ["set_occult_4", "element_forest", "power_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_occult_4"
+set = "VictoryRoadDeluxe.Occult"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Bulwark"
+members = ["eq_sh1100201", "eq_sh1103101", "eq_sh1104501", "eq_sh1105201", "eq_sh1103401", "eq_sh070401", "eq_sh080701", "eq_ac0100401", "eq_sp0101901"]
+slots = 3
+element = "mountain"
+text = "VictoryRoadDeluxe.set_bulwark"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { pressure = 0.0714 }
+passives = ["set_bulwark_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_bulwark_3_1"
+blocks = ["set_bulwark_3", "power_3_block"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_bulwark_3"
+set = "VictoryRoadDeluxe.Bulwark"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Swift"
+members = ["eq_sh1104201", "eq_sh1103701", "eq_sh1101701", "eq_sh045301", "eq_sh080601", "eq_mi0105301", "eq_ac0102601", "eq_sp0106801", "VictoryRoadDeluxe.flurry_gloves"]
+slots = 4
+element = "wind"
+text = "VictoryRoadDeluxe.set_swift"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { technique = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_swift_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_swift_4_1"
+blocks = ["set_swift_4", "speed_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_swift_4"
+set = "VictoryRoadDeluxe.Swift"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Tech"
+members = ["eq_sh1105301", "eq_sh111801", "eq_sh010601", "eq_mi0103401", "eq_sp0100601", "VictoryRoadDeluxe.automated_boots", "VictoryRoadDeluxe.binary_boots", "VictoryRoadDeluxe.automated_gloves", "VictoryRoadDeluxe.binary_gloves"]
+slots = 3
+text = "VictoryRoadDeluxe.set_tech"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { control = 0.0714 }
+passives = ["set_tech_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_tech_3_1"
+blocks = ["set_tech_3", "recast_m3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.RecastTime]]
+id = "recast_m3"
+percent = -3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_tech_3"
+set = "VictoryRoadDeluxe.Tech"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Fortune"
+members = ["eq_sh1102601", "eq_mi0101501", "eq_mi0105401", "eq_ac0103901", "eq_sp0102101", "VictoryRoadDeluxe.treasure_pendant"]
+slots = 4
+text = "VictoryRoadDeluxe.set_fortune"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { technique = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_fortune_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_fortune_4_1"
+blocks = ["set_fortune_4", "on_duel_won", "tension_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_fortune_4"
+set = "VictoryRoadDeluxe.Fortune"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Classic"
+members = ["eq_sh110001", "eq_sh1103301", "eq_sh1105101", "eq_sh1106101", "eq_sh041101", "eq_mi0102501", "eq_ac0100701", "eq_sp0101501", "eq_sp0104401", "eq_sp0100501", "eq_sp0102101", "VictoryRoadDeluxe.golden_oldies_gloves", "VictoryRoadDeluxe.dirty_bracelet"]
+slots = 4
+text = "VictoryRoadDeluxe.set_classic"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { control = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { kick = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_classic_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_classic_4_1"
+blocks = ["set_classic_4", "kind_shoot", "cost_m4"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_classic_4"
+set = "VictoryRoadDeluxe.Classic"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.School"
+members = ["eq_sh071101", "eq_sh071001", "eq_sh110901", "eq_sh110601", "eq_sh110301", "eq_sh110501", "eq_sh110701", "eq_sh112101", "eq_sh110101", "eq_sh010901", "eq_sh041401", "eq_sh070501", "eq_sh020901", "eq_sh020601", "eq_sh011201", "eq_sh111601", "eq_sh111701", "eq_mi0101601", "eq_ac0106501", "eq_sp0102201", "eq_sp0102401", "VictoryRoadDeluxe.kirkwood_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_school"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { intelligence = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { agility = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_school_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_school_4_1"
+blocks = ["set_school_4", "recast_m3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_school_4"
+set = "VictoryRoadDeluxe.School"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Baseball"
+members = ["eq_sh1100701", "eq_sh110401", "eq_mi0102201", "eq_sp0105601"]
+slots = 3
+text = "VictoryRoadDeluxe.set_baseball"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { physical = 0.0714 }
+passives = ["set_baseball_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_baseball_3_1"
+blocks = ["set_baseball_3", "power_3_long_shoot"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.TechniquePower]]
+id = "power_3_long_shoot"
+kinds = ["long_shoot"]
+value = 3
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_baseball_3"
+set = "VictoryRoadDeluxe.Baseball"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.World"
+members = ["eq_sh031301", "eq_sh031401", "eq_sh071601", "eq_sh060301", "eq_sh081401", "eq_sh110601", "eq_sh030301", "eq_sh030401", "eq_sh031901", "eq_sh030601", "eq_sh030801", "eq_sh030901", "eq_sh031101", "eq_sh031201", "eq_sh032301", "eq_sh032201", "eq_sh032101", "eq_sh081001", "eq_sh080201", "eq_sh080801", "eq_sh081101", "eq_sh080601", "eq_sh080701", "eq_sh080901", "eq_sh081301", "eq_sh080401", "eq_mi0101801", "eq_mi0104301", "eq_sp0107001", "VictoryRoadDeluxe.tonghanian_boots", "VictoryRoadDeluxe.tonghanian_gloves", "VictoryRoadDeluxe.shamshir_gloves"]
+slots = 3
+text = "VictoryRoadDeluxe.set_world"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { control = 0.0571 }
+passives = ["set_world_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_world_3_1"
+blocks = ["set_world_3", "speed_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_world_3"
+set = "VictoryRoadDeluxe.World"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Fiesta"
+members = ["eq_sh1100601", "eq_sh045201", "eq_sh045501", "eq_sh080401", "eq_sh081001", "eq_mi0101301", "eq_ac0103901", "eq_sp0101201", "eq_sp0108201", "eq_sp0102701", "eq_sp0105101", "VictoryRoadDeluxe.harlequin_boots", "VictoryRoadDeluxe.harlequin_gloves"]
+slots = 4
+text = "VictoryRoadDeluxe.set_fiesta"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { agility = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { technique = 0.0571 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 4
+passives = ["set_fiesta_4_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_fiesta_4_1"
+blocks = ["set_fiesta_4", "on_duel_won", "tension_2"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_fiesta_4"
+set = "VictoryRoadDeluxe.Fiesta"
+pieces = 4
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Bloom"
+members = ["eq_sh045601", "eq_sh032301", "eq_sh111101", "eq_mi0102601", "eq_sp0103701", "VictoryRoadDeluxe.ivy_selective_gloves"]
+slots = 3
+element = "forest"
+text = "VictoryRoadDeluxe.set_bloom"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { technique = 0.0714 }
+[[VRFW.EquipmentSet.bonus]]
+pieces = 3
+stats = { agility = 0.0714 }
+passives = ["set_bloom_3_1"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.add]]
+id = "set_bloom_3_1"
+blocks = ["set_bloom_3", "element_forest", "power_3"]
+
+[[VRFW.EquipmentSet.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[VRFW.EquipmentSet.embed.VRFW.WearsSet]]
+id = "set_bloom_3"
+set = "VictoryRoadDeluxe.Bloom"
+pieces = 3
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Paradise"
+members = ["VictoryRoadDeluxe.paradise_bracelet", "VictoryRoadDeluxe.paradise_pendant"]
+slots = 2
+text = "VictoryRoadDeluxe.set_paradise"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0571, control = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.Samurai"
+members = ["VictoryRoadDeluxe.shinsengumi_sandals", "VictoryRoadDeluxe.shinsengumi_gloves", "VictoryRoadDeluxe.warrior_sandals", "VictoryRoadDeluxe.warrior_gloves", "VictoryRoadDeluxe.bright_sandals", "VictoryRoadDeluxe.bright_gloves", "VictoryRoadDeluxe.dashing_gloves", "eq_sh1104901"]
+slots = 2
+text = "VictoryRoadDeluxe.set_samurai"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { intelligence = 0.0571, technique = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.ThreeKingdoms"
+members = ["VictoryRoadDeluxe.eastern_boots", "VictoryRoadDeluxe.eastern_gloves", "VictoryRoadDeluxe.fortress_boots", "VictoryRoadDeluxe.fortress_gloves"]
+slots = 2
+text = "VictoryRoadDeluxe.set_threekingdoms"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { kick = 0.0571, agility = 0.0571 }
+
+[[VRFW.EquipmentSet]]
+name = "VictoryRoadDeluxe.RoundTable"
+members = ["VictoryRoadDeluxe.sabaton_boots", "VictoryRoadDeluxe.gauntlets", "VictoryRoadDeluxe.knights_boots", "VictoryRoadDeluxe.knights_gloves"]
+slots = 2
+text = "VictoryRoadDeluxe.set_roundtable"
+[[VRFW.EquipmentSet.bonus]]
+pieces = 2
+stats = { physical = 0.0571, agility = 0.0571 }

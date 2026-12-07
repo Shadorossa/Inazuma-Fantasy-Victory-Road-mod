@@ -1,0 +1,28 @@
+type = "VRFW.Menu"
+# The training on the skill board: the board's footer button turns the board into the training mode of the shown player
+# (Features/SkillBoard/Menus/training_mode.toml); without the mode's layers it opens the training window for him and his dock.
+schema = 2
+
+[[add]]
+host = "VictoryRoadDeluxe.skill_board.footer_button"
+id = "training"
+text = "VictoryRoadDeluxe.SkillBoardTrainingButton"
+order = 100
+action = { lua = "VictoryRoadDeluxe.skill_board_training_button" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.SkillBoardTrainingButton"
+text.en = "Train"
+text.es = "Entrenar"
+text.de = "Trainieren"
+text.fr = "Entraîner"
+text.it = "Allena"
+text.pt = "Treinar"
+text.ja = "特訓"
+text.zh_hans = "特训"
+text.zh_hant = "特訓"

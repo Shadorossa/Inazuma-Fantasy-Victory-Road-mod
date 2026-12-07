@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "judie_cassios"  # Judie Cassios
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+who00810 = 30  # Dance on Air
+whd00260 = 38  # Circus Block
+who00590 = 38  # Air Ride
+
+[[edit.cards]]
+id = "c11060080"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 194, technique = 194, pressure = 215, physical = 273, intelligence = 261, agility = 196, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11060080"
+tags = ["trickster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11060080_twist_of_deception"
+blocks = ["ievr_a_when_technique_result_won_by_teammate", "ievr_a_by_anyone", "ievr_a_move_kind_dribble", "ievr_a_outcome_succeeds", "ievr_a_stack_max3_0s_per_half", "ievr_a_tension_1", "ievr_a_card_c11060080"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11060080"
+passive = "c11060080_twist_of_deception"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11060080"
+passive = "signature_c11060080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11060080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Twist of Deception[C]\\nWhen a teammate wins with a [CPASSIVE01]dribble[C] technique:\\nteam tension [CPASSIVE01]+1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Giro del engaño[C]\\nCuando un compañero gana con una supertécnica de [CPASSIVE01]regate[C]:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Pivot de la tromperie[C]\\nQuand un coéquipier gagne avec une technique spéciale de [CPASSIVE01]dribble[C] :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Drehung der Täuschung[C]\\nWenn ein Mitspieler mit einer [CPASSIVE01]Dribbling[C]-Technik gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Giro dell'inganno[C]\\nQuando un compagno vince con una tecnica speciale di [CPASSIVE01]dribbling[C]:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Giro do Engano[C]\\nQuando um colega ganha com uma técnica especial de [CPASSIVE01]drible[C]:\\ntensão do seu time [CPASSIVE01]+1[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]欺きの旋回[C]\\n味方の[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]欺骗回旋[C]\\n队友的[CPASSIVE01]盘带[C]技成功时：己方的士气[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]欺騙迴旋[C]\\n隊友的[CPASSIVE01]盤帶[C]技成功時：己方的士氣[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060080"
+hair = "#2A122E"
+face = "#73473B"
+iris = "#213D48"
+skin = "#73473B"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "dar_wynne"  # Dar Wynne
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+whs01520 = 24  # Headbanger
+whs00570 = 24  # Heel Kick
+whd00750 = 36  # Whirlpool
+
+[[edit.cards]]
+id = "c04000760"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 165, control = 232, technique = 274, pressure = 209, physical = 180, intelligence = 165, agility = 153, freedom = 101 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04000760"
+tags = ["striker", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04000760_great_typhoon_of_ideas"
+blocks = ["go_count_prodigy_grammar_team_max3", "go_techniquepower_self_shoot_5", "go_card_c04000760"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04000760"
+passive = "c04000760_great_typhoon_of_ideas"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04000760"
+passive = "signature_c04000760"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04000760"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Great Typhoon of Ideas[C]\\nPer teammate from [CPASSIVE01]Prodigy Grammar[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Gran tifón de ideas[C]\\nPor cada aliado de [CPASSIVE01]Empollones[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Grand typhon d'idées[C]\\nPar allié de [CPASSIVE01]Surdoués[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Großer Ideentaifun[C]\\nPro Mitspieler von [CPASSIVE01]Prodigy Grammar[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Grande tifone di idee[C]\\nPer ogni alleato di [CPASSIVE01]Istituto Superiore per Prodigi[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Grande tufão de ideias[C]\\nPor cada aliado de [CPASSIVE01]Instituto Eito[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]アイデアの大台風[C]\\nピッチ上の[CPASSIVE01]栄都学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]思想大台风[C]\\n场上每有1名[CPASSIVE01]荣都[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]思想大颱風[C]\\n場上每有1名[CPASSIVE01]榮都[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000760"
+hair = "#438A8E"
+face = "#F8C89A"
+iris = "#C38B6A"
+skin = "#F8C89A"

@@ -1,0 +1,25 @@
+type = "VRFW.Game.Code"
+read_order = "Furor"
+if_option = "furor"
+# The Furor gauges' reach beside the match scoreboard, for other mods' HUD pieces that stand next to a team's plate
+# (docs/framework/hud-quad.md §3; BasicQOL's red card icons read it as */Hud.ScoreboardEdge). Off with this part.
+# Key [side, field]: side 0 = the own gauge (from _pos_hp01), 1 = the rival's (from _pos_hp02); field 0 = how far the
+# widest look (Max) reaches outward from the locator, 1 = the height of the gauge's middle above it, 2 = how far its
+# crest-side end reaches inward. Layout units of the scoreboard (the locators are 670 apart).
+# This table is the one source of the bars' place: the graft victoryroaddeluxe_furor_hud (furor_hud.lua) reads
+# field 2 and puts each bar's crest-side end at inward - REACH.max from its locator (136 on both sides: the measured
+# 160, moved 24 outward, owner 2026-12-05), and field 1 for the bars' and the key prompt's middle (middle - RISE.max).
+# Field 0 = SIZES.max width - inward (336 total width).
+# Moving both bars d further outward, mirrored: field 0 + d and field 2 - d on both sides; up h: field 1 + h.
+schema = 2
+
+[[VRFW.Table]]
+name = "Hud.ScoreboardEdge"
+rows = [
+  { key = [0, 0], value = 179.0 },
+  { key = [0, 1], value = 85.5 },
+  { key = [0, 2], value = 157.0 },
+  { key = [1, 0], value = 180.5 },
+  { key = [1, 1], value = 85.5 },
+  { key = [1, 2], value = 155.5 },
+]

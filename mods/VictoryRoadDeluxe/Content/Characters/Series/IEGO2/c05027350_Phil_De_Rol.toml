@@ -1,0 +1,94 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "phil_de_rol"  # Phil de Rol
+
+[edit.moves]
+whs01490 = 14  # Jumping Jack
+whs02510 = 16  # Gold Rush
+who00140 = 20  # Bewildered
+whs01660 = 56  # Supernatural Strike
+
+[[edit.cards]]
+id = "c05027350"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 221, technique = 178, pressure = 151, physical = 150, intelligence = 136, agility = 197, freedom = 182 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027350"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027350_scorer_s_rise"
+blocks = ["cs_when_technique_result_won_by_self", "cs_move_kind_shoot", "cs_outcome_succeeds", "cs_stack_max5_0s", "cs_reset_goal_by_opponent", "cs_techniquepower_self_shoot_2", "cs_card_c05027350"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027350"
+passive = "c05027350_scorer_s_rise"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveKind]]
+id = "cs_move_kind_shoot"
+kinds = ["shoot"]
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "cs_techniquepower_self_shoot_2"
+value = 2
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027350"
+passive = "signature_c05027350"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027350"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Scorer's Rise[C]\\nOn winning with a [CPASSIVE01]shot[C] technique:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] until the opponents score (stacks up to 5 times)"
+description.es = "[CPASSIVE01]Ascenso de goleador[C]\\nAl ganar con una supertécnica de [CPASSIVE01]tiro[C]:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] hasta que marque el rival (acumulable hasta 5 veces)"
+description.fr = "[CPASSIVE01]Ascension du buteur[C]\\nEn gagnant avec une technique spéciale de [CPASSIVE01]tir[C] :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] jusqu'au prochain but adverse (cumulable jusqu'à 5 fois)"
+description.de = "[CPASSIVE01]Aufstieg des Torjägers[C]\\nBei Sieg mit einer [CPASSIVE01]Schuss[C]-Technik:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] bis zum nächsten Gegentor (bis zu 5× stapelbar)"
+description.it = "[CPASSIVE01]Ascesa del bomber[C]\\nQuando vince con una tecnica speciale di [CPASSIVE01]tiro[C]:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] finché non segnano gli avversari (cumulabile fino a 5 volte)"
+description.pt = "[CPASSIVE01]Ascensão do goleador[C]\\nAo ganhar com uma técnica especial de [CPASSIVE01]chute[C]:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+2%[C] até o adversário marcar (acumulável até 5 vezes)"
+description.ja = "[CPASSIVE01]点取り屋の台頭[C]\\n[CPASSIVE01]シュート[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（相手の得点まで、最大5回累積）"
+description.zh_hans = "[CPASSIVE01]射手的崛起[C]\\n[CPASSIVE01]射门[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]\\n（直到对方进球，最多叠加5次）"
+description.zh_hant = "[CPASSIVE01]射手的崛起[C]\\n[CPASSIVE01]射門[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]\\n（直到對方進球，最多疊加5次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027350"
+hair = "#801C1C"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F5E4CA"

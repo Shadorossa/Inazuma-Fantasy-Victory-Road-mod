@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "alvaro_ventura"  # Alvaro Ventura
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whd00260 = 20  # Circus Block
+whd00750 = 30  # Whirlpool
+whs01710 = 38  # Snowstorm Leopard
+
+[[edit.cards]]
+id = "c11120120"  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 189, technique = 192, pressure = 219, physical = 265, intelligence = 254, agility = 197, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11120120"
+tags = ["acrobat", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11120120_grand_performance"
+blocks = ["ievr_b_when_block_won_by_teammate", "ievr_b_by_acrobat", "ievr_b_stack_max2_30s", "ievr_b_movespeed_self_4", "ievr_b_card_c11120120"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11120120"
+passive = "c11120120_grand_performance"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11120120"
+passive = "signature_c11120120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11120120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Grand Performance[C]\\nWhen a «Acrobat» teammate wins a block:\\nmove speed [CPASSIVE01]+4%[C] for 30 s (stacks up to 2 times)"
+description.es = "[CPASSIVE01]Gran función[C]\\nCuando un compañero «Acróbata» gana un bloqueo:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 30 s (acumulable hasta 2 veces)"
+description.fr = "[CPASSIVE01]Grande représentation[C]\\nQuand un coéquipier «Acrobate» remporte un blocage :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 2 fois)"
+description.de = "[CPASSIVE01]Große Vorstellung[C]\\nWenn ein «Akrobat»-Mitspieler einen Block gewinnt:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 30 s (bis zu 2× stapelbar)"
+description.it = "[CPASSIVE01]Grande spettacolo[C]\\nQuando un compagno «Acrobata» vince un blocco:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 30 s (cumulabile fino a 2 volte)"
+description.pt = "[CPASSIVE01]Grande espetáculo[C]\\nQuando um colega «Acrobata» ganha um bloqueio:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 30 s (acumulável até 2 vezes)"
+description.ja = "[CPASSIVE01]大公演[C]\\n「アクロバット」の味方のブロック成功時：\\n移動速度[CPASSIVE01]+4％[C]（30秒間、最大2回累積）"
+description.zh_hans = "[CPASSIVE01]盛大公演[C]\\n「杂技型」的队友拦截成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加2次）"
+description.zh_hant = "[CPASSIVE01]盛大公演[C]\\n「雜技型」的隊友攔截成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120120"
+hair = "#EDBE64"
+face = "#B3775D"
+iris = "#657978"
+skin = "#B3775D"

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "chief_kerr"  # Chief Kerr
+
+[edit.moves]
+whs02470 = 14  # Rapid Fire
+whs01510 = 15  # Bouncing Bomb
+whd00740 = 22  # Runaway Train
+who01060 = 30  # Easy Breezy Kid
+
+[[edit.cards]]
+id = "c04014650"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 182, control = 255, technique = 248, pressure = 177, physical = 181, intelligence = 200, agility = 170, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04014650"
+tags = ["speedster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Chief Kerr: Counterattack
+[[edit.embed.add]]
+id = "c04014650_counterattack"
+blocks = ["go_when_possession_change_by_team", "go_stack_max3_30s", "go_movespeed_self_4", "go_card_c04014650"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04014650"
+passive = "c04014650_counterattack"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04014650"
+passive = "signature_c04014650"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04014650"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Counterattack[C]\\nWhen anyone on his team steals the ball:\\nmove speed [CPASSIVE01]+4%[C] for 30 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Contraataque[C]\\nCuando alguien de su equipo roba el balón:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 30 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Contre-attaque[C]\\nQuand quelqu'un de son équipe récupère le ballon :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Konter[C]\\nWenn jemand aus seinem Team den Ball erobert:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 30 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Contropiede[C]\\nQuando qualcuno della sua squadra recupera palla:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 30 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Contra-ataque[C]\\nQuando alguém do seu time recupera a bola:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 30 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]カウンター[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]反击[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]反擊[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014650"
+hair = "#506168"
+face = "#FFE7B9"
+iris = "#000000"
+skin = "#FFE7B9"

@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_03"  # sheet number 3, head c07150030
+template = "stan_proud"
+row = "c07150030"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_03"
+short_name_text = "VictoryRoadDeluxe.chara_face_03_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_03_upper"
+model = 0x52DCAC7C
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_03_card"
+from = "c02024500"
+rank = 3
+element = "forest"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07150030"  # face_03
+hair = "#5B8270"
+face = "#FDC7A1"
+iris = "#2E3432"
+skin = "#FDC7A1"
+zones = { face = "c07150030_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_03"
+text.en = "Leif Hollins"
+text.es = "Leif Hollins"
+text.fr = "Leif Hollins"
+text.de = "Leif Hollins"
+text.it = "Leif Hollins"
+text.pt = "Leif Hollins"
+text.ja = "[葉山/はやま] [大地/だいち]"
+text.zh_hans = "叶山 大地"
+text.zh_hant = "葉山 大地"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_03_short"
+text.en = "Leif"
+text.es = "Leif"
+text.fr = "Leif"
+text.de = "Leif"
+text.it = "Leif"
+text.pt = "Leif"
+text.ja = "[葉山/はやま]"
+text.zh_hans = "叶山"
+text.zh_hant = "葉山"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_03_upper"
+text.en = "LEIF"
+text.es = "LEIF"
+text.fr = "LEIF"
+text.de = "LEIF"
+text.it = "LEIF"
+text.pt = "LEIF"
+text.ja = "HAYAMA"
+text.zh_hans = "HAYAMA"
+text.zh_hant = "HAYAMA"
+
+# Leif Hollins: own stats and own passive Holly Thorn (owner 2026-12-03): with a forest teammate: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_03"
+
+[[edit.cards]]
+id = "unused_faces_face_03_card"
+growth = "normal"
+stats = { kick = 281, control = 250, technique = 228, pressure = 177, physical = 169, intelligence = 197, agility = 178, freedom = 140 }  # own stats: the VRD stats of its template card c02024500 with its own shift (+8 kick, +8 technique, -8 intelligence, -8 pressure)
+
+[edit.passive]
+id = "holly_thorn"
+name.en = "Holly Thorn"
+name.es = "Espina de acebo"
+name.fr = "Épine de houx"
+name.de = "Stechpalmendorn"
+name.it = "Spina d'agrifoglio"
+name.pt = "Espinho de azevinho"
+name.ja = "ヒイラギの棘"
+name.zh_hans = "冬青之刺"
+name.zh_hant = "冬青之刺"
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+when = "with:forest"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_03"
+tags = ["striker"]

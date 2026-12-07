@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c05023100"  # Dekih
+moves = [
+  { move = "whs02330", level = 1 },                         # Double Helix
+  { move = "who00960", level = 19 },                        # Guided Collide
+  { move = "whd00880", level = 30 },                        # Side Swipe
+  { move = "whs01630", level = 62 },                        # Brimstone Rain
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wko00900", level = 43 },                        # wko00900
+]
+
+[[edit.cards]]
+id = "c05023100"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 281, control = 248, technique = 239, pressure = 203, physical = 163, intelligence = 216, agility = 189, freedom = 103 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05023100"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05023100_storm_propeller"
+blocks = ["cs_when_shot_start_by_teammate", "cs_by_cannon", "cs_stack_max3_0s_per_half", "cs_techniquepower_self_shoot_5", "cs_card_c05023100"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05023100"
+passive = "c05023100_storm_propeller"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05023100"
+passive = "signature_c05023100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05023100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Storm Propeller[C]\\nWhen a «Cannon» teammate shoots: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Hélice de la tormenta[C]\\nCuando un compañero «Cañonero» tira a puerta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Hélice de la tempête[C]\\nQuand un coéquipier «Canonnier» tire au but :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Sturmpropeller[C]\\nWenn ein «Kanonier»-Mitspieler aufs Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Elica della tempesta[C]\\nQuando un compagno «Cannoniere» tira in porta:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Hélice da tempestade[C]\\nQuando um colega «Canhoneiro» chuta ao gol:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]嵐のプロペラ[C]\\n「キャノン」の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]风暴螺旋桨[C]\\n「重炮手」的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]風暴螺旋槳[C]\\n「重砲手」的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023100"
+hair = "#B6A0DE"
+face = "#F7E6CC"
+iris = "#706587"
+skin = "#F7E6CC"

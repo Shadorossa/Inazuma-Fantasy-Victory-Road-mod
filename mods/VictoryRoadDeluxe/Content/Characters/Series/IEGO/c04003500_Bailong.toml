@@ -1,0 +1,146 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c04003500"  # Bailong
+
+[[edit.cards]]
+id = "c04003500"  # FW/MF · wind
+moves = [
+    { move = "whs01670", level = 12 },                      # White Hurricane
+    { move = "who00820", level = 26 },                      # Warp Step
+    { move = "whs01990", level = 45 },                      # Dragon Drive
+    { move = "whs01680", level = 67 },                      # Zero Magnum
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00290", level = 20 },                      # wks00290
+  ]
+growth = "normal"
+stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, freedom = 109 }
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = "c04003500@hero7"  # special card, list of card 0x6F08BCC1
+moves = [
+    { move = "whs01670", level = 12 },                      # White Hurricane
+    { move = "who00820", level = 26 },                      # Warp Step
+    { move = "whs01990", level = 45 },                      # Dragon Drive
+    { move = "whs01680", level = 67 },                      # Zero Magnum
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00290", level = 43 },                      # wks00290
+  ]
+
+[[edit.cards]]
+id = "c04003500@hero5"  # special card, list of card 0x6F08BCC1
+moves = [
+    { move = "whs01670", level = 12 },                      # White Hurricane
+    { move = "who00820", level = 26 },                      # Warp Step
+    { move = "whs01990", level = 45 },                      # Dragon Drive
+    { move = "whs01680", level = 67 },                      # Zero Magnum
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00290", level = 43 },                      # wks00290
+  ]
+
+[[edit.cards]]
+id = "c04003500@fabled"  # special card, list of card 0x6F08BCC1
+moves = [
+    { move = "whs01670", level = 12 },                      # White Hurricane
+    { move = "who00820", level = 26 },                      # Warp Step
+    { move = "whs01990", level = 45 },                      # Dragon Drive
+    { move = "whs01680", level = 67 },                      # Zero Magnum
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = 0, level = 0 },                                # (empty)
+    { move = "wks00290", level = 43 },                      # wks00290
+  ]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04003500"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bailong: The white typhoon (owner 2026-12-05): while he is on the pitch (Entered in any half: never on the bench),
+# every Wind move of his team +8 % power.
+[[edit.embed.add]]
+id = "c04003500_the_white_typhoon"
+blocks = ["c04003500_on_the_pitch", "c04003500_move_wind", "c04003500_team_power_8", "c04003500_card_signature"]
+icon = "VictoryRoadDeluxe.passive_wind_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04003500"
+passive = "c04003500_the_white_typhoon"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# he is on the pitch (came on in any half; the bench never holds it)
+[[edit.embed.VRFW.Entered]]
+id = "c04003500_on_the_pitch"
+halves = [1, 2, 3, 4, 5]
+
+[[edit.embed.VRFW.MoveElement]]
+id = "c04003500_move_wind"
+elements = ["wind"]
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "c04003500_team_power_8"
+value = 8
+target = "team"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c04003500_card_signature"
+passive = "signature_c04003500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04003500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]The white typhoon[C]\\nWhile he is on the pitch: power of [CPASSIVE01]Wind[C] techniques [CPASSIVE01]+8%[C]\nfor the whole team"
+description.es = "[CPASSIVE01]El tifón blanco[C]\\nMientras está en el campo: poder de las supertécnicas de [CPASSIVE01]viento[C] [CPASSIVE01]+8 %[C]\npara todo el equipo"
+description.fr = "[CPASSIVE01]Le typhon blanc[C]\\nTant qu'il est sur le terrain : puissance des techniques spéciales [CPASSIVE01]Vent[C] [CPASSIVE01]+8 %[C]\npour toute l'équipe"
+description.de = "[CPASSIVE01]Der weiße Taifun[C]\\nSolange er auf dem Platz ist: Stärke der [CPASSIVE01]Wind[C]-Techniken [CPASSIVE01]+8 %[C]\nfür das ganze Team"
+description.it = "[CPASSIVE01]Il tifone bianco[C]\\nFinché è in campo: potenza delle tecniche [CPASSIVE01]Vento[C] [CPASSIVE01]+8%[C]\nper tutta la squadra"
+description.pt = "[CPASSIVE01]O tufão branco[C]\\nEnquanto está em campo: poder das técnicas de [CPASSIVE01]Vento[C] [CPASSIVE01]+8%[C]\npara todo o time"
+description.ja = "[CPASSIVE01]白き台風[C]\\n出場中：チーム全員の[CPASSIVE01]風[C]属性必殺技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]白色台风[C]\\n在场时：全队[CPASSIVE01]风[C]属性必杀技威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]白色颱風[C]\\n在場時：全隊[CPASSIVE01]風[C]屬性必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003500"
+hair = "#F1EFE3"
+face = "#F8C79C"
+iris = "#954743"
+skin = "#F8C79C"

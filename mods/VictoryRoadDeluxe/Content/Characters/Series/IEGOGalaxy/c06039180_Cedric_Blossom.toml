@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "cedric_blossom"  # Cedric Blossom
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+whs01570 = 24  # Fortissimo
+whs00590 = 30  # Dual Strike
+whs02500 = 34  # Tusk Force
+
+[[edit.cards]]
+id = "c06039180"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 254, technique = 224, pressure = 223, physical = 212, intelligence = 225, agility = 188, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06039180"
+tags = ["cannon", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06039180_optimal_trajectory"
+blocks = ["gx_ares_holder_brain_team", "gx_ares_techniquepower_self_long_shoot_8", "gx_ares_card_c06039180"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06039180"
+passive = "c06039180_optimal_trajectory"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06039180"
+passive = "signature_c06039180"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06039180"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Optimal Trajectory[C]\\nWhile a «Brain» teammate has the ball:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Trayectoria óptima[C]\\nCuando un compañero «Cerebro» tiene el balón:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Trajectoire optimale[C]\\nQuand un coéquipier «Cerveau» a le ballon :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Optimale Flugbahn[C]\\nWenn ein «Stratege»-Mitspieler den Ball hat:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Traiettoria ottimale[C]\\nQuando un compagno «Cervello» ha palla:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Trajetória ótima[C]\\nQuando um colega «Cérebro» tem a bola:\\npoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]最適軌道[C]\\n「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]最佳轨迹[C]\\n「智将」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]最佳軌跡[C]\\n「智將」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039180"
+hair = "#BF838B"
+face = "#FECA88"
+iris = "#71B1BA"
+skin = "#FFCA88"

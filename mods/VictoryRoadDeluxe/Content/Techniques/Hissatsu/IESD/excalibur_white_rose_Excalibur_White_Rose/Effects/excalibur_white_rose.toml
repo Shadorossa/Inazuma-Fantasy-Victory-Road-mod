@@ -1,0 +1,24 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The white roses of Excalibur (White Rose) (Hissatsu/excalibur_white_rose.toml). The SD White Rose move (171123800) is
+# the SD Excalibur (171123500) with the same meshes, textures and curves plus white roses: roses and leaves on the
+# ground, two rows of big roses framing the airborne shot, petals rising from the ground round the kicker and two walls
+# of petals along the ball's path. ev60860970 holds those pieces alone (a frozen built asset beside this file, built
+# from the SD move's own sprites, particle modules, curves and camera in the scratch repository,
+# D:/agents/excaliburwr/build_roses.py, owner-approved preview v3): every piece sits where the SD camera shows it, on the
+# same spot of the event camera's picture, shot by shot; the rows are repeated sideways to cross the 16:9 picture
+# (owner 2026-11-17). Excalibur's own object (ev60009700) plays untouched.
+
+[[VRFW.Game.File]]
+folder = "ev60860970"
+game_path = "effect/event/ev60/ev60860970"
+
+# The roses play through the whole cut-in, one clip per shot, on the point Excalibur's object hangs on.
+[[VRFW.EffectEventEffect]]
+event = "ev60_86097"
+object = "effect/event/ev60/ev60860970/ev60860970.objbin"
+actor = "ev60860970"
+cuts = ["c0010", "c0020", "c0030", "c0040"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0300", c0040 = "c0400" }
+attach = { point = "point_eff", locator = "evp_eff01" }

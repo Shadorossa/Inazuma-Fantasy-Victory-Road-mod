@@ -1,0 +1,301 @@
+type = "VRFW.Game.Code"
+read_order = "MoveCard"
+# The move card's data commands (Scripts/move_card.lua), called by the graft victoryroaddeluxe_move_card.
+schema = 2
+
+# (move) -> { count, [i] = { key, text, icon, count, moves = { move id, ... } } }: the technique families that hold the move
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MOVE_FAMILIES"
+handler = "VictoryRoadDeluxe.MoveCard.Families"
+
+# (move) -> { count, [i] = sentence }: the texts of the technique passive rules that name the move (none while the
+# option row «technique_passives» is off: its rule files are not read)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS"
+handler = "VictoryRoadDeluxe.MoveCard.RuleTexts"
+
+[[VRFW.Command.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_guide_effect"
+text.en = "Passive Skill"
+text.es = "Habilidad pasiva"
+text.fr = "Compétence passive"
+text.de = "Passive Fähigkeit"
+text.it = "Abilità passiva"
+text.pt = "Habilidade passiva"
+text.ja = "パッシブスキル"
+text.zh_hans = "被动技能"
+text.zh_hant = "被動技能"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_guide_desc"  # button guide label on the effect page
+text.en = "Description"
+text.es = "Descripción"
+text.fr = "Description"
+text.de = "Beschreibung"
+text.it = "Descrizione"
+text.pt = "Descrição"
+text.ja = "説明"
+text.zh_hans = "说明"
+text.zh_hant = "說明"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_sentence"  # the effect page: {dist} {height} {dir} = the pieces below
+text.en = "Clears the ball{1}{2}{3}."
+text.es = "Despeja el balón{1}{2}{3}."
+text.fr = "Dégage le ballon{1}{2}{3}."
+text.de = "Wehrt den Ball{1}{2}{3} ab."
+text.it = "Respinge il pallone{1}{2}{3}."
+text.pt = "Afasta a bola{1}{2}{3}."
+text.ja = "ボールを{3}{1}{2}クリアする。"
+text.zh_hans = "将球{2}{3}解围{1}。"
+text.zh_hant = "將球{2}{3}解圍{1}。"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_dist_short"
+text.en = " a short way"
+text.es = " a poca distancia"
+text.fr = " à courte distance"
+text.de = " kurz"
+text.it = " a breve distanza"
+text.pt = " a pouca distância"
+text.ja = "短く"
+text.zh_hans = "，距离较近"
+text.zh_hant = "，距離較近"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_dist_mid"
+text.en = " a fair way"
+text.es = " a media distancia"
+text.fr = " à moyenne distance"
+text.de = " ein gutes Stück weit"
+text.it = " a media distanza"
+text.pt = " a meia distância"
+text.ja = "ほどよく"
+text.zh_hans = "，距离适中"
+text.zh_hant = "，距離適中"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_dist_long"
+text.en = " a long way"
+text.es = " muy lejos"
+text.fr = " très loin"
+text.de = " sehr weit"
+text.it = " molto lontano"
+text.pt = " para muito longe"
+text.ja = "大きく"
+text.zh_hans = "，飞得很远"
+text.zh_hant = "，飛得很遠"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_height_high"
+text.en = " high"
+text.es = " por alto"
+text.fr = " en hauteur"
+text.de = " hoch"
+text.it = " alto"
+text.pt = " pelo alto"
+text.ja = "高く"
+text.zh_hans = "高高地"
+text.zh_hant = "高高地"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_height_low"
+text.en = " low along the ground"
+text.es = " a ras de suelo"
+text.fr = " au ras du sol"
+text.de = " flach"
+text.it = " rasoterra"
+text.pt = " rente ao chão"
+text.ja = "低く"
+text.zh_hans = "贴地"
+text.zh_hant = "貼地"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_dir_forward"
+text.en = " straight ahead"
+text.es = " hacia delante"
+text.fr = " droit devant"
+text.de = " nach vorn"
+text.it = " in avanti"
+text.pt = " para a frente"
+text.ja = "前方へ"
+text.zh_hans = "向前"
+text.zh_hant = "向前"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_generic"  # an effect with no distance, height or direction of its own
+text.en = "Changes the ball's path when clearing."
+text.es = "Cambia la trayectoria del balón al despejar."
+text.fr = "Modifie la trajectoire du ballon au dégagement."
+text.de = "Ändert die Flugbahn des Balls bei der Abwehr."
+text.it = "Cambia la traiettoria del pallone nel rinvio."
+text.pt = "Muda a trajetória da bola ao afastar."
+text.ja = "クリアしたボールの軌道を変える。"
+text.zh_hans = "改变解围时足球的轨迹。"
+text.zh_hant = "改變解圍時足球的軌跡。"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_title"
+text.en = "Special effect"
+text.es = "Efecto especial"
+text.fr = "Effet spécial"
+text.de = "Spezialeffekt"
+text.it = "Effetto speciale"
+text.pt = "Efeito especial"
+text.ja = "特殊効果"
+text.zh_hans = "特殊效果"
+text.zh_hant = "特殊效果"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_fx_distance"
+text.en = "The farther it flies, the stronger it gets."
+text.es = "Cuanto más lejos, más potente."
+text.fr = "Plus il vient de loin, plus il est puissant."
+text.de = "Je weiter der Schuss fliegt, desto stärker wird er."
+text.it = "Più è lontano, più è potente."
+text.pt = "Quanto mais longe, mais forte."
+text.ja = "遠くから撃つほど威力が上がる。"
+text.zh_hans = "距离越远，威力越强。"
+text.zh_hant = "距離越遠，威力越強。"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_fx_lock"
+text.en = "Locks the rival's special move until you use this one again."
+text.es = "Bloquea la supertécnica del rival hasta que vuelvas a usarla."
+text.fr = "Bloque la technique spéciale adverse jusqu'à ce que tu la réutilises."
+text.de = "Sperrt die Spezialtechnik des Gegners, bis du diese erneut einsetzt."
+text.it = "Blocca la tecnica speciale avversaria finché non la riusi."
+text.pt = "Bloqueia a técnica especial do rival até voltar a usá-la."
+text.ja = "再び使うまで、相手の必殺技を封じる。"
+text.zh_hans = "封印对手的必杀技，直到再次使用此招。"
+text.zh_hant = "封印對手的必殺技，直到再次使用此招。"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_fx_pe"
+text.en = "Spends {1}% of GP to boost its power."
+text.es = "Gasta un {1} % de PE para aumentar su potencia."
+text.fr = "Dépense {1} % de PE pour augmenter sa puissance."
+text.de = "Verbraucht {1} % KP, um seine Stärke zu erhöhen."
+text.it = "Consuma il {1}% di PE per aumentarne la potenza."
+text.pt = "Gasta {1}% de PE para aumentar a sua potência."
+text.ja = "PEを{1}%消費して威力を上げる。"
+text.zh_hans = "消耗{1}%的PE来提升威力。"
+text.zh_hant = "消耗{1}%的PE來提升威力。"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_fx_participants"
+text.en = "+{1}% power for each {2} team mate performing it."
+text.es = "+{1} % de potencia por cada compañero de elemento {2} que la realiza."
+text.fr = "+{1} % de puissance par coéquipier d'élément {2} qui l'exécute."
+text.de = "+{1} % Stärke für jeden ausführenden Mitspieler vom Element {2}."
+text.it = "+{1}% di potenza per ogni compagno di elemento {2} che la esegue."
+text.pt = "+{1}% de potência por cada colega de elemento {2} que a executa."
+text.ja = "技を行う{2}属性の仲間1人につき威力+{1}%。"
+text.zh_hans = "每有一名{2}属性队友参与，威力+{1}%。"
+text.zh_hant = "每有一名{2}屬性隊友參與，威力+{1}%。"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_fx_participants_any"  # power_per_participant with element "any" / "void"
+text.en = "+{1}% power for each team mate performing it."
+text.es = "+{1} % de potencia por cada compañero que la realiza."
+text.fr = "+{1} % de puissance par coéquipier qui l'exécute."
+text.de = "+{1} % Stärke für jeden ausführenden Mitspieler."
+text.it = "+{1}% di potenza per ogni compagno che la esegue."
+text.pt = "+{1}% de potência por cada colega que a executa."
+text.ja = "技を行う仲間1人につき威力+{1}%。"
+text.zh_hans = "每有一名队友参与，威力+{1}%。"
+text.zh_hant = "每有一名隊友參與，威力+{1}%。"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_fx_steal"
+text.en = "If it stops the shot, gains {1}% of the tension the rival spent."
+text.es = "Si para el tiro, gana un {1} % de la tensión que gastó el rival."
+text.fr = "S'il arrête le tir, récupère {1} % de la tension dépensée par l'adversaire."
+text.de = "Hält er den Schuss, erhält er {1} % der Spannung, die der Gegner verbraucht hat."
+text.it = "Se para il tiro, ottiene il {1}% della tensione spesa dall'avversario."
+text.pt = "Se defender o chute, ganha {1}% da tensão que o rival gastou."
+text.ja = "シュートを止めると、相手が使ったテンションの{1}%を得る。"
+text.zh_hans = "若挡下射门，获得对手所耗士气的{1}%。"
+text.zh_hant = "若擋下射門，獲得對手所耗士氣的{1}%。"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_fx_unblockable"
+text.en = "On a long shot, blocks cannot stop it."
+text.es = "En un tiro lejano, los bloqueos no pueden pararlo."
+text.fr = "Sur un tir de loin, les contres ne peuvent pas l'arrêter."
+text.de = "Bei einem Fernschuss können Blocks ihn nicht aufhalten."
+text.it = "Su un tiro da lontano, i blocchi non possono fermarlo."
+text.pt = "Num chute de longe, os bloqueios não o param."
+text.ja = "ロングシュートではブロックで止められない。"
+text.zh_hans = "远射时封堵无法拦下。"
+text.zh_hant = "遠射時封堵無法攔下。"
+
+# the element words of victoryroaddeluxe_move_card_fx_participants
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_elem_1"
+text.en = "Wind"
+text.es = "Viento"
+text.fr = "Vent"
+text.de = "Wind"
+text.it = "Vento"
+text.pt = "Vento"
+text.ja = "風"
+text.zh_hans = "风"
+text.zh_hant = "風"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_elem_2"
+text.en = "Forest"
+text.es = "Bosque"
+text.fr = "Forêt"
+text.de = "Wald"
+text.it = "Foresta"
+text.pt = "Floresta"
+text.ja = "林"
+text.zh_hans = "林"
+text.zh_hant = "林"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_elem_3"
+text.en = "Fire"
+text.es = "Fuego"
+text.fr = "Feu"
+text.de = "Feuer"
+text.it = "Fuoco"
+text.pt = "Fogo"
+text.ja = "火"
+text.zh_hans = "火"
+text.zh_hant = "火"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_elem_4"
+text.en = "Mountain"
+text.es = "Montaña"
+text.fr = "Montagne"
+text.de = "Berg"
+text.it = "Montagna"
+text.pt = "Montanha"
+text.ja = "山"
+text.zh_hans = "山"
+text.zh_hant = "山"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_guide_family"  # button guide label when the next page is a family page
+text.en = "Family"
+text.es = "Familia"
+text.fr = "Famille"
+text.de = "Familie"
+text.it = "Famiglia"
+text.pt = "Família"
+text.ja = "系統"
+text.zh_hans = "系列"
+text.zh_hant = "系列"
+
+[[VRFW.Command.embed.add]]
+id = "victoryroaddeluxe_move_card_family_power"
+text = "AT {power}"

@@ -1,0 +1,73 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_27"  # sheet number 27, head c11030041
+template = "stan_proud"
+row = "c11030041"
+voice = "none"
+
+[add.base_row]
+name_text = 0x132C7119
+short_name_text = 0x1318D195
+upper_name_text = 0x209F6F1E
+model = 0x81FC198C
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_27_card"
+from = "c05027040"
+rank = 3
+element = "mountain"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11030041"  # face_27
+hair = "#2A2A2A"
+face = "#E4A77B"
+iris = "#B79D6C"
+skin = "#E4A77B"
+zones = { face = "c11030041_face.png", hair = "c11030041_hair.png" }
+
+# Milo Rankin: own stats and own passive Rank and File (owner 2026-12-03): per mountain teammate (up to 3): his shot power +4 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_27"
+
+[[edit.cards]]
+id = "unused_faces_face_27_card"
+growth = "normal"
+stats = { kick = 304, control = 212, technique = 238, pressure = 194, physical = 244, intelligence = 163, agility = 142, freedom = 140 }  # own stats: the VRD stats of its template card c05027040 with its own shift (+8 kick, +8 physical, -8 agility, -8 intelligence)
+
+[edit.passive]
+id = "rank_and_file"
+name.en = "Rank and File"
+name.es = "Fila cerrada"
+name.fr = "Rang serré"
+name.de = "Geschlossene Reihe"
+name.it = "Ranghi serrati"
+name.pt = "Fileira cerrada"
+name.ja = "密集陣形"
+name.zh_hans = "并肩成列"
+name.zh_hant = "並肩成列"
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+when = "per:mountain"
+max = 3
+shot_power = "+4%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_27"
+tags = ["striker", "beast"]

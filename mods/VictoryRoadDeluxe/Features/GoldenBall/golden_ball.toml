@@ -1,0 +1,13 @@
+type = "VRFW.Match.BallKeep"
+schema = 1
+# The golden ball (owner 2026-12-05, docs/plans/mods/victoryroaddeluxe-golden-ball.md): a keeper's punch-away clearance
+# (the grey Strong Punch and every special punch move, both teams) keeps the ball for his side: the rivals cannot take
+# it and drop back, the ball is painted gold (the tint of golden_ball.effects.toml: white panels gold, no aura, no
+# glow). Numbers in options.toml [config.golden_ball].
+
+[[add]]
+id = "golden_ball"
+option = "golden_ball"
+start = "keeper_punch"
+aura = "ball_aura_golden_ball"
+tunables = "golden_ball"

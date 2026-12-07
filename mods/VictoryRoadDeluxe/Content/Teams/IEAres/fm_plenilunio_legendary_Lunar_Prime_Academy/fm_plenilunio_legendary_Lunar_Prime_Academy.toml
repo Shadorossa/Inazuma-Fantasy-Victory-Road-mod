@@ -1,0 +1,40 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Academia Plenilunio's BATALLA LEGENDARIA line-up (free_match.toml): the retail team with Lucas Star in Willow Proude's
+# place, Willow in Piers Thornton's and Piers on the bench. The retail row (story, Chronicle, Battle Bay) is not touched.
+[[add]]
+based_on = "tm_cro_ares_0950"  # Academia Plenilunio
+key = "evt_te_654921"
+
+# Piers Thornton on the first free bench place, first: a new slot's row is copied from his own row (moves, row id)
+[[edit]]
+id = "VictoryRoadDeluxe.fm_plenilunio_legendary"
+
+[[edit.member]]
+slot = 15
+card = "c07030100"
+number = 4
+
+[[edit]]
+id = "VictoryRoadDeluxe.fm_plenilunio_legendary"
+
+[[edit.member]]
+slot = 5
+patch = true
+card = "c07030080"
+loadout = "victoryroaddeluxe_fm_plenilunio_legendary_loadout"
+number = 7
+
+[[edit.member]]
+slot = 7
+patch = true
+card = "c08010020"
+number = 13
+loadout = 0

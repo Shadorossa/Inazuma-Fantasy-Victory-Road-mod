@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_411"  # index number 411, retail row c11010221
+template = "stan_proud"
+row = "c91010221"
+voice = "none"
+
+[add.base_row]
+name_text = 0x4B356107
+short_name_text = 0x4B01C18B
+upper_name_text = 0x0F814F96
+model = "c11010221"
+description_text = 0x2320153D
+
+[[add.cards]]
+id = "npc_faces_npc_face_411_card"
+from = "c02023370"
+rank = 3
+element = "wind"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91010221"  # npc_face_411
+hair = "#C25967"
+face = "#D4A08B"
+iris = "#3B2307"
+skin = "#D4A08B"
+zones = { face = "c11010221_face.png", hair = "c11010221_hair.png" }
+
+# Florent Shorleigh: own stats and own passive Shoreline Breeze (owner 2026-12-03): with a wind teammate: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_411"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_411_card"
+growth = "normal"
+stats = { kick = 323, control = 242, technique = 267, pressure = 239, physical = 153, intelligence = 252, agility = 153, freedom = 138 }  # own stats: the VRD stats of its template card c02023370 with its own shift (+8 kick, +8 technique, -8 pressure, -8 physical)
+
+[edit.passive]
+id = "shoreline_breeze"
+name.en = "Shoreline Breeze"
+name.es = "Brisa de la costa"
+name.fr = "Brise du rivage"
+name.de = "Küstenbrise"
+name.it = "Brezza costiera"
+name.pt = "Brisa da costa"
+name.ja = "海辺のそよ風"
+name.zh_hans = "海岸微风"
+name.zh_hant = "海岸微風"
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+when = "with:wind"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_411"
+tags = ["striker", "noble"]

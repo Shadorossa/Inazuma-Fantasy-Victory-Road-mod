@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sofu_tokrim"  # Sofu Tokrim
+
+[edit.moves]
+who00140 = 26  # Bewildered
+who00320 = 34  # Bubble Gum
+who00250 = 38  # Deceptor Dribble
+who01300 = 51  # Look! UFO
+
+[[edit.cards]]
+id = "c06036680"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 215, technique = 288, pressure = 231, physical = 215, intelligence = 228, agility = 182, freedom = 187 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06036680"
+tags = ["brain", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06036680_forest_rhythm"
+blocks = ["gx_ares_count_forest_team_max3", "gx_ares_stat_self_technique_4", "gx_ares_card_c06036680"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06036680"
+passive = "c06036680_forest_rhythm"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06036680"
+passive = "signature_c06036680"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06036680"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Forest Rhythm[C]\\nPer Forest teammate on the pitch: technique [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Compás del bosque[C]\\nPor cada compañero de bosque en el campo:\\ntécnica [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Cadence de la forêt[C]\\nPar coéquipier Forêt sur le terrain :\\ntechnique [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Takt des Waldes[C]\\nPro Wald-Mitspieler auf dem Platz: Technik [CPASSIVE01]+4 %[C]\\n(max. 3)"
+description.it = "[CPASSIVE01]Ritmo del bosco[C]\\nPer ogni compagno Foresta in campo: tecnica [CPASSIVE01]+4%[C]\\n(max 3)"
+description.pt = "[CPASSIVE01]Compasso da floresta[C]\\nPor cada colega de Floresta em campo: técnica [CPASSIVE01]+4%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]森のリズム[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]森之节拍[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]森之節拍[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036680"
+hair = "#FBF7EC"
+face = ""
+iris = ""
+skin = "#FBF7EC"

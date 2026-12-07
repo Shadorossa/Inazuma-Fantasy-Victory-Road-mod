@@ -1,0 +1,27 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+[[add]]
+id = "talent_anti_spirit_x_keshin"
+on = "match:move_power"
+when = { move_kind = ["keshin"], rival = { carries = ["VictoryRoadDeluxe.anti_spirit_x"] } }
+do = { power_mult = "${config.talents.anti_spirit_x.keshin_power_mult}" }
+
+[[add]]
+id = "talent_anti_spirit_x_armour"
+on = "match:move_power"
+when = { move_kind = ["armour"], rival = { carries = ["VictoryRoadDeluxe.anti_spirit_x"] } }
+do = { power_mult = "${config.talents.anti_spirit_x.armour_power_mult}" }
+
+[[add]]
+id = "talent_anti_spirit_x_keeper_keshin"
+on = "match:keeper_duel"
+when = { carries = ["VictoryRoadDeluxe.anti_spirit_x"], rival = { move_kind = ["keshin"] } }
+do = { power_mult = "${config.talents.anti_spirit_x.keshin_power_mult}" }
+
+[[add]]
+id = "talent_anti_spirit_x_keeper_armour"
+on = "match:keeper_duel"
+when = { carries = ["VictoryRoadDeluxe.anti_spirit_x"], rival = { move_kind = ["armour"] } }
+do = { power_mult = "${config.talents.anti_spirit_x.armour_power_mult}" }

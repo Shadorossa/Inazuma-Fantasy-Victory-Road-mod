@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "heather_lovella"  # Heather Lovella
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whs00020 = 20  # Twin Boost
+whs00980 = 30  # Hellfire
+whs02320 = 38  # No Future
+
+[[edit.cards]]
+id = "c11500310"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 274, control = 246, technique = 198, pressure = 170, physical = 213, intelligence = 180, agility = 184, freedom = 138 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11500310"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11500310_final_stretch_push"
+blocks = ["ievr_a_clock_last_third", "ievr_a_stat_team_kick_2", "ievr_a_card_c11500310"]
+icon = "VictoryRoadDeluxe.passive_kick_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11500310"
+passive = "c11500310_final_stretch_push"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11500310"
+passive = "signature_c11500310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11500310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Final Stretch Push[C]\\nIn the last third of each half:\\nkick [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Empuje del tramo final[C]\\nEn el último tercio de cada parte:\\ntiro [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Poussée de la Dernière Ligne Droite[C]\\nDans le dernier tiers de chaque mi-temps :\\ntir [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Schub der Schlussphase[C]\\nIm letzten Drittel jeder Halbzeit:\\nSchuss [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Spinta dell'Ultimo Tratto[C]\\nNell'ultimo terzo di ogni tempo:\\ntiro [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Impulso da Reta Final[C]\\nNo último terço de cada tempo:\\nchute [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]終盤の追い込み[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]最后冲刺的推进[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]最後衝刺的推進[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500310"
+hair = "#352B3E"
+face = "#F5CDBE"
+iris = "#5E4E53"
+skin = "#F5CDBE"

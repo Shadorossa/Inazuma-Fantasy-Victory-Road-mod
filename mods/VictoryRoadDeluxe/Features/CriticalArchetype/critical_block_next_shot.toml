@@ -1,0 +1,124 @@
+type = "VRFW.Passive"
+read_order = "Critical"
+schema = 1
+# «Bloqueo crítico: probabilidad de crítico del siguiente tiro +30 %», a «Crítico» archetype passive (its game passive
+# is the VRFW.Hissatsu embed below): after a critical block move of the carrier's team, the critical chance of the
+# team's next special shot × (1 + the % its game row holds) (game_value: the row's value is the one source). 30 % is
+# the team rate cap of «Crítico» (critical_build.toml, critical_team_rate) and its rank 4 level (options.toml
+# [config.critical] levels): one shot gets what a full rate build gives. The bonus is spent by the shot whose critical
+# roll took it; one bonus per team however many carry it (unique_group).
+# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
+
+[[add]]
+id = "critical_block_next_shot"
+blocks = ["critical_block_next_shot_team_crit", "critical_block_next_shot_on_block", "critical_block_next_shot_rate", "critical_block_next_shot_spent"]
+carried_by = ["victoryroaddeluxe_critical_block_next_shot"]
+game_value = true
+unique_group = "critical_block_next_shot"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# a critical hit of anyone of his team...
+[[add.embed.VRFW.Trigger]]
+id = "critical_block_next_shot_team_crit"
+on = "match:crit"
+by = "team"
+
+# ...with a block move (block and shoot block): the bonus is on (one stack, the default most)
+[[add.embed.VRFW.MoveKind]]
+id = "critical_block_next_shot_on_block"
+kinds = ["block"]
+
+# the critical chance of his team's shots × (1 + 1 % per point of the game passive's value)
+[[add.embed.VRFW.CriticalRate]]
+id = "critical_block_next_shot_rate"
+percent = 1
+kinds = ["shoot"]
+target = "team"
+
+# the critical roll of a shot of his team: the bonus is spent, after that roll took it
+[[add.embed.VRFW.Reset]]
+id = "critical_block_next_shot_spent"
+on = "match:crit_check"
+by = "team"
+kinds = ["shoot"]
+after_effects = true
+
+# its game passive (the game row: the value, the texts)
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+
+# Built like the game's ps10053 (category 6 = the build 0 passives, team target 4, the critical buff icon 4, build
+# icon 0); the timing 951 leaves the effect to the passive engine; GRAND_TOTAL_INFO column 2 = the value. Its ids are
+# the CRC-32 of the keys.
+[[add.embed.VRFW.HissatsuPassiveEffectDef]]
+id = "victoryroaddeluxe_critical_block_next_shot_effect"
+info = [6, 0, 0]
+entries = [
+  ["EXEC_TIMING_DATA", 951],
+  ["TARGET_DATA", 4],
+  ["EXEC_DATA", 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_BEG", 1],
+  ["EFFECT_DATA", 0x713C7D84, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_END"],
+  ["GRAND_TOTAL_INFO", 0xCEC74E55, 101, 30],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_BEG", 1],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA", 4],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_END"],
+  ["GRAND_TOTAL_INFO_BUILD_TYPE_ICON_DATA_LIST_BEG", 1],
+  ["GRAND_TOTAL_INFO_BUILD_TYPE_ICON_DATA", 0],
+  ["GRAND_TOTAL_INFO_BUILD_TYPE_ICON_DATA_LIST_END"],
+]
+
+# effects: the definition above (0x21BEA0D5, the CRC-32 of its id) and the value: the % more critical chance of the
+# next shot, shown by the texts as <VALUE> and read by the effect (the passive above is game_value): the one place of
+# the number; desc_text: the text below (0x55019F9F, the CRC-32 of its id)
+[[add.embed.VRFW.HissatsuPassive]]
+id = "victoryroaddeluxe_critical_block_next_shot"
+from = "ps10053"
+cells = { desc_text = 0x55019F9F }
+effects = [[0x21BEA0D5, 30, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A]]
+
+# the passive's text: its name is its effect
+[[add.embed.VRFW.HissatsuText]]
+id = "victoryroaddeluxe_critical_block_next_shot_desc"
+kind = "noun"
+add = true
+es = "Bloqueo crítico: probabilidad de crítico \\ndel siguiente tiro [CPASSIVE01]+<VALUE> %[C]"
+en = "Critical block: next shot's \\ncritical chance [CPASSIVE01]+<VALUE>%[C]"
+fr = "Blocage critique : chance de critique \\ndu tir suivant [CPASSIVE01]+<VALUE> %[C]"
+de = "Kritischer Block: kritische Chance \\ndes nächsten Schusses [CPASSIVE01]+<VALUE> %[C]"
+it = "Contrasto critico: probabilità di critico \\ndel tiro successivo [CPASSIVE01]+<VALUE>%[C]"
+pt = "Bloqueio crítico: chance de crítico \\ndo próximo chute [CPASSIVE01]+<VALUE>%[C]"
+ja = "クリティカルブロックで\\n[次/つぎ]のシュートのクリティカル[率/りつ][CPASSIVE01]＋<VALUE>％[C]"
+zh_hans = "阻挡暴击后，下一次射门的暴击率[CPASSIVE01]+<VALUE>%[C]"
+zh_hant = "阻擋暴擊後，下一次射門的暴擊率[CPASSIVE01]+<VALUE>%[C]"
+
+# the effect's name in the «Habilidades pasivas» filter and the team passive summary (the GRAND_TOTAL_INFO text above,
+# 0xCEC74E55, the CRC-32 of this id)
+[[add.embed.VRFW.HissatsuText]]
+id = "victoryroaddeluxe_critical_block_next_shot_total"
+kind = "noun"
+add = true
+es = "Bloqueo crítico: probabilidad de crítico \\ndel siguiente tiro <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+en = "Critical block: next shot's \\ncritical chance <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+fr = "Blocage critique : chance de critique \\ndu tir suivant <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+de = "Kritischer Block: kritische Chance \\ndes nächsten Schusses <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+it = "Contrasto critico: probabilità di critico \\ndel tiro successivo <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+pt = "Bloqueio crítico: chance de crítico \\ndo próximo chute <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+ja = "クリティカルブロックで\\n[次/つぎ]のシュートのクリティカル[率/りつ]<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>"
+zh_hans = "阻挡暴击后，下一次射门的暴击率<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+zh_hant = "阻擋暴擊後，下一次射門的暴擊率<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+
+[[add.embed]]
+type = "VRFW.Passive.Config"
+schema = 1
+
+# offered in the passive lists next to the game's own archetype passives (docs/framework/passive-config.md)
+[[add.embed.VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_critical_block_next_shot"
+holders = ["player"]

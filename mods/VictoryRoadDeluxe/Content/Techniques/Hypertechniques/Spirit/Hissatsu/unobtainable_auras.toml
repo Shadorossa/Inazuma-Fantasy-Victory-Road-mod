@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+read_order = "Spirit"
+# Bond transformations (aura type 4) are never a player's; awakenings (types 5 and 7) stay obtainable for the Spirit slot.
+schema = 3
+
+[[VRFW.Unobtainable]]
+AuraTypes = [4]
+
+# The game's test awakening «Despertar» (test_awakening_power: a test row with a manual, on retail test boards, a test
+# card's learn list and a test team) is never a player's (owner 2026-12-06): its manual leaves the shops, the reward
+# tables and the skill board pickers' locked rows; a copy a save already holds stays.
+[[VRFW.Unobtainable]]
+Techniques = ["test_awakening_power"]

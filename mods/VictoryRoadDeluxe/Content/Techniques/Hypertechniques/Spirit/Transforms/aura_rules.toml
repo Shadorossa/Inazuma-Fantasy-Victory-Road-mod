@@ -1,0 +1,23 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+# The match rules of the Spirit and Mix auras: how many run at once per team, and the waits between them.
+schema = 2
+
+[rules]
+# how many players of a team may run an aura at once (the game allows 2)
+team_aura_max = 3
+# seconds of match time between two auras of one team
+team_aura_cooldown_s = 10
+# the awakenings (power 5, change 7) neither wait for it nor start it: only their own wait below (owner 2026-12-03)
+team_aura_cooldown_skip_types = [5, 7]
+# Awakenings (power 5, change 7): with Furor on they run on their team's furor gauge (Furor/gauge.toml [add.form]),
+# which holds their time, so the gauge ends them; with Furor off an awakening power runs 60 s. Owner rule 2026-12-03:
+# 20 s of wait counted from the end. One wait per player: with an awakening in each slot he uses one at a time and
+# waits the whole wait before the other.
+aura_time_s = { 5 = 60.0 }
+player_aura_cooldown_s = 20
+player_aura_cooldown_types = [5, 7]
+player_aura_cooldown_from = "end"
+# an awakening power runs beside the player's keshin or totem, each on its own summon machine (owner 2026-12-03):
+# a start of one no longer ends the other
+awakening_beside_spirit = true

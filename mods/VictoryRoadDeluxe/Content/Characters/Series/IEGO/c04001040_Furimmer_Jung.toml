@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "f_rimmer_jung"  # Fürimmer Jung
+
+[edit.moves]
+whd00850 = 1  # Jumbo Sandwich
+whd00730 = 39  # Hunter's Net
+whd01280 = 39  # Center Scythe Slice
+who00960 = 56  # Guided Collide
+
+[[edit.cards]]
+id = "c04001040"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 157, control = 207, technique = 279, pressure = 184, physical = 281, intelligence = 232, agility = 139, freedom = 103 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001040"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Fürimmer Jung: Forever Young
+[[edit.embed.add]]
+id = "c04001040_forever_young"
+blocks = ["go_count_almighty_faith_team_max3", "go_techniquepower_self_block_5", "go_card_c04001040"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001040"
+passive = "c04001040_forever_young"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001040"
+passive = "signature_c04001040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Forever Young[C]\\nPer teammate from [CPASSIVE01]Almighty Faith[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Joven siempre[C]\\nPor cada aliado de [CPASSIVE01]Poderosa Fe[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Éternellement jeune[C]\\nPar allié de [CPASSIVE01]Foi toute-puissante[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Für immer jung[C]\\nPro Mitspieler von [CPASSIVE01]Almighty Faith[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Sempre giovane[C]\\nPer ogni alleato di [CPASSIVE01]Collegio Fiducia Incrollabile[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Sempre jovem[C]\\nPor cada aliado de [CPASSIVE01]Mannouzaka[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]永遠の若さ[C]\\nピッチ上の[CPASSIVE01]万能坂中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]永远年轻[C]\\n场上每有1名[CPASSIVE01]万能坂[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]永遠年輕[C]\\n場上每有1名[CPASSIVE01]萬能坂[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001040"
+hair = "#302D3E"
+face = "#BA8D6C"
+iris = "#435724"
+skin = "#BA8D6C"

@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "glacia_vessal"  # Glacia Vessal
+
+[edit.moves]
+whs02060 = 1  # Cupid's Arrow
+whd00280 = 19  # The Tower
+whs00730 = 38  # Butterfly Trance
+who01150 = 52  # Menacing Glare
+
+[[edit.cards]]
+id = "c06030220"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 289, control = 243, technique = 239, pressure = 193, physical = 147, intelligence = 205, agility = 212, freedom = 204 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06030220"
+tags = ["mystic", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c06030220_midnight_chill"
+blocks = ["gx_ares_count_go3_team_max3", "gx_ares_techniquepower_self_shoot_4", "gx_ares_card_c06030220"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06030220"
+passive = "c06030220_midnight_chill"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "gx_ares_count_go3_team_max3"
+trait = "gx_ares_trait_go3"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06030220"
+passive = "signature_c06030220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06030220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Midnight Chill[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Frío de medianoche[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Froid de minuit[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Mitternachtskälte[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Gelo di mezzanotte[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Frio da meia-noite[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]真夜中の冷気[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]午夜寒意[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]午夜寒意[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030220"
+hair = "#285960"
+face = "#F7E6CC"
+iris = "#57C2BA"
+skin = "#F6E5CB"

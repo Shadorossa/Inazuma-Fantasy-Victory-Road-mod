@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "dougal_axe"  # Dougal Axe
+
+[edit.moves]
+whs02500 = 16  # Tusk Force
+whs02460 = 26  # Driving Header
+whs01590 = 46  # Will-o'-the-Wisp Shot
+who00690 = 51  # Big Ball Trick
+
+[[edit.cards]]
+id = "c04012450"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 236, control = 240, technique = 198, pressure = 138, physical = 200, intelligence = 138, agility = 182, freedom = 115 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012450"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c04012450_attacking_line"
+blocks = ["go_count_fw_own_team_team_max3", "go_techniquepower_self_shoot_3", "go_card_c04012450"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012450"
+passive = "c04012450_attacking_line"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012450"
+passive = "signature_c04012450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Attacking Line[C]\\nPer FW teammate from his own team on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] (max 3)"
+description.es = "[CPASSIVE01]Línea de ataque[C]\\nPor cada compañero delantero de su mismo equipo en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Ligne d'attaque[C]\\nPar coéquipier attaquant de sa propre équipe sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Angriffslinie[C]\\nPro Stürmer-Mitspieler aus seinem eigenen Team auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Linea d'attacco[C]\\nPer ogni compagno attaccante della sua squadra in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Linha de ataque[C]\\nPor cada colega atacante do seu próprio time em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]攻撃ライン[C]\\nピッチ上のFWの同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]进攻线[C]\\n场上每有1名前锋的同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]進攻線[C]\\n場上每有1名前鋒的同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012450"
+hair = "#44423F"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

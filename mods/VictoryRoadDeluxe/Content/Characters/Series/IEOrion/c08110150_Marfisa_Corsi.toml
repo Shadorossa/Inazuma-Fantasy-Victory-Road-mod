@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "marfisa_corsi"  # Marfisa Corsi
+
+[edit.moves]
+whd00310 = 13  # Dual Storm
+whs03030 = 20  # Off-Balance Pisa Kick
+whd00230 = 30  # Shooting Star
+who01190 = 30  # Low Scythe Slice
+
+[[edit.cards]]
+id = "c08110150"  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 274, control = 228, technique = 212, pressure = 171, physical = 158, intelligence = 186, agility = 182, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08110150"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Marfisa Corsi: Star Shower
+[[edit.embed.add]]
+id = "c08110150_star_shower"
+blocks = ["orion_other_move_whd00230_whs00140_whs01380_whs02590", "orion_other_techniquepower_team_4", "orion_other_card_c08110150"]
+icon = "VictoryRoadDeluxe.passive_own_move_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08110150"
+passive = "c08110150_star_shower"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "orion_other_techniquepower_team_4"
+value = 4
+target = "team"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08110150"
+passive = "signature_c08110150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08110150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Star Shower[C]\\nPower of [CR]Shooting Star[C], [CR]Comet Shot[C], [CR]Prime Legend[C] and [CR]Stargazer[C] [CPASSIVE01]+4%[C]\\nfor the whole team"
+description.es = "[CPASSIVE01]Lluvia de estrellas[C]\\nPoder de [CR]Estrella fugaz[C], [CR]Tiro del cometa[C], [CR]Cometa legendario[C] y [CR]Tormenta estelar[C] [CPASSIVE01]+4 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Pluie d'étoiles[C]\\nPuissance de [CR]Étoile filante[C], [CR]Tir comète[C], [CR]Légende suprême[C] et [CR]Tempête stellaire[C] [CPASSIVE01]+4 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Sternenregen[C]\\nStärke von [CR]Sternschnuppe[C], [CR]Kometenball[C], [CR]Die Legende[C] und [CR]Sternenblick[C] [CPASSIVE01]+4 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Pioggia di stelle[C]\\nPotenza di [CR]Calcio Stellare[C], [CR]Tiro della Cometa[C], [CR]Folgore Stellare[C] e [CR]Pioggia di Stelle[C] [CPASSIVE01]+4%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Chuva de estrelas[C]\\nPoder de [CR]Estrela Cadente[C], [CR]Chute do Cometa[C], [CR]Lenda Primordial[C] e [CR]Contemplação Estelar[C] [CPASSIVE01]+4%[C]\\npara todo o time"
+description.ja = "[CPASSIVE01]星の雨[C]\\nチーム全員の[CR]シューティングスター[C], [CR]彗星シュート[C], [CR]プライムレジェンド[C]と[CR]スターゲイザー[C]の威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]星雨[C]\\n全队[CR]流星抢断[C], [CR]彗星飞射[C], [CR]创世传说[C]和[CR]星辰之雨[C]的威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]星雨[C]\\n全隊[CR]流星抄截[C], [CR]彗星射門[C], [CR]創世傳說[C]和[CR]星辰之雨[C]的威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110150"
+hair = "#6F1D11"
+face = "#E4A77B"
+iris = "#475E66"
+skin = "#E4A77B"

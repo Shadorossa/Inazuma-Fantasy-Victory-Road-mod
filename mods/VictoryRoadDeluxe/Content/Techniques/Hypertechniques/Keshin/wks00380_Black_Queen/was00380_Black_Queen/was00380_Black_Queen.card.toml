@@ -1,0 +1,25 @@
+type = "VRFW.Character"
+read_order = "Spirit"
+schema = 3
+language = "en"
+
+[[add]]
+id = "black_queen_armour"  # Reina negra's armour
+template = "c05024910_5100"  # template: the white Queen's armoured card (was00220)
+order = 47
+battle = false
+row = "evt_kaev0380"
+
+[add.base_row]
+id = "black_queen_armour"
+
+[add.new_model]
+id = "evt_kaev0380_model"
+from = "c05024910_5100"
+order = 47
+[add.new_model.cells]
+clothes = "kaev0380"  # kaev0380
+
+[[add.cards]]
+id = "black_queen_armour_card"
+order = 59

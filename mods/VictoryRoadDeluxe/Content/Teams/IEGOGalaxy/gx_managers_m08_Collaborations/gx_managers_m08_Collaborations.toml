@@ -1,0 +1,106 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Compañerismos (gx_15, 3DS team DD0D1D07; template tm_cro_legend_GO3_01)
+[[add]]
+based_on = "tm_cro_legend_GO3_01"
+level = 200
+series = "GO3"
+kit = "ie3_tournaments_m09_home"  # Panda Kit: the closest Victory Road kit to the original Panda Wear (research/build/taisen_route_kits.tsv).
+formation = "f_raimon"  # F-Raimon (F-Raimon)
+roster = "exact"
+name = { all = "Collaborations", es = "Compañerismos", ja = "コラボレーションズ" }
+short = { all = "Collaborations", es = "Compañerismos", ja = "コラボレーションズ" }
+emblem = "VictoryRoadDeluxe.gx_managers_m08"
+
+[[add.member]]
+player = "c06037950"  # Thorin Kards
+number = 1
+moves = { whk00800 = 1, whd00060 = 1, whk01060 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c06037930"  # Biffy Sausse
+number = 2
+moves = { who01140 = 1, whd01090 = 1, whd01010 = 1 }
+
+[[add.member]]
+player = "c04016100"  # Grandpa Danger
+number = 3
+moves = { whd00860 = 1, whd00740 = 1 }
+
+[[add.member]]
+player = "c04016110"  # Shortcake Holmes
+number = 4
+moves = { whs01530 = 1, whd01220 = 1, whd01120 = 1, who00810 = 1 }
+
+[[add.member]]
+player = "c05029640"  # C-Bear
+number = 5
+moves = { whd00760 = 1, who00930 = 1, whd01040 = 1 }
+
+[[add.member]]
+player = "c06037960"  # Haniwa Pawlo
+number = 6
+moves = { whd00740 = 1, whs01090 = 1, who01300 = 1, whd01050 = 1 }
+
+[[add.member]]
+player = "c04016080"  # Esau Tariq
+number = 7
+moves = { whd00760 = 1, who00040 = 1, whs01590 = 1, whd01360 = 1 }
+
+[[add.member]]
+player = "c06037910"  # Barton Combo
+number = 8
+moves = { who00830 = 1, who01000 = 1, who01270 = 1 }
+
+[[add.member]]
+player = "c05029630"  # Synch Rogram
+number = 9
+moves = { whd00760 = 1, who00960 = 1, who00830 = 1 }
+
+[[add.member]]
+player = "c01010960"  # Sagaminator
+number = 10
+moves = { whs02470 = 1, who01300 = 1, whk00770 = 1, whs01970 = 1 }
+
+[[add.member]]
+player = "c06037940"  # Hubert Iger
+number = 11
+moves = { whs00960 = 1, whs01600 = 1, whs02120 = 1 }
+
+[[add.member]]
+player = "c06037900"  # Tem Akirrol
+number = 12
+moves = { whk00740 = 1, whs01640 = 1, whk01120 = 1 }
+
+[[add.member]]
+player = "c04016070"  # Spot Barkley
+number = 13
+moves = { whd00760 = 1, whd00500 = 1 }
+
+[[add.member]]
+player = "c04016050"  # Corvus Cardson
+number = 14
+moves = { whd00760 = 1, whs02200 = 1 }
+
+[[add.member]]
+player = "c04016060"  # Avery Rarecard
+number = 15
+moves = { whd00760 = 1, whs01710 = 1 }
+
+[[add.member]]
+player = "c06037920"  # Nio Rentall
+number = 16
+moves = { whs02330 = 1, whs01970 = 1, whs02580 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "gx_managers_m08"
+card_moves = 4

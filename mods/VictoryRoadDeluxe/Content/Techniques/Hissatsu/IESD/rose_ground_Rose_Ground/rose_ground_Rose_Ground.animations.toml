@@ -1,0 +1,47 @@
+type = "VRFW.Animation"
+read_order = "SDSeries"
+schema = 2
+owner = "match"
+# The cut-in of Rose Ground: a copy of Paisaje helado's event (same cameras and timing) with its own banner; its effect
+# object is swapped in Effects/rose_ground.toml. Three shots move otherwise than in Paisaje helado, as in the
+# owner-approved preview v7 (D:/agents/roseground, confused_build.py and runner_build.py).
+
+[[add]]
+id = "rose_ground"
+base = "whd00240"
+game_id = "ev62_86024"
+telop = "rose_ground"
+
+# c0050: the blocked player is not frozen; his own leap plays up to the frame where the ice held him (25), then
+# backwards, so he comes back down among the swirling roses.
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.rose_ground"
+cut = "c0050"
+actor = "s00"
+source = { event = "ev62_00240", cut = "c0050", actor = "s00" }
+curve = [[0, 0], [25, 25], [61, 0]]
+
+# c0060: the defender runs in and carries the ball away, with the motion of the last shot of Olor embriagador
+# (whd00470), its first 97 frames; his ball comes from the same shot, so it stays at his feet.
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.rose_ground"
+cut = "c0060"
+actor = "s01"
+source = { event = "ev62_00470", cut = "c0400", actor = "s01" }
+trim = [0, 96]
+
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.rose_ground"
+cut = "c0060"
+actor = "s00"
+ball = true
+source = { event = "ev62_00470", cut = "c0400", actor = "s01" }
+trim = [0, 96]
+
+# c0060: the blocked player is out of the shot, his own motion moved 100 m below the pitch.
+[[VRFW.AnimationCut]]
+event = "VictoryRoadDeluxe.rose_ground"
+cut = "c0060"
+actor = "s00"
+source = { event = "ev62_00240", cut = "c0060", actor = "s00" }
+offset = [0.0, -100.0, 0.0]

@@ -1,0 +1,9 @@
+type = "VRFW.Framework.Param"
+read_order = "Football"
+schema = 1
+# Castle Wall («Muro defensivo») recast: after a defender raises a wall in a shoot zone, the game waits
+# defenseWallRecastTime seconds before a new wall can be placed and shows the wait as the blue countdown digit above the
+# wall marker (SetDefenseWallRecastCounterNum, at defenseWallRecastCounterOffsetPosY). Retail v7.2.1 = 3.0 s; the owner
+# chose 2.0 s on 2026-12-05 (docs/mods/victoryroaddeluxe-absorb-defense-wall.md, «Castle Wall recast»).
+[edit.game_param.SoccerZoneGlobalParam]
+defenseWallRecastTime = 2.0

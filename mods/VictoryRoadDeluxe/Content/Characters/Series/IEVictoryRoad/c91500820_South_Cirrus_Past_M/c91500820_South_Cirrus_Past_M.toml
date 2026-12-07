@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_426"  # index number 426, retail row c11500820
+template = "stan_proud"
+icon = "c11500820"
+gender = "female"
+row = "c91500820"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_51"
+short_name_text = "VictoryRoadDeluxe.chara_face_51"
+upper_name_text = "VictoryRoadDeluxe.chara_face_51"
+model = "c11500820"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_426_card"
+from = "c02024500"
+rank = 3
+element = "forest"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500820"  # npc_face_426
+hair = "#8B6979"
+face = "#FFD9C2"
+iris = ""
+skin = "#FFD9C2"
+zones = { face = "c11500820_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_51"
+text.en = "South Cirrus (Past) M"
+text.es = "South Cirrus (pasado) M"
+text.fr = "Nagumohara (passé) M"
+text.de = "South Cirrus (früher) M"
+text.it = "South Cirrus (passato) M"
+text.pt = "Nagumohara (passado) M"
+text.ja = "[過去/かこ]の[南雲原/なぐもはら]Ｍ"
+text.zh_hans = "过去的南云原M"
+text.zh_hant = "過去的南雲原M"
+
+# South Cirrus Past M: own stats and own passive Southern Gale (owner 2026-12-03): with a forest teammate: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_426"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_426_card"
+growth = "normal"
+stats = { kick = 281, control = 258, technique = 220, pressure = 177, physical = 161, intelligence = 205, agility = 178, freedom = 140 }  # own stats: the VRD stats of its template card c02024500 with its own shift (+8 kick, +8 control, -8 pressure, -8 physical)
+
+[edit.passive]
+id = "southern_gale"
+name.en = "Southern Gale"
+name.es = "Vendaval del sur"
+name.fr = "Bourrasque du Sud"
+name.de = "Südsturm"
+name.it = "Burrasca del sud"
+name.pt = "Vendaval do sul"
+name.ja = "南の疾風"
+name.zh_hans = "南方疾风"
+name.zh_hant = "南方疾風"
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+when = "with:forest"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_426"
+tags = ["striker", "veteran"]

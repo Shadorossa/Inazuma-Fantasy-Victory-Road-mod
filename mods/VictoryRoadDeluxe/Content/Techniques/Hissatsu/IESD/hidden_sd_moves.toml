@@ -1,0 +1,40 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+schema = 3
+# Every Inazuma Eleven SD move of this folder is hidden from the players except Excalibur (White Rose)
+# (VictoryRoadDeluxe.excalibur_white_rose), which stays in the Special Moves shop (owner 2026-12-05),
+# Lion Tackle (VictoryRoadDeluxe.lion_tackle), the SD «Corte flamígero» the owner keeps visible (2026-12-05),
+# Stargazer (Moon) (VictoryRoadDeluxe.stargazer_moon), the SD «Tormenta estelar (Luna)» the owner keeps visible (2026-12-05),
+# Celestial Smash (Rainy) (VictoryRoadDeluxe.tenkuu_otoshi_rainy), the SD «Descenso estelar (Lluvia)», visible (owner 2026-12-06),
+# Whirlwind Force (Sakura) (VictoryRoadDeluxe.senpuujin_sakura), the SD «Campo torbellino (Sakura)», visible (owner 2026-12-06),
+# Mugen the Hand (Sakura) (VictoryRoadDeluxe.infinite_hands_sakura), the SD «Manos infinitas (Sakura)», visible (owner 2026-12-06),
+# and Bed of Roses (Fire) (VictoryRoadDeluxe.rose_splash_fire), shown since it replaces InazumaFantasy's removed
+# Lecho de rosas F (owner 2026-12-05).
+# Hidden, not deleted: the declarations, effects, telops and built assets stay. [[VRFW.Unobtainable]]
+# (docs/internal/types/technique.md section 2.0) takes each listed move out of every learn list and skill board,
+# lists it hidden and hides its manual (shop rows, reward tables); a player who already owns one keeps it (saves untouched).
+# The evolution cut-ins of Mugen the Hand (Sakura) (infinite_hands_sakura_5..9) have no manual and are learnt by no one
+# (the move itself is visible and grows into them by level).
+# To show a move again, take it out of this list.
+
+[[VRFW.Unobtainable]]
+Techniques = [
+    "VictoryRoadDeluxe.blue_stardust_halloween",  # Starstruck (Halloween)
+    "VictoryRoadDeluxe.buttobi_jet",              # Jet Whack
+    "VictoryRoadDeluxe.cat_flash",                # Cat's Flash
+    # "VictoryRoadDeluxe.extend_zone",            # Extend Zone: shown while the owner tests it in game (2026-12-05); hide again after
+    "VictoryRoadDeluxe.freeze_punch",             # Freeze Punch
+    "VictoryRoadDeluxe.gekika",                   # Blossom Burst
+    # "VictoryRoadDeluxe.infinite_hands_sakura",  # Mugen the Hand (Sakura) (Manos infinitas (Sakura)): visible, owner 2026-12-06
+    "VictoryRoadDeluxe.judgement_ray_moon",       # Judgment Ray (Moon)
+    "VictoryRoadDeluxe.koori_no_yari_halloween",  # Polar Pike (Halloween)
+    "VictoryRoadDeluxe.odin_sword_white_rose",    # Odin Sword (White Rose)
+    "VictoryRoadDeluxe.ouke_no_tate_halloween",   # Lunar Eclipse (Halloween)
+    "VictoryRoadDeluxe.rose_ground",              # Rose Ground
+    # "VictoryRoadDeluxe.senpuujin_sakura",       # Whirlwind Force (Sakura) (Campo torbellino (Sakura)): visible, owner 2026-12-06
+    "VictoryRoadDeluxe.shadow_burst",             # Shadow Burst
+    "VictoryRoadDeluxe.space_sunrise",            # Space Sunrise
+    "VictoryRoadDeluxe.taiga",                    # Sunlit Stream
+    # "VictoryRoadDeluxe.tenkuu_otoshi_rainy",    # Celestial Smash (Rainy) (Descenso estelar (Lluvia)): visible, owner 2026-12-06
+    "VictoryRoadDeluxe.tsunami_boost_sea",        # Tsunami Boost (Sea)
+]

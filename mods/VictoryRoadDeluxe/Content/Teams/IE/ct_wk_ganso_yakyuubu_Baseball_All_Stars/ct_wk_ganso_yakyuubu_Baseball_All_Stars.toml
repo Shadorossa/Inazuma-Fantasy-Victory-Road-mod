@@ -1,0 +1,158 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) Ganso Yakyuubu (IE, «Sonny Raimon's route» #4; report status: missing).
+[[add]]
+id = "ct_wk_ganso_yakyuubu"
+based_on = "tm_cro_ie1_1320"
+kit = "rt_slot_5v5_t1_kit"
+level = 55
+series = "IE1"
+roster = "exact"
+name = { all = "Baseball All Stars", ja = "元祖･野球部" }
+short = { all = "Baseball All Stars", ja = "元祖･野球部" }
+emblem = "VictoryRoadDeluxe.ct_wk_ganso_yakyuubu"
+
+[[add.member]]  # Subaru = Teller Scoap (GK)
+card = "c01006220"
+number = 1
+
+[[add.member]]  # Kyuuji = Jody MacGough (DF)
+card = "c01003120"
+number = 2
+captain = true
+
+[[add.member]]  # Kakigawa = Earl Grayson (DF)
+card = "c01008770"
+number = 3
+
+[[add.member]]  # Kanae (scout character) = Mia Pitchford (DF)
+card = "c02025750"
+number = 4
+
+[[add.member]]  # Nakazono = Doug Outon (MF)
+card = "c01004660"
+number = 5
+
+[[add.member]]  # Oobayashi = Ollie Seeker (MF)
+card = "c01010720"
+number = 6
+
+[[add.member]]  # Takagi = Tim Eisback (DF)
+card = "c01008840"
+number = 7
+
+[[add.member]]  # Torahama Kouko = Alexia Sand (DF)
+card = "c02024420"
+number = 8
+
+[[add.member]]  # Tamada = Theo Bernoulli (MF)
+card = "c01009620"
+number = 9
+
+[[add.member]]  # Terai = Nick Templeton (FW)
+card = "c01008490"
+number = 10
+
+[[add.member]]  # Kabe = Glen Adeer (FW)
+card = "c01007150"
+number = 11
+
+[[add.member]]  # Sorahara = Conor Trail (GK)
+card = "c01004260"
+number = 12
+
+[[add.member]]  # Hiroaki = Boe Tyer (GK)
+card = "c01007380"
+number = 13
+
+[[add.member]]  # Sakata = Neville List (DF)
+card = "c01009560"
+number = 14
+
+[[add.member]]  # Chouno = Shaun Imago (DF)
+card = "c01003070"
+number = 15
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_ganso_yakyuubu"
+card_moves = 4
+
+# Variant ie1_sonny_u04 of this team (joined from ie1_sonny_u04_Baseball_All_Stars.toml, 2026-11-29)
+# u04: DS PracticeGame1 record 65 «Grandes bateadores» Lv 55
+[[add]]
+id = "ie1_sonny_u04"
+based_on = "VictoryRoadDeluxe.ct_wk_ganso_yakyuubu"
+roster = "exact"
+series = "IE1"
+kit = { home = "ie1_sonny_u04_home", flip = true }  # Inazuma Kids FC Kit (GO) worn with its away model: the closest Victory Road kit to the original Ame no Wear (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_wk_ganso_yakyuubu"
+key = "evt_te_174600"
+
+[[add.member]]
+player = "c01006220"  # Teller Scoap
+number = 1
+level_offset = 10
+moves = { whk00100 = 7, whk00140 = 21, whs00140 = 30, who00230 = 64 }
+
+[[add.member]]
+player = "c01003070"  # Shaun Imago
+number = 2
+level_offset = 8
+moves = { whd00030 = 10, whs00210 = 18, who00040 = 28, whs00160 = 40 }
+
+[[add.member]]
+player = "c01003120"  # Jody MacGough
+number = 3
+captain = true
+level_offset = 8
+moves = { who00050 = 6, whd00210 = 16, whs00270 = 25, whd00120 = 45 }
+
+[[add.member]]
+player = "c01004660"  # Doug Outon
+number = 4
+level_offset = 8
+moves = { who00050 = 12, whs00230 = 20, whs00270 = 30, whs00310 = 64 }
+
+[[add.member]]
+player = "c01006180"  # Sean Trawler
+number = 5
+level_offset = 8
+moves = { who00140 = 11, whs00190 = 24, whd00130 = 39, who00040 = 56 }
+
+[[add.member]]
+player = "c01010720"  # Ollie Seeker
+number = 6
+moves = { whd00100 = 5, who00170 = 26, whd00010 = 35, whs00360 = 45 }
+
+[[add.member]]
+player = "c01007660"  # Cruz Ligner
+number = 7
+moves = { whs00130 = 13, who00050 = 25, whd00130 = 29, who00230 = 37 }
+
+[[add.member]]
+player = "c01009620"  # Theo Bernoulli
+number = 8
+moves = { who00090 = 6, who00240 = 18, who00040 = 29, whs00160 = 40 }
+
+[[add.member]]
+player = "c01008490"  # Nick Templeton
+number = 9
+moves = { whd00150 = 13, whs00230 = 26, whd00060 = 33, whd00170 = 39 }
+
+[[add.member]]
+player = "c01007150"  # Glen Adeer
+number = 10
+moves = { whs00190 = 11, whd00030 = 18, whs00040 = 23, whd00070 = 31 }
+
+[[add.member]]
+player = "c01009090"  # Erhard Blower
+number = 11
+moves = { whs00230 = 20, whd00210 = 36, whd00120 = 48, whs00310 = 60 }

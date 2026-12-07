@@ -1,0 +1,147 @@
+type = "VRFW.Effect"
+read_order = "SDSeries"
+schema = 1
+# The effect object of Extend Zone (Hissatsu/extend_zone.toml): ev60861690, a copy of Estrella oscura's ev60016900 in
+# the colours of the Inazuma Eleven SD fire move 171127103 (prefab effect_special_1127100). The game object is Victory
+# Road's own pass over the SD forest move (whs0027_* textures, the SD object names): its vertex colours are its own
+# palette (dark purple 0.204, 0, 0.341 and magenta 0.953, 0.216, 1), not the SD forest material colours, so each element
+# takes the SD fire value itself, never a ratio. The SD draws every piece unlit as texture x material _Color (shader
+# Custom/Unlit/Transparent Color); here the colour rides in the vertex colours (material colours white), so every
+# coloured vertex of a piece takes its SD renderer's RGB (a constant gradient map), its alpha stays the game's (the
+# cut-in's own timeline). Read from the SD bundles (2026-12-05, D:/agents/sdassets/scripts/techniques.py export +
+# F:/IEVR/Agents/Tools/sd/sdinfo.py): materials and the effect clip, which the SD fire move shares with the forest
+# one (effect_special_1107000_animation_0), so the colour keys of that clip win over the fire materials in game.
+# What the tools cannot match is in docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (Extend Zone).
+
+# ---- The copy and its textures: the SD fire move's own textures (whs0027_ef_13 / 18 / 23 / 24 / 25, and the white
+# aura line ef_17_white for ef_17), scaled to the game textures' sizes. The game-only sky back (ef_41) and particle glow
+# (ef_42, the three ptlb emitters and the fake particles) have no SD piece: they stay in the SD dark red / crimson of the
+# owner-approved v4. Every other texture is the game's (the SD keeps the sky, ground, rocks and smoke of the forest move).
+[[VRFW.EffectRecolor]]
+object = "ev60016900"
+copy = "ev60861690"
+textures = "none"
+materials = "none"
+[VRFW.EffectRecolor.images]
+"whs0027_ef_13" = "textures/whs0027_ef_13.png"
+"whs0027_ef_17" = "textures/whs0027_ef_17.png"
+"whs0027_ef_18" = "textures/whs0027_ef_18.png"
+"whs0027_ef_23" = "textures/whs0027_ef_23.png"
+"whs0027_ef_24" = "textures/whs0027_ef_24.png"
+"whs0027_ef_25" = "textures/whs0027_ef_25.png"
+"whs0027_ef_41" = "textures/whs0027_ef_41.png"
+"whs0027_ef_42" = "textures/whs0027_ef_42.png"
+
+# ---- Material colours: the SD pieces are white, the game tints three materials. The aura lines' streak material
+# (ef_27, Effect_T1_11 / Effect_T1_low_02) is violet (0.75, 0, 1); the small white orbs' Effect_T1_low_24 has a red key
+# of 0.2 in every clip (cyan-white). SD c00_ball_auraline_a1 and c00_ball_tama_w1 are (1, 1, 1).
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_11"
+rgb = [1.0, 1.0, 1.0]
+op = "set"
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_low_02"
+rgb = [1.0, 1.0, 1.0]
+op = "set"
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_T1_low_24"
+rgb = [1.0, 1.0, 1.0]
+op = "set"
+
+# ---- Vertex colours, one block per SD colour.
+# White (1, 1, 1): SD d01_sky_pink_a3, c02_back_doom_t2, c08_doom_pink_a1, c09_shoot_obi_pur1 (its additive _170
+# overlay is gone in the game's merge), c09_shoot_obi_aurap1, every ball_auraline, d11_ball_wave_a4..a7,
+# c20_ball_ringaura_a1, c23_shoot_obi_aura6, c29_shoot_top_p1 (texture: see the doc), z30_shoot_top_aura_a1,
+# c31_purple_out.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+gradient = [[0.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0]]
+vertex_colors = ["_103_d01_sky_pink_a3_new", "_147_c02_back_doom_t2_new", "_241_c08_doom_pink_a1_new1",
+  "_291_c09_shoot_obi_pur1_new", "_292_c09_shoot_obi_aurap1", "auraline", "d11_ball_wave", "_478_c20_ball_ringaura_a1_new",
+  "_617_c23_shoot_obi_aura6", "_852_c29_shoot_top_p1", "_899_z30_shoot_top_aura_a1_new", "_946_c31_purple_out"]
+
+# SD c01_back_doom_a1 (0.22, 0, 0): the backdrop dome.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+gradient = [[0.0, 0.22, 0.0, 0.0], [1.0, 0.22, 0.0, 0.0]]
+vertex_colors = ["_100_c01_back_doom_a1_new"]
+
+# SD c03_doom_a1, c09_ball_tama_pur1 / pur2, c11_ball_tama_p2 (1, 0, 0.251): the dome and the ball's orbs.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+gradient = [[0.0, 1.0, 0.0, 0.251], [1.0, 1.0, 0.0, 0.251]]
+vertex_colors = ["_194_c03_doom_a1_new1", "_290_c09_ball_tama_pur1", "_291_c09_ball_tama_pur2", "_382_c11_ball_tama_p2"]
+
+# SD c11_ball_tama_p3 (1, 0, 0.125).
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+gradient = [[0.0, 1.0, 0.0, 0.125], [1.0, 1.0, 0.0, 0.125]]
+vertex_colors = ["_383_c11_ball_tama_p3"]
+
+# SD c22_shoot_obi_pink1 / z22_shoot_obi_w1 (1, 0, 0; the clip keys only green = 0): the shot band.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+gradient = [[0.0, 1.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0]]
+vertex_colors = ["_570_c22_shoot_obi_pink1", "_571_z22_shoot_obi_w1"]
+
+# SD c24_shoot_top_pur1 (0.753, 0, 0.502).
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+gradient = [[0.0, 0.753, 0.0, 0.502], [1.0, 0.753, 0.0, 0.502]]
+vertex_colors = ["_664_c24_shoot_top_pur1"]
+
+# SD c09_zanzou_a1_90 (the ball's afterimage): the shared clip keys its colour at (0.153, 0, 0.216) in every frame, over
+# the fire material's (0.22, 0, 0), so the SD fire move draws it in that violet.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+gradient = [[0.0, 0.153, 0.0, 0.216], [1.0, 0.153, 0.0, 0.216]]
+vertex_colors = ["_294_c09_zanzou_a1"]
+
+# SD c20_doom_pink_a1 (white, ef_24, alpha 0.863) -> (1, 0, 0.251, ef_16, alpha 0.541): the inner dome takes the
+# crimson and its vertex alpha the SD ratio 0.541 / 0.863.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+gradient = [[0.0, 1.0, 0.0, 0.251], [1.0, 1.0, 0.0, 0.251]]
+vertex_colors = ["_479_c20_doom_pink_a1_new1"]
+[[VRFW.EffectRecolor.fade]]
+meshes = "_479_c20_doom_pink_a1_new1"
+axis = "origin"
+stops = [[0.0, 0.6269], [1.0, 0.6269]]
+
+# SD r26_ball_auraline_w1..w6 (forest: purple ef_17, alpha 1 -> fire: ef_17_white, alpha 0.772): their vertex alpha
+# takes the SD ratio. The other aura lines are white ef_17_white at 0.772 in both SD moves: their alpha stays.
+[[VRFW.EffectRecolor]]
+object = "ev60861690"
+textures = "none"
+materials = "none"
+[[VRFW.EffectRecolor.fade]]
+meshes = "r26_ball_auraline"
+axis = "origin"
+stops = [[0.0, 0.772], [1.0, 0.772]]
+
+# The event loads the copy under the original actor name.
+[[VRFW.EffectEventCommand]]
+event = "ev60_86169"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60016900"]
+set = ["ev60016900", "common/effect/event/ev60/ev60861690/ev60861690.objbin"]

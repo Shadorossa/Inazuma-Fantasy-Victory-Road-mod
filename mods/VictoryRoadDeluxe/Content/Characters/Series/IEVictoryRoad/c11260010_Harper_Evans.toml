@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11260010"  # Harper Evans
+
+moves = [
+  { move = "whs00030", level = 13 },                        # Fire Tornado
+  { move = "whs00910", level = 20 },                        # Megaton Head
+  { move = "whd00410", level = 30 },                        # Flame Dance
+  { move = "whs00450", level = 38 },                        # Fireball Storm
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks02060", level = 1 },                         # st0901 Victory Genie
+]
+
+[[edit.cards]]
+id = "c11260010"  # FW/DF · mountain
+growth = "normal"
+stats = { kick = 340, control = 247, technique = 250, pressure = 196, physical = 209, intelligence = 217, agility = 171, freedom = 136 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11260010"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11260010_star_of_the_city"
+blocks = ["ievr_b_when_goal_by_teammate", "ievr_b_by_ie1", "ievr_b_stack_max3_0s_per_half", "ievr_b_techniquepower_self_shoot_4", "ievr_b_card_c11260010"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11260010"
+passive = "c11260010_star_of_the_city"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11260010"
+passive = "signature_c11260010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11260010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Star of the City[C]\\nWhen a teammate of the IE1 saga scores:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Estrella de la ciudad[C]\\nCuando un compañero de la saga IE1 marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Étoile de la ville[C]\\nQuand un coéquipier de la saga IE1 marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Stern der Stadt[C]\\nWenn ein Mitspieler der Saga IE1 ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Stella della città[C]\\nQuando un compagno della saga IE1 segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Estrela da cidade[C]\\nQuando um colega da saga IE1 marca:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]街の星[C]\\nIE1シリーズの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]城市之星[C]\\nIE1系列的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]城市之星[C]\\nIE1系列的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11260010"
+hair = "#57392E"
+face = "#FDC0A1"
+iris = "#2C1A10"
+skin = "#FDC0A1"

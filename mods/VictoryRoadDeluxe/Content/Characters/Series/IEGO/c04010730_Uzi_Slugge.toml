@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "uzi_slugge"  # Uzi Slugge
+
+[edit.moves]
+who00170 = 9  # Mole Fake
+whd00810 = 30  # Pancake Defence
+whd01280 = 50  # Center Scythe Slice
+whs01950 = 56  # Spin Meister
+
+[[edit.cards]]
+id = "c04010730"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 170, control = 238, technique = 252, pressure = 142, physical = 220, intelligence = 167, agility = 178, freedom = 172 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010730"
+tags = ["striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Uzi Slugge: Served on a Plate
+[[edit.embed.add]]
+id = "c04010730_served_on_a_plate"
+blocks = ["go_holder_brain_team", "go_techniquepower_self_shoot_5", "go_card_c04010730"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010730"
+passive = "c04010730_served_on_a_plate"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010730"
+passive = "signature_c04010730"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010730"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Served on a Plate[C]\\nWhile a «Brain» teammate has the ball:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Servido en bandeja[C]\\nCuando un compañero «Cerebro» tiene el balón:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Servi sur un plateau[C]\\nQuand un coéquipier «Cerveau» a le ballon :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Auf dem Silbertablett[C]\\nWenn ein «Stratege»-Mitspieler den Ball hat:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Servito su un piatto[C]\\nQuando un compagno «Cervello» ha palla:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Servido de bandeja[C]\\nQuando um colega «Cérebro» tem a bola:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]お膳立て[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]拱手奉上[C]\\n「智将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]拱手奉上[C]\\n「智將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010730"
+hair = "#A197B2"
+face = "#DBC6A9"
+iris = ""
+skin = "#DBC6A9"

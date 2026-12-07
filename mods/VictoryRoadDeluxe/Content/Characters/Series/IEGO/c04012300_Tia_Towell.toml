@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tia_towell"  # Tia Towell
+
+[edit.moves]
+who00140 = 16  # Bewildered
+who00730 = 26  # Hey Presto
+who00440 = 36  # Ribbon Shower
+who00930 = 54  # Heart Beat
+
+[[edit.cards]]
+id = "c04012300"  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 234, technique = 242, pressure = 182, physical = 163, intelligence = 196, agility = 192, freedom = 186 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012300"
+tags = ["speedster", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tia Towell: Explosive Start
+[[edit.embed.add]]
+id = "c04012300_explosive_start"
+blocks = ["go_when_dash_by_self", "go_stack_max3_20s", "go_techniquepower_self_dribble_3", "go_card_c04012300"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012300"
+passive = "c04012300_explosive_start"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012300"
+passive = "signature_c04012300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Explosive Start[C]\\nOn sprinting: [CPASSIVE01]dribble[C] power [CPASSIVE01]+3%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Arranque explosivo[C]\\nAl esprintar: poder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Départ explosif[C]\\nEn sprintant :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Explosiver Antritt[C]\\nBeim Sprinten: [CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Scatto esplosivo[C]\\nQuando scatta: potenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Arranque explosivo[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]爆発的なスタート[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]爆发起步[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]爆發起步[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012300"
+hair = "#E7E3DE"
+face = "#F1B67B"
+iris = "#729466"
+skin = "#F1B67A"

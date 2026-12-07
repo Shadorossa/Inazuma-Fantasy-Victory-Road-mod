@@ -1,0 +1,36 @@
+type = "VRFW.Game.Text"
+# Texts of the reward page in four lists (Patches/soccer_result_menu_item/100_result_lists.lua).
+# ResultPage: a list's page counter ({1} = the page shown, {2} = its pages) between its L1 / R1 key glyphs.
+# ResultCategory<item category>: the category line of the item panel for the categories the game's own category
+# names (MENU_DEF.GetItemCategoryTextAndTexture, categories 10..140) do not cover. 160 is the glossary's special_move;
+# 220 (currencies) has no glossary row yet.
+table = "menu_text"
+schema = 2
+
+[[add]]
+id = "VictoryRoadDeluxe.ResultPage"
+text = "<CMD_FUNCL1> {1}/{2} <CMD_FUNCR1>"
+
+[[add]]
+id = "VictoryRoadDeluxe.ResultCategory160"
+text.en = "Special Move"
+text.es = "Supertécnica"
+text.fr = "Technique spéciale"
+text.de = "Spezialtechnik"
+text.it = "Tecnica speciale"
+text.pt = "Técnica Especial"
+text.ja = "必殺技"
+text.zh_hans = "必杀技"
+text.zh_hant = "必殺技"
+
+[[add]]
+id = "VictoryRoadDeluxe.ResultCategory220"
+text.en = "Currency"
+text.es = "Divisa"
+text.fr = "Devise"
+text.de = "Währung"
+text.it = "Valuta"
+text.pt = "Moeda"
+text.ja = "通貨"
+text.zh_hans = "货币"
+text.zh_hant = "貨幣"

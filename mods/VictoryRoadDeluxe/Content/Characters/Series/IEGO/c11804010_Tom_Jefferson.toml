@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tom_jefferson"  # Tom Jefferson
+
+[edit.moves]
+who00940 = 13  # Spin Out
+who01060 = 30  # Easy Breezy Kid
+whs01610 = 30  # Sonic Shot
+who00950 = 38  # Tornado Tunnel
+
+[[edit.cards]]
+id = "c11804010"  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 262, technique = 221, pressure = 178, physical = 185, intelligence = 188, agility = 166, freedom = 139 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11804010"
+tags = ["veteran", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tom Jefferson: Founding Father
+[[edit.embed.add]]
+id = "c11804010_founding_father"
+blocks = ["go_count_ie1_team_max3", "go_techniquepower_self_shoot_5", "go_card_c11804010"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11804010"
+passive = "c11804010_founding_father"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c11804010"
+passive = "signature_c11804010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11804010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Founding Father[C]\\nPer teammate of the IE1 saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Padre fundador[C]\\nPor cada compañero de la saga IE1 en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Père fondateur[C]\\nPar coéquipier de la saga IE1 sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Gründervater[C]\\nPro Mitspieler der Saga IE1 auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Padre fondatore[C]\\nPer ogni compagno della saga IE1 in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Pai fundador[C]\\nPor cada colega da saga IE1 em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]創設の父[C]\\nピッチ上のIE1シリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]创始之父[C]\\n场上每有1名IE1系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]創始之父[C]\\n場上每有1名IE1系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11804010"
+hair = "#A7A2A9"
+face = "#F2C29A"
+iris = ""
+skin = "#F2C29A"

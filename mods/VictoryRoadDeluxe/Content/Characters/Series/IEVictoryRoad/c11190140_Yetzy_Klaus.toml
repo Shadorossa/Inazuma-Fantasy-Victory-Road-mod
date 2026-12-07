@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "yetzy_klaus"  # Yetzy Klaus
+
+[edit.moves]
+whd00780 = 13  # Cyclone Sprint
+whd00150 = 20  # Ghost Pull
+who01020 = 30  # Black Tide Ride
+whd00730 = 30  # Hunter's Net
+
+[[edit.cards]]
+id = "c11190140"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 198, control = 190, technique = 170, pressure = 212, physical = 267, intelligence = 242, agility = 197, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11190140"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11190140_tide_of_the_abyss"
+blocks = ["ievr_a_count_trickster_own_team_team_max3", "ievr_a_stat_opponents_control_minus2", "ievr_a_card_c11190140"]
+icon = "VictoryRoadDeluxe.passive_control_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11190140"
+passive = "c11190140_tide_of_the_abyss"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ievr_a_count_trickster_own_team_team_max3"
+trait = "ievr_a_trait_trickster_own_team"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.Stat]]
+id = "ievr_a_stat_opponents_control_minus2"
+value = -2
+mode = "percent"
+stats = ["control"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11190140"
+passive = "signature_c11190140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11190140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tide of the Abyss[C]\\nPer «Trickster» teammate from his own team on the pitch:\\ncontrol [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Marea del abismo[C]\\nPor cada compañero «Ilusionista» de su mismo equipo en el campo:\\ncontrol [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Marée des abysses[C]\\nPar coéquipier «Illusionniste» de sa propre équipe sur le terrain :\\ncontrôle [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Flut des Abgrunds[C]\\nPro «Trickser»-Mitspieler aus seinem eigenen Team auf dem Platz:\\nKontrolle [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Marea dell'abisso[C]\\nPer ogni compagno «Illusionista» della sua squadra in campo:\\ncontrollo [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Maré do Abismo[C]\\nPor cada colega «Ilusionista» do seu próprio time em campo:\\ncontrole [CPASSIVE01]-2%[C] para todo o time adversário (máx. 3)"
+description.ja = "[CPASSIVE01]深淵の潮[C]\\nピッチ上の「トリックスター」の同じチームの味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]深渊之潮[C]\\n场上每有1名「幻术师」的同队的队友：\\n对方全队控球[CPASSIVE01]-2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]深淵之潮[C]\\n場上每有1名「幻術師」的同隊的隊友：\\n對方全隊控球[CPASSIVE01]-2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190140"
+hair = "#232740"
+face = "#FFDCC9"
+iris = "#8EBFC7"
+skin = "#FFDCC9"

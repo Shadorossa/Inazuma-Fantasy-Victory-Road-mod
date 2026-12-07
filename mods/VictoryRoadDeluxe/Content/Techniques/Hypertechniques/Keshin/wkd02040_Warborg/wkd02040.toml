@@ -1,0 +1,29 @@
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add]]
+id = "wad02040"
+kind = "armour"
+source = { spirit = "wkd02040" }
+users = { anyone = true }
+
+# Its menu loop (owner 2026-12-06: a gentle breathing motion for the Victory Road keshins no Galaxy idle fits, «Habilidades»
+# Keshin tab): Warborg's own game stand (the one-frame `化身立ち1L` of k002040_p010) with one slow breath per loop: a small
+# body bob, the chest opening a little and the shoulders rising; every other joint keeps its stand pose, so nothing
+# deforms, and the loop ends on its first frame. Built by research/scripts/keshin_breath_idle.py (scratch repo); its
+# pack is Animations/ (record at the end). Matched by model, so every move that shows k002040 plays it.
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "k002040"
+model = "k002040"
+clip = "menu_std01"
+pack = "common/anims/vr_keshins/menu_k002040.g4pk"
+
+# Its own game files: the menu loop pack.
+[[VRFW.Game.File]]
+folder = "Animations"
+game_path = "anims/vr_keshins"

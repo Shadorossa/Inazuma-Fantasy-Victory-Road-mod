@@ -1,0 +1,195 @@
+type = "VRFW.Menu.Input"
+# The model viewer of «Habilidades» (graft victoryroaddeluxe_keshin_skill_model, model_viewer.lua; owner 2026-12-06):
+# the right stick press (keyboard P, the key the screen's R3 already takes) opens it on an aura tab whose model shows.
+# The key reaches the screen as an input row of the list's input layers (the retail FUNC4 rows' layers), taken in
+# OnFunction: never polled (key-hosts.md).
+schema = 1
+
+[[VRFW.Menu.InputAction]]
+id = "VictoryRoadDeluxe.ModelViewer.Open"
+command = "CMD_VICTORYROADDELUXE_MODEL_VIEWER"
+ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS", "MENU_CTRL_SEPARATE_CROSS_KEY"]
+category = "basic"
+label = "VictoryRoadDeluxe.ModelViewerAction"
+pad = "RS"
+keyboard = "P"
+screens = ["ability_list_menu"]
+# the model of the focused row (keshin_skill_model.lua: VRFW.focus.show_kind "model"); on a plain row the same button
+# plays BasicQOL's technique preview (focus = "row"; owner 2026-12-07: «Ver técnica en las técnicas, mover modelo donde
+# hay modelo»)
+focus = "model"
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.Menu.InputAction.embed.VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_commands = [
+    { layer = "team08_01_ability_list", input = "CMD_VICTORYROADDELUXE_MODEL_VIEWER", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.ModelViewer.Open" },
+    { layer = "team05_03_ability_list", input = "CMD_VICTORYROADDELUXE_MODEL_VIEWER", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.ModelViewer.Open" },
+    { layer = "team08_02_ability_list_item", input = "CMD_VICTORYROADDELUXE_MODEL_VIEWER", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.ModelViewer.Open" },
+]
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# the input action's label (key settings)
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.ModelViewerAction"
+text.en = "Skills: view the model"
+text.es = "Habilidades: ver el modelo"
+text.fr = "Compétences : voir le modèle"
+text.de = "Fähigkeiten: Modell ansehen"
+text.it = "Abilità: guarda il modello"
+text.pt = "Habilidades: ver o modelo"
+text.ja = "スキル: モデルを見る"
+text.zh_hans = "技能: 查看模型"
+text.zh_hant = "技能: 查看模型"
+
+# the viewer's guide (each entry with its key glyph: B, the game's model-turn glyph, LT, RT)
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.ModelViewerBack"
+text.en = "Back"
+text.es = "Atrás"
+text.fr = "Retour"
+text.de = "Zurück"
+text.it = "Indietro"
+text.pt = "Voltar"
+text.ja = "戻る"
+text.zh_hans = "返回"
+text.zh_hant = "返回"
+
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.ModelViewerTurn"
+text.en = "Turn"
+text.es = "Girar"
+text.fr = "Tourner"
+text.de = "Drehen"
+text.it = "Ruota"
+text.pt = "Girar"
+text.ja = "回転"
+text.zh_hans = "旋转"
+text.zh_hant = "旋轉"
+
+# the turn entry's glyph: the game's model-turn markup (pad stick, mouse drag; the device in use)
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.ModelViewerTurnGlyph"
+text.en = "<FCMD_MENU_CHARA_ROT>"
+text.es = "<FCMD_MENU_CHARA_ROT>"
+text.fr = "<FCMD_MENU_CHARA_ROT>"
+text.de = "<FCMD_MENU_CHARA_ROT>"
+text.it = "<FCMD_MENU_CHARA_ROT>"
+text.pt = "<FCMD_MENU_CHARA_ROT>"
+text.ja = "<FCMD_MENU_CHARA_ROT>"
+text.zh_hans = "<FCMD_MENU_CHARA_ROT>"
+text.zh_hant = "<FCMD_MENU_CHARA_ROT>"
+
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.ModelViewerZoomOut"
+text.en = "Zoom out"
+text.es = "Alejar"
+text.fr = "Dézoomer"
+text.de = "Herauszoomen"
+text.it = "Allontana"
+text.pt = "Afastar"
+text.ja = "縮小"
+text.zh_hans = "缩小"
+text.zh_hant = "縮小"
+
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.ModelViewerZoomIn"
+text.en = "Zoom in"
+text.es = "Acercar"
+text.fr = "Zoomer"
+text.de = "Hineinzoomen"
+text.it = "Avvicina"
+text.pt = "Aproximar"
+text.ja = "拡大"
+text.zh_hans = "放大"
+text.zh_hant = "放大"
+
+# the list guide entry's glyph «RS» (its text id is the footer prompt's icon; model_viewer.lua): the key tag of the
+# action, as the player bound it
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.ModelViewerKey"
+text = "<CMD_VICTORYROADDELUXE_MODEL_VIEWER>"
+
+# The keshin's armour on Y (graft victoryroaddeluxe_keshin_skill_model, keshin_skill_model.lua; owner 2026-12-07): on
+# the Keshin tab Y (keyboard V, the screen's page key: the keshin card has one page) shows the focused keshin's armour
+# instead of the keshin and back ([model.armour]). Retail binds Y to the aura cards' page turn (CMD_FUNC3, a page the
+# one-page keshin card turns to itself): no mod action shares the key on this screen. An input row of the list's input
+# layers, taken in OnFunction: never polled (key-hosts.md).
+
+[[VRFW.Menu.InputAction]]
+id = "VictoryRoadDeluxe.KeshinArmour.Toggle"
+command = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR"
+ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS", "MENU_CTRL_SEPARATE_CROSS_KEY"]
+category = "basic"
+label = "VictoryRoadDeluxe.KeshinArmourAction"
+pad = "Y"
+keyboard = "V"
+screens = ["ability_list_menu"]
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.Menu.InputAction.embed.VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_commands = [
+    { layer = "team08_01_ability_list", input = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.KeshinArmour.Toggle" },
+    { layer = "team05_03_ability_list", input = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.KeshinArmour.Toggle" },
+    { layer = "team08_02_ability_list_item", input = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.KeshinArmour.Toggle" },
+]
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# the input action's label (key settings)
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.KeshinArmourAction"
+text.en = "Skills: Armourfied Keshin / Keshin"
+text.es = "Habilidades: Armadura / Keshin"
+text.fr = "Compétences : Armure Keshin / Keshin"
+text.de = "Fähigkeiten: Keshin-Rüstung / Keshin"
+text.it = "Abilità: Armatura Keshin / Keshin"
+text.pt = "Habilidades: Armadura de Keshin / Keshin"
+text.ja = "スキル: 化身アームド / 化身"
+text.zh_hans = "技能: 化身武装 / 化身"
+text.zh_hant = "技能: 化身武裝 / 化身"
+
+# the guide entry while the keshin shows
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.KeshinArmourShow"
+text.en = "View Armourfied Keshin"
+text.es = "Ver Armadura"
+text.fr = "Voir l'Armure Keshin"
+text.de = "Keshin-Rüstung ansehen"
+text.it = "Vedi Armatura Keshin"
+text.pt = "Ver Armadura de Keshin"
+text.ja = "化身アームドを見る"
+text.zh_hans = "查看化身武装"
+text.zh_hant = "查看化身武裝"
+
+# the guide entry while the armour shows
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.KeshinArmourBack"
+text.en = "View Keshin"
+text.es = "Ver Keshin"
+text.fr = "Voir le Keshin"
+text.de = "Keshin ansehen"
+text.it = "Vedi Keshin"
+text.pt = "Ver Keshin"
+text.ja = "化身を見る"
+text.zh_hans = "查看化身"
+text.zh_hant = "查看化身"
+
+# the guide entry's glyph (its text id is the footer prompt's icon): the key tag of the action, as the player bound it
+[[VRFW.Menu.InputAction.embed.add]]
+id = "VictoryRoadDeluxe.KeshinArmourKey"
+text = "<CMD_VICTORYROADDELUXE_KESHIN_ARMOUR>"

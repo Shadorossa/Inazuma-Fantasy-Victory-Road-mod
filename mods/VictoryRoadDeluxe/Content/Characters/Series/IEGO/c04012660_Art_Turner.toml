@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "art_turner"  # Art Turner
+
+[edit.moves]
+whk00040 = 16  # Shot Pocket
+whk00740 = 30  # Anchors Aweigh
+whk01200 = 37  # Crocodile Crush
+whk01210 = 45  # Burnout Burst
+
+[[edit.cards]]
+id = "c04012660"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 198, technique = 204, pressure = 189, physical = 279, intelligence = 180, agility = 197, freedom = 182 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04012660"
+tags = ["wall", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Art Turner: Deadbolt
+[[edit.embed.add]]
+id = "c04012660_deadbolt"
+blocks = ["go_score_leading", "go_techniquepower_self_block_5", "go_card_c04012660"]
+icon = "VictoryRoadDeluxe.passive_block_self_leading"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04012660"
+passive = "c04012660_deadbolt"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04012660"
+passive = "signature_c04012660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04012660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Deadbolt[C]\\nWhen winning: [CPASSIVE01]block[C] power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Cerrojo[C]\\nSi va ganando: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Verrou[C]\\nSi son équipe mène : puissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Riegel[C]\\nBei Führung: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Catenaccio[C]\\nSe è in vantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Ferrolho[C]\\nSe estiver ganhando: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]閂[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]门闩[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]門閂[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012660"
+hair = "#A8CAD1"
+face = "#FFE1B1"
+iris = "#777F97"
+skin = "#FFE1B1"

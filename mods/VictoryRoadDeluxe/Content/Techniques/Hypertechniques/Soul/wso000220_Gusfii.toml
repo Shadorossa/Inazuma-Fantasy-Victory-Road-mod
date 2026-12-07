@@ -1,0 +1,21 @@
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+# The Gusfii soul (aura type 3) of the Spirit slot: its SP at every level, its level-up cost group and its 6 reel
+# slots (fields: Framework/Schemas/souls.toml), and its menu loop: the menus' 3D preview plays the `menu_std01`
+# clip of its Galaxy pack (Menus/Loops/galaxy_aura_packs/galaxy_a000220.g4pk) on its model.
+
+[[add]]
+id = "wso000220"  # Gussphee
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+sp = [120, 130, 150, 170, 220]
+level_costs = "fast"
+roulette = ["dribble_up:3", "miss", "dribble_up:2", "knockdown:2", "miss", "knockdown:2"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "a000220"
+model = "a000220"
+auras = ["wso000220"]

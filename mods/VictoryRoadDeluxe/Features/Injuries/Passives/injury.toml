@@ -1,0 +1,31 @@
+type = "VRFW.Passive"
+read_order = "Injuries"
+# Injuries › the injury malus (row injuries, Scripts/injuries.lua): granted for the rest of a match (grant = true: the
+# rule flag of VRFW.passives.grant_flag = the number of injuries, 1-3), drawn on the match HUD's red plate. Its levels
+# must cover [config.injuries] max_injuries.
+if_option = "injuries"
+schema = 1
+
+[[add]]
+id = "injury"
+blocks = ["injury_stats", "injury_speed"]
+grant = true
+hud_plate = "malus"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# every match stat, in % of the base, per injury level
+[[add.embed.VRFW.Stat]]
+id = "injury_stats"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+mode = "percent"
+value = -10
+value_by_level = [-10, -20, -30]
+
+# the move speed, in %, per injury level
+[[add.embed.VRFW.MoveSpeed]]
+id = "injury_speed"
+percent = -8
+value_by_level = [-8, -15, -25]

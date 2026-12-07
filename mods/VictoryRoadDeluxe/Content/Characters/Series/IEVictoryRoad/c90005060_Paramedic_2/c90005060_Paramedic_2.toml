@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_006"  # index number 6, retail row npc9901
+template = "stan_proud"
+row = "c90005060"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_34"
+short_name_text = "VictoryRoadDeluxe.chara_face_34"
+upper_name_text = "VictoryRoadDeluxe.chara_face_34"
+model = "npc9901"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_006_card"
+from = "c05028080"
+rank = 3
+element = "wind"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90005060"  # npc_face_006
+hair = ""
+face = "#FFFFFF"
+iris = "#000000"
+skin = "#F5D0B3"
+zones = { face = "c0005060_face.png" }
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "chara_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.chara_face_34"
+text.en = "Paramedic 2"
+text.es = "Sanitario 2"
+text.fr = "Secouriste 2"
+text.de = "Sanitäter 2"
+text.it = "Soccorritore 2"
+text.pt = "Socorrista 2"
+text.ja = "[救護隊員/きゅうごたいいん] 2"
+text.zh_hans = "救护队员 2"
+text.zh_hant = "救護隊員 2"
+
+# Paramedic 2: own stats and own passive First Aid (owner 2026-12-03): when a teammate wins a block: tension +2 (3 times per half)
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_006"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_006_card"
+growth = "normal"
+stats = { kick = 216, control = 182, technique = 190, pressure = 252, physical = 244, intelligence = 279, agility = 231, freedom = 139 }  # own stats: the VRD stats of its template card c05028080 with its own shift (+8 intelligence, +8 pressure, -8 kick, -8 technique)
+
+[edit.passive]
+id = "first_aid"
+name.en = "First Aid"
+name.es = "Primeros auxilios"
+name.fr = "Premiers secours"
+name.de = "Erste Hilfe"
+name.it = "Primo soccorso"
+name.pt = "Primeiros socorros"
+name.ja = "応急手当"
+name.zh_hans = "紧急救护"
+name.zh_hant = "緊急救護"
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+when = "teammate_block_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_006"
+tags = ["wall"]

@@ -1,0 +1,15 @@
+type = "VRFW.Shop"
+read_order = "Equipment"
+schema = 2
+# Every row VictoryRoadDeluxe sells in the game's Kool Kit (Nagumo Branch),
+# in the order the items are read (owner 2026-12-06: shop rows live in the shop's file, never in what they sell).
+# Each classic equipment item is sold where its closest retail item is, at that item's price.
+
+[[edit]]
+id = "0x71F70D49"
+[[edit.entry]]  # as eq_sh1105201
+item = "VictoryRoadDeluxe.discipline_boots"
+costs = [{ currency = "tk_si000001", count = 5 }, { currency = "tk_si000002", count = 14 }]
+[[edit.entry]]  # as eq_sh1105001
+item = "VictoryRoadDeluxe.sunbeam_boots"
+costs = [{ currency = "tk_si000001", count = 6 }, { currency = "tk_si000004", count = 14 }]

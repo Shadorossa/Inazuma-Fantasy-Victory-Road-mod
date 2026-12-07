@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_413"  # index number 413, retail row c11500211
+template = "stan_proud"
+icon = "c11500211"
+row = "c91500211"
+voice = "none"
+
+[add.base_row]
+name_text = 0x7AB2BA51
+short_name_text = 0x7A861ADD
+upper_name_text = 0x4901A456
+model = "c11500211"
+description_text = 0x65A0FEFD
+
+[[add.cards]]
+id = "npc_faces_npc_face_413_card"
+from = "c05023690"
+rank = 3
+element = "mountain"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500211"  # npc_face_413
+hair = "#2E324A"
+face = "#D3A898"
+iris = ""
+skin = "#D3A898"
+zones = { face = "c11500211_face.png", hair = "c11500211_hair.png" }
+
+# Lorien Swain: own stats and own passive Swain's Watch (owner 2026-12-03): in his own half: the rival team's move speed -3 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_413"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_413_card"
+growth = "normal"
+stats = { kick = 300, control = 254, technique = 321, pressure = 228, physical = 147, intelligence = 273, agility = 145, freedom = 137 }  # own stats: the VRD stats of its template card c05023690 with its own shift (+8 pressure, +8 intelligence, -8 kick, -8 agility)
+
+[edit.passive]
+id = "swains_watch"
+name.en = "Swain's Watch"
+name.es = "Vigilia de Swain"
+name.fr = "Veille de Swain"
+name.de = "Swains Wacht"
+name.it = "Veglia di Swain"
+name.pt = "Vigília de Swain"
+name.ja = "スウェインの見張り"
+name.zh_hans = "斯韦恩的守望"
+name.zh_hant = "斯韋恩的守望"
+icon = "VictoryRoadDeluxe.passive_speed_rival_zone"
+when = "own_half"
+move_speed = "-3%"
+target = "opponents"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_413"
+tags = ["brain", "wall"]

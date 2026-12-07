@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Cadetes Espaciales (ie3_04, wiki taisen IE3 Onigawara Gengorou's route «Space Boys»; template tm_cro_legend_IE3_01)
+[[add]]
+based_on = "tm_cro_legend_IE3_01"
+level = 142
+series = "IE3"
+kit = { home = "IE2_geministorm", flip = true }  # Gemini Storm Kit worn with its away model: the closest Victory Road kit to the original Gemini Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "The Space Cadets", es = "Cadetes Espaciales", it = "Cadetti spaziali", ja = "スペースボーイズ" }
+short = { all = "The Space Cadets", es = "Cadetes Espaciales", it = "Cadetti spaziali", ja = "スペースボーイズ" }
+emblem = "VictoryRoadDeluxe.ie3_tournaments_m05"
+
+[[add.member]]
+player = "c02025910"  # Bob Jammen
+number = 1
+moves = { who00020 = 1, whk00280 = 1, whd00070 = 1, whk00240 = 1 }
+
+[[add.member]]
+player = "c02027490"  # Elata Mighty
+number = 2
+moves = { whd00290 = 1, who00430 = 1, whd00380 = 1 }
+
+[[add.member]]
+player = "c02027170"  # Carol Chanter
+number = 3
+moves = { whd00160 = 1, whd00140 = 1, who00330 = 1, who00570 = 1 }
+
+[[add.member]]
+player = "c02025080"  # Des Igner
+number = 4
+moves = { whd00220 = 1, whd00210 = 1, who00070 = 1, whd00380 = 1 }
+
+[[add.member]]
+player = "c02026500"  # Farris Stickman
+number = 5
+moves = { whd00360 = 1, whd00010 = 1, whd00630 = 1, whd00040 = 1 }
+
+[[add.member]]
+player = "c02025070"  # Laura Quilter
+number = 6
+moves = { who00240 = 1, who00250 = 1, whd00280 = 1, whd00670 = 1 }
+
+[[add.member]]
+player = "c02026010"  # Algy Kelp
+number = 7
+captain = true
+moves = { whs00460 = 1, whd00090 = 1, who00260 = 1, who00470 = 1 }
+
+[[add.member]]
+player = "c02026510"  # Tim Personator
+number = 8
+moves = { whs00230 = 1, whd00140 = 1, whd00220 = 1, whs00260 = 1 }
+
+[[add.member]]
+player = "c02026530"  # Ryan Haywood
+number = 9
+moves = { whd00160 = 1, whd00140 = 1, who00010 = 1, whs00820 = 1 }
+
+[[add.member]]
+player = "c02026660"  # Adelpha Lovelace
+number = 10
+moves = { whd00110 = 1, whd00470 = 1, who00220 = 1, whs01330 = 1 }
+
+[[add.member]]
+player = "c02026490"  # Cale Sticklin
+number = 11
+moves = { whd00090 = 1, who00320 = 1, whs00250 = 1, whd00590 = 1 }
+
+[[add.member]]
+player = "c02026630"  # Chip Spacek
+number = 12
+moves = { whk00410 = 1, who00260 = 1, whk00270 = 1, whk00060 = 1 }
+
+[[add.member]]
+player = "c02026560"  # Al Stringer
+number = 13
+moves = { whd00020 = 1, who00190 = 1, who00040 = 1, who00580 = 1 }
+
+[[add.member]]
+player = "c02026640"  # Mason Tirell
+number = 14
+moves = { whd00080 = 1, who00140 = 1, whd00090 = 1, whs01290 = 1 }
+
+[[add.member]]
+player = "c02026540"  # Osier Twining
+number = 15
+moves = { whd00030 = 1, whs00290 = 1, whd00210 = 1, whd00130 = 1 }
+
+[[add.member]]
+player = "c02026570"  # Bill Fierce
+number = 16
+moves = { whd00210 = 1, who00140 = 1, whd00410 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ie3_tournaments_m05"
+card_moves = 4

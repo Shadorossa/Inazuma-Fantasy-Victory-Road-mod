@@ -1,0 +1,103 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Linces (gx_03, 3DS team CF433A8F; template tm_cro_legend_GO3_01)
+[[add]]
+based_on = "tm_cro_legend_GO3_01"
+level = 95
+series = "GO3"
+kit = { home = "IE1_sengoku", flip = true }  # Shuriken Kit worn with its away model: the closest Victory Road kit to the original Inasena Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "The Bobcats", es = "Linces", ja = "ボブカッターズ" }
+short = { all = "The Bobcats", es = "Linces", ja = "ボブカッターズ" }
+emblem = "VictoryRoadDeluxe.gx_earth_space_m07"
+
+[[add.member]]
+player = "c05027780"  # Pam Duff
+number = 1
+moves = { whk00810 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04014610"  # Byrd Stryke
+number = 2
+moves = { who00710 = 1 }
+
+[[add.member]]
+player = "c05026930"  # Ori Gami
+number = 3
+moves = { who00140 = 1 }
+
+[[add.member]]
+player = "c04014890"  # Mick Sologee
+number = 4
+moves = { whd00770 = 1 }
+
+[[add.member]]
+player = "c04010300"  # Nieve Alba
+number = 15
+
+[[add.member]]
+player = "c04010090"  # Saskia Fresh
+number = 14
+moves = { who00320 = 1 }
+
+[[add.member]]
+player = "c04016180"  # Deliah Azel
+number = 5
+moves = { whs01560 = 1 }
+
+[[add.member]]
+player = "c05022870"  # Miehd
+number = 6
+moves = { who01070 = 1 }
+
+[[add.member]]
+player = "c02027660"  # Trixy Wonder
+number = 7
+
+[[add.member]]
+player = "c05027860"  # Gezun Dight
+number = 9
+moves = { whs01610 = 1 }
+
+[[add.member]]
+player = "c04012380"  # Aya Shadowe
+number = 10
+moves = { whs01610 = 1, who00930 = 1 }
+
+[[add.member]]
+player = "c05027130"  # Pyon Pyon
+number = 12
+moves = { whk00990 = 1, whk01070 = 1 }
+
+[[add.member]]
+player = "c04011200"  # Will Lusion
+number = 13
+moves = { whd00770 = 1 }
+
+[[add.member]]
+player = "c03036500"  # Snezhana White
+number = 16
+moves = { whs01490 = 1 }
+
+[[add.member]]
+player = "c04010890"  # Kitty Spinster
+number = 8
+moves = { whs00960 = 1 }
+
+[[add.member]]
+player = "c04015150"  # Anne Sestral
+number = 11
+moves = { whs01520 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "gx_earth_space_m07"
+card_moves = 4

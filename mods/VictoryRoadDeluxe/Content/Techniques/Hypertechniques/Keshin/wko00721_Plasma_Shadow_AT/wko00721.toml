@@ -1,0 +1,160 @@
+type = "VRFW.Menu.Loop"
+schema = 1
+
+# The four Plasma Shadows and the four Devoramentes share this one loop (owner 2026-12-06: «Los 4 sombras de plasma
+# deben usar la misma animación», «Devoramentes también debe usar la misma animación»): the Galaxy idle of k000720
+# (pack galaxy_k000720.g4pk from the shared defaults), no copy. The Plasma Shadow moves show four chara rows (AT
+# k000720, SH k000740, DF k000730, GK k000750) on the one mesh and skeleton chr/_keshin/k000720, and only AT's row
+# matched by model; Devoramentes shows me000010, whose skeleton holds 50 of k000720's 64 bones by name (its own extra
+# bones keep their rest) and plays the idle without deforming. The auras list sends all eight moves to it.
+[[add]]
+id = "k000720"
+model = "k000720"
+auras = [
+  "wko00721", "wks00720", "wkd00722", "wkk00723",
+  "wks_devoramentes_fw", "wko_devoramentes_mf", "wkd_devoramentes_df", "wkk_devoramentes_gk",
+]
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00720_1"
+kind = "armour"
+owner = 0xB1FFF314
+source = { spirit = "wko00721" }
+users = { characters = [0xB1FFF314] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00720"
+kind = "armour"
+owner = 0xC5ED45FA
+source = { spirit = "wko00721" }
+users = { cards = [0x6C194B88] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00721_1"
+kind = "armour"
+owner = 0x9AD2A0D7
+source = { spirit = "wko00721" }
+users = { characters = [0x9AD2A0D7] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00721"
+kind = "armour"
+owner = 0xEEC01639
+source = { spirit = "wko00721" }
+users = { cards = [0x4734184B] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00722_1"
+kind = "armour"
+owner = 0x04518D59
+source = { spirit = "wko00721" }
+users = { characters = [0x04518D59] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00722"
+kind = "armour"
+owner = 0x70433BB7
+source = { spirit = "wko00721" }
+users = { cards = [0xD9B735C5] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00723_1"
+kind = "armour"
+owner = 0x1D4ABC18
+source = { spirit = "wko00721" }
+users = { characters = [0x1D4ABC18] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00723"
+kind = "armour"
+owner = 0x69580AF6
+source = { spirit = "wko00721" }
+users = { cards = [0xC0AC0484] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00724_1"
+kind = "armour"
+owner = 0xA926A862
+source = { spirit = "wko00721" }
+users = { characters = [0xA926A862] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00724"
+kind = "armour"
+owner = 0xDD341E8C
+source = { spirit = "wko00721" }
+users = { cards = [0x74C010FE] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00725_1"
+kind = "armour"
+owner = 0x83C99196
+source = { spirit = "wko00721" }
+users = { characters = [0x83C99196] }
+
+[[add.embed]]
+type = "VRFW.Transform"
+read_order = "Spirit"
+schema = 2
+
+[[add.embed.add]]
+id = "wao00725"
+kind = "armour"
+owner = 0xF7DB2778
+source = { spirit = "wko00721" }
+users = { cards = [0x5E2F290A] }

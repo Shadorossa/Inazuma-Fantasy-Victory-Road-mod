@@ -1,0 +1,107 @@
+type = "VRFW.Game.Table"
+schema = 1
+# Night lighting of Cherry Blossom Kick (Hissatsu/cherry_blossom_kick.toml), cuts c0010 and c0020: Effects/cherry_blossom_kick.toml points
+# the event's light list at this folder.
+file = "data/common/event/ev60/ev60_88453/ev60_88453_moon_light/eventmap_fix_c0020.cfg.bin"
+
+[new]
+order = ["PROP_INFO_BGN", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_PARAM", "PROP_INFO_END"]
+
+[t2b]
+encoding = "shift-jis"
+strings = "separate"
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_INFO_BGN"
+at = 0
+values = ["CLightData"]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 0
+values = ["dofFocusFarZ", 9.200000762939453]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 1
+values = ["dofFocusIn", -1.2000000476837158]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 2
+values = ["dofFocusOut", 30.700000762939453]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 3
+values = ["dofBackStrength", 2.700000047683716]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 4
+values = ["dofFocusNearZ", -0.5]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 5
+values = ["dofFrontStrength", -0.4000000059604645]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 6
+values = ["charaLightDir", -0.25, 0.8, -0.5454356]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 7
+values = ["charaHighThreshold", 1.5]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 8
+values = ["charaShadowRate1", 0.6]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 9
+values = ["charaShadowRate2", 0.65]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 10
+values = ["occlusionParam", 0.25, 0.6500000357627869, 0.0, 0.0]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 11
+values = ["charaUnderRimRate", 0.85]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 12
+values = ["dofUseAutoFocus", 1]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 13
+values = ["mapAmbient", 0.12, 0.2, 0.45, 6.0]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 14
+values = ["charaAmbient", 0.62, 0.71, 0.9, 30.0]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 15
+values = ["charaShadowColor1", 0.43, 0.51, 0.67, 0.5]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_PARAM"
+at = 16
+values = ["charaShadowColor2", 0.28, 0.36, 0.54, 0.65]
+
+[[VRFW.Game.TableEntry]]
+id = "PROP_INFO_END"
+at = 0
+values = []

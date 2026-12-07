@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "berlinda_glitz"  # Berlinda Glitz
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+who00280 = 20  # Three-Legged Rush
+who00840 = 30  # Rising Dragon
+whd00430 = 38  # Body Shield
+
+[[edit.cards]]
+id = "c11701080"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 240, technique = 223, pressure = 171, physical = 236, intelligence = 196, agility = 186, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11701080"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Berlinda Glitz: Grand Gala Wall
+[[edit.embed.add]]
+id = "c11701080_grand_gala_wall"
+blocks = ["ievr_a_when_block_won_by_teammate", "ievr_a_by_wall", "ievr_a_stack_max3_0s_per_half", "ievr_a_tension_1", "ievr_a_card_c11701080"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11701080"
+passive = "c11701080_grand_gala_wall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11701080"
+passive = "signature_c11701080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11701080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Grand Gala Wall[C]\\nWhen a «Wall» teammate wins a block:\\nteam tension [CPASSIVE01]+1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Gran muralla de gala[C]\\nCuando un compañero «Muro» gana un bloqueo:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Grande Muraille de Gala[C]\\nQuand un coéquipier «Mur» remporte un blocage :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Große Gala-Mauer[C]\\nWenn ein «Mauer»-Mitspieler einen Block gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Grande Muraglia di Gala[C]\\nQuando un compagno «Muro» vince un blocco:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Grande Muralha de Gala[C]\\nQuando um colega «Muralha» ganha um bloqueio:\\ntensão do seu time [CPASSIVE01]+1[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]華麗なる大城壁[C]\\n「壁」の味方のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]盛装长城[C]\\n「铁壁」的队友拦截成功时：己方的士气[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]盛裝長城[C]\\n「鐵壁」的隊友攔截成功時：己方的士氣[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701080"
+hair = "#B7B4A5"
+face = "#B3775D"
+iris = "#13434D"
+skin = "#B3775D"

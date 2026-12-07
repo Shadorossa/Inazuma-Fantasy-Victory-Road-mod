@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "edton_prentt"  # Edton Prentt
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+who00790 = 20  # Criss-Cross
+who00520 = 38  # The Ikaros
+whd00200 = 38  # Mega Quake
+
+[[edit.cards]]
+id = "c11738020"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 243, technique = 224, pressure = 167, physical = 221, intelligence = 194, agility = 186, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11738020"
+tags = ["acrobat", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11738020_panel_crossing"
+blocks = ["ievr_a_count_fire_team_max3", "ievr_a_techniquepower_self_dribble_3", "ievr_a_card_c11738020"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11738020"
+passive = "c11738020_panel_crossing"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11738020"
+passive = "signature_c11738020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11738020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Panel Crossing[C]\\nPer Fire teammate on the pitch: [CPASSIVE01]dribble[C] power [CPASSIVE01]+3%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Cruce de viñetas[C]\\nPor cada compañero de fuego en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Croisement de cases[C]\\nPar coéquipier Feu sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Panel-Kreuzung[C]\\nPro Feuer-Mitspieler auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Incrocio di vignette[C]\\nPer ogni compagno Fuoco in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Cruzamento de Quadrinhos[C]\\nPor cada colega de Fogo em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]コマ割りクロス[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]分格交错[C]\\n场上每有1名火属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]分格交錯[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11738020"
+hair = "#59542A"
+face = "#FDC0A1"
+iris = "#22376E"
+skin = "#FDC0A1"

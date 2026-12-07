@@ -1,0 +1,59 @@
+type = "VRFW.Image"
+# The own plate and icon of the main menu's «Game modes» button (docs/framework/title-row.md): its own sprites of the title atlas title00_07, so the retail plate and icon other buttons still use stay untouched. The scene and the icon are frozen assets (`_frozen_assets.tsv` beside the files (family `game_modes_title`)).
+schema = 1
+atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_game_modes_tile"
+size = [1084, 160]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_game_modes_btn_base_off"
+size = [392, 160]
+recipe = "base_off"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_game_modes_btn_base_on"
+x = 396
+size = [392, 160]
+recipe = "base_on"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_game_modes_icon_btn"
+x = 792
+png = "icon.png"
+
+# the background: the retail gallery art cut to 392 x 160 (research/scripts/title_entry_art_build.py)
+[[VRFW.ImageRecipe]]
+id = "scene"
+png = "scene.png"
+
+# the retail tile shape (its alpha): btn_base01_off is a whole texture of title00_07.g4tx (392 x 160), not a sprite
+[[VRFW.ImageRecipe]]
+id = "shape"
+game = "dx11/menu/50_title/title00/title00_07/title00_07.g4tx"
+texture = "btn_base01_off"
+
+[[VRFW.ImageRecipe]]
+id = "off_rgb"
+from = "scene"
+ops = [{ op = "duotone", lo_pct = 1.0, hi_pct = 99.0, median = 0.5, blue = [30.0, 0.66], blue_max = 205.0, red = [2.0, -0.25, 0.0035], green = [0.0, 0.33, 0.002] }]
+
+[[VRFW.ImageRecipe]]
+id = "bright"
+from = "off_rgb"
+ops = [{ op = "affine", mul = [1.25, 1.25, 1.25], add = [0.0, 18.0, 40.0] }]
+
+[[VRFW.ImageRecipe]]
+id = "base_off"
+from = "off_rgb"
+ops = [{ op = "alpha_from", image = "shape" }]
+
+# retail _on look: the colour scene under a blue wash, heavier lower-left
+[[VRFW.ImageRecipe]]
+id = "base_on"
+from = "scene"
+ops = [
+    { op = "mix_gradient", image = "bright", weight = [0.6, -0.5, 0.25], clamp = [0.15, 0.7] },
+    { op = "alpha_from", image = "shape" },
+]

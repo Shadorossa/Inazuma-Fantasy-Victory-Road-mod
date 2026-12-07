@@ -1,0 +1,12 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Spirit"
+# The generic effect of a miximax (owner 2026-11-25; Hissatsu/generic_aura_effects.toml takes the game's away): while a
+# player is in his miximax form, his move speed rate (GetUnitMoveSpeedRate) x the tunable [config.generic_auras.miximax]
+# speed_mult (1.1), with or without the ball. Multiplicative with every other speed rate.
+schema = 1
+
+[[add]]
+id = "miximax_move_speed"
+on = "match:move_speed"
+when = { aura = ["miximax"] }
+do = { speed_mult = "${config.generic_auras.miximax.speed_mult}" }

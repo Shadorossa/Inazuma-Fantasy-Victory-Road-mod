@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "kean_aimes"  # Kean Aimes
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+whs01530 = 20  # Warhead
+who00300 = 30  # Double Touch
+whd00910 = 38  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c11140030"  # FW/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 292, control = 246, technique = 225, pressure = 189, physical = 215, intelligence = 204, agility = 188, freedom = 137 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11140030"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11140030_anchor_at_the_bow"
+blocks = ["ievr_b_zone_opponent_half", "ievr_b_techniquepower_self_long_shoot_10", "ievr_b_card_c11140030"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_zone"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11140030"
+passive = "c11140030_anchor_at_the_bow"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11140030"
+passive = "signature_c11140030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11140030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Anchor at the Bow[C]\\nIn the opponent's half: [CPASSIVE01]long shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Ancla en la proa[C]\\nEn campo rival: poder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Ancre à la proue[C]\\nDans le camp adverse :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Anker am Bug[C]\\nIn der gegnerischen Hälfte:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Ancora a prua[C]\\nNella metà campo avversaria:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Âncora na proa[C]\\nNo meio-campo adversário:\\npoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]船首の錨[C]\\n敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]船首之锚[C]\\n在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]船首之錨[C]\\n在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140030"
+hair = "#973449"
+face = "#FDC0A1"
+iris = "#997D72"
+skin = "#FDC0A1"

@@ -1,0 +1,31 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Arion Sherwind's Moment card (owner 2026-11-23, kept as a card of its own when the rarities went on 2026-11-28; no
+# rarity, no stat bonus): his moment with the fusion keshin Matei Gryphon (wks00300, ja 魔帝グリフォン, es «Grifo»). A
+# card of Arion himself (his base row, model, names and voice), added as a copy of his first card; his own stats are the ones
+# Content/Characters/Series/IEGO/ gives every card of him with the look's own shift, same total (owner 2026-12-03); its rarity is his first
+# card's. The Raimon GO kit is his era kit (Features/EraKits/era_kit_defaults.toml lists this card). A reward only:
+# the achievement «arion_moment_gryphon» (Content/Achievements/new_players.toml) signs it, once per save slot: one copy
+# only (a card the club holds counts as given). Its animated holographic card frame:
+# Content/Items/CardSkins/Cards/Styles/arion_gryphon_frame.toml.
+[[edit]]
+id = "c04000080"  # Arion Sherwind
+
+[[edit.cards]]
+id = "c04000080_moment_card"  # crc32("c04000080_moment_card")
+from = "c04000080"  # Arion's first card
+growth = "normal"
+stats = { kick = 274, control = 220, technique = 305, pressure = 200, physical = 189, intelligence = 211, agility = 182, freedom = 111 }  # own stats: Arion's VRD stats (IEGO/c04000080_Arion_Sherwind.toml), same total, with the look's own shift (+8 kick, +8 agility, -8 intelligence, -8 physical: the Gryphon breakaway)
+moves = [
+    { move = "whs01460", level = 1 },                     # Zephyr Shot (ja マッハウィンド, Mach Wind)
+    { move = "who00740", level = 1 },                     # Easy Breezy (ja そよかぜステップ, Soyokaze Step)
+    { move = "whd00780", level = 13 },                    # Cyclone Sprint (ja スパイラルドロー, Spiral Draw)
+    { move = "whs00030", level = 22 },                    # Fire Tornado (ja ファイアトルネード)
+    { move = "who01060", level = 30 },                    # Easy Breezy Kid (ja そよヤギステップ, Soyoyagi Step)
+    { move = "whs01700", level = 38 },                    # Triple Threat (ja エボリューション, Evolution)
+    { move = 0, level = 0 },                              # (empty)
+    { move = 0, level = 0 },                              # (empty)
+    { move = "wks00300", level = 43 },                    # Matei Gryphon, the keshin / Spirit slot
+  ]

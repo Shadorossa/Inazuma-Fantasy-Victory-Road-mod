@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "loge_colles"  # Loge Colles
+
+[edit.moves]
+whs02580 = 13  # Magic Amp
+who00990 = 37  # Bungee Ball Burst
+who00630 = 38  # Ultra Moon
+whs01350 = 53  # Dark Matter
+
+[[edit.cards]]
+id = "c06032910"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 230, technique = 192, pressure = 238, physical = 177, intelligence = 227, agility = 219, freedom = 170 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c06032910"
+tags = ["striker", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Loge Colles: Dark Matter
+[[edit.embed.add]]
+id = "c06032910_dark_matter"
+blocks = ["gx_ares_count_ixar_fleet_team_max3", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c06032910"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c06032910"
+passive = "c06032910_dark_matter"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c06032910"
+passive = "signature_c06032910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c06032910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dark Matter[C]\\nPer teammate from [CPASSIVE01]Ixar Fleet[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Materia oscura[C]\\nPor cada aliado de [CPASSIVE01]Flota Ixar[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Matière noire[C]\\nPar allié d'[CPASSIVE01]Armada Ixar[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Dunkle Materie[C]\\nPro Mitspieler von [CPASSIVE01]Ixar Fleet[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Materia oscura[C]\\nPer ogni alleato di [CPASSIVE01]Flotta Ixar[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Matéria escura[C]\\nPor cada aliado de [CPASSIVE01]Frota de Ixar[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]ダークマター[C]\\nピッチ上の[CPASSIVE01]イクサルフリート[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]暗物质[C]\\n场上每有1名[CPASSIVE01]伊库萨尔方舟[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]暗物質[C]\\n場上每有1名[CPASSIVE01]伊庫薩爾方舟[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032910"
+hair = "#7DA2CC"
+face = "#E8E6E7"
+iris = "#894382"
+skin = "#E8E6E7"

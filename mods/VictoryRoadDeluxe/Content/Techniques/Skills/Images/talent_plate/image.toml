@@ -1,0 +1,66 @@
+type = "VRFW.Image"
+read_order = "Talents"
+# The Talents' plates (owner 2026-11-25, TechniqueLooks/talents.toml): the game's purple plates turned dark matte purple
+# (saturate 0.55, dim 0.45: no glow, no new art) with the word SKILL in the power slot, as tall as the plate and cut by
+# its lower edge like the game's power digits, in a purple a little lighter than the plate (its colour is the `fill` of
+# the label recipes). skill_label.png is the word as a white glyph strip (Bahnschrift Bold Condensed, cap height 256 px,
+# alpha = coverage), the same in every language; each plate resizes it to the plate's height on screen.
+# Move row plate: cmd_base_sp05 (1056 x 152, its opaque body x 2..1028, y 16..120) is drawn at the same scale on both
+# axes, so the label keeps its shape. Detail card band: sp_base05 (1688 x 160, body x 4..1684, y 4..156) is drawn 0.887 as
+# wide as it is high on screen, so its label is 1.127 times wider in the picture.
+schema = 1
+
+[[VRFW.ImageRecipe]]
+id = "talent_row_base"
+game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
+sprite = "cmd_base_sp05"
+ops = [{ op = "saturate", factor = 0.55 }, { op = "dim", opacity = 0.45 }]
+
+[[VRFW.ImageRecipe]]
+id = "talent_row_label"
+png = "skill_label.png"
+ops = [{ op = "fill", rgb = [132, 96, 172] }, { op = "resize", size = [248, 104] }]
+
+# the plate's body: the label's lower part past the body's edge is cut here
+[[VRFW.ImageRecipe]]
+id = "talent_row_label_body"
+canvas = [1026, 104]
+ops = [{ op = "paste", image = "talent_row_label", at = [766, 8] }]
+
+[[VRFW.ImageRecipe]]
+id = "talent_row_plate"
+from = "talent_row_base"
+ops = [{ op = "paste", image = "talent_row_label_body", at = [2, 16] }]
+
+[[VRFW.ImageRecipe]]
+id = "talent_card_base"
+game = "#/menu/102_team/team02/team02_02/team02_02.g4tx"
+sprite = "sp_base05"
+ops = [{ op = "saturate", factor = 0.55 }, { op = "dim", opacity = 0.45 }]
+
+[[VRFW.ImageRecipe]]
+id = "talent_card_label"
+png = "skill_label.png"
+ops = [{ op = "fill", rgb = [132, 96, 172] }, { op = "resize", size = [408, 152] }]
+
+[[VRFW.ImageRecipe]]
+id = "talent_card_label_body"
+canvas = [1680, 152]
+ops = [{ op = "paste", image = "talent_card_label", at = [1247, 12] }]
+
+[[VRFW.ImageRecipe]]
+id = "talent_card_plate"
+from = "talent_card_base"
+ops = [{ op = "paste", image = "talent_card_label_body", at = [4, 4] }]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx"
+id = "victoryroaddeluxe_talent_row_plate"
+recipe = "talent_row_plate"
+size = [1056, 152]
+
+[[VRFW.ImageSprite]]
+atlas = "#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx"
+id = "victoryroaddeluxe_talent_card_plate"
+recipe = "talent_card_plate"
+size = [1688, 160]

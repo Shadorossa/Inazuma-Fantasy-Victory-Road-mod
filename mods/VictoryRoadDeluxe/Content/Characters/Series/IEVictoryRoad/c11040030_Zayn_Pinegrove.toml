@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11040030"  # Zayn Pinegrove
+
+[edit.moves]
+whd00500 = 20  # Whirlwind Force
+whs01000 = 30  # Whirlwind Drop
+whd00070 = 30  # Cyclone
+whd00700 = 38  # Dawnrise
+
+[[edit.cards]]
+id = "c11040030"  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 198, technique = 198, pressure = 225, physical = 257, intelligence = 275, agility = 186, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11040030"
+tags = ["speedster", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Zayn Pinegrove: Second Base Whirl
+[[edit.embed.add]]
+id = "c11040030_second_base_whirl"
+blocks = ["ievr_a_when_dash_by_teammate", "ievr_a_by_wind", "ievr_a_stack_max3_20s", "ievr_a_techniquepower_self_block_3", "ievr_a_card_c11040030"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11040030"
+passive = "c11040030_second_base_whirl"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_a_card_c11040030"
+passive = "signature_c11040030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11040030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Second Base Whirl[C]\\nWhen a Wind teammate sprints:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+3%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Remolino de segunda[C]\\nCuando un compañero de viento esprinta:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Tourbillon de Deuxième Base[C]\\nQuand un coéquipier Vent sprinte :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Wirbel der zweiten Base[C]\\nWenn ein Wind-Mitspieler sprintet:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Vortice di Seconda Base[C]\\nQuando un compagno Vento scatta:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Redemoinho da Segunda Base[C]\\nQuando um colega de Vento faz um sprint:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]セカンドの渦[C]\\n風属性の味方のダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]二垒旋涡[C]\\n风属性的队友冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]二壘漩渦[C]\\n風屬性的隊友衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040030"
+hair = "#4D5961"
+face = "#FFD5AF"
+iris = "#D9C795"
+skin = "#FFD5AF"

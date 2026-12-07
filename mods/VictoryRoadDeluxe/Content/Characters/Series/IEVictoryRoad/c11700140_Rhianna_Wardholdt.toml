@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rhianna_wardholdt"  # Rhianna Wardholdt
+
+[edit.moves]
+whd00360 = 1  # Super Sumo Stomp
+who00990 = 20  # Bungee Ball Burst
+who00800 = 30  # Ball Lightning
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c11700140"  # MF/GK · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 228, technique = 212, pressure = 186, physical = 212, intelligence = 194, agility = 192, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11700140"
+tags = ["veteran", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rhianna Wardholdt: Stand Uproar
+[[edit.embed.add]]
+id = "c11700140_stand_uproar"
+blocks = ["ievr_b_when_goal_by_team", "ievr_b_tension_3", "ievr_b_card_c11700140"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11700140"
+passive = "c11700140_stand_uproar"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11700140"
+passive = "signature_c11700140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11700140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Stand Uproar[C]\\nWhen his team scores: team tension [CPASSIVE01]+3[C]"
+description.es = "[CPASSIVE01]Alboroto de grada[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+3[C]"
+description.fr = "[CPASSIVE01]Tumulte en tribune[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+3[C]"
+description.de = "[CPASSIVE01]Tribünenlärm[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+3[C]"
+description.it = "[CPASSIVE01]Baccano in tribuna[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+3[C]"
+description.pt = "[CPASSIVE01]Alvoroço na bancada[C]\\nQuando o seu time marca: tensão do seu time [CPASSIVE01]+3[C]"
+description.ja = "[CPASSIVE01]スタンドの大騒ぎ[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
+description.zh_hans = "[CPASSIVE01]看台骚动[C]\\n己方进球时：己方的士气[CPASSIVE01]+3[C]"
+description.zh_hant = "[CPASSIVE01]看台騷動[C]\\n己方進球時：己方的士氣[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700140"
+hair = "#262A2E"
+face = "#FFDCC9"
+iris = "#485562"
+skin = "#FFDCC9"

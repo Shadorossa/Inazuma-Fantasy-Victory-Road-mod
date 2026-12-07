@@ -1,0 +1,67 @@
+type = "VRFW.Menu"
+# The main menu's «South Cirrus school» entry (docs/framework/title-row.md, docs/plans/mods/basicqol-school-hub.md):
+# the press asks the framework to walk into the school scene (CMND_VRFW_MENU_SCENE_WALK with the entry's key, which is
+# the scene's key VictoryRoadDeluxe.school_hub): the game resets straight to the title, which walks in at the place kept last
+# time (else at the main gate). Pressed on the main menu over the school, it walks again. Its order puts it right after
+# «Game modes» (250) and before Kizuna Station (300).
+# Locked for now (owner 2026-11-26: the school cannot be played yet): the button shows greyed and a press only buzzes and
+# says so. `state = "shown"` (or deleting the line) opens it again; everything else stays as it is.
+# It lives here, not in Modes/SouthCirrus/: the install leaves that folder out (tools/VictoryRoadDeluxe/_deploy.toml
+# [not_installed]) and the locked button must still show (2026-12-04: it was gone while it sat in the mode folder).
+schema = 2
+
+[[add]]
+host = "title_menu_2.upper"
+id = "school_hub"
+text = "VictoryRoadDeluxe.SchoolHub"
+icon = "title00_07:basicqol_school_hub_icon_btn"
+order = 260
+action = { command = "CMND_VRFW_MENU_SCENE_WALK" }
+state = "locked"
+
+[add.title]
+plate = ["basicqol_school_hub_btn_base_on", "basicqol_school_hub_btn_base_off"]
+flavor = "VictoryRoadDeluxe.SchoolHubFlavor"
+players = 1
+locked_text = "VictoryRoadDeluxe.SchoolHubLocked"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.SchoolHub"
+text.en = "South Cirrus school"
+text.es = "Instituto South Cirrus"
+text.fr = "Collège South Cirrus"
+text.de = "South-Cirrus-Schule"
+text.it = "Scuola South Cirrus"
+text.pt = "Escola South Cirrus"
+text.ja = "南雲原中"
+text.zh_hans = "南云原中学"
+text.zh_hant = "南雲原中學"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.SchoolHubFlavor"
+text.en = "Walk around your school with your avatar, your team and your club."
+text.es = "Pasea por tu instituto con tu avatar, tu equipo y tu club."
+text.fr = "Promène-toi dans ton collège avec ton avatar, ton équipe et ton club."
+text.de = "Lauf mit deinem Avatar, deinem Team und deinem Club durch deine Schule."
+text.it = "Passeggia per la tua scuola con il tuo avatar, la tua squadra e il tuo club."
+text.pt = "Passeie pela sua escola com o seu avatar, o seu time e o seu clube."
+text.ja = "アバターで学校を歩こう。チームやクラブの仲間もいるよ。"
+text.zh_hans = "用你的形象在学校里散步，你的队伍和俱乐部成员都在。"
+text.zh_hant = "用你的形象在學校裡散步，你的隊伍和俱樂部成員都在。"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.SchoolHubLocked"
+text.en = "The school is not open yet: it arrives with a later update."
+text.es = "El instituto aún no está abierto: llegará en una próxima actualización."
+text.fr = "Le collège n'est pas encore ouvert : il arrivera avec une prochaine mise à jour."
+text.de = "Die Schule ist noch nicht geöffnet: Sie kommt mit einem späteren Update."
+text.it = "La scuola non è ancora aperta: arriverà con un prossimo aggiornamento."
+text.pt = "A escola ainda não está aberta: chega numa próxima atualização."
+text.ja = "学校はまだ開いていません。今後のアップデートで登場します。"
+text.zh_hans = "学校尚未开放，将在之后的更新中推出。"
+text.zh_hant = "學校尚未開放，將在之後的更新中推出。"

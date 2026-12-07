@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "shah_lott"  # Shah Lott
+
+[edit.moves]
+whk01200 = 16  # Crocodile Crush
+whk00830 = 26  # Power Spike
+whk01220 = 28  # Menace Elbow
+whk01210 = 43  # Burnout Burst
+
+[[edit.cards]]
+id = "c04013570"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 162, control = 213, technique = 196, pressure = 205, physical = 220, intelligence = 194, agility = 227, freedom = 109 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04013570"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Shah Lott: Safe Between the Posts
+[[edit.embed.add]]
+id = "c04013570_safe_between_the_posts"
+blocks = ["go_when_keeper_save_by_self", "go_stack_max3_0s_per_half", "go_tension_2", "go_card_c04013570"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04013570"
+passive = "c04013570_safe_between_the_posts"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04013570"
+passive = "signature_c04013570"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04013570"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Safe Between the Posts[C]\\nOn making a save: team tension [CPASSIVE01]+2[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Seguridad bajo palos[C]\\nAl hacer una parada: tensión del equipo [CPASSIVE01]+2[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Sûreté sous les barres[C]\\nEn faisant un arrêt : tension de son équipe [CPASSIVE01]+2[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Sicherheit zwischen den Pfosten[C]\\nBei einer Parade: Spannung seines Teams [CPASSIVE01]+2[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Sicurezza tra i pali[C]\\nQuando fa una parata:\\ntensione della sua squadra [CPASSIVE01]+2[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Segurança debaixo das traves[C]\\nAo fazer uma defesa: tensão do seu time [CPASSIVE01]+2[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]ゴール前の安心感[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]门前稳固[C]\\n扑救成功时：己方的士气[CPASSIVE01]+2[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]門前穩固[C]\\n撲救成功時：己方的士氣[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013570"
+hair = "#F7E5CB"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

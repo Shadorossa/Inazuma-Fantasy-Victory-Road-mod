@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "heathcliff_humbold"  # Heathcliff Humbold
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+who00810 = 30  # Dance on Air
+who01030 = 38  # Sword of the King
+whs01210 = 38  # Unicorn Boost
+
+[[edit.cards]]
+id = "c11709010"  # MF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 235, technique = 227, pressure = 170, physical = 232, intelligence = 197, agility = 180, freedom = 140 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11709010"
+tags = ["beast", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Heathcliff Humbold: Heir's Pass
+[[edit.embed.add]]
+id = "c11709010_heir_s_pass"
+blocks = ["ievr_b_count_rugby_club_team_max3", "ievr_b_stat_self_physical_4", "ievr_b_card_c11709010"]
+icon = "VictoryRoadDeluxe.passive_physical_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11709010"
+passive = "c11709010_heir_s_pass"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11709010"
+passive = "signature_c11709010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11709010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Heir's Pass[C]\\nPer teammate from [CPASSIVE01]Rugby Club[C] on the pitch:\\nphysical [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Pase de heredero[C]\\nPor cada aliado de [CPASSIVE01]Club de rugby[C] en el campo:\\nfísico [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Passe de l'héritier[C]\\nPar allié de [CPASSIVE01]Club de rugby[C] sur le terrain :\\nphysique [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Pass des Erben[C]\\nPro Mitspieler von [CPASSIVE01]Rugby-Club[C] auf dem Platz:\\nPhysis [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Passaggio dell'erede[C]\\nPer ogni alleato di [CPASSIVE01]Club di rugby[C] in campo:\\nfisico [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Passe do herdeiro[C]\\nPor cada aliado de [CPASSIVE01]Clube de Rúgbi[C] em campo:\\nfísico [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]後継者のパス[C]\\nピッチ上の[CPASSIVE01]ラグビー部[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]继承者传球[C]\\n场上每有1名[CPASSIVE01]橄榄球社[C]的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]繼承者傳球[C]\\n場上每有1名[CPASSIVE01]橄欖球社[C]的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709010"
+hair = "#383838"
+face = "#B3705D"
+iris = "#8D8D53"
+skin = "#B3705D"

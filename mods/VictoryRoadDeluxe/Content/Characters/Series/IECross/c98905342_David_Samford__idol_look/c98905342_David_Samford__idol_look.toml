@@ -1,0 +1,132 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+# David Samford in his Idol look: the head, hair and face are a community model by astraprod (Models/c98905342), the body
+# is his own; the description is the game's own text of him with the model credit on a last line.
+[[add]]
+id = "david_samford_idol_look"  # David Samford (Idol look)
+template = "c01000310"
+order = 79
+description = { all = """
+A striker with a deadly shot arsenal and
+<FLC:YUTO>'s ever-reliable right hand.
+[Model by @astraprod]""", es = """
+Un delantero con un arsenal de disparos letales.
+La siempre fiable mano derecha de <FLC:YUTO>.
+[Model by @astraprod]""", fr = """
+Attaquant à la frappe très puissante.
+Toujours prêt à épauler son ami <FLC:YUTO>, dont il est le bras droit.
+[Model by @astraprod]""", de = """
+Ein Stürmer mit einem tödlichen Schussarsenal und
+<FLC:YUTO>s stets verlässliche rechte Hand.
+[Model by @astraprod]""", it = """
+Bomber letale dai tiri esplosivi,
+nonché fedele braccio destro di <FLC:YUTO>.
+[Model by @astraprod]""", pt = """
+Um atacante com um arsenal imbatível de chutes.
+Ele é a mão direita do <FLC:YUTO>.
+[Model by @astraprod]""", ja = """
+[強力/きょうりょく]なシュート[技/わざ]を[持/も]つストライカー。
+[帝国学園/ていこくがくえん]の[参謀役/さんぼうやく]として[鬼道/きどう]を[支/ささ]える。
+[Model by @astraprod]""", zh_hans = """
+拥有强力射门必杀技的前锋。
+以帝国学园参谋的身份辅佐着鬼道。
+[Model by @astraprod]""", zh_hant = """
+擁有強力射門必殺技的前鋒。
+以帝國學園參謀的身分，支持著鬼道。
+[Model by @astraprod]""" }
+team = "cross_belong_team"  # crc32("cross_belong_team")
+
+[add.base_row]
+team_2 = "royal_academy"  # Royal Academy (his team of origin)
+team_3 = "the_template_s_team_2"  # the template's team_2
+
+[add.new_model]
+from = "c01000310"  # model of c01000310
+order = 87
+[add.new_model.cells]
+head_mesh_path = "_face/90_CROSS/c98905342/c98905342.g4md"
+
+[[add.cards]]
+from = "c01000310"  # David Samford's first card (c01000310)
+order = 84
+element = "forest"
+position = "fw"
+sub_position = "mf"
+growth_pattern = 1
+offpitch_kit = "victoryroaddeluxe_uni_meina_maiden_outfit"  # the game's maid outfit (Meina Maiden's u11801090), his minifaces only
+
+[add.recruit]
+beside = "c01000310"
+
+# His minifaces wear the maid bust (retail uniform/u11801090_l.g4tx) over his own face icon (Face/); his 3D model keeps
+# his own clothes: the rule reads the card's off-pitch kit on the face icons only.
+[[add.embed]]
+type = "VRFW.Card.Look"
+schema = 1
+
+[[add.embed.add]]
+id = "david_samford_idol_look_maid_face"
+column = "offpitch_kit"
+on = ["face"]
+cards = ["c98905342_card"]
+priority = 20
+
+# Keys and zones from the model's own textures (research/scripts/mx_colors.py tests and constants).
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c98905342"  # david_samford_idol_look
+id = "0x92981562"
+hair = "#C9E5D7"
+face = "#C6A272"
+iris = "#BF5D36"
+skin = "#C6A272"
+zones = { face = "c98905342_face.png", hair = "c98905342_hair.png" }
+
+# David Samford (Idol look): Spotlight — with a Royal Academy teammate on the pitch: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.david_samford_idol_look"
+
+[[edit.cards]]
+id = "c98905342_card"
+growth = "normal"
+stats = { kick = 300, control = 251, technique = 256, pressure = 203, physical = 130, intelligence = 211, agility = 169, freedom = 140 }  # own stats: David Samford's VRD stats (c01000310, total 1804) with the look's flavour: +8 kick, +8 technique, -8 pressure, -8 intelligence (the idol on stage)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "spotlight"
+name.en = "Spotlight"
+name.es = "Foco del escenario"
+name.fr = "Sous les projecteurs"
+name.de = "Rampenlicht"
+name.it = "Sotto i riflettori"
+name.pt = "Ribalta"
+name.ja = "スポットライト"
+name.zh_hans = "聚光灯"
+name.zh_hant = "聚光燈"
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+when = "with:VictoryRoadDeluxe.royal_academy"
+shot_power = "+6%"
+names."VictoryRoadDeluxe.royal_academy".en = "Royal Academy"
+names."VictoryRoadDeluxe.royal_academy".es = "de |Royal Academy"
+names."VictoryRoadDeluxe.royal_academy".fr = "de |Royal Academy"
+names."VictoryRoadDeluxe.royal_academy".de = "Royal Academy"
+names."VictoryRoadDeluxe.royal_academy".it = "della |Royal Academy"
+names."VictoryRoadDeluxe.royal_academy".pt = "do |Instituto Imperial"
+names."VictoryRoadDeluxe.royal_academy".ja = "帝国学園"
+names."VictoryRoadDeluxe.royal_academy".zh_hans = "帝国"
+names."VictoryRoadDeluxe.royal_academy".zh_hant = "帝國"
+
+# archetype tags: David Samford's (the same person)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.david_samford_idol_look"
+tags = ["striker"]

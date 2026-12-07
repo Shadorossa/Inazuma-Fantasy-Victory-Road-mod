@@ -1,0 +1,65 @@
+type = "VRFW.Menu.ThemeRule"
+read_order = "Equipment"
+# The equipment item card's rules for the framework's dark theme (merged into every theme with id "dark").
+schema = 1
+theme = "dark"
+# The card's own atlas (Images/ItemCard) lies in the team folder, so the theme is told to recolour it explicitly.
+include = ["dx11/menu/102_team/team05/victoryroaddeluxe_item_card"]
+
+# The element badges, lit and off, keep their colours in every theme (owner 2026-11-30: element textures take no theme).
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_el*"
+class = "keep"
+file = "victoryroaddeluxe_item_card/"
+
+# The light chips and off badges are plates: they take the theme's card colour and their ink the theme's text colour.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_chip_off"
+class = "surface"
+file = "victoryroaddeluxe_item_card/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_pos*_off"
+class = "surface"
+file = "victoryroaddeluxe_item_card/"
+
+# The blue chip follows the player's accent colour.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_chip_blue"
+class = "accent"
+file = "victoryroaddeluxe_item_card/"
+
+# The dark section glyphs are line art: they take the theme's text colour (the card's own light copies stay).
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_bond"
+class = "ink"
+file = "victoryroaddeluxe_item_card/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_emblem"
+class = "ink"
+file = "victoryroaddeluxe_item_card/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_equip"
+class = "ink"
+file = "victoryroaddeluxe_item_card/"
+
+# The green chip, the raise and lower marks, the piece bars and the stat icons keep their meaning colours.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_chip_green"
+class = "keep"
+file = "victoryroaddeluxe_item_card/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_row_*"
+class = "keep"
+file = "victoryroaddeluxe_item_card/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_bar_on"
+class = "keep"
+file = "victoryroaddeluxe_item_card/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_bar_white"
+class = "keep"
+file = "victoryroaddeluxe_item_card/"
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_item_card_stat*"
+class = "keep"
+file = "victoryroaddeluxe_item_card/"

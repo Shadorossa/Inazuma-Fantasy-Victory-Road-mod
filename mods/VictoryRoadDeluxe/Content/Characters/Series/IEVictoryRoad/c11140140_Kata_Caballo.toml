@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "kata_caballo"  # Kata Caballo
+
+[edit.moves]
+whk00210 = 13  # Blazing Knuckle
+whk00570 = 20  # Flash Upper
+whk00640 = 30  # Capoeira Grab
+whk00810 = 38  # Somersault Stamp
+
+[[edit.cards]]
+id = "c11140140"  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 213, control = 201, technique = 188, pressure = 197, physical = 258, intelligence = 193, agility = 247, freedom = 147 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11140140"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kata Caballo: Coral Recharge
+[[edit.embed.add]]
+id = "c11140140_coral_recharge"
+blocks = ["ievr_b_recasttime_team_minus3", "ievr_b_card_c11140140"]
+icon = "VictoryRoadDeluxe.passive_recast_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11140140"
+passive = "c11140140_coral_recharge"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11140140"
+passive = "signature_c11140140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11140140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Coral Recharge[C]\\nRecast time [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Recarga coral[C]\\nTiempo de recarga [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Recharge de corail[C]\\nTemps de recharge [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Korallenaufladung[C]\\nAbklingzeit [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ricarica di corallo[C]\\nTempo di ricarica [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Recarga de coral[C]\\nTempo de recarga [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]珊瑚のリチャージ[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]珊瑚充能[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]珊瑚充能[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140140"
+hair = "#2A4771"
+face = "#EAB39E"
+iris = "#65818C"
+skin = "#EAB39E"

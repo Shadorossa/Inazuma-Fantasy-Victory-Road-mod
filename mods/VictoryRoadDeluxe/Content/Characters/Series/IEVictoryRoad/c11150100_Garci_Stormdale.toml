@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "garci_stormdale"  # Garci Stormdale
+
+[edit.moves]
+whk00010 = 13  # God Hand
+whk00170 = 20  # Gigant Wall
+whk00550 = 30  # God Catch
+whk01090 = 30  # Double God Hand
+
+[[edit.cards]]
+id = "c11150100"  # GK/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 235, control = 201, technique = 194, pressure = 242, physical = 266, intelligence = 238, agility = 244, freedom = 144 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11150100"
+tags = ["divine", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11150100_defend_the_score"
+blocks = ["ievr_b_score_leading", "ievr_b_techniquepower_team_block_2", "ievr_b_card_c11150100"]
+icon = "VictoryRoadDeluxe.passive_block_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11150100"
+passive = "c11150100_defend_the_score"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11150100"
+passive = "signature_c11150100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11150100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Defend the Score[C]\\nWhen winning: [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Defender el marcador[C]\\nSi va ganando:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Défendre le score[C]\\nSi son équipe mène :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Den Spielstand verteidigen[C]\\nBei Führung: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Difendere il risultato[C]\\nSe è in vantaggio:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Defender o marcador[C]\\nSe estiver ganhando:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]スコアを守れ[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]守住比分[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]守住比分[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150100"
+hair = "#173945"
+face = "#D3A898"
+iris = "#8B9266"
+skin = "#D3A898"

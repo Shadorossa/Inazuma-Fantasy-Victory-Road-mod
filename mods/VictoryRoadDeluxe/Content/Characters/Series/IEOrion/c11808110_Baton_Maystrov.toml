@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "baton_maystrov"  # Baton Maystrov
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whs03150 = 30  # Regal Eagle
+whd00400 = 30  # No Escape
+whs03120 = 38  # One for All
+
+[[edit.cards]]
+id = "c11808110"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 227, technique = 188, pressure = 178, physical = 177, intelligence = 184, agility = 194, freedom = 142 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11808110"
+tags = ["noble", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11808110_maestro_s_baton"
+blocks = ["orion_other_tensioncost_team_minus6_pitch_perfectionists", "orion_other_card_c11808110"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11808110"
+passive = "c11808110_maestro_s_baton"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "orion_other_tensioncost_team_minus6_pitch_perfectionists"
+percent = -6
+target = "team"
+trait = "orion_other_trait_pitch_perfectionists"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c11808110"
+passive = "signature_c11808110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11808110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Maestro's Baton[C]\\nTension cost [CPASSIVE01]-6%[C]\\nfor every teammate from [CPASSIVE01]Pitch Perfectionists[C]"
+description.es = "[CPASSIVE01]Batuta del maestro[C]\\nCoste de tensión [CPASSIVE01]-6 %[C]\\npara cada aliado de [CPASSIVE01]Chispas Perfectas[C]"
+description.fr = "[CPASSIVE01]Baguette du maestro[C]\\nCoût de tension [CPASSIVE01]-6 %[C]\\npour chaque allié de [CPASSIVE01]Perfect Spark[C]"
+description.de = "[CPASSIVE01]Taktstock des Maestros[C]\\nSpannungskosten [CPASSIVE01]-6 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Pitch Perfectionists[C]"
+description.it = "[CPASSIVE01]Bacchetta del maestro[C]\\nCosto tensione [CPASSIVE01]-6%[C]\\nper ogni alleato di [CPASSIVE01]Scintilla Perfetta[C]"
+description.pt = "[CPASSIVE01]Batuta do maestro[C]\\nCusto de tensão [CPASSIVE01]-6%[C]\\npara cada aliado de [CPASSIVE01]Centelha Consagrada[C]"
+description.ja = "[CPASSIVE01]マエストロのタクト[C]\\n[CPASSIVE01]パーフェクトスパーク[C]の味方全員のテンション消費[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]大师的指挥棒[C]\\n所有[CPASSIVE01]完美火花[C]的队友的士气消耗[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]大師的指揮棒[C]\\n所有[CPASSIVE01]完美火花[C]的隊友的士氣消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808110"
+hair = "#FEF7DB"
+face = "#FFC9A3"
+iris = "#000000"
+skin = "#FFC9A3"

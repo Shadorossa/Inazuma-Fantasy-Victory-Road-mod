@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11210110"  # Eon McKeane
+
+[edit.moves]
+who00980 = 13  # Eye of the Storm
+whs01970 = 20  # Plasma Ball
+whs02230 = 30  # Shell Burst
+whd00900 = 38  # Mystic Mist
+
+[[edit.cards]]
+id = "c11210110"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 263, control = 247, technique = 273, pressure = 194, physical = 203, intelligence = 240, agility = 182, freedom = 139 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11210110"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Eon McKeane: Pass to the Feet
+[[edit.embed.add]]
+id = "c11210110_pass_to_the_feet"
+blocks = ["ievr_b_stat_team_control_3", "ievr_b_card_c11210110"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11210110"
+passive = "c11210110_pass_to_the_feet"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ievr_b_card_c11210110"
+passive = "signature_c11210110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11210110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pass to the Feet[C]\\nControl [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Pase al pie[C]\\nControl [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Passe dans les pieds[C]\\nContrôle [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Pass in den Fuß[C]\\nKontrolle [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Passaggio sui piedi[C]\\nControllo [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Passe ao pé[C]\\nControle [CPASSIVE01]+3%[C] para todo o time"
+description.ja = "[CPASSIVE01]足元へのパス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]传到脚下[C]\\n全队控球[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]傳到腳下[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210110"
+hair = "#AF443A"
+face = "#F6C3AE"
+iris = "#68515B"
+skin = "#F6C3AE"

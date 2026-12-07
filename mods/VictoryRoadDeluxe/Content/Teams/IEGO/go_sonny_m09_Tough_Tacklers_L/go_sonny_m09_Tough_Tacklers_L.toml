@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Tijeretas L (go_07, 3DS team 65BE6380; template tm_cro_legend_GO1_01)
+[[add]]
+based_on = "tm_cro_legend_GO1_01"
+level = 76
+series = "GO1"
+kit = "IE3_red_matador"  # Red Matador Kit: the closest Victory Road kit to the original Kaminari Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Tough Tacklers L", es = "Tijeretas L", ja = "ストライカーズＳ" }
+short = { all = "Tough Tacklers L", es = "Tijeretas L", ja = "ストライカーズＳ" }
+emblem = "VictoryRoadDeluxe.go_sonny_m09"
+
+[[add.member]]
+player = "c04000710"  # Frank Lyn
+number = 1
+moves = { whs01560 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04004280"  # Warren Cool
+number = 2
+moves = { whs01520 = 1 }
+
+[[add.member]]
+player = "c04002300"  # Langford Ash
+number = 3
+moves = { whs01650 = 1, who00780 = 1, whs01500 = 1 }
+
+[[add.member]]
+player = "c04002330"  # Bradford Ash
+number = 4
+moves = { whs01550 = 1, whs01490 = 1, who00840 = 1 }
+
+[[add.member]]
+player = "c04003100"  # Coeus Heavens
+number = 5
+moves = { whs01540 = 1, who00870 = 1 }
+
+[[add.member]]
+player = "c04003340"  # Geert Vandevijf
+number = 6
+moves = { whs00510 = 1, whs01620 = 1 }
+
+[[add.member]]
+player = "c04003900"  # Bobine Apples
+number = 7
+moves = { whs00400 = 1, whd00850 = 1 }
+
+[[add.member]]
+player = "c04004160"  # Tarquin Orchards
+number = 8
+moves = { whs01610 = 1, whs01640 = 1, whd00800 = 1 }
+
+[[add.member]]
+player = "c04010010"  # Icarus Damselfly
+number = 9
+moves = { whs01610 = 1, whs01520 = 1, whs01510 = 1 }
+
+[[add.member]]
+player = "c04010360"  # Harriet Bunne
+number = 10
+moves = { whs01610 = 1, who00040 = 1, whs00030 = 1 }
+
+[[add.member]]
+player = "c04012650"  # Alan McCallum
+number = 11
+moves = { who00720 = 1, who00690 = 1, whs00510 = 1 }
+
+[[add.member]]
+player = "c04013180"  # Leon Proudler
+number = 12
+moves = { who00670 = 1, who00720 = 1, whs00510 = 1 }
+
+[[add.member]]
+player = "c04013220"  # Brane Friese
+number = 13
+moves = { who00730 = 1, whs01530 = 1 }
+
+[[add.member]]
+player = "c04013690"  # Bea Jou
+number = 14
+moves = { whs01640 = 1, whs01650 = 1 }
+
+[[add.member]]
+player = "c11902320"  # Suzette Hartland
+number = 15
+moves = { whs01570 = 1, who00830 = 1 }
+
+[[add.member]]
+player = "c03033660"  # Mystral Callous
+number = 16
+moves = { whs01470 = 1, whs01580 = 1, whs01620 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_sonny_m09"
+card_moves = 4

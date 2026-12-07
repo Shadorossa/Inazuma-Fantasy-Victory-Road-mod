@@ -1,0 +1,20 @@
+type = "VRFW.Game.SpriteRedirect"
+schema = 1
+# The name band of every hyper-technique card with both ends rounded (image.toml beside it; owner 2026-12-06: «El borde
+# redondo no solo tiene que tenerlo la tarjeta del keshin, si no todas las de hypertécnicas»): every aura card of
+# team00_30, whatever band its fill sets (element bands fs / fsa, soul, mixi, mode, power, kizuna). On «Habilidades» the
+# band floats above the card on the tabs with a model (graft victoryroaddeluxe_keshin_skill_model [card.banner]); the
+# same layers on other screens get the rounded band too (a redirect is by layer).
+
+[[add]]
+id = "aura_banner"
+atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx"
+own_atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_aura_banner.g4tx"
+layers = ["team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info",
+  "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info",
+  "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"]
+sprites = ["fs_base01", "fs_base02", "fs_base03", "fs_base04", "fs_base05", "fsa_base01", "fsa_base02", "fsa_base03",
+  "fsa_base04", "fsa_base05", "soul_base01", "soul_base02", "soul_base03", "soul_base04", "soul_base05",
+  "mixi_base01", "mixi_base02", "mixi_base03", "mixi_base04", "mixi_base05", "mode_base01", "mode_base02",
+  "mode_base03", "mode_base04", "mode_base05", "power_base01", "power_base02", "power_base03", "power_base04",
+  "power_base05", "kizuna_base01", "kizuna_base02", "kizuna_base03", "kizuna_base04", "kizuna_base05"]

@@ -1,0 +1,125 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+[[add]]
+id = "ct_wk_ayashii_yatsura_b"
+based_on = "tm_cro_ie2_2020"
+kit = "rt_slot_5v5_t1_kit"
+level = 46
+series = "IE2"
+roster = "exact"
+name = { all = "Strange Guys B", es = "Sospechosos B", ja = "あやしいやつらＢ" }
+short = { all = "Strange Guys B", es = "Sospechosos B", ja = "あやしいやつらＢ" }
+emblem = "VictoryRoadDeluxe.ct_wk_ayashii_yatsura_b"
+
+[[add.member]]  # Galac = Chip Spacek (GK)
+card = "c02026630"
+number = 1
+
+[[add.member]]  # Hayashi = Guy Kogan (DF)
+card = "c02027180"
+number = 2
+
+[[add.member]]  # Kaotetsu = Alex Dauger (DF)
+card = "c02029090"
+number = 3
+captain = true
+
+[[add.member]]  # Pierroth = Skeet Blaston (MF)
+card = "c02027080"
+number = 4
+
+[[add.member]]  # Jet = Algy Kelp (MF)
+card = "c02026010"
+number = 5
+
+[[add.member]]  # Genji = Candice Mell (MF)
+card = "c02029080"
+number = 6
+
+[[add.member]]  # Nozack = Farris Stickman (DF)
+card = "c02026500"
+number = 7
+
+[[add.member]]  # Emoto = Junior Gambit (MF)
+card = "c02025460"
+number = 8
+
+[[add.member]]  # Abeshima = Harpo Kendrick (FW)
+card = "c02028900"
+number = 9
+
+[[add.member]]  # Devil = Jon Izumo (FW)
+card = "c02028360"
+number = 10
+
+[[add.member]]  # Yoshikuni = Shay Diebold (FW)
+card = "c02027920"
+number = 11
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_ayashii_yatsura_b"
+card_moves = 4
+
+# Variant ie2_rika_u03 of this team (joined from ie2_rika_u03_Strange_Guys_B.toml, 2026-11-29)
+# u03: DS PracticeGame2B record 392 «Sospechosos B» Lv 0 (no fixed level: the wiki's)
+[[add]]
+id = "ie2_rika_u03"
+based_on = "VictoryRoadDeluxe.ct_wk_ayashii_yatsura_b"
+series = "IE2"
+same_as = "VictoryRoadDeluxe.ct_wk_ayashii_yatsura_b"
+key = "evt_te_066103"
+
+[[edit]]
+id = "ie2_rika_u03"
+
+[[edit.member]]
+patch = true
+moves = { whk00050 = 53, whd00130 = 63, whk00270 = 77, whk00060 = 91 }  # Warp Space, Spinning Cut, Aurora Curtain, Counter Strike
+
+[[edit.member]]
+patch = true
+moves = { whs00090 = 51, whd00240 = 63, whd00070 = 80, whd00390 = 96 }  # Phantom Shot, Land of Ice, Cyclone, Double Cyclone
+
+[[edit.member]]
+patch = true
+moves = { whd00320 = 54, whd00040 = 64, who00220 = 78, whd00230 = 91 }  # Supreme Spin, Earthquake, Dash Storm, Shooting Star
+
+[[edit.member]]
+patch = true
+moves = { who00090 = 49, who00040 = 60, whd00330 = 73, whs00100 = 86 }  # Rodeo Clown, Illusory Ball, Fake Bomber, Hawk Shot
+
+[[edit.member]]
+patch = true
+moves = { whs00550 = 61, who00140 = 65, who00260 = 73, whd00090 = 80 }  # Gyro Head, Bewildered, Invisible Fake, Shadow Stitch
+
+[[edit.member]]
+patch = true
+moves = { whs00150 = 50, whs00550 = 59, who00230 = 71, whs00430 = 78 }  # Rolling Kick, Gyro Head, Moonsault, Dark Tornado
+
+[[edit.member]]
+patch = true
+moves = { whd00100 = 48, whd00010 = 68, who00140 = 76, whd00040 = 83 }  # Sumo Stomp, The Wall, Bewildered, Earthquake
+
+[[edit.member]]
+patch = true
+moves = { whd00150 = 53, who00080 = 61, whd00210 = 65, whd00090 = 73 }  # Ghost Pull, Zigzag Spark, Blade Attack, Shadow Stitch
+
+[[edit.member]]
+patch = true
+moves = { whs00170 = 58, who00210 = 69, who00260 = 82, whs00890 = 91 }  # Dynamite Shot, Foul Offence, Invisible Fake, Assault Shot
+
+[[edit.member]]
+patch = true
+moves = { whs00200 = 63, whs00430 = 74, who00080 = 79 }  # Freeze Shot, Dark Tornado, Zigzag Spark
+
+[[edit.member]]
+patch = true
+moves = { whs00220 = 54, who00160 = 65, whs00210 = 75, whs00160 = 92 }  # Teleport Shot, Afterimage, Cross Drive, Clone Shot

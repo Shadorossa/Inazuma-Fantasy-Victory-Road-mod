@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "leon_griffin"  # Leon Griffin
+
+[edit.moves]
+who00960 = 14  # Guided Collide
+who01210 = 21  # Major Miner
+whs02500 = 48  # Tusk Force
+whs01960 = 55  # Jurassic Jaws
+
+[[edit.cards]]
+id = "c04010480"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 251, technique = 143, pressure = 248, physical = 147, intelligence = 234, agility = 161, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04010480"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Leon Griffin: Fire Finisher
+[[edit.embed.add]]
+id = "c04010480_fire_finisher"
+blocks = ["go_techniquepower_team_shoot_3_fire_fw", "go_card_c04010480"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04010480"
+passive = "c04010480_fire_finisher"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04010480"
+passive = "signature_c04010480"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04010480"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fire Finisher[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+3%[C] for every Fire FW teammate"
+description.es = "[CPASSIVE01]Rematador de Fuego[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C]\\npara cada compañero delantero de fuego"
+description.fr = "[CPASSIVE01]Finisseur de Feu[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C]\\npour chaque coéquipier attaquant Feu"
+description.de = "[CPASSIVE01]Feuer-Vollstrecker[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C]\\nfür jeden Feuer-Stürmer-Mitspieler"
+description.it = "[CPASSIVE01]Finalizzatore di Fuoco[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C]\\nper ogni compagno attaccante Fuoco"
+description.pt = "[CPASSIVE01]Finalizador de Fogo[C]\\nPoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C]\\npara cada colega atacante de Fogo"
+description.ja = "[CPASSIVE01]火のストライカー[C]\\n火属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]火之射手[C]\\n所有火属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]火之射手[C]\\n所有火屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010480"
+hair = "#EAD668"
+face = "#E4A363"
+iris = "#977D39"
+skin = "#E4A363"

@@ -1,0 +1,47 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Tornado marrón / Brown Tornado (owner 2026-11-23, by LegendaryAd, from the community mod NeuvasTecnicas): a shot move on
+# whs00430 (the author's latest version, with Gran Tornado's opening ev60_03020: the older one is not ported), so its power, TP, recast, growth and category are its base's; its cut-in is a copy of the base's event
+# with the effects of Effects/brown_tornado.toml. Nobody learns it: its manual is sold in the Special Moves shop
+# (Items/Shops/new_techniques.toml). Docs: docs/plans/mods/victoryroaddeluxe-hissatsu-port.md (New techniques, 2026-11-23).
+
+[[add]]
+id = "brown_tornado"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "whs00430"
+manual = true
+element = "mountain"
+name.en = "Brown Tornado"
+name.es = "Tornado marrón"
+name.fr = "Tornade brune"
+name.de = "Brauner Tornado"
+name.it = "Tornado marrone"
+name.pt = "Tornado Marrom"
+name.ja = "ブラウントルネード"
+name.zh_hans = "褐色龙卷风"
+name.zh_hant = "褐色龍捲風"
+description.en = "Leap into an earthen tornado\nand hammer the ball down with brown fire."
+description.es = "Salta dentro de un tornado de tierra\ny remata con fuego marrón."
+description.fr = "Saute dans une tornade de terre\net frappe d'un feu brun."
+description.de = "Spring in einen Erdtornado\nund schieß mit braunem Feuer."
+description.it = "Salta in un tornado di terra\ne colpisci con fuoco marrone."
+description.pt = "Salte para dentro de um tornado de terra\ne chute com fogo marrom."
+description.ja = "大地の竜巻に飛び込み\n茶色の炎でボールを叩き込む！"
+description.zh_hans = "跃入大地龙卷风，\n以褐色火焰猛击足球。"
+description.zh_hant = "躍入大地龍捲風，\n以褐色火焰猛擊足球。"
+
+[add.animation]
+telop = "brown_tornado"
+sound_cue = "ev60_83884_me"  # its opening's sounds, then the base's (Sounds/brown_tornado.toml)
+clips = [
+  { actor = "s00", cut = "c0010", fit = "hold", source = { actor = "s00", cut = "c0010", event = "ev60_00430" }, warp = [[0, 0], [61, 88]] },
+]
+cuts = [
+  { cut = "c0100", frames = [0, 106], from_event = "ev60_03020", slot = "c0010", whole = true },
+  { cut = "c0200", frames = [0, 44], from_event = "ev60_03020", slot = "c0010", whole = true },
+  "c0020",
+  "c0030",
+  "c0040",
+]
+from = "ev60_00430"
+id = "ev60_83884"

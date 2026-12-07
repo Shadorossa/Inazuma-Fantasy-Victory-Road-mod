@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "chomo_ba"  # Chomo Ba
+
+[edit.moves]
+who00300 = 14  # Double Touch
+whs00790 = 31  # Atomic Flare
+who00990 = 54  # Bungee Ball Burst
+who01050 = 56  # In-Line Stampede
+
+[[edit.cards]]
+id = "c05027530"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 270, technique = 309, pressure = 193, physical = 186, intelligence = 266, agility = 157, freedom = 115 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05027530"
+tags = ["beast", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c05027530_high_line_ii"
+blocks = ["cs_zone_own_half", "cs_stat_team_pressure_2", "cs_card_c05027530"]
+icon = "VictoryRoadDeluxe.passive_pressure_team_zone"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05027530"
+passive = "c05027530_high_line_ii"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05027530"
+passive = "signature_c05027530"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05027530"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]High Line II[C]\\nIn his own half: pressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Línea adelantada II[C]\\nEn su campo: presión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Ligne avancée II[C]\\nDans son camp : pression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Hohe Linie II[C]\\nIn der eigenen Hälfte:\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Linea alta II[C]\\nNella propria metà campo:\\npressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Linha adiantada II[C]\\nNo seu meio-campo: pressão [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]高いライン II[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]高位防线 II[C]\\n在己方半场：全队逼抢[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]高位防線 II[C]\\n在己方半場：全隊逼搶[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027530"
+hair = "#875556"
+face = "#C9966B"
+iris = "#4B72A9"
+skin = "#C9966B"

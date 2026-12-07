@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "korin_maebayashi"  # Korin Maebayashi
+
+[edit.moves]
+whs02050 = 5  # Matchlock Bullet
+who01010 = 38  # Swallow Counter
+whs01500 = 45  # Katana Kick
+whs02220 = 57  # Chrysanthemum Katana
+
+[[edit.cards]]
+id = "c05021110"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 254, technique = 235, pressure = 192, physical = 180, intelligence = 208, agility = 194, freedom = 178 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c05021110"
+tags = ["striker", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Korin Maebayashi: Chrysanthemum Katana
+[[edit.embed.add]]
+id = "c05021110_chrysanthemum_katana"
+blocks = ["cs_half_2", "cs_move_whs02220_whs01500", "cs_techniquepower_self_12", "cs_card_c05021110"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_half"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c05021110"
+passive = "c05021110_chrysanthemum_katana"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "cs_move_whs02220_whs01500"
+moves = ["whs02220", "whs01500"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "cs_card_c05021110"
+passive = "signature_c05021110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c05021110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Chrysanthemum Katana[C]\\nIn the second half:\\npower of [CR]Chrysanthemum Katana[C] and [CR]Katana Kick[C] [CPASSIVE01]+12%[C]"
+description.es = "[CPASSIVE01]Katana de crisantemo[C]\\nEn la segunda parte:\\npoder de [CR]Katana crisantemo[C] y [CR]Chut ancestral[C] [CPASSIVE01]+12 %[C]"
+description.fr = "[CPASSIVE01]Katana du chrysanthème[C]\\nEn seconde mi-temps :\\npuissance de [CR]Katana chrysanthème[C] et [CR]Tir katana ancestral[C] [CPASSIVE01]+12 %[C]"
+description.de = "[CPASSIVE01]Chrysanthemen-Katana[C]\\nIn der zweiten Halbzeit:\\nStärke von [CR]Chrysanthemenklinge[C] und [CR]Katana-Kick[C] [CPASSIVE01]+12 %[C]"
+description.it = "[CPASSIVE01]Katana del crisantemo[C]\\nNel secondo tempo:\\npotenza di [CR]Katana Crisantemo[C] e [CR]Tiro Ancestrale[C] [CPASSIVE01]+12%[C]"
+description.pt = "[CPASSIVE01]Katana de crisântemo[C]\\nNa segundo tempo:\\npoder de [CR]Katana de Crisântemos[C] e [CR]Chute Ancestral[C] [CPASSIVE01]+12%[C]"
+description.ja = "[CPASSIVE01]菊の刀[C]\\n後半：[CR]菊一文字[C]と[CR]伝来宝刀[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]菊之刀[C]\\n下半场：[CR]菊一文字[C]和[CR]传承宝刀[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]菊之刀[C]\\n下半場：[CR]菊一文字[C]和[CR]傳承寶刀[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021110"
+hair = "#5E4841"
+face = "#FEE0B2"
+iris = "#135A84"
+skin = "#FFE1B2"

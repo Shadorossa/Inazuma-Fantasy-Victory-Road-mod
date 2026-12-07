@@ -1,0 +1,539 @@
+type = "VRFW.Synergy"
+schema = 1
+
+# ------------------------------------------------------------------------------------------------ The Dark Lineage
+
+[[VRFW.SynergyPool]]
+id = "dark_lineage"
+teams = [
+    "0x699E68EC",   # Royal Academy (crest: the IE emblem)
+    "0x9BAD3311",   # Zeus (crest: the IE emblem)
+    "0xF1E3E365",   # Royal Academy Redux
+    "0xB95A1DDD",   # Team K (IE3)
+    "0x0F3CD0F1",   # Orfeo
+    "0x9E96B18A",   # Eclipse de Orión
+    "0x3B68D406",   # Earth Eleven (Astero Black's team)
+]
+
+[[VRFW.SynergyPool]]
+id = "omega_leaders"
+charas = [
+    "c05020500", "c05020500_5000",               # Alfa
+    "c05020700", "c05020700_5000", "c11905050",  # Beta
+    "c05020800", "c05020800_5000",               # Gamma
+]
+
+[[VRFW.SynergyPool]]
+id = "omega_protocol"
+teams = [
+    "0x45B66234",   # Protocolo Omega (1.0)
+    "0x3B24FCDA",   # Protocolo Omega 2.0
+    "0x4C23CC4C",   # Protocolo Omega 3.0
+]
+
+[[VRFW.SynergyPool]]
+id = "managers_classic"
+role = "manager"
+gender = "female"
+series = ["ie1", "ie2", "ie3", "ares", "orion"]
+
+[[VRFW.SynergyPool]]
+id = "managers_go"
+role = "manager"
+gender = "female"
+series = ["go", "cs", "galaxy", "vr"]
+
+[[VRFW.SynergyPool]]
+id = "alius_genesis"
+teams = ["0x8E1A91A5"]
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+# any player of the three Alius master teams fills either slot of Los maestros de Alius
+[[VRFW.SynergyPool]]
+id = "alius_masters"
+teams = ["0x8E1A91A5", "0xE0D78A15", "0xA4F89470"]  # Génesis, Prominence, Diamond Dust
+hint = "VictoryRoadDeluxe.HintAliusMasters"
+
+[[VRFW.SynergyPool.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.SynergyPool.embed.add]]
+id = "VictoryRoadDeluxe.HintAliusMasters"
+text.en = "From Genesis, Prominence or Diamond Dust"
+text.es = "De Génesis, Prominence o Polvo de Diamantes"
+text.fr = "De Genesis, Prominence ou Diamond Dust"
+text.de = "Aus Genesis, Prominence, Diamond Dust"
+text.it = "Da Genesis, Prominence o Diamond Dust"
+text.pt = "Do Gênesis, Proeminência ou Pó de Diamante"
+text.ja = "ザ・ジェネシス・プロミネンス・ダイヤモンドダスト"
+text.zh_hans = "创世纪／太阳火焰／钻石冰晶"
+text.zh_hant = "創世紀／太陽火焰／鑽石冰晶"
+
+[[VRFW.SynergyPool]]
+id = "alius_diamond_dust"
+teams = ["0xA4F89470"]  # Diamond Dust (Polvo de Diamantes)
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+[[VRFW.SynergyPool]]
+id = "alius_prominence"
+teams = ["0xE0D78A15"]  # Prominence
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+[[VRFW.SynergyPool]]
+id = "ancient_dark"
+teams = ["0x51535E99"]  # Oscuridad Ancestral
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"  # (only drawn without the framework's panel layers)
+
+[[VRFW.SynergyPool]]
+id = "eternal_light"
+teams = ["0x0DF68C09"]  # Luz Eterna
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+# the players; ANY 3 of these 8 people activate the synergy (no nexus: pool + count = 3).
+[[VRFW.SynergyPool]]
+id = "marked_by_orion"
+charas = [
+    "c08120110", "c08120010", "c08120020", "c08040110", "c08030030", "c08030031", "c08030032",
+    "c08020010", "c08010020", "c11908130", "c11908320", "c08070060",
+]
+
+[[VRFW.SynergyPool]]
+id = "raimon_captains"
+captains_of_teams = [
+    "bb_01_team_raimon",          # Raimon (IE1)
+    "bb_08_team_raimon_go",       # Raimon revolucionario (GO)
+    "bb_17_team_inakuniraimon",   # Raimon Isla Remota A (Ares)
+    "bb_18_team_inakuniraimon",   # Raimon Isla Remota B (Ares)
+    "tm_cro_victory_0600",        # Raimon (Victory Road)
+]
+exclude = ["c05026550", "c03039500", "c11807140"]  # Percival Travis
+
+[[VRFW.SynergyPool]]
+id = "raimon_rosters"
+teams = ["0xF01BB293", "0x4B51EDE4", "0x1FBFA767"]
+exclude = ["c05026550", "c03039500", "c11807140"]  # Percival Travis
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+# exactly four crests: the Ares Raimon IS the Isla Remota team (its crest stands for the Ares-series Raimon records too)
+crests = [
+    { team = "0xF01BB293", era = "ie" },     # Raimon (IE1)
+    { team = "0x4B51EDE4", era = "go" },     # Raimon revolucionario (GO)
+    { team = "0xF01BB293", era = "ares", emblem = "0x5AEB1450" },
+    { team = "0xF01BB293", era = "vr" },     # Raimon (Victory Road)
+]
+
+# the four seasons players of IE2; all four must be in the team.
+[[VRFW.SynergyPool]]
+id = "season_autumn"
+charas = ["c02028510"]
+
+[[VRFW.SynergyPool]]
+id = "season_summer"
+charas = ["c02027650"]
+
+[[VRFW.SynergyPool]]
+id = "season_spring"
+charas = ["c02028970"]
+
+[[VRFW.SynergyPool]]
+id = "season_winter"
+charas = ["c01003050"]
+
+# (retail: Caleb Stonewall + Joseph King + David Samford; the effects stay).
+[[VRFW.SynergyPool]]
+id = "royal_academy_captains"
+captains_of = ["0x699E68EC", "0xF1E3E365"]  # Royal Academy, Royal Academy Redux
+captains_of_teams = ["tm_cro_victory_0500"]
+# the game's Ares Royal Academy teams list Grotley Bogwash as captain; the design uses Joseph King (Ares, c07070010)
+captain_overrides = [
+    { team = "tm_cro_ares_0500", captain = "c07070010" },
+    { team = "tm_cro_ares_0520", captain = "c07070010" },
+]
+
+[[VRFW.SynergyPool]]
+id = "royal_academy"
+teams = [
+    "0x699E68EC",   # Royal Academy (IE1, GO, Ares, Victory Road)
+    "0xF1E3E365",   # Royal Academy Redux
+]
+crest_eras = true
+
+# (retail: Hector Helio + David Arrows; PP +5 %, mountain moves +5 %).
+[[VRFW.SynergyPool]]
+id = "legend_apprentice"
+teams = ["0xE7EAEBA2"]  # Chrono Storm
+charas = [
+    "c03030100", "c03032210",                    # Hector Helio
+    "c01000010", "c01000010_5000", "c05024610", "c05029460", "c90529460", "c07110020",
+    "c11500500", "c11500501", "c11901150", "c11905020",   # Mark Evans
+]
+
+[[VRFW.SynergyPool]]
+id = "asian_stars"
+teams = [
+    "0x6E8EFF55",
+    "0x3B68D406",   # Earth Eleven (Galaxy's Inazuma Japan)
+    "0x38D92EF6",
+    "0x1F3FF22B",   # Dragones de Fuego (IE3, Galaxy)
+    "0xB3233931",   # Big Waves (IE3, Galaxy)
+    "0x260DFB82",
+    "0x8B320237",   # Bisonte Rojo (Orion)
+    "0x65E98C32",   # Demonios Brillantes (Orion)
+    "0x07C063E6",   # Bailarines Eternos (Orion)
+    "0xDEA9DE01",
+    "0xFB135973",   # Cimitarras (Galaxy)
+    "0xCAA009F4",   # Muay Tigers (Galaxy)
+    "0x0BFFCFCD",   # Storm Wolves (Galaxy)
+]
+
+# (retail: Heath Moore + Duske Grayling).
+[[VRFW.SynergyPool]]
+id = "emperor_vassals"
+teams = [
+    "0x27CAEF44",   # Academia Plenilunio
+]
+
+[[VRFW.SynergyPool]]
+id = "neo_japan"
+teams = ["0xAAC01751"]
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+[[VRFW.SynergyPool]]
+id = "japan_resistance"
+teams = ["0x5393BB30"]
+rosters = ["tm_cro_go3_0600", "tm_cro_go3_0620"]
+crests = [{ game_team = "tm_cro_go3_0600" }]  # the emblem the team's screens show
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+[[VRFW.SynergyPool]]
+id = "three_convictions"
+charas = [
+    "c01000010", "c01000010_5000", "c05024610", "c05029460", "c90529460", "c07110020", "c11500500", "c11500501", "c11901150", "c11905020",   # Mark Evans
+    "c01000300", "c01010970", "c05024670", "c05024671", "c11908210", "c07020120", "c11500520", "c11901160", "c11903010", "c11903060",   # Jude Sharp
+    "c01000100", "c01000100_5000", "c01000101", "c05024710", "c05029470", "c90529470", "c06039320", "c06039330", "c07050010", "c11500530", "c11500531",   # Axel Blaze
+    "c04000080", "c04000080_5000", "c04000080_5100", "c04000080_5200", "c04000080_5300", "c05028030", "c05028130", "c05028130_5000", "c05028130_5200", "c05028130_5300", "c11908140", "c11908190", "c06037460",   # Arion Sherwind
+    "c04000090", "c04000090_5000", "c04000090_5100", "c05028040", "c05028040_5000", "c11908150",   # Riccardo Di Rigo
+    "c04000100", "c04000100_5000", "c04000100_5100", "c05028110", "c05028110_5000", "c05029410", "c90529410", "c05029440", "c90529440", "c06039070",   # Victor Blade
+    "c07010010",   # Sonny Wright
+    "c07030010", "c11907100",   # Heath Moore
+    "c07020010",   # Elliot Ember
+    "c11010010", "c11010011", "c11010012", "c11010013",   # Destin Billows
+    "c11010020", "c11010025",   # Briar Bloomhurst
+    "c11020010", "c11020011", "c11020170", "c11260010",   # Harper Evans
+]
+
+# ------------------------------------------------------------------------------------------------ The Unbreakable Women
+
+[[VRFW.SynergyPool]]
+id = "female_stars"
+charas = [
+    "c02024410", "c02024410_5000",   # Daisy Fields
+    "c02023220", "c07090090",   # Joaquine Downtown
+    "c02024420",   # Alexia Sand
+    "c02024440",   # Rose Pinkpetal
+    "c02024530",   # Amy Spires
+    "c02024080",   # Dora Delight
+    "c02023100", "c06037400",   # Victoria Vanguard
+    "c02023260", "c07090050",   # Kerry Bootgaiter
+    "c02024460",   # Bela Bluebells
+    "c02024500", "c11902320",   # Suzette Hartland
+    "c02023680",   # Sue Sparrow
+    "c02024520",   # Dell Closeout
+    "c02024160",   # Coral Talent
+    "c02023070",   # Marge Fielding
+    "c01002490",   # Samantha Moonlight
+    "c01002110", "c01002110_5000", "c06037410", "c06037410_5100",   # Maddie (Millie) Moonlight
+]
+
+[[VRFW.SynergyPool]]
+id = "mission_plathos"
+teams = ["0x29AE2318"]  # Plathos
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+[[VRFW.SynergyPool]]
+id = "mission_destroyers"
+teams = ["0x3A873329"]  # Destructores
+hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
+
+# ------------------------------------------------------------------------------------------------ Born of the Divine
+
+[[add]]
+key = "sp04003"  # El linaje oscuro (retail: Ray Dark + Lucian Dark)
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+nexus = ["c11801020", "c11807230", "c11803050", "c06039290"]  # Ray Dark (IE, Ares), Mister D, Astero Black
+pool = "dark_lineage"
+count = 2
+rule = "min"
+hint = "VictoryRoadDeluxe.HintDarkLineage"
+# team pool: its empty rows draw the three teams' crests (no show_candidates: that switch is for person pools)
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "menu_text"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintDarkLineage"
+text.en = "From Royal, Zeus, Orpheus, Eclipse, Team D or Earth Eleven"
+text.es = "De Royal, Zeus, Orfeo, Eclipse, Equipo D o Earth Eleven"
+text.fr = "De Royal, Zeus, Orphée, Éclipse, Équipe D ou Onze terrestre"
+text.de = "Aus Royal, Zeus, Orpheus, Eclipse, Team D, Earth Eleven"
+text.it = "Da Royal, Zeus, Orfeo, Eclipse, Squadra D o Earth Eleven"
+text.pt = "Do Royal, Zeus, Orfeu, Eclipse, Time D ou Onze da Terra"
+text.ja = "[帝国/ていこく]・[世宇子/ぜうす]・オルフェウス・シャドウ・チームＫ・アースイレブン"
+text.zh_hans = "帝国／世宇子／奥尔菲斯／猎户座之影／K队／地球十一人"
+text.zh_hant = "帝國／世宇子／奧爾菲斯／獵戶座之影／K隊／地球十一人"
+
+[[add]]
+key = "sf05001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+nexus_pool = "omega_leaders"
+pool = "omega_protocol"
+count = 2
+rule = "min"
+distinct = "person"
+
+[[add]]
+key = "sp01002"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+pool = "managers_classic"
+count = 3
+rule = "min"
+distinct = "person"  # Celia (IE1) + Celia (Ares) = one
+hint = "VictoryRoadDeluxe.HintManagersClassic"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintManagersClassic"
+text.en = "Manager from IE1-IE3, Ares or Orion"
+text.es = "Gerente de IE1-IE3, Ares u Orión"
+text.fr = "Manager d'IE1-IE3, Ares ou Orion"
+text.de = "Managerin aus IE1-IE3, Ares, Orion"
+text.it = "Manager di IE1-IE3, Ares o Orion"
+text.pt = "Gerente de IE1-IE3, Ares ou Orion"
+text.ja = "IE1～IE3・アレス・オリオンのマネージャー"
+text.zh_hans = "IE1-IE3、阿瑞斯、猎户座的经理"
+text.zh_hant = "IE1-IE3、阿瑞斯、獵戶座的經理"
+
+[[add]]
+key = "sp04002"  # Las gerentes de GO (retail: Skie, Rosie, Jade)
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+pool = "managers_go"
+count = 3
+rule = "min"
+distinct = "person"
+hint = "VictoryRoadDeluxe.HintManagersGo"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintManagersGo"
+text.en = "Manager from GO, CS, Galaxy or VR"
+text.es = "Gerente de GO, CS, Galaxy o VR"
+text.fr = "Manager de GO, CS, Galaxy ou VR"
+text.de = "Managerin aus GO, CS, Galaxy, VR"
+text.it = "Manager di GO, CS, Galaxy o VR"
+text.pt = "Gerente de GO, CS, Galaxy ou VR"
+text.ja = "GO・CS・ギャラクシー・VRのマネージャー"
+text.zh_hans = "GO、CS、银河、VR的经理"
+text.zh_hant = "GO、CS、銀河、VR的經理"
+
+[[add]]
+key = "sf02002"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+nexus = ["c02021510", "c02020900", "c02020890"]  # Xene, Torch, Gazelle: any one of them
+pool = "alius_masters"
+count = 2  # two more persons of Génesis, Prominence or Diamond Dust
+rule = "min"
+distinct = "person"
+
+[[add]]
+key = "sf04002"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+slots = ["ancient_dark", "eternal_light"]  # one player of each team (two different persons)
+slot_members = true
+
+[[add]]
+key = "sf08002"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+pool = "marked_by_orion"
+count = 3
+rule = "min"
+distinct = "person"
+hint = "VictoryRoadDeluxe.HintMarkedByOrion"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintMarkedByOrion"
+text.en = "A player marked by Orion"
+text.es = "Jugador marcado por Orion"
+text.fr = "Un joueur marqué par Orion"
+text.de = "Ein von Orion gezeichneter Spieler"
+text.it = "Un giocatore marchiato da Orione"
+text.pt = "Um jogador marcado por Órion"
+text.ja = "オリオンの刻印を持つ選手"
+text.zh_hans = "被猎户座标记的球员"
+text.zh_hant = "被獵戶座標記的球員"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0x316E561A  # sf08002 name text (retail «La reina y su arma viviente»)
+text.en = "Marked by Orion"
+text.es = "Marcados por Orion"
+text.fr = "Marqués par Orion"
+text.de = "Von Orion gezeichnet"
+text.it = "Marchiati da Orione"
+text.pt = "Marcados por Órion"
+text.ja = "オリオンの刻印"
+text.zh_hans = "猎户座的刻印"
+text.zh_hant = "獵戶座的刻印"
+
+[[add]]
+key = "sf09001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+nexus_pool = "raimon_captains"
+pool = "raimon_rosters"
+count = 2
+rule = "min"
+distinct = "person"
+
+[[add]]
+key = "sp03001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+nexus_pool = "royal_academy_captains"
+pool = "royal_academy"
+count = 2
+rule = "min"
+distinct = "person"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0xAAE96127
+text.en = "Imperial Sovereignty"
+text.es = "Soberanía imperial"
+text.fr = "Souveraineté impériale"
+text.de = "Kaiserliche Souveränität"
+text.it = "Sovranità imperiale"
+text.pt = "Soberania imperial"
+text.ja = "帝国の主権"
+text.zh_hans = "帝国主权"
+text.zh_hant = "帝國主權"
+
+[[add]]
+key = "sp03003"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+nexus = ["c06039010", "c11801010", "c11803100"]  # David Evans (GO2), young David Evans, David Arrows
+pool = "legend_apprentice"
+count = 1
+rule = "min"
+distinct = "person"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0x44E7000B
+text.en = "Apprentice of the Legend"
+text.es = "Aprendiz de la Leyenda"
+text.fr = "Apprenti de la Légende"
+text.de = "Lehrling der Legende"
+text.it = "Apprendista della Leggenda"
+text.pt = "Aprendiz da Lenda"
+text.ja = "伝説の弟子"
+text.zh_hans = "传说的弟子"
+text.zh_hant = "傳說的弟子"
+
+[[add]]
+key = "sf08001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+pool = "asian_stars"
+count = 3  # any 3 players of the pool
+rule = "min"
+distinct = "person"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0xA86707A0  # sf08001 name text (retail «Las estrellas de China»)
+text.en = "Asian Stars"
+text.es = "Estrellas asiáticas"
+text.fr = "Étoiles d'Asie"
+text.de = "Sterne Asiens"
+text.it = "Stelle asiatiche"
+text.pt = "Estrelas asiáticas"
+text.ja = "アジアの星たち"
+text.zh_hans = "亚洲之星"
+text.zh_hant = "亞洲之星"
+
+[[add]]
+key = "sp07001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+nexus = ["c07030010"]  # Heath Moore
+pool = "emperor_vassals"
+count = 1
+rule = "min"
+distinct = "person"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0x258BF670  # sp07001 name text (retail «El emperador y su vasallo»)
+text.en = "The Emperor and His Vassals"
+text.es = "El emperador y sus vasallos"
+text.fr = "L'empereur et ses vassaux"
+text.de = "Der Kaiser und seine Vasallen"
+text.it = "L'imperatore e i suoi vassalli"
+text.pt = "O imperador e seus vassalos"
+text.ja = "皇帝と家臣たち"
+text.zh_hans = "皇帝与他的家臣们"
+text.zh_hant = "皇帝與他的家臣們"
+
+[[add]]
+key = "sf07001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+pool = "three_convictions"
+count = 3
+rule = "min"
+distinct = "person"
+
+[[add]]
+key = "sp02001"  # Las inquebrantables
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+pool = "female_stars"
+count = 2  # any 2 of the team's members
+rule = "min"
+distinct = "person"
+
+[[add]]
+key = "sf10001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+slots = ["mission_plathos", "mission_destroyers"]  # one player of each team
+slot_members = true

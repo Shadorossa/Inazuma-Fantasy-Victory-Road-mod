@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jazzar_belikov"  # Jazzar Belikov
+
+[edit.moves]
+who00860 = 13  # Seal Matrix
+whd00110 = 20  # Horn Train
+whd00850 = 30  # Jumbo Sandwich
+whd00400 = 38  # No Escape
+
+[[edit.cards]]
+id = "c08040080"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 227, technique = 197, pressure = 171, physical = 188, intelligence = 181, agility = 188, freedom = 142 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c08040080"
+tags = ["dancer", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c08040080_inescapable_jazz"
+blocks = ["orion_other_count_dancer_team_max5", "orion_other_stat_opponents_agility_minus1", "orion_other_card_c08040080"]
+icon = "VictoryRoadDeluxe.passive_agility_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c08040080"
+passive = "c08040080_inescapable_jazz"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "orion_other_count_dancer_team_max5"
+trait = "orion_other_trait_dancer"
+side = "team"
+max = 5
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "orion_other_card_c08040080"
+passive = "signature_c08040080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c08040080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Inescapable Jazz[C]\\nPer «Dancer» teammate on the pitch:\\nagility [CPASSIVE01]-1%[C] for the whole rival team (max 5)"
+description.es = "[CPASSIVE01]Jazz sin escape[C]\\nPor cada compañero «Bailarín» en el campo:\\nagilidad [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 5)"
+description.fr = "[CPASSIVE01]Jazz sans issue[C]\\nPar coéquipier «Danseur» sur le terrain :\\nagilité [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 5)"
+description.de = "[CPASSIVE01]Jazz ohne Ausweg[C]\\nPro «Tänzer»-Mitspieler auf dem Platz:\\nAgilität [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 5)"
+description.it = "[CPASSIVE01]Jazz senza scampo[C]\\nPer ogni compagno «Ballerino» in campo:\\nagilità [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 5)"
+description.pt = "[CPASSIVE01]Jazz sem saída[C]\\nPor cada colega «Bailarino» em campo:\\nagilidade [CPASSIVE01]-1%[C] para todo o time adversário (máx. 5)"
+description.ja = "[CPASSIVE01]逃げ場なきジャズ[C]\\nピッチ上の「ダンサー」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大5人）"
+description.zh_hans = "[CPASSIVE01]无路可逃的爵士[C]\\n场上每有1名「舞者」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+description.zh_hant = "[CPASSIVE01]無路可逃的爵士[C]\\n場上每有1名「舞者」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040080"
+hair = "#544FA1"
+face = "#E4A77B"
+iris = "#DEEF00"
+skin = "#E4A77B"

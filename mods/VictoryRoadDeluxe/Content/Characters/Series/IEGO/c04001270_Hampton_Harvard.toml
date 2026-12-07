@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hampton_harvard"  # Hampton Harvard
+
+[edit.moves]
+who00790 = 10  # Criss-Cross
+whd00810 = 35  # Pancake Defence
+whd01070 = 35  # Fire Drill
+whs01550 = 44  # Triangle ZZ
+
+[[edit.cards]]
+id = "c04001270"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 239, technique = 227, pressure = 178, physical = 234, intelligence = 169, agility = 154, freedom = 200 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c04001270"
+tags = ["rookie", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hampton Harvard: Ambitious Cadet
+[[edit.embed.add]]
+id = "c04001270_ambitious_cadet"
+blocks = ["go_count_royal_academy_team_max3", "go_techniquepower_self_shoot_5", "go_card_c04001270"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c04001270"
+passive = "c04001270_ambitious_cadet"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "go_card_c04001270"
+passive = "signature_c04001270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c04001270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ambitious Cadet[C]\\nPer teammate from [CPASSIVE01]Royal Academy[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Cadete ambicioso[C]\\nPor cada aliado de [CPASSIVE01]Royal Academy[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Cadet ambitieux[C]\\nPar allié de [CPASSIVE01]Royal Academy[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Ehrgeiziger Kadett[C]\\nPro Mitspieler von [CPASSIVE01]Royal Academy[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Cadetto ambizioso[C]\\nPer ogni alleato di [CPASSIVE01]Royal Academy[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Cadete ambicioso[C]\\nPor cada aliado de [CPASSIVE01]Instituto Imperial[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]野心ある士官候補[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]野心学员[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]野心學員[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001270"
+hair = "#6C5948"
+face = "#FECA88"
+iris = "#C09DA1"
+skin = "#FFCA88"

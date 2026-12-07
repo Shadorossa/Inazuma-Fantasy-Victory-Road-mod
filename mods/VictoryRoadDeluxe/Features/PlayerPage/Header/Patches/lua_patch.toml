@@ -1,0 +1,19 @@
+type = "VRFW.Game.LuaPatch"
+schema = 1
+# The one-row player header of the status plate screens: its library and hooks in every menu script, and the
+# screens whose header shows the player's own position.
+
+[[add]]
+script = "_all"
+folder = "_all"
+
+# The screens whose header shows the player's own position run the one patch of `header_position`.
+[[add]]
+script = "personal_plate_menu"
+folder = "header_position"
+
+[[add]]
+# The equipment screen: the menu equip_menu runs the script equip_menu_select, whose
+# UpdateCharaStatusPlateInfoByCharaStHdl fills the header (soccer11_04_chara_status); no script is named equip_menu.
+script = "equip_menu_select"
+folder = "header_position"

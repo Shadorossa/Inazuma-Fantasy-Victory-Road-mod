@@ -20,7 +20,7 @@ hide_spirits = { type = "bool", default = false, doc = "the game shops' player s
 spirit_shops_kept = { type = "any", doc = "game shops that keep their spirit rows: a 0x… id (always), or { shop, when } (only while the condition on a config value or an option row holds; read at the build)" }
 hide_unknown_items = { type = "bool", default = false, doc = "the game shops' rows of an item item_config does not have are hidden" }
 skip_away_kits = { type = "bool", default = false, doc = "a kit whose key is another kit's key + _20 gets no row" }
-extra_items = { type = "any", doc = "items no game shop sells that get a row: an item key, or { item, price, currency, stock (0 = no limit), unlock }" }
+extra_items = { type = "any", doc = "items no game shop sells that get a row: an item key, or { item, price, currency, stock (0 = no limit), unlock }; on an item a game row sells, only its stock applies" }
 mod_outfits = { type = "bool", default = false, doc = "the mod's own outfits with a price get rows" }
 exclude_items = { type = "strings", doc = "item keys that never get a row" }
 redirect_emptied_to = { type = "string", doc = "the shop of the merge every game shop left with no visible row opens as" }

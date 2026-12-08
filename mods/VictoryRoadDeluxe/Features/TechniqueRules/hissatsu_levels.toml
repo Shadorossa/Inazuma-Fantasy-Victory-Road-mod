@@ -45,11 +45,11 @@ name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS"  # () -> raise item, last g
 handler = "VictoryRoadDeluxe.HissatsuLevels.Items"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM"  # (chara, move, item, apply) -> result, old grade, new grade
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM"  # (chara, move, item, apply) -> result, old grade, new grade, items it takes
 handler = "VictoryRoadDeluxe.HissatsuLevels.UseItem"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT"  # (item, grade) -> result, new grade: what the item does to a move at that grade
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT"  # (item, grade) -> result, new grade, items it takes: what the item does to a move at that grade
 handler = "VictoryRoadDeluxe.HissatsuLevels.ItemAt"
 
 [[VRFW.Command]]
@@ -57,8 +57,12 @@ name = "CMND_VICTORYROADDELUXE_HISSATSU_GRADE_COLOR"  # (grade) -> r, g, b 0..25
 handler = "VictoryRoadDeluxe.HissatsuLevels.GradeColor"
 
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS"  # (move) -> { count, [i] = { level 0..5 (the grade), kind, value, text, shown } }
+name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS"  # (move) -> { count, [i] = { level 0..5 (the grade), kind, value, text, shown, item, cost } }
 handler = "VictoryRoadDeluxe.HissatsuLevels.LevelEffects"
+
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MOVE_RECAST"  # (move[, chara]) -> recast in seconds, 0 = none: base (skill_config recastTime), or at the player's stored grade
+handler = "VictoryRoadDeluxe.HissatsuLevels.MoveRecast"
 
 [[VRFW.CommandFilter]]
 name = "VictoryRoadDeluxe.SetSkillGrade"

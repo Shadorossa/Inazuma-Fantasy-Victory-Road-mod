@@ -24,6 +24,7 @@ if VRFW.paint == nil then
     hidden_logged = {},  -- Layer -> true once its first set-up instance is logged (debug).
     shows = {},     -- Layer -> instance -> true while VRFW.paint.show has that instance of a hidden layer shown.
     stale = {},     -- Layer -> instance -> true: paints added or asked again while the instance was closed since its setup.
+    overlay_layers = {},  -- The VRFW.paint.overlay layers of the VM, in declaration order (crcs, each once).
   }
   -- The every-setup paints of VRFW.paint.every, as {id, setup} in the order they were added.
   local providers = {}
@@ -179,6 +180,25 @@ if VRFW.paint == nil then
       end
       P.hidden_layers[layer] = true
     end
+  end
+
+  --- VRFW.paint.overlay(layers): declares the layers of list `layers` (crcs or names) as this screen's overlays: layers a mod adds to the screen in a layer group other than the screen menu's own (group "common", drawn over the screen), which a whole-menu hide (VRFW.commands.MENU_HIDE) leaves drawn. A screen-wide takeover hides their shown instances with its own layers (BasicQOL's technique preview, docs/framework/paint.md §5.1). Each mod declares the overlays it adds, in a patch of the screen's script. Safe at load.
+  function P.overlay(layers)
+    for _, layer in ipairs(layers) do
+      if type(layer) == "string" then
+        layer = VRFW.crc32(layer)
+      end
+      local known = false
+      for _, l in ipairs(P.overlay_layers) do
+        if l == layer then known = true break end
+      end
+      if not known then P.overlay_layers[#P.overlay_layers + 1] = layer end
+    end
+  end
+
+  --- VRFW.paint.overlays(): the VRFW.paint.overlay layers of this screen (crcs, declaration order). Safe at load.
+  function P.overlays()
+    return P.overlay_layers
   end
 
   --- VRFW.paint.show(layer, inst, on): shows (on true) or hides instance `inst` of a VRFW.paint.hidden layer: now when it is ready and its state changes, else at its setup, and again at every later setup. Call only from OnInit, Step or another callback.

@@ -1,0 +1,287 @@
+type = "VRFW.Image"
+read_order = "SuperVictoryRoad"
+# The plates of the Super Victory Road screen (Modes/SuperVictoryRoad/Menus/super_victory_road.toml, concept B «Cara a
+# cara», docs/plans/mods/victoryroaddeluxe-super-victory-road-ui.md): the game's own plates read from the player's game
+# files at build and remade at the size the screen draws them ([config.super_victory_road.screen] of the mod's
+# options.toml), as Victorydle's bands are. A slanted plate is cut in three: both ends scaled to the box's height
+# keeping their shape, the straight middle stretched to the box's width. The poster halves, the band, the cards and the
+# sheet are drawn twice their size here (flat colours and soft corners scale cleanly).
+schema = 1
+atlas = "#/menu/220_img/super_victory_road_plates/super_victory_road_plates.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "super_victory_road_plates"
+size = [1044, 948]
+
+# the VS poster's halves (own_half / rival_half: 1060 x 488, drawn from 520 x 240): flat team colours, darker
+# downwards, slanted like the game's list plates
+[[VRFW.ImageTexture.sprites]]
+id = "svr_half_blue"
+size = [520, 240]
+recipe = "half_blue"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_half_red"
+x = 524
+size = [520, 240]
+recipe = "half_red"
+
+# the name plates (own_plate / rival_plate: 660 x 62): win05_02 list_base01_on, 548 x 64, ends of 32 texels; the
+# rival's turned red
+[[VRFW.ImageTexture.sprites]]
+id = "svr_plate_blue"
+y = 244
+size = [640, 60]
+recipe = "plate_blue"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_plate_red"
+y = 308
+size = [640, 60]
+recipe = "plate_red"
+
+# the header chips (level_chip, difficulty_chip, missions_chip: about 300 x 50): cmn06_20 icon_base01, 92 x 52, ends of
+# 26 texels; the dim twin grey and darker
+[[VRFW.ImageTexture.sprites]]
+id = "svr_chip_on"
+x = 644
+y = 244
+size = [300, 48]
+recipe = "chip_on"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_chip_off"
+x = 644
+y = 296
+size = [300, 48]
+recipe = "chip_off"
+
+# the timeline's discs (node_size, boss_size: about 92 to 116): the white list plate win05_02 list_base01_off cut round
+# and filled won green, current gold, hidden slate, boss red; the focus ring a hollow white outline
+[[VRFW.ImageTexture.sprites]]
+id = "svr_disc_green"
+y = 372
+size = [96, 96]
+recipe = "disc_green"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_disc_gold"
+x = 100
+y = 372
+size = [96, 96]
+recipe = "disc_gold"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_disc_slate"
+x = 200
+y = 372
+size = [96, 96]
+recipe = "disc_slate"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_disc_red"
+x = 300
+y = 372
+size = [96, 96]
+recipe = "disc_red"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_ring"
+x = 400
+y = 372
+size = [96, 96]
+recipe = "ring"
+
+# the timeline's band (band_box: 1840 x 250, drawn from 920 x 120): win05_01 list_base02_02, 684 x 304, ends of 40
+# texels
+[[VRFW.ImageTexture.sprites]]
+id = "svr_band"
+y = 472
+size = [920, 120]
+recipe = "band"
+
+# a level card (card_box: 1060 x 230, drawn from 500 x 115) and the focused one, outlined gold
+[[VRFW.ImageTexture.sprites]]
+id = "svr_card"
+y = 596
+size = [500, 115]
+recipe = "card"
+
+[[VRFW.ImageTexture.sprites]]
+id = "svr_card_on"
+x = 504
+y = 596
+size = [500, 115]
+recipe = "card_on"
+
+# the missions sheet (sheet_box: 1320 x 480, drawn from 600 x 230)
+[[VRFW.ImageTexture.sprites]]
+id = "svr_sheet"
+y = 716
+size = [600, 230]
+recipe = "sheet"
+
+# ---- the poster halves ----
+[[VRFW.ImageRecipe]]
+id = "half"
+game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
+sprite = "list_base01_on"
+ops = [{ op = "crop", box = [40, 8, 508, 56] }, { op = "resize", size = [520, 240] }, { op = "opaque" }]
+
+[[VRFW.ImageRecipe]]
+id = "half_blue"
+from = "half"
+ops = [{ op = "fill", rgb = [30, 64, 150] }, { op = "gradient", from = 0.3, rgb = [8, 16, 48], alpha = 180, power = 1 },
+    { op = "slant", lean = 64 }]
+
+[[VRFW.ImageRecipe]]
+id = "half_red"
+from = "half"
+ops = [{ op = "fill", rgb = [150, 34, 48] }, { op = "gradient", from = 0.3, rgb = [48, 8, 14], alpha = 180, power = 1 },
+    { op = "slant", lean = 64 }]
+
+# ---- the name plates ----
+[[VRFW.ImageRecipe]]
+id = "plate_left"
+game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
+sprite = "list_base01_on"
+ops = [{ op = "crop", box = [0, 0, 32, 64] }, { op = "resize", size = [30, 60] }]
+
+[[VRFW.ImageRecipe]]
+id = "plate_right"
+game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
+sprite = "list_base01_on"
+ops = [{ op = "crop", box = [516, 0, 548, 64] }, { op = "resize", size = [30, 60] }]
+
+[[VRFW.ImageRecipe]]
+id = "plate_blue"
+game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
+sprite = "list_base01_on"
+ops = [{ op = "crop", box = [32, 0, 516, 64] }, { op = "resize", size = [580, 60] }, { op = "crop", box = [-30, 0, 610, 60] },
+    { op = "paste", image = "plate_left", at = [0, 0] }, { op = "paste", image = "plate_right", at = [610, 0] }]
+
+[[VRFW.ImageRecipe]]
+id = "plate_red"
+from = "plate_blue"
+ops = [{ op = "hue", turns = 0.4 }]
+
+# ---- the chips ----
+[[VRFW.ImageRecipe]]
+id = "chip_left"
+game = "dx11/menu/20_cmn/cmn06/cmn06_20/cmn06_20.g4tx"
+sprite = "icon_base01"
+ops = [{ op = "crop", box = [0, 0, 26, 52] }, { op = "resize", size = [24, 48] }]
+
+[[VRFW.ImageRecipe]]
+id = "chip_right"
+game = "dx11/menu/20_cmn/cmn06/cmn06_20/cmn06_20.g4tx"
+sprite = "icon_base01"
+ops = [{ op = "crop", box = [66, 0, 92, 52] }, { op = "resize", size = [24, 48] }]
+
+[[VRFW.ImageRecipe]]
+id = "chip_on"
+game = "dx11/menu/20_cmn/cmn06/cmn06_20/cmn06_20.g4tx"
+sprite = "icon_base01"
+ops = [{ op = "crop", box = [26, 0, 66, 52] }, { op = "resize", size = [252, 48] }, { op = "crop", box = [-24, 0, 276, 48] },
+    { op = "paste", image = "chip_left", at = [0, 0] }, { op = "paste", image = "chip_right", at = [276, 0] }]
+
+[[VRFW.ImageRecipe]]
+id = "chip_off"
+from = "chip_on"
+ops = [{ op = "saturate", factor = 0 }, { op = "dim", opacity = 0.45 }]
+
+# ---- the discs ----
+[[VRFW.ImageRecipe]]
+id = "disc"
+game = "dx11/menu/10_win/win05/win05_02/win05_02.g4tx"
+sprite = "list_base01_off"
+ops = [{ op = "crop", box = [100, 8, 196, 56] }, { op = "resize", size = [96, 96] }, { op = "opaque" },
+    { op = "round_corners", radius = 48 }]
+
+[[VRFW.ImageRecipe]]
+id = "disc_green"
+from = "disc"
+ops = [{ op = "fill", rgb = [40, 150, 72] }]
+
+[[VRFW.ImageRecipe]]
+id = "disc_gold"
+from = "disc"
+ops = [{ op = "fill", rgb = [240, 160, 32] }]
+
+[[VRFW.ImageRecipe]]
+id = "disc_slate"
+from = "disc"
+ops = [{ op = "fill", rgb = [46, 52, 78] }]
+
+[[VRFW.ImageRecipe]]
+id = "disc_red"
+from = "disc"
+ops = [{ op = "fill", rgb = [170, 30, 44] }]
+
+[[VRFW.ImageRecipe]]
+id = "ring"
+from = "disc"
+ops = [{ op = "fill", rgb = [255, 255, 255] }, { op = "outline", width = 8, rgb = [255, 255, 255], hollow = true }]
+
+# ---- the band, the cards, the sheet: win05_01 list_base02_02 ----
+[[VRFW.ImageRecipe]]
+id = "band_left"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [0, 0, 40, 304] }, { op = "resize", size = [16, 120] }]
+
+[[VRFW.ImageRecipe]]
+id = "band_right"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [644, 0, 684, 304] }, { op = "resize", size = [16, 120] }]
+
+[[VRFW.ImageRecipe]]
+id = "band"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [40, 0, 644, 304] }, { op = "resize", size = [888, 120] }, { op = "crop", box = [-16, 0, 904, 120] },
+    { op = "paste", image = "band_left", at = [0, 0] }, { op = "paste", image = "band_right", at = [904, 0] }]
+
+[[VRFW.ImageRecipe]]
+id = "card_left"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [0, 0, 40, 304] }, { op = "resize", size = [15, 115] }]
+
+[[VRFW.ImageRecipe]]
+id = "card_right"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [644, 0, 684, 304] }, { op = "resize", size = [15, 115] }]
+
+[[VRFW.ImageRecipe]]
+id = "card"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [40, 0, 644, 304] }, { op = "resize", size = [470, 115] }, { op = "crop", box = [-15, 0, 485, 115] },
+    { op = "paste", image = "card_left", at = [0, 0] }, { op = "paste", image = "card_right", at = [485, 0] }]
+
+[[VRFW.ImageRecipe]]
+id = "card_on"
+from = "card"
+ops = [{ op = "outline", width = 3, rgb = [255, 220, 80], hollow = false }]
+
+[[VRFW.ImageRecipe]]
+id = "sheet_left"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [0, 0, 40, 304] }, { op = "resize", size = [30, 230] }]
+
+[[VRFW.ImageRecipe]]
+id = "sheet_right"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [644, 0, 684, 304] }, { op = "resize", size = [30, 230] }]
+
+[[VRFW.ImageRecipe]]
+id = "sheet"
+game = "dx11/menu/10_win/win05/win05_01/win05_01.g4tx"
+sprite = "list_base02_02"
+ops = [{ op = "crop", box = [40, 0, 644, 304] }, { op = "resize", size = [540, 230] }, { op = "crop", box = [-30, 0, 570, 230] },
+    { op = "paste", image = "sheet_left", at = [0, 0] }, { op = "paste", image = "sheet_right", at = [570, 0] }]

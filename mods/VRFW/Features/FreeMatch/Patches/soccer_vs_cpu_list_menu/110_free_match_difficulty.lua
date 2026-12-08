@@ -441,8 +441,7 @@ if VRFW.host ~= nil then
       FM.cache = nil                 -- the table may change between opens (a reload), a gate between two opens
       FM.shown = nil
       FM.badged = nil
-      FM.drawn = nil                 -- the rows draw whole again at their first UpdateItem
-      VRFW.free_match_rank.take()    -- the rank of the free match just played, before the rows draw
+      FM.drawn = nil                 -- the rows draw whole again at their first UpdateItem (ranks recorded at the match result)
     end,
   })
 

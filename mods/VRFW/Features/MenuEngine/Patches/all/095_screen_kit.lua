@@ -50,6 +50,8 @@ if VRFW.screen_kit == nil then
     local tinted = {}
     -- the item icon quads: Key(layer, idx) -> {layer, idx, item} of the icon asked on it (K.item_icon)
     local icons = {}
+    -- the layers whose item icon the game refused (logged once each: K.item_icon)
+    local icon_refused = {}
     local icon_paint, icon_load = paint_id .. ".item_icon", paint_id .. ".item_icon_request"
     local keys = {held = {}, press = {}, reported = {}, acted = {}, beats = {}, frame = 0}
     local pointer = nil
@@ -305,7 +307,9 @@ if VRFW.screen_kit == nil then
     --- loading (VRFW.paint.loaded on CMND_IS_LOADING_LAYER, as retail waits) the game's item icon command; an icon
     --- asked on a still-loading instance never shows, and a sprite set again on the quad wipes the icon. A later setup asks it again; a later draw of the same item
     --- only places the quad. The quad must keep this item from draw to draw: a sprite drawn on it (K.textured_quad,
-    --- K.quad, K.reset) drops the icon.
+    --- K.quad, K.reset) drops the icon. The layer's object must carry the retail CMenuIconSwapComponent (VRFW's item
+    --- icon quad object `vrfw_pick_overlay` does; the plain cmn01_10 quads such as `vrfw_pc_plate` do not): the game
+    --- answers false and draws nothing on one without it, which is logged once per layer (docs/framework/paint.md).
     function K.item_icon(layer, idx, item, x, y, w, h)
       K.set(layer, idx, "vis", C.VISIBLE, layer, idx, true)
       K.scale(layer, idx, w / quad_side, h / quad_side)
@@ -325,7 +329,11 @@ if VRFW.screen_kit == nil then
         local tex_crc, sprite_crc = VRFW.screen_art.plain("blank")
         Menu(C.SPRITE, l, tex_crc, sprite_crc, quad_slot, 0, i)
         VRFW.paint.loaded(l, i, icon_load, function(l2, i2)
-          Menu(VRFW.commands.SET_ITEM_ICON, l2, i2, quad_mesh, quad_slot, item)
+          if Menu(VRFW.commands.SET_ITEM_ICON, l2, i2, quad_mesh, quad_slot, item) == false and not icon_refused[l2] then
+            icon_refused[l2] = true
+            Log("item icon refused on layer", VRFW.ids.hex_text(l2), "instance", i2, "item", VRFW.ids.hex_text(item),
+              ": its object lacks CMenuIconSwapComponent (use vrfw_pick_overlay, docs/framework/paint.md)")
+          end
         end, VRFW.commands.IS_LOADING_LAYER)
       end)
     end

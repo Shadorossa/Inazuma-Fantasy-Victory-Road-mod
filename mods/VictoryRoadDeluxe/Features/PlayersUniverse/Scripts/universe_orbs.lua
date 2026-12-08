@@ -48,6 +48,6 @@ function VictoryRoadDeluxe.UniverseOrbPull(sign, star)
     end
   end
   VRFW.save.set(key_of(sign), state)
-  VRFW.save.commit()
+  VRFW.save.commit(key_of(sign))
   return rate_up and 1 or 0
 end

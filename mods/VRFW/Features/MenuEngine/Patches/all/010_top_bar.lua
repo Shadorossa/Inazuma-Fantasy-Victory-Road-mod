@@ -81,6 +81,7 @@ if VRFW.top_bar == nil then
     [C.OPEN] = {pad = 0x2, vk = {0x4E}}, [C.UP] = {pad = 0x10, vk = {0x26}}, [C.RIGHT] = {pad = 0x20, vk = {0x27}},
     [C.DOWN] = {pad = 0x40, vk = {0x28}}, [C.LEFT] = {pad = 0x80, vk = {0x25}},
     [C.ENTER] = {pad = 0x4000, vk = {0x0D}}, [C.CANCEL] = {pad = 0x2000, vk = {0x1B}},
+    [C.CLICK] = {vk = {0x01 --[[VK_LBUTTON]]}}, [C.ENTER_CLICK] = {pad = 0x4000, vk = {0x0D}},
   }
   local K = {
     BUSY = 2173683199,      -- vrfw_top_bar_busy: a shortcut is in flight (any VM)
@@ -701,8 +702,25 @@ if VRFW.top_bar == nil then
 
   -- The devices' answers (the game pad's held buttons, the Windows keys) are kept until the input news moves: the
   -- loader tells a change of both (input_news.rs watches the keys asked here and the pad), so a quiet frame asks nothing.
+  -- The bar's keys come from the devices too where the menu controls may not answer: a standalone row (over a route
+  -- board or a free walk) and a root menu over a menu scene's map (its field state runs under the menu: the «Game
+  -- modes» hub, owner 2026-12-08). Logged once per VM.
+  local function DevicesRead()
+    local why = nil
+    if TB.host.standalone ~= nil then
+      why = "a standalone row"
+    elseif VRFW.menu_scene.root_menu_up() then
+      why = "a root menu over a menu scene"
+    end
+    if why ~= nil and not TB.dev_logged then
+      TB.dev_logged = true
+      Log("keys and the left button read from the devices too:", why)
+    end
+    return why ~= nil
+  end
+
   local function DevHeld(cmd)
-    if TB.host.standalone == nil and not (TB.open_raw and cmd == C.OPEN) then return false end
+    if not DevicesRead() and not (TB.open_raw and cmd == C.OPEN) then return false end
     local d = C.DEV[cmd]
     if d == nil then return false end
     local lib = VRFW.input_news

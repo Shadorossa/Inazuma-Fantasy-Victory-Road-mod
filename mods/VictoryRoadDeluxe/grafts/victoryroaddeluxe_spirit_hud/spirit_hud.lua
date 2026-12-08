@@ -125,11 +125,24 @@ local CAPTION_LAYERS = {
   [CAPTION_NAME] = {layer = NameLayer, attach = @crc:cr_transform_name01@, text = CAPTION_LEFT_TEXT},
 }
 local COMMAND_TEXT_SIZE = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@ -- (layer, instance, text node) -> width, height of the node's text
+-- Reason 6 (a cooldown) shows its seconds left (`{1}`) while the entries command gives them; a wait without a time left
+-- (a rule blocks the aura's start) keeps the «Wait» word.
+local REASON_COOLDOWN = 6
+local WaitSeconds = {id = @crc:VictoryRoadDeluxe.spirit_cross_wait_seconds@, text = nil}
+
+-- Returns the pill of a cooldown with `seconds` left.
+local function WaitSecondsWord(seconds)
+  if WaitSeconds.text == nil then
+    WaitSeconds.text = VRFW.host.text(WaitSeconds.id)
+  end
+  return (string.gsub(WaitSeconds.text, "{1}", function() return tostring(seconds) end))
+end
+
 -- The one-word reason of a greyed entry: the reason code of the entries command, then the menu_text row.
 -- Reason 7 (the form is out) has no word: the owner removed the «Active» pill (2026-11-28); the card is only greyed.
 local CROSS_REASON_ROWS = {
   [2] = "VictoryRoadDeluxe.spirit_cross_why_not_now", [3] = "VictoryRoadDeluxe.spirit_cross_why_not_now", [4] = "VictoryRoadDeluxe.spirit_cross_why_tension",
-  [5] = "VictoryRoadDeluxe.spirit_cross_why_cost", [6] = "VictoryRoadDeluxe.spirit_cross_why_wait",
+  [5] = "VictoryRoadDeluxe.spirit_cross_why_cost", [REASON_COOLDOWN] = "VictoryRoadDeluxe.spirit_cross_why_wait",
   [8] = "VictoryRoadDeluxe.spirit_cross_why_locked", [9] = "VictoryRoadDeluxe.spirit_cross_why_group", [10] = "VictoryRoadDeluxe.spirit_cross_why_limit",
   [12] = "VictoryRoadDeluxe.spirit_cross_why_limit", [13] = "VictoryRoadDeluxe.spirit_cross_why_limit", [14] = "VictoryRoadDeluxe.spirit_cross_why_armour",
   [15] = "VictoryRoadDeluxe.spirit_cross_why_locked", [16] = "VictoryRoadDeluxe.spirit_cross_why_locked", [17] = "VictoryRoadDeluxe.spirit_cross_why_duel",
@@ -513,6 +526,7 @@ function Hud.caption_hide(inst)
   for i = 1, #CAPTION_LAYERS do
     VRFW.host.try_menu_command(@crc:CMND_SET_LAYER_VISIBLE@, CAPTION_LAYERS[i].layer, inst, false)
   end
+  spirit_cross.pill[inst + 1] = nil
 end
 
 -- Sizes the pill's dark band and its word's box (its centred style shrinks a long word to the box's width) to
@@ -551,13 +565,16 @@ local function HyperButtonCaptionLayer(index, inst, text, scale, dx, dy, red, gr
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, layer, inst, text ~= "")
 end
 
+-- The colour of a reason pill's word (a greyed entry).
+local REASON_PILL_COLOUR = {1, 0.5, 0.45}
+
 -- Draws the one text line of plate `inst`, centred on the plate: the name, then the cost or reason pill at the end of its room.
 function Hud.caption_draw(inst, name, caption, usable, face)
   local place = Hud.TRANSFORM_CROSS
   local shade = usable and 1 or 0.5
   local pill_right = place.name_offset_x + (face and place.name_room_face or place.name_room)
   if caption.reason then
-    HyperButtonCaptionLayer(CAPTION_PILL, inst, caption.pill, place.text_scale, pill_right, 0, 1, 0.5, 0.45)
+    HyperButtonCaptionLayer(CAPTION_PILL, inst, caption.pill, place.text_scale, pill_right, 0, table.unpack(REASON_PILL_COLOUR))
   else
     HyperButtonCaptionLayer(CAPTION_PILL, inst, caption.pill, place.text_scale, pill_right, 0, 1, 1, 1)
   end
@@ -565,6 +582,13 @@ function Hud.caption_draw(inst, name, caption, usable, face)
   HyperButtonCaptionLayer(CAPTION_NAME, inst, name, place.name_scale, place.name_offset_x, 0, shade, shade, shade)
   spirit_cross.fit[inst + 1] = name
   spirit_cross.pill[inst + 1] = caption.pill
+end
+
+-- Rewrites only the reason pill's word of plate `inst` (a cooldown's seconds): its band, place and the name stay.
+function Hud.caption_reason_word(inst, word)
+  funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, PillLayer, CAPTION_PILL_TEXT, word, inst)
+  funcLuaMenuCommand(2771105252 --[[text colour]], PillLayer, inst, CAPTION_PILL_TEXT, table.unpack(REASON_PILL_COLOUR))
+  spirit_cross.pill[inst + 1] = word
 end
 
 -- Shrinks the name layer of plate `inst` as a whole until the drawn name fits its room left of the pill: a name is never cut.
@@ -847,6 +871,19 @@ local function HyperButtonUpdate(inst, st, hdl, skill, glyph, armour, caption, p
     and caption_key == (last.caption_key or "") and pover == (last.pover or 0) then
     return
   end
+  -- A drawn reason pill whose word alone changed (a cooldown's seconds) gets its word, not a new card.
+  local pill = spirit_cross.pill[inst + 1]
+  if st == last.st and skill == last.skill and glyph == last.glyph and hdl == last.hdl and armour == last.armour
+    and pover == (last.pover or 0) and last.shown and caption.reason and last.caption ~= nil and last.caption.reason
+    and not TacticsPlate.on and pill ~= nil and pill ~= "" and caption.pill ~= "" then
+    last.caption_key, last.caption = caption_key, caption
+    local okw, errw = pcall(Hud.caption_reason_word, inst, caption.pill)
+    if not okw and spirit_cross.logged["reason word"] ~= tostring(errw) then
+      spirit_cross.logged["reason word"] = tostring(errw)
+      hud_log("reason word error", tostring(errw))
+    end
+    return
+  end
   local appear = last.st ~= 1 and last.st ~= 2
   last.st = st
   last.skill = skill
@@ -854,12 +891,14 @@ local function HyperButtonUpdate(inst, st, hdl, skill, glyph, armour, caption, p
   last.hdl = hdl
   last.armour = armour
   last.caption_key = caption_key
+  last.caption = caption
   last.pover = pover
   -- The card is the instance's paint: drawn now when the instance is set up, else at its setup, and again after every
-  -- later setup, so its plate sprite is never put on before the setup that would drop it.
+  -- later setup, so its plate sprite is never put on before the setup that would drop it. A later setup draws the
+  -- caption shown then (a cooldown's word changes without a new card).
   local ok, face = true, false
   VRFW.paint.on(HyperButtonLayer, inst, "VictoryRoadDeluxe.spirit_hud.card", function()
-    ok, face = pcall(Hud.draw, inst, st, hdl, skill, appear, glyph, armour, caption, pover)
+    ok, face = pcall(Hud.draw, inst, st, hdl, skill, appear, glyph, armour, last.caption, pover)
     last.face = ok and face == true
   end)
   last.face = ok and face == true
@@ -1275,7 +1314,10 @@ function Hud.step()
     -- aura list card pressed by holding its chord (its hold time > 0), the «Hold» word before it.
     local caption = {pill = "", reason = false}
     local shown_cost = r[base + 5] == true and cost > 0 and cost or nil
-    if state == 2 then
+    local wait_s = reason == REASON_COOLDOWN and HyperButtonNum(r[base + 7]) or 0
+    if state == 2 and wait_s > 0 then
+      caption.pill, caption.reason = WaitSecondsWord(wait_s), true
+    elseif state == 2 then
       caption.pill, caption.reason = HyperButtonReasonWord(reason, page), true
     elseif state == 1 and Hud.list.on and HyperButtonNum(r[base + 13]) > 0 then
       caption.pill = HoldPillWord(shown_cost)

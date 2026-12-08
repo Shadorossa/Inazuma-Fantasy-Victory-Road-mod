@@ -1,11 +1,12 @@
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
-if VictoryRoadDeluxe.battle_bay_lineup_pages == nil and VRFW.player_pages ~= nil and type(VRFW.player_pages.show_when) == "function" then
+if VictoryRoadDeluxe.battle_bay_lineup_pages == nil and VRFW.player_pages ~= nil and type(VRFW.player_pages.screen) == "function" then
   local Lineup = {
     -- The parameter a Battle Bay lineup screen sets while it shows the player plate.
     SHOWING_PLATE = VRFW.crc32("VictoryRoadDeluxe.battle_bay_lineup"),
     -- The framework's game mode key of the Battle Bay menus.
     MODE = "battle_bay",
+    SCREEN = "VictoryRoadDeluxe.battle_bay_lineup",
     -- The framework's pages a fixed Battle Bay set has nothing to show on; another mod's page takes the same rule from the part made for that mod.
     HIDDEN_PAGES = {"VRFW.SixthSense", "VRFW.TeamPassives"},
   }
@@ -19,7 +20,8 @@ if VictoryRoadDeluxe.battle_bay_lineup_pages == nil and VRFW.player_pages ~= nil
     return not VRFW.mode.is(Lineup.MODE)          -- kept until a menu changes (the page dots ask every frame)
   end
 
-  for _, page in ipairs(Lineup.HIDDEN_PAGES) do
-    VRFW.player_pages.show_when(page, Lineup.pages_shown)
-  end
+  VRFW.player_pages.screen(Lineup.SCREEN, {
+    active = function() return not Lineup.pages_shown() end,
+    hides = Lineup.HIDDEN_PAGES,
+  })
 end

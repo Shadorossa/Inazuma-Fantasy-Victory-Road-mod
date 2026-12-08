@@ -397,7 +397,7 @@ technique = "VictoryRoadDeluxe.ultratecnica"  # Ultratécnica: Talent
 technique = "VictoryRoadDeluxe.unfair_advantage"  # Ventaja injusta: Talent
 
 [[edit.embed.edit.entry]]
-technique = "VictoryRoadDeluxe.void_plus"  # Vacío+: Talent
+technique = "VictoryRoadDeluxe.void_plus"  # Neutro+: Talent
 
 [[edit.embed.edit.entry]]
 technique = "VictoryRoadDeluxe.wide_shot"  # Tiro ancho: Talent
@@ -416,8 +416,9 @@ schema = 1
 [[edit.embed.add]]
 id = "technique_books"
 merge = "VictoryRoadDeluxe.shops"
-# the notebook row has no buy limit (stock 0; an extra item row is limited to 1 by default, owner 2026-12-05)
-extra_items = ["abl_000001", { item = "VictoryRoadDeluxe.ultimate_evolution_manual", stock = 0 }]
+# no buy limit on either row (stock 0): the notebook's (an extra item row is limited to 1 by default, owner 2026-12-05)
+# and the upgrade book's (its game shop row sells 20 at a time, owner 2026-12-08)
+extra_items = [{ item = "abl_000001", stock = 0 }, { item = "VictoryRoadDeluxe.ultimate_evolution_manual", stock = 0 }]
 
 # the shop's bar at the top of the Market (the BB Market's art)
 [[edit.embed]]

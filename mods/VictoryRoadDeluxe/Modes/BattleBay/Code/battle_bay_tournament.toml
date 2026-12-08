@@ -116,13 +116,15 @@ name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SIM"
 handler = "VictoryRoadDeluxe.BattleBayTournamentSim"
 needs = ["battle_bay_session", "BattleBaySession"]
 
-# (difficulty 1-16) -> { ok, waiting }: the drawn run starts at that difficulty
+# (difficulty 1-16[, settings text of the grid]) -> { ok, waiting }: the drawn run starts at that difficulty and keeps the
+# settings for its matches (battle_bay_run_settings.lua)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_START"
 handler = "VictoryRoadDeluxe.BattleBayTournamentStart"
 needs = ["battle_bay_session", "BattleBaySession"]
 
-# -> { ok, rules }: the run's next match written into the Campaign's fields (lent), its venue requested
+# -> { ok, rules, settings }: the run's next match written into the Campaign's fields (lent), its venue requested; settings =
+# the grid settings text the run keeps (nil for a run started without them)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE"
 handler = "VictoryRoadDeluxe.BattleBayTournamentPrepare"

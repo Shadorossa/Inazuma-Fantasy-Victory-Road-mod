@@ -1,0 +1,62 @@
+# The move panel's description box and «Familia» section (skill_panel.lua, family_box.lua; owner 2026-12-08): on a move
+# with a level row the description box starts `description_gap` px under the card's body (clear of the tension and
+# cooldown row) and is `description` px high, with or without a family (owner: «aunque no haya familia el cuadro de
+# descripción se tiene que recortar»); on a move of a technique family, `gap` px under it, a rounded box reaches down to
+# the picture's bottom: its background a copy showing only its plate (layer `back_layer`, VRFW UI palette role `role`,
+# the panel's [panel.box] shape, drawn under the card like the description box), its title on layer `layer`: the info
+# boxes' title row (the keshin card's `title_row` with text `title` on its page joint `title_page`, in style
+# `title_style`), its top left `title_at` px from the box's top left (x right, y up; the passive box's place against
+# its plate). Title texts (Keshin/Menus/family_box_texts.toml): `key` = «Familia: {1}» ({1} = the family's name, after
+# its icon), `paged_key` = «{1} · {2}/{3}» while there is more than one page (pages across every family).
+[family]
+description_gap = 10
+description = 120
+gap = 10
+back_layer = "victoryroaddeluxe_skill_family_back"
+layer = "victoryroaddeluxe_skill_family_box"
+role = "panel"
+title_page = "_pos_page01"
+title_row = "_pos_page_title01"
+title = "_text_page_title01"
+title_style = "fs_26_w_lc_2d0_001"
+title_at = [20, -12]
+key = "VictoryRoadDeluxe.SkillFamilyTitle"
+paged_key = "VictoryRoadDeluxe.SkillFamilyTitlePaged"
+
+# The L2 / R2 key glyphs beside the title while there is more than one page (owner 2026-12-08: «pon el L2 y R2 a la
+# izquierda y derecha de la familia»): the game's key glyph texts (VRFW.menu_keys GLYPH_FUNCL2 / GLYPH_FUNCR2) on the
+# title layer's text nodes `text`, each the only text on its page joint `page` (`at` = the text's top left there, `box`
+# its layout box: it draws centred on it), in style `style`; L2 centred in the first `room` px of the title line (the
+# title moves right by `room`), R2 in the last `room` px of the box, both at y `y` (px from the box's top, y up).
+[family.glyphs]
+prev = { text = "_text_flavor05", page = "_pos_page05" }
+next = { text = "_text_flavor02", page = "_pos_page03" }
+at = [-411, -5]
+box = [832, 146]
+style = "fs_28_w_cc_2d0_001"
+room = 44
+y = -30
+
+# The family's move cards: the skill board's move plate (layer `layer`, object victoryroaddeluxe_move_card_plate, the
+# retail soccer11_09 row, `count` instances), its visible plate `visible` px at scale 1 (measured on the owner's shot
+# 279: 503 x 52 inside the 528 x 76 quad), its visual centre `centre` px from the layer's origin (x right, y down, as the
+# pick overlay places it). `columns` cards side by side (owner 2026-12-08: «2 columnas, más pequeñas»), `gap` px apart
+# and `pad` px from the box's sides, at the largest scale that fits them, never over `scale` (the skill board's size);
+# the whole card scales, its name fits its row as on the board. The first row's top `top` px under the box's top, rows
+# `row_gap` px apart down to `pad` px over its bottom; no section when not one row fits.
+[family.cards]
+layer = "victoryroaddeluxe_skill_family_card"
+count = 8
+columns = 2
+scale = 1.0
+visible = [503, 52]
+top = 56
+pad = 14
+gap = 14
+row_gap = 10
+centre = [-9, 18.6]
+
+# L2 / R2 turn the pages (input rows Keshin/Menus/family_box.toml, CMD_FUNCTION with argument `prev` / `next`).
+[family.paging]
+prev = "VictoryRoadDeluxe.SkillFamily.Prev"
+next = "VictoryRoadDeluxe.SkillFamily.Next"

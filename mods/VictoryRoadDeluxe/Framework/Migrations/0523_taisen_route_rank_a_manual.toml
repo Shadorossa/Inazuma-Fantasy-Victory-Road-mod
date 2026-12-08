@@ -1,0 +1,143 @@
+type = "VRFW.Framework.Migration"
+# Taisen Route rank rewards swapped (owner 2026-12-08): rank A gives the «Cuaderno de evolución definitiva», rank S the
+# rival's crest (it was rank A; rank S gave the «Mejora de supertécnica»). A match tile already won at rank A (or S)
+# before the change has its rank A paid mark `<tile>@A` (and `<tile>@A#had`, a crest already held) in its board's
+# `paid` list, so the new rank A reward would never come. This migration takes those marks out: the runtime then finds
+# the rank A reward earned and unpaid (030_chain.lua `CH.rank_unpaid`) and pays the manual once, on the board's next
+# showing, through the same path as every rank reward (bag check, marks staged and committed with the game's save, the
+# «item get» window). The mark it writes back is the tile's own `<tile>@A`: it is never paid twice. The rank S marks
+# stay (the crest went with the old rank A). The legend tiles with their own rewards (kit at A, crest at S) keep theirs.
+schema = 1
+number = 523
+id = "VictoryRoadDeluxe.taisen_route_rank_a_manual"
+description = "Every Taisen Route match won at rank A before 2026-12-08 gives the Ultimate Evolution Manual once"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.cs_grandfather"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.go_maddie"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.go_special"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.go_special_2"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.gx_managers"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie1_sonny"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie2_rika"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie3_david"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "paid"
+separator = ";"
+items = ["*@A", "*@A#had"]
+
+# ares_legend: every match tile but m03, m11 (their own rank rewards)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ares_legend"
+part = "paid"
+separator = ";"
+items = ["m01@A", "m01@A#had", "m02@A", "m02@A#had", "m04@A", "m04@A#had", "m05@A", "m05@A#had", "m06@A", "m06@A#had", "m07@A", "m07@A#had", "m08@A", "m08@A#had", "m09@A", "m09@A#had", "m10@A", "m10@A#had", "m12@A", "m12@A#had"]
+
+# orion_legend: every match tile but m04 (their own rank rewards)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.orion_legend"
+part = "paid"
+separator = ";"
+items = ["m01@A", "m01@A#had", "m02@A", "m02@A#had", "m03@A", "m03@A#had", "m05@A", "m05@A#had", "m06@A", "m06@A#had", "m07@A", "m07@A#had", "m08@A", "m08@A#had", "m09@A", "m09@A#had", "m10@A", "m10@A#had", "m11@A", "m11@A#had", "m12@A", "m12@A#had"]
+
+# vr_legend: every match tile but m07, m10 (their own rank rewards)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.vr_legend"
+part = "paid"
+separator = ";"
+items = ["m01@A", "m01@A#had", "m02@A", "m02@A#had", "m03@A", "m03@A#had", "m04@A", "m04@A#had", "m05@A", "m05@A#had", "m06@A", "m06@A#had", "m08@A", "m08@A#had", "m09@A", "m09@A#had", "m11@A", "m11@A#had", "m12@A", "m12@A#had"]

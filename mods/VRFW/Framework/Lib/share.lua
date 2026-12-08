@@ -13,6 +13,14 @@ local u32 = VRFW.ids.unsigned
 -- The files of an area listed last, by "area|kind" (the entry and read calls use them).
 local listed_by_area = {}
 
+-- The list label of each file seen, by "area|kind|file": { modified, label } (label false: not a file of the kind). A
+-- list parses only the files that are new or changed since (each parse reads the whole file, its members' data too).
+local labels = {}
+
+-- The parse of the file read last: { key, modified, doc, checked }. An import reads its file for the check and again
+-- for the apply; the second read takes this one.
+local last_read = nil
+
 -- The registry rows, read once: { [kind] = { extension, area, name, form } }.
 local kinds = nil
 
@@ -138,11 +146,21 @@ function M.list(kind, area)
     return a.file < b.file
   end)
   for _, entry in ipairs(found) do
-    local doc = parse(area, kind, entry.file)
-    if doc then
-      local created = tostring(doc.share.created or ""):sub(1, 16)
-      local name = tostring(doc.share.name or entry.file)
-      entry.label = created ~= "" and (name .. " · " .. created) or name
+    local key = tostring(area) .. "|" .. kind .. "|" .. entry.file
+    local seen = labels[key]
+    if seen == nil or seen.modified ~= entry.modified then
+      local doc = parse(area, kind, entry.file)
+      local label = false
+      if doc then
+        local created = tostring(doc.share.created or ""):sub(1, 16)
+        local name = tostring(doc.share.name or entry.file)
+        label = created ~= "" and (name .. " · " .. created) or name
+      end
+      seen = { modified = entry.modified, label = label }
+      labels[key] = seen
+    end
+    if seen.label then
+      entry.label = seen.label
       listed[#listed + 1] = entry
     end
   end
@@ -150,13 +168,29 @@ function M.list(kind, area)
   return #listed, area
 end
 
+-- Listed entry `index` (0-based) of `kind` in `area`: { file, modified, label }; nil when none.
+local function listed_entry(kind, index, area)
+  local listed = listed_by_area[tostring(area) .. "|" .. kind] or {}
+  return listed[VRFW.value.integer(index, -1) + 1]
+end
+
 --- Advanced: The file name and label of listed entry `index` (0-based) of `kind` in `area` (nil: the kind's); nil when none.
 function M.entry(kind, index, area)
-  area = area or M.area(kind)
-  local listed = listed_by_area[tostring(area) .. "|" .. kind] or {}
-  local entry = listed[VRFW.value.integer(index, -1) + 1]
+  local entry = listed_entry(kind, index, area or M.area(kind))
   if not entry then return nil end
   return entry.file, entry.label
+end
+
+-- The parsed document of listed entry `entry` of `kind` in `area` and whether its checksum holds (VRFW.files.share_parse);
+-- the file read last is not parsed again while it is unchanged (a failed read is never kept).
+local function parse_listed(area, kind, entry)
+  local key = tostring(area) .. "|" .. kind .. "|" .. entry.file
+  if last_read ~= nil and last_read.key == key and last_read.modified == entry.modified then
+    return last_read.doc, last_read.checked
+  end
+  local doc, checked = parse(area, kind, entry.file)
+  last_read = doc ~= nil and { key = key, modified = entry.modified, doc = doc, checked = checked } or nil
+  return doc, checked
 end
 
 -- The ids of the active mods.
@@ -230,9 +264,9 @@ function M.read(kind, index, area)
   local reserved, slot = M.reserved_slot()
   if reserved then return nil, "reserved save slot " .. tostring(slot) end
   area = area or M.area(kind)
-  local file = M.entry(kind, index, area)
-  if not file then return nil, "no listed file " .. tostring(index) end
-  return read_doc(kind, file, parse(area, kind, file))
+  local entry = listed_entry(kind, index, area)
+  if not entry then return nil, "no listed file " .. tostring(index) end
+  return read_doc(kind, entry.file, parse_listed(area, kind, entry))
 end
 
 --- Advanced: Reads the file of open pick `ticket` (VRFW.file_pick): the same result as M.read; nil, why.
@@ -261,6 +295,9 @@ function M.seal(kind, index, area)
   end
   local written, write_error = VRFW.files.user_write(area, file, sealed, "replace")
   if not written then return nil, tostring(write_error) end
+  -- the file changed: its parse and label are read again
+  last_read = nil
+  labels[tostring(area) .. "|" .. kind .. "|" .. file] = nil
   info("sealed the migrated file " .. M.shown_folder(area) .. "/" .. file)
   return true
 end

@@ -1,0 +1,40 @@
+type = "VRFW.Menu"
+# The «Familia» section of the move panel on «Habilidades» (owner 2026-12-08; graft victoryroaddeluxe_keshin_skill_model,
+# family_box.lua, family_box.toml): its rounded background (a tinted copy of the box's card showing only its plate, the
+# first layer row like the description box, so it draws under the card), its title layer (a copy showing the title row
+# and the L2 / R2 glyph texts), both placed on the move cards' anchor like the panel's other boxes (no opening group,
+# flags[1] = 0: only the graft opens them), the family's move cards (the skill board's move plate, the retail soccer11_09
+# row, filled by the retail fill; they join the screen's common layer group with the default flags, so the screen opens
+# and closes them, each instance hidden at its setup until the graft shows it: Patches/ability_list_menu) and L2 / R2 on
+# the list's layers (CMD_FUNCTION with the page arguments of [family.paging], taken in OnFunction).
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_family_back", object = "victoryroaddeluxe_skill_band_border", count = 1, after = "", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_family_box", object = "victoryroaddeluxe_skill_band_border", count = 1, after = "victoryroaddeluxe_skill_band", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "item01_20_detail_win_attach_locator"
+attach = [{ layer = "victoryroaddeluxe_skill_family_back", joint = "_atc_spwin02" },
+  { layer = "victoryroaddeluxe_skill_family_box", joint = "_atc_spwin02" }]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_family_card", object = "victoryroaddeluxe_move_card_plate", count = 8, align = [1, 8], scale = 0.2, after = "victoryroaddeluxe_skill_family_box", groups = [{ group = "common", after = "team00_40_change_page_guide" }] }
+resources = ["#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx", "#/menu/200_icon/15_icon_common/icon_common.g4tx"]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_commands = [
+    { layer = "team08_01_ability_list", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
+    { layer = "team08_01_ability_list", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
+    { layer = "team05_03_ability_list", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
+    { layer = "team05_03_ability_list", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
+    { layer = "team08_02_ability_list_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
+    { layer = "team08_02_ability_list_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
+]

@@ -1,0 +1,15 @@
+type = "VRFW.Game.SpriteRedirect"
+schema = 1
+# The move card's name bar rounded like the keshin card's (owner 2026-12-08: the blue bar with the technique's name,
+# element and power above the TENSIÓN row has a square left edge; the keshin card's bar has a rounded one). The move
+# card's element bands (team02_02 `sp_base01`..`sp_base06`, one per element) are drawn from the mod's own atlas
+# (image.toml beside this file), cut with the same image style the keshin card's bands wear
+# (Features/Keshin/Menus/aura_banner, style `victoryroaddeluxe_aura_band_round` in options.toml). No layers: every card
+# of the game that draws these bands gets the rounded bar. The redirect covers both spellings of the atlas (with and
+# without the language folder).
+
+[[add]]
+id = "move_banner"
+atlas = "#/menu/102_team/team02/team02_02/team02_02.g4tx"
+own_atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_move_banner.g4tx"
+sprites = ["sp_base01", "sp_base02", "sp_base03", "sp_base04", "sp_base05", "sp_base06"]

@@ -381,21 +381,39 @@ scale = [0.0, 0.0, 1.0]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
 from = "common/menu/10_win/win05/win05_17/win05_17.g4pkm"
 
+# The window's place on the screen. A sub window of kind 3 (win05_17) gets no place from the sub window script: retail
+# openers place it with the script's SetBaseLayerPos, else it stays at the layer origin, the screen's top-left corner
+# (px, y up), and the panel (x -384..384 around it) shows half off the left edge. Centred on the screen: x 960, the
+# plate (y 0..-557) centred on y -540.
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+joint = "win05_17_output"
+offset = [960.0, -261.5, 0.0]
+
+# The rows hang on the row joints at their place in the stretched plate (dark list box y -146..-388 of the 557 px
+# plate: the retail sprite's box 104..276 of 396 scaled): rows at -194 / -264 / -334, start button at -454. The anchor
+# _pos_list_atc01 keeps its retail -157 and each row joint carries its own place: in game the rows came out at the
+# anchor's retail height (37 px over their slots) while the anchor was moved.
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+joint = "_list01"
+translate = [0.0, -37.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
+joint = "_list02"
+translate = [0.0, -107.0, 0.0]
+
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
 joint = "_list04"
 parent = "_pos_list_atc01"
-translate = [0.0, -140.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
-joint = "_pos_list_atc01"
-translate = [0.0, -194.0, 0.0]
+translate = [0.0, -177.0, 0.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
 joint = "_list03"
-translate = [0.0, -260.0, 0.0]
+translate = [0.0, -297.0, 0.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts/victoryroaddeluxe_battle_bay_tournament_opts.g4pkm"
@@ -411,33 +429,41 @@ scale = [728.0, 501.0, 1.0]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
 from = "common/menu/10_win/win05/win05_17/win05_17.g4pkm"
 
-# the 4-row window sits 121 px higher than the retail one (y up), so its start button stays on screen
+# The 4-row window's place on the screen (see the 3-row window above): centred, x 960, its plate (y 40..-678, below)
+# centred on y -540.
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
 joint = "win05_17_output"
-offset = [0.0, 121.0, 0.0]
+offset = [960.0, -221.0, 0.0]
+
+# The 4-row window's rows on their own joints as in the 3-row window (anchor at its retail -157): rows at -196 / -266 /
+# -336 / -406 in the dark box of the 718 px plate, start button at -545.
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "_list01"
+translate = [0.0, -39.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
+joint = "_list02"
+translate = [0.0, -109.0, 0.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
 joint = "_list04"
 parent = "_pos_list_atc01"
-translate = [0.0, -140.0, 0.0]
+translate = [0.0, -179.0, 0.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
 joint = "_list05"
 parent = "_pos_list_atc01"
-translate = [0.0, -210.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
-joint = "_pos_list_atc01"
-translate = [0.0, -196.0, 0.0]
+translate = [0.0, -249.0, 0.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"
 joint = "_list03"
-translate = [0.0, -349.0, 0.0]
+translate = [0.0, -388.0, 0.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/10_win/win05/victoryroaddeluxe_battle_bay_tournament_opts4/victoryroaddeluxe_battle_bay_tournament_opts4.g4pkm"

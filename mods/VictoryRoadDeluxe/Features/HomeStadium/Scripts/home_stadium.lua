@@ -111,7 +111,7 @@ function VictoryRoadDeluxe.HomeStadium.Set(set, map)
     return false
   end
   local ok = pcall(VRFW.save.set, key, map ~= 0 and map or nil)
-  pcall(VRFW.save.commit)
+  pcall(VRFW.save.commit, key)
   info(string.format("team %s: home stadium %s", tostring(set), map ~= 0 and string.format("0x%08X", map) or "none"))
   return ok
 end

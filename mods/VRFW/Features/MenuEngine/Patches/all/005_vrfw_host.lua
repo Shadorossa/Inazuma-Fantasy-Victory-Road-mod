@@ -16,6 +16,11 @@ for k, v in next, _ENV do
   end
 end
 
+--- Internal: The OnInit installers (VRFW.host.install_at_init) of this script object's patch run, wrapped on OnInit
+--- when the host settles (after every patch file): a later patch file that emits OnInit again (a graft's redefined
+--- function) would drop a wrapper set while the files run. Nil outside a patch run (an installer then wraps at once).
+host.init_installs = {}
+
 if (host.version or 0) >= VERSION then
   return
 end
@@ -756,6 +761,15 @@ function host.settle()
     local waiting_host = host.hosts[waiting_wrap.stem]
     if not (waiting_host ~= nil and waiting_host.active) then
       host.wrap_global(waiting_wrap)
+    end
+  end
+  -- the OnInit installers of this patch run go on the OnInit every patch file left (registration order: the later one
+  -- is the outer one), never on a copy a later file emitted again (route-board.md section 6)
+  local installs = host.init_installs
+  host.init_installs = nil
+  if installs ~= nil and type(host.install_at_init) == "function" then
+    for _, install_fn in ipairs(installs) do
+      host.install_at_init(install_fn)
     end
   end
   -- this script object's command functions are registered after its patch files ran: the command hooks go back on them

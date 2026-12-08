@@ -42,7 +42,7 @@ function Grid.is_campaign(menu)
   return view ~= nil and (view.Campaign or 0) ~= 0
 end
 
--- The grid's Decide slot: the profile site the hook BattleBayDecide sits on (Features\battle_bay_campaign.toml).
+-- The grid's Decide slot: the profile site the hook BattleBayDecide sits on (Code/battle_bay_campaign.toml).
 local DECIDE_SLOT = "BattleBay.EnjoyMenuCtorVtable"
 local POINTER_SIZE = 8
 

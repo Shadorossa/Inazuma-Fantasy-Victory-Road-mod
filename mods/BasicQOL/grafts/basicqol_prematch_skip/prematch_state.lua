@@ -1,5 +1,8 @@
 -- BasicQOL pre-match X skip: the state every pre-match menu shares (parameter store keys), the black cover and the
 -- direct jump (Features/Prematch/Scripts/prematch_skip.lua answers the commands). Included at the top of each file of this graft.
+-- Each menu VM keeps the shared values it read (S.cache): S.set / S.delete send the menu event S.STATE_EVENT (key,
+-- value) to the other VMs, so a Step that reads the state (event_menu's armed flag, the lineup's cover) asks the
+-- parameter store only the first time, never every frame.
 BasicQOL = BasicQOL or {}
 BasicQOL.prematch_skip = BasicQOL.prematch_skip or {}
 local S = BasicQOL.prematch_skip
@@ -17,6 +20,8 @@ S.FADE = VRFW.commands.FADE
 S.COVER_LAYER = 1
 S.HOLD_CMD = @crc:CMND_BASICQOL_XSKIP_COVER@
 S.JUMP_CMD = @crc:CMND_BASICQOL_XSKIP_JUMP@
+-- The menu event of a changed shared value: (key, value), 0 = deleted.
+S.STATE_EVENT = "BasicQOL.prematch_skip.state"
 
 function S.log(...)
   S.logger = S.logger or VRFW.logger.new("BasicQOL prematch skip:")
@@ -37,25 +42,78 @@ function S.config(key)
   return S.values[key]
 end
 
+-- Subscribes this VM to the shared values once (from a callback): from then on S.cache holds what it read and was told.
+-- Until the subscription answers (VRFW.menu_event.LATER) every read asks the store.
+function S.listen()
+  if S.listen_asked then
+    return
+  end
+  S.listen_asked = true
+  local owner = string.format("BasicQOL.prematch_skip@%s", tostring(S))
+  local ok, why = VRFW.menu_event.on(S.STATE_EVENT, 0, owner, function(key, value)
+    if S.cache ~= nil then
+      S.cache[key] = value
+    end
+  end, function()
+    S.cache = {}
+  end)
+  if ok == true then
+    S.cache = {}
+  elseif why ~= VRFW.menu_event.LATER then
+    S.log("state event not subscribed: this menu reads the shared state from the store")
+  end
+end
+
+-- The menu closes: its subscription ends, so what it kept may go stale (a reopened state subscribes again).
+VRFW.host.wrap_once("FinalizeMenu", "BasicQOL.prematch_skip.state", function(prev_finalize, ...)
+  S.cache, S.listen_asked = nil, false
+  return prev_finalize(...)
+end, {create = true})
+
 function S.get(key)
+  S.listen()
+  if S.cache ~= nil and S.cache[key] ~= nil then
+    return S.cache[key]
+  end
+  local v = 0
   if VRFW.param.has(key) then
-    local v = VRFW.param.get(key)
-    if type(v) == "number" then
-      return v
+    local stored = VRFW.param.get(key)
+    if type(stored) == "number" then
+      v = stored
     end
   end
-  return 0
+  if S.cache ~= nil then
+    S.cache[key] = v
+  end
+  return v
+end
+
+-- A value changed here: kept, and told to the other menus when it differs from what this VM knew.
+local function tell(key, v)
+  S.listen()
+  local known = S.cache ~= nil and S.cache[key] or nil
+  if S.cache ~= nil then
+    S.cache[key] = v
+  end
+  if known ~= v then
+    VRFW.menu_event.emit(S.STATE_EVENT, key, v)
+  end
 end
 
 function S.set(key, v)
   VRFW.param.clear(key)
   VRFW.param.set(key, v)
+  tell(key, v)
 end
 
 function S.delete(key)
+  if S.cache ~= nil and S.cache[key] == 0 then
+    return
+  end
   if VRFW.param.has(key) then
     VRFW.param.clear(key)
   end
+  tell(key, 0)
 end
 
 function S.cover(seconds)

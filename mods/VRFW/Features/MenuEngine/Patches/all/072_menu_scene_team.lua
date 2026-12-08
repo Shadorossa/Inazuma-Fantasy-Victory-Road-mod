@@ -24,16 +24,17 @@ if VRFW.menu_scene_team == nil then
     return ok and type(bits) == "number" and math.floor(bits / T.KEEPER_BIT) % 2 == 1
   end
 
-  --- Internal: The team parts for the menu scene: text ("player|keeper:<chara_base>:<motion set>[:captain]",
-  --- "manager|coach:<chara_base>:<motion set>:<status handle>", the captain first), uniform, or "", 0, why. The starter in
-  --- the formation's goalkeeper place is "keeper"; the set's captain (CMND_GET_TEAM_SET_INFO field 8) ends in ":captain".
+  --- Internal: The team parts for the menu scene: text ("player|keeper|manager|coach:<chara_base>:<motion set>[:captain]",
+  --- the captain first), uniform, or "", 0, why. The role is the team slot's: the starter in the formation's goalkeeper
+  --- place is "keeper", a manager slot "manager", the coach slot "coach" (whoever sits there, a player too: the scene
+  --- dresses him by that role); the set's captain (CMND_GET_TEAM_SET_INFO field 8) ends in ":captain".
   function VRFW.menu_scene_team()
     local set = VRFW.host.command(T.VS_SET)
     if type(set) ~= "number" or set < 0 then
       return "", 0, "no active team set"
     end
     local slots = VRFW.team_slots()   -- 0..15 players, then the managers, then the coach
-    local byPos, handles, captain = {}, {}, nil
+    local byPos, captain = {}, nil
     for k = 0, T.MEMBER_SLOTS - 1 do
       local has, hdl = VRFW.host.command(T.MEMBER, set, 0, k, 0)
       if has and type(hdl) == "number" and hdl ~= 0 then
@@ -41,7 +42,7 @@ if VRFW.menu_scene_team == nil then
         if hasp and type(pos) == "number" and pos >= 0 and pos <= slots.COACH_SLOT and byPos[pos] == nil then
           local card = VRFW.host.command(T.STATUS, hdl, 4)
           if type(card) == "number" and card ~= 0 then
-            byPos[pos], handles[pos] = card, hdl
+            byPos[pos] = card
             local hask, cap = VRFW.host.command(T.SET_INFO, set, 0, 8, hdl)
             if hask and cap == true then captain = pos end
           end
@@ -66,10 +67,8 @@ if VRFW.menu_scene_team == nil then
           role = "keeper"
           counts.keepers = counts.keepers + 1
         end
-        -- a staff member carries his status handle: the scene dresses him as the game's model view does (from the
-        -- handle, its role in the team: his own outfit, else the game's manager or coach outfit)
         local staff = role == "manager" or role == "coach"
-        local item = string.format(staff and "%s:%.0f:%s:%.0f" or "%s:%.0f:%s", role, VRFW.ids.unsigned(base), mset, VRFW.ids.unsigned(handles[pos]))
+        local item = string.format("%s:%.0f:%s", role, VRFW.ids.unsigned(base), mset)
         -- the captain wears the armband (the scene actors' kit flags)
         if not staff and pos == captain then item = item .. ":" .. T.CAPTAIN_MARK end
         parts[#parts + 1] = item

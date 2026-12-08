@@ -12,7 +12,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
   FORMATIONS = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FORMATIONS@,
   SET_FORMATION = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SET_FORMATION@,
   PLACE = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FORMATION_PLACE@,
-  FN_Y = @crc:victoryroaddeluxe_battle_bay_roster_y@, -- Y on the anchor (CMD_FUNC3): swallowed during the draft
+  FN_Y = @crc:victoryroaddeluxe_battle_bay_roster_y@, -- the mode switch key on the anchor: swallowed during the draft
   PAGE_SLOT = @crc:CMND_VRFW_BB_PAGE_SLOT@,
   PAGE_REFRESH = @crc:CMND_VRFW_BB_PAGE_REFRESH@,
   team = 0, -- the Draft tile's team id, from CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_INFO (VictoryRoadDeluxe.battle_bay_draft_team)
@@ -45,7 +45,8 @@ VictoryRoadDeluxe.battle_bay_draft = {
   -- the tactic plates (soccer08_12): the side's slots from instance 0, the tactic pack's cards from TACTIC_PACK
   TACTIC = @crc:victoryroaddeluxe_battle_bay_draft_tactic@, TACTIC_PACK = 4, N_TACTIC = 9,
   KIT = @crc:victoryroaddeluxe_battle_bay_draft_kit@, -- the retail kit unit (team00_13_uniform_icon)
-  SIDE_TXT = @crc:victoryroaddeluxe_battle_bay_draft_side_text@, N_SIDE_TXT = 2,
+  SIDE_TXT = @crc:victoryroaddeluxe_battle_bay_draft_side_text@, N_SIDE_TXT = 30,
+  SIDE_QUAD = @crc:victoryroaddeluxe_battle_bay_draft_side_quad@, N_SIDE_QUAD = 26, -- the left panel's quads (screen_loadout.lua)
   NODE_BASE = @crc:_pos_base01@ --[[The retail focus rule measures from this card node.]],
   -- direction types of the retail formation focus rule (soccer_formation_menu_inc GetFocusDirType)
   DIR_UP = 1, DIR_DOWN = 2, DIR_LEFT = 3, DIR_RIGHT = 4,
@@ -104,7 +105,6 @@ VictoryRoadDeluxe.battle_bay_draft = {
                   @crc:VictoryRoadDeluxe.battle_bay_draft_pick_pos_4@, @crc:VictoryRoadDeluxe.battle_bay_draft_pick_pos_5@,
                   @crc:VictoryRoadDeluxe.battle_bay_draft_pick_pos_6@},
   TXT_PICK_TACTIC = @crc:VictoryRoadDeluxe.battle_bay_draft_pick_tactic@,
-  TXT_TACTICS = @crc:VictoryRoadDeluxe.battle_bay_draft_tactics@,
   TXT_TACTICS_LATER = @crc:VictoryRoadDeluxe.battle_bay_draft_tactics_later@,
   TXT_SIDE_KEYS = @crc:VictoryRoadDeluxe.battle_bay_draft_side_keys@,
   TXT_KIT_OWN = @crc:VictoryRoadDeluxe.battle_bay_draft_kit_own@,
@@ -443,7 +443,8 @@ function VictoryRoadDeluxe.battle_bay_draft_load_slots()
     if q[1] ~= true or type(q[2]) ~= "number" then
       return false
     end
-    local rec = {slot = q[2], pos = q[3], x = q[4], y = q[5], param = q[6], ph = q[7]}
+    -- role: the place's label text ids, left and right of the pitch's centre ([config.draft.roles]; 0 = none)
+    local rec = {slot = q[2], pos = q[3], x = q[4], y = q[5], param = q[6], ph = q[7], role = {q[8] or 0, q[9] or 0}}
     rec.field = rec.pos ~= 0 and rec.slot >= 0 and rec.slot <= 10
     rec.staff = rec.pos == B.POS_COACH or rec.pos == B.POS_MANAGER
     B.slots[k + 1] = rec

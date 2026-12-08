@@ -525,8 +525,11 @@ end
 
 -- The parts of a one-line text s one node each draws (none wider than BoxW at text scale 1): {text, x, w} at scale 1,
 -- x from the text's left edge; a colour tag still open at a part's end is closed there and opened on the next part.
+-- The runs are grouped by their summed widths, then each part is measured whole (it fits one node, so the game answers
+-- the width it draws) and the next part starts that width plus a space further: a part placed at the sum of its
+-- words' widths drifted by the error of every word measured apart (the gaps of a long help line, 2026-12-08).
 local function NodeParts(s)
-  local parts, cur, x = {}, nil, 0
+  local parts, cur = {}, nil
   for _, line in ipairs(Measured(s, math.huge)) do
     for _, r in ipairs(line.runs) do
       local gap = r.space and SpaceWidth() or 0
@@ -534,11 +537,19 @@ local function NodeParts(s)
         cur.text = cur.text .. (r.space and " " or "") .. r.text
         cur.w = cur.w + gap + r.w
       else
-        cur = {text = r.text, x = x + gap, w = r.w}
+        cur = {text = r.text, w = r.w, space = r.space}
         parts[#parts + 1] = cur
       end
-      x = x + gap + r.w
     end
+  end
+  local x = 0
+  for _, p in ipairs(parts) do
+    x = x + (p.space and SpaceWidth() or 0)
+    p.x = x
+    if #parts > 1 then
+      p.w = PieceWidth(p.text)
+    end
+    x = x + p.w
   end
   local open = nil
   for _, p in ipairs(parts) do
@@ -1455,13 +1466,14 @@ local function Message(text)
   CE.bg_dirty = true       -- a window / keyboard closed: the background again
 end
 
--- yes / no window: true = yes
-local function Ask(text)
+-- yes / no window: true = yes, then the button chosen (VRFW.question.ask: 0 the first, 1 the second, -1 closed);
+-- opts.buttons = {first, second} relabels the buttons (a choice of two actions)
+local function Ask(text, opts)
   funcLuaMenuCommand(C.MENU_ACTIVE, MENU, false)
-  local yes = VRFW.question.ask(text)
+  local yes, chosen = VRFW.question.ask(text, opts)
   funcLuaMenuCommand(C.MENU_ACTIVE, MENU, true)
   CE.bg_dirty = true       -- a window / keyboard closed: the background again
-  return yes
+  return yes, chosen
 end
 
 function StartCo(fn)
@@ -1900,6 +1912,8 @@ function RV.key(id)
     StartCo(Toggle)
   elseif id == FN.EXTRA3 and v == "settings" then
     RV.restore_default(m)
+  elseif id == FN.FILTER and v == "settings" then
+    StartCo(function() RV.restore_section(m) end)
   elseif id == FN.PROFILE and v == "settings" then
     StartCo(function() RV.restore_mod(m) end)
   elseif arrow and v == "settings" and RV.settings_key(id, m) then
@@ -2554,7 +2568,9 @@ function OnFunction(a1, a2)
       CycleSort(1)
     end
   elseif id == FN.FILTER then
-    if ui.tab == TAB.PROBLEMS then
+    if ui.tab == TAB.SETTINGS then
+      CE.all_settings_reset_section()
+    elseif ui.tab == TAB.PROBLEMS then
       CE.problem_filter(1)
     elseif ui.tab == TAB.INSTALLED then
       CycleFilter(1)

@@ -266,7 +266,7 @@ local function set_preview_part()
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, layer, x, y, 0, k)
       local locked = item.move ~= 0 and names.locked ~= nil and names.locked(item.move, item.slot)
       local ok, why = VRFW.ui_plates.move_plate.row(layer, k, chara, item.move, {open = Board.sets_open_layer,
-        restore = {nil, S.layers.detail, 0, nil, nil}, locked = locked, lock_color = S.list.grey, empty_text = ""})
+        locked = locked, lock_color = S.list.grey, empty_text = ""})
       if not ok then
         Board.log("build plate failed", k, VRFW.ids.hex_text(item.move), tostring(why))
       end

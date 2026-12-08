@@ -81,11 +81,18 @@ styles = [{ style = "fs_26_k_lc_2d0_001", line = 33 }, { style = "fs_22_k_lc_2d0
 # on its retail bar's height; back to the retail bar on the retail card.
 bar_cards = ["team00_30_aura_awakening_power_detail_info"]
 
-# The plain move card (team02_02_skill_detail_info, the card of the move tabs: Tiro, Regate…), centred on the same
-# anchor joint as [card] `centre`: its plate's width and height (px), measured on the owner's 2026-12-07 shot (screen
-# x 972 to 1852, y 485 to 823). Its move panel ([panel], skill_panel.lua) hangs under it and puts it higher.
+# The plain move card (layer `layer`, the card of the move tabs: Tiro, Regate…), centred on the same anchor joint as
+# [card] `centre`: its plate's width and height (px), measured on the owner's 2026-12-07 shot (screen x 972 to 1852, y
+# 485 to 823). In its move panel ([panel], skill_panel.lua; owner 2026-12-08: «la banda roja del nombre, exactamente
+# como es en retail») the card, filled by the game, is scaled and placed as one piece by its layer's local scale and
+# position on the cards' anchor (card_place.lua S.set_plain), none of its joints moved, its plate mesh `plate` hidden
+# (the panel's description box stands behind its description). `body` = the card's y (card px, y up from its centre:
+# its top at 169) under its name band and tension row, where the description box starts.
 [card.plain]
+layer = "team02_02_skill_detail_info"
 size = [880, 338]
+plate = "_sp_win_base01"
+body = 10
 
 # The miximax card's «Usuarios» page in the compact panel (owner 2026-12-06, option b: one column, no scroll): the
 # user plates (layer `item`, one instance per user, attached to the 10 locators of `rows` x `columns` of team00_30
@@ -130,7 +137,7 @@ band_top = 219
 # lift; x goes right by as much as `base` goes left in the compact panel ([card.panel]).
 body = [["_pos_list01", 0, 0], ["_pos_list02", 0, 0], ["_ai_use01", -401, -149], ["_pos_power01", 0, 0],
   ["_pos_page01", 0, 0], ["_pos_page02", 0, 0], ["_pos_page03", 0, 0], ["_pos_page04", 0, 0], ["_pos_page05", 0, 0]]
-# Screen y (px, y down) of the banner's top: under the screen's header (it ends at 96, [model] box).
+# Screen y (px, y down) of the banner's top: under the screen's header (it ends at 96).
 top = 112
 # The card plate `_fs_win_base01` (a body part under `base` too; retail top 190, 380 tall) starts at this y while the
 # band is away: 23 px over the first page's title row (37), so the card body keeps its own top margin.
@@ -177,16 +184,40 @@ text = "_text_area01"
 # technique bars come from instead of the card's own technique: "change_partner" = the board moves of the change
 # partner of the club's player of the aura's character (CMND_VICTORYROADDELUXE_CHANGE_PARTNER_MOVES, Spirit
 # change_mode.lua; owner 2026-12-06: «modo cambio debe mostrar el set de supertécnicas que le da cada jugador»), one bar
-# each, no box without a partner; `title` = the box's title text then (the retail card sets none). On the skill
-# board's pickers too, except a Mix create entry (retail card there, board_pick.lua).
+# each, no box without a partner; `title` = the box's title text (a text key or a game text id): every fill of the
+# card writes it, so a card two kinds share shows each kind's own title (the miximax card keeps the game's
+# «Supertécnica Miximax», menu_text 0x08C36E01, after a mode change wrote its own). On the skill board's pickers too,
+# except a Mix create entry (retail card there, board_pick.lua).
+# Mode change (owner 2026-12-08: «Usa la misma interfaz de la derecha de miximax para modo cambio»): its moves fill the
+# miximax card ([card.fallback]: the game's mode change card is not on this screen), so its kind is the miximax one,
+# «Usuarios» page and all, with its own box title and bars.
 [card.single_page]
 aura_category = 8
 guide = "team00_40_change_page_guide"
 dots = ["_pos_list01", "_pos_list02"]
 kinds = [{ test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false },
   { test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false },
-  { test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true },
-  { test = "IsAuraSkillModeChange", page = 0, layer = "team00_30_aura_mode_change_detail_info", technique = true, body = false, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle" }]
+  { test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 0x08C36E01 },
+  { test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle" }]
+
+# The card of an aura kind this screen has no card for (owner 2026-12-08, Mode change showed nothing on the right):
+# the game's aura fill (UpdateAuraSkillDetailInfo) sends each aura type to its own card (`cards`: the retail aura
+# test, its card layer), and ability_list_menu's layers (its menu settings) hold no mode change card, so the game's
+# UpdateModeChangeDetailInfo returned at its layer check and drew nothing. A move whose own card is not on the screen
+# is filled on card `card` by the game's fill `fill` instead (the miximax card: name band and face, technique page,
+# «Usuarios» list), with the same arguments; the screen's other parts follow that card ([card.single_page] `layer`).
+# The fill runs innermost (next to the game's), so the other wrappers (the picker's create entry dress) see it as the
+# game's own fill.
+[card.fallback]
+card = "team00_30_aura_mixi_max_detail_info"
+fill = "UpdateMixiMaxDetailInfo"
+cards = [{ test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info" },
+  { test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info" },
+  { test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info" },
+  { test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info" },
+  { test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info" },
+  { test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info" },
+  { test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info" }]
 
 # The «Supertécnica» box (owner 2026-12-06: «Supertécnica Mixímax» and its technique plate right under the player
 # banner, a bit smaller; then «Para los tótem, keshin y demás las supertécnicas tienen que verse como en el miximax, pero
@@ -272,7 +303,8 @@ pad = [20, 10]
 # `line` = its line height px) whose lines fit the box's width; past the last (the floor), the last line takes the
 # rest cut with `ellipsis`. The engine draws a text centred on its layout box: the box goes on the lines' centre.
 [card.top.description]
-tests = ["IsAuraSkillKeshin", "IsAuraSkillSoul", "IsAuraSkillModeChange"]
+# Mode change shows none since it takes the miximax card (owner 2026-12-08): its «Usuarios» card grows up to the box.
+tests = ["IsAuraSkillKeshin", "IsAuraSkillSoul"]
 text = "_text_flavor02"
 page = "_pos_page03"
 at = [-411, -5]
@@ -284,6 +316,101 @@ gap = 0
 width = 832
 styles = [{ style = "fs_26_w_cc_2d1_001", line = 33 }, { style = "fs_22_w_cc_2d1_001", line = 28 }]
 ellipsis = "…"
+
+# «Efectos del despertar» (owner 2026-12-08, mockup awaken_fx_mockup.png; effects_box.lua): on the card of an awakening
+# (retail aura test `test`) while the name band floats, a box (layer `layer`, a copy of the passive box's card with its
+# plate, Keshin/Menus/passive_box.toml) `width` px wide, its bottom `gap` px over the card's plate ([card.banner]
+# plate_top), `pad` px (x, y) inside: its title `title` on the card's title row (joint `title_page`, placed at
+# `title_row` = x, and y under the box's top; `title_height` px), then one line per effect ([card.effects.lines]). The
+# box is as tall as its title, its lines and its pads (owner 2026-12-08: «que no se corte el texto»).
+# The effects: CMND_VRFW_RULE_EFFECTS(awakening), the behaviour rules that name it in `running` (the actor runs it,
+# side "actor") or `rival.running` (side "rival"); those rules hold with Furor on or off (owner 2026-12-08,
+# Spirit/Rules/Behaviours/awakening_effects.toml). `rows`: the (trigger, effect, side) of a rule effect a line shows,
+# its name `text` (a text key), `kind_text` when the rule names move kinds (`{kind}` = the game's name of the kind),
+# `stat` = the name is the game's stat name of the changed stat; its value a multiplier shown as a percent (text
+# `percent`), `add` = an added amount; `lower` = a lower value helps the player; its icon (owner 2026-12-08: «Y para
+# que tenga icono de la stat, elemento o posición»): `icon` "stat" (the stat's icon), "position" (the position icon
+# of the move kind: shoot FW, dribble MF, block DF, catch GK), "element" (the shown player's element), else `buff`, a
+# sprite of the team buff icon atlas. Green helps, red hurts (`colours`, the game's colour tags). A rule effect no row
+# names is left out (TEMP log).
+# `kinds`: the rules' move kind words in the game's category order (CMND_GET_SOCCER_SKILL_INFO field 9, 1..4): the name
+# is MENU_DEF.GetSkillCategoryNameText(category), the icon [card.effects.lines] positions[category]. `stats`: the rules'
+# stat keys in the game's param type order (0..6): the name is MENU_DEF.GetParamNameTextByParamType(type), the icon
+# MENU_DEF.GetStatusParamIconName(type).
+[card.effects]
+layer = "victoryroaddeluxe_awakening_effects"
+test = "IsAuraSkillAwakeningPower"
+title = "VictoryRoadDeluxe.AwakeningEffectsTitle"
+title_page = "_pos_page01"
+title_row = [-440, -12]
+title_height = 40
+width = 576
+gap = 16
+pad = [20, 12]
+percent = "VictoryRoadDeluxe.AwakeningEffectPercent"
+seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds"
+separator = " · "
+colours = { good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]" }
+kinds = ["shoot", "dribble", "block", "catch"]
+stats = ["kick", "control", "technique", "pressure", "physical", "intelligence", "agility"]
+# Icons the game has none of its own for (owner 2026-12-08: the closest game icon): the team buff icons of the
+# Galaxy soul skills (Soul/soul_skills.toml) that do the same: SP saving (18) for the tension cost, Super Dash (28) for
+# speed, the paralysing blow (34) for the rival's knocked-down time.
+rows = [
+  { trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position" },
+  { trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat" },
+  { trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element" },
+  { trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element" },
+  { trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18" },
+  { trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28" },
+  { trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34" }]
+
+# The box's lines (owner 2026-12-08 «Con iconos»): one layer per line (`layers`, the box's most lines;
+# Keshin/Menus/passive_box.toml), each a copy of the box's card without its plate showing only its page joints `pages`,
+# the icon quad `node` and the text node of `text`: one line `line` px high, its top left at the box's content left
+# `left` (card px), under the title. The icon `size` px square on the line's left, centred on it, drawing sprite slot
+# `slot`; the text `gap` px right of it in style `style`, its page joint scaled down to fit the box's inner width less
+# `margin` px (never under `min_scale`; owner 2026-12-08: nothing cut). The text node: `text` placed by its page joint
+# `page` (`at` its top left there, `box` its layout box: it draws vertically centred on it).
+# Atlases (resources of the menu, Keshin/Menus/passive_box.toml): a stat's icon from `common` (the game's common
+# icons), an element's too (`elements`, element 1..4; the element rows show the element of the player the card's
+# model shows, the slot holder else the captain, [model.kinds.awakening]; none known, no icon); a position icon from
+# `position_atlas` (`positions` in category order: the player cards' FW, MF, DF, GK icons of the game, icon_cmd_position,
+# letters per language); a team buff icon from `buff`. Sprites are sent after the layer shows.
+[card.effects.lines]
+layers = ["victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2",
+  "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4",
+  "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6",
+  "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8",
+  "victoryroaddeluxe_awakening_effect_row_9"]
+pages = ["_pos_page02", "_pos_page03"]
+left = -440
+line = 34
+node = "_passive_teambuff_icon_dmy01"
+slot = "passive_teambuff_icon_dmy01"
+size = 30
+gap = 8
+margin = 12
+min_scale = 0.5
+text = { text = "_text_flavor02", page = "_pos_page03", at = [-411, -5], box = [832, 146] }
+style = "fs_22_w_lc_2d0_001"
+common = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx"
+buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx"
+elements = ["icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"]
+positions = ["icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"]
+
+# The furor row: a save by a keeper who runs the save awakening adds furor to his team's gauge (Furor/Scripts/
+# awakenings.lua, part of the furor system, not a rule): shown on that awakening only while option `option` is on, from
+# the script's config (mod `mod`, keys `aura` and `value`), as an added amount; its icon the team buff icon `buff` (TP
+# recovery 38: a gauge filled, the closest game icon).
+[card.effects.furor]
+option = "VictoryRoadDeluxe.furor"
+mod = "VictoryRoadDeluxe"
+aura = "furor_awakenings.save_aura"
+value = "furor_awakenings.save_furor"
+text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave"
+buff = "icon_teambuff38"
 
 [model]
 # CMND_GET_SOCCER_SKILL_INFO field 9 of an aura move (the retail list's test before its aura windows).
@@ -303,24 +430,60 @@ neighbour_reach = 120
 # its first evaluated pose, not its bind pose, is what shows at full size the step after (owner 2026-12-06: no T-pose).
 park = [0.0, -100.0, 0.0]
 reveal_scale = 0.001
-# The model's height on screen (px), the same for every kind and every model (owner 2026-12-06: «que el modelo siga
-# centrado pero no dependa del espacio de la derecha para ser el modelo igual de alto»), from its rest height alone
-# (owner 2026-12-07: one body size for every keshin; a loop that lifts an arm or a prop above the header passes under
-# it for that moment, nothing shrinks the model to keep its loop on screen): the height the models had in
-# the middle box before, 0.95 of that box's height (y 96 to 1010, 914 px): 868 px, so its top is at y 142, under the
-# screen's header. Nothing limits its width: a wide model (the wolf totem) passes under the list and the card.
-height = 868
-# Where the model stands, screen px of a 1920 x 1080 menu (y down): centred between `gap` px right of the narrow list
-# ([layout], its right edge) and `right` (x 656 to 1206, centre 931: the compact panel of owner 2026-12-06 starts at
-# 1277, its sketch put the model's centre at 970 of 2000), the lowest point its menu loop reaches on `bottom`
-# (CMND_VRFW_MODEL_CLIP_BOUNDS; its file bounds' lowest point when it plays no loop). A kind with `stands =
-# "ground"` stands instead with its file bounds' lowest point (its feet at rest) on `ground`, one line for all its
-# models: the line Tótem Pelion's feet stood on in the owner's 2026-12-06 capture (y 1320 of 1440 = 990; owner: «Todos
-# los tótems deben estar a la altura del 2do»).
-box = { gap = 24, right = 1206, bottom = 1010, ground = 990 }
-# The model layer's camera at the model's depth (Menus/skill_model.toml): screen px per metre, eye height in metres,
-# the screen point it looks at.
+# A strict kind's model ([model.kinds] `strict`; owner 2026-12-08: «nunca la pose por defecto», hidden while it loads,
+# then a short fade-in): it stays hidden until its own clip is confirmed playing and its loop's box is in the bounds
+# cache, then fades in over `fade_steps` steps (CMND_SET_LAYER_MODEL_ALPHA on its layer) after its full-size place. Its
+# clip is sent again once at half `play_wait_steps`; unconfirmed after them (or its loop's pack failed) it stays hidden.
+fade_steps = 8
+play_wait_steps = 60
+# One framing rule for every model (owner 2026-12-08, «Hay keshins muy pequeños y otros muy grandes … Guiverno blanco
+# … la cola debería estar pegada el final al borde de la pantalla»; rule of Scratch/keshinfit/informe.md approved with
+# the floor at the screen's edge). A model is framed by the shape it fills over every frame of the clip it plays (its
+# menu loop: CMND_VRFW_MODEL_CLIP_BOUNDS and its 16 height bands CMND_VRFW_MODEL_CLIP_BAND, each band's x and z range,
+# computed once per model in Rust, never per frame), not by its file's rest bounds (a T-pose for many keshins). Its
+# lowest point is on [model.frame] `bottom` (1080: the screen's bottom edge; the button guide draws over it) and it is
+# as big as fits with its top under `top` (owner 2026-12-08, «deberían ocupar hasta donde está la tarjeta horizontal»:
+# every model's top at the bottom of the floating name card, y 278; before, y 142 under the header let the narrow
+# models grow above the card while the wide ones stopped at the card's rows), its body (x 0) at `centre` (screen x),
+# moved sideways only as far as needed. Its height alone sizes it (owner 2026-12-08, «Puntas detrás de cajas»: wide
+# wings or capes never shrink it; the model draws in the 3D pass under every 2D layer, so they pass behind the list and
+# the boxes). Its place moves sideways only while every band can then keep clear: not `gap` px past the narrow list's
+# right edge, not into a rect of `avoid` at its screen height (`gap` px around), not past `right`; when no place keeps
+# clear it stands at `centre`. The largest scale under `top` is searched in `steps` halvings. Without a loop (a stand clip, a body-part player) its rest height
+# alone sizes it and it stands at `centre`. Projection: the model layer's camera (`camera`).
+# What a model may not cover (screen px of a 1920 x 1080 menu, y down; each rect reaches the screen's right edge): the
+# move card on the aura tabs, measured on the owner's 2026-12-08 shots: the name band and the description lines under
+# it (x 970: the band's left, team00_30 `_fs_base01` at -442 of the card centre 1412; y 192 to 423), the panel
+# («Supertécnica» box and the passive or reel box, x 1277 = [card.panel] left; y 423 down to the totem's reel box, the
+# tallest, 790).
+avoid = [{ left = 970, top = 192, bottom = 423 }, { left = 1277, top = 423, bottom = 790 }]
+
+# The few models framed lower than their loop's top (`auras`: their aura moves): the shape's top is cut at `top` metres
+# (model space), so a prop the loop throws up passes under the header for that moment instead of shrinking the model.
+# Oneiros k000530 menu_std01 tosses its hat to 13.5 m (its body 5.69 m, the Trickster family's model).
+fit = [{ auras = ["wks00530"], top = 5.7 }]
+
+# The heights a loop model is framed by (owner 2026-12-08, «Haz una segunda pasada a los tótems y keshin, Juez está
+# perfecto pero algunos … no»): percentiles of each frame's lowest point (`body[0]`) and highest point (`body[1]`)
+# over its menu loop (CMND_VRFW_MODEL_CLIP_BOUNDS), not the lowest and highest of every frame together: a model whose
+# loop dips for a few frames (Sirena k000470, loop from -2.36 m) floated over the edge, one whose loop reaches up for a
+# few frames (Los enamorados, loop to 10.2 m, its shown frame about 6.5 m) stood small. Its feet touch the edge on the median frame, its
+# top stays under `top` on three frames out of four; the rest of the loop passes under the 2D layers.
+[model.frame]
+body = [50, 75]
+gap = 24
+top = 278
+bottom = 1080
+centre = 931
+right = 1920
+steps = 24
+
+# The model layer's camera (Menus/skill_model.toml, the retail «Ver apariencia» view): eye at `eye_height` m, `distance`
+# m in front of the model's plane, looking at screen point `screen_centre`; `px_per_metre` at the model's plane (FOV
+# 20: 540 / tan 10° / distance).
+[model.camera]
 px_per_metre = 291.7
+distance = 10.5
 eye_height = 1.5
 screen_centre = [960, 540]
 
@@ -330,17 +493,18 @@ screen_centre = [960, 540]
 # kind may show a player built from body parts (a character whose model file has no bounds), fitted by his height and
 # playing this body clip; without it such a character shows nothing. `speed`: the rate the kind's clips play at (1 =
 # the clips' own speed; owner 2026-12-06: keshin and totem at half speed); without it the clips play at their own speed.
+# `strict`: the kind's model shows only playing its own clip, sized and faded in ([model] fade_steps; owner 2026-12-08,
+# Keshin tab only).
 [model.kinds.keshin]
 test = "IsAuraSkillKeshin"
+strict = true
 stand = { crc = "化身立ち1L" }
 speed = 0.5
 
-# The soul beast (the aura's character), as the old B10 screen showed it: its model's own first motion. Every totem
-# stands on the box's `ground` (`stands`, owner 2026-12-06).
+# The soul beast (the aura's character), as the old B10 screen showed it: its model's own first motion.
 [model.kinds.soul]
 test = "IsAuraSkillSoul"
 speed = 0.5
-stands = "ground"
 
 # The miximax transformation: the player the entry names (its aura's character), as the old B10 screen showed him. A
 # player built from body parts plays the body stand clip; a character with a model of its own its first motion.
@@ -392,7 +556,7 @@ body_stand = { crc = "立ち1L" }
 # model shows (only the focused look stays loaded), played and hung on the model's bones (`root_bone` for a row with
 # no bone), stopped before the model hides or its layer is reused, unloaded when the screen goes. `loading_kind` = the
 # first argument retail fashion_menu gives CMND_IS_LOADING_EFFECT; `scale_with_model`: the effects take the model's
-# scale (the match scales them by body type itself; the model here is scaled to [model] height).
+# scale (the match scales them by body type itself; the model here is scaled by [model.frame]).
 # `sections`: the effect sections each played effect runs (VRFW.commands.EFFECT_SECTIONS; owner 2026-12-06: «El aura
 # aparece pero se va», the effects played once and ended): `loop` again and again while the model shows, as the match
 # keeps the trigger on; `first` / `last` its first and last sections ("" = none: the awakening flames ega0551a to
@@ -419,18 +583,18 @@ keeper_flag = 2
 captain_flag = 8
 
 # The box under the move card (passive_box.lua, @PASSIVE@): a plain second keshin card (owner 2026-12-05: no element
-# band, no border, no keshin name) cut to its kind's `width` and to the height its content takes (its top stays),
-# hung `gap` px under the card ([card] size) or under the top card's box, card and box ending at [card] bottom while
-# it shows (card_place.lua). Places in the card's own px, y up from its centre (the plate's top at 190): `title` = the
-# title row's top left; `icon` and `icon_base` = the buff icon and its base ([x, side]), left of the text, centred on
-# its lines. Compact panel (owner 2026-12-06): 576 px wide, the title and one line of text, 16 px under the box above.
+# band, no border, no keshin name) cut to its kind's `width` and `height` (owner 2026-12-08: a fixed size whatever the
+# text, the same on every screen that shows it; a kind without `height` takes the height of its content; its top
+# stays), hung `gap` px under the card ([card] size) or under the top card's box, card and box ending at [card] bottom
+# while it shows (card_place.lua). Places in the card's own px, y up from its centre (the plate's top at 190): `title`
+# = the title row's top left; `icon` and `icon_base` = the buff icon and its base ([x, side]), left of the text, their
+# tops on the first line's top. Compact panel (owner 2026-12-06): 576 px wide, 16 px under the box above.
 # Only aura moves (`aura_category` = [model]'s).
-# The plate's height (owner 2026-12-07: «margen inferior igual al superior»): the plate sprite (Keshin/Images/skill_panel)
-# draws its body `inset` px inside its quad on every side, so the quad is as high as the content (from the plate's top
-# `top`, the `_fs_win_base01` joint of team00_30's skeleton, which NODE_SIZE keeps, down to the last text line, the
-# buff icon or the reel's grid) plus
-# `margin` px of body under it (the same as over the title: its letters start about 10 px under the body's top on the
-# owner's shot) plus the bottom inset.
+# A content-sized plate (owner 2026-12-07: «margen inferior igual al superior»): the plate sprite (Keshin/Images/
+# skill_panel) draws its body `inset` px inside its quad on every side, so the quad is as high as the content (from
+# the plate's top `top`, the `_fs_win_base01` joint of team00_30's skeleton, which NODE_SIZE keeps, down to the last
+# text line, the buff icon or the reel's grid) plus `margin` px of body under it (the same as over the title: its
+# letters start about 10 px under the body's top on the owner's shot) plus the bottom inset.
 [passive]
 aura_category = 8
 gap = 16
@@ -455,20 +619,32 @@ text_columns = [{ text = "_text_flavor02", page = "_pos_page03", at = [-411, -5]
 # text key, `source` = what the box shows (`passive`: the aura's effect row, its description and buff icon; `reel`: the
 # totem's reel slots, from CMND_VICTORYROADDELUXE_TOTEM_SLOTS), `width` = the plate's width, `text` = the text lines'
 # left and top, `fit` = how the text fits (VictoryRoadDeluxe.keshin_passive_box.set_lines: at most `lines` lines under
-# `width` px, its own line breaks kept, the first of `styles` where it fits, else the last line cut with `ellipsis`;
-# `line` = a style's line height), `icon` = the buff icon shows. Text styles in dark ink (`k`) as the retail card's
-# (owner 2026-12-07): readable on the retail light plate, and the menu theme turns that ink light on its dark plate.
+# `width` px, its own line breaks kept, the first of `styles` where it fits; a text that still does not fit shrinks: its
+# page joint scaled down by `scale_step` at a time, the lines `width` / scale wide and up to `lines` / scale of them, so
+# the lines keep inside `lines` lines of the box; at `min_scale` the last line is cut with `ellipsis`; `line` = a
+# style's line height), `icon` = the buff icon shows (its top on the first line's top). Text styles in dark ink (`k`) as
+# the retail card's (owner 2026-12-07): readable on the retail light plate, and the menu theme turns that ink light on
+# its dark plate.
 # The keshin's passive (owner 2026-12-06, compact panel: «one line with the icon and the effect text»): right of the
-# passive's buff icon, up to 4 lines (owner 2026-12-07: some passives carry 3 line breaks of their own), the plate
-# as much taller.
+# passive's buff icon, from the top left of the text place, up to 4 lines (owner 2026-12-07: some passives carry 3
+# line breaks of their own); the box always as high as 4 lines (owner 2026-12-08), the room under a shorter text
+# left empty: [passive] top 190 down to the 4th line's bottom (140 - 4 x 28 = 28), `margin` and `inset`: 192.
 [passive.kinds.keshin]
 test = "IsAuraSkillKeshin"
 title = "VictoryRoadDeluxe.KeshinPassiveTitle"
 source = "passive"
 width = 576
+height = 192
 text = [-384, 140]
-fit = { width = 480, lines = 4, ellipsis = "…", styles = [{ style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28 }] }
 icon = true
+
+[passive.kinds.keshin.fit]
+width = 480
+lines = 4
+min_scale = 0.7
+scale_step = 0.1
+ellipsis = "…"
+styles = [{ style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28 }]
 
 # What each slot of the totem's reel gives (owner 2026-12-06: «un recuadro abajo que ponga lo que da cada slot de la
 # ruleta como el de pasivas de keshin»; then «deben ser 2 filas y cada fila 3 columnas que no se solapen ni salgan del
@@ -541,57 +717,65 @@ box = [706, 100]
 line = 30
 styles = ["fs_22_w_lc_2d0_001_nr", "fs_22_w_lc_2d0_001_sclw"]
 
-# The level row (owner 2026-12-07: «5 slots abajo que sean Nivel 1 y texto abajo…»; then the approved mockup: one row of
-# 5 equal rectangles under the card; level_box.lua): the last part of the move panel under the plain move card
-# ([panel], skill_panel.lua places its top), one rectangle per level of the focused move, lowest first. The row ends at the card's right
-# edge and starts `left_gap` px right of the narrow list's right edge ([layout] anchor x + right x scale = 632; owner
-# 2026-12-07: «usa el espacio vacío de la izquierda» so «Recarga +5 %» fits on one line), `cell_gap` px between
-# rectangles, each `height` px high; inside:
-# logo_top 14 + logo 34 + line_gap 0 + 3 value lines of 28 + icon gap 2 + the icon's upper half 16 = 150 <= 160. Each
-# rectangle is a copy of the box's card with its plate (layers `cells`, Keshin/Menus/passive_box.toml): `pad` px inside
-# at the sides, on top, `logo_top` px under the rectangle's top (owner 2026-12-07: «baja un poco el icono de nivel para
-# que no esté pegado arriba»), the level's logo (node `logo_node`, `line` px; the game's evolution mark of that grade,
-# else text `label` in the totem labels' colour [passive.cells.label]; first of `logo_styles` that fits), `line_gap`
-# px, then the level's improvements one per line (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS, Features/
-# TechniqueRules hissatsu_levels.lua), centred in the space between the logo and the icon (node `value_node`, fitted by
-# VictoryRoadDeluxe.keshin_passive_box.set_lines with `value_fit`), and on the bottom edge, centred, the own icon of the
-# item that gives that level ([levels.icon]; owner 2026-12-07: the last grade's «Cuaderno de evolución definitiva», the
-# others' «Mejora de supertécnica»; CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS). The lines use centred (`cc`)
-# styles; a text node keeps its layout place and draws centred on its layout box (`at` = its top left on its page joint,
-# `box` its width and height), so each line is placed by its page joint (as the totem cells).
+# The level row (owner 2026-12-07, approved mockup: 5 rectangles under the card; the cells as of 2026-12-08;
+# level_box.lua): the last part of the move panel of the plain move card ([panel], skill_panel.lua places its top
+# and gives the row its box), one rectangle per level of the focused move, lowest first. The row ends at the card's
+# right edge and starts `left_gap` px right of the narrow list's right edge (VictoryRoadDeluxe.aura_list_layout
+# .right_edge(), [layout]; owner 2026-12-07: «usa el espacio vacío de la izquierda»), `cell_gap` px between
+# rectangles, each `height` px high, the row's bottom at [card] bottom. Each rectangle is a copy of the box's card with
+# its plate (layers `cells`, Keshin/Menus/passive_box.toml): `pad` px inside at the sides; `logo_top` px under its top
+# the level's mark (node `logo_node`, `line` px: the game's evolution mark of that grade, +1, +2, +3, the awakening
+# mark, +5; else text `label` in the totem labels' colour [passive.cells.label]; first of `logo_styles` that fits); at
+# its bottom, inside it, the requirement ([levels.icon]); between them, centred, what that level gives the move one
+# effect per line (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS, Features/TechniqueRules hissatsu_levels.lua; node
+# `value_node` fitted by VictoryRoadDeluxe.keshin_passive_box.set_lines with `value_fit`). Inside: logo_top 12 + logo
+# 34 + 3 value lines of 28
+# + the icon row (gap 4, icon 32, bottom 10) = 176 <= 180. The lines use centred (`cc`) styles; a text node keeps its
+# layout place and draws centred on its layout box (`at` = its top left on its page joint, `box` its width and height),
+# so each line is placed by its page joint (as the totem cells).
 [levels]
 cells = ["victoryroaddeluxe_level_cell_1", "victoryroaddeluxe_level_cell_2", "victoryroaddeluxe_level_cell_3",
   "victoryroaddeluxe_level_cell_4", "victoryroaddeluxe_level_cell_5"]
 label = "VictoryRoadDeluxe.MoveLevelRow"
 left_gap = 24
 cell_gap = 10
-height = 160
-pad = 4
-logo_top = 14
+height = 180
+pad = 6
+logo_top = 12
 line_gap = 0
 logo_node = { text = "_text_flavor01", page = "_pos_page02", at = [-285, 10], box = [706, 100], line = 34 }
 logo_styles = ["fs_28_w_cc_2d0_001", "fs_22_w_cc_2d0_001"]
 value_node = { text = "_text_flavor02", page = "_pos_page03", at = [-411, -5], box = [832, 146] }
 value_fit = { lines = 3, ellipsis = "…", styles = [{ style = "fs_22_w_cc_2d0_001_nr", line = 28 }] }
 
-# The level's item icon at the bottom of a rectangle: the item's own icon (the game's item icon command
-# CMND_SET_ITEM_ICON, the item's data; the cells' object carries the retail CMenuIconSwapComponent for it) on the
-# copy's keshin buff icon quad (mesh `mesh`, sprite slot `slot`, a part of page joint `_pos_page02`, no scissor over
-# it), `size` px square, its centre on the rectangle's bottom edge (half out; owner 2026-12-07: «el de mejora y
-# cuaderno céntralo al borde inferior»), `gap` px under the value lines. The border ([levels.mark]) draws under the
-# rectangles so it does not cross the icon. The item: the last grade item on the last grade, else the raise item
-# (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS 2nd / 4th / 1st answers).
+# The requirement of a level, inside its rectangle at the bottom, centred (owner 2026-12-08: «medal/manual icon + count
+# INSIDE the cell»): the own icon of the item that gives that level (the game's item icon command CMND_SET_ITEM_ICON,
+# the item's data; the cells' object carries the retail CMenuIconSwapComponent for it) on the copy's keshin buff icon
+# quad (mesh `mesh`, sprite slot `slot`, a part of page joint `_pos_page02`), `size` px square, its bottom `bottom` px
+# above the rectangle's bottom, `gap` px under the value lines. The item: the last grade item on the last grade
+# («Cuaderno de evolución definitiva»), else the raise item («Mejora de supertécnica»)
+# (CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS `item`).
+# Right of the icon, `count_gap` px after it and centred on its middle, how many of it the level-up takes (owner
+# 2026-12-08: CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS `cost`, the number the skill board spends: the
+# [config.hissatsu_levels] thresholds for the raise item); a level that takes one item shows the icon alone. The
+# number: text node `count.text` placed by its page joint `count.page` (`at` its top left there, `box` its layout box:
+# it draws vertically centred on it), in style `count_style`; the icon and the number centred together in the rectangle.
 [levels.icon]
 mesh = "_passive_teambuff_icon_dmy01"
 slot = "passive_teambuff_icon_dmy01"
 size = 32
-gap = 2
+gap = 4
+bottom = 10
+count_gap = 6
+count = { text = "_text_flavor05", page = "_pos_page05", at = [-411, -5], box = [832, 146] }
+count_style = "fs_24_w_lc_2d0_001"
 
-# The border round the rectangle of the player's grade, where the screen knows the player (the skill board's move
-# pickers, VictoryRoadDeluxe.board_pick; none in the plain «Habilidades» list): a copy of the box's card (layer
-# `layer`) showing only its page joint `page` and the quad `node` (the keshin buff icon's), which draws sprite `sprite`
-# of atlas `atlas` (VRFW's plain atlas: a white frame with a soft edge; the atlas is a resource of the menu) in its
-# sprite slot `slot`, `border` px wider than the rectangle on every side.
+# The outline round the rectangle of the player's grade, where the screen knows the player (the skill board's move
+# pickers, VictoryRoadDeluxe.board_pick; none in the plain «Habilidades» list): a copy (layer `layer`, object
+# victoryroaddeluxe_skill_band_border with the colour preset on the quad's material, Keshin/Menus/passive_box.toml)
+# showing only its page joint `page` and the quad `node`, which draws sprite `sprite` of atlas `atlas` (VRFW's plain
+# atlas: a white frame with a soft edge; a resource of the menu) in its sprite slot `slot`, tinted `colour` (owner
+# 2026-12-08: gold; the preset `tint`), `border` px wider than the rectangle on every side, drawn under the rectangles.
 [levels.mark]
 layer = "victoryroaddeluxe_level_mark"
 page = "_pos_page02"
@@ -599,60 +783,53 @@ node = "_passive_teambuff_icon_dmy01"
 slot = "passive_teambuff_icon_dmy01"
 atlas = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"
 sprite = "vrfw_plain_frame"
+tint = "victoryroaddeluxe_skill_band_tint"
+colour = [1.0, 0.8, 0.2]
 border = 6
 
-# The move panel of the plain move card (owner 2026-12-07, the «Habilidades» move tabs and the skill board's move
-# pickers; skill_panel.lua), approved 2-column sketch. From the top:
-# 1. The top row on the plain card's own place ([card.plain], 880 x 338, measured on the owner's shot): on the left the
-#    preview frame ([panel.frame], [panel.image], key [panel.glyph] in its bottom-right corner), on the right the
-#    card's own parts moved into a column ([panel.right]): the name band (lower, the AT number in it), the type pill
-#    (the telop line «Tiro de contraataque»), the TENSIÓN row and the description. The card's dark box is hidden.
-# 2. The move's passive ([panel.band]) at full width under the top row, only when the move has one.
-# 3. The level row ([levels]) with its bottom at [card] bottom.
-# `gap` px between the parts.
-# A move with a level row has a fixed structure (owner 2026-12-07: «Aunque no haya imagen la estructura debe ser fija
-# pero flexible»): the stack with a 2-line passive ends at [card] bottom, never over `min_top` (the header's end,
-# [card.banner]); the frame shows («Sin imagen» without a picture); the band's slot stays when the move has none. A
-# move without a level row (talents, skills) stacks the top row and its band only, the card's top at screen y `top` or
-# higher so the stack ends at [card] bottom. A move of [panel.frame] none_kinds (the Talents) has no frame: the right
-# column takes the whole width.
+# The move panel of the plain move card (owner 2026-12-08, option C, mockup F:/IEVR/Agents/Scratch/main/
+# panel_c_mockup.png; the «Habilidades» move tabs and the skill board's move pickers; skill_panel.lua), right of the
+# narrow list, one box for all its parts: from [levels] left_gap px right of the list's right edge to the card's right
+# edge ([card] centre and [card.plain] size: 656 to 1852). Top to bottom, `gap` px apart, one stack centred between
+# screen y `top` (`gap` px under the header's end, 96) and [card] bottom (995), as much room above as below:
+# - the top row, two columns `column_gap` px apart: on the left the move's preview picture ([panel.image], «Sin imagen»
+#   without one) with the preview key in its corner ([panel.glyph]); on the right the plain card itself ([card.plain]),
+#   its name band, tension row and description exactly as retail, scaled as one piece to the column's width when it is
+#   narrower than the card (never on one axis, never up), its top at the picture's top and its right edge at the box's
+#   right edge, its own plate hidden; under its band and tension row the description box ([panel.description]) down to
+#   the row's bottom. The row is as high as the picture (or the scaled card, were it taller). A move without a level
+#   row (talents, skills) has no picture: the card's column is the whole width and the row is the card's height.
+# - the move's passive on one line across the whole box ([panel.band]); its place stays when a move has none;
+# - on a move with a level row, the level row ([levels]).
+# With a level row: 360 + 10 + 56 + 10 + 180 = 616 px, from y 242.5 to 858.5; a talent: 338 + 10 + 56 = 404 px.
+# Then the top row is lifted `row_gap` - `gap` px (owner 2026-12-08: «sube un poco la parte de arriba para que no esté
+# pegada a la pasiva»; with `gap` the picture sat on the band, its bottom about 4 px over it on the owner's shot 279),
+# the band and the level row staying where they are; never over `top`.
 [panel]
-top = 112
-min_top = 96
+top = 106
 gap = 10
-
-# The preview frame (owner 2026-12-07: «a la izquierda la previsualización 16:9 con un marco visible»), at the top row's
-# left edge: `width` px wide outside (46 % of the card's 880), the picture inside it at `aspect` (width : height) with
-# a `border` px frame on every side. Backdrop: the copy's dark plate (team00_30 `_fs_win_base01`, the keshin card's
-# own plate) under the picture. Frame: the VRFW plain atlas' white frame on its own copy (`layer`, object
-# victoryroaddeluxe_skill_band_border, the band border's object; [panel.band.border] names the quad, sprite and tint),
-# tinted `colour`.
-# No frame for a move of the kinds `none_kinds` (owner 2026-12-07: «En los Talentos no va el marco»): the move kind is
-# CMND_GET_SOCCER_SKILL_INFO field `kind_field`, the skill table category (5 = passive, the Talents); the right column
-# then starts at the card's left edge and takes the whole width.
-[panel.frame]
-width = 405
-aspect = [16, 9]
-border = 4
-layer = "victoryroaddeluxe_skill_preview_border"
-colour = [0.62, 0.36, 0.95]
-kind_field = 9
-none_kinds = [5]
+row_gap = 26
+column_gap = 16
 
 # The move's preview picture (owner 2026-12-07: the preview.png of the move's folder, kind technique_preview of
-# CMND_VRFW_IMAGE_TECHNIQUE_PREVIEW): a copy of the box's card (layer `layer`) showing its page joint `page`, its dark
-# plate (the frame's backdrop) and the quad `node` (the keshin buff icon's), which draws the picture's sprite in its
-# sprite slot `slot`. Its atlas is loaded when a move shows it.
+# CMND_VRFW_IMAGE_TECHNIQUE_PREVIEW; 16:9 like the 532 x 300 previews), the top row's left column (owner 2026-12-08:
+# large, in the empty place right of the list), `size` px: a copy of the box's card (layer `layer`) showing only its
+# page joint `page` and the quad `node` (the keshin buff icon's), which draws the picture's sprite in its sprite slot
+# `slot`. Its atlas is loaded when a move shows it. No picture: [panel.image.empty] on a move with a level row.
 [panel.image]
 layer = "victoryroaddeluxe_skill_preview"
 page = "_pos_page02"
 node = "_passive_teambuff_icon_dmy01"
 slot = "passive_teambuff_icon_dmy01"
+size = [640, 360]
 
-# A move without a picture (owner 2026-12-07): text `key` (9 languages, Keshin/Menus/passive_box_texts.toml) centred on
-# the frame's backdrop: text node `text` of the picture's layer, placed by its page joint `page` (`at` its top left
-# there, `box` its layout box: it draws centred on it), in style `style`.
+# The picture's place of a move without one (owner 2026-12-07): the copy's plate (the card's dark plate) the picture's
+# size, and centred on it text `key` (9 languages, Keshin/Menus/passive_box_texts.toml) on text node `text` of the
+# picture's layer, placed by its page joint `page` (`at` its top left there, `box` its layout box: it draws centred on
+# it), in style `style`.
 [panel.image.empty]
+# its place: a rounded box ([panel.box]) the picture's size, the colour of VRFW UI palette role `role`
+role = "panel"
 key = "VictoryRoadDeluxe.MovePreviewNone"
 text = "_text_flavor05"
 page = "_pos_page05"
@@ -660,115 +837,97 @@ at = [-411, -5]
 box = [832, 146]
 style = "fs_28_w_cc_2d0_001"
 
-# The preview key in the frame's bottom-right corner (owner 2026-12-07): the glyph of the footer prompt of role `role`
-# (VRFW.footer_prompts.shown_role; BasicQOL's R3 / keyboard P «Previsualizar»), shown only while that prompt shows (the
-# move can be previewed now). Its `size` box (px) `inset` px (x, y) inside the picture's bottom-right corner, the glyph
-# centred on it. Text `text` of the picture's layer on its page joint `page` (`at` its top left there, `box` its layout
-# box), in style `style`.
+# The preview key in the picture's bottom right corner (owner 2026-12-08), its centre `inset` px (x, y) inside that
+# corner: the glyph of the footer prompt of role `role` (VRFW.footer_prompts.shown_role; BasicQOL's R3 / keyboard P
+# «Previsualizar»), shown only while that prompt shows (the move can be previewed now) and the picture's place shows.
+# Text `text` of the picture's layer on its page joint `page` (`at` its top left there, `box` its layout box: it draws
+# centred on it), in style `style`.
 [panel.glyph]
 role = "technique_preview"
 text = "_text_flavor02"
 page = "_pos_page03"
 at = [-411, -5]
 box = [832, 146]
-size = [44, 36]
-inset = [8, 6]
 style = "fs_28_w_cc_2d0_001"
+inset = [32, 28]
 
-# The right column: the plain card's own parts (team02_02_skill_detail_info, layer `card`) moved right of the frame,
-# `gap` px after it (without a frame from the card's left edge), up to the card's right edge. Card px below are the card layout's own units, read with the repo's
-# menu parser (crates/vrfw/formats/src/g4/menu_sk.rs) from the retail layout
-# research/data/if_reference/data/common/menu/102_team/team02/evt_team02_02_detail/evt_team02_02_detail.g4pkm.
-# The card's drawn scale and place are measured once per opening on the card itself, at the frame after a card fill
-# ([panel.right.measure]) (CMND_GET_MESH_POSE of `root` and
-# the name's `mark`, layer-local, and CMND_GET_MESH_GLOBAL_POSITION of them and of the anchor's joint `anchor`), so no
-# screen px of the card is assumed.
-# A text node keeps its layout place, so the card's texts (name, type pill word, description) move together with the
-# card's root joint `root` (local place = its retail one plus the shift): the name's top-left (its `mark`) goes `pad`
-# px right of the column's left edge, centred in the band. Then:
-# * the name band (`bands`, the band and its level-colour twin) at the column's top-left, as wide as the column and
-#   `band_height` px high (owner 2026-12-07: «más pequeña que ahora»; retail `retail_band` card px);
-# * the AT number (`at.joint` locator, its number joint `at.number`, number box `at.box` card px, right-aligned on the
-#   joint) `pad` px inside the band's right end, centred in it; the «AT» label (`at.label`, `at.label_box` card px)
-#   `at.label_gap` card px left of the number;
-# * the name's box (`name.text`, retail `name.box`) as wide as the band left of the label, the description's box
-#   (`flavor.text`, retail `flavor.box`, its top-left `flavor.mark`) as wide as from its left to the column's right
-#   edge less `pad`;
-# * the type pill (`pill`: plate mesh and word text) shown after every card fill (BasicQOL hides it on every move
-#   card; owner 2026-12-07: «En este panel tiene que verse»), the TENSIÓN row with the texts;
-# * the meshes `hide` hidden: the card's dark box (owner 2026-12-07, approved: «SET_MESH_VISIBLE(_sp_win_base01) solo
-#   en ability_list_menu») and the big type icon at the band's right (the AT number takes its place).
-# Every part goes back to its retail place and size when the panel hides.
-[panel.right]
-card = "team02_02_skill_detail_info"
-anchor = { layer = "item01_20_detail_win_attach_locator", joint = "_atc_spwin02" }
-gap = 16
+# The description box (owner 2026-12-08: «un rectángulo oscuro genérico»; matte, following the dark / light mode;
+# rounded like the level cells): a copy of the box's card (layer `layer`) showing only its plate, a rounded box
+# ([panel.box]) the colour of VRFW UI palette role `role` (VRFW.ui_palette: the card's dark ink text sits on it), from
+# the card's [card.plain] `body` down to the picture's bottom (the row's without a picture), as wide as the card's
+# column, drawn under the card. The card's own description text (its pages, the page dots) stays on the card, over
+# the box, at the card's scale: its text box sits inside the card's width.
+[panel.description]
+layer = "victoryroaddeluxe_skill_description_back"
+role = "panel"
+
+# The card's description in its box (owner 2026-12-08, panel C: the box ends at the picture's bottom): the text the
+# game (or MoveCard, BasicQOL) writes on the plain card's text node `text` (team02_02 `_text_flavor01`, `width` card px
+# wide, drawn down from its top `top`, card px with the card's centre at 0, y up: its style fs_32_k_lu, left and up)
+# takes at most the lines that fit from `top` to the description box's bottom less `pad` (card px), `line` card px
+# each (the style's line pitch, an estimate from fs_26 = 33 and fs_28 = 34). A text with more lines, or a line wider
+# than `width`, is wrapped by words in the card's own style and its last line cut with `ellipsis`. With a level row the
+# box holds 10 lines; a talent's (the card's own height) 3, the retail card's.
+[panel.description.fit]
+text = "_text_flavor01"
+top = -5
+width = 832
+line = 40
 pad = 12
-band_height = 64
-root = "_pos_base01"
-root_parent = "team02_02_output"
-bands = ["_sp_base01", "_wlv_base01"]
-retail_band = [525, 128]
-name = { text = "_text_name01", mark = "_dmy_name01", box = [497, 36] }
-flavor = { text = "_text_flavor01", mark = "_dmy_flavor01", box = [484, 168] }
-at = { joint = "_pos_at01", number = "_num_at01", box = [69, 58], label = "_gtxt_cmd_at01", label_box = [108, 24], label_gap = 8 }
-pill = { mesh = "_area_base01", text = "_text_area01" }
-hide = ["_sp_win_base01", "_icon_sp_area_dmy01"]
-
-# How the card is measured (owner bug 2026-12-07: measured in the card fill itself, the card's parts went off the
-# card). The measure runs at the frame after a card fill (VRFW.host.once), when the layout written in the fill and the
-# card's raise are in, at most `tries` times per opening; until it holds, the frame goes under the retail card. It
-# holds only when the scale read on the x axis and on the y axis agree within `scale_tolerance` (a fraction of the
-# scale) and the card's root and name mark, mapped onto the anchor, lie on the plain card ([card.plain] size) or at
-# most `margin` px outside it. loader.log names every value of each measure once («skill panel measure …»).
-[panel.right.measure]
-tries = 3
-scale_tolerance = 0.05
-margin = 24
+ellipsis = "…"
 
 # The move's passive (owner 2026-12-07: only its description, no name): an aura move's effect row as the keshin's
 # passive box reads it (VictoryRoadDeluxe.keshin_passive_box.passive_of, CMND_GET_SOCCER_SKILL_INFO field 22), else
-# the texts of the technique passive rules that name the move ([panel.band.rule]). A band as wide as the card, a copy
-# of the box's card with its plate (layer `layer`, pages `pages`): `pad` px inside, on the left the passive's buff
-# icon (`icon_node`, `icon` px) on its base (`base`, `icon_base` px), `icon_gap` px, then the description in at most
-# `fit` lines (VictoryRoadDeluxe.keshin_passive_box.set_lines; text `text` placed by its page joint as the box's text
-# columns, [passive] text_columns), the band as high as the icon or the lines and its pads. No passive: no part.
+# the texts of the technique passive rules that name the move ([panel.band.rule]). One line (owner 2026-12-08) as wide
+# as the level row (from [levels] left_gap right of the narrow list to the card's right edge) on a plain matte
+# rectangle ([panel.band.back]): a copy of the box's card without its plate (layer `layer`, pages `pages`), `pad` px
+# inside, on the left the passive's buff icon (`icon_node`, `icon` px, over the background), `icon_gap` px, then the description
+# on one line (text `text` placed by its page joint as the box's text columns, [passive] text_columns), in style
+# `fit.style` (`fit.line` px high). A text wider than the space (or than the text node's box) shrinks: its page joint
+# scaled down, never under `fit.min_scale`; past that it is cut with `fit.ellipsis`. The band is the icon or the line
+# high plus its pads. No passive: no part.
 [panel.band]
 layer = "victoryroaddeluxe_skill_band"
 pages = ["_pos_page02", "_pos_page03"]
 pad = 8
 icon = 40
-icon_base = 44
 icon_gap = 12
 icon_node = "_passive_teambuff_icon_dmy01"
-base = "_passive_teambuff_base01"
 text = { text = "_text_flavor02", page = "_pos_page03", at = [-411, -5], box = [832, 146] }
-fit = { lines = 2, ellipsis = "…", styles = [{ style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28 }] }
+fit = { style = "fs_22_w_lc_2d1_001", line = 28, min_scale = 0.6, ellipsis = "…" }
 
 # A normal move's passive (owner 2026-12-07, main: field 22 is for auras only): the sentences of the technique passive
 # rules that name the move (CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS, the old move card's «Habilidad pasiva» page,
-# MoveCard; none while the option «technique_passives» is off) joined by `separator`. The rules carry no icon: the
-# game's generic buff icon, type `icon` (GeTeamBuffIconTextureName(0), the HUD's default passive icon) on the team
-# base. The old card's page leaves the rules out while this panel shows them (SKILL_CARD_RULES_SHOWN).
+# MoveCard; none while the option «technique_passives» is off) joined by `separator`. The rules carry no icon: sprite
+# `sprite` of the team buff icon atlas `atlas` (the chevrons «up») in the icon quad's slot `slot` (an aura move's buff
+# icon goes in the same atlas and slot). The icon is sent after the band's layer shows, as the squares. Buff icon type 0
+# (GeTeamBuffIconTextureName(0)) is not a generic icon: it is icon_teambuff19, the sprite «AT». The old card's page
+# leaves the rules out while this panel shows them (SKILL_CARD_RULES_SHOWN).
 [panel.band.rule]
-icon = 0
+atlas = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx"
+sprite = "icon_teambuff35"
+slot = "passive_teambuff_icon_dmy01"
 separator = " "
 
-# The band's purple border (owner 2026-12-07): a copy of the box's card (layer `layer`, object
-# victoryroaddeluxe_skill_band_border with the colour preset `tint` on the quad's material) showing only its page joint
-# `page` and the quad `node`, which draws sprite `sprite` of atlas `atlas` (VRFW's plain atlas' white frame, a
-# resource of the menu) in its slot `slot`, tinted `colour` (r, g, b multiplied, 0 to 1), `width` px wider than the band
-# on every side; drawn under the band. The preview frame ([panel.frame]) uses the same quad, sprite and tint.
-[panel.band.border]
-layer = "victoryroaddeluxe_skill_band_border"
-page = "_pos_page02"
-node = "_passive_teambuff_icon_dmy01"
-slot = "passive_teambuff_icon_dmy01"
-atlas = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"
-sprite = "vrfw_plain_frame"
-tint = "victoryroaddeluxe_skill_band_tint"
-colour = [0.62, 0.36, 0.95]
-width = 4
+# The band's background (owner 2026-12-08: «un rectángulo negro genérico», then matte following the dark / light
+# mode, then rounded like the level cells): the band layer's own plate, a rounded box ([panel.box]) at the band's top
+# left and the band's size, the colour of VRFW UI palette role `role` (VRFW.ui_palette: the band's white text sits on
+# it). On the band's own layer (bug 2026-12-08, no icon: a background on a layer of its own drew over the band's icon,
+# the text showing over both): the card draws its icon quad over its plate.
+[panel.band.back]
+role = "band"
+
+# The panel's rounded boxes (owner 2026-12-08: «Que las cajas y la imagen tengan un borde un poco redondo, el mismo
+# para todos, el mismo redondeo de borde que tienen las cajas de niveles»): the «Sin imagen» place, the description
+# box and the band's background each draw VRFW's UI palette rounded shape (VRFW.ui_palette.ROUND, the level cells'
+# geometry and radius, 8 px) on their copy's plate quad `node` (a nine-slice mesh, so the radius stays at any size;
+# its sprite slot `slot`), tinted their role's colour through the colour preset `tint` of the copies' object
+# victoryroaddeluxe_skill_band_border (Keshin/Menus/passive_box.toml) on the plate's material; the tint is sent after
+# the sprite, on the shown layer.
+[panel.box]
+node = "_fs_win_base01"
+slot = "sp_win_base01"
+tint = "victoryroaddeluxe_skill_plate_tint"
 
 # The model viewer (model_viewer.lua; owner 2026-12-06: «Si le das a R3 en keshin o tótem te debe abrir una vista
 # donde solo se vea el modelo 3D (y el banner top), y en él puedas rotar el modelo como quieras, al darle a B vuelva
@@ -808,3 +967,30 @@ dead = 0.2
 # CMND_GET_ANALOG_VALUE indices: yaw = left stick x and right stick x (added, at most a full tilt: the retail model
 # views turn with the right stick, index 2, and the glyph shows the game's turn stick), pitch = right stick y (above 0 = up).
 sticks = { yaw = [0, 2], pitch = 3 }
+
+# The move's base cooldown on the plain card's tension row (owner 2026-12-08: «a la izquierda de tensión pon uno de icono
+# de reloj y el tiempo de recarga de esa técnica»; cooldown_row.lua): left of the card's «TENSIÓN» label, on its line,
+# the game's clock glyph `icon` (a gaiji of the game's font atlas gaiji_game: the green clock, owner's pick;
+# gaiji_vroad_time03 is the blue one) and the move's base recast (CMND_VICTORYROADDELUXE_MOVE_RECAST(move): skill_config
+# recastTime in seconds, before levels; this list shows moves, not a player's) in text `unit` ({1} = the seconds, one
+# decimal at most), the number in the «TENSIÓN» label's own orange `colour` (r, g, b; the label's sprite: 255 135 0,
+# coordinator 2026-12-08; no font colour tag has it) set on its node by VRFW.commands.TEXT_COLOUR. The glyph sits on a
+# second node `node.icon` with no colour, so the green clock keeps its own colours. A move without a recast shows nothing.
+# A copy of the box's card (layer `layer`, Keshin/Menus/cooldown_row.toml) on the cards' anchor at the plain card's
+# centre and scale, showing only the text nodes `node.text` (on page joint `node.page`) and `node.icon` (on
+# `node.icon_page`); `at` = a node's layout box top left on its joint, `box` its size (the same for both), style `style`
+# (right-aligned, vertically centred on the box; caps about the label's 26 px). Card px, y up (team02_02): the label's
+# layout box is x -55..145 (_pos_tension01 x 146 + _gtxt_tension01 x -201, 200 wide), top 56, 40 high: its line's
+# middle `centre` = 36. Its ink starts further right in most languages (es / en / fr -5, pt +1, it -31, de -41, zh about
+# +100): `right` = the widest (de), the number ends `gap` px left of it and the glyph `icon_gap` px left of the number.
+[panel.cooldown]
+layer = "victoryroaddeluxe_skill_cooldown"
+node = { text = "_text_flavor02", page = "_pos_page03", icon = "_text_flavor05", icon_page = "_pos_page05", at = [-411, -5], box = [832, 146] }
+style = "fs_36_w_rc_2d0_001"
+right = -42
+centre = 36
+gap = 12
+icon_gap = 6
+icon = "gaiji_vroad_time02"
+unit = "VictoryRoadDeluxe.MoveCooldownSeconds"
+colour = [255, 135, 0]

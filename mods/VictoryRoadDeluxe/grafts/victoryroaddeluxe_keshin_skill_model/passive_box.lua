@@ -203,6 +203,8 @@ do
   --- `spec.width` px: its own lines when they are few enough and each fits, else wrapped by words, in the first style
   --- of `spec.styles` ({ style, line }) where it fits; else in the last style, its lines filled up to the last one,
   --- which takes the rest cut with `spec.ellipsis`. Answers that style entry, the line count and true when it was cut.
+  --- Without `spec.styles` the node keeps its own style (answered false); with `spec.send` the lines go to
+  --- spec.send(text) instead of CMND_SET_MENU_TEXT_STRING (a command hook passing them on to the game).
   function B.set_lines(layer, node, text, spec)
     local function fits(line)
       return (tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, node, line))) or 0) < spec.width
@@ -249,9 +251,11 @@ do
       own[#own + 1] = line
     end
     local style, lines
-    for _, candidate in ipairs(spec.styles) do
+    for _, candidate in ipairs(spec.styles or { false }) do
       style = candidate
-      menu(VRFW.commands.TEXT_STYLE, layer, 0, node, VRFW.crc32(candidate.style))
+      if candidate then
+        menu(VRFW.commands.TEXT_STYLE, layer, 0, node, VRFW.crc32(candidate.style))
+      end
       local fit = #own <= spec.lines
       for _, line in ipairs(own) do
         fit = fit and fits(line)
@@ -274,7 +278,11 @@ do
         lines[#lines + 1] = cut(table.concat(words, " ", left))
       end
     end
-    menu(C.TEXT, layer, node, table.concat(lines, "\n"), 0)
+    if spec.send ~= nil then
+      spec.send(table.concat(lines, "\n"))
+    else
+      menu(C.TEXT, layer, node, table.concat(lines, "\n"), 0)
+    end
     return style, #lines, cut_off
   end
 
@@ -322,7 +330,7 @@ do
   end
 
   -- Lays the box out for kind `kind` when it shows another kind: its columns' text nodes shown (fill places them), the
-  -- other text nodes hidden and their joints back at the origin; the buff icon shown or hidden, the title.
+  -- other text nodes hidden and their joints back at the origin, unscaled; the buff icon shown or hidden, the title.
   local function lay_out(state, kind)
     if state.kind == kind then
       return
@@ -333,6 +341,7 @@ do
       local on = c <= shown
       menu(VRFW.commands.TEXT_VISIBLE, C.LAYER, column.text, on, 0)
       if not on then
+        menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, column.page, 1, 1)
         place(column.page, 0, 0)
       end
     end
@@ -485,53 +494,74 @@ do
     return cells.grid[2] - cells.rows * cell - (cells.rows - 1) * cells.row_gap
   end
 
-  -- Fills the box of kind `kind` with `p`: each column's text in at most its kind's `fit` lines (B.set_lines), its page
-  -- joint putting the text's layout box centre on the lines' centre (the engine draws a text centred on that box), the
-  -- lines' top at the kind's `text` y; the reel's cells; the buff icon centred on the first column's lines. The plate is
-  -- the kind's `width` wide and reaches from its top ([passive] top) to `margin` + `inset` px under the content's lowest
-  -- point (the lines, the buff icon, the cells): the margin under the content as wide as the one over the title.
+  -- Sets plain text `text` on column `column` in at most `fit.lines` lines of `fit.width` px (B.set_lines); a text that
+  -- does not fit shrinks: the column's page joint scaled down by `fit.scale_step` until it fits, never under
+  -- `fit.min_scale` (there cut). Answers the style entry, the line count and the scale.
+  local function fit_column(column, text, fit)
+    local scale = 1
+    while true do
+      local spec = { width = fit.width / scale, lines = math.floor(fit.lines / scale + 1e-6), ellipsis = fit.ellipsis,
+        styles = fit.styles }
+      local style, count, cut = B.set_lines(C.LAYER, column.text, text, spec)
+      local next_scale = scale - (fit.scale_step or 1)
+      if not cut or fit.min_scale == nil or next_scale < fit.min_scale - 1e-6 then
+        if cut then
+          log("TEMP passive too long at", style.style, scale, text)
+        end
+        return style, count, scale
+      end
+      scale = next_scale
+    end
+  end
+
+  -- Fills the box of kind `kind` with `p`: each column's text from the kind's `text` place down (fit_column), its page
+  -- joint scaled and putting the text's layout box centre on the lines' centre (the engine draws a text centred on
+  -- that box); the reel's cells; the buff icon's top on the first column's top. The plate is the kind's `width` wide
+  -- and its `height` high, else from its top ([passive] top) to `margin` + `inset` px under the content's lowest point
+  -- (the lines, the buff icon, the cells): the margin under the content as wide as the one over the title.
   local function fill(kind, p, state)
-    local centre, bottom = nil, nil
+    local top, bottom = nil, nil
     for c, text in ipairs(p.columns) do
       local column = COLUMNS[c]
       if column ~= nil and c <= columns_of(kind) then
-        local style, count, cut = B.set_lines(C.LAYER, column.text, B.plain_text(text), kind.fit)
-        if cut then
-          log("TEMP passive too long at", style.style, text)
-        end
-        local middle = kind.text[2] - count * style.line / 2
+        local style, count, scale = fit_column(column, B.plain_text(text), kind.fit)
+        local lines = count * style.line * scale
+        local middle = kind.text[2] - lines / 2
         local x = kind.text[1] + (c - 1) * (kind.column_step or 0)
-        place(column.page, x - column.at[1], middle - (column.at[2] - column.box[2] / 2))
-        centre = centre or middle
-        local low = kind.text[2] - count * style.line
+        menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, column.page, scale, scale)
+        place(column.page, x - scale * column.at[1], middle - scale * (column.at[2] - column.box[2] / 2))
+        top = top or kind.text[2]
+        local low = kind.text[2] - lines
         bottom = bottom == nil and low or math.min(bottom, low)
       end
     end
-    if kind.icon == true and centre ~= nil then
-      bottom = math.min(bottom, centre - math.max(G.icon[2], G.icon_base[2]) / 2)
+    local side = math.max(G.icon[2], G.icon_base[2])
+    if kind.icon == true and top ~= nil then
+      bottom = math.min(bottom, top - side)
     end
     if p.cells ~= nil then
       bottom = bottom == nil and cells_bottom() or math.min(bottom, cells_bottom())
     end
-    if bottom == nil then
+    local height = kind.height
+    if height == nil and bottom ~= nil then
+      height = G.top - bottom + G.margin + G.inset
+    end
+    if height == nil then
       log("box of", kind.title, "shows no content: plate not sized")
-    else
-      local height = G.top - bottom + G.margin + G.inset
-      if state.height ~= height or state.plate ~= kind then
-        state.height, state.plate = height, kind
-        menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, N.PLATE, kind.width, height)
-      end
+    elseif state.height ~= height or state.plate ~= kind then
+      state.height, state.plate = height, kind
+      menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, N.PLATE, kind.width, height)
     end
     if p.cells ~= nil then
       VictoryRoadDeluxe.totem_cells.show(p.cells)
     else
       VictoryRoadDeluxe.totem_cells.hide()
     end
-    if kind.icon ~= true or centre == nil then
+    if kind.icon ~= true or top == nil then
       return
     end
     for node, icon in pairs({ [N.BUFF_BASE] = G.icon_base, [N.BUFF_ICON] = G.icon }) do
-      menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, node, AXIS.Y, centre + icon[2] / 2)
+      menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, node, AXIS.Y, top - (side - icon[2]) / 2)
     end
     B.buff_icon(C.LAYER, p)
   end

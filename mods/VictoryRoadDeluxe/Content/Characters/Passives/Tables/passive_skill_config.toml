@@ -1,0 +1,30 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/skill/passive_skill_config"
+# Retail passive values VRD changes (owner 2026-12-08). The game's menu text (<VALUE>) and the match effect both read
+# the effect row of the passive version, so one cell here changes both.
+
+[[VRFW.Game.TableKeyed]]
+table = "skill/passive_skill"
+
+# ps10099 «Por cada rango de Conf. Justicia, AT y DF del equipo» has the same text as ps10100 but retail values
+# 0.1 / 0.1 / 0.2 / 0.2 / 0.3 (rarity 0-4). Aligned with ps10100: 0.1 / 0.2 / 0.2 / 0.3 / 0.4, so VRD's rarity -> 4
+# promotion gives 0.4. The base (ps10099) and _02 already hold 0.1 / 0.2. Each version has one effect row; its new row
+# is a copy of the retail one (same effect, params) with only `value` changed.
+[[VRFW.Game.TableKeyed.set]]
+key = 0xF1F9D17A  # ps10099_01: 0.1 -> 0.2
+cells = { REF_EFFECT = { set = [
+    { value = 0.2 },
+  ] } }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x1FF7B056  # ps10099_03: 0.2 -> 0.3
+cells = { REF_EFFECT = { set = [
+    { value = 0.3 },
+  ] } }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x819325F5  # ps10099_04: 0.3 -> 0.4
+cells = { REF_EFFECT = { set = [
+    { value = 0.4 },
+  ] } }

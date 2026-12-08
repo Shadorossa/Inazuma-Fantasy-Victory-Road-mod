@@ -16,6 +16,7 @@ Shared.RUN, Shared.RUN_SLOT = nil, nil
 Shared.ARMED = nil
 Shared.PENDING = nil
 Shared.PENDING_DIFF = nil
+Shared.PENDING_SETTINGS = nil -- the grid settings text of the run waiting for its start (battle_bay_run_settings.lua)
 Shared.FAILED = nil
 Shared.failures = 0   -- starts that failed this session (the grid's feed)
 Shared.POOL = nil

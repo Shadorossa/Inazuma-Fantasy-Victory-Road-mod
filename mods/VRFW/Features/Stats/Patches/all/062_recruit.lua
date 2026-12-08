@@ -194,7 +194,7 @@ if VRFW.recruit == nil then
   end
 
   --- Advanced: The price the player pays for a price of n: the framework's free-prices override (an option row with
-  --- hook = "free_prices", such as a mod's «Free shops» cheat, makes it 0 offline), else n. Applying it twice
+  --- hook = "free_prices", such as a mod's «Free and unlocked shops» cheat, makes it 0 offline), else n. Applying it twice
   --- gives the same price: the place that shows a price and VRFW.recruit.pay may both apply it.
   function R.price(n)
     local paid = VRFW.host.command(R.C.PRICE, num(n))

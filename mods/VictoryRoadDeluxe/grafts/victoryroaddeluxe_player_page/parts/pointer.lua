@@ -53,7 +53,7 @@
       P.reset()
     end
     -- frame-calls: a hover or a click is always input news (VRFW.input_news); a quiet frame lays no zones and reads
-    -- nothing (the page dots' show_when conditions asked the game every frame: owner log 2026-12-06)
+    -- nothing (the page dots' screen conditions asked the game every frame: owner log 2026-12-06)
     local news = VRFW.input_news ~= nil and VRFW.input_news.version() or nil
     if news ~= nil and news == G.ptrNews then
       return

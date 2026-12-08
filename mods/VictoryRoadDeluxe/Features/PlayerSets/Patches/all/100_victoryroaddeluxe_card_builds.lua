@@ -37,6 +37,7 @@ if VictoryRoadDeluxe.card_builds == nil then
         BOARD_ROWS = V.VICTORYROADDELUXE_BOARD_ROWS,
         CUSTOM_PASSIVE = V.VICTORYROADDELUXE_CUSTOM_PASSIVE,
         ENCODE = V.VICTORYROADDELUXE_PLAYER_SET_ENCODE,
+        ENCODE_MANY = V.VICTORYROADDELUXE_PLAYER_SET_ENCODE_MANY,
         DECODE = V.VICTORYROADDELUXE_PLAYER_SET_DECODE,
         TRAINING_POINTS = V.VICTORYROADDELUXE_TRAINING_POINTS,
         TRAINING_WRITE = V.VICTORYROADDELUXE_TRAINING_WRITE,
@@ -109,8 +110,8 @@ if VictoryRoadDeluxe.card_builds == nil then
     return B.on() and cmd().CARD or cmd().TEAM
   end
 
-  --- `set` named `name` as the text the store keeps and its match; nil when the player has no saved record.
-  function B.encode(handle, set, name)
+  -- The positional values of PLAYER_SET_ENCODE after handle and name for build `set` (nil gaps where a part is absent).
+  local function encode_values(set)
     local v = {}
     for k = 1, B.MOVE_SLOTS do v[#v + 1] = set.moves[k] or 0 end
     v[#v + 1] = set.spirit or 0
@@ -128,6 +129,12 @@ if VictoryRoadDeluxe.card_builds == nil then
     v[27] = set.training
     v[28] = set.training_pos or 0
     v[29] = set.learned
+    return v
+  end
+
+  --- `set` named `name` as the text the store keeps and its match; nil when the player has no saved record.
+  function B.encode(handle, set, name)
+    local v = encode_values(set)
     local stored, match = call(cmd().ENCODE, handle, name or "", table.unpack(v, 1, B.ENCODE_VALUES))
     if type(stored) ~= "string" or stored == "" then
       return nil
@@ -733,6 +740,43 @@ if VictoryRoadDeluxe.card_builds == nil then
     return (B.encode(member.handle, keep_locked_moves(B.current(member.handle), member.handle, team), ""))
   end
 
+  -- One value of PLAYER_SET_ENCODE_MANY's packed text: "n<number>", "s<text>", "" for none.
+  local function packed_value(value)
+    if type(value) == "number" then
+      return "n" .. tostring(value)
+    elseif type(value) == "string" then
+      return "s" .. value
+    end
+    return ""
+  end
+
+  -- The current builds of players `members` ({ { handle } }) for dock records, { [handle] = text }, encoded in one
+  -- PLAYER_SET_ENCODE_MANY call (a team copy: one call and one log line, not one per player).
+  local function collect_many(members, team)
+    local out = {}
+    if not B.on() or #members == 0 then
+      return out
+    end
+    local players = {}
+    for _, member in ipairs(members) do
+      local h = member.handle
+      local v = encode_values(keep_locked_moves(B.current(h), h, team))
+      local fields = { string.format("%08X", u32(h)), "s" }
+      for k = 1, B.ENCODE_VALUES do
+        fields[#fields + 1] = packed_value(v[k])
+      end
+      players[#players + 1] = table.concat(fields, "\31")
+    end
+    local answer = call(cmd().ENCODE_MANY, table.concat(players, "\30"))
+    for entry in tostring(answer or ""):gmatch("[^\30]+") do
+      local h, stored = entry:match("^(%x+)\31([^\31]*)")
+      if h ~= nil and stored ~= "" then
+        out[tonumber(h, 16)] = stored
+      end
+    end
+    return out
+  end
+
   --- Puts note `text` of player `handle` among the notes of this switch (nil drops his): a player written again in the
   --- same switch keeps one note, his last.
   function B.note(handle, text)
@@ -831,7 +875,8 @@ if VictoryRoadDeluxe.card_builds == nil then
 
   local function register(TL)
     TL.extra_names(B.EXTRA_NAMES)
-    local ok, why = TL.field(B.FIELD, { collect = collect, apply = apply, default = default, leave = leave,
+    local ok, why = TL.field(B.FIELD, { collect = collect, collect_many = collect_many, apply = apply, default = default,
+      leave = leave,
       begin = function() reads = {} end, finish = function() reads = nil end })
     if not ok then log("team loadout field not registered:", tostring(why)) end
   end

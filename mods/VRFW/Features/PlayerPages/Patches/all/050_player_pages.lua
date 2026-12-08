@@ -15,14 +15,14 @@ if VRFW.player_pages == nil then
       {name = "VRFW.Moves", index = 0, type = 1},
       {name = "VRFW.Equipment", index = 1, type = 0},
       -- for_card: the page is offered only to a card that shows a passive row (none for a card whose roster place gives
-      -- the none layout: the album, the card lists; docs/framework/passive-config.md section 2c)
+      -- the none layout: the card lists; docs/framework/passive-config.md section 2c)
       {name = "VRFW.TeamPassives", index = 2, type = 2, foreign = false, for_card = function(card)
         return VRFW.passive_rows == nil or VRFW.passive_rows.offered(card)
       end},
       {name = "VRFW.SixthSense", index = 3, type = 3, foreign = false},
     },
     decls = {},                  -- name -> declaration
-    conditions = {},
+    screens = {},                -- screen name -> {active = fn(), hides = {page name -> true}, keep_content = bool}
     step_listeners = {},         -- P.on_step functions
     list = nil,                 -- resolved order (declarations), nil = resolve at the next use
     by_index = nil,
@@ -51,15 +51,37 @@ if VRFW.player_pages == nil then
     return true
   end
 
-  --- Advanced: Sets the function that decides when page `name` shows; answers true, or false, why.
-  function P.show_when(name, fn)
-    if type(name) ~= "string" or type(fn) ~= "function" then
-      return false, "a page name and a function expected"
+  --- Advanced: Declares screen `name` that hides pages of the plate while it shows it: `s.active()` answers true while
+  --- the screen shows the plate, `s.hides` lists the page names it hides there, `s.keep_content` true keeps a hidden
+  --- page for a card a mod draws its own content on (has_content); a second call with the same name replaces the
+  --- first; answers true, or false, why.
+  function P.screen(name, s)
+    if type(name) ~= "string" or type(s) ~= "table" or type(s.active) ~= "function" or type(s.hides) ~= "table" then
+      return false, "a screen name and {active = fn, hides = {page names}} expected"
     end
-    local list = P.conditions[name] or {}
-    list[#list + 1] = fn
-    P.conditions[name] = list
+    local hides = {}
+    for _, page in ipairs(s.hides) do
+      if type(page) ~= "string" then
+        return false, "screen " .. name .. ": a page name expected in hides"
+      end
+      hides[page] = true
+    end
+    P.screens[name] = {active = s.active, hides = hides, keep_content = s.keep_content == true}
     return true
+  end
+
+  --- Internal: True when a declared screen that shows the plate now hides page `name` for card `card` (nil = the
+  --- plate's card).
+  function P.screen_hides(name, card)
+    for _, s in pairs(P.screens) do
+      if s.hides[name] then
+        local ok, on = pcall(s.active)
+        if ok and on == true and not (s.keep_content and P.has_content(name, card)) then
+          return true
+        end
+      end
+    end
+    return false
   end
 
   --- Advanced: The resolved page list (built once).
@@ -211,7 +233,7 @@ if VRFW.player_pages == nil then
   end
 
   --- Internal: True when page d is removed on this screen for card `card` (nil = the plate's card): a foreign team's
-  --- page, a page a show_when condition removes, or a page whose `for_card(card)` refuses that card.
+  --- page, a page a declared screen hides, or a page whose `for_card(card)` refuses that card.
   function P.removed(d, card)
     if d.foreign == false and P.foreign_team() then
       return true
@@ -219,13 +241,7 @@ if VRFW.player_pages == nil then
     if type(d.for_card) == "function" and not P.for_card(d, card or P.card()) then
       return true
     end
-    for _, fn in ipairs(P.conditions[d.name] or {}) do
-      local ok, v = pcall(fn, card)
-      if ok and v == false then
-        return true
-      end
-    end
-    return false
+    return P.screen_hides(d.name, card)
   end
 
   --- Internal: True when page d is shown (for card `card`, nil = the plate's card).

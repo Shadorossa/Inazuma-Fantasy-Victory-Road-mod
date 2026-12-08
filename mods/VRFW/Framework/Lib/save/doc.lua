@@ -209,11 +209,7 @@ function Store:write(doc, slot, now)
   if self.waiting ~= nil and self.waiting == (self.global and "global" or slot) then
     return false, self.name .. ": its migration waits for the slot's cards"
   end
-  -- the locked slot is the untouched original save: its mod data stays in memory, nothing goes to disk
-  if not self.global and slot ~= nil then
-    local okl, locked = pcall(VRFW.slots.locked)
-    if okl and locked == slot then return true, "slot " .. tostring(slot) .. " is locked", false end
-  end
+  -- the locked slot (the untouched original save) needs no case here: the save engine keeps its blobs in memory for the session
   local ok, text = pcall(self.text_of, self, doc, slot)
   if not ok then return false, "cannot encode: " .. tostring(text) end
   self.text = nil

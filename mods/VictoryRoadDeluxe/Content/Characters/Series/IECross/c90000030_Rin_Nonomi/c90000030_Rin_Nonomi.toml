@@ -73,6 +73,7 @@ order = 99
 element = "wind"
 position = "mf"
 sub_position = "df"
+offpitch_kit = "victoryroaddeluxe_uni_rin_nonomi_own"  # her own clothes (her Cross hoodie u90000030_10, Looks/clothes.toml), her face icons only
 
 [add.cards.moves]
 whd00140 = 1  # Defence Scan
@@ -81,6 +82,37 @@ whd01110 = 20  # Acrobotics
 whs02090 = 30  # Accelerator Gears
 whs02560 = 38  # Overclock Spiral
 whd00010 = 43  # The Wall
+
+# A manager card (chara_param flag_38 = 1, her template's): managers keep their retail look, so without a rule her face
+# icons drew the game's staff outfit. She has her own non-kit clothes, which a manager keeps (owner 2026-11-26): the
+# rule below (staff = true) gives her face icons her own clothes' bust (uniform/u90000030_l.g4tx of this part); her 3D
+# model and her match look are untouched.
+[[add.embed]]
+type = "VRFW.Look"
+schema = 2
+
+[[add.embed.VRFW.LookKit]]
+game_id = "victoryroaddeluxe_uni_rin_nonomi_own"
+[[add.embed.VRFW.LookKit.model]]
+type = 0
+fielder = "u90000030_10"
+keeper = "u90000030_10"
+[[add.embed.VRFW.LookKit.model]]
+type = 1
+fielder = "u90000030_10"
+keeper = "u90000030_10"
+
+[[add.embed]]
+type = "VRFW.Card.Look"
+schema = 1
+
+[[add.embed.add]]
+id = "rin_nonomi_own_clothes_face"
+column = "offpitch_kit"
+on = ["face"]
+cards = ["c90000030_card"]
+staff = true
+priority = 20
 
 # No office row: her card template, Celia Hills (a manager), is sold on no office page of the game, so a `beside` recruit
 # would add nothing (loader warning «that character is not sold in any shop», 2026-11-19).

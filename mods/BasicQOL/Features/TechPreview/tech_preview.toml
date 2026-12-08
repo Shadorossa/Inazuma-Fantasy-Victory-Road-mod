@@ -34,7 +34,7 @@ category = "basic"
 label = "basicqol_tech_preview_action"
 pad = "RS"
 keyboard = "P"
-screens = ["ability_list_menu", "ability_list_menu_on_bluebg"]  # graft basicqol_tech_preview
+screens = ["ability_list_menu", "ability_list_menu_on_bluebg", "shop_menu_buy"]  # graft basicqol_tech_preview
 # the list row: where a mod shows a model for the focused row (VictoryRoadDeluxe's aura tabs), the shared button opens
 # that model's viewer instead (VRFW.focus.acts; owner 2026-12-07: «Ver técnica en las técnicas, mover modelo donde hay modelo»)
 focus = "row"
@@ -53,6 +53,14 @@ add_commands = [
     { layer = "team08_01_ability_list", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
     { layer = "team05_03_ability_list", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
     { layer = "team08_02_ability_list_item", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
+]
+
+# The same key in the Special Moves shop (owner 2026-12-08): an input row of the shop list's input layer (the layer of
+# the retail shop's FUNC rows), taken by the same graft in shop_menu_buy's OnFunction.
+[[VRFW.Command.embed.VRFW.MenuPatch]]
+menu = "shop_menu"
+add_commands = [
+    { layer = "shop01_01_list_base", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
 ]
 
 # The rest of the cast (partners, opponents, the ball, keshins) is held by instances of a copy of the carrier's model

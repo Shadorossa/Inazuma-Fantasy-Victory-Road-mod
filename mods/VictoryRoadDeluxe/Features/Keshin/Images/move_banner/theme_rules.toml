@@ -1,0 +1,13 @@
+type = "VRFW.Menu.ThemeRule"
+schema = 1
+theme = "dark"
+
+# The move card's rounded element bands (image.toml beside this file) keep the game's colours in the dark theme, as
+# the retail bands they replace do (VRFW Features/MenuEngine/Menus/themes.toml, `sp_base0*` in team02_02) and as the
+# keshin card's rounded bands do (Features/Keshin/Menus/aura_banner/theme_rules.toml): the own atlas lives under
+# dx11/menu/102_team, a folder the theme includes, so without this rule its sprites would be classified from their
+# pixels (`auto`) and the pale bands darkened.
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "*"
+class = "keep"
+file = "victoryroaddeluxe_own/victoryroaddeluxe_move_banner"

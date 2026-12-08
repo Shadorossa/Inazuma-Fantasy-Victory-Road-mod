@@ -1,0 +1,16 @@
+type = "VRFW.Menu"
+# The move's clock and base cooldown left of the plain move card's «TENSIÓN» label on «Habilidades» (owner 2026-12-08;
+# graft victoryroaddeluxe_keshin_skill_model, cooldown_row.lua, [panel.cooldown]): a copy of the box's card showing one
+# text node, no plate, drawn after the move panel's band (over the plain card, which the screen draws first of its
+# layers). No opening group (flags[1] = 0): only the graft opens it, on the script ability_list_menu.
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "victoryroaddeluxe_skill_cooldown", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_band", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+
+# It hangs on the move cards' anchor, as the plain card: the graft puts it at the card's centre and scale.
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+layer = "item01_20_detail_win_attach_locator"
+attach = [{ layer = "victoryroaddeluxe_skill_cooldown", joint = "_atc_spwin02" }]

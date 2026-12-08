@@ -1,15 +1,15 @@
 --@lib vrfw_block_helpers.lua#Wrap
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.battle_bay_roster = {
-  FN_GRID_Y = 756653130 --[[the grid's CMD_FUNC3 function (enjoy_team_select_menu_setting)]],
-  FN_Y = @crc:victoryroaddeluxe_battle_bay_roster_y@,
+  FN_OPEN = @crc:victoryroaddeluxe_battle_bay_roster_open@ --[[the grid's mode switch key (Menus/battle_bay_draft.toml)]],
+  FN_Y = @crc:victoryroaddeluxe_battle_bay_roster_y@ --[[the anchor's mode switch key: closes the viewer]],
   FN_PAGE_PREV = @crc:victoryroaddeluxe_battle_bay_roster_page_previous@,
   FN_PAGE_NEXT = @crc:victoryroaddeluxe_battle_bay_roster_page_next@,
   PLACE = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FORMATION_PLACE@,
   TXT_GUIDE = @crc:VictoryRoadDeluxe.battle_bay_roster@,
   TXT_HINT = @crc:VictoryRoadDeluxe.battle_bay_roster_hint@,
-  I_FUNC3 = VRFW.menu_keys.GLYPH_FUNC3,
-  K_FUNC3 = @crc:CMD_FUNC3@,
+  I_KEY = @crc:VictoryRoadDeluxe.battle_bay_mode_switch_glyph@ --[[the footer glyph of the mode switch key]],
+  K_KEY = @crc:CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH@,
   GUIDE_LAYER = @crc:mainmenu01_06_base_button_guide_right@ --[[mainmenu01_06_base_button_guide_right: this menu's guide]],
   -- the formation screen's objects (content\menus\bb_draft.toml)
   L_BG = @crc:victoryroaddeluxe_battle_bay_roster_background@, L_FRAME = @crc:victoryroaddeluxe_battle_bay_roster_frame@, L_TITLE = @crc:victoryroaddeluxe_battle_bay_roster_title@,
@@ -21,7 +21,8 @@ VictoryRoadDeluxe.battle_bay_roster = {
   PICKER_BG = @crc:vs01_41_enjoy_team_select_background@ --[[vs01_41_enjoy_team_select_background: the looks go just above it]],
   -- Picker layers hidden while the viewer is up (restored as they were), besides the Draft's grid, locks and panel.
   PICKER_HIDE = {@crc:vs01_45_p1_enjoy_team_select_teamInfo@, @crc:vs01_44_enjoy_team_select_backbelt@ --[[vs01_44_..._backbelt]],
-                 @crc:vs01_45_enjoy_team_select_backbelt@ --[[vs01_45_..._backbelt]], @crc:vs01_48_enjoy_team_select_explanation_plate@ --[[vs01_48_..._explanation_plate]]},
+                 @crc:vs01_45_enjoy_team_select_backbelt@ --[[vs01_45_..._backbelt]], @crc:vs01_48_enjoy_team_select_explanation_plate@ --[[vs01_48_..._explanation_plate]],
+                 @crc:vs01_49_soccer_game_option_list_button@ --[[the settings button (run_settings.lua)]]},
   -- the menu camera of the character models
   CAM = @crc:MenuCamera@, CAM_GET = 1877348924, CAM_SET = 284729675, CAM_AGAIN = {30, 90},
   CAM_POS = VRFW.commands.CAMERA_EYE,
@@ -146,7 +147,7 @@ function VictoryRoadDeluxe.battle_bay_roster_team_of(tile)
   return VictoryRoadDeluxe.battle_bay_draft_tile_team(tile)
 end
 
--- the focused tile is a team Y opens
+-- the focused tile is a team the mode switch key opens
 function VictoryRoadDeluxe.battle_bay_roster_tile_ok()
   local B = VictoryRoadDeluxe.battle_bay_draft
   local tile = VRFW.focus.get(B.GRID)
@@ -708,7 +709,7 @@ local function first_member()
   return 1
 end
 
--- Y on the grid
+-- The mode switch key on the grid
 function VictoryRoadDeluxe.battle_bay_roster_open()
   local B, R = VictoryRoadDeluxe.battle_bay_draft, VictoryRoadDeluxe.battle_bay_roster
   if R.state ~= nil then
@@ -756,7 +757,7 @@ function VictoryRoadDeluxe.battle_bay_roster_open()
   VictoryRoadDeluxe.battle_bay_roster_log("open: tile", tile, "team", team, "members", #R.members, "free places", #R.empties)
 end
 
--- Closes the viewer on Back or Y.
+-- Closes the viewer on Back or the mode switch key.
 function VictoryRoadDeluxe.battle_bay_roster_close()
   local R = VictoryRoadDeluxe.battle_bay_roster
   if R.state == nil or R.state == "closing" then
@@ -935,7 +936,7 @@ end
 function VictoryRoadDeluxe.battle_bay_roster_step()
   local R = VictoryRoadDeluxe.battle_bay_roster
   R.frame = R.frame + 1
-  if R.ylock and not VRFW.input_news.down(R.K_FUNC3, @crc:MENU_CTRL@) then
+  if R.ylock and not VRFW.input_news.down(R.K_KEY, @crc:MENU_CTRL@) then
     R.ylock = false
   end
   if R.cam_again ~= nil then
@@ -998,11 +999,12 @@ if VRFW.footer_prompts ~= nil then
     name = "VictoryRoadDeluxe.battle_bay_Roster",
     menu = "enjoy_team_select_menu_campaign",
     text = VictoryRoadDeluxe.battle_bay_roster.TXT_GUIDE,
-    icon = VictoryRoadDeluxe.battle_bay_roster.I_FUNC3,
-    command = VictoryRoadDeluxe.battle_bay_roster.K_FUNC3,
+    icon = VictoryRoadDeluxe.battle_bay_roster.I_KEY,
+    command = VictoryRoadDeluxe.battle_bay_roster.K_KEY,
     order = 100,
     when = function()
       return VictoryRoadDeluxe.battle_bay_roster.guide_on == true and VictoryRoadDeluxe.battle_bay_roster.tile_ok == true
+        and not VictoryRoadDeluxe.battle_bay_run_settings.open
     end,
   })
   -- this menu's guide is the right-hand one (mainmenu01_06_base_button_guide_right), not the framework's default
@@ -1018,7 +1020,7 @@ do
     return guide(a1, a2, a3, ...)
   end })
 
-  -- Handles the focus moving between a team that Y opens and another tile.
+  -- Handles the focus moving between a team that the mode switch key opens and another tile.
   Wrap("VictoryRoadDeluxe.battle_bay_draft_roster", "OnChangeFocus", { around = function(change, a1, a2, ...)
     local r = table.pack(change(a1, a2, ...))
     local B, R = VictoryRoadDeluxe.battle_bay_draft, VictoryRoadDeluxe.battle_bay_roster
@@ -1128,7 +1130,7 @@ do
         end
       elseif a1 == R.FN_PAGE_PREV or a1 == R.FN_PAGE_NEXT then
         ok, err = pcall(VictoryRoadDeluxe.battle_bay_roster_plate_page, a1 == R.FN_PAGE_PREV and -1 or 1)
-      elseif a1 ~= R.FN_GRID_Y then
+      elseif a1 ~= R.FN_OPEN then
         return fn(a1, a2, ...)
       end
       if not ok then
@@ -1136,7 +1138,10 @@ do
       end
       return 1
     end
-    if a1 == R.FN_GRID_Y then
+    if a1 == R.FN_OPEN then
+      if VictoryRoadDeluxe.battle_bay_run_settings.open then
+        return 1
+      end
       local ok, err = pcall(VictoryRoadDeluxe.battle_bay_roster_open)
       if not ok then
         VictoryRoadDeluxe.battle_bay_roster_log("open error", tostring(err))

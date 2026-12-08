@@ -1,0 +1,17 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The «Dificultad» rows of the Estadio BB settings (Scripts\battle_bay_difficulty.lua, graft
+# victoryroaddeluxe_battle_bay_draft difficulty_free.lua and run_settings.lua): the mod's rival levels instead of the
+# game's four. scope "free" (default) = the free match's settings, "run" = the Campaign grid's settings.
+
+# ([scope]) -> the level picked (0-based), its game AI index (-1 = none), the value name of each level offered; false
+# when unread.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY"
+handler = "VictoryRoadDeluxe.BattleBayDifficulty"
+
+# (level[, scope]) -> true when level `level` (0-based) is kept for the save slot in that scope.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_SET"
+handler = "VictoryRoadDeluxe.BattleBaySetDifficulty"

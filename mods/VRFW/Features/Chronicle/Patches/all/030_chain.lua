@@ -16,14 +16,14 @@ if VRFW.chain == nil then
     RULE_SIGNAL = VRFW.commands.VRFW_RULE_SIGNAL,   -- CMND_VRFW_RULE_SIGNAL (name): fires the scripts' signal handlers
     WIN_SIGNAL = "VRFW.chain_win",                  -- sent after a match tile's win is saved (scripts: script:signal:VRFW.chain_win)
     OWNER = "VRFW",
-    PENDING = "chain.pending",
+    PENDING = "chain.pending",  -- save key, written at once (set and cleared): a friendly that returns to the title loads the slot from its file
     -- the rival level floor (chain-board.md §2e)
     CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,                          -- (mod, path) -> a value of the mod's [config]
     TEAM_LEVEL = VRFW.commands.VRFW_TEAM_LEVEL,                          -- (team, game, difficulty, level) -> ok, why
     TEAM_LEVEL_RESTORE = VRFW.commands.VRFW_TEAM_LEVEL_RESTORE,          -- (team) -> ok, rows
     GAME_RIVAL = VRFW.commands.GAME_RIVAL_TEAM,   -- (game, difficulty) -> has, the match row's rival team
     LEVEL_CONFIG = "chain_rival_level",   -- the [config] table of a chain's mod that holds its rival level policy
-    RAISED = "chain.raised",              -- save key: the rival team the floor re-levelled for the match under way
+    RAISED = "chain.raised",              -- save key: the rival team the floor re-levelled for the match under way (written at once)
     policies = {},                        -- mod id -> its rival level policy (read once per VM)
     MENU = VRFW.name_ids.vrfw_chain_board_menu,       -- crc32("vrfw_chain_board_menu"): the chain board screen
     P_CHAIN = VRFW.name_ids.vrfw_chain_board,
@@ -722,7 +722,60 @@ if VRFW.chain == nil then
     return CH.one_copy_owned(r.id) and "owned" or "full"
   end
 
+  -- Stages paid set m of board b in the VRFW store (written with the game's next save, as the grants); answers true
+  -- when the store took it.
+  local function write_paid(b, m)
+    local ids = {}
+    for id in pairs(m) do
+      ids[#ids + 1] = id
+    end
+    table.sort(ids)
+    local ok, stored = pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, "chain." .. b.key .. ".paid", table.concat(ids, ";"), 0)
+    return ok and stored == true
+  end
+
+  -- m with the marks `extra` added, as a new set.
+  local function with_marks(m, extra)
+    local out = {}
+    for id in pairs(m) do
+      out[id] = true
+    end
+    for _, id in ipairs(extra) do
+      out[id] = true
+    end
+    return out
+  end
+
+  -- How many of item `id` the player has.
+  local function item_count(id)
+    return tonumber((VRFW.host.command(CH.ITEM_NUM, id, false))) or 0
+  end
+
+  -- Gives item reward r; answers true, or false, why. The add answers the new stack's handle, 0 when refused (retail
+  -- prog_common reads it so); a rise of the bag's count also counts as given, so a reward is never given twice.
+  local function give_item(r)
+    local before = item_count(r.id)
+    local ok, answer = pcall(funcLuaCommand, CH.ITEM_ADD, r.id, r.count)
+    if ok and answer ~= nil and answer ~= false and answer ~= 0 then
+      return true
+    end
+    local after = item_count(r.id)
+    if after > before then
+      return true
+    end
+    return false, string.format("%s, count %d -> %d", ok and ("answered " .. tostring(answer)) or tostring(answer),
+      before, after)
+  end
+
+  -- The paid mark of reward i of a chest part given on its own (the part's mark replaces it once the part is given).
+  local function reward_mark(part_mark, i)
+    return part_mark .. "/" .. i
+  end
+
   --- Internal: Give opened chest t's rewards once; answers the rewards given (nil, why when it waits) and how many were already owned.
+  --- Every reward is marked paid only once given; one the game refuses stays unpaid (CH.unpaid offers it again) while
+  --- the others of its part stay paid. The marks are written before the grants and corrected after them, so a
+  --- reward is never given twice.
   function CH.pay(b, t)
     local tile = b.tiles[t]
     if tile == nil or (tile.kind ~= "chest" and tile.kind ~= "schest" and tile.kind ~= "dchest") or CH.tile_state(b, t) == "0" then
@@ -733,15 +786,18 @@ if VRFW.chain == nil then
     if #parts_due == 0 then
       return {}
     end
-    local rw, marks = {}, {}
+    local rw, parts_of, marks = {}, {}, {}
     for _, tier in ipairs(parts_due) do
-      for _, r in ipairs(CH.rewards(b, t, tier)) do
-        rw[#rw + 1] = r
+      local part = {mark = mark(tile, tier), rewards = {}}
+      parts_of[#parts_of + 1] = part
+      marks[#marks + 1] = part.mark
+      for i, r in ipairs(CH.rewards(b, t, tier)) do
+        r.mark = reward_mark(part.mark, i)
+        part.rewards[#part.rewards + 1] = r.mark
+        if not m[r.mark] then
+          rw[#rw + 1] = r
+        end
       end
-      marks[#marks + 1] = mark(tile, tier)
-    end
-    if #rw == 0 then
-      return {}
     end
     local owned, skipped = {}, 0
     for _, r in ipairs(rw) do
@@ -774,44 +830,74 @@ if VRFW.chain == nil then
       CH.log("chest reward waits: bank room", b.key, tile.id, "players", joining)
       return nil, "bank_full"
     end
-    local given, parts = {}, {}
-    for _, r in ipairs(rw) do  -- players first: a signing that fails leaves nothing paid
+    -- the rewards are marked before any is given: a store that refuses the marks gives nothing
+    local reserved = {}
+    for _, r in ipairs(rw) do
+      reserved[#reserved + 1] = r.mark
+    end
+    if not write_paid(b, with_marks(m, reserved)) then
+      CH.log("chest reward waits: the paid record was not stored", b.key, tile.id)
+      return nil, "save"
+    end
+    local given, parts, failed = {}, {}, 0
+    local function refused(r, why)
+      failed = failed + 1
+      CH.log("chest reward not given, stays unpaid", b.key, tile.id, r.kind, hex(r.id), "x", r.count, tostring(why))
+    end
+    for _, r in ipairs(rw) do  -- players first
       if r.kind == "player" then
         local hdl, why = VRFW.recruit.sign(r.id, 1)
         if hdl ~= nil then
+          m[r.mark] = true
           given[#given + 1] = r
           parts[#parts + 1] = "player " .. hex(r.id)
         elseif why == "owned" then
+          m[r.mark] = true
           parts[#parts + 1] = "player " .. hex(r.id) .. " already owned"
           skipped = skipped + 1
         else
-          CH.log("chest reward waits: signing failed", b.key, tile.id, hex(r.id), tostring(why))
-          return nil, why
+          refused(r, why)
         end
       end
     end
     for _, r in ipairs(rw) do
       if r.kind == "item" and owned[r] then
+        m[r.mark] = true
         parts[#parts + 1] = "item " .. hex(r.id) .. " already owned"
         skipped = skipped + 1
       elseif r.kind == "item" then
-        pcall(funcLuaCommand, CH.ITEM_ADD, r.id, r.count)
-        given[#given + 1] = r
-        parts[#parts + 1] = "item " .. hex(r.id) .. " x" .. r.count
+        local ok, why = give_item(r)
+        if ok then
+          m[r.mark] = true
+          given[#given + 1] = r
+          parts[#parts + 1] = "item " .. hex(r.id) .. " x" .. r.count
+        else
+          refused(r, why)
+        end
       end
     end
-    for _, k in ipairs(marks) do
-      m[k] = true
+    -- a part whose every reward is given gets its own mark in place of its rewards' marks
+    for _, part in ipairs(parts_of) do
+      local all = true
+      for _, k in ipairs(part.rewards) do
+        all = all and m[k] == true
+      end
+      if all then
+        for _, k in ipairs(part.rewards) do
+          m[k] = nil
+        end
+        m[part.mark] = true
+      end
     end
-    local ids = {}
-    for id in pairs(m) do
-      ids[#ids + 1] = id
+    if not write_paid(b, m) then
+      CH.log("chest paid record not corrected: its refused rewards stay marked paid", b.key, tile.id, "refused", failed)
     end
-    table.sort(ids)
-    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, "chain." .. b.key .. ".paid", table.concat(ids, ";"), 0)
     pcall(funcLuaCommand, CH.AUTO_SAVE)
-    CH.log("chest paid", b.key, table.concat(marks, "/"), table.concat(parts, ", "))
-    return given, nil, skipped
+    CH.log("chest paid", b.key, table.concat(marks, "/"), table.concat(parts, ", "), "refused", failed)
+    if failed > 0 and #given == 0 and skipped == 0 then
+      return nil, "refused"
+    end
+    return given, failed > 0 and "refused" or nil, skipped
   end
 
   -- the Order of a rank Id (0 = not declared)
@@ -859,7 +945,8 @@ if VRFW.chain == nil then
     return out
   end
 
-  --- Internal: Give tile t's earned rank rewards once; answers the rewards given, or nil, "full".
+  --- Internal: Give tile t's earned rank rewards once; answers the rewards given, or nil, why ("full", "save",
+  --- "refused"). A reward the game refuses stays unpaid (CH.rank_unpaid offers it again); none is given twice.
   function CH.pay_rank(b, t, save)
     local tile = b.tiles[t]
     local due = rank_due(b, t)
@@ -874,31 +961,47 @@ if VRFW.chain == nil then
       end
       r.already_owned = room == "owned"
     end
+    -- the rewards are marked before any is given: a store that refuses the marks gives nothing
     local m = paid_set(b)
-    local parts, news, given = {}, CH.news_text(b), {}
+    local reserved = {}
     for _, r in ipairs(due) do
-      m[tile.id .. "@" .. r.rank] = true
+      reserved[#reserved + 1] = tile.id .. "@" .. r.rank
+    end
+    if not write_paid(b, with_marks(m, reserved)) then
+      CH.log("rank reward waits: the paid record was not stored", b.key, tile.id)
+      return nil, "save"
+    end
+    local parts, news, given, failed = {}, CH.news_text(b), {}, 0
+    for _, r in ipairs(due) do
+      local paid_mark = tile.id .. "@" .. r.rank
       if r.already_owned then
-        m[tile.id .. "@" .. r.rank .. HAD_SUFFIX] = true   -- the card says the player already had it
+        m[paid_mark] = true
+        m[paid_mark .. HAD_SUFFIX] = true   -- the card says the player already had it
         parts[#parts + 1] = r.rank .. " item " .. hex(r.id) .. " already owned"
       else
-        pcall(funcLuaCommand, CH.ITEM_ADD, r.id, r.count)
-        parts[#parts + 1] = r.rank .. " item " .. hex(r.id) .. " x" .. r.count
-        news = news .. (news ~= "" and "," or "") .. string.format("%d:%d", r.id, r.count)
-        given[#given + 1] = r
+        local ok, why = give_item(r)
+        if ok then
+          m[paid_mark] = true
+          parts[#parts + 1] = r.rank .. " item " .. hex(r.id) .. " x" .. r.count
+          news = news .. (news ~= "" and "," or "") .. string.format("%d:%d", r.id, r.count)
+          given[#given + 1] = r
+        else
+          failed = failed + 1
+          CH.log("rank reward not given, stays unpaid", b.key, tile.id, r.rank, hex(r.id), "x", r.count, tostring(why))
+        end
       end
     end
-    local ids = {}
-    for id in pairs(m) do
-      ids[#ids + 1] = id
+    if not write_paid(b, m) then
+      CH.log("rank paid record not corrected: its refused rewards stay marked paid", b.key, tile.id, "refused", failed)
     end
-    table.sort(ids)
-    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, "chain." .. b.key .. ".paid", table.concat(ids, ";"), 0)
     pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, "chain." .. b.key .. ".news", news, 0)
     if save then
       pcall(funcLuaCommand, CH.AUTO_SAVE)
     end
-    CH.log("rank reward paid", b.key, tile.id, table.concat(parts, ", "))
+    CH.log("rank reward paid", b.key, tile.id, table.concat(parts, ", "), "refused", failed)
+    if failed > 0 and #given == 0 and #parts == 0 then
+      return nil, "refused"
+    end
     return given
   end
 
@@ -1018,7 +1121,7 @@ if VRFW.chain == nil then
 
   --- Internal: Stores the board tile and slot of the match about to start.
   function CH.set_pending(b, t, slot)
-    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, CH.PENDING, b.key .. "|" .. tostring(t) .. "|" .. tostring(slot or -1), 0)
+    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, CH.PENDING, b.key .. "|" .. tostring(t) .. "|" .. tostring(slot or -1), 1)
   end
 
   --- Internal: Chain key, tile, opener's slot of the match started from a board (nil = none).
@@ -1036,7 +1139,7 @@ if VRFW.chain == nil then
 
   --- Internal: Clears the stored pending match; a rival the level floor re-levelled for it gets its own levels back.
   function CH.clear_pending()
-    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, CH.PENDING, "", 0)
+    pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, CH.PENDING, "", 1)
     CH.restore_rival()
   end
 
@@ -1120,7 +1223,7 @@ if VRFW.chain == nil then
       CH.log("rival level floor", b.key, tile.id, "team", team, "not re-levelled:", tostring(why), ": Lv", tile.level)
       return tile.level
     end
-    VRFW.host.command(CH.SAVE_SET, CH.OWNER, CH.RAISED, tostring(VRFW.ids.unsigned(team)), 0)
+    VRFW.host.command(CH.SAVE_SET, CH.OWNER, CH.RAISED, tostring(VRFW.ids.unsigned(team)), 1)
     CH.log("rival level floor", b.key, tile.id, "team", team, "Lv", tile.level, "->", level, "(chain level", CH.chain_level(b) .. ")")
     return level
   end
@@ -1132,7 +1235,7 @@ if VRFW.chain == nil then
       return
     end
     VRFW.host.command(CH.TEAM_LEVEL_RESTORE, team)
-    VRFW.host.command(CH.SAVE_SET, CH.OWNER, CH.RAISED, "", 0)
+    VRFW.host.command(CH.SAVE_SET, CH.OWNER, CH.RAISED, "", 1)
     CH.log("rival level floor: team", team, "back to its own levels")
   end
 

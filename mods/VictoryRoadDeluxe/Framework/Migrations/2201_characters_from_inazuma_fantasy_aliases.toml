@@ -1,0 +1,54 @@
+type = "VRFW.Framework.Migration"
+# The characters that moved from InazumaFantasy to VictoryRoadDeluxe with a pinned card (migrations 0303, 0500, 0505,
+# 1901) keep their numbers under the VictoryRoadDeluxe name at every start, as docs/framework/ids-and-numbers.md §3
+# asks of every moved entity. Those migrations rename the id registries and the saves once; a registry that still holds
+# the InazumaFantasy key after they ran (a player's 0.4.2 start, 2026-12-08: «id VictoryRoadDeluxe.nakata_hidetoshi#card:
+# number 0xfff7c4ee is already held by InazumaFantasy.nakata_hidetoshi#card ... (not pinned)», same for the two
+# alternate style looks and Victoria's armour) refused the card's pin at every start. With the standing alias the pin
+# takes the number from the old key (the registry entry is renamed), whatever the registry held when the one-shot
+# renames ran. Same fix as 0522_medusa_gate_card.
+schema = 1
+number = 2201
+id = "VictoryRoadDeluxe.characters_from_inazuma_fantasy_aliases"
+description = "The characters moved from InazumaFantasy keep their card numbers under their VictoryRoadDeluxe names"
+phase = "data"
+
+# 0303: the armour character of Victoria, Shadow of Triumph (kvct01)
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.victoria_armour"
+new = "VictoryRoadDeluxe.victoria_armour"
+
+# 0500: the looks the alternate style outfits give their wearer
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.edwin_alternate_style_look"
+new = "VictoryRoadDeluxe.edwin_alternate_style_look"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.axel_blaze_alternate_style_look"
+new = "VictoryRoadDeluxe.axel_blaze_alternate_style_look"
+
+# 0505: Hidetoshi Nakata (his Idol card, nakata_hidetoshi_idol, stays InazumaFantasy's: an alias matches whole key
+# parts and `<old>.` prefixes only)
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.nakata_hidetoshi"
+new = "VictoryRoadDeluxe.nakata_hidetoshi"
+
+# 1901: the armour characters of the keshin Victoria (kvct02), Sir Rabby (krobin01) and Victory Genie (knik02)
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.victoria_normal_armour"
+new = "VictoryRoadDeluxe.victoria_normal_armour"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.robin_armour"
+new = "VictoryRoadDeluxe.robin_armour"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.nike_armour"
+new = "VictoryRoadDeluxe.nike_armour"

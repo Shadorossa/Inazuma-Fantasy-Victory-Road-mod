@@ -864,20 +864,26 @@ do
     return prev(...)
   end)
 
-  -- Polls every frame (Step).
-  function BasicQOL.combo_partners.poll()
-    if BasicQOL.combo_partners.co ~= nil then
-      local ok, err = coroutine.resume(BasicQOL.combo_partners.co)
-      if not ok then
-        BasicQOL.combo_partners.log("picker error", tostring(err))
-        pcall(BasicQOL.combo_partners.restore)
-        BasicQOL.combo_partners.co = nil
-      elseif coroutine.status(BasicQOL.combo_partners.co) == "dead" then
-        BasicQOL.combo_partners.co = nil
+  -- Runs the open picker one frame (its coroutine); an error is logged and the board is given back.
+  function BasicQOL.combo_partners.resume_picker()
+    local ok, err = coroutine.resume(BasicQOL.combo_partners.co)
+    if not ok then
+      BasicQOL.combo_partners.log("picker error", tostring(err))
+      local okr, why = pcall(BasicQOL.combo_partners.restore)
+      if not okr then
+        BasicQOL.combo_partners.log("board restore failed", tostring(why))
       end
-      return
+      BasicQOL.combo_partners.co = nil
+    elseif coroutine.status(BasicQOL.combo_partners.co) == "dead" then
+      BasicQOL.combo_partners.co = nil
     end
-    if (BasicQOL.combo_partners.mode ~= 0 and BasicQOL.combo_partners.mode ~= 1) or BasicQOL.combo_partners.busy() then
+  end
+
+  -- The board's cursor moved (its own callbacks: UpdateCursorPos / UpdateScrollPos with a new place, OnChangeFocus):
+  -- the X «Compañeros» guide entry follows the focused node.
+  function BasicQOL.combo_partners.follow()
+    if BasicQOL.combo_partners.co ~= nil or (BasicQOL.combo_partners.mode ~= 0 and BasicQOL.combo_partners.mode ~= 1)
+        or BasicQOL.combo_partners.busy() then
       return
     end
     local idx = VRFW.host.menu_command(VRFW.commands.FOCUS_INDEX, BasicQOL.combo_partners.RING)
@@ -886,19 +892,52 @@ do
     end
     BasicQOL.combo_partners.last_idx = idx
     local okc, f = pcall(BasicQOL.combo_partners.focused_combo)
+    if not okc then
+      BasicQOL.combo_partners.log("focused node not read", tostring(f))
+    end
     local want = okc and f ~= nil
     if want ~= (BasicQOL.combo_partners.guide_x == true) and type(UpdateFooterButtonGuide) == "function" then
-      pcall(UpdateFooterButtonGuide, BasicQOL.combo_partners.mode)
+      local okg, err = pcall(UpdateFooterButtonGuide, BasicQOL.combo_partners.mode)
+      if not okg then
+        BasicQOL.combo_partners.log("guide update failed", tostring(err))
+      end
     end
   end
 
-  -- frame-calls: loop left: reads the focus ring index (FOCUS_INDEX) each Step to follow the board cursor; the
-  -- board's UpdateCursorPos / UpdateFocus callbacks may carry each move, not checked in game yet.
+  local function follow_logged()
+    local ok, err = pcall(BasicQOL.combo_partners.follow)
+    if not ok then
+      BasicQOL.combo_partners.log("cursor follow failed", tostring(err))
+    end
+  end
+
+  -- The retail board places its cursor (UpdateCursorPos) and scrolls its grid (UpdateScrollPos) when the focus moves;
+  -- only a new place is a move (BasicQOL.combo_partners.placed[name] = "x,y").
+  BasicQOL.combo_partners.placed = {}
+  for _, name in ipairs({"UpdateCursorPos", "UpdateScrollPos"}) do
+    VRFW.host.wrap_once(name, OWNER, function(prev, x, y, ...)
+      local r = table.pack(prev(x, y, ...))
+      local place = tostring(x) .. "," .. tostring(y)
+      if BasicQOL.combo_partners.placed[name] ~= place then
+        BasicQOL.combo_partners.placed[name] = place
+        follow_logged()
+      end
+      return table.unpack(r, 1, r.n)
+    end)
+  end
+
+  VRFW.host.wrap_once("OnChangeFocus", OWNER, function(prev, ...)
+    local r = table.pack(prev(...))
+    follow_logged()
+    return table.unpack(r, 1, r.n)
+  end)
+
+  -- frame-calls: runs the X picker's coroutine only while the picker is open (co set by OnFunction); the board's
+  -- cursor is followed from its own callbacks above, so idle frames call nothing
   VRFW.host.wrap_once("Step", OWNER, function(prev, ...)
     local r = table.pack(prev(...))
-    local ok, err = pcall(BasicQOL.combo_partners.poll)
-    if not ok then
-      BasicQOL.combo_partners.log("poll failed", tostring(err))
+    if BasicQOL.combo_partners.co ~= nil then
+      BasicQOL.combo_partners.resume_picker()
     end
     return table.unpack(r, 1, r.n)
   end)
@@ -906,10 +945,14 @@ do
   VRFW.host.wrap_once("OnInit", OWNER, function(prev, ...)
     BasicQOL.combo_partners.h, BasicQOL.combo_partners.dock_no, BasicQOL.combo_partners.dock_type, BasicQOL.combo_partners.formation = nil, nil, nil, nil
     BasicQOL.combo_partners.co, BasicQOL.combo_partners.mode, BasicQOL.combo_partners.last_idx, BasicQOL.combo_partners.guide_x = nil, nil, nil, false
-    pcall(function()
+    BasicQOL.combo_partners.placed = {}
+    local ok, err = pcall(function()
       BasicQOL.combo_partners.seen(BasicQOL.combo_partners.peek(VRFW.menu_keys.BOARD_PLAYER), BasicQOL.combo_partners.peek(VRFW.menu_keys.LINEUP_TEAM_SET), BasicQOL.combo_partners.peek(VRFW.menu_keys.LINEUP_TEAM_TYPE),
         BasicQOL.combo_partners.peek(VRFW.menu_keys.FORMATION))
     end)
+    if not ok then
+      BasicQOL.combo_partners.log("board player not read", tostring(err))
+    end
     return prev(...)
   end)
 

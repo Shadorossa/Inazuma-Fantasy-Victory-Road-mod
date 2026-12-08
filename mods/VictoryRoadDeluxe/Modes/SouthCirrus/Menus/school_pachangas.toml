@@ -1,0 +1,32 @@
+type = "VRFW.Menu.Scene"
+# read after the market stalls' sellers (school_stalls.toml), as when the school was BasicQOL's and its sellers came
+# first: a scene's people sources place their people in read order
+read_order = "Pachangas"
+# The pachangas of the South Cirrus school (docs/plans/south-cirrus-mode.md section 7.5): every scout pachanga
+# (Modes/SouthCirrus/ScoutPachangas.toml, all of them from the start) is one player NPC, its leader (else another of
+# its five nobody else shows), in its kit, on the walk map the scout_pachangas builder gave it in proportion to the
+# map's spots (Modes/SouthCirrus/DataCompilers/scout_pachangas.toml reads this source's shares and spot keys). He stands
+# on the retail battle challengers' places of his map first (the spots of role pachanga), then on its standing retail
+# NPC places (spot_fallback). Inside the South Cirrus
+# school (the area of its grounds w10: the building, the rooftop, the club rooms) your own players dominate; outside
+# it (the town, Raimon, Odaiba) the pachangas outnumber them: the shares below of each map's people cap
+# («People on screen in walk modes»), the team and the bank fill the rest. Talking to one (facing him, the talk input:
+# pad A, keyboard E, as a retail NPC talk) asks whether to play his pachanga (a 5v5 against his five); walking past
+# him asks nothing.
+# The functions: Features/FriendlyZones/Patches (setting_top_menu: people, rpg_info_window: talk); the stadiums and music:
+# Features/FriendlyZones.
+schema = 1
+
+[[VRFW.Menu.ScenePeopleSource]]
+id = "pachangas"
+scene = "school_hub"
+people = "VictoryRoadDeluxe.FriendlySchool.people"
+talk = "VictoryRoadDeluxe.FriendlySchool.talk"
+# the question only on the talk input facing him (VRFW.MenuScene.Talk), never on approach
+talk_on = "talk"
+# the challengers' places first (school_hub_spots_<map>.toml role = "pachanga"), then the standing places
+spot_role = "pachanga"
+spot_fallback = "stand"
+# at most 60 % of a map's people outside the school, 20 % inside it (the school grounds' area)
+share = 0.6
+area_share = { w10 = 0.2 }

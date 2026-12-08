@@ -498,23 +498,27 @@ function S.decode_rival(text)
   return B.from_hex_text(d.set), cards
 end
 
---- The numbers of the templates stored in `old` that `new` neither stores nor docks.
-function S.lost(old, new)
+--- The numbers of the templates stored in `old` that `new` neither stores nor docks; `emptied` ({ [number] = true },
+--- may be nil) names the templates the player emptied on purpose (a delete or a move), which are not lost.
+function S.lost(old, new, emptied)
   local out = {}
   for i, t in ipairs(old.templates) do
     local n = new.templates[i]
-    if t.content == "stored" and (n == nil or n.content == "empty") then out[#out + 1] = i end
+    if t.content == "stored" and (n == nil or n.content == "empty") and not (emptied and emptied[i]) then
+      out[#out + 1] = i
+    end
   end
   return out
 end
 
---- Puts the templates of `disk` that the running state lost back into it (same docks only); answers their numbers.
-function S.heal(st, disk)
+--- Puts the templates of `disk` that the running state lost back into it (same docks only; `emptied` as S.lost);
+--- answers their numbers.
+function S.heal(st, disk, emptied)
   local restored = {}
   for d = 0, S.DOCKS - 1 do
     if st.docks[d] ~= disk.docks[d] then return restored end
   end
-  for _, i in ipairs(S.lost(disk, st)) do
+  for _, i in ipairs(S.lost(disk, st, emptied)) do
     while #st.templates < i do st.templates[#st.templates + 1] = { content = "empty" } end
     local t = disk.templates[i]
     st.templates[i] = { content = "stored", set = t.set, cards = t.cards, hex = t.hex }

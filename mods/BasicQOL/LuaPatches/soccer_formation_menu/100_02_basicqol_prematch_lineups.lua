@@ -2,7 +2,9 @@
 -- ===== EVT basicqol prematch rival view BEGIN =====
 -- BasicQOL pre-match lineups, team editor side (soccer_formation_menu): opened from a lineup screen with «Edit» it
 -- commits the own lineup as the pre-kick-off editor does; with «Data» it shows the rival's lineup read-only and
--- commits nothing (lineup_buttons.lua sets the mode in the parameter store).
+-- commits nothing (lineup_buttons.lua sets the mode in the parameter store). The rival lineup is drawn when the
+-- editor's own open check (IsEndOpenAnimeAllDelayInLayers, which retail asks each Step until it answers true) first
+-- answers true; the team-parameter guide is hidden from its open and from retail's SET_LAYER_VISIBLE.
 BasicQOL = BasicQOL or {}
 BasicQOL.prematch = BasicQOL.prematch or {}
 local P = BasicQOL.prematch
@@ -34,7 +36,8 @@ P.COMMIT_LINEUP = 3762929863
 P.SET_FORMATION = 4004409795
 P.stage = P.NONE
 P.sub = 0
-P.waited = 0
+-- True once the editor finished opening while the rival view waits (set by the open check, used by the next Step).
+P.opened = false
 P.own = 0
 P.own_formation = 0
 P.snapshot = {}
@@ -152,6 +155,56 @@ function P.read_only_look()
   end
 end
 
+-- Runs fn(...) and logs its error as `what`.
+function P.try(what, fn, ...)
+  local ok, err = pcall(fn, ...)
+  if not ok then
+    P.log(what, "failed:", tostring(err))
+  end
+  return ok and err
+end
+
+-- The editor finished opening: the rival lineup replaces the own one.
+function P.show_rival()
+  P.opened = false
+  if not P.to_rival() then
+    -- Still read-only: the own team is shown, nothing to put back.
+    P.stage = P.RIVAL
+    P.own = 0
+  end
+  P.close_label()
+  P.try("button guide", SetupDefaultFormationButtonGuide)
+  P.read_only_look()
+end
+
+-- Retail asks its open check each Step until it answers true; the first true answer while the rival view waits opens it.
+VRFW.host.wrap_once("IsEndOpenAnimeAllDelayInLayers", "BasicQOL.prematch", function(orig, ...)
+  local done = orig(...)
+  if done == true and P.stage == P.WAITING then
+    P.opened = true
+  end
+  return done
+end)
+
+-- While the view is read-only, retail's own show of the team-parameter guide becomes a hide.
+VRFW.host.hook_command(711242136, function(nxt, id, layer, inst, on, ...)
+  if on == true and layer == P.TEAM_PARAM_GUIDE and P.read_only() then
+    return nxt(id, layer, inst, false, ...)
+  end
+  return nxt(id, layer, inst, on, ...)
+end, "BasicQOL.prematch", {menu = true})
+
+-- An open of the guide shows it again: hidden after it while read-only.
+for _, callback in ipairs({"OnOpenLayer", "OnOpenEndLayer"}) do
+  VRFW.host.wrap_once(callback, "BasicQOL.prematch", function(orig, layer, ...)
+    local r = table.pack(orig(layer, ...))
+    if layer == P.TEAM_PARAM_GUIDE then
+      P.read_only_look()
+    end
+    return table.unpack(r, 1, r.n)
+  end)
+end
+
 VRFW.host.wrap_once("SetupOpenFromBeforeSoccerStart", "BasicQOL.prematch", function(orig, ...)
   P.stage = P.NONE
   return orig(...)
@@ -167,33 +220,24 @@ VRFW.host.wrap_once("SetupFormationMenuCommon", "BasicQOL.prematch", function(or
     end
     if P.sub == P.RIVAL_DATA then
       P.stage = P.WAITING
-      P.waited = 0
+      -- an editor already open (retail no longer asks its check) is told by one ask now
+      P.opened = false
+      P.try("open check", IsEndOpenAnimeAllDelayInLayers)
     end
     P.log("team editor opened from the lineup, mode", P.sub)
     P.close_label()
+    P.read_only_look()
   end
   return table.unpack(r, 1, r.n)
 end)
 
--- frame-calls: loop left: while the lineup is read-only, the team-parameter guide is hidden each Step (retail shows
--- it by SET_LAYER_VISIBLE and by opening it); the rival wait reads the frame seconds until its open animation ends.
+-- frame-calls: draws the rival lineup once, in the Step after the editor's own open check answered true (P.opened,
+-- set by that check's wrap above); every other frame reads two Lua fields and calls nothing
 VRFW.host.wrap_once("Step", "BasicQOL.prematch", function(orig, ...)
   local r = table.pack(orig(...))
-  if P.stage == P.WAITING then
-    P.waited = P.waited + (funcLuaCommand(VRFW.commands.FRAME_SECONDS) or 0)
-    local wait = VRFW.host.command(1517091621, P.MOD, "prematch_lineups.rival_open_seconds")
-    local opened_ok, opened = pcall(IsEndOpenAnimeAllDelayInLayers)
-    if (opened_ok and opened) or P.waited >= (type(wait) == "number" and wait or 0) then
-      if not P.to_rival() then
-        -- Still read-only: the own team is shown, nothing to put back.
-        P.stage = P.RIVAL
-        P.own = 0
-      end
-      P.close_label()
-      pcall(SetupDefaultFormationButtonGuide)
-    end
+  if P.opened and P.stage == P.WAITING then
+    P.try("rival lineup", P.show_rival)
   end
-  P.read_only_look()
   return table.unpack(r, 1, r.n)
 end)
 

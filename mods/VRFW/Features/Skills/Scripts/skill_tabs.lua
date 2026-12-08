@@ -17,6 +17,7 @@ local WIN = { 0, 0 }      -- the window in force: start, count
 local WINDOW_CELL = nil   -- the data cell the table stub reads the window from (`start << 8 | count`)
 local OWN_KINDS = {}      -- the own row kinds written: { bit, category } (the locked rows' catalogue)
 local CATALOG = nil       -- the locked rows' item catalogue text, read once
+local STAGE_ITEMS = nil   -- the evolution stages' manual items text, read with CATALOG
 
 local rd = VRFW.memory.read
 
@@ -470,34 +471,54 @@ function SkillTabs.CmdHas(category)
   return false
 end
 
--- The manuals table (item_config ITEM_SPECIAL_SKILL_INFO, the mods' rows included) and its id column.
-local MANUAL_TABLE, MANUAL_ID = "item/item_special_skill", "id"
+-- The manuals table (item_config ITEM_SPECIAL_SKILL_INFO, the mods' rows included), its id and linked move columns.
+local MANUAL_TABLE, MANUAL_ID, MANUAL_MOVE = "item/item_special_skill", "id", "linked"
 
--- () -> "bit:category,...", "item,...": the own row kinds and every manual item no mod hides, the catalogue of the
--- ability list's locked rows (CMND_VRFW_ABILITY_LIST_CATALOG, docs/framework/ability-list-locked.md); read once.
-function SkillTabs.CmdLockedCatalog()
-  if CATALOG == nil then
-    local ok, rows = pcall(VRFW.table.rows, MANUAL_TABLE, { MANUAL_ID })
-    if not ok or type(rows) ~= "table" then
-      VRFW.error("skill_tabs: " .. MANUAL_TABLE .. " not readable (" .. tostring(rows) .. "): no locked rows")
-      return "", ""
-    end
-    local hidden = VRFW.item.hidden_set()  -- the manuals a mod hides (`[[VRFW.Unobtainable]]`, an item `[[hide]]`)
-    local ids, left_out = {}, 0
-    for _, r in ipairs(rows) do
-      local id = tonumber(r[MANUAL_ID])
-      if id ~= nil and id ~= 0 then
-        local item = Id.unsigned(id)
-        if hidden[item] then
-          left_out = left_out + 1
-        else
-          ids[#ids + 1] = string.format("%.0f", item)
-        end
+-- { [move id] = true } of the evolution stages: every move a `VRFW.Hissatsu.Evolution` plays (docs/framework/hissatsu-evolution.md)
+local function evolution_stages()
+  local out = {}
+  for _, r in ipairs(VRFW.hissatsu_evolutions.list()) do
+    local move = VRFW.technique(r.plays)
+    if type(move) == "number" then out[Id.unsigned(move)] = true end
+  end
+  return out
+end
+
+-- Reads the manuals once: CATALOG = every manual item no mod hides and whose move is not an evolution stage (the
+-- locked rows' catalogue), STAGE_ITEMS = the manual items of the evolution stages (never listed); false when unreadable.
+local function read_manuals()
+  if CATALOG ~= nil then return true end
+  local ok, rows = pcall(VRFW.table.rows, MANUAL_TABLE, { MANUAL_ID, MANUAL_MOVE })
+  if not ok or type(rows) ~= "table" then
+    VRFW.error("skill_tabs: " .. MANUAL_TABLE .. " not readable (" .. tostring(rows) .. "): no locked rows, evolution stages listed")
+    return false
+  end
+  local hidden = VRFW.item.hidden_set()  -- the manuals a mod hides (`[[VRFW.Unobtainable]]`, an item `[[hide]]`)
+  local stages = evolution_stages()
+  local ids, stage_ids, left_out = {}, {}, 0
+  for _, r in ipairs(rows) do
+    local id = tonumber(r[MANUAL_ID])
+    if id ~= nil and id ~= 0 then
+      local item = Id.unsigned(id)
+      if stages[Id.unsigned(r[MANUAL_MOVE])] then
+        stage_ids[#stage_ids + 1] = string.format("%.0f", item)
+      elseif hidden[item] then
+        left_out = left_out + 1
+      else
+        ids[#ids + 1] = string.format("%.0f", item)
       end
     end
-    CATALOG = table.concat(ids, ",")
-    info(string.format("locked rows catalogue: %d manual item(s), %d hidden by a mod left out", #ids, left_out))
   end
+  CATALOG, STAGE_ITEMS = table.concat(ids, ","), table.concat(stage_ids, ",")
+  info(string.format("locked rows catalogue: %d manual item(s), %d hidden by a mod left out; %d evolution stage manual(s) never listed",
+    #ids, left_out, #stage_ids))
+  return true
+end
+
+-- () -> "bit:category,...", "item,...": the own row kinds and the catalogue of the ability list's locked rows
+-- (CMND_VRFW_ABILITY_LIST_CATALOG, docs/framework/ability-list-locked.md); read once.
+function SkillTabs.CmdLockedCatalog()
+  if not read_manuals() then return "", "" end
   local kinds = {}
   for _, k in ipairs(OWN_KINDS) do kinds[#kinds + 1] = string.format("%d:%d", k[1], k[2]) end
   return table.concat(kinds, ","), CATALOG
@@ -519,4 +540,15 @@ local function start()
   info(string.format("on (%d left out by `when`): tabs: %s; %s", d.skipped or 0, a, b))
 end
 
+-- the evolution stages' manuals go to the ability lists at load, before any menu builds one
+-- (docs/framework/ability-list-locked.md «Evolution stages»)
+local function hide_stages()
+  if not read_manuals() then return end
+  local ok, kept = pcall(VRFW.native.ability_list_stages, STAGE_ITEMS)
+  if not ok or kept == nil then
+    warn("evolution stages not handed to the ability lists (" .. tostring(kept) .. "): they stay listed")
+  end
+end
+
 start()
+hide_stages()

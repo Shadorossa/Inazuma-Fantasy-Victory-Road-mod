@@ -292,6 +292,7 @@ local SS = {
   restage = false,
   new_game = {},         -- [slot] = a new game not handled yet
   cleared = {},          -- [slot] = a new game cleared every stored template (the next stage may drop them)
+  emptied = {},          -- [slot] = { [number] = true }: templates the player emptied (a delete or a move), dropped from the file on purpose
   ev_seen = 0,           -- slot events read
   loads_seen = nil,
   came_back = false,
@@ -349,6 +350,7 @@ local function forget_slot(slot)
   if SS.committed and SS.committed.slot == slot then SS.committed = nil end
   if SS.staged and SS.staged.slot == slot then SS.staged = nil end
   SS.best[slot] = nil
+  SS.emptied[slot] = nil
 end
 
 local function on_saved(slot)
@@ -357,7 +359,11 @@ local function on_saved(slot)
   SS.committed = { slot = slot, bytes = s.bytes, st = s.st, strict = true }
   if s.best then SS.best[slot] = s.best end
   if s.cleared then SS.cleared[slot] = nil end
-  if SS.state and SS.state.slot == slot and SS.gen == s.gen then SS.dirty = false end
+  if SS.state and SS.state.slot == slot and SS.gen == s.gen then
+    SS.dirty = false
+    -- the file now holds the state that emptied them
+    SS.emptied[slot] = nil
+  end
   SS.staged = nil
   info(string.format("templates of slot %d committed with the game's save (%d bytes, stored %d)", slot, #s.bytes, S.stored_count(s.st)))
 end
@@ -523,7 +529,7 @@ local function stage(why)
   local old = SS.committed
   if old and old.slot ~= slot then old = nil end
   if old and old.st and old.strict and not SS.cleared[slot] then
-    local back = S.heal(st, old.st)
+    local back = S.heal(st, old.st, SS.emptied[slot])
     if #back > 0 then
       changed()
       warn("slot " .. slot .. ": the running state had lost template(s) " .. S.numbers_text(back) .. " that the file on disk still stores: put back")
@@ -532,7 +538,7 @@ local function stage(why)
   local bytes = S.encode(st, sha1_for(st), fp)
   local best
   if old and old.st then
-    local lost = S.lost(old.st, st)
+    local lost = S.lost(old.st, st, SS.emptied[slot])
     if #lost > 0 and not SS.cleared[slot] then
       err(string.format("templates of slot %d NOT staged: they would lose stored template(s) %s; the file on disk keeps them", slot, S.numbers_text(lost)))
       return false
@@ -571,7 +577,7 @@ local function resolve(slot, party)
   if SS.new_game[slot] then
     SS.new_game[slot] = nil
     SS.state = S.fresh(slot, COUNT)
-    SS.pins, SS.cleared[slot] = {}, true
+    SS.pins, SS.cleared[slot], SS.emptied[slot] = {}, true, nil
     SS.unconverted[slot] = nil
     SS.came_back, SS.loads_seen = false, loads
     changed()
@@ -594,7 +600,7 @@ local function resolve(slot, party)
     local stale = SS.staged ~= nil and SS.staged.slot == slot
     SS.staged = nil
     SS.state = read_file(slot, party, loads == 0 or docks_from_reset())
-    SS.pins, SS.cleared[slot] = {}, nil
+    SS.pins, SS.cleared[slot], SS.emptied[slot] = {}, nil, nil
     SS.gen, SS.dirty, SS.restage = SS.gen + 1, false, false
     if stale and slot >= 2 then stage("the loaded save's templates back on the stage") end
   elseif SS.restage and SS.dirty and slot >= 2 then
@@ -1138,6 +1144,109 @@ function TT.Copy(from, to)
   if not ok then return false, key end
   info(string.format("template %d copied into template %d (%d repeated player place(s) left empty)", from, to, dropped))
   return true, key, dropped
+end
+
+-- Template `n` of `slot` was emptied on purpose: the next stage neither puts back nor keeps the team the file on disk
+-- still stores there.
+local function emptied_on_purpose(slot, n)
+  SS.emptied[slot] = SS.emptied[slot] or {}
+  SS.emptied[slot][n] = true
+end
+
+-- Drops the stable id of template `n` (the next team written there gets a new one); answers the key it had, nil when
+-- it had none.
+local function forget_id(slot, n)
+  local doc = IDS:get(slot)
+  if type(doc) ~= "table" then return nil end
+  local k = tostring(n)
+  local id = int(doc.ids[k], nil)
+  if id == nil then return nil end
+  doc.ids[k] = nil
+  keep_ids(doc, slot)
+  return LOADOUT_KEY_PREFIX .. id
+end
+
+--- CMND_BASICQOL_TEMPLATE_CLEAR (template): empties template `n` (the template bank's delete): a stored one is dropped,
+--- a docked one's dock gets the team of a new empty template. Its stable id goes with the team, so the next team
+--- written there gets a new one. Answers true and the stable key the team had (its VRFW.team_loadout records are the
+--- caller's to drop; nil when it had none); false and why (the template keeps its team): an empty template, or the
+--- team in use (an active dock).
+function TT.Clear(n)
+  n = int(n, -1)
+  local slot = active_slot()
+  local refused = write_refused(slot)
+  if refused then return false, refused end
+  local party = party_ptr()
+  if not party then return false, "the template party is not readable" end
+  local st = resolve(slot, party)
+  if n < 1 or n > #st.templates then return false, "no template " .. n end
+  if not holds_team(st, n, party) then return false, "empty" end
+  local d = S.dock_of(st, n)
+  if d then
+    local busy = active_docks(party)
+    if not busy then return false, "the active docks cannot be read" end
+    if busy[d] then return false, "in use" end
+    local words = blank_words(st, party)
+    if not words then return false, "no empty team can be made" end
+    local ok, why = rewrite_dock(S.FIRST_DOCK + d, words)
+    if not ok then return false, why end
+  else
+    st.templates[n] = { content = "empty" }
+    emptied_on_purpose(slot, n)
+    changed()
+    -- the next game save stages this state (before_save)
+    SS.staged = nil
+  end
+  local key = forget_id(slot, n)
+  info(string.format("slot %d: template %d emptied (%s); saved with the next game save", slot, n, d and ("dock " .. (d + 1)) or "stored"))
+  return true, key
+end
+
+--- CMND_BASICQOL_TEMPLATE_MOVE (from, to): template `from`'s team takes number `to` and the team `to` held, if any,
+--- takes number `from` (the template bank's move). Only the two numbers change: a docked team stays in its dock (the
+--- dock holds the other number now), a stored one keeps its words, each team keeps its stable id (its team loadout
+--- records follow it) and a screen that keeps a template in its dock keeps it under its new number. Answers true;
+--- false and why.
+function TT.Move(from, to)
+  from, to = int(from, -1), int(to, -1)
+  local slot = active_slot()
+  local refused = write_refused(slot)
+  if refused then return false, refused end
+  local party = party_ptr()
+  if not party then return false, "the template party is not readable" end
+  local st = resolve(slot, party)
+  local count = #st.templates
+  if from < 1 or from > count or to < 1 or to > count then return false, "no template " .. from .. " or " .. to end
+  if from == to then return false, "the same template" end
+  if not holds_team(st, from, party) then return false, "template " .. from .. " has no team" end
+  st.templates[from], st.templates[to] = st.templates[to], st.templates[from]
+  for d = 0, S.DOCKS - 1 do
+    if st.docks[d] == from then
+      st.docks[d] = to
+    elseif st.docks[d] == to then
+      st.docks[d] = from
+    end
+  end
+  for owner, n in pairs(SS.pins) do
+    if n == from then
+      SS.pins[owner] = to
+    elseif n == to then
+      SS.pins[owner] = from
+    end
+  end
+  if st.templates[from].content == "empty" then emptied_on_purpose(slot, from) end
+  local doc = IDS:get(slot)
+  if type(doc) == "table" then
+    local a, b = tostring(from), tostring(to)
+    doc.ids[a], doc.ids[b] = doc.ids[b], doc.ids[a]
+    keep_ids(doc, slot)
+  end
+  changed()
+  -- the next game save stages this state (before_save)
+  SS.staged = nil
+  info(string.format("slot %d: template %d moved to %d (%s); saved with the next game save", slot, from, to,
+    st.templates[from].content == "empty" and "into an empty one" or "swapped"))
+  return true
 end
 
 --- CMND_BASICQOL_TEMPLATE_LOADOUT_KEY (team set): the stable key of the template that set holds; nil when it is no dock.

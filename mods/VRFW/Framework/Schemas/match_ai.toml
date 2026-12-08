@@ -19,7 +19,7 @@ Rates = { type = "table", doc = "property knobs (every player of the side)" }
 Class = { type = "string", doc = "or Level = 1..99, or Personality = ForceWin | Counter | Kizuna | Tension | RoughPlay | FairPlay" }
 Global = { type = "table", doc = "ai_global / strategy_global / team_ai / shared knobs" }
 Team = { type = "table", doc = "per-team behaviours ([[team]] of the catalogue)" }
-If = { type = "records", fields = { When = { type = "string" }, Value = { type = "number" }, Global = { type = "table" }, Rates = { type = "table" } }, doc = "knob values while a situation holds ([[condition]] of the catalogue)" }
+If = { type = "records", fields = { When = { type = "string" }, Value = { type = "number" }, ExitMargin = { type = "number", doc = "once on, off only past Value minus / plus this margin (away from where the condition holds)" }, MinOnS = { type = "number", doc = "once on, on at least this many seconds" }, Global = { type = "table" }, Rates = { type = "table" } }, doc = "knob values while a situation holds ([[condition]] of the catalogue)" }
 Modes = { type = "strings", doc = "lists: every list given must match; none = every offline match" }
 AiLevels = { type = "ints", doc = "the row's AI level (aiLv) of that team" }
 Teams = { type = "ids", doc = "rival team ids (\"0xHASH\", number or name)" }

@@ -617,7 +617,7 @@ function BasicQOL.career_page.note_layer(layer, inst)
   if not cp.own[layer] then
     return
   end
-  cp.guard_due = true
+  cp.guard_due, cp.note_due = true, true
   local set = cp.due[layer]
   if set == nil then
     set = {}
@@ -642,10 +642,15 @@ end
 
 -- Keeps every layer of the page hidden unless the mod's page is the current page.
 -- Off the page, its layers are hidden once: after the page showed them, or after a layer callback (the plate opens every
--- layer of the menu, so a burst of callbacks marks the guard due and the next PostStep runs it once).
+-- layer of the menu, so a burst of callbacks marks the guard due and the next PostStep runs it once). The guard runs only
+-- when guard_due is set (a layer callback of the page, a page change, a page info update): an idle frame asks nothing,
+-- not even the plate's page.
 function BasicQOL.career_page.guard()
-  local due = BasicQOL.career_page.guard_due
-  BasicQOL.career_page.guard_due = false
+  if not BasicQOL.career_page.guard_due then
+    return
+  end
+  local due = BasicQOL.career_page.note_due
+  BasicQOL.career_page.guard_due, BasicQOL.career_page.note_due = false, false
   if GetNowPageIdx == nil or BasicQOL.career_page.current() then
     return
   end
@@ -672,12 +677,17 @@ function BasicQOL.career_page.apply_when_due(geo)
   cp.apply(geo)
 end
 
--- The mod's page of the retail plate; a paged plate places the page through plate_step instead.
+-- The mod's page of the retail plate; a paged plate places the page through plate_step instead. Only when a placement
+-- is due is the plate asked whether the page is current.
 function BasicQOL.career_page.frame()
-  if not BasicQOL.career_page.shown or BasicQOL.career_page.hostGeo ~= nil or not BasicQOL.career_page.current() then
+  local cp = BasicQOL.career_page
+  if not cp.shown or cp.hostGeo ~= nil or (not cp.apply_due and cp.applied_geo == cp.GEO_RETAIL) then
     return
   end
-  BasicQOL.career_page.apply_when_due(BasicQOL.career_page.GEO_RETAIL)
+  if not cp.current() then
+    return
+  end
+  cp.apply_when_due(cp.GEO_RETAIL)
 end
 
 -- A paged plate's frame step (the declaration's plate_step): from its first call the page takes the plate's geometry.
@@ -779,11 +789,22 @@ for _, fname in ipairs({"OnSetupLayer", "OnOpenLayer", "OnOpenEndLayer"}) do
 end
 
 -- frame-calls: the guard and the page placement run only when guard_due / apply_due are set by the layer callbacks
--- and page changes (GetNowPageIdx is a script function); idle frames ask the game nothing.
+-- and page changes; idle frames return before asking the plate its page (GetNowPageIdx) or the game anything.
 VRFW.host.wrap_once("PostStep", "BasicQOL.career_page", function(orig, ...)
   local r = orig(...)
-  pcall(BasicQOL.career_page.guard)
-  pcall(BasicQOL.career_page.frame)
+  local cp = BasicQOL.career_page
+  if cp.guard_due then
+    local ok, err = pcall(cp.guard)
+    if not ok then
+      cp.log("guard error", tostring(err))
+    end
+  end
+  if cp.shown and cp.apply_due then
+    local ok, err = pcall(cp.frame)
+    if not ok then
+      cp.log("page placement error", tostring(err))
+    end
+  end
   return r
 end)
 
@@ -791,6 +812,8 @@ end)
 -- The owner is read at each page change because the BasicQOL patch files run before the plate that sets it.
 for _, fname in ipairs({"ChangePersonalPlatePageByCharaHdl", "ChangePersonalPlatePageByCharaParamId"}) do
   VRFW.host.wrap_once(fname, "BasicQOL.career_page", function(orig, a1, a2, ...)
+    -- another page may be current now: the guard hides the page's layers if it showed them
+    BasicQOL.career_page.guard_due = true
     if VRFW.player_pages ~= nil and VRFW.player_pages.page_change_owner ~= nil then
       return orig(a1, a2, ...)
     end
@@ -798,8 +821,16 @@ for _, fname in ipairs({"ChangePersonalPlatePageByCharaHdl", "ChangePersonalPlat
   end)
 end
 
+-- A page index set directly (a mod's plate opening on its own page) is a page change too. Not every plate script has
+-- the function: wrap_once then answers false and nothing is wrapped.
+VRFW.host.wrap_once("SetNowPageIdx", "BasicQOL.career_page", function(orig, ...)
+  BasicQOL.career_page.guard_due = true
+  return orig(...)
+end)
+
 VRFW.host.wrap_once("UpdatePageInfo", "BasicQOL.career_page", function(orig, ...)
   local r = orig(...)
+  BasicQOL.career_page.guard_due = true
   if BasicQOL.career_page.current() then
     -- Handles an empty slot.
     local ch = BasicQOL.career_page.selected_chara(nil)

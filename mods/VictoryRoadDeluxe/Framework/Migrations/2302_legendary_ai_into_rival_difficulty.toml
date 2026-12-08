@@ -1,0 +1,17 @@
+type = "VRFW.Framework.Migration"
+# «IA legendaria» (row legendary_ai) and «Dificultad» (row rival_difficulty) are one list now, «Dificultad del rival»
+# (owner 2026-12-08): its first value «Original» (-1) is the game's own AI, the old row switched off. A player who had
+# legendary_ai off gets «Original»; a player who had it on keeps his stored level (no case matches, rival_difficulty is
+# not one of `rows`, so its stored value stays). The row legendary_ai leaves the store.
+schema = 1
+number = 2302
+id = "VictoryRoadDeluxe.legendary_ai_into_rival_difficulty"
+description = "Legendary AI off becomes the «Original» value of «Dificultad del rival»; the legendary_ai row goes"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "merge_option_rows"
+rows = ["VictoryRoadDeluxe.legendary_ai"]
+to = "VictoryRoadDeluxe.rival_difficulty"
+cases = [{ when = { "VictoryRoadDeluxe.legendary_ai" = 0 }, value = -1 }]
+if_target = "keep_source"

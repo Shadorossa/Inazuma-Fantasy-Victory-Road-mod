@@ -233,7 +233,7 @@ local acquired, opened = {}, {}   -- network state
 local VIEW_ALL = {on = false, real = {}}
 local pos = {}          -- item -> {x, y, hw, hh} on screen (hit areas; the cursor's place)
 local tex_changed = false
-local ready, open_guard, vrfw_co = false, VRFW.key_repeat.wait(20), nil   -- open_guard: 20 frames at 60 fps
+local ready, open_guard, vrfw_co = false, nil, nil   -- open_guard: made by OnInit (VRFW.key_repeat.wait: VRFW is built after the chunk)
 
 local Log                       -- set in OnInit
 

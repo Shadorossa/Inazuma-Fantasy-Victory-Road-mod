@@ -1,0 +1,12 @@
+type = "VRFW.Script"
+read_order = "SuperVictoryRoad"
+schema = 1
+
+# Super Victory Road's commands (Modes/SuperVictoryRoad/features.toml): the levels, the rivals' strength and the boss
+# team's roster. The strength reads the team roster table and the cards' own stats once (VRFW.character.stats, the
+# derived table character_own_stats): a wider budget, and the memory every own-stats reader takes (the default 8 MB runs
+# out while the table is read: every rival's strength came out 0, loader.log 2026-12-01).
+[[add]]
+file = "super_victory_road.lua"
+budget = 5000000
+memory_kb = 32768

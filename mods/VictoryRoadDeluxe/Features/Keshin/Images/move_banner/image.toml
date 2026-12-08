@@ -1,0 +1,85 @@
+type = "VRFW.Image"
+# The move card's element bands (team02_02 `sp_base01`..`sp_base06`, 1688 x 160 each: the band in x 4..1684,
+# y 4..156) made again at build from the player's own game files with the keshin card's band style
+# `victoryroaddeluxe_aura_band_round` (options.toml: crop to the band, round_corners radius 28, no glow), so the
+# move card's name bar has the same rounded ends as the keshin card's (Features/Keshin/Menus/aura_banner/image.toml).
+# The redirect (move_banner.toml) serves them; theme_rules.toml keeps their colours in the dark theme.
+# Measured on the retail atlas (2026-12-08): every band, sp_base06 (the grey one) too, has alpha at most 1 in its 4 px
+# border, so the style's crop to x 4..1684, y 4..156 cuts nothing visible.
+schema = 1
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_move_banner.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_move_banner"
+size = [1688, 960]
+
+[[VRFW.ImageTexture.sprites]]
+id = "sp_base01"
+recipe = "sp_base01"
+size = [1688, 160]
+
+[[VRFW.ImageTexture.sprites]]
+id = "sp_base02"
+recipe = "sp_base02"
+y = 160
+size = [1688, 160]
+
+[[VRFW.ImageTexture.sprites]]
+id = "sp_base03"
+recipe = "sp_base03"
+y = 320
+size = [1688, 160]
+
+[[VRFW.ImageTexture.sprites]]
+id = "sp_base04"
+recipe = "sp_base04"
+y = 480
+size = [1688, 160]
+
+[[VRFW.ImageTexture.sprites]]
+id = "sp_base05"
+recipe = "sp_base05"
+y = 640
+size = [1688, 160]
+
+[[VRFW.ImageTexture.sprites]]
+id = "sp_base06"
+recipe = "sp_base06"
+y = 800
+size = [1688, 160]
+
+[[VRFW.ImageRecipe]]
+id = "sp_base01"
+game = "dx11/menu/102_team/team02/team02_02/team02_02.g4tx"
+texture = "sp_base01"
+ops = [{ op = "style", name = "victoryroaddeluxe_aura_band_round" }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_base02"
+game = "dx11/menu/102_team/team02/team02_02/team02_02.g4tx"
+sprite = "sp_base02"
+ops = [{ op = "style", name = "victoryroaddeluxe_aura_band_round" }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_base03"
+game = "dx11/menu/102_team/team02/team02_02/team02_02.g4tx"
+sprite = "sp_base03"
+ops = [{ op = "style", name = "victoryroaddeluxe_aura_band_round" }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_base04"
+game = "dx11/menu/102_team/team02/team02_02/team02_02.g4tx"
+sprite = "sp_base04"
+ops = [{ op = "style", name = "victoryroaddeluxe_aura_band_round" }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_base05"
+game = "dx11/menu/102_team/team02/team02_02/team02_02.g4tx"
+sprite = "sp_base05"
+ops = [{ op = "style", name = "victoryroaddeluxe_aura_band_round" }]
+
+[[VRFW.ImageRecipe]]
+id = "sp_base06"
+game = "dx11/menu/102_team/team02/team02_02/team02_02.g4tx"
+sprite = "sp_base06"
+ops = [{ op = "style", name = "victoryroaddeluxe_aura_band_round" }]

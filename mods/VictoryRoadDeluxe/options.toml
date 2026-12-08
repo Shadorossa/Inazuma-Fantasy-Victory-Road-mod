@@ -141,7 +141,8 @@ banner = true
 # seconds a level-up waits for its banner, and the most level-ups that wait at once
 banner_seconds = 8
 banner_queue = 16
-# the item that raises a move one grade (up to the grade before the last) and the item that gives the last grade (item keys)
+# the item that raises a move one grade (up to the grade before the last; a raise to grade +n takes as many as the n-th
+# threshold, owner 2026-12-08) and the item that gives the last grade (one; item keys)
 raise_item = "abl_000001"
 last_grade_item = "abl_ue000001"
 # the raise item of older versions (item key): its stock in a save becomes the raise item
@@ -556,7 +557,7 @@ label.zh_hant = "編年史賽季之門"
 
 [[add]]
 id = "keshin_points"
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Keshin points (PEG)"
 label.es = "Puntos de keshin (PEG)"
@@ -586,7 +587,7 @@ restart = true
 [[add]]
 id = "team_keshin_alone"
 parent = "VictoryRoadDeluxe.keshin_points"
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Team keshin summoned alone"
 label.es = "Keshin de equipo invocados en solitario"
@@ -611,7 +612,7 @@ restart = false
 
 [[add]]
 id = "totem_points"
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Totem points (SP)"
 label.es = "Puntos de tótem (SP)"
@@ -657,40 +658,42 @@ help.ja = "オン：全選手が試合を通して自分のGPを持つ。オフ�
 help.zh_hans = "开启：每名球员整场比赛拥有自己的GP。关闭：游戏原本的体力。重启游戏后生效。"
 help.zh_hant = "開啟：每名球員整場比賽擁有自己的GP。關閉：遊戲原本的體力。重啟遊戲後生效。"
 default = 1
+original = 0
 restart = true
 
-# The transformation items row: it switches the Alius Stone's gated declarations embedded in its equipment item
+# The transformation items row («Objetos transformadores», owner 2026-12-08: named for every transform item to come;
+# today it gates only the Alius Stone): it switches the Alius Stone's gated declarations embedded in its equipment item
 # (Content/Items/Equipment/Pendants/eq_ac0107101_Alius_Crystal: its item edit, transform, flag and texts; the stone turns its
 # wearer into his Alius form).
 
 [[add]]
 id = "transformation_items"
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Transformation items"
-label.es = "Objetos de transformación"
+label.es = "Objetos transformadores"
 label.fr = "Objets de transformation"
 label.de = "Verwandlungsgegenstände"
 label.it = "Oggetti di trasformazione"
-label.pt = "Objetos de transformação"
+label.pt = "Itens de transformação"
 label.ja = "変身アイテム"
 label.zh_hans = "变身道具"
 label.zh_hant = "變身道具"
-help.en = "The Alius Stone gives its Alius look, stats and moves to a player who took it (classic version). Unlocks after beating the Dark Emperors."
-help.es = "La Piedra Alius da su aspecto, estadísticas y técnicas Alius a quien la tomó (versión clásica). Se desbloquea tras vencer a los Emperadores Oscuros."
-help.fr = "La Pierre Alius donne son look, ses stats et ses techniques Alius à qui l'a prise (version classique). Après la victoire sur les Empereurs Noirs."
-help.de = "Der Alius-Stein gibt einem Spieler, der ihn nahm, Alius-Look, Werte und Techniken (klassisch). Frei nach dem Sieg über die Dunklen Kaiser."
-help.it = "La Pietra Alius dà aspetto, statistiche e tecniche Alius a chi l'ha presa (versione classica). Si sblocca battendo gli Imperatori Oscuri."
-help.pt = "A Pedra Alius dá o visual, os atributos e as técnicas Alius a quem a tomou (versão clássica). Desbloqueia ao vencer os Imperadores Negros."
-help.ja = "エイリア石を使った選手（クラシック版）がエイリアの姿・能力・技になる。クロニクルでダークエンペラーズに勝つと解放。"
-help.zh_hans = "异星石让服用过它的球员（经典版）换上异星外观、能力和招式。在编年史中击败黑暗帝王队后解锁。"
-help.zh_hant = "異星石讓服用過它的球員（經典版）換上異星外觀、能力和招式。在編年史中擊敗黑暗帝王隊後解鎖。"
+help.en = "Items that turn whoever wears them into another form. For now the Alius Stone: Alius look, stats and moves (classic), after beating the Dark Emperors."
+help.es = "Objetos que transforman a quien los lleva. Por ahora, la Piedra Alius: aspecto, estadísticas y técnicas Alius (clásica), tras vencer a los Emperadores Oscuros."
+help.fr = "Objets qui transforment qui les porte. Pour l'instant la Pierre Alius : look, stats et techniques Alius (classique), après la victoire sur les Empereurs Noirs."
+help.de = "Gegenstände, die ihren Träger verwandeln. Derzeit der Alius-Stein: Alius-Look, Werte und Techniken (klassisch), nach dem Sieg über die Dunklen Kaiser."
+help.it = "Oggetti che trasformano chi li indossa. Per ora la Pietra Alius: aspetto, statistiche e tecniche Alius (classica), dopo aver battuto gli Imperatori Oscuri."
+help.pt = "Itens que transformam quem os usa. Por enquanto, a Pedra Alius: visual, atributos e técnicas Alius (clássica), após vencer os Imperadores Negros."
+help.ja = "装備した選手を変身させるアイテム。現在はエイリア石：エイリアの姿・能力・技（クラシック版）。クロニクルでダークエンペラーズに勝つと解放。"
+help.zh_hans = "让装备者变身的道具。目前为异星石：异星外观、能力和招式（经典版）。在编年史中击败黑暗帝王队后解锁。"
+help.zh_hant = "讓裝備者變身的道具。目前為異星石：異星外觀、能力和招式（經典版）。在編年史中擊敗黑暗帝王隊後解鎖。"
 default = 1
 restart = true
 
 [[add]]
 id = "start_in_form"  # row key VictoryRoadDeluxe.start_in_form; the `start_in_form_option` of Content/Techniques/Hypertechniques/Spirit/start_in_form.toml, read at every match load
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Miximax active from kick-off"
 label.es = "Miximax activos desde el saque"
@@ -784,12 +787,12 @@ label.pt = "Auras em duelos livres"
 label.ja = "自由デュエルのオーラ"
 label.zh_hans = "自由对决中的灵气"
 label.zh_hant = "自由對決中的靈氣"
-help.en = "In a duel an aura (keshin, totem, armour, Mix-Max...) never answers the rival's move: the duel pauses, the aura plays, the choice stays open."
-help.es = "En un duelo un aura (keshin, tótem, armadura, Mix-Max...) nunca responde a la técnica rival: el duelo se pausa, el aura actúa y se sigue eligiendo."
-help.fr = "En duel, une aura (keshin, totem, armure, Mix-Max...) ne répond jamais à la technique adverse : pause, l'aura agit, le choix reste ouvert."
-help.de = "Im Duell antwortet eine Aura (Keshin, Totem, Rüstung, Mix-Max...) nie auf die Technik des Gegners: Pause, Aura, die Wahl bleibt offen."
-help.it = "In duello un'aura (keshin, totem, armatura, Mix-Max...) non risponde mai alla tecnica avversaria: pausa, l'aura agisce, la scelta resta aperta."
-help.pt = "Num duelo uma aura (keshin, totem, armadura, Mix-Max...) nunca responde à técnica rival: pausa, a aura atua e a escolha continua."
+help.en = "In a duel an aura (keshin, totem, armour, Miximax...) never answers the rival's move: the duel pauses, the aura plays, the choice stays open."
+help.es = "En un duelo un aura (keshin, tótem, armadura, Miximax...) nunca responde a la técnica rival: el duelo se pausa, el aura actúa y se sigue eligiendo."
+help.fr = "En duel, une aura (keshin, totem, armure, Miximax...) ne répond jamais à la technique adverse : pause, l'aura agit, le choix reste ouvert."
+help.de = "Im Duell antwortet eine Aura (Keshin, Totem, Rüstung, Miximax...) nie auf die Technik des Gegners: Pause, Aura, die Wahl bleibt offen."
+help.it = "In duello un'aura (keshin, totem, armatura, Miximax...) non risponde mai alla tecnica avversaria: pausa, l'aura agisce, la scelta resta aperta."
+help.pt = "Num duelo uma aura (keshin, totem, armadura, Miximax...) nunca responde à técnica rival: pausa, a aura atua e a escolha continua."
 help.ja = "デュエル中のオーラ（化身・ソウル・アームド・ミキシマックスなど）は応戦にならない。一時停止して発動し、選択はそのまま。"
 help.zh_hans = "对决中灵气（化身、魂兽、化身武装、极限合体等）不算应对：对决暂停，灵气发动，仍可继续选择。"
 help.zh_hant = "對決中靈氣（化身、魂獸、化身武裝、極限合體等）不算應對：對決暫停，靈氣發動，仍可繼續選擇。"
@@ -846,89 +849,57 @@ help.de = "Die Technik-Kombo des Spiels: Mit Spezialtechniken gewonnene Duelle s
 help.it = "La Combo tecnica del gioco: vincere duelli con tecniche speciali alza fino a 3 livelli il prossimo tiro e riduce il costo di tensione."
 help.pt = "O Combo técnico do jogo: vencer duelos com técnicas especiais sobe até 3 níveis o próximo chute e baixa o custo de tensão."
 help.ja = "ゲームのテクニカルコンボ。必殺技でフォーカスバトルに勝つと次のシュートが最大3段階強くなり、テンション消費が減る。"
-help.zh_hans = "游戏的技巧连击：用必杀技赢得专注对决可让下一次射门最多提升3级，并降低必杀技的张力消耗。"
-help.zh_hant = "遊戲的技巧連擊：用必殺技贏得專注對決可讓下一次射門最多提升3級，並降低必殺技的張力消耗。"
+help.zh_hans = "游戏的技巧连击：用必杀技赢得专注对决可让下一次射门最多提升3级，并降低必杀技的士气消耗。"
+help.zh_hant = "遊戲的技巧連擊：用必殺技贏得專注對決可讓下一次射門最多提升3級，並降低必殺技的士氣消耗。"
 default = 0
 order = 220
 restart = true
 
-# ------------------------------------------------------------------------------------------------ Legendary AI (Features/MatchAi/)
-# «Legendary AI»: the live switch of the Legendary AI (docs/mods/victoryroaddeluxe-legendary-ai.md): the files of
-# Features/MatchAi/ that write switch = "legendary_ai" act only while it is on, from the next match with no restart, and not in
-# the Chronicle battles played with a story team unless «canon_chronicle_battles» is on (docs/framework/hot-reload.md
-# section 8b). It was the module VictoryRoadDeluxeAI (migration 1501 carries its on / off).
 [[add]]
-id = "legendary_ai"  # row key VictoryRoadDeluxe.legendary_ai
+id = "rival_difficulty"  # row key VictoryRoadDeluxe.rival_difficulty
 category_key = "mod_options.category_ai_difficulty"
-kind = "toggle"
-label.en = "Legendary AI"
-label.es = "IA legendaria"
-label.fr = "IA légendaire"
-label.de = "Legendäre KI"
-label.it = "IA leggendaria"
-label.pt = "IA lendária"
-label.ja = "伝説のAI"
-label.zh_hans = "传说级AI"
-label.zh_hant = "傳說級AI"
-help.en = "Offline matches, except Chronicle battles with a story team, use the rival difficulty you pick in «Difficulty»."
-help.es = "Los partidos sin conexión, salvo Crónica con un equipo de la historia, usan la dificultad que eliges en «Dificultad»."
-help.fr = "Les matchs hors ligne, sauf la Chronique avec une équipe de l'histoire, suivent la difficulté de «Difficulté»."
-help.de = "Offline-Spiele, außer Chronik mit Story-Team, nutzen die unter «Schwierigkeit» gewählte Stufe."
-help.it = "Le partite offline, tranne le Cronache con una squadra della storia, usano la «Difficoltà» scelta."
-help.pt = "Os jogos offline, exceto Crônica com um time da história, usam a dificuldade escolhida em «Dificuldade»."
-help.ja = "ストーリーのチームで戦うクロニクル以外のオフライン試合は「難易度」で選んだ強さになる。"
-help.zh_hans = "除使用剧情队伍的编年史外，离线比赛按「难度」中选择的对手强度进行。"
-help.zh_hant = "除使用劇情隊伍的編年史外，離線比賽按「難度」中選擇的對手強度進行。"
-default = 1
-order = 225
+kind = "list"
+label.en = "Rival difficulty"
+label.es = "Dificultad del rival"
+label.fr = "Difficulté de l'adversaire"
+label.de = "Schwierigkeit des Gegners"
+label.it = "Difficoltà dell'avversario"
+label.pt = "Dificuldade do rival"
+label.ja = "相手の難易度"
+label.zh_hans = "对手难度"
+label.zh_hant = "對手難度"
+help.en = "Offline rival from the next match, except Chronicle with a story team. Original: the game's original AI. Higher levels give more Friendship Points."
+help.es = "Rival sin conexión desde el próximo partido, salvo Crónica con equipo de la historia. Original: la IA original del juego. Más nivel, más Puntos de amistad."
+help.fr = "Adversaire hors ligne dès le prochain match, sauf Chronique avec équipe de l'histoire. Original : l'IA du jeu. Plus de niveau, plus de Points d'amitié."
+help.de = "Offline-Gegner ab dem nächsten Spiel, außer Chronik mit Story-Team. Original: die originale KI des Spiels. Höhere Stufe, mehr Freundschaftspunkte."
+help.it = "Avversario offline dalla prossima partita, tranne Cronache con squadra della storia. Originale: l'IA originale del gioco. Più livello, più Punti Carisma."
+help.pt = "Rival offline a partir da próxima partida, exceto Crônica com time da história. Original: a IA original do jogo. Mais nível, mais Pontos de amizade."
+help.ja = "次の試合からのオフラインの相手（ストーリーのチームのクロニクルを除く）。オリジナル：ゲーム本来のAI。高いほど友情ポイント増。"
+help.zh_hans = "从下一场起的离线对手（使用剧情队伍的编年史除外）。原版：游戏原本的AI。等级越高，友情点数越多。"
+help.zh_hant = "從下一場起的離線對手（使用劇情隊伍的編年史除外）。原版：遊戲原本的AI。等級越高，友情點數越多。"
+values = [{ value = -1, name = "rival_difficulty_original", text = "Original" }, { value = 0, name = "rival_difficulty_novice", text = "Novice" }, { value = 1, name = "rival_difficulty_amateur", text = "Amateur" }, { value = 2, name = "rival_difficulty_professional", text = "Professional" }, { value = 3, name = "rival_difficulty_world_class", text = "World class" }, { value = 4, name = "rival_difficulty_hell", text = "Hell" }, { value = 5, name = "rival_difficulty_legend", text = "Destin Must Lose" }]
+default = 4
+off_value = -1
+order = 230
 restart = false
 live_switch = true
 not_in_match_modes = ["chronicle_story_team", "chronicle_story_team_small"]
 not_in_match_modes_unless_option = "canon_chronicle_battles"
 
-# «Difficulty»: the rival's difficulty level (its configuration is rebuilt from zero, docs/plans/difficulty-rebuild.md).
-[[add]]
-id = "rival_difficulty"  # row key VictoryRoadDeluxe.rival_difficulty
-category_key = "mod_options.category_ai_difficulty"
-kind = "list"
-label.en = "Difficulty"
-label.es = "Dificultad"
-label.fr = "Difficulté"
-label.de = "Schwierigkeit"
-label.it = "Difficoltà"
-label.pt = "Dificuldade"
-label.ja = "難易度"
-label.zh_hans = "难度"
-label.zh_hant = "難度"
-help.en = "The rival's difficulty from the next match, from Novice to Destin Must Lose (being rebuilt). Friendship Points rise with the level."
-help.es = "La dificultad del rival desde el próximo partido, de Novato a Destin debe perder (en reconstrucción). Los Puntos de amistad suben con ella."
-help.fr = "La difficulté de l'adversaire dès le prochain match, de Novice à Destin doit perdre (en refonte). Les Points d'amitié montent avec elle."
-help.de = "Die Schwierigkeit des Gegners ab dem nächsten Spiel, von Neuling bis Destin muss verlieren (im Umbau). Mehr Freundschaftspunkte je Stufe."
-help.it = "La difficoltà dell'avversario dalla prossima partita, da Novellino a Destin deve perdere (in rifacimento). I Punti Carisma salgono con essa."
-help.pt = "A dificuldade do rival a partir da próxima partida, de Novato a Destin tem de perder (em refação). Os Pontos de amizade sobem com ela."
-help.ja = "次の試合からの相手の難易度。「新人」から「デスティン・マスト・ルーズ」まで（作り直し中）。レベルが高いほど友情ポイント増。"
-help.zh_hans = "从下一场比赛起的对手难度，从「新手」到「天命必须落败」（重做中）。等级越高，友情点数越多。"
-help.zh_hant = "從下一場比賽起的對手難度，從「新手」到「天命必須落敗」（重做中）。等級越高，友情點數越多。"
-values = [{ value = 0, name = "rival_difficulty_novice", text = "Novice" }, { value = 1, name = "rival_difficulty_amateur", text = "Amateur" }, { value = 2, name = "rival_difficulty_professional", text = "Professional" }, { value = 3, name = "rival_difficulty_world_class", text = "World class" }, { value = 4, name = "rival_difficulty_hell", text = "Hell" }, { value = 5, name = "rival_difficulty_legend", text = "Destin Must Lose" }]
-default = 4
-order = 230
-restart = false
-switch = "legendary_ai"  # its value name and rank conditions answer nothing while Legendary AI does not act
-
-# «Canon Chronicle battles»: Legendary AI also in the Chronicle battles the game gives a story team for (not_in_match_modes_unless_option of the row legendary_ai), read at each match setup.
+# «Canon Chronicle battles»: «Rival difficulty» also in the Chronicle battles the game gives a story team for (not_in_match_modes_unless_option of the row rival_difficulty), read at each match setup.
 [[add]]
 id = "canon_chronicle_battles"  # row key VictoryRoadDeluxe.canon_chronicle_battles
 category_key = "mod_options.category_ai_difficulty"
 kind = "toggle"
-label.en = "Legendary AI in canon Chronicle battles"
-label.es = "IA legendaria en batallas de crónica canon"
-label.fr = "IA légendaire dans les batailles de Chronique canon"
-label.de = "Legendäre KI in kanonischen Chronik-Kämpfen"
-label.it = "IA leggendaria nelle battaglie di Cronache canoniche"
-label.pt = "IA lendária nas batalhas de Crônica canônicas"
-label.ja = "原作クロニクルバトルで伝説のAI"
-label.zh_hans = "原作编年史对战中的传说级AI"
-label.zh_hant = "原作編年史對戰中的傳說級AI"
+label.en = "Also in canon Chronicle battles"
+label.es = "También en batallas canon de Crónica"
+label.fr = "Aussi dans les batailles canon de Chronique"
+label.de = "Auch in kanonischen Chronik-Kämpfen"
+label.it = "Anche nelle battaglie canoniche delle Cronache"
+label.pt = "Também nas batalhas canônicas da Crônica"
+label.ja = "原作クロニクルバトルでも"
+label.zh_hans = "原作编年史对战中也适用"
+label.zh_hant = "原作編年史對戰中也適用"
 help.en = "Also play the canon Chronicle battles against the Legendary AI: the battles where the game gives you the story team. From the next match."
 help.es = "Juega también contra la IA legendaria las batallas de crónica canon: las batallas en las que el juego te da el equipo de la historia. Desde el próximo partido."
 help.fr = "Joue aussi contre l'IA légendaire les batailles de Chronique canon : celles où le jeu te donne l'équipe de l'histoire. Dès le prochain match."
@@ -945,7 +916,7 @@ restart = false
 # «Shot zone in the rival's penalty area»: off = your shot zone is the game's own (Features/MatchAi/shot_zone.toml when_option), from the next match.
 [[add]]
 id = "user_shot_zone_box"  # row key VictoryRoadDeluxe.user_shot_zone_box
-category_key = "mod_options.category_ai_difficulty"
+category_key = "mod_options.category_gameplay"
 kind = "toggle"
 label.en = "Shot zone in the rival's penalty area"
 label.es = "Zona de tiro en el área rival"
@@ -966,6 +937,7 @@ help.ja = "オン：シュートゾーンは相手のペナルティエリア内
 help.zh_hans = "开：你的射门区域只从对方禁区内开始。关：使用游戏原本的区域。从下一场比赛开始生效。"
 help.zh_hant = "開：你的射門區域只從對方禁區內開始。關：使用遊戲原本的區域。從下一場比賽開始生效。"
 default = 1
+original = 0
 order = 232
 restart = false
 
@@ -993,6 +965,7 @@ help.ja = "GOストライカーズのフューローゲージが試合中に溜�
 help.zh_hans = "《GO强袭者》的斗志槽在比赛中积累，满了按L3 / R进入24秒斗志状态：觉醒外观、必杀技更强、跑得更快。"
 help.zh_hant = "《GO強襲者》的鬥志槽在比賽中累積，滿了按L3 / R進入24秒鬥志狀態：覺醒外觀、必殺技更強、跑得更快。"
 default = 1
+original = 0
 order = 310
 restart = true
 
@@ -1021,6 +994,7 @@ help.ja = "各キーパーのバーの上位25%が銅色のバリア。75%以上
 help.zh_hans = "每名门将能量条最上方25%是铜色屏障：高于75%时，面对的射门威力降低。"
 help.zh_hant = "每名門將能量條最上方25%是銅色屏障：高於75%時，面對的射門威力降低。"
 default = 1
+original = 0
 order = 320
 live_switch = true
 
@@ -1050,6 +1024,7 @@ help.ja = "セーブでキーパーのバーが受けたダメージの一部は
 help.zh_hans = "每次扑救对门将能量条造成的部分伤害，在几秒内未再受射门时会恢复：能量条越高恢复越多，过低则不恢复。连续射门会使其变为永久伤害。仅限离线比赛。"
 help.zh_hant = "每次撲救對門將能量條造成的部分傷害，在幾秒內未再受射門時會恢復：能量條越高恢復越多，過低則不恢復。連續射門會使其變為永久傷害。僅限離線比賽。"
 default = 0
+original = 0
 needs_folder = "Features/KeeperRecovery"
 order = 321
 
@@ -1078,6 +1053,7 @@ help.ja = "ボールがないときL2を押し続けると、ボール保持者�
 help.zh_hans = "无球时按住L2：离持球者最近的2至4名队友冲向他，门将除外。电脑也会逼抢。"
 help.zh_hant = "無球時按住L2：離持球者最近的2至4名隊友衝向他，門將除外。電腦也會逼搶。"
 default = 1
+original = 0
 order = 340
 live_switch = true
 
@@ -1086,15 +1062,15 @@ live_switch = true
 id = "beta_passing"  # row key VictoryRoadDeluxe.beta_passing; the gate of the BetaPassing files
 category_key = "mod_options.category_gameplay"
 kind = "toggle"
-label.en = "Beta passing"
-label.es = "Pase de la beta"
-label.fr = "Passes de la bêta"
-label.de = "Beta-Pässe"
-label.it = "Passaggi della beta"
-label.pt = "Passe da beta"
-label.ja = "βテストのパス"
-label.zh_hans = "测试版传球"
-label.zh_hant = "測試版傳球"
+label.en = "Quick passing (beta)"
+label.es = "Pase rápido (beta)"
+label.fr = "Passe rapide (bêta)"
+label.de = "Schnelles Passen (Beta)"
+label.it = "Passaggio rapido (beta)"
+label.pt = "Passe rápido (beta)"
+label.ja = "クイックパス（β）"
+label.zh_hans = "快速传球（测试版）"
+label.zh_hant = "快速傳球（測試版）"
 help.en = "As in the game's beta: pass right after receiving and control the receiver at once; long and zone passes are faster. Off: retail waits."
 help.es = "Como en la beta del juego: pasa nada más recibir y controla al receptor al momento; pases largos y de zona más rápidos. Desactivado: original."
 help.fr = "Comme la bêta du jeu : passe dès la réception et contrôle tout de suite le receveur ; passes longues et de zone plus vives. Désactivé : jeu."
@@ -1105,6 +1081,7 @@ help.ja = "ゲームのβ版のように、受けてすぐパスでき、受け�
 help.zh_hans = "与游戏测试版相同：接球后立即传球并马上操控接球者；长传和区域传球更快。关闭：正式版的等待。"
 help.zh_hant = "與遊戲測試版相同：接球後立即傳球並馬上操控接球者；長傳和區域傳球更快。關閉：正式版的等待。"
 default = 1
+original = 0
 order = 360
 restart = true
 
@@ -1158,68 +1135,8 @@ help.ja = "ボール保持中、右スティック(矢印/IJKL)でフェイン�
 help.zh_hans = "持球时右摇杆(或方向键/IJKL)做花式动作；先A再X假传。消耗士气。"
 help.zh_hant = "持球時右搖桿(或方向鍵/IJKL)做花式動作；先A再X假傳。消耗士氣。"
 default = 1
+original = 0
 order = 372
-
-# Flick-up («Toque al aire»): one press (R3 by default, the Controls screen's match tab; Features/SkillMoves/flick_touch_input.toml)
-# makes the user's ball carrier flick the ball up with the opening touches of «Visto y no visto» (skill move
-# flick_touch, Features/SkillMoves/skill_moves.toml; docs/plans/mods/victoryroaddeluxe-filigrana.md). Free, no
-# cooldown, read at every frame (no restart). Off by default (owner 2026-12-07).
-[[add]]
-id = "flick_touch"  # row key VictoryRoadDeluxe.flick_touch
-needs_folder = "Features/SkillMoves"
-category_key = "mod_options.category_gameplay"
-kind = "toggle"
-label.en = "Flick-up"
-label.es = "Toque al aire"
-label.fr = "Jonglage"
-label.de = "Jonglieren"
-label.it = "Palleggio"
-label.pt = "Embaixadinha"
-label.ja = "リフティング"
-label.zh_hans = "挑球"
-label.zh_hant = "挑球"
-help.en = "With the ball, R3 flicks it up with a touch. Pass while it is up for a long lofted pass; shoot for a volley."
-help.es = "Con el balón, R3 lo levanta de un toque. Si pasas en el aire, sale un pase largo bombeado; si tiras, una volea."
-help.fr = "Avec le ballon, R3 le lève d'une touche. Passe en l'air : longue passe lobée ; tir : une volée."
-help.de = "Mit Ball hebt R3 ihn mit einem Kontakt an. Pass in der Luft: langer hoher Pass; Schuss: ein Volley."
-help.it = "Con la palla, R3 la alza con un tocco. Passaggio in aria: lancio lungo a campanile; tiro: una volée."
-help.pt = "Com a bola, R3 levanta-a de um toque. Passe no ar: passe longo por cima; chute: um voleio."
-help.ja = "ボール保持中、R3で浮かせる。浮いている間のパスはロングパス、シュートはボレー。"
-help.zh_hans = "持球时按R3挑起球。球在空中时传球为长传高球，射门为凌空抽射。"
-help.zh_hant = "持球時按R3挑起球。球在空中時傳球為長傳高球，射門為凌空抽射。"
-default = 0
-order = 373
-
-# Power-bar shot («Tiro con barra», owner 2026-12-05; Features/PowerShot/power_shot.toml,
-# docs/plans/mods/victoryroaddeluxe-power-shot.md): in the rival half, Y tapped then pressed again and held opens a
-# bar under the player (weak · strong · wild); the release shoots at goal, the left stick aims (near post, centre, far
-# post). RB held at the release fires the curve shot rhs10020 at its PE cost (the CPU's lever PowerShot was removed with
-# the AI levels on 2026-12-07). Read at every tap (no restart). On by default.
-[[add]]
-id = "power_shot"  # row key VictoryRoadDeluxe.power_shot
-needs_folder = "Features/PowerShot"
-category_key = "mod_options.category_gameplay"
-kind = "toggle"
-label.en = "Power-bar shot"
-label.es = "Tiro con barra"
-label.fr = "Tir à la jauge"
-label.de = "Schuss mit Leiste"
-label.it = "Tiro con barra"
-label.pt = "Chute com barra"
-label.ja = "ゲージシュート"
-label.zh_hans = "蓄力条射门"
-label.zh_hant = "蓄力條射門"
-help.en = "In the rival half, tap Y, then press and hold Y: a bar opens. Release in green for a strong, accurate shot; RB for a curve shot."
-help.es = "En campo rival, toca Y y vuelve a pulsar Y sin soltar: sale una barra. Suelta en verde para un tiro fuerte y preciso; RB, tiro con efecto."
-help.fr = "Dans le camp adverse, touche Y puis maintiens Y : une jauge s'ouvre. Relâche dans le vert pour un tir fort et précis ; RB, tir enroulé."
-help.de = "In der gegnerischen Hälfte Y tippen, dann Y halten: eine Leiste erscheint. Im Grün loslassen für einen harten, genauen Schuss; RB: Effetschuss."
-help.it = "Nella metà avversaria tocca Y, poi tieni premuto Y: appare una barra. Rilascia nel verde per un tiro forte e preciso; RB, tiro a effetto."
-help.pt = "No meio-campo rival, toque Y e depois mantenha Y: abre-se uma barra. Solte no verde para um chute forte e preciso; RB, chute em arco."
-help.ja = "敵陣でYを軽く押し、もう一度Yを長押しするとゲージが出る。緑で離すと強く正確なシュート。RBでカーブシュート。"
-help.zh_hans = "在对方半场轻按Y，再按住Y：出现蓄力条。在绿色处松开为有力且精准的射门；按住RB为弧线球。"
-help.zh_hant = "在對方半場輕按Y，再按住Y：出現蓄力條。在綠色處鬆開為有力且精準的射門；按住RB為弧線球。"
-default = 1
-order = 374
 
 # Golden ball: a keeper's punch-away clearance turns the ball golden; only the keeper's teammates may take it until one
 # of them controls it, play stops or [config.golden_ball] timeout_s passes (Features/GoldenBall/golden_ball.toml,
@@ -1247,14 +1164,15 @@ help.ja = "キーパーのパンチングでボールが金色に。味方が取
 help.zh_hans = "门将拳击解围后球变为金色：只有他的队友能拿到，直到有人拿到、比赛停止或经过几秒。仅限离线比赛。"
 help.zh_hant = "門將拳擊解圍後球變為金色：只有他的隊友能拿到，直到有人拿到、比賽停止或經過幾秒。僅限離線比賽。"
 default = 1
+original = 0
 needs_folder = "Features/GoldenBall"
 order = 376
 
 # «Pass scramble» (retail term: the scramble, glossary `scramble`): Vanilla (0) = the game's own scramble («Choose!»),
-# nothing of the rework runs; Rework (1) = a contested pass is decided by the presses during its flight (offline;
-# online and observed matches play Vanilla)
+# nothing of the rework runs; Rework (1) = the game's «Choose!» screen with VictoryRoadDeluxe's rings and stat duels
+# (offline; online and observed matches play Vanilla)
 # (Features/PassScrambles/pass_scramble.toml, docs/framework/pass-scramble.md). Read at every contested ball, so a change
-# applies from the next one (no restart). Numbers (and the rework's own tension) in [config.pass_scramble].
+# applies from the next one (no restart). Numbers (and the rework's losing tension) in [config.pass_scramble].
 [[add]]
 id = "pass_scramble"  # row key VictoryRoadDeluxe.pass_scramble; numbers in [config.pass_scramble]
 category_key = "mod_options.category_gameplay"
@@ -1268,17 +1186,18 @@ label.pt = "Embate de passe"
 label.ja = "パスのスクランブル"
 label.zh_hans = "传球争球模式"
 label.zh_hant = "傳球爭球模式"
-help.en = "Vanilla: the game's own scramble. Rework (offline): no pause; stick aims, A pass, B receive, X volley; defender LB/RB marks a side."
-help.es = "Vanilla: la disputa del juego. Rework (sin conexión): sin pausa; stick apunta, A pase, B recibir, X volea; defensa LB/RB marca un lado."
-help.fr = "Vanilla : le duel du jeu. Refonte (hors ligne) : sans pause ; stick vise, A passe, B recevoir, X volée ; défense LB/RB marque un côté."
-help.de = "Vanilla: das Ballduell des Spiels. Überarbeitung (offline): keine Pause; Stick zielt, A Pass, B Annehmen, X Volley; Abwehr LB/RB deckt."
-help.it = "Vanilla: la contesa del gioco. Rifacimento (offline): nessuna pausa; stick mira, A passaggio, B ricevere, X al volo; difesa LB/RB marca."
-help.pt = "Vanilla: o embate do jogo. Reformulação (offline): sem pausa; stick aponta, A passe, B receber, X voleio; defesa LB/RB marca um lado."
-help.ja = "バニラ：ゲーム本来のスクランブル。リワーク（オフライン）：止まらず、スティックで狙いAパス、Bトラップ、Xボレー。守備はLB/RBでマーク。"
-help.zh_hans = "Vanilla：游戏原本的争球模式。重制（离线）：不暂停，摇杆瞄准，A传球，B接球，X凌空；防守方LB/RB盯防一侧。"
-help.zh_hant = "Vanilla：遊戲原本的爭球模式。重製（離線）：不暫停，搖桿瞄準，A傳球，B接球，X凌空；防守方LB/RB盯防一側。"
+help.en = "Original: the game's own scramble. Reworked (offline): same screen; each ring shows your value vs the rival's; the defender picks who he covers."
+help.es = "Original: la disputa del juego. Renovada (sin conexión): misma pantalla; cada anillo muestra tu valor contra el rival; la defensa elige a quién cubre."
+help.fr = "Vanilla : le duel du jeu. Refonte (hors ligne) : même écran ; chaque anneau montre ta valeur contre celle du rival ; la défense choisit qui elle couvre."
+help.de = "Vanilla: das Ballduell des Spiels. Überarbeitung (offline): gleicher Bildschirm; jeder Ring zeigt deinen Wert gegen den des Gegners; Abwehr wählt, wen sie deckt."
+help.it = "Vanilla: la contesa del gioco. Rifacimento (offline): stessa schermata; ogni anello mostra il tuo valore contro quello del rivale; la difesa sceglie chi coprire."
+help.pt = "Vanilla: o embate do jogo. Reformulação (offline): mesma tela; cada anel mostra seu valor contra o do rival; a defesa escolhe quem cobre."
+help.ja = "バニラ：ゲーム本来のスクランブル。リワーク（オフライン）：同じ画面、リングに自分と相手の値。守備はマークする相手を選ぶ。"
+help.zh_hans = "Vanilla：游戏原本的争球模式。重制（离线）：同一画面，圆环显示己方与对手的数值；防守方选择盯防对象。"
+help.zh_hant = "Vanilla：遊戲原本的爭球模式。重製（離線）：同一畫面，圓環顯示己方與對手的數值；防守方選擇盯防對象。"
 values = [{ value = 0, name = "pass_scramble_vanilla", text = "Vanilla" }, { value = 1, name = "pass_scramble_rework", text = "Rework" }]
 default = 1
+original = 0
 order = 375
 
 # Real skill draw: the extra slot of Features/RealSkill/real_skill_draw.toml and the button under «Pase» (graft
@@ -1303,9 +1222,10 @@ help.de = "Im Duell führt RB + B eine zufällige echte Fähigkeit (graue Techni
 help.it = "In duello, RB + B esegue un'abilità reale (tecnica grigia) a caso adatta al tuo lato, senza tensione; poi la squadra aspetta la ricarica."
 help.pt = "Num duelo, RB + B faz uma habilidade real (técnica cinzenta) ao acaso para o seu lado, sem tensão; depois o time espera a recarga."
 help.ja = "フォーカスバトルでRB + Bを押すと、状況に合う本物のスキル（灰色の技）をランダムにテンション消費なしで使う。その後チームは回復待ち。"
-help.zh_hans = "专注对决中按RB + B随机施展一个符合局面的真实技能（灰色招式），不耗张力；之后全队等待恢复。"
-help.zh_hant = "專注對決中按RB + B隨機施展一個符合局面的真實技能（灰色招式），不耗張力；之後全隊等待恢復。"
+help.zh_hans = "专注对决中按RB + B随机施展一个符合局面的真实技能（灰色招式），不耗士气；之后全队等待恢复。"
+help.zh_hant = "專注對決中按RB + B隨機施展一個符合局面的真實技能（灰色招式），不耗士氣；之後全隊等待恢復。"
 default = 1
+original = 0
 order = 380
 # Shot pace: Content/Match/shot_paces.toml (VRFW.Match.ShotPace), read at every shot (no restart).
 [[add]]
@@ -1331,6 +1251,7 @@ help.ja = "シュートゾーンで誰もシュートをブロックできない
 help.zh_hans = "射门区内没有防守者能封堵射门时，慢动作会加快。仍是慢动作，AT / KP 显示不变。"
 help.zh_hant = "射門區內沒有防守者能封堵射門時，慢動作會加快。仍是慢動作，AT / KP 顯示不變。"
 default = 1
+original = 0
 order = 385
 
 # Dirty kits (Features/KitDirt, docs/framework/kit-dirt.md): a player's kit gets dirtier as he takes hits,
@@ -1388,6 +1309,7 @@ help.ja = "タックル、転倒、強力なシュートで選手が試合終了
 help.zh_hans = "铲断、撞倒和强力射门可能让球员受伤直到比赛结束：能力和速度下降，脚下出现红圈。电脑会换下受伤球员。在线模式无效。"
 help.zh_hant = "鏟斷、撞倒和強力射門可能讓球員受傷直到比賽結束：能力和速度下降，腳下出現紅圈。電腦會換下受傷球員。線上模式無效。"
 default = 1
+original = 0
 order = 392
 restart = true
 
@@ -1416,6 +1338,7 @@ help.zh_hans = "调整每次受伤的概率：100 为正常，200 为两倍。"
 help.zh_hant = "調整每次受傷的機率：100 為正常，200 為兩倍。"
 values = [25, 50, 75, 100, 150, 200, 300]
 default = 100
+parent = "VictoryRoadDeluxe.injuries"
 order = 393
 
 # Free substitutions (Features/FreeSubstitutions, docs/mods/victoryroaddeluxe-free-substitutions.md): a player
@@ -1445,6 +1368,7 @@ help.ja = "交代した選手を何度でも再出場させられ、ベンチで
 help.zh_hans = "被换下的球员可再次上场，次数不限，在替补席上恢复PE。对手也一样，需先休息。剧情比赛中无效。"
 help.zh_hant = "被換下的球員可再次上場，次數不限，在替補席上恢復PE。對手也一樣，需先休息。劇情比賽中無效。"
 default = 1
+original = 0
 order = 395
 restart = false
 live_switch = true
@@ -1479,6 +1403,7 @@ help.ja = "ランダムなスーパータクティクスの代わりに、チー
 help.zh_hans = "以你在队伍中选定的第4个战术取代随机超级战术。所有模式均有效。"
 help.zh_hant = "以你在隊伍中選定的第4個戰術取代隨機超級戰術。所有模式皆有效。"
 default = 1
+original = 0
 order = 396
 restart = false
 
@@ -1508,63 +1433,40 @@ help.zh_hant = "開啟：第4章跳過面試、入隊測試和介紹，直接從
 default = 1
 order = 400
 
-# Free shops (cheat): every price is 0 while this row is on: the framework hook free_prices (docs/framework/free-prices.md)
-# sets the count of every shop row's cost (Shop.RowCost: every retail shop and every [[VRFW.Shop]] shop of any mod) and
-# of the menus' own purchases (VRFW.recruit.price, VRFW.price) to 0. Offline only.
-[[add]]
-id = "free_shops"
-category_key = "mod_options.category_cheats"
-kind = "toggle"
-hook = "free_prices"
-label.en = "Free shops"
-label.es = "Tiendas gratis"
-label.fr = "Boutiques gratuites"
-label.de = "Kostenlose Läden"
-label.it = "Negozi gratuiti"
-label.pt = "Lojas grátis"
-label.ja = "ショップ無料"
-label.zh_hans = "商店免费"
-label.zh_hant = "商店免費"
-help.en = "On: everything you buy costs 0: shops, card skins, album signings, the gacha and the InaRogue shop. Spirit prices stay. Not online."
-help.es = "Activado: todo lo que compras cuesta 0: tiendas, aspectos de carta, fichajes del álbum, gacha y tienda de InaRogue. Espíritus no. No en línea."
-help.fr = "Activé : tout achat coûte 0 : boutiques, apparences, recrutements de l'album, gacha et boutique d'InaRogue. Pas les esprits. Hors ligne."
-help.de = "An: Alles kostet 0: Läden, Kartenskins, Album-Verpflichtungen, Gacha und InaRogue-Laden. Geister-Preise bleiben. Nicht online."
-help.it = "Attivo: tutto costa 0: negozi, aspetti delle carte, ingaggi dell'album, gacha e negozio di InaRogue. Gli spiriti no. Non online."
-help.pt = "Ligado: tudo custa 0: lojas, visuais de carta, contratações do álbum, gacha e loja do InaRogue. Os espíritos não. Não online."
-help.ja = "オン：ショップ・カードスキン・アルバム獲得・ガチャ・InaRogueのショップがすべて0。スピリット払いは除く。オンライン不可。"
-help.zh_hans = "开启：商店、卡牌外观、图鉴招募、扭蛋和InaRogue商店全部免费。灵魂支付除外。联机时无效。"
-help.zh_hant = "開啟：商店、卡牌外觀、圖鑑招募、扭蛋和InaRogue商店全部免費。靈魂支付除外。連線時無效。"
-default = 0
-order = 900
-
-# Unlock all in shops (cheat): while this row is on, every row of every shop can be bought, whatever it waits for: the
-# game's own row conditions (story chapter, Chronicle and match clears, flags) and every lock of every mod, the rows of
-# Content/Items/Shops/Locks/earned_rows.toml included (the [[VRFW.Shop.UnlockAll]] of Content/Items/Shops/Locks/unlock_all.toml,
-# docs/framework/shop-locks.md «Unlock everything»). Read each time a shop builds its rows: no restart. Offline only.
+# Free and unlocked shops (cheat, owner 2026-12-08: «Tiendas gratis» and «Desbloquear todo en tienda» in one row,
+# migration 2401): while this row is on, every price is 0 and every shop row can be bought.
+# Free: the framework hook free_prices (docs/framework/free-prices.md) sets the count of every shop row's cost
+# (Shop.RowCost: every retail shop and every [[VRFW.Shop]] shop of any mod) and of the menus' own purchases
+# (VRFW.recruit.price, VRFW.price) to 0.
+# Unlocked: every row of every shop can be bought, whatever it waits for: the game's own row conditions (story chapter,
+# Chronicle and match clears, flags) and every lock of every mod, the rows of Content/Items/Shops/Locks/earned_rows.toml
+# included (the [[VRFW.Shop.UnlockAll]] of Content/Items/Shops/Locks/unlock_all.toml, docs/framework/shop-locks.md
+# «Unlock everything»); read each time a shop builds its rows. No restart. Offline only.
 [[add]]
 id = "unlock_all_shop"
 category_key = "mod_options.category_cheats"
 kind = "toggle"
-label.en = "Unlock all in shops"
-label.es = "Desbloquear todo en tienda"
-label.fr = "Tout débloquer en boutique"
-label.de = "Alles in Läden freischalten"
-label.it = "Sblocca tutto nei negozi"
-label.pt = "Desbloquear tudo nas lojas"
-label.ja = "ショップの品をすべて解放"
-label.zh_hans = "解锁商店全部商品"
-label.zh_hant = "解鎖商店全部商品"
-help.en = "On: every shop row can be bought. Off: a move, Talent, hyper move, synergy or tactic unlocks once you get it in Chronicle or Taisen Route."
-help.es = "Activado: se puede comprar todo. Desactivado: técnicas, talentos, hipertécnicas, sinergias y tácticas se desbloquean al conseguirlas en Crónica o en una cadena de partidos."
-help.fr = "Activé : tout s'achète. Désactivé : techniques, talents, hypertechniques, synergies et tactiques à obtenir d'abord en Chronique ou Taisen Route."
-help.de = "An: Alles ist kaufbar. Aus: Techniken, Talente, Hypertechniken, Synergien und Taktiken erst nach Erhalt in Chronik oder Taisen Route."
-help.it = "Attivo: tutto si compra. Disattivo: tecniche, talenti, ipertecniche, sinergie e tattiche si sbloccano ottenendole in Cronache o Taisen Route."
-help.pt = "Ligado: tudo se compra. Desligado: técnicas, talentos, hipertécnicas, sinergias e táticas desbloqueiam ao obtê-las na Crônica ou Taisen Route."
-help.ja = "オン：ショップの品をすべて購入可。オフ：技・タレント・ハイパー技・シナジー・タクティクスはクロニクルか対戦ルートで入手後に解放。"
-help.zh_hans = "开启：所有商品都能购买。关闭：招式、天赋、超级技、协同和战术在编年史或对战路线中获得后才解锁。"
-help.zh_hant = "開啟：所有商品都能購買。關閉：招式、天賦、超級技、協同和戰術在編年史或對戰路線中獲得後才解鎖。"
+hook = "free_prices"
+label.en = "Free and unlocked shops"
+label.es = "Tiendas gratis y desbloqueadas"
+label.fr = "Boutiques gratuites et débloquées"
+label.de = "Kostenlose, freigeschaltete Läden"
+label.it = "Negozi gratuiti e sbloccati"
+label.pt = "Lojas grátis e desbloqueadas"
+label.ja = "ショップ無料・全解放"
+label.zh_hans = "商店免费且全部解锁"
+label.zh_hant = "商店免費且全部解鎖"
+help.en = "On: everything in every shop is free and unlocked (card skins, album signings, gacha and InaRogue too). Spirit prices stay. Not online."
+help.es = "Activado: todo en las tiendas es gratis y está desbloqueado (también aspectos, fichajes del álbum, gacha e InaRogue). Espíritus no. No en línea."
+help.fr = "Activé : tout en boutique est gratuit et débloqué (aussi apparences, recrutements de l'album, gacha et InaRogue). Pas les esprits. Hors ligne."
+help.de = "An: Alles in den Läden ist kostenlos und freigeschaltet (auch Skins, Album-Verpflichtungen, Gacha, InaRogue). Geister-Preise bleiben. Nicht online."
+help.it = "Attivo: tutto nei negozi è gratis e sbloccato (anche aspetti, ingaggi dell'album, gacha e InaRogue). Gli spiriti no. Non online."
+help.pt = "Ativado: tudo nas lojas é grátis e desbloqueado (também visuais, contratações do álbum, gacha e InaRogue). Os espíritos não. Não online."
+help.ja = "オン：ショップの品がすべて無料・解放（カードスキン・アルバム獲得・ガチャ・InaRogueも）。スピリット払いは除く。オンライン不可。"
+help.zh_hans = "开启：商店所有商品免费且全部解锁（含卡牌外观、图鉴招募、扭蛋和InaRogue）。灵魂支付除外。联机时无效。"
+help.zh_hant = "開啟：商店所有商品免費且全部解鎖（含卡牌外觀、圖鑑招募、扭蛋和InaRogue）。靈魂支付除外。連線時無效。"
 default = 0
-order = 910
+order = 900
 
 # Train any position (cheat, CharacterReforged's unlock_all_positions): while this row is on, the training's position
 # pick (skill board training mode and training window) offers every position [config.training.pairs] has, not only the
@@ -1599,7 +1501,7 @@ order = 920
 # while this row is on; off, every character stands in the game's own pose. Read at each menu answer (docs/framework/menu-pose.md §5): no restart.
 [[add]]
 id = "sd_figure_poses"  # row key VictoryRoadDeluxe.sd_figure_poses; switches the menu poses ([defaults.menu_pose] below)
-category_key = "mod_options.category_players"
+category_key = "mod_options.category_interface"
 kind = "toggle"
 label.en = "SD figure poses"
 label.es = "Poses de figuras SD"
@@ -1772,7 +1674,7 @@ lines = 200
 # cut-in and the room shares it online.
 [[add]]
 id = "adaptive_cutins"
-category_key = "mod_options.category_techniques"
+category_key = "mod_options.category_camera"
 kind = "toggle"
 label.en = "Special moves in place"
 label.es = "Supertécnicas en su posición"
@@ -1785,6 +1687,15 @@ label.zh_hans = "必杀技在原位发动"
 label.zh_hant = "必殺技在原位發動"
 default = 0
 live_switch = true
+help.en = "On: a special move's scene plays where its player stands, facing the goal he attacks. Off: on the centre spot, as in the game."
+help.es = "Activado: la escena de una supertécnica se juega donde está el jugador, mirando a la portería que ataca. Desactivado: en el centro, como en el juego."
+help.fr = "Activé : la scène d'une technique spéciale se joue là où est le joueur, face au but attaqué. Désactivé : au centre, comme dans le jeu."
+help.de = "An: Die Szene einer Spezialtechnik spielt dort, wo der Spieler steht, zum angegriffenen Tor. Aus: am Anstoßpunkt, wie im Spiel."
+help.it = "Attivo: la scena di una tecnica speciale si svolge dove si trova il giocatore, verso la porta che attacca. Disattivo: al centro, come nel gioco."
+help.pt = "Ativado: a cena de uma Técnica Especial acontece onde o jogador está, de frente para o gol que ataca. Desativado: no centro, como no jogo."
+help.ja = "オン：必殺技の演出を選手のいる位置で、攻めるゴールに向けて行う。オフ：ゲーム通りセンターで行う。"
+help.zh_hans = "开启：必杀技演出在球员所在位置进行，朝向进攻的球门。关闭：与原版相同，在中圈进行。"
+help.zh_hant = "開啟：必殺技演出在球員所在位置進行，朝向進攻的球門。關閉：與原版相同，在中圈進行。"
 
 # The rows and settings of GalaxyAuraLoops.
 # The Galaxy aura loops' shared values: every menu_loop.toml of a Content/Techniques/Hypertechniques/Keshin/<auraId>_<Name> folder plays this clip of its model's pack.
@@ -1975,17 +1886,10 @@ cpu_miss_rates = [0.2]
 # the CPU defender marks the player the passer side plays to at this rate, the same at every level (likewise);
 # otherwise another mark
 cpu_read_rates = [0.35]
-# the losing team's tension of a decided scramble (the winner's: the game's own AddTensionPowerVal_Scramble_Win); the
-# game's own scramble (row on Vanilla) keeps its retail values
+# the losing team's tension of the game's scramble result, written into the game's AddTensionPowerVal_Scramble_Lose at
+# kick-off while the row is on offline (the winner's: the game's own AddTensionPowerVal_Scramble_Win); the game's own
+# scramble (row on Vanilla, online) keeps its retail value
 lose_tension = 20.0
-# the game speed while a window is open (0.45 = 45 %, offline only), reached and left in slow_motion_ease_s seconds;
-# normal speed comes back at the result, a pause, the match's end or a stopped play
-slow_motion_rate = 0.45
-# each window's own speed: the ball's flight left (the game's reach time) over window_s, so a choice gets about
-# window_s real seconds; at most slow_motion_rate, at least slow_motion_min_rate
-window_s = 3.0
-slow_motion_min_rate = 0.15
-slow_motion_ease_s = 0.15
 
 [config.golden_ball]
 # The golden ball (row golden_ball; Features/GoldenBall/golden_ball.toml, docs/plans/mods/victoryroaddeluxe-golden-ball.md).
@@ -2001,8 +1905,9 @@ retreat_m = 8.0
 # the keeper bar's level after a hit (share of its max) -> the share of the hit that is recoverable; below the last: none
 zones = [{ above = 0.6, share = 1.0 }, { above = 0.3, share = 0.5 }]
 # in-play seconds after the last shot before the recoverable part flows back, and the seconds it takes to flow back whole
+# (owner 2026-12-08: 25 s, 40 % of the old 10 s speed)
 regen_delay_s = 3.0
-regen_full_s = 10.0
+regen_full_s = 25.0
 # a shot while recoverable damage is there turns this share of it permanent
 pressure_share = 0.5
 # a rebound shot this soon (in-play seconds) after the last one turns all of it permanent
@@ -2065,19 +1970,20 @@ cpu_chance = 0.25
 cpu_interval_s = [1.0, 2.0]
 
 [config.real_skill_button]
-# The card of the real skill draw (graft victoryroaddeluxe_real_skill_button). The card itself stands in «Pase»'s row under
-# «Paso lateral», at «Paso lateral»'s scale (owner 2026-12-07; no number here); the values below are in the plate's local
-# units at that scale, x right, y up, from the plate's centre (its plate is 148 x 56: the retail word -74..74, the icon at
-# its left end); read once per game. First values from the layouts: to be checked in game.
-# the caption row «[RB] [B] Skill» (owner 2026-12-06: one row, white like «Pase»; the glyphs where the retail icon stands,
-# the word after them; left-aligned style fs_sp_name_cmd01, its own white colour; the text box is centred on its object's
-# _pos_base01): its left end (the plate's left end + 8) and line centre, its scale (the 48-high glyphs at 0.7 = 34, inside
-# the plate's 56) and the width it may take (a longer row, as in some languages, is shrunk to it: the plate's 148 less 8
-# at each end)
-caption_dx = -66
-caption_dy = 0
-caption_scale = 0.7
-caption_room = 132
+# The card of the real skill draw (graft victoryroaddeluxe_real_skill_button), in «Pase»'s row, at «Paso lateral»'s scale
+# (owner 2026-12-07; no number here). Values in the plate's local units at the card's scale (except the «Pase» half, at
+# «Pase»'s own scale), x right, y up; read once per game. From the layouts (soccer08_08, soccer08_07): to be checked in game.
+# the plate's half width: the retail word and box span -74..74 (soccer08_08 _touch_cmd_base01, gtxt_cmd 148 wide)
+plate_half_width = 74
+# from «Pase»'s right end to the left end of the card's glyphs (owner 2026-12-08: the card no longer overlaps «Pase»)
+pass_gap = 16
+# the chord's glyphs (RB then B, the active device's buttons) beside the box, as the game sets a face button's glyph
+# beside its plate (soccer08_07 _text_btn01: a 40-high glyph box 9 left of the right plate's inner end, on its line centre):
+# the gap from the glyphs' right end to the box, their line centre from the plate's and their scale (the text object's
+# 48-high gaiji at 0.83 = 40)
+glyph_gap = 9
+glyph_dy = 0
+glyph_scale = 0.83
 # the recast ring's centre from the card's plate centre and its scale: right of the card, vertically centred on it (owner
 # 2026-12-05; the plate's right end 74 + a gap of 8 + the ring's half width, about 24)
 gauge_dx = 106
@@ -2193,9 +2099,18 @@ chance = 0.35
 # a fixed seed for the rival draw and the field order; 0 draws anew for every Campaign
 seed = 0
 
-# The state keys of the mods that own the match difficulty, in order: the first one set to 0-3 skips the difficulty window.
-[config.difficulty]
-owner_states = ["VictoryRoadDeluxe.ai_difficulty"]
+# The «Dificultad» rows of the Estadio BB settings (Ajustes): the free match's (Graft/victoryroaddeluxe_battle_bay_draft/
+# difficulty_free.lua) and the Campaign grid's (run_settings.lua), Scripts/battle_bay_difficulty.lua: the levels they
+# offer, in order, by the value names of the row «Rival difficulty» (rival_difficulty above, Features/MatchAi/). The level
+# chosen is kept per save slot and row (documents battle_bay_difficulty and battle_bay_run_difficulty, its value name).
+# The free match's level is the rival difficulty of the next free match; the grid's is taken by a Campaign, Draft,
+# Tournament or League at its start and played by every match of the run (Scripts/battle_bay_run_settings.lua); for
+# the CPU teams only, whatever the row holds. The game's own AI index (0-3) of each level is `game_index`; a slot that
+# never picked one plays `default`. No run opens the game's difficulty window (owner 2026-12-08).
+[config.battle_bay_difficulty]
+levels = ["rival_difficulty_novice", "rival_difficulty_amateur", "rival_difficulty_professional", "rival_difficulty_world_class", "rival_difficulty_hell", "rival_difficulty_legend"]
+game_index = [0, 1, 2, 3, 3, 3]
+default = "rival_difficulty_professional"
 
 # The level every player of a Battle Bay match plays at, both teams (Framework/LevelSync/battle_bay.toml).
 [config.level_sync]
@@ -2284,18 +2199,78 @@ count = 4  # the tactic slots drafted (0 = none: the team keeps its own tactics;
 offer = 5  # the tactics one pack offers (at most 5)
 equippable_only = true  # only the tactics a special tactic item grants (the ones a player's team can equip)
 
-# The kit unit (L1 / R1 change the kit) and the drafted tactic plates left of the pitch, in pixels of the 1920 x 1080 screen.
+# The Draft screen's left panel (owner 2026-12-08, mockup draft_v2): an opaque panel with three sections, each a header
+# with a line under it - EQUIPACIÓN (a band: the kit icon, the kit name right of it; L1 / R1 change the kit), FORMACIÓN
+# (a band with the formation's name), SUPERTÁCTICAS n/count (the drafted tactic plates, full width, «?» on an empty
+# one) - the BANQUILLO / GERENTES headers over the bench and the managers, and a label under each pitch card with its
+# place's role ([config.draft.roles]). Pixels of the 1920 x 1080 screen, y down; a header's y is its text's centre.
 [config.draft.side]
-kit_x = 270  # the kit unit's centre
-kit_y = 215
+kit_x = 86  # the kit icon's centre (the kit unit's box and label are hidden)
+kit_y = 206
 kit_scale = 1.0
-kit_name_y = 382  # the kit's name under the unit
-tactics_x = 290  # the first tactic plate's centre
-tactics_y = 560
-tactics_dy = 86  # between two plates
-tactics_scale = 0.62
-header_x = 110  # the «Special tactics» title, left aligned
-header_y = 470
+kit_name_y = 206  # the kit's name, left aligned from kit_name_x
+tactics_x = 232  # the first tactic plate's centre
+tactics_y = 507
+tactics_dy = 88  # between two plates
+tactics_scale = 0.873  # the plate (480 x 92) as wide as the band
+header_x = 38  # the section headers' left edge
+header_y = 431  # the SUPERTÁCTICAS header
+panel_w = 460  # the panel: x 0 .. panel_w, y panel_top .. panel_bottom
+panel_top = 70
+panel_bottom = 990
+line_x1 = 432  # a header's line: from header_x to line_x1, line_dy under the header's centre
+line_dy = 20
+band_x0 = 23  # the bands' left and right edges
+band_x1 = 442
+kit_header_y = 124  # EQUIPACIÓN; its band is kit_band_h high, centred on kit_y
+kit_band_h = 100
+kit_name_x = 154
+form_header_y = 296  # FORMACIÓN; its band centred on form_band_y, the name from form_name_x
+form_band_y = 359
+form_band_h = 62
+form_name_x = 46
+staff_header_dy = 80  # the BANQUILLO / GERENTES headers' centre above the first card's centre
+label_dy = 66  # a pitch card's role label: its centre under the card's centre, label_h high
+label_h = 29
+
+# The role label of a pitch place, by its formation_config positionId (the game has no role texts, only the four
+# position classes): `text`, or `left` and `right` for a wide role (the side the card stands on the screen).
+[[config.draft.roles.role]]
+position_id = 1
+text = "VictoryRoadDeluxe.battle_bay_draft_role_gk"
+[[config.draft.roles.role]]
+position_id = 2
+text = "VictoryRoadDeluxe.battle_bay_draft_role_cb"
+[[config.draft.roles.role]]
+position_id = 3
+left = "VictoryRoadDeluxe.battle_bay_draft_role_lb"
+right = "VictoryRoadDeluxe.battle_bay_draft_role_rb"
+[[config.draft.roles.role]]
+position_id = 4
+text = "VictoryRoadDeluxe.battle_bay_draft_role_am"
+[[config.draft.roles.role]]
+position_id = 5
+text = "VictoryRoadDeluxe.battle_bay_draft_role_dm"
+[[config.draft.roles.role]]
+position_id = 6
+text = "VictoryRoadDeluxe.battle_bay_draft_role_cm"
+[[config.draft.roles.role]]
+position_id = 7
+left = "VictoryRoadDeluxe.battle_bay_draft_role_lm"
+right = "VictoryRoadDeluxe.battle_bay_draft_role_rm"
+[[config.draft.roles.role]]
+position_id = 8
+text = "VictoryRoadDeluxe.battle_bay_draft_role_st"
+[[config.draft.roles.role]]
+position_id = 9
+left = "VictoryRoadDeluxe.battle_bay_draft_role_lw"
+right = "VictoryRoadDeluxe.battle_bay_draft_role_rw"
+[[config.draft.roles.role]]
+position_id = 10
+text = "VictoryRoadDeluxe.battle_bay_draft_role_st"
+[[config.draft.roles.role]]
+position_id = 0
+text = "VictoryRoadDeluxe.battle_bay_draft_role_st"
 
 # How the starters' cards fit the Draft's pitch.
 [config.draft.pitch]
@@ -2358,6 +2333,24 @@ max_per_player = 6
 # default) every Talent weighs the same and the draw ignores the position. An entry reads
 # { position = <chara_param position>, weights = { "<Talent reference>" = <weight> } }.
 default_weight = 10
+
+# The Draft's «Chaos mode» (start panel row, owner 2026-12-08: «Caos total»): every drafted player draws his six slots
+# from every move kind with the weights below, whatever his position (keeper moves for a forward too), and from every
+# Talent ([config.draft.random_moves.talents], default_weight each); the rest of [config.draft.random_moves] (pool,
+# loadout rows, learn level, max_per_player) is shared. While it is on the «Random moves» row shows on and is held.
+[config.draft.chaos]
+weights = { catch = 17, punch = 17, shoot = 17, dribble = 17, block = 17 }
+# the weight of «a Talent» in each slot's pick, beside the kind weights above
+talent_slot_weight = 15
+# What else each drafted player plays as in his matches of the draft (owner 2026-12-08: «caos total», no rules), drawn
+# from the draft's seed (lib/battle_bay/draft/chaos.lua, VRFW.match.member): an element of the list below
+# (chara_element keys) and a spirit of the aura types `spirit_types` (keshin 0, totem 3, awakening power 5) in the
+# plates slot `spirit_slot`. Position and own passive stay the card's (owner 2026-12-08: the formation decides where
+# he plays; Battle Bay has no passives). The match only: no card, save or other team changes.
+random_name = "VictoryRoadDeluxe.BattleBayDraftChaos"
+elements = ["wind", "forest", "fire", "mountain", "void"]
+spirit_types = [0, 3, 5]
+spirit_slot = "VictoryRoadDeluxe.spirit_mix"
 
 # The Tournament (Scripts/battle_bay_tournament.lua, lib/battle_bay/tournament, graft victoryroaddeluxe_battle_bay_tournament).
 [config.tournament]
@@ -2883,7 +2876,7 @@ mult = 1.15
 
 [[add]]
 id = "totem_levels"
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Totem levels in the match"
 label.es = "Niveles de tótem en el partido"
@@ -2907,7 +2900,7 @@ default = 1
 
 [[add]]
 id = "totem_top_level"
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Totems at top level from kick-off"
 label.es = "Tótems al nivel máximo desde el inicio"
@@ -2928,10 +2921,11 @@ help.ja = "オン：試合開始からすべてのソウルが最大レベルで
 help.zh_hans = "开启：每个魂兽从比赛开始就是最高等级，不获得等级点数。关闭：魂兽从1级开始。"
 help.zh_hant = "開啟：每個魂獸從比賽開始就是最高等級，不獲得等級點數。關閉：魂獸從1級開始。"
 default = 0
+parent = "VictoryRoadDeluxe.totem_levels"
 
 [[add]]
 id = "totem_reel"
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Totem skill reel"
 label.es = "Ruleta de habilidades de tótem"
@@ -3197,7 +3191,7 @@ parent = "mod_options.game_settings"
 values = [40, 60, 80, 100, 120, 150, 200, 250, 300]
 default = 120
 order = 118
-category_key = "mod_options.category_interface"
+category_key = "mod_options.category_mode"
 
 # South Cirrus walk: the way back to the main menu as the last row of the game's own settings, tab «Juego» (owner
 # 2026-12-03: «Ajustes» of the school's Start menu opens the story's settings menu plus this row). Below the retail
@@ -3263,6 +3257,15 @@ label.zh_hans = "专属被动技能"
 label.zh_hant = "專屬被動技能"
 default = 1
 restart = true
+help.en = "On: every player has his own passive skill, shown on his card, in both teams. Off: no own passives, as in the game."
+help.es = "Activado: cada jugador tiene su propia habilidad pasiva, que se ve en su carta, en ambos equipos. Desactivado: sin pasivas propias, como en el juego."
+help.fr = "Activé : chaque joueur a sa propre compétence passive, visible sur sa carte, dans les deux équipes. Désactivé : aucune, comme dans le jeu."
+help.de = "An: Jeder Spieler hat seine eigene passive Fähigkeit, auf seiner Karte, in beiden Teams. Aus: keine, wie im Spiel."
+help.it = "Attivo: ogni giocatore ha la sua abilità passiva, visibile sulla carta, in entrambe le squadre. Disattivo: nessuna, come nel gioco."
+help.pt = "Ativado: cada jogador tem a sua própria Jogada Passiva, visível na carta, nos dois times. Desativado: nenhuma, como no jogo."
+help.ja = "オン：両チームの選手それぞれに固有のパッシブがあり、カードに表示される。オフ：ゲーム通り固有パッシブなし。"
+help.zh_hans = "开启：双方每名球员都有自己的被动技能，显示在卡片上。关闭：与原版相同，没有专属被动技能。"
+help.zh_hant = "開啟：雙方每名球員都有自己的被動技能，顯示在卡片上。關閉：與原版相同，沒有專屬被動技能。"
 
 # The substitutes' own passives at half their effect (Content/Characters/Passives/bench_passives.toml, owner 2026-12-03); read
 # at each match start. With «Own passives» off there is no own passive, so it changes nothing.
@@ -3301,7 +3304,7 @@ caps = ["own_total"]
 # VictoryRoadDeluxe.SpiritPassives): the same section, texts, default and place in the Mods screen as the row the part made.
 [[add]]
 id = "spirit_passives"
-category_key = "mod_options.category_spirits"
+category_key = "mod_options.category_techniques"
 kind = "toggle"
 label.en = "Spirit passives"
 label.es = "Pasivas de espíritu"
@@ -3314,6 +3317,15 @@ label.zh_hans = "化身被动技能"
 label.zh_hant = "化身被動技能"
 default = 1
 restart = true
+help.en = "On: each keshin carries a passive skill while it is summoned without armour, in both teams. Off: none, as in the game."
+help.es = "Activado: cada keshin lleva una habilidad pasiva mientras está invocado sin armadura, en ambos equipos. Desactivado: ninguna, como en el juego."
+help.fr = "Activé : chaque keshin porte une compétence passive tant qu'il est invoqué sans armure, dans les deux équipes. Désactivé : aucune."
+help.de = "An: Jedes Keshin hat eine passive Fähigkeit, solange es ohne Rüstung beschworen ist, in beiden Teams. Aus: keine, wie im Spiel."
+help.it = "Attivo: ogni keshin ha un'abilità passiva finché è evocato senza armatura, in entrambe le squadre. Disattivo: nessuna, come nel gioco."
+help.pt = "Ativado: cada keshin tem uma Jogada Passiva enquanto está invocado sem armadura, nos dois times. Desativado: nenhuma, como no jogo."
+help.ja = "オン：両チームの化身がアームドなしで出ている間、パッシブを持つ。オフ：ゲーム通りなし。"
+help.zh_hans = "开启：双方的化身在未武装召唤期间带有被动技能。关闭：与原版相同，没有。"
+help.zh_hant = "開啟：雙方的化身在未武裝召喚期間帶有被動技能。關閉：與原版相同，沒有。"
 
 # The rows and settings of GoalkeeperBarrier.
 # Goalkeeper Barrier: its settings (read by scripts\goalkeeper_barrier.lua at the start; restart the game after a change).
@@ -3906,8 +3918,8 @@ MaxTechniques = true
 # The match ranks of the chain tiles and of the Deluxe battle rows (Ranked). Multiplier: what the rank multiplies a
 # won Deluxe battle's Passion and Friendship Points by (their drops ask for it: rank_multiplier; below B x1), on top of
 # the difficulty multiplier and Passion+. Z and Omega are given on the Deluxe battle rows only (Contexts).
-# Omega: 20 goals while the rival AI difficulty (row rival_difficulty, switch legendary_ai) is World class (3)
-# or above; 20 goals on a lower difficulty, or while Legendary AI does not act, are a Z.
+# Omega: 20 goals while the rival AI difficulty (row rival_difficulty, its own live switch) is World class (3)
+# or above; 20 goals on a lower difficulty, at «Original», or while the row does not act in the match, are a Z.
 [defaults.match_rank.MatchRank.Omega]
 Order = 5
 Contexts = ["route"]
@@ -4004,10 +4016,11 @@ photo_library = 999
 [defaults.fourth_tactic]
 when_option = "fourth_tactic"
 
-# ================================================================ Legendary AI (Features/MatchAi/, the row legendary_ai)
-# The levels' AI was removed on 2026-12-07 (owner: «la voy a empezar de 0»): Novice to Hell play the game's own AI.
+# ================================================================ Legendary AI (Features/MatchAi/, switched by the row rival_difficulty)
 # «Destin Must Lose» (row value 5) plays the Legendary AI of 2026-11-05 («Hell» of that day; owner 2026-12-07), ported
 # faithfully: Features/MatchAi/destin_must_lose.toml and destin_must_lose_rules.toml read [config.destin_must_lose] below.
+# Since 2026-12-08 (owner) Novice to Hell play the same AI scaled down ([config.destin_must_lose_levels]); the rules
+# file stays at Destin Must Lose only.
 # Plug points and the mapping old -> new: docs/plans/difficulty-rebuild.md.
 
 # The rival's power charge / power block foul chance x this (Features/MatchAi/rival_power_action_foul.toml): the game's
@@ -4016,11 +4029,306 @@ when_option = "fourth_tactic"
 mult = 0.3333
 
 # ------------------------------------------------------------------------------------------------ Destin Must Lose = the Legendary AI of 2026-11-05
-# The levels of Features/MatchAi/destin_must_lose.toml (docs/framework/match-ai.md section 2b): six levels, built only
-# from play_from up, so the levels below play the game's own AI (no profile, no class).
+# The levels of Features/MatchAi/destin_must_lose.toml (docs/framework/match-ai.md section 2b): six levels, Novice to
+# Destin Must Lose, every one this AI (owner 2026-12-08: each step a little weaker, Novice still above the game's AI).
+# A value named in `from` below = start + factor x (its Destin Must Lose value - start); start = the game's value
+# ("retail": the knob catalogue's; the class rates: the game's level 8 class), or for the AI's own levers a weaker
+# amount (x0.3) or a slower time (x3); `{ values = [...] }` = one value per level. Every other value is the Destin
+# Must Lose value at every level. Every level plays the class DestinMustLoseClass (the game's level 8 class). Table:
+# docs/plans/difficulty-rebuild.md «Levels from Destin Must Lose down to Novice».
 [config.destin_must_lose_levels]
-factors = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
-play_from = 6
+factors = [0.15, 0.32, 0.49, 0.66, 0.83, 1.0]
+play_from = 1
+
+[config.destin_must_lose_levels.from.destin_must_lose.auras]
+decide_s = 1.5
+keeper_priority = 0.255
+free_slot_wait_s = 6.0
+carrier_free_slot_chance = 0.12
+summon_later_s = 60.0
+armour_delay_s = 24.0
+
+[config.destin_must_lose_levels.from.destin_must_lose.focus_duel]
+attack_read_react_s = 0.15
+
+[config.destin_must_lose_levels.from.destin_must_lose.charge]
+chance_per_opponent = 0.15
+slide_steal_chance = 0.225
+
+[config.destin_must_lose_levels.from.destin_must_lose.slide_dodge]
+chance = { values = [0.35, 0.48, 0.61, 0.74, 0.87, 1.0] }
+
+[config.destin_must_lose_levels.from.destin_must_lose.skill_moves]
+rate = { values = [0.25, 0.4, 0.55, 0.7, 0.85, 1.0] }
+react_s = { values = [0.8, 0.7, 0.6, 0.5, 0.4, 0.3] }
+every_s = { values = [12, 10.4, 8.8, 7.2, 5.6, 4.0] }
+
+[config.destin_must_lose_levels.from.destin_must_lose.press]
+lane_cut_receivers = 0.9
+forwards = 0.3
+midfielders = 0.3
+defenders = 0.3
+max = 0.9
+speed_mult = 0.345
+
+[config.destin_must_lose_levels.from.destin_must_lose.offside_trap]
+defenders = 1.2
+reaction_s = 0.9
+cooldown_s = 7.5
+
+[config.destin_must_lose_levels.from.destin_must_lose.low_block]
+press = 0.6
+recover_mult = 0.375
+max_markers = 3.0
+mark_forwards = 0.3
+
+[config.destin_must_lose_levels.from.destin_must_lose.box_line]
+keeper_pair = 0.6
+pair_gap_m = 0.45
+
+[config.destin_must_lose_levels.from.destin_must_lose.shot_chain_read]
+blockers = 0.6
+
+[config.destin_must_lose_levels.from.destin_must_lose.pass_read]
+players = 0.6
+reaction_s = 1.0
+sprint = 0.3
+defenders = 0.3
+midfielders = 0.3
+forwards = 0.0
+
+[config.destin_must_lose_levels.from.destin_must_lose.through_ball_cover]
+chasers = 0.6
+
+[config.destin_must_lose_levels.from.destin_must_lose.behind_line]
+walls = 0.6
+again_after_s = 4.5
+middle_max_rate = 0.15
+sprint = 0.3
+
+[config.destin_must_lose_levels.from.destin_must_lose.man_marking]
+defenders = 0.3
+midfielders = 0.6
+forwards = 0.9
+fill = 0.3
+distance_weight = 0.3
+advantage_weight = 4.5
+
+[config.destin_must_lose_levels.from.destin_must_lose.counter]
+runners = 0.9
+sprint = 0.3
+outlets = 0.3
+
+[config.destin_must_lose_levels.from.destin_must_lose.shoot_zone]
+shoot_now_replan_s = 0.3
+wall_guards_extra = 0.6
+
+[config.destin_must_lose_levels.from.destin_must_lose.moves]
+best_move_chance = 0.3
+move_cost_weight = 0.15
+
+[config.destin_must_lose_levels.from.destin_must_lose.stamina]
+sprint_above = 0.105
+sprint_below = 0.06
+sprint_rate = 0.3
+sprint_attack_rate = 0.3
+sprint_calm_after_s = 1.0
+sprint_calm_mult = 0.3
+sprint_calm_support_mult = 0.3
+element_substitute_max = 0.6
+
+[config.destin_must_lose_levels.from.destin_must_lose.team]
+strategy_level = 2.7
+
+[config.destin_must_lose_levels.from.destin_must_lose.furor]
+no_waste_half_max = 0.6
+
+[config.destin_must_lose_levels.from.destin_must_lose.retail_ai.class_rates]
+passEnableRate = 0.6
+slidingEnableRate = 0.8
+normalDashEnableRate = 0.2
+attackDashEnableRate = 0.0
+allCourtJustAvoidRate = 1.0
+focusCatchActInterval = 1.0
+focusCatchActRate = 10.0
+focusKeepDistanceDribbleRate = 0.7
+focusAtkSkillRate = 0.7
+focusDefSkillRate = 0.5
+focusAtkOpponentSkillRate = 0.9
+focusDefOpponentSkillRate = 0.9
+focusAtkImmediateSkillRate = 0.1
+focusDefImmediateSkillRate = 0.1
+focusActionIntervalA = 0.2
+focusActionIntervalB = 0.2
+focusActionIntervalC = 3.0
+focusBreakThroughDisableTime = 0.15
+focusBreakThroughEscapeRate = 1.0
+focusPassEnableRate = 1.0
+focusPowerChargeUseRate = 0.85
+focusPowerBlockUseRate = 0.85
+zoneKeeperSkillRateVsNormal = 0.55
+zoneShootBlockSkillRate = 1.0
+zoneShootChainUseRate = 0.3
+zoneShootSkillRate = 0.9
+zoneShootDisableTime = 2.0
+zonePassEnableRate = 1.0
+directFreeKickSkillRate = 1.0
+spTacticsUseRate = 0.7
+suTacticsUseRate = 0.5
+scrambleJustRate = 1.0
+auraSkillRate = 0.95
+
+[config.destin_must_lose_levels.from.destin_must_lose.retail_ai.rival_rates]
+focusFramePerfectReactRate = 100.0
+zoneKeeperSkillRateVsSkill = 0.95
+keepTention = 0.0
+
+[config.destin_must_lose_levels.from.destin_must_lose.retail_ai.globals]
+defaultWaitTimeMax = "retail"
+fCharaTacticsUpdateIntervalTime = "retail"
+fCharaTacticsUpdateMoreNumMax = "retail"
+charaTacticsDelayTime = "retail"
+charaTacticsDelayFluctuationTime = "retail"
+skillBattleWinPercent0_HighPowerRatio = "retail"
+skillBattleWinPercent1_HighPowerRatio = "retail"
+skillBattleWinPercent2_HighPowerRatio = "retail"
+fCharaTacticsStateChangeUpdateTime = "retail"
+fCharaTacticsResetIntervalTime = "retail"
+teamStrategyUpdateInterval = "retail"
+teamTacticsUpdateInterval = "retail"
+passLotteryIntervalMin = "retail"
+passLotteryIntervalMax = "retail"
+fAutoPassIntervalTime = "retail"
+gkAutoPassTime = "retail"
+dashLineDashLotteryIntervalMin = "retail"
+dashLineDashLotteryIntervalMax = "retail"
+slidingLotteryIntervalMin = "retail"
+slidingLotteryIntervalMax = "retail"
+spTacticsAutoUseIntervalMin = "retail"
+spTacticsAutoUseIntervalMax = "retail"
+suTacticsAutoUseIntervalMin = "retail"
+suTacticsAutoUseIntervalMax = "retail"
+auraSkillAutoUseIntervalMin = "retail"
+auraSkillAutoUseIntervalMax = "retail"
+autoRunFocusBtlProbabilityMax = "retail"
+autoRunFocusBtlIntervalMin = "retail"
+autoRunFocusBtlIntervalMax = "retail"
+autoRunFocusBtlLotIntervalTime = "retail"
+autoRunZoneProbabilityMax = "retail"
+autoRunZoneIntervalMin = "retail"
+autoRunZoneIntervalMax = "retail"
+autoRunZoneLotIntervalTime = "retail"
+autoRunShootProbabilityMin = "retail"
+autoRunShootProbabilityMax = "retail"
+autoRunShootIntervalMin = "retail"
+autoRunShootIntervalMax = "retail"
+uPressCharaNumMax = "retail"
+uNoStopPressCharaNumMax = "retail"
+tacticsPassEvaluationSuccessRateWeight = "retail"
+tacticsPassEvaluationPhaseEvaluationWeight = "retail"
+tacticsDribbleEvaluationSuccessRateWeight = "retail"
+tacticsDribbleEvaluationPhaseEvaluationWeight = "retail"
+passNearEnemyNumSuccessRateRatio = "retail"
+passWeightBackPasss = "retail"
+passDisableBackPassPosRateZ = "retail"
+passPotentialFromOpp = "retail"
+passPotentialToGoal = "retail"
+charaSpeedStrengthMin = "retail"
+focusOpponentSkillDelayMinTimeRate = "retail"
+focusOpponentSkillDelayAddTimeRate = "retail"
+markCheckNearDist = "retail"
+pressCheckNearLen = "retail"
+eventMoveSpeedStrength_Mark = "retail"
+eventMoveSpeedStrength_PressBall = "retail"
+eventMoveSpeedStrength_PressChara = "retail"
+eventMoveSpeedStrength_LineMove = "retail"
+pressTimeLimit = "retail"
+changePossessionContinueTime = "retail"
+passFarDistBase = "retail"
+passFarDistMax = "retail"
+passExpectetdFarDistMax = "retail"
+passTrgDirDistExpectedRateRatio = "retail"
+throuthPassTargetLengthAdjustRate = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.retail_ai.field_range]
+canDefenseActionLen2_mult = 0.075
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_received_pass_within]
+uPressCharaNumMax = "retail"
+uNoStopPressCharaNumMax = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_ball_owner_stamina_below]
+uPressCharaNumMax = "retail"
+uNoStopPressCharaNumMax = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_keeper_bar_above]
+autoRunShootProbabilityMax = "retail"
+autoRunShootIntervalMax = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_dribbles_often]
+uPressCharaNumMax = "retail"
+slidingEnableRate = 0.8
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_passes_often]
+uNoStopPressCharaNumMax = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_duel_side_bias_above]
+focusDefImmediateSkillRate = 0.1
+focusPowerBlockUseRate = 0.85
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_duel_pass_out_above]
+focusDefImmediateSkillRate = 0.1
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.own_lost_ball_within]
+uPressCharaNumMax = "retail"
+uNoStopPressCharaNumMax = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.own_possession_under]
+passPotentialToGoal = "retail"
+passWeightBackPasss = "retail"
+passFarDistBase = "retail"
+passFarDistMax = "retail"
+passExpectetdFarDistMax = "retail"
+passTrgDirDistExpectedRateRatio = "retail"
+throuthPassTargetLengthAdjustRate = "retail"
+positioningOffenseDirPosOffsetDist = "retail"
+offensePosOffsetDistRateOffense = "retail"
+dashLineDashLotteryIntervalMin = "retail"
+dashLineDashLotteryIntervalMax = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.own_possession_over]
+passPotentialToGoal = "retail"
+passPotentialFromOpp = "retail"
+passWeightBackPasss = "retail"
+passDisableBackPassPosRateZ = "retail"
+tacticsDribbleEvaluationPhaseEvaluationWeight = "retail"
+dashLineDashLotteryIntervalMin = "retail"
+dashLineDashLotteryIntervalMax = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_line_over]
+passPotentialToGoal = "retail"
+passFarDistBase = "retail"
+passFarDistMax = "retail"
+passExpectetdFarDistMax = "retail"
+throuthPassTargetLengthAdjustRate = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.own_carrier_pressed_within]
+passLotteryIntervalMin = "retail"
+passLotteryIntervalMax = "retail"
+fAutoPassIntervalTime = "retail"
+defaultWaitTimeMax = "retail"
+tacticsPassEvaluationSuccessRateWeight = "retail"
+passNearEnemyNumSuccessRateRatio = "retail"
+passEnableRate = 0.6
+normalDashEnableRate = 0.2
+attackDashEnableRate = 0.0
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.opponent_carrier_behind_line]
+uPressCharaNumMax = "retail"
+uNoStopPressCharaNumMax = "retail"
+
+[config.destin_must_lose_levels.from.destin_must_lose.situations.own_zone]
+keepTention = 0.0
 
 # The values of 2026-11-05 (scratch repository commit 1054bdc9f3, LegendaryAI 2.19 config.toml), every one as it was.
 # «it» / «its» = the rival (the CPU team); «you» / «your» = your team. Each comment: what, units, range; the value is the
@@ -4105,6 +4413,32 @@ block_after_contact_s = 1.5
 # a sliding tackle that reaches a charging ball carrier takes the ball at this chance, once per slide, for both teams;
 # otherwise the charge goes on as usual (0..1); default 0.75
 slide_steal_chance = 0.75
+# 1 = a charging ball carrier still dodges your slides (the slide dodge below decides); 0 = he never does (0 / 1);
+# default 1 (owner 2026-12-08: it always dodges your plain slides)
+dodge_slides = 1
+
+# ------------------------------------------------------------------------------------------------ the rival dodges your slides (owner 2026-12-08)
+[config.destin_must_lose.slide_dodge]
+# the chance its ball carrier dodges one plain sliding tackle of your team (a special move's slide is left to the game),
+# drawn once per slide (0..1); default 1 = every one
+chance = 1.0
+# a slide the game's own dodge roll skips is forced when the slider is this close to the carrier (m); the widest
+# slide distance of the earlier AI levels (SlideTackle slide_m 2.4-3.5); default 3.5
+near_m = 3.5
+
+# ------------------------------------------------------------------------------------------------ the rival's skill moves (owner 2026-12-08)
+[config.destin_must_lose.skill_moves]
+# its ball carrier tries a skill move when one of your players comes within the moves' reach ([config.skill_moves]
+# reach_m, 2 m: under pressure), only a move whose duel it wins and whose tension it has
+# the chance it tries, once per approach (0..1); default 1
+rate = 1.0
+# how long after your player came in reach it tries (s); default 0.3
+react_s = 0.3
+# at least this long between two of its moves (s); default 4
+every_s = 4.0
+# the moves it may do: the four that are the game's real skills (Elástico rho10060, Caño rho10040, Taconazo rho10030,
+# Amago y esprint rho10050); keys of Features/SkillMoves/skill_moves.toml
+moves = ["elastico", "nutmeg", "heel_lift", "feint_dash"]
 
 [config.destin_must_lose.press]
 # when you press pass, your players nearest to the passer counted as receivers (players); default 3
@@ -4564,6 +4898,11 @@ fCharaTacticsUpdateMoreNumMax = 11
 charaTacticsDelayTime = 0.0
 # random extra reaction delay (seconds) (0..5); default 0.0
 charaTacticsDelayFluctuationTime = 0.0
+# focus duel win table rows, stronger / weaker power ratio up to which the stronger side gets the row's chance
+# (-1..100; -1 skips the row; past every row the stronger side always wins); retail 1.2 / 1.5 / -1. All -1: no dice
+skillBattleWinPercent0_HighPowerRatio = -1.0
+skillBattleWinPercent1_HighPowerRatio = -1.0
+skillBattleWinPercent2_HighPowerRatio = -1.0
 # seconds a player re-plans at once after a state change (0..5); default 0.5
 fCharaTacticsStateChangeUpdateTime = 0.5
 # seconds before a player's tactic is reset (0..30); default 1.0
@@ -4829,6 +5168,9 @@ posOffsetRateDF = 0.1
 [config.destin_must_lose.situations.opponent_line_over]
 # the situation: the side holds the ball and the other side's deepest outfield player stands at least Value metres in front of its own goal line (a high line: space behind it) (0..120); default 30.0
 value = 30.0
+# once on, off only below Value - exit_margin m, and on at least min_on_s seconds (no flip per pass: owner log 2026-12-08)
+exit_margin = 5.0
+min_on_s = 1.5
 # pass target value toward the goal (0..100000); default 15000
 passPotentialToGoal = 15000
 # pass length (m) from which the pass success starts to drop (0..100); default 18
@@ -4841,10 +5183,13 @@ passExpectetdFarDistMax = 40
 throuthPassTargetLengthAdjustRate = 3.0
 
 # ------------------------------------------------------------------------------------------------ situation own_carrier_pressed_within
-# A situation of the rival (the side holds the ball in play and an outfield player of the other side stands within Value metres of its carrier (a player with an AI move order, such as a press order, counts at half his distance); it holds until nobody is within 1.5 x Value. Checked every frame: the layer switches at once (a fast release under pressure)): while it holds, these values replace the ones above.
+# A situation of the rival (the side holds the ball in play and an outfield player of the other side stands within Value metres of its carrier (his real distance, whatever order he runs); once on it holds until nobody is within Value + exit_margin. Checked every frame: the layer switches at once (a fast release under pressure)): while it holds, these values replace the ones above.
 [config.destin_must_lose.situations.own_carrier_pressed_within]
-# the situation: the side holds the ball in play and an outfield player of the other side stands within Value metres of its carrier (a player with an AI move order, such as a press order, counts at half his distance); it holds until nobody is within 1.5 x Value. Checked every frame: the layer switches at once (a fast release under pressure) (0..30); default 4.5
+# the situation: the side holds the ball in play and an outfield player of the other side stands within Value metres of its carrier (his real distance, whatever order he runs); once on it holds until nobody is within Value + exit_margin. Checked every frame: the layer switches at once (a fast release under pressure) (0..30); default 4.5
 value = 4.5
+# once on, off only when nobody is within Value + exit_margin m (4.5 + 2.25 = the old 1.5 x), and on at least min_on_s seconds
+exit_margin = 2.25
+min_on_s = 1.5
 # seconds between pass decisions (shortest) (0..10); default 0.0
 passLotteryIntervalMin = 0.0
 # seconds between pass decisions (longest) (0..10); default 0.02
@@ -4877,35 +5222,6 @@ uNoStopPressCharaNumMax = 0
 [config.destin_must_lose.situations.own_zone]
 # tension it keeps after a move (a move that would drop below is skipped) (0..300); default 0.0
 keepTention = 0.0
-
-# Power-bar shot (Features/PowerShot/power_shot.toml, row «Tiro con barra»; docs/framework/power-shot.md).
-[config.power_shot]
-# the second Y press comes within this time after the tap's release (s); the tap is a Y let go within hold_s
-double_tap_s = 0.25
-# the second press held this long opens the bar (s); the bar shoots by itself after max_s
-hold_s = 0.15
-max_s = 3.0
-# the Shot stat range: at stat_low the fastest cursor and narrowest green, at stat_high the slowest and widest
-stat_low = 60.0
-stat_high = 220.0
-# one sweep of the cursor (s) and the green's share of the bar, at stat_low and at stat_high
-period_low_s = 0.9
-period_high_s = 1.6
-strong_low = 0.12
-strong_high = 0.30
-# the left stick below this length aims at the centre
-aim_dead = 0.35
-# the goal mouth (m): half its width, the bar's height; a post aim lands post_inset_m inside the post, at aim_height_m
-goal_half_m = 3.6
-bar_m = 2.4
-post_inset_m = 0.6
-aim_height_m = 1.0
-# a speed or power the shot did not use is dropped after this time (s)
-shot_window_s = 3.0
-# per zone: the ball's speed and the keeper fight's power (x the game's); wild: the miss off the frame (m)
-weak = { speed = 0.75, power = 0.8 }
-strong = { speed = 1.25, power = 1.3 }
-wild = { speed = 1.4, power = 1.2, miss_m = 1.5 }
 
 # Match points by difficulty (Features/MatchAi/match_points_by_difficulty.toml): every Friendship Points and Passion Points row of
 # a match counts the multiplier of the level «Difficulty» holds, keyed by the level's own value name (options row above,
@@ -5561,7 +5877,8 @@ save = true
 
 [config.career.board_meter]
 # screen x (1920 frame) of the hub header's board block (crest, club name, confidence bar, star): the header bar's centre
-# (compact mainmenu90_01 `_pos_atc_stadium01`, x 960). Clear of the title on the left (`_text_sub_title02` ends at x 337)
+# (compact mainmenu90_01 `_pos_atc_stadium01`, x 960). Clear of the title on the left (`_text_sub_title02` ends at x 337,
+# at x 420 beside the main icon)
 # and of the shortcut row, right-aligned at x 1892 (it reaches the block past 8 shortcuts).
 centre_x = 960
 zones = [

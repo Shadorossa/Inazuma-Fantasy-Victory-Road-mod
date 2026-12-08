@@ -236,7 +236,7 @@ local scene = {quad = {}, text = {}, card = {}}   -- what every free instance / 
 local card_ready = {}
 local flip = nil          -- page turn in progress {frame, dir, target, sel}
 local ready = false
-local open_guard = VRFW.key_repeat.wait(20)   -- 20 frames at 60 fps of real time (reset in OnInit)
+local open_guard              -- made by OnInit (VRFW.key_repeat.wait: VRFW is built after the chunk)
 local closing = false
 local emb_pending = {}
 

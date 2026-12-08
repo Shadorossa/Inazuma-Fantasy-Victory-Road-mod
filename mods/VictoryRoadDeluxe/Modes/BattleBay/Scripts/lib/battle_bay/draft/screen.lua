@@ -42,10 +42,20 @@ local PACK_RARITY_MAX = 12
 local PACK_CAPTIONS = { "player" }
 local SWATCH_PREFIX = "victoryroaddeluxe_battle_bay_draft_pack_"
 local SIDE = nil
--- [config.draft.side]: the kit unit and the tactic plates left of the pitch (screen_loadout.lua)
+-- [config.draft.side]: the left panel of the Draft screen (screen_loadout.lua), in two parts (an answer's values are
+-- capped): 0 the kit unit and the tactic plates, 1 the panel, its section headers, lines and bands, the bench / managers
+-- headers and the pitch labels.
 local SIDE_KEYS = {
-  { "kit_x", 270 }, { "kit_y", 215 }, { "kit_scale", 1.0 }, { "kit_name_y", 382 }, { "tactics_x", 290 },
-  { "tactics_y", 560 }, { "tactics_dy", 86 }, { "tactics_scale", 0.62 }, { "header_x", 110 }, { "header_y", 470 },
+  [0] = {
+    { "kit_x", 86 }, { "kit_y", 206 }, { "kit_scale", 1.0 }, { "kit_name_y", 206 }, { "tactics_x", 232 },
+    { "tactics_y", 507 }, { "tactics_dy", 88 }, { "tactics_scale", 0.873 }, { "header_x", 38 }, { "header_y", 431 },
+  },
+  {
+    { "panel_w", 460 }, { "panel_top", 70 }, { "panel_bottom", 990 }, { "line_x1", 432 }, { "line_dy", 20 },
+    { "band_x0", 23 }, { "band_x1", 442 }, { "kit_header_y", 124 }, { "kit_band_h", 100 }, { "kit_name_x", 154 },
+    { "form_header_y", 296 }, { "form_band_y", 359 }, { "form_band_h", 62 }, { "form_name_x", 46 },
+    { "staff_header_dy", 80 }, { "label_dy", 66 }, { "label_h", 29 },
+  },
 }
 
 -- The table of config section `section` ({} when it has none).
@@ -123,17 +133,22 @@ function VictoryRoadDeluxe.BattleBayDraftPack(part)
   return true, table.unpack(values)
 end
 
--- -> ok, the kit unit's and the tactic plates' layout ([config.draft.side]), asked once per menu by the graft
-function VictoryRoadDeluxe.BattleBayDraftSide()
-  if not SIDE then
-    local ok, out = pcall(numbers, "draft.side", SIDE_KEYS, {})
+-- (part 0 / 1) -> ok, the values of that part of the left panel's layout ([config.draft.side]), asked once per menu
+function VictoryRoadDeluxe.BattleBayDraftSide(part)
+  part = Shared.int(part, 0)
+  if not SIDE_KEYS[part] then
+    return false
+  end
+  SIDE = SIDE or {}
+  if not SIDE[part] then
+    local ok, out = pcall(numbers, "draft.side", SIDE_KEYS[part], {})
     if not ok then
       err("[draft.side] unreadable: " .. tostring(out))
       return false
     end
-    SIDE = out
+    SIDE[part] = out
   end
-  return true, table.unpack(SIDE)
+  return true, table.unpack(SIDE[part])
 end
 
 -- how the starters' cards fit the Draft's pitch ([config.draft.pitch]), asked once per menu by the graft

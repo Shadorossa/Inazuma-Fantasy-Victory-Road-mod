@@ -15,7 +15,7 @@ game = "BattleBay.EnjoyMenuCtorVtable"
 kind = "vtable"
 needs = ["BattleBayGridMenu", "BattleBayGridSlot"]
 
-# The game's own Decide (menu, layer hash pointer, slot): the Campaign start without the difficulty window calls it.
+# The game's own Decide (menu, layer hash pointer, slot): the Draft's tile decide calls it (Scripts\battle_bay_draft.lua).
 [[VRFW.Function]]
 name = "BattleBay.EnjoyMenuDecide"
 game = "BattleBay.EnjoyMenuDecide"
@@ -72,15 +72,11 @@ game = "Session"
 
 # ------------------------------------------------------------------------------------------------ commands
 
-# -> the difficulty index (0-3) an active mod owns, -1 = none (the player picks it in the difficulty window).
+# -> true when the Campaign started on the last decided Campaign grid without the game's difficulty window (its start
+# button decided through the grid's own Decide), false when nothing started.
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_OWNED"
-handler = "VictoryRoadDeluxe.BattleBayOwnedDifficulty"
-
-# -> true when the Campaign started without the difficulty window, false when nothing started.
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_START"
-handler = "VictoryRoadDeluxe.BattleBayStartWithoutDifficulty"
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_CAMPAIGN_START"
+handler = "VictoryRoadDeluxe.BattleBayCampaignStart"
 needs = ["BattleBay.EnjoyMenuDecide", "BattleBay.FindChildByHash", "battle_bay_enjoy_table", "battle_bay_session", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "BattleBayGridMenu", "BattleBayGridSlot", "BattleBayGridChild", "BattleBaySession"]
 
 # ------------------------------------------------------------------------------------------------ match requests

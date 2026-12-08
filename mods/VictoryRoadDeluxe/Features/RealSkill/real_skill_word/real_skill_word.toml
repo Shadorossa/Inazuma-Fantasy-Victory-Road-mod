@@ -1,0 +1,100 @@
+type = "VRFW.Game.SpriteRedirect"
+# The real skill card's word, a word sprite of the retail action plates' kind (owner 2026-12-08: «Skill» in the look of
+# «Pase» / «Paso lateral»): 148 x 56, white, bold, italic, centred, like gtxt_cmd09, over a faded silhouette baked into
+# each picture as the retail words carry theirs (owner 2026-12-08: the retail dodge figure of gtxt_cmd21 in «Pase»'s icon
+# colour, at its retail place). The plate's word slot gtxt_cmd01 of soccer08_08 takes it (graft
+# victoryroaddeluxe_real_skill_button), so the game asks it from the retail atlas; it is served from this own atlas. The
+# PNGs are drawn from the text row real_skill_button (Features/RealSkill/menu_text.toml) by the scratch repo's
+# research/scripts/vrd_action_plate_word_build.py with the recipe research/mods/VictoryRoadDeluxe/real_skill_word/recipe.toml
+# (icon, colour, opacity, place): draw them again after a change of either. es = en («Skill»).
+schema = 1
+
+[[add]]
+id = "real_skill_soccer08_08"
+atlas = "#/menu/00_soccer/soccer08/soccer08_08/<LG>/soccer08_08.g4tx"
+own_atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+sprites = [
+    "victoryroaddeluxe_gtxt_real_skill01",
+]
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "real_skill_soccer08_08"
+size = [148, 56]
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "victoryroaddeluxe_gtxt_real_skill01"
+texture = "real_skill_soccer08_08"
+x = 0
+y = 0
+png = "ja/victoryroaddeluxe_gtxt_real_skill01.png"
+lang = ""
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "victoryroaddeluxe_gtxt_real_skill01"
+texture = "real_skill_soccer08_08"
+x = 0
+y = 0
+png = "en/victoryroaddeluxe_gtxt_real_skill01.png"
+lang = ["en", "es"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "victoryroaddeluxe_gtxt_real_skill01"
+texture = "real_skill_soccer08_08"
+x = 0
+y = 0
+png = "fr/victoryroaddeluxe_gtxt_real_skill01.png"
+lang = "fr"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "victoryroaddeluxe_gtxt_real_skill01"
+texture = "real_skill_soccer08_08"
+x = 0
+y = 0
+png = "de/victoryroaddeluxe_gtxt_real_skill01.png"
+lang = "de"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "victoryroaddeluxe_gtxt_real_skill01"
+texture = "real_skill_soccer08_08"
+x = 0
+y = 0
+png = "it/victoryroaddeluxe_gtxt_real_skill01.png"
+lang = "it"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "victoryroaddeluxe_gtxt_real_skill01"
+texture = "real_skill_soccer08_08"
+x = 0
+y = 0
+png = "pt/victoryroaddeluxe_gtxt_real_skill01.png"
+lang = "pt"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "victoryroaddeluxe_gtxt_real_skill01"
+texture = "real_skill_soccer08_08"
+x = 0
+y = 0
+png = "zh_hans/victoryroaddeluxe_gtxt_real_skill01.png"
+lang = "zh_hans"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/00_soccer/real_skill_own/<LG>/real_skill_soccer08_08.g4tx"
+id = "victoryroaddeluxe_gtxt_real_skill01"
+texture = "real_skill_soccer08_08"
+x = 0
+y = 0
+png = "zh_hant/victoryroaddeluxe_gtxt_real_skill01.png"
+lang = "zh_hant"

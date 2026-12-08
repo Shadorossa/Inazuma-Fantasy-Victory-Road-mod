@@ -1,0 +1,349 @@
+type = "VictoryRoadDeluxe.SuperVictoryRoad"
+read_order = "SuperVictoryRoad"
+# Super Victory Road's first level, «Post-game» (owner 2026-11-30, docs/plans/mods/victoryroaddeluxe-super-victory-road.md):
+# the eleven teams one by one, weakest first (the strength the game data gives: the mean own stat total of each team's
+# starters, Scripts/super_victory_road.lua), each played as its strongest version, then the boss «Selección Post-game»
+# (the best players of every version of the eleven). The matches are the tiles of the chain board
+# VictoryRoadDeluxe.svr_postgame (Teams/postgame.toml: level 200, the squad rule). The difficulties, the coming levels
+# and the missions' Challenge tokens are below; the token amounts add up to 160, four Skin Tokens at 40 (owner 2026-11-30).
+schema = 1
+
+[[add]]
+id = "postgame"
+order = 10
+title = "VictoryRoadDeluxe.SuperVictoryRoad.PostgameTitle"
+name = "VictoryRoadDeluxe.SuperVictoryRoad.PostgameName"
+chain = "VictoryRoadDeluxe.svr_postgame"
+boss_tile = "boss"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# The level «Post-game»: its tab and its long name.
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.PostgameTitle"
+text.en = "Post-game"
+text.es = "Post-game"
+text.fr = "Après-jeu"
+text.de = "Post-Game"
+text.it = "Post-game"
+text.pt = "Pós-jogo"
+text.ja = "ポストゲーム"
+text.zh_hans = "通关后"
+text.zh_hant = "通關後"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.PostgameName"
+text.en = "Post-game: the teams of the end"
+text.es = "Post-game: los equipos del final"
+text.fr = "Après-jeu : les équipes de la fin"
+text.de = "Post-Game: die Teams des Finales"
+text.it = "Post-game: le squadre del finale"
+text.pt = "Pós-jogo: os times do final"
+text.ja = "ポストゲーム：最後に待つチーム"
+text.zh_hans = "通关后：最终的队伍"
+text.zh_hant = "通關後：最終的隊伍"
+
+# ---- the rivals: one per team, its tiles are the team's versions ------------------------------------------------------
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "ogre"
+name = "Ogre Academy"
+tiles = ["ogre", "ogre_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "prominence"
+name = "Prominence"
+tiles = ["prominence", "prominence_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "diamond_dust"
+name = "Diamond Dust (Polvo de Diamantes)"
+tiles = ["diamond_dust", "diamond_dust_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "sky_team"
+name = "Sky Team"
+tiles = ["sky_team", "sky_team_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "dark_team"
+name = "Dark Team"
+tiles = ["dark_team", "dark_team_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "eternal"
+name = "Luz Eterna"
+tiles = ["eternal", "eternal_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "ancient"
+name = "Oscuridad Ancestral"
+tiles = ["ancient", "ancient_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "moon_howl"
+name = "Aullido Lunar"
+tiles = ["moon_howl", "moon_howl_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "nosferatics"
+name = "Nosfanáticos"
+tiles = ["nosferatics", "nosferatics_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "big_bang"
+name = "Big Bang"
+tiles = ["big_bang", "big_bang_20"]
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Rival]]
+level = "postgame"
+id = "supernova"
+name = "Supernova"
+tiles = ["supernova", "supernova_20"]
+
+# ---- the missions (160 tokens in all: four Skin Tokens) ---------------------------------------------------------------------------------
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission]]
+level = "postgame"
+id = "clear_legend"
+order = 10
+kind = "clear"
+difficulty = "legend"
+text = "VictoryRoadDeluxe.SuperVictoryRoad.MissionClearLegend"
+tokens = 30
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionClearLegend"
+text.en = "Clear it on Legend"
+text.es = "Supéralo en Leyenda"
+text.fr = "Réussis-le en Légende"
+text.de = "Schaffe es auf Legende"
+text.it = "Superalo in Leggenda"
+text.pt = "Supere-o em Lenda"
+text.ja = "レジェンドでクリア"
+text.zh_hans = "以传说难度通关"
+text.zh_hant = "以傳說難度通關"
+
+# a Destino clear completes the Leyenda one too (its rank is higher)
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission]]
+level = "postgame"
+id = "clear_destiny"
+order = 20
+kind = "clear"
+difficulty = "destiny"
+text = "VictoryRoadDeluxe.SuperVictoryRoad.MissionClearDestiny"
+tokens = 60
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionClearDestiny"
+text.en = "Clear it on Destiny"
+text.es = "Supéralo en Destino"
+text.fr = "Réussis-le en Destin"
+text.de = "Schaffe es auf Schicksal"
+text.it = "Superalo in Destino"
+text.pt = "Supere-o em Destino"
+text.ja = "デスティニーでクリア"
+text.zh_hans = "以命运难度通关"
+text.zh_hant = "以命運難度通關"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission]]
+level = "postgame"
+id = "few_conceded"
+order = 30
+kind = "conceded_at_most"
+value = 3
+text = "VictoryRoadDeluxe.SuperVictoryRoad.MissionConceded"
+tokens = 25
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionConceded"
+text.en = "Clear it conceding {1} goals or fewer"
+text.es = "Supéralo encajando {1} goles o menos"
+text.fr = "Réussis-le en encaissant {1} buts ou moins"
+text.de = "Schaffe es mit höchstens {1} Gegentoren"
+text.it = "Superalo subendo {1} gol o meno"
+text.pt = "Supere-o sofrendo {1} gols ou menos"
+text.ja = "失点{1}以下でクリア"
+text.zh_hans = "失球不超过{1}个通关"
+text.zh_hant = "失球不超過{1}個通關"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission]]
+level = "postgame"
+id = "many_scored"
+order = 40
+kind = "scored_at_least"
+value = 36
+text = "VictoryRoadDeluxe.SuperVictoryRoad.MissionScored"
+tokens = 20
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionScored"
+text.en = "Clear it scoring {1} goals or more"
+text.es = "Supéralo marcando {1} goles o más"
+text.fr = "Réussis-le en marquant {1} buts ou plus"
+text.de = "Schaffe es mit mindestens {1} Toren"
+text.it = "Superalo segnando {1} gol o più"
+text.pt = "Supere-o marcando {1} gols ou mais"
+text.ja = "得点{1}以上でクリア"
+text.zh_hans = "进球不少于{1}个通关"
+text.zh_hant = "進球不少於{1}個通關"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission]]
+level = "postgame"
+id = "boss_by_three"
+order = 50
+kind = "boss_won_by"
+value = 3
+text = "VictoryRoadDeluxe.SuperVictoryRoad.MissionBoss"
+tokens = 25
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Mission.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionBoss"
+text.en = "Beat the boss by {1} goals or more"
+text.es = "Vence al jefe por {1} goles o más"
+text.fr = "Bats le boss de {1} buts ou plus"
+text.de = "Besiege den Boss mit {1} oder mehr Toren Vorsprung"
+text.it = "Batti il boss con {1} gol di scarto o più"
+text.pt = "Vença o chefe por {1} gols ou mais"
+text.ja = "ボスに{1}点差以上で勝利"
+text.zh_hans = "以{1}球或以上的差距击败首领"
+text.zh_hant = "以{1}球或以上的差距擊敗首領"
+
+# ---- the difficulties of every level (owner 2026-11-30) ---------------------------------------------------------------
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Difficulty]]
+id = "legend"
+order = 10
+rank = 1
+title = "VictoryRoadDeluxe.SuperVictoryRoad.Legend"
+hint = "VictoryRoadDeluxe.SuperVictoryRoad.HintLegend"
+friendly = "super_victory_road_legend"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Difficulty.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# The difficulties (owner 2026-11-30) and the line under each one's chip: what it changes (owner 2026-12-04).
+[[VictoryRoadDeluxe.SuperVictoryRoad.Difficulty.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Legend"
+text.en = "Legend"
+text.es = "Leyenda"
+text.fr = "Légende"
+text.de = "Legende"
+text.it = "Leggenda"
+text.pt = "Lenda"
+text.ja = "レジェンド"
+text.zh_hans = "传说"
+text.zh_hant = "傳說"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Difficulty.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.HintLegend"
+text.en = "Rival AI on Hell. Counts for the Legend missions."
+text.es = "IA rival en Infierno. Cuenta para las misiones de Leyenda."
+text.fr = "IA adverse en Enfer. Compte pour les missions Légende."
+text.de = "Gegner-KI auf Hölle. Zählt für die Legende-Missionen."
+text.it = "IA avversaria su Inferno. Vale per le missioni Leggenda."
+text.pt = "IA rival em Inferno. Conta para as missões de Lenda."
+text.ja = "相手AIは地獄。レジェンドのミッション対象。"
+text.zh_hans = "对手AI为地狱。计入传说任务。"
+text.zh_hant = "對手AI為地獄。計入傳說任務。"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Difficulty]]
+id = "destiny"
+order = 20
+rank = 2
+title = "VictoryRoadDeluxe.SuperVictoryRoad.Destiny"
+hint = "VictoryRoadDeluxe.SuperVictoryRoad.HintDestiny"
+friendly = "super_victory_road_destiny"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Difficulty.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Difficulty.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Destiny"
+text.en = "Destiny"
+text.es = "Destino"
+text.fr = "Destin"
+text.de = "Schicksal"
+text.it = "Destino"
+text.pt = "Destino"
+text.ja = "デスティニー"
+text.zh_hans = "命运"
+text.zh_hant = "命運"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Difficulty.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.HintDestiny"
+text.en = "Rival AI on Destin Must Lose, the hardest. Counts for every mission."
+text.es = "IA rival en Destin debe perder, la más difícil. Cuenta para todas las misiones."
+text.fr = "IA adverse en Destin doit perdre, la plus dure. Compte pour toutes les missions."
+text.de = "Gegner-KI auf Destin muss verlieren, die schwerste. Zählt für alle Missionen."
+text.it = "IA avversaria su Destin deve perdere, la più dura. Vale per tutte le missioni."
+text.pt = "IA rival em Destin tem de perder, a mais difícil. Conta para todas as missões."
+text.ja = "相手AIはデスティン・マスト・ルーズ（最難関）。全ミッション対象。"
+text.zh_hans = "对手AI为天命必须落败（最难）。计入所有任务。"
+text.zh_hant = "對手AI為天命必須落敗（最難）。計入所有任務。"
+
+# ---- the levels still to come ---------------------------------------------------------------------------------------
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Upcoming]]
+order = 100
+title = "VictoryRoadDeluxe.SuperVictoryRoad.ComingSoon"
+
+[[VictoryRoadDeluxe.SuperVictoryRoad.Upcoming.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# A level still to come (a locked row of the level selector).
+[[VictoryRoadDeluxe.SuperVictoryRoad.Upcoming.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.ComingSoon"
+text.en = "Coming soon"
+text.es = "Próximamente"
+text.fr = "Bientôt"
+text.de = "Demnächst"
+text.it = "Prossimamente"
+text.pt = "Em breve"
+text.ja = "近日公開"
+text.zh_hans = "即将推出"
+text.zh_hant = "即將推出"

@@ -1,0 +1,286 @@
+type = "VRFW.Team"
+read_order = "SuperVictoryRoad"
+# Super Victory Road's level «Post-game» (Modes/SuperVictoryRoad/Routes/postgame.toml; docs/plans/mods/victoryroaddeluxe-super-victory-road.md):
+# the chain board that builds its matches (one game per match tile: the template's rows against the tile's team at the
+# chain's level), the squad rule of those matches and the boss team. No screen shows this board: the rounds screen
+# (graft victoryroaddeluxe_super_victory_road) plays its tiles in the run's order (the rivals' strength, then the boss),
+# so its layout only lines the tiles up (VictoryRoadDeluxe's [defaults.team.chain] layout_exempt names it). Owner
+# 2026-11-30: the teams Diamond Dust, Prominence, Sky Team, Dark Team, Ogre Academy, Luz Eterna, Oscuridad Ancestral,
+# Nosfanáticos, Aullido Lunar, Supernova and Big Bang, every version the game data has (two records each), all at level
+# 200. Never reorder released tiles: append.
+schema = 3
+language = "en"
+
+[[VRFW.Chain]]
+Name = "svr_postgame"
+TemplateGame = "fbtl_cro03_190_010"  # the Chronicle chains' template: every match game = its rows against the tile's team
+Difficulty = 4
+Level = 200
+Challenge = "VictoryRoadDeluxe.SvrPostgame"
+Title.en = "Post-game"
+Title.es = "Post-game"
+Title.fr = "Après-jeu"
+Title.de = "Post-Game"
+Title.it = "Post-game"
+Title.pt = "Pós-jogo"
+Title.ja = "ポストゲーム"
+Title.zh_hans = "通关后"
+Title.zh_hant = "通關後"
+
+[VRFW.Chain.Board]
+Cols = 6
+Rows = 4
+
+
+[[VRFW.Chain.Tile]]
+Id = "start"
+Kind = "start"
+Pos = [1, 1]
+Links = ["ogre"]
+
+# Ogre Academy
+[[VRFW.Chain.Tile]]
+Id = "ogre"
+Kind = "match"
+Pos = [2, 1]
+Team = "tm_cro_ie1_1300"
+Links = ["ogre_20"]
+
+# Ogre Academy, second version
+[[VRFW.Chain.Tile]]
+Id = "ogre_20"
+Kind = "match"
+Pos = [3, 1]
+Team = "tm_cro_ie1_1320"
+Links = ["prominence"]
+
+# Prominence
+[[VRFW.Chain.Tile]]
+Id = "prominence"
+Kind = "match"
+Pos = [4, 1]
+Team = "tm_cro_ie2_1500"
+Links = ["prominence_20"]
+
+# Prominence, second version
+[[VRFW.Chain.Tile]]
+Id = "prominence_20"
+Kind = "match"
+Pos = [5, 1]
+Team = "tm_cro_ie2_1520"
+Links = ["diamond_dust"]
+
+# Diamond Dust (es: Polvo de Diamantes)
+[[VRFW.Chain.Tile]]
+Id = "diamond_dust"
+Kind = "match"
+Pos = [6, 1]
+Team = "tm_cro_ie2_1600"
+Links = ["diamond_dust_20"]
+
+# Diamond Dust, second version
+[[VRFW.Chain.Tile]]
+Id = "diamond_dust_20"
+Kind = "match"
+Pos = [6, 2]
+Team = "tm_cro_ie2_1620"
+Links = ["sky_team"]
+
+# Sky Team
+[[VRFW.Chain.Tile]]
+Id = "sky_team"
+Kind = "match"
+Pos = [5, 2]
+Team = "tm_cro_ie3_1200"
+Links = ["sky_team_20"]
+
+# Sky Team, second version
+[[VRFW.Chain.Tile]]
+Id = "sky_team_20"
+Kind = "match"
+Pos = [4, 2]
+Team = "tm_cro_ie3_1220"
+Links = ["dark_team"]
+
+# Dark Team
+[[VRFW.Chain.Tile]]
+Id = "dark_team"
+Kind = "match"
+Pos = [3, 2]
+Team = "tm_cro_ie3_1300"
+Links = ["dark_team_20"]
+
+# Dark Team, second version
+[[VRFW.Chain.Tile]]
+Id = "dark_team_20"
+Kind = "match"
+Pos = [2, 2]
+Team = "tm_cro_ie3_1320"
+Links = ["eternal"]
+
+# Eternal Light (es: Luz Eterna)
+[[VRFW.Chain.Tile]]
+Id = "eternal"
+Kind = "match"
+Pos = [1, 2]
+Team = "tm_cro_go1_1200"
+Links = ["eternal_20"]
+
+# Eternal Light, second version
+[[VRFW.Chain.Tile]]
+Id = "eternal_20"
+Kind = "match"
+Pos = [1, 3]
+Team = "tm_cro_go1_1220"
+Links = ["ancient"]
+
+# Ancient Darkness (es: Oscuridad Ancestral)
+[[VRFW.Chain.Tile]]
+Id = "ancient"
+Kind = "match"
+Pos = [2, 3]
+Team = "tm_cro_go1_1300"
+Links = ["ancient_20"]
+
+# Ancient Darkness, second version
+[[VRFW.Chain.Tile]]
+Id = "ancient_20"
+Kind = "match"
+Pos = [3, 3]
+Team = "tm_cro_go1_1320"
+Links = ["moon_howl"]
+
+# Moonlight Howl (es: Aullido Lunar)
+[[VRFW.Chain.Tile]]
+Id = "moon_howl"
+Kind = "match"
+Pos = [4, 3]
+Team = "tm_cro_go2_1800"
+Links = ["moon_howl_20"]
+
+# Moonlight Howl, second version
+[[VRFW.Chain.Tile]]
+Id = "moon_howl_20"
+Kind = "match"
+Pos = [5, 3]
+Team = "tm_cro_go2_1820"
+Links = ["nosferatics"]
+
+# es: Nosfanáticos
+[[VRFW.Chain.Tile]]
+Id = "nosferatics"
+Kind = "match"
+Pos = [6, 3]
+Team = "tm_cro_go2_1900"
+Links = ["nosferatics_20"]
+
+# Nosfanáticos, second version
+[[VRFW.Chain.Tile]]
+Id = "nosferatics_20"
+Kind = "match"
+Pos = [6, 4]
+Team = "tm_cro_go2_1920"
+Links = ["big_bang"]
+
+# Big Bang
+[[VRFW.Chain.Tile]]
+Id = "big_bang"
+Kind = "match"
+Pos = [5, 4]
+Team = "tm_cro_go3_1400"
+Links = ["big_bang_20"]
+
+# Big Bang, second version
+[[VRFW.Chain.Tile]]
+Id = "big_bang_20"
+Kind = "match"
+Pos = [4, 4]
+Team = "tm_cro_go3_1420"
+Links = ["supernova"]
+
+# Supernova
+[[VRFW.Chain.Tile]]
+Id = "supernova"
+Kind = "match"
+Pos = [3, 4]
+Team = "tm_cro_go3_1500"
+Links = ["supernova_20"]
+
+# Supernova, second version
+[[VRFW.Chain.Tile]]
+Id = "supernova_20"
+Kind = "match"
+Pos = [2, 4]
+Team = "tm_cro_go3_1520"
+Links = ["boss"]
+
+# the mixed boss team
+[[VRFW.Chain.Tile]]
+Id = "boss"
+Kind = "match"
+Pos = [1, 4]
+Team = "VictoryRoadDeluxe.svr_postgame_selection"
+
+# The squad rule of every match of the board (owner 2026-11-30): only the players (cards) of the eleven teams, any version.
+[[VRFW.MatchChallenge]]
+Name = "VictoryRoadDeluxe.SvrPostgame"
+Title = "victoryroaddeluxe_svr_postgame_challenge"
+Short = "victoryroaddeluxe_svr_postgame_challenge_short"
+Scope = "squad"
+
+  [[VRFW.MatchChallenge.Require]]
+  Every = { Squads = ["tm_cro_ie1_1300", "tm_cro_ie1_1320", "tm_cro_ie2_1500", "tm_cro_ie2_1520", "tm_cro_ie2_1600", "tm_cro_ie2_1620", "tm_cro_ie3_1200", "tm_cro_ie3_1220", "tm_cro_ie3_1300", "tm_cro_ie3_1320", "tm_cro_go1_1200", "tm_cro_go1_1220", "tm_cro_go1_1300", "tm_cro_go1_1320", "tm_cro_go2_1800", "tm_cro_go2_1820", "tm_cro_go2_1900", "tm_cro_go2_1920", "tm_cro_go3_1400", "tm_cro_go3_1420", "tm_cro_go3_1500", "tm_cro_go3_1520"] }
+  Text = "victoryroaddeluxe_svr_postgame_challenge_line"
+
+[[VRFW.MatchChallenge.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# The squad rule of the «Post-game» matches (Teams/postgame.toml [[VRFW.MatchChallenge]]): title, short label, line.
+[[VRFW.MatchChallenge.embed.add]]
+id = "victoryroaddeluxe_svr_postgame_challenge"
+text.en = "Post-game teams"
+text.es = "Equipos del post-game"
+text.fr = "Équipes de l'après-jeu"
+text.de = "Post-Game-Teams"
+text.it = "Squadre del post-game"
+text.pt = "Times do pós-jogo"
+text.ja = "ポストゲームのチーム"
+text.zh_hans = "通关后队伍"
+text.zh_hant = "通關後隊伍"
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "victoryroaddeluxe_svr_postgame_challenge_short"
+text.en = "Only Post-game team players"
+text.es = "Solo jugadores de los equipos del post-game"
+text.fr = "Seulement des joueurs des équipes de l'après-jeu"
+text.de = "Nur Spieler der Post-Game-Teams"
+text.it = "Solo giocatori delle squadre del post-game"
+text.pt = "Só jogadores dos times do pós-jogo"
+text.ja = "ポストゲームのチームの選手のみ"
+text.zh_hans = "仅限通关后队伍的球员"
+text.zh_hant = "僅限通關後隊伍的球員"
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "victoryroaddeluxe_svr_postgame_challenge_line"
+text.en = "Every player from Diamond Dust, Prominence, Sky Team, Dark Team, Ogre Academy, Eternal Light, Ancient Darkness, Nosferatics, Moonlight Howl, Supernova or Big Bang"
+text.es = "Todos de Polvo de Diamantes, Prominence, Sky Team, Dark Team, Equipo Ogro, Luz Eterna, Oscuridad Ancestral, Nosfanáticos, Aullido Lunar, Supernova o Big Bang"
+text.fr = "Tous de Diamond Dust, Prominence, Sky Team, Dark Team, Académie Ogre, Lumière Éternelle, Ténèbres Ancestrales, Nosfanatiques, Hurlement Lunaire, Supernova ou Big Bang"
+text.de = "Alle von Diamond Dust, Prominence, Sky Team, Dark Team, Ogre-Akademie, Ewiges Licht, Uralte Finsternis, Nosfanatiker, Mondgeheul, Supernova oder Big Bang"
+text.it = "Tutti di Diamond Dust, Prominence, Sky Team, Dark Team, Accademia Ogre, Luce Eterna, Oscurità Ancestrale, Nosfanatici, Ululato Lunare, Supernova o Big Bang"
+text.pt = "Todos de Diamond Dust, Prominence, Sky Team, Dark Team, Academia Ogre, Luz Eterna, Escuridão Ancestral, Nosfanáticos, Uivo Lunar, Supernova ou Big Bang"
+text.ja = "全員がダイヤモンドダスト、プロミネンス、天空の使徒、魔界軍団Z、帝国学園オーガ、エターナルライト、エンシェントダーク、ノスフェラトゥ、ムーンライトハウル、スーパーノヴァ、ビッグバンの選手"
+text.zh_hans = "全员来自钻石星尘、日冕、天空使徒、魔界军团Z、食人魔学园、永恒之光、远古黑暗、诺斯菲拉图、月光嚎叫、超新星或大爆炸"
+text.zh_hant = "全員來自鑽石星塵、日冕、天空使徒、魔界軍團Z、食人魔學園、永恆之光、遠古黑暗、諾斯菲拉圖、月光嚎叫、超新星或大爆炸"
+
+# The boss: «Selección Post-game», the best players of the eleven teams. Its rows are Supernova's (its formation and its
+# positions); before the boss match the menu side writes the best card of each row's position into it
+# (CMND_VICTORYROADDELUXE_SVR_BOSS, CMND_VRFW_TEAM_ROSTER) and every return to the screen gives the rows back. Crest:
+# Supernova's until the owner picks one (placeholder).
+[[add]]
+id = "svr_postgame_selection"
+key = "victoryroaddeluxe_svr_postgame_selection"
+based_on = "tm_cro_go3_1520"
+level = 200
+name = { all = "Post-game Selection", es = "Selección Post-game", fr = "Sélection Après-jeu", de = "Post-Game-Auswahl", it = "Selezione Post-game", pt = "Seleção Pós-jogo", ja = "ポストゲーム選抜", zh_hans = "通关后精选队", zh_hant = "通關後精選隊" }

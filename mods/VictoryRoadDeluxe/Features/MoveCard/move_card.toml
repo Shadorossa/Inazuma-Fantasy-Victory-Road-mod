@@ -3,7 +3,8 @@ read_order = "MoveCard"
 # The move card's data commands (Scripts/move_card.lua), called by the graft victoryroaddeluxe_move_card.
 schema = 2
 
-# (move) -> { count, [i] = { key, text, icon, count, moves = { move id, ... } } }: the technique families that hold the move
+# (move) -> { count, [i] = { key, text, icon, count, moves = { move id, ... } } }: the technique families that hold the move;
+# `moves` leaves out the override moves (VRFW.technique_is_override)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_MOVE_FAMILIES"
 handler = "VictoryRoadDeluxe.MoveCard.Families"

@@ -37,7 +37,8 @@ if VRFW.story_sequence == nil then
     FADE_SECONDS = VRFW.reset.FADE_SECONDS,  -- the menu hand-off fade (one source: 004_reset.lua)
     SKIP = VRFW.commands.EVENT_SKIP,
     OWNER = VRFW.chain.OWNER,   -- the framework's save values (the chain player's owner: a match step plays a chain tile)
-    PENDING = "story.pending",  -- "<sequence key>|<step>|<replay 0/1>" of the match being played
+    PENDING = "story.pending",  -- "<sequence key>|<step>|<replay 0/1>" of the match being played; written at once
+    -- (set and cleared): a friendly that returns to the title loads the slot from its file, which drops unsaved mod data
     TALK_START_WAIT = 600,      -- frames the pushed talk may take to start (its scene loads)
     TALK_END_WAIT = 600,        -- frames an ended talk may take to close before the player continues
     TALK_GUARD = 54000,         -- frames (15 min) after which a talk that never ends is skipped, once
@@ -250,6 +251,22 @@ if VRFW.story_sequence == nil then
     return given ~= nil
   end
 
+  -- pays every reward step before step `upto` of `seq` whose chest is open and not paid. The sequence's next step is
+  -- written at once and a chest's pay (items and paid mark) with the game save, so a pay the game did not save is made
+  -- again here and a reward the sequence went past is never lost.
+  local function settle_rewards(seq, upto)
+    for i = 1, upto - 1 do
+      local step = seq.steps[i]
+      if step.kind == "reward" then
+        local b, t = S.tile(seq, step)
+        if b ~= nil and VRFW.chain.done(b, t) and not VRFW.chain.paid(b, t) then
+          log("reward", seq.key, step.tile, "opened and not paid in the save: paid again")
+          reward(seq, step, false)
+        end
+      end
+    end
+  end
+
   -- starts match step `n` of `seq`; true when the start went ahead (the scene then leaves for the match)
   local function match(seq, n, replay, opts)
     local step = seq.steps[n]
@@ -271,17 +288,17 @@ if VRFW.story_sequence == nil then
       local synced, refused = call(S.LEVEL_SYNC, tile.game, tile.level or 0)
       log("match", seq.key, n, "level sync", tile.level, synced == true and "on" or ("refused: " .. tostring(refused)))
     end
-    call(S.SAVE_SET, S.OWNER, S.PENDING, string.format("%s|%d|%d", seq.key, n, replay and 1 or 0), 0)
+    call(S.SAVE_SET, S.OWNER, S.PENDING, string.format("%s|%d|%d", seq.key, n, replay and 1 or 0), 1)
     log("match", seq.key, "step", n, "tile", step.tile, "game", tile.game, "level", tile.level, "friendly", seq.friendly,
       replay and "(replay)" or "")
     local ok, refused = VRFW.match_start.start({friendly = seq.friendly, game = tile.game, difficulty = tile.difficulty,
       on_failed = function(reason)
-        call(S.SAVE_SET, S.OWNER, S.PENDING, "", 0)
+        call(S.SAVE_SET, S.OWNER, S.PENDING, "", 1)
         warn("match", seq.key, n, "launch failed", tostring(reason))
         if opts.on_failed ~= nil then opts.on_failed(reason) end
       end})
     if not ok then
-      call(S.SAVE_SET, S.OWNER, S.PENDING, "", 0)
+      call(S.SAVE_SET, S.OWNER, S.PENDING, "", 1)
       warn("match", seq.key, n, "launch refused", tostring(refused))
       return false
     end
@@ -297,7 +314,7 @@ if VRFW.story_sequence == nil then
     local pending = VRFW.host.command(S.SAVE_GET, S.OWNER, S.PENDING, "")
     local key, n, replay = tostring(pending or ""):match("^(.*)|(%d+)|([01])$")
     if key == nil then return nil end
-    call(S.SAVE_SET, S.OWNER, S.PENDING, "", 0)
+    call(S.SAVE_SET, S.OWNER, S.PENDING, "", 1)
     n, replay = tonumber(n), replay == "1"
     local seq = S.get(key)
     local step = seq ~= nil and seq.steps[n] or nil
@@ -343,6 +360,7 @@ if VRFW.story_sequence == nil then
     -- floor whose talks had played once went straight into its match)
     local resumed = n
     while n > 1 and seq.steps[n - 1] ~= nil and seq.steps[n - 1].kind == "talk" do n = n - 1 end
+    if not replay and not opts.claim_rewards then settle_rewards(seq, n) end
     if n ~= resumed then log("resume", key, "step", resumed, "from its talks at step", n) end
     log("play", key, "from step", n, "of", #seq.steps, replay and "(replay)" or "")
     -- talks in a row play under one cover: the caller's screen is hidden from the first talk to the step after the

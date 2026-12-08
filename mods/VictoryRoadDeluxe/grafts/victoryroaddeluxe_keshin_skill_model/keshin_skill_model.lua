@@ -1,5 +1,6 @@
 -- ability_list_menu: the focused aura of the «Habilidades» aura tabs stands as a 3D model in the middle, right of the
--- narrow list (aura_list_layout.lua), always as tall ([model] height); the move card goes to the bottom on those tabs
+-- narrow list (aura_list_layout.lua), framed by one rule ([model.frame]: feet on the screen's bottom edge, as big as fits
+-- without covering the card); the move card goes to the bottom on those tabs
 -- (card_place.lua; owner 2026-12-06).
 -- Models come from a small cache of model layers ([model] layers, Keshin/Menus/skill_model.toml; owner 2026-12-06:
 -- «Sí, precarga», 2-3 models more in memory on this screen): the focused move's model, and the models of the rows just
@@ -21,7 +22,8 @@
 -- Event-driven: the card fill (UpdateSkillDetailWindow) asks for the focused move's model (a cached one shows at once,
 -- another after [model] settle_steps), a row draw records its move, a tab, filter or sort that leaves the list empty
 -- hides the model, the screen's Back frees them all; Step works only while a model settles, builds, loads its pack, is
--- revealed, preloads or is freed. No model on the skill board's pickers. No engine call while the chunk loads.
+-- revealed, preloads or is freed. The skill board's Spirit / Mix pickers show the same models (an awakening on the
+-- picked-for player). No engine call while the chunk loads.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.keshin_skill_model = VictoryRoadDeluxe.keshin_skill_model or {}
 --@lib vrfw_menu_kit.lua#CharaModel
@@ -36,7 +38,14 @@ do
     OPEN = @crc:CMND_OPEN_LAYER@,
     SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,   -- (move, field) -> known, value
     BOUNDS = @crc:CMND_VRFW_MODEL_BOUNDS@,           -- (chara) -> found, lower x y z, upper x y z (metres)
-    CLIP_BOUNDS = @crc:CMND_VRFW_MODEL_CLIP_BOUNDS@, -- (chara, pack, clip) -> found, lowest y, highest y (metres)
+    CLIP_BOUNDS = @crc:CMND_VRFW_MODEL_CLIP_BOUNDS@, -- (chara, pack, clip, low %, high %) -> found, lowest y, highest y,
+                                                     -- x low, x high, z low, z high, frames' low and high percentiles
+    CLIP_BAND = @crc:CMND_VRFW_MODEL_CLIP_BAND@,     -- (chara, pack, clip, band) -> bands, x low, x high, z low, z high
+    CLIP_READY = @crc:CMND_VRFW_MODEL_CLIP_BOUNDS_READY@,  -- (chara, pack, clip) -> true once the two above answer cached
+    ALPHA = VRFW.commands.SET_LAYER_MODEL_ALPHA,     -- (layer, instance, 0, alpha)
+    PLAY = VRFW.commands.SCN_CHARA_SET_MOTION,       -- (model handle, clip)
+    IS_PLAYING = VRFW.commands.GET_IS_PLAY_MOTION,   -- (object, clip) -> playing
+    OBJECT_OF = 117654406,                           -- (model handle) -> ok, the character's scene object
     SCALE = @crc:CMND_SET_SCALE_OBJECT@,             -- (model handle, x, y, z)
     POS = @crc:CMND_SET_CHARA_MODEL_POS@,            -- (layer, instance, x, y, z, slot)
     HEIGHT = VRFW.commands.MODEL_HEIGHT,             -- (model handle) -> a built character's height in metres
@@ -54,6 +63,13 @@ do
   }
   -- CMND_GET_SOCCER_SKILL_INFO fields: the move kind, its aura type and the character its aura shows.
   local INFO = { KIND = 9, AURA = 13, CHARA = 17 }
+  -- aura move -> the highest point (metres) its model's box is framed to ([model] fit)
+  local FIT_TOP = {}
+  for _, fit in ipairs(G.fit) do
+    for _, aura in ipairs(fit.auras) do
+      FIT_TOP[VRFW.crc32(aura)] = fit.top
+    end
+  end
   -- TEMP diagnostics (owner's next log, 2026-12-06): one line per distinct message, at most LOG_LINES a session (20 were
   -- spent on the keshin tab before a totem was placed), and the model views' own lines up to MODEL_LOG_LINES each.
   local LOG_LINES, MODEL_LOG_LINES = 160, 60
@@ -65,7 +81,8 @@ do
       parts[i] = tostring(parts[i])
     end
     local line = table.concat(parts, " ", 1, parts.n)
-    if logs >= LOG_LINES or said[line] then
+    -- a model's `placed` line (once per built model) is kept past the cap: the framing is judged from it
+    if (logs >= LOG_LINES and parts[1] ~= "placed") or said[line] then
       return
     end
     said[line] = true
@@ -83,11 +100,13 @@ do
     return nil
   end
 
-  -- True while the list is the skill board's picker: its board shows the player, so no model stands here (the card is
-  -- this screen's all the same, card_place.lua).
-  local function picking()
+  -- The card handle of the player the skill board's picker picks for (VictoryRoadDeluxe.board_pick), 0 off the picker.
+  local function picked_for()
     local pick = VictoryRoadDeluxe.board_pick
-    return type(pick) == "table" and (pick.slot or 0) ~= 0
+    if type(pick) ~= "table" or (pick.slot or 0) == 0 or type(pick.chara) ~= "number" then
+      return 0
+    end
+    return pick.chara
   end
 
   -- The [model.kinds] entry whose retail aura-type test holds for move `move`, or nil.
@@ -158,11 +177,14 @@ do
 
   -- The character move `move` of kind `kind` shows and the card handle of that player (0 when not known), or nil: by
   -- kind.shows, "own" (the default) the aura's character, "form" the mode form of that character (the game's mode
-  -- change pairs), "holder" the player whose Spirit or Mix slot carries the move, else (kind.fallback "captain") the
-  -- active team's captain or first starter.
+  -- change pairs), "holder" the player the skill board's picker picks for, else the player whose Spirit or Mix slot
+  -- carries the move, else (kind.fallback "captain") the active team's captain or first starter.
   local function chara_of(kind, move)
     local chara, hdl = nil, 0
-    if kind.shows == "holder" then
+    if kind.shows == "holder" and picked_for() ~= 0 then
+      hdl = picked_for()
+      chara = chara_of_card(hdl)
+    elseif kind.shows == "holder" then
       chara, hdl = VRFW.host.command(C.HOLDER, move)
       if (type(chara) ~= "number" or chara == 0) and kind.fallback == "captain" then
         hdl = captain()
@@ -182,6 +204,17 @@ do
       end
     end
     return chara, hdl
+  end
+
+  --- The card handle of the player move `move`'s model shows (its [model.kinds] entry: the picker's player, the slot
+  --- holder or the captain), 0 when none or the move shows its own character.
+  function K.card_of(move)
+    local kind = type(move) == "number" and move ~= 0 and kind_of(move) or nil
+    if kind == nil then
+      return 0
+    end
+    local _, hdl = chara_of(kind, move)
+    return type(hdl) == "number" and hdl or 0
   end
 
   -- The active team's kit, read once per opening: its uniform (CMND_GET_TEAM_SET_INFO(set, 0, [model.team] kit_field)),
@@ -237,20 +270,149 @@ do
     return VRFW.ids.unsigned(trigger)
   end
 
-  -- The lowest and highest height (metres) the shown model reaches playing its menu loop, or the file bounds' when it
-  -- plays no loop (a stand clip, or the loop's pack failed and the stand plays instead).
-  local function reach_of(model, want, b)
+  -- The shape the shown model fills (model space, metres): { low, high (y), bands = { { y0, y1, x0, x1, z0, z1 } },
+  -- whole = { lowest, highest } } and true when it is its menu loop's (CMND_VRFW_MODEL_CLIP_BOUNDS and its height bands
+  -- CMND_VRFW_MODEL_CLIP_BAND, computed once per model in Rust), else its file bounds' heights with no band (its rest
+  -- pose, a T-pose for many keshins: its width is not what shows) and false. Its low and high are the heights it shows
+  -- most of the loop ([model.frame] body: percentiles of each frame's lowest and highest point), not the extremes of
+  -- every frame: a model that bobs, or swings a weapon up for a few frames, would else stand small and float (owner
+  -- 2026-12-08, «Juez está perfecto pero algunos … no»); the bands are cut to them. A [model] fit `top` caps the shape:
+  -- a prop the loop throws up passes under the header.
+  -- Every height is taken from where the game stands the model: a model file whose lowest point is above its origin (a
+  -- floating keshin, Evera k000800: its mesh from 1.90 m) is drawn that much lower, its file bottom on the ground (owner
+  -- 2026-12-08, «Evera se ve relativamente pequeño aún»: framed by its own heights it stood about 2 m low, its body off
+  -- the bottom edge and its horns far under the card); a file bottom at or under the origin changes nothing (Argentia,
+  -- its file from -2.30 m, stands where its heights say).
+  local function shape_of(model, want, b)
+    local ground = math.max(0, b[2])
+    local function grounded(shape, played)
+      shape.low, shape.high = shape.low - ground, shape.high - ground
+      for _, band in ipairs(shape.bands) do
+        band[1], band[2] = band[1] - ground, band[2] - ground
+      end
+      if shape.whole ~= nil then
+        shape.whole = { shape.whole[1] - ground, shape.whole[2] - ground }
+      end
+      shape.ground = ground
+      return shape, played
+    end
     if want.pack ~= nil and model.clip == want.clip then
-      local found, low, high = VRFW.host.command(C.CLIP_BOUNDS, want.chara, want.pack, want.clip)
+      local found, low, high, _, _, _, _, body_low, body_high = VRFW.host.command(C.CLIP_BOUNDS, want.chara, want.pack,
+        want.clip, G.frame.body[1], G.frame.body[2])
       if found == true and type(high) == "number" and high > low then
-        return low, high
+        local bottom = type(body_low) == "number" and body_low >= low and body_low or low
+        local top = type(body_high) == "number" and body_high > bottom and math.min(body_high, high) or high
+        top = want.top ~= nil and math.min(top, want.top) or top
+        local shape, count, slice = { low = bottom, high = top, bands = {}, whole = { low, high } }, 1, 0
+        local i = 1
+        while i <= count do
+          local n, x0, x1, z0, z1 = VRFW.host.command(C.CLIP_BAND, want.chara, want.pack, want.clip, i)
+          if type(n) ~= "number" or n < 1 or type(z1) ~= "number" then
+            return grounded({ low = b[2], high = b[5], bands = {} }, false)
+          end
+          count, slice = n, (high - low) / n
+          local y0, y1 = math.max(low + (i - 1) * slice, bottom), math.min(low + i * slice, top)
+          if x0 <= x1 and y0 < y1 then
+            shape.bands[#shape.bands + 1] = { y0, y1, x0, x1, z0, z1 }
+          end
+          i = i + 1
+        end
+        return grounded(shape, true)
       end
     end
-    return b[2], b[5]
+    return grounded({ low = b[2], high = b[5], bands = {} }, false)
   end
 
+  -- The model layer's camera ([model] camera): screen x and y of model point (x, y, z) at scale `s`, the model placed at
+  -- (X, Y, 0).
+  local CAM = G.camera
+  local FOCAL = CAM.px_per_metre * CAM.distance
+  local function depth(s, z)
+    return CAM.distance - s * z
+  end
+  local function screen_y(s, Y, y, z)
+    return CAM.screen_centre[2] - FOCAL * (Y + s * y - CAM.eye_height) / depth(s, z)
+  end
+
+  -- The model's height on screen at scale `s` with its lowest point on [model.frame] bottom: its place's Y, and whether
+  -- its top stays under [model.frame] top. The lowest point's nearest z is the one lowest on screen.
+  local function stand(s, shape)
+    local first = shape.bands[1]
+    local near = first ~= nil and math.max(first[5], first[6]) or 0
+    local Y = CAM.eye_height - s * shape.low - (G.frame.bottom - CAM.screen_centre[2]) * depth(s, near) / FOCAL
+    local top = screen_y(s, Y, shape.high, 0)
+    for _, band in ipairs(shape.bands) do
+      top = math.min(top, screen_y(s, Y, band[2], band[5]), screen_y(s, Y, band[2], band[6]))
+    end
+    return Y, top >= G.frame.top
+  end
+
+  -- The X range (metres) that keeps every band at scale `s` (placed at Y) right of `left` and left of what it must not
+  -- cover at its screen height: a [model] avoid rect (its `left` less the frame's gap) whose rows it reaches (gap
+  -- around), else the screen's right edge. nil when no X fits.
+  local function x_range(s, Y, shape, left)
+    local low, high = -math.huge, math.huge
+    for _, band in ipairs(shape.bands) do
+      local top, bottom = math.huge, -math.huge
+      for _, y in ipairs({ band[1], band[2] }) do
+        for _, z in ipairs({ band[5], band[6] }) do
+          local sy = screen_y(s, Y, y, z)
+          top, bottom = math.min(top, sy), math.max(bottom, sy)
+        end
+      end
+      local right = G.frame.right
+      for _, rect in ipairs(G.avoid) do
+        if bottom > rect.top - G.frame.gap and top < rect.bottom + G.frame.gap then
+          right = math.min(right, rect.left - G.frame.gap)
+        end
+      end
+      -- screen x = centre + FOCAL * (X + s x) / depth: each corner bounds X from both sides
+      for _, z in ipairs({ band[5], band[6] }) do
+        local d = depth(s, z) / FOCAL
+        low = math.max(low, (left - CAM.screen_centre[1]) * d - s * band[3])
+        high = math.min(high, (right - CAM.screen_centre[1]) * d - s * band[4])
+      end
+    end
+    if low > high then
+      return nil
+    end
+    return low, high
+  end
+
+  -- The fit of `want`'s model (owner 2026-12-08, one rule for every model): its lowest point on the screen's bottom
+  -- edge ([model.frame] bottom, the button guide draws over it), as big as its height fits up to [model.frame] top
+  -- (owner 2026-12-08, «Puntas detrás de cajas»: wide wings or capes never shrink it; the model draws in the 3D pass,
+  -- under every 2D layer, so what passes the list or the boxes goes behind them), its body (x 0) at [model.frame]
+  -- centre, moved sideways only while every band can stay clear of the list and the card ([model] avoid) at that
+  -- scale. The largest scale under the top is searched once per model (bisection, [model.frame] steps), kept on `want`.
+  local function fit_of(slot, want, b)
+    if want.fit ~= nil then
+      return want.fit
+    end
+    local shape, played = shape_of(slot.model, want, b)
+    local left = VictoryRoadDeluxe.aura_list_layout.right_edge() + G.frame.gap
+    local prefer = (G.frame.centre - CAM.screen_centre[1]) * CAM.distance / FOCAL
+    local tall = math.max(shape.high - shape.low, 0.01)
+    local lo, hi = 0, 2 * (G.frame.bottom - G.frame.top) / (tall * CAM.px_per_metre)
+    local best = nil
+    for _ = 1, G.frame.steps do
+      local s = (lo + hi) / 2
+      local Y, under = stand(s, shape)
+      if under then
+        local x0, x1 = x_range(s, Y, shape, left)
+        local x = x0 ~= nil and math.max(x0, math.min(x1, prefer)) or prefer
+        lo, best = s, { scale = s, x = x, y = Y, played = played, shape = shape }
+      else
+        hi = s
+      end
+    end
+    want.fit = best
+    return best
+  end
+
+  -- Places the model on its fit (fit_of) at `factor` times its scale.
   local function place(slot, want, factor)
-    local box, b, ppm = G.box, want.bounds, G.px_per_metre
+    local b = want.bounds
     local handle = funcLuaMenuCommand(VRFW.commands.MODEL_HANDLE, slot.layer, 0, 0)
     if type(handle) ~= "number" or handle == 0 then
       return log("no model handle", VRFW.ids.unsigned(want.chara))
@@ -263,29 +425,23 @@ do
       end
       b = { 0, 0, 0, 0, tall, 0 }
     end
-    local left = VictoryRoadDeluxe.aura_list_layout.right_edge() + box.gap
-    local width, height = b[4] - b[1], math.max(b[5] - b[2], 0.01)
-    local low, high = reach_of(slot.model, want, b)
-    -- the model point on the screen line `line`: its rest feet on the ground, or its loop's lowest point on the bottom
-    local foot, line = low, box.bottom
-    if want.ground then
-      foot, line = b[2], box.ground
+    local fit = fit_of(slot, want, b)
+    if fit == nil then
+      return log("no fit", VRFW.ids.unsigned(want.chara))
     end
-    -- one body size for every model (owner 2026-12-07): the rest height alone sets it; a loop that lifts an arm or a
-    -- prop past the header may pass under it for that moment
-    local scale = G.height / height / ppm
+    local scale = fit.scale
     funcLuaCommand(C.SCALE, handle, scale * factor, scale * factor, scale * factor)
     slot.scale = scale * factor
-    local x = ((left + box.right) / 2 - G.screen_centre[1]) / ppm - scale * (b[1] + b[4]) / 2
-    local y = G.eye_height - (line - G.screen_centre[2]) / ppm - scale * foot
-    funcLuaMenuCommand(C.POS, slot.layer, 0, x, y, 0, 0)
+    funcLuaMenuCommand(C.POS, slot.layer, 0, fit.x, fit.y, 0, 0)
     if factor ~= 1 then
       return log("revealing", VRFW.ids.unsigned(want.chara), factor)
     end
-    log("placed", string.format(
-      "%08X size %.2f x %.2f m rest %.2f to %.2f m reach %.2f to %.2f m %s y %d scale %.3f at %.2f, %.2f",
-      VRFW.ids.unsigned(want.chara), width, height, b[2], b[5], low, high, want.ground and "ground" or "bottom", line,
-      scale, x, y))
+    local whole = fit.shape.whole or { fit.shape.low, fit.shape.high }
+    log("placed", string.format("%08X %s y %.2f to %.2f m (whole loop %.2f to %.2f, ground %.2f), %d bands: %d px tall, scale %.3f at %.2f, %.2f",
+      VRFW.ids.unsigned(want.chara), fit.played and "loop" or "rest", fit.shape.low, fit.shape.high, whole[1], whole[2],
+      fit.shape.ground or 0,
+      #fit.shape.bands,
+      math.floor((fit.shape.high - fit.shape.low) * scale * CAM.px_per_metre + 0.5), scale, fit.x, fit.y))
   end
 
 
@@ -320,7 +476,7 @@ do
     return { move = move, armour = VRFW.ids.unsigned(armour), chara = chara, on = false }
   end
 
-  -- The model move `move` shows: { key, chara, clip, pack, stand, speed, bounds, ground }, or nil (no model); with
+  -- The model move `move` shows: { key, chara, clip, pack, stand, speed, bounds, top }, or nil (no model); with
   -- `armour` the focused keshin's armour (K.armour) instead, standing as [model.armour] says.
   local function want_of(move, armour)
     local kind = type(move) == "number" and move ~= 0 and kind_of(move) or nil
@@ -343,7 +499,8 @@ do
     local dress = kit ~= nil and (kit.uniform .. ":" .. kit.flags) or "own"
     return { key = tostring(chara) .. ":" .. tostring(clip) .. ":" .. dress,
       chara = chara, clip = clip, pack = pack, stand = stand, speed = kind.speed, bounds = bounds, kit = kit,
-      ground = kind.stands == "ground",
+      strict = kind.strict == true,
+      top = FIT_TOP[VRFW.ids.unsigned(move)],
       look = kind.look == true and look_of(move, hdl) or nil }, kind
   end
 
@@ -599,8 +756,8 @@ do
     return out
   end
 
-  -- The model move `move` shows (want_of) and its kind, nil off the aura tabs; on the pickers no model, the kind alone
-  -- (the card takes its tab's place); the screen's focus kind
+  -- The model move `move` shows (want_of) and its kind, nil off the aura tabs (the skill board's Spirit / Mix pickers
+  -- too, owner 2026-12-08; a Mix create entry keeps its retail card and no model); the screen's focus kind
   -- follows it (VRFW.focus.show_kind: «model» while the focused row has a model), so the input actions of this screen
   -- that share a button take the press by what is focused: the model viewer on a model, the technique preview on a row.
   local function aim(move)
@@ -608,13 +765,11 @@ do
     local id = type(move) == "number" and VRFW.ids.unsigned(move) or 0
     -- a new row: its keshin's armour read once, its keshin shown
     if K.armour == nil or K.armour.move ~= id then
-      local tab = id ~= 0 and not picking() and kind_of(move) or nil
+      local tab = id ~= 0 and kind_of(move) or nil
       K.armour = tab ~= nil and tab == ARMOUR_KIND and armour_of(id) or { move = id }
     end
     local armour = K.armour.armour ~= nil and K.armour or nil
-    if id ~= 0 and picking() then
-      kind = not VictoryRoadDeluxe.skill_card.retail(id) and kind_of(move) or nil
-    elseif id ~= 0 then
+    if id ~= 0 and not VictoryRoadDeluxe.skill_card.retail(id) then
       want, kind = want_of(move, armour ~= nil and armour.on and armour or nil)
       kind = kind ~= nil and armour ~= nil and armour.on and ARMOUR_KIND or kind
     end
@@ -673,7 +828,7 @@ do
   --- True while a model settles, builds, loads its pack, waits to be placed, is revealed, preloads or is freed.
   function K.busy()
     local f = K.focused
-    if f ~= nil and (f.wait > 0 or not f.placed or f.reveal) then
+    if f ~= nil and (f.wait > 0 or not f.placed or f.reveal or f.fade ~= nil) then
       return true
     end
     if K.look ~= nil and K.look.waiting then
@@ -682,9 +837,61 @@ do
     return loading() or K.queue[1] ~= nil
   end
 
+  -- The model layer's alpha ([model] fade_steps), sent only when it changes (a strict kind's fade-in; any other model
+  -- shows at 1, the layers being shared).
+  local function fade(slot, alpha)
+    if slot.alpha ~= alpha then
+      slot.alpha = alpha
+      pcall(funcLuaMenuCommand, C.ALPHA, slot.layer, 0, 0, alpha)
+    end
+  end
+
+  -- A strict kind's model ([model.kinds] strict, owner 2026-12-08: «nunca la pose por defecto»): true once it plays
+  -- its own clip, confirmed on its scene object (CMND_GET_IS_PLAY_MOTION), and its loop's box is in the bounds cache
+  -- (CMND_VRFW_MODEL_CLIP_BOUNDS_READY: placing it then computes nothing on the game thread). Until then it stays
+  -- hidden; asked once a step only while the focused model waits. The clip is sent again once, halfway through
+  -- [model] play_wait_steps; a model whose pack failed (the kind's stand plays instead) or whose clip never confirms
+  -- stays hidden (logged) and is asked no more: second answer true.
+  local function shows_loop(f, model)
+    local want = f.want
+    f.held = (f.held or 0) + 1
+    if model.clip ~= want.clip then
+      if f.held == 1 then
+        log("hidden: its loop is not on the model", f.key)
+      end
+      return false, true
+    end
+    if want.pack ~= nil and VRFW.host.command(C.CLIP_READY, want.chara, want.pack, want.clip) ~= true then
+      if f.held == G.play_wait_steps then
+        log("waiting for the loop's box", f.key)
+      end
+      return false
+    end
+    f.tries = (f.tries or 0) + 1
+    local handle = funcLuaMenuCommand(VRFW.commands.MODEL_HANDLE, f.slot.layer, 0, 0)
+    local playing = false
+    if type(handle) == "number" and handle ~= 0 then
+      local ok, has, object = pcall(funcLuaCommand, C.OBJECT_OF, handle)
+      if ok and has == true and type(object) == "number" and object ~= 0 then
+        local done, on = pcall(funcLuaCommand, C.IS_PLAYING, object, want.clip)
+        playing = done and on == true
+      end
+      if not playing and f.tries == math.floor(G.play_wait_steps / 2) then
+        pcall(funcLuaCommand, C.PLAY, handle, want.clip)
+        log("clip sent again", f.key)
+      end
+    end
+    if not playing and f.tries >= G.play_wait_steps then
+      log("hidden: its clip does not play", f.key)
+      return false, true
+    end
+    return playing, false
+  end
+
   -- The focused model: its build once the focus rested and no other model loads, then, once it is ready (built shown,
   -- or cached hidden), shown and placed as a dot, full size the step after (a cached model's first frame on screen is
-  -- the dot too, not its last place).
+  -- the dot too, not its last place). A strict kind's model waits hidden until it plays its loop and its box is ready
+  -- (shows_loop), then fades in over [model] fade_steps after its full-size place.
   local function step_focused(f)
     if f.wait > 0 then
       f.wait = f.wait - 1
@@ -707,11 +914,28 @@ do
       f.reveal = false
       place(f.slot, f.want, 1)
       look_start(f)
+    elseif f.fade ~= nil then
+      f.fade = f.fade + 1
+      fade(f.slot, math.min(f.fade / G.fade_steps, 1))
+      if f.fade >= G.fade_steps then
+        f.fade = nil
+      end
     elseif not f.placed and model.pend == nil then
+      local built = model.pid == f.want.chara and model.ok() and model.ready
+      local shows, given_up = true, false
+      if built and f.want.strict then
+        shows, given_up = shows_loop(f, model)
+      end
+      if not shows then
+        f.placed = given_up
+        return
+      end
       f.placed = true
-      if model.pid == f.want.chara and model.ok() and model.ready then
+      if built then
         clock = clock + 1
         f.slot.used = clock
+        fade(f.slot, f.want.strict and 0 or 1)
+        f.fade = f.want.strict and 0 or nil
         place(f.slot, f.want, G.reveal_scale)
         model.reveal()
         f.reveal = true
@@ -724,7 +948,7 @@ do
   -- The next neighbour model to preload, once the focused model shows and nothing loads.
   local function step_queue()
     local f = K.focused
-    if (f ~= nil and (not f.placed or f.reveal)) or loading() then
+    if (f ~= nil and (not f.placed or f.reveal or f.fade ~= nil)) or loading() then
       return
     end
     local w = table.remove(K.queue, 1)

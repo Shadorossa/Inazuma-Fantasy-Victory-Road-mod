@@ -6,6 +6,8 @@
 -- and are kept in this slot's store; a card whose player joins the club another way leaves it and pays a share of its
 -- price ([config.player_cards]), paid by «Plantilla de equipo» (Patches/soccer_team_dock_menu/950_player_cards.lua).
 -- This script is the only writer of the store keys below; the menus read them through the commands.
+-- The keys are written with the game save of the slot, never before it: a card taken for a signing, or kept from a
+-- won match, reaches the disk together with the game progress it goes with.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.PlayerCards = VictoryRoadDeluxe.PlayerCards or {}
 local PC = VictoryRoadDeluxe.PlayerCards
@@ -113,11 +115,6 @@ local function owned(card)
   return ok and type(n) == "number" and n > 0
 end
 
-local function commit(why)
-  local ok, done = pcall(VRFW.save.commit)
-  if not ok or not done then warn("store not written (" .. why .. "): " .. tostring(done)) end
-end
-
 -- The season of team `team`: the series most of its members' characters belong to (nil when none is known).
 local function season_of(team)
   local count, best, best_n = {}, nil, 0
@@ -179,7 +176,6 @@ VRFW.on("script:signal:VRFW.match_result", function()
   end
   if added > 0 then
     VRFW.save.set(HELD_KEY, list)
-    commit("a dropped card")
   end
   return nil
 end)
@@ -211,7 +207,6 @@ local function convert_owned(when)
   VRFW.save.set(HELD_KEY, keep)
   VRFW.save.set(CONVERTED_KEY, converted)
   VRFW.save.set(CONVERTED_SEQ_KEY, seq)
-  commit("converted cards")
 end
 
 -- a player joined the club (Party.AddChara on a club slot; a mode's own slot holds the mode's roster): the next save
@@ -259,7 +254,6 @@ function PC.Take(card)
   end
   if not found then return nil, "not held" end
   VRFW.save.set(HELD_KEY, keep)
-  commit("a redeemed card")
   info(string.format("card 0x%08X taken for a redemption", card))
   return PC.price(card), tostring(config().currency or "")
 end
@@ -271,7 +265,6 @@ function PC.Put(card)
   if card == 0 or holds(list, card) then return true end
   list[#list + 1] = card
   VRFW.save.set(HELD_KEY, list)
-  commit("a card given back")
   info(string.format("card 0x%08X kept again (redemption not done)", card))
   return true
 end

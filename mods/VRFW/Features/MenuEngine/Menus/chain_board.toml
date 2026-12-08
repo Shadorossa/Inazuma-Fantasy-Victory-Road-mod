@@ -55,10 +55,14 @@ name = "vrfw_chain_card"
 from = "cmn01_10_new_icon"
 set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 459 } }]
 
+# the board's icons: crests, badges, separators and the reward / drop items' own icons (Kit.item_icon). The game's item
+# icon command paints only through an object's CMenuIconSwapComponent and the retail cmn01_10 has none, so the empty
+# block is added as on VRFW's vrfw_pick_overlay (docs/framework/paint.md); without it the item icons stayed blank.
 [[VRFW.MenuObject]]
 name = "vrfw_chain_icon"
 from = "cmn01_10_new_icon"
 set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 461 } }]
+add_block = [{ block = "CMenuIconSwapComponent", after = "CMenuAnimation" }]
 
 [[VRFW.MenuObject]]
 name = "vrfw_chain_bg"

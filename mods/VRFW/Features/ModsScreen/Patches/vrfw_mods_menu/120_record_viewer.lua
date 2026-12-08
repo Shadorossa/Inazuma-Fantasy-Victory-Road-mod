@@ -175,6 +175,7 @@ function RV.keys(m)
   elseif v == "settings" then
     add(K.A, "sc_change")
     add(K.Y, "sc_default")
+    add(K.L3, "sc_reset_section")
     add(K.X, "sc_reset_mod")
   elseif v == "conflicts" then
     add(K.R3, "sc_who")

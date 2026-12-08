@@ -3,6 +3,7 @@
 VRFW.card_handover = VRFW.card_handover or {}
 
 -- Per save slot: the identity of a handed-over card ("<card id>:<get order>") -> true, or why its record was not carried.
+-- Written with the game save of the slot (never before it), together with the successor and its carried record.
 local DONE_KEY = "card_handover.done"
 
 local function done_cards()
@@ -35,7 +36,6 @@ function VRFW.card_handover.carry(source, successor)
   end
   done[identity] = why or true
   VRFW.save.set(DONE_KEY, done)
-  VRFW.save.commit()
   VRFW.log("card hand-over: " .. identity .. " handed over" .. (why and (", record not carried: " .. why) or ""))
   return why or true
 end

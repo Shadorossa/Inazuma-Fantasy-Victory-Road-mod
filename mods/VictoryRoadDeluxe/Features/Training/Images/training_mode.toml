@@ -2,7 +2,8 @@ type = "VRFW.Image"
 # The skill board's training mode (graft victoryroaddeluxe_skill_board, parts/training_mode.lua), as CharacterReforged's
 # training drew it: the translucent navy backing behind the column of values and gauges (one rounded panel the mode
 # stretches over the eight stat rows, so it carries a nine-slice), the stat card's purple header, its bar's track and
-# segments, the Freedom preview, the Libertad pill and its use cells (owner sketch v2, 2026-12-03; 2026-12-07); the stat rows show the player page's stat icons. The
+# segments and the Freedom preview (owner sketch v2, 2026-12-03; 2026-12-07; the use cells are VRFW's UI palette square
+# since 2026-12-08); the stat rows show the player page's stat icons. The
 # board menu loads the atlas with its resources (Features/SkillBoard/Menus/training_mode.toml).
 schema = 1
 atlas = "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx"
@@ -83,21 +84,6 @@ x = 752
 y = 264
 size = [32, 32]
 
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_training_bar_free"
-y = 324
-recipe = "training_bar_free"
-nine_slice = [16, 16, 16, 16]
-design_size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_training_use_cell"
-x = 136
-y = 324
-recipe = "training_use_cell"
-nine_slice = [10, 10, 10, 10]
-design_size = [64, 64]
-
 # The bar's Freedom preview (owner 2026-12-07): lilac diagonal stripes, stretched over the preview's width.
 [[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_training_bar_preview"
@@ -142,18 +128,6 @@ id = "training_bar_talent"
 canvas = [40, 40]
 ops = [{ op = "style", name = "victoryroaddeluxe_stat_talent" }]
 
-# The pill «+ Libertad disponible N» (owner 2026-12-07): a light lilac fill with round ends under the dark violet text
-# (training_mode_layout.toml [card_text] pill_text; a nine-slice, so the ends keep their radius at any size). Until
-# 2026-12-07 it was a hollow light grey frame: on the white card its text read faded.
-[[VRFW.ImageRecipe]]
-id = "training_bar_free"
-canvas = [64, 64]
-ops = [
-    { op = "opaque" },
-    { op = "fill", rgb = [226, 214, 250] },
-    { op = "round_corners", radius = 14 },
-]
-
 # The Freedom preview's stripes: a dark lilac slanted stripe on a light lilac tile, the tile repeated over the sprite.
 [[VRFW.ImageRecipe]]
 id = "training_bar_preview_stripe"
@@ -178,18 +152,6 @@ id = "training_bar_preview"
 from = "training_bar_preview_tile"
 ops = [{ op = "tile", size = [120, 32], at = [0, 0] }]
 
-
-# A used cell of the uses' grid ([uses]): a dark translucent plate with a thin frame.
-[[VRFW.ImageRecipe]]
-id = "training_use_cell"
-canvas = [64, 64]
-ops = [
-    { op = "opaque" },
-    { op = "fill", rgb = [38, 44, 64] },
-    { op = "round_corners", radius = 6 },
-    { op = "outline", width = 1, rgb = [92, 102, 130] },
-    { op = "alpha_scale", mul = 220, div = 255 },
-]
 
 # The bar's track (owner sketch v2, 2026-12-03): the stat's whole cap, a dark rounded groove under the segments.
 [[VRFW.ImageRecipe]]

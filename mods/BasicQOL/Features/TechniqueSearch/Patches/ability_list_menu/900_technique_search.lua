@@ -3,7 +3,8 @@
 -- The status filters (owned, unequipped, can learn) are the rows of the «Estado» tab of the game's move
 -- filter window (Features/SkillsMenu/HissatsuFilterTabs/status.toml, a `listed` tab): read when the window's filter comes back and
 -- when the list opens, they are applied here with set_filter: a row stays when it passes the name search and every
--- ticked status.
+-- ticked status. A new build of the list reaches the search as the menu feed BasicQOL.ability_search (the build's
+-- serial, published by Scripts/ability_search.lua): the rows are judged then, never by asking every frame.
 BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}
 if BasicQOL.ability_search == nil and VRFW.host ~= nil then
   local STEM = VRFW.host.stem()
@@ -15,9 +16,12 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
   local ITEM_SKILL = VRFW.commands.ITEM_TO_SKILL         -- list item id -> its move id
   local EMPTY_LIST_MARK = VRFW.crc32("cmn01_40_list_base_empty")   -- cmn01_40_list_base_empty
   local SETTLE_FRAMES = 10             -- The list redraws its rows on a later frame than the rebuild.
+  -- The menu feed of the list builds (docs/framework/menu-event.md, menu feeds): [1] = the build's serial.
+  local BUILD_FEED = "VRFW.feed:BasicQOL.ability_search"
 
+  -- built: a build came while the text entry was open (judged when it closes)
   local S = { query = "", text = "", co = nil, serial = nil, first = false, settle = 0,
-    filter = { status = {} }, sync = false }
+    filter = { status = {} }, sync = false, built = false }
   -- The text key that names the «Estado» tab of the move filter window.
   local STATUS_TAB = "BasicQOL.filter_tab_status"
   BasicQOL.ability_search = S
@@ -48,7 +52,7 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
   end
 
   local function Stop()
-    S.query, S.text, S.serial, S.first, S.settle = "", "", nil, false, 0
+    S.query, S.text, S.serial, S.first, S.settle, S.built = "", "", nil, false, 0, false
     S.filter = { status = {} }
     VRFW.host.command(VRFW.commands.BASICQOL_ABILITY_SEARCH_STOP)
   end
@@ -152,6 +156,27 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
     S.settle = SETTLE_FRAMES
   end
 
+  -- Judge with its error logged.
+  local function JudgeLogged()
+    local ok, err = pcall(Judge)
+    if not ok then
+      Log("judge error", tostring(err))
+    end
+  end
+
+  -- The feed's delivery: the list was built again (serial). Judged now while a search or filter is on; a build during
+  -- the text entry waits for its end.
+  local function OnBuild(serial)
+    if (S.query == "" and not FilterOn()) or serial == S.serial then
+      return
+    end
+    if S.co ~= nil then
+      S.built = true
+      return
+    end
+    JudgeLogged()
+  end
+
   -- what a confirmed text does: "" ends the name search (the status filters stay)
   local function Apply(query, text)
     if query == "" and not FilterOn() then
@@ -204,6 +229,7 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
     local r = table.pack(nxt(...))
     S.co = nil
     Stop()
+    VRFW.menu_event.on(BUILD_FEED, 0, string.format("BasicQOL.AbilitySearch@%s@%s", STEM, tostring(S)), OnBuild)
     -- the filter the list opens with may hold «Estado» rows (the window's ticked rows are kept for the session)
     S.sync = true
     return table.unpack(r, 1, r.n)
@@ -250,8 +276,8 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
     end
   end)
 
-  -- frame-calls: loop left: while a search or filter is on, asks BASICQOL_ABILITY_SEARCH_PENDING every frame for
-  -- the list's new rows (the search plugin sends no event yet); idle with no search or filter, it calls nothing
+  -- frame-calls: runs only an open text entry (its coroutine), a filter sync the filter window asked for and the one
+  -- settled-list log; new list builds come as the menu feed BasicQOL.ability_search (OnBuild), idle frames call nothing
   on("Step", function(nxt, ...)
     if S.sync and S.co == nil then
       local ok, err = pcall(SyncStatus)
@@ -261,15 +287,18 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
     end
     if S.co ~= nil then
       Resume()
-    elseif S.query ~= "" or FilterOn() then
-      local ok, err = pcall(Judge)
-      if not ok then
-        Log("judge error", tostring(err))
+      if S.co == nil and S.built then
+        S.built = false
+        if S.query ~= "" or FilterOn() then
+          JudgeLogged()
+        end
       end
-      if S.settle > 0 then
-        S.settle = S.settle - 1
-        if S.settle == 0 then
-          pcall(LogSettledList)
+    elseif S.settle > 0 then
+      S.settle = S.settle - 1
+      if S.settle == 0 then
+        local ok, err = pcall(LogSettledList)
+        if not ok then
+          Log("settled list log error", tostring(err))
         end
       end
     end

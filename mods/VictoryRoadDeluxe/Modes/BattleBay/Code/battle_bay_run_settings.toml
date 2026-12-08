@@ -1,0 +1,43 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The settings (Ajustes) of the Estadio BB Campaign grid that a Campaign, Draft, Tournament or League takes at its start
+# for all its matches (Scripts/battle_bay_run_settings.lua, graft victoryroaddeluxe_battle_bay_draft run_settings.lua and
+# run_match.lua). The level of the «Dificultad» row is CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY scope "run".
+
+# -> the «Música» pick (kind "default" / "random" / "track", BGM id) and the «Comentarista» pick (kind "random" /
+# "person", id) of the save slot.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS"
+handler = "VictoryRoadDeluxe.BattleBayRunSettings"
+
+# (row "music" / "commentator", kind, id) -> true when the pick is kept for the save slot.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_SET"
+handler = "VictoryRoadDeluxe.BattleBaySetRunSettings"
+
+# (level, music ids, commentator ids) -> the settings text of a run that starts now (the ids: comma-separated lists a
+# «random» pick draws from); false without a level.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_TAKE"
+handler = "VictoryRoadDeluxe.BattleBayTakeRunSettings"
+
+# (text) -> true: the Campaign the next grid start makes keeps the settings text (bound to its player, first rival and
+# clear count).
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_CAMPAIGN_BIND"
+handler = "VictoryRoadDeluxe.BattleBayBindCampaignSettings"
+needs = ["battle_bay_session", "BattleBaySession"]
+
+# (text) -> the level name and commentator id (0 = the game's) of the run's next match, its music armed for the match
+# request; false when the text is unreadable.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_MATCH"
+handler = "VictoryRoadDeluxe.BattleBayRunMatchSettings"
+needs = ["battle_bay_session", "BattleBaySession", "BattleBayMatchRequest"]
+
+# -> as _MATCH for the Campaign's next match; false when its fields are lent or the Campaign keeps no settings.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_CAMPAIGN_MATCH"
+handler = "VictoryRoadDeluxe.BattleBayCampaignMatchSettings"
+needs = ["battle_bay_session", "BattleBaySession", "BattleBayMatchRequest"]

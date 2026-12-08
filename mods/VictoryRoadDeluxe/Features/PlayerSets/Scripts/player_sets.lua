@@ -187,14 +187,11 @@ function VictoryRoadDeluxe.PlayerSets.Area()
   return export_area()
 end
 
---- CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5,
---- role, kit, mix, training split "d0,...,d8", training position, learned moves "MOVE;..." in hex]) -> the
---- text the store keeps and its match; false, "" when the handle has no saved player.
-function VictoryRoadDeluxe.PlayerSets.Encode(handle, name, ...)
-  local h = u32(handle)
+-- The build of player `h` named `name` from PLAYER_SET_ENCODE's positional values `raw`: the text the store keeps, its
+-- match and the set; nil when the handle has no saved player.
+local function encode_set(h, name, raw)
   local param_id = param_of(h)
-  if not param_id then return false, "" end
-  local raw = { ... }
+  if not param_id then return nil end
   local values = {}
   for k = 1, ENCODE_VALUES + 2 do
     if type(raw[k]) == "number" then values[k] = integer_of(raw[k]) end
@@ -223,8 +220,47 @@ function VictoryRoadDeluxe.PlayerSets.Encode(handle, name, ...)
   end
   local learned = raw[ENCODE_VALUES + 5]
   if type(learned) == "string" and learned:match("^[%x;]*$") then set.learned = learned end
+  return set_text(param_id, set), saved_match(set), set
+end
+
+--- CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5,
+--- role, kit, mix, training split "d0,...,d8", training position, learned moves "MOVE;..." in hex]) -> the
+--- text the store keeps and its match; false, "" when the handle has no saved player.
+function VictoryRoadDeluxe.PlayerSets.Encode(handle, name, ...)
+  local h = u32(handle)
+  local text, match, set = encode_set(h, name, { ... })
+  if not text then return false, "" end
   info("encode " .. describe(h, set))
-  return set_text(param_id, set), saved_match(set)
+  return text, match
+end
+
+-- One value of a packed text: "n<number>" a number, "s<text>" a text, "" none.
+local function unpacked_value(field)
+  local kind, rest = field:sub(1, 1), field:sub(2)
+  if kind == "n" then return tonumber(rest) end
+  if kind == "s" then return rest end
+  return nil
+end
+
+--- CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE_MANY (players: per player "<hex handle>\31s<name>\31<value>..." with the
+--- values of PLAYER_SET_ENCODE as "n<number>" / "s<text>" / "" for none, joined by "\30") -> per player
+--- "<hex handle>\31<text>\31<match>" joined by "\30" (a player with no saved record left out), how many: a team's
+--- builds in one call and one log line.
+function VictoryRoadDeluxe.PlayerSets.EncodeMany(players)
+  local out = {}
+  for entry in tostring(players or ""):gmatch("[^\30]+") do
+    local fields = {}
+    for field in (entry .. "\31"):gmatch("([^\31]*)\31") do fields[#fields + 1] = field end
+    local h = tonumber(fields[1] or "", 16)
+    if h ~= nil then
+      local raw = {}
+      for k = 3, #fields do raw[k - 2] = unpacked_value(fields[k]) end
+      local text, match = encode_set(u32(h), unpacked_value(fields[2] or "") or "", raw)
+      if text then out[#out + 1] = fields[1] .. "\31" .. text .. "\31" .. match end
+    end
+  end
+  info(string.format("encode %d player(s) in one call", #out))
+  return table.concat(out, "\30"), #out
 end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_DECODE (text, handle) -> true, name, moves, spirit, equip, custom passive,

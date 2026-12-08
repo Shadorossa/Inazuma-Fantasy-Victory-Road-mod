@@ -84,38 +84,16 @@ if VRFW.lineup == nil then
     Menu(VRFW.commands.SET_LAYER_LOCAL_POS, layer, x - (gx - lx), y - (gy - ly), 0, inst)
   end
 
-  -- The scale and centre that put the whole cards of `at` (places from the lineup's centre on the frame at its own size)
-  -- inside box o.fit = {left, top, right, bottom} (layer space, y up): the cards' box centred on it, the scale no larger
-  -- than `scale`. Places and card sizes shrink together, so cards apart at scale 1 stay apart. Unchanged when no card
-  -- is placed or the card size is unknown.
-  local function Fit(o, at, scale, card_scale)
-    local x0, y0, x1, y1
-    for i, p in pairs(at) do
-      local w, h = VRFW.card_layout.card_size(L.CARD, i)
-      if type(w) ~= "number" or type(h) ~= "number" then
-        return scale, o.x, o.y
-      end
-      local hw, hh = w * card_scale / 2, h * card_scale / 2
-      x0, x1 = math.min(x0 or math.huge, p[1] - hw), math.max(x1 or -math.huge, p[1] + hw)
-      y0, y1 = math.min(y0 or math.huge, p[2] - hh), math.max(y1 or -math.huge, p[2] + hh)
-    end
-    if x0 == nil then
-      return scale, o.x, o.y
-    end
-    local left, top, right, bottom = o.fit[1], o.fit[2], o.fit[3], o.fit[4]
-    local s = math.min(scale, (right - left) / math.max(x1 - x0, 1), (top - bottom) / math.max(y1 - y0, 1))
-    return s, (left + right) / 2 - s * (x0 + x1) / 2, (top + bottom) / 2 - s * (y0 + y1) / 2
-  end
-
   --- Advanced: Draws a lineup with its centre at (x, y) (layer space, y up) at `scale`: o.formation, o.uniform and
   --- o.starters = { { handle, position, level, captain } } (an empty list draws the pitch alone); o.priority = the
   --- frame's draw priority over the screen's own plates (the cards one above), nil = the dock's; o.card_scale = the
   --- cards' size against the pitch's (nil = 1). The INCLUDE places the cards on the frame at its own size with the
   --- cards at o.card_scale (so a formation card spread, VRFW.card_layout.spread, solves them at that size); their
-  --- places are then scaled round the centre with the frame, their sizes by scale x card_scale. o.fit = {left, top,
-  --- right, bottom} (layer space, y up; optional): the box the cards must stay inside, whole cards counted; the lineup
-  --- is then centred on the box and shrunk below `scale` when the formation would not fit (places and sizes together,
-  --- so no card comes to overlap another). False when the screen lacks the layers, the frame's spots or the INCLUDE.
+  --- places are then scaled round the centre with the frame, their sizes by scale x card_scale.
+  --- The pitch's size and place come from (x, y) and `scale` alone, never from who is on it: a team of 11, 8 or 1
+  --- starters, or none, gets the same pitch, a missing starter's slot left empty. Call it only once the frame and the
+  --- cards are open, and again after any later open of theirs: an open puts them back at the layout's place
+  --- (docs/framework/lineup.md §2). False when the screen lacks the layers, the frame's spots or the INCLUDE.
   function L.show(o)
     local scale, card_scale = o.scale or 1, o.card_scale or 1
     local middle = Middle()
@@ -156,9 +134,6 @@ if VRFW.lineup == nil then
       end
     end
     local x, y = o.x, o.y
-    if o.fit ~= nil then
-      scale, x, y = Fit(o, at, scale, card_scale)
-    end
     for i = 0, cards - 1 do
       if shown[i] then
         if at[i] ~= nil then

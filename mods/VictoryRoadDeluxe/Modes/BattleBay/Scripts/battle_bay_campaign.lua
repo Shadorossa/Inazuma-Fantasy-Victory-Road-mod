@@ -1,7 +1,9 @@
 -- Victory Road Deluxe, Battle Bay part: the Campaign start. When the Campaign's start button is decided, the seven rivals are
 -- drawn from every unlocked team of the enjoy-mode team table (every page of the grid, not only the shown one): the first
--- rival goes into the grid for the game's own start, the other six into the session block right after it. The difficulty
--- window is skipped when an active mod owns the difficulty (CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_*).
+-- rival goes into the grid for the game's own start, the other six into the session block right after it. The game's
+-- difficulty window is skipped: a team decided on the Campaign grid starts the run at once
+-- (CMND_VICTORYROADDELUXE_BATTLE_BAY_CAMPAIGN_START), at the level of the grid's settings (graft
+-- victoryroaddeluxe_battle_bay_draft, run_settings.lua).
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 
 local Grid = require "lib/battle_bay/grid"
@@ -11,14 +13,10 @@ local info, warn = VRFW.logger("VictoryRoadDeluxe.BattleBayCampaign")
 
 -- A fixed seed for the rival draw (0 = a new draw per Campaign).
 local SEED = VRFW.config("campaign.seed", 0)
--- The game's difficulty window has four levels, index 0-3.
-local DIFFICULTY_LEVELS = 4
--- The state keys of the mods that own the difficulty, in order: the first one set holds the index.
-local DIFFICULTY_STATES = VRFW.config("difficulty.owner_states", {})
 
 -- The grid prepared by the last Campaign start, put back after the game's own start ran.
 local prepared = nil
--- The Campaign's grid the player last decided a team on (the difficulty start decides on it).
+-- The Campaign's grid the player last decided a team on (the start decides its start button).
 local campaign_grid = nil
 -- The Campaign starts drawn this session (a word of each draw).
 local draws = 0
@@ -180,83 +178,34 @@ VRFW.on("hook:BattleBayDecide:post", function(ev)
   return decide_post(ev.args[1])
 end)
 
--- Warned once per state key whose value is not a difficulty index.
-local bad_difficulty = {}
-
--- The difficulty index an active mod owns, and its state key; nil when none does.
-local function owned_difficulty()
-  for _, key in ipairs(type(DIFFICULTY_STATES) == "table" and DIFFICULTY_STATES or {}) do
-    local ok, value = pcall(VRFW.state.get, key)
-    value = ok and tonumber(value) or nil
-    if value ~= nil then
-      value = math.floor(value)
-      if value >= 0 and value < DIFFICULTY_LEVELS then
-        return value, key
-      end
-      if not bad_difficulty[key] then
-        bad_difficulty[key] = true
-        warn(string.format("difficulty: state %s = %d is not a difficulty index (0-%d): ignored", key, value, DIFFICULTY_LEVELS - 1))
-      end
-    end
-  end
-  return nil
-end
-
--- The difficulty owner last logged.
-local difficulty_shown = nil
-
--- CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_OWNED -> the owned difficulty index, -1 when the player picks it.
-function VictoryRoadDeluxe.BattleBayOwnedDifficulty()
-  local ok, index, key = pcall(owned_difficulty)
-  if not ok then
-    warn("difficulty: owner check failed: " .. tostring(index))
-    return -1
-  end
-  local shown = index and (key .. "=" .. index) or "none"
-  if shown ~= difficulty_shown then
-    difficulty_shown = shown
-    if index then
-      info(string.format("difficulty: owned by state %s, index %d for every Battle Bay match, no difficulty asked", key, index))
-    else
-      info("difficulty: no mod owns it ([config.difficulty] owner_states): the player picks it")
-    end
-  end
-  return index or -1
-end
-
--- Starts the Campaign on the last decided Campaign grid without the difficulty window; true when started.
-local function start_without_difficulty()
-  local index = owned_difficulty()
-  if index == nil then
-    warn("difficulty start: no mod owns the difficulty: nothing started")
-    return false
-  end
+-- Starts the Campaign on the last decided Campaign grid, as its start button would; true when started.
+local function start_campaign()
   local menu = campaign_grid
   campaign_grid = nil
   if not menu or not Grid.is_campaign(menu) then
-    warn("difficulty start: no Campaign grid decided: nothing started")
+    warn("start: no Campaign grid decided: nothing started")
     return false
   end
   local button = VRFW.memory.buffer("battle_bay_campaign_start", 4)
   if not button or not VRFW.memory.write("u32", button, Grid.CAMPAIGN_START_BUTTON) then
-    warn("difficulty start: button buffer not writable: nothing started")
+    warn("start: button buffer not writable: nothing started")
     return false
   end
-  -- the menu's own Decide: every script's BattleBayDecide handlers run (the Tournament's start among them), this one's too
+  -- the menu's own Decide: every script's BattleBayDecide handlers run (the Tournament's draw among them), this one's too
   local ok, why = Grid.decide(menu, button, 0)
   if not ok then
-    warn("difficulty start: the game's start failed: " .. tostring(why))
+    warn("start: the game's start failed: " .. tostring(why))
     return false
   end
-  info("difficulty start: the Campaign started without the difficulty window, difficulty index " .. index)
+  info("started without the game's difficulty window")
   return true
 end
 
--- CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY_START -> true when the Campaign started, false when nothing started.
-function VictoryRoadDeluxe.BattleBayStartWithoutDifficulty()
-  local ok, started = pcall(start_without_difficulty)
+-- CMND_VICTORYROADDELUXE_BATTLE_BAY_CAMPAIGN_START -> true when the Campaign started, false when nothing started.
+function VictoryRoadDeluxe.BattleBayCampaignStart()
+  local ok, started = pcall(start_campaign)
   if not ok then
-    warn("difficulty start failed: " .. tostring(started))
+    warn("start failed: " .. tostring(started))
     return false
   end
   return started == true

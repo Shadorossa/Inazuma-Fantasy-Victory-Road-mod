@@ -1116,6 +1116,8 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
     return
   end
   VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, prep.rules or "")
+  -- the run's settings for this match (graft victoryroaddeluxe_battle_bay_draft, run_match.lua; none for an older run)
+  VictoryRoadDeluxe.battle_bay_run_match(prep.settings)
   VictoryRoadDeluxe.battle_bay_tournament_close()
   funcLuaCommand(1917805374, 3848881948)
   local ret = funcLuaMenuCommand(2227512519 --[[the Campaign next match request]])

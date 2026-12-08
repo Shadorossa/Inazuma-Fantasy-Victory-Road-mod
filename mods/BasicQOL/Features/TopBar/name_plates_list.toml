@@ -1,0 +1,152 @@
+type = "VRFW.Menu"
+# Name plates («Placas», user_name_plate_menu): under the compact header the screen moves up (header_shift.toml,
+# name_plates) and both lists show one more row in the freed height: 7 rows on screen instead of 6.
+# * The list layout basicqol_name_plate_list is the retail team09_01 with one more locator row per list (row 08:
+#   root _pos_<list>08 and its column locators right after it, as the matrix list takes a row root by name and its
+#   mLineNum columns from the joints that follow it) at the retail pitch (104), and the scissor, the scroll bar and the
+#   list panel one pitch taller.
+# * Navigation, scrolling, the scroll bar, the cursor and the focus stay native: mViewNum is the view, mLocatorNum the
+#   locators (view + one row above + one below), the item layers and their attached layers one instance per locator.
+# * The object names the retail atlas team09_01.g4tx with a Texture row: the game loads the atlas of the layout's own
+#   stem, and the copy's stem has none.
+schema = 2
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+from = "common/menu/102_team/team09/team09_01/team09_01.g4pkm"
+joint = "_scissor_list01"
+scale = [1740.0, 728.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_scr_line01"
+scale = [28.0, 744.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_scr_obj01"
+scale = [28.0, 744.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_name_plate_list_base01"
+scale = [2640.0, 916.0]
+
+# Name plate list: row 08, four columns.
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_pos_name_plate08"
+parent = "_pos_name_plate_all"
+translate = [0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_atc_name_plate08_01"
+parent = "_pos_name_plate08"
+translate = [318.0, -1131.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_atc_name_plate08_02"
+parent = "_pos_name_plate08"
+translate = [746.0, -1131.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_atc_name_plate08_03"
+parent = "_pos_name_plate08"
+translate = [1174.0, -1131.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_atc_name_plate08_04"
+parent = "_pos_name_plate08"
+translate = [1602.0, -1131.0]
+
+# Title list: row 08, three columns.
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_pos_usertitle_plate08"
+parent = "_pos_usertitle_plate_all"
+translate = [0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_atc_usertitle_plate08_01"
+parent = "_pos_usertitle_plate08"
+translate = [456.0, -1143.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_atc_usertitle_plate08_02"
+parent = "_pos_usertitle_plate08"
+translate = [960.0, -1143.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
+joint = "_atc_usertitle_plate08_03"
+parent = "_pos_usertitle_plate08"
+translate = [1464.0, -1143.0]
+
+[[VRFW.MenuObjectSet]]
+object = "team09_01_user_name_plate_list"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team09/team09_01/team09_01.g4pkm" }, values = { 1 = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm" } },
+    { parameter = "mViewNum", values = { 1 = 7 } },
+    { parameter = "mLocatorNum", values = { 1 = 36 } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team09/team09_01/team09_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm" } } },
+]
+
+[[VRFW.MenuObjectSet]]
+object = "team09_01_user_title_list"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team09/team09_01/team09_01.g4pkm" }, values = { 1 = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm" } },
+    { parameter = "mViewNum", values = { 1 = 7 } },
+    { parameter = "mLocatorNum", values = { 1 = 27 } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team09/team09_01/team09_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm" } } },
+]
+
+# One instance per locator: the item layer and the layers its CMenuAttachLocator hangs on it by index.
+[[VRFW.MenuPatch]]
+menu = "user_name_plate_menu"
+layer = "team09_02_user_name_plate_base"
+count = 36
+
+[[VRFW.MenuPatch]]
+menu = "user_name_plate_menu"
+layer = "soccer00_40_username"
+count = 36
+
+[[VRFW.MenuPatch]]
+menu = "user_name_plate_menu"
+layer = "cmn01_10_new_icon"
+count = 36
+
+[[VRFW.MenuPatch]]
+menu = "user_name_plate_menu"
+layer = "team09_03_user_name_plate_check"
+count = 36
+
+[[VRFW.MenuPatch]]
+menu = "user_name_plate_menu"
+layer = "team09_04_user_title_base"
+count = 27
+
+[[VRFW.MenuPatch]]
+menu = "user_name_plate_menu"
+layer = "soccer00_43_user_title_item"
+count = 27
+
+[[VRFW.MenuPatch]]
+menu = "user_name_plate_menu"
+layer = "cmn01_10_uesr_title_new_icon"
+count = 27
+
+[[VRFW.MenuPatch]]
+menu = "user_name_plate_menu"
+layer = "team09_05_user_title_check"
+count = 27

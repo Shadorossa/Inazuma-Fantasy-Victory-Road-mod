@@ -1,0 +1,16 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of BasicQOL.AlbumTeams: the album's «Equipo» pages of a belong series made from teams (docs/mods/basicqol.md, album). `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+label = "Album team pages"
+label_es = "Páginas de equipo del álbum"
+doc = "The «Equipo» pages of a series in the player album: each team with its full roster and the series' players of its belong team; the series' players on no page stay under the series' own team. Its «Juego» tab, bank tab and card filter are unchanged."
+doc_es = "Las páginas «Equipo» de una serie en el álbum de jugadores: cada equipo con su plantilla completa y los jugadores de la serie de su equipo de pertenencia; los que no están en ninguna página siguen bajo el equipo propio de la serie. Su pestaña «Juego», la del banco y el filtro de cartas no cambian."
+id = "BasicQOL.AlbumTeams"
+version = 1
+
+[add.entry.AlbumTeams]
+doc = "one series and its team pages, in page order; the first declaration of a series wins"
+series = { type = "string", required = true, doc = "the series id of its VRFW.Series declaration (cross_chara_series)" }
+teams = { type = "array", required = true, doc = "{ team = \"<mod>.<id>\" of a VRFW.Team (its full roster), belong = its belong team (that team's series members join the page; optional) }" }

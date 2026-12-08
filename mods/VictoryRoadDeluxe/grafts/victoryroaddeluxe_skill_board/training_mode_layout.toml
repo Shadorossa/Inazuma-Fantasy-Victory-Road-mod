@@ -13,7 +13,7 @@ card = { crc = "victoryroaddeluxe_training_card" }
 head = { crc = "victoryroaddeluxe_training_head" }
 use_line = { crc = "victoryroaddeluxe_training_use_line" }
 orb = { crc = "victoryroaddeluxe_training_orb" }
-# The player page's content band (the black page under the stat card): the card's header draws over it.
+# The player page's content band (the card's box under the stat card's header): the header draws over its layer.
 page_band = { crc = "victoryroaddeluxe_page_band" }
 
 # Instances: row and gauge 0 are the position row (gauge 0 draws the column's backing instead), 1-8 the stat rows; an
@@ -27,8 +27,8 @@ orbs = 3            # the level orb icons over the player's card (the orb layer'
 
 # Draw order: the panel and the rows over the board's left column (450), the gauge over its row's plate, the backing
 # under both, the white card under the detail card, the card's purple header (the move window, raised to `band` or
-# over the page's band while the card shows), the bar's track under its segments, the header's total, the panel's
-# pieces and the use cells over it.
+# over the page's band while the card shows), the bar's track under its segments, the header's total, the legend, the
+# Freedom text and the use cells over it.
 [priority]
 panel = 499
 backing = 501
@@ -229,42 +229,53 @@ atlas = { crc = "#/menu/00_soccer/soccer11/soccer11_06_p1/soccer11_06_p1.g4tx" }
 up_sprite = [{ crc = "arrow_u02" }, { crc = "arrow_u01" }]      # [sprite, slot]
 down_sprite = [{ crc = "arrow_d02" }, { crc = "arrow_d01" }]
 
-# The card's texts (owner design 2026-11-30), in styles without an outline (`_2d0_`), the same in every theme: on the
-# dark grounds (the purple header, the use cells) `label` the light grey of the labels («Total», a use's name),
-# `factor` the dimmer grey of a use's rule (its figure, smaller), `value` the white of every value, `max_label` the
-# gold of «✓ Máximo» (owner 2026-11-30: no dark blue on black); on the white card (owner 2026-12-07) `box_label` the
-# dark grey of the legend and the caption, `pill_text` the dark violet of the Freedom pill's text.
+# The header's texts (owner design 2026-11-30), in styles without an outline (`_2d0_`), the same in every theme (the
+# header is the mod's own sprite): `label` the light grey of «Total» and the cap, `value` the white of the total,
+# `max_label` the gold of «✓ Máximo» (owner 2026-11-30: no dark blue on black).
 [card_text]
 label = 0xC8CDD8
-factor = 0x9AA3B8
 value = 0xFFFFFF
 max_label = 0xF2C94C
-box_label = 0x4A5163
-pill_text = 0x4B2A8C
 
-# The stat card's panel (owner sketch v2, 2026-12-03, layout 2026-12-07; layer victoryroaddeluxe_training_head, a copy
-# of the retail equipment plate on its own layout, Features/SkillBoard/Menus/training_mode.toml). The purple header
-# ([card]) holds the stat's icon and name on the left and the total on the right ([total]). Under it, on the white
-# card: one stacked bar whose track is the stat's cap (its highest value), with the base, trained and talent parts in
-# their colours and, right of them, the striped lilac preview of what the player's unspent Freedom would add (up to the
-# cap); a legend row under it (a colour square, «name value»); on the same row at the right the lilac pill «+ Libertad
-# disponible N» (the runtime's «available»: not part of the total; it goes at 0, then «Total» becomes «✓ Máximo»); the
-# caption over the uses ([panel]). Head instances: one per segment, in `segments` order (instance k - 1 = segment k:
-# its part of the bar and its legend entry), then the track, the total, the pill, the caption and the preview; the
-# layer's count = #segments + 5. Every segment instance sits at its legend name's top-left. Screen px from the header's
-# top-left (the band, overhang included), y down.
+# The box's colours under the header (owner 2026-12-08: they follow the dark / light mode): VRFW UI palette roles
+# (VRFW.ui_palette, docs/framework/ui-palette.md), read at each paint: `legend` the legend's «name value» texts, `free`
+# the plain «Libertad N / total», `cell` the matte use cells, `name` a use's name, `amount` the amount it adds.
+[palette]
+legend = "text"
+free = "purple_text"
+cell = "cell"
+name = "text"
+amount = "green_text"
+
+# The stat card's panel (owner sketch v2, 2026-12-03, layout 2026-12-07, box 2026-12-08; layer
+# victoryroaddeluxe_training_head, a copy of the retail equipment plate on its own layout,
+# Features/SkillBoard/Menus/training_mode.toml). The purple header ([card]) holds the stat's icon and name on the left
+# and the total on the right ([total]). Under it, on the box: one stacked bar whose track is the stat's cap (its
+# highest value), with the base, trained and talent parts in their colours and, right of them, the striped lilac
+# preview of what the player's unspent Freedom would add (up to the cap); a legend row under it (a colour square,
+# «name value»), then on the same row the plain text «Libertad N / total» in the palette's purple (the runtime's
+# «available» over his whole Freedom, shown at 0 too: not part of the total; at 0 «Total» becomes «✓ Máximo»). Head instances: one per segment,
+# in `segments` order (instance k - 1 = segment k: its part of the bar and its legend entry), then the track, the
+# total, the Freedom text and the preview; the layer's count = #segments + 4. Every segment instance sits at its
+# legend name's top-left. Screen px from the header's top-left (the band, overhang included), y down. The legend
+# entries follow each other from `legend_x`: a square, then the name as wide as the engine measures it (`legend_w`
+# when it measures none), `legend_spacing` to the next square, the Freedom text last in `legend_style`; an entry that
+# would reach the Freedom text (kept inside the track's width) is squeezed in `legend_fit_style` (owner 2026-12-08:
+# fixed widths let «Entrenado 373» run over «Talento 0»).
 [head]
 track_x = 20
 track_y = 86
 track_w = 911
 track_h = 20
-legend_x = [20, 190, 380]
+legend_x = 20
 legend_y = 114
 legend_h = 26
 legend_square = 16
 legend_gap = 8
+legend_spacing = 24
 legend_w = 160
 legend_style = { crc = "fs_22_w_lc_2d0_001_nr" }
+legend_fit_style = { crc = "fs_22_w_lc_2d0_001_nr_sclw" }
 fill = { crc = "_item_list_base01" }
 fill_slot = { crc = "item_list_base01" }
 legend_mesh = { crc = "_title_list_base01" }
@@ -280,7 +291,6 @@ segments = [
     { sprite = { crc = "victoryroaddeluxe_training_bar_talent" }, square = { crc = "victoryroaddeluxe_training_bar_talent_block" }, label = { crc = "VictoryRoadDeluxe.TrainingBarTalent" } },
 ]
 track_sprite = { crc = "victoryroaddeluxe_training_bar_track" }
-pill_sprite = { crc = "victoryroaddeluxe_training_bar_free" }
 preview_sprite = { crc = "victoryroaddeluxe_training_bar_preview" }
 shown_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]
 hidden_meshes = [
@@ -293,10 +303,11 @@ hidden_meshes = [
 # header's top-left): «Total» (or «✓ Máximo») small over the final value big, both right-aligned, and the cap small
 # right of the value («294 / 1184», `cap_format`). Sizes = [width, height] (screen px); where the value and the cap
 # sit from the label is the head layout's _text_item02 / _text_item03 (Menus/training_mode.toml: a text node does not
-# move at run time).
+# move at run time): the value 26 under the label's top (4 px clear of its box; owner 2026-12-08: «Máximo» touched the
+# big value at 20), the cap 40, both inside the 72 px header from y 0.
 [total]
 x = 640
-y = 4
+y = 0
 label_size = [150, 22]
 value_size = [150, 44]
 cap_size = [140, 28]
@@ -305,55 +316,36 @@ label_style = { crc = "fs_22_w_rc_2d0_001" }
 value_style = { crc = "fs_42_w_rc_2d0_001" }
 cap_style = { crc = "fs_24_w_lc_2d0_001" }
 
-# The pill and the caption (two head instances, each with its text node at its origin): the pill's lilac fill and text
-# («+ Libertad disponible N», centred; the instance at the text's top-left, `pill_text_y` under the pill's top), and the
-# caption over the uses («Bonus por elemento», the instance at [caption_x, caption_y]). Screen px from the header's
-# top-left, y down. Styles: retail names that exist (font_style.cfg; `fs_22_w_cc_2d0_001` without `_nr` does not).
-[panel]
-pill_x = 591
-pill_y = 110
-pill_w = 340
-pill_h = 32
-pill_text_y = 4
-pill_text_h = 24
-pill_style = { crc = "fs_22_w_cc_2d0_001_nr" }
-caption_x = 20
-caption_y = 152
-caption_w = 500
-caption_h = 26
-caption_style = { crc = "fs_22_w_lc_2d0_001_nr" }
-
-# The focused stat's uses under the caption (VRFW.Character.StatUse declarations of every mod, CMND_VRFW_STAT_USE;
-# owner layout 2026-12-07): only the uses that add something at the stat's final value, in `columns` columns that fill
-# column by column (n uses take ceil(n / columns) rows, at most `rows`; use k in column k // that, row k % that),
-# `cell` = [width, height], `gap` = [x, y] between them, from `top` under the header's top and `pad` from its left
-# (screen px); the white card ends `[card] bottom_pad` under the last row. A cell: its plate in `cell_sprite`, the use's
-# icon, its whole name (`name_style` squeezes a long name to `name_size`, never cut), its rule («×figure», smaller and
-# grey) and the amount it adds at the stat's final value (factor x value, «+12» or «+8 %») right-aligned in white. The
-# layer holds columns x rows cells (Menus/training_mode.toml count); a stat with more uses logs an ERROR. `icon_at` =
-# [x, y, width, height] in the cell (y down); `name_size`, `rule_size`, `amount_size` = [width, height] of the three
-# texts, placed in the cell by the use_line layout (Menus/training_mode.toml: a text node does not move at run time).
+# The focused stat's uses under the legend (VRFW.Character.StatUse declarations of every mod, CMND_VRFW_STAT_USE;
+# owner layout 2026-12-07, cells 2026-12-08): only the uses that add something at the stat's final value, in `columns`
+# columns that fill column by column (n uses take ceil(n / columns) rows, at most `rows`; use k in column k // that,
+# row k % that), `cell` = [width, height], `gap` = [x, y] between them, from `top` under the header's top and `pad`
+# from its left (screen px); the box ends `[card] bottom_pad` under the last row. A cell (owner mockup 2026-12-08): a
+# matte rectangle with square corners (the plate shows VRFW's white UI palette square, `cell_tint` the colour preset on
+# its material, tinted the [palette] cell role), the use's icon at `icon_at` = [x, y, width, height] (y down) and its
+# whole name on the left (`name_style` squeezes a long name to its box, never cut), the amount it adds at the stat's
+# final value (factor x value, «+12» or «+8 %») right-aligned in the green role. The name and the amount have their
+# own boxes in the use_line layout (Menus/training_mode.toml: a text node draws in its layout box, NODE_SIZE does not
+# change it; owner shot 2026-12-08: the amount, right-aligned in a box at the name's x, drew over the name);
+# `hidden_texts` the plate's other text nodes. The layer holds columns x rows cells (Menus/training_mode.toml count);
+# a stat with more uses logs an ERROR.
 [uses]
 pad = 20
-top = 184
+top = 152
 columns = 2
 rows = 3
-cell = [449, 36]
-gap = [13, 6]
-icon_at = [8, 6, 24, 24]
-name_size = [222, 26]
-rule_size = [80, 24]
-amount_size = [91, 26]
+cell = [449, 44]
+gap = [13, 8]
+icon_at = [10, 8, 28, 28]
 plate = { crc = "_title_list_base01" }
 plate_slot = { crc = "title_list_base01" }
-cell_sprite = { crc = "victoryroaddeluxe_training_use_cell" }
+cell_tint = { crc = "victoryroaddeluxe_training_use_cell_tint" }
 icon_mesh = { crc = "_icon_item_dmy01" }
 icon_slot = { crc = "icon_item_dmy01" }
 name_text = { crc = "_text_item01" }
-rule_text = { crc = "_text_item02" }
 amount_text = { crc = "_text_item03" }
+hidden_texts = [{ crc = "_text_item02" }]
 name_style = { crc = "fs_24_w_lc_2d0_001_nr_sclw" }
-rule_style = { crc = "fs_22_w_rc_2d0_001_nr" }
 amount_style = { crc = "fs_24_w_rc_2d0_001" }
 shown_locators = [{ crc = "_pos_list01" }, { crc = "_pos_list02" }, { crc = "_pos_list03" }]
 hidden_meshes = [
@@ -361,15 +353,14 @@ hidden_meshes = [
     { crc = "_item_list_focus01" }, { crc = "_item_list_focus02" }, { crc = "_item_list_focus03" }, { crc = "_icon_title01" },
     { crc = "_icon_item_dmy02" },
 ]
-decimals = 2      # rounded to two decimals: the rule always shows both («×1,10», owner sketch v2), the amount drops
-                  # trailing zeros (+499,5, +19,98 %); the decimal mark is the language's ([texts] decimal_mark)
-rule_format = "%.2f"
+decimals = 2      # the amount rounded to two decimals, trailing zeros dropped (+499,5, +19,98 %); the decimal mark is
+                  # the language's ([texts] decimal_mark)
 amount_format = "%g"
 
-# The detail card of the focused stat (owner sketch v2, 2026-12-03): the move window's band is the purple header on
-# top of the black page (drawn over it, [priority] band; overhanging its top and sides, the mod's header sprite with
-# rounded top corners), one row: the stat icon on its left, the name beside it, the total on the right ([total]); the
-# bar, legend, pill, caption and uses on the page under it ([head], [panel], [uses]). A text node does not move by node translation, so the detail locator is placed so the
+# The detail card of the focused stat (owner sketch v2, 2026-12-03): the move window's band is the purple header at
+# the page's top ([priority] band; overhanging its top and sides, the mod's header sprite with rounded top corners),
+# above the card's box (`page_gap`, owner 2026-12-08), one row: the stat icon on its left, the name beside it, the total on the right ([total]); the
+# bar, legend, Freedom text and uses on the page under it ([head], [uses], [palette]). A text node does not move by node translation, so the detail locator is placed so the
 # name lands right of the icon and the band / icon are placed back from it. Screen px, y down for the card; layout
 # units, y up, for the nodes (band_y 188 = the page's top, screen 640; the name's y 182 draws at screen 682, owner shot
 # 2026-11-29). The window's flavour text stays empty while the card shows.
@@ -386,6 +377,9 @@ icon_y = 180
 # The header overhangs the black page: overhang_top px above its top edge, overhang_side px past its left and right.
 overhang_top = 6
 overhang_side = 8
+# The card's box (the page's content band body) starts page_gap px under the header's bottom: the header sits above the
+# box, as retail, never on it (owner 2026-12-08: the box started at the page top, so the header lay inside it).
+page_gap = 4
 # The header: the mod's purple header sprite (Features/Training/Images/training_mode.toml, a nine-slice).
 band_sprite = { crc = "victoryroaddeluxe_training_header" }
 band_slot = { crc = "sp_base01" }
@@ -402,8 +396,8 @@ name_default = [-261, 176, 497, 36]
 flavor_default = [-335, 96, 911, 112]
 # The white card under the stat card (the right page's: skill_board_layout.toml [player_page] cards.training gives its
 # x0, top and x1; else the card instance's pill, CharacterReforged's EVT_PPG_HOST.card, wearing the player page's
-# content band body from the band's top-left over the card's width): its bottom is the content's (the uses' last row,
-# else the legend row, else the header) plus `bottom_pad` (owner 2026-12-07: no row ever outside it).
+# content band body over the card's width): its top `page_gap` under the header, its bottom the content's (the uses'
+# last row, else the legend row, else the header) plus `bottom_pad` (owner 2026-12-07: no row ever outside it).
 white_card_atlas = { crc = "#/menu/102_team/team11/team11_01/team11_01.g4tx" }
 white_card_sprite = { crc = "victoryroaddeluxe_page_band_body" }
 bottom_pad = 14
@@ -421,12 +415,17 @@ tension_count = 10
 
 # Keys: every key acts on its press; a held `repeating` key (the board's key names) acts again on VRFW.key_repeat's
 # real-time beat, so the pace is the same at any frame rate (until 2026-12-07 a held key acted every frame: at 140 fps
-# the cursor and the points ran). A held Left / Right steps big_step points from its hold_repeats-th repeat on; the
-# mode waits at most open_wait frames for its gauges to open.
+# the cursor and the points ran). The `value_keys` step a stat's value on a stat row on their own, faster beat (owner
+# 2026-12-08: the menus' 300 / 83 ms was slow for the points): the first repeat value_first_ms after the press, then
+# one every value_every_ms; held big_after_ms or more, a step is big_step points. Elsewhere they keep the cursor beat.
+# The mode waits at most open_wait frames for its gauges to open.
 [keys]
 open_wait = 30
 repeating = ["up", "down", "left", "right", "mouse_left"]
-hold_repeats = 6
+value_keys = ["left", "right", "mouse_left"]
+value_first_ms = 250
+value_every_ms = 50
+big_after_ms = 1000
 big_step = 10
 back_glyph = 1582778933   # <CMD_BACK>
 back_text = 430212020      # the game's «Back»
@@ -444,8 +443,7 @@ guide = { crc = "VictoryRoadDeluxe.TrainingModeGuide" }
 total_label = { crc = "VictoryRoadDeluxe.TrainingTotalLabel" }
 max_label = { crc = "VictoryRoadDeluxe.TrainingTotalMax" }
 use_label = { crc = "VictoryRoadDeluxe.TrainingUseLabel" }
-free_available = { crc = "VictoryRoadDeluxe.TrainingFreeAvailable" }
-element_bonus = { crc = "VictoryRoadDeluxe.TrainingElementBonus" }
+free_left = { crc = "VictoryRoadDeluxe.TrainingFreeLeft" }
 decimal_mark = { crc = "VictoryRoadDeluxe.TrainingDecimalMark" }
 no_trade = { crc = "VictoryRoadDeluxe.TrainingNoTrade" }
 floor_base = { crc = "VictoryRoadDeluxe.TrainingFloorBase" }

@@ -292,11 +292,12 @@ function M.published_at(card, index, level)
   return value_at(p, value, l)
 end
 
---- The freedom (the free training points) of card `card` at `level`, or nil for a card without own stats.
+--- The freedom (the free training points) of card `card` at `level`, or nil for a card without own stats or without an
+--- own freedom (a `stat_freedom` cell of 0 is the column's default: the caller's own rule gives his freedom).
 function M.freedom(card, level)
   local p = own(card)
   local l = tonumber(level)
-  if not p or not l then return nil end
+  if not p or not l or p.freedom <= 0 then return nil end
   return value_at(p, p.freedom, l)
 end
 

@@ -6,7 +6,10 @@ S.BLOB = "career.json"
 -- unknown dates read S.UNKNOWN_DAY
 -- version 3 keys each player's entry by his card id, read from the entry's own chara_param and get order
 -- (docs/framework/card-id.md); version 2 keyed it by the handle it had
-S.FILE_VERSION = 3
+S.CARD_ID_VERSION = 3
+-- version 4 adds the history's match details (goal list, stadium, possession, shots, techniques), the club's clean
+-- sheet run and its totals per mode; a version 3 file reads them as absent (shown «-»), rebuilt from a complete history
+S.FILE_VERSION = 4
 S.HANDLES_VERSION = 2
 S.UNKNOWN_DAY = -1
 S.MATCH_TYPE_TRAINING = 3
@@ -14,6 +17,10 @@ S.MODES = { "story", "chronicle", "free", "vroad", "kizuna", "battle_bay" }
 S.MODE_FREE = 3
 -- the per-actor match numbers summed per player
 S.PER_FIELDS = { "shots", "steals", "saves", "skill_uses", "hiper_uses", "conceded" }
+-- the soccer states whose frames count as possession of the ball's owner team (in play, focus duel, scramble, zone)
+S.POSSESSION_STATES = { [9] = true, [14] = true, [15] = true, [16] = true }
+-- the history's per-side numbers of a match: { user team, rival }
+S.HISTORY_PAIRS = { "poss", "shots", "techs" }
 
 local OUTCOME_FIELD = { win = "wins", draw = "draws", loss = "losses" }
 local OUTCOME_CODE = { win = 1, draw = 2, loss = 3 }
@@ -130,28 +137,52 @@ end
 
 local CLUB_FIELDS = { "since", "matches", "wins", "draws", "losses", "goals_for", "goals_against", "clean_sheets",
   "best_win_for", "best_win_against", "best_win_day", "win_run", "best_win_run", "unbeaten_run", "best_unbeaten_run" }
+-- club fields of version 4: nil in an older file (unknown) until rebuilt from a complete history
+local CLUB_RUN_FIELDS = { "clean_run", "best_clean_run" }
 
 function S.club_new()
   local c = {}
   for _, k in ipairs(CLUB_FIELDS) do c[k] = 0 end
+  for _, k in ipairs(CLUB_RUN_FIELDS) do c[k] = 0 end
   return c
 end
 
-local function club_read(x)
+-- one club record of a JSON file; the version 4 fields stay nil when the file lacks them
+local function club_record_read(x)
   local c = S.club_new()
-  if type(x) == "table" then
-    for _, k in ipairs(CLUB_FIELDS) do c[k] = tonumber(x[k]) or 0 end
+  if type(x) ~= "table" then return c end
+  for _, k in ipairs(CLUB_FIELDS) do c[k] = tonumber(x[k]) or 0 end
+  for _, k in ipairs(CLUB_RUN_FIELDS) do c[k] = tonumber(x[k]) end
+  return c
+end
+
+-- the club record of a JSON file and its per-mode records (nil before version 4)
+local function club_read(x)
+  local c = club_record_read(x)
+  if type(x) == "table" and type(x.modes) == "table" then
+    c.modes = {}
+    for name, r in pairs(x.modes) do
+      if type(r) == "table" then c.modes[name] = club_record_read(r) end
+    end
   end
   return c
 end
 
 -- biggest win = largest margin, then most goals
+-- a run of an older file is counted from the first match after it was unknown
 function S.club_apply(c, outcome, gf, ga, today)
   if c.since == 0 then c.since = today end
   c.matches = c.matches + 1
   c.goals_for = c.goals_for + gf
   c.goals_against = c.goals_against + ga
-  if ga == 0 then c.clean_sheets = c.clean_sheets + 1 end
+  c.clean_run, c.best_clean_run = c.clean_run or 0, c.best_clean_run or 0
+  if ga == 0 then
+    c.clean_sheets = c.clean_sheets + 1
+    c.clean_run = c.clean_run + 1
+    if c.clean_run > c.best_clean_run then c.best_clean_run = c.clean_run end
+  else
+    c.clean_run = 0
+  end
   if outcome == "win" then
     c.wins = c.wins + 1
     c.win_run = c.win_run + 1
@@ -219,12 +250,75 @@ function S.club_reconcile(f)
   return true
 end
 
+local RESULT_OUTCOME = { "win", "draw", "loss" }
+
+-- True when `history` (oldest first) still holds every match the club recorded (its first match is number 1).
+local function history_complete(history, recorded)
+  return #history > 0 and history[1].number <= 1 and #history == recorded
+end
+
+-- The club record replayed from the history matches `keep(e)` takes (all when nil).
+local function club_replay(history, keep)
+  local c = S.club_new()
+  for _, e in ipairs(history) do
+    local outcome = RESULT_OUTCOME[e.result]
+    if outcome and (keep == nil or keep(e)) then S.club_apply(c, outcome, e.gf, e.ga, e.day) end
+  end
+  return c
+end
+
+-- Fills the version 4 club fields an older file lacks: from the history when it holds every match, else the runs
+-- stay unknown and the per-mode totals count from the next match. Answers true when it changed the file.
+function S.club_upgrade(f)
+  local c = f.club
+  local complete = history_complete(f.history, c.matches)
+  local changed = false
+  if c.clean_run == nil and complete then
+    local r = club_replay(f.history)
+    c.clean_run, c.best_clean_run = r.clean_run, r.best_clean_run
+    changed = true
+  end
+  if c.modes == nil then
+    c.modes = {}
+    if complete then
+      for i, name in ipairs(S.MODES) do
+        local r = club_replay(f.history, function(e) return e.mode == i end)
+        if r.matches > 0 then c.modes[name] = r end
+      end
+    end
+    changed = true
+  end
+  return changed
+end
+
 -- The entry key of a card: its card id (nil for get order 0).
 function S.key(param, order) return VRFW.character.card_id_text(param, order) end
 
 local HISTORY_FIELDS = { "number", "day", "mode", "rival", "gf", "ga", "result", "mvp" }
 
--- one recorded match of the club history, every field present
+-- a { user team, rival } pair of a JSON file; nil when absent (a match recorded before version 4)
+local function pair_read(x)
+  if type(x) ~= "table" then return nil end
+  local a, b = tonumber(x[1]), tonumber(x[2])
+  if a == nil or b == nil then return nil end
+  return { a, b }
+end
+
+-- the goal list of a JSON file (side 1 user team / 2 rival, game second from kick-off or -1, scorer / assist params,
+-- own = an own goal of the other side); nil when absent
+local function goals_read(x)
+  if type(x) ~= "table" then return nil end
+  local out = {}
+  for _, g in ipairs(x) do
+    if type(g) == "table" then
+      out[#out + 1] = { side = tonumber(g.side) or 1, second = tonumber(g.second) or -1, scorer = tonumber(g.scorer) or 0,
+        assist = tonumber(g.assist) or 0, own = g.own == true }
+    end
+  end
+  return out
+end
+
+-- one recorded match of the club history; the version 4 details stay nil when the file lacks them
 local function history_entry_read(x)
   local e = { scorers = {} }
   for _, k in ipairs(HISTORY_FIELDS) do e[k] = tonumber(x[k]) or 0 end
@@ -232,6 +326,9 @@ local function history_entry_read(x)
     local param, goals = type(sc) == "table" and tonumber(sc[1]), type(sc) == "table" and tonumber(sc[2])
     if param and goals then e.scorers[#e.scorers + 1] = { param, goals } end
   end
+  e.stadium = tonumber(x.stadium)
+  for _, k in ipairs(S.HISTORY_PAIRS) do e[k] = pair_read(x[k]) end
+  e.goals = goals_read(x.goals)
   return e
 end
 
@@ -244,11 +341,18 @@ local function history_read(x)
   return out
 end
 
--- the history row of a recorded match: rival team id, the man of the match and the scorers by character param
+-- the history row of a recorded match: rival team id, the man of the match and the scorers by character param, the
+-- stadium, the per-side numbers and the goal list (m.goal_log: side, second, scorer / assist owners or handles, own)
 function S.history_entry(m, contrib, mvp, ident, number, today)
   local e = { number = number, day = today, mode = m.mode, rival = m.rival or 0, gf = m.gf, ga = m.ga,
-    result = OUTCOME_CODE[m.outcome] or 0, mvp = 0, scorers = {} }
+    result = OUTCOME_CODE[m.outcome] or 0, mvp = 0, scorers = {}, poss = m.poss, shots = m.shots, techs = m.techs,
+    goals = {} }
+  if (m.stadium or 0) ~= 0 then e.stadium = m.stadium end
   if mvp then e.mvp = ident(mvp) or 0 end
+  for _, g in ipairs(m.goal_log or {}) do
+    e.goals[#e.goals + 1] = { side = g.side, second = g.second, scorer = g.scorer and ident(g.scorer) or 0,
+      assist = g.assist and ident(g.assist) or 0, own = g.own or nil }
+  end
   local keys = {}
   for p, c in pairs(contrib) do
     if c[1] > 0 then keys[#keys + 1] = p end
@@ -334,7 +438,7 @@ function S.decode(text, slot)
   f.club = club_read(j.club)
   f.history = history_read(j.history)
   if type(j.orphans) == "table" then f.orphans = j.orphans end
-  local by_handle = (tonumber(j.version) or 0) < S.FILE_VERSION
+  local by_handle = (tonumber(j.version) or 0) < S.CARD_ID_VERSION
   if by_handle then S.keep_old(slot, tonumber(j.version) or 0) end
   if type(j.players) == "table" then
     for k, s in pairs(j.players) do
@@ -348,6 +452,7 @@ function S.decode(text, slot)
   end
   f.migrated = by_handle
   f.club_reconciled = S.club_reconcile(f)
+  f.club_upgraded = S.club_upgrade(f)
   return f
 end
 
@@ -450,6 +555,10 @@ function S.apply_match(f, m, ident, today)
   f.recorded = f.recorded + 1
   f.club = f.club or S.club_new()
   S.club_apply(f.club, m.outcome, m.gf, m.ga, today)
+  f.club.modes = f.club.modes or {}
+  local mode_name = S.MODES[math.min(math.max(m.mode, 1), #S.MODES)]
+  f.club.modes[mode_name] = f.club.modes[mode_name] or S.club_new()
+  S.club_apply(f.club.modes[mode_name], m.outcome, m.gf, m.ga, today)
   return n, mvp, contrib
 end
 

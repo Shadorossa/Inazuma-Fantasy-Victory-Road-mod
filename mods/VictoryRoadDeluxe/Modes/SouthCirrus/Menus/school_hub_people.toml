@@ -1,0 +1,46 @@
+type = "VRFW.Menu.Scene"
+schema = 1
+# The kinds of the school hub's people (docs/framework/menu-scene.md, «Livelier people»): each spot copies the retail NPC
+# block of its place (school_hub_spots_<map>.toml, written by the scratch research/scripts/school_hub_spots_build.py
+# from these rows, in this order, the first that matches) and names its kind as its pose. At run time a person whose
+# NPC pack lacks a retail clip of his block plays the first clip he holds of his kind's lists; a walker with no walk
+# clip, or a sitter with no sitting clip, is left out of that spot.
+
+# The retail people who walk a route through the school (several points and a walk or run row): they walk it as in the
+# story. Action types that move: 1 walk, 2 walk with a bag, 4 run (the w10 npc_setting).
+[[VRFW.Menu.ScenePeopleKind]]
+scene = "school_hub"
+kind = "walk"
+route = true
+stand = ["NPC立ち1L"]
+move = ["NPC歩き1L", "NPC走り1L"]
+move_acts = [1, 2, 4]
+
+# The retail people who sit (on the benches, the steps, the classroom chairs) or crouch: they sit there with their
+# retail clip, a book in the hand of the readers; a player whose pack has no sitting clip is left out of the spot.
+[[VRFW.Menu.ScenePeopleKind]]
+scene = "school_hub"
+kind = "sit"
+match = ["座り", "しゃがみ"]
+attached = true
+stand = ["NPC座り1L", "NPC座り1会話1L"]
+move = ["NPC歩き1L"]
+move_acts = [1, 2, 4]
+
+# The retail people who stand together within 2.5 m (pairs and groups facing each other): their retail talk clips.
+[[VRFW.Menu.ScenePeopleKind]]
+scene = "school_hub"
+kind = "talk"
+group_metres = 2.5
+stand = ["NPC立ち会話1L", "NPC談笑相槌1L", "NPC立ち1L"]
+move = ["NPC歩き1L"]
+move_acts = [1, 2, 4]
+
+# Everyone else stands alone with his retail idle (arms crossed, thinking, a deep breath, looking around). The retail
+# people holding a phone get no spot here: without its prop the clip mimes one.
+[[VRFW.Menu.ScenePeopleKind]]
+scene = "school_hub"
+kind = "stand"
+stand = ["NPC腕組み立ち1L", "NPC考え立ち1L", "NPC深呼吸1L", "NPC立ち1L"]
+move = ["NPC歩き1L"]
+move_acts = [1, 2, 4]

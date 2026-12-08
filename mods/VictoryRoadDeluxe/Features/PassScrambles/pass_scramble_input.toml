@@ -1,0 +1,21 @@
+type = "VRFW.Menu.Input"
+schema = 1
+
+# The pass scramble's extra ring (volley, Features/PassScrambles/pass_scramble.toml): Y on the pad, F and 4 on the
+# keyboard, in the game's scramble controller next to its three ring commands (X / A / B, A S D and 1 2 3). The volley
+# choice is off for now (owner 2026-12-08): the command stays declared, nothing reads it until that choice returns.
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_SCRAMBLE_CTRL"
+id = "CMD_VICTORYROADDELUXE_SCRAMBLE_VOLLEY"
+pad = [0, 12]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_SCRAMBLE_CTRL"
+id = "CMD_VICTORYROADDELUXE_SCRAMBLE_VOLLEY"
+keyboard = [0, 5]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "PLAYER_SOCCER_SCRAMBLE_CTRL"
+id = "CMD_VICTORYROADDELUXE_SCRAMBLE_VOLLEY"
+keyboard = [0, 29]

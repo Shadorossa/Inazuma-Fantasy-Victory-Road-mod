@@ -34,6 +34,8 @@ do
     POS = @crc:CMND_SET_LAYER_LOCAL_POS@,                 -- (layer, x, y, z, instance)
     GET_POS = @crc:CMND_GET_LAYER_LOCAL_POS@,             -- (layer, instance) -> x, y, z
     VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,               -- (layer, instance, on)
+    SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,             -- (layer, x, y, z, instance)
+    MESH = @crc:CMND_SET_MESH_VISIBLE@,                   -- (layer, mesh, on, instance)
     SKILL_INFO = @crc:CMND_GET_SOCCER_SKILL_INFO@,        -- (move, field) -> known, value
   }
   local AXIS = { X = 0, Y = 1 }
@@ -121,14 +123,14 @@ do
   --- The card's state on this opening: nil = untouched, else { anchor = retail local position {x, y, z},
   --- low = a model tab, hung = px hung under the card, down = px the card is moved down now, lift = px its
   --- name band is moved up from the card now, grow = px the card plate grows upward (the compact «Usuarios» page),
-  --- raise = px the plain move card goes up (skill_panel.lua) }.
+  --- plain = the plain move card's retail layer position {x, y, z} while its move panel places it (S.set_plain) }.
   S.state = nil
 
   local function state()
     if S.state == nil then
       local x, y, z = VRFW.host.menu_command(C.GET_POS, C.ANCHOR, 0)
       S.state = { anchor = { tonumber(x) or 0, tonumber(y) or 0, tonumber(z) or 0 }, low = false, hung = 0, down = 0,
-        lift = 0, grow = 0, raise = 0 }
+        lift = 0, grow = 0 }
     end
     return S.state
   end
@@ -181,16 +183,13 @@ do
   end
 
   -- Moves the card where its state says: at the bottom (its stack ending at G.bottom) on a model tab or while
-  -- something hangs under it, its band at BANNER.top; the plain move card `raise` px up (its panel under it); else at
-  -- its retail place.
+  -- something hangs under it, its band at BANNER.top; else at its retail place.
   local function apply(st)
     local down, lift = 0, 0
     if st.low or st.hung > 0 then
       down = G.bottom - (G.size[2] + st.hung + st.grow) - retail_top()
       -- the band's top at screen y BANNER.top: the card's centre is at screen y G.centre[2] + down
       lift = G.centre[2] + down - BANNER.top - BANNER.band_top
-    else
-      down = -st.raise
     end
     if down == st.down and lift == st.lift then
       return
@@ -219,11 +218,6 @@ do
   --- The px the name band floats over the card now (0 = the retail card).
   function S.lift()
     return S.state ~= nil and S.state.lift or 0
-  end
-
-  --- The px the plain move card is raised now (set_raise; 0 = its retail place).
-  function S.raise()
-    return S.state ~= nil and S.state.raise or 0
   end
 
   --- Calls function `follow(lift)` each time the band's lift changes (the top card, top_card.lua).
@@ -262,11 +256,32 @@ do
     apply(st)
   end
 
-  --- The plain move card goes `px` up from its retail place (its panel under it, skill_panel.lua; 0 = back).
-  function S.set_raise(px)
+  local PLAIN = { LAYER = VRFW.crc32(G.plain.layer), PLATE = VRFW.crc32(G.plain.plate) }
+
+  --- Places the plain move card as one piece (skill_panel.lua's move panel): its layer at `x`, `y` on the cards' anchor
+  --- (layout px, y up; its centre there), scaled `scale` on both axes, its plate hidden; nil puts it back at its
+  --- retail place, size and plate. Sent on every fill: the game's fill shows the plate again.
+  function S.set_plain(scale, x, y)
     local st = state()
-    st.raise = math.max(tonumber(px) or 0, 0)
-    apply(st)
+    if scale == nil then
+      local retail = st.plain
+      if retail == nil then
+        return
+      end
+      st.plain = nil
+      VRFW.host.menu_command(C.SCALE, PLAIN.LAYER, 1, 1, 1, 0)
+      VRFW.host.menu_command(C.POS, PLAIN.LAYER, retail[1], retail[2], retail[3], 0)
+      VRFW.host.menu_command(C.MESH, PLAIN.LAYER, PLAIN.PLATE, true, 0)
+      return
+    end
+    if st.plain == nil then
+      local rx, ry, rz = VRFW.host.menu_command(C.GET_POS, PLAIN.LAYER, 0)
+      st.plain = { tonumber(rx) or 0, tonumber(ry) or 0, tonumber(rz) or 0 }
+    end
+    local retail = st.plain
+    VRFW.host.menu_command(C.SCALE, PLAIN.LAYER, scale, scale, 1, 0)
+    VRFW.host.menu_command(C.POS, PLAIN.LAYER, retail[1] + x, retail[2] + y, retail[3], 0)
+    VRFW.host.menu_command(C.MESH, PLAIN.LAYER, PLAIN.PLATE, false, 0)
   end
 
   --- `px` hang under the card (the keshin's passive box and its gap; 0 = nothing).
@@ -505,4 +520,40 @@ do
       return table.unpack(r, 1, r.n)
     end
   end)
+
+  -- The card of an aura kind the screen has no card for ([card.fallback]): the aura cards by retail test, the
+  -- fallback card and the game fill that draws it.
+  local FALLBACK = { card = VRFW.crc32(G.fallback.card), fill = G.fallback.fill, cards = {} }
+  for i, own in ipairs(G.fallback.cards) do
+    FALLBACK.cards[i] = { test = own.test, layer = VRFW.crc32(own.layer) }
+  end
+
+  -- The own card of aura move `move` (by its retail aura test), or nil (not an aura move, no listed kind).
+  local function own_card(move)
+    if type(move) ~= "number" or move == 0 or info(move, INFO.KIND) ~= G.single_page.aura_category then
+      return nil
+    end
+    local aura = info(move, INFO.AURA)
+    for _, own in ipairs(FALLBACK.cards) do
+      local test = rawget(_ENV, own.test)
+      if type(test) == "function" and test(aura) == true then
+        return own.layer
+      end
+    end
+    return nil
+  end
+
+  -- A move whose own card is not on this screen is filled on the fallback card by its game fill, with the game aura
+  -- fill's arguments; innermost (next to the game's fill), so every other wrapper sees it as the game's own fill.
+  VRFW.host.on(VRFW.host.stem(), "UpdateAuraSkillDetailInfo", { id = "VictoryRoadDeluxe.skill_card_fallback",
+    phase = "around", priority = math.huge,
+    fn = function(nxt, move, ...)
+      local card = own_card(move)
+      local fill = rawget(_ENV, FALLBACK.fill)
+      if card == nil or type(fill) ~= "function" or VRFW.host.menu_command(VRFW.commands.IS_EXIST_LAYER, card) == true
+          or VRFW.host.menu_command(VRFW.commands.IS_EXIST_LAYER, FALLBACK.card) ~= true then
+        return nxt(move, ...)
+      end
+      return fill(FALLBACK.card, move, ...)
+    end })
 end

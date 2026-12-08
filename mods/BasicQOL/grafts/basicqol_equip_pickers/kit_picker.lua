@@ -497,6 +497,8 @@ Kit.RULES = BasicQOL.equip_pickers.rules({
   list = @crc:team06_01_uniform_list@,
   item = @crc:team07_02_uniform_list_item@,
   tabs_command = @crc:CMND_BASICQOL_KIT_TABS@,
+  -- The grid's tiles a row and rows shown (Features/KitPicker/Pickers/kit.toml: mLineNum, mViewNum of basicqol_kit_grid).
+  view = { columns = 10, rows = 7 },
   -- The kit tabs mods declare (VRFW kit_tab, a series of their own) follow the game's series; a mod tab selects its
   -- kit set in the framework's list filter.
   mod_tabs = { list_command = @crc:CMND_VRFW_KIT_TABS@, select_command = @crc:CMND_VRFW_KIT_TAB_SELECT@ },

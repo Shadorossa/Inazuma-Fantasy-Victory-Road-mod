@@ -282,7 +282,7 @@ local function draw_move_row(row)
   local move = Board.shown_move(row)
   local locked, need = Board.locked(row)
   local ok, why = VRFW.ui_plates.move_plate.row(L_PLATE, row, chara, move, {page = L_ROW, open = open_layer,
-    restore = {nil, L_DETAIL, 0, nil, nil}, locked = locked, need = need, lock_color = GREY, empty_text = ""})
+    locked = locked, need = need, lock_color = GREY, empty_text = ""})
   if not ok then
     Board.log("row plate failed", row, VRFW.ids.hex_text(move), tostring(why))
   end

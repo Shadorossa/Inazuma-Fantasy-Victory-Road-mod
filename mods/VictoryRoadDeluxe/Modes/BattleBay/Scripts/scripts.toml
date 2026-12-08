@@ -7,9 +7,21 @@ schema = 1
 budget = 5000000
 memory_kb = 65536
 
-# The Campaign start: the seven rivals from every unlocked team, and the start without the difficulty window
+# The Campaign start: the seven rivals from every unlocked team
 [[add]]
 file = "battle_bay_campaign.lua"
+
+# The «Dificultad» rows of the free match's and the Campaign grid's settings: the mod's rival levels, the level picked
+# kept in the save slot
+[[add]]
+file = "battle_bay_difficulty.lua"
+allow = ["save"]
+
+# The Campaign grid's settings (music, commentator) kept in the save slot, bound to the run they start and applied to
+# each of its matches
+[[add]]
+file = "battle_bay_run_settings.lua"
+allow = ["save"]
 
 # The Campaign's special-conditions fields, their order kept in the save slot
 [[add]]
@@ -28,10 +40,11 @@ allow = ["save"]
 
 # The Draft: the Draft tile's 16 picks written over its member rows (with «Random special moves», each with a drawn set
 # of moves), the drafted squad kept in the save slot while its Campaign runs, and the Draft tile's decide in the free
-# match; it tells the Tournament script when a run's drafted squad is lost (a signal)
+# match; it tells the Tournament script when a run's drafted squad is lost (a signal); in «Chaos mode» it gives each
+# drafted player his drawn element, position, passives and spirit in the match (effects: the spirit slot's set_move)
 [[add]]
 file = "battle_bay_draft.lua"
-allow = ["save", "flags"]
+allow = ["save", "flags", "effects"]
 
 # The Tournament and the League: the run (draw, rounds, simulated matches, standings) kept in the save slot, its matches
 # played on the Campaign's fields, the options and team picks of the grid and the League team's line-up

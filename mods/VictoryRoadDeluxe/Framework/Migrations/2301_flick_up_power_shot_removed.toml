@@ -1,0 +1,28 @@
+type = "VRFW.Framework.Migration"
+# «Toque al aire» (row flick_touch) and «Tiro con barra» (row power_shot) were removed (owner 2026-12-08): their stored
+# row values and a player's config.toml overrides of [config.power_shot] have no reader, so they go. The flick-up key
+# (CMD_FLICK_TOUCH) is no longer declared: a rebinding the game kept for it in SYSTEM_data.bin lists no row and is never
+# asked for, like the school hub and skills menu keys removed before.
+schema = 1
+number = 2301
+id = "VictoryRoadDeluxe.flick_up_power_shot_removed"
+description = "The removed Flick-up and Power-bar shot rows lose their stored values and config overrides"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "VictoryRoadDeluxe.flick_touch"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "VictoryRoadDeluxe.power_shot"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.power_shot"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.power_shot"

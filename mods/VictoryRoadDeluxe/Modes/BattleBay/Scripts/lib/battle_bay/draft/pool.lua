@@ -95,7 +95,9 @@ local function formation_places(id)
     if type(p.startPos) == "table" and type(p.startPos[1]) == "number" and type(p.startPos[2]) == "number" then
       x, y = VRFW.value.round(p.startPos[1] * 1000), VRFW.value.round(p.startPos[2] * 1000)
     end
-    out[floor(p.positionNo) % 256] = { pos = class, x = x, y = y }
+    -- role: the place's positionId (formation_config), whose text [config.draft.roles] names (the pitch labels)
+    out[floor(p.positionNo) % 256] = { pos = class, x = x, y = y,
+      role = type(p.positionId) == "number" and floor(p.positionId) or -1 }
   end
   return out
 end
@@ -115,7 +117,7 @@ local function slot_specs(decl, places)
       if not p then
         fail("slot " .. m.slot .. ": no placement in the formation")
       end
-      out[#out + 1] = { slot = m.slot, pos = p.pos, placeholder = m.card, x = p.x, y = p.y }
+      out[#out + 1] = { slot = m.slot, pos = p.pos, placeholder = m.card, x = p.x, y = p.y, role = p.role }
     else
       local pos = POS_ANY
       if m.slot == TeamConfig.COACH_SLOT then

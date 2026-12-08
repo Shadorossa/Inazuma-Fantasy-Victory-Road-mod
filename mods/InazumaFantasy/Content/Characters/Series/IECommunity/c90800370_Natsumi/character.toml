@@ -1,0 +1,139 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Natsumi: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code (owner, December 2026 submission). The code is decoded at build
+# time (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read
+# or written. Position, element, stats, moves, spirit, passive and the description as the owner sent them; luck not
+# given: the template's. Dark Emperors kit: her template is a Dark Emperors forward.
+# TODO(credit): the supporter's name is not known yet (the purple bar «Clearbunny» of the owner's card is her Spirit).
+[[add]]
+id = "natsumi"
+template = "c02024310"  # template: Kevin Dragonfly of the Dark Emperors (IE2): the Dark Emperors kit the supporter asked for
+order = 352  # after the last Community player (Aisler, 351)
+gender = "female"
+name = { all = "Natsumi" }
+short = { all = "Natsumi" }
+upper = "NATSUMI"
+description = { all = """
+The Alius Crystal has changed her from an
+ordinary manager into a deadly striker.""", es = """
+La Piedra Alius la ha convertido de una gerente
+corriente en una delantera letal.""", fr = """
+Le Cristal Alius a fait de cette simple manageuse
+une attaquante redoutable.""", de = """
+Der Alius-Stein hat sie von einer gewöhnlichen
+Managerin in eine tödliche Stürmerin verwandelt.""", it = """
+La Pietra di Alius l'ha trasformata da semplice
+manager in un'attaccante letale.""", pt = """
+O Meteorito Alien a transformou de uma gerente
+comum em uma atacante mortal.""", ja = """
+エイリア石の力で
+ふつうのマネージャーから
+恐るべきストライカーに変わった。""", zh_hans = """
+宇宙晶石让她从一名普通的经理
+变成了致命的前锋。""", zh_hant = """
+宇宙晶石讓她從一名普通的經理
+變成了致命的前鋒。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAL01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 70)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as an extra mesh
+# (Content/Characters/Series/IECommunity/c90800370_Natsumi/Model, Models/h908003701, Content/Characters/Series/IECommunity/c90800370_Natsumi/c90800370_Natsumi.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c02024310"
+avatar_code = "D&+c FV!7 vDqE Tbf& $gn* Tr9# 9hk4 D5<P 8Ap5 NxXP CEWY 5fWp WGtm 5en3 4<wM $f6D wi3< >c55 rp5r C"
+[add.new_model.cells]
+body = "body_female"  # body_female (skeleton c000101): the retail twin of the code's body type edit_body_female, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800370/c90800370.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800370/c90800370.g4tx"
+skin_color = "#FBD6C8"  # the code's skin colour
+exmesh_1 = "h908003701"  # crc32("h908003701"): hairU021 (a hairU style: no front hair model)
+exmesh_2 = 0  # no more extra meshes
+exmesh_3 = 0
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c02024310"  # template: Kevin Dragonfly's Dark Emperors card
+order = 352
+position = "fw"
+element = "fire"
+stats = { kick = 380, control = 300, technique = 250, pressure = 200, physical = 200, intelligence = 200, agility = 200, freedom = 134 }
+moves = [
+    { move = "whs95000", level = 1 },                     # Inferno Penguin (VictoryRoadDeluxe)
+    { move = "InazumaFantasy.dark_tornado_a", level = 20 },  # Dark Tornado (A) (Content/Techniques/Hissatsu/IEAres)
+    { move = "InazumaFantasy.dark_fire_storm", level = 38 },  # Dark Storm, the wind one (Content/Techniques/Hissatsu/IE2)
+    { move = "whs95020", level = 60 },                    # God Knows Machina (VictoryRoadDeluxe)
+    { move = "who10070", level = 80 },                    # Ghoulish Glare
+    { move = "who01260", level = 100 },                   # Jackknife
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wks02020", level = 20 },                    # slot 9, the aura slot: Clearbunny
+  ]
+
+# Her own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Natsumi: Queen of Darkness — power of her Dark Storm +10 % (built like Dranty's Dragon's Wrath)
+[[add.embed.add]]
+id = "c90800370_queen_of_darkness"
+blocks = ["natsumi_move_dark_fire_storm", "natsumi_techniquepower_self_10", "natsumi_card_c90800370"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.natsumi"
+passive = "c90800370_queen_of_darkness"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Natsumi: Queen of Darkness
+[[add.embed.VRFW.Move]]
+id = "natsumi_move_dark_fire_storm"
+moves = ["InazumaFantasy.dark_fire_storm"]  # Dark Storm (wind, the bar colour of the owner's card)
+
+[[add.embed.VRFW.TechniquePower]]
+id = "natsumi_techniquepower_self_10"
+value = 10
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "natsumi_card_c90800370"
+passive = "own_c90800370"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800370"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Queen of Darkness[C]\\nPower of [CR]Dark Storm[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Reina de la oscuridad[C]\\nPoder de [CR]Tormenta oscura[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Reine des ténèbres[C]\\nPuissance de [CR]Tempête noire[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Königin der Finsternis[C]\\nStärke von [CR]Dunkelsturm[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Regina dell'oscurità[C]\\nPotenza di [CR]Tempesta Oscura[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Rainha das Trevas[C]\\nPoder de [CR]Tempestade Escura[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]闇の女王[C]\\n[CR]ダークストーム[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]黑暗女王[C]\\n[CR]暗影风暴[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]黑暗女王[C]\\n[CR]暗影風暴[C]的威力[CPASSIVE01]+10%[C]"

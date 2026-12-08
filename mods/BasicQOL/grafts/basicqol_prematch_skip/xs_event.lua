@@ -261,8 +261,13 @@ end)
 VRFW.host.wrap_once("OpenButtonGuideUI", "BasicQOL.prematch_skip", function(prev_open_guide, ...)
   local r = prev_open_guide(...)
   local ok, is_ready = pcall(ready)
-  if ok and is_ready then
-    pcall(guide_open)
+  if not ok then
+    S.log("guide check error", tostring(is_ready))
+  elseif is_ready then
+    local opened, err = pcall(guide_open)
+    if not opened then
+      S.log("guide open error", tostring(err))
+    end
   end
   return r
 end)
@@ -276,8 +281,9 @@ VRFW.host.wrap_once("ResetSkippedState", "BasicQOL.prematch_skip", function(prev
   return prev_reset(...)
 end)
 
--- frame-calls: loop left: reads the shared armed flag (PARAM_HAS) each Step of event_menu (an arm event needs its
--- menu object name, not checked); armed, it asks the skip key of the game only on input news (BasicQOL.menu_key).
+-- frame-calls: unarmed (every event that is no pre-match one) it reads the kept armed flag and calls nothing, the
+-- flag coming with the menu event BasicQOL.prematch_skip.state; armed (a pre-match event plays) it asks the event's
+-- frame time and skippable state each frame for the hold ring, and the skip key only on input news (BasicQOL.menu_key).
 VRFW.host.wrap_once("Step", "BasicQOL.prematch_skip", function(prev_step)
   local r = prev_step()
   local ok, err = pcall(step)

@@ -789,6 +789,26 @@ returns = "u8"
 doc = "bool PostScramble(Record* record, u8 queue): starts a scramble from a complete start record (the 0xE0-byte record of Scramble.FindCandidates). queue 1 = post it to the soccer message queue (caller Duel.ExecResult 0x150D3F0 for the focus result kind 7: a duel left the ball loose); queue 0 = the queue handler 0x123F330 converts it (0x1525E10) into the scramble manager's request (copy 0x3A0CE0, refused while manager +0x6D4 bit 2). Scramble.Check 0x16D06F0 posts its own record inline, not through here; docs/framework/pass-scramble.md section 2"
 
 [[function]]
+name = "Scramble.Input"
+pattern = "48 89 5C 24 08 57 48 83 EC 50 48 8B 05 ?? ?? ?? ?? BF 01 00 00 00 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B 90 C8 00 00 00 48 85 D2 74 3C"
+rva = 0x1523920
+# 17 = mov [rsp+8], rbx; push rdi; sub rsp, 50h; mov rax, [rip+CSceneSoccer] (relocated: hooked with attach_relocated)
+steal = 0x11
+relocs = [{ at = 0x0D, next = 0x11 }]
+arguments = []
+doc = "void ScrambleInput(void): the «Choose!» screen's press check, run by the scramble step (calls 0x15246CD, 0x152492D) while its rings run: on the active controller of the CSceneSoccer (+200, the pair's second when active) it tests CMD_SCRAMBLE_KEEP / CMD_SCRAMBLE_PASS01 / CMD_SCRAMBLE_PASS02 (Input.CommandOn) and calls the soccer_scramble_menu VM's DecideScrambleTarget(0 / 1 / 2) (the ring's place left to right on the screen); docs/framework/pass-scramble.md section 2"
+
+[[function]]
+name = "Scramble.PressFeedback"
+pattern = "40 55 48 8D AC 24 40 FC FF FF 48 81 EC C0 04 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 B0 03 00 00 4C 8B 05 ?? ?? ?? ?? 4D 85 C0 75 07 32 C0"
+rva = 0x1631100
+# 17 = push rbp; lea rbp, [rsp-3C0h]; sub rsp, 4C0h (no rip-relative byte)
+steal = 0x11
+arguments = ["ptr", "u8"]
+returns = "u8"
+doc = "bool ScramblePressFeedback(u32* player, u8 just): the timing judgement of the local side's ring press on the «Choose!» screen (only caller the scramble state 0x14490F0 at 0x1449E62, after the menu's CalcNowScrambleRingRank and GetSelectScrambleRingType, when a ring 0..2 was picked and the scene is not in an auto mode 0x160F0A0): just = rank 5 -> the player's +0x2B29 flag and effect 0x62728F3B («Perfect»), else +0x2B2A and effect 0xFC161A98 («Miss»); returns 1; docs/framework/pass-scramble.md section 4"
+
+[[function]]
 name = "Match.SetGameSpeed"
 pattern = "48 83 EC 58 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 48 4C 8B 15 ?? ?? ?? ?? 4C 8B C1 4D 85 D2 0F 84 ?? ?? ?? ?? 4C 8B 1D ?? ?? ?? ?? 4D 85 DB 74 ?? 41 80 BB 90 05 00 00 05"
 rva = 0x16E1D40
@@ -2712,6 +2732,14 @@ name = "Team.UniformModelRow"
 pattern = "48 89 5C 24 20 56 41 56 41 57 48 83 EC 30 48 8D 99 D0 00 00 00 48 8B F1 4C 8B F2 48 8B CB 41 8B 10 4D 8B F9"
 rva = 0xE0BDD0
 
+# The model rows of a uniform: `UniformModels(table, entry**, u32* uniformId)` -> the uniform's entry (+4 first model row,
+# +6 row count) or null; BuildFaceIconComposite calls it at 0x1058720. The code is a hash-find template shared by other
+# tables at the same offset (the pattern alone matches 20 functions): it resolves at its RVA on v7.2.1.
+[[function]]
+name = "Team.UniformModels"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8D 59 50 48 8B F2 41 8B 10 48 8B CB E8 ?? ?? ?? ?? 33 FF 48 85 C0 74"
+rva = 0xE0C060
+
 [[function]]
 name = "Board.InfoFind"
 pattern = "48 89 5C 24 18 48 89 6C 24 20 56 48 83 EC 20 45 8B 00 48 8D 69 48 48 8B F2 48 8B CD 48 8D 54 24 30"
@@ -3895,6 +3923,14 @@ steal = 0xF
 arguments = ["ptr", "ptr", "ptr", "ptr"]
 returns = "u64"
 doc = "Queues one model's draw item for the frame (list, model component + 0x70, draw callback, callback context); the menu capture models' callback is Render.CaptureMeshCallback"
+
+[[function]]
+name = "Render.MeshDrawCommand"
+pattern = "40 55 56 57 41 54 41 55 41 56 41 57 48 81 EC 50 0A 00 00 48 8D 6C 24 60 48 89 9D 48 0A 00 00 0F"
+rva = 0x597120
+arguments = ["ptr", "ptr", "ptr"]
+returns = "void"
+doc = "The mesh draw command (draw context, draw list, command params), queued by 0x591CC0 through the device unit (vt+0x60) and run on a render worker (0x4A4910): sorts the list's items into 64 buckets on its frame (rbp = rsp + 0x60 after the prologue; bucket {head, tail, u32 count} x 0x18 at rbp + 0x350, current bucket u16 at rbp + 0x10, bucket count u16 at rbp + 0x40) and walks each (0xE0-byte item: next +8, list record +0x10 whose +0 is the model component + 0x70). Not hooked: the crash report reads its frame when a fault lands inside it (docs/framework/diagnostics.md «Mesh draw crash»)"
 
 [[function]]
 name = "Render.CaptureMeshCallback"

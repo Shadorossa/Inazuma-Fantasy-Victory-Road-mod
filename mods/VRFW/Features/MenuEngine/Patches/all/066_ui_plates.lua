@@ -23,7 +23,13 @@ if VRFW.ui_plates == nil then
     card_pages_hidden = true
   end
 
-  --- VRFW.ui_plates.card_pages_shown(): false once the screen turned the move card's pages off.
+  --- VRFW.ui_plates.set_card_pages(shown): a screen that shows some moves' card text itself turns the card's pages off
+  --- (shown false) or back on (shown true) before each card fill; read at the fill, the next fill follows it.
+  function U.set_card_pages(shown)
+    card_pages_hidden = shown ~= true
+  end
+
+  --- VRFW.ui_plates.card_pages_shown(): false while the screen has the move card's pages off.
   function U.card_pages_shown()
     return not card_pages_hidden
   end
@@ -487,17 +493,20 @@ if VRFW.ui_plates == nil then
     return pcall(VRFW.host.with_function, "GetSkillEvoLevelByCharaStHdl", chosen_grade, f, ...)
   end
 
-  -- point the retail row fill at (row, page, ai) through o.set (default the global SetSkillItemLayerName)
+  -- point the retail row fill at (row, page, ai) through o.set (default VRFW.skill_item_layer.set: not recorded as the
+  -- screen's setting)
   local function Point(o, row)
-    local set = o.set or SetSkillItemLayerName
+    local set = o.set or VRFW.skill_item_layer.set
     local a = o.point                                   -- the screen's own 4th / 5th arguments (a recorded setting)
     set(row, o.page or 0, o.page_inst or 0, a and a[4] or MP.SLOT_ARG, a and a[5] or 0, o.blank or 0, o.ai or 0)
   end
 
+  -- leave the screen's setting as the fill found it: o.restore when the caller names one, else the screen's own last
+  -- SetSkillItemLayerName call (VRFW.skill_item_layer, recorded in 066_ui_plates_fills.lua)
   local function Restore(o)
-    local set = o.set or SetSkillItemLayerName
-    local r = o.restore or {nil, 0, 0, nil, nil, 0, 0}
-    set(r[1], r[2], r[3], r[4], r[5], r[6], r[7])
+    local set = o.set or VRFW.skill_item_layer.set
+    local r = o.restore or VRFW.skill_item_layer.screen()
+    set(table.unpack(r, 1, r.n or 7))
   end
 
   --- True when instance `inst` of `row` keeps what is drawn on it: its setup ran since it opened (VRFW.paint.ready).
@@ -572,7 +581,9 @@ if VRFW.ui_plates == nil then
   end
 
   --- Fills a move plate; answers true, or false, why. o.grade = false draws no grade, a number that grade, nil the
-  --- grade at the move's own place in the chara's list.
+  --- grade at the move's own place in the chara's list; o.power = the power shown (a plate without a player). The fill
+  --- points the screen's SetSkillItemLayerName at the plate and then puts the screen's own setting back (its last call,
+  --- VRFW.skill_item_layer; o.restore = other arguments to leave instead).
   function MP.fill(row, inst, chara, move, o)
     o = o or {}
     inst = inst or 0
@@ -611,6 +622,13 @@ if VRFW.ui_plates == nil then
     end
     if o.focus ~= true then
       funcLuaMenuCommand(C.MESH, row, MP.FOCUS, false, inst)
+    end
+    -- o.power: the power the plate shows (the retail fill draws none without a player, chara 0)
+    if type(o.power) == "number" then
+      local prim = funcLuaMenuCommand(C.PRIM_INDEX, row, inst, MP.PRIM_AT)
+      funcLuaMenuCommand(C.PRIM_SET, row, inst, prim, o.power)
+      funcLuaMenuCommand(C.NODE_VIS, row, MP.POS_AT, true, inst)
+      funcLuaMenuCommand(C.PRIM_VIS, row, inst, MP.PRIM_AT, true)
     end
     local armed = o.armed
     if armed == nil then

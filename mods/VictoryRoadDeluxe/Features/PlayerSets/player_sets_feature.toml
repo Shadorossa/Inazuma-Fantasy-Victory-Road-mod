@@ -9,6 +9,12 @@ schema = 2
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE"
 handler = "VictoryRoadDeluxe.PlayerSets.Encode"
 
+# (players "<hex handle>\31s<name>\31<value>..." joined by "\30", values as PLAYER_SET_ENCODE's: "n<number>" / "s<text>" /
+# "" none) -> "<hex handle>\31<text>\31<match>" joined by "\30", how many: a team's builds encoded in one call
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE_MANY"
+handler = "VictoryRoadDeluxe.PlayerSets.EncodeMany"
+
 # (text, handle) -> true, name, moves, spirit, equip, custom passive, passives | false, configured | false, role, kit, mix, training split | "", position, learned moves | nil
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_DECODE"

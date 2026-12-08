@@ -41,6 +41,24 @@ placement = "own_atlas"
 per_atlas = 1
 # the menu themes (dark, contrast) leave the pictures in their true colours
 theme_keep = true
+# rounded like the menu boxes (8 px on screen): the 532 x 300 pictures draw 640 x 360 on the move panel
+# (VictoryRoadDeluxe keshin_skill_model.toml [panel.image]), so 8 / (640 / 532) = 6.65, rounded to 7 px
+ops = [{ op = "round_corners", radius = 7 }]
+
+[kind.technique_banner]
+description = "A move's wide banner for the shop's move card: a band of the preview.png of its folder, made at build (never declared), one picture per atlas, loaded when a screen shows it"
+placement = "own_atlas"
+per_atlas = 1
+theme_keep = true
+# The preview at 640 x 360, its middle band cropped to the card's banner (880 x 288 on screen = 640 x 208 here, side
+# a multiple of 4), the top corners rounded like the menu boxes (8 px on screen / 1.375 = 6 px), the bottom 40 % fading
+# out so the picture melts into the card's plate under it (BasicQOL [config.shop_preview], docs/mods/basicqol.md B9).
+ops = [
+    { op = "resize", size = [640, 360] },
+    { op = "crop", box = [0, 76, 640, 284] },
+    { op = "round_corners", radius = 6, square_bottom = 104 },
+    { op = "alpha_gradient", from = 0.6 },
+]
 
 [kind.emblem]
 description = "Team emblem (crest): declared with the team type"

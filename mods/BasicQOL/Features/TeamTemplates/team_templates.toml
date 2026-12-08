@@ -95,6 +95,20 @@ name = "CMND_BASICQOL_TEMPLATE_COPY"
 handler = "BasicQOL.TeamTemplates.Copy"
 needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "BasicQOL.TemplateJobPending", "BasicQOL.TemplateParty", "BasicQOL.TemplateGameDataBackup"]
 
+# Arguments: template; results: true and the stable key its team had (nil when none), or false and why (an empty
+# template, the team in use). The template bank's delete: a stored team is dropped, a docked one's dock gets a new empty team.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_CLEAR"
+handler = "BasicQOL.TeamTemplates.Clear"
+needs = ["Party.SetOrganizedFlagBit", "Party.RecountTeamInfo", "Party.LogicalToPhysical", "BasicQOL.TemplateJobPending", "BasicQOL.TemplateParty", "BasicQOL.TemplateGameDataBackup"]
+
+# Arguments: from template, to template; results: true, or false and why. The template bank's move: `from`'s team
+# takes number `to` and `to`'s team (if any) takes number `from`; only the two numbers change, nothing is copied.
+[[VRFW.Command]]
+name = "CMND_BASICQOL_TEMPLATE_MOVE"
+handler = "BasicQOL.TeamTemplates.Move"
+needs = ["Party.LogicalToPhysical", "BasicQOL.TemplateJobPending", "BasicQOL.TemplateParty"]
+
 # Arguments: 1 = the team dock opened, 0 = it closed; results: true when the feature is ready.
 [[VRFW.Command]]
 name = "CMND_BASICQOL_TEMPLATE_MENU"

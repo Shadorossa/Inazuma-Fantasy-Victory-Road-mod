@@ -2,6 +2,9 @@
 -- ===== EVT basicqol prematch skip BEGIN =====
 -- BasicQOL pre-match X skip: the state every pre-match menu shares (parameter store keys), the black cover and the
 -- direct jump (Features/Prematch/Scripts/prematch_skip.lua answers the commands). Included at the top of each file of this graft.
+-- Each menu VM keeps the shared values it read (S.cache): S.set / S.delete send the menu event S.STATE_EVENT (key,
+-- value) to the other VMs, so a Step that reads the state (event_menu's armed flag, the lineup's cover) asks the
+-- parameter store only the first time, never every frame.
 BasicQOL = BasicQOL or {}
 BasicQOL.prematch_skip = BasicQOL.prematch_skip or {}
 local S = BasicQOL.prematch_skip
@@ -19,6 +22,8 @@ S.FADE = VRFW.commands.FADE
 S.COVER_LAYER = 1
 S.HOLD_CMD = 119966244
 S.JUMP_CMD = 3967159085
+-- The menu event of a changed shared value: (key, value), 0 = deleted.
+S.STATE_EVENT = "BasicQOL.prematch_skip.state"
 
 function S.log(...)
   S.logger = S.logger or VRFW.logger.new("BasicQOL prematch skip:")
@@ -39,25 +44,78 @@ function S.config(key)
   return S.values[key]
 end
 
+-- Subscribes this VM to the shared values once (from a callback): from then on S.cache holds what it read and was told.
+-- Until the subscription answers (VRFW.menu_event.LATER) every read asks the store.
+function S.listen()
+  if S.listen_asked then
+    return
+  end
+  S.listen_asked = true
+  local owner = string.format("BasicQOL.prematch_skip@%s", tostring(S))
+  local ok, why = VRFW.menu_event.on(S.STATE_EVENT, 0, owner, function(key, value)
+    if S.cache ~= nil then
+      S.cache[key] = value
+    end
+  end, function()
+    S.cache = {}
+  end)
+  if ok == true then
+    S.cache = {}
+  elseif why ~= VRFW.menu_event.LATER then
+    S.log("state event not subscribed: this menu reads the shared state from the store")
+  end
+end
+
+-- The menu closes: its subscription ends, so what it kept may go stale (a reopened state subscribes again).
+VRFW.host.wrap_once("FinalizeMenu", "BasicQOL.prematch_skip.state", function(prev_finalize, ...)
+  S.cache, S.listen_asked = nil, false
+  return prev_finalize(...)
+end, {create = true})
+
 function S.get(key)
+  S.listen()
+  if S.cache ~= nil and S.cache[key] ~= nil then
+    return S.cache[key]
+  end
+  local v = 0
   if VRFW.param.has(key) then
-    local v = VRFW.param.get(key)
-    if type(v) == "number" then
-      return v
+    local stored = VRFW.param.get(key)
+    if type(stored) == "number" then
+      v = stored
     end
   end
-  return 0
+  if S.cache ~= nil then
+    S.cache[key] = v
+  end
+  return v
+end
+
+-- A value changed here: kept, and told to the other menus when it differs from what this VM knew.
+local function tell(key, v)
+  S.listen()
+  local known = S.cache ~= nil and S.cache[key] or nil
+  if S.cache ~= nil then
+    S.cache[key] = v
+  end
+  if known ~= v then
+    VRFW.menu_event.emit(S.STATE_EVENT, key, v)
+  end
 end
 
 function S.set(key, v)
   VRFW.param.clear(key)
   VRFW.param.set(key, v)
+  tell(key, v)
 end
 
 function S.delete(key)
+  if S.cache ~= nil and S.cache[key] == 0 then
+    return
+  end
   if VRFW.param.has(key) then
     VRFW.param.clear(key)
   end
+  tell(key, 0)
 end
 
 function S.cover(seconds)
@@ -444,8 +502,13 @@ end)
 VRFW.host.wrap_once("OpenButtonGuideUI", "BasicQOL.prematch_skip", function(prev_open_guide, ...)
   local r = prev_open_guide(...)
   local ok, is_ready = pcall(ready)
-  if ok and is_ready then
-    pcall(guide_open)
+  if not ok then
+    S.log("guide check error", tostring(is_ready))
+  elseif is_ready then
+    local opened, err = pcall(guide_open)
+    if not opened then
+      S.log("guide open error", tostring(err))
+    end
   end
   return r
 end)
@@ -459,8 +522,9 @@ VRFW.host.wrap_once("ResetSkippedState", "BasicQOL.prematch_skip", function(prev
   return prev_reset(...)
 end)
 
--- frame-calls: loop left: reads the shared armed flag (PARAM_HAS) each Step of event_menu (an arm event needs its
--- menu object name, not checked); armed, it asks the skip key of the game only on input news (BasicQOL.menu_key).
+-- frame-calls: unarmed (every event that is no pre-match one) it reads the kept armed flag and calls nothing, the
+-- flag coming with the menu event BasicQOL.prematch_skip.state; armed (a pre-match event plays) it asks the event's
+-- frame time and skippable state each frame for the hold ring, and the skip key only on input news (BasicQOL.menu_key).
 VRFW.host.wrap_once("Step", "BasicQOL.prematch_skip", function(prev_step)
   local r = prev_step()
   local ok, err = pcall(step)

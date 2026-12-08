@@ -74,6 +74,9 @@ Emblem.RULES = BasicQOL.equip_pickers.rules({
   list = 3949738704,
   item = 1117583256,
   tabs_command = 3351225292,
+  -- The grid's tiles a row and rows shown (Features/KitPicker/Pickers/emblem.toml: mLineNum, mViewNum of
+  -- basicqol_emblem_grid).
+  view = { columns = 18, rows = 6 },
   -- The tabs mods declare follow the game's series; a mod tab selects its emblem set in the framework's list filter.
   mod_tabs = { list_command = 3482062517, select_command = 3034686315 },
   -- LB / RB (keyboard Z / C) step through every tab (Interface/Menus/equip_pickers/emblem.toml binds them on the list layer).

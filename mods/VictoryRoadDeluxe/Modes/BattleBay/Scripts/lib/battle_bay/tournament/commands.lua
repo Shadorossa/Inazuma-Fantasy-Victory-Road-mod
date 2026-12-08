@@ -258,7 +258,7 @@ function VictoryRoadDeluxe.BattleBayTournamentArm(fmt, size, configured, filter,
   Shared.ARMED.ordered = Shared.ARMED.custom and U.int(ordered, 0) == 1
   local nn = U.int(no_national, -1)
   Shared.ARMED.no_national = fmt == "league" and (nn == 1 or (nn == -1 and CFG.league_no_national))
-  Shared.PENDING, Shared.PENDING_DIFF = nil, nil
+  Shared.PENDING, Shared.PENDING_DIFF, Shared.PENDING_SETTINGS = nil, nil, nil
   if Shared.ARMED.configured and not (Shared.RUN and Shared.RUN.loaded) then
     if Block.snapshot(CAMP_BLOB) then
       Shared.ARMED.snap = true
@@ -277,7 +277,7 @@ function VictoryRoadDeluxe.BattleBayTournamentDisarm()
   if Shared.ARMED and Shared.ARMED.snap then
     campaign_copy_off()
   end
-  Shared.ARMED, Shared.PENDING, Shared.PENDING_DIFF = nil, nil, nil
+  Shared.ARMED, Shared.PENDING, Shared.PENDING_DIFF, Shared.PENDING_SETTINGS = nil, nil, nil, nil
   return true
 end
 
@@ -475,7 +475,7 @@ function VictoryRoadDeluxe.BattleBayTournamentPrepare()
   run.loaded = true
   save()
   Shared.final_request(run)
-  return { ok = true, rules = rules_of(run) }
+  return { ok = true, rules = rules_of(run), settings = run.settings }
 end
 
 function VictoryRoadDeluxe.BattleBayTournamentUnload()

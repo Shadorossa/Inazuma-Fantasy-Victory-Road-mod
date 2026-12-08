@@ -52,15 +52,16 @@ function VictoryRoadDeluxe.HissatsuLevels.Items()
   return S.raise_item, S.last_grade_item, Grades.use_cap(), S.rank_max, S.retired_raise_item
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM(chara, move, item, apply) -> answer, old grade, new grade
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM(chara, move, item, apply) -> answer, old grade, new grade, items it takes
 function VictoryRoadDeluxe.HissatsuLevels.UseItem(hdl, skill, item, apply)
-  if not Levels then return NOT_READY, 0, 0 end
+  if not Levels then return NOT_READY, 0, 0, 0 end
   return Levels.use_item(hdl, skill, item, apply)
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT(item, grade) -> answer, new grade: what the item does to a move at that grade
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT(item, grade) -> answer, new grade, items it takes: what the item does to a
+-- move at that grade
 function VictoryRoadDeluxe.HissatsuLevels.ItemAt(item, grade)
-  if not Levels then return NOT_READY, 0 end
+  if not Levels then return NOT_READY, 0, 0 end
   return Levels.item_target(u32(tonumber(item) or 0), tonumber(grade) or 0)
 end
 
@@ -74,8 +75,10 @@ function VictoryRoadDeluxe.HissatsuLevels.GradeColor(grade)
   return tonumber(r, 16), tonumber(g, 16), tonumber(b, 16)
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS(move) -> { count, [i] = { level, kind, value, text, shown } }, lowest
--- level first (level = grade, 0..5); kind "recast" (the recast growth in percent) or "cutin" (from that grade on the move plays move `value`'s cut-in)
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS(move) -> { count, [i] = { level, kind, value, text, shown, item, cost } },
+-- lowest level first (level = grade, 0..5); kind "recast" (the recast growth in percent) or "cutin" (from that grade on
+-- the move plays move `value`'s cut-in); on the recast row, item = the level item that gives that grade and cost = how
+-- many of it the level-up takes (levels.lua item_of / item_cost, what the skill board spends)
 function VictoryRoadDeluxe.HissatsuLevels.LevelEffects(move)
   move = u32(tonumber(move) or 0)
   local out = { count = 0 }
@@ -86,13 +89,27 @@ function VictoryRoadDeluxe.HissatsuLevels.LevelEffects(move)
     local level = grade
     local pct = Grades.recast_percent(grade)
     out.count = out.count + 1
-    out[out.count] = { level = level, kind = "recast", value = pct, text = level_text(RECAST_TEXT, pct), shown = string.format("+%g %%", pct) }
+    out[out.count] = { level = level, kind = "recast", value = pct, text = level_text(RECAST_TEXT, pct),
+      shown = string.format("+%g %%", pct), item = Levels.item_of(grade), cost = Levels.item_cost(grade) }
     if evolutions[grade] then
       out.count = out.count + 1
       out[out.count] = { level = level, kind = "cutin", value = evolutions[grade], text = level_text(EVOLUTION_TEXT, "") }
     end
   end
   return out
+end
+
+-- CMND_VICTORYROADDELUXE_MOVE_RECAST(move[, chara]) -> the move's recast in seconds, 0 when it has none: without `chara`
+-- the base recast (skill_config recastTime); with it, the recast at that player's stored grade (the base plus the
+-- grades' recast growth, Grades.recast, what a match gives him), the base while the levels are off
+function VictoryRoadDeluxe.HissatsuLevels.MoveRecast(move, chara)
+  if not Records then return 0 end
+  local base = Records.base_recast(move) or 0
+  if base <= 0 or chara == nil or chara == 0 or not Levels then return base end
+  local _, grade = Levels.uses(chara, move)
+  grade = tonumber(grade) or 0
+  if grade <= 0 then return base end
+  return Grades.recast(base, grade)
 end
 
 -- CMND_SET_SKILL (after): the player's saved list takes the stored grades

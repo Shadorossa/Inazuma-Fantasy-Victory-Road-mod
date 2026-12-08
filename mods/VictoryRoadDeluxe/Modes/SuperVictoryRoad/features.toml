@@ -1,0 +1,52 @@
+type = "VRFW.Game.Code"
+read_order = "SuperVictoryRoad"
+# Super Victory Road's commands (Modes/SuperVictoryRoad/Scripts/super_victory_road.lua), asked by the menu side
+# (Modes/SuperVictoryRoad/Patches/all/100_super_victory_road.lua) and the rounds screen (graft victoryroaddeluxe_super_victory_road).
+schema = 2
+
+# () -> { levels = { { id, order, title, name, chain, boss_tile, rivals = { { id, name, tiles } }, missions = { { id,
+#         order, kind, text, tokens, difficulty, value } } } }, difficulties = { { id, order, rank, title, friendly,
+#         hint } }, upcoming = { { id, order, title } }, layout = [config.super_victory_road.screen], token_item,
+#         shop }
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SVR_SCREEN"
+handler = "VictoryRoadDeluxe.SuperVictoryRoad.Screen"
+
+# (team id...) -> { strength of each team }: the mean own stat total of its starters
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SVR_STRENGTH"
+handler = "VictoryRoadDeluxe.SuperVictoryRoad.Strength"
+
+# (count, team id...) -> { { element, keys = { card... } } of each team }: the VS poster's rival card (the starters'
+# most common element, the `count` best starters)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SVR_DOSSIER"
+handler = "VictoryRoadDeluxe.SuperVictoryRoad.Dossier"
+
+# (boss team id, source team id...) -> { slot, card, slot, card... }: the boss team's roster from the best source cards
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SVR_BOSS"
+handler = "VictoryRoadDeluxe.SuperVictoryRoad.Boss"
+
+[[VRFW.Command.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.Command.embed.add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Boss"
+text.en = "BOSS"
+text.es = "JEFE"
+text.fr = "BOSS"
+text.de = "BOSS"
+text.it = "BOSS"
+text.pt = "CHEFE"
+text.ja = "ボス"
+text.zh_hans = "首领"
+text.zh_hant = "首領"
+
+# (team id...) -> { captain card of each team }: the member row the team's game data marks as captain (0 none); the
+# level selector shows each level's boss captain
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SVR_CAPTAINS"
+handler = "VictoryRoadDeluxe.SuperVictoryRoad.Captains"

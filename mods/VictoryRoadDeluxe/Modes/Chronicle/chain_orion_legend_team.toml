@@ -66,13 +66,14 @@ Layout = "hex"  # the honeycomb of the GO boards (owner 2026-11-25: every board 
 Cols = 6
 Rows = 3
 
+# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[VRFW.Chain.RankReward]]
 Rank = "A"
+Item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
+Text = "chronicle_deluxe_chain_prize_ultimate_manual"
+[[VRFW.Chain.RankReward]]
+Rank = "S"
 Rival = "emblem"
-[[VRFW.Chain.RankReward]]
-Rank = "A"
-Item = "abl_000001"
-Text = "chronicle_deluxe_chain_prize_upgrade_book"
 
 [[VRFW.Chain.Tile]]
 Id = "start"
@@ -170,10 +171,10 @@ Team = "tm_cro_legend_ORION_06"
 Level = 99
 [[VRFW.Chain.Tile.RankReward]]
 Rank = "A"
-Rival = "emblem"
-[[VRFW.Chain.Tile.RankReward]]
-Rank = "A"
 Rival = "kit"
+[[VRFW.Chain.Tile.RankReward]]
+Rank = "S"
+Rival = "emblem"
 [[VRFW.Chain.Tile.Drop]]  # «Flash Upper» (a move this team plays)
 Item = "whk00570"
 Chance = 15

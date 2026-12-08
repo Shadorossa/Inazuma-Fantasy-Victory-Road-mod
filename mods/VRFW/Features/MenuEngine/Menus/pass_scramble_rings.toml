@@ -1,0 +1,46 @@
+type = "VRFW.Menu"
+# The pass scramble's rows on the game's «Choose!» screen (graft vrfw_pass_scramble_rings, docs/framework/pass-scramble.md
+# section 5): under each ring its value pair «own vs other» drawn with the game's own big DF / AT number (the retail
+# object soccer08_24_scramble_status_num_left as layer vrfw_pass_scramble_value, two instances per pair: own in the
+# blue number, the other side's in the red one, each with its small DF / AT label by that side's role), the «vs» between
+# them a text row of vrfw_pass_scramble_ring_label (a copy of the cmn03_01 back button's text box, its plates hidden;
+# its last row = the extra choice's glyph on a defender's receiver ring), and the extra ring itself (a copy of the
+# game's ring, without its touch area). All join the screen's two groups soccer_scramble_menu /
+# soccer_scramble_coach_ai_menu (both scripts carry the graft) with the flags of the game's percentage layer. Places and
+# look: options.toml [config.pass_scramble_rings].
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrfw_pass_scramble_ring_label"
+from = "cmn03_01_cmd_back"
+remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 310 } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_pass_scramble_extra_ring"
+from = "soccer08_40_scramble_gauge"
+remove_block = ["MenuCollisionSetting"]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_scramble_menu"
+add_layer = { name = "vrfw_pass_scramble_extra_ring", object = "vrfw_pass_scramble_extra_ring", count = 1, after = "soccer08_41_just_get_persentage_num", groups = [
+    { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
+    { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_scramble_menu"
+add_layer = { name = "vrfw_pass_scramble_ring_label", object = "vrfw_pass_scramble_ring_label", count = 5, after = "vrfw_pass_scramble_extra_ring", groups = [
+    { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
+    { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
+] }
+
+# the value pairs: 4 pairs (the three rings and the extra one) x own / other
+[[VRFW.MenuPatch]]
+menu = "soccer_scramble_menu"
+add_layer = { name = "vrfw_pass_scramble_value", object = "soccer08_24_scramble_status_num_left", count = 8, after = "vrfw_pass_scramble_ring_label", groups = [
+    { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
+    { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
+] }

@@ -33,8 +33,10 @@ handler = "BasicQOL.AbilitySearchDecide"
 [[VRFW.Command.embed]]
 type = "VRFW.Menu.Input"
 schema = 1
-# Shop technique name search key (Features/TechniqueSearch/Patches/shop_menu_buy/900_technique_search.lua): keyboard F, pad R3, polled only
-# in the shop, so R3 in «Habilidades» is the cut-in preview alone.
+# Shop technique name search key (Features/TechniqueSearch/Patches/shop_menu_buy/900_technique_search.lua): keyboard F, pad START, polled
+# only in the shop. Pad R3 is the technique preview there and in «Habilidades» (owner 2026-12-08); START is the shop's free
+# button (the shop's own rows take A, B, X, Y, L2 / R2, the cross keys and the right stick; L3 opens the top bar, SELECT
+# the stock view).
 
 [[VRFW.Command.embed.VRFW.Menu.InputAction]]
 id = "BasicQOL.TechniqueSearch.Open"
@@ -42,7 +44,7 @@ command = "CMD_BASICQOL_TECHNIQUE_SEARCH"
 ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"]
 category = "basic"
 label = "basicqol_technique_search_action"
-pad = "RS"
+pad = "START"
 keyboard = "F"
 screens = ["shop_menu_buy"]
 
@@ -77,7 +79,7 @@ text.ja = "必殺技を検索"
 text.zh_hans = "搜索必杀技"
 text.zh_hant = "搜尋必殺技"
 
-# the button guide's key glyph: the markup of the search command (F on a keyboard, R3 on a pad)
+# the button guide's key glyph: the markup of the search command (F on a keyboard, START on a pad)
 [[VRFW.Command.embed.add]]
 id = "basicqol_technique_search_key"
 text = "<CMD_BASICQOL_TECHNIQUE_SEARCH>"

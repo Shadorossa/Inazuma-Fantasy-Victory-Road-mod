@@ -8,13 +8,15 @@ conflicts = []
 wraps = ["OnInit", "UpdateItemCount", "OnFunction", "OnAfterReceiveFilterParam", "Step"]
 description = "BasicQOL: shop tab filter through the game's item filter window"
 
+# the staff banner hider is one file: included in the buy list's hook file, the Basara shop top's own hook file
 [[hooks]]
 stem = "shop_menu_buy"
 source = "basicqol_sf_shop.lua"
+include = { "@BANNER@" = "basicqol_sf_banner.lua" }
 
 [[hooks]]
 stem = "shop_menu_basara_top"
-source = "basicqol_sf_banner_basara.lua"
+source = "basicqol_sf_banner.lua"
 
 [[files]]
 stem = "item_filter_menu"

@@ -1,0 +1,120 @@
+type = "VRFW.Menu.NodeMenu"
+read_order = "TrainingField"
+schema = 1
+
+[[add]]
+id = "training_field"
+handler = "VictoryRoadDeluxe.TrainingField.open_level"
+nodes = ["training_field"]
+# Each level is listed once its series' Chronicle match is won (difficulty 1); game = the level's final (X key rates).
+rows = [
+  { text = "victoryroaddeluxe_training_field_floor_1", unlock = "fbtl_cro01_040_010", game = "fbtl_cro01_130_010", levels = [1, 30] },     # IE1 Wild
+  { text = "victoryroaddeluxe_training_field_floor_2", unlock = "fbtl_cro02_090_010", game = "fbtl_cro02_200_010", levels = [31, 50] },    # IE2 Triple C (Osaka)
+  { text = "victoryroaddeluxe_training_field_floor_3", unlock = "fbtl_cro03_060_010", game = "fbtl_cro03_190_010", levels = [51, 70] },    # IE3 Knights of Queen
+  { text = "victoryroaddeluxe_training_field_floor_4", unlock = "fbtl_cro04_060_010", game = "fbtl_cro04_220_010", levels = [71, 90] },    # GO Royal Academy
+  { text = "victoryroaddeluxe_training_field_floor_5", unlock = "fbtl_cro05_230_010", game = "fbtl_cro05_240_010", levels = [91, 110] },   # CS Inazuma Japan Legend
+  { text = "victoryroaddeluxe_training_field_floor_6", unlock = "fbtl_cro06_070_010", game = "fbtl_cro06_160_010", levels = [111, 130] },  # Galaxy Storm Wolves
+  { text = "victoryroaddeluxe_training_field_floor_7", unlock = "fbtl_cro07_070_010", game = "fbtl_cro07_130_010", levels = [131, 150] },  # Ares Polaris
+  { text = "victoryroaddeluxe_training_field_floor_8", unlock = "fbtl_cro08_020_010", game = "fbtl_cro08_120_010", levels = [151, 200] },  # Orion Fallen Angels
+]
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "victoryroaddeluxe_training_field_floor_1"
+text.en = "Floor 1"
+text.es = "Planta 1"
+text.fr = "Étage 1"
+text.de = "Etage 1"
+text.it = "Piano 1"
+text.pt = "Andar 1"
+text.ja = "1F"
+text.zh_hans = "1层"
+text.zh_hant = "1層"
+
+[[add.embed.add]]
+id = "victoryroaddeluxe_training_field_floor_2"
+text.en = "Floor 2"
+text.es = "Planta 2"
+text.fr = "Étage 2"
+text.de = "Etage 2"
+text.it = "Piano 2"
+text.pt = "Andar 2"
+text.ja = "2F"
+text.zh_hans = "2层"
+text.zh_hant = "2層"
+
+[[add.embed.add]]
+id = "victoryroaddeluxe_training_field_floor_3"
+text.en = "Floor 3"
+text.es = "Planta 3"
+text.fr = "Étage 3"
+text.de = "Etage 3"
+text.it = "Piano 3"
+text.pt = "Andar 3"
+text.ja = "3F"
+text.zh_hans = "3层"
+text.zh_hant = "3層"
+
+[[add.embed.add]]
+id = "victoryroaddeluxe_training_field_floor_4"
+text.en = "Floor 4"
+text.es = "Planta 4"
+text.fr = "Étage 4"
+text.de = "Etage 4"
+text.it = "Piano 4"
+text.pt = "Andar 4"
+text.ja = "4F"
+text.zh_hans = "4层"
+text.zh_hant = "4層"
+
+[[add.embed.add]]
+id = "victoryroaddeluxe_training_field_floor_5"
+text.en = "Floor 5"
+text.es = "Planta 5"
+text.fr = "Étage 5"
+text.de = "Etage 5"
+text.it = "Piano 5"
+text.pt = "Andar 5"
+text.ja = "5F"
+text.zh_hans = "5层"
+text.zh_hant = "5層"
+
+[[add.embed.add]]
+id = "victoryroaddeluxe_training_field_floor_6"
+text.en = "Floor 6"
+text.es = "Planta 6"
+text.fr = "Étage 6"
+text.de = "Etage 6"
+text.it = "Piano 6"
+text.pt = "Andar 6"
+text.ja = "6F"
+text.zh_hans = "6层"
+text.zh_hant = "6層"
+
+[[add.embed.add]]
+id = "victoryroaddeluxe_training_field_floor_7"
+text.en = "Floor 7"
+text.es = "Planta 7"
+text.fr = "Étage 7"
+text.de = "Etage 7"
+text.it = "Piano 7"
+text.pt = "Andar 7"
+text.ja = "7F"
+text.zh_hans = "7层"
+text.zh_hant = "7層"
+
+[[add.embed.add]]
+id = "victoryroaddeluxe_training_field_floor_8"
+text.en = "Floor 8"
+text.es = "Planta 8"
+text.fr = "Étage 8"
+text.de = "Etage 8"
+text.it = "Piano 8"
+text.pt = "Andar 8"
+text.ja = "8F"
+text.zh_hans = "8层"
+text.zh_hant = "8層"

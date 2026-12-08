@@ -138,7 +138,7 @@ local function judged(result)
   info(string.format("%s judged: %s", result.key, result.won and "won" or "not won"))
   if not result.won or won(result.key) then return end
   VRFW.save.set(WON_KEY_PREFIX .. result.key, true)
-  local ok, done = pcall(VRFW.save.commit)
+  local ok, done = pcall(VRFW.save.commit, WON_KEY_PREFIX .. result.key)
   info(string.format("%s: won mark kept (commit %s)", result.key, tostring(ok and done)))
 end
 

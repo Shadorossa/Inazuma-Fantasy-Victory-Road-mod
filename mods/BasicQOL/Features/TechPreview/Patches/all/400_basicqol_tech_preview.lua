@@ -12,7 +12,8 @@ BasicQOL.tp_carrier.CARRIER = { SET_CHARA = VRFW.commands.SET_MODEL_CHARA, MOTIO
 -- the cross-call "BasicQOL.tp_carrier.carrier" of the preview: set / poll / end a cast model on instance `inst` of
 -- `layer`. set: x = the model (chara model id), `open` 1 = the layer instance is opened first (an added layer no group
 -- opens), `key` gets 2 at once when the layer has no such instance (its add_layer count), `kit` = the team kit it wears
--- as "<uniform> <shirt number> <look flags>" ("" = none: a ball or keshin keeps its own look); poll: x = the parameter
+-- as "<uniform> <shirt number> <look flags>" (the uniform as unsigned decimal, often from 2^31 up; tonumber gives it
+-- back exactly; "" = none: a ball or keshin keeps its own look); poll: x = the parameter
 -- key that gets 1 (built) or 2 (gave up); end: `open` 1 = the model is cleared and the instance closed again.
 -- The kit is one argument: the game's cross-menu call drops a call with more than 8 arguments after menu and name
 -- (nie.exe v7.2.1 handler 0xCA5D80), and a set with the kit as three arguments had 9 (owner test train56: no model

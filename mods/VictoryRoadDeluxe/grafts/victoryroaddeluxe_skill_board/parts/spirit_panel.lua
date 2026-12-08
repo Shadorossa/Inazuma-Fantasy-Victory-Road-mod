@@ -70,7 +70,7 @@ do
       VRFW.ui_plates.move_plate.tension_off(L.panel, 0)
       return false
     end
-    local options = {page = L.panel, open = open, restore = {nil, L.detail, 0, nil, nil}}
+    local options = {page = L.panel, open = open}
     local filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, owner, move, options)
     if not filled and owner ~= chara then
       filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, chara, move, options)

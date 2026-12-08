@@ -170,3 +170,151 @@ do
   end })
 end
 -- ===== EVT victoryroaddeluxe_battle_bay_draft header END =====
+
+-- ===== EVT victoryroaddeluxe_battle_bay_draft common BEGIN =====
+-- The Battle Bay grafts' shared logger.
+VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
+
+-- The logger of `owner` (made once, named `name`).
+function VictoryRoadDeluxe.battle_bay_logger(owner, name)
+  owner.logger = owner.logger or VRFW.logger.new(name)
+  return owner.logger
+end
+-- ===== EVT victoryroaddeluxe_battle_bay_draft common END =====
+
+-- ===== EVT victoryroaddeluxe_battle_bay_draft difficulty levels BEGIN =====
+-- The mod's rival levels on the Estadio BB settings (Ajustes): the levels of [config.battle_bay_difficulty] (Novato …
+-- Destin Must Lose) instead of the game's four, the level picked kept per save slot and scope ("free" = the free match's
+-- settings, "run" = the Campaign grid's) by the script battle_bay_difficulty.lua, and a match asked to play a level on
+-- the row «Rival difficulty» (CMND_VRFW_MATCH_OPTION_NEXT: the CPU teams only, whatever the row holds). Shared by
+-- difficulty_free.lua, run_settings.lua and run_match.lua.
+VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
+VictoryRoadDeluxe.battle_bay_difficulty = {
+  LEVEL = 456643736,
+  SET = 3587064787,
+  OPTION_NEXT = 2399776011,
+  RIVAL_ROW = "VictoryRoadDeluxe.rival_difficulty", -- the row the level is a value of (options.toml)
+  SIZE_BY_ROWS = { [1] = 0, [2] = 0, [3] = 1, [4] = 2, [5] = 6, [6] = 3 }, -- the window's size code per row count (sub_window_group getMaxParamNum)
+}
+
+function VictoryRoadDeluxe.battle_bay_difficulty_log(...)
+  VictoryRoadDeluxe.battle_bay_logger(VictoryRoadDeluxe.battle_bay_difficulty, "VictoryRoadDeluxe.battle_bay_difficulty")(...)
+end
+
+-- The levels of scope `scope`: { index = chosen level (0-based), game = its game AI index (-1 = none), names = the value
+-- name of each level on the row «Rival difficulty» }.
+function VictoryRoadDeluxe.battle_bay_difficulty_levels(scope)
+  local r = table.pack(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_difficulty.LEVEL, scope))
+  if not r[1] or type(r[2]) ~= "number" or type(r[3]) ~= "number" then
+    error("the levels were not answered (" .. tostring(r[2]) .. ")")
+  end
+  local names = {}
+  for i = 4, r.n do
+    names[#names + 1] = r[i]
+  end
+  if #names == 0 or names[r[2] + 1] == nil then
+    error("no level offered ([config.battle_bay_difficulty] levels)")
+  end
+  return { index = r[2], game = r[3], names = names }
+end
+
+-- Keeps level `index` (0-based) for scope `scope`; logs when it is not kept.
+function VictoryRoadDeluxe.battle_bay_difficulty_keep(index, scope)
+  local ok, stored = VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_difficulty.SET, index, scope)
+  if not ok or stored ~= true then
+    VictoryRoadDeluxe.battle_bay_difficulty_log("level " .. tostring(index) .. " not kept (" .. tostring(stored) .. ")")
+  end
+end
+
+-- The text key of value `name` of the row «Rival difficulty» (a value's text is a text name of the row's mod).
+function VictoryRoadDeluxe.battle_bay_difficulty_text_key(name)
+  return string.match(VictoryRoadDeluxe.battle_bay_difficulty.RIVAL_ROW, "^[^.]+") .. "." .. name
+end
+
+-- The text of the chosen level of scope `scope`.
+function VictoryRoadDeluxe.battle_bay_difficulty_text(scope)
+  local L = VictoryRoadDeluxe.battle_bay_difficulty_levels(scope)
+  return VRFW.host.text(VictoryRoadDeluxe.battle_bay_difficulty_text_key(L.names[L.index + 1]))
+end
+
+-- The level window's arguments with the mod's levels of scope `scope`: count, texts, size code and focus / check row.
+function VictoryRoadDeluxe.battle_bay_difficulty_window(scope)
+  local D = VictoryRoadDeluxe.battle_bay_difficulty
+  local L = VictoryRoadDeluxe.battle_bay_difficulty_levels(scope)
+  local ids = {}
+  for i, name in ipairs(L.names) do
+    local key = VictoryRoadDeluxe.battle_bay_difficulty_text_key(name)
+    local id = VRFW.host.command(VRFW.commands.VRFW_TEXT_ID, key)
+    if type(id) ~= "number" or id == 0 then
+      error("no text " .. tostring(key))
+    end
+    ids[i] = id
+  end
+  local code = D.SIZE_BY_ROWS[#ids]
+  if code == nil then
+    error(#ids .. " levels: no window size for that many rows")
+  end
+  return #ids, ids, code, L.index, L.index
+end
+
+-- The next match plays level `name` on the row «Rival difficulty» (false / nil: the row's stored value again).
+function VictoryRoadDeluxe.battle_bay_difficulty_play(name)
+  local D = VictoryRoadDeluxe.battle_bay_difficulty
+  local asked, queued = VRFW.host.try_command(D.OPTION_NEXT, D.RIVAL_ROW, name or false)
+  if not asked or queued ~= true then
+    VictoryRoadDeluxe.battle_bay_difficulty_log("level " .. tostring(name) .. " not asked for the next match (" .. tostring(queued) .. ")")
+  end
+end
+-- ===== EVT victoryroaddeluxe_battle_bay_draft difficulty levels END =====
+
+-- ===== EVT victoryroaddeluxe_battle_bay_draft run match BEGIN =====
+-- A run's settings on each of its matches (Campaign, Draft, Tournament, League): the script battle_bay_run_settings.lua
+-- answers the level and the commentator of the next match (and writes its music into the match request); the level is
+-- asked for that match on the row «Rival difficulty», the commentator set where the game reads it. A run started before
+-- the settings existed gets no answer and plays as before (the stored rival level, the game's commentator).
+VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
+VictoryRoadDeluxe.battle_bay_run_match = {
+  MATCH = 763414364,
+  CAMPAIGN_MATCH = 1403725075,
+  COMMENTATOR = 4223057703 --[[the match's commentator param (retail SetSelectCommentatorId)]],
+  NEXT_MATCH = 2227512519 --[[the Campaign next match request (bb_stadium_top_menu)]],
+}
+
+-- Applies the answer of a settings command: level name and commentator id (false: nothing to apply).
+function VictoryRoadDeluxe.battle_bay_run_match_apply(ok, level, commentator)
+  if not ok or type(level) ~= "string" then
+    return false
+  end
+  VictoryRoadDeluxe.battle_bay_difficulty_play(level)
+  if type(commentator) == "number" and commentator ~= 0 then
+    funcLuaCommand(VRFW.commands.PARAM_SET, VictoryRoadDeluxe.battle_bay_run_match.COMMENTATOR, 0, commentator, 1)
+  end
+  return true
+end
+
+-- The next match of the run whose settings text is `text` (a Tournament or League run).
+function VictoryRoadDeluxe.battle_bay_run_match(text)
+  if type(text) ~= "string" then
+    return false
+  end
+  return VictoryRoadDeluxe.battle_bay_run_match_apply(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_run_match.MATCH, text))
+end
+
+-- The Campaign's next match (nothing when another mode borrows its fields or the Campaign keeps no settings).
+function VictoryRoadDeluxe.battle_bay_run_match_campaign()
+  return VictoryRoadDeluxe.battle_bay_run_match_apply(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_run_match.CAMPAIGN_MATCH))
+end
+-- ===== EVT victoryroaddeluxe_battle_bay_draft run match END =====
+
+-- ===== EVT victoryroaddeluxe_battle_bay_draft run match top BEGIN =====
+-- The Battle Bay top menu's Campaign next match request (its Continue, and the Tournament's and the daily challenge's
+-- requests on the lent fields, for which the script answers nothing): the Campaign's settings for that match.
+VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
+VRFW.host.hook_command(VictoryRoadDeluxe.battle_bay_run_match.NEXT_MATCH, function(nxt, id, ...)
+  local ok, err = pcall(VictoryRoadDeluxe.battle_bay_run_match_campaign)
+  if not ok then
+    VictoryRoadDeluxe.battle_bay_difficulty_log("Campaign match settings error", tostring(err))
+  end
+  return nxt(id, ...)
+end, "VictoryRoadDeluxe.battle_bay_run_match_top", {menu = true})
+-- ===== EVT victoryroaddeluxe_battle_bay_draft run match top END =====

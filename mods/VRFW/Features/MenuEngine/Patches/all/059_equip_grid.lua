@@ -7,6 +7,7 @@ if VRFW.equip_grid == nil then
       ITEM_ID = VRFW.commands.ITEM_OF_INVENTORY,          -- (inventory handle, 0) -> item id
       MESH_VISIBLE = 3405944500, LAYER_VISIBLE = 711242136, TEXT_VISIBLE = 2735666188,
       LIST_COUNT = VRFW.commands.LIST_COUNT,       -- (list layer) -> rows in the list
+      FOCUSED_ROW = VRFW.commands.FOCUSED_ROW,     -- (list layer) -> the focused row of the whole list
       SPRITE = 558735651,            -- (layer, atlas, sprite, texture slot, 0, instance)
       FOCUS_NUM = VRFW.commands.FOCUS_COUNT,-- (layer, focus slots)
       FOCUSED = VRFW.commands.FOCUS_INDEX,          -- (layer) -> focused instance
@@ -34,7 +35,8 @@ if VRFW.equip_grid == nil then
     PLATE_WORN = 2668225226,         -- _enjoy_list_p1_base01
     PLATE_OTHER = 294053161,         -- _enjoy_list_p2_base01
     PLATE_OTHER_SLOT = 2890361628,   -- enjoy_list_p2_base01
-    -- the honeycomb layout's two spare quads carry the fade bands over the grid's top and bottom edges
+    -- the honeycomb layout's two spare quads carry the fade bands over the grid's top and bottom edges; a band shows
+    -- only while rows of the list are hidden past its edge (Picker:place_edges)
     FADE_TOP = { mesh = 3350943237, slot = 1736249803 },      -- _spirit_list_base01
     FADE_BOTTOM = { mesh = 458268027, slot = 3019955541 },    -- _gtxt_spirit01
   }
@@ -49,7 +51,8 @@ if VRFW.equip_grid == nil then
   --- item_word (for the log), art (atlas id), fade_top, fade_bottom, plate_other (sprite ids), fade_colour (colour
   --- preset of the list object), hidden_layers (array of layer ids hidden when they open), draw_icon(layer, instance,
   --- item), is_worn(item), keep_icons (true: a tile's icon is drawn again only when its item changes),
-  --- preview_rest_frames, is_ready() (true once the screen takes previews), mod_tabs = { list_command (-> array of
+  --- preview_rest_frames, is_ready() (true once the screen takes previews), view = { columns, rows } (the tiles a row
+  --- and the rows shown: the list object's mLineNum and mViewNum in the screen's menus TOML), mod_tabs = { list_command (-> array of
   --- { key, mod, icon, icon_off, emblems }), select_command (key or "") } for the mods' tabs after the game's, and
   --- tab_keys = { previous, next } (function key ids) for a bar the picker steps itself: one tab per key over every
   --- tab, the bar's shown tabs following the step when there are more than it holds (no page keys), and lead = {
@@ -89,6 +92,8 @@ if VRFW.equip_grid == nil then
       picker.hidden[layer] = true
     end
     picker.frame, picker.moved_at, picker.pending, picker.previewed = 0, -1000, nil, nil
+    -- the fade bands: themed (a colour to fade into), shown per edge, and whether the focused tile places them again
+    picker.fades_on, picker.edges, picker.edges_due = false, {}, true
     picker.ready, picker.acting = false, nil
     if rules.tab_keys ~= nil or #picker.entries > Grid.BAR_CAPACITY then
       picker.pager = VRFW.tab_pager.new({
@@ -137,6 +142,7 @@ if VRFW.equip_grid == nil then
     self.current = tab
     self.focused = -1
     self.tiles = {}
+    self.edges_due = true
     if rules.mod_tabs ~= nil then
       funcLuaCommand(rules.mod_tabs.select_command, tab.key or "")
     end
@@ -147,18 +153,52 @@ if VRFW.equip_grid == nil then
   end
 
   --- The fade bands in the theme's background colour; without a theme there is no colour to fade into: no bands.
+  --- They start hidden: the focused tile shows each one whose edge has rows hidden past it (Picker:place_edges).
   function Picker:setup_fades(layer)
     local rules = self.rules
     local r, g, b = funcLuaCommand(Grid.C.THEME_COLOUR, "bg")
     local themed = type(r) == "number"
     for _, band in ipairs({ { quad = Grid.FADE_TOP, sprite = rules.fade_top }, { quad = Grid.FADE_BOTTOM, sprite = rules.fade_bottom } }) do
-      funcLuaMenuCommand(Grid.C.MESH_VISIBLE, layer, band.quad.mesh, themed)
+      funcLuaMenuCommand(Grid.C.MESH_VISIBLE, layer, band.quad.mesh, false)
       if themed then
         funcLuaMenuCommand(Grid.C.SPRITE, layer, rules.art, band.sprite, band.quad.slot, 0, 0)
       end
     end
     if themed then
       funcLuaMenuCommand(Grid.C.MATERIAL_COLOUR, layer, 0, rules.fade_colour, r / 255, g / 255, b / 255)
+    end
+    self.fades_on, self.edges, self.edges_due = themed, {}, true
+  end
+
+  --- The fade bands as scroll cues, placed when the focused tile is `instance` and something the grid shows changed
+  --- (the focus, a tile's item, a new tab, the list layer set up): the top band shows only while rows are hidden above
+  --- the first shown row, the bottom band only while rows are hidden below the last one. A tile instance draws list
+  --- row (instance + the list row on the grid's first tile), as the engine's list view counts its tiles from the
+  --- shown window (nie.exe 0x545E20: focused row - window start = the focused tile), so that first row is the focused
+  --- row less the focused tile; it is 0 at the top of the list.
+  function Picker:place_edges(instance)
+    self.edges_due = false
+    if not self.fades_on then
+      return
+    end
+    local rules = self.rules
+    local row = funcLuaMenuCommand(Grid.C.FOCUSED_ROW, rules.list)
+    local count = funcLuaMenuCommand(Grid.C.LIST_COUNT, rules.list)
+    if type(row) ~= "number" or row < 0 or type(count) ~= "number" then
+      return
+    end
+    local first = row - instance
+    local shown = { top = first > 0, bottom = count > first + rules.view.columns * rules.view.rows }
+    local changed = false
+    for edge, quad in pairs({ top = Grid.FADE_TOP, bottom = Grid.FADE_BOTTOM }) do
+      if self.edges[edge] ~= shown[edge] then
+        self.edges[edge], changed = shown[edge], true
+        funcLuaMenuCommand(Grid.C.MESH_VISIBLE, rules.list, quad.mesh, shown[edge])
+      end
+    end
+    if changed then
+      self.log("fade bands: top " .. tostring(shown.top) .. ", bottom " .. tostring(shown.bottom) .. " (first shown row "
+        .. tostring(first) .. " of " .. tostring(count) .. ")")
     end
   end
 
@@ -334,6 +374,8 @@ if VRFW.equip_grid == nil then
       end
       tile = { handle = handle, item = not lead and item }
       self.tiles[instance] = tile
+      -- a tile shows another row: the list scrolled or was built again, the fade bands are placed again
+      self.edges_due = true
     end
     local item = tile.item
     local tiles = VRFW.emblem_grid
@@ -374,6 +416,10 @@ if VRFW.equip_grid == nil then
     if tile.lit ~= lit then
       tile.lit = lit
       tiles.highlight_tile(layer, instance, lit)
+      self.edges_due = true
+    end
+    if lit and self.edges_due then
+      self:place_edges(instance)
     end
   end
 

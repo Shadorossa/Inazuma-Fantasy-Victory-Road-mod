@@ -85,7 +85,7 @@ local cards = {}
 local sel, first = 1, 1 -- the selection (count + 1 = the skip), the first card in view
 local zones = {}        -- id -> {x, y, hw, hh}: the hit areas of the last drawing
 local used = {plate = 0, text = 0, face = 0, plate_was = 0, text_was = 0, face_was = 0}
-local ready, open_guard, vrfw_co, closing = false, VRFW.key_repeat.wait(20), nil, nil   -- open_guard: 20 frames at 60 fps
+local ready, open_guard, vrfw_co, closing = false, nil, nil, nil   -- open_guard: made by OnInit (VRFW.key_repeat.wait: VRFW is built after the chunk)
 
 local Log                       -- set in OnInit
 

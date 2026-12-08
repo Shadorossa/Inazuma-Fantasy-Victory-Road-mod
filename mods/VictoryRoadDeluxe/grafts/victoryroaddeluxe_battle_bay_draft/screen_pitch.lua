@@ -418,7 +418,8 @@ function VictoryRoadDeluxe.battle_bay_draft_draw_slot(k)
   end
   local sc = rec.pos == B.POS_COACH and B.COACH_SCALE or B.SLOT_SCALE
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, layer, B.pos[k][1], B.pos[k][2], 0, i)
-  funcLuaMenuCommand(3362798188, layer, i, sc, sc)
+  funcLuaMenuCommand(3362798188, layer, i, sc, sc)  -- the place's role label and the bench / managers counts (screen_loadout.lua; drawn only when they changed)
+  VictoryRoadDeluxe.battle_bay_draft_side_marks(k)
 end
 
 -- the pitch and the bench
@@ -574,6 +575,7 @@ function VictoryRoadDeluxe.battle_bay_draft_screen_on()
   end
   VictoryRoadDeluxe.battle_bay_draft_layer_visible(B.GRID, funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, B.GRID) or 0, false)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, B.ATTACH, 0, false)
+  VictoryRoadDeluxe.battle_bay_run_settings_button(false)
   VictoryRoadDeluxe.battle_bay_draft_layer_visible(B.LOCK, funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, B.LOCK) or 0, false)
   funcLuaMenuCommand(@crc:CMND_SET_ENABLE_CTRL_FOCUS@, B.GRID, false)
   -- Hides the framework's page, category and season line over the grid (graft vrfw_bb_pages).
@@ -597,6 +599,8 @@ function VictoryRoadDeluxe.battle_bay_draft_screen_off()
   funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, B.TEAMINFO, B.M_TACTICS_LABEL, true, 0)
   if VictoryRoadDeluxe.battle_bay_draft_free() then
     VictoryRoadDeluxe.battle_bay_draft_unstash()
+  else
+    VictoryRoadDeluxe.battle_bay_run_settings_button(true)
   end
   if (VRFW.battle_bay_pages ~= nil and VRFW.battle_bay_pages.setup_line ~= nil) then
     pcall(VRFW.battle_bay_pages.setup_line, 0)

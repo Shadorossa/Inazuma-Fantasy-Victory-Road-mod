@@ -271,8 +271,14 @@ function VRFW.move_badges.show_own_slot(slot, inst, sprite, row)
   if sprite == nil and held == nil then
     return
   end
+  -- The sprite is already on it, but its visibility is re-derived by the fill: a slot a visibility pass hid while its
+  -- row read hidden (the focus redraw of a list row) stayed hidden with an unchanged claim (owner 2026-12-08, the long
+  -- shot badge of a «Habilidades» row gone after the row was focused). Only a slot that reads hidden is synced.
   if sprite ~= nil and held ~= nil and held.sprite == sprite and held.row == row and held.drawn
       and VRFW.paint.ready(slot, inst) then
+    if not VRFW.host.layers.shown(slot, inst) then
+      VRFW.move_badges.sync_own_slot(slot, inst)
+    end
     return
   end
   local claim = nil

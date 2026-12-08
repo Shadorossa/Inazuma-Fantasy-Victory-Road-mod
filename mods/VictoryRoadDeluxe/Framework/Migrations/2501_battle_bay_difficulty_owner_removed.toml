@@ -1,0 +1,19 @@
+type = "VRFW.Framework.Migration"
+# The Battle Bay no longer lets a mod own its difficulty (owner 2026-12-08): the Campaign keeps the game's own difficulty
+# window and the free match's «Dificultad» row offers the mod's rival levels ([config.battle_bay_difficulty]). The table
+# `[config.difficulty]` (owner_states) has no reader, so a player's config.toml override of it goes.
+schema = 1
+number = 2501
+id = "VictoryRoadDeluxe.battle_bay_difficulty_owner_removed"
+description = "The config override of the removed Battle Bay difficulty owners goes"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.difficulty"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.difficulty"

@@ -77,8 +77,30 @@ if BasicQOL.page == nil then
     return VRFW.text_fold.fit(s, px, size, Page.GLYPH_SHARE)
   end
 
-  --- BasicQOL.page.text(kit, layer, style, s, x, y, sc): draws `s` on a free instance of `layer`; answers the instance.
-  function Page.text(kit, layer, style, s, x, y, sc)
+  -- The game's width of a text in a style at scale 1 (CMND_GET_MENU_TEXT_RECT_SIZE), style .. "\n" .. text -> px
+  -- (false when the game gave no answer); measured once per VM, on the first draw of that text.
+  local measured = {}
+
+  -- The width at scale 1 of `s` in `style` on instance `i` of `layer` (its style and text already set): the game's
+  -- measure; without an answer (logged once per text) the estimate from the style's glyph size (fs_<px>_...).
+  local function width_of(layer, i, style, s)
+    local key = style .. "\n" .. s
+    local w = measured[key]
+    if w == nil then
+      w = VRFW.host.menu_command(C.GET_MENU_TEXT_RECT_SIZE, layer, i, Page.TXT.NODE, s)
+      if type(w) ~= "number" or w <= 0 then
+        Page.logger("BasicQOL plate_page").once(key, "no text width from the game for", s, "in", style, "(estimated)")
+        w = false
+      end
+      measured[key] = w
+    end
+    return w or Page.text_width(s, tonumber(string.match(style, "^fs_(%d+)_")) or 0)
+  end
+
+  --- BasicQOL.page.text(kit, layer, style, s, x, y[, sc[, align]]): draws `s` on a free instance of `layer` with its
+  --- left edge at x (align 0, default), its centre (0.5) or its right edge (1), the width measured by the game; answers
+  --- the instance and the text's width on screen.
+  function Page.text(kit, layer, style, s, x, y, sc, align)
     if s == nil or s == "" then return nil end
     local width = Page.box_width()
     if type(width) ~= "number" then return nil end
@@ -90,9 +112,11 @@ if BasicQOL.page == nil then
     for _, m in ipairs(T.MESHES) do kit.set(layer, i, "m" .. m, C.SET_MESH_VISIBLE, layer, m, false, i) end
     kit.set(layer, i, "st", C.TEXT_STYLE, layer, i, T.NODE, crc32(style))
     kit.set(layer, i, "txt", C.SET_MENU_TEXT_STRING, layer, T.NODE, s, i)
+    local w = width_of(layer, i, style, s) * sc
+    local left = x - w * (align or 0)
     kit.set(layer, i, "sc", C.SET_LAYER_LOCAL_SCALE, layer, sc, sc, 1, i)
-    kit.set(layer, i, "pos", C.SET_LAYER_LOCAL_POS, layer, x + width * sc, -y - T.MID_Y * sc, 0, i)
-    return i
+    kit.set(layer, i, "pos", C.SET_LAYER_LOCAL_POS, layer, left + width * sc, -y - T.MID_Y * sc, 0, i)
+    return i, w
   end
 
   --- BasicQOL.page.setup_layer(kit, layers, a1, a2): OnSetupLayer of a page; answers true for the page's own layers.

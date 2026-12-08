@@ -126,5 +126,5 @@ VRFW.on("script:signal:VRFW.match_result", function()
   if last.won == true then
     VRFW.save.set(key_of(game, class), true)
   end
-  VRFW.save.commit()
+  VRFW.save.commit(PENDING_KEY, PENDING_CLASS_KEY, key_of(game, class))
 end)

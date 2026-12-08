@@ -67,6 +67,12 @@ handler = "TeamLoadout.Get"
 name = "CMND_VRFW_TEAM_LOADOUT_PUT"
 handler = "TeamLoadout.Put"
 
+# (team key, records "<hex handle>\31<record>" joined by "\30" as VRFW.team_loadout.pack makes them) -> how many records
+# the team keeps now (appearance 1 of each card); the document is written once for all of them
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_LOADOUT_PUT_RECORDS"
+handler = "TeamLoadout.PutRecords"
+
 # (team key[, charaStHdl[, appearance]]) -> how many records were dropped; no handle drops the whole team, no appearance
 # every appearance of the card (the later appearances move down one)
 [[VRFW.Command]]

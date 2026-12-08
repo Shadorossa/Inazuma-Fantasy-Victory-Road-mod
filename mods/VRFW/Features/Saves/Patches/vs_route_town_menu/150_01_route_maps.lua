@@ -1644,7 +1644,8 @@ end
 -- inserted key in that flag and draws key n on instance lock * slots + n of the key layer (GetGateKeyIconLayerIdx).
 -- A lock a mod declares answers its keys from the build (any number; the retail table holds three): key n's flag is
 -- a token of this graft (negative: never a game flag hash), its condition the route-open clear of its key piece, and an
--- inserted key is kept in the save service (owner VRFW, key route_lock.<lock piece id> = the key pieces' ids).
+-- inserted key is kept in the save service (owner VRFW, key route_lock.<lock piece id> = the key pieces' ids), written
+-- with the game save like the game flag it stands for (the key item the game takes is in that save too).
 VRFW.route_board.CMD_LOCK_COUNT = 369422406
 VRFW.route_board.CMD_LOCK_GET = 229794099
 VRFW.route_board.PIECE_GATE_INFO = 11 -- piece info field: (piece index, 11, key number) -> ok, flag, condition met
@@ -1774,7 +1775,7 @@ function VRFW.route_board.lock_command(nxt, ...)
           ids[#ids + 1] = string.format("%08X", k)
         end
       end
-      funcLuaCommand(VRFW.commands.VRFW_SAVE_SET, VRFW.route_board.LOCK_SAVE_OWNER, key, table.concat(ids, ";"), 1)
+      funcLuaCommand(VRFW.commands.VRFW_SAVE_SET, VRFW.route_board.LOCK_SAVE_OWNER, key, table.concat(ids, ";"), 0)
       VRFW.route_board.log("lock: piece", t.lock.idx, "key", t.n, string.format("0x%08X", id), "inserted", tostring(set[id] == true))
       return
     end

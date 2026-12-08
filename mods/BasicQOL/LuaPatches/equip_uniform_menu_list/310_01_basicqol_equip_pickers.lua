@@ -839,6 +839,8 @@ Kit.RULES = BasicQOL.equip_pickers.rules({
   list = 1026411166,
   item = 3690708338,
   tabs_command = 3525290827,
+  -- The grid's tiles a row and rows shown (Features/KitPicker/Pickers/kit.toml: mLineNum, mViewNum of basicqol_kit_grid).
+  view = { columns = 10, rows = 7 },
   -- The kit tabs mods declare (VRFW kit_tab, a series of their own) follow the game's series; a mod tab selects its
   -- kit set in the framework's list filter.
   mod_tabs = { list_command = 2078246825, select_command = 1743537640 },

@@ -1386,8 +1386,8 @@ function VRFW.route_board_commands.check_slot(slot)
   local node = VRFW.route_nodes.load().byIdx[idx]
   if node ~= nil and node.slot ~= slot then
     VRFW.logger.new("VRFW route_board").warn("command menu of piece index", idx, "piece", node.piece, "answered slot",
-      slot, "but its route node has slot", node.slot, "; route slot hook in before the rows:", hooked,
-      "; extended slots read:", RS ~= nil and RS.by_idx ~= nil)
+      slot, "but its route node has slot", node.slot, "; route slot hook in before the rows:", tostring(hooked),
+      "; extended slots read:", tostring(RS ~= nil and RS.by_idx ~= nil))
   end
 end
 

@@ -163,6 +163,7 @@ if BasicQOL.technique_search == nil and VRFW.host ~= nil then
         return S.list_guide == true and SEARCHABLE_TABS[CurrentTab()] == true
       end,
     })
+    -- the same two guides as BasicQOL's technique preview (one attach per screen takes them all)
     VRFW.footer_prompts.attach(STEM, "UpdateButtonGuide",
       { VRFW.crc32("mainmenu01_06_base_button_guide"), VRFW.crc32("shopmenu01_06_base_button_guide") })
   end

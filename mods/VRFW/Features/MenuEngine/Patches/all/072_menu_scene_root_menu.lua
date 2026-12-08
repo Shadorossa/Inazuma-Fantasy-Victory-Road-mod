@@ -124,6 +124,10 @@ do
   VRFW.menu_scene = VRFW.menu_scene or {}
   --- Internal: true when this root menu's screen fade-in waits for its photo's people (VRFW.reset.fade asks it).
   VRFW.menu_scene.hold_screen_fade = HoldScreen
+  --- Internal: true when this menu opened as a root menu over a menu scene's map (its field state runs under the menu).
+  function VRFW.menu_scene.root_menu_up()
+    return st.scene ~= nil
+  end
   --- VRFW.menu_scene.on_state(owner, fn): runs fn() before the next frame entry of this menu after the menu scene's state (CMND_VRFW_MENU_SCENE_STATE: state and key) changed (also once at the first frame entry after it starts listening, when the state changed before in this session); `owner` is unique to this script. Answers false when the news cannot reach this script. Call only from OnInit, Step or another callback.
   function VRFW.menu_scene.on_state(owner, fn)
     return VRFW.menu_event ~= nil and VRFW.menu_event.on("VRFW.feed:VRFW.menu_scene.state", 0, owner, function() fn() end)

@@ -120,7 +120,10 @@ local function ask_substitution(team)
   for _, m in ipairs(squad) do
     if m.on_pitch and injuries[m.handle] then
       local incoming = replacement(squad, m)
-      if not incoming then return end
+      if not incoming then
+        info(string.format("team %d keeps injured 0x%08X on: no bench player may replace him", team, m.handle))
+        return
+      end
       local asked, why = VRFW.ai.substitute(team, m.handle, incoming.handle)
       if asked then
         info(string.format("team %d asks to take off injured 0x%08X for 0x%08X", team, m.handle, incoming.handle))
@@ -140,21 +143,35 @@ local function contact(kind, victim, attacker, skill)
   if base <= 0 or level >= SETTINGS.max_injuries then return end
   local by = members()
   local v = by[victim]
-  if not v then return end
+  if not v then
+    warn(string.format("%s: 0x%08X is in neither squad of this match: no roll", kind, victim))
+    return
+  end
   local scale = (tonumber(VRFW.option("injury_chance")) or 100) / 100
-  local chance = base * scale * power_factor(skill) * physique_factor(attacker and by[attacker], v) * fatigue_factor(victim)
-  chance = math.min(chance, SETTINGS.max_chance)
-  if VRFW.random.float() * 100 >= chance then return end
+  local power, physique, fatigue = power_factor(skill), physique_factor(attacker and by[attacker], v), fatigue_factor(victim)
+  local chance = math.min(base * scale * power * physique * fatigue, SETTINGS.max_chance)
+  local roll = VRFW.random.float() * 100
+  local hit = roll < chance
+  -- one line per contact roll (event-driven: a contact the game rules, never a frame)
+  info(string.format("%s roll: 0x%08X (team %d) by %s, move %s: chance %.2f %% (base %.2f x option %.2f x power %.2f x physique %.2f x fatigue %.2f, cap %.2f), roll %.2f -> %s",
+    kind, victim, v.team, attacker and string.format("0x%08X", attacker) or "none",
+    skill and skill ~= 0 and string.format("0x%08X", u32(skill)) or "none", chance, base, scale, power, physique, fatigue,
+    SETTINGS.max_chance, roll, hit and "injured" or "not injured"))
+  if not hit then return end
   level = level + 1
   injuries[victim] = level
   local ok, why = Passives.grant(SETTINGS.passive, victim, level)
-  if not ok then warn("injury passive not granted: " .. tostring(why)) end
+  if ok then
+    info(string.format("%s: 0x%08X injured: %s level %d granted", kind, victim, SETTINGS.passive, level))
+  else
+    warn(string.format("%s: 0x%08X injured but %s not granted: %s", kind, victim, SETTINGS.passive, tostring(why)))
+  end
+  ask_substitution(v.team)
   if not ringed[victim] then
     ringed[victim] = true
     VRFW.character_effect { trigger = SETTINGS.aura_trigger, handles = { victim } }
+    info(string.format("0x%08X: red ring %s held for the match", victim, SETTINGS.aura_trigger))
   end
-  info(string.format("%s: 0x%08X injured (level %d, chance %.2f %%)", kind, victim, level, chance))
-  ask_substitution(v.team)
 end
 
 -- Takes every injury back: the passive grants and the red rings (a new match, the end of one).
@@ -173,10 +190,18 @@ end
 VRFW.on("match:start", function()
   heal_all()
   active = not VRFW.online_play()
+  if active then
+    info(string.format("match start: injuries on (option injury_chance %s %%)", tostring(VRFW.option("injury_chance"))))
+  else
+    info("match start: online match, no injuries")
+  end
   return nil
 end)
 
 VRFW.on("match:end", function()
+  local hurt = 0
+  for _ in pairs(injuries) do hurt = hurt + 1 end
+  info(string.format("match end: %d player(s) injured this match, every injury healed", hurt))
   heal_all()
   active = false
   return nil

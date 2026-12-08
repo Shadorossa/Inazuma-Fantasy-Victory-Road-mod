@@ -1,0 +1,34 @@
+type = "VRFW.Match.Friendly"
+read_order = "SuperVictoryRoad"
+# A Super Victory Road match (docs/plans/mods/victoryroaddeluxe-super-victory-road.md): the rounds screen
+# (Modes/SuperVictoryRoad/Patches/all/100_super_victory_road.lua) starts the next match of the run with the player's active
+# team, his own levels and builds. One friendly per difficulty: `options` fixes the Legendary AI level of the match
+# (owner 2026-11-30: Leyenda = Hell, Destino = Destin Must Lose, whatever the row «Difficulty» holds). The game's own
+# match rewards are kept (save = "game").
+schema = 1
+
+[[add]]
+id = "super_victory_road_legend"
+name = "Super Victory Road match (Leyenda)"
+team = "active_friendly"
+ruleset = "free_match"
+pre_match = true
+rival_home = true
+save = "game"
+return = "menus"
+tags = ["super_victory_road"]
+options = { "VictoryRoadDeluxe.rival_difficulty" = "rival_difficulty_hell" }
+before = [{ op = "fade_encounter" }]
+
+[[add]]
+id = "super_victory_road_destiny"
+name = "Super Victory Road match (Destino)"
+team = "active_friendly"
+ruleset = "free_match"
+pre_match = true
+rival_home = true
+save = "game"
+return = "menus"
+tags = ["super_victory_road"]
+options = { "VictoryRoadDeluxe.rival_difficulty" = "rival_difficulty_legend" }
+before = [{ op = "fade_encounter" }]

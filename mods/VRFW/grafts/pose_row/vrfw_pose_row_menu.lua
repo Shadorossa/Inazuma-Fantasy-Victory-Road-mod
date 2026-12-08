@@ -119,7 +119,7 @@ local focus, count, lang = 1, 0, 0
 local place = 1         -- the focused place of a shelf entry (entry.places)
 local pos = {}          -- entry -> {x, y, hw, hh} (hit areas)
 local used = {plate = 0, text = 0, plate_was = 0, text_was = 0}
-local ready, open_guard, vrfw_co = false, VRFW.key_repeat.wait(20), nil   -- open_guard: 20 frames at 60 fps
+local ready, open_guard, vrfw_co = false, nil, nil   -- open_guard: made by OnInit (VRFW.key_repeat.wait: VRFW is built after the chunk)
 local models = {}       -- slot -> VRFW.chara_model.new
 local shown = {}        -- slot -> card wanted there
 local settle = nil      -- frames until every slot follows the focus (layout `settle_frames`)

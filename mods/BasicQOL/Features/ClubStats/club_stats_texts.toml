@@ -92,45 +92,6 @@ text.ja = "勝率"
 text.zh_hans = "胜率"
 text.zh_hant = "勝率"
 
-# totals: goals scored
-[[add]]
-id = "BasicQOL.ClubStats.GoalsFor"
-text.en = "GOALS FOR"
-text.es = "GOLES A FAVOR"
-text.fr = "BUTS POUR"
-text.de = "TORE"
-text.it = "GOL FATTI"
-text.pt = "GOLS PRÓ"
-text.ja = "得点"
-text.zh_hans = "进球"
-text.zh_hant = "進球"
-
-# totals: goals conceded
-[[add]]
-id = "BasicQOL.ClubStats.GoalsAgainst"
-text.en = "GOALS AGAINST"
-text.es = "GOLES EN CONTRA"
-text.fr = "BUTS CONTRE"
-text.de = "GEGENTORE"
-text.it = "GOL SUBITI"
-text.pt = "GOLS CONTRA"
-text.ja = "失点"
-text.zh_hans = "失球"
-text.zh_hant = "失球"
-
-# totals: goal difference
-[[add]]
-id = "BasicQOL.ClubStats.GoalDiff"
-text.en = "GOAL DIFF."
-text.es = "DIFERENCIA"
-text.fr = "DIFFÉRENCE"
-text.de = "TORDIFFERENZ"
-text.it = "DIFFERENZA"
-text.pt = "SALDO"
-text.ja = "得失点差"
-text.zh_hans = "净胜球"
-text.zh_hant = "淨勝球"
-
 # totals: matches without conceding
 [[add]]
 id = "BasicQOL.ClubStats.CleanSheets"
@@ -143,45 +104,6 @@ text.pt = "SEM SOFRER"
 text.ja = "無失点"
 text.zh_hans = "零封"
 text.zh_hant = "零封"
-
-# totals: the biggest win
-[[add]]
-id = "BasicQOL.ClubStats.BestWin"
-text.en = "BIGGEST WIN"
-text.es = "MAYOR VICTORIA"
-text.fr = "PLUS LARGE VICTOIRE"
-text.de = "HÖCHSTER SIEG"
-text.it = "VITTORIA PIÙ LARGA"
-text.pt = "MAIOR VITÓRIA"
-text.ja = "最大勝利"
-text.zh_hans = "最大胜利"
-text.zh_hant = "最大勝利"
-
-# totals: the longest run of wins
-[[add]]
-id = "BasicQOL.ClubStats.WinRun"
-text.en = "WINNING RUN"
-text.es = "RACHA DE VICTORIAS"
-text.fr = "VICTOIRES D'AFFILÉE"
-text.de = "SIEGSERIE"
-text.it = "VITTORIE DI FILA"
-text.pt = "VITÓRIAS SEGUIDAS"
-text.ja = "最多連勝"
-text.zh_hans = "最长连胜"
-text.zh_hant = "最長連勝"
-
-# totals: the longest run without a loss
-[[add]]
-id = "BasicQOL.ClubStats.UnbeatenRun"
-text.en = "UNBEATEN RUN"
-text.es = "RACHA SIN PERDER"
-text.fr = "SANS DÉFAITE"
-text.de = "UNGESCHLAGEN"
-text.it = "IMBATTIBILITÀ"
-text.pt = "INVENCIBILIDADE"
-text.ja = "最多無敗"
-text.zh_hans = "最长不败"
-text.zh_hant = "最長不敗"
 
 # the player list band: «{1}» = how many players
 [[add]]
@@ -266,31 +188,6 @@ text.pt = "A"
 id = "BasicQOL.ClubStats.ColMvp"
 text = "MVP"
 
-# column: win percentage in his matches
-[[add]]
-id = "BasicQOL.ClubStats.ColWinPct"
-text.en = "WIN %"
-text.es = "% V"
-text.fr = "% V"
-text.de = "SIEG-%"
-text.it = "% V"
-text.pt = "% V"
-text.ja = "勝率"
-text.zh_hans = "胜率"
-text.zh_hant = "勝率"
-
-[[add]]
-id = "BasicQOL.ClubStats.ColSigned"
-text.en = "SIGNED"
-text.es = "FICHADO"
-text.fr = "RECRUTÉ"
-text.de = "BEITRITT"
-text.it = "ACQUISTATO"
-text.pt = "CONTRATADO"
-text.ja = "加入日"
-text.zh_hans = "加入日期"
-text.zh_hant = "加入日期"
-
 # sort: goals
 [[add]]
 id = "BasicQOL.ClubStats.SortGoals"
@@ -334,32 +231,6 @@ text.zh_hant = "助攻"
 [[add]]
 id = "BasicQOL.ClubStats.SortMvp"
 text = "MVP"
-
-# sort: win percentage
-[[add]]
-id = "BasicQOL.ClubStats.SortWinPct"
-text.en = "Win %"
-text.es = "% de victorias"
-text.fr = "% de victoires"
-text.de = "Siegquote"
-text.it = "% di vittorie"
-text.pt = "% de vitórias"
-text.ja = "勝率"
-text.zh_hans = "胜率"
-text.zh_hant = "勝率"
-
-# sort: newest signing first
-[[add]]
-id = "BasicQOL.ClubStats.SortSigned"
-text.en = "Newest signing"
-text.es = "Fichaje más reciente"
-text.fr = "Recrue la plus récente"
-text.de = "Neuester Zugang"
-text.it = "Acquisto più recente"
-text.pt = "Contratação mais recente"
-text.ja = "加入日が新しい順"
-text.zh_hans = "最新加入"
-text.zh_hant = "最新加入"
 
 # the button guide of the page: Select changes the sort column
 [[add]]
@@ -435,6 +306,24 @@ text.zh_hant = "比賽記錄（{1}）"
 id = "BasicQOL.ClubStats.TabKeys"
 text = "<CMD_FUNCL1><CMD_FUNCR1>"
 
+# the band's sort key, before «Orden: …»
+[[add]]
+id = "BasicQOL.ClubStats.SortKey"
+text = "<CMD_FUNC2>"
+
+# the button guide of the page: L1 / R1 change the tab (players / match history)
+[[add]]
+id = "BasicQOL.ClubStats.TabGuide"
+text.en = "Tab"
+text.es = "Pestaña"
+text.fr = "Onglet"
+text.de = "Reiter"
+text.it = "Scheda"
+text.pt = "Aba"
+text.ja = "タブ"
+text.zh_hans = "标签"
+text.zh_hant = "標籤"
+
 # the match history while no match is stored
 [[add]]
 id = "BasicQOL.ClubStats.HistoryNone"
@@ -500,31 +389,18 @@ text.ja = "対戦相手"
 text.zh_hans = "对手"
 text.zh_hant = "對手"
 
-# column: final score (own goals first)
-[[add]]
-id = "BasicQOL.ClubStats.ColScore"
-text.en = "SCORE"
-text.es = "MARCADOR"
-text.de = "ERGEBNIS"
-text.it = "PUNTEGGIO"
-text.pt = "PLACAR"
-text.ja = "スコア"
-text.zh_hans = "比分"
-text.zh_hant = "比分"
-text.fr = "SCORE"
-
-# column: win / draw / loss
+# column: the final score in a pill coloured by the result
 [[add]]
 id = "BasicQOL.ClubStats.ColResult"
-text.en = "W/D/L"
-text.es = "V/E/D"
-text.fr = "V/N/D"
-text.de = "S/U/N"
-text.it = "V/P/S"
-text.pt = "V/E/D"
-text.ja = "勝敗"
-text.zh_hans = "胜负"
-text.zh_hant = "勝負"
+text.en = "RESULT"
+text.es = "RESULTADO"
+text.fr = "RÉSULTAT"
+text.de = "ERGEBNIS"
+text.it = "RISULTATO"
+text.pt = "RESULTADO"
+text.ja = "結果"
+text.zh_hans = "结果"
+text.zh_hant = "結果"
 
 # column: goal scorers
 [[add]]
@@ -577,3 +453,634 @@ text.pt = "D"
 text.ja = "負"
 text.zh_hans = "负"
 text.zh_hant = "負"
+
+# the totals block of results
+[[add]]
+id = "BasicQOL.ClubStats.BlockResults"
+text.en = "RESULTS"
+text.es = "RESULTADOS"
+text.fr = "RÉSULTATS"
+text.de = "ERGEBNISSE"
+text.it = "RISULTATI"
+text.pt = "RESULTADOS"
+text.ja = "成績"
+text.zh_hans = "战绩"
+text.zh_hant = "戰績"
+
+# the totals block of goals
+[[add]]
+id = "BasicQOL.ClubStats.BlockGoals"
+text.en = "GOALS"
+text.es = "GOLES"
+text.fr = "BUTS"
+text.de = "TORE"
+text.it = "GOL"
+text.pt = "GOLS"
+text.ja = "ゴール"
+text.zh_hans = "进球"
+text.zh_hant = "進球"
+
+# totals: the current run of equal results («V3»)
+[[add]]
+id = "BasicQOL.ClubStats.Streak"
+text.en = "STREAK"
+text.es = "RACHA"
+text.fr = "SÉRIE"
+text.de = "SERIE"
+text.it = "STRISCIA"
+text.pt = "SEQUÊNCIA"
+text.ja = "連続"
+text.zh_hans = "连续"
+text.zh_hant = "連續"
+
+# totals: goals scored
+[[add]]
+id = "BasicQOL.ClubStats.GoalsForShort"
+text.en = "FOR"
+text.es = "A FAVOR"
+text.fr = "POUR"
+text.de = "ERZIELT"
+text.it = "FATTI"
+text.pt = "PRÓ"
+text.ja = "得点"
+text.zh_hans = "进球"
+text.zh_hant = "進球"
+
+# totals: goals conceded
+[[add]]
+id = "BasicQOL.ClubStats.GoalsAgainstShort"
+text.en = "AGAINST"
+text.es = "EN CONTRA"
+text.fr = "CONTRE"
+text.de = "KASSIERT"
+text.it = "SUBITI"
+text.pt = "CONTRA"
+text.ja = "失点"
+text.zh_hans = "失球"
+text.zh_hant = "失球"
+
+# totals: goal difference
+[[add]]
+id = "BasicQOL.ClubStats.GoalDiffShort"
+text.en = "DIFFERENCE"
+text.es = "DIFERENCIA"
+text.fr = "DIFFÉRENCE"
+text.de = "DIFFERENZ"
+text.it = "DIFFERENZA"
+text.pt = "SALDO"
+text.ja = "得失点差"
+text.zh_hans = "净胜球"
+text.zh_hant = "淨勝球"
+
+# the tab band: the last five results as dots
+[[add]]
+id = "BasicQOL.ClubStats.Last5"
+text.en = "Last 5"
+text.es = "Últimos 5"
+text.fr = "5 derniers"
+text.de = "Letzte 5"
+text.it = "Ultime 5"
+text.pt = "Últimos 5"
+text.ja = "直近5試合"
+text.zh_hans = "最近5场"
+text.zh_hant = "最近5場"
+
+# the rival of a free match without a game rival team
+[[add]]
+id = "BasicQOL.ClubStats.Friendly"
+text.en = "Friendly"
+text.es = "Amistoso"
+text.fr = "Amical"
+text.de = "Freundschaftsspiel"
+text.it = "Amichevole"
+text.pt = "Amistoso"
+text.ja = "親善試合"
+text.zh_hans = "友谊赛"
+text.zh_hant = "友誼賽"
+
+# players column: goals per match played
+[[add]]
+id = "BasicQOL.ClubStats.ColGoalsPerMatch"
+text.en = "GOALS/MP"
+text.es = "GOLES/PJ"
+text.fr = "BUTS/MJ"
+text.de = "TORE/SP"
+text.it = "GOL/PG"
+text.pt = "GOLS/PJ"
+text.ja = "得点/試合"
+text.zh_hans = "进球/场"
+text.zh_hant = "進球/場"
+
+# sort column: goals per match played
+[[add]]
+id = "BasicQOL.ClubStats.SortGoalsPerMatch"
+text.en = "Goals/MP"
+text.es = "Goles/PJ"
+text.fr = "Buts/MJ"
+text.de = "Tore/SP"
+text.it = "Gol/PG"
+text.pt = "Gols/PJ"
+text.ja = "得点/試合"
+text.zh_hans = "进球/场"
+text.zh_hant = "進球/場"
+
+# the decimal mark of a number with decimals
+[[add]]
+id = "BasicQOL.ClubStats.DecimalMark"
+text.en = "."
+text.es = ","
+text.fr = ","
+text.de = ","
+text.it = ","
+text.pt = ","
+text.ja = "."
+text.zh_hans = "."
+text.zh_hant = "."
+
+# a short date: «{1}» = day, «{2}» = month name (MonthN)
+[[add]]
+id = "BasicQOL.ClubStats.DateShort"
+text.en = "{1} {2}"
+text.es = "{1} {2}"
+text.fr = "{1} {2}"
+text.de = "{1}. {2}"
+text.it = "{1} {2}"
+text.pt = "{1} {2}"
+text.ja = "{2}{1}日"
+text.zh_hans = "{2}{1}日"
+text.zh_hant = "{2}{1}日"
+
+# a short date's month 1
+[[add]]
+id = "BasicQOL.ClubStats.Month1"
+text.en = "Jan"
+text.es = "ene"
+text.fr = "janv."
+text.de = "Jan."
+text.it = "gen"
+text.pt = "jan"
+text.ja = "1月"
+text.zh_hans = "1月"
+text.zh_hant = "1月"
+
+# a short date's month 2
+[[add]]
+id = "BasicQOL.ClubStats.Month2"
+text.en = "Feb"
+text.es = "feb"
+text.fr = "févr."
+text.de = "Feb."
+text.it = "feb"
+text.pt = "fev"
+text.ja = "2月"
+text.zh_hans = "2月"
+text.zh_hant = "2月"
+
+# a short date's month 3
+[[add]]
+id = "BasicQOL.ClubStats.Month3"
+text.en = "Mar"
+text.es = "mar"
+text.fr = "mars"
+text.de = "März"
+text.it = "mar"
+text.pt = "mar"
+text.ja = "3月"
+text.zh_hans = "3月"
+text.zh_hant = "3月"
+
+# a short date's month 4
+[[add]]
+id = "BasicQOL.ClubStats.Month4"
+text.en = "Apr"
+text.es = "abr"
+text.fr = "avr."
+text.de = "Apr."
+text.it = "apr"
+text.pt = "abr"
+text.ja = "4月"
+text.zh_hans = "4月"
+text.zh_hant = "4月"
+
+# a short date's month 5
+[[add]]
+id = "BasicQOL.ClubStats.Month5"
+text.en = "May"
+text.es = "may"
+text.fr = "mai"
+text.de = "Mai"
+text.it = "mag"
+text.pt = "mai"
+text.ja = "5月"
+text.zh_hans = "5月"
+text.zh_hant = "5月"
+
+# a short date's month 6
+[[add]]
+id = "BasicQOL.ClubStats.Month6"
+text.en = "Jun"
+text.es = "jun"
+text.fr = "juin"
+text.de = "Juni"
+text.it = "giu"
+text.pt = "jun"
+text.ja = "6月"
+text.zh_hans = "6月"
+text.zh_hant = "6月"
+
+# a short date's month 7
+[[add]]
+id = "BasicQOL.ClubStats.Month7"
+text.en = "Jul"
+text.es = "jul"
+text.fr = "juil."
+text.de = "Juli"
+text.it = "lug"
+text.pt = "jul"
+text.ja = "7月"
+text.zh_hans = "7月"
+text.zh_hant = "7月"
+
+# a short date's month 8
+[[add]]
+id = "BasicQOL.ClubStats.Month8"
+text.en = "Aug"
+text.es = "ago"
+text.fr = "août"
+text.de = "Aug."
+text.it = "ago"
+text.pt = "ago"
+text.ja = "8月"
+text.zh_hans = "8月"
+text.zh_hant = "8月"
+
+# a short date's month 9
+[[add]]
+id = "BasicQOL.ClubStats.Month9"
+text.en = "Sep"
+text.es = "sept"
+text.fr = "sept."
+text.de = "Sep."
+text.it = "set"
+text.pt = "set"
+text.ja = "9月"
+text.zh_hans = "9月"
+text.zh_hant = "9月"
+
+# a short date's month 10
+[[add]]
+id = "BasicQOL.ClubStats.Month10"
+text.en = "Oct"
+text.es = "oct"
+text.fr = "oct."
+text.de = "Okt."
+text.it = "ott"
+text.pt = "out"
+text.ja = "10月"
+text.zh_hans = "10月"
+text.zh_hant = "10月"
+
+# a short date's month 11
+[[add]]
+id = "BasicQOL.ClubStats.Month11"
+text.en = "Nov"
+text.es = "nov"
+text.fr = "nov."
+text.de = "Nov."
+text.it = "nov"
+text.pt = "nov"
+text.ja = "11月"
+text.zh_hans = "11月"
+text.zh_hant = "11月"
+
+# a short date's month 12
+[[add]]
+id = "BasicQOL.ClubStats.Month12"
+text.en = "Dec"
+text.es = "dic"
+text.fr = "déc."
+text.de = "Dez."
+text.it = "dic"
+text.pt = "dez"
+text.ja = "12月"
+text.zh_hans = "12月"
+text.zh_hant = "12月"
+
+# the detail panel title: «{1}» = match number, «{2}» = rival
+[[add]]
+id = "BasicQOL.ClubStats.DetailTitle"
+text.en = "MATCH {1} · {2}"
+text.es = "PARTIDO {1} · {2}"
+text.fr = "MATCH {1} · {2}"
+text.de = "SPIEL {1} · {2}"
+text.it = "PARTITA {1} · {2}"
+text.pt = "PARTIDA {1} · {2}"
+text.ja = "第{1}試合 · {2}"
+text.zh_hans = "第{1}场 · {2}"
+text.zh_hant = "第{1}場 · {2}"
+
+# the detail panel: «{1}» = stadium, «{2}» = date
+[[add]]
+id = "BasicQOL.ClubStats.DetailPlace"
+text = "{1} · {2}"
+
+# a goal's minute: «{1}» = minute of the match clock
+[[add]]
+id = "BasicQOL.ClubStats.Minute"
+text.en = "{1}'"
+text.es = "{1}'"
+text.fr = "{1}'"
+text.de = "{1}'"
+text.it = "{1}'"
+text.pt = "{1}'"
+text.ja = "{1}分"
+text.zh_hans = "{1}分"
+text.zh_hant = "{1}分"
+
+# a goal by a player of the other side (own goal)
+[[add]]
+id = "BasicQOL.ClubStats.OwnGoal"
+text.en = "(o.g.)"
+text.es = "(p.p.)"
+text.fr = "(c.s.c.)"
+text.de = "(ET)"
+text.it = "(aut.)"
+text.pt = "(contra)"
+text.ja = "(OG)"
+text.zh_hans = "(乌龙)"
+text.zh_hant = "(烏龍)"
+
+# the detail panel box: both sides' numbers
+[[add]]
+id = "BasicQOL.ClubStats.Figures"
+text.en = "NUMBERS"
+text.es = "CIFRAS"
+text.fr = "CHIFFRES"
+text.de = "ZAHLEN"
+text.it = "NUMERI"
+text.pt = "NÚMEROS"
+text.ja = "データ"
+text.zh_hans = "数据"
+text.zh_hant = "數據"
+
+# figures: ball possession
+[[add]]
+id = "BasicQOL.ClubStats.Possession"
+text.en = "Possession"
+text.es = "Posesión"
+text.fr = "Possession"
+text.de = "Ballbesitz"
+text.it = "Possesso"
+text.pt = "Posse de bola"
+text.ja = "支配率"
+text.zh_hans = "控球率"
+text.zh_hant = "控球率"
+
+# figures: shots
+[[add]]
+id = "BasicQOL.ClubStats.Shots"
+text.en = "Shots"
+text.es = "Tiros"
+text.fr = "Tirs"
+text.de = "Schüsse"
+text.it = "Tiri"
+text.pt = "Chutes"
+text.ja = "シュート"
+text.zh_hans = "射门"
+text.zh_hant = "射門"
+
+# figures: special moves used
+[[add]]
+id = "BasicQOL.ClubStats.Techniques"
+text.en = "Special Moves"
+text.es = "Supertécnicas"
+text.fr = "Techniques spéciales"
+text.de = "Spezialtechniken"
+text.it = "Tecniche speciali"
+text.pt = "Técnicas Especiais"
+text.ja = "必殺技"
+text.zh_hans = "必杀技"
+text.zh_hant = "必殺技"
+
+# the detail panel box: goals for and against of the last ten matches
+[[add]]
+id = "BasicQOL.ClubStats.Form"
+text.en = "FORM · GOALS LAST 10"
+text.es = "FORMA · GOLES ÚLT. 10"
+text.fr = "FORME · BUTS 10 DERN."
+text.de = "FORM · TORE LETZTE 10"
+text.it = "FORMA · GOL ULTIME 10"
+text.pt = "FORMA · GOLS ÚLT. 10"
+text.ja = "調子 · 直近10試合の得失点"
+text.zh_hans = "状态 · 最近10场进失球"
+text.zh_hant = "狀態 · 最近10場進失球"
+
+# form legend: goals scored
+[[add]]
+id = "BasicQOL.ClubStats.FormFor"
+text.en = "For"
+text.es = "A favor"
+text.fr = "Pour"
+text.de = "Erzielt"
+text.it = "Fatti"
+text.pt = "Pró"
+text.ja = "得点"
+text.zh_hans = "进球"
+text.zh_hant = "進球"
+
+# form legend: goals conceded
+[[add]]
+id = "BasicQOL.ClubStats.FormAgainst"
+text.en = "Against"
+text.es = "En contra"
+text.fr = "Contre"
+text.de = "Kassiert"
+text.it = "Subiti"
+text.pt = "Contra"
+text.ja = "失点"
+text.zh_hans = "失球"
+text.zh_hant = "失球"
+
+# the records box title
+[[add]]
+id = "BasicQOL.ClubStats.Records"
+text.en = "CLUB RECORDS"
+text.es = "RÉCORDS DEL CLUB"
+text.fr = "RECORDS DU CLUB"
+text.de = "VEREINSREKORDE"
+text.it = "RECORD DEL CLUB"
+text.pt = "RECORDES DO CLUBE"
+text.ja = "クラブ記録"
+text.zh_hans = "俱乐部纪录"
+text.zh_hant = "俱樂部紀錄"
+
+# record: biggest win
+[[add]]
+id = "BasicQOL.ClubStats.RecBiggestWin"
+text.en = "Biggest win"
+text.es = "Mayor goleada"
+text.fr = "Plus large victoire"
+text.de = "Höchster Sieg"
+text.it = "Vittoria più larga"
+text.pt = "Maior goleada"
+text.ja = "最大得点差勝利"
+text.zh_hans = "最大比分胜利"
+text.zh_hant = "最大比分勝利"
+
+# record: top scorer
+[[add]]
+id = "BasicQOL.ClubStats.RecTopScorer"
+text.en = "Top scorer"
+text.es = "Máx. goleador"
+text.fr = "Meilleur buteur"
+text.de = "Torschützenkönig"
+text.it = "Capocannoniere"
+text.pt = "Artilheiro"
+text.ja = "得点王"
+text.zh_hans = "最佳射手"
+text.zh_hant = "最佳射手"
+
+# record: most man of the match awards
+[[add]]
+id = "BasicQOL.ClubStats.RecMostMvp"
+text.en = "Most MVP"
+text.es = "Más MVP"
+text.fr = "Plus de MVP"
+text.de = "Meiste MVP"
+text.it = "Più MVP"
+text.pt = "Mais MVP"
+text.ja = "MVP最多"
+text.zh_hans = "最多MVP"
+text.zh_hant = "最多MVP"
+
+# record: longest winning run
+[[add]]
+id = "BasicQOL.ClubStats.RecWinRun"
+text.en = "Winning run"
+text.es = "Racha victorias"
+text.fr = "Série de victoires"
+text.de = "Siegesserie"
+text.it = "Serie di vittorie"
+text.pt = "Sequência de vitórias"
+text.ja = "最多連勝"
+text.zh_hans = "最长连胜"
+text.zh_hant = "最長連勝"
+
+# record: longest unbeaten run
+[[add]]
+id = "BasicQOL.ClubStats.RecUnbeatenRun"
+text.en = "Unbeaten run"
+text.es = "Racha sin perder"
+text.fr = "Série sans défaite"
+text.de = "Ungeschlagen in Folge"
+text.it = "Serie di imbattibilità"
+text.pt = "Invencibilidade"
+text.ja = "最多無敗"
+text.zh_hans = "最长不败"
+text.zh_hant = "最長不敗"
+
+# record: most clean sheets in a row
+[[add]]
+id = "BasicQOL.ClubStats.RecCleanRun"
+text.en = "Clean sheets in a row"
+text.es = "Imbatido"
+text.fr = "Matchs sans encaisser"
+text.de = "Zu-null-Serie"
+text.it = "Porta inviolata di fila"
+text.pt = "Sem sofrer gols seguidos"
+text.ja = "連続無失点"
+text.zh_hans = "连续零封"
+text.zh_hant = "連續零封"
+
+# a record held by a player: «{1}» = name, «{2}» = count
+[[add]]
+id = "BasicQOL.ClubStats.RecPlayerValue"
+text = "{1} ({2})"
+
+# the mode filter in the tab band: «{1}» = mode name
+[[add]]
+id = "BasicQOL.ClubStats.ModeFilter"
+text.en = "Mode: {1}"
+text.es = "Modo: {1}"
+text.fr = "Mode : {1}"
+text.de = "Modus: {1}"
+text.it = "Modalità: {1}"
+text.pt = "Modo: {1}"
+text.ja = "モード：{1}"
+text.zh_hans = "模式：{1}"
+text.zh_hant = "模式：{1}"
+
+# the mode filter: every mode
+[[add]]
+id = "BasicQOL.ClubStats.ModeAll"
+text.en = "All"
+text.es = "Todos"
+text.fr = "Tous"
+text.de = "Alle"
+text.it = "Tutte"
+text.pt = "Todos"
+text.ja = "すべて"
+text.zh_hans = "全部"
+text.zh_hant = "全部"
+
+# footer guide: the mode filter key
+[[add]]
+id = "BasicQOL.ClubStats.ModeGuide"
+text.en = "Mode"
+text.es = "Modo"
+text.fr = "Mode"
+text.de = "Modus"
+text.it = "Modalità"
+text.pt = "Modo"
+text.ja = "モード"
+text.zh_hans = "模式"
+text.zh_hant = "模式"
+
+# the mode filter keys (Q / E)
+[[add]]
+id = "BasicQOL.ClubStats.ModeKeys"
+text = "<CMD_FUNCL2><CMD_FUNCR2>"
+
+# the totals band of one mode: «{1}» = the day its totals started
+[[add]]
+id = "BasicQOL.ClubStats.ModeSince"
+text.en = "Mode totals since {1}"
+text.es = "Totales del modo desde el {1}"
+text.fr = "Totaux du mode depuis le {1}"
+text.de = "Modusbilanz seit {1}"
+text.it = "Totali della modalità dal {1}"
+text.pt = "Totais do modo desde {1}"
+text.ja = "{1}からのモード通算"
+text.zh_hans = "自{1}起的模式总计"
+text.zh_hant = "自{1}起的模式總計"
+
+# the totals band of a mode without totals yet
+[[add]]
+id = "BasicQOL.ClubStats.ModeNone"
+text.en = "This mode's totals count from your next match in it"
+text.es = "Los totales de este modo se cuentan desde tu próximo partido en él"
+text.fr = "Les totaux de ce mode comptent dès ton prochain match"
+text.de = "Die Bilanz dieses Modus zählt ab deinem nächsten Spiel darin"
+text.it = "I totali di questa modalità contano dalla prossima partita"
+text.pt = "Os totais deste modo contam a partir da próxima partida nele"
+text.ja = "このモードの通算は次の試合から記録されます"
+text.zh_hans = "该模式的总计将从下一场比赛开始记录"
+text.zh_hant = "該模式的總計將從下一場比賽開始記錄"
+
+# a scorer with more than one goal: «{1}» = name, «{2}» = goals
+[[add]]
+id = "BasicQOL.ClubStats.ScorerGoals"
+text = "{1} ×{2}"
+
+# what joins the names of a list
+[[add]]
+id = "BasicQOL.ClubStats.ListSeparator"
+text.en = ", "
+text.es = ", "
+text.fr = ", "
+text.de = ", "
+text.it = ", "
+text.pt = ", "
+text.ja = "、"
+text.zh_hans = "、"
+text.zh_hant = "、"

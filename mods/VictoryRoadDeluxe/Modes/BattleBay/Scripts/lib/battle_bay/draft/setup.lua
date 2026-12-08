@@ -18,12 +18,14 @@ local PHASE_NAME = { [0] = "None", "Picking", "Complete", "Campaign" }
 local ROSTER_VERSION = 1
 local BLOB = "battle_bay_draft.json"               -- the roster of a running draft campaign, per save slot
 local FILTER_BLOB = "battle_bay_draft_filters.json" -- the last choices of the Draft's filter panel, per save slot
-local FILTER_ROWS = { "scouts", "gender", "random_moves" }
+local FILTER_ROWS = { "scouts", "gender", "random_moves", "chaos" }
 local GENDER_ALL, GENDER_MALE, GENDER_FEMALE = 0, 1, 2 -- The filter's «all» value and the chara_gender values of a person.
 -- The values each start panel row offers, the default first (scouts: 1 = in the pool, 0 = out; random_moves: 1 = the
--- drafted players play drawn special moves, lib/battle_bay/draft/moves.lua).
-local FILTER_CHOICES = { scouts = { 1, 0 }, gender = { GENDER_ALL, GENDER_MALE, GENDER_FEMALE }, random_moves = { 0, 1 } }
-local FILTERS = { scouts = 1, gender = GENDER_ALL, random_moves = 0 }
+-- drafted players play drawn special moves, lib/battle_bay/draft/moves.lua; chaos: 1 = «Chaos mode», the moves drawn
+-- from every kind for every player ([config.draft.chaos]); it holds random_moves on while it is on).
+local FILTER_CHOICES = { scouts = { 1, 0 }, gender = { GENDER_ALL, GENDER_MALE, GENDER_FEMALE }, random_moves = { 0, 1 },
+  chaos = { 0, 1 } }
+local FILTERS = { scouts = 1, gender = GENDER_ALL, random_moves = 0, chaos = 0 }
 Shared.FILTER_SLOT = nil
 local OBJ_SIZE = 0x8A0                     -- the grid object image of the BB pages service (record pass)
 

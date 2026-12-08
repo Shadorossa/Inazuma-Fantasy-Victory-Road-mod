@@ -445,18 +445,6 @@ end
     end
     return type(fallback) == "number" and fallback or 0
   end
-
-  -- The retail SetSkillItemLayerName (the card fill points the move detail at the card for one call).
-  if S.retail_skill_layer == nil and type(SetSkillItemLayerName) == "function" then
-    S.retail_skill_layer = SetSkillItemLayerName
-  end
-  VRFW.host.wrap("SetSkillItemLayerName", function(orig)
-    S.retail_skill_layer = S.retail_skill_layer or orig
-    return function(...)
-      S.skill_layer_args = {...}
-      return orig(...)
-    end
-  end)
 end)()
 ;(function()
 -- A piece of the Spirit page block (spirit_page.lua): the Spirit and Mix moves of a card and the level each still needs.
@@ -615,26 +603,27 @@ end)()
   local SPIRIT, MIX = 0, 1                       -- the halves: the face and row instance each one draws on
   local GAUGES = {P.spirit_cost, P.spirit_pool, P.mix_cost}
 
-  -- The screen's own SetSkillItemLayerName arguments (recorded from its last call), else the plate's retail setting.
+  -- The screen's own SetSkillItemLayerName arguments (VRFW.skill_item_layer, recorded from its last call), else the
+  -- plate's retail setting.
   local function SkillLayerArgs()
-    return S.skill_layer_args or {g_useFormationCharaSkillLayer, L.detail, 0, S.SKILL_LAYER_POINT, 0,
+    return VRFW.skill_item_layer.get() or {g_useFormationCharaSkillLayer, L.detail, 0, S.SKILL_LAYER_POINT, 0,
       g_useFormationCharaSkillBlankLayer, g_useSkillAIUseMarkLayer}
   end
 
-  -- The options of a move row drawn by VRFW.ui_plates.move_plate: the fill pointed at the row, the screen's setting restored,
-  -- S.open, which leaves the row to the plate (it opens and closes with the screen, never by hand), and no show of its
+  -- The options of a move row drawn by VRFW.ui_plates.move_plate: the fill pointed at the row with the screen's own
+  -- arguments (the plate puts the screen's setting back after it), S.open, which leaves the row to the plate (it opens and closes with the screen, never by hand), and no show of its
   -- own: the fill repaints at every setup of the row, and only the page shows it (S.show_instance).
   local function MoveRowOptions()
     local a = SkillLayerArgs()
-    return {set = S.retail_skill_layer, page = a[2], page_inst = a[3], point = a, restore = a, open = S.open, show = false}
+    return {page = a[2], page_inst = a[3], point = a, open = S.open, show = false}
   end
 
   -- Runs the retail fill `fn(...)` with the move detail drawn on the card instead of the retail window.
   function S.fill(fn, ...)
     local a = SkillLayerArgs()
-    S.retail_skill_layer(a[1], L.card, 0, a[4], a[5], a[6], a[7])
+    VRFW.skill_item_layer.set(a[1], L.card, 0, a[4], a[5], a[6], a[7])
     local ok, err = pcall(fn, ...)
-    S.retail_skill_layer(a[1], a[2], a[3], a[4], a[5], a[6], a[7])
+    VRFW.skill_item_layer.set(a[1], a[2], a[3], a[4], a[5], a[6], a[7])
     return ok, err
   end
 
@@ -888,7 +877,7 @@ end)()
   function S.show_card(chara, halves)
     local layer = L.card
     if not S.exists(layer) or not S.exists(L.face) or type(SetupPersonalPlateSkillDetailInfo) ~= "function"
-        or S.retail_skill_layer == nil then
+        or type(SetSkillItemLayerName) ~= "function" then
       return false, "no card layer"
     end
     local anchor = halves.aura ~= 0 and halves.aura or halves.mix

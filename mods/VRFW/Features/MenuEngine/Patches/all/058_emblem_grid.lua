@@ -593,10 +593,14 @@ if VRFW.emblem_grid == nil then
       self.label_ok == false and " (no label layer)" or ""))
   end
 
-  --- Replaces item i and redraws.
+  --- Replaces item i and redraws its tile when it is on the page shown (the other tiles do not change).
   function G:set(i, item)
     self.items[i] = item
-    self:draw()
+    local page = math.floor(self.sel / self.per)
+    local k = i - 1 - page * self.per
+    if k >= 0 and k < self.per then
+      self:draw_tile(k, i <= #self.items and i or nil)
+    end
   end
 
   --- Hides every tile.

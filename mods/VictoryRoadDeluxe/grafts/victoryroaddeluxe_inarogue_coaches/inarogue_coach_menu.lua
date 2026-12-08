@@ -65,7 +65,7 @@ local pos = {}
 local zones = {}                -- card -> its pointer zone
 local focus = 1
 local ready = false
-local open_guard = VRFW.key_repeat.wait(20)   -- 20 frames at 60 fps of real time (reset in OnInit)
+local open_guard              -- made by OnInit (VRFW.key_repeat.wait: VRFW is built after the chunk)
 local vrfw_co = nil
 local Kit, Ptr, Call, Log       -- set in OnInit
 

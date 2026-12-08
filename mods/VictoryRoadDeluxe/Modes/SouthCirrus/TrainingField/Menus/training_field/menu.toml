@@ -1,0 +1,66 @@
+type = "VRFW.Menu"
+read_order = "TrainingField"
+# TrainingField's screen training_field_menu: a walkable room.
+schema = 2
+# Draw priorities 451 / 455 / 460: the room covers the 3D pass under it, the closed doors over it, the walkers over both.
+
+[[VRFW.MenuObject]]
+name = "training_field_room"
+from = "cmn01_10_new_icon"
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 451 } },
+]
+
+[[VRFW.MenuObject]]
+name = "training_field_gate"
+from = "cmn01_10_new_icon"
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 455 } },
+]
+
+[[VRFW.MenuObject]]
+name = "training_field_walker"
+from = "cmn01_10_new_icon"
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 460 } },
+]
+
+[[VRFW.MenuScreen]]
+name = "training_field_menu"
+like = "language_option_menu"
+base = "savedata_management_menu"
+script = "training_field_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "mainmenu90_00_background", object = "mainmenu90_00_background_draw_type_before" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "training_field_room", object = "training_field_room", count = 4, scale = 0.01 },
+    { layer = "training_field_gate", object = "training_field_gate", count = 4, scale = 0.01 },
+    { layer = "training_field_walker", object = "training_field_walker", count = 5, scale = 0.01 },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide", count = 2 },
+]
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 1375561738 },
+]
+resources = [
+    "#/menu/51_save/save01/save01_02/save01_02.g4tx",
+    "#/menu/20_cmn/cmn05/cmn05_01/cmn05_01.g4tx",
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "training_field_room", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "training_field_gate", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "training_field_walker", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+]
+group = [
+    { group = "training_field_menu", flags = [1], slice = [0, 8] },
+]

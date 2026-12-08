@@ -18,15 +18,15 @@ type = "VRFW.Menu"
 #   victoryroaddeluxe_training_card    the host's white card under the stat card (a bean gauge whose pill wears the player
 #       page's content band body)
 #   victoryroaddeluxe_training_head    the stat card's pieces: one instance per bar segment (base, trained, talent: its
-#       part of the bar and its legend entry), the bar's track, the header's total, the Libertad pill, the caption and
-#       the striped Freedom preview
-#   victoryroaddeluxe_training_use_line  the focused stat's uses (VRFW.Character.StatUse) under the caption: up to 2
-#       columns of 3 cells filled column by column (icon, name, rule, amount; no cell past the uses); the retail
-#       equipment plate on its own layout
+#       part of the bar and its legend entry), the bar's track, the header's total, the «Libertad N / total»
+#       text and the striped Freedom preview
+#   victoryroaddeluxe_training_use_line  the focused stat's uses (VRFW.Character.StatUse) under the legend: up to 2
+#       columns of 3 matte cells filled column by column (icon, name, amount; no cell past the uses); the retail
+#       equipment plate on its own layout, its plate tinted by a colour preset
 #   victoryroaddeluxe_training_orb     the level orb icons over the player's card (owner 2026-12-05): one per level-use
 #       item, its icon, its count and the focus frame; the retail equipment plate on its own layout with a touch box
-#   (owner sketch v2 2026-12-03; values in training_mode_layout.toml [head] / [total] / [panel] / [uses]; the mode sizes and places
-#   the plates, the layouts below place the text boxes)
+#   (owner sketch v2 2026-12-03, box 2026-12-08; values in training_mode_layout.toml [head] / [total] / [uses] /
+#   [palette]; the mode sizes and places the plates, the layouts below place the text boxes)
 # Without the panel, row, gauge or head layer the button opens the training window instead.
 schema = 2
 
@@ -60,7 +60,7 @@ add_layer = { name = "victoryroaddeluxe_training_card", object = "team13_16_bean
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_head", object = "victoryroaddeluxe_training_head", count = 8, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_card", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_card" }] }
+add_layer = { name = "victoryroaddeluxe_training_head", object = "victoryroaddeluxe_training_head", count = 7, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_card", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_card" }] }
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
@@ -80,6 +80,7 @@ resources = [
     "#/menu/200_icon/victoryroaddeluxe_stat_icons/victoryroaddeluxe_stat_icons.g4tx",  # Luck's dice: its row and stat card icons (Features/Training/Images/stat_icons)
     "#/menu/200_icon/02_icon_item/icon_item01.g4tx",  # the level orbs' item icons (the retail EXP orbs ex0001-ex0003)
     "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",  # the plain blank sprite the item icon command paints on
+    "#/menu/220_img/vrfw_ui_flat/vrfw_ui_flat.g4tx",  # VRFW's UI palette square: the use cells' plates (VRFW.ui_palette)
 ]
 
 # The panel: the retail team passive plate (soccer11_20) on the frozen layout cr_trn_panel; row and gauge k hang on
@@ -170,11 +171,12 @@ add = [
     { block = "MenuCollisionSetting", parameter = "_btn_bar_base01", values = [0, 1, 1] },
 ]
 
-# The card's header pieces (training_mode_layout.toml [head] / [total] / [panel]): the retail equipment plate (soccer11_08)
-# on its own layout. A text node does not move by node translation at run time (only its size follows NODE_SIZE), so
-# the text boxes are placed here and each instance's origin is its first text box's top-left: _text_item01 at the
-# origin (a segment's legend name, the total's label, the pill's text, the caption), _text_item02 / _text_item03 the
-# total's value and cap at their place from its label. The plates are placed and sized by the mode.
+# The card's header pieces (training_mode_layout.toml [head] / [total]): the retail equipment plate (soccer11_08) on its
+# own layout. A text node draws in its box of the layout: node translation does not move it and NODE_SIZE does not
+# resize it (owner shot 2026-12-08: the pill's text centred on this 150 px box, not on the 340 px pill), so the text
+# boxes are placed here and each instance's origin is its first text box's top-left: _text_item01 at the origin (a
+# segment's legend name, the total's label, the Freedom text), _text_item02 / _text_item03 the total's value and cap
+# at their place from its label. The plates are placed and sized by the mode.
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
 from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
@@ -194,13 +196,13 @@ scale = [150.0, 22.0, 1.0]
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
 joint = "_text_item02"
-translate = [0.0, -20.0, 0.0]
+translate = [0.0, -26.0, 0.0]
 scale = [150.0, 44.0, 1.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
 joint = "_text_item03"
-translate = [154.0, -34.0, 0.0]
+translate = [154.0, -40.0, 0.0]
 scale = [140.0, 28.0, 1.0]
 
 [[VRFW.MenuObject]]
@@ -210,10 +212,13 @@ set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm" } },
 ]
 
-# A use cell (training_mode_layout.toml [uses]): one of the 2 x 3 grid, 449 x 36, origin = its top-left: its plate,
-# the use's icon (8..32), the name (40..262), the rule right-aligned (266..346) and the amount right-aligned
-# (350..441); fixed boxes, no box over another. The text boxes are placed here (a text node does not move at run
-# time); the mode sizes them. The other plates stay hidden.
+# A use cell (training_mode_layout.toml [uses], owner mockup 2026-12-08): one of the 2 x 3 grid, 449 x 44, origin = its
+# top-left: its plate, the use's icon (placed by the mode, 10..38) and two text boxes where they draw (a text node
+# draws in its layout box: node translation and NODE_SIZE change neither): the name left-aligned from x 48 up to 12 px
+# before the amount's box, the amount right-aligned in its box ending 12 px before the cell's right edge. Until
+# 2026-12-08 the three boxes (name, rule, amount) all started at x 40 and the mode widened them by NODE_SIZE, which
+# the engine ignores: the right-aligned amount ended at x 131, over the name («AT+294iro» in the owner's shot).
+# _text_item02 and the other plates stay hidden.
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
 from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
@@ -222,35 +227,36 @@ from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
 joint = "_title_list_base01"
 translate = [0.0, 0.0, 0.0]
-scale = [449.0, 36.0, 1.0]
+scale = [449.0, 44.0, 1.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
 joint = "_icon_item_dmy01"
-translate = [8.0, -7.0, 0.0]
-scale = [24.0, 24.0, 1.0]
+translate = [10.0, -8.0, 0.0]
+scale = [28.0, 28.0, 1.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
 joint = "_text_item01"
-translate = [40.0, -5.0, 0.0]
-scale = [222.0, 26.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
-joint = "_text_item02"
-translate = [266.0, -7.0, 0.0]
-scale = [80.0, 24.0, 1.0]
+translate = [48.0, -9.0, 0.0]
+scale = [257.0, 26.0, 1.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
 joint = "_text_item03"
-translate = [350.0, -5.0, 0.0]
-scale = [91.0, 26.0, 1.0]
+translate = [317.0, -9.0, 0.0]
+scale = [120.0, 26.0, 1.0]
 
+# The cell's object: the plate's material forms the colour preset victoryroaddeluxe_training_use_cell_tint, so
+# CMND_MATERIAL_COLOR tints the white UI palette square the plate shows (the retail object has none;
+# title_list_base01_mat_01 is the material of soccer11_08's _title_list_base01).
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_training_use_line"
 from = "soccer11_08_formation_chara_equip_item"
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "victoryroaddeluxe_training_use_cell_tint", values = [{ crc = "title_list_base01_mat_01" }] },
+]
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm" } },
 ]

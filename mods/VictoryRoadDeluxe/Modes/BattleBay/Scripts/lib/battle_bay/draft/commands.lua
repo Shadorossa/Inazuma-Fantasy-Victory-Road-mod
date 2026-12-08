@@ -39,7 +39,13 @@ local formation_slots = Shared.formation_slots
 local pool_fillable = Shared.pool_fillable
 local new_moves = Shared.new_moves
 
--- row (-1 = read), dir -> ok, the row values, the filtered pool fills a draft, its size
+-- The random moves row as the panel shows it: on while «Chaos mode» is on (which holds it), else its own value.
+local function random_moves_shown()
+  return FILTERS.chaos == 1 and 1 or FILTERS.random_moves
+end
+
+-- row (-1 = read), dir -> ok, the row values, the filtered pool fills a draft, its size. While «Chaos mode» is on the
+-- random moves row shows on and does not change; its own value comes back when chaos goes off.
 function VictoryRoadDeluxe.BattleBayDraftFilters(row, dir)
   local r = with()
   if not r then
@@ -49,11 +55,12 @@ function VictoryRoadDeluxe.BattleBayDraftFilters(row, dir)
   open_pool(r)
   row, dir = Shared.int(row, -1), Shared.int(dir, 0)
   for i, key in ipairs(FILTER_ROWS) do
-    filter_step(key, (i - 1 == row) and dir or 0)
+    local held = key == "random_moves" and FILTERS.chaos == 1
+    filter_step(key, (i - 1 == row and not held) and dir or 0)
   end
   local players = filtered_players(r.src)
   local fine = pool_fillable(r, players)
-  return true, FILTERS.scouts, FILTERS.gender, FILTERS.random_moves, fine, #players
+  return true, FILTERS.scouts, FILTERS.gender, random_moves_shown(), FILTERS.chaos, fine, #players
 end
 
 function VictoryRoadDeluxe.BattleBayDraftBegin(filtered)
@@ -62,7 +69,7 @@ function VictoryRoadDeluxe.BattleBayDraftBegin(filtered)
   if r then
     open_pool(r)
     local start_formation = nil
-    local random_moves = false
+    local random_moves, chaos = false, false
     if Shared.int(filtered, 0) == 1 then
       filters_load()
       local players = filtered_players(r.src)
@@ -77,7 +84,8 @@ function VictoryRoadDeluxe.BattleBayDraftBegin(filtered)
         index_players(r.pool)
       end
       filters_save()
-      random_moves = FILTERS.random_moves == 1
+      random_moves = random_moves_shown() == 1
+      chaos = FILTERS.chaos == 1
     end
     local n = Shared.BEGUN
     Shared.BEGUN = Shared.BEGUN + 1
@@ -86,14 +94,15 @@ function VictoryRoadDeluxe.BattleBayDraftBegin(filtered)
     local ok, why = restore(r)
     if ok then
       r.draft = new_draft(VRFW.random(Shared.RANDOM_NAME, words), #r.pool.slots)
-      r.draft.moves = random_moves and new_moves(words) or nil
+      r.draft.moves = random_moves and new_moves(words, chaos) or nil
       if start_formation then
         draft_formation(r.draft, r.pool, start_formation)
       end
       set_phase(r, PICKING)
       total = #r.pool.slots
-      info(string.format("begin (seed %s, %d picks, %d players, random moves %s)", table.concat(words, ":"), total,
-        #r.pool.players, r.draft.moves and VRFW.ids.hex_text(r.draft.moves.seed) or "off"))
+      info(string.format("begin (seed %s, %d picks, %d players, random moves %s%s)", table.concat(words, ":"), total,
+        #r.pool.players, r.draft.moves and VRFW.ids.hex_text(r.draft.moves.seed) or "off",
+        r.draft.moves and r.draft.moves.chaos and ", chaos" or ""))
     else
       err("cannot begin, roster rows of " .. VRFW.ids.hex_text(r.pool.team) .. ": " .. tostring(why))
     end
@@ -112,6 +121,32 @@ function VictoryRoadDeluxe.BattleBayDraftSlots()
   return true, #r.pool.slots
 end
 
+-- [config.draft.roles]: { [positionId] = { left text id, right text id } } (one text for both sides unless the entry
+-- names a left and a right one), read once.
+local ROLE_TEXTS = nil
+local function role_texts(role)
+  if ROLE_TEXTS == nil then
+    ROLE_TEXTS = {}
+    for _, e in ipairs(VRFW.config("draft.roles.role", {})) do
+      local id = type(e) == "table" and tonumber(e.position_id) or nil
+      local left = type(e) == "table" and (e.text or e.left) or nil
+      local right = type(e) == "table" and (e.text or e.right) or nil
+      if id and type(left) == "string" and type(right) == "string" then
+        ROLE_TEXTS[math.floor(id)] = { VRFW.crc32(left), VRFW.crc32(right) }
+      else
+        warn("[draft.roles] entry " .. tostring(id) .. ": needs position_id and text (or left and right): left out")
+      end
+    end
+  end
+  local t = role ~= nil and ROLE_TEXTS[role] or nil
+  if t then
+    return t[1], t[2]
+  end
+  return 0, 0
+end
+
+-- (place) -> ok, slot, position class, x, y, pick, placeholder, the place's role label text ids (left side, right side;
+-- 0 = none: the bench, the staff, a role [config.draft.roles] does not name)
 function VictoryRoadDeluxe.BattleBayDraftSlot(k)
   k = Shared.int(k, -1)
   local r = with()
@@ -120,7 +155,8 @@ function VictoryRoadDeluxe.BattleBayDraftSlot(k)
     return false
   end
   local s = e.spec
-  return true, s.slot, s.pos, s.x, s.y, e.pick or 0, s.placeholder
+  local left, right = role_texts(s.role)
+  return true, s.slot, s.pos, s.x, s.y, e.pick or 0, s.placeholder, left, right
 end
 
 local PLACES = {}

@@ -2017,18 +2017,13 @@ doc = "BuildFaceIconComposite's face icon path buffer"
 
 [[offset]]
 name = "Image.FaceIconUniformFrame"
-value = 0x44
-doc = "BuildFaceIconComposite's uniform id at Image.FaceIconUniform"
-
-[[offset]]
-name = "Image.FaceIconVariantFrame"
 value = 0x70
-doc = "BuildFaceIconComposite at Image.FaceIconUniform: the uniform variant (u32) is [rsp + this]"
+doc = "BuildFaceIconComposite at Image.FaceIconUniform: the uniform id (u32) the icon is drawn in is [rsp + this] (passed to Team.UniformModelRow as its fourth argument at 0x1058CDF; [rsp+44h] holds the character id there)"
 
 [[offset]]
-name = "Image.FaceIconRowArgFrame"
+name = "Image.FaceIconModelTypeFrame"
 value = 0x4D
-doc = "BuildFaceIconComposite's Team.UniformModelRow fifth argument at Image.FaceIconUniform"
+doc = "BuildFaceIconComposite at Image.FaceIconUniform: the uniform model type (u8, 0 home, 1 away) is [rsp + this] (the row type byte the uniform's model rows are matched on)"
 
 [[offset]]
 name = "Image.FaceIconKeeperFrame"
@@ -2832,6 +2827,16 @@ doc = "the bytes of a render surface's name ([struct.RenderSurface] +0, NUL-term
 name = "Render.HeapAllocSlot"
 value = 0x28
 doc = "the vtable byte offset of an engine allocator's `void *alloc(allocator, {u64 size, u64 alignment} *)` (the game heaps, RenderContext.Allocator)"
+
+[[offset]]
+name = "Render.MeshDrawBuckets"
+value = 0x40
+doc = "the buckets of [struct.MeshDrawFrame] (Render.MeshDrawCommand zeroes this many [struct.MeshDrawBucket] at its start)"
+
+[[offset]]
+name = "Render.MeshDrawFrameReady"
+value = 0x18
+doc = "the code offset in Render.MeshDrawCommand from which rbp is its frame pointer (after `lea rbp, [rsp + 0x60]`)"
 
 [[offset]]
 name = "Render.CommandNodeAlign"

@@ -1,0 +1,146 @@
+type = "VRFW.Menu"
+read_order = "SuperVictoryRoad"
+# The Super Victory Road screen (docs/mods/victoryroaddeluxe-game-modes.md, concept B «Cara a cara» of
+# docs/plans/mods/victoryroaddeluxe-super-victory-road-ui.md): the root of the mode's own scene
+# (Modes/SuperVictoryRoad/super_victory_road.toml), two pages. The level cards: one big card per level (crest, name,
+# rival level, progress, rewards, best clear; the coming levels locked) and the focused level's boss captain standing
+# beside them as a 3D model card. A level's run: a VS poster (the player's own captain left, the shown match's rival
+# captain right, both 3D model cards turned to face each other, over two background-pass halves), the header chips
+# (level, difficulty with its hint), the timeline of the run's matches with their won scores, the missions chip and
+# the missions sheet. Every picture is a quad of the screen kit drawn by the graft
+# mods/VictoryRoadDeluxe/Modes/SuperVictoryRoad/Graft/victoryroaddeluxe_super_victory_road; the layout and the art are
+# [config.super_victory_road.screen] of options.toml, the plates Modes/SuperVictoryRoad/Images/super_victory_road_plates.
+schema = 2
+
+# ---- the quads, in drawing order (the cmn01_10 quad with a draw priority each) ---------------------------------------
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_super_victory_road_plate"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 451 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_super_victory_road_glow"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 452 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_super_victory_road_node"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 453 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_super_victory_road_icon"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 454 } }]
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_super_victory_road_mark"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 455 } }]
+
+# the poster's halves: background-pass quads (drawn after the backdrop, before the 3D models and every normal layer)
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_super_victory_road_poster"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 205 } }]
+add = [{ block = "CMenuRenderComponent", parameter = "m_drawType", values = [1] }]
+
+# ---- the screen -------------------------------------------------------------------------------------------------------
+[[VRFW.MenuScreen]]
+name = "victoryroaddeluxe_super_victory_road_menu"
+like = "language_option_menu"
+base = "savedata_management_menu"
+script = "victoryroaddeluxe_super_victory_road_menu.lua"   # the graft's whole script, placed here by vrfw build
+
+# Instance counts (the graft's INSTANCES, pools filled from the first instance on): 2 poster halves, 40 plates (cards,
+# chips, plates, the band, the sheet, connectors and bars), 2 glows (the focus ring, the focused card), 16 discs, 24
+# icons (crests, the element), 24 marks (won and done marks, locks, the crown), 72 text lines, 3 faces (the rival's key
+# players). The model layers: the player's own captain (one card), the rival pool's cards (as many as the graft's
+# CAPTAIN_LAYERS, at most captain_pool_cap of options.toml used), over the backdrop that stands in for the background
+# on this screen (the background-pass poster and the models need it under them).
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_chain_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "mainmenu90_00_background" },
+    { layer = "victoryroaddeluxe_super_victory_road_backdrop", object = "vrfw_model_card_backdrop", count = 1 },
+    { layer = "victoryroaddeluxe_super_victory_road_poster", object = "victoryroaddeluxe_super_victory_road_poster", count = 2, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_super_victory_road_own_01", object = "vrfw_model_card", count = 1 },
+    { layer = "victoryroaddeluxe_super_victory_road_captain_01", object = "vrfw_model_card", count = 1 },
+    { layer = "victoryroaddeluxe_super_victory_road_captain_02", object = "vrfw_model_card", count = 1 },
+    { layer = "victoryroaddeluxe_super_victory_road_captain_03", object = "vrfw_model_card", count = 1 },
+    { layer = "victoryroaddeluxe_super_victory_road_captain_04", object = "vrfw_model_card", count = 1 },
+    { layer = "victoryroaddeluxe_super_victory_road_plate", object = "victoryroaddeluxe_super_victory_road_plate", count = 40, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_super_victory_road_glow", object = "victoryroaddeluxe_super_victory_road_glow", count = 2, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_super_victory_road_node", object = "victoryroaddeluxe_super_victory_road_node", count = 16, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_super_victory_road_icon", object = "victoryroaddeluxe_super_victory_road_icon", count = 24, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_super_victory_road_mark", object = "victoryroaddeluxe_super_victory_road_mark", count = 24, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_super_victory_road_text", object = "save01_02_list_item", count = 72, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "victoryroaddeluxe_super_victory_road_face", object = "vrfw_pc_face", count = 3 },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+# The anchor row's keys reach the script as OnFunction ids: the d-pad moves the focus (the level cards, the timeline's
+# matches); Accept is a function key too, so one press acts (the focus is the script's); Y / V the missions sheet, X the
+# team dock, L1 / R1 the difficulty chips (no run yet), R2 the Challenge Shop, Tab / Select gives the run up. Back
+# closes the sheet, leaves a run for the level cards and the level cards for the «Game modes» scene; the right click
+# is Back.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_accept", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_right", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_abandon", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_missions", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_team", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_previous_difficulty", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_next_difficulty", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_super_victory_road_shop", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+]
+resources = [
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/220_img/super_victory_road_plates/super_victory_road_plates.g4tx",
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_backdrop", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_poster", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_own_01", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_captain_01", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_captain_02", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_captain_03", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_captain_04", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_plate", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_glow", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_node", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_icon", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_mark", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_text", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "victoryroaddeluxe_super_victory_road_face", flags = [0, 0, 0, 0, 1, 0] },
+]
+# The screen's group loads every group_base row after the three common ones: [first, count] (23 rows, 20 after them).
+group = [
+    { group = "common", slice = [0, 3] },
+    { group = "victoryroaddeluxe_super_victory_road_menu", flags = [1], slice = [3, 20] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []

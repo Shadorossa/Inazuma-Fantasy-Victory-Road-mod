@@ -86,7 +86,7 @@ local function priced_level(price_rule, level)
 end
 
 -- The album price of one card at `level`: whole and through the framework's price (VRFW.price: 0 while a free-prices
--- row such as the «Free shops» cheat is on).
+-- row such as the «Free and unlocked shops» cheat is on).
 local function card_price(r, rarity, level, card)
   local factor = r.factor[math.floor(tonumber(rarity) or 0)] or PLAIN_FACTOR
   local value = tonumber(card) ~= nil and r.value_of[VRFW.ids.unsigned(card)] or r.median

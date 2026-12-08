@@ -20,9 +20,10 @@ do
     FACE_HOLD = VRFW.commands.VRFW_SCN_CHARA_FACE_HOLD,
     EDGE = VRFW.commands.VRFW_SCN_CHARA_EDGE,
     EDGE_PIXEL = 4.0,            -- the selected actor's edge width (pixels)
-    -- argument 20 of the kit create: the kit flag bits, as the menus' kit (VRFW.model_card kit_flags): the keeper
-    -- version 2, the captain's armband 8 (docs/framework/menu-scene.md "The captain's armband")
-    KIT_FLAGS = { keeper = 2, captain = 8 },
+    -- argument 20 of the kit create: the look flag byte the game's costume lookup reads (nie.exe 0xC8CDD0 hands it to
+    -- 0xE6C130 / 0xE6C300): the keeper version 2, the captain's armband 8 (docs/framework/menu-scene.md "The captain's
+    -- armband"), a coach 0x10 and a manager 0x20 (his own staff outfit, else the kit's coach / manager outfit)
+    KIT_FLAGS = { keeper = 2, captain = 8, coach = 16, manager = 32 },
     POSE_START = 0.5,
     DELETE = 2054212170,         -- (handle)
     MOTION_PACK = VRFW.commands.VRFW_SCN_CHARA_MOTION_PACK,
@@ -133,19 +134,18 @@ do
     local rot = math.rad(tonumber(g.rot) or 0)
     local kit = tonumber(g.uniform) or 0
     local h, how
-    if tonumber(g.status) ~= nil then
-      -- a team member by his status handle, as the retail model view (menu_chara_model_comp ChangeCharaModel) makes
-      -- g_modelCharaHdl: the handle is the identity and no uniform is given, so the game dresses him by his role in the
-      -- team (a manager or a coach: his own outfit, else the game's staff outfit)
-      h = F(A.KIT_CREATE, g.base, st.actor_type, g.x, g.y, g.z, 0, rot, 0, 9, true, false, 0, false, g.status, 6, false, 255, 0,
-        0, 0, false, 0, 0, false, false, true, false)
-      how = "status handle " .. Hex(g.status)
-    elseif tonumber(g.uniform) ~= nil then
+    if tonumber(g.uniform) ~= nil then
+      -- the kit kind's flag (keeper, coach, manager; none for the outfield) plus the captain's armband
       local identity = tonumber(g.slot) or index
-      local flags = (g.uniform_kind == "keeper" and A.KIT_FLAGS.keeper or 0) + (g.captain == true and A.KIT_FLAGS.captain or 0)
+      local flags = (A.KIT_FLAGS[g.uniform_kind] or 0) + (g.captain == true and A.KIT_FLAGS.captain or 0)
+      -- argument 27: the chara's own costume first (nie.exe 0xC8CDD0). With a uniform the handler asks the chara's
+      -- soccer_costume_config rows (0xE6C130) only when this is true or the chara has a playerCharaId, so without it a
+      -- staff member with his own outfit (Camellia Travis …) wore the kit's staff outfit (0xE6C300). The match model
+      -- (0x16ACF30) and the look refresh (0x1572E50) always ask 0xE6C130 first: the staff kinds pass true to match them.
+      local own_costume = g.uniform_kind == "coach" or g.uniform_kind == "manager"
       h = F(A.KIT_CREATE, g.base, st.actor_type, g.x, g.y, g.z, 0, rot, 0, 9, true, false, 0, false, identity, 6, false, 255, kit,
-        0xFFFF, flags, false, 0, 0, false, false, true, false)
-      how = "kit " .. Hex(kit) .. " flags " .. flags
+        0xFFFF, flags, false, 0, 0, false, false, true, own_costume)
+      how = "kit " .. Hex(kit) .. " flags " .. flags .. (own_costume and " own costume first" or "")
     end
     if type(h) ~= "number" or h == 0 then
       local tries = { { "chara_base", g.base } }

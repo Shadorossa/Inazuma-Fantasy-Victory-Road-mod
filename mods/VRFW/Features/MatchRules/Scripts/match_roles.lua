@@ -90,7 +90,7 @@ function MatchRoles.Set(set, kind, handle, name)
   map[tostring(h)] = name ~= "" and name or nil
   all[key] = next(map) ~= nil and map or nil
   local ok = pcall(VRFW.save.set, SAVE_KEY, next(all) ~= nil and all or nil)
-  pcall(VRFW.save.commit)
+  pcall(VRFW.save.commit, SAVE_KEY)
   info(string.format("team set %s: character 0x%08X -> %s", key, h, name ~= "" and name or "no role"))
   return ok
 end

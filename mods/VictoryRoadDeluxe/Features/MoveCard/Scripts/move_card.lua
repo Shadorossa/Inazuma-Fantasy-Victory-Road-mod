@@ -7,12 +7,18 @@ VictoryRoadDeluxe.MoveCard = VictoryRoadDeluxe.MoveCard or {}
 
 local u32 = VRFW.ids.unsigned
 
---- The technique families that hold `move`: { count, [i] = { key, text, icon, count, moves } }.
+--- The technique families that hold `move`: { count, [i] = { key, text, icon, count, moves } }. `moves` leaves out
+--- the override moves (VRFW.technique_is_override: the rows of the final override table, owner 2026-12-08): a family's
+--- cards show its own moves, never the variant that replaces one of them when its conditions hold.
 function VictoryRoadDeluxe.MoveCard.Families(move)
   local out = { count = 0 }
   for _, fam in ipairs(VRFW.move_families.of_move(move)) do
+    local moves = {}
+    for _, m in ipairs(fam.moves) do
+      if not VRFW.technique_is_override(m) then moves[#moves + 1] = m end
+    end
     out.count = out.count + 1
-    out[out.count] = { key = fam.key, text = fam.text, icon = fam.icon, count = #fam.moves, moves = fam.moves }
+    out[out.count] = { key = fam.key, text = fam.text, icon = fam.icon, count = #moves, moves = moves }
   end
   return out
 end

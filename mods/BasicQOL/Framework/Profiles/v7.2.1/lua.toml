@@ -659,6 +659,12 @@ fingerprint = "fnv1a64:b1682c6b97728f04"
 source = ["wraps:basicqol_neutral_element"]
 
 [[lua_function]]
+name = "shop_menu_buy.OnChangeFocus"
+stem = "shop_menu_buy"
+fingerprint = "fnv1a64:300405db6d2844ae"
+source = ["wraps:basicqol_tech_preview"]
+
+[[lua_function]]
 name = "shop_menu_buy.OnDecideFocus"
 stem = "shop_menu_buy"
 fingerprint = "fnv1a64:46128d93cf625380"
@@ -668,7 +674,7 @@ source = ["wraps:basicqol_shop_shortcuts"]
 name = "shop_menu_buy.OnFunction"
 stem = "shop_menu_buy"
 fingerprint = "fnv1a64:776e77820b9f8d9f"
-source = ["wraps:basicqol_shop_shortcuts"]
+source = ["wraps:basicqol_tech_preview", "wraps:basicqol_shop_shortcuts"]
 
 [[lua_function]]
 name = "shop_menu_buy.OnInit"
@@ -677,16 +683,28 @@ fingerprint = "fnv1a64:330121a858df5cee"
 source = ["wraps:basicqol_shop_shortcuts"]
 
 [[lua_function]]
+name = "shop_menu_buy.OnSetupLayer"
+stem = "shop_menu_buy"
+fingerprint = "fnv1a64:d99a1509a7387f80"
+source = ["wraps:basicqol_tech_preview"]
+
+[[lua_function]]
 name = "shop_menu_buy.Step"
 stem = "shop_menu_buy"
 fingerprint = "fnv1a64:3446b9152014bcfa"
-source = ["wraps:basicqol_shop_shortcuts"]
+source = ["wraps:basicqol_tech_preview", "wraps:basicqol_shop_shortcuts"]
 
 [[lua_function]]
 name = "shop_menu_buy.UpdateButtonGuide"
 stem = "shop_menu_buy"
 fingerprint = "fnv1a64:cba082abb6348a60"
 source = ["wraps:basicqol_shop_shortcuts"]
+
+[[lua_function]]
+name = "shop_menu_buy.UpdateSelectItemInfo"
+stem = "shop_menu_buy"
+fingerprint = "fnv1a64:7e4cf26d2684d4ca"
+source = ["wraps:basicqol_tech_preview"]
 
 [[lua_function]]
 name = "soccer_area_title_menu.OnSetupLayer"
@@ -1550,7 +1568,7 @@ source = ["crc:0x72157879", "grafts:1"]
 
 [[command]]
 name = "CMND_IS_EXIST_LAYER"
-source = ["crc:0x0fa7dbff", "grafts:2"]
+source = ["crc:0x0fa7dbff", "grafts:1"]
 
 [[command]]
 name = "CMND_IS_EXIST_MENU"
@@ -1562,7 +1580,7 @@ source = ["crc:0x84fcef86", "grafts:5"]
 
 [[command]]
 name = "CMND_IS_LAYER_VISIBLE"
-source = ["crc:0x4b438a8f", "grafts:3"]
+source = ["crc:0x4b438a8f", "grafts:2"]
 
 [[command]]
 name = "CMND_IS_LOADING_LAYER"

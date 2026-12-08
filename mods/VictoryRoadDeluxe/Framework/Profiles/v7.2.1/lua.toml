@@ -242,40 +242,46 @@ fingerprint = "fnv1a64:dd2f896f31c901d2"
 source = ["wraps:victoryroaddeluxe_keshin_skill_model"]
 
 [[lua_function]]
+name = "bb_stadium_campaign_end_window.OnChangeFocus"
+stem = "bb_stadium_campaign_end_window"
+fingerprint = "fnv1a64:ed85b795f706309d"
+source = ["wraps:victoryroaddeluxe_battle_bay_draft"]
+
+[[lua_function]]
 name = "bb_stadium_campaign_end_window.OnDecideFocus"
 stem = "bb_stadium_campaign_end_window"
 fingerprint = "fnv1a64:216a5046c1e9075f"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament", "wraps:victoryroaddeluxe_battle_bay_daily_challenge"]
+source = ["wraps:victoryroaddeluxe_battle_bay_draft", "wraps:victoryroaddeluxe_battle_bay_tournament", "wraps:victoryroaddeluxe_battle_bay_daily_challenge"]
 
 [[lua_function]]
 name = "bb_stadium_campaign_end_window.OnEnter"
 stem = "bb_stadium_campaign_end_window"
 fingerprint = "fnv1a64:0dbfaefe7af549d9"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
+source = ["wraps:victoryroaddeluxe_battle_bay_draft", "wraps:victoryroaddeluxe_battle_bay_tournament"]
 
 [[lua_function]]
 name = "bb_stadium_campaign_end_window.OnInit"
 stem = "bb_stadium_campaign_end_window"
 fingerprint = "fnv1a64:2c848c5e1f3ef6b8"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament", "wraps:victoryroaddeluxe_battle_bay_daily_challenge"]
+source = ["wraps:victoryroaddeluxe_battle_bay_draft", "wraps:victoryroaddeluxe_battle_bay_tournament", "wraps:victoryroaddeluxe_battle_bay_daily_challenge"]
 
 [[lua_function]]
 name = "bb_stadium_campaign_end_window.OnOpenLayer"
 stem = "bb_stadium_campaign_end_window"
 fingerprint = "fnv1a64:2e19e2c8f2a02c39"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
+source = ["wraps:victoryroaddeluxe_battle_bay_draft", "wraps:victoryroaddeluxe_battle_bay_tournament"]
 
 [[lua_function]]
 name = "bb_stadium_campaign_end_window.OnSetupLayer"
 stem = "bb_stadium_campaign_end_window"
 fingerprint = "fnv1a64:7c042e18c08381f0"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament"]
+source = ["wraps:victoryroaddeluxe_battle_bay_draft", "wraps:victoryroaddeluxe_battle_bay_tournament"]
 
 [[lua_function]]
 name = "bb_stadium_campaign_end_window.Step"
 stem = "bb_stadium_campaign_end_window"
 fingerprint = "fnv1a64:f183a3bcb6e672ef"
-source = ["wraps:victoryroaddeluxe_battle_bay_tournament", "wraps:victoryroaddeluxe_battle_bay_daily_challenge"]
+source = ["wraps:victoryroaddeluxe_battle_bay_draft", "wraps:victoryroaddeluxe_battle_bay_tournament", "wraps:victoryroaddeluxe_battle_bay_daily_challenge"]
 
 [[lua_function]]
 name = "bb_stadium_top_menu.OnBack"
@@ -1424,6 +1430,12 @@ fingerprint = "fnv1a64:2890811a80665ee4"
 source = ["wraps:victoryroaddeluxe_battle_bay_active_team"]
 
 [[lua_function]]
+name = "enjoy_team_select_menu_offline.CallbackCloseCondSelectDifficultySubWin"
+stem = "enjoy_team_select_menu_offline"
+fingerprint = "fnv1a64:b83df238dc3c05ae"
+source = ["wraps:victoryroaddeluxe_battle_bay_draft"]
+
+[[lua_function]]
 name = "enjoy_team_select_menu_offline.GetSelectDifficultyIdx"
 stem = "enjoy_team_select_menu_offline"
 fingerprint = "fnv1a64:8983a6e3c948dff4"
@@ -1506,6 +1518,12 @@ name = "enjoy_team_select_menu_offline.UpdateFormation"
 stem = "enjoy_team_select_menu_offline"
 fingerprint = "fnv1a64:ff40779380d9806e"
 source = ["wraps:victoryroaddeluxe_battle_bay_draft", "wraps:victoryroaddeluxe_battle_bay_active_team"]
+
+[[lua_function]]
+name = "enjoy_team_select_menu_offline.UpdateMenuTextSoccerGameOptionListItem"
+stem = "enjoy_team_select_menu_offline"
+fingerprint = "fnv1a64:cc8a4b8c62351efc"
+source = ["wraps:victoryroaddeluxe_battle_bay_draft"]
 
 [[lua_function]]
 name = "enjoy_team_select_menu_offline.UpdateTacticsLayer"
@@ -3413,11 +3431,11 @@ source = ["crc:0xd391b271", "grafts:5"]
 
 [[command]]
 name = "CMND_GET_MESH_GLOBAL_POSITION"
-source = ["crc:0x1dc2454a", "grafts:8"]
+source = ["crc:0x1dc2454a", "grafts:7"]
 
 [[command]]
 name = "CMND_GET_MESH_POSE"
-source = ["crc:0x8d7494c2", "grafts:3"]
+source = ["crc:0x8d7494c2", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_PASSIVE_EFFECT_INFO"
@@ -3509,7 +3527,7 @@ source = ["crc:0x87c6526a", "grafts:2"]
 
 [[command]]
 name = "CMND_IS_OPEN_LAYER"
-source = ["crc:0x9d688eb3", "grafts:1"]
+source = ["crc:0x9d688eb3", "grafts:2"]
 
 [[command]]
 name = "CMND_IS_OPEN_MENU_OBJECT"
@@ -3589,7 +3607,7 @@ source = ["crc:0x52d91057", "grafts:18"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_SCALE"
-source = ["crc:0xe13a9cb1", "grafts:15"]
+source = ["crc:0xe13a9cb1", "grafts:16"]
 
 [[command]]
 name = "CMND_SET_LAYER_MODEL_ALPHA"

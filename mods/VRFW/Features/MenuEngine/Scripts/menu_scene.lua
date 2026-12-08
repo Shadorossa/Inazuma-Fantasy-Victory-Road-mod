@@ -1949,6 +1949,18 @@ local function spot_clips(s, spot, have)
   return idle or rows[1], rows
 end
 
+-- Whether a team role is a staff slot's (a manager or the coach), whoever sits there.
+local function staff_role(role)
+  return role == "manager" or role == "coach"
+end
+
+-- The kit kind a scene actor's uniform is made in: the staff slot's role (its kit flag makes the game dress him as
+-- that role: his own staff outfit, else the kit's staff outfit), the keeper version, or the outfield one.
+local function actor_uniform_kind(p)
+  if staff_role(p.role) then return p.role end
+  return p.keeper and "keeper" or "field"
+end
+
 local function assign_people(s, members, avatar)
   local placed, notes = {}, {}
   local team = {}
@@ -1966,9 +1978,8 @@ local function assign_people(s, members, avatar)
   end
   local role_cursors, plain_slot = { player = 0, manager = 0, coach = 0, guest = 0 }, avatar_item ~= "" and 1 or 0
   -- own_kit: a guest's uniform (nil = the chara's own look); own_keeper: a guest's uniform kind is the keeper's
-  -- status: a team member's status handle (the staff): the actor is dressed as the game's model view dresses him
   -- captain: the team's captain (his member item ends in K.CAPTAIN_MARK): his kit carries the armband
-  local function add_person(item, role, spot, own_kit, own_keeper, status, captain)
+  local function add_person(item, role, spot, own_kit, own_keeper, captain)
     if not item then return end
     local base, set = item:match("^(%d+):(%w+)$")
     base = tonumber(base)
@@ -1982,7 +1993,7 @@ local function assign_people(s, members, avatar)
     else
       placed[#placed + 1] = { base = base, set = set, clip = clip, clips = clips, spot = spot, role = role,
         kit = role == "player" or role == "keeper" or own_kit ~= nil, keeper = role == "keeper" or own_keeper == true,
-        own_kit = own_kit, status = status, captain = captain == true }
+        own_kit = own_kit, captain = captain == true }
     end
   end
   if avatar_item ~= "" then
@@ -2002,7 +2013,7 @@ local function assign_people(s, members, avatar)
       if last and last.spot == spot then last.marker = spot.marker end
     elseif at_slot then
       -- a person given his own spot (people = "bank": the team near people_team_near, the bank on the others)
-      add_person(at_base .. ":" .. at_set, at_role, s.spots[tonumber(at_slot)], nil, nil, nil, at_mark == K.CAPTAIN_MARK)
+      add_person(at_base .. ":" .. at_set, at_role, s.spots[tonumber(at_slot)], nil, nil, at_mark == K.CAPTAIN_MARK)
     elseif gbase then
       role_cursors.guest = role_cursors.guest + 1
       local spot = role_spots.guest[role_cursors.guest]
@@ -2016,12 +2027,12 @@ local function assign_people(s, members, avatar)
       end
       add_person(gbase .. ":" .. gset, "guest", spot, tonumber(gkit), gkeeper == "1" or gkeeper == "keeper")
     else
-      -- the last field: a staff member's status handle, or the captain's mark
+      -- the last field: the captain's mark
       local role, base, set, last = item:match("^(%a+):(%d+):(%w+):?(%w*)$")
       if role == "player" or role == "keeper" or role == "manager" or role == "coach" then
         local group = role == "keeper" and "player" or role
         role_cursors[group] = role_cursors[group] + 1
-        add_person(base and (base .. ":" .. set) or item, role, role_spots[group][role_cursors[group]], nil, nil, tonumber(last),
+        add_person(base and (base .. ":" .. set) or item, role, role_spots[group][role_cursors[group]], nil, nil,
           last == K.CAPTAIN_MARK)
       else
         -- Older callers pass untagged members; keep their original slot order.
@@ -2686,7 +2697,8 @@ local function actor_people(s, all, uniform, avatar)
   if not s.people_block then npc_pack_table(s, member_sets(tostring(all or "") .. "," .. tostring(avatar or "")), true) end
   local placed, notes = assign_people(s, all, avatar)
   local kit = s.people_kit == "team" and (tonumber(uniform) or 0) or 0
-  for _, p in ipairs(placed) do p.kit_id = p.own_kit or (p.kit and kit) or 0 end
+  -- the staff wear the team's kit too, with their role as its kit kind (actor_uniform_kind): the game dresses them
+  for _, p in ipairs(placed) do p.kit_id = p.own_kit or ((p.kit or staff_role(p.role)) and kit) or 0 end
   actor_lists[s.key] = placed
   actors_news()
   Photo.read_ahead(s, placed)
@@ -2979,8 +2991,8 @@ function Photo.actors(s, ph, placed)
     out.n = out.n + 1
     ids[#ids + 1] = id
     local uniform = (p.role ~= "guest" or p.own_kit ~= nil) and p.kit_id or nil
-    out[out.n] = { id = id, base = p.base, set = set, pack = spot.pack, status = p.status, kit = p.kit_id, keeper = p.keeper, role = p.role,
-      uniform = uniform, uniform_kind = p.keeper and "keeper" or "field", captain = p.captain, face = s.actor_face, hold_face = s.actor_hold_face,
+    out[out.n] = { id = id, base = p.base, set = set, pack = spot.pack, kit = p.kit_id, keeper = p.keeper, role = p.role,
+      uniform = uniform, uniform_kind = actor_uniform_kind(p), captain = p.captain, face = s.actor_face, hold_face = s.actor_hold_face,
       slot = 1000 + out.n, x = spot.x, y = ph.y or 0, z = spot.z, rot = spot.rot, clip = clip, clip_list = { clip },
       clips = spot.clip, photo = spot.place }
   end
@@ -3139,8 +3151,8 @@ function MenuScene.Actors(key)
         p.captain and 1 or 0, p.clip, p.spot.position[1], p.spot.position[3])
       ids[#ids + 1] = id
       local uniform = (p.role ~= "avatar" and (p.role ~= "guest" or p.own_kit ~= nil)) and p.kit_id or nil
-      out[out.n] = { id = id, base = p.base, set = p.set, pack = s.people_pack, status = p.status, kit = p.kit_id, keeper = p.keeper, role = p.role,
-        uniform = uniform, uniform_kind = p.keeper and "keeper" or "field", captain = p.captain, face = s.actor_face, hold_face = s.actor_hold_face,
+      out[out.n] = { id = id, base = p.base, set = p.set, pack = s.people_pack, kit = p.kit_id, keeper = p.keeper, role = p.role,
+        uniform = uniform, uniform_kind = actor_uniform_kind(p), captain = p.captain, face = s.actor_face, hold_face = s.actor_hold_face,
         slot = p.spot.slot, x = p.spot.position[1], y = p.spot.position[2], z = p.spot.position[3], rot = p.spot.rot,
         clip = p.clip, clip_list = list, clips = table.concat(p.spot.names or {}, "|") }
     end

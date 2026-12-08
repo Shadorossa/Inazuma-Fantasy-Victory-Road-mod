@@ -1075,7 +1075,13 @@ if VRFW.host.hook_command == nil then
   end
 
   --- VRFW.host.install_at_init(install): wraps this script's OnInit so install() runs first, once the script is up. Safe at load.
+  --- During a patch run the wrap waits for the host's settle (VRFW.host.init_installs), so a later patch file that emits
+  --- OnInit again (a graft's redefined function) cannot drop it.
   function H.install_at_init(install)
+    if type(H.init_installs) == "table" then
+      H.init_installs[#H.init_installs + 1] = install
+      return true
+    end
     local prev = OnInit
     OnInit = function(...)
       install()

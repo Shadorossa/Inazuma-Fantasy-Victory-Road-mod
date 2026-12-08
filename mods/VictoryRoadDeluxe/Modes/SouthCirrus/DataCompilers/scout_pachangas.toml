@@ -1,0 +1,50 @@
+type = "VRFW.Framework.DataCompiler"
+schema = 1
+# The South Cirrus street pachangas (docs/plans/south-cirrus-mode.md section 7.5): the scout_pachangas builder puts every
+# scout (a character none of whose cards is on a team roster: the game's team_config and every mod's teams, the teams of
+# the friendlies these pachangas replace left out) in one five, makes each five a 5v5 team and gives each pachanga a walk
+# map in proportion to the map's people spots. Its output's head is the build report. Paths are relative to the mod folder.
+# Builder notes: docs/tools/data-compile.md.
+
+[[VRFW.Framework.DataCompilerCompiler]]
+Builder = "scout_pachangas"
+[VRFW.Framework.DataCompilerCompiler.Settings]
+output = "Modes/SouthCirrus/ScoutPachangas.toml"
+type = "VictoryRoadDeluxe.ScoutPachanga"
+schema = 1
+# the generated teams: <teams_folder>/<id>_<name>/<id>_<name>.toml, ids <id_prefix><number>
+teams_folder = "Content/Teams/Original"
+id_prefix = "sc_pachanga_"
+# a five's places (enum chara_position keys, or any): one goalkeeper, one defender, one midfielder, one forward and
+# one free place; a position with none left gives its place to the position with the most to spare (the report counts it)
+slots = ["GK", "DF", "MF", "FW", "any"]
+# who is a scout: these character kinds (enum chara_kind) and classes (enum chara_class)
+kinds = ["player", "creature"]
+classes = ["player"]
+# the formation places: the keeper, the field lines from the back, the fit on the own line, the next one, two apart
+keeper = "GK"
+lines = ["DF", "MF", "FW"]
+line_fit = [1.0, 0.6, 0.3]
+# the formations a five may play (formation_config ids): the one that fits its players best
+formations = [0x5D71E8B3, 0x2A76D825, 0xB37F899F, 0xC478B909]
+# the friendlies the pachangas replace: their zones give each pachanga its stadium, music and level (the median of the
+# zone's friendly levels), their teams the kit (based_on); their teams are no roster
+replaces = "Features/FriendlyZones/Zones.toml"
+zone_record = "VictoryRoadDeluxe.FriendlyZone"
+friendly_record = "VictoryRoadDeluxe.Friendly"
+# the leader's saga (the series registry's first membership) -> the zone game whose zones the pachanga takes
+zone_games = { ie1 = "ie1", ie2 = "ie2", ie3 = "ie3", go1 = "go", go2 = "cs", go3 = "galaxy", ares = "ie2", orion = "ie3" }
+# a leader of another saga or of none (Victory Road, the mods' own characters)
+zone_game_default = "go"
+# the people source whose spots the leaders stand on, its scene and walk maps, and the spot files
+people_source_file = "Modes/SouthCirrus/Menus/school_pachangas.toml"
+people_source = "pachangas"
+scene_file = "Modes/SouthCirrus/Menus/school_hub.toml"
+maps_file = "Modes/SouthCirrus/Menus/school_hub_maps.toml"
+spots_folder = "Modes/SouthCirrus/Menus"
+spots_prefix = "school_hub_spots_"
+# every scout's card alone (sorted), for the player cards' drop pool (Features/PlayerCards, docs/mods/victoryroaddeluxe-player-cards.md)
+cards_output = "Features/PlayerCards/PlayerCardScouts.toml"
+cards_type = "VictoryRoadDeluxe.PlayerCardScout"
+cards_schema = 1
+cards_comment = "Every scout's card (a character none of whose cards is on a team roster), the player cards' drop pool."

@@ -60,8 +60,8 @@ local Config = setmetatable({}, {
   end,
 })
 
--- The level's value name while the icon applies (offline, Legendary AI acting in this match: the row's value name
--- answers nothing while its switch legendary_ai does not act), else nil.
+-- The level's value name while the icon applies (offline, the row acting in this match: the row's value name answers
+-- nothing at «Original» or while the row, its own live switch, does not act), else nil.
 function RivalDifficultyIcon.ValueName()
   local presence = VRFW.menu ~= nil and VRFW.menu.presence or nil
   local key = presence ~= nil and presence.version() or nil

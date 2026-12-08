@@ -2,19 +2,23 @@
 # match grid): a pool filter panel, the formation choice, then 16 places filled one at a time from five candidates dealt
 # as a card pack, the kit (L1 / R1, the kits the player owns) and the special tactics drafted from packs of their own
 # beside the pitch (screen_loadout.lua); the drafted squad plays the Campaign or the free match. Also the squad viewer
-# (Y on a grid tile), the draft sync on the top menus, the difficulty a mod owns (no difficulty window) and the Estadio
-# BB header over an open grid (the logo at 90 %, no mode title, as Battle Bay Deluxe) and the Modes hub's Draft card
-# deciding the Draft tile (card.lua). Script: mods/VictoryRoadDeluxe/Modes/BattleBay/Scripts/battle_bay_draft.lua
-# (commands CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_*, Framework/Features/battle_bay_draft.toml); the difficulty commands are the
-# Campaign's (Framework/Features/battle_bay_campaign.toml).
+# (Y on a grid tile), the draft sync on the top menus, the free match's «Dificultad» row with the mod's rival levels
+# (difficulty_free.lua), the Campaign grid's settings (Ajustes: rival level, music, commentator; run_settings.lua) that a
+# Campaign, Draft, Tournament or League takes at its start for every match (run_match*.lua on the top menu and the
+# Campaign end window), the Estadio BB header over an open grid (the logo at 90 %, no mode title, as Battle Bay
+# Deluxe) and the Modes hub's Draft card deciding the Draft tile (card.lua). Scripts:
+# mods/VictoryRoadDeluxe/Modes/BattleBay/Scripts/battle_bay_draft.lua (commands CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_*,
+# Code/battle_bay_draft.toml) and battle_bay_difficulty.lua (CMND_VICTORYROADDELUXE_BATTLE_BAY_DIFFICULTY*,
+# Code/battle_bay_difficulty.toml) and battle_bay_run_settings.lua (CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS*,
+# Code/battle_bay_run_settings.toml). No run opens the game's difficulty window.
 name = "victoryroaddeluxe_battle_bay_draft"
 mod = "VictoryRoadDeluxe"
 order = 345
 module = "lua_bridge"
 requires = []
 conflicts = []
-wraps = ["OnInit", "OnSetupLayer", "OnOpenLayer", "OnDecideFocus", "OnBack", "OnFunction", "OnCloseEndLayer", "Step", "SetupEmblemIcon", "UpdateFormation", "UpdateTacticsLayer", "UpdateButtonGuide", "OnChangeFocus", "GetSelectDifficultyIdx", "OnEnter", "OpenWindow"]
-description = "Battle Bay: the Draft screen, the squad viewer and the owned AI difficulty"
+wraps = ["OnInit", "OnSetupLayer", "OnOpenLayer", "OnDecideFocus", "OnBack", "OnFunction", "OnCloseEndLayer", "Step", "SetupEmblemIcon", "UpdateFormation", "UpdateTacticsLayer", "UpdateButtonGuide", "OnChangeFocus", "GetSelectDifficultyIdx", "UpdateMenuTextSoccerGameOptionListItem", "CallbackCloseCondSelectDifficultySubWin", "OnEnter", "OpenWindow"]
+description = "Battle Bay: the Draft screen, the squad viewer, the free match's rival difficulty row and the Campaign grid's run settings"
 
 # first: the innermost OnDecideFocus wrapper
 [[files]]
@@ -22,13 +26,23 @@ stem = "enjoy_team_select_menu_campaign"
 
   [[files.ops]]
   type = "append_block"
-  source = "difficulty_common.lua"
-  marker = "victoryroaddeluxe_battle_bay_draft difficulty common"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft common"
 
   [[files.ops]]
   type = "append_block"
-  source = "difficulty_campaign.lua"
-  marker = "victoryroaddeluxe_battle_bay_draft difficulty campaign"
+  source = "difficulty_levels.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty levels"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "run_match.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft run match"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "run_settings.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft run settings"
 
   [[files.ops]]
   type = "append_block"
@@ -82,11 +96,6 @@ stem = "enjoy_team_select_menu_campaign"
 
   [[files.ops]]
   type = "append_block"
-  source = "difficulty_cursor.lua"
-  marker = "victoryroaddeluxe_battle_bay_draft difficulty cursor"
-
-  [[files.ops]]
-  type = "append_block"
   source = "card.lua"
   marker = "victoryroaddeluxe_battle_bay_draft card"
 
@@ -95,8 +104,13 @@ stem = "enjoy_team_select_menu_offline"
 
   [[files.ops]]
   type = "append_block"
-  source = "difficulty_common.lua"
-  marker = "victoryroaddeluxe_battle_bay_draft difficulty common"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "difficulty_levels.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty levels"
 
   [[files.ops]]
   type = "append_block"
@@ -164,6 +178,26 @@ stem = "bb_stadium_top_menu"
   source = "header.lua"
   marker = "victoryroaddeluxe_battle_bay_draft header"
 
+  [[files.ops]]
+  type = "append_block"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "difficulty_levels.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty levels"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "run_match.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft run match"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "run_match_top.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft run match top"
+
 [[files]]
 stem = "soccer_top_menu"
 
@@ -171,3 +205,26 @@ stem = "soccer_top_menu"
   type = "append_block"
   source = "top.lua"
   marker = "victoryroaddeluxe_battle_bay_draft top"
+
+[[files]]
+stem = "bb_stadium_campaign_end_window"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "common.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "difficulty_levels.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft difficulty levels"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "run_match.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft run match"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "run_match_end.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft run match end"

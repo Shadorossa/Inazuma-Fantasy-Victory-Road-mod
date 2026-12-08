@@ -39,16 +39,30 @@ handler = "BasicQOL.Career.Get"
 name = "CMND_BASICQOL_CAREER_EX"
 handler = "BasicQOL.Career.Ex"
 
+# CMND_BASICQOL_CLUB_STATS(language) -> ok, players, store since, today, history matches, then the mode keys with data
 [[VRFW.Command]]
 name = "CMND_BASICQOL_CLUB_STATS"
 handler = "BasicQOL.Career.Club"
 
-# CMND_BASICQOL_CLUB_STATS_ROW(i) -> chara_base, name, matches, wins, draws, losses, goals, assists, mvp, signed
+# CMND_BASICQOL_CLUB_TOTALS(mode key, "" = every mode) -> ok, since, matches, wins, draws, losses, goals for, goals
+# against, clean sheets, biggest win for, against, day, best win run, best unbeaten run, best clean sheet run (-1 unknown)
+[[VRFW.Command]]
+name = "CMND_BASICQOL_CLUB_TOTALS"
+handler = "BasicQOL.Career.ClubTotals"
+
+# CMND_BASICQOL_CLUB_STATS_ROW(i, mode key) -> chara_base, name, matches, wins, draws, losses, goals, assists, mvp, signed
 [[VRFW.Command]]
 name = "CMND_BASICQOL_CLUB_STATS_ROW"
 handler = "BasicQOL.Career.ClubRow"
 
-# CMND_BASICQOL_CLUB_HISTORY_ROW(i) -> number, day, mode name, rival team name, goals for, goals against, result (1 win 2 draw 3 loss), man of the match, scorers
+# CMND_BASICQOL_CLUB_HISTORY_ROW(i) -> number, day, mode key, rival team name, goals for, goals against, result (1 win 2 draw
+# 3 loss), man of the match, his chara_base, rival crest key, then (scorer name, goals) pairs
 [[VRFW.Command]]
 name = "CMND_BASICQOL_CLUB_HISTORY_ROW"
 handler = "BasicQOL.Career.ClubHistoryRow"
+
+# CMND_BASICQOL_CLUB_HISTORY_DETAIL(i) -> stadium map (0 unknown), possession seconds, shots, techniques (club, rival; -1
+# unknown), then per goal: side (1 club, 2 rival), game second from kick-off (-1 unknown), scorer name, own goal (0 / 1)
+[[VRFW.Command]]
+name = "CMND_BASICQOL_CLUB_HISTORY_DETAIL"
+handler = "BasicQOL.Career.ClubHistoryDetail"

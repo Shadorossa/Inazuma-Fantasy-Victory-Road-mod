@@ -453,6 +453,29 @@ function TeamLoadout.Put(keys, handle, record, appearance)
   return count
 end
 
+-- CMND_VRFW_TEAM_LOADOUT_PUT_RECORDS (team key, records "<hex handle>\31<record>" joined by "\30", VRFW.team_loadout.pack)
+-- -> how many records team `key` keeps now (team slot appearance 1 of each card); the document is written once for
+-- all of them (a pasted team: one PUT per member re-encoded the whole document each time)
+function TeamLoadout.PutRecords(key, packed)
+  local doc, slot, first = slot_doc()
+  if doc == nil or type(key) ~= "string" or key == "" or type(packed) ~= "string" then
+    return 0
+  end
+  local field, count = build_field(), 0
+  for entry in packed:gmatch("[^\30]+") do
+    local word, record = entry:match("^(%x+)\31(.+)$")
+    local h = word ~= nil and card_of_word(word) or nil
+    if h ~= nil then
+      Shape.put(doc, key, h, 1, record, field, first)
+      count = count + 1
+    end
+  end
+  if count == 0 or not save(doc, slot, count .. " record(s) of " .. key) then
+    return 0
+  end
+  return count
+end
+
 -- CMND_VRFW_TEAM_LOADOUT_DROP (team key[, charaStHdl[, appearance]]) -> how many records were dropped; no handle drops
 -- the whole team and its saved sets, no appearance every appearance of the card (the later ones move down one)
 function TeamLoadout.Drop(key, handle, appearance)

@@ -164,14 +164,17 @@ function Chronicle.SetStatus(kind, slot, on, d)
   on = on == true or on == 1
   local source = Progress.source(kind, slot, d, own_clear())
   if source == "retail" then return false end
+  local key
   if source == "own" then
-    VRFW.save.set(OWN_CLEAR_KEY .. slot, tostring(Progress.with(READ.own_mask(slot), d, on)))
+    key = OWN_CLEAR_KEY .. slot
+    VRFW.save.set(key, tostring(Progress.with(READ.own_mask(slot), d, on)))
   else
+    key = SLOT_KEY .. slot
     local c, l = Progress.split(READ.slot_text(slot))
     if kind == KIND_CLEAR then c = Progress.with(c, d, on) else l = Progress.with(l, d, on) end
-    VRFW.save.set(SLOT_KEY .. slot, Progress.join(c, l))
+    VRFW.save.set(key, Progress.join(c, l))
   end
-  VRFW.save.commit()
+  VRFW.save.commit(key)
   COMPLETE = {}
   info(string.format("%s of slot %d difficulty %d set to %s (kept in %s)", kind, slot, d, tostring(on), source))
   return true

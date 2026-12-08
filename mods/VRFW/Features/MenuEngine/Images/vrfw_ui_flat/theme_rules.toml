@@ -1,0 +1,7 @@
+type = "VRFW.Menu.ThemeRule"
+# The UI palette's white square (image.toml next to this file) stays white in every theme: the menu's run-time tint
+# (VRFW.ui_palette) already gives it the colour of the theme in force. Without this rule the dark theme's default for
+# mod atlases (mod_atlases, class `surface`) turned it dark and the tint then multiplied dark (near black).
+schema = 1
+theme = "dark"
+exclude = ["dx11/menu/220_img/vrfw_ui_flat"]

@@ -1,7 +1,9 @@
 -- Technique search and «Habilidades» rail filter of the ability list (Features/TechniqueSearch/Patches/ability_list_menu/900_technique_search.lua):
 -- after each build of the list, the rows the menu judged as not matching leave; rows it has not judged yet stay and wait
--- in `pending` with their owned and equipped copies.
+-- in `pending` with their owned and equipped copies. A build that leaves rows to judge is told to the menu with the
+-- menu feed BasicQOL.ability_search ([1] = the build's serial), so the menu never asks for pending rows every frame.
 local Memory = VRFW.memory
+local BUILD_FEED = "BasicQOL.ability_search"
 
 -- CMenuListViewAbility: rows at +0x19F10 (16 bytes each, item id at +4), count at +0x26710 (docs/game/ui/miximax-partner-bank.md §6)
 local LIST = { ENTRIES = 0x19F10, ENTRY_SIZE = 0x10, ENTRY_ITEM = 0x4, COUNT = 0x26710, CAPACITY = 0xC80 }
@@ -79,6 +81,9 @@ VRFW.on("hook:BasicQOL.AbilityListBuild:post", function(ev)
   end
   if #kept < n and not write_rows(view, columns, n, kept) then
     VRFW.warn(string.format("ability search: list 0x%X not writable: its %d rows stay", view, n))
+  end
+  if #search.pending > 0 then
+    VRFW.menu_feed.set(BUILD_FEED, { search.serial })
   end
   return nil
 end)

@@ -201,13 +201,15 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.skill_card = VictoryRoadDeluxe.skill_card or {}
 do
   local S = VictoryRoadDeluxe.skill_card
-  local G = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {size = {880, 338}}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true}, {test = "IsAuraSkillModeChange", page = 0, layer = "team00_30_aura_mode_change_detail_info", technique = true, body = false, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul", "IsAuraSkillModeChange"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}}
+  local G = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {layer = "team02_02_skill_detail_info", size = {880, 338}, plate = "_sp_win_base01", body = 10}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 147025409}, {test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, fallback = {card = "team00_30_aura_mixi_max_detail_info", fill = "UpdateMixiMaxDetailInfo", cards = {{test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info"}, {test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info"}, {test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info"}, {test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info"}, {test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info"}, {test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info"}, {test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}, effects = {layer = "victoryroaddeluxe_awakening_effects", test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", title_page = "_pos_page01", title_row = {-440, -12}, title_height = 40, width = 576, gap = 16, pad = {20, 12}, percent = "VictoryRoadDeluxe.AwakeningEffectPercent", seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds", separator = " · ", colours = {good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]"}, kinds = {"shoot", "dribble", "block", "catch"}, stats = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, rows = {{trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position"}, {trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat"}, {trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element"}, {trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element"}, {trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18"}, {trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28"}, {trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34"}}, lines = {layers = {"victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2", "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4", "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6", "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8", "victoryroaddeluxe_awakening_effect_row_9"}, pages = {"_pos_page02", "_pos_page03"}, left = -440, line = 34, node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 30, gap = 8, margin = 12, min_scale = 0.5, text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, style = "fs_22_w_lc_2d0_001", common = "#/menu/200_icon/15_icon_common/icon_common.g4tx", position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", elements = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}, positions = {"icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"}}, furor = {option = "VictoryRoadDeluxe.furor", mod = "VictoryRoadDeluxe", aura = "furor_awakenings.save_aura", value = "furor_awakenings.save_furor", text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave", buff = "icon_teambuff38"}}}
   local BANNER = G.banner
   local C = {
     ANCHOR = 2606174835,
     POS = 1389957207,                 -- (layer, x, y, z, instance)
     GET_POS = 2834507455,             -- (layer, instance) -> x, y, z
     VISIBLE = 711242136,               -- (layer, instance, on)
+    SCALE = 3778714801,             -- (layer, x, y, z, instance)
+    MESH = 3405944500,                   -- (layer, mesh, on, instance)
     SKILL_INFO = 2580586398,        -- (move, field) -> known, value
   }
   local AXIS = { X = 0, Y = 1 }
@@ -295,14 +297,14 @@ do
   --- The card's state on this opening: nil = untouched, else { anchor = retail local position {x, y, z},
   --- low = a model tab, hung = px hung under the card, down = px the card is moved down now, lift = px its
   --- name band is moved up from the card now, grow = px the card plate grows upward (the compact «Usuarios» page),
-  --- raise = px the plain move card goes up (skill_panel.lua) }.
+  --- plain = the plain move card's retail layer position {x, y, z} while its move panel places it (S.set_plain) }.
   S.state = nil
 
   local function state()
     if S.state == nil then
       local x, y, z = VRFW.host.menu_command(C.GET_POS, C.ANCHOR, 0)
       S.state = { anchor = { tonumber(x) or 0, tonumber(y) or 0, tonumber(z) or 0 }, low = false, hung = 0, down = 0,
-        lift = 0, grow = 0, raise = 0 }
+        lift = 0, grow = 0 }
     end
     return S.state
   end
@@ -355,16 +357,13 @@ do
   end
 
   -- Moves the card where its state says: at the bottom (its stack ending at G.bottom) on a model tab or while
-  -- something hangs under it, its band at BANNER.top; the plain move card `raise` px up (its panel under it); else at
-  -- its retail place.
+  -- something hangs under it, its band at BANNER.top; else at its retail place.
   local function apply(st)
     local down, lift = 0, 0
     if st.low or st.hung > 0 then
       down = G.bottom - (G.size[2] + st.hung + st.grow) - retail_top()
       -- the band's top at screen y BANNER.top: the card's centre is at screen y G.centre[2] + down
       lift = G.centre[2] + down - BANNER.top - BANNER.band_top
-    else
-      down = -st.raise
     end
     if down == st.down and lift == st.lift then
       return
@@ -393,11 +392,6 @@ do
   --- The px the name band floats over the card now (0 = the retail card).
   function S.lift()
     return S.state ~= nil and S.state.lift or 0
-  end
-
-  --- The px the plain move card is raised now (set_raise; 0 = its retail place).
-  function S.raise()
-    return S.state ~= nil and S.state.raise or 0
   end
 
   --- Calls function `follow(lift)` each time the band's lift changes (the top card, top_card.lua).
@@ -436,11 +430,32 @@ do
     apply(st)
   end
 
-  --- The plain move card goes `px` up from its retail place (its panel under it, skill_panel.lua; 0 = back).
-  function S.set_raise(px)
+  local PLAIN = { LAYER = VRFW.crc32(G.plain.layer), PLATE = VRFW.crc32(G.plain.plate) }
+
+  --- Places the plain move card as one piece (skill_panel.lua's move panel): its layer at `x`, `y` on the cards' anchor
+  --- (layout px, y up; its centre there), scaled `scale` on both axes, its plate hidden; nil puts it back at its
+  --- retail place, size and plate. Sent on every fill: the game's fill shows the plate again.
+  function S.set_plain(scale, x, y)
     local st = state()
-    st.raise = math.max(tonumber(px) or 0, 0)
-    apply(st)
+    if scale == nil then
+      local retail = st.plain
+      if retail == nil then
+        return
+      end
+      st.plain = nil
+      VRFW.host.menu_command(C.SCALE, PLAIN.LAYER, 1, 1, 1, 0)
+      VRFW.host.menu_command(C.POS, PLAIN.LAYER, retail[1], retail[2], retail[3], 0)
+      VRFW.host.menu_command(C.MESH, PLAIN.LAYER, PLAIN.PLATE, true, 0)
+      return
+    end
+    if st.plain == nil then
+      local rx, ry, rz = VRFW.host.menu_command(C.GET_POS, PLAIN.LAYER, 0)
+      st.plain = { tonumber(rx) or 0, tonumber(ry) or 0, tonumber(rz) or 0 }
+    end
+    local retail = st.plain
+    VRFW.host.menu_command(C.SCALE, PLAIN.LAYER, scale, scale, 1, 0)
+    VRFW.host.menu_command(C.POS, PLAIN.LAYER, retail[1] + x, retail[2] + y, retail[3], 0)
+    VRFW.host.menu_command(C.MESH, PLAIN.LAYER, PLAIN.PLATE, false, 0)
   end
 
   --- `px` hang under the card (the keshin's passive box and its gap; 0 = nothing).
@@ -679,12 +694,49 @@ do
       return table.unpack(r, 1, r.n)
     end
   end)
+
+  -- The card of an aura kind the screen has no card for ([card.fallback]): the aura cards by retail test, the
+  -- fallback card and the game fill that draws it.
+  local FALLBACK = { card = VRFW.crc32(G.fallback.card), fill = G.fallback.fill, cards = {} }
+  for i, own in ipairs(G.fallback.cards) do
+    FALLBACK.cards[i] = { test = own.test, layer = VRFW.crc32(own.layer) }
+  end
+
+  -- The own card of aura move `move` (by its retail aura test), or nil (not an aura move, no listed kind).
+  local function own_card(move)
+    if type(move) ~= "number" or move == 0 or info(move, INFO.KIND) ~= G.single_page.aura_category then
+      return nil
+    end
+    local aura = info(move, INFO.AURA)
+    for _, own in ipairs(FALLBACK.cards) do
+      local test = rawget(_ENV, own.test)
+      if type(test) == "function" and test(aura) == true then
+        return own.layer
+      end
+    end
+    return nil
+  end
+
+  -- A move whose own card is not on this screen is filled on the fallback card by its game fill, with the game aura
+  -- fill's arguments; innermost (next to the game's fill), so every other wrapper sees it as the game's own fill.
+  VRFW.host.on(VRFW.host.stem(), "UpdateAuraSkillDetailInfo", { id = "VictoryRoadDeluxe.skill_card_fallback",
+    phase = "around", priority = math.huge,
+    fn = function(nxt, move, ...)
+      local card = own_card(move)
+      local fill = rawget(_ENV, FALLBACK.fill)
+      if card == nil or type(fill) ~= "function" or VRFW.host.menu_command(VRFW.commands.IS_EXIST_LAYER, card) == true
+          or VRFW.host.menu_command(VRFW.commands.IS_EXIST_LAYER, FALLBACK.card) ~= true then
+        return nxt(move, ...)
+      end
+      return fill(FALLBACK.card, move, ...)
+    end })
 end
 -- ===== EVT victoryroaddeluxe_skill_card_place END =====
 
 -- ===== EVT victoryroaddeluxe_keshin_skill_model BEGIN =====
 -- ability_list_menu: the focused aura of the «Habilidades» aura tabs stands as a 3D model in the middle, right of the
--- narrow list (aura_list_layout.lua), always as tall ([model] height); the move card goes to the bottom on those tabs
+-- narrow list (aura_list_layout.lua), framed by one rule ([model.frame]: feet on the screen's bottom edge, as big as fits
+-- without covering the card); the move card goes to the bottom on those tabs
 -- (card_place.lua; owner 2026-12-06).
 -- Models come from a small cache of model layers ([model] layers, Keshin/Menus/skill_model.toml; owner 2026-12-06:
 -- «Sí, precarga», 2-3 models more in memory on this screen): the focused move's model, and the models of the rows just
@@ -706,7 +758,8 @@ end
 -- Event-driven: the card fill (UpdateSkillDetailWindow) asks for the focused move's model (a cached one shows at once,
 -- another after [model] settle_steps), a row draw records its move, a tab, filter or sort that leaves the list empty
 -- hides the model, the screen's Back frees them all; Step works only while a model settles, builds, loads its pack, is
--- revealed, preloads or is freed. No model on the skill board's pickers. No engine call while the chunk loads.
+-- revealed, preloads or is freed. The skill board's Spirit / Mix pickers show the same models (an awakening on the
+-- picked-for player). No engine call while the chunk loads.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.keshin_skill_model = VictoryRoadDeluxe.keshin_skill_model or {}
 --- Advanced: Namespace: 3D character model preview helper for menus; holds new().
@@ -1088,7 +1141,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
 end
 do
   local K = VictoryRoadDeluxe.keshin_skill_model
-  local G = {aura_category = 8, settle_steps = 12, layers = {"victoryroaddeluxe_keshin_skill_model", "victoryroaddeluxe_keshin_skill_model_2", "victoryroaddeluxe_keshin_skill_model_3"}, neighbour_reach = 120, park = {0.0, -100.0, 0.0}, reveal_scale = 0.001, height = 868, box = {gap = 24, right = 1206, bottom = 1010, ground = 990}, px_per_metre = 291.7, eye_height = 1.5, screen_centre = {960, 540}, kinds = {keshin = {test = "IsAuraSkillKeshin", stand = 1652922282, speed = 0.5}, soul = {test = "IsAuraSkillSoul", speed = 0.5, stands = "ground"}, miximax = {test = "IsAuraSkillMixiMax", body_stand = 2263925137}, mode_change = {test = "IsAuraSkillModeChange", shows = "form", body_stand = 2263925137}, awakening = {test = "IsAuraSkillAwakeningPower", shows = "holder", fallback = "captain", look = true, kit = "team", body_stand = 2263925137}}, armour = {kind = "keshin", command = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR", ["function"] = "VictoryRoadDeluxe.KeshinArmour.Toggle", guide = {"VictoryRoadDeluxe.KeshinArmourShow", "VictoryRoadDeluxe.KeshinArmourBack"}, glyph = "VictoryRoadDeluxe.KeshinArmourKey", order = 210, body_stand = 2263925137}, look = {loading_kind = 1, root_bone = "c_global_0_0", scale_with_model = true, sections = {first = "", loop = "loop", last = "", mode = 1}}, team = {slots = 29, last_starter = 10, captain_field = 8, kit_field = 7, keeper_position = 1, keeper_flag = 2, captain_flag = 8}}
+  local G = {aura_category = 8, settle_steps = 12, layers = {"victoryroaddeluxe_keshin_skill_model", "victoryroaddeluxe_keshin_skill_model_2", "victoryroaddeluxe_keshin_skill_model_3"}, neighbour_reach = 120, park = {0.0, -100.0, 0.0}, reveal_scale = 0.001, fade_steps = 8, play_wait_steps = 60, avoid = {{left = 970, top = 192, bottom = 423}, {left = 1277, top = 423, bottom = 790}}, fit = {{auras = {"wks00530"}, top = 5.7}}, frame = {body = {50, 75}, gap = 24, top = 278, bottom = 1080, centre = 931, right = 1920, steps = 24}, camera = {px_per_metre = 291.7, distance = 10.5, eye_height = 1.5, screen_centre = {960, 540}}, kinds = {keshin = {test = "IsAuraSkillKeshin", strict = true, stand = 1652922282, speed = 0.5}, soul = {test = "IsAuraSkillSoul", speed = 0.5}, miximax = {test = "IsAuraSkillMixiMax", body_stand = 2263925137}, mode_change = {test = "IsAuraSkillModeChange", shows = "form", body_stand = 2263925137}, awakening = {test = "IsAuraSkillAwakeningPower", shows = "holder", fallback = "captain", look = true, kit = "team", body_stand = 2263925137}}, armour = {kind = "keshin", command = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR", ["function"] = "VictoryRoadDeluxe.KeshinArmour.Toggle", guide = {"VictoryRoadDeluxe.KeshinArmourShow", "VictoryRoadDeluxe.KeshinArmourBack"}, glyph = "VictoryRoadDeluxe.KeshinArmourKey", order = 210, body_stand = 2263925137}, look = {loading_kind = 1, root_bone = "c_global_0_0", scale_with_model = true, sections = {first = "", loop = "loop", last = "", mode = 1}}, team = {slots = 29, last_starter = 10, captain_field = 8, kit_field = 7, keeper_position = 1, keeper_flag = 2, captain_flag = 8}}
   local OWNER = "VictoryRoadDeluxe.keshin_skill_model"   -- its name for VRFW.focus.show_kind
   local C = {
     LIST = 571205469,
@@ -1097,7 +1150,14 @@ do
     OPEN = 629267548,
     SKILL_INFO = 2580586398,   -- (move, field) -> known, value
     BOUNDS = 4042109389,           -- (chara) -> found, lower x y z, upper x y z (metres)
-    CLIP_BOUNDS = 1505994238, -- (chara, pack, clip) -> found, lowest y, highest y (metres)
+    CLIP_BOUNDS = 1505994238, -- (chara, pack, clip, low %, high %) -> found, lowest y, highest y,
+                                                     -- x low, x high, z low, z high, frames' low and high percentiles
+    CLIP_BAND = 3565407648,     -- (chara, pack, clip, band) -> bands, x low, x high, z low, z high
+    CLIP_READY = 3308492763,  -- (chara, pack, clip) -> true once the two above answer cached
+    ALPHA = VRFW.commands.SET_LAYER_MODEL_ALPHA,     -- (layer, instance, 0, alpha)
+    PLAY = VRFW.commands.SCN_CHARA_SET_MOTION,       -- (model handle, clip)
+    IS_PLAYING = VRFW.commands.GET_IS_PLAY_MOTION,   -- (object, clip) -> playing
+    OBJECT_OF = 117654406,                           -- (model handle) -> ok, the character's scene object
     SCALE = 2982269573,             -- (model handle, x, y, z)
     POS = 1088067423,            -- (layer, instance, x, y, z, slot)
     HEIGHT = VRFW.commands.MODEL_HEIGHT,             -- (model handle) -> a built character's height in metres
@@ -1115,6 +1175,13 @@ do
   }
   -- CMND_GET_SOCCER_SKILL_INFO fields: the move kind, its aura type and the character its aura shows.
   local INFO = { KIND = 9, AURA = 13, CHARA = 17 }
+  -- aura move -> the highest point (metres) its model's box is framed to ([model] fit)
+  local FIT_TOP = {}
+  for _, fit in ipairs(G.fit) do
+    for _, aura in ipairs(fit.auras) do
+      FIT_TOP[VRFW.crc32(aura)] = fit.top
+    end
+  end
   -- TEMP diagnostics (owner's next log, 2026-12-06): one line per distinct message, at most LOG_LINES a session (20 were
   -- spent on the keshin tab before a totem was placed), and the model views' own lines up to MODEL_LOG_LINES each.
   local LOG_LINES, MODEL_LOG_LINES = 160, 60
@@ -1126,7 +1193,8 @@ do
       parts[i] = tostring(parts[i])
     end
     local line = table.concat(parts, " ", 1, parts.n)
-    if logs >= LOG_LINES or said[line] then
+    -- a model's `placed` line (once per built model) is kept past the cap: the framing is judged from it
+    if (logs >= LOG_LINES and parts[1] ~= "placed") or said[line] then
       return
     end
     said[line] = true
@@ -1144,11 +1212,13 @@ do
     return nil
   end
 
-  -- True while the list is the skill board's picker: its board shows the player, so no model stands here (the card is
-  -- this screen's all the same, card_place.lua).
-  local function picking()
+  -- The card handle of the player the skill board's picker picks for (VictoryRoadDeluxe.board_pick), 0 off the picker.
+  local function picked_for()
     local pick = VictoryRoadDeluxe.board_pick
-    return type(pick) == "table" and (pick.slot or 0) ~= 0
+    if type(pick) ~= "table" or (pick.slot or 0) == 0 or type(pick.chara) ~= "number" then
+      return 0
+    end
+    return pick.chara
   end
 
   -- The [model.kinds] entry whose retail aura-type test holds for move `move`, or nil.
@@ -1219,11 +1289,14 @@ do
 
   -- The character move `move` of kind `kind` shows and the card handle of that player (0 when not known), or nil: by
   -- kind.shows, "own" (the default) the aura's character, "form" the mode form of that character (the game's mode
-  -- change pairs), "holder" the player whose Spirit or Mix slot carries the move, else (kind.fallback "captain") the
-  -- active team's captain or first starter.
+  -- change pairs), "holder" the player the skill board's picker picks for, else the player whose Spirit or Mix slot
+  -- carries the move, else (kind.fallback "captain") the active team's captain or first starter.
   local function chara_of(kind, move)
     local chara, hdl = nil, 0
-    if kind.shows == "holder" then
+    if kind.shows == "holder" and picked_for() ~= 0 then
+      hdl = picked_for()
+      chara = chara_of_card(hdl)
+    elseif kind.shows == "holder" then
       chara, hdl = VRFW.host.command(C.HOLDER, move)
       if (type(chara) ~= "number" or chara == 0) and kind.fallback == "captain" then
         hdl = captain()
@@ -1243,6 +1316,17 @@ do
       end
     end
     return chara, hdl
+  end
+
+  --- The card handle of the player move `move`'s model shows (its [model.kinds] entry: the picker's player, the slot
+  --- holder or the captain), 0 when none or the move shows its own character.
+  function K.card_of(move)
+    local kind = type(move) == "number" and move ~= 0 and kind_of(move) or nil
+    if kind == nil then
+      return 0
+    end
+    local _, hdl = chara_of(kind, move)
+    return type(hdl) == "number" and hdl or 0
   end
 
   -- The active team's kit, read once per opening: its uniform (CMND_GET_TEAM_SET_INFO(set, 0, [model.team] kit_field)),
@@ -1298,20 +1382,149 @@ do
     return VRFW.ids.unsigned(trigger)
   end
 
-  -- The lowest and highest height (metres) the shown model reaches playing its menu loop, or the file bounds' when it
-  -- plays no loop (a stand clip, or the loop's pack failed and the stand plays instead).
-  local function reach_of(model, want, b)
+  -- The shape the shown model fills (model space, metres): { low, high (y), bands = { { y0, y1, x0, x1, z0, z1 } },
+  -- whole = { lowest, highest } } and true when it is its menu loop's (CMND_VRFW_MODEL_CLIP_BOUNDS and its height bands
+  -- CMND_VRFW_MODEL_CLIP_BAND, computed once per model in Rust), else its file bounds' heights with no band (its rest
+  -- pose, a T-pose for many keshins: its width is not what shows) and false. Its low and high are the heights it shows
+  -- most of the loop ([model.frame] body: percentiles of each frame's lowest and highest point), not the extremes of
+  -- every frame: a model that bobs, or swings a weapon up for a few frames, would else stand small and float (owner
+  -- 2026-12-08, «Juez está perfecto pero algunos … no»); the bands are cut to them. A [model] fit `top` caps the shape:
+  -- a prop the loop throws up passes under the header.
+  -- Every height is taken from where the game stands the model: a model file whose lowest point is above its origin (a
+  -- floating keshin, Evera k000800: its mesh from 1.90 m) is drawn that much lower, its file bottom on the ground (owner
+  -- 2026-12-08, «Evera se ve relativamente pequeño aún»: framed by its own heights it stood about 2 m low, its body off
+  -- the bottom edge and its horns far under the card); a file bottom at or under the origin changes nothing (Argentia,
+  -- its file from -2.30 m, stands where its heights say).
+  local function shape_of(model, want, b)
+    local ground = math.max(0, b[2])
+    local function grounded(shape, played)
+      shape.low, shape.high = shape.low - ground, shape.high - ground
+      for _, band in ipairs(shape.bands) do
+        band[1], band[2] = band[1] - ground, band[2] - ground
+      end
+      if shape.whole ~= nil then
+        shape.whole = { shape.whole[1] - ground, shape.whole[2] - ground }
+      end
+      shape.ground = ground
+      return shape, played
+    end
     if want.pack ~= nil and model.clip == want.clip then
-      local found, low, high = VRFW.host.command(C.CLIP_BOUNDS, want.chara, want.pack, want.clip)
+      local found, low, high, _, _, _, _, body_low, body_high = VRFW.host.command(C.CLIP_BOUNDS, want.chara, want.pack,
+        want.clip, G.frame.body[1], G.frame.body[2])
       if found == true and type(high) == "number" and high > low then
-        return low, high
+        local bottom = type(body_low) == "number" and body_low >= low and body_low or low
+        local top = type(body_high) == "number" and body_high > bottom and math.min(body_high, high) or high
+        top = want.top ~= nil and math.min(top, want.top) or top
+        local shape, count, slice = { low = bottom, high = top, bands = {}, whole = { low, high } }, 1, 0
+        local i = 1
+        while i <= count do
+          local n, x0, x1, z0, z1 = VRFW.host.command(C.CLIP_BAND, want.chara, want.pack, want.clip, i)
+          if type(n) ~= "number" or n < 1 or type(z1) ~= "number" then
+            return grounded({ low = b[2], high = b[5], bands = {} }, false)
+          end
+          count, slice = n, (high - low) / n
+          local y0, y1 = math.max(low + (i - 1) * slice, bottom), math.min(low + i * slice, top)
+          if x0 <= x1 and y0 < y1 then
+            shape.bands[#shape.bands + 1] = { y0, y1, x0, x1, z0, z1 }
+          end
+          i = i + 1
+        end
+        return grounded(shape, true)
       end
     end
-    return b[2], b[5]
+    return grounded({ low = b[2], high = b[5], bands = {} }, false)
   end
 
+  -- The model layer's camera ([model] camera): screen x and y of model point (x, y, z) at scale `s`, the model placed at
+  -- (X, Y, 0).
+  local CAM = G.camera
+  local FOCAL = CAM.px_per_metre * CAM.distance
+  local function depth(s, z)
+    return CAM.distance - s * z
+  end
+  local function screen_y(s, Y, y, z)
+    return CAM.screen_centre[2] - FOCAL * (Y + s * y - CAM.eye_height) / depth(s, z)
+  end
+
+  -- The model's height on screen at scale `s` with its lowest point on [model.frame] bottom: its place's Y, and whether
+  -- its top stays under [model.frame] top. The lowest point's nearest z is the one lowest on screen.
+  local function stand(s, shape)
+    local first = shape.bands[1]
+    local near = first ~= nil and math.max(first[5], first[6]) or 0
+    local Y = CAM.eye_height - s * shape.low - (G.frame.bottom - CAM.screen_centre[2]) * depth(s, near) / FOCAL
+    local top = screen_y(s, Y, shape.high, 0)
+    for _, band in ipairs(shape.bands) do
+      top = math.min(top, screen_y(s, Y, band[2], band[5]), screen_y(s, Y, band[2], band[6]))
+    end
+    return Y, top >= G.frame.top
+  end
+
+  -- The X range (metres) that keeps every band at scale `s` (placed at Y) right of `left` and left of what it must not
+  -- cover at its screen height: a [model] avoid rect (its `left` less the frame's gap) whose rows it reaches (gap
+  -- around), else the screen's right edge. nil when no X fits.
+  local function x_range(s, Y, shape, left)
+    local low, high = -math.huge, math.huge
+    for _, band in ipairs(shape.bands) do
+      local top, bottom = math.huge, -math.huge
+      for _, y in ipairs({ band[1], band[2] }) do
+        for _, z in ipairs({ band[5], band[6] }) do
+          local sy = screen_y(s, Y, y, z)
+          top, bottom = math.min(top, sy), math.max(bottom, sy)
+        end
+      end
+      local right = G.frame.right
+      for _, rect in ipairs(G.avoid) do
+        if bottom > rect.top - G.frame.gap and top < rect.bottom + G.frame.gap then
+          right = math.min(right, rect.left - G.frame.gap)
+        end
+      end
+      -- screen x = centre + FOCAL * (X + s x) / depth: each corner bounds X from both sides
+      for _, z in ipairs({ band[5], band[6] }) do
+        local d = depth(s, z) / FOCAL
+        low = math.max(low, (left - CAM.screen_centre[1]) * d - s * band[3])
+        high = math.min(high, (right - CAM.screen_centre[1]) * d - s * band[4])
+      end
+    end
+    if low > high then
+      return nil
+    end
+    return low, high
+  end
+
+  -- The fit of `want`'s model (owner 2026-12-08, one rule for every model): its lowest point on the screen's bottom
+  -- edge ([model.frame] bottom, the button guide draws over it), as big as its height fits up to [model.frame] top
+  -- (owner 2026-12-08, «Puntas detrás de cajas»: wide wings or capes never shrink it; the model draws in the 3D pass,
+  -- under every 2D layer, so what passes the list or the boxes goes behind them), its body (x 0) at [model.frame]
+  -- centre, moved sideways only while every band can stay clear of the list and the card ([model] avoid) at that
+  -- scale. The largest scale under the top is searched once per model (bisection, [model.frame] steps), kept on `want`.
+  local function fit_of(slot, want, b)
+    if want.fit ~= nil then
+      return want.fit
+    end
+    local shape, played = shape_of(slot.model, want, b)
+    local left = VictoryRoadDeluxe.aura_list_layout.right_edge() + G.frame.gap
+    local prefer = (G.frame.centre - CAM.screen_centre[1]) * CAM.distance / FOCAL
+    local tall = math.max(shape.high - shape.low, 0.01)
+    local lo, hi = 0, 2 * (G.frame.bottom - G.frame.top) / (tall * CAM.px_per_metre)
+    local best = nil
+    for _ = 1, G.frame.steps do
+      local s = (lo + hi) / 2
+      local Y, under = stand(s, shape)
+      if under then
+        local x0, x1 = x_range(s, Y, shape, left)
+        local x = x0 ~= nil and math.max(x0, math.min(x1, prefer)) or prefer
+        lo, best = s, { scale = s, x = x, y = Y, played = played, shape = shape }
+      else
+        hi = s
+      end
+    end
+    want.fit = best
+    return best
+  end
+
+  -- Places the model on its fit (fit_of) at `factor` times its scale.
   local function place(slot, want, factor)
-    local box, b, ppm = G.box, want.bounds, G.px_per_metre
+    local b = want.bounds
     local handle = funcLuaMenuCommand(VRFW.commands.MODEL_HANDLE, slot.layer, 0, 0)
     if type(handle) ~= "number" or handle == 0 then
       return log("no model handle", VRFW.ids.unsigned(want.chara))
@@ -1324,29 +1537,23 @@ do
       end
       b = { 0, 0, 0, 0, tall, 0 }
     end
-    local left = VictoryRoadDeluxe.aura_list_layout.right_edge() + box.gap
-    local width, height = b[4] - b[1], math.max(b[5] - b[2], 0.01)
-    local low, high = reach_of(slot.model, want, b)
-    -- the model point on the screen line `line`: its rest feet on the ground, or its loop's lowest point on the bottom
-    local foot, line = low, box.bottom
-    if want.ground then
-      foot, line = b[2], box.ground
+    local fit = fit_of(slot, want, b)
+    if fit == nil then
+      return log("no fit", VRFW.ids.unsigned(want.chara))
     end
-    -- one body size for every model (owner 2026-12-07): the rest height alone sets it; a loop that lifts an arm or a
-    -- prop past the header may pass under it for that moment
-    local scale = G.height / height / ppm
+    local scale = fit.scale
     funcLuaCommand(C.SCALE, handle, scale * factor, scale * factor, scale * factor)
     slot.scale = scale * factor
-    local x = ((left + box.right) / 2 - G.screen_centre[1]) / ppm - scale * (b[1] + b[4]) / 2
-    local y = G.eye_height - (line - G.screen_centre[2]) / ppm - scale * foot
-    funcLuaMenuCommand(C.POS, slot.layer, 0, x, y, 0, 0)
+    funcLuaMenuCommand(C.POS, slot.layer, 0, fit.x, fit.y, 0, 0)
     if factor ~= 1 then
       return log("revealing", VRFW.ids.unsigned(want.chara), factor)
     end
-    log("placed", string.format(
-      "%08X size %.2f x %.2f m rest %.2f to %.2f m reach %.2f to %.2f m %s y %d scale %.3f at %.2f, %.2f",
-      VRFW.ids.unsigned(want.chara), width, height, b[2], b[5], low, high, want.ground and "ground" or "bottom", line,
-      scale, x, y))
+    local whole = fit.shape.whole or { fit.shape.low, fit.shape.high }
+    log("placed", string.format("%08X %s y %.2f to %.2f m (whole loop %.2f to %.2f, ground %.2f), %d bands: %d px tall, scale %.3f at %.2f, %.2f",
+      VRFW.ids.unsigned(want.chara), fit.played and "loop" or "rest", fit.shape.low, fit.shape.high, whole[1], whole[2],
+      fit.shape.ground or 0,
+      #fit.shape.bands,
+      math.floor((fit.shape.high - fit.shape.low) * scale * CAM.px_per_metre + 0.5), scale, fit.x, fit.y))
   end
 
 
@@ -1381,7 +1588,7 @@ do
     return { move = move, armour = VRFW.ids.unsigned(armour), chara = chara, on = false }
   end
 
-  -- The model move `move` shows: { key, chara, clip, pack, stand, speed, bounds, ground }, or nil (no model); with
+  -- The model move `move` shows: { key, chara, clip, pack, stand, speed, bounds, top }, or nil (no model); with
   -- `armour` the focused keshin's armour (K.armour) instead, standing as [model.armour] says.
   local function want_of(move, armour)
     local kind = type(move) == "number" and move ~= 0 and kind_of(move) or nil
@@ -1404,7 +1611,8 @@ do
     local dress = kit ~= nil and (kit.uniform .. ":" .. kit.flags) or "own"
     return { key = tostring(chara) .. ":" .. tostring(clip) .. ":" .. dress,
       chara = chara, clip = clip, pack = pack, stand = stand, speed = kind.speed, bounds = bounds, kit = kit,
-      ground = kind.stands == "ground",
+      strict = kind.strict == true,
+      top = FIT_TOP[VRFW.ids.unsigned(move)],
       look = kind.look == true and look_of(move, hdl) or nil }, kind
   end
 
@@ -1660,8 +1868,8 @@ do
     return out
   end
 
-  -- The model move `move` shows (want_of) and its kind, nil off the aura tabs; on the pickers no model, the kind alone
-  -- (the card takes its tab's place); the screen's focus kind
+  -- The model move `move` shows (want_of) and its kind, nil off the aura tabs (the skill board's Spirit / Mix pickers
+  -- too, owner 2026-12-08; a Mix create entry keeps its retail card and no model); the screen's focus kind
   -- follows it (VRFW.focus.show_kind: «model» while the focused row has a model), so the input actions of this screen
   -- that share a button take the press by what is focused: the model viewer on a model, the technique preview on a row.
   local function aim(move)
@@ -1669,13 +1877,11 @@ do
     local id = type(move) == "number" and VRFW.ids.unsigned(move) or 0
     -- a new row: its keshin's armour read once, its keshin shown
     if K.armour == nil or K.armour.move ~= id then
-      local tab = id ~= 0 and not picking() and kind_of(move) or nil
+      local tab = id ~= 0 and kind_of(move) or nil
       K.armour = tab ~= nil and tab == ARMOUR_KIND and armour_of(id) or { move = id }
     end
     local armour = K.armour.armour ~= nil and K.armour or nil
-    if id ~= 0 and picking() then
-      kind = not VictoryRoadDeluxe.skill_card.retail(id) and kind_of(move) or nil
-    elseif id ~= 0 then
+    if id ~= 0 and not VictoryRoadDeluxe.skill_card.retail(id) then
       want, kind = want_of(move, armour ~= nil and armour.on and armour or nil)
       kind = kind ~= nil and armour ~= nil and armour.on and ARMOUR_KIND or kind
     end
@@ -1734,7 +1940,7 @@ do
   --- True while a model settles, builds, loads its pack, waits to be placed, is revealed, preloads or is freed.
   function K.busy()
     local f = K.focused
-    if f ~= nil and (f.wait > 0 or not f.placed or f.reveal) then
+    if f ~= nil and (f.wait > 0 or not f.placed or f.reveal or f.fade ~= nil) then
       return true
     end
     if K.look ~= nil and K.look.waiting then
@@ -1743,9 +1949,61 @@ do
     return loading() or K.queue[1] ~= nil
   end
 
+  -- The model layer's alpha ([model] fade_steps), sent only when it changes (a strict kind's fade-in; any other model
+  -- shows at 1, the layers being shared).
+  local function fade(slot, alpha)
+    if slot.alpha ~= alpha then
+      slot.alpha = alpha
+      pcall(funcLuaMenuCommand, C.ALPHA, slot.layer, 0, 0, alpha)
+    end
+  end
+
+  -- A strict kind's model ([model.kinds] strict, owner 2026-12-08: «nunca la pose por defecto»): true once it plays
+  -- its own clip, confirmed on its scene object (CMND_GET_IS_PLAY_MOTION), and its loop's box is in the bounds cache
+  -- (CMND_VRFW_MODEL_CLIP_BOUNDS_READY: placing it then computes nothing on the game thread). Until then it stays
+  -- hidden; asked once a step only while the focused model waits. The clip is sent again once, halfway through
+  -- [model] play_wait_steps; a model whose pack failed (the kind's stand plays instead) or whose clip never confirms
+  -- stays hidden (logged) and is asked no more: second answer true.
+  local function shows_loop(f, model)
+    local want = f.want
+    f.held = (f.held or 0) + 1
+    if model.clip ~= want.clip then
+      if f.held == 1 then
+        log("hidden: its loop is not on the model", f.key)
+      end
+      return false, true
+    end
+    if want.pack ~= nil and VRFW.host.command(C.CLIP_READY, want.chara, want.pack, want.clip) ~= true then
+      if f.held == G.play_wait_steps then
+        log("waiting for the loop's box", f.key)
+      end
+      return false
+    end
+    f.tries = (f.tries or 0) + 1
+    local handle = funcLuaMenuCommand(VRFW.commands.MODEL_HANDLE, f.slot.layer, 0, 0)
+    local playing = false
+    if type(handle) == "number" and handle ~= 0 then
+      local ok, has, object = pcall(funcLuaCommand, C.OBJECT_OF, handle)
+      if ok and has == true and type(object) == "number" and object ~= 0 then
+        local done, on = pcall(funcLuaCommand, C.IS_PLAYING, object, want.clip)
+        playing = done and on == true
+      end
+      if not playing and f.tries == math.floor(G.play_wait_steps / 2) then
+        pcall(funcLuaCommand, C.PLAY, handle, want.clip)
+        log("clip sent again", f.key)
+      end
+    end
+    if not playing and f.tries >= G.play_wait_steps then
+      log("hidden: its clip does not play", f.key)
+      return false, true
+    end
+    return playing, false
+  end
+
   -- The focused model: its build once the focus rested and no other model loads, then, once it is ready (built shown,
   -- or cached hidden), shown and placed as a dot, full size the step after (a cached model's first frame on screen is
-  -- the dot too, not its last place).
+  -- the dot too, not its last place). A strict kind's model waits hidden until it plays its loop and its box is ready
+  -- (shows_loop), then fades in over [model] fade_steps after its full-size place.
   local function step_focused(f)
     if f.wait > 0 then
       f.wait = f.wait - 1
@@ -1768,11 +2026,28 @@ do
       f.reveal = false
       place(f.slot, f.want, 1)
       look_start(f)
+    elseif f.fade ~= nil then
+      f.fade = f.fade + 1
+      fade(f.slot, math.min(f.fade / G.fade_steps, 1))
+      if f.fade >= G.fade_steps then
+        f.fade = nil
+      end
     elseif not f.placed and model.pend == nil then
+      local built = model.pid == f.want.chara and model.ok() and model.ready
+      local shows, given_up = true, false
+      if built and f.want.strict then
+        shows, given_up = shows_loop(f, model)
+      end
+      if not shows then
+        f.placed = given_up
+        return
+      end
       f.placed = true
-      if model.pid == f.want.chara and model.ok() and model.ready then
+      if built then
         clock = clock + 1
         f.slot.used = clock
+        fade(f.slot, f.want.strict and 0 or 1)
+        f.fade = f.want.strict and 0 or nil
         place(f.slot, f.want, G.reveal_scale)
         model.reveal()
         f.reveal = true
@@ -1785,7 +2060,7 @@ do
   -- The next neighbour model to preload, once the focused model shows and nothing loads.
   local function step_queue()
     local f = K.focused
-    if (f ~= nil and (not f.placed or f.reveal)) or loading() then
+    if (f ~= nil and (not f.placed or f.reveal or f.fade ~= nil)) or loading() then
       return
     end
     local w = table.remove(K.queue, 1)
@@ -1949,8 +2224,8 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.keshin_passive_box = VictoryRoadDeluxe.keshin_passive_box or {}
 do
   local B = VictoryRoadDeluxe.keshin_passive_box
-  local G = {aura_category = 8, gap = 16, top = 190, inset = 20, margin = 10, title = {-440, 178}, icon = {-438, 40}, icon_base = {-440, 44}, text_columns = {{text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}}, {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}}}, kinds = {keshin = {test = "IsAuraSkillKeshin", title = "VictoryRoadDeluxe.KeshinPassiveTitle", source = "passive", width = 576, text = {-384, 140}, fit = {width = 480, lines = 4, ellipsis = "…", styles = {{style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}}, icon = true}, totem = {test = "IsAuraSkillSoul", title = "VictoryRoadDeluxe.TotemReelTitle", source = "reel", width = 576, columns = 0, icon = false}}, cells = {layers = {"victoryroaddeluxe_totem_cell_1", "victoryroaddeluxe_totem_cell_2", "victoryroaddeluxe_totem_cell_3", "victoryroaddeluxe_totem_cell_4", "victoryroaddeluxe_totem_cell_5", "victoryroaddeluxe_totem_cell_6"}, grid = {-440, 136, 536}, columns = 3, rows = 2, gap = 14, row_gap = 12, line_gap = 4, miss = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}, label = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, line = 34, colour = {open = "[CMODE02]", close = "[C]"}, styles = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}}, level = {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}, line = 34, gap = 6, styles = {"fs_vrd_totem_level_26", "fs_vrd_totem_level_24", "fs_vrd_totem_level_22"}}, value = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 30, styles = {"fs_22_w_lc_2d0_001_nr", "fs_22_w_lc_2d0_001_sclw"}}}}
-  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {size = {880, 338}}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true}, {test = "IsAuraSkillModeChange", page = 0, layer = "team00_30_aura_mode_change_detail_info", technique = true, body = false, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul", "IsAuraSkillModeChange"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}}
+  local G = {aura_category = 8, gap = 16, top = 190, inset = 20, margin = 10, title = {-440, 178}, icon = {-438, 40}, icon_base = {-440, 44}, text_columns = {{text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}}, {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}}}, kinds = {keshin = {test = "IsAuraSkillKeshin", title = "VictoryRoadDeluxe.KeshinPassiveTitle", source = "passive", width = 576, height = 192, text = {-384, 140}, icon = true, fit = {width = 480, lines = 4, min_scale = 0.7, scale_step = 0.1, ellipsis = "…", styles = {{style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}}}, totem = {test = "IsAuraSkillSoul", title = "VictoryRoadDeluxe.TotemReelTitle", source = "reel", width = 576, columns = 0, icon = false}}, cells = {layers = {"victoryroaddeluxe_totem_cell_1", "victoryroaddeluxe_totem_cell_2", "victoryroaddeluxe_totem_cell_3", "victoryroaddeluxe_totem_cell_4", "victoryroaddeluxe_totem_cell_5", "victoryroaddeluxe_totem_cell_6"}, grid = {-440, 136, 536}, columns = 3, rows = 2, gap = 14, row_gap = 12, line_gap = 4, miss = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}, label = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, line = 34, colour = {open = "[CMODE02]", close = "[C]"}, styles = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}}, level = {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}, line = 34, gap = 6, styles = {"fs_vrd_totem_level_26", "fs_vrd_totem_level_24", "fs_vrd_totem_level_22"}}, value = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 30, styles = {"fs_22_w_lc_2d0_001_nr", "fs_22_w_lc_2d0_001_sclw"}}}}
+  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {layer = "team02_02_skill_detail_info", size = {880, 338}, plate = "_sp_win_base01", body = 10}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 147025409}, {test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, fallback = {card = "team00_30_aura_mixi_max_detail_info", fill = "UpdateMixiMaxDetailInfo", cards = {{test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info"}, {test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info"}, {test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info"}, {test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info"}, {test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info"}, {test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info"}, {test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}, effects = {layer = "victoryroaddeluxe_awakening_effects", test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", title_page = "_pos_page01", title_row = {-440, -12}, title_height = 40, width = 576, gap = 16, pad = {20, 12}, percent = "VictoryRoadDeluxe.AwakeningEffectPercent", seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds", separator = " · ", colours = {good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]"}, kinds = {"shoot", "dribble", "block", "catch"}, stats = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, rows = {{trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position"}, {trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat"}, {trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element"}, {trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element"}, {trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18"}, {trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28"}, {trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34"}}, lines = {layers = {"victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2", "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4", "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6", "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8", "victoryroaddeluxe_awakening_effect_row_9"}, pages = {"_pos_page02", "_pos_page03"}, left = -440, line = 34, node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 30, gap = 8, margin = 12, min_scale = 0.5, text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, style = "fs_22_w_lc_2d0_001", common = "#/menu/200_icon/15_icon_common/icon_common.g4tx", position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", elements = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}, positions = {"icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"}}, furor = {option = "VictoryRoadDeluxe.furor", mod = "VictoryRoadDeluxe", aura = "furor_awakenings.save_aura", value = "furor_awakenings.save_furor", text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave", buff = "icon_teambuff38"}}}
   local C = {
     LAYER = 216874913,
     ANCHOR = 2606174835,
@@ -2131,6 +2406,8 @@ do
   --- `spec.width` px: its own lines when they are few enough and each fits, else wrapped by words, in the first style
   --- of `spec.styles` ({ style, line }) where it fits; else in the last style, its lines filled up to the last one,
   --- which takes the rest cut with `spec.ellipsis`. Answers that style entry, the line count and true when it was cut.
+  --- Without `spec.styles` the node keeps its own style (answered false); with `spec.send` the lines go to
+  --- spec.send(text) instead of CMND_SET_MENU_TEXT_STRING (a command hook passing them on to the game).
   function B.set_lines(layer, node, text, spec)
     local function fits(line)
       return (tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, node, line))) or 0) < spec.width
@@ -2177,9 +2454,11 @@ do
       own[#own + 1] = line
     end
     local style, lines
-    for _, candidate in ipairs(spec.styles) do
+    for _, candidate in ipairs(spec.styles or { false }) do
       style = candidate
-      menu(VRFW.commands.TEXT_STYLE, layer, 0, node, VRFW.crc32(candidate.style))
+      if candidate then
+        menu(VRFW.commands.TEXT_STYLE, layer, 0, node, VRFW.crc32(candidate.style))
+      end
       local fit = #own <= spec.lines
       for _, line in ipairs(own) do
         fit = fit and fits(line)
@@ -2202,7 +2481,11 @@ do
         lines[#lines + 1] = cut(table.concat(words, " ", left))
       end
     end
-    menu(C.TEXT, layer, node, table.concat(lines, "\n"), 0)
+    if spec.send ~= nil then
+      spec.send(table.concat(lines, "\n"))
+    else
+      menu(C.TEXT, layer, node, table.concat(lines, "\n"), 0)
+    end
     return style, #lines, cut_off
   end
 
@@ -2250,7 +2533,7 @@ do
   end
 
   -- Lays the box out for kind `kind` when it shows another kind: its columns' text nodes shown (fill places them), the
-  -- other text nodes hidden and their joints back at the origin; the buff icon shown or hidden, the title.
+  -- other text nodes hidden and their joints back at the origin, unscaled; the buff icon shown or hidden, the title.
   local function lay_out(state, kind)
     if state.kind == kind then
       return
@@ -2261,6 +2544,7 @@ do
       local on = c <= shown
       menu(VRFW.commands.TEXT_VISIBLE, C.LAYER, column.text, on, 0)
       if not on then
+        menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, column.page, 1, 1)
         place(column.page, 0, 0)
       end
     end
@@ -2413,53 +2697,74 @@ do
     return cells.grid[2] - cells.rows * cell - (cells.rows - 1) * cells.row_gap
   end
 
-  -- Fills the box of kind `kind` with `p`: each column's text in at most its kind's `fit` lines (B.set_lines), its page
-  -- joint putting the text's layout box centre on the lines' centre (the engine draws a text centred on that box), the
-  -- lines' top at the kind's `text` y; the reel's cells; the buff icon centred on the first column's lines. The plate is
-  -- the kind's `width` wide and reaches from its top ([passive] top) to `margin` + `inset` px under the content's lowest
-  -- point (the lines, the buff icon, the cells): the margin under the content as wide as the one over the title.
+  -- Sets plain text `text` on column `column` in at most `fit.lines` lines of `fit.width` px (B.set_lines); a text that
+  -- does not fit shrinks: the column's page joint scaled down by `fit.scale_step` until it fits, never under
+  -- `fit.min_scale` (there cut). Answers the style entry, the line count and the scale.
+  local function fit_column(column, text, fit)
+    local scale = 1
+    while true do
+      local spec = { width = fit.width / scale, lines = math.floor(fit.lines / scale + 1e-6), ellipsis = fit.ellipsis,
+        styles = fit.styles }
+      local style, count, cut = B.set_lines(C.LAYER, column.text, text, spec)
+      local next_scale = scale - (fit.scale_step or 1)
+      if not cut or fit.min_scale == nil or next_scale < fit.min_scale - 1e-6 then
+        if cut then
+          log("TEMP passive too long at", style.style, scale, text)
+        end
+        return style, count, scale
+      end
+      scale = next_scale
+    end
+  end
+
+  -- Fills the box of kind `kind` with `p`: each column's text from the kind's `text` place down (fit_column), its page
+  -- joint scaled and putting the text's layout box centre on the lines' centre (the engine draws a text centred on
+  -- that box); the reel's cells; the buff icon's top on the first column's top. The plate is the kind's `width` wide
+  -- and its `height` high, else from its top ([passive] top) to `margin` + `inset` px under the content's lowest point
+  -- (the lines, the buff icon, the cells): the margin under the content as wide as the one over the title.
   local function fill(kind, p, state)
-    local centre, bottom = nil, nil
+    local top, bottom = nil, nil
     for c, text in ipairs(p.columns) do
       local column = COLUMNS[c]
       if column ~= nil and c <= columns_of(kind) then
-        local style, count, cut = B.set_lines(C.LAYER, column.text, B.plain_text(text), kind.fit)
-        if cut then
-          log("TEMP passive too long at", style.style, text)
-        end
-        local middle = kind.text[2] - count * style.line / 2
+        local style, count, scale = fit_column(column, B.plain_text(text), kind.fit)
+        local lines = count * style.line * scale
+        local middle = kind.text[2] - lines / 2
         local x = kind.text[1] + (c - 1) * (kind.column_step or 0)
-        place(column.page, x - column.at[1], middle - (column.at[2] - column.box[2] / 2))
-        centre = centre or middle
-        local low = kind.text[2] - count * style.line
+        menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, column.page, scale, scale)
+        place(column.page, x - scale * column.at[1], middle - scale * (column.at[2] - column.box[2] / 2))
+        top = top or kind.text[2]
+        local low = kind.text[2] - lines
         bottom = bottom == nil and low or math.min(bottom, low)
       end
     end
-    if kind.icon == true and centre ~= nil then
-      bottom = math.min(bottom, centre - math.max(G.icon[2], G.icon_base[2]) / 2)
+    local side = math.max(G.icon[2], G.icon_base[2])
+    if kind.icon == true and top ~= nil then
+      bottom = math.min(bottom, top - side)
     end
     if p.cells ~= nil then
       bottom = bottom == nil and cells_bottom() or math.min(bottom, cells_bottom())
     end
-    if bottom == nil then
+    local height = kind.height
+    if height == nil and bottom ~= nil then
+      height = G.top - bottom + G.margin + G.inset
+    end
+    if height == nil then
       log("box of", kind.title, "shows no content: plate not sized")
-    else
-      local height = G.top - bottom + G.margin + G.inset
-      if state.height ~= height or state.plate ~= kind then
-        state.height, state.plate = height, kind
-        menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, N.PLATE, kind.width, height)
-      end
+    elseif state.height ~= height or state.plate ~= kind then
+      state.height, state.plate = height, kind
+      menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, N.PLATE, kind.width, height)
     end
     if p.cells ~= nil then
       VictoryRoadDeluxe.totem_cells.show(p.cells)
     else
       VictoryRoadDeluxe.totem_cells.hide()
     end
-    if kind.icon ~= true or centre == nil then
+    if kind.icon ~= true or top == nil then
       return
     end
     for node, icon in pairs({ [N.BUFF_BASE] = G.icon_base, [N.BUFF_ICON] = G.icon }) do
-      menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, node, AXIS.Y, centre + icon[2] / 2)
+      menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, node, AXIS.Y, top - (side - icon[2]) / 2)
     end
     B.buff_icon(C.LAYER, p)
   end
@@ -2564,8 +2869,8 @@ VictoryRoadDeluxe.totem_cells = VictoryRoadDeluxe.totem_cells or {}
 do
   local T = VictoryRoadDeluxe.totem_cells
   local G = {layers = {"victoryroaddeluxe_totem_cell_1", "victoryroaddeluxe_totem_cell_2", "victoryroaddeluxe_totem_cell_3", "victoryroaddeluxe_totem_cell_4", "victoryroaddeluxe_totem_cell_5", "victoryroaddeluxe_totem_cell_6"}, grid = {-440, 136, 536}, columns = 3, rows = 2, gap = 14, row_gap = 12, line_gap = 4, miss = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}, label = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, line = 34, colour = {open = "[CMODE02]", close = "[C]"}, styles = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}}, level = {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}, line = 34, gap = 6, styles = {"fs_vrd_totem_level_26", "fs_vrd_totem_level_24", "fs_vrd_totem_level_22"}}, value = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 30, styles = {"fs_22_w_lc_2d0_001_nr", "fs_22_w_lc_2d0_001_sclw"}}}
-  local PASSIVE = {aura_category = 8, gap = 16, top = 190, inset = 20, margin = 10, title = {-440, 178}, icon = {-438, 40}, icon_base = {-440, 44}, text_columns = {{text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}}, {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}}}, kinds = {keshin = {test = "IsAuraSkillKeshin", title = "VictoryRoadDeluxe.KeshinPassiveTitle", source = "passive", width = 576, text = {-384, 140}, fit = {width = 480, lines = 4, ellipsis = "…", styles = {{style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}}, icon = true}, totem = {test = "IsAuraSkillSoul", title = "VictoryRoadDeluxe.TotemReelTitle", source = "reel", width = 576, columns = 0, icon = false}}, cells = {layers = {"victoryroaddeluxe_totem_cell_1", "victoryroaddeluxe_totem_cell_2", "victoryroaddeluxe_totem_cell_3", "victoryroaddeluxe_totem_cell_4", "victoryroaddeluxe_totem_cell_5", "victoryroaddeluxe_totem_cell_6"}, grid = {-440, 136, 536}, columns = 3, rows = 2, gap = 14, row_gap = 12, line_gap = 4, miss = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}, label = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, line = 34, colour = {open = "[CMODE02]", close = "[C]"}, styles = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}}, level = {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}, line = 34, gap = 6, styles = {"fs_vrd_totem_level_26", "fs_vrd_totem_level_24", "fs_vrd_totem_level_22"}}, value = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 30, styles = {"fs_22_w_lc_2d0_001_nr", "fs_22_w_lc_2d0_001_sclw"}}}}
-  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {size = {880, 338}}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true}, {test = "IsAuraSkillModeChange", page = 0, layer = "team00_30_aura_mode_change_detail_info", technique = true, body = false, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul", "IsAuraSkillModeChange"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}}
+  local PASSIVE = {aura_category = 8, gap = 16, top = 190, inset = 20, margin = 10, title = {-440, 178}, icon = {-438, 40}, icon_base = {-440, 44}, text_columns = {{text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}}, {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}}}, kinds = {keshin = {test = "IsAuraSkillKeshin", title = "VictoryRoadDeluxe.KeshinPassiveTitle", source = "passive", width = 576, height = 192, text = {-384, 140}, icon = true, fit = {width = 480, lines = 4, min_scale = 0.7, scale_step = 0.1, ellipsis = "…", styles = {{style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}}}, totem = {test = "IsAuraSkillSoul", title = "VictoryRoadDeluxe.TotemReelTitle", source = "reel", width = 576, columns = 0, icon = false}}, cells = {layers = {"victoryroaddeluxe_totem_cell_1", "victoryroaddeluxe_totem_cell_2", "victoryroaddeluxe_totem_cell_3", "victoryroaddeluxe_totem_cell_4", "victoryroaddeluxe_totem_cell_5", "victoryroaddeluxe_totem_cell_6"}, grid = {-440, 136, 536}, columns = 3, rows = 2, gap = 14, row_gap = 12, line_gap = 4, miss = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}, label = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, line = 34, colour = {open = "[CMODE02]", close = "[C]"}, styles = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}}, level = {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}, line = 34, gap = 6, styles = {"fs_vrd_totem_level_26", "fs_vrd_totem_level_24", "fs_vrd_totem_level_22"}}, value = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 30, styles = {"fs_22_w_lc_2d0_001_nr", "fs_22_w_lc_2d0_001_sclw"}}}}
+  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {layer = "team02_02_skill_detail_info", size = {880, 338}, plate = "_sp_win_base01", body = 10}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 147025409}, {test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, fallback = {card = "team00_30_aura_mixi_max_detail_info", fill = "UpdateMixiMaxDetailInfo", cards = {{test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info"}, {test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info"}, {test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info"}, {test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info"}, {test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info"}, {test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info"}, {test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}, effects = {layer = "victoryroaddeluxe_awakening_effects", test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", title_page = "_pos_page01", title_row = {-440, -12}, title_height = 40, width = 576, gap = 16, pad = {20, 12}, percent = "VictoryRoadDeluxe.AwakeningEffectPercent", seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds", separator = " · ", colours = {good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]"}, kinds = {"shoot", "dribble", "block", "catch"}, stats = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, rows = {{trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position"}, {trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat"}, {trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element"}, {trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element"}, {trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18"}, {trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28"}, {trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34"}}, lines = {layers = {"victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2", "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4", "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6", "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8", "victoryroaddeluxe_awakening_effect_row_9"}, pages = {"_pos_page02", "_pos_page03"}, left = -440, line = 34, node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 30, gap = 8, margin = 12, min_scale = 0.5, text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, style = "fs_22_w_lc_2d0_001", common = "#/menu/200_icon/15_icon_common/icon_common.g4tx", position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", elements = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}, positions = {"icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"}}, furor = {option = "VictoryRoadDeluxe.furor", mod = "VictoryRoadDeluxe", aura = "furor_awakenings.save_aura", value = "furor_awakenings.save_furor", text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave", buff = "icon_teambuff38"}}}
   local C = {
     VISIBLE = 711242136,               -- (layer, instance, on)
     TEXT = 1083631230,               -- (layer, text node, string, instance)
@@ -2769,21 +3074,20 @@ end
 -- ===== EVT victoryroaddeluxe_totem_cells END =====
 
 -- ===== EVT victoryroaddeluxe_level_box BEGIN =====
--- ability_list_menu: the level row under the plain move card on the «Habilidades» move tabs (owner 2026-12-07: «5
--- slots abajo que sean Nivel 1 y texto abajo…»; then the approved mockup: one row of 5 equal rectangles under the card,
--- the card at its normal size and place). One rectangle per level of the focused move, lowest first: on top the level's
--- logo, the game's own evolution mark of that grade as the move lists draw it (AppendEvoCodeToSkillName of the move's
--- growth type; «Nivel n» for a move whose growth type has none), centred under it what that level gives the move, read
--- from CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS (Features/TechniqueRules hissatsu_levels.lua: the recast growth of
--- each grade and the evolution cut-in from its grade on), and at the bottom the own icon of the item that gives that
--- level (owner 2026-12-07: the last grade's item, «Cuaderno de evolución definitiva», on the last grade, the raise item
--- «Mejora de supertécnica» on the others; CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEMS, [levels.icon]). The row runs
--- from [levels] left_gap px right of the narrow list ([layout]) to the card's right edge, its top where the move
--- panel puts it (skill_panel.lua: under the card, its picture and its passive band). A move without levels (talents,
--- auras, skills) has no row. Geometry in [levels] (keshin_skill_model.toml).
+-- ability_list_menu: the level row at the bottom of the plain move card's panel on the «Habilidades» move tabs (owner
+-- 2026-12-08, approved mockup: 5 cells of equal width across the card). One rectangle per level of the focused move,
+-- lowest first: on top the level's logo, the game's own evolution mark of that grade as the move lists draw it
+-- (AppendEvoCodeToSkillName of the move's growth type; «Nivel n» for a move whose growth type has none), centred under
+-- it what that level gives the move, read from CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS (Features/TechniqueRules
+-- hissatsu_levels.lua: the recast growth of each grade and the evolution cut-in from its grade on), and at its bottom,
+-- inside it, the own icon of the item that gives that level (the last grade's item, «Cuaderno de evolución definitiva»,
+-- on the last grade, the raise item «Mejora de supertécnica» on the others) and how many of it the level-up takes (the
+-- `item` and `cost` of CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS: what the skill board spends; [levels.icon]).
+-- The move panel (skill_panel.lua) gives the row its box: its left, its top and its width. A move without levels
+-- (talents, auras, skills) has no row. Geometry in [levels] (keshin_skill_model.toml).
 -- Where a player is known (the skill board's move pickers, VictoryRoadDeluxe.board_pick) the rectangle of that player's
--- grade of the move gets a border ([levels.mark]: the plain atlas' white frame on a copy's buff icon quad); in the plain
--- «Habilidades» list (no player) no rectangle has one.
+-- grade of the move gets a gold outline ([levels.mark]: the plain atlas' white frame on a copy's buff icon quad,
+-- tinted); in the plain «Habilidades» list (no player) no rectangle has one.
 -- Each rectangle is a copy of the box's card with its plate (victoryroaddeluxe_level_cell_1.._5, the border
 -- victoryroaddeluxe_level_mark; Keshin/Menus/passive_box.toml, opened with keshin_passive_box.open_copy), all on the
 -- cards' anchor, so they follow the card. A text node keeps its layout place and draws centred on its layout box, so
@@ -2796,22 +3100,21 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.level_box = VictoryRoadDeluxe.level_box or {}
 do
   local L = VictoryRoadDeluxe.level_box
-  local G = {cells = {"victoryroaddeluxe_level_cell_1", "victoryroaddeluxe_level_cell_2", "victoryroaddeluxe_level_cell_3", "victoryroaddeluxe_level_cell_4", "victoryroaddeluxe_level_cell_5"}, label = "VictoryRoadDeluxe.MoveLevelRow", left_gap = 24, cell_gap = 10, height = 160, pad = 4, logo_top = 14, line_gap = 0, logo_node = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 34}, logo_styles = {"fs_28_w_cc_2d0_001", "fs_22_w_cc_2d0_001"}, value_node = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, value_fit = {lines = 3, ellipsis = "…", styles = {{style = "fs_22_w_cc_2d0_001_nr", line = 28}}}, icon = {mesh = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 32, gap = 2}, mark = {layer = "victoryroaddeluxe_level_mark", page = "_pos_page02", node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", atlas = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", sprite = "vrfw_plain_frame", border = 6}}
+  local G = {cells = {"victoryroaddeluxe_level_cell_1", "victoryroaddeluxe_level_cell_2", "victoryroaddeluxe_level_cell_3", "victoryroaddeluxe_level_cell_4", "victoryroaddeluxe_level_cell_5"}, label = "VictoryRoadDeluxe.MoveLevelRow", left_gap = 24, cell_gap = 10, height = 180, pad = 6, logo_top = 12, line_gap = 0, logo_node = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 34}, logo_styles = {"fs_28_w_cc_2d0_001", "fs_22_w_cc_2d0_001"}, value_node = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, value_fit = {lines = 3, ellipsis = "…", styles = {{style = "fs_22_w_cc_2d0_001_nr", line = 28}}}, icon = {mesh = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 32, gap = 4, bottom = 10, count_gap = 6, count = {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}}, count_style = "fs_24_w_lc_2d0_001"}, mark = {layer = "victoryroaddeluxe_level_mark", page = "_pos_page02", node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", atlas = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", sprite = "vrfw_plain_frame", tint = "victoryroaddeluxe_skill_band_tint", colour = {1.0, 0.8, 0.2}, border = 6}}
   local CELLS = {layers = {"victoryroaddeluxe_totem_cell_1", "victoryroaddeluxe_totem_cell_2", "victoryroaddeluxe_totem_cell_3", "victoryroaddeluxe_totem_cell_4", "victoryroaddeluxe_totem_cell_5", "victoryroaddeluxe_totem_cell_6"}, grid = {-440, 136, 536}, columns = 3, rows = 2, gap = 14, row_gap = 12, line_gap = 4, miss = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}, label = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, line = 34, colour = {open = "[CMODE02]", close = "[C]"}, styles = {"fs_26_w_lc_2d0_001", "fs_24_w_lc_2d0_001", "fs_22_w_lc_2d0_001_sclw"}}, level = {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}, line = 34, gap = 6, styles = {"fs_vrd_totem_level_26", "fs_vrd_totem_level_24", "fs_vrd_totem_level_22"}}, value = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 30, styles = {"fs_22_w_lc_2d0_001_nr", "fs_22_w_lc_2d0_001_sclw"}}}
-  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {size = {880, 338}}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true}, {test = "IsAuraSkillModeChange", page = 0, layer = "team00_30_aura_mode_change_detail_info", technique = true, body = false, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul", "IsAuraSkillModeChange"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}}
-  local LAYOUT = {scale = 0.66, anchor = {0, 156}, lift = 45, right = 958, strip = {scale = 1.3, pitch = 74, centre = 419, plate = {node = "_list_tab_base01", box = {-518, 38, 1036, 76}}, sort = {node = "_icon_sort01", box = {410, 16, 48, 32}}, origin = 440, odd_root = "_pos_atc_icon_odd_01", odd = {"_odd_icon_l04", "_odd_icon_l03", "_odd_icon_l02", "_odd_icon_l01", "_odd_icon_00", "_odd_icon_r01", "_odd_icon_r02", "_odd_icon_r03", "_odd_icon_r04"}, even_root = "_pos_atc_icon_even_01", even = {"_even_icon_l05", "_even_icon_l04", "_even_icon_l03", "_even_icon_l02", "_even_icon_l01", "_even_icon_r01", "_even_icon_r02", "_even_icon_r03", "_even_icon_r04", "_even_icon_r05"}}}
+  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {layer = "team02_02_skill_detail_info", size = {880, 338}, plate = "_sp_win_base01", body = 10}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 147025409}, {test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, fallback = {card = "team00_30_aura_mixi_max_detail_info", fill = "UpdateMixiMaxDetailInfo", cards = {{test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info"}, {test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info"}, {test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info"}, {test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info"}, {test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info"}, {test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info"}, {test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}, effects = {layer = "victoryroaddeluxe_awakening_effects", test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", title_page = "_pos_page01", title_row = {-440, -12}, title_height = 40, width = 576, gap = 16, pad = {20, 12}, percent = "VictoryRoadDeluxe.AwakeningEffectPercent", seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds", separator = " · ", colours = {good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]"}, kinds = {"shoot", "dribble", "block", "catch"}, stats = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, rows = {{trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position"}, {trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat"}, {trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element"}, {trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element"}, {trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18"}, {trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28"}, {trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34"}}, lines = {layers = {"victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2", "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4", "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6", "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8", "victoryroaddeluxe_awakening_effect_row_9"}, pages = {"_pos_page02", "_pos_page03"}, left = -440, line = 34, node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 30, gap = 8, margin = 12, min_scale = 0.5, text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, style = "fs_22_w_lc_2d0_001", common = "#/menu/200_icon/15_icon_common/icon_common.g4tx", position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", elements = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}, positions = {"icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"}}, furor = {option = "VictoryRoadDeluxe.furor", mod = "VictoryRoadDeluxe", aura = "furor_awakenings.save_aura", value = "furor_awakenings.save_furor", text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave", buff = "icon_teambuff38"}}}
   local C = {
     VISIBLE = 711242136,               -- (layer, instance, on)
     TEXT = 1083631230,               -- (layer, text node, string, instance)
     POS = 1389957207,                 -- (layer, x, y, z, instance)
     EFFECTS = 1167654914, -- (move) -> { count, [i] = { level, kind, value, text, shown } }
-    ITEMS = 3101832116,     -- () -> raise item, last grade item, last grade by use, ...
     USES = 390665716,             -- (chara, move) -> uses, grade, uses of the next grade
     MOVE_INFO = 2580586398,                  -- (move, field) -> known, value
   }
   local MOVE_INFO_GROWTH = 16                             -- CMND_GET_SOCCER_SKILL_INFO field: the move's growth type
   local ICON = {
     MESH = VRFW.crc32(G.icon.mesh), SLOT = VRFW.crc32(G.icon.slot), SIZE = G.icon.size, GAP = G.icon.gap,
+    COUNT_GAP = G.icon.count_gap, COUNT_STYLE = VRFW.crc32(G.icon.count_style),
     PAINT = "VictoryRoadDeluxe.level_box.icon", LOAD = "VictoryRoadDeluxe.level_box.icon_request",
   }
   local PLATE = 443104220
@@ -2819,7 +3122,7 @@ do
   local function line_of(spec)
     return { text = VRFW.crc32(spec.text), page = VRFW.crc32(spec.page), at = spec.at, box = spec.box, line = spec.line }
   end
-  local LOGO, VALUE = line_of(G.logo_node), line_of(G.value_node)
+  local LOGO, VALUE, COUNT = line_of(G.logo_node), line_of(G.value_node), line_of(G.icon.count)
   local CELL_LAYERS = {}
   for i, name in ipairs(G.cells) do
     CELL_LAYERS[i] = VRFW.crc32(name)
@@ -2827,78 +3130,79 @@ do
   local MARK = {
     LAYER = VRFW.crc32(G.mark.layer), PAGE = VRFW.crc32(G.mark.page), NODE = VRFW.crc32(G.mark.node),
     SLOT = VRFW.crc32(G.mark.slot), ATLAS_PATH = G.mark.atlas, ATLAS = VRFW.crc32(G.mark.atlas),
-    SPRITE = VRFW.crc32(G.mark.sprite), BORDER = G.mark.border,
+    SPRITE = VRFW.crc32(G.mark.sprite), BORDER = G.mark.border, TINT = VRFW.crc32(G.mark.tint), COLOUR = G.mark.colour,
   }
-  -- the row's left on the anchor (layout px, y up; the anchor is the card's centre, [card] centre in screen px):
-  -- left_gap px right of the narrow list's right edge
-  local ROW_LEFT = LAYOUT.anchor[1] + LAYOUT.right * LAYOUT.scale + G.left_gap - CARD.centre[1]
-  -- a rectangle's width: the row (to the plain card's right edge) less the gaps, over the rectangles
-  local WIDTH = (CARD.plain.size[1] / 2 - ROW_LEFT - (#CELL_LAYERS - 1) * G.cell_gap) / #CELL_LAYERS
   -- the copy's plate top in its own px (the box card's retail plate top)
   local COPY_TOP = CARD.size[2] / 2
-  -- the item icon's top (y up from the rectangle's top): its centre on the rectangle's bottom edge, half out
-  local ICON_TOP = -(G.height - ICON.SIZE / 2)
+  -- the item icon's top (y up from the rectangle's top): inside the rectangle, its bottom `bottom` px above the edge
+  local ICON_TOP = -(G.height - G.icon.bottom - ICON.SIZE)
   -- the value lines' centre (y up from the rectangle's top): the middle of the space between the logo and the icon
   local VALUE_TOP = -(G.logo_top + LOGO.line + G.line_gap)
   local VALUE_CENTRE = (VALUE_TOP + ICON_TOP + ICON.GAP) / 2
-  local VALUE_FIT = { width = WIDTH - 2 * G.pad, lines = G.value_fit.lines, ellipsis = G.value_fit.ellipsis,
-    styles = G.value_fit.styles }
 
   local function menu(cmd, ...)
     return VRFW.host.menu_command(cmd, ...)
   end
 
-  --- The row's state on this opening: nil = not built, else { shown = rectangles shown (0 = hidden), top = the row's
-  --- top on the anchor, marked = the rectangle with the border (0 = none), raise / last_item = the raise and last grade items, last_grade = the last
-  --- grade, icons = the item each rectangle's icon was asked for, rows = the rectangles of each move read (move -> list
-  --- of { level, logo, value, item }, false when it has none) }.
+  --- The row's state on this opening: nil = not built, else { left / width = the row's left on the anchor and its
+  --- width, cell = a rectangle's width, fit = the value lines' fit, shown = rectangles shown (0 = hidden), top = the
+  --- row's top on the anchor, marked = the rectangle with the outline (0 = none), icons = the item each rectangle's icon
+  --- was asked for, rows = the rectangles of each move read (move -> list of { level, logo, value, item, cost }, false
+  --- when it has none) }.
   L.state = nil
 
   -- Rectangle i's left on the anchor.
-  local function left_of(i)
-    return ROW_LEFT + (i - 1) * (WIDTH + G.cell_gap)
+  local function left_of(state, i)
+    return state.left + (i - 1) * (state.cell + G.cell_gap)
   end
 
-  -- Puts line `line` of rectangle `layer`: its layout box's horizontal centre on the rectangle's, the box's centre at
-  -- `centre` (y up from the rectangle's top), by its page joint; returns the joint's place (x, y).
-  local function put(layer, line, centre)
-    local x, y = WIDTH / 2 - (line.at[1] + line.box[1] / 2), centre - (line.at[2] - line.box[2] / 2)
+  -- Puts line `line` of rectangle `layer` (`width` px wide): its layout box's horizontal centre on the rectangle's, the
+  -- box's centre at `centre` (y up from the rectangle's top), by its page joint; returns the joint's place (x, y).
+  local function put(layer, width, line, centre)
+    local x, y = width / 2 - (line.at[1] + line.box[1] / 2), centre - (line.at[2] - line.box[2] / 2)
     menu(VRFW.commands.NODE_POSITION, layer, 0, line.page, AXIS.X, x)
     menu(VRFW.commands.NODE_POSITION, layer, 0, line.page, AXIS.Y, y)
     return x, y
   end
 
-  -- Opens the rectangles and the border once per opening (hidden, the row's top at the anchor; place_row moves it),
-  -- each rectangle's plate and lines in place.
-  local function build()
+  -- Opens the rectangles and the outline once per opening (hidden, the row's top at the anchor; place_row moves it),
+  -- each rectangle `width` / 5 less the gaps wide from `left` on the anchor, its plate and lines in place.
+  local function build(left, width)
     if L.state ~= nil then
       return L.state
     end
     local B = VictoryRoadDeluxe.keshin_passive_box
+    local cell = (width - (#CELL_LAYERS - 1) * G.cell_gap) / #CELL_LAYERS
+    local state = { left = left, width = width, cell = cell, shown = 0, top = 0, marked = 0, icons = {}, rows = {},
+      fit = { width = cell - 2 * G.pad, lines = G.value_fit.lines, ellipsis = G.value_fit.ellipsis,
+        styles = G.value_fit.styles } }
     for i, layer in ipairs(CELL_LAYERS) do
-      B.open_copy(layer, left_of(i), -COPY_TOP, { LOGO.page, VALUE.page }, { LOGO.text, VALUE.text }, true)
+      B.open_copy(layer, left_of(state, i), -COPY_TOP, { LOGO.page, VALUE.page, COUNT.page },
+        { LOGO.text, VALUE.text, COUNT.text }, true)
       menu(VRFW.commands.NODE_POSITION, layer, 0, PLATE, AXIS.X, 0)
       menu(VRFW.commands.NODE_POSITION, layer, 0, PLATE, AXIS.Y, COPY_TOP)
-      menu(VRFW.commands.NODE_SIZE, layer, 0, PLATE, WIDTH, G.height)
+      menu(VRFW.commands.NODE_SIZE, layer, 0, PLATE, cell, G.height)
       -- the lines are placed from the rectangle's top: the layer sits COPY_TOP under it
-      local logo_x, logo_y = put(layer, LOGO, COPY_TOP - (G.logo_top + LOGO.line / 2))
-      put(layer, VALUE, COPY_TOP + VALUE_CENTRE)
-      -- the icon quad hangs on the logo's page joint: its top left (as the border's) where the icon goes, centred
+      local logo_x, logo_y = put(layer, cell, LOGO, COPY_TOP - (G.logo_top + LOGO.line / 2))
+      put(layer, cell, VALUE, COPY_TOP + VALUE_CENTRE)
+      -- the icon quad hangs on the logo's page joint: its top left (as the outline's) where the icon goes (its x per
+      -- fill, with the cost beside it: requirement)
+      state.logo_x = logo_x
       menu(VRFW.commands.NODE_VISIBLE, layer, ICON.MESH, true, 0)
-      menu(VRFW.commands.NODE_POSITION, layer, 0, ICON.MESH, AXIS.X, (WIDTH - ICON.SIZE) / 2 - logo_x)
       menu(VRFW.commands.NODE_POSITION, layer, 0, ICON.MESH, AXIS.Y, COPY_TOP + ICON_TOP - logo_y)
       menu(VRFW.commands.NODE_SIZE, layer, 0, ICON.MESH, ICON.SIZE, ICON.SIZE)
+      menu(VRFW.commands.TEXT_STYLE, layer, 0, COUNT.text, ICON.COUNT_STYLE)
+      menu(VRFW.commands.NODE_POSITION, layer, 0, COUNT.page, AXIS.Y,
+        COPY_TOP + ICON_TOP - ICON.SIZE / 2 - (COUNT.at[2] - COUNT.box[2] / 2))
     end
-    -- the border: only its page joint and its quad, the rectangle's size and the border's width more
+    -- the outline: only its page joint and its quad, the rectangle's size and the outline's width more
     B.open_copy(MARK.LAYER, 0, MARK.BORDER, { MARK.PAGE }, {}, false)
     menu(VRFW.commands.NODE_VISIBLE, MARK.LAYER, MARK.NODE, true, 0)
     menu(VRFW.commands.NODE_POSITION, MARK.LAYER, 0, MARK.NODE, AXIS.X, 0)
     menu(VRFW.commands.NODE_POSITION, MARK.LAYER, 0, MARK.NODE, AXIS.Y, 0)
-    menu(VRFW.commands.NODE_SIZE, MARK.LAYER, 0, MARK.NODE, WIDTH + 2 * MARK.BORDER, G.height + 2 * MARK.BORDER)
-    local raise, last_item, _, last_grade = VRFW.host.command(C.ITEMS)
-    L.state = { shown = 0, top = 0, marked = 0, raise = tonumber(raise) or 0, last_item = tonumber(last_item) or 0,
-      last_grade = tonumber(last_grade), icons = {}, rows = {} }
-    return L.state
+    menu(VRFW.commands.NODE_SIZE, MARK.LAYER, 0, MARK.NODE, cell + 2 * MARK.BORDER, G.height + 2 * MARK.BORDER)
+    L.state = state
+    return state
   end
 
   -- The logo of level `level` of a move of growth type `growth`: the game's evolution mark of that grade, else
@@ -2914,21 +3218,24 @@ do
     return CELLS.label.colour.open .. label .. CELLS.label.colour.close
   end
 
-  -- The rectangles of move `move`, lowest level first: { level, logo, value, item } with the level's effects one per
-  -- line and the item that gives the level (the last grade item on the last grade, else the raise item); nil when the
-  -- move has no levels.
+  -- The rectangles of move `move`, lowest level first: { level, logo, value, item, cost } with the level's effects one
+  -- per line, the item that gives the level and how many of it the level takes (the runtime's); nil when the move has
+  -- no levels.
   local function rows_of(state, move)
     local known = state.rows[move]
     if known ~= nil then
       return known or nil
     end
     local answer = VRFW.host.command(C.EFFECTS, move)
-    local by_level, levels = {}, {}
+    local by_level, levels, items, costs = {}, {}, {}, {}
     if type(answer) == "table" then
       for i = 1, tonumber(answer.count) or 0 do
         local e = answer[i]
         local level = type(e) == "table" and tonumber(e.level) or nil
         if level ~= nil then
+          if tonumber(e.item) ~= nil then
+            items[level], costs[level] = tonumber(e.item), tonumber(e.cost)
+          end
           local text = type(e.text) == "string" and e.text or ""
           if type(e.shown) == "string" and e.shown ~= "" then
             text = text ~= "" and (text .. " " .. e.shown) or e.shown
@@ -2949,31 +3256,32 @@ do
     local rows = {}
     for i = 1, math.min(#levels, #CELL_LAYERS) do
       local level = levels[i]
-      local item = level == state.last_grade and state.last_item or state.raise
       rows[i] = { level = level, logo = logo_of(level, growth), value = table.concat(by_level[level], "\n"),
-        item = item }
+        item = items[level] or 0, cost = costs[level] }
     end
     state.rows[move] = #rows > 0 and rows or false
     return #rows > 0 and rows or nil
   end
 
-  -- The plain atlas' frame on the border's quad, once the atlas is in (a menu resource, Keshin/Menus/passive_box.toml).
+  -- The plain atlas' frame on the outline's quad tinted [levels.mark] colour, once the atlas is in (a menu resource,
+  -- Keshin/Menus/passive_box.toml): the tint after the sprite, on the shown layer.
   local function paint_mark()
     VRFW.paint.texture(MARK.ATLAS_PATH, "VictoryRoadDeluxe.level_box.mark", function()
       menu(VRFW.commands.SET_SPRITE, MARK.LAYER, MARK.ATLAS, MARK.SPRITE, MARK.SLOT, 0, 0)
+      menu(VRFW.commands.MATERIAL_COLOR, MARK.LAYER, 0, MARK.TINT, MARK.COLOUR[1], MARK.COLOUR[2], MARK.COLOUR[3])
     end)
   end
 
-  -- Puts the border round rectangle `cell` (0 hides it).
+  -- Puts the outline round rectangle `cell` (0 hides it).
   local function mark(state, cell)
     if state.marked == cell then
       return
     end
+    menu(C.VISIBLE, MARK.LAYER, 0, cell > 0)
     if cell > 0 then
-      menu(C.POS, MARK.LAYER, left_of(cell) - MARK.BORDER, state.top + MARK.BORDER, 0, 0)
+      menu(C.POS, MARK.LAYER, left_of(state, cell) - MARK.BORDER, state.top + MARK.BORDER, 0, 0)
       paint_mark()
     end
-    menu(C.VISIBLE, MARK.LAYER, 0, cell > 0)
     state.marked = cell
   end
 
@@ -2984,10 +3292,10 @@ do
     end
     state.top = top
     for i, layer in ipairs(CELL_LAYERS) do
-      menu(C.POS, layer, left_of(i), top - COPY_TOP, 0, 0)
+      menu(C.POS, layer, left_of(state, i), top - COPY_TOP, 0, 0)
     end
     if state.marked > 0 then
-      menu(C.POS, MARK.LAYER, left_of(state.marked) - MARK.BORDER, top + MARK.BORDER, 0, 0)
+      menu(C.POS, MARK.LAYER, left_of(state, state.marked) - MARK.BORDER, top + MARK.BORDER, 0, 0)
     end
   end
 
@@ -3033,13 +3341,31 @@ do
     end)
   end
 
-  -- Writes rectangle `i`: its logo, its improvements centred in at most [levels.value_fit] lines, its item's icon.
+  -- Puts rectangle `i`'s requirement: its item icon and, `count_gap` px right of it, how many of it the level takes
+  -- (one or unknown: the icon alone), the two centred together in the rectangle.
+  local function requirement(state, i, cost)
+    local layer = CELL_LAYERS[i]
+    local text = cost ~= nil and cost > 1 and tostring(cost) or ""
+    local wide = 0
+    if text ~= "" then
+      wide = ICON.COUNT_GAP + (tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, COUNT.text, text))) or 0)
+      menu(C.TEXT, layer, COUNT.text, text, 0)
+    end
+    menu(VRFW.commands.TEXT_VISIBLE, layer, COUNT.text, text ~= "", 0)
+    local left = (state.cell - ICON.SIZE - wide) / 2
+    menu(VRFW.commands.NODE_POSITION, layer, 0, ICON.MESH, AXIS.X, left - state.logo_x)
+    menu(VRFW.commands.NODE_POSITION, layer, 0, COUNT.page, AXIS.X, left + ICON.SIZE + ICON.COUNT_GAP - COUNT.at[1])
+  end
+
+  -- Writes rectangle `i`: its logo, its improvements centred in at most [levels.value_fit] lines, its item's icon and
+  -- its cost.
   local function fill(state, i, row)
     local B, layer = VictoryRoadDeluxe.keshin_passive_box, CELL_LAYERS[i]
-    B.fit_style(layer, LOGO.text, row.logo, WIDTH - 2 * G.pad, G.logo_styles)
+    B.fit_style(layer, LOGO.text, row.logo, state.cell - 2 * G.pad, G.logo_styles)
     menu(C.TEXT, layer, LOGO.text, row.logo, 0)
-    B.set_lines(layer, VALUE.text, row.value, VALUE_FIT)
+    B.set_lines(layer, VALUE.text, row.value, state.fit)
     icon(state, i, row.item)
+    requirement(state, i, row.cost)
   end
 
   -- The grade of move `move` of the player the screen is for (the skill board's move picker), nil without one.
@@ -3052,22 +3378,23 @@ do
     return tonumber(grade)
   end
 
-  --- The rectangles move `move` shows (0: no row).
-  function L.count(move)
+  --- The rectangles move `move` shows (0: no row) in a row `width` px wide from `left` on the cards' anchor.
+  function L.count(move, left, width)
     if type(move) ~= "number" or move == 0 then
       return 0
     end
-    local rows = rows_of(build(), move)
+    local rows = rows_of(build(left, width), move)
     return rows ~= nil and #rows or 0
   end
 
-  --- The card shows move `move`: its level rectangles, their top at `top` on the cards' anchor (layout px, y up), the
-  --- player's level bordered, or no row.
-  function L.focus(move, top)
+  --- The card shows move `move`: its level rectangles in row `row` ({ left, top, width } on the cards' anchor, layout
+  --- px, y up), the player's level outlined, or no row.
+  function L.focus(move, row)
     if type(move) ~= "number" or move == 0 then
       return L.hide()
     end
-    local state = build()
+    local state = build(row.left, row.width)
+    local top = row.top
     local rows = rows_of(state, move)
     if rows == nil then
       show(state, 0)
@@ -3097,40 +3424,443 @@ do
 end
 -- ===== EVT victoryroaddeluxe_level_box END =====
 
+-- ===== EVT victoryroaddeluxe_skill_family BEGIN =====
+-- ability_list_menu: the move's technique families in the move panel (owner 2026-12-08, family_mockup2): under the
+-- description box, `gap` px down, a rounded box ([family] back_layer, the panel's rounded shape and palette role) with
+-- the info boxes' title row («Familia: <name>», [family] title_style) and the family's moves as the skill board's move
+-- card at the board's size ([family.cards] scale; the retail move plate filled by the retail fill,
+-- VRFW.ui_plates.move_plate.row: element band, element icon, name, AT / DF and power), as many columns and rows as the
+-- box holds, the focused move's card with its focus frame. The cards are pages: every family of the move in order;
+-- L2 / R2 turn them (input rows Keshin/Menus/family_box.toml, taken in OnFunction; not while the model viewer is open,
+-- which zooms with them). With more than one page the title shows «· page/pages» across all families and the L2 / R2
+-- key glyphs flank it ([family.glyphs]). Families: CMND_VICTORYROADDELUXE_MOVE_FAMILIES (VRFW.move_families, the
+-- [[VRFW.HissatsuFamily]] declarations the family passive rules use; the command leaves out the override moves, the rows
+-- of the override table: owner 2026-12-08); a variant with the same name shows once; a move
+-- without a family has no section.
+-- The card fill points the screen's move plate fill (personal_plate_inc SetSkillItemLayerName) at a card; the move
+-- plate puts the screen's own setting back (its detail card, set by the retail OnInit), so the screen's detail fill
+-- keeps drawing on it (owner bug 2026-12-08, train67: a fill that cleared it froze the move card).
+-- skill_panel.lua asks F.layout (the box's size and the cards a page) before the card fill and F.show / F.hide after.
+-- Event-driven: a card fill or a page key fills the cards; a move's families are read once per opening. No engine call
+-- while the chunk loads.
+VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
+VictoryRoadDeluxe.skill_family = VictoryRoadDeluxe.skill_family or {}
+do
+  local F = VictoryRoadDeluxe.skill_family
+  local G = {description_gap = 10, description = 120, gap = 10, back_layer = "victoryroaddeluxe_skill_family_back", layer = "victoryroaddeluxe_skill_family_box", role = "panel", title_page = "_pos_page01", title_row = "_pos_page_title01", title = "_text_page_title01", title_style = "fs_26_w_lc_2d0_001", title_at = {20, -12}, key = "VictoryRoadDeluxe.SkillFamilyTitle", paged_key = "VictoryRoadDeluxe.SkillFamilyTitlePaged", glyphs = {prev = {text = "_text_flavor05", page = "_pos_page05"}, next = {text = "_text_flavor02", page = "_pos_page03"}, at = {-411, -5}, box = {832, 146}, style = "fs_28_w_cc_2d0_001", room = 44, y = -30}, cards = {layer = "victoryroaddeluxe_skill_family_card", count = 8, columns = 2, scale = 1.0, visible = {503, 52}, top = 56, pad = 14, gap = 14, row_gap = 10, centre = {-9, 18.6}}, paging = {prev = "VictoryRoadDeluxe.SkillFamily.Prev", next = "VictoryRoadDeluxe.SkillFamily.Next"}}
+  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {layer = "team02_02_skill_detail_info", size = {880, 338}, plate = "_sp_win_base01", body = 10}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 147025409}, {test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, fallback = {card = "team00_30_aura_mixi_max_detail_info", fill = "UpdateMixiMaxDetailInfo", cards = {{test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info"}, {test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info"}, {test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info"}, {test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info"}, {test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info"}, {test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info"}, {test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}, effects = {layer = "victoryroaddeluxe_awakening_effects", test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", title_page = "_pos_page01", title_row = {-440, -12}, title_height = 40, width = 576, gap = 16, pad = {20, 12}, percent = "VictoryRoadDeluxe.AwakeningEffectPercent", seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds", separator = " · ", colours = {good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]"}, kinds = {"shoot", "dribble", "block", "catch"}, stats = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, rows = {{trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position"}, {trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat"}, {trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element"}, {trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element"}, {trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18"}, {trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28"}, {trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34"}}, lines = {layers = {"victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2", "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4", "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6", "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8", "victoryroaddeluxe_awakening_effect_row_9"}, pages = {"_pos_page02", "_pos_page03"}, left = -440, line = 34, node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 30, gap = 8, margin = 12, min_scale = 0.5, text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, style = "fs_22_w_lc_2d0_001", common = "#/menu/200_icon/15_icon_common/icon_common.g4tx", position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", elements = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}, positions = {"icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"}}, furor = {option = "VictoryRoadDeluxe.furor", mod = "VictoryRoadDeluxe", aura = "furor_awakenings.save_aura", value = "furor_awakenings.save_furor", text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave", buff = "icon_teambuff38"}}}
+  local C = {
+    FAMILIES = 686072031, -- (move) -> { count, [i] = { key, text, icon, count, moves } }
+    SKILL_INFO = 2580586398,        -- (move, field) -> known, value
+    VISIBLE = 711242136,               -- (layer, instance, on)
+    TEXT = 1083631230,               -- (layer, text node, string, instance)
+    POS = 1389957207,                 -- (layer, x, y, z, instance)
+    SCALE = 3778714801,             -- (layer, x, y, z, instance)
+    MESH = 3405944500,                   -- (layer, mesh, on, instance)
+    SE = 1917805374,
+    SE_PAGE = 1228648509,                               -- the retail detail page switch
+    PREV = VRFW.crc32(G.paging.prev), NEXT = VRFW.crc32(G.paging.next),
+  }
+  -- CMND_GET_SOCCER_SKILL_INFO fields: the name text, the power, the category (8 = an aura move: no power)
+  local INFO = { NAME = 4, POWER = 6, KIND = 9 }
+  local AURA_KIND = 8
+  local AXIS = { X = 0, Y = 1 }
+  -- the box: its background (a copy showing only its plate) and its title layer (a copy showing the title row on its
+  -- page joint `title_page` and the two key glyph texts on theirs)
+  local BACK_LAYER, BOX_LAYER = VRFW.crc32(G.back_layer), VRFW.crc32(G.layer)
+  local TITLE_PAGE, TITLE_ROW, TITLE = VRFW.crc32(G.title_page), VRFW.crc32(G.title_row), VRFW.crc32(G.title)
+  local GLYPHS = G.glyphs
+  local GLYPH = {
+    PREV = { TEXT = VRFW.crc32(GLYPHS.prev.text), PAGE = VRFW.crc32(GLYPHS.prev.page), KEY = VRFW.menu_keys.GLYPH_FUNCL2 },
+    NEXT = { TEXT = VRFW.crc32(GLYPHS.next.text), PAGE = VRFW.crc32(GLYPHS.next.page), KEY = VRFW.menu_keys.GLYPH_FUNCR2 },
+  }
+  local CARDS = G.cards
+  local CARD_LAYER = VRFW.crc32(CARDS.layer)
+  -- the cards' paint after the move plate's: place, scale, draw priority, focus frame and power
+  local PAINT_PLACE = "VictoryRoadDeluxe.skill_family.place"
+
+  local function menu(cmd, ...)
+    return VRFW.host.menu_command(cmd, ...)
+  end
+
+  local logger = nil
+  local function log(...)
+    logger = logger or VRFW.logger.new("VictoryRoadDeluxe skill_family")
+    logger(...)
+  end
+
+  --- The section's state on this opening: nil = not built, else { families = move -> its families ({ title, cards })
+  --- or false, layouts = move -> { per_page, columns, rows, card_w, card_h } or false, move = the move shown (nil:
+  --- hidden), page = its page (0-based), box = its box (anchor px), logged = the first card fill was logged }.
+  F.state = nil
+
+  -- Places text page `page` of the title layer so its text (`at`, `box` of [family.glyphs]) is centred on x, y.
+  local function centre_text(page, x, y)
+    menu(VRFW.commands.NODE_POSITION, BOX_LAYER, 0, page, AXIS.X, x - (GLYPHS.at[1] + GLYPHS.box[1] / 2))
+    menu(VRFW.commands.NODE_POSITION, BOX_LAYER, 0, page, AXIS.Y, y - (GLYPHS.at[2] - GLYPHS.box[2] / 2))
+  end
+
+  local function build()
+    if F.state ~= nil then
+      return F.state
+    end
+    local B = VictoryRoadDeluxe.keshin_passive_box
+    B.open_copy(BACK_LAYER, 0, 0, {}, {}, true)
+    B.open_copy(BOX_LAYER, 0, 0, { TITLE_PAGE, GLYPH.PREV.PAGE, GLYPH.NEXT.PAGE },
+      { TITLE, GLYPH.PREV.TEXT, GLYPH.NEXT.TEXT }, false)
+    menu(VRFW.commands.TEXT_STYLE, BOX_LAYER, 0, TITLE, VRFW.crc32(G.title_style))
+    for _, g in pairs(GLYPH) do
+      menu(VRFW.commands.TEXT_STYLE, BOX_LAYER, 0, g.TEXT, VRFW.crc32(GLYPHS.style))
+      local glyph = VRFW.host.command(VRFW.commands.TEXT_GET, g.KEY)
+      menu(C.TEXT, BOX_LAYER, g.TEXT, type(glyph) == "string" and glyph or "", 0)
+      menu(VRFW.commands.TEXT_VISIBLE, BOX_LAYER, g.TEXT, false, 0)
+    end
+    F.state = { families = {}, layouts = {}, move = nil, page = 0, box = nil, logged = false, glyphs = false }
+    return F.state
+  end
+
+  -- A family's title: its text, after its icon (a gaiji name or a glyph tag) when it has one.
+  local function title_of(fam)
+    local s = type(fam.text) == "string" and fam.text ~= "" and VRFW.host.text(fam.text) or ""
+    local icon = type(fam.icon) == "string" and fam.icon or ""
+    if string.sub(icon, 1, 6) == "gaiji_" then
+      s = "[$" .. icon .. "] " .. s
+    elseif string.sub(icon, 1, 2) == "[$" then
+      s = icon .. " " .. s
+    end
+    return s
+  end
+
+  -- A family's moves for its cards: one per name (a variant with the same name shows once), lowest power first; an
+  -- aura move's card shows no power.
+  local function cards_of(fam)
+    local rows, seen = {}, {}
+    for k = 1, tonumber(fam.count) or 0 do
+      local move = fam.moves[k] ~= nil and VRFW.ids.unsigned(fam.moves[k]) or nil
+      local known, name = false, nil
+      if move ~= nil then
+        known, name = VRFW.host.command(C.SKILL_INFO, move, INFO.NAME)
+      end
+      if known == true and type(name) == "number" and name ~= 0 then
+        if seen[name] == nil then
+          local _, power = VRFW.host.command(C.SKILL_INFO, move, INFO.POWER)
+          local _, kind = VRFW.host.command(C.SKILL_INFO, move, INFO.KIND)
+          local row = { move = move, power = tonumber(power) or 0, aura = kind == AURA_KIND, alt = { [move] = true } }
+          seen[name] = row
+          rows[#rows + 1] = row
+        else
+          seen[name].alt[move] = true
+        end
+      end
+    end
+    table.sort(rows, function(a, b)
+      if a.power ~= b.power then
+        return a.power < b.power
+      end
+      return a.move < b.move
+    end)
+    return rows
+  end
+
+  -- Move `move`'s families ({ title, cards }), false without one; read once per opening (an answer that is not a list,
+  -- the scripts not ready, is not kept: the next card fill asks again).
+  local function families_of(state, move)
+    local known = state.families[move]
+    if known ~= nil then
+      return known
+    end
+    local r = VRFW.host.command(C.FAMILIES, move)
+    if type(r) ~= "table" then
+      return false
+    end
+    local list = {}
+    for i = 1, tonumber(r.count) or 0 do
+      local fam = r[i]
+      if type(fam) == "table" and type(fam.moves) == "table" then
+        local cards = cards_of(fam)
+        if #cards > 0 then
+          list[#list + 1] = { title = title_of(fam), cards = cards }
+        end
+      end
+    end
+    known = #list > 0 and list or false
+    state.families[move] = known
+    return known
+  end
+
+  --- True when move `move` has a family to show.
+  function F.has(move)
+    if type(move) ~= "number" or move == 0 then
+      return false
+    end
+    return families_of(build(), move) ~= false
+  end
+
+  --- The section's layout of move `move` in a box `width` x `height` px: [family.cards] `columns` cards side by side,
+  --- `gap` px apart and `pad` px from the box's sides, at the largest scale that fits them (at most `scale`; `visible` px
+  --- each at scale 1), as many rows as fit (at most the card layer's instances); nil without a family or without room
+  --- for one row. Made once per opening and move.
+  function F.layout(move, width, height)
+    local state = build()
+    local known = state.layouts[move]
+    if known ~= nil then
+      return known or nil
+    end
+    known = false
+    if families_of(state, move) then
+      local columns = CARDS.columns
+      local room = (width - 2 * CARDS.pad - (columns - 1) * CARDS.gap) / columns
+      local scale = math.min(CARDS.scale, room / CARDS.visible[1])
+      local card_w, card_h = scale * CARDS.visible[1], scale * CARDS.visible[2]
+      local rows = math.floor((height - CARDS.top - CARDS.pad + CARDS.row_gap) / (card_h + CARDS.row_gap))
+      rows = math.min(rows, math.floor(CARDS.count / columns))
+      if scale > 0 and rows >= 1 then
+        known = { per_page = columns * rows, columns = columns, rows = rows, scale = scale, card_w = card_w,
+          card_h = card_h }
+      end
+    end
+    state.layouts[move] = known
+    return known or nil
+  end
+
+  -- Move `move`'s pages: { family index, first card index } for every page of every family, in order.
+  local function pages_of(state, move)
+    local fams, L = families_of(state, move), state.layouts[move]
+    local pages = {}
+    if not fams or not L then
+      return pages
+    end
+    for f, fam in ipairs(fams) do
+      for first = 1, #fam.cards, L.per_page do
+        pages[#pages + 1] = { family = f, first = first }
+      end
+    end
+    return pages
+  end
+
+  -- The player the screen is for (the skill board's move picker), else 0: the card fill reads his grade.
+  local function chara_of()
+    local pick = VictoryRoadDeluxe.board_pick
+    if type(pick) == "table" and (tonumber(pick.slot) or 0) ~= 0 and type(pick.chara) == "number" then
+      return pick.chara
+    end
+    return 0
+  end
+
+  -- Hides card instance `k`.
+  local function card_off(k)
+    VRFW.paint.show(CARD_LAYER, k, false)
+  end
+
+  -- the layer's instances open and close with the screen's layer group (VRFW.paint.hidden): never opened by hand
+  local function keep_open() end
+
+  -- Fills card instance `k` with `row`'s move, its visual centre at `x`, `y` (anchor px, y up), outlined when it is the
+  -- focused move: the retail fill through VRFW.ui_plates.move_plate.row pointed at the card, which puts the screen's
+  -- setting back after it (a paint of the instance: now when it is set up, else at its setup, and at every later
+  -- one); without a player the fill draws no power, so the card shows the move's own (`power`); then this paint places it and puts the
+  -- focus frame back (the fill hides it), at scale `s`. A fill refused at once logs one line per opening.
+  local function card_on(state, k, row, x, y, s, current, priority)
+    local chara = chara_of()
+    local called, ok, why = pcall(VRFW.ui_plates.move_plate.row, CARD_LAYER, k, chara, row.move, {
+      open = keep_open,
+      grade = chara == 0 and false or nil, power = chara == 0 and not row.aura and row.power or nil })
+    if not called or not ok then
+      if not state.logged then
+        state.logged = true
+        log("family card fill gave no card: chara", VRFW.ids.hex_text(chara), "move", VRFW.ids.hex_text(row.move),
+          "why", tostring(called and why or ok))
+      end
+      card_off(k)
+      return
+    end
+    if not state.logged then
+      state.logged = true
+      log("family card fill sent: chara", VRFW.ids.hex_text(chara), "move", VRFW.ids.hex_text(row.move))
+    end
+    -- screen px (y down) of the visual centre; the layer's origin is the plate's origin, `centre` px from it
+    local sx, sy = CARD.centre[1] + x, CARD.centre[2] - y
+    VRFW.paint.on(CARD_LAYER, k, PAINT_PLACE, function(layer, inst)
+      menu(C.SCALE, layer, s, s, 1, inst)
+      menu(C.POS, layer, sx - CARDS.centre[1] * s, -sy - CARDS.centre[2] * s, 0, inst)
+      if priority > 0 then
+        menu(VRFW.commands.SET_DRAW_PRIORITY, layer, inst, priority, true)
+      end
+      menu(C.MESH, layer, VRFW.ui_plates.move_plate.FOCUS, current, inst)
+    end)
+    VRFW.paint.show(CARD_LAYER, k, true)
+  end
+
+  -- Shows the L2 / R2 glyphs beside the title (`on`) or not, and puts the title after the L2 glyph while they show.
+  local function show_glyphs(state, on)
+    local box, t = state.box, G.title_at
+    local shift = on and GLYPHS.room or 0
+    menu(VRFW.commands.NODE_POSITION, BOX_LAYER, 0, TITLE_ROW, AXIS.X, t[1] + shift)
+    menu(VRFW.commands.NODE_POSITION, BOX_LAYER, 0, TITLE_ROW, AXIS.Y, t[2])
+    if on then
+      centre_text(GLYPH.PREV.PAGE, t[1] + GLYPHS.room / 2, GLYPHS.y)
+      centre_text(GLYPH.NEXT.PAGE, box.width - t[1] - GLYPHS.room / 2, GLYPHS.y)
+    end
+    if on ~= state.glyphs then
+      state.glyphs = on
+      for _, g in pairs(GLYPH) do
+        menu(VRFW.commands.TEXT_VISIBLE, BOX_LAYER, g.TEXT, on, 0)
+      end
+    end
+  end
+
+  -- Draws page `state.page` of the shown move: the title with the page count and the key glyphs when there are pages,
+  -- its cards (their columns centred in the box), the other instances off.
+  local function draw(state)
+    local move, box = state.move, state.box
+    local fams, L = families_of(state, move), state.layouts[move]
+    local pages = pages_of(state, move)
+    if not fams or not L or #pages == 0 then
+      return
+    end
+    state.page = math.max(0, math.min(state.page, #pages - 1))
+    local page = pages[state.page + 1]
+    local fam = fams[page.family]
+    local title = VRFW.text_fold.fill_template(VRFW.host.text(G.key), fam.title)
+    if #pages > 1 then
+      title = VRFW.text_fold.fill_template(VRFW.host.text(G.paged_key), title, state.page + 1, #pages)
+    end
+    menu(C.TEXT, BOX_LAYER, TITLE, title, 0)
+    show_glyphs(state, #pages > 1)
+    local priority = tonumber((menu(VRFW.commands.GET_DRAW_PRIORITY, BACK_LAYER, 0))) or 0
+    priority = priority > 0 and priority + 1 or 0
+    local cur = VRFW.ids.unsigned(move)
+    local span = L.columns * L.card_w + (L.columns - 1) * CARDS.gap
+    local left, top = box.left + (box.width - span) / 2, box.top - CARDS.top
+    for k = 0, CARDS.count - 1 do
+      local row = k < L.per_page and fam.cards[page.first + k] or nil
+      if row ~= nil then
+        local col, line = k % L.columns, math.floor(k / L.columns)
+        local x = left + col * (L.card_w + CARDS.gap) + L.card_w / 2
+        local y = top - line * (L.card_h + CARDS.row_gap) - L.card_h / 2
+        card_on(state, k, row, x, y, L.scale, row.alt[cur] == true, priority)
+      else
+        card_off(k)
+      end
+    end
+  end
+
+  -- The page of move `move` that holds its own card (its first family's), 0 when none does.
+  local function own_page(state, move)
+    local fams, L, cur = families_of(state, move), state.layouts[move], VRFW.ids.unsigned(move)
+    for i, page in ipairs(pages_of(state, move)) do
+      local cards = fams[page.family].cards
+      for k = page.first, math.min(#cards, page.first + L.per_page - 1) do
+        if cards[k].alt[cur] == true then
+          return i - 1
+        end
+      end
+    end
+    return 0
+  end
+
+  --- Shows move `move`'s section in box `box` ({ left, top, width, height }, anchor px, y up): its rounded box, title
+  --- and the page holding the move's own card; `paint_back(width, height)` paints the box's background.
+  function F.show(move, box, paint_back)
+    local state = build()
+    if not families_of(state, move) or not state.layouts[move] then
+      return F.hide()
+    end
+    if state.move ~= move then
+      state.page = own_page(state, move)
+    end
+    state.move, state.box = move, box
+    for _, layer in ipairs({ BACK_LAYER, BOX_LAYER }) do
+      menu(C.POS, layer, box.left, box.top, 0, 0)
+      menu(C.VISIBLE, layer, 0, true)
+    end
+    paint_back(box.width, box.height)
+    draw(state)
+  end
+
+  --- Hides the section (another move without a family, another tab, Back).
+  function F.hide()
+    local state = F.state
+    if state == nil or state.move == nil then
+      return
+    end
+    state.move = nil
+    menu(C.VISIBLE, BACK_LAYER, 0, false)
+    menu(C.VISIBLE, BOX_LAYER, 0, false)
+    for k = 0, CARDS.count - 1 do
+      card_off(k)
+    end
+  end
+
+  -- Turns the shown section's page by `dir` (wraps round); true when it turned.
+  local function turn(dir)
+    local state = F.state
+    if state == nil or state.move == nil then
+      return false
+    end
+    local count = #pages_of(state, state.move)
+    if count < 2 then
+      return false
+    end
+    state.page = (state.page + dir) % count
+    VRFW.host.command(C.SE, C.SE_PAGE)
+    draw(state)
+    return true
+  end
+
+  -- L2 / R2 (input rows -> OnFunction): a page back / on while the section shows pages; the model viewer, open, keeps
+  -- its keys (its menus are suspended then; asked too).
+  VRFW.host.wrap("OnFunction", function(game_function)
+    return function(id, ...)
+      if id == C.PREV or id == C.NEXT then
+        local viewer = VictoryRoadDeluxe.model_viewer
+        if not (viewer ~= nil and viewer.open ~= nil) and turn(id == C.PREV and -1 or 1) then
+          return
+        end
+      end
+      if game_function ~= nil then
+        return game_function(id, ...)
+      end
+    end
+  end)
+
+  -- a new opening builds its layers again
+  VRFW.host.wrap("OnInit", function(game_init)
+    return function(...)
+      F.state = nil
+      return game_init(...)
+    end
+  end)
+end
+-- ===== EVT victoryroaddeluxe_skill_family END =====
+
 -- ===== EVT victoryroaddeluxe_skill_panel BEGIN =====
 -- ability_list_menu: the move panel of the plain move card on the «Habilidades» move tabs and the skill board's move
--- pickers (owner 2026-12-07, approved 2-column sketch). From the top:
--- 1. The top row on the plain card's own place: on the left the move's preview picture (the preview.png of its folder,
---    CMND_VRFW_IMAGE_TECHNIQUE_PREVIEW) in a frame (the copy's dark plate under it, the plain atlas' white frame tinted
---    around it; «Sin imagen» without a picture), the preview key in its bottom-right corner while the move can be
---    previewed (the footer prompt of role [panel.glyph] role, VRFW.footer_prompts.shown_role); on the right the card's
---    own parts moved into a column ([panel.right]): the name band lower with the AT number in it, the type pill (shown
---    again after BasicQOL hides it), the TENSIÓN row and the description; the card's dark box hidden. A move of the
---    kinds [panel.frame] none_kinds (the Talents) has no frame: the column takes the whole width.
--- 2. The move's passive in a band with a purple border at full width (its buff icon and description, no name): an aura
---    move's effect row (VictoryRoadDeluxe.keshin_passive_box.passive_of), else the technique passive rules that name
---    the move (CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS, the generic buff icon).
--- 3. The level row (level_box.lua), its bottom at [card] bottom.
--- A move with a level row keeps a fixed structure: the band's slot stays without a passive. A move without one (talents,
--- skills) stacks the top row and its band only, the card going up so the stack ends at [card] bottom ([panel]: from
--- `top`, never over `min_top`).
--- The card's drawn scale and place are measured once per opening on the card itself (layer-local poses and global
--- positions of two of its joints and of the anchor's joint), so its parts are placed in its own px without a screen
--- constant. The measure runs at the frame after a card fill (VRFW.host.once): read inside the fill, the layout it
--- writes is not in yet. Until a measure holds ([panel.right.measure]), the frame goes under the card and the card stays
--- retail. Each new part is a copy of the box's card (Keshin/Menus/passive_box.toml, opened with
--- keshin_passive_box.open_copy) hung on the cards' anchor, so it follows the card (card_place.lua S.set_raise moves
--- the anchor).
+-- pickers (owner 2026-12-08, option B), one box right of the narrow list ([panel]): the top row with the move's preview
+-- picture on the left (the preview.png of its folder, CMND_VRFW_IMAGE_TECHNIQUE_PREVIEW; «Sin imagen» without one,
+-- [panel.image.empty]) and the preview key in its corner while the move can be previewed (the footer prompt of role
+-- [panel.glyph] role, VRFW.footer_prompts.shown_role), on the right the plain card itself, filled by the game and
+-- scaled as one piece to its column (card_place.lua S.set_plain), with its description on a dark box
+-- ([panel.description]); under it the move's passive on one line across the box on a matte rectangle (its buff icon
+-- and description, no name: an aura move's effect row, VictoryRoadDeluxe.keshin_passive_box.passive_of, else the
+-- technique passive rules that name the move, CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS, [panel.band.rule] icon); at the
+-- bottom the level row (level_box.lua). Option C (owner 2026-12-08): the top row is the picture's height, the card's
+-- top at the picture's top and its description box down to the picture's bottom (the description kept inside it,
+-- [panel.description.fit]); the whole stack centred between [panel] top and [card] bottom (layout_of). A move without
+-- a level row (talents, skills) has no picture and its card's column is the whole box; the band's place stays.
+-- Each part but the card is a copy of the box's card (Keshin/Menus/passive_box.toml, opened with
+-- keshin_passive_box.open_copy) hung on the cards' anchor, placed in its px (the anchor stays at its retail place).
 -- Event-driven: the card fill places and fills the parts, the screen's guide call shows or hides the key, a tab focus,
--- a filter and Back hide the panel (the card's parts back at their retail place); a move's picture and passive are
--- read once per opening, a picture's atlas loaded once. No engine call while the chunk loads.
+-- a filter and Back hide the panel; a move's picture and passive are read once per opening, a picture's atlas loaded
+-- once. No engine call while the chunk loads.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.skill_panel = VictoryRoadDeluxe.skill_panel or {}
 do
   local P = VictoryRoadDeluxe.skill_panel
-  local G = {top = 112, min_top = 96, gap = 10, frame = {width = 405, aspect = {16, 9}, border = 4, layer = "victoryroaddeluxe_skill_preview_border", colour = {0.62, 0.36, 0.95}, kind_field = 9, none_kinds = {5}}, image = {layer = "victoryroaddeluxe_skill_preview", page = "_pos_page02", node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", empty = {key = "VictoryRoadDeluxe.MovePreviewNone", text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}, style = "fs_28_w_cc_2d0_001"}}, glyph = {role = "technique_preview", text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, size = {44, 36}, inset = {8, 6}, style = "fs_28_w_cc_2d0_001"}, right = {card = "team02_02_skill_detail_info", anchor = {layer = "item01_20_detail_win_attach_locator", joint = "_atc_spwin02"}, gap = 16, pad = 12, band_height = 64, root = "_pos_base01", root_parent = "team02_02_output", bands = {"_sp_base01", "_wlv_base01"}, retail_band = {525, 128}, name = {text = "_text_name01", mark = "_dmy_name01", box = {497, 36}}, flavor = {text = "_text_flavor01", mark = "_dmy_flavor01", box = {484, 168}}, at = {joint = "_pos_at01", number = "_num_at01", box = {69, 58}, label = "_gtxt_cmd_at01", label_box = {108, 24}, label_gap = 8}, pill = {mesh = "_area_base01", text = "_text_area01"}, hide = {"_sp_win_base01", "_icon_sp_area_dmy01"}, measure = {tries = 3, scale_tolerance = 0.05, margin = 24}}, band = {layer = "victoryroaddeluxe_skill_band", pages = {"_pos_page02", "_pos_page03"}, pad = 8, icon = 40, icon_base = 44, icon_gap = 12, icon_node = "_passive_teambuff_icon_dmy01", base = "_passive_teambuff_base01", text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, fit = {lines = 2, ellipsis = "…", styles = {{style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}}, rule = {icon = 0, separator = " "}, border = {layer = "victoryroaddeluxe_skill_band_border", page = "_pos_page02", node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", atlas = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", sprite = "vrfw_plain_frame", tint = "victoryroaddeluxe_skill_band_tint", colour = {0.62, 0.36, 0.95}, width = 4}}}
-  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {size = {880, 338}}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true}, {test = "IsAuraSkillModeChange", page = 0, layer = "team00_30_aura_mode_change_detail_info", technique = true, body = false, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul", "IsAuraSkillModeChange"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}}
-  local LEVELS = {cells = {"victoryroaddeluxe_level_cell_1", "victoryroaddeluxe_level_cell_2", "victoryroaddeluxe_level_cell_3", "victoryroaddeluxe_level_cell_4", "victoryroaddeluxe_level_cell_5"}, label = "VictoryRoadDeluxe.MoveLevelRow", left_gap = 24, cell_gap = 10, height = 160, pad = 4, logo_top = 14, line_gap = 0, logo_node = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 34}, logo_styles = {"fs_28_w_cc_2d0_001", "fs_22_w_cc_2d0_001"}, value_node = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, value_fit = {lines = 3, ellipsis = "…", styles = {{style = "fs_22_w_cc_2d0_001_nr", line = 28}}}, icon = {mesh = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 32, gap = 2}, mark = {layer = "victoryroaddeluxe_level_mark", page = "_pos_page02", node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", atlas = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", sprite = "vrfw_plain_frame", border = 6}}
+  local G = {top = 106, gap = 10, row_gap = 26, column_gap = 16, image = {layer = "victoryroaddeluxe_skill_preview", page = "_pos_page02", node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = {640, 360}, empty = {role = "panel", key = "VictoryRoadDeluxe.MovePreviewNone", text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}, style = "fs_28_w_cc_2d0_001"}}, glyph = {role = "technique_preview", text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, style = "fs_28_w_cc_2d0_001", inset = {32, 28}}, description = {layer = "victoryroaddeluxe_skill_description_back", role = "panel", fit = {text = "_text_flavor01", top = -5, width = 832, line = 40, pad = 12, ellipsis = "…"}}, band = {layer = "victoryroaddeluxe_skill_band", pages = {"_pos_page02", "_pos_page03"}, pad = 8, icon = 40, icon_gap = 12, icon_node = "_passive_teambuff_icon_dmy01", text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, fit = {style = "fs_22_w_lc_2d1_001", line = 28, min_scale = 0.6, ellipsis = "…"}, rule = {atlas = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", sprite = "icon_teambuff35", slot = "passive_teambuff_icon_dmy01", separator = " "}, back = {role = "band"}}, box = {node = "_fs_win_base01", slot = "sp_win_base01", tint = "victoryroaddeluxe_skill_plate_tint"}, cooldown = {layer = "victoryroaddeluxe_skill_cooldown", node = {text = "_text_flavor02", page = "_pos_page03", icon = "_text_flavor05", icon_page = "_pos_page05", at = {-411, -5}, box = {832, 146}}, style = "fs_36_w_rc_2d0_001", right = -42, centre = 36, gap = 12, icon_gap = 6, icon = "gaiji_vroad_time02", unit = "VictoryRoadDeluxe.MoveCooldownSeconds", colour = {255, 135, 0}}}
+  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {layer = "team02_02_skill_detail_info", size = {880, 338}, plate = "_sp_win_base01", body = 10}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 147025409}, {test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, fallback = {card = "team00_30_aura_mixi_max_detail_info", fill = "UpdateMixiMaxDetailInfo", cards = {{test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info"}, {test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info"}, {test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info"}, {test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info"}, {test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info"}, {test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info"}, {test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}, effects = {layer = "victoryroaddeluxe_awakening_effects", test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", title_page = "_pos_page01", title_row = {-440, -12}, title_height = 40, width = 576, gap = 16, pad = {20, 12}, percent = "VictoryRoadDeluxe.AwakeningEffectPercent", seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds", separator = " · ", colours = {good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]"}, kinds = {"shoot", "dribble", "block", "catch"}, stats = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, rows = {{trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position"}, {trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat"}, {trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element"}, {trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element"}, {trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18"}, {trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28"}, {trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34"}}, lines = {layers = {"victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2", "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4", "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6", "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8", "victoryroaddeluxe_awakening_effect_row_9"}, pages = {"_pos_page02", "_pos_page03"}, left = -440, line = 34, node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 30, gap = 8, margin = 12, min_scale = 0.5, text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, style = "fs_22_w_lc_2d0_001", common = "#/menu/200_icon/15_icon_common/icon_common.g4tx", position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", elements = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}, positions = {"icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"}}, furor = {option = "VictoryRoadDeluxe.furor", mod = "VictoryRoadDeluxe", aura = "furor_awakenings.save_aura", value = "furor_awakenings.save_furor", text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave", buff = "icon_teambuff38"}}}
+  local LEVELS = {cells = {"victoryroaddeluxe_level_cell_1", "victoryroaddeluxe_level_cell_2", "victoryroaddeluxe_level_cell_3", "victoryroaddeluxe_level_cell_4", "victoryroaddeluxe_level_cell_5"}, label = "VictoryRoadDeluxe.MoveLevelRow", left_gap = 24, cell_gap = 10, height = 180, pad = 6, logo_top = 12, line_gap = 0, logo_node = {text = "_text_flavor01", page = "_pos_page02", at = {-285, 10}, box = {706, 100}, line = 34}, logo_styles = {"fs_28_w_cc_2d0_001", "fs_22_w_cc_2d0_001"}, value_node = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, value_fit = {lines = 3, ellipsis = "…", styles = {{style = "fs_22_w_cc_2d0_001_nr", line = 28}}}, icon = {mesh = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 32, gap = 4, bottom = 10, count_gap = 6, count = {text = "_text_flavor05", page = "_pos_page05", at = {-411, -5}, box = {832, 146}}, count_style = "fs_24_w_lc_2d0_001"}, mark = {layer = "victoryroaddeluxe_level_mark", page = "_pos_page02", node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", atlas = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", sprite = "vrfw_plain_frame", tint = "victoryroaddeluxe_skill_band_tint", colour = {1.0, 0.8, 0.2}, border = 6}}
+  local FAMILY_G = {description_gap = 10, description = 120, gap = 10, back_layer = "victoryroaddeluxe_skill_family_back", layer = "victoryroaddeluxe_skill_family_box", role = "panel", title_page = "_pos_page01", title_row = "_pos_page_title01", title = "_text_page_title01", title_style = "fs_26_w_lc_2d0_001", title_at = {20, -12}, key = "VictoryRoadDeluxe.SkillFamilyTitle", paged_key = "VictoryRoadDeluxe.SkillFamilyTitlePaged", glyphs = {prev = {text = "_text_flavor05", page = "_pos_page05"}, next = {text = "_text_flavor02", page = "_pos_page03"}, at = {-411, -5}, box = {832, 146}, style = "fs_28_w_cc_2d0_001", room = 44, y = -30}, cards = {layer = "victoryroaddeluxe_skill_family_card", count = 8, columns = 2, scale = 1.0, visible = {503, 52}, top = 56, pad = 14, gap = 14, row_gap = 10, centre = {-9, 18.6}}, paging = {prev = "VictoryRoadDeluxe.SkillFamily.Prev", next = "VictoryRoadDeluxe.SkillFamily.Next"}}
   local C = {
     LIST = 571205469,
     TAB_ITEM = 4044286600,
@@ -3139,350 +3869,177 @@ do
     POS = 1389957207,                 -- (layer, x, y, z, instance)
     PREVIEW = 6313850,    -- (move) -> atlas path, atlas crc, sprite crc
     RULES = 2015251679, -- (move) -> { count, [i] = sentence }
-    POSE = 2373227714,                      -- (layer, instance, node) -> x, y, z, found (layer-local, y up)
-    GLOBAL = 499270986,         -- (layer, instance, node) -> x, y (screen px, y up)
-    SKILL_INFO = 2580586398,        -- (move, field) -> known, value
   }
-  local PLATE = 443104220
   local AXIS = { X = 0, Y = 1 }
-  local PAINT = { IMAGE = "VictoryRoadDeluxe.skill_panel.image", BORDER = "VictoryRoadDeluxe.skill_panel.border",
-    FRAME = "VictoryRoadDeluxe.skill_panel.frame" }
+  local PAINT = { IMAGE = "VictoryRoadDeluxe.skill_panel.image", BACK = "VictoryRoadDeluxe.skill_panel.back",
+    DESCRIPTION = "VictoryRoadDeluxe.skill_panel.description", EMPTY = "VictoryRoadDeluxe.skill_panel.empty",
+    FAMILY = "VictoryRoadDeluxe.skill_panel.family" }
   local CARD_W, CARD_H = CARD.plain.size[1], CARD.plain.size[2]
-  -- the plain card's retail top (screen px, y down)
-  local RETAIL_TOP = CARD.centre[2] - CARD_H / 2
-  -- the top row's top and left edge on the anchor (layout px, y up; the anchor joint at the plate's centre)
-  local ROW_TOP, ROW_LEFT = CARD_H / 2, -CARD_W / 2
-  -- the frame ([panel.frame]): the picture inside it at its aspect, the border around it
-  local F = G.frame
-  local IMAGE_W = F.width - 2 * F.border
-  local IMAGE_H = math.floor(IMAGE_W * F.aspect[2] / F.aspect[1] + 0.5)
-  local FRAME_H = IMAGE_H + 2 * F.border
-  -- the move kinds without a frame ([panel.frame] none_kinds: the Talents)
-  local NO_FRAME = {}
-  for _, kind in ipairs(F.none_kinds) do
-    NO_FRAME[kind] = true
-  end
   local IMAGE = { LAYER = VRFW.crc32(G.image.layer), PAGE = VRFW.crc32(G.image.page), NODE = VRFW.crc32(G.image.node),
-    SLOT = VRFW.crc32(G.image.slot) }
+    SLOT = VRFW.crc32(G.image.slot), W = G.image.size[1], H = G.image.size[2] }
   local EMPTY = { TEXT = VRFW.crc32(G.image.empty.text), PAGE = VRFW.crc32(G.image.empty.page),
     STYLE = VRFW.crc32(G.image.empty.style) }
   local GLYPH = { TEXT = VRFW.crc32(G.glyph.text), PAGE = VRFW.crc32(G.glyph.page), STYLE = VRFW.crc32(G.glyph.style) }
-  local BAND = { LAYER = VRFW.crc32(G.band.layer), ICON = VRFW.crc32(G.band.icon_node), BASE = VRFW.crc32(G.band.base),
+  local BAND = { LAYER = VRFW.crc32(G.band.layer), ICON = VRFW.crc32(G.band.icon_node),
     TEXT = VRFW.crc32(G.band.text.text), TEXT_PAGE = VRFW.crc32(G.band.text.page), PAGES = {} }
   for i, page in ipairs(G.band.pages) do
     BAND.PAGES[i] = VRFW.crc32(page)
   end
-  local B_SPEC = G.band.border
-  local BORDER = { LAYER = VRFW.crc32(B_SPEC.layer), PAGE = VRFW.crc32(B_SPEC.page), NODE = VRFW.crc32(B_SPEC.node),
-    SLOT = VRFW.crc32(B_SPEC.slot), ATLAS = VRFW.crc32(B_SPEC.atlas), SPRITE = VRFW.crc32(B_SPEC.sprite),
-    TINT = VRFW.crc32(B_SPEC.tint), FRAME = VRFW.crc32(F.layer) }
-  -- the right column ([panel.right]): the card's nodes by crc, the ones measured by key
-  local R = G.right
-  local RIGHT = { CARD = VRFW.crc32(R.card), ANCHOR = VRFW.crc32(R.anchor.layer), ANCHOR_JOINT = VRFW.crc32(R.anchor.joint),
-    ROOT = VRFW.crc32(R.root), NAME = VRFW.crc32(R.name.text), FLAVOR = VRFW.crc32(R.flavor.text),
-    AT = VRFW.crc32(R.at.joint), AT_LABEL = VRFW.crc32(R.at.label), PILL_MESH = VRFW.crc32(R.pill.mesh),
-    PILL_TEXT = VRFW.crc32(R.pill.text), BANDS = {}, HIDE = {} }
-  RIGHT.POSED = { root = RIGHT.ROOT, root_parent = VRFW.crc32(R.root_parent), name = VRFW.crc32(R.name.mark),
-    flavor = VRFW.crc32(R.flavor.mark), at = RIGHT.AT, at_number = VRFW.crc32(R.at.number), at_label = RIGHT.AT_LABEL }
-  for i, node in ipairs(R.bands) do
-    RIGHT.BANDS[i] = VRFW.crc32(node)
-    RIGHT.POSED["band" .. i] = RIGHT.BANDS[i]
+  -- the panel's rounded boxes ([panel.box]): VRFW's UI palette rounded shape on a copy's plate (a nine-slice mesh,
+  -- the level cells' radius at any size), tinted its role's colour; the shape shows `MARGIN` px inside the plate
+  local BOX = { NODE = VRFW.crc32(G.box.node), SLOT = VRFW.crc32(G.box.slot), TINT = VRFW.crc32(G.box.tint),
+    ATLAS_PATH = VRFW.ui_palette.ATLAS, ATLAS = VRFW.crc32(VRFW.ui_palette.ATLAS),
+    SPRITE = VRFW.crc32(VRFW.ui_palette.ROUND), MARGIN = VRFW.ui_palette.ROUND_MARGIN }
+  -- a rounded box: its palette role, its paint owner and its layer
+  local function box(role, paint, layer)
+    return { role = role, paint = paint, LAYER = VRFW.crc32(layer) }
   end
-  for i, node in ipairs(R.hide) do
-    RIGHT.HIDE[i] = VRFW.crc32(node)
-  end
-  -- the measure's checks ([panel.right.measure]) and its frame task's owner
-  local M = R.measure
-  local MEASURE_TASK = "VictoryRoadDeluxe.skill_panel.measure"
-  -- the column's left edge on the anchor: after the frame's width and the gap, else the card's left edge
-  local COLUMN_LEFT = { [true] = ROW_LEFT + F.width + R.gap, [false] = ROW_LEFT }
-  local COLUMN_RIGHT = CARD_W / 2
-  -- the band's text: its left after the pad, the icon and the gap; its width to the right pad
-  local TEXT_LEFT = G.band.pad + G.band.icon_base + G.band.icon_gap
-  local BAND_FIT = { width = CARD_W - TEXT_LEFT - G.band.pad, lines = G.band.fit.lines, ellipsis = G.band.fit.ellipsis,
-    styles = G.band.fit.styles }
-  -- the key's centre on the picture's layer (its top left): its box `inset` px inside the picture's bottom-right corner
-  local GLYPH_X = IMAGE_W - G.glyph.inset[1] - G.glyph.size[1] / 2
-  local GLYPH_Y = -IMAGE_H + G.glyph.inset[2] + G.glyph.size[2] / 2
-  -- the band's tallest height: its icon or its most lines, and its pads
-  local BAND_MAX = 2 * G.band.pad
-  do
-    local line = 0
-    for _, style in ipairs(G.band.fit.styles) do
-      line = math.max(line, style.line)
-    end
-    BAND_MAX = BAND_MAX + math.max(G.band.icon_base, G.band.fit.lines * line)
+  -- the band's background: the band layer's own plate (one layer: the card draws its plate under its icon quad)
+  local BACK = box(G.band.back.role, PAINT.BACK, G.band.layer)
+  local DESCRIPTION = box(G.description.role, PAINT.DESCRIPTION, G.description.layer)
+  -- the «Familia» section's box (family_box.lua, [family])
+  local FAMILY_BOX = box(FAMILY_G.role, PAINT.FAMILY, FAMILY_G.back_layer)
+  -- «Sin imagen»'s place: the picture layer's plate
+  local EMPTY_BOX = box(G.image.empty.role, PAINT.EMPTY, G.image.layer)
+  -- the card's description text and its fit in the description box ([panel.description.fit])
+  local DESC_FIT = G.description.fit
+  local DESC = { CARD = VRFW.crc32(CARD.plain.layer), TEXT = VRFW.crc32(DESC_FIT.text) }
+  -- the band's icon: the team buff icon atlas and the icon quad's slot; a rule passive's sprite
+  local ICON = { ATLAS = VRFW.crc32(G.band.rule.atlas), RULE = VRFW.crc32(G.band.rule.sprite),
+    SLOT = VRFW.crc32(G.band.rule.slot) }
+  -- the band's text: its left after the pad, the icon and the gap
+  local TEXT_LEFT = G.band.pad + G.band.icon + G.band.icon_gap
+  -- the band's height: its icon or its line, and its pads
+  local BAND_HEIGHT = math.max(G.band.icon, G.band.fit.line) + 2 * G.band.pad
+  -- the key's centre on the picture's layer (its top left): [panel.glyph] inset px inside its bottom right corner
+  local GLYPH_X = IMAGE.W - G.glyph.inset[1]
+  local GLYPH_Y = -(IMAGE.H - G.glyph.inset[2])
+  -- the level row's left on the anchor (layout px; the anchor is the card's centre, [card] centre in screen px) and its
+  -- width: from [levels] left_gap px right of the narrow list's right edge to the card's right edge (read at the first
+  -- card fill: the list's layout is another chunk)
+  local function level_row()
+    local left = VictoryRoadDeluxe.aura_list_layout.right_edge() + LEVELS.left_gap - CARD.centre[1]
+    return left, CARD_W / 2 - left
   end
 
   local function menu(cmd, ...)
     return VRFW.host.menu_command(cmd, ...)
   end
 
-  local logger = nil
-  local function log(...)
-    logger = logger or VRFW.logger.new("VictoryRoadDeluxe skill_panel")
-    logger(...)
-  end
+  --- The panel's layout of each move shown on this opening: move -> { left, width (the box and the level row), levels
+  --- (its level cells, 0 = none), column (the card's column's left), scale (the card's), top, row_bottom (the top row),
+  --- description_top, description_bottom (the description box: from the card's body down to the row's bottom; beside
+  --- a picture [family] description_gap px under the body and [family] description px high, never under the
+  --- picture's bottom), family (the «Familia» box under it down to the picture's bottom: { left, top, width, height },
+  --- nil without one), band_top, levels_top } on the anchor (layout px, y up).
+  P.layouts = {}
 
-  local function guarded(why, f, ...)
-    local ok, err = pcall(f, ...)
-    if not ok then
-      log(why, "failed:", tostring(err))
+  -- The layout of move `move` (P.layouts), made once per opening and move. The stack: the top row (a move with a level
+  -- row: the picture and right of it the card's column, as high as the picture or the scaled card if taller; else the
+  -- card alone over the whole width, as high as the card), `gap`, the passive band's place, and on a move with a level
+  -- row `gap` and the level row; centred between [panel] top and [card] bottom (screen px).
+  local function layout_of(move)
+    local known = P.layouts[move]
+    if known ~= nil then
+      return known
     end
+    local left, width = level_row()
+    local levels = VictoryRoadDeluxe.level_box.count(move, left, width)
+    -- the card's column right of the picture up to the box's right edge (the card's right edge), the card scaled
+    -- down to it, never up
+    local column = levels > 0 and left + IMAGE.W + G.column_gap or left
+    local scale = math.min(1, (CARD_W / 2 - column) / CARD_W)
+    local row = scale * CARD_H
+    if levels > 0 then
+      row = math.max(IMAGE.H, row)
+    end
+    local stack = row + G.gap + BAND_HEIGHT + (levels > 0 and G.gap + LEVELS.height or 0)
+    local top = CARD.centre[2] - (G.top + (CARD.bottom - G.top - stack) / 2)
+    local band_top = top - row - G.gap
+    -- the top row lifted off the band: `row_gap` px over it instead of `gap` (owner 2026-12-08: «sube un poco la parte
+    -- de arriba para que no esté pegada a la pasiva»), the band and the level row where they were, never over [panel] top
+    top = math.min(top + G.row_gap - G.gap, CARD.centre[2] - G.top)
+    local body = top - scale * CARD_H / 2 + scale * CARD.plain.body
+    local description_top, description_bottom = body, top - row
+    local family = nil
+    if levels > 0 then
+      -- beside the picture: a short box clear of the tension row, family or not (owner 2026-12-08: «aunque no haya
+      -- familia el cuadro de descripción se tiene que recortar»), never under the picture's bottom
+      local image_bottom = top - IMAGE.H
+      description_top = body - FAMILY_G.description_gap
+      description_bottom = math.max(description_top - FAMILY_G.description, image_bottom)
+      -- a move of a technique family: [family] gap under it the «Familia» box down to the picture's bottom
+      local family_top = description_bottom - FAMILY_G.gap
+      if VictoryRoadDeluxe.skill_family.has(move) then
+        family = { left = column, top = family_top, width = CARD_W / 2 - column, height = family_top - image_bottom }
+        if VictoryRoadDeluxe.skill_family.layout(move, family.width, family.height) == nil then
+          family = nil
+        end
+      end
+    end
+    known = { left = left, width = width, levels = levels, column = column, scale = scale, top = top,
+      row_bottom = top - row, description_top = description_top, description_bottom = description_bottom,
+      family = family, band_top = band_top,
+      levels_top = band_top - BAND_HEIGHT - G.gap }
+    P.layouts[move] = known
+    return known
   end
 
   --- The panel's state on this opening: nil = not built, else { move = the move shown (nil: hidden), image = the move
-  --- whose picture shows (nil: none), place = the frame shows, empty = it shows «Sin imagen», band = the band shows,
-  --- glyph = the key shows, map = the card's measure (nil: not measured yet), measuring = a measure waits for the next
-  --- frame, tries = measures run on this opening, column = where the card's parts are
-  --- (false: retail, "frame": beside the frame, "wide": the whole width), row_bottom = the top row's bottom on the
-  --- anchor, framed = move -> it shows the frame, pictures = move -> { path, atlas, sprite } or false, passives = move
-  --- -> passive or false }.
+  --- whose picture shows (nil: none), place = the picture's place shows, empty = it shows «Sin imagen», band = the
+  --- band shows, glyph = the key shows, pictures = move -> { path, atlas, sprite } or false, passives = move -> passive
+  --- or false }.
   P.state = nil
 
-  -- Opens the picture, the frame, the band and its border once per opening (hidden).
+  -- Puts rounded box `q`'s plate round a `width` x `height` box whose top left is its layer's origin (the shape's
+  -- margin outside it), then its shape and its role's tint once the atlas is in (on the shown layer: a layer tinted
+  -- while hidden drew white). Read when shown (a fill), never per frame.
+  local function paint_box(q, width, height)
+    menu(VRFW.commands.NODE_POSITION, q.LAYER, 0, BOX.NODE, AXIS.X, -BOX.MARGIN)
+    menu(VRFW.commands.NODE_POSITION, q.LAYER, 0, BOX.NODE, AXIS.Y, BOX.MARGIN)
+    menu(VRFW.commands.NODE_SIZE, q.LAYER, 0, BOX.NODE, width + 2 * BOX.MARGIN, height + 2 * BOX.MARGIN)
+    local r, g, b = VRFW.ui_palette.rgb(q.role)
+    VRFW.paint.texture(BOX.ATLAS_PATH, q.paint, function()
+      menu(VRFW.commands.SET_SPRITE, q.LAYER, BOX.ATLAS, BOX.SPRITE, BOX.SLOT, 0, 0)
+      if r ~= nil then
+        menu(VRFW.commands.MATERIAL_COLOR, q.LAYER, 0, BOX.TINT, r, g, b)
+      end
+    end)
+  end
+
+  -- Opens the picture, the description box, the band and its background once per opening (hidden).
   local function build()
     if P.state ~= nil then
       return P.state
     end
     local B = VictoryRoadDeluxe.keshin_passive_box
-    -- the picture on the copy's dark plate (the frame's backdrop), «Sin imagen» and the key on it
-    B.open_copy(IMAGE.LAYER, 0, 0, { IMAGE.PAGE, GLYPH.PAGE, EMPTY.PAGE }, { GLYPH.TEXT, EMPTY.TEXT }, true)
+    B.open_copy(IMAGE.LAYER, 0, 0, { IMAGE.PAGE, GLYPH.PAGE, EMPTY.PAGE }, { GLYPH.TEXT, EMPTY.TEXT }, false)
+    -- «Sin imagen» centred on the picture's place (its rounded box painted when shown, show_empty)
     local e = G.image.empty
-    menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, PLATE, AXIS.X, 0)
-    menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, PLATE, AXIS.Y, 0)
-    menu(VRFW.commands.NODE_SIZE, IMAGE.LAYER, 0, PLATE, IMAGE_W, IMAGE_H)
     menu(VRFW.commands.TEXT_STYLE, IMAGE.LAYER, 0, EMPTY.TEXT, EMPTY.STYLE)
     menu(C.TEXT, IMAGE.LAYER, EMPTY.TEXT, VRFW.host.text(e.key), 0)
-    menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, EMPTY.PAGE, AXIS.X, IMAGE_W / 2 - (e.at[1] + e.box[1] / 2))
-    menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, EMPTY.PAGE, AXIS.Y, -IMAGE_H / 2 - (e.at[2] - e.box[2] / 2))
+    menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, EMPTY.PAGE, AXIS.X, IMAGE.W / 2 - (e.at[1] + e.box[1] / 2))
+    menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, EMPTY.PAGE, AXIS.Y, -IMAGE.H / 2 - (e.at[2] - e.box[2] / 2))
     menu(VRFW.commands.TEXT_VISIBLE, IMAGE.LAYER, EMPTY.TEXT, false, 0)
     menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, IMAGE.NODE, AXIS.X, 0)
     menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, IMAGE.NODE, AXIS.Y, 0)
-    menu(VRFW.commands.NODE_SIZE, IMAGE.LAYER, 0, IMAGE.NODE, IMAGE_W, IMAGE_H)
+    menu(VRFW.commands.NODE_SIZE, IMAGE.LAYER, 0, IMAGE.NODE, IMAGE.W, IMAGE.H)
     menu(VRFW.commands.TEXT_STYLE, IMAGE.LAYER, 0, GLYPH.TEXT, GLYPH.STYLE)
     local g = G.glyph
     menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, GLYPH.PAGE, AXIS.X, GLYPH_X - (g.at[1] + g.box[1] / 2))
     menu(VRFW.commands.NODE_POSITION, IMAGE.LAYER, 0, GLYPH.PAGE, AXIS.Y, GLYPH_Y - (g.at[2] - g.box[2] / 2))
     menu(VRFW.commands.TEXT_VISIBLE, IMAGE.LAYER, GLYPH.TEXT, false, 0)
-    -- the borders (the band's, the frame's): only their page joint and their quad (tinted when shown, show_border)
-    for _, layer in ipairs({ BORDER.LAYER, BORDER.FRAME }) do
-      B.open_copy(layer, 0, 0, { BORDER.PAGE }, {}, false)
-      menu(VRFW.commands.NODE_VISIBLE, layer, BORDER.NODE, true, 0)
-      menu(VRFW.commands.NODE_POSITION, layer, 0, BORDER.NODE, AXIS.X, 0)
-      menu(VRFW.commands.NODE_POSITION, layer, 0, BORDER.NODE, AXIS.Y, 0)
-    end
-    menu(VRFW.commands.NODE_SIZE, BORDER.FRAME, 0, BORDER.NODE, F.width, FRAME_H)
+    -- the description box: only the copy's plate (its rounded box, placed when shown)
+    B.open_copy(DESCRIPTION.LAYER, 0, 0, {}, {}, true)
+    -- the band: its plate is its rounded background (placed when shown), the icon over it in the middle of its height
     B.open_copy(BAND.LAYER, 0, 0, BAND.PAGES, { BAND.TEXT }, true)
-    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, PLATE, AXIS.X, 0)
-    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, PLATE, AXIS.Y, 0)
-    for node, side in pairs({ [BAND.BASE] = G.band.icon_base, [BAND.ICON] = G.band.icon }) do
-      menu(VRFW.commands.NODE_VISIBLE, BAND.LAYER, node, true, 0)
-      menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, node, side, side)
-      menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, node, AXIS.X, G.band.pad + (G.band.icon_base - side) / 2)
-    end
-    P.state = { move = nil, image = nil, place = false, empty = false, band = false, glyph = false, map = nil,
-      measuring = false, tries = 0, column = false, row_bottom = nil, framed = {}, pictures = {}, passives = {} }
+    menu(VRFW.commands.NODE_VISIBLE, BAND.LAYER, BAND.ICON, true, 0)
+    menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, BAND.ICON, G.band.icon, G.band.icon)
+    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.ICON, AXIS.X, G.band.pad)
+    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.ICON, AXIS.Y, -(BAND_HEIGHT - G.band.icon) / 2)
+    P.state = { move = nil, image = nil, place = false, empty = false, band = false, glyph = false, pictures = {},
+      passives = {} }
     return P.state
-  end
-
-  -- The card's node `node` place in the card layer (px, y up), nil when the card does not answer.
-  local function pose(node)
-    local x, y, _, found = menu(C.POSE, RIGHT.CARD, 0, node)
-    if found == false or type(x) ~= "number" or type(y) ~= "number" then
-      return nil
-    end
-    return { x, y }
-  end
-
-  local function global(layer, node)
-    local x, y = menu(C.GLOBAL, layer, 0, node)
-    if type(x) ~= "number" or type(y) ~= "number" then
-      return nil
-    end
-    return { x, y }
-  end
-
-  -- anchor px -> card px and back (map `m`)
-  local function to_card(m, x, y)
-    return (x - m.ox) / m.scale, (y - m.oy) / m.scale
-  end
-
-  local function to_anchor(m, x, y)
-    return m.ox + m.scale * x, m.oy + m.scale * y
-  end
-
-  local function point(v)
-    return v == nil and "none" or string.format("%.1f, %.1f", v[1], v[2])
-  end
-
-  -- The card's scale read on one axis: global distance `global_d` over layer-local distance `pose_d` (nil when the
-  -- two marks are less than 1 px apart on it).
-  local function axis_scale(global_d, pose_d)
-    return math.abs(pose_d) >= 1 and global_d / pose_d or nil
-  end
-
-  -- Measures the card at its retail layout: { scale = screen px per card px, ox, oy = the card layer's origin on the
-  -- anchor (anchor px), pose = retail layer-local place by [panel.right] key }, or nil and why not
-  -- ([panel.right.measure] checks). Logs the values it read.
-  local function measure()
-    local poses = {}
-    for key, node in pairs(RIGHT.POSED) do
-      poses[key] = pose(node)
-      if poses[key] == nil then
-        return nil, "no pose of " .. key
-      end
-    end
-    local a, r, n = global(RIGHT.ANCHOR, RIGHT.ANCHOR_JOINT), global(RIGHT.CARD, RIGHT.ROOT),
-      global(RIGHT.CARD, RIGHT.POSED.name)
-    log(string.format("skill panel measure: anchor global %s (the plain card's centre: %.1f, %.1f with the raise "
-      .. "%.1f), root global %s pose %s, name global %s pose %s", point(a), CARD.centre[1], -CARD.centre[2]
-      + VictoryRoadDeluxe.skill_card.raise(), VictoryRoadDeluxe.skill_card.raise(), point(r), point(poses.root),
-      point(n), point(poses.name)))
-    if a == nil or r == nil or n == nil then
-      return nil, "no global position"
-    end
-    local dx, dy = poses.name[1] - poses.root[1], poses.name[2] - poses.root[2]
-    local sx, sy = axis_scale(n[1] - r[1], dx), axis_scale(n[2] - r[2], dy)
-    local scale = (sx ~= nil and (sy == nil or math.abs(dx) >= math.abs(dy))) and sx or sy
-    if scale == nil or not (scale > 0) then
-      return nil, string.format("no scale (x %s, y %s)", tostring(sx), tostring(sy))
-    end
-    if sx ~= nil and sy ~= nil and math.abs(sx - sy) > M.scale_tolerance * math.max(math.abs(sx), math.abs(sy)) then
-      return nil, string.format("the scale on x (%.3f) and on y (%.3f) differ", sx, sy)
-    end
-    local m = { scale = scale, ox = r[1] - scale * poses.root[1] - a[1], oy = r[2] - scale * poses.root[2] - a[2],
-      pose = poses }
-    for _, key in ipairs({ "root", "name" }) do
-      local x, y = to_anchor(m, poses[key][1], poses[key][2])
-      if math.abs(x) > CARD_W / 2 + M.margin or math.abs(y) > CARD_H / 2 + M.margin then
-        return nil, string.format("the card's %s maps to %.1f, %.1f on the anchor, off the plain card", key, x, y)
-      end
-    end
-    log(string.format("skill panel measure: scale %.3f, the card layer's origin at %.1f, %.1f on the anchor", scale,
-      m.ox, m.oy))
-    return m
-  end
-
-  -- Measures the card at the next frame, once per call, at most [panel.right.measure] tries per opening; when the
-  -- measure holds and a move still shows, lays the panel out again with the card's parts in the column.
-  local function measure_next_frame(state)
-    if state.map ~= nil or state.measuring or state.tries >= M.tries then
-      return
-    end
-    state.measuring = true
-    local ok, why = VRFW.host.once(MEASURE_TASK, function()
-      state.measuring = false
-      if P.state ~= state or state.map ~= nil then
-        return
-      end
-      state.tries = state.tries + 1
-      local m, failed = measure()
-      if m == nil then
-        log("skill panel measure " .. state.tries .. " of " .. M.tries .. " failed (" .. tostring(failed)
-          .. "): the frame stays under the card")
-        return
-      end
-      state.map = m
-      if state.move ~= nil then
-        guarded("measured card fill", P.focus, state.move)
-      end
-    end)
-    if not ok then
-      state.measuring = false
-      state.tries = M.tries
-      log("skill panel measure not scheduled (" .. tostring(why) .. "): the frame stays under the card")
-    end
-  end
-
-  local function place(node, x, y)
-    menu(VRFW.commands.NODE_POSITION, RIGHT.CARD, 0, node, AXIS.X, x)
-    menu(VRFW.commands.NODE_POSITION, RIGHT.CARD, 0, node, AXIS.Y, y)
-  end
-
-  -- Moves the card's parts into the right column beside the frame (`framed`) or over the whole width (once per opening
-  -- and place) and answers the top row's bottom on the anchor.
-  local function column_on(state, framed)
-    local m, mode = state.map, framed and "frame" or "wide"
-    if state.column == mode then
-      return state.row_bottom
-    end
-    state.column = mode
-    local p, s, top, bh = m.pose, m.scale, ROW_TOP, R.band_height
-    local left = COLUMN_LEFT[framed]
-    -- the texts with the root: the name's top-left `pad` px into the band, centred in it
-    local nx, ny = to_card(m, left + R.pad, top - (bh - R.name.box[2] * s) / 2)
-    local dx, dy = nx - p.name[1], ny - p.name[2]
-    local root = { p.root[1] + dx, p.root[2] + dy }
-    place(RIGHT.ROOT, root[1] - p.root_parent[1], root[2] - p.root_parent[2])
-    -- the band at the column's top-left, as wide as the column, `band_height` px high
-    local bx, by = to_card(m, left, top)
-    for _, band in ipairs(RIGHT.BANDS) do
-      place(band, bx - root[1], by - root[2])
-      menu(VRFW.commands.NODE_SIZE, RIGHT.CARD, 0, band, (COLUMN_RIGHT - left) / s, bh / s)
-    end
-    -- the AT number right-aligned `pad` px inside the band's right end, centred in it; the label left of it
-    local at = R.at
-    local ax, ay = to_card(m, COLUMN_RIGHT - R.pad, top - (bh - at.box[2] * s) / 2)
-    local num = { p.at_number[1] - p.at[1], p.at_number[2] - p.at[2] }
-    place(RIGHT.AT, ax - num[1] - root[1], ay - num[2] - root[2])
-    place(RIGHT.AT_LABEL, num[1] - at.box[1] - at.label_gap - at.label_box[1],
-      num[2] - (at.box[2] - at.label_box[2]) / 2)
-    -- the name's box up to the label, the description's box up to the column's right pad
-    local name_w = ax - at.box[1] - at.label_gap - at.label_box[1] - at.label_gap - nx
-    menu(VRFW.commands.NODE_SIZE, RIGHT.CARD, 0, RIGHT.NAME, math.max(name_w, 0), R.name.box[2])
-    local fx, fy = to_anchor(m, p.flavor[1] + dx, p.flavor[2] + dy)
-    menu(VRFW.commands.NODE_SIZE, RIGHT.CARD, 0, RIGHT.FLAVOR, math.max((COLUMN_RIGHT - R.pad - fx) / s, 0),
-      R.flavor.box[2])
-    state.row_bottom = fy - R.flavor.box[2] * s
-    if framed then
-      state.row_bottom = math.min(top - FRAME_H, state.row_bottom)
-    end
-    return state.row_bottom
-  end
-
-  -- Puts the card's parts back at their retail place and size, its hidden meshes shown again.
-  local function column_off(state)
-    if not state.column then
-      return
-    end
-    state.column = false
-    local p = state.map.pose
-    place(RIGHT.ROOT, p.root[1] - p.root_parent[1], p.root[2] - p.root_parent[2])
-    for i, band in ipairs(RIGHT.BANDS) do
-      local b = p["band" .. i]
-      place(band, b[1] - p.root[1], b[2] - p.root[2])
-      menu(VRFW.commands.NODE_SIZE, RIGHT.CARD, 0, band, R.retail_band[1], R.retail_band[2])
-    end
-    place(RIGHT.AT, p.at[1] - p.root[1], p.at[2] - p.root[2])
-    place(RIGHT.AT_LABEL, p.at_label[1] - p.at[1], p.at_label[2] - p.at[2])
-    menu(VRFW.commands.NODE_SIZE, RIGHT.CARD, 0, RIGHT.NAME, R.name.box[1], R.name.box[2])
-    menu(VRFW.commands.NODE_SIZE, RIGHT.CARD, 0, RIGHT.FLAVOR, R.flavor.box[1], R.flavor.box[2])
-    for _, mesh in ipairs(RIGHT.HIDE) do
-      menu(VRFW.commands.SET_MESH_VISIBLE, RIGHT.CARD, mesh, true, 0)
-    end
-  end
-
-  -- After each card fill while the parts are in the column: the dark box and the type icon hidden, the type pill shown
-  -- (the fill and BasicQOL's pill graft set them).
-  local function column_look()
-    for _, mesh in ipairs(RIGHT.HIDE) do
-      menu(VRFW.commands.SET_MESH_VISIBLE, RIGHT.CARD, mesh, false, 0)
-    end
-    menu(VRFW.commands.SET_MESH_VISIBLE, RIGHT.CARD, RIGHT.PILL_MESH, true, 0)
-    menu(VRFW.commands.TEXT_VISIBLE, RIGHT.CARD, RIGHT.PILL_TEXT, true, 0)
-  end
-
-  -- True when move `move` shows the frame (its kind is not one of [panel.frame] none_kinds); asked once per opening
-  -- and move.
-  local function framed_of(state, move)
-    local known = state.framed[move]
-    if known == nil then
-      local ok, value = VRFW.host.command(C.SKILL_INFO, move, F.kind_field)
-      known = not (ok == true and NO_FRAME[value] == true)
-      state.framed[move] = known
-    end
-    return known
   end
 
   -- The preview picture of move `move` ({ path, atlas, sprite }), nil without one; asked once per opening and move.
@@ -3511,7 +4068,7 @@ do
     if #parts == 0 then
       return nil
     end
-    return { icon = G.band.rule.icon, kind = nil, columns = { table.concat(parts, G.band.rule.separator) } }
+    return { rule = true, columns = { table.concat(parts, G.band.rule.separator) } }
   end
 
   -- The passive of move `move`: its effect row (an aura move), else its rules; nil without one; read once per opening
@@ -3525,40 +4082,30 @@ do
     return known or nil
   end
 
-  -- Paints shown border copy `layer` with the plain atlas' white frame and tints it `colour` once the atlas is in: the
-  -- tint after the sprite on the shown layer (owner bug 2026-12-07: tinted at the copy's opening, both borders drew
-  -- white).
-  local function paint_border(layer, colour, id)
-    VRFW.paint.texture(B_SPEC.atlas, id, function()
-      menu(VRFW.commands.SET_SPRITE, layer, BORDER.ATLAS, BORDER.SPRITE, BORDER.SLOT, 0, 0)
-      menu(VRFW.commands.MATERIAL_COLOR, layer, 0, BORDER.TINT, colour[1], colour[2], colour[3])
-    end)
-  end
-
-  -- Shows «Sin imagen» on the frame (`on`) or not.
+  -- Shows «Sin imagen» on the picture's place (`on`) or not: its rounded box the picture's size and its text.
   local function show_empty(state, on)
     if state.empty == on then
       return
     end
     state.empty = on
+    menu(VRFW.commands.SET_MESH_VISIBLE, IMAGE.LAYER, BOX.NODE, on, 0)
     menu(VRFW.commands.TEXT_VISIBLE, IMAGE.LAYER, EMPTY.TEXT, on, 0)
+    if on then
+      paint_box(EMPTY_BOX, IMAGE.W, IMAGE.H)
+    end
   end
 
-  -- Shows the frame of move `move` with its outer top-left at `left`, `top` on the anchor (nil `top` hides it):
+  -- Shows the picture's place of move `move` with its top left at `left`, `top` on the anchor (nil `left` hides it):
   -- picture `pic`, its quad shown once its atlas is in and only while that move is still the one shown; without `pic`,
   -- «Sin imagen».
   local function show_image(state, move, pic, left, top)
-    state.place = top ~= nil
-    if top == nil then
+    state.place = left ~= nil
+    if left == nil then
       state.image = nil
       menu(C.VISIBLE, IMAGE.LAYER, 0, false)
-      menu(C.VISIBLE, BORDER.FRAME, 0, false)
       return
     end
-    menu(C.POS, BORDER.FRAME, left, top, 0, 0)
-    menu(C.VISIBLE, BORDER.FRAME, 0, true)
-    paint_border(BORDER.FRAME, F.colour, PAINT.FRAME)
-    menu(C.POS, IMAGE.LAYER, left + F.border, top - F.border, 0, 0)
+    menu(C.POS, IMAGE.LAYER, left, top, 0, 0)
     menu(C.VISIBLE, IMAGE.LAYER, 0, true)
     show_empty(state, pic == nil)
     if pic == nil then
@@ -3579,42 +4126,72 @@ do
     end)
   end
 
-  -- Fills the band with passive `p` (its icon and description) and answers its height.
-  local function fill_band(p)
-    local B, t = VictoryRoadDeluxe.keshin_passive_box, G.band.text
-    local style, count = B.set_lines(BAND.LAYER, BAND.TEXT, B.plain_text(p.columns[1]), BAND_FIT)
-    local lines = count * style.line
-    local height = math.max(G.band.icon_base, lines) + 2 * G.band.pad
-    local middle = -height / 2
-    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.TEXT_PAGE, AXIS.X, TEXT_LEFT - t.at[1])
-    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.TEXT_PAGE, AXIS.Y, middle - (t.at[2] - t.box[2] / 2))
-    for node, side in pairs({ [BAND.BASE] = G.band.icon_base, [BAND.ICON] = G.band.icon }) do
-      menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, node, AXIS.Y, middle + side / 2)
+  -- Fills the band `width` px wide with passive `p`: its description on one line, shrunk (its page joint
+  -- scaled, not under [panel.band] fit.min_scale) to fit the space and the text node's box, past that cut.
+  local function fill_band(p, width)
+    local B, t, fit = VictoryRoadDeluxe.keshin_passive_box, G.band.text, G.band.fit
+    local room = math.min(width - TEXT_LEFT - G.band.pad, t.box[1])
+    local text = B.plain_text(p.columns[1]):gsub("\n", " ")
+    local _, _, cut = B.set_lines(BAND.LAYER, BAND.TEXT, text, { width = room / fit.min_scale, lines = 1,
+      ellipsis = fit.ellipsis, styles = { { style = fit.style, line = fit.line } } })
+    local scale = fit.min_scale
+    if not cut then
+      local wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, BAND.LAYER, 0, BAND.TEXT, text))) or 0
+      scale = wide > room and math.max(fit.min_scale, room / wide) or 1
     end
-    B.buff_icon(BAND.LAYER, p)
-    menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, PLATE, CARD_W, height)
-    return height
+    menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, BAND.TEXT_PAGE, scale, scale)
+    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.TEXT_PAGE, AXIS.X, TEXT_LEFT - scale * t.at[1])
+    menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.TEXT_PAGE, AXIS.Y,
+      -BAND_HEIGHT / 2 - scale * (t.at[2] - t.box[2] / 2))
   end
 
-  -- Shows the band (and its border) of height `height` with its top at `top` on the anchor (nil hides them).
-  local function show_band(state, top, height)
-    local on = top ~= nil
-    state.band = on
-    if on then
-      local w = B_SPEC.width
-      menu(C.POS, BAND.LAYER, -CARD_W / 2, top, 0, 0)
-      menu(C.POS, BORDER.LAYER, -CARD_W / 2 - w, top + w, 0, 0)
-      menu(VRFW.commands.NODE_SIZE, BORDER.LAYER, 0, BORDER.NODE, CARD_W + 2 * w, height + 2 * w)
+  local logger = nil
+  local function log(...)
+    logger = logger or VRFW.logger.new("VictoryRoadDeluxe skill_panel")
+    logger(...)
+  end
+
+  -- Paints passive `p`'s icon on the shown band: a rule passive's [panel.band.rule] sprite, an aura move's buff icon
+  -- (its type, GeTeamBuffIconTextureName); only the icon quad, its base stays the band's background. No sprite: no icon.
+  local function paint_icon(p)
+    local sprite = nil
+    if p.rule then
+      sprite = ICON.RULE
+    elseif p.icon ~= nil and type(GeTeamBuffIconTextureName) == "function" then
+      sprite = GeTeamBuffIconTextureName(p.icon)
     end
-    menu(C.VISIBLE, BORDER.LAYER, 0, on)
-    menu(C.VISIBLE, BAND.LAYER, 0, on)
+    local drawn = sprite ~= nil and menu(VRFW.commands.SET_SPRITE, BAND.LAYER, ICON.ATLAS, sprite, ICON.SLOT, 0, 0)
+    menu(VRFW.commands.NODE_VISIBLE, BAND.LAYER, BAND.ICON, sprite ~= nil, 0)
+    -- one line per sprite: SET_SPRITE answers true when the atlas had it (diagnostic for the in-game check)
+    logger = logger or VRFW.logger.new("VictoryRoadDeluxe skill_panel")
+    logger.once("band icon " .. tostring(sprite), "band icon", tostring(sprite), "set:", tostring(drawn))
+  end
+
+  -- Shows rounded box `q` `width` x `height` px with its top left at `left`, `top` on the anchor (nil `left` hides
+  -- its layer): its layer placed and shown, then its box painted (paint_box).
+  local function show_square(q, left, top, width, height)
+    local on = left ~= nil
     if on then
-      paint_border(BORDER.LAYER, B_SPEC.colour, PAINT.BORDER)
+      menu(C.POS, q.LAYER, left, top, 0, 0)
+    end
+    menu(C.VISIBLE, q.LAYER, 0, on)
+    if on then
+      paint_box(q, width, height)
     end
   end
 
-  --- Shows the preview key in the frame's corner while the screen's guide shows the prompt of role [panel.glyph] role
-  --- (asked after the screen set its guide), else hides it.
+  -- Shows the band of passive `p` `width` px wide with its top left at `left`, `top` on the anchor (nil `left` hides
+  -- it): the layer shown with its background (show_square), then its icon, sent on the shown layer as the squares'.
+  local function show_band(state, p, left, top, width)
+    state.band = left ~= nil
+    show_square(BACK, left, top, width, BAND_HEIGHT)
+    if left ~= nil then
+      paint_icon(p)
+    end
+  end
+
+  --- Shows the preview key in the picture's corner while the screen's guide shows the prompt of role [panel.glyph]
+  --- role (asked after the screen set its guide), else hides it.
   function P.glyph()
     local state = P.state
     if state == nil then
@@ -3633,78 +4210,94 @@ do
     end
   end
 
-  --- Hides the panel and puts the card back at its retail place and layout (an aura move, another tab, an empty list,
-  --- Back).
+  --- Hides the panel and puts the card back at its retail place (an aura move, another tab, an empty list, Back).
   function P.hide()
     VictoryRoadDeluxe.level_box.hide()
-    VictoryRoadDeluxe.skill_card.set_raise(0)
+    VictoryRoadDeluxe.skill_family.hide()
+    VictoryRoadDeluxe.skill_card.set_plain(nil)
     local state = P.state
     if state == nil or state.move == nil then
       return
     end
     state.move = nil
-    column_off(state)
-    show_image(state, nil, nil, nil, nil)
-    show_band(state, nil)
+    show_image(state, nil, nil, nil)
+    show_square(DESCRIPTION, nil)
+    show_band(state, nil, nil)
     P.glyph()
   end
 
-  --- The card shows move `move`: on the plain move card its panel, the card raised over it; else no panel.
+  --- The card shows move `move`: on the plain move card its panel, the card in its column; else no panel.
   function P.focus(move)
     if not VictoryRoadDeluxe.skill_card.plain(move) then
       return P.hide()
     end
     local state = build()
     state.move = move
-    -- the card is measured at the next frame, never inside its fill (its layout and raise are not in yet)
-    measure_next_frame(state)
-    local framed = framed_of(state, move)
-    local pic = framed and picture_of(state, move) or nil
-    local passive = passive_of(state, move)
-    local levels = VictoryRoadDeluxe.level_box.count(move)
-    -- the top row on the anchor (layout px, y up, the card's centre at 0): the card's parts in the column beside the
-    -- frame (a move without one: over the whole width); not measured, the frame under the retail card
-    local frame_top, row_bottom
-    if state.map ~= nil then
-      frame_top, row_bottom = framed and ROW_TOP or nil, column_on(state, framed)
-      column_look()
-    elseif framed then
-      frame_top = -CARD_H / 2 - G.gap
-      row_bottom = frame_top - FRAME_H
+    local pic, passive = picture_of(state, move), passive_of(state, move)
+    local L = layout_of(move)
+    -- the top row: the picture on the left (a move with a level row), the card's top at the row's top, its right edge
+    -- at the box's right edge, its description box down to the picture's bottom (the row's without a picture)
+    local right = CARD_W / 2
+    local centre_y = L.top - L.scale * CARD_H / 2
+    VictoryRoadDeluxe.skill_card.set_plain(L.scale, right - L.scale * CARD_W / 2, centre_y)
+    show_square(DESCRIPTION, L.column, L.description_top, right - L.column, L.description_top - L.description_bottom)
+    show_image(state, move, pic, L.levels > 0 and L.left or nil, L.top)
+    if L.family ~= nil then
+      VictoryRoadDeluxe.skill_family.show(move, L.family, function(width, height)
+        paint_box(FAMILY_BOX, width, height)
+      end)
     else
-      row_bottom = -CARD_H / 2
+      VictoryRoadDeluxe.skill_family.hide()
     end
-    local row_h = ROW_TOP - row_bottom
-    local band_top, band_height, level_top, top
     if passive ~= nil then
-      band_height = fill_band(passive)
-      band_top = row_bottom - G.gap
-    end
-    if levels > 0 then
-      -- the fixed structure: the stack with the tallest band ends at the bottom, the level row's bottom there
-      top = math.max(G.min_top, CARD.bottom - (row_h + 2 * G.gap + BAND_MAX + LEVELS.height))
-      level_top = -(CARD.bottom - LEVELS.height - (top + CARD_H / 2))
+      fill_band(passive, L.width)
+      show_band(state, passive, L.left, L.band_top, L.width)
     else
-      local stack = row_h + (band_height ~= nil and G.gap + band_height or 0)
-      -- the card's top (screen px): `top` or higher so the stack ends at the bottom, never over `min_top`
-      top = math.max(G.min_top, math.min(G.top, CARD.bottom - stack))
+      show_band(state, nil, nil)
     end
-    VictoryRoadDeluxe.skill_card.set_raise(RETAIL_TOP - top)
-    show_image(state, move, pic, ROW_LEFT, frame_top)
-    show_band(state, band_top, band_height)
-    if level_top ~= nil then
-      VictoryRoadDeluxe.level_box.focus(move, level_top)
+    if L.levels > 0 then
+      VictoryRoadDeluxe.level_box.focus(move, { left = L.left, top = L.levels_top, width = L.width })
     else
       VictoryRoadDeluxe.level_box.hide()
     end
     P.glyph()
   end
 
-  -- a new opening builds its layers again and measures the card again; the old move card's passive page leaves out
-  -- the rules this panel's band shows (MoveCard move_card.lua)
+  -- The lines the card's description may take in move `move`'s description box: from the text's top ([panel.description
+  -- .fit] top, card px; the text draws down from it) to the description box's bottom less `pad`, `line` px each, at
+  -- least one: a longer text is wrapped and cut with the ellipsis inside the box.
+  local function description_lines(move)
+    local L = layout_of(move)
+    local bottom = CARD_H / 2 - (L.top - L.description_bottom) / L.scale
+    return math.max(1, math.floor((DESC_FIT.top - bottom - DESC_FIT.pad) / DESC_FIT.line))
+  end
+
+  -- True when `text`'s own lines are at most `lines` and each narrower than the description's width.
+  local function description_fits(text, lines)
+    local count = 0
+    for line in (text .. "\n"):gmatch("([^\n]*)\n") do
+      count = count + 1
+      local wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, DESC.CARD, 0, DESC.TEXT, line))) or 0
+      if count > lines or wide >= DESC_FIT.width then
+        return false
+      end
+    end
+    return true
+  end
+
+  local function guarded(why, f, ...)
+    local ok, err = pcall(f, ...)
+    if not ok then
+      log(why, "failed:", tostring(err))
+    end
+  end
+
+  -- a new opening builds its layers again; the old move card's passive page leaves out the rules this panel's band shows
+  -- (MoveCard move_card.lua)
   VRFW.host.wrap("OnInit", function(game_init)
     return function(...)
-      P.state = nil
+      P.state, P.layouts, P.filling = nil, {}, nil
+      VRFW.ui_plates.set_card_pages(true)
       SKILL_CARD_RULES_SHOWN = true
       return game_init(...)
     end
@@ -3712,11 +4305,54 @@ do
 
   VRFW.host.wrap("UpdateSkillDetailWindow", function(game_detail)
     return function(move, ...)
+      P.filling = move
+      -- a move whose family the panel shows: the move card's pages (MoveCard's family page among them) are off for
+      -- this fill, the others keep them; laid out before the fill, which reads it
+      local family = false
+      if VictoryRoadDeluxe.skill_card.plain(move) then
+        local ok, L = pcall(layout_of, move)
+        family = ok and L.family ~= nil
+      end
+      VRFW.ui_plates.set_card_pages(not family)
       local r = table.pack(game_detail(move, ...))
+      P.filling = nil
       guarded("card fill", P.focus, move)
       return table.unpack(r, 1, r.n)
     end
   end)
+
+  --- The move whose card the game is filling (its description written for that move's layout), nil outside a fill.
+  P.filling = nil
+
+  -- The card's description in the panel stays inside its box ([panel.description.fit]): a text the game, MoveCard or
+  -- BasicQOL writes on the plain card's description node while the panel lays that card out (a card fill of a plain
+  -- move, or a page turned on the shown move) whose lines do not fit is written in at most the box's lines, wrapped
+  -- by words in the card's own style, the last line cut with `ellipsis`. Innermost: it sees the final text (after the
+  -- mods' rewrites) and passes its lines straight to the game.
+  VRFW.host.hook_command(C.TEXT, function(nxt, id, layer, node, text, ...)
+    local state = P.state
+    local move = P.filling or (state ~= nil and state.move) or nil
+    if layer ~= DESC.CARD or node ~= DESC.TEXT or type(text) ~= "string" or text == "" or move == nil
+      or not VictoryRoadDeluxe.skill_card.plain(move) then
+      return nxt(id, layer, node, text, ...)
+    end
+    local rest = table.pack(...)
+    local ok, err = pcall(function()
+      local B = VictoryRoadDeluxe.keshin_passive_box
+      local plain, lines = B.plain_text(text), description_lines(move)
+      if description_fits(plain, lines) then
+        return nxt(id, layer, node, text, table.unpack(rest, 1, rest.n))
+      end
+      B.set_lines(layer, node, plain, { width = DESC_FIT.width, lines = lines, ellipsis = DESC_FIT.ellipsis,
+        send = function(fitted)
+          nxt(id, layer, node, fitted, table.unpack(rest, 1, rest.n))
+        end })
+    end)
+    if not ok then
+      log("description fit failed:", tostring(err))
+      return nxt(id, layer, node, text, ...)
+    end
+  end, "VictoryRoadDeluxe.skill_panel_description", { menu = true, priority = VRFW.host.INNERMOST })
 
   -- the screen sets its guide after the card fill: the preview prompt shows or not
   VRFW.host.wrap("UpdateButtonGuide", function(game_guide)
@@ -3762,11 +4398,149 @@ do
 end
 -- ===== EVT victoryroaddeluxe_skill_panel END =====
 
+-- ===== EVT victoryroaddeluxe_skill_cooldown_row BEGIN =====
+-- ability_list_menu: the move's base cooldown on the plain move card's tension row (owner 2026-12-08: «a la izquierda de
+-- tensión pon uno de icono de reloj y el tiempo de recarga de esa técnica»). Left of the card's «TENSIÓN» label, on its
+-- line: the game's clock glyph ([panel.cooldown] icon, a gaiji of the game's font atlas) and the move's base recast in
+-- seconds (CMND_VICTORYROADDELUXE_MOVE_RECAST(move): skill_config recastTime, before levels; Features/TechniqueRules
+-- hissatsu_levels.lua) in the unit of the language (text [panel.cooldown] unit), the number in the label's orange
+-- ([panel.cooldown] colour, VRFW.commands.TEXT_COLOUR on its node). A move without a recast (talents, passives: 0)
+-- shows nothing.
+-- One copy of the box's card (layer [panel.cooldown] layer, Keshin/Menus/cooldown_row.toml) on the cards' anchor,
+-- showing two text nodes and no plate, at the plain card's centre and scale, so its text lands in the card's own px:
+-- the number right-aligned (an `rc` style) `gap` px left of the label's ink, the glyph on its own uncoloured node
+-- `icon_gap` px left of the number (its measured width), both vertically centred on the label.
+-- Event-driven: it follows the move panel's placing of the plain card (VictoryRoadDeluxe.skill_card.set_plain, called
+-- by skill_panel.lua P.focus with the card's scale and centre, and with nil by P.hide), wrapped here; the move's
+-- recast is asked once per opening and move. No engine call while the chunk loads.
+VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
+VictoryRoadDeluxe.cooldown_row = VictoryRoadDeluxe.cooldown_row or {}
+do
+  local R = VictoryRoadDeluxe.cooldown_row
+  local D = {layer = "victoryroaddeluxe_skill_cooldown", node = {text = "_text_flavor02", page = "_pos_page03", icon = "_text_flavor05", icon_page = "_pos_page05", at = {-411, -5}, box = {832, 146}}, style = "fs_36_w_rc_2d0_001", right = -42, centre = 36, gap = 12, icon_gap = 6, icon = "gaiji_vroad_time02", unit = "VictoryRoadDeluxe.MoveCooldownSeconds", colour = {255, 135, 0}}
+  local C = {
+    VISIBLE = 711242136,               -- (layer, instance, on)
+    TEXT = 1083631230,               -- (layer, text node, string, instance)
+    POS = 1389957207,                 -- (layer, x, y, z, instance)
+    SCALE = 3778714801,             -- (layer, x, y, z, instance)
+    RECAST = 866757348,    -- (move) -> base recast in seconds, 0 = none
+  }
+  local AXIS = { X = 0, Y = 1 }
+  local LAYER, TEXT, PAGE = VRFW.crc32(D.layer), VRFW.crc32(D.node.text), VRFW.crc32(D.node.page)
+  local ICON_TEXT, ICON_PAGE = VRFW.crc32(D.node.icon), VRFW.crc32(D.node.icon_page)
+  local ICON = "[$" .. D.icon .. "]"
+  local COLOUR = D.colour[1] * 0x10000 + D.colour[2] * 0x100 + D.colour[3]
+
+  local function menu(cmd, ...)
+    return VRFW.host.menu_command(cmd, ...)
+  end
+
+  --- The row's state on this opening: nil = not built, else { shown = the text on show (nil = hidden), recasts = the
+  --- base recast of each move asked (move -> seconds) }.
+  R.state = nil
+
+  -- Places page joint `page` so its node's layout box ends at x `right` and is centred on the label's line (card px).
+  local function place_page(page, right)
+    local at, box = D.node.at, D.node.box
+    menu(VRFW.commands.NODE_POSITION, LAYER, 0, page, AXIS.X, right - (at[1] + box[1]))
+    menu(VRFW.commands.NODE_POSITION, LAYER, 0, page, AXIS.Y, D.centre - (at[2] - box[2] / 2))
+  end
+
+  -- Opens the copy once per opening (hidden): both text nodes in style [panel.cooldown] style, the number's box
+  -- ending `gap` px left of the label's ink; the glyph's text set once.
+  local function build()
+    if R.state ~= nil then
+      return R.state
+    end
+    VictoryRoadDeluxe.keshin_passive_box.open_copy(LAYER, 0, 0, { PAGE, ICON_PAGE }, { TEXT, ICON_TEXT }, false)
+    menu(VRFW.commands.TEXT_STYLE, LAYER, 0, TEXT, VRFW.crc32(D.style))
+    menu(VRFW.commands.TEXT_STYLE, LAYER, 0, ICON_TEXT, VRFW.crc32(D.style))
+    menu(C.TEXT, LAYER, ICON_TEXT, ICON, 0)
+    place_page(PAGE, D.right - D.gap)
+    place_page(ICON_PAGE, D.right - D.gap)
+    R.state = { shown = nil, recasts = {} }
+    return R.state
+  end
+
+  -- Move `move`'s base recast in seconds (0 = none), asked once per opening.
+  local function recast_of(state, move)
+    local known = state.recasts[move]
+    if known == nil then
+      known = tonumber((VRFW.host.command(C.RECAST, move))) or 0
+      state.recasts[move] = known
+    end
+    return known
+  end
+
+  -- The row's text for `seconds`: the seconds (one decimal at most) in the language's unit.
+  local function text_of(seconds)
+    local shown = string.format("%g", math.floor(seconds * 10 + 0.5) / 10)
+    return VRFW.text_fold.fill_template(VRFW.host.text(D.unit), shown)
+  end
+
+  --- Hides the row (another tab, an aura move, an empty list, Back).
+  function R.hide()
+    local state = R.state
+    if state ~= nil and state.shown ~= nil then
+      state.shown = nil
+      menu(C.VISIBLE, LAYER, 0, false)
+    end
+  end
+
+  --- The plain card shows move `move` at scale `scale`, its centre at x, y on the cards' anchor: its cooldown on the
+  --- card's tension row, or no row for a move without a recast.
+  function R.focus(move, scale, x, y)
+    if type(move) ~= "number" or move == 0 then
+      return R.hide()
+    end
+    local state = build()
+    local seconds = recast_of(state, move)
+    if seconds <= 0 then
+      return R.hide()
+    end
+    local text = text_of(seconds)
+    menu(C.SCALE, LAYER, scale, scale, 1, 0)
+    menu(C.POS, LAYER, x, y, 0, 0)
+    if state.shown ~= text then
+      menu(C.TEXT, LAYER, TEXT, text, 0)
+      menu(VRFW.commands.TEXT_COLOUR, LAYER, 0, TEXT, true, VRFW.text_colour(COLOUR))
+      -- the glyph ends `icon_gap` px left of the number's ink (the box is right-aligned: its ink ends at its right)
+      local width = VRFW.text_fold.measure(LAYER, 0, TEXT, text) or 0
+      place_page(ICON_PAGE, D.right - D.gap - width - D.icon_gap)
+    end
+    if state.shown == nil then
+      menu(C.VISIBLE, LAYER, 0, true)
+    end
+    state.shown = text
+  end
+
+  -- the move panel places the plain card (scale, centre) for its move, or puts it back (nil): the row follows
+  local card = VictoryRoadDeluxe.skill_card
+  local set_plain = card.set_plain
+  card.set_plain = function(scale, x, y)
+    set_plain(scale, x, y)
+    local panel = VictoryRoadDeluxe.skill_panel.state
+    if scale == nil or panel == nil then
+      return R.hide()
+    end
+    R.focus(panel.move, scale, x, y)
+  end
+
+  -- a new opening builds its layer again
+  VRFW.host.wrap("OnInit", function(game_init)
+    return function(...)
+      R.state = nil
+      return game_init(...)
+    end
+  end)
+end
+-- ===== EVT victoryroaddeluxe_skill_cooldown_row END =====
+
 -- ===== EVT victoryroaddeluxe_skill_top_card BEGIN =====
 -- ability_list_menu: the stack under the floating name band of the «Habilidades» aura tabs (owner 2026-12-06),
 -- [card.top]: one layer (victoryroaddeluxe_skill_top_card, Keshin/Menus/passive_box.toml, a copy of the passive box's
 -- card, B.open_copy) holding, `gap` px apart:
--- * the description (keshin, totem and mode change, [card.top.description]; owner: «sin el fondo negro ese», «La
+-- * the description (keshin and totem, [card.top.description]; owner: «sin el fondo negro ese», «La
 --   descripción puede ocupar 2 líneas, y debe estar pegada a la tarjeta de arriba»): the move's description
 --   (CMND_GET_SOCCER_SKILL_INFO field 5, the text the retail card shows on its third page) in at most `lines`
 --   centred lines under the band, centred on it as before the compact panel (owner 2026-12-07: the top card keeps
@@ -3791,7 +4565,7 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.skill_top_card = VictoryRoadDeluxe.skill_top_card or {}
 do
   local T = VictoryRoadDeluxe.skill_top_card
-  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {size = {880, 338}}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true}, {test = "IsAuraSkillModeChange", page = 0, layer = "team00_30_aura_mode_change_detail_info", technique = true, body = false, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul", "IsAuraSkillModeChange"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}}
+  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {layer = "team02_02_skill_detail_info", size = {880, 338}, plate = "_sp_win_base01", body = 10}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 147025409}, {test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, fallback = {card = "team00_30_aura_mixi_max_detail_info", fill = "UpdateMixiMaxDetailInfo", cards = {{test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info"}, {test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info"}, {test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info"}, {test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info"}, {test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info"}, {test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info"}, {test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}, effects = {layer = "victoryroaddeluxe_awakening_effects", test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", title_page = "_pos_page01", title_row = {-440, -12}, title_height = 40, width = 576, gap = 16, pad = {20, 12}, percent = "VictoryRoadDeluxe.AwakeningEffectPercent", seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds", separator = " · ", colours = {good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]"}, kinds = {"shoot", "dribble", "block", "catch"}, stats = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, rows = {{trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position"}, {trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat"}, {trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element"}, {trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element"}, {trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18"}, {trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28"}, {trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34"}}, lines = {layers = {"victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2", "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4", "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6", "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8", "victoryroaddeluxe_awakening_effect_row_9"}, pages = {"_pos_page02", "_pos_page03"}, left = -440, line = 34, node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 30, gap = 8, margin = 12, min_scale = 0.5, text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, style = "fs_22_w_lc_2d0_001", common = "#/menu/200_icon/15_icon_common/icon_common.g4tx", position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", elements = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}, positions = {"icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"}}, furor = {option = "VictoryRoadDeluxe.furor", mod = "VictoryRoadDeluxe", aura = "furor_awakenings.save_aura", value = "furor_awakenings.save_furor", text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave", buff = "icon_teambuff38"}}}
   local G, TECH = CARD.top, CARD.technique
   local DESC = G.description
   local C = {
@@ -4118,8 +4892,11 @@ do
     place_page(kind.layer, lift, page_y)
     VictoryRoadDeluxe.skill_card.show_technique(kind.layer, n > 0)
     menu(C.MESH, kind.layer, PLATE, kind.body, 0)
-    if state.moves ~= nil and n > 0 then
+    -- the kind's own title: a card two kinds share (miximax, mode change) keeps no other kind's title
+    if kind.title ~= nil and n > 0 then
       menu(C.TEXT, kind.layer, FILL.TITLE, VRFW.host.text(kind.title), 0)
+    end
+    if state.moves ~= nil and n > 0 then
       fill_bar(kind.layer, state.moves[1])
       build_bars(state)
       for i = 2, n do
@@ -4189,6 +4966,394 @@ do
   end)
 end
 -- ===== EVT victoryroaddeluxe_skill_top_card END =====
+
+-- ===== EVT victoryroaddeluxe_awakening_effects BEGIN =====
+-- ability_list_menu: «Efectos del despertar» (owner 2026-12-08, mockup awaken_fx_mockup.png), [card.effects]: on the
+-- Awakening tab's card, while the name band floats (compact panel), a box `gap` px above the card's plate: its title,
+-- then one line per effect the behaviour rules give the awakening while it runs: its icon (a game icon, owner
+-- 2026-12-08 «Con iconos»), its name in the game's words and its value coloured (green when it helps the player, red
+-- when it hurts him), extras (how long) in grey.
+-- The effects come from the rules the match runs (CMND_VRFW_RULE_EFFECTS(aura), the one source, asked once per card
+-- fill): each (trigger, effect, side) the TOML `rows` name is one line; a rule effect no row names is left out (TEMP
+-- log). The awakening rules hold with Furor on or off (owner 2026-12-08). The furor row (each save adds furor) is the
+-- furor gauge's own script, not a rule: it shows only while option `furor.option` is on, from that script's config.
+-- The box is a copy of the passive box's card (VictoryRoadDeluxe.keshin_passive_box.open_copy): its plate and the
+-- title row; each line is a layer of its own ([card.effects.lines]: its icon quad and its one-line text node, placed
+-- by the layer's position, the text shrunk to the box's width), so no line depends on another's place or style.
+-- Event-driven: the card fill, the band's moves, Back. No engine call while the chunk loads.
+VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
+VictoryRoadDeluxe.awakening_effects = VictoryRoadDeluxe.awakening_effects or {}
+do
+  local E = VictoryRoadDeluxe.awakening_effects
+  local CARD = {centre = {1412, 653}, size = {920, 380}, bottom = 995, panel = {left = 1277, width = 576, right = 96, power_right = 336, ellipsis = "…", texts = {{node = "_text_flavor02", left = -411, lines = 4}, {node = "_text_flavor01", left = -285, lines = 3}, {node = "_text_flavor05", left = -411, lines = 4}}, styles = {{style = "fs_26_k_lc_2d0_001", line = 33}, {style = "fs_22_k_lc_2d0_001_nr_sclw", line = 28}}, bar_cards = {"team00_30_aura_awakening_power_detail_info"}}, plain = {layer = "team02_02_skill_detail_info", size = {880, 338}, plate = "_sp_win_base01", body = 10}, users = {card = "team00_30_aura_mixi_max_detail_info", item = "team00_30_p2_armed_chara_list_item", command = 205682391, rows = {"_pos_atc_list00", "_pos_atc_list01", "_pos_atc_list02", "_pos_atc_list03", "_pos_atc_list04"}, columns = {{"_01", 0}, {"_02", 413}}, pitch = 50, retail_rows = 3, max_rows = 9, scissor = {node = "_scissor_list01", box = {-440, 10, 880, 150}, width = 536}, hide = {"_pos_scr_base01"}, hide_texts = {"_text_scr_btn01"}}, banner = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, base = "_pos_base01", band_top = 219, body = {{"_pos_list01", 0, 0}, {"_pos_list02", 0, 0}, {"_ai_use01", -401, -149}, {"_pos_power01", 0, 0}, {"_pos_page01", 0, 0}, {"_pos_page02", 0, 0}, {"_pos_page03", 0, 0}, {"_pos_page04", 0, 0}, {"_pos_page05", 0, 0}}, top = 112, plate = "_fs_win_base01", plate_top = 60}, power = {node = "_pos_power01", text = "_text_power01", panels = {{layer = "team00_30_aura_keshin_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_keshin_armed_detail_info", options = {"VictoryRoadDeluxe.keshin_points"}}, {layer = "team00_30_aura_soul_detail_info", options = {"VictoryRoadDeluxe.totem_points"}}, {layer = "team00_30_aura_mixi_max_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_mode_change_detail_info", options = {"VictoryRoadDeluxe.stamina_points"}}, {layer = "team00_30_aura_awakening_power_detail_info", options = {"VictoryRoadDeluxe.furor"}}}}, pill = {layers = {"team00_30_aura_keshin_detail_info", "team00_30_aura_keshin_armed_detail_info", "team00_30_aura_soul_detail_info", "team00_30_aura_mixi_max_detail_info", "team00_30_aura_kizuna_trans_detail_info", "team00_30_aura_mode_change_detail_info", "team00_30_aura_awakening_power_detail_info"}, node = "_pos_area01", text = "_text_area01"}, single_page = {aura_category = 8, guide = "team00_40_change_page_guide", dots = {"_pos_list01", "_pos_list02"}, kinds = {{test = "IsAuraSkillKeshin", page = 0, layer = "team00_30_aura_keshin_detail_info", body = false}, {test = "IsAuraSkillSoul", page = 0, layer = "team00_30_aura_soul_detail_info", body = false}, {test = "IsAuraSkillMixiMax", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, title = 147025409}, {test = "IsAuraSkillModeChange", page = 3, layer = "team00_30_aura_mixi_max_detail_info", technique = true, moves = "change_partner", title = "VictoryRoadDeluxe.ModeChangeMovesTitle"}}}, fallback = {card = "team00_30_aura_mixi_max_detail_info", fill = "UpdateMixiMaxDetailInfo", cards = {{test = "IsAuraSkillKeshin", layer = "team00_30_aura_keshin_detail_info"}, {test = "IsAuraSkillKeshinArmed", layer = "team00_30_aura_keshin_armed_detail_info"}, {test = "IsAuraSkillMixiMax", layer = "team00_30_aura_mixi_max_detail_info"}, {test = "IsAuraSkillSoul", layer = "team00_30_aura_soul_detail_info"}, {test = "IsAuraSkillKizunaTrans", layer = "team00_30_aura_kizuna_trans_detail_info"}, {test = "IsAuraSkillAwakeningPower", layer = "team00_30_aura_awakening_power_detail_info"}, {test = "IsAuraSkillModeChange", layer = "team00_30_aura_mode_change_detail_info"}}}, technique = {page = "_pos_page01", bar = "_pos_fsp01", power = "_pos_power01", texts = {"_text_fsp01", "_text_page_title01"}, placeholders = {"_num_at_dmy01"}, scale = 0.85, top = 37, title_height = 32, title_line = -428, power_right = 336, left = -440, right = 96, power_drop = 16, bars = {max = 6, gap = 6, scale = 0.55, plate_node = "_fsp_base01", plate_box = {-441, 10, 856, 104}, right_parts = {{"_num_at01", 396}, {"_gtxt_cmd_at01", 285}}, layers = {"victoryroaddeluxe_skill_bar_2", "victoryroaddeluxe_skill_bar_3", "victoryroaddeluxe_skill_bar_4", "victoryroaddeluxe_skill_bar_5", "victoryroaddeluxe_skill_bar_6"}, atlas = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", plate = "fsp_base01", elements = {"fsp_base01", "fsp_base02", "fsp_base03", "fsp_base04", "fsp_base05"}, name = "_text_fsp01", power_num = 2223127589, icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx", icon = "icon_fsp_area_dmy01", icons = {"icon_sp_area01", "icon_sp_area02", "icon_sp_area03", "icon_sp_area04"}, label = "gtxt_cmd_at01", labels = {"gtxt_cmd_at01", "gtxt_cmd_at01", "gtxt_cmd_df01", "gtxt_cmd_df01"}}}, top = {layer = "victoryroaddeluxe_skill_top_card", gap = 16, banner_bottom = -5, width = 576, pad = {20, 10}, description = {tests = {"IsAuraSkillKeshin", "IsAuraSkillSoul"}, text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}, lines = 2, gap = 0, width = 832, styles = {{style = "fs_26_w_cc_2d1_001", line = 33}, {style = "fs_22_w_cc_2d1_001", line = 28}}, ellipsis = "…"}}, effects = {layer = "victoryroaddeluxe_awakening_effects", test = "IsAuraSkillAwakeningPower", title = "VictoryRoadDeluxe.AwakeningEffectsTitle", title_page = "_pos_page01", title_row = {-440, -12}, title_height = 40, width = 576, gap = 16, pad = {20, 12}, percent = "VictoryRoadDeluxe.AwakeningEffectPercent", seconds = "VictoryRoadDeluxe.AwakeningEffectSeconds", separator = " · ", colours = {good = "[CG]", bad = "[CR]", extra = "[CGRAYOUT04]", close = "[C]"}, kinds = {"shoot", "dribble", "block", "catch"}, stats = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, rows = {{trigger = "match:move_power", effect = "power_mult", text = "VictoryRoadDeluxe.AwakeningEffectPower", kind_text = "VictoryRoadDeluxe.AwakeningEffectKindPower", icon = "position"}, {trigger = "match:actor_tick", effect = "set_stat", stat = true, icon = "stat"}, {trigger = "match:element_affinity", effect = "advantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectAdvantage", icon = "element"}, {trigger = "match:element_affinity", effect = "disadvantage_mult", text = "VictoryRoadDeluxe.AwakeningEffectDisadvantage", lower = true, icon = "element"}, {trigger = "match:tension_pay", effect = "cost_mult", text = "VictoryRoadDeluxe.AwakeningEffectTensionCost", lower = true, buff = "icon_teambuff18"}, {trigger = "match:move_speed", effect = "speed_mult", text = "VictoryRoadDeluxe.AwakeningEffectSpeed", buff = "icon_teambuff28"}, {trigger = "match:knockdown", effect = "down_mult", side = "rival", text = "VictoryRoadDeluxe.AwakeningEffectDownTime", lower = true, buff = "icon_teambuff34"}}, lines = {layers = {"victoryroaddeluxe_awakening_effect_row_1", "victoryroaddeluxe_awakening_effect_row_2", "victoryroaddeluxe_awakening_effect_row_3", "victoryroaddeluxe_awakening_effect_row_4", "victoryroaddeluxe_awakening_effect_row_5", "victoryroaddeluxe_awakening_effect_row_6", "victoryroaddeluxe_awakening_effect_row_7", "victoryroaddeluxe_awakening_effect_row_8", "victoryroaddeluxe_awakening_effect_row_9"}, pages = {"_pos_page02", "_pos_page03"}, left = -440, line = 34, node = "_passive_teambuff_icon_dmy01", slot = "passive_teambuff_icon_dmy01", size = 30, gap = 8, margin = 12, min_scale = 0.5, text = {text = "_text_flavor02", page = "_pos_page03", at = {-411, -5}, box = {832, 146}}, style = "fs_22_w_lc_2d0_001", common = "#/menu/200_icon/15_icon_common/icon_common.g4tx", position_atlas = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", buff = "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx", elements = {"icon_cmd_type01", "icon_cmd_type02", "icon_cmd_type03", "icon_cmd_type04"}, positions = {"icon_cmd_position01", "icon_cmd_position02", "icon_cmd_position03", "icon_cmd_position04"}}, furor = {option = "VictoryRoadDeluxe.furor", mod = "VictoryRoadDeluxe", aura = "furor_awakenings.save_aura", value = "furor_awakenings.save_furor", text = "VictoryRoadDeluxe.AwakeningEffectFurorPerSave", buff = "icon_teambuff38"}}}
+  local G = CARD.effects
+  local LINES = G.lines
+  local C = {
+    LAYER = VRFW.crc32(G.layer),
+    VISIBLE = 711242136,               -- (layer, instance, on)
+    POS = 1389957207,                 -- (layer, x, y, z, instance)
+    TEXT = 1083631230,               -- (layer, text node, string, instance)
+    SKILL_INFO = 2580586398,        -- (move, field) -> known, value
+    OPTION = 4082322029,                  -- (row key) -> its value
+    CONFIG = 1517091621,                  -- (mod, key) -> its config value
+  }
+  -- CMND_GET_SOCCER_SKILL_INFO fields: the move kind, its aura type.
+  local INFO = { KIND = 9, AURA = 13 }
+  local N = { PLATE = 443104220, TITLE_ROW = 2726106820, TITLE = 3542179801 }
+  local AXIS = { X = 0, Y = 1 }
+  -- a line's layer: its pages, icon quad and slot, text node and its page joint, the icon atlases
+  local LINE = { NODE = VRFW.crc32(LINES.node), SLOT = VRFW.crc32(LINES.slot), TEXT = VRFW.crc32(LINES.text.text),
+    TEXT_PAGE = VRFW.crc32(LINES.text.page), STYLE = VRFW.crc32(LINES.style), COMMON = VRFW.crc32(LINES.common),
+    POSITION = VRFW.crc32(LINES.position_atlas), BUFF = VRFW.crc32(LINES.buff), PAGES = {}, LAYERS = {} }
+  for i, page in ipairs(LINES.pages) do
+    LINE.PAGES[i] = VRFW.crc32(page)
+  end
+  for i, layer in ipairs(LINES.layers) do
+    LINE.LAYERS[i] = VRFW.crc32(layer)
+  end
+  -- the rules' move kind word -> the game's category (1..4); stat key -> the game's param type (0..6)
+  local CATEGORY, PARAM = {}, {}
+  for i, kind in ipairs(G.kinds) do
+    CATEGORY[kind] = i
+  end
+  for i, stat in ipairs(G.stats) do
+    PARAM[stat] = i - 1
+  end
+  -- on a line's layer (its top left): the text's left after the icon and its gap; the room the text may take, the
+  -- box's inner width less the icon, its gap and the right margin
+  local TEXT_LEFT = LINES.size + LINES.gap
+  local TEXT_ROOM = G.width - 2 * G.pad[1] - TEXT_LEFT - LINES.margin
+  -- the card plate's top in the panel (card px, y up): [card.banner] plate_top while the band floats
+  local PLATE_TOP = CARD.banner.plate_top
+  local logger
+
+  local function log(...)
+    logger = logger or VRFW.logger.new("VictoryRoadDeluxe awakening_effects")
+    logger(...)
+  end
+
+  local function menu(cmd, ...)
+    return VRFW.host.menu_command(cmd, ...)
+  end
+
+  -- Field `field` of move `move`, or nil.
+  local function info(move, field)
+    local ok, known, value = pcall(funcLuaCommand, C.SKILL_INFO, move, field)
+    if ok and known == true then
+      return value
+    end
+    return nil
+  end
+
+  -- True when move `move` is an awakening (the retail aura test `test` on its aura type).
+  local function is_awakening(move)
+    if type(move) ~= "number" or move == 0 or info(move, INFO.KIND) ~= CARD.single_page.aura_category then
+      return false
+    end
+    local test = rawget(_ENV, G.test)
+    return type(test) == "function" and test(info(move, INFO.AURA)) == true
+  end
+
+  -- The game's own answer of MENU_DEF function `name` for `value` (the screen's menu definitions), or nil.
+  local function menu_def(name, value)
+    local f = type(MENU_DEF) == "table" and MENU_DEF[name] or nil
+    if type(f) ~= "function" then
+      return nil
+    end
+    local ok, answer = pcall(f, value)
+    return ok and answer or nil
+  end
+
+  -- The game's name of move kind word `kind` (MENU_DEF.GetSkillCategoryNameText), or nil.
+  local function kind_name(kind)
+    local name = CATEGORY[kind] ~= nil and menu_def("GetSkillCategoryNameText", CATEGORY[kind]) or nil
+    return type(name) == "string" and name ~= "" and name or nil
+  end
+
+  -- The text of key `text`, with `{kind}` made the game's name of kind word `kind` when given.
+  local function text_of(text, kind)
+    local s = tostring(VRFW.host.text(text) or "")
+    if kind ~= nil then
+      s = s:gsub("{kind}", (tostring(kind_name(kind) or kind):gsub("%%", "%%%%")))
+    end
+    return s
+  end
+
+  -- `value` (a multiplier when `mult`, else an added amount) as the line shows it: signed, a multiplier as a percent
+  -- (text `G.percent`), coloured good or bad (`lower`: a lower value helps the player).
+  local function value_of(value, mult, lower)
+    local amount = mult and (value - 1) * 100 or value
+    amount = math.floor(amount * 10 + (amount < 0 and -0.5 or 0.5)) / 10
+    local number = (amount > 0 and "+" or "") .. (amount == math.floor(amount) and string.format("%d", amount) or
+      tostring(amount))
+    local shown = mult and (text_of(G.percent):gsub("{value}", (number:gsub("%%", "%%%%")))) or number
+    local helps = (amount < 0) == (lower == true)
+    return (helps and G.colours.good or G.colours.bad) .. shown .. G.colours.close
+  end
+
+  -- The [card.effects] row of a rule effect, or nil.
+  local function row_of(trigger, side, effect)
+    for _, row in ipairs(G.rows) do
+      if row.trigger == trigger and row.effect == effect and (row.side or "actor") == side then
+        return row
+      end
+    end
+    return nil
+  end
+
+  -- The icon { atlas, sprite } of `row`'s line for rule key `key` (stat, move kind) on awakening `move`, or nil.
+  local function icon_of(row, key, move)
+    local sprite, atlas = nil, LINE.COMMON
+    if row.icon == "stat" and PARAM[key] ~= nil then
+      sprite = menu_def("GetStatusParamIconName", PARAM[key])
+    elseif row.icon == "position" and CATEGORY[key] ~= nil then
+      sprite, atlas = VRFW.crc32(LINES.positions[CATEGORY[key]]), LINE.POSITION
+    elseif row.icon == "element" then
+      local K = VictoryRoadDeluxe.keshin_skill_model
+      local hdl = type(K) == "table" and type(K.card_of) == "function" and K.card_of(move) or 0
+      local element = hdl ~= 0 and VRFW.host.command(VRFW.commands.CHARA_STATUS, hdl, VRFW.chara_status.ELEMENT) or nil
+      sprite = type(element) == "number" and LINES.elements[element] ~= nil and VRFW.crc32(LINES.elements[element]) or nil
+    elseif row.buff ~= nil then
+      sprite, atlas = VRFW.crc32(row.buff), LINE.BUFF
+    end
+    if type(sprite) ~= "number" or sprite == 0 then
+      return nil
+    end
+    return { atlas = atlas, sprite = sprite }
+  end
+
+  -- The line { text, icon } of one rule effect on awakening `move`, or nil (no row names it).
+  local function line_of(move, trigger, side, effect, key, value, duration)
+    local row = row_of(trigger, side, effect)
+    if row == nil then
+      log("TEMP no row for", trigger, side, effect, key)
+      return nil
+    end
+    local name
+    if row.stat then
+      name = PARAM[key] ~= nil and menu_def("GetParamNameTextByParamType", PARAM[key]) or nil
+      name = type(name) == "string" and name ~= "" and name or nil
+    elseif key ~= "" and row.kind_text ~= nil and CATEGORY[key] ~= nil then
+      name = text_of(row.kind_text, key)
+    elseif key == "" then
+      name = text_of(row.text)
+    end
+    if name == nil then
+      log("TEMP no name for", trigger, effect, key)
+      return nil
+    end
+    local line = name .. " " .. value_of(value, row.add ~= true, row.lower)
+    if duration > 0 then
+      local seconds = text_of(G.seconds):gsub("{value}", string.format("%d", math.floor(duration + 0.5)))
+      line = line .. G.colours.extra .. G.separator .. seconds .. G.colours.close
+    end
+    return { text = line, icon = icon_of(row, key, move) }
+  end
+
+  -- The rule effects on awakening `move` (CMND_VRFW_RULE_EFFECTS: the count, then one row per index, so one answer stays
+  -- within the C stack) as lines.
+  local function rule_lines(move)
+    local cmd = VRFW.commands.VRFW_RULE_EFFECTS
+    local aura = VRFW.ids.unsigned(move)
+    local lines = {}
+    for i = 0, (tonumber(VRFW.host.command(cmd, aura)) or 0) - 1 do
+      local trigger, side, effect, key, value, duration = VRFW.host.command(cmd, aura, i)
+      if type(trigger) == "string" and type(value) == "number" then
+        lines[#lines + 1] = line_of(move, trigger, side, effect, key or "", value, tonumber(duration) or 0)
+      end
+    end
+    return lines
+  end
+
+  -- The furor row ([card.effects.furor]), read once per opening: { aura = the save awakening's id, value }, or false
+  -- (the option off, or no save furor).
+  local furor = nil
+
+  local function furor_row()
+    if furor ~= nil then
+      return furor
+    end
+    local f = G.furor
+    local on = VRFW.host.command(C.OPTION, f.option)
+    local aura = VRFW.host.command(C.CONFIG, f.mod, f.aura)
+    local value = tonumber((VRFW.host.command(C.CONFIG, f.mod, f.value))) or 0
+    furor = ((type(on) == "number" and on ~= 0) or on == true) and type(aura) == "string" and aura ~= "" and value > 0
+      and { aura = VRFW.crc32(aura), value = value } or false
+    return furor
+  end
+
+  -- The lines of awakening `move`: its rule effects, then the furor row when it is the save awakening.
+  local function lines_of(move)
+    local lines = rule_lines(move)
+    local f = furor_row()
+    if f and VRFW.ids.unsigned(f.aura) == VRFW.ids.unsigned(move) then
+      lines[#lines + 1] = { text = text_of(G.furor.text) .. " " .. value_of(f.value, false, false),
+        icon = { atlas = LINE.BUFF, sprite = VRFW.crc32(G.furor.buff) } }
+    end
+    while #lines > #LINE.LAYERS do
+      log("TEMP lines cut to", #LINE.LAYERS, "of", #lines)
+      table.remove(lines)
+    end
+    return lines
+  end
+
+  --- The box's state on this opening: nil = not built, else { lines = the focused awakening's lines ({ text, icon },
+  --- empty: none), key = what was laid out last }.
+  E.state = nil
+
+  -- Opens the box once per opening: its plate and the title row; then each line's layer, its icon quad `size` px
+  -- square centred on the line's height on its left and its text node in the line's style.
+  local function build()
+    if E.state ~= nil then
+      return E.state
+    end
+    local B = VictoryRoadDeluxe.keshin_passive_box
+    B.open_copy(C.LAYER, 0, 0, { VRFW.crc32(G.title_page) }, { N.TITLE }, true)
+    menu(C.TEXT, C.LAYER, N.TITLE, VRFW.host.text(G.title), 0)
+    for _, layer in ipairs(LINE.LAYERS) do
+      B.open_copy(layer, 0, 0, LINE.PAGES, { LINE.TEXT }, false)
+      menu(VRFW.commands.NODE_VISIBLE, layer, LINE.NODE, true, 0)
+      menu(VRFW.commands.NODE_SIZE, layer, 0, LINE.NODE, LINES.size, LINES.size)
+      menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.NODE, AXIS.X, 0)
+      menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.NODE, AXIS.Y, -(LINES.line - LINES.size) / 2)
+      menu(VRFW.commands.TEXT_STYLE, layer, 0, LINE.TEXT, LINE.STYLE)
+    end
+    E.state = { lines = {}, key = nil }
+    return E.state
+  end
+
+  -- What line `line` shows, as one string (the layout's key).
+  local function key_of(line)
+    local icon = line.icon
+    return line.text .. (icon ~= nil and "|" .. icon.atlas .. ":" .. icon.sprite or "|")
+  end
+
+  -- Writes line `line` on its layer `layer`: its text, its page joint scaled down to fit TEXT_ROOM (never under
+  -- `min_scale`) and placed so the text's layout box is centred on the line's height right of the icon.
+  local function write_line(layer, line)
+    local t = LINES.text
+    menu(C.TEXT, layer, LINE.TEXT, line.text, 0)
+    local wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, 0, LINE.TEXT, line.text))) or 0
+    local scale = wide > TEXT_ROOM and math.max(LINES.min_scale, TEXT_ROOM / wide) or 1
+    if wide * scale > TEXT_ROOM then
+      log("TEMP line wider than the box at min_scale", wide, line.text)
+    end
+    menu(VRFW.commands.NODE_SIZE, layer, 0, LINE.TEXT_PAGE, scale, scale)
+    menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.TEXT_PAGE, AXIS.X, TEXT_LEFT - scale * t.at[1])
+    menu(VRFW.commands.NODE_POSITION, layer, 0, LINE.TEXT_PAGE, AXIS.Y,
+      -LINES.line / 2 - scale * (t.at[2] - t.box[2] / 2))
+  end
+
+  local said_icons = {}
+
+  -- Shows line `i` (nil `line`: hides its layer) with its top left at `left`, `top` (card px, y up): its text, then its
+  -- icon, sent once the layer shows (none: the quad hidden).
+  local function show_line(i, line, left, top)
+    local layer = LINE.LAYERS[i]
+    if line == nil then
+      menu(C.VISIBLE, layer, 0, false)
+      return
+    end
+    write_line(layer, line)
+    menu(C.POS, layer, left, top, 0, 0)
+    menu(C.VISIBLE, layer, 0, true)
+    local icon = line.icon
+    menu(VRFW.commands.NODE_VISIBLE, layer, LINE.NODE, icon ~= nil, 0)
+    if icon ~= nil then
+      local drawn = menu(VRFW.commands.SET_SPRITE, layer, icon.atlas, icon.sprite, LINE.SLOT, 0, 0)
+      -- TEMP diagnostic for the in-game check: SET_SPRITE answers true when the atlas had the sprite; once per sprite
+      if not said_icons[icon.sprite] then
+        said_icons[icon.sprite] = true
+        log("TEMP line icon", VRFW.ids.unsigned(icon.atlas), VRFW.ids.unsigned(icon.sprite), "set:", tostring(drawn))
+      end
+    end
+  end
+
+  -- Lays the box out for band lift `lift`: hidden on the retail card or without lines, else `gap` px above the card's
+  -- plate, as tall as its title, its lines and its pads; each line on its own layer under the title.
+  local function lay_out(lift)
+    local state = E.state
+    if state == nil then
+      return
+    end
+    local n = lift ~= 0 and #state.lines or 0
+    local keys = {}
+    for i = 1, n do
+      keys[i] = key_of(state.lines[i])
+    end
+    local key = n > 0 and table.concat(keys, "\n") or "hidden"
+    if key == state.key then
+      return
+    end
+    state.key = key
+    if n == 0 then
+      menu(C.VISIBLE, C.LAYER, 0, false)
+      for i = 1, #LINE.LAYERS do
+        show_line(i, nil)
+      end
+      return
+    end
+    -- card px (y up): the box's bottom `gap` px over the plate's top; the title, then the lines
+    local height = 2 * G.pad[2] + G.title_height + n * LINES.line
+    local top = PLATE_TOP + G.gap + height
+    menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, N.PLATE, AXIS.Y, top)
+    menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, N.PLATE, G.width, height)
+    menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, N.TITLE_ROW, AXIS.X, G.title_row[1])
+    menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, N.TITLE_ROW, AXIS.Y, top + G.title_row[2])
+    menu(C.VISIBLE, C.LAYER, 0, true)
+    local first = top - G.pad[2] - G.title_height
+    for i = 1, #LINE.LAYERS do
+      show_line(i, state.lines[i] ~= nil and i <= n and state.lines[i] or nil, LINES.left, first - (i - 1) * LINES.line)
+    end
+  end
+
+  --- The card shows move `move`: the box shows its effects when it is an awakening, else nothing.
+  function E.focus(move)
+    local awakening = is_awakening(move)
+    if not awakening and E.state == nil then
+      return
+    end
+    local state = build()
+    state.lines = awakening and lines_of(move) or {}
+    state.key = nil
+    lay_out(VictoryRoadDeluxe.skill_card.lift())
+  end
+
+  local function guarded(why, f, ...)
+    local ok, err = pcall(f, ...)
+    if not ok then
+      log(why, "failed:", tostring(err))
+    end
+  end
+
+  VictoryRoadDeluxe.skill_card.follow(function(lift)
+    guarded("band", lay_out, lift)
+  end)
+
+  -- a new opening builds its layer again and reads the furor option again
+  VRFW.host.wrap("OnInit", function(game_init)
+    return function(...)
+      E.state, furor = nil, nil
+      return game_init(...)
+    end
+  end)
+
+  VRFW.host.wrap("UpdateSkillDetailWindow", function(game_detail)
+    return function(move, ...)
+      local r = table.pack(game_detail(move, ...))
+      guarded("card fill", E.focus, move)
+      return table.unpack(r, 1, r.n)
+    end
+  end)
+
+  VRFW.host.wrap("OnBack", function(game_back)
+    return function(...)
+      guarded("back", lay_out, 0)
+      return game_back(...)
+    end
+  end)
+end
+-- ===== EVT victoryroaddeluxe_awakening_effects END =====
 
 -- ===== EVT victoryroaddeluxe_model_viewer BEGIN =====
 -- ability_list_menu: the model viewer of the «Habilidades» aura tabs ([viewer]; owner 2026-12-06: «Si le das a R3 en

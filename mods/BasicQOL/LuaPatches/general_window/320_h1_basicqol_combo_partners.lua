@@ -22,7 +22,6 @@ do
     WIDTH = 2640, HEIGHT = 640, SHADOW_HEIGHT = 752, LINE_X = -1320, LINE_Y = 20,
     BASE = 738777627, SHADOW = 3536214040, LINE_DOWN = 50452443,
     NODE_SIZE = VRFW.commands.NODE_SIZE, NODE_TRANSLATION = VRFW.commands.NODE_TRANSLATION}
-  BasicQOL.combo_partner_card.SHOW_AFTER = 24
   BasicQOL.combo_partner_card.OFF = {-4000, 4000}
   BasicQOL.combo_partner_card.C = {EXISTS = 262659071, VIS = 711242136, POS = 1389957207,
     SCALE = 3778714801, PRIO = 1491630496, TEXT_PRIO = 1848885328, IS_OPEN = 2640875187, GPOS = 4002164178}
@@ -46,8 +45,8 @@ do
   function BasicQOL.combo_partner_card.reset()
     BasicQOL.combo_partner_card.cards = nil
     BasicQOL.combo_partner_card.opened, BasicQOL.combo_partner_card.filled, BasicQOL.combo_partner_card.logged = {}, {}, {}
-    BasicQOL.combo_partner_card.shown, BasicQOL.combo_partner_card.frames = false, 0
-    BasicQOL.combo_partner_card.anchor, BasicQOL.combo_partner_card.anchor_tries = nil, 0
+    BasicQOL.combo_partner_card.shown = false
+    BasicQOL.combo_partner_card.anchor = nil
   end
   if BasicQOL.combo_partner_card.opened == nil then
     BasicQOL.combo_partner_card.reset()
@@ -133,25 +132,25 @@ do
     return a[1], a[2]
   end
 
-  function BasicQOL.combo_partner_card.find_anchor()
+  -- Measures the window centre from the retail card once it has opened (the window's and the card's open ends); true
+  -- when it was measured now. The retail card stays hidden while partner cards show.
+  function BasicQOL.combo_partner_card.find_anchor(why)
     local C = BasicQOL.combo_partner_card.C
     local open = funcLuaMenuCommand(C.IS_OPEN, BasicQOL.combo_partner_card.RETAIL_CARD, 0) == true
     if open then
       VRFW.host.menu_command(C.VIS, BasicQOL.combo_partner_card.RETAIL_CARD, 0, false)
     end
-    if BasicQOL.combo_partner_card.anchor ~= nil or not open or BasicQOL.combo_partner_card.anchor_tries > 60 then
+    if BasicQOL.combo_partner_card.anchor ~= nil or not open then
       return false
     end
-    BasicQOL.combo_partner_card.anchor_tries = BasicQOL.combo_partner_card.anchor_tries + 1
     local gx, gy = VRFW.host.menu_command(C.GPOS, BasicQOL.combo_partner_card.RETAIL_CARD, 0)
     if gx == nil or type(gx) ~= "number" or type(gy) ~= "number" then
+      BasicQOL.combo_partner_card.log("anchor not read at", why)
       return false
     end
     local x, y = gx, -gy + BasicQOL.combo_partner_card.CARD_ABOVE_CENTRE
     if x < 400 or x > 1520 or y < 200 or y > 900 then
-      if BasicQOL.combo_partner_card.anchor_tries == 1 or BasicQOL.combo_partner_card.anchor_tries == 60 then
-        BasicQOL.combo_partner_card.log("anchor not plausible", math.floor(x + 0.5), math.floor(y + 0.5), "try", BasicQOL.combo_partner_card.anchor_tries)
-      end
+      BasicQOL.combo_partner_card.log("anchor not plausible at", why, math.floor(x + 0.5), math.floor(y + 0.5))
       return false
     end
     BasicQOL.combo_partner_card.anchor = {x, y}
@@ -283,13 +282,28 @@ do
     return table.unpack(r, 1, r.n)
   end)
 
-  -- the cards show when the window's open animation has ended (the band is up), as the retail card does
+  -- Runs fn(...) and logs its error as `what`.
+  function BasicQOL.combo_partner_card.try(what, fn, ...)
+    local ok, err = pcall(fn, ...)
+    if not ok then
+      BasicQOL.combo_partner_card.log(what, "failed", tostring(err))
+    end
+    return ok and err
+  end
+
+  -- the cards show when the window's open animation has ended (the band is up), as the retail card does; the centre is
+  -- measured there and again at the retail card's own open end, and the cards placed again when it was
   VRFW.host.wrap_once("OnOpenEndLayer", "BasicQOL.combo_partner_card", function(prev, a1, a2, ...)
     local r = table.pack(prev(a1, a2, ...))
-    if a1 == BasicQOL.combo_partner_card.WINDOW and BasicQOL.combo_partner_card.cards ~= nil and not BasicQOL.combo_partner_card.shown then
-      BasicQOL.combo_partner_card.shown = true
-      pcall(BasicQOL.combo_partner_card.find_anchor)
-      pcall(BasicQOL.combo_partner_card.draw_all)
+    local P = BasicQOL.combo_partner_card
+    if a1 == P.WINDOW and P.cards ~= nil and not P.shown then
+      P.shown = true
+      P.try("anchor", P.find_anchor, "window open end")
+      P.try("card draw", P.draw_all)
+    elseif a1 == P.RETAIL_CARD and P.cards ~= nil then
+      if P.try("anchor", P.find_anchor, "card open end") == true and P.shown then
+        P.try("card draw", P.draw_all)
+      end
     end
     if (a1 == BasicQOL.combo_partner_card.YN.LAYER or a1 == BasicQOL.combo_partner_card.YN.CURSOR)
         and BasicQOL.combo_partner_card.cards ~= nil then
@@ -301,24 +315,14 @@ do
     return table.unpack(r, 1, r.n)
   end)
 
-  -- frame-calls: loop left: while the confirm popup holds partner cards, IS_OPEN_LAYER of the retail card each Step and
-  -- its hide again (the show after the window opens is not identified); cards are drawn only on a new anchor or show.
-  VRFW.host.wrap_once("Step", "BasicQOL.combo_partner_card", function(prev, ...)
-    local r = table.pack(prev(...))
-    if BasicQOL.combo_partner_card.cards ~= nil then
-      BasicQOL.combo_partner_card.frames = BasicQOL.combo_partner_card.frames + 1
-      local okA, measured = pcall(BasicQOL.combo_partner_card.find_anchor)
-      local redraw = okA and measured == true
-      if not BasicQOL.combo_partner_card.shown and BasicQOL.combo_partner_card.frames >= BasicQOL.combo_partner_card.SHOW_AFTER then
-        BasicQOL.combo_partner_card.shown = true
-        redraw = true
-      end
-      if redraw then
-        pcall(BasicQOL.combo_partner_card.draw_all)
-      end
+  -- While partner cards show, a retail show of its own card (SET_LAYER_VISIBLE true from general_window's script) is
+  -- turned into a hide: the card stays under the partner cards without a check every frame.
+  VRFW.host.hook_command(BasicQOL.combo_partner_card.C.VIS, function(nxt, id, layer, inst, on, ...)
+    if on == true and layer == BasicQOL.combo_partner_card.RETAIL_CARD and BasicQOL.combo_partner_card.cards ~= nil then
+      return nxt(id, layer, inst, false, ...)
     end
-    return table.unpack(r, 1, r.n)
-  end)
+    return nxt(id, layer, inst, on, ...)
+  end, "BasicQOL.combo_partner_card", {menu = true})
 
   VRFW.host.wrap_once("CloseBasaraShopLayer", "BasicQOL.combo_partner_card", function(prev, ...)
     if BasicQOL.combo_partner_card.cards ~= nil then

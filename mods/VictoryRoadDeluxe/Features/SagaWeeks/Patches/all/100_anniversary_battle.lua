@@ -6,7 +6,7 @@ if VictoryRoadDeluxe.anniversary_battle == nil then
   local A = {
     CONFIG = "anniversary_battle.",                       -- [config.anniversary_battle] keys: rival_difficulty, tabs.<week id>
     GATE = "VictoryRoadDeluxe.AnniversaryBattle.",        -- + tab key: a tab's gate flag (the class's Gate)
-    RIVAL_DIFFICULTY = "VictoryRoadDeluxe.rival_difficulty",  -- the Legendary AI row «Difficulty» of options.toml
+    RIVAL_DIFFICULTY = "VictoryRoadDeluxe.rival_difficulty",  -- the row «Rival difficulty» of options.toml
     CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,
     OPTION_GET = VRFW.commands.VRFW_OPTION_GET,
   }

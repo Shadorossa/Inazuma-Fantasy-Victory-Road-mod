@@ -2,8 +2,9 @@
 -- Recoverable keeper damage on the scoreboard (soccer_constant_menu, soccer_battle_constant_menu). Three copies of
 -- the retail keeper bar layer (Features/KeeperRecovery/keeper_recovery_hud.toml), only their fills shown, each over
 -- the one before: trail (red, the permanent part of a hit draining in 0.3 s), solid (the bar at its level, so the
--- trail shows only above it), soft (40 % alpha, the bar level plus the recoverable part). Each copy draws both sides
--- through the retail rate groups gauge_self (own) / gauge_enemy (rival). The state comes from the menu feed
+-- trail shows only above it), soft (50 % alpha, the bar level plus the recoverable part). Each copy draws both sides
+-- through the retail rate groups gauge_self (own) / gauge_enemy (rival), bound on each copy as the retail layer setup
+-- binds them on the retail bar (a copy is not the retail layer: the game's setup skips it). The state comes from the menu feed
 -- VRFW.keeper_recovery (docs/framework/keeper-recovery.md), sent only at a hit, a flow start or end and a give-back;
 -- the trail and the pulse run here. Idle frames ask the game nothing.
 
@@ -28,7 +29,7 @@ local keeper_recovery_hud = {
   FILL_MATERIALS = {@crc:keeper_hp_gauge01_s_mat_01@, @crc:keeper_hp_gauge02_s_mat_01@},
   TRAIL_RGB = {1.0, 0.18, 0.15},
   FLASH_RGB = {1.0, 1.0, 1.0},
-  SOFT_ALPHA = 0.4,
+  SOFT_ALPHA = 0.5,
   GLOW_ALPHA = 0.25,                 -- added to SOFT_ALPHA at the top of a pulse while the part flows back
   GLOW_SECONDS = 0.8,                -- one pulse
   TRAIL_SECONDS = 0.3,
@@ -122,12 +123,23 @@ function KeeperRecoveryHud.Listen()
   end
 end
 
--- Hides every mesh of a copy but the fills; the trail's fills take their tint.
+-- Hides every mesh of a copy but the fills, binds its rate groups (the rates kept are sent again: a bind starts the
+-- group over); the trail's fills take their tint.
 function KeeperRecoveryHud.Setup(name)
   local h = keeper_recovery_hud
   local layer = h.LAYERS[name]
   for _, mesh in ipairs(h.HIDDEN_MESHES) do
     KeeperRecoveryHud.Menu(@crc:CMND_SET_MESH_VISIBLE@, layer, mesh, false, 0)
+  end
+  local rates = h.rates[name] or {}
+  for side, group in ipairs(h.GROUPS) do
+    -- VRFW.commands.GROUP_RESET (layer, group, 0, instance) binds a MenuRateSetting group to its animation. The retail
+    -- OnSetupSoccerConstantMenuLayer sends it (then the rate 1) only for soccer00_01_kp_scoreboard_kp; without it a
+    -- copy's GROUP_RATE moves nothing and its fill stays empty (owner 2026-12-08: the recoverable part never showed)
+    KeeperRecoveryHud.Menu(VRFW.commands.GROUP_RESET, layer, group, 0, 0)
+    if rates[side] ~= nil then
+      KeeperRecoveryHud.Menu(VRFW.commands.GROUP_RATE, layer, group, 0, rates[side], 0)
+    end
   end
   if name == "trail" then
     local rgb = h.colour == "flash" and h.FLASH_RGB or h.TRAIL_RGB
@@ -169,7 +181,7 @@ function KeeperRecoveryHud.Ready()
     KeeperRecoveryHud.Setup(name)
   end
   h.ready, h.opening = true, false
-  KeeperRecoveryHud.Log("layers open and set up")
+  KeeperRecoveryHud.Log("layers open and set up, rate groups bound")
   return true
 end
 
@@ -235,10 +247,13 @@ function KeeperRecoveryHud.Draw()
   end
   if VRFW.host.layers.open(h.KEEPER_BARS, 0) ~= true then
     KeeperRecoveryHud.HideAll()
-    -- the scoreboard closed (a match ended): the copies open again with the next one
+    -- the scoreboard closed (a save's cut-in, a match's end): the copies open again with it. A hit's news comes
+    -- while the save's cut-in has the scoreboard closed, and the next news is the flow's start, seconds after the
+    -- scoreboard is back: keep waiting for it here (the cached layer answer, no game call in a quiet frame) so the
+    -- recoverable part and the trail show as soon as the bars are back, not only once the part flows.
     h.ready, h.opening = false, false
     KeeperRecoveryHud.Why("keeper bars closed")
-    return false
+    return true
   end
   if h.ready and VRFW.host.layers.open(h.LAYERS.soft) ~= true then
     h.ready, h.opening = false, false

@@ -894,8 +894,14 @@ if BasicQOL.passive_editor == nil then
   local function finish()
     E.session = nil
     E.pointer = nil
-    pcall(mark, -1)
-    pcall(show_list, false, {}, 0, 0)
+    local ok, err = pcall(mark, -1)
+    if not ok then
+      log("row mark not cleared", tostring(err))
+    end
+    ok, err = pcall(show_list, false, {}, 0, 0)
+    if not ok then
+      log("list not hidden", tostring(err))
+    end
     log("session end")
     VRFW.param.replace(BasicQOL.passive_session.KEY_DONE, 1)
   end
@@ -969,9 +975,20 @@ if BasicQOL.passive_editor == nil then
     end })
 
   -- frame-calls: runs a session's coroutine while one is open; the request is read only when request_due is set
+  -- (the plate's opening and the request event), so idle frames call nothing. An error ends the session, logged, so
+  -- the asking menu gets its input back.
   VRFW.host.on(STEM, "PostStep", { id = "BasicQOL.passive_editor_step", phase = "after", create = true,
     fn = function()
-      pcall(poll)
+      if E.session == nil and not request_due then
+        return
+      end
+      local ok, err = pcall(poll)
+      if not ok then
+        log("session poll error", tostring(err))
+        if E.session ~= nil then
+          finish()
+        end
+      end
     end })
 
   -- The rows' look follows the events that change it, not every frame (until 2026-11-29 PostStep hid the rows and

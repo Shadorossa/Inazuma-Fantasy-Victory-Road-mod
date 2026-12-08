@@ -51,7 +51,7 @@ local function training_mode_part()
   local priorities = {[L.panel] = TL.priority.panel, [L.row] = TL.priority.row, [L.gauge] = TL.priority.gauge,
     [L.arrow] = TL.priority.arrow, [L.keys] = TL.priority.keys, [L.card] = TL.priority.card,
     [L.talent] = TL.priority.talent}
-  counts[L.head], priorities[L.head] = #TL.head.segments + 5, TL.priority.head   -- segments, track, total, pill, caption, preview
+  counts[L.head], priorities[L.head] = #TL.head.segments + 4, TL.priority.head   -- segments, track, total, Freedom, preview
   counts[L.use_line], priorities[L.use_line] = TL.uses.columns * TL.uses.rows, TL.priority.use   -- the use cells ([uses])
   counts[L.orb], priorities[L.orb] = N.orbs, TL.priority.orb                                      -- the level orbs ([orbs])
 
@@ -971,15 +971,23 @@ local function training_mode_part()
     F(VRFW.commands.TEXT_VISIBLE, layer, C.flavor, not on, 0)
   end
 
-  -- The white page under the header, down to the card's content (M.card_bottom, from the header's top), screen px.
-  local function white_card_height()
-    return (M.card_bottom or TL.card.band_height) - TL.card.overhang_top
+  -- The card's box under the header (owner 2026-12-08, as retail: the purple header sits above the box, never on it):
+  -- its top `page_gap` under the header's bottom and its bottom the card's content's (M.card_bottom), both from the
+  -- header's top, screen px.
+  local function white_card_top()
+    return TL.card.band_height + TL.card.page_gap
   end
 
-  --- The right page's white card while the training mode shows: the host's rect `rect` (x0, page top, x1) down to the
-  --- stat card's content, so no row of the card hangs below it.
+  local function white_card_height()
+    return math.max(0, (M.card_bottom or white_card_top()) - white_card_top())
+  end
+
+  --- The right page's white card while the training mode shows: the host's rect `rect` (x0, page top, x1), from under
+  --- the header (which overhangs the page top by `[card] overhang_top`) down to the stat card's content, so no row of
+  --- the card hangs below it.
   function Board.training_card(rect)
-    return {rect[1], rect[2], rect[3], rect[2] + white_card_height()}
+    local top = rect[2] - TL.card.overhang_top + white_card_top()
+    return {rect[1], top, rect[3], top + white_card_height()}
   end
 
   -- The host's white card under the stat card (CharacterReforged's EVT_PPG_HOST.card): the card instance's pill from the
@@ -1007,14 +1015,14 @@ local function training_mode_part()
     F(CMD.NUMBERS_VISIBLE, L.card, 0, false)
     F(VRFW.commands.NODE_POSITION, L.card, 0, G.bar, 0, TL.backing.parked_x)
     F(CMD.MESH, L.card, G.pill, true, 0)
-    -- the page's top-left: the header's, less its overhang (global units, y up)
-    node_at(L.card, 0, G.pill, band_x + C.overhang_side - origin_x, band_y - C.overhang_top - origin_y)
+    -- the box's top-left: under the header's bottom, inside its side overhang (global units, y up)
+    node_at(L.card, 0, G.pill, band_x + C.overhang_side - origin_x, band_y - white_card_top() - origin_y)
     node_size(L.card, 0, G.pill, C.x1 - C.x0, white_card_height())
     show(L.card, 0, true)
   end
 
-  -- A text of the card in style `style` and colour `colour` (the card's header, segments and cells are the mod's own
-  -- sprites, the same in every theme, so its texts take fixed colours: [card_text]).
+  -- A text of the card in style `style` and colour `colour` (0xRRGGBB): on the header (the mod's own sprite, the same
+  -- in every theme) a fixed [card_text] colour, on the box and its cells a UI palette role's ([palette]).
   local function card_text(layer, instance, node, line, style, colour)
     if style ~= nil then                         -- nil: the node keeps its own style
       F(VRFW.commands.TEXT_STYLE, layer, instance, node, style)
@@ -1029,7 +1037,7 @@ local function training_mode_part()
     node_size(layer, instance, node, size[1], size[2])
   end
 
-  -- A use's number: rounded to [uses] decimals, written by `format` ([uses] rule_format / amount_format) with the
+  -- A use's number: rounded to [uses] decimals, written by `format` ([uses] amount_format) with the
   -- language's decimal mark ([texts] decimal_mark).
   local function figure_text(value, format)
     local scale = 10 ^ TL.uses.decimals
@@ -1053,10 +1061,9 @@ local function training_mode_part()
   end
 
   -- ------------------------------------------------------------------------------------------- the header's bar
-  -- The head instances ([head]): one per segment, then the track, the total, the pill, the caption and the Freedom
-  -- preview. A text node does
-  -- not move at run time (Menus/training_mode.toml places the head layout's text boxes): each instance stands at its
-  -- first text box's top-left and its plates are placed from there.
+  -- The head instances ([head]): one per segment, then the track, the total, the Freedom text and the Freedom preview.
+  -- A text node does not move at run time (Menus/training_mode.toml places the head layout's text boxes): each
+  -- instance stands at its first text box's top-left and its plates are placed from there.
   local function track_instance()
     return #TL.head.segments
   end
@@ -1065,16 +1072,12 @@ local function training_mode_part()
     return #TL.head.segments + 1
   end
 
-  local function panel_instance()
+  local function free_instance()
     return #TL.head.segments + 2
   end
 
-  local function caption_instance()
-    return #TL.head.segments + 3
-  end
-
   local function preview_instance()
-    return #TL.head.segments + 4
+    return #TL.head.segments + 3
   end
 
   -- A head instance's mesh `mesh` as a box: [x, y] from the instance (screen px, y down), w x h.
@@ -1103,13 +1106,40 @@ local function training_mode_part()
     show(L.head, preview, true)
   end
 
+  -- «Libertad N / total» (the player's unspent Freedom `free` over his whole Freedom `pool`, not part of the total;
+  -- shown at 0 too, owner 2026-12-08: a spent pool must not read as none) as plain text in the legend's style and the
+  -- palette's purple role (owner 2026-12-08: the lilac pill clipped it), written and measured before the legend so the
+  -- entries end before it; its width, 0 while hidden (`shown` false: no stat).
+  local function write_free(free, pool, shown)
+    local H = TL.head
+    local instance = free_instance()
+    if not ready(L.head, instance) then
+      return 0
+    end
+    if not shown then
+      show(L.head, instance, false)
+      return 0
+    end
+    local line = Board.sets_text(TL.texts.free_left, tostring(free), tostring(pool))
+    F(CMD.MESH, L.head, H.fill, false, instance)
+    card_text(L.head, instance, H.label_text, line, H.legend_style, VRFW.ui_palette.hex(TL.palette.free))
+    return math.ceil(measure("legend", L.head, instance, H.label_text, line) or H.legend_w)
+  end
+
   -- The bar's segments and their legend entries: `parts` = {base, trained, talent} of the shown stat (nil: hidden),
   -- each part's share of the track `span` long (the stat's cap) in its colour, its square and «name value» under it
-  -- (dark on the white card), then the Freedom preview. A segment instance stands at its legend name's top-left; its
-  -- bar part and square are placed from there.
-  local function draw_segments(parts, span, free)
-    local H, T = TL.head, TL.card_text
+  -- (the palette's text role: light on the dark box, dark on the light one), the Freedom text after them, then the
+  -- Freedom preview. A segment instance stands at its legend name's top-left; its bar part and square are placed from
+  -- there. The legend entries follow each other from `legend_x`, each as wide as the engine measures its text (owner
+  -- 2026-12-08: a fixed width let «Entrenado 373» run over «Talento 0»), `legend_spacing` apart; an entry that would
+  -- reach the Freedom text (kept inside the track's width) is squeezed to end before it (`legend_fit_style`).
+  local function draw_segments(parts, span, free, pool)
+    local H = TL.head
+    local legend_colour = VRFW.ui_palette.hex(TL.palette.legend)
+    local free_w = write_free(free, pool, parts ~= nil)
+    local limit = H.track_x + H.track_w - (free_w > 0 and free_w + H.legend_spacing or 0)
     local at = 0
+    local square_x = H.legend_x
     for k, segment in ipairs(H.segments) do
       local instance = k - 1
       if ready(L.head, instance) and parts ~= nil then
@@ -1117,21 +1147,31 @@ local function training_mode_part()
         local x = math.floor(at * H.track_w / span + 0.5)
         at = math.min(span, at + value)
         local w = math.floor(at * H.track_w / span + 0.5) - x
-        local name_x = H.legend_x[k] + H.legend_square + H.legend_gap
+        local name_x = square_x + H.legend_square + H.legend_gap
         M.head_at[instance] = {name_x, H.legend_y}
         head_box(instance, H.fill, H.track_x + x - name_x, H.track_y - H.legend_y, w, H.track_h)
         F(CMD.MESH, L.head, H.fill, w > 0, instance)
-        head_box(instance, H.legend_mesh, H.legend_x[k] - name_x, (H.legend_h - H.legend_square) / 2, H.legend_square,
+        head_box(instance, H.legend_mesh, square_x - name_x, (H.legend_h - H.legend_square) / 2, H.legend_square,
           H.legend_square)
         F(CMD.MESH, L.head, H.legend_mesh, true, instance)
-        text_size(L.head, instance, H.label_text, {H.legend_w, H.legend_h})
-        card_text(L.head, instance, H.label_text,
-          Board.sets_text(TL.texts.use_label, Board.sets_text(segment.label), tostring(value)), H.legend_style,
-          T.box_label)
+        local line = Board.sets_text(TL.texts.use_label, Board.sets_text(segment.label), tostring(value))
+        card_text(L.head, instance, H.label_text, line, H.legend_style, legend_colour)
+        local text_w = math.ceil(measure("legend", L.head, instance, H.label_text, line) or H.legend_w)
+        local room = limit - name_x
+        if text_w > room then
+          text_w = math.max(0, room)
+          F(VRFW.commands.TEXT_STYLE, L.head, instance, H.label_text, H.legend_fit_style)
+        end
+        text_size(L.head, instance, H.label_text, {text_w, H.legend_h})
+        square_x = name_x + text_w + H.legend_spacing
         show(L.head, instance, true)
       elseif ready(L.head, instance) then
         show(L.head, instance, false)
       end
+    end
+    if free_w > 0 then
+      M.head_at[free_instance()] = {square_x, H.legend_y}
+      show(L.head, free_instance(), true)
     end
     draw_preview(at, free, span, parts ~= nil)
     local track = track_instance()
@@ -1169,47 +1209,18 @@ local function training_mode_part()
     show(L.head, cell, true)
   end
 
-  -- The panel ([panel]): the pill «+ Libertad disponible N» while the player has Freedom left (its instance at the
-  -- text's top-left, the lilac fill placed from there, the text dark violet), the caption over the uses while a stat
-  -- with uses shows.
-  local function draw_pill(free, shown)
-    local H, P, T = TL.head, TL.panel, TL.card_text
-    local pill, caption = panel_instance(), caption_instance()
-    if ready(L.head, pill) and free > 0 then
-      M.head_at[pill] = {P.pill_x, P.pill_y + P.pill_text_y}
-      head_box(pill, H.fill, 0, -P.pill_text_y, P.pill_w, P.pill_h)
-      F(CMD.MESH, L.head, H.fill, true, pill)
-      text_size(L.head, pill, H.label_text, {P.pill_w, P.pill_text_h})
-      card_text(L.head, pill, H.label_text, Board.sets_text(TL.texts.free_available, tostring(free)), P.pill_style,
-        T.pill_text)
-      show(L.head, pill, true)
-    elseif ready(L.head, pill) then
-      show(L.head, pill, false)
-    end
-    if ready(L.head, caption) and shown then
-      M.head_at[caption] = {P.caption_x, P.caption_y}
-      F(CMD.MESH, L.head, H.fill, false, caption)
-      text_size(L.head, caption, H.label_text, {P.caption_w, P.caption_h})
-      card_text(L.head, caption, H.label_text, Board.sets_text(TL.texts.element_bonus), P.caption_style, T.box_label)
-      show(L.head, caption, true)
-    elseif ready(L.head, caption) then
-      show(L.head, caption, false)
-    end
-  end
-
-  -- The panel's pieces (owner sketch v2, 2026-12-03): `parts` = {base, trained, talent} of the shown stat (nil on the
-  -- position row: no bar, no total), `free` the player's unspent Freedom, `total` the final value, `cap` the stat's
-  -- highest value (the bar's track), `captioned` whether uses show under the caption. Each piece's place from the
-  -- header's top-left goes to M.head_at; place_card_parts moves the instances there.
-  local function draw_head(parts, free, total, cap, captioned)
+  -- The panel's pieces (owner sketch v2, 2026-12-03; 2026-12-08): `parts` = {base, trained, talent} of the shown stat
+  -- (nil on the position row: no bar, no total), `free` the player's unspent Freedom, `pool` his whole Freedom,
+  -- `total` the final value, `cap` the stat's highest value (the bar's track). Each piece's place from the header's
+  -- top-left goes to M.head_at; place_card_parts moves the instances there.
+  local function draw_head(parts, free, pool, total, cap)
     if not exists(L.head) then
       return
     end
     M.head_at = {}
     local span = math.max(cap or 0, total or 0, 1)
-    draw_segments(parts, span, free)
+    draw_segments(parts, span, free, pool)
     draw_total(parts ~= nil and total or nil, math.max(cap or 0, total or 0), parts ~= nil and free <= 0)
-    draw_pill(free, parts ~= nil and captioned)
     M.uses_at = nil
   end
 
@@ -1281,26 +1292,29 @@ local function training_mode_part()
     return math.min(U.rows, math.ceil(count / U.columns))
   end
 
-  -- How far the card's content reaches under the header's top (screen px): the uses' last row, else the legend row and
-  -- the pill while a stat shows, else the header, plus [card] bottom_pad.
+  -- How far the card's content reaches under the header's top (screen px): the uses' last row, else the legend row
+  -- while a stat shows, else the header, plus [card] bottom_pad.
   local function content_bottom(shown, rows)
-    local H, P, U, C = TL.head, TL.panel, TL.uses, TL.card
+    local H, U, C = TL.head, TL.uses, TL.card
     local bottom = C.band_height
     if rows > 0 then
       bottom = U.top + rows * U.cell[2] + (rows - 1) * U.gap[2]
     elseif shown then
-      bottom = math.max(H.legend_y + H.legend_h, P.pill_y + P.pill_h)
+      bottom = H.legend_y + H.legend_h
     end
     return bottom + C.bottom_pad
   end
 
-  -- The uses `uses` (shown_uses) in the grid's cells, one each ([uses]), filling column by column: the use's icon, its
-  -- whole name (a squeezing style shrinks it to its box), the rule (the figure, small and grey) and the amount it adds
-  -- at the stat's final value `total` (figure x total) in white, from the same values as the bar and the total; the
-  -- cells past the uses are not drawn. Each cell logs once per name what it drew (the owner's 2026-11-29 missing
-  -- «Tiro» / «Regate»).
+  -- The uses `uses` (shown_uses) in the grid's cells, one each ([uses]), filling column by column (owner 2026-12-08): a
+  -- matte cell in the palette's cell role, the use's icon and whole name (the text role; a squeezing style shrinks it
+  -- to its box) on the left, the amount it adds at the stat's final value `total` (figure x total) right-aligned in the
+  -- green role, from the same values as the bar and the total; the cells past the uses are not drawn. The texts sit
+  -- in their own boxes of the use_line layout (Menus/training_mode.toml), so they never overlap. The tint goes on the
+  -- shown cell, with the mode read at this paint. Each cell logs once per name what it drew.
   local function draw_uses(stat, uses, total)
-    local U, T = TL.uses, TL.card_text
+    local U, P = TL.uses, TL.palette
+    local name_colour, amount_colour = VRFW.ui_palette.hex(P.name), VRFW.ui_palette.hex(P.amount)
+    local cell_r, cell_g, cell_b = VRFW.ui_palette.rgb(P.cell)
     local capacity = U.columns * U.rows
     if #uses > capacity and not M.uses_over[stat] then
       M.uses_over[stat] = true
@@ -1317,37 +1331,43 @@ local function training_mode_part()
         M.use_place[cell] = {math.floor(cell / rows), cell % rows}
         F(VRFW.commands.SET_SPRITE, L.use_line, u.atlas, u.icon, U.icon_slot, 0, cell)
         local name = Board.sets_text(u.name)
-        card_text(L.use_line, cell, U.name_text, name, U.name_style, T.label)
-        card_text(L.use_line, cell, U.rule_text, Board.sets_text(u.rule, figure_text(u.value, U.rule_format)),
-          U.rule_style, T.factor)
-        card_text(L.use_line, cell, U.amount_text,
-          Board.sets_text(u.amount, figure_text(u.value * total, U.amount_format)), U.amount_style, T.value)
+        card_text(L.use_line, cell, U.name_text, name, U.name_style, name_colour)
+        local amount = Board.sets_text(u.amount, figure_text(u.value * total, U.amount_format))
+        card_text(L.use_line, cell, U.amount_text, amount, U.amount_style, amount_colour)
         local drawn = stat .. ":" .. cell .. ":" .. name
         if M.uses_logged[drawn] == nil then
           M.uses_logged[drawn] = true
           Board.log("training mode: use cell", cell, "stat", stat, "name id", u.name, "text '" .. name .. "'",
-            "bytes", #name, "colour", string.format("%06X", T.label))
+            "bytes", #name, "amount '" .. amount .. "'", "colours", string.format("%06X %06X", name_colour,
+            amount_colour))
         end
         show(L.use_line, cell, true)
+        if cell_r ~= nil then
+          F(VRFW.commands.MATERIAL_COLOR, L.use_line, cell, U.cell_tint, cell_r, cell_g, cell_b)
+        end
       end
     end
     M.uses_at = nil
     place_card_parts()
   end
 
-  -- A use cell's fixed boxes ([uses]): its plate (the cell sprite), icon, name, rule and amount.
+  -- A use cell's fixed parts ([uses]): its plate (VRFW's white UI palette square, tinted when drawn) and its icon,
+  -- placed and sized here; its name and amount boxes are the use_line layout's, the plate's other text node hidden.
   local function use_cell_layout(cell)
     local U = TL.uses
-    F(VRFW.commands.SET_SPRITE, L.use_line, TL.atlas.own, U.cell_sprite, U.plate_slot, 0, cell)
+    F(VRFW.commands.SET_SPRITE, L.use_line, VRFW.crc32(VRFW.ui_palette.ATLAS), VRFW.crc32(VRFW.ui_palette.SQUARE),
+      U.plate_slot, 0, cell)
     F(CMD.MESH, L.use_line, U.plate, true, cell)
     F(CMD.MESH, L.use_line, U.icon_mesh, true, cell)
     node_at(L.use_line, cell, U.plate, 0, 0)
     node_size(L.use_line, cell, U.plate, U.cell[1], U.cell[2])
     node_at(L.use_line, cell, U.icon_mesh, U.icon_at[1], -U.icon_at[2])
     node_size(L.use_line, cell, U.icon_mesh, U.icon_at[3], U.icon_at[4])
-    for _, box in ipairs({{U.name_text, U.name_size}, {U.rule_text, U.rule_size}, {U.amount_text, U.amount_size}}) do
-      text_size(L.use_line, cell, box[1], box[2])
-      F(VRFW.commands.TEXT_VISIBLE, L.use_line, box[1], true, cell)
+    for _, node in ipairs({U.name_text, U.amount_text}) do
+      F(VRFW.commands.TEXT_VISIBLE, L.use_line, node, true, cell)
+    end
+    for _, node in ipairs(U.hidden_texts) do
+      F(VRFW.commands.TEXT_VISIBLE, L.use_line, node, false, cell)
     end
   end
 
@@ -1373,9 +1393,11 @@ local function training_mode_part()
     M.settling = true                           -- the band's global position settles after this layout
     -- One set of values for the bar, the total and the uses: the trained value (base + trained points; a drained stat
     -- shows its lowered value as the base part), the carried Talents' points on top (the final value, the rows'), and
-    -- the player's unspent Freedom (the runtime's «available», what a raise spends before draining a counterpart).
+    -- the player's unspent Freedom (the runtime's «available», what a raise spends before draining a counterpart) over
+    -- his whole Freedom (the runtime's free points).
     local shown = M.info.ok and s ~= nil
     local free = M.info.ok and math.max(0, M.info.available or 0) or 0
+    local pool = M.info.ok and math.max(0, M.info.total or 0) or 0
     local parts, value, cap = nil, nil, nil
     if shown then
       local trained_value = math.max(0, working_value(s))
@@ -1387,7 +1409,7 @@ local function training_mode_part()
     local uses = shown_uses(shown and stat or nil, value or 0)
     local rows = use_rows(#uses)
     M.card_bottom = content_bottom(shown, rows)
-    draw_head(parts, free, value, cap, rows > 0)
+    draw_head(parts, free, pool, value, cap)
     draw_uses(stat, uses, value or 0)
     Board.page_card()                            -- the white card follows the content's height
     draw_white_card()
@@ -1616,24 +1638,48 @@ local function training_mode_part()
   for _, name in ipairs(TL.keys.repeating) do
     REPEATING[name] = true
   end
+  -- The keys that step a stat's value ([keys] value_keys): on a stat row they repeat on their own, faster beat
+  -- (value_first_ms, then every value_every_ms; owner 2026-12-08); elsewhere (the position row, the orbs) on the
+  -- menus' cursor beat. The repeat from which a held key steps big_step points: the first at or past big_after_ms held.
+  local VALUE_KEYS = {}
+  for _, name in ipairs(TL.keys.value_keys) do
+    VALUE_KEYS[name] = true
+  end
+  local BIG_REPEATS = 1 + math.max(0, math.ceil((TL.keys.big_after_ms - TL.keys.value_first_ms) / TL.keys.value_every_ms))
 
-  -- The beat of key `name` (VRFW.key_repeat), made on its first read.
-  local function key_beat(name)
-    local beat = M.held[name]
+  -- The beat of key `name` (VRFW.key_repeat), made on its first read: the menus' cursor beat, or with `value` the
+  -- value keys' beat ([keys] value_first_ms / value_every_ms).
+  local function key_beat(name, value)
+    local slot = value and name .. "#value" or name
+    local beat = M.held[slot]
     if beat == nil then
-      beat = VRFW.key_repeat.new()
-      M.held[name] = beat
+      beat = value and VRFW.key_repeat.new(TL.keys.value_first_ms, TL.keys.value_every_ms) or VRFW.key_repeat.new()
+      M.held[slot] = beat
     end
     return beat
+  end
+
+  -- Whether Left / Right step a stat's value now (a stat row has the focus, no orb).
+  local function on_value_row()
+    return M.orb == nil and M.selected ~= ON_POSITION
   end
 
   -- This frame's presses: {[name] = 0} on the frame a key goes down, {[name] = n} on the n-th repeat of a held
   -- repeating key (VRFW.key_repeat: real time, the same pace at any frame rate). A menu input answers true for as long
   -- as the key is held (Board.sets_key, the game's CHECK_INPUT_CMD), so a key acts only on its press and its repeats.
+  -- A value key reads both its beats (they agree on the press), the stat rows taking the value beat's repeats.
   local function read_presses()
     local presses = {}
+    local value_row = on_value_row()
     for _, name in ipairs(KEY_NAMES) do
-      presses[name] = key_beat(name):beat(Board.sets_key(K[name]) or nil, REPEATING[name] == true)
+      local held = Board.sets_key(K[name]) or nil
+      presses[name] = key_beat(name):beat(held, REPEATING[name] == true)
+      if VALUE_KEYS[name] then
+        local value = key_beat(name, true):beat(held, true)
+        if value_row then
+          presses[name] = value
+        end
+      end
     end
     return presses
   end
@@ -1641,12 +1687,16 @@ local function training_mode_part()
   -- Takes the keys held now as already pressed (the Accept that opened the mode acts on nothing).
   local function hold_keys()
     for _, name in ipairs(KEY_NAMES) do
-      key_beat(name):hold(Board.sets_key(K[name]) or nil)
+      local held = Board.sets_key(K[name]) or nil
+      key_beat(name):hold(held)
+      if VALUE_KEYS[name] then
+        key_beat(name, true):hold(held)
+      end
     end
   end
 
-  -- Left / Right on a stat row: one point, or a big step from the key's [keys] hold_repeats-th repeat on (`repeats`:
-  -- how many times the held key repeated, 0 on its press) or with the big steps on. On the position row only the press
+  -- Left / Right on a stat row: one point, or a big step once the key is held [keys] big_after_ms (from its BIG_REPEATS-th
+  -- repeat on; `repeats`: how many times the held key repeated, 0 on its press) or with the big steps on. On the position row only the press
   -- switches (a held key would switch back and forth); the switch may ask first, so the keys held after it count as
   -- already pressed.
   local function step(direction, repeats)
@@ -1665,7 +1715,7 @@ local function training_mode_part()
       return
     end
     local KS = TL.keys
-    local amount = (M.big_steps or repeats >= KS.hold_repeats) and KS.big_step or 1
+    local amount = (M.big_steps or repeats >= BIG_REPEATS) and KS.big_step or 1
     local s = M.stats[M.selected]
     local ok, stop, reached = VRFW.host.command(RUNTIME.SET, M.handle, M.selected, s.delta + direction * amount)
     if type(reached) ~= "number" or integer(reached) == s.delta then
@@ -2024,14 +2074,13 @@ local function training_mode_part()
       F(VRFW.commands.GROUP_RESET, layer, G.rate_lowered, group, instance)
     end
     if layer == L.head then
-      -- a segment instance wears its segment's colour and legend square, the track its track, the panel the pill's
-      -- fill, the preview its stripes; the total and the caption have no plate
+      -- a segment instance wears its segment's colour and legend square, the track its track, the preview its stripes;
+      -- the total and the Freedom text have no plate
       local H = TL.head
       card_object_parts(layer, instance, H)
       local segment = H.segments[instance + 1]
       local sprite = segment ~= nil and segment.sprite or (instance == track_instance() and H.track_sprite)
-        or (instance == panel_instance() and H.pill_sprite) or (instance == preview_instance() and H.preview_sprite)
-        or nil
+        or (instance == preview_instance() and H.preview_sprite) or nil
       if sprite ~= nil then
         F(VRFW.commands.SET_SPRITE, layer, H.atlas, sprite, H.fill_slot, 0, instance)
       end

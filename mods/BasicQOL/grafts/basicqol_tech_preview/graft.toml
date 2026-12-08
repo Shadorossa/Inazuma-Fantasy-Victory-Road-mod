@@ -1,15 +1,24 @@
-# BasicQOL: R3 on a special move of the ability list plays its cut-in full screen (an entry of the button guide).
+# BasicQOL: R3 on a special move of the ability list or the Special Moves shop plays its cut-in full screen (an entry
+# of the button guide).
 name = "basicqol_tech_preview"
 mod = "BasicQOL"
 order = 330
 module = "lua_patch"
 requires = []
 conflicts = []
-wraps = ["UpdateSkillDetailWindow", "OnChangeFocus", "OnSetupLayer", "OnFunction", "Step"]
-description = "BasicQOL: special move cut-in preview from the ability list"
+wraps = ["UpdateSkillDetailWindow", "UpdateSelectItemInfo", "OnChangeFocus", "OnSetupLayer", "OnFunction", "Step"]
+description = "BasicQOL: special move cut-in preview from the ability list and the Special Moves shop"
 
 [[files]]
 stem = "ability_list_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "basicqol_tp_card.lua"
+  marker = "basicqol_tech_preview"
+
+[[files]]
+stem = "shop_menu_buy"
 
   [[files.ops]]
   type = "append_block"

@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# «Tiendas gratis» (row free_shops) and «Desbloquear todo en tienda» (row unlock_all_shop) are one row now, «Tiendas
+# gratis y desbloqueadas» (owner 2026-12-08), which keeps the id unlock_all_shop: a player who had either row on gets
+# it on; both off (or stored off) leaves it at its default, off. The row free_shops leaves the store.
+schema = 1
+number = 2401
+id = "VictoryRoadDeluxe.free_shops_into_unlock_all_shop"
+description = "Free shops or Unlock all in shops on turns the merged «Free and unlocked shops» row on; free_shops goes"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "merge_option_rows"
+rows = ["VictoryRoadDeluxe.free_shops", "VictoryRoadDeluxe.unlock_all_shop"]
+to = "VictoryRoadDeluxe.unlock_all_shop"
+cases = [
+    { when = { "VictoryRoadDeluxe.free_shops" = 1 }, value = 1 },
+    { when = { "VictoryRoadDeluxe.unlock_all_shop" = 1 }, value = 1 },
+]

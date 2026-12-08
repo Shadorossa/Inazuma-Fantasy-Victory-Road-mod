@@ -1,7 +1,6 @@
 -- wrappers.
 BasicQOL = BasicQOL or {}
 BasicQOL.shop_filter = BasicQOL.shop_filter or {}
-BasicQOL.shop_filter_banner = BasicQOL.shop_filter_banner or {}
 BasicQOL.shop_filter.SHOP = @crc:shop_menu@
 BasicQOL.shop_filter.MENU = @crc:item_filter_menu@
 BasicQOL.shop_filter.WIN = @crc:win07_01_item_filter_list@
@@ -24,8 +23,6 @@ BasicQOL.shop_filter.RECV = nil
 BasicQOL.shop_filter.CO = nil
 BasicQOL.shop_filter.LIVE = false
 BasicQOL.shop_filter.WAIT = 900
-BasicQOL.shop_filter_banner.LAYER = @crc:shop01_11_view_staff@
-BasicQOL.shop_filter_banner.TICK = 0
 
 function BasicQOL.shop_filter.log(...)
   BasicQOL.shop_filter.logger = BasicQOL.shop_filter.logger or VRFW.logger.new("BasicQOL shop_filter")
@@ -196,24 +193,6 @@ function BasicQOL.shop_filter.tick()
   end
 end
 
-function BasicQOL.shop_filter_banner.hide(inst)
-  local i = inst or 0
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, BasicQOL.shop_filter_banner.LAYER, @crc:_shop_cut_chr_dmy01@, false, i)
-  funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, BasicQOL.shop_filter_banner.LAYER, @crc:_shop_cut_parts01@, false, i)
-  funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, BasicQOL.shop_filter_banner.LAYER, i, false)
-end
-
-function BasicQOL.shop_filter_banner.tick()
-  BasicQOL.shop_filter_banner.TICK = BasicQOL.shop_filter_banner.TICK + 1
-  if BasicQOL.shop_filter_banner.TICK >= 20 then
-    BasicQOL.shop_filter_banner.TICK = 0
-    if funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, BasicQOL.shop_filter_banner.LAYER) == true
-      and funcLuaMenuCommand(@crc:CMND_IS_LAYER_VISIBLE@, BasicQOL.shop_filter_banner.LAYER, 0) == true then
-      BasicQOL.shop_filter_banner.hide(0)
-    end
-  end
-end
-
 -- Wraps callback `name` with make(orig).
 function BasicQOL.shop_filter.wrap(name, make, create)
   local H = VRFW.host
@@ -274,26 +253,14 @@ BasicQOL.shop_filter.wrap("UpdateTabNameByShopSlotType", function(orig)
   end
 end)
 
--- frame-calls: the filter key is asked of the game only on input news (BasicQOL.menu_key); loop left: the staff
--- banner is checked every 20 Steps and hidden again (the show after its open is not identified).
+-- frame-calls: the filter key is asked of the game only on input news (BasicQOL.menu_key) and the filter window's
+-- coroutine runs only while it is open; the staff banner is kept hidden by its own hooks (basicqol_sf_banner.lua)
 BasicQOL.shop_filter.wrap("Step", function(orig)
   return function(...)
     local r = table.pack(orig(...))
     BasicQOL.shop_filter.tick()
-    BasicQOL.shop_filter_banner.tick()
     return table.unpack(r, 1, r.n)
   end
 end)
 
-local function BannerLayerHook(orig)
-  return function(a1, a2, ...)
-    local r = table.pack(orig(a1, a2, ...))
-    if a1 == BasicQOL.shop_filter_banner.LAYER then
-      BasicQOL.shop_filter_banner.hide(a2)
-    end
-    return table.unpack(r, 1, r.n)
-  end
-end
-
-BasicQOL.shop_filter.wrap("OnSetupLayer", BannerLayerHook)
-BasicQOL.shop_filter.wrap("OnOpenLayer", BannerLayerHook)
+@BANNER@

@@ -9,7 +9,6 @@ BasicQOL.tech_preview = {
   LIVE_VIEW = @crc:CMND_VRFW_ANIM_LIVE_VIEW@,
   KEY = @crc:CMD_BASICQOL_TECH_PREVIEW@, FUNCTION = @crc:BasicQOL.TechPreview.Play@,
   ACTION = "BasicQOL.TechPreview.Play",  -- its input action (focus = "row": VRFW.focus.acts)
-  CANCEL = @crc:CMD_CANCEL@,
   EXIST_MENU = @crc:CMND_IS_EXIST_MENU_OBJECT@, LVIS = @crc:CMND_SET_LAYER_VISIBLE@,
   LIST_COUNT = VRFW.commands.LIST_COUNT, ITEM_TO_SKILL = VRFW.commands.ITEM_TO_SKILL,
   SUSPEND = VRFW.commands.MENU_SUSPEND, RESUME = VRFW.commands.MENU_RESUME, HIDE = VRFW.commands.MENU_HIDE, SHOW = VRFW.commands.MENU_SHOW, CROSS = VRFW.commands.CROSS_CALL,
@@ -21,9 +20,35 @@ BasicQOL.tech_preview = {
   GUIDE_TEXT = @crc:basicqol_tech_preview@, GUIDE_GLYPH = @crc:basicqol_tech_preview_key@,
   CARD = @crc:team02_02_skill_detail_info@,
   LIST = @crc:team05_03_ability_list@, TAB = @crc:cmn06_20_list_tab_item@,
+  ITEM = @crc:team08_02_ability_list_item@,
+  -- the button guides the preview's entry joins: the list screens' and the shop's (the shop's technique search names
+  -- the same two: one attach per screen takes them all)
+  GUIDES = {@crc:mainmenu01_06_base_button_guide@, @crc:shopmenu01_06_base_button_guide@},
+  FOCUSED_ROW = VRFW.commands.FOCUSED_ROW, FOCUS_INDEX = VRFW.commands.FOCUS_INDEX,
   READY_KEY = @crc:basicqol_tp_model_ready@,
   skill = 0, plans = {}, busy = false, co = nil, cfg = nil,
+  -- TEMP (techpreview list position): list calls still to log after a preview's restore
+  trace = 0,
 }
+
+-- TEMP (techpreview list position): the list's place, "tab t row r cell c first f" (first shown row = row - cell,
+-- the engine's window rule, VRFW.equip_grid)
+function BasicQOL.tech_preview.list_place()
+  local T = BasicQOL.tech_preview
+  local tab = VRFW.host.menu_command(T.FOCUS_INDEX, T.TAB)
+  local row = VRFW.host.menu_command(T.FOCUSED_ROW, T.LIST)
+  local cell = VRFW.host.menu_command(T.FOCUS_INDEX, T.ITEM)
+  local first = (type(row) == "number" and type(cell) == "number") and (row - cell) or "?"
+  return "tab " .. tostring(tab) .. " row " .. tostring(row) .. " cell " .. tostring(cell) .. " first " .. tostring(first)
+end
+
+-- TEMP (techpreview list position): one line per list call after a restore, until `trace` runs out
+function BasicQOL.tech_preview.trace_list(point, a1, a2)
+  local T = BasicQOL.tech_preview
+  if T.trace <= 0 then return end
+  T.trace = T.trace - 1
+  T.log("TEMP list after", point, tostring(a1), tostring(a2), T.list_place())
+end
 
 -- an unsigned 32-bit id as 8 hex digits (string.format of a number above 2^31 is not safe in the game's Lua)
 function BasicQOL.tech_preview.hex(v)
@@ -185,12 +210,14 @@ local NUMBER_ITEM = 2
 
 -- The kit a squad member wears in team set `set` in his role (`keeper`): { uniform, number, flags }, as the team dock's
 -- model view dresses him; the card look run time then gives the team's kit combination or keeper swap for that role.
--- nil when the set has no kit.
+-- `uniform` is an unsigned 32-bit id (a crc, often from 2^31 up). nil when the set has no kit.
 local function KitOf(set, hdl, keeper)
   local T = BasicQOL.tech_preview
   if type(set) ~= "number" or set < 0 then return nil end
   local okk, uniform = VRFW.host.command(T.TEAM_SET_INFO, set, 0, KIT_FIELD)
-  if okk ~= true or type(uniform) ~= "number" or uniform == 0 then return nil end
+  if okk ~= true or type(uniform) ~= "number" then return nil end
+  uniform = VRFW.ids.unsigned(uniform)
+  if uniform == 0 then return nil end
   local flags = keeper and KEEPER_FLAG or 0
   local hasc, captain = VRFW.host.command(T.TEAM_SET_INFO, set, 0, CAPTAIN_FIELD, hdl)
   if hasc == true and captain == true then flags = flags + CAPTAIN_FLAG end
@@ -225,8 +252,11 @@ function BasicQOL.tech_preview.carrier(holds)
     h.key = i == 1 and T.READY_KEY or CALC_CRC("basicqol_tp_model_ready_" .. (i - 1))
     VRFW.param.clear(h.key)
     if not h.skip then
-      -- the kit as one argument: the cross-call drops a call with more than 8 arguments after menu and name
-      local kit = h.kit and string.format("%d %d %d", h.kit.uniform, h.kit.number, h.kit.flags) or ""
+      -- the kit as one argument: the cross-call drops a call with more than 8 arguments after menu and name. The
+      -- uniform id goes as unsigned decimal text: the game's string.format("%d") refuses numbers from 2^31 up (its C
+      -- long is 32 bits; owner log 2026-12-08: «bad argument #2 to 'format'», every play failed before any model)
+      local kit = h.kit and string.format("%s %d %d", VRFW.ids.decimal_text(h.kit.uniform), h.kit.number, h.kit.flags)
+        or ""
       local set = VRFW.host.command(T.CROSS, c.carrier, "BasicQOL.tp_carrier.carrier", "set", h.layer, h.model, h.inst,
         h.open, h.key, kit)
       if set ~= true then T.log("carrier: set of", h.name, "not run by the carrier menu:", tostring(set)) end
@@ -269,8 +299,6 @@ function BasicQOL.tech_preview.cast(skill, p)
     cast = VRFW.host.command(T.CAST, skill, p.hdl, players, opponents or 0, named or "")
   end
   if type(cast) ~= "table" then cast = {partners = {}, opponents = {}, named = {}} end
-  T.log("TEMP cast wanted: players", tostring(players), "opponents", tostring(opponents), "by name", tostring(named),
-    "got", #(cast.partners or {}), #(cast.opponents or {}), #(cast.named or {}))
   local holds, by_name = {}, {}
   local perf = ModelOf(p.hdl)
   -- every player wears the active squad's kit for his role (owner 2026-12-07); the by-name models (ball, keshins) none
@@ -338,6 +366,23 @@ function BasicQOL.tech_preview.restore(why)
   VRFW.host.command(T.FADE, 0, c and c.fade_s or 0.3)
   T.busy = false
   T.log("back to the list:", why, "menus", #(st.hidden or {}), "bars", #(st.bars or {}))
+  T.log("TEMP list at restore:", T.list_place(), "saved:", tostring(st.list_place))
+  T.trace = 12
+end
+
+-- The back key (pad B / Back, keyboard Esc / Backspace) while the cut-in plays: read from the devices (VRFW.grid's raw
+-- reader), since the list's menus are stopped and their menu input answers nothing (owner 2026-12-08: Esc never ended
+-- it); asked only when the input news moved. `r` = { keys, news, down }; true on a press made during the play (a key
+-- already down at the first read is no press).
+local function BackPressed(r)
+  local news = VRFW.input_news.version()
+  if news == r.news then return false end
+  r.news = news
+  r.keys:tick()
+  local down = r.keys:down("back")
+  local press = down and r.down == false
+  r.down = down
+  return press
 end
 
 -- the coroutine of one preview (resumed by Step)
@@ -351,7 +396,9 @@ function BasicQOL.tech_preview.play(skill)
     return
   end
   T.busy = true
-  T.st = {hidden = {}, bars = {}, cast = {}}
+  T.st = {hidden = {}, bars = {}, cast = {}, list_place = T.list_place()}
+  T.trace = 0
+  T.log("TEMP list saved:", T.st.list_place)
   T.log("play", T.hex(skill), p.event, "by", p.name, T.hex(p.hdl), "body", p.body,
     "category", p.category, "(" .. tostring(p.how) .. ")")
   if type(VRFW.top_bar.hide) == "function" then pcall(VRFW.top_bar.hide, true) end
@@ -388,9 +435,12 @@ function BasicQOL.tech_preview.play(skill)
       T.st.bars[#T.st.bars + 1] = m
     end
   end
-  -- this screen's layers the whole-menu hide leaves drawn (the move card, its own button guide and page guide):
-  -- every shown instance hidden here, shown again at the restore
-  T.st.list = BasicQOL.tp_carrier.bars(1, LayerList(c.list_layers)) == true
+  -- this screen's layers the whole-menu hide leaves drawn (the move card, its own button guide and page guide, and the
+  -- overlays the mods declare with VRFW.paint.overlay): every shown instance hidden here, shown again at the restore
+  local list = LayerList(c.list_layers)
+  local overlays = LayerList(VRFW.paint.overlays())
+  if overlays ~= "" then list = list == "" and overlays or (list .. "," .. overlays) end
+  T.st.list = BasicQOL.tp_carrier.bars(1, list) == true
   -- TEMP (techpreview3): which menus and list layers the play hid
   local hid = {}
   for _, m in ipairs(T.st.hidden) do hid[#hid + 1] = T.hex(m) end
@@ -422,6 +472,7 @@ function BasicQOL.tech_preview.play(skill)
   T.st.running = true
   VRFW.host.command(T.LIVE_CTL, "hold", 0)      -- played into its end, then the scene closes
   local frames, phase, faded, ended, seen = 0, "starting", false, false, {}
+  local back = {keys = VRFW.grid.keys({pad = true})}
   while frames < (c.max_frames or 7200) do
     coroutine.yield()
     frames = frames + 1
@@ -436,13 +487,19 @@ function BasicQOL.tech_preview.play(skill)
       funcLuaCommand(T.FADE, 0, c.fade_s or 0.3)
     end
     if phase ~= "starting" and phase ~= "running" then break end
-    if not ended and c.back_skips == 1 and phase == "running" then
-      if BasicQOL.menu_key.held(T.CANCEL) then
-        ended = true
-        VRFW.host.command(T.LIVE_CTL, "end", 0)
-        T.log("ended with B at frame", frames)
-      end
+    -- the framework ends a still starting event as soon as its timeline plays; the scene then closes as after a full play
+    if not ended and c.back_skips == 1 and BackPressed(back) then
+      ended = true
+      VRFW.host.command(T.LIVE_CTL, "end", 0)
+      T.log("ended with back at frame", frames, "phase", phase)
     end
+  end
+  -- the list comes back only once the back key is up: its own back row must not take the press that ended the cut-in
+  if ended then
+    Wait(c.max_frames or 7200, function()
+      BackPressed(back)
+      return not back.down
+    end)
   end
   if phase == "starting" or phase == "running" then
     T.log("timeout after", frames, "frames: ended")
@@ -463,7 +520,17 @@ local OWNER = "BasicQOL.tech_preview"
 VRFW.host.wrap_once("UpdateSkillDetailWindow", OWNER, function(prev, a1, ...)
   local s = type(a1) == "number" and a1 or 0
   if s ~= BasicQOL.tech_preview.skill then BasicQOL.tech_preview.skill = s end
-  return prev(a1, ...)
+  local r = table.pack(prev(a1, ...))
+  BasicQOL.tech_preview.trace_list("UpdateSkillDetailWindow", a1)
+  return table.unpack(r, 1, r.n)
+end)
+
+-- the shop's focused row (retail UpdateSelectItemInfo(row, item, category, …)): its item's move, 0 for an item that is
+-- no move; set before the game fills the card, like UpdateSkillDetailWindow
+VRFW.host.wrap_once("UpdateSelectItemInfo", OWNER, function(prev, row, item, ...)
+  local s = type(item) == "number" and VRFW.host.command(BasicQOL.tech_preview.ITEM_TO_SKILL, item) or 0
+  BasicQOL.tech_preview.skill = type(s) == "number" and s or 0
+  return prev(row, item, ...)
 end)
 
 -- a tab whose list is empty leaves no move on the card
@@ -473,8 +540,20 @@ VRFW.host.wrap_once("OnChangeFocus", OWNER, function(prev, a1, a2)
     local n = VRFW.host.menu_command(BasicQOL.tech_preview.LIST_COUNT, BasicQOL.tech_preview.LIST)
     if type(n) == "number" and n <= 0 then BasicQOL.tech_preview.skill = 0 end
   end
+  BasicQOL.tech_preview.trace_list("OnChangeFocus", a1, a2)
   return table.unpack(r, 1, r.n)
 end)
+
+-- TEMP (techpreview list position): the tab's list fill (retail OnChangeFocus of the tab bar), logged after a restore
+if type(LISTVIEW) == "table" and type(LISTVIEW.SetupTabText) == "function" and not BasicQOL.tech_preview.fill_traced then
+  BasicQOL.tech_preview.fill_traced = true
+  local fill = LISTVIEW.SetupTabText
+  LISTVIEW.SetupTabText = function(...)
+    local r = table.pack(fill(...))
+    BasicQOL.tech_preview.trace_list("SetupTabText")
+    return table.unpack(r, 1, r.n)
+  end
+end
 
 VRFW.host.hook_command(BasicQOL.tech_preview.LVIS, function(nxt, id, layer, ...)
   BasicQOL.tech_preview.card_changed(layer)
@@ -535,5 +614,5 @@ if VRFW.footer_prompts ~= nil then
       return BasicQOL.tech_preview.want()
     end,
   })
-  VRFW.footer_prompts.attach(stem, "UpdateButtonGuide")
+  VRFW.footer_prompts.attach(stem, "UpdateButtonGuide", BasicQOL.tech_preview.GUIDES)
 end

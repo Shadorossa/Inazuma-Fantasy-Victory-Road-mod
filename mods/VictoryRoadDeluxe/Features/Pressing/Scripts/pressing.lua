@@ -325,6 +325,23 @@ local function ai_stop(team, why)
   end
 end
 
+-- A loose or travelling ball: each running AI press of `team` goes on at the ball (the team press's target) until its
+-- own end; the next carrier is aimed again by ai_decide.
+local function ai_follow(team, bx, bz, now)
+  local t = State.team[team]
+  for hdl, o in pairs(t.ai) do
+    o.carrier = nil
+    if now >= o.ends then
+      pcall(VRFW.ai.release, hdl)
+      t.ai[hdl] = nil
+      press_debug(string.format("T%d: AI press of %s ends (time over)", team, hex(hdl)))
+    elseif not SETTINGS.chase then
+      local ok, done = pcall(VRFW.ai.move, hdl, target_at(bx, bz), order(math.max(math.floor(o.ends - now), 50)))
+      if not (ok and done) then t.ai[hdl] = nil end
+    end
+  end
+end
+
 local function ai_decide(team, carrier, cx, cz, now, force)
   local A = SETTINGS.ai
   local t = State.team[team]
@@ -478,10 +495,9 @@ local function stop_all(why)
 end
 
 -- A loose or travelling ball (a pass, a clearance, a rebound): a press that runs goes on at the ball, for every
--- team but the one that played it last (its own pass is not chased); nobody starts a CPU press on it.
+-- team but the one that played it last (its own pass is not chased); nobody starts a CPU press on it. A running AI
+-- press goes on at the ball the same way until its own end.
 local function loose_frame(user, now)
-  ai_stop(0, "loose ball")
-  ai_stop(1, "loose ball")
   local bx, bz = ball_point()
   for team = 0, 1 do
     local want, who = false, nil
@@ -497,13 +513,16 @@ local function loose_frame(user, now)
     end
     want = meter_use(team, want)
     if want then
+      ai_stop(team, "a team press")
       press(team, nil, bx, bz, who, user)
     else
       stop(team, bx and "loose ball" or "no ball")
     end
     if bx and State.last_owner ~= team then
+      if not want then ai_follow(team, bx, bz, now) end
       cover(team, bx, bz, now)
     else
+      ai_stop(team, bx and "his team played the ball" or "no ball")
       cover_stop(team, bx and "his team played the ball" or "no ball")
     end
   end

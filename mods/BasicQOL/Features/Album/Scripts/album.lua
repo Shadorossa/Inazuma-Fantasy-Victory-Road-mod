@@ -158,6 +158,77 @@ local function declared_tabs(declared_series)
   return out
 end
 
+local ALBUM_TEAMS_TYPE = "BasicQOL.AlbumTeams"
+
+-- [series id] = { { team, belong, name_text, emblem }, ... }: the «Equipo» teams of the series a BasicQOL.AlbumTeams
+-- record names (docs/mods/basicqol.md, album team pages): `team` a new team (`<mod>.<id>`, VRFW.teams.records),
+-- `belong` the belong team whose series members join its page (0 = none). The first record of a series wins; a series
+-- no mod declares, or a team the build did not make, is left out with a warning.
+local function series_album_teams(declared_series)
+  local id_of_key = {}
+  for _, d in ipairs(declared_series) do id_of_key[tostring(d.key)] = u32(d.series) end
+  local out = {}
+  local ok, files = pcall(VRFW.files.declarations, ALBUM_TEAMS_TYPE)
+  for _, f in ipairs(ok and type(files) == "table" and files or {}) do
+    local own = type(f.data) == "table" and type(f.data.BasicQOL) == "table" and f.data.BasicQOL.AlbumTeams or nil
+    for _, s in ipairs(type(own) == "table" and own or {}) do
+      local sid = type(s) == "table" and id_of_key[tostring(s.series)] or nil
+      if sid == nil then
+        warn(string.format("%s/%s: album teams of series %s, which no mod declares: left out", tostring(f.mod),
+                           tostring(f.file), tostring(type(s) == "table" and s.series)))
+      elseif out[sid] == nil and type(s.teams) == "table" then
+        local teams = {}
+        for _, t in ipairs(s.teams) do
+          local ref = type(t) == "table" and t.team or nil
+          local okr, records = pcall(VRFW.teams.records, tostring(ref))
+          local rec = okr and type(records) == "table" and records[1] or nil
+          if rec and u32(rec.id or 0) ~= 0 then
+            local tid = u32(rec.id)
+            teams[#teams + 1] = { team = tid, belong = t.belong and Catalogue.id_value(t.belong) or 0,
+                                  name_text = u32(rec.name_text or 0), emblem = Catalogue.match_team_crest(tid) }
+          else
+            warn(string.format("series %s: album team %s was not built: left out", tostring(s.series), tostring(ref)))
+          end
+        end
+        out[sid] = teams
+      end
+    end
+  end
+  return out
+end
+
+-- The «Equipo» groups of series `s` (index `si`) from its album teams: each team's rows of its cards in slot order, then
+-- the series' rows of its belong team, then one group of the series' rows no team holds, under the series' own team.
+local function album_team_groups(si, s, list, teams, own_team, by_base, card_base)
+  local groups, placed = {}, {}
+  for _, t in ipairs(teams) do
+    local g = { team = t.team, ty = s.ty, si = si, list = {}, emblem = t.emblem, own = true }
+    local in_team = {}
+    local function add(e)
+      if e and not in_team[e] then
+        in_team[e] = true
+        placed[e] = true
+        g.list[#g.list + 1] = e
+      end
+    end
+    for _, m in ipairs(Catalogue.members(t.team)) do add(by_base[card_base[u32(m.card)] or 0]) end
+    if t.belong ~= 0 then
+      for _, e in ipairs(list) do
+        for _, b in ipairs(e.teams) do
+          if b == t.belong then add(e) break end
+        end
+      end
+    end
+    if #g.list > 0 then groups[#groups + 1] = g end
+  end
+  local rest = { team = own_team, ty = s.ty, si = si, list = {} }
+  for _, e in ipairs(list) do
+    if not placed[e] then rest.list[#rest.list + 1] = e end
+  end
+  if #rest.list > 0 then groups[#groups + 1] = rest end
+  return groups
+end
+
 -- The roster: every player of chara_base with a card, in the series chara_series_config gives his chara_base row, or
 -- in the exclusive series his belong team gives him (an exclusive VRFW.Series). A mod's player joins
 -- his series with no file of the album; cards above the shown rarity go to "Specials".
@@ -204,6 +275,14 @@ local function build()
   for _, teams in pairs(team_series) do
     for _, t in ipairs(teams) do
       cat.team_names[u32(t.team)] = cat.team_names[u32(t.team)] or u32(t.name_text)
+    end
+  end
+  -- a series' «Equipo» teams (BasicQOL.AlbumTeams): their names join the catalogue's team names
+  local album_teams, own_team_of = series_album_teams(declared_series), {}
+  for _, d in ipairs(declared_series) do own_team_of[u32(d.series)] = u32(d.team) end
+  for _, teams in pairs(album_teams) do
+    for _, t in ipairs(teams) do
+      cat.team_names[t.team] = cat.team_names[t.team] or t.name_text
     end
   end
   local series_of = {}
@@ -394,6 +473,10 @@ local function build()
         series[#series + 1] = { si = si, ty = s.ty or 0, name_text = s.name_text, list = list,
                                 page = tab.page or GAME_PAGE, order = tab.order or GAME_ORDER,
                                 icon = tab.icon, icon_off = tab.icon_off }
+        if album_teams[s.id] then
+          series[#series].groups = album_team_groups(si, s, list, album_teams[s.id], own_team_of[s.id] or 0, by_base,
+                                                     card_base)
+        end
       end
     end
   end
@@ -1104,6 +1187,9 @@ local function lock_text()
 end
 
 local TEAM_INDEX_JOB = "album_team_index"
+-- The menu feed that tells the page the index is built ([1] = the teams it holds): a page that opened before waits for
+-- it instead of asking CMND_BASICQOL_ALBUM_TEAMS every frame (docs/framework/menu-event.md, menu feeds).
+local TEAM_INDEX_FEED = "BasicQOL.album_team_index"
 local team_index = nil   -- { { team, bases }, ... }: the team table's teams whose roster holds album rows (job-built)
 local checked = {}       -- [team] = true: answered by the page since the save load or the last won match
 -- the team index position CMND_BASICQOL_ALBUM_TEAMS starts at: every team before it is asked, unlocked or holds no
@@ -1121,12 +1207,14 @@ end
 local function build_team_index()
   if ensure_roster() == nil then
     team_index = {}
+    VRFW.menu_feed.set(TEAM_INDEX_FEED, { 0 })
     return
   end
   local ids, why = Catalogue.team_ids()
   if ids == nil then
     warn("team table not read (" .. tostring(why) .. "): no Chronicle or story win is asked")
     team_index = {}
+    VRFW.menu_feed.set(TEAM_INDEX_FEED, { 0 })
     return
   end
   local list, held, rows = {}, {}, 0
@@ -1142,6 +1230,7 @@ local function build_team_index()
     VRFW.job.step()
   end
   team_index, lockable = list, held
+  VRFW.menu_feed.set(TEAM_INDEX_FEED, { #list })
   info(string.format("team index: %d team(s) hold %d album row(s)", #list, rows))
   -- the first opening then only counts the club's cards (the game language's groups were built at the load)
   local ok_lang, lang = pcall(VRFW.files.game_language)
@@ -1164,7 +1253,7 @@ end
 -- limit) the page has not asked about since the save load or the last won match, not unlocked yet, whose roster still
 -- holds a locked row. The page asks VRFW.team_beaten about them a few per frame (it reads the save's own Chronicle and
 -- story progress) and hands the wins to CMND_BASICQOL_ALBUM_WINS. `building` = true while the team index is still being
--- built (no team yet: the page asks again next frame); `reread` = true once when the opening was read before the index
+-- built (no team yet: the page waits for the menu feed BasicQOL.album_team_index); `reread` = true once when the opening was read before the index
 -- (its rows held by no team were shown locked: the page reads the album again).
 function BasicQOL.Album.Teams(max)
   if ensure_roster() == nil then
@@ -1283,7 +1372,7 @@ function BasicQOL.Album.Search(text)
 end
 
 -- The staff role of card `param`, from the game's chara_param staff flags (VRFW.character.card): "coach", "manager",
--- or "" for a player. The page draws a staff row's mini-face in the staff outfit, as the game's own staff faces.
+-- or "" for a player: the role filter and the page's face key (the face itself takes VRFW.face_icon's fixed role).
 local function row_staff(param)
   local card = VRFW.character.card(param)
   if card == nil then
@@ -1688,20 +1777,25 @@ end
 -- One log line per save load times its steps, the frames between them left out.
 VRFW.on("save:slot_load", function()
   forget_asked_teams()
+  -- the loaded slot's club is not in its unlocks yet
+  club_recorded = false
   VRFW.job.start(SLOT_LOAD_JOB, function()
     local timer = step_timer()
     local ok, lang = pcall(VRFW.files.game_language)
     if ok then build_language_names(lang, "the save load", timer) end
     VRFW.job.step()
     timer.resume()
-    record_club("the save load", timer)
+    if not club_recorded then record_club("the save load", timer) end
     info("save load steps: " .. timer.text())
   end)
 end)
 
+-- The save needs only the club in the unlocks (staged, written with it), and only after a join: the names have no part in
+-- it, and a save that comes before the save load job's club step leaves that step to the job (the club it reads is the
+-- save's own, so the next save writes it). Finishing the job here put the names (243.9 ms) and the groups and club
+-- (157.7 ms) into the save's call, over its CPU budget, and the call failed (owner log 2026-12-08 16:47:59).
 VRFW.on("save:before", function()
-  slot_load_done()
-  if not club_recorded then record_club("the save") end
+  if not club_recorded and not VRFW.job.running(SLOT_LOAD_JOB) then record_club("the save") end
 end)
 
 -- the rival of a won match (VRFW.match.results: home / away by side) and the album rows of his roster's cards added to

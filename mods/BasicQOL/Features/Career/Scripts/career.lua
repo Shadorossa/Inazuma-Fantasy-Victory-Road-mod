@@ -10,7 +10,7 @@ local PROFILE_NAMES = {
   info_type = "MatchInfo.MatchType", info_half_length = "MatchInfo.HalfLength", info_teams = "MatchInfo.Teams",
   info_goal_lists = "MatchInfo.GoalLists", info_actor_records = "MatchInfo.ActorRecords",
   info_score = "MatchInfo.Score", info_user_team = "MatchInfo.UserTeam", info_game = "MatchInfo.Game",
-  info_difficulty = "MatchInfo.Difficulty",
+  info_difficulty = "MatchInfo.Difficulty", info_stadium = "MatchInfo.Stadium",
   team_size = "MatchTeam", team_members = "MatchTeam.Members", team_on_pitch = "MatchTeam.OnPitch",
   member_slots = "Match.TeamMemberSlots", member_size = "MatchTeamMember", member_chara = "MatchTeamMember.Chara",
   member_position = "MatchTeamMember.Position", member_flags = "MatchTeamMember.Flags",
@@ -112,6 +112,14 @@ local DOC = VRFW.save.doc.new(S.BLOB, {
     local wm = "not set yet"
     if f.watermark then wm = "get_order " .. f.watermark .. " (since " .. f.since .. ")" end
     info("slot " .. slot .. ": " .. n .. " players, " .. f.recorded .. " matches recorded, watermark " .. wm)
+    if f.club_upgraded then
+      local c = f.club
+      local modes = 0
+      for _ in pairs(c.modes) do modes = modes + 1 end
+      info("slot " .. slot .. ": club file version " .. S.FILE_VERSION .. ": clean sheet run "
+        .. (c.clean_run and ("rebuilt from the history (best " .. c.best_clean_run .. ")") or "unknown (counts from the next match)")
+        .. ", " .. modes .. " mode total(s) rebuilt from the history; written with the next change")
+    end
     if f.club_reconciled then
       local c = f.club
       info("slot " .. slot .. ": club totals taken from the players' records (" .. c.matches .. " match(es), "
@@ -224,6 +232,7 @@ local function new_tracker(match_no)
     phase = "idle", match_no = match_no, excluded = nil, slot = 0, user = 0xFF, mi = 0, ticks = 0,
     chain = OwnerChain.new(), last_owner = 0, seen = { 0, 0 }, goals = {}, own_goals_for = 0,
     pitch = {}, logged_pitch = false, mode = S.MODE_FREE, rec = S.rec_new(), keeper_now = 0, rival = 0,
+    rival_rec = S.rec_new(), goal_log = {}, poss = { 0, 0 }, owner_team = 0xFF, stadium = 0,
   }
 end
 
@@ -250,6 +259,7 @@ local function begin(why)
   VRFW.time.mark_step("career begin: match info")
   local ok_team, team = pcall(VRFW.table_files.team, game, diff)
   t.rival = (ok_team and type(team) == "number") and team or 0
+  t.stadium = read_memory("u32", mi + P.info_stadium) or 0
   VRFW.time.mark_step("career begin: rival team")
   t.mode = S.mode_index(function(key)
     local ok, holds = pcall(VRFW.mode_is, key)
@@ -299,6 +309,13 @@ local function sample_pitch()
   end
 end
 
+-- game seconds since the kick-off now (the running period's clock after the halves before it); -1 when no period runs
+local function match_second()
+  local ok, p = pcall(VRFW.match.period)
+  if not ok or type(p) ~= "table" then return -1 end
+  return (p.half - 1) * p.length + math.floor(p.clock)
+end
+
 local function check_goals()
   for team = 0, 1 do
     local n = score(t.mi, team)
@@ -311,7 +328,11 @@ local function check_goals()
         local entry = t.mi + P.info_goal_lists + team * P.goal_list_size + P.goal_list_goals
           + math.min(i, P.goals_max - 1) * P.goal_size
         local actor = read_memory("u32", entry + P.goal_actor) or 0
+        local second = match_second()
         if team ~= t.user then
+          local c, tm = actor_chara(actor)
+          local own = c ~= nil and tm ~= team
+          t.goal_log[#t.goal_log + 1] = { side = 2, second = second, scorer = (c and not own) and c or nil, own = own }
           if t.keeper_now ~= 0 then
             local e = S.per_of(t.rec, t.keeper_now)
             e.keeper = true
@@ -336,24 +357,26 @@ local function check_goals()
           if own then og = ", own goal of the rival" end
           info("match #" .. t.match_no .. ": GOAL " .. t.seen[team + 1] .. " (actor " .. string.format("0x%X", actor) .. " -> chara " .. hex(s) .. og .. "), assist " .. as)
           t.goals[#t.goals + 1] = { s, a }
+          t.goal_log[#t.goal_log + 1] = { side = 1, second = second, scorer = s ~= 0 and s or nil,
+            assist = a ~= 0 and a or nil, own = own }
         end
       end
     end
   end
 end
 
--- the per-actor match records of the user's actors into the tracker
+-- the per-actor match records of both teams' actors into the tracker (the user's per player, the rival's per side)
 local function sample_records()
   if t.user > 1 then return end
   for _, a in ipairs(Actors.list()) do
     local idx = a.index
-    if bit32.band(a.handle, 0xFF) == idx and a.team == t.user then
+    if bit32.band(a.handle, 0xFF) == idx and a.team <= 1 then
       local chara = actor_chara(a.handle)
       if chara then
         local r = t.mi + P.info_actor_records + idx * P.record_size
         local vals = {}
         for k, off in ipairs(RECORD_FIELDS) do vals[k] = read_memory("u8", r + off) or 0 end
-        S.rec_sample(t.rec, idx, chara, vals)
+        S.rec_sample(a.team == t.user and t.rec or t.rival_rec, idx, chara, vals)
       end
     end
   end
@@ -366,10 +389,24 @@ local function poll_owner()
   if o == t.last_owner then return end
   t.last_owner = o
   local owner_team = read_memory("u8", ball + P.ball_owner_team) or 0xFF
-  if o ~= 0 and owner_team <= 1 then OwnerChain.push(t.chain, o, owner_team) end
+  t.owner_team = (o ~= 0 and owner_team <= 1) and owner_team or 0xFF
+  if t.owner_team <= 1 then OwnerChain.push(t.chain, o, owner_team) end
 end
 
-local function tick()
+-- the frame's real seconds go to the ball owner's team while the ball is in play (the frame event's own numbers)
+local function count_possession(m)
+  if type(m) ~= "table" or t.owner_team > 1 or type(m.dt) ~= "number" then return end
+  if S.POSSESSION_STATES[m.soccer_state] then t.poss[t.owner_team + 1] = t.poss[t.owner_team + 1] + m.dt end
+end
+
+-- the sum of per-player field `key` of a tracker record
+local function side_total(rec, key)
+  local n = 0
+  for _, e in pairs(rec.per) do n = n + e[key] end
+  return n
+end
+
+local function tick(ev)
   if t.phase == "idle" then
     begin("first tick")
   elseif t.phase == "done" and match_info() == t.mi then
@@ -389,6 +426,7 @@ local function tick()
     t.last_owner = 0
   end
   poll_owner()
+  count_possession(ev and ev.match)
   if t.ticks <= 3 or t.ticks % career_timing().pitch_every == 0 then
     VRFW.time.mark_step("career tick: goals and owner")
     sample_pitch()
@@ -459,7 +497,19 @@ local function finalize(why)
     return
   end
   local day = VRFW.ui.today()
-  local match = { outcome = outcome, gf = gf, ga = ga, players = players, goals = goals, mode = t.mode, per = per, rival = t.rival }
+  local goal_log = {}
+  for _, g in ipairs(t.goal_log) do
+    -- the user's scorers and assistants by their saved card, the rival's by the match character
+    local scorer = g.scorer
+    if scorer and g.side == 1 then scorer = map(scorer) end
+    goal_log[#goal_log + 1] = { side = g.side, second = g.second, scorer = scorer, assist = map(g.assist), own = g.own }
+  end
+  local them = 1 - u
+  local poss = { math.floor(t.poss[u + 1] + 0.5), math.floor(t.poss[them + 1] + 0.5) }
+  local match = { outcome = outcome, gf = gf, ga = ga, players = players, goals = goals, mode = t.mode, per = per, rival = t.rival,
+    stadium = t.stadium, goal_log = goal_log, poss = poss,
+    shots = { side_total(t.rec, "shots"), side_total(t.rival_rec, "shots") },
+    techs = { side_total(t.rec, "skill_uses"), side_total(t.rival_rec, "skill_uses") } }
   local n, mvp, contrib = S.apply_match(st, match,
     function(o)
       local param, order = ident(o)
@@ -502,8 +552,8 @@ end
 
 -- The tracker's clock: each frame of a match's actor loop, in this VM (the match HUD announces only the kick-off,
 -- mode 1, and the result screen, mode 3; it no longer asks the tracker every frame through the command).
-VRFW.on("frame:tick", function()
-  if tick() then finalize("result state") end
+VRFW.on("frame:tick", function(ev)
+  if tick(ev) then finalize("result state") end
 end)
 
 local function plate_player(hdl)
@@ -634,11 +684,14 @@ local function club_name_text_of(base)
   return id or nil
 end
 
--- the character params a history row names (man of the match, scorers)
+-- the character params a history row names (man of the match, scorers, the goal list's scorers)
 local function history_params(e)
   local out = {}
   if e.mvp ~= 0 then out[#out + 1] = e.mvp end
   for _, sc in ipairs(e.scorers) do out[#out + 1] = sc[1] end
+  for _, g in ipairs(e.goals or {}) do
+    if g.scorer ~= 0 then out[#out + 1] = g.scorer end
+  end
   return out
 end
 
@@ -650,12 +703,49 @@ local function club_name_of(base)
   return ""
 end
 
+local function name_of_param(param)
+  if not param or param == 0 then return "" end
+  return club_name_of(club_base_of(param))
+end
+
+-- the crest key of a team of the team table ("" when it has none), kept per team
+local crest_keys = {}
+local function crest_key(team)
+  if team == 0 then return "" end
+  local k = crest_keys[team]
+  if k == nil then
+    local ok, id = pcall(VRFW.catalogue.match_team_crest, team)
+    local ok_key, key = false, nil
+    if ok and type(id) == "number" and id ~= 0 then ok_key, key = pcall(VRFW.catalogue.emblem_key, id) end
+    k = (ok_key and type(key) == "string") and key or ""
+    crest_keys[team] = k
+  end
+  return k
+end
+
+-- the mode keys (S.MODES) that have club totals or history matches, in S.MODES order
+local function modes_with_data(st)
+  local has = {}
+  for name, c in pairs((st.club and st.club.modes) or {}) do
+    if c.matches > 0 then has[name] = true end
+  end
+  for _, e in ipairs(st.history or {}) do
+    local name = S.MODES[e.mode]
+    if name then has[name] = true end
+  end
+  local out = {}
+  for _, name in ipairs(S.MODES) do
+    if has[name] then out[#out + 1] = name end
+  end
+  return out
+end
+
 function BasicQOL.Career.Club(code)
   club_rows = {}
   local today = VRFW.ui.today()
   scan_and_date(false)
   local st = ensure_store()
-  if not st then return false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, today end
+  if not st then return false, 0, 0, today, 0 end
   local name_ids, live = {}, VRFW.save.card_keys.handles()
   -- the players of the club now: each entry's card (its key is the card id) still in the bank
   for k, s in pairs(st.players) do
@@ -688,13 +778,8 @@ function BasicQOL.Career.Club(code)
   history_rows = {}
   for i = #hist, 1, -1 do
     local e = hist[i]
-    local scorers = {}
-    for _, sc in ipairs(e.scorers) do
-      local name = club_name_of(club_base_of(sc[1]))
-      if name ~= "" then scorers[#scorers + 1] = sc[2] > 1 and (name .. " (" .. sc[2] .. ")") or name end
-    end
-    history_rows[#history_rows + 1] = { e = e, rival = team_names[e.rival] or "",
-      mvp = e.mvp ~= 0 and club_name_of(club_base_of(e.mvp)) or "", scorers = table.concat(scorers, ", ") }
+    history_rows[#history_rows + 1] = { e = e, rival = team_names[e.rival] or "", crest = crest_key(e.rival),
+      mvp = name_of_param(e.mvp), mvp_base = (e.mvp ~= 0 and club_base_of(e.mvp)) or 0 }
   end
   table.sort(club_rows, function(a, b)
     if a.s.goals ~= b.s.goals then return a.s.goals > b.s.goals end
@@ -702,24 +787,87 @@ function BasicQOL.Career.Club(code)
     return a.name < b.name
   end)
   local c = st.club or S.club_new()
+  local modes = modes_with_data(st)
   info("club stats: " .. #club_rows .. " player(s), club totals since " .. c.since .. " (" .. c.matches .. " match(es)), "
-    .. #history_rows .. " match(es) in the history")
-  return true, #club_rows, c.since, c.matches, c.wins, c.draws, c.losses, c.goals_for, c.goals_against, c.clean_sheets,
-    c.best_win_for, c.best_win_against, c.best_win_day, c.best_win_run, c.best_unbeaten_run, st.since, today, #history_rows
+    .. #history_rows .. " match(es) in the history, modes with data: " .. (#modes > 0 and table.concat(modes, " ") or "-"))
+  return true, #club_rows, st.since, today, #history_rows, table.unpack(modes)
+end
+
+-- CMND_BASICQOL_CLUB_TOTALS(mode): the club totals of mode key `mode` ("" = every mode)
+function BasicQOL.Career.ClubTotals(mode)
+  local st = ensure_store()
+  local c = st and st.club
+  if c and mode ~= nil and mode ~= "" then c = c.modes and c.modes[mode] end
+  if not c then return false end
+  return true, c.since, c.matches, c.wins, c.draws, c.losses, c.goals_for, c.goals_against, c.clean_sheets,
+    c.best_win_for, c.best_win_against, c.best_win_day, c.best_win_run, c.best_unbeaten_run, c.best_clean_run or -1
+end
+
+-- the newest-first history row `i` of the last BasicQOL.Career.Club call
+local function history_row(i)
+  return history_rows[math.floor(tonumber(i) or 0)]
 end
 
 function BasicQOL.Career.ClubHistoryRow(i)
-  local r = history_rows[math.floor(tonumber(i) or 0)]
+  local r = history_row(i)
   if not r then return "" end
   local e = r.e
-  return e.number, e.day, S.MODES[math.min(math.max(e.mode, 1), #S.MODES)], r.rival, e.gf, e.ga, e.result, r.mvp, r.scorers
+  local scorers = {}
+  for _, sc in ipairs(e.scorers) do
+    local name = name_of_param(sc[1])
+    if name ~= "" then
+      scorers[#scorers + 1] = name
+      scorers[#scorers + 1] = sc[2]
+    end
+  end
+  return e.number, e.day, S.MODES[math.min(math.max(e.mode, 1), #S.MODES)], r.rival, e.gf, e.ga, e.result, r.mvp,
+    r.mvp_base, r.crest, table.unpack(scorers)
 end
 
-function BasicQOL.Career.ClubRow(i)
+-- a { user team, rival } pair of a history entry as two numbers (-1 for a match recorded without it)
+local function pair_values(p)
+  if not p then return -1, -1 end
+  return p[1], p[2]
+end
+
+-- CMND_BASICQOL_CLUB_HISTORY_DETAIL(i) -> stadium map (0 unknown), possession seconds, shots and techniques of both
+-- sides (-1 unknown), then per goal: side (1 club, 2 rival), game second from kick-off (-1 unknown), scorer name, own goal
+function BasicQOL.Career.ClubHistoryDetail(i)
+  local r = history_row(i)
+  if not r then return "" end
+  local e = r.e
+  local out = { e.stadium or 0 }
+  for _, k in ipairs(S.HISTORY_PAIRS) do
+    local a, b = pair_values(e[k])
+    out[#out + 1], out[#out + 2] = a, b
+  end
+  if e.goals then
+    for _, g in ipairs(e.goals) do
+      out[#out + 1], out[#out + 2], out[#out + 3], out[#out + 4] = g.side, g.second, name_of_param(g.scorer), g.own and 1 or 0
+    end
+  else
+    -- a match recorded before the goal list: the club's scorers without their minutes
+    for _, sc in ipairs(e.scorers) do
+      local name = name_of_param(sc[1])
+      for _ = 1, sc[2] do
+        out[#out + 1], out[#out + 2], out[#out + 3], out[#out + 4] = 1, -1, name, 0
+      end
+    end
+  end
+  return table.unpack(out)
+end
+
+-- CMND_BASICQOL_CLUB_STATS_ROW(i, mode): a player of the last BasicQOL.Career.Club call, his numbers in mode key `mode`
+-- ("" = every mode)
+function BasicQOL.Career.ClubRow(i, mode)
   local r = club_rows[math.floor(tonumber(i) or 0)]
   if not r then return "" end
   local s = r.s
-  return r.base, r.name, s.matches, s.wins, s.draws, s.losses, s.goals, s.assists, s.mvp, s.signed
+  local m = s
+  if mode ~= nil and mode ~= "" then
+    m = s.modes[mode] or { matches = 0, wins = 0, draws = 0, losses = 0, goals = 0, assists = 0, mvp = 0 }
+  end
+  return r.base, r.name, m.matches, m.wins, m.draws, m.losses, m.goals, m.assists, m.mvp, s.signed
 end
 
 -- the game rows of soccer_game_info are read once at the script load (off the game thread), so a kick-off only looks one up

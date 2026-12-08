@@ -2,7 +2,6 @@
 -- wrappers.
 BasicQOL = BasicQOL or {}
 BasicQOL.shop_filter = BasicQOL.shop_filter or {}
-BasicQOL.shop_filter_banner = BasicQOL.shop_filter_banner or {}
 BasicQOL.shop_filter.SHOP = 3170360552
 BasicQOL.shop_filter.MENU = 4116121052
 BasicQOL.shop_filter.WIN = 758265787
@@ -25,8 +24,6 @@ BasicQOL.shop_filter.RECV = nil
 BasicQOL.shop_filter.CO = nil
 BasicQOL.shop_filter.LIVE = false
 BasicQOL.shop_filter.WAIT = 900
-BasicQOL.shop_filter_banner.LAYER = 4037719016
-BasicQOL.shop_filter_banner.TICK = 0
 
 function BasicQOL.shop_filter.log(...)
   BasicQOL.shop_filter.logger = BasicQOL.shop_filter.logger or VRFW.logger.new("BasicQOL shop_filter")
@@ -197,24 +194,6 @@ function BasicQOL.shop_filter.tick()
   end
 end
 
-function BasicQOL.shop_filter_banner.hide(inst)
-  local i = inst or 0
-  funcLuaMenuCommand(3405944500, BasicQOL.shop_filter_banner.LAYER, 672386185, false, i)
-  funcLuaMenuCommand(3405944500, BasicQOL.shop_filter_banner.LAYER, 2022610798, false, i)
-  funcLuaMenuCommand(711242136, BasicQOL.shop_filter_banner.LAYER, i, false)
-end
-
-function BasicQOL.shop_filter_banner.tick()
-  BasicQOL.shop_filter_banner.TICK = BasicQOL.shop_filter_banner.TICK + 1
-  if BasicQOL.shop_filter_banner.TICK >= 20 then
-    BasicQOL.shop_filter_banner.TICK = 0
-    if funcLuaMenuCommand(262659071, BasicQOL.shop_filter_banner.LAYER) == true
-      and funcLuaMenuCommand(1262717583, BasicQOL.shop_filter_banner.LAYER, 0) == true then
-      BasicQOL.shop_filter_banner.hide(0)
-    end
-  end
-end
-
 -- Wraps callback `name` with make(orig).
 function BasicQOL.shop_filter.wrap(name, make, create)
   local H = VRFW.host
@@ -275,26 +254,68 @@ BasicQOL.shop_filter.wrap("UpdateTabNameByShopSlotType", function(orig)
   end
 end)
 
--- frame-calls: the filter key is asked of the game only on input news (BasicQOL.menu_key); loop left: the staff
--- banner is checked every 20 Steps and hidden again (the show after its open is not identified).
+-- frame-calls: the filter key is asked of the game only on input news (BasicQOL.menu_key) and the filter window's
+-- coroutine runs only while it is open; the staff banner is kept hidden by its own hooks (basicqol_sf_banner.lua)
 BasicQOL.shop_filter.wrap("Step", function(orig)
   return function(...)
     local r = table.pack(orig(...))
     BasicQOL.shop_filter.tick()
-    BasicQOL.shop_filter_banner.tick()
     return table.unpack(r, 1, r.n)
   end
 end)
 
-local function BannerLayerHook(orig)
-  return function(a1, a2, ...)
-    local r = table.pack(orig(a1, a2, ...))
-    if a1 == BasicQOL.shop_filter_banner.LAYER then
-      BasicQOL.shop_filter_banner.hide(a2)
+-- BasicQOL shop filter: the shop staff banner (shop01_11_view_staff) stays hidden in both shops that show it, the buy
+-- list (shop_menu_buy, included by basicqol_sf_shop.lua) and the Basara shop top (shop_menu_basara_top, its hook file).
+-- It is hidden at its set-up, open and open end, and every show the shop's script sends (SET_LAYER_VISIBLE of the
+-- layer, SET_MESH_VISIBLE of its two meshes) becomes a hide, so nothing checks it every frame.
+BasicQOL = BasicQOL or {}
+BasicQOL.shop_filter_banner = BasicQOL.shop_filter_banner or {}
+do
+  local B = BasicQOL.shop_filter_banner
+  local OWNER = "BasicQOL.shop_filter_banner"
+  B.LAYER = 4037719016
+  -- the staff cut-in and its parts, which the shop's set-up shows
+  B.MESHES = {[672386185] = true, [2022610798] = true}
+
+  function B.log(...)
+    B.logger = B.logger or VRFW.logger.new("BasicQOL shop banner")
+    B.logger(...)
+  end
+
+  function B.hide(inst)
+    local i = inst or 0
+    for mesh in pairs(B.MESHES) do
+      funcLuaMenuCommand(3405944500, B.LAYER, mesh, false, i)
+    end
+    funcLuaMenuCommand(711242136, B.LAYER, i, false)
+  end
+
+  local function layer_hook(prev, layer, inst, ...)
+    local r = table.pack(prev(layer, inst, ...))
+    if layer == B.LAYER then
+      local ok, err = pcall(B.hide, inst)
+      if not ok then
+        B.log("hide failed", tostring(err))
+      end
     end
     return table.unpack(r, 1, r.n)
   end
-end
 
-BasicQOL.shop_filter.wrap("OnSetupLayer", BannerLayerHook)
-BasicQOL.shop_filter.wrap("OnOpenLayer", BannerLayerHook)
+  for _, name in ipairs({"OnSetupLayer", "OnOpenLayer", "OnOpenEndLayer"}) do
+    VRFW.host.wrap_once(name, OWNER, layer_hook, {create = true})
+  end
+
+  VRFW.host.hook_command(711242136, function(nxt, id, layer, inst, on, ...)
+    if on == true and layer == B.LAYER then
+      return nxt(id, layer, inst, false, ...)
+    end
+    return nxt(id, layer, inst, on, ...)
+  end, OWNER .. ".layer", {menu = true})
+
+  VRFW.host.hook_command(3405944500, function(nxt, id, layer, mesh, on, ...)
+    if on == true and layer == B.LAYER and B.MESHES[mesh] then
+      return nxt(id, layer, mesh, false, ...)
+    end
+    return nxt(id, layer, mesh, on, ...)
+  end, OWNER .. ".mesh", {menu = true})
+end

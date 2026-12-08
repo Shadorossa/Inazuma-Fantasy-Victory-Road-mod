@@ -177,18 +177,31 @@ end
 
 local info_out, id_buffer = nil, nil
 
---- Sets the recast of slot `slot` of match unit `unit` from its move's base recast and live rank: move, rank, old, new.
-function M.apply_recast(unit, slot)
-  local id, rank = M.unit_move(unit, slot)
+-- the game's skill info entry of move `id` (SkillInfo), nil when the table or the move is missing
+local function skill_info(id)
   local table_at = VRFW.game.global(SKILL_TABLE)
-  if not id or id == 0 or not rank or not table_at then return nil end
+  if not id or id == 0 or not table_at then return nil end
   info_out = info_out or Memory.buffer(INFO_BUFFER, BUFFER_BYTES)
   id_buffer = id_buffer or Memory.buffer(ID_BUFFER, BUFFER_BYTES)
   write("ptr", info_out, 0)
   write("u32", id_buffer, id)
   if not pcall(VRFW.call, "Technique.SkillInfoFind", table_at, info_out, id_buffer) then return nil end
   local found = read("ptr", info_out) or 0
-  if not M.is_address(found) then return nil end
+  return M.is_address(found) and found or nil
+end
+
+--- The base recast of move `move` in seconds (skill_config recastTime, before levels), nil when unknown; 0 = no recast.
+function M.base_recast(move)
+  local found = skill_info(u32(tonumber(move) or 0))
+  return found and read("f32", found + F.info_recast) or nil
+end
+
+--- Sets the recast of slot `slot` of match unit `unit` from its move's base recast and live rank: move, rank, old, new.
+function M.apply_recast(unit, slot)
+  local id, rank = M.unit_move(unit, slot)
+  if not rank then return nil end
+  local found = skill_info(id)
+  if not found then return nil end
   local at = M.unit_slot_at(unit, slot)
   local base, old = read("f32", found + F.info_recast), read("f32", at + F.slot_recast)
   if not base or not old then return nil end

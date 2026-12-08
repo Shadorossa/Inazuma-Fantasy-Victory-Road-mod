@@ -140,18 +140,6 @@ VictoryRoadDeluxe.spirit_page = type(VictoryRoadDeluxe.spirit_page) == "table" a
     end
     return type(fallback) == "number" and fallback or 0
   end
-
-  -- The retail SetSkillItemLayerName (the card fill points the move detail at the card for one call).
-  if S.retail_skill_layer == nil and type(SetSkillItemLayerName) == "function" then
-    S.retail_skill_layer = SetSkillItemLayerName
-  end
-  VRFW.host.wrap("SetSkillItemLayerName", function(orig)
-    S.retail_skill_layer = S.retail_skill_layer or orig
-    return function(...)
-      S.skill_layer_args = {...}
-      return orig(...)
-    end
-  end)
 end)()
 ;(function()
 @SPIRIT_PAGE_SLOTS@

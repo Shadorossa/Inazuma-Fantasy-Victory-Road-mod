@@ -255,6 +255,8 @@ UniformNo = { at = 0x2AA, type = "u16" }
 size = 0x2C2C
 [struct.MatchInfo.fields]
 ActorRecords = { at = 0x2928, type = "u8" }
+# the match's music (BGM id; 0 = the stadium's own): FUN_140ec4840 copies a match start's BGM here when it is not 0
+Bgm = { at = 0x24, type = "u32" }
 Difficulty = { at = 0x15, type = "u8" }
 Flags = { at = 0x0, type = "u32" }
 Game = { at = 0x4, type = "u32" }
@@ -265,6 +267,9 @@ Observer = { at = 0x54, type = "u8" }
 # the player's team (0 / 1) among the Party.MatchTeams
 PlayerTeam = { at = 0x4C, type = "u8" }
 Score = { at = 0x2C26, type = "u8" }
+# the match's stadium (map crc): the request's MatchStartRequest.Stadium is this field of its match info block
+# (Match.StartRequestInfo 0x68 + 0x20 = 0x88)
+Stadium = { at = 0x20, type = "u32" }
 Teams = { at = 0x60, type = "u8" }
 UserTeam = { at = 0x2C29, type = "u8" }
 # padding the game never reads or writes: this PC's own side for the Match.ViewSide.* reads (lockstep)
@@ -283,6 +288,8 @@ RivalTeam = { at = 0xA8, type = "u32" }
 TeamSet = { at = 0xC0, type = "u8" }
 # the match info's stadium (Match.StartRequestInfo + 0x20)
 Stadium = { at = 0x88, type = "u32" }
+# the match info's music (Match.StartRequestInfo + 0x24; 0 = the stadium's own)
+Bgm = { at = 0x8C, type = "u32" }
 
 # The reserve manager (the object at global Chronicle.ReserveManager): its scene request slot. The scene reserve 0x17AA830
 # (Match.StartRequest calls it and ignores its answer) refuses a request while SceneState is neither 0 (free) nor 3, so a
@@ -557,6 +564,9 @@ Cost2 = { at = 0x310, type = "u32" }
 Cost3 = { at = 0x328, type = "u32" }
 Cost4 = { at = 0x340, type = "u32" }
 Cost5 = { at = 0x358, type = "u32" }
+# The element the match plays him with (chara_element): written only by BuildNpcChara 0x1634380 (chara_param +0x100) and
+# BuildChara 0x1634620 -> 0x1634070 (status +0x12A); read by every element check of the match (0x158F5C0, 0x14FB670, ...).
+Element = { at = 0x14, type = "u8" }
 F0 = { at = 0x38, type = "u32" }
 F1 = { at = 0x54, type = "u32" }
 F2 = { at = 0x70, type = "u32" }
@@ -808,6 +818,44 @@ Arg = { at = 0x10, type = "ptr" }
 Next = { at = 0x18, type = "ptr" }
 # a node is appended before the first node whose Order is above 0
 Order = { at = 0x20, type = "i32" }
+
+# The frame of the mesh draw command Render.MeshDrawCommand, from its frame pointer (rbp = rsp + 0x60 once the prologue ran).
+[struct.MeshDrawFrame]
+size = 0x950
+[struct.MeshDrawFrame.fields]
+# u16 index of the bucket being walked
+Bucket = { at = 0x10, type = "u16" }
+# u16 number of buckets the command walks
+BucketCount = { at = 0x40, type = "u16" }
+# [struct.MeshDrawBucket] x 64, zeroed then filled by the sort 0x591FC0
+Buckets = { at = 0x350, type = "u8" }
+
+# One bucket of [struct.MeshDrawFrame]: a list of [struct.DrawItem].
+[struct.MeshDrawBucket]
+size = 0x18
+[struct.MeshDrawBucket.fields]
+Head = { at = 0x0, type = "ptr" }
+Tail = { at = 0x8, type = "ptr" }
+Count = { at = 0x10, type = "u32" }
+
+# One draw item the sort 0x591FC0 makes (0xE0 bytes from the frame allocator or the list's own arena).
+[struct.DrawItem]
+size = 0xE0
+[struct.DrawItem.fields]
+Next = { at = 0x8, type = "ptr" }
+# the draw list's record of the model (Render.DrawListAdd): its +0 is the model component + 0x70
+Record = { at = 0x10, type = "ptr" }
+
+# A model component as a draw list holds it (component + 0x70, the Render.DrawListAdd item).
+[struct.DrawModel]
+size = 0x2A8
+[struct.DrawModel.fields]
+# the model this one draws with when set (the draw takes the alias's meshes and skeleton)
+Alias = { at = 0x108, type = "ptr" }
+# the model resource (+0x20 its header)
+Resource = { at = 0x120, type = "ptr" }
+# u16 joints: the draw list reserves this many joint matrices per model (0x591B50)
+Joints = { at = 0x1EC, type = "u16" }
 
 # One render surface of the surface manager (Render.Surfaces get(id), 0x68 bytes each; made by 0x4A5460 from an RT_INFO descriptor).
 [struct.RenderSurface]

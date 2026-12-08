@@ -765,7 +765,7 @@ local function panel_row(move, team_info, open)
   open(L.panel)
   set_parts(L.panel, DETAIL.panel, false)
   local filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, chara, move,
-    {page = L.panel, open = open, restore = {nil, L.detail, 0, nil, nil}})
+    {page = L.panel, open = open})
   if not filled then
     Board.log("move panel row not drawn", VRFW.ids.hex_text(move), tostring(why))
     return false
@@ -1196,7 +1196,7 @@ local function draw_move_row(row)
   local move = Board.shown_move(row)
   local locked, need = Board.locked(row)
   local ok, why = VRFW.ui_plates.move_plate.row(L_PLATE, row, chara, move, {page = L_ROW, open = open_layer,
-    restore = {nil, L_DETAIL, 0, nil, nil}, locked = locked, need = need, lock_color = GREY, empty_text = ""})
+    locked = locked, need = need, lock_color = GREY, empty_text = ""})
   if not ok then
     Board.log("row plate failed", row, VRFW.ids.hex_text(move), tostring(why))
   end
@@ -3520,7 +3520,7 @@ do
       VRFW.ui_plates.move_plate.tension_off(L.panel, 0)
       return false
     end
-    local options = {page = L.panel, open = open, restore = {nil, L.detail, 0, nil, nil}}
+    local options = {page = L.panel, open = open}
     local filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, owner, move, options)
     if not filled and owner ~= chara then
       filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, chara, move, options)
@@ -5730,7 +5730,7 @@ local function set_preview_part()
       funcLuaMenuCommand(1389957207, layer, x, y, 0, k)
       local locked = item.move ~= 0 and names.locked ~= nil and names.locked(item.move, item.slot)
       local ok, why = VRFW.ui_plates.move_plate.row(layer, k, chara, item.move, {open = Board.sets_open_layer,
-        restore = {nil, S.layers.detail, 0, nil, nil}, locked = locked, lock_color = S.list.grey, empty_text = ""})
+        locked = locked, lock_color = S.list.grey, empty_text = ""})
       if not ok then
         Board.log("build plate failed", k, VRFW.ids.hex_text(item.move), tostring(why))
       end
@@ -6491,7 +6491,7 @@ card_skin_button_part()
 -- adds at that total. The retail stat radar stays hidden: the rows already show every value, and the radar lay under
 -- the card. Rules and storage are the training runtime (CMND_VICTORYROADDELUXE_TRAINING_*);
 -- layers: Menus/SkillBoard/training_mode.toml; values: training_mode_layout.toml.
-Board.TRAINING = {layers = {panel = 222879074, row = 1140946328, gauge = 2215706695, talent = 628488734, arrow = 2010308691, keys = 1536910661, card = 4177639802, head = 1223087925, use_line = 1087653015, orb = 3259944268, page_band = 327872979}, counts = {rows = 9, arrow_rows = 9, keys = 2, stat_rows = 8, orbs = 3}, priority = {panel = 499, backing = 501, row = 502, gauge = 503, talent = 504, arrow = 504, keys = 505, card = 655, band = 660, head_track = 670, head = 671, use = 671, orb = 505}, stats = {slots = 9, names = {493890773, 3206121007, 3492422219, 3740714941, 2851206955, 2895498128, 3773956166, 1534012310, 29160542}, fallback_rows = {0, 1, 2, 3, 4, 5, 6, 8}, radar_axes = 7, radar_entries = 8, status_field = 14}, positions = {names = {3549312468, 3734264026, 1473290723, 2249333418}}, atlas = {own = 4061691096}, scale = {floor = 100, headroom = 1.15, step = 50}, row = {list_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660}, focus = 155463921, text = 456522680, style = 2566500265, plate = 970690259, plate_box = {-283, 36, 303, 80}, dim_alpha = 0.45}, position_row = {centre_x = 0, text_x = -214, line_dy = 0, key_gap = 30, dim_alpha = 0.6, icon_size = {56, 40}, icon_pad = 8, space_width = 9, char_width = 17, arrow_left = "←", arrow_right = "→", icon_mesh = 303536660, icon_slot = 1875672568}, orbs = {rise = 232, pitch = 84, icon = 64, empty_alpha = 0.4, icon_mesh = 303536660, icon_slot = 1875672568, focus = 155463921, focus_slot = 3319891473, focus_sprite = 1745300776, count_text = 456522680, count_style = 1807169031, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 2420990283, 3880407517, 4025646555, 2334051246, 2583835390}}, touch = {row = 688754292, key_ring = 3449512431}, gauge = {number_current = 3484572139, number_next = 1455097937, number_max = 1533119290, rate = 1200811757, rate_lowered = 2611748497, rate_group = 1996459178, icon_mesh = 3653430537, icon_slot = 1677943612, icon_atlas = 502529699, origin = 1517329426, origin_x = 160, scale = 0.78, bar = 3407907417, track_size = {176, 16}, track_at = {-64, -13}, bar_x = {-69, 141}, bar_height = 20, bar_top = -10, slash = 3341153111, pill = 3904782638, pill_slot = 1215825632, icon_pad = 8, icon_y = 28, moves = {{node = 3992708499, at = {53, 32}}, {node = 3341153111, at = {53, 28}}, {node = 1962062889, at = {75, 26}}}}, talent = {atlas = 3831516206, sprite = 591388682, quad = 720708095, slot = 2201244747, hidden = {3904782638, 3653430537, 3341153111, 501779097}, fill_at = {-59, -13}, fill_w = 166, height = 16}, backing = {x0 = 86, x1 = 294, sprite = 368695137, parked_x = -5000}, icons = {retail_count = 7}, key_rings = {scale = 0.5, text = 950238781, rate = 1996459178, left_dx = -80, right_dx = 140, dy = 0, glyph_left = 539198717, glyph_right = 2378766013}, arrows = {up = 1286461467, down = 1363743068, sides = {1597519943, 1233172029}, number = 95753510, number_styles = {2612831244, 45479350, 563832214, 1261127012, 601742287, 1231944509}, atlas = 270816588, up_sprite = {1543931338, 3306148976}, down_sprite = {1105349773, 3639287095}}, card_text = {label = 13159896, factor = 10134456, value = 16777215, max_label = 15911244, box_label = 4870499, pill_text = 4926092}, head = {track_x = 20, track_y = 86, track_w = 911, track_h = 20, legend_x = {20, 190, 380}, legend_y = 114, legend_h = 26, legend_square = 16, legend_gap = 8, legend_w = 160, legend_style = 1248062840, fill = 970690259, fill_slot = 2417687399, legend_mesh = 2583835390, legend_slot = 1453818910, label_text = 456522680, value_text = 2185013762, spare_text = 4114324116, atlas = 4061691096, segments = {{sprite = 3382217206, square = 2425632733, label = 326728212}, {sprite = 2604372191, square = 3978418917, label = 3653366875}, {sprite = 3870880667, square = 79658452, label = 2923699122}}, track_sprite = 3095515702, pill_sprite = 1141028447, preview_sprite = 327090846, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660, 155463921, 2420990283, 4025646555, 3880407517, 2334051246, 2583835390, 810719638}}, total = {x = 640, y = 4, label_size = {150, 22}, value_size = {150, 44}, cap_size = {140, 28}, cap_format = "/ %d", label_style = 1807169031, value_style = 1229841141, cap_style = 2853358826}, panel = {pill_x = 591, pill_y = 110, pill_w = 340, pill_h = 32, pill_text_y = 4, pill_text_h = 24, pill_style = 1829976141, caption_x = 20, caption_y = 152, caption_w = 500, caption_h = 26, caption_style = 1248062840}, uses = {pad = 20, top = 184, columns = 2, rows = 3, cell = {449, 36}, gap = {13, 6}, icon_at = {8, 6, 24, 24}, name_size = {222, 26}, rule_size = {80, 24}, amount_size = {91, 26}, plate = 2583835390, plate_slot = 1453818910, cell_sprite = 1514633091, icon_mesh = 303536660, icon_slot = 1875672568, name_text = 456522680, rule_text = 2185013762, amount_text = 4114324116, name_style = 2534584229, rule_style = 75646738, amount_style = 2473950641, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 155463921, 2420990283, 3880407517, 4025646555, 2334051246}, decimals = 2, rule_format = "%.2f", amount_format = "%g"}, card = {x0 = 985, x1 = 1920, pad = 12, icon = 56, gap = 10, name_x = -261, band_y = 188, band_height = 72, icon_y = 180, overhang_top = 6, overhang_side = 8, band_sprite = 1574850602, band_slot = 243934124, bands = {1125548721, 3384915402}, icon_mesh = 2164615260, icon_slot = 566439826, name = 1704438437, name_at = {-261, 182, 240, 36}, flavor = 691026122, band_default = {-275, 200, 525, 128}, icon_default = {78, 214, 170, 170}, name_default = {-261, 176, 497, 36}, flavor_default = {-335, 96, 911, 112}, white_card_atlas = 3044635609, white_card_sprite = 4216311846, bottom_pad = 14, hidden_locators = {2313134961, 923022909, 4081284803}, hidden_meshes = {563708378, 1013569271, 559600405, 1220252763, 1252573939, 3543352325, 3303013605, 3516146179, 656425078}, hidden_texts = {1899787537}, hidden_numbers = {2223127589, 3424269865}, tension_format = "_tension_on%02d", tension_count = 10}, keys = {open_wait = 30, repeating = {"up", "down", "left", "right", "mouse_left"}, hold_repeats = 6, big_step = 10, back_glyph = 1582778933, back_text = 430212020}, sounds = {cursor = 2500047763}, runtime = {off_reason = "training off", pool_rule = "pool"}, texts = {guide = 1435125760, total_label = 3313470707, max_label = 2486541311, use_label = 3069681449, free_available = 1929192794, element_bonus = 2559271464, decimal_mark = 1078926078, no_trade = 1442502531, floor_base = 4116808802, floor = 3926655822, cap = 3382966714, pool_empty = 2404651749, position_label = 1292869471, position_guide = 2302019714, position_single = 2682366457, ask_position = 665185940, ask_discard = 2797176340, ask_switch = 572621265, ask_reset = 708193837, save_failed = 127676228, saved = 2913601093, no_loader = 1863844885, no_data = 4181558489, orb_count = 1803590988, orb_level = 1957893437, orb_confirm = 2077961793, orb_done = 1201005225, orb_none = 673710797, orb_guide = 617029147, ask_level = 3762380147}}
+Board.TRAINING = {layers = {panel = 222879074, row = 1140946328, gauge = 2215706695, talent = 628488734, arrow = 2010308691, keys = 1536910661, card = 4177639802, head = 1223087925, use_line = 1087653015, orb = 3259944268, page_band = 327872979}, counts = {rows = 9, arrow_rows = 9, keys = 2, stat_rows = 8, orbs = 3}, priority = {panel = 499, backing = 501, row = 502, gauge = 503, talent = 504, arrow = 504, keys = 505, card = 655, band = 660, head_track = 670, head = 671, use = 671, orb = 505}, stats = {slots = 9, names = {493890773, 3206121007, 3492422219, 3740714941, 2851206955, 2895498128, 3773956166, 1534012310, 29160542}, fallback_rows = {0, 1, 2, 3, 4, 5, 6, 8}, radar_axes = 7, radar_entries = 8, status_field = 14}, positions = {names = {3549312468, 3734264026, 1473290723, 2249333418}}, atlas = {own = 4061691096}, scale = {floor = 100, headroom = 1.15, step = 50}, row = {list_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660}, focus = 155463921, text = 456522680, style = 2566500265, plate = 970690259, plate_box = {-283, 36, 303, 80}, dim_alpha = 0.45}, position_row = {centre_x = 0, text_x = -214, line_dy = 0, key_gap = 30, dim_alpha = 0.6, icon_size = {56, 40}, icon_pad = 8, space_width = 9, char_width = 17, arrow_left = "←", arrow_right = "→", icon_mesh = 303536660, icon_slot = 1875672568}, orbs = {rise = 232, pitch = 84, icon = 64, empty_alpha = 0.4, icon_mesh = 303536660, icon_slot = 1875672568, focus = 155463921, focus_slot = 3319891473, focus_sprite = 1745300776, count_text = 456522680, count_style = 1807169031, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 2420990283, 3880407517, 4025646555, 2334051246, 2583835390}}, touch = {row = 688754292, key_ring = 3449512431}, gauge = {number_current = 3484572139, number_next = 1455097937, number_max = 1533119290, rate = 1200811757, rate_lowered = 2611748497, rate_group = 1996459178, icon_mesh = 3653430537, icon_slot = 1677943612, icon_atlas = 502529699, origin = 1517329426, origin_x = 160, scale = 0.78, bar = 3407907417, track_size = {176, 16}, track_at = {-64, -13}, bar_x = {-69, 141}, bar_height = 20, bar_top = -10, slash = 3341153111, pill = 3904782638, pill_slot = 1215825632, icon_pad = 8, icon_y = 28, moves = {{node = 3992708499, at = {53, 32}}, {node = 3341153111, at = {53, 28}}, {node = 1962062889, at = {75, 26}}}}, talent = {atlas = 3831516206, sprite = 591388682, quad = 720708095, slot = 2201244747, hidden = {3904782638, 3653430537, 3341153111, 501779097}, fill_at = {-59, -13}, fill_w = 166, height = 16}, backing = {x0 = 86, x1 = 294, sprite = 368695137, parked_x = -5000}, icons = {retail_count = 7}, key_rings = {scale = 0.5, text = 950238781, rate = 1996459178, left_dx = -80, right_dx = 140, dy = 0, glyph_left = 539198717, glyph_right = 2378766013}, arrows = {up = 1286461467, down = 1363743068, sides = {1597519943, 1233172029}, number = 95753510, number_styles = {2612831244, 45479350, 563832214, 1261127012, 601742287, 1231944509}, atlas = 270816588, up_sprite = {1543931338, 3306148976}, down_sprite = {1105349773, 3639287095}}, card_text = {label = 13159896, value = 16777215, max_label = 15911244}, palette = {legend = "text", free = "purple_text", cell = "cell", name = "text", amount = "green_text"}, head = {track_x = 20, track_y = 86, track_w = 911, track_h = 20, legend_x = 20, legend_y = 114, legend_h = 26, legend_square = 16, legend_gap = 8, legend_spacing = 24, legend_w = 160, legend_style = 1248062840, legend_fit_style = 3856921893, fill = 970690259, fill_slot = 2417687399, legend_mesh = 2583835390, legend_slot = 1453818910, label_text = 456522680, value_text = 2185013762, spare_text = 4114324116, atlas = 4061691096, segments = {{sprite = 3382217206, square = 2425632733, label = 326728212}, {sprite = 2604372191, square = 3978418917, label = 3653366875}, {sprite = 3870880667, square = 79658452, label = 2923699122}}, track_sprite = 3095515702, preview_sprite = 327090846, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660, 155463921, 2420990283, 4025646555, 3880407517, 2334051246, 2583835390, 810719638}}, total = {x = 640, y = 0, label_size = {150, 22}, value_size = {150, 44}, cap_size = {140, 28}, cap_format = "/ %d", label_style = 1807169031, value_style = 1229841141, cap_style = 2853358826}, uses = {pad = 20, top = 152, columns = 2, rows = 3, cell = {449, 44}, gap = {13, 8}, icon_at = {10, 8, 28, 28}, plate = 2583835390, plate_slot = 1453818910, cell_tint = 1174661011, icon_mesh = 303536660, icon_slot = 1875672568, name_text = 456522680, amount_text = 4114324116, hidden_texts = {2185013762}, name_style = 2534584229, amount_style = 2473950641, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 155463921, 2420990283, 3880407517, 4025646555, 2334051246}, decimals = 2, amount_format = "%g"}, card = {x0 = 985, x1 = 1920, pad = 12, icon = 56, gap = 10, name_x = -261, band_y = 188, band_height = 72, icon_y = 180, overhang_top = 6, overhang_side = 8, page_gap = 4, band_sprite = 1574850602, band_slot = 243934124, bands = {1125548721, 3384915402}, icon_mesh = 2164615260, icon_slot = 566439826, name = 1704438437, name_at = {-261, 182, 240, 36}, flavor = 691026122, band_default = {-275, 200, 525, 128}, icon_default = {78, 214, 170, 170}, name_default = {-261, 176, 497, 36}, flavor_default = {-335, 96, 911, 112}, white_card_atlas = 3044635609, white_card_sprite = 4216311846, bottom_pad = 14, hidden_locators = {2313134961, 923022909, 4081284803}, hidden_meshes = {563708378, 1013569271, 559600405, 1220252763, 1252573939, 3543352325, 3303013605, 3516146179, 656425078}, hidden_texts = {1899787537}, hidden_numbers = {2223127589, 3424269865}, tension_format = "_tension_on%02d", tension_count = 10}, keys = {open_wait = 30, repeating = {"up", "down", "left", "right", "mouse_left"}, value_keys = {"left", "right", "mouse_left"}, value_first_ms = 250, value_every_ms = 50, big_after_ms = 1000, big_step = 10, back_glyph = 1582778933, back_text = 430212020}, sounds = {cursor = 2500047763}, runtime = {off_reason = "training off", pool_rule = "pool"}, texts = {guide = 1435125760, total_label = 3313470707, max_label = 2486541311, use_label = 3069681449, free_left = 1093879251, decimal_mark = 1078926078, no_trade = 1442502531, floor_base = 4116808802, floor = 3926655822, cap = 3382966714, pool_empty = 2404651749, position_label = 1292869471, position_guide = 2302019714, position_single = 2682366457, ask_position = 665185940, ask_discard = 2797176340, ask_switch = 572621265, ask_reset = 708193837, save_failed = 127676228, saved = 2913601093, no_loader = 1863844885, no_data = 4181558489, orb_count = 1803590988, orb_level = 1957893437, orb_confirm = 2077961793, orb_done = 1201005225, orb_none = 673710797, orb_guide = 617029147, ask_level = 3762380147}}
 -- The player page's stat icons (its [chart_numbers.stats]): the gauges show the same icons as the page's stat rows.
 Board.PAGE_STATS = {words = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, icons = {kick = "01", control = "02", technique = "03", intelligence = "04", pressure = "05", physical = "06", agility = "07"}, icon_atlas = 2077180352, icon_sprite = "victoryroaddeluxe_item_card_stat%s", luck = {stat = 8, atlas = 2138298518, sprite = 3513789197, plain_sprite = 608786871}}
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
@@ -6535,7 +6535,7 @@ local function training_mode_part()
   local priorities = {[L.panel] = TL.priority.panel, [L.row] = TL.priority.row, [L.gauge] = TL.priority.gauge,
     [L.arrow] = TL.priority.arrow, [L.keys] = TL.priority.keys, [L.card] = TL.priority.card,
     [L.talent] = TL.priority.talent}
-  counts[L.head], priorities[L.head] = #TL.head.segments + 5, TL.priority.head   -- segments, track, total, pill, caption, preview
+  counts[L.head], priorities[L.head] = #TL.head.segments + 4, TL.priority.head   -- segments, track, total, Freedom, preview
   counts[L.use_line], priorities[L.use_line] = TL.uses.columns * TL.uses.rows, TL.priority.use   -- the use cells ([uses])
   counts[L.orb], priorities[L.orb] = N.orbs, TL.priority.orb                                      -- the level orbs ([orbs])
 
@@ -7455,15 +7455,23 @@ local function training_mode_part()
     F(VRFW.commands.TEXT_VISIBLE, layer, C.flavor, not on, 0)
   end
 
-  -- The white page under the header, down to the card's content (M.card_bottom, from the header's top), screen px.
-  local function white_card_height()
-    return (M.card_bottom or TL.card.band_height) - TL.card.overhang_top
+  -- The card's box under the header (owner 2026-12-08, as retail: the purple header sits above the box, never on it):
+  -- its top `page_gap` under the header's bottom and its bottom the card's content's (M.card_bottom), both from the
+  -- header's top, screen px.
+  local function white_card_top()
+    return TL.card.band_height + TL.card.page_gap
   end
 
-  --- The right page's white card while the training mode shows: the host's rect `rect` (x0, page top, x1) down to the
-  --- stat card's content, so no row of the card hangs below it.
+  local function white_card_height()
+    return math.max(0, (M.card_bottom or white_card_top()) - white_card_top())
+  end
+
+  --- The right page's white card while the training mode shows: the host's rect `rect` (x0, page top, x1), from under
+  --- the header (which overhangs the page top by `[card] overhang_top`) down to the stat card's content, so no row of
+  --- the card hangs below it.
   function Board.training_card(rect)
-    return {rect[1], rect[2], rect[3], rect[2] + white_card_height()}
+    local top = rect[2] - TL.card.overhang_top + white_card_top()
+    return {rect[1], top, rect[3], top + white_card_height()}
   end
 
   -- The host's white card under the stat card (CharacterReforged's EVT_PPG_HOST.card): the card instance's pill from the
@@ -7491,14 +7499,14 @@ local function training_mode_part()
     F(CMD.NUMBERS_VISIBLE, L.card, 0, false)
     F(VRFW.commands.NODE_POSITION, L.card, 0, G.bar, 0, TL.backing.parked_x)
     F(CMD.MESH, L.card, G.pill, true, 0)
-    -- the page's top-left: the header's, less its overhang (global units, y up)
-    node_at(L.card, 0, G.pill, band_x + C.overhang_side - origin_x, band_y - C.overhang_top - origin_y)
+    -- the box's top-left: under the header's bottom, inside its side overhang (global units, y up)
+    node_at(L.card, 0, G.pill, band_x + C.overhang_side - origin_x, band_y - white_card_top() - origin_y)
     node_size(L.card, 0, G.pill, C.x1 - C.x0, white_card_height())
     show(L.card, 0, true)
   end
 
-  -- A text of the card in style `style` and colour `colour` (the card's header, segments and cells are the mod's own
-  -- sprites, the same in every theme, so its texts take fixed colours: [card_text]).
+  -- A text of the card in style `style` and colour `colour` (0xRRGGBB): on the header (the mod's own sprite, the same
+  -- in every theme) a fixed [card_text] colour, on the box and its cells a UI palette role's ([palette]).
   local function card_text(layer, instance, node, line, style, colour)
     if style ~= nil then                         -- nil: the node keeps its own style
       F(VRFW.commands.TEXT_STYLE, layer, instance, node, style)
@@ -7513,7 +7521,7 @@ local function training_mode_part()
     node_size(layer, instance, node, size[1], size[2])
   end
 
-  -- A use's number: rounded to [uses] decimals, written by `format` ([uses] rule_format / amount_format) with the
+  -- A use's number: rounded to [uses] decimals, written by `format` ([uses] amount_format) with the
   -- language's decimal mark ([texts] decimal_mark).
   local function figure_text(value, format)
     local scale = 10 ^ TL.uses.decimals
@@ -7537,10 +7545,9 @@ local function training_mode_part()
   end
 
   -- ------------------------------------------------------------------------------------------- the header's bar
-  -- The head instances ([head]): one per segment, then the track, the total, the pill, the caption and the Freedom
-  -- preview. A text node does
-  -- not move at run time (Menus/training_mode.toml places the head layout's text boxes): each instance stands at its
-  -- first text box's top-left and its plates are placed from there.
+  -- The head instances ([head]): one per segment, then the track, the total, the Freedom text and the Freedom preview.
+  -- A text node does not move at run time (Menus/training_mode.toml places the head layout's text boxes): each
+  -- instance stands at its first text box's top-left and its plates are placed from there.
   local function track_instance()
     return #TL.head.segments
   end
@@ -7549,16 +7556,12 @@ local function training_mode_part()
     return #TL.head.segments + 1
   end
 
-  local function panel_instance()
+  local function free_instance()
     return #TL.head.segments + 2
   end
 
-  local function caption_instance()
-    return #TL.head.segments + 3
-  end
-
   local function preview_instance()
-    return #TL.head.segments + 4
+    return #TL.head.segments + 3
   end
 
   -- A head instance's mesh `mesh` as a box: [x, y] from the instance (screen px, y down), w x h.
@@ -7587,13 +7590,40 @@ local function training_mode_part()
     show(L.head, preview, true)
   end
 
+  -- «Libertad N / total» (the player's unspent Freedom `free` over his whole Freedom `pool`, not part of the total;
+  -- shown at 0 too, owner 2026-12-08: a spent pool must not read as none) as plain text in the legend's style and the
+  -- palette's purple role (owner 2026-12-08: the lilac pill clipped it), written and measured before the legend so the
+  -- entries end before it; its width, 0 while hidden (`shown` false: no stat).
+  local function write_free(free, pool, shown)
+    local H = TL.head
+    local instance = free_instance()
+    if not ready(L.head, instance) then
+      return 0
+    end
+    if not shown then
+      show(L.head, instance, false)
+      return 0
+    end
+    local line = Board.sets_text(TL.texts.free_left, tostring(free), tostring(pool))
+    F(CMD.MESH, L.head, H.fill, false, instance)
+    card_text(L.head, instance, H.label_text, line, H.legend_style, VRFW.ui_palette.hex(TL.palette.free))
+    return math.ceil(measure("legend", L.head, instance, H.label_text, line) or H.legend_w)
+  end
+
   -- The bar's segments and their legend entries: `parts` = {base, trained, talent} of the shown stat (nil: hidden),
   -- each part's share of the track `span` long (the stat's cap) in its colour, its square and «name value» under it
-  -- (dark on the white card), then the Freedom preview. A segment instance stands at its legend name's top-left; its
-  -- bar part and square are placed from there.
-  local function draw_segments(parts, span, free)
-    local H, T = TL.head, TL.card_text
+  -- (the palette's text role: light on the dark box, dark on the light one), the Freedom text after them, then the
+  -- Freedom preview. A segment instance stands at its legend name's top-left; its bar part and square are placed from
+  -- there. The legend entries follow each other from `legend_x`, each as wide as the engine measures its text (owner
+  -- 2026-12-08: a fixed width let «Entrenado 373» run over «Talento 0»), `legend_spacing` apart; an entry that would
+  -- reach the Freedom text (kept inside the track's width) is squeezed to end before it (`legend_fit_style`).
+  local function draw_segments(parts, span, free, pool)
+    local H = TL.head
+    local legend_colour = VRFW.ui_palette.hex(TL.palette.legend)
+    local free_w = write_free(free, pool, parts ~= nil)
+    local limit = H.track_x + H.track_w - (free_w > 0 and free_w + H.legend_spacing or 0)
     local at = 0
+    local square_x = H.legend_x
     for k, segment in ipairs(H.segments) do
       local instance = k - 1
       if ready(L.head, instance) and parts ~= nil then
@@ -7601,21 +7631,31 @@ local function training_mode_part()
         local x = math.floor(at * H.track_w / span + 0.5)
         at = math.min(span, at + value)
         local w = math.floor(at * H.track_w / span + 0.5) - x
-        local name_x = H.legend_x[k] + H.legend_square + H.legend_gap
+        local name_x = square_x + H.legend_square + H.legend_gap
         M.head_at[instance] = {name_x, H.legend_y}
         head_box(instance, H.fill, H.track_x + x - name_x, H.track_y - H.legend_y, w, H.track_h)
         F(CMD.MESH, L.head, H.fill, w > 0, instance)
-        head_box(instance, H.legend_mesh, H.legend_x[k] - name_x, (H.legend_h - H.legend_square) / 2, H.legend_square,
+        head_box(instance, H.legend_mesh, square_x - name_x, (H.legend_h - H.legend_square) / 2, H.legend_square,
           H.legend_square)
         F(CMD.MESH, L.head, H.legend_mesh, true, instance)
-        text_size(L.head, instance, H.label_text, {H.legend_w, H.legend_h})
-        card_text(L.head, instance, H.label_text,
-          Board.sets_text(TL.texts.use_label, Board.sets_text(segment.label), tostring(value)), H.legend_style,
-          T.box_label)
+        local line = Board.sets_text(TL.texts.use_label, Board.sets_text(segment.label), tostring(value))
+        card_text(L.head, instance, H.label_text, line, H.legend_style, legend_colour)
+        local text_w = math.ceil(measure("legend", L.head, instance, H.label_text, line) or H.legend_w)
+        local room = limit - name_x
+        if text_w > room then
+          text_w = math.max(0, room)
+          F(VRFW.commands.TEXT_STYLE, L.head, instance, H.label_text, H.legend_fit_style)
+        end
+        text_size(L.head, instance, H.label_text, {text_w, H.legend_h})
+        square_x = name_x + text_w + H.legend_spacing
         show(L.head, instance, true)
       elseif ready(L.head, instance) then
         show(L.head, instance, false)
       end
+    end
+    if free_w > 0 then
+      M.head_at[free_instance()] = {square_x, H.legend_y}
+      show(L.head, free_instance(), true)
     end
     draw_preview(at, free, span, parts ~= nil)
     local track = track_instance()
@@ -7653,47 +7693,18 @@ local function training_mode_part()
     show(L.head, cell, true)
   end
 
-  -- The panel ([panel]): the pill «+ Libertad disponible N» while the player has Freedom left (its instance at the
-  -- text's top-left, the lilac fill placed from there, the text dark violet), the caption over the uses while a stat
-  -- with uses shows.
-  local function draw_pill(free, shown)
-    local H, P, T = TL.head, TL.panel, TL.card_text
-    local pill, caption = panel_instance(), caption_instance()
-    if ready(L.head, pill) and free > 0 then
-      M.head_at[pill] = {P.pill_x, P.pill_y + P.pill_text_y}
-      head_box(pill, H.fill, 0, -P.pill_text_y, P.pill_w, P.pill_h)
-      F(CMD.MESH, L.head, H.fill, true, pill)
-      text_size(L.head, pill, H.label_text, {P.pill_w, P.pill_text_h})
-      card_text(L.head, pill, H.label_text, Board.sets_text(TL.texts.free_available, tostring(free)), P.pill_style,
-        T.pill_text)
-      show(L.head, pill, true)
-    elseif ready(L.head, pill) then
-      show(L.head, pill, false)
-    end
-    if ready(L.head, caption) and shown then
-      M.head_at[caption] = {P.caption_x, P.caption_y}
-      F(CMD.MESH, L.head, H.fill, false, caption)
-      text_size(L.head, caption, H.label_text, {P.caption_w, P.caption_h})
-      card_text(L.head, caption, H.label_text, Board.sets_text(TL.texts.element_bonus), P.caption_style, T.box_label)
-      show(L.head, caption, true)
-    elseif ready(L.head, caption) then
-      show(L.head, caption, false)
-    end
-  end
-
-  -- The panel's pieces (owner sketch v2, 2026-12-03): `parts` = {base, trained, talent} of the shown stat (nil on the
-  -- position row: no bar, no total), `free` the player's unspent Freedom, `total` the final value, `cap` the stat's
-  -- highest value (the bar's track), `captioned` whether uses show under the caption. Each piece's place from the
-  -- header's top-left goes to M.head_at; place_card_parts moves the instances there.
-  local function draw_head(parts, free, total, cap, captioned)
+  -- The panel's pieces (owner sketch v2, 2026-12-03; 2026-12-08): `parts` = {base, trained, talent} of the shown stat
+  -- (nil on the position row: no bar, no total), `free` the player's unspent Freedom, `pool` his whole Freedom,
+  -- `total` the final value, `cap` the stat's highest value (the bar's track). Each piece's place from the header's
+  -- top-left goes to M.head_at; place_card_parts moves the instances there.
+  local function draw_head(parts, free, pool, total, cap)
     if not exists(L.head) then
       return
     end
     M.head_at = {}
     local span = math.max(cap or 0, total or 0, 1)
-    draw_segments(parts, span, free)
+    draw_segments(parts, span, free, pool)
     draw_total(parts ~= nil and total or nil, math.max(cap or 0, total or 0), parts ~= nil and free <= 0)
-    draw_pill(free, parts ~= nil and captioned)
     M.uses_at = nil
   end
 
@@ -7765,26 +7776,29 @@ local function training_mode_part()
     return math.min(U.rows, math.ceil(count / U.columns))
   end
 
-  -- How far the card's content reaches under the header's top (screen px): the uses' last row, else the legend row and
-  -- the pill while a stat shows, else the header, plus [card] bottom_pad.
+  -- How far the card's content reaches under the header's top (screen px): the uses' last row, else the legend row
+  -- while a stat shows, else the header, plus [card] bottom_pad.
   local function content_bottom(shown, rows)
-    local H, P, U, C = TL.head, TL.panel, TL.uses, TL.card
+    local H, U, C = TL.head, TL.uses, TL.card
     local bottom = C.band_height
     if rows > 0 then
       bottom = U.top + rows * U.cell[2] + (rows - 1) * U.gap[2]
     elseif shown then
-      bottom = math.max(H.legend_y + H.legend_h, P.pill_y + P.pill_h)
+      bottom = H.legend_y + H.legend_h
     end
     return bottom + C.bottom_pad
   end
 
-  -- The uses `uses` (shown_uses) in the grid's cells, one each ([uses]), filling column by column: the use's icon, its
-  -- whole name (a squeezing style shrinks it to its box), the rule (the figure, small and grey) and the amount it adds
-  -- at the stat's final value `total` (figure x total) in white, from the same values as the bar and the total; the
-  -- cells past the uses are not drawn. Each cell logs once per name what it drew (the owner's 2026-11-29 missing
-  -- «Tiro» / «Regate»).
+  -- The uses `uses` (shown_uses) in the grid's cells, one each ([uses]), filling column by column (owner 2026-12-08): a
+  -- matte cell in the palette's cell role, the use's icon and whole name (the text role; a squeezing style shrinks it
+  -- to its box) on the left, the amount it adds at the stat's final value `total` (figure x total) right-aligned in the
+  -- green role, from the same values as the bar and the total; the cells past the uses are not drawn. The texts sit
+  -- in their own boxes of the use_line layout (Menus/training_mode.toml), so they never overlap. The tint goes on the
+  -- shown cell, with the mode read at this paint. Each cell logs once per name what it drew.
   local function draw_uses(stat, uses, total)
-    local U, T = TL.uses, TL.card_text
+    local U, P = TL.uses, TL.palette
+    local name_colour, amount_colour = VRFW.ui_palette.hex(P.name), VRFW.ui_palette.hex(P.amount)
+    local cell_r, cell_g, cell_b = VRFW.ui_palette.rgb(P.cell)
     local capacity = U.columns * U.rows
     if #uses > capacity and not M.uses_over[stat] then
       M.uses_over[stat] = true
@@ -7801,37 +7815,43 @@ local function training_mode_part()
         M.use_place[cell] = {math.floor(cell / rows), cell % rows}
         F(VRFW.commands.SET_SPRITE, L.use_line, u.atlas, u.icon, U.icon_slot, 0, cell)
         local name = Board.sets_text(u.name)
-        card_text(L.use_line, cell, U.name_text, name, U.name_style, T.label)
-        card_text(L.use_line, cell, U.rule_text, Board.sets_text(u.rule, figure_text(u.value, U.rule_format)),
-          U.rule_style, T.factor)
-        card_text(L.use_line, cell, U.amount_text,
-          Board.sets_text(u.amount, figure_text(u.value * total, U.amount_format)), U.amount_style, T.value)
+        card_text(L.use_line, cell, U.name_text, name, U.name_style, name_colour)
+        local amount = Board.sets_text(u.amount, figure_text(u.value * total, U.amount_format))
+        card_text(L.use_line, cell, U.amount_text, amount, U.amount_style, amount_colour)
         local drawn = stat .. ":" .. cell .. ":" .. name
         if M.uses_logged[drawn] == nil then
           M.uses_logged[drawn] = true
           Board.log("training mode: use cell", cell, "stat", stat, "name id", u.name, "text '" .. name .. "'",
-            "bytes", #name, "colour", string.format("%06X", T.label))
+            "bytes", #name, "amount '" .. amount .. "'", "colours", string.format("%06X %06X", name_colour,
+            amount_colour))
         end
         show(L.use_line, cell, true)
+        if cell_r ~= nil then
+          F(VRFW.commands.MATERIAL_COLOR, L.use_line, cell, U.cell_tint, cell_r, cell_g, cell_b)
+        end
       end
     end
     M.uses_at = nil
     place_card_parts()
   end
 
-  -- A use cell's fixed boxes ([uses]): its plate (the cell sprite), icon, name, rule and amount.
+  -- A use cell's fixed parts ([uses]): its plate (VRFW's white UI palette square, tinted when drawn) and its icon,
+  -- placed and sized here; its name and amount boxes are the use_line layout's, the plate's other text node hidden.
   local function use_cell_layout(cell)
     local U = TL.uses
-    F(VRFW.commands.SET_SPRITE, L.use_line, TL.atlas.own, U.cell_sprite, U.plate_slot, 0, cell)
+    F(VRFW.commands.SET_SPRITE, L.use_line, VRFW.crc32(VRFW.ui_palette.ATLAS), VRFW.crc32(VRFW.ui_palette.SQUARE),
+      U.plate_slot, 0, cell)
     F(CMD.MESH, L.use_line, U.plate, true, cell)
     F(CMD.MESH, L.use_line, U.icon_mesh, true, cell)
     node_at(L.use_line, cell, U.plate, 0, 0)
     node_size(L.use_line, cell, U.plate, U.cell[1], U.cell[2])
     node_at(L.use_line, cell, U.icon_mesh, U.icon_at[1], -U.icon_at[2])
     node_size(L.use_line, cell, U.icon_mesh, U.icon_at[3], U.icon_at[4])
-    for _, box in ipairs({{U.name_text, U.name_size}, {U.rule_text, U.rule_size}, {U.amount_text, U.amount_size}}) do
-      text_size(L.use_line, cell, box[1], box[2])
-      F(VRFW.commands.TEXT_VISIBLE, L.use_line, box[1], true, cell)
+    for _, node in ipairs({U.name_text, U.amount_text}) do
+      F(VRFW.commands.TEXT_VISIBLE, L.use_line, node, true, cell)
+    end
+    for _, node in ipairs(U.hidden_texts) do
+      F(VRFW.commands.TEXT_VISIBLE, L.use_line, node, false, cell)
     end
   end
 
@@ -7857,9 +7877,11 @@ local function training_mode_part()
     M.settling = true                           -- the band's global position settles after this layout
     -- One set of values for the bar, the total and the uses: the trained value (base + trained points; a drained stat
     -- shows its lowered value as the base part), the carried Talents' points on top (the final value, the rows'), and
-    -- the player's unspent Freedom (the runtime's «available», what a raise spends before draining a counterpart).
+    -- the player's unspent Freedom (the runtime's «available», what a raise spends before draining a counterpart) over
+    -- his whole Freedom (the runtime's free points).
     local shown = M.info.ok and s ~= nil
     local free = M.info.ok and math.max(0, M.info.available or 0) or 0
+    local pool = M.info.ok and math.max(0, M.info.total or 0) or 0
     local parts, value, cap = nil, nil, nil
     if shown then
       local trained_value = math.max(0, working_value(s))
@@ -7871,7 +7893,7 @@ local function training_mode_part()
     local uses = shown_uses(shown and stat or nil, value or 0)
     local rows = use_rows(#uses)
     M.card_bottom = content_bottom(shown, rows)
-    draw_head(parts, free, value, cap, rows > 0)
+    draw_head(parts, free, pool, value, cap)
     draw_uses(stat, uses, value or 0)
     Board.page_card()                            -- the white card follows the content's height
     draw_white_card()
@@ -8100,24 +8122,48 @@ local function training_mode_part()
   for _, name in ipairs(TL.keys.repeating) do
     REPEATING[name] = true
   end
+  -- The keys that step a stat's value ([keys] value_keys): on a stat row they repeat on their own, faster beat
+  -- (value_first_ms, then every value_every_ms; owner 2026-12-08); elsewhere (the position row, the orbs) on the
+  -- menus' cursor beat. The repeat from which a held key steps big_step points: the first at or past big_after_ms held.
+  local VALUE_KEYS = {}
+  for _, name in ipairs(TL.keys.value_keys) do
+    VALUE_KEYS[name] = true
+  end
+  local BIG_REPEATS = 1 + math.max(0, math.ceil((TL.keys.big_after_ms - TL.keys.value_first_ms) / TL.keys.value_every_ms))
 
-  -- The beat of key `name` (VRFW.key_repeat), made on its first read.
-  local function key_beat(name)
-    local beat = M.held[name]
+  -- The beat of key `name` (VRFW.key_repeat), made on its first read: the menus' cursor beat, or with `value` the
+  -- value keys' beat ([keys] value_first_ms / value_every_ms).
+  local function key_beat(name, value)
+    local slot = value and name .. "#value" or name
+    local beat = M.held[slot]
     if beat == nil then
-      beat = VRFW.key_repeat.new()
-      M.held[name] = beat
+      beat = value and VRFW.key_repeat.new(TL.keys.value_first_ms, TL.keys.value_every_ms) or VRFW.key_repeat.new()
+      M.held[slot] = beat
     end
     return beat
+  end
+
+  -- Whether Left / Right step a stat's value now (a stat row has the focus, no orb).
+  local function on_value_row()
+    return M.orb == nil and M.selected ~= ON_POSITION
   end
 
   -- This frame's presses: {[name] = 0} on the frame a key goes down, {[name] = n} on the n-th repeat of a held
   -- repeating key (VRFW.key_repeat: real time, the same pace at any frame rate). A menu input answers true for as long
   -- as the key is held (Board.sets_key, the game's CHECK_INPUT_CMD), so a key acts only on its press and its repeats.
+  -- A value key reads both its beats (they agree on the press), the stat rows taking the value beat's repeats.
   local function read_presses()
     local presses = {}
+    local value_row = on_value_row()
     for _, name in ipairs(KEY_NAMES) do
-      presses[name] = key_beat(name):beat(Board.sets_key(K[name]) or nil, REPEATING[name] == true)
+      local held = Board.sets_key(K[name]) or nil
+      presses[name] = key_beat(name):beat(held, REPEATING[name] == true)
+      if VALUE_KEYS[name] then
+        local value = key_beat(name, true):beat(held, true)
+        if value_row then
+          presses[name] = value
+        end
+      end
     end
     return presses
   end
@@ -8125,12 +8171,16 @@ local function training_mode_part()
   -- Takes the keys held now as already pressed (the Accept that opened the mode acts on nothing).
   local function hold_keys()
     for _, name in ipairs(KEY_NAMES) do
-      key_beat(name):hold(Board.sets_key(K[name]) or nil)
+      local held = Board.sets_key(K[name]) or nil
+      key_beat(name):hold(held)
+      if VALUE_KEYS[name] then
+        key_beat(name, true):hold(held)
+      end
     end
   end
 
-  -- Left / Right on a stat row: one point, or a big step from the key's [keys] hold_repeats-th repeat on (`repeats`:
-  -- how many times the held key repeated, 0 on its press) or with the big steps on. On the position row only the press
+  -- Left / Right on a stat row: one point, or a big step once the key is held [keys] big_after_ms (from its BIG_REPEATS-th
+  -- repeat on; `repeats`: how many times the held key repeated, 0 on its press) or with the big steps on. On the position row only the press
   -- switches (a held key would switch back and forth); the switch may ask first, so the keys held after it count as
   -- already pressed.
   local function step(direction, repeats)
@@ -8149,7 +8199,7 @@ local function training_mode_part()
       return
     end
     local KS = TL.keys
-    local amount = (M.big_steps or repeats >= KS.hold_repeats) and KS.big_step or 1
+    local amount = (M.big_steps or repeats >= BIG_REPEATS) and KS.big_step or 1
     local s = M.stats[M.selected]
     local ok, stop, reached = VRFW.host.command(RUNTIME.SET, M.handle, M.selected, s.delta + direction * amount)
     if type(reached) ~= "number" or integer(reached) == s.delta then
@@ -8508,14 +8558,13 @@ local function training_mode_part()
       F(VRFW.commands.GROUP_RESET, layer, G.rate_lowered, group, instance)
     end
     if layer == L.head then
-      -- a segment instance wears its segment's colour and legend square, the track its track, the panel the pill's
-      -- fill, the preview its stripes; the total and the caption have no plate
+      -- a segment instance wears its segment's colour and legend square, the track its track, the preview its stripes;
+      -- the total and the Freedom text have no plate
       local H = TL.head
       card_object_parts(layer, instance, H)
       local segment = H.segments[instance + 1]
       local sprite = segment ~= nil and segment.sprite or (instance == track_instance() and H.track_sprite)
-        or (instance == panel_instance() and H.pill_sprite) or (instance == preview_instance() and H.preview_sprite)
-        or nil
+        or (instance == preview_instance() and H.preview_sprite) or nil
       if sprite ~= nil then
         F(VRFW.commands.SET_SPRITE, layer, H.atlas, sprite, H.fill_slot, 0, instance)
       end

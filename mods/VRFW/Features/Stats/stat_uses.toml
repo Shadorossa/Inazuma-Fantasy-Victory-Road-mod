@@ -4,15 +4,18 @@ type = "VRFW.Character.StatUse"
 # * the stat part of a battle's power (StatTerm, docs/framework/match-ai.md «model: stat part»; a point adds 1 power, a
 #   half-weighted one 0.5, then the battle's rates multiply the sum): dribble duel technique + control + kick / 2;
 #   defence duel technique + intelligence + agility / 2; shot kick + control; shot block with a move physical + pressure
-#   (a plain block reads no stat); save with a move intelligence + physical; save without one intelligence + pressure
-#   (both times the keeper's level rate);
+#   (a plain block reads no stat); Castle Wall DF physical + pressure (the wall's defence, taken off the shot's power);
+#   scramble AT intelligence + physical; scramble DF intelligence + pressure (both times the unit's +0x16 rate; the
+#   game's help «AT y DF de disputa»);
 # * the keeper's HP bar, its full size at kick-off: agility, physical and pressure of the keeper, each times its
 #   CSoccerGlobalParam factor (per_point_param, the game's own number; retail 4 / 3 / 2);
 # * the plain line duel (no move): a body crossing takes one point of the attacker's chance per point of the defender's
 #   physical, a crossing past the hand adds one per point of the attacker's pressure (percent rule and amount).
 # Icons: the game's move categories (icon_common icon_sp_area01 shot, 02 dribble, 03 block, 04 keeper) and their
 # colours (shot red, dribble green, block blue, keeper orange). Each line shows «×<figure>» (vrfw_stat_use_rule) and
-# «+<amount>».
+# «+<amount>» (a percent use only «+<amount> %»). The names are the game's own terms in every language (owner 2026-12-08):
+# the help's and the passives' «AT de tiro», «AT de foco», «DF de foco», «AT de disputa», «DF de disputa», «DF de muro»,
+# «Poder del portero», the move category «Bloqueo de tiro», the focus battle's «abrirse paso».
 schema = 1
 
 [[add]]
@@ -31,15 +34,15 @@ schema = 2
 
 [[add.embed.add]]
 id = "vrfw_stat_use_shot"
-text.en = "Shot"
-text.es = "Tiro"
-text.fr = "Tir"
-text.de = "Schuss"
-text.it = "Tiro"
-text.pt = "Chute"
-text.ja = "シュート"
-text.zh_hans = "射门"
-text.zh_hant = "射門"
+text.en = "Shot AT"
+text.es = "AT de tiro"
+text.fr = "ATT des tirs"
+text.de = "Schuss-AT"
+text.it = "ATT tiro"
+text.pt = "AT de Chute"
+text.ja = "シュートＡＴ"
+text.zh_hans = "射门AT"
+text.zh_hant = "射門AT"
 
 [[add]]
 id = "shot_control"
@@ -66,15 +69,15 @@ schema = 2
 
 [[add.embed.add]]
 id = "vrfw_stat_use_dribble"
-text.en = "Dribble"
-text.es = "Regate"
-text.fr = "Dribble"
-text.de = "Dribbling"
-text.it = "Dribbling"
-text.pt = "Drible"
-text.ja = "ドリブル"
-text.zh_hans = "盘带"
-text.zh_hant = "盤帶"
+text.en = "Focus AT"
+text.es = "AT de foco"
+text.fr = "ATT affrontement"
+text.de = "Fokus-AT"
+text.it = "ATT Scontro mirato"
+text.pt = "AT de Choque"
+text.ja = "フォーカスＡＴ"
+text.zh_hans = "集中AT"
+text.zh_hant = "集中AT"
 
 [[add]]
 id = "dribble_control"
@@ -110,15 +113,15 @@ schema = 2
 
 [[add.embed.add]]
 id = "vrfw_stat_use_defence"
-text.en = "Defence"
-text.es = "Defensa"
-text.fr = "Défense"
-text.de = "Abwehr"
-text.it = "Difesa"
-text.pt = "Defesa"
-text.ja = "ディフェンス"
-text.zh_hans = "防守"
-text.zh_hant = "防守"
+text.en = "Focus DF"
+text.es = "DF de foco"
+text.fr = "DÉF affrontement"
+text.de = "Fokus-VT"
+text.it = "DIF Scontro mirato"
+text.pt = "DF de Choque"
+text.ja = "フォーカスＤＦ"
+text.zh_hans = "集中DF"
+text.zh_hant = "集中DF"
 
 [[add]]
 id = "defence_intelligence"
@@ -154,15 +157,15 @@ schema = 2
 
 [[add.embed.add]]
 id = "vrfw_stat_use_shot_block"
-text.en = "Block with a move"
-text.es = "Bloqueo con técnica"
-text.fr = "Contre avec technique"
-text.de = "Block mit Technik"
-text.it = "Blocco con tecnica"
-text.pt = "Bloqueio com técnica"
-text.ja = "必殺技ブロック"
-text.zh_hans = "必杀技封堵"
-text.zh_hant = "必殺技封堵"
+text.en = "Shot Block"
+text.es = "Bloqueo de tiro"
+text.fr = "Blocage de tir"
+text.de = "Schussblock"
+text.it = "Blocco del tiro"
+text.pt = "Bloqueio de Tiro"
+text.ja = "シュートブロック"
+text.zh_hans = "射门拦截"
+text.zh_hant = "射門攔截"
 
 [[add]]
 id = "shot_block_pressure"
@@ -174,12 +177,47 @@ colour = "#4DA6FF"
 order = 40
 
 [[add]]
-id = "save_move_intelligence"
-stat = "intelligence"
-name = "vrfw_stat_use_save_move"
+id = "castle_wall_physical"
+stat = "physical"
+name = "vrfw_stat_use_castle_wall"
 per_point = 1
-icon = "icon_sp_area04"
-colour = "#FFB13B"
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+order = 42
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_stat_use_castle_wall"
+text.en = "Castle Wall DF"
+text.es = "DF de muro"
+text.fr = "DÉF des remparts"
+text.de = "Burgmauer-VT"
+text.it = "DIF Muraglia"
+text.pt = "DF da Muralha"
+text.ja = "[城壁/じょうへき]ＤＦ"
+text.zh_hans = "城墙 DF"
+text.zh_hant = "城牆 DF"
+
+[[add]]
+id = "castle_wall_pressure"
+stat = "pressure"
+name = "vrfw_stat_use_castle_wall"
+per_point = 1
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
+order = 42
+
+[[add]]
+id = "scramble_attack_intelligence"
+stat = "intelligence"
+name = "vrfw_stat_use_scramble_attack"
+per_point = 1
+icon = "icon_sp_area02"
+colour = "#4CD964"
 order = 50
 
 [[add.embed]]
@@ -188,33 +226,33 @@ table = "menu_text"
 schema = 2
 
 [[add.embed.add]]
-id = "vrfw_stat_use_save_move"
-text.en = "Save with a move"
-text.es = "Parada con técnica"
-text.fr = "Arrêt avec technique"
-text.de = "Parade mit Technik"
-text.it = "Parata con tecnica"
-text.pt = "Defesa com técnica"
-text.ja = "必殺技キャッチ"
-text.zh_hans = "必杀技扑救"
-text.zh_hant = "必殺技撲救"
+id = "vrfw_stat_use_scramble_attack"
+text.en = "Scramble AT"
+text.es = "AT de disputa"
+text.fr = "ATT duel"
+text.de = "Ballduell-AT"
+text.it = "ATT contesa"
+text.pt = "AT de Embate"
+text.ja = "スクランブルＡＴ"
+text.zh_hans = "争球AT"
+text.zh_hant = "爭球AT"
 
 [[add]]
-id = "save_move_physical"
+id = "scramble_attack_physical"
 stat = "physical"
-name = "vrfw_stat_use_save_move"
+name = "vrfw_stat_use_scramble_attack"
 per_point = 1
-icon = "icon_sp_area04"
-colour = "#FFB13B"
+icon = "icon_sp_area02"
+colour = "#4CD964"
 order = 50
 
 [[add]]
-id = "save_intelligence"
+id = "scramble_defence_intelligence"
 stat = "intelligence"
-name = "vrfw_stat_use_save"
+name = "vrfw_stat_use_scramble_defence"
 per_point = 1
-icon = "icon_sp_area04"
-colour = "#FFB13B"
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
 order = 60
 
 [[add.embed]]
@@ -223,24 +261,24 @@ table = "menu_text"
 schema = 2
 
 [[add.embed.add]]
-id = "vrfw_stat_use_save"
-text.en = "Save without a move"
-text.es = "Parada sin técnica"
-text.fr = "Arrêt sans technique"
-text.de = "Parade ohne Technik"
-text.it = "Parata senza tecnica"
-text.pt = "Defesa sem técnica"
-text.ja = "通常キャッチ"
-text.zh_hans = "普通扑救"
-text.zh_hant = "普通撲救"
+id = "vrfw_stat_use_scramble_defence"
+text.en = "Scramble DF"
+text.es = "DF de disputa"
+text.fr = "DÉF duel"
+text.de = "Ballduell-VT"
+text.it = "DIF contesa"
+text.pt = "DF de Embate"
+text.ja = "スクランブルＤＦ"
+text.zh_hans = "争球DF"
+text.zh_hant = "爭球DF"
 
 [[add]]
-id = "save_pressure"
+id = "scramble_defence_pressure"
 stat = "pressure"
-name = "vrfw_stat_use_save"
+name = "vrfw_stat_use_scramble_defence"
 per_point = 1
-icon = "icon_sp_area04"
-colour = "#FFB13B"
+icon = "icon_sp_area03"
+colour = "#4DA6FF"
 order = 60
 
 [[add]]
@@ -259,15 +297,15 @@ schema = 2
 
 [[add.embed.add]]
 id = "vrfw_stat_use_keeper_hp"
-text.en = "Keeper HP"
-text.es = "Aguante del portero"
-text.fr = "Endurance du gardien"
-text.de = "Torwart-Ausdauer"
-text.it = "Resistenza del portiere"
-text.pt = "Resistência do goleiro"
-text.ja = "キーパーHP"
-text.zh_hans = "门将体力"
-text.zh_hant = "門將體力"
+text.en = "Keeper Power"
+text.es = "Poder del portero"
+text.fr = "Pouvoir du gardien"
+text.de = "Torwartkraft"
+text.it = "Energia Portiere"
+text.pt = "Poder de Defesa"
+text.ja = "キーパーパワー"
+text.zh_hans = "门将能量"
+text.zh_hant = "守門員能量"
 
 [[add]]
 id = "keeper_hp_physical"
@@ -333,12 +371,12 @@ schema = 2
 
 [[add.embed.add]]
 id = "vrfw_stat_use_line_break"
-text.en = "Line break"
-text.es = "Romper la línea"
+text.en = "Breakthrough"
+text.es = "Abrirse paso"
 text.fr = "Percée"
 text.de = "Durchbruch"
-text.it = "Sfondamento"
-text.pt = "Romper a linha"
-text.ja = "ライン突破"
-text.zh_hans = "突破防线"
-text.zh_hant = "突破防線"
+text.it = "Superare l'avversario"
+text.pt = "Investida"
+text.ja = "突破"
+text.zh_hans = "突破"
+text.zh_hant = "突破"

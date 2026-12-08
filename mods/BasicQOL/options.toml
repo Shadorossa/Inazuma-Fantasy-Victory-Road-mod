@@ -8,15 +8,15 @@ schema = 2
 id = "camera"
 visual = true
 kind = "toggle"
-label.en = "Match camera type"
-label.es = "Tipo de cámara en partido"
-label.fr = "Type de caméra en match"
-label.de = "Kameratyp im Spiel"
-label.it = "Tipo di telecamera in partita"
-label.pt = "Tipo de câmera na partida"
-label.ja = "試合のカメラタイプ"
-label.zh_hans = "比赛镜头类型"
-label.zh_hant = "比賽鏡頭類型"
+label.en = "Match camera"
+label.es = "Cámara del partido"
+label.fr = "Caméra du match"
+label.de = "Spielkamera"
+label.it = "Telecamera della partita"
+label.pt = "Câmera da partida"
+label.ja = "試合のカメラ"
+label.zh_hans = "比赛镜头"
+label.zh_hant = "比賽鏡頭"
 help.en = "Original or Side: from the touchline, following the ball, like FIFA."
 help.es = "Original o Lateral: desde la banda siguiendo el balón, como en FIFA."
 help.fr = "Originale ou Latérale : depuis la touche, en suivant le ballon, comme FIFA."
@@ -72,8 +72,9 @@ values = [
     { value = 1, text = "mo_vertical" },
 ]
 default = 1
+original = 1
 order = 116
-category_key = "mod_options.category_interface"
+category_key = "mod_options.category_match"
 
 # Visual style: 0 = the game's look; every other value is a [[VRFW.ShaderPreset]] of Features/VisualStyle/visual_style/shader.toml.
 [[add]]
@@ -133,7 +134,7 @@ category_key = "mod_options.category_graphics"
 id = "shadows"
 visual = true
 kind = "list"
-label = "shadows"
+label = "world_shadows"
 help.en = "Edges of the shadows of stadiums, goals and players on the pitch. Original: the game's hard, stepped edges. Applies at once."
 help.es = "Bordes de las sombras de estadios, porterías y jugadores en el campo. Original: los bordes duros del juego. Se aplica al momento."
 help.fr = "Bords des ombres des stades, buts et joueurs sur le terrain. Original : les bords durs du jeu. S'applique aussitôt."
@@ -186,7 +187,7 @@ category_key = "mod_options.category_graphics"
 id = "ssao"
 visual = true
 kind = "toggle"
-label = "ssao"
+label = "ambient_occlusion"
 help.en = "Trial: the game's own ambient occlusion (soft shade in corners and under objects), which it leaves off. It may change nothing."
 help.es = "Prueba: la oclusión ambiental del propio juego (sombra suave en rincones y bajo objetos), que deja apagada. Puede no cambiar nada."
 help.fr = "Essai : l'occlusion ambiante du jeu (ombre douce dans les coins et sous les objets), qu'il laisse éteinte. Peut ne rien changer."
@@ -200,7 +201,7 @@ parent = "mod_options.custom_style"
 default = 0
 order = 129
 restart = true  # posteffect_data and light_data are read at the start
-category_key = "mod_options.category_graphics"
+category_key = "mod_options.category_advanced"
 
 # Match clock: real seconds per match minute at normal speed, 2.0 to 15.0; 0 = the game's rate (Features/Gameplay/Scripts/match_clock.lua).
 [[add]]
@@ -232,6 +233,7 @@ values = [
     14.8, 14.9, 15.0,
 ]
 default = 0
+original = 0
 order = 104
 category_key = "mod_options.category_match"
 
@@ -301,6 +303,7 @@ help.zh_hans = "犯规、必杀技、门将场面、进球和换人会为每个�
 help.zh_hant = "犯規、必殺技、門將場面、進球和換人會為每個半場增加1至5分鐘，並顯示「+N」。關閉：沒有補時。"
 parent = "mod_options.game_settings"
 default = 1
+original = 0
 order = 107
 live_switch = true
 category_key = "mod_options.category_match"
@@ -329,6 +332,7 @@ help.zh_hans = "自由比赛和友谊赛打平时进行两个短加时半场，�
 help.zh_hant = "自由比賽和友誼賽打平時進行兩個短加時半場，之後由「平局決勝」決定。關閉：保持平局。"
 parent = "mod_options.game_settings"
 default = 1
+original = 0
 order = 108
 restart = true
 category_key = "mod_options.category_match"
@@ -353,6 +357,7 @@ values = [
     { value = 1, text = "tie_break_penalties" },
 ]
 default = 0
+original = 0
 order = 109
 category_key = "mod_options.category_match"
 
@@ -372,6 +377,7 @@ help.ja = "ＢＢスタジアムと勝利済みの相手との試合を、選ん
 help.zh_hans = "BB竞技馆比赛及对已击败对手的比赛以所选难度进行CPU对CPU，每支球队都有起伏。"
 help.zh_hant = "BB競技館比賽及對已擊敗對手的比賽以所選難度進行CPU對CPU，每支球隊都有起伏。"
 default = 0
+original = 0
 parent = "mod_options.game_settings"
 order = 103
 category_key = "mod_options.category_match"
@@ -402,23 +408,25 @@ default = 1.0
 order = 103
 category_key = "mod_options.category_match"
 
-# Spanish texts say «Espíritu guerrero» for keshin: the text rewrites of Features/WarriorSpiritName/warrior_spirit_name.toml, read when the texts are merged at the start.
+# Spanish, French, German, Italian and Portuguese texts use the GO name of keshin: the text rewrites of Features/WarriorSpiritName/warrior_spirit_name.toml, read when the texts are merged at the start.
+# No help or label of this row may hold the word keshin in those languages: the rewrite would change it too.
 [[add]]
 id = "warrior_spirit_name"
 visual = true
 kind = "toggle"
 label = "warrior_spirit_name"
-help.en = "Spanish texts only: every «keshin» of the game and of the mods reads «Espíritu guerrero». Applies after a restart."
-help.es = "Solo textos en español: el juego y los mods dicen «Espíritu guerrero» en lugar del nombre japonés. Se aplica al reiniciar."
-help.fr = "Textes espagnols uniquement : chaque « keshin » du jeu et des mods devient « Espíritu guerrero ». Appliqué au prochain démarrage."
-help.de = "Nur spanische Texte: Jedes „Keshin“ des Spiels und der Mods heißt „Espíritu guerrero“. Gilt nach einem Neustart."
-help.it = "Solo testi spagnoli: ogni «keshin» del gioco e delle mod diventa «Espíritu guerrero». Si applica al riavvio."
-help.pt = "Só textos em espanhol: cada «keshin» do jogo e dos mods passa a «Espíritu guerrero». Aplica-se ao reiniciar."
-help.ja = "スペイン語のテキストのみ：ゲームとMODの「keshin」を「Espíritu guerrero」と表示します。再起動後に反映されます。"
-help.zh_hans = "仅限西班牙语文本：游戏和模组中的“keshin”显示为“Espíritu guerrero”。重启后生效。"
-help.zh_hant = "僅限西班牙語文字：遊戲與模組中的「keshin」顯示為「Espíritu guerrero」。重新啟動後生效。"
+help.en = "Spanish, French, German, Italian and Portuguese texts of the game and the mods use the GO name (Fighting Spirit) instead of the Japanese name. Applies after a restart."
+help.es = "El juego y los mods dicen «Espíritu guerrero» en lugar del nombre japonés. Se aplica al reiniciar."
+help.fr = "Le jeu et les mods disent « Esprit Guerrier » au lieu du nom japonais. Appliqué au prochain démarrage."
+help.de = "Spiel und Mods sagen „Kampfgeist“ statt des japanischen Namens. Gilt nach einem Neustart."
+help.it = "Il gioco e le mod dicono «Spirito guerriero» al posto del nome giapponese. Si applica al riavvio."
+help.pt = "O jogo e os mods dizem «Espírito Guerreiro» em vez do nome japonês. Aplica-se ao reiniciar."
+help.ja = "スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語のテキストで、ゲームとMODの化身をGO版の名前で表示します。再起動後に反映されます。"
+help.zh_hans = "西班牙语、法语、德语、意大利语和葡萄牙语文本中，游戏和模组的化身显示为GO版名称。重启后生效。"
+help.zh_hant = "西班牙語、法語、德語、義大利語與葡萄牙語文字中，遊戲與模組的化身顯示為GO版名稱。重新啟動後生效。"
 parent = "mod_options.game_settings"
 default = 0
+game_languages = ["es", "fr", "de", "it", "pt"]
 restart = true
 order = 115
 category_key = "mod_options.category_interface"
@@ -528,9 +536,8 @@ busy_seconds = 3.0
 jump_tries = 5
 
 [config.prematch_lineups]
-# Seconds the lineup screen waits for the team editor to open, and for the rival lineup to finish opening before it is drawn.
+# Seconds the lineup screen waits for the team editor to open (the rival lineup is drawn when the editor's open ends).
 editor_open_seconds = 8.0
-rival_open_seconds = 3.0
 
 [config.prematch_flythrough]
 # Seconds each stadium fly-through shot lasts behind the pre-kick-off team editor.
@@ -948,6 +955,16 @@ game_end_centre_y = 150
 [config.header_shift]
 # Layout units the content of the hub menus moves up under the compact header (Features/TopBar/Patches/header_shift.toml).
 dy = 54.9
+# Layout units the name plates screen (user_name_plate_menu) moves up: its list layout starts at y 153, the compact
+# header ends at y 67 (1080 p).
+name_plates_dy = 86.0
+
+[config.header_title]
+# Layout x (mainmenu90_01 local units) of the header's title texts _text_sub_title02 / _text_sub_title05: right of the
+# main icon box _icon_header_main_dmy01 (158 + 180, then the retail 6-unit gap) while the icon shows, else the
+# layout's own x (Features/TopBar/Patches/all/115_header_title_place.lua).
+icon_x = 344.0
+plain_x = 192.0
 
 [config.mods_screen]
 # Pixels (1920 x 1080, - = up) the Mods screen's tab row, tools row, list and info panel move under the compact header; the list gains the freed rows.
@@ -1067,19 +1084,28 @@ blocked_modes = ["story"]
 # (centre, size); header_margin = how far its crest sits in from the panel's top left corner, both ways (owner
 # 2026-12-06: the header sat on the panel's top edge), crest_scale = the crest's size, header_gap = the room between
 # the crest and its «formation · level · players» line, centred on the crest; pitch_x / pitch_y = the centre of the team dock's own lineup (its pitch in perspective and the
-# starters' dock cards, VRFW.lineup), pitch_scale = its size against the dock's (0.95: the pitch fills the panel under
-# the header, its lines thicker with it), card_scale = the cards' size against the pitch's (1.3: bigger than the pitch
+# starters' dock cards, VRFW.lineup; screen px, y down), pitch_scale = its size against the dock's. Both fixed, never
+# fitted to the starters: every template, 11, 8, 1 or no starters, gets the same pitch (owner 2026-12-08: always the
+# full 3-5-2 of his shot). Values from that shot (2000x1125 = 1920x1080 x 25/24): the pitch's outer lines (the frame's
+# _formation_field01, 696 x 664 from y 280 down to -384) span x 1178-1800, y 362.5-956.5 there = 598.1 x 570.2 px,
+# so pitch_scale = 598.1 / 696 = 0.8593 = 570.2 / 664 = 0.8588 -> 0.859; pitch_x = 1489.5 x 0.96 = 1430; the field's
+# top (y 280) at 348.0 px puts the frame's origin at 348.0 + 280 x 0.859 = 588.5, and the lineup's centre is half way
+# between the top and bottom corner spots (y 278 and -381: 51.5 under the origin) -> pitch_y = 588.5 + 51.5 x 0.859 =
+# 632.7 -> 633 (check: field bottom 588.5 + 384 x 0.859 = 918.4 px = 956.7 in the shot). card_scale = the cards' size against the pitch's (1.3: bigger than the pitch
 # alone would make them; BasicQOL's formation card spread, [config.formation_card_spread], keeps them apart at that
 # size, shrinking a dense formation's down to its smallest_scale; owner 2026-12-05; 1.15 since 2026-12-06, smaller so
-# the formation fits). pitch_margin_side / _top / _bottom = the room the whole cards keep from the panel's sides, under
-# the header's crest and from the panel's bottom: the lineup is centred in that box and shrinks below pitch_scale,
-# places and cards together, when a formation would not fit (VRFW.lineup o.fit). active_colour / empty_colour = the
+# the formation fits). active_colour / empty_colour = the
 # labels of the active template and of an empty one (0xRRGGBB). priority_* = the draw priorities, one per depth so no
 # two plates that overlap share one (the active ring at priority_active + 1, the lineup's cards at priority_pitch + 1,
-# the tiles' labels at priority_tile + 2). plate_pool / text_pool = the screen's pools
+# the tiles' labels at priority_tile + 2), every one under the game's message window (its dim 875, the window 880, its
+# buttons 884: a yes / no question or notice of the bank draws over it; at 1001-1015 the bank covered them, 2026-12-08)
+# and over the team dock's layers; priority_guide = the footer's (the top menu's button guide and return arrow,
+# raised over the veil while the window is open and given back their own when it closes, as the game raises its guide
+# under the team build window). moving_alpha = the opacity of the gold plate on the template being moved (the bank's
+# Move key) while its new place is picked. plate_pool / text_pool = the screen's pools
 # (menu.toml). text_scale = the text lines' size; text_node_x = how far right of its origin the save list item draws its
 # text; guide_offset = the button guide's column offset. sound_* = the sounds of a pick (and a copy), Back, a page turn and a
-# refused key (a copy of an empty cell, a paste with nothing copied); open_wait
+# refused key (a copy, a delete or a move of an empty cell, a paste with nothing copied); open_wait
 # = the frames the screen may take to appear.
 menu = "basicqol_template_bank_menu"
 art = "template_bank"
@@ -1123,6 +1149,7 @@ active_w = 166
 active_h = 142
 active_dy = 22
 active_alpha = 0.28
+moving_alpha = 0.6
 panel_x = 1430
 panel_y = 573
 panel_w = 820
@@ -1131,23 +1158,21 @@ header_margin = 28
 header_gap = 18
 crest_scale = 0.55
 pitch_x = 1430
-pitch_y = 620
-pitch_scale = 0.95
+pitch_y = 633
+pitch_scale = 0.859
 card_scale = 1.15
-pitch_margin_side = 36
-pitch_margin_top = 30
-pitch_margin_bottom = 20
 active_colour = 0xF0C864
 empty_colour = 0x8C8C8C
-priority_dim = 1001
-priority_edge = 1002
-priority_window = 1003
-priority_bar = 1004
-priority_panel = 1004
-priority_active = 1005
-priority_pitch = 1006
-priority_tile = 1009
-priority_text = 1014
+priority_dim = 860
+priority_edge = 861
+priority_window = 862
+priority_bar = 863
+priority_panel = 863
+priority_active = 864
+priority_pitch = 865
+priority_tile = 868
+priority_text = 873
+priority_guide = 874
 plate_pool = 48
 text_pool = 8
 text_scale = 0.8
@@ -1271,6 +1296,7 @@ category_key = "mod_options.category_interface"
 # whose room the Clubhouse folders of Match/FieldModes/Clubhouse, Features/Clubhouse/Scene, Features/Clubhouse/Tables is always read for the root menus over it; the LockerRoom folders of Match/FieldModes, Menus,
 # Menus/Scenes): each file is gated `if_option = "menu_scene"` with `if_option_value = <n>`. Off by default (0, the game's own main menu). The South
 # Cirrus school is no scene: it is a mode of its own, entered from its main menu entry (VictoryRoadDeluxe Modes/SouthCirrus).
+# hidden = true (owner 2026-12-08, was locked): no screen shows it while the scenes are in testing; the stored value is read.
 [[add]]
 id = "menu_scene"
 visual = true
@@ -1303,7 +1329,7 @@ default = 0
 # Locked off (owner 2026-11-25: «bloquea la opción del BetterMenu para que no salga»): shown greyed at Original, the game's
 # main menu; a stored choice of it was removed by migration 21. The row and its parts stay declared (reversible: drop the
 # line). The «Game modes» hub reads the room part Clubhouse by itself, whatever this row holds.
-locked = true
+hidden = true
 restart = true  # the part's files are read at the start
 order = 117
 category_key = "mod_options.category_interface"
@@ -1314,15 +1340,15 @@ category_key = "mod_options.category_interface"
 [[add]]
 id = "shared_seiyu_voices"
 kind = "toggle"
-label.en = "Shared seiyu"
-label.es = "Seiyu compartido"
-label.fr = "Seiyû partagé"
-label.de = "Gemeinsamer Seiyu"
-label.it = "Seiyu condiviso"
-label.pt = "Seiyu compartilhado"
-label.ja = "共通の声優"
-label.zh_hans = "共同声优"
-label.zh_hant = "共同聲優"
+label.en = "Voices shared by seiyu"
+label.es = "Voces compartidas por seiyu"
+label.fr = "Voix partagées par seiyû"
+label.de = "Geteilte Stimmen je Seiyu"
+label.it = "Voci condivise per seiyu"
+label.pt = "Vozes compartilhadas por seiyu"
+label.ja = "声優ごとの共通ボイス"
+label.zh_hans = "同声优共享语音"
+label.zh_hant = "同聲優共享語音"
 help.en = "Characters with the same Japanese voice actor share the special move shouts one of them lacks."
 help.es = "Personajes con el mismo seiyu japonés comparten los gritos de supertécnica que le faltan a uno de ellos."
 help.fr = "Les personnages au même doubleur japonais partagent les cris de technique spéciale qui manquent à l'un d'eux."
@@ -1350,17 +1376,21 @@ opponent_positions = { "1" = [1, 4], "2" = [4], "3" = [2], "4" = [2] }
 # Prefer a player whose card learns the move.
 prefer_learners = true
 # Plays only while one of need_any_menu is open and none of off_with_menus.
-need_any_menu = ["team_dock_common_top_menu", "soccer_top_menu"]
+# shop_menu: the Special Moves shop (owner 2026-12-08).
+need_any_menu = ["team_dock_common_top_menu", "soccer_top_menu", "shop_menu"]
 off_with_menus = ["chronicle_mode_top_menu", "team_dock_menu_rpg_battle"]
 # Menus hidden while the cut-in plays; header layers hidden in bar_menus. rpg_info_window = the field HUD a menu scene
 # keeps under its menus (the day badge «MIÉ» rpg00_07_weekday_timezone_guide, the minimap and its button guides).
-hide_menus = ["ability_list_menu", "sub_window", "item_filter_menu", "ability_learning_board_menu", "personal_plate_menu", "team_dock_formation_menu", "soccer_formation_menu", "soccer_team_dock_menu", "team_dock_common_top_menu", "soccer_top_menu", "rpg_info_window"]
+hide_menus = ["ability_list_menu", "shop_menu", "market_menu", "sub_window", "item_filter_menu", "ability_learning_board_menu", "personal_plate_menu", "team_dock_formation_menu", "soccer_formation_menu", "soccer_team_dock_menu", "team_dock_common_top_menu", "soccer_top_menu", "rpg_info_window"]
 bar_menus = ["team_dock_common_top_menu", "soccer_top_menu", "soccer_team_dock_menu", "rpg_info_window"]
 bar_layers = ["mainmenu90_01_header", "mainmenu90_03_header_rank", "mainmenu90_31_doc_item", "mainmenu90_05_content_guide_line01", "mainmenu90_06_content_guide_line03", "mainmenu01_06_base_button_guide", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide", "team00_40_change_page_guide", "rpg00_01_minimap", "rpg00_02_purpose", "rpg00_02s_purpose", "rpg00_03_progress_gauge", "rpg00_05_menu_button_guide", "rpg00_05t_kizuna_town_menu_button_guide", "rpg00_05tm_change_time_zone_menu_button_guide", "rpg00_05t_rpg_areamap_button_guide", "rpg00_07_weekday_timezone_guide", "rpg00_08_inacode_button_guide", "rpg10_02_talkicon_off_screen"]
 # Layers of the list screen hidden while the cut-in plays (every shown instance): the whole-menu hide leaves them drawn.
 # The move card, the list's own button guide (its base and the entries, instances of mainmenu01_07_button_guide:
-# «Filtro», «Buscar», «Previsualizar»), its return arrow, its help band and its page guide (the page dots).
-list_layers = ["team02_02_skill_detail_info", "mainmenu01_06_base_button_guide", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide", "mainmenu90_05_content_guide_line01", "team00_40_change_page_guide"]
+# «Filtro», «Buscar», «Previsualizar»), its return arrow, its help band and its page guide (the page dots); in the shop
+# its button guide base shopmenu01_06_base_button_guide and the header mainmenu90_01_header, which sit in shop_menu. Layers
+# another mod adds over the screen are not listed here: that mod declares them with VRFW.paint.overlay, and the preview
+# hides them too.
+list_layers = ["team02_02_skill_detail_info", "mainmenu01_06_base_button_guide", "shopmenu01_06_base_button_guide", "mainmenu90_01_header", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide", "mainmenu90_05_content_guide_line01", "team00_40_change_page_guide"]
 # Menu and layer that hold the performer's model.
 carrier_menu = "chara_model_only_view_menu"
 carrier_layer = "rpg99_99_chara_model_only_view"
@@ -1374,8 +1404,38 @@ fade_s = 0.3
 bgm_fade_s = 0.5
 model_wait_frames = 300
 max_seconds = 120
-# true = B ends the cut-in.
+# true = back (pad B / Back, keyboard Esc / Backspace) ends the cut-in at once; the list returns once the key is up.
 back_skips = true
+
+[config.shop_preview]
+# The shop's move card with the move's banner on top (Features/TechPreview/shop_preview.toml, its patch
+# Patches/shop_menu_buy/410_shop_preview.lua; owner 2026-12-08). Card px on the cards' anchor, the card's centre.
+# The retail card (team02_02): its size, and its red name band's top `band_top` px under the card's top.
+card_width = 880
+card_height = 338
+band_top = 31
+# The card's parts go `shift` px down; the banner (its icon kind technique_banner, VRFW icon_kinds.toml) is
+# `banner_height` px high, its bottom `overlap` px under the name band's top; the card's box grows up to its top.
+shift = 30
+banner_height = 288
+overlap = 38
+# A move without a preview.png: its element icon, `icon_size` px, in the middle of the banner's place, from atlas
+# `icon_atlas` (the shop list's element icons: retail SetElementIcon / GetElementIconTexture).
+icon_size = 128
+icon_atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+# The box's colour: VRFW UI palette role (VRFW options.toml [config.ui_palette]).
+box_role = "panel"
+# The full-screen preview key and its label in the banner's top left corner: the text's left `hint_x` px and its
+# centre line `hint_y` px inside the corner, in retail font style `hint_style`.
+hint_x = 18
+hint_y = 26
+hint_style = "fs_28_w_cc_2d0_001"
+# The hint's text node (team00_30 `_text_flavor02`): its box on its page joint (top left x, y and size; the centred
+# style draws the text in its middle).
+text_box_x = -411
+text_box_y = -5
+text_box_width = 832
+text_box_height = 146
 
 [config.view_forms]
 # Form indicator of «Ver apariencia» (1920 x 1080 px): badge_x = right edge, badge_y = vertical centre.
@@ -1470,7 +1530,7 @@ teams_per_frame = 40
 order = ["victory_gallery", "scene_archive", "achievements", "club_stats", "album", "help"]
 
 [config.club_stats]
-# Newest matches kept in the club stats history page (each one ~100 bytes of the slot's career.json).
+# Newest matches kept in the club stats history page (each one ~300 bytes of the slot's career.json with its goal list).
 history_max = 200
 
 [config.career_stats]

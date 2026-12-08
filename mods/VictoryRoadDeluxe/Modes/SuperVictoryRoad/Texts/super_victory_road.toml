@@ -1,0 +1,441 @@
+type = "VRFW.Game.Text"
+read_order = "SuperVictoryRoad"
+# Super Victory Road's texts (menu_text, id = crc32 of the row id): the rounds screen (graft
+# victoryroaddeluxe_super_victory_road), the levels (Routes/*.toml) and the squad rule (Teams/postgame.toml).
+# en / es by hand; fr / de / it / pt / ja / zh machine-translated, native review welcome.
+schema = 2
+table = "menu_text"
+
+# The screen's header.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Title"
+text.en = "SUPER VICTORY ROAD"
+text.es = "SUPER VICTORY ROAD"
+text.fr = "SUPER VICTORY ROAD"
+text.de = "SUPER VICTORY ROAD"
+text.it = "SUPER VICTORY ROAD"
+text.pt = "SUPER VICTORY ROAD"
+text.ja = "スーパービクトリーロード"
+text.zh_hans = "超级胜利之路"
+text.zh_hant = "超級勝利之路"
+
+# The VS poster: the shown match ({1} of {2}), the rival's level, an unknown rival; a level card's clears.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MatchNumber"
+text.en = "MATCH {1} / {2}"
+text.es = "PARTIDO {1} / {2}"
+text.fr = "MATCH {1} / {2}"
+text.de = "SPIEL {1} / {2}"
+text.it = "PARTITA {1} / {2}"
+text.pt = "PARTIDA {1} / {2}"
+text.ja = "第{1}/{2}試合"
+text.zh_hans = "第{1}/{2}场"
+text.zh_hant = "第{1}/{2}場"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.RivalLevel"
+text.en = "Lv. {1}"
+text.es = "Nv. {1}"
+text.fr = "Niv. {1}"
+text.de = "Lv. {1}"
+text.it = "Liv. {1}"
+text.pt = "Nv. {1}"
+text.ja = "Lv.{1}"
+text.zh_hans = "Lv.{1}"
+text.zh_hant = "Lv.{1}"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.RivalHidden"
+text.en = "Unknown rival"
+text.es = "Rival desconocido"
+text.fr = "Rival inconnu"
+text.de = "Unbekannter Rivale"
+text.it = "Rivale sconosciuto"
+text.pt = "Rival desconhecido"
+text.ja = "未知のライバル"
+text.zh_hans = "未知的对手"
+text.zh_hant = "未知的對手"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Cleared"
+text.en = "Cleared on: {1}"
+text.es = "Superado en: {1}"
+text.fr = "Réussi en : {1}"
+text.de = "Geschafft auf: {1}"
+text.it = "Superato in: {1}"
+text.pt = "Superado em: {1}"
+text.ja = "クリア：{1}"
+text.zh_hans = "已通关：{1}"
+text.zh_hant = "已通關：{1}"
+
+# The missions sheet: its title, each mission's line ({1} = its value), its tokens and the done mark.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Missions"
+text.en = "MISSIONS"
+text.es = "MISIONES"
+text.fr = "MISSIONS"
+text.de = "MISSIONEN"
+text.it = "MISSIONI"
+text.pt = "MISSÕES"
+text.ja = "ミッション"
+text.zh_hans = "任务"
+text.zh_hant = "任務"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionTokens"
+text.en = "{1} tokens"
+text.es = "{1} fichas"
+text.fr = "{1} jetons"
+text.de = "{1} Marken"
+text.it = "{1} gettoni"
+text.pt = "{1} fichas"
+text.ja = "{1}トークン"
+text.zh_hans = "{1}代币"
+text.zh_hant = "{1}代幣"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionDone"
+text.en = "Done"
+text.es = "Conseguida"
+text.fr = "Accomplie"
+text.de = "Erfüllt"
+text.it = "Completata"
+text.pt = "Cumprida"
+text.ja = "達成"
+text.zh_hans = "已完成"
+text.zh_hant = "已完成"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.TokensHeld"
+text.en = "Challenge tokens: {1}"
+text.es = "Fichas de desafío: {1}"
+text.fr = "Jetons de défi : {1}"
+text.de = "Herausforderungsmarken: {1}"
+text.it = "Gettoni sfida: {1}"
+text.pt = "Fichas de desafio: {1}"
+text.ja = "チャレンジトークン：{1}"
+text.zh_hans = "挑战代币：{1}"
+text.zh_hant = "挑戰代幣：{1}"
+
+# The run given up (FUNC2) and the notices after a match.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Abandon"
+text.en = "Give up"
+text.es = "Abandonar"
+text.fr = "Abandonner"
+text.de = "Aufgeben"
+text.it = "Abbandona"
+text.pt = "Desistir"
+text.ja = "あきらめる"
+text.zh_hans = "放弃"
+text.zh_hant = "放棄"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.AbandonAsk"
+text.en = "Give up this attempt? The level starts again from match 1."
+text.es = "¿Abandonar el intento? El nivel vuelve a empezar desde el partido 1."
+text.fr = "Abandonner la tentative ? Le niveau recommence au match 1."
+text.de = "Versuch aufgeben? Die Stufe beginnt wieder bei Spiel 1."
+text.it = "Abbandonare il tentativo? Il livello ricomincia dalla partita 1."
+text.pt = "Desistir da tentativa? O nível recomeça na partida 1."
+text.ja = "挑戦をあきらめる？レベルは第1試合からやり直しになります。"
+text.zh_hans = "放弃本次挑战？关卡将从第1场重新开始。"
+text.zh_hant = "放棄本次挑戰？關卡將從第1場重新開始。"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Lost"
+text.en = "You lost: the level starts again from match 1."
+text.es = "Has perdido: el nivel vuelve a empezar desde el partido 1."
+text.fr = "Tu as perdu : le niveau recommence au match 1."
+text.de = "Verloren: Die Stufe beginnt wieder bei Spiel 1."
+text.it = "Hai perso: il livello ricomincia dalla partita 1."
+text.pt = "Perdeste: o nível recomeça na partida 1."
+text.ja = "敗北：レベルは第1試合からやり直しです。"
+text.zh_hans = "你输了：关卡将从第1场重新开始。"
+text.zh_hant = "你輸了：關卡將從第1場重新開始。"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.ClearedNotice"
+text.en = "Level cleared on {1}!"
+text.es = "¡Nivel superado en {1}!"
+text.fr = "Niveau réussi en {1} !"
+text.de = "Stufe auf {1} geschafft!"
+text.it = "Livello superato in {1}!"
+text.pt = "Nível superado em {1}!"
+text.ja = "{1}でレベルクリア！"
+text.zh_hans = "以{1}难度通关！"
+text.zh_hant = "以{1}難度通關！"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.PaidNotice"
+text.en = "Mission done: {1} (+{2} tokens)"
+text.es = "Misión cumplida: {1} (+{2} fichas)"
+text.fr = "Mission accomplie : {1} (+{2} jetons)"
+text.de = "Mission erfüllt: {1} (+{2} Marken)"
+text.it = "Missione completata: {1} (+{2} gettoni)"
+text.pt = "Missão cumprida: {1} (+{2} fichas)"
+text.ja = "ミッション達成：{1}（+{2}トークン）"
+text.zh_hans = "任务完成：{1}（+{2}代币）"
+text.zh_hant = "任務完成：{1}（+{2}代幣）"
+
+# The level cards: a coming level's name, a hidden match's mark, a card's progress (won, of all), its best clear ({1}
+# = the difficulty) or none, the rewards line ({1} tokens paid of {2}).
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.LockedLevel"
+text.en = "???"
+text.es = "???"
+text.fr = "???"
+text.de = "???"
+text.it = "???"
+text.pt = "???"
+text.ja = "？？？"
+text.zh_hans = "？？？"
+text.zh_hant = "？？？"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Unknown"
+text.en = "?"
+text.es = "?"
+text.fr = "?"
+text.de = "?"
+text.it = "?"
+text.pt = "?"
+text.ja = "？"
+text.zh_hans = "？"
+text.zh_hant = "？"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Progress"
+text.en = "{1}/{2}"
+text.es = "{1}/{2}"
+text.fr = "{1}/{2}"
+text.de = "{1}/{2}"
+text.it = "{1}/{2}"
+text.pt = "{1}/{2}"
+text.ja = "{1}/{2}"
+text.zh_hans = "{1}/{2}"
+text.zh_hant = "{1}/{2}"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.BestCleared"
+text.en = "Best: {1}"
+text.es = "Mejor: {1}"
+text.fr = "Meilleur : {1}"
+text.de = "Bestes: {1}"
+text.it = "Migliore: {1}"
+text.pt = "Melhor: {1}"
+text.ja = "最高：{1}"
+text.zh_hans = "最佳：{1}"
+text.zh_hant = "最佳：{1}"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.NotCleared"
+text.en = "Not cleared"
+text.es = "Sin superar"
+text.fr = "Pas réussi"
+text.de = "Nicht geschafft"
+text.it = "Non superato"
+text.pt = "Não superado"
+text.ja = "未クリア"
+text.zh_hans = "未通关"
+text.zh_hant = "未通關"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Rewards"
+text.en = "Rewards: {1} / {2} Challenge tokens"
+text.es = "Recompensas: {1} / {2} fichas de desafío"
+text.fr = "Récompenses : {1} / {2} jetons de défi"
+text.de = "Belohnungen: {1} / {2} Herausforderungsmarken"
+text.it = "Ricompense: {1} / {2} gettoni sfida"
+text.pt = "Recompensas: {1} / {2} fichas de desafio"
+text.ja = "報酬：チャレンジトークン {1} / {2}"
+text.zh_hans = "奖励：挑战代币 {1} / {2}"
+text.zh_hant = "獎勵：挑戰代幣 {1} / {2}"
+
+# The button guide.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Play"
+text.en = "Play"
+text.es = "Jugar"
+text.fr = "Jouer"
+text.de = "Spielen"
+text.it = "Gioca"
+text.pt = "Jogar"
+text.ja = "プレイ"
+text.zh_hans = "比赛"
+text.zh_hant = "比賽"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Choose"
+text.en = "Choose"
+text.es = "Elegir"
+text.fr = "Choisir"
+text.de = "Wählen"
+text.it = "Scegli"
+text.pt = "Escolher"
+text.ja = "選ぶ"
+text.zh_hans = "选择"
+text.zh_hant = "選擇"
+
+# The VS poster's middle.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Versus"
+text.en = "VS"
+text.es = "VS"
+text.fr = "VS"
+text.de = "VS"
+text.it = "VS"
+text.pt = "VS"
+text.ja = "VS"
+text.zh_hans = "VS"
+text.zh_hant = "VS"
+
+# The player's own plate ({1} = his active team's name), and with no team set.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.YourTeam"
+text.en = "Your team · {1}"
+text.es = "Tu equipo · {1}"
+text.fr = "Ton équipe · {1}"
+text.de = "Dein Team · {1}"
+text.it = "La tua squadra · {1}"
+text.pt = "O seu time · {1}"
+text.ja = "あなたのチーム・{1}"
+text.zh_hans = "你的队伍·{1}"
+text.zh_hant = "你的隊伍·{1}"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.NoTeam"
+text.en = "Your team"
+text.es = "Tu equipo"
+text.fr = "Ton équipe"
+text.de = "Dein Team"
+text.it = "La tua squadra"
+text.pt = "O seu time"
+text.ja = "あなたのチーム"
+text.zh_hans = "你的队伍"
+text.zh_hant = "你的隊伍"
+
+# The rival's strength ({1}) beside his element icon.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Strength"
+text.en = "Strength {1}"
+text.es = "Fuerza {1}"
+text.fr = "Force {1}"
+text.de = "Stärke {1}"
+text.it = "Forza {1}"
+text.pt = "Força {1}"
+text.ja = "戦力 {1}"
+text.zh_hans = "战力 {1}"
+text.zh_hant = "戰力 {1}"
+
+# The timeline: the current match's label, the run's goals line ({1} scored, {2} conceded), the missions chip ({1} done of
+# {2}, {3} tokens paid of {4}).
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Now"
+text.en = "NOW"
+text.es = "AHORA"
+text.fr = "MAINTENANT"
+text.de = "JETZT"
+text.it = "ORA"
+text.pt = "AGORA"
+text.ja = "いま"
+text.zh_hans = "当前"
+text.zh_hant = "當前"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.RouteGoals"
+text.en = "Route · {1} scored · {2} conceded"
+text.es = "Ruta · {1} goles a favor · {2} en contra"
+text.fr = "Parcours · {1} marqués · {2} encaissés"
+text.de = "Route · {1} geschossen · {2} kassiert"
+text.it = "Percorso · {1} segnati · {2} subiti"
+text.pt = "Percurso · {1} marcados · {2} sofridos"
+text.ja = "ルート・得点 {1}・失点 {2}"
+text.zh_hans = "路线·进球 {1}·失球 {2}"
+text.zh_hant = "路線·進球 {1}·失球 {2}"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionsChip"
+text.en = "Missions {1} / {2} · {3} / {4} tokens"
+text.es = "Misiones {1} / {2} · {3} / {4} fichas"
+text.fr = "Missions {1} / {2} · {3} / {4} jetons"
+text.de = "Missionen {1} / {2} · {3} / {4} Marken"
+text.it = "Missioni {1} / {2} · {3} / {4} gettoni"
+text.pt = "Missões {1} / {2} · {3} / {4} fichas"
+text.ja = "ミッション {1} / {2}・トークン {3} / {4}"
+text.zh_hans = "任务 {1} / {2}·代币 {3} / {4}"
+text.zh_hant = "任務 {1} / {2}·代幣 {3} / {4}"
+
+# The missions sheet: a mission's progress ({1} of {2}), one the run can no longer meet.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionProgress"
+text.en = "{1} / {2}"
+text.es = "{1} / {2}"
+text.fr = "{1} / {2}"
+text.de = "{1} / {2}"
+text.it = "{1} / {2}"
+text.pt = "{1} / {2}"
+text.ja = "{1} / {2}"
+text.zh_hans = "{1} / {2}"
+text.zh_hant = "{1} / {2}"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.MissionFailed"
+text.en = "Out of reach"
+text.es = "Fuera de alcance"
+text.fr = "Hors de portée"
+text.de = "Nicht mehr erreichbar"
+text.it = "Fuori portata"
+text.pt = "Fora de alcance"
+text.ja = "達成不可"
+text.zh_hans = "无法达成"
+text.zh_hant = "無法達成"
+
+# The button guide: the missions sheet, the team dock, the difficulty chips, the Challenge Shop, closing the sheet.
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Team"
+text.en = "Team"
+text.es = "Equipo"
+text.fr = "Équipe"
+text.de = "Team"
+text.it = "Squadra"
+text.pt = "Time"
+text.ja = "チーム"
+text.zh_hans = "队伍"
+text.zh_hant = "隊伍"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Difficulty"
+text.en = "Difficulty"
+text.es = "Dificultad"
+text.fr = "Difficulté"
+text.de = "Schwierigkeit"
+text.it = "Difficoltà"
+text.pt = "Dificuldade"
+text.ja = "難易度"
+text.zh_hans = "难度"
+text.zh_hant = "難度"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Shop"
+text.en = "Challenge Shop"
+text.es = "Tienda de desafíos"
+text.fr = "Boutique des défis"
+text.de = "Herausforderungsladen"
+text.it = "Negozio sfide"
+text.pt = "Loja de desafios"
+text.ja = "チャレンジショップ"
+text.zh_hans = "挑战商店"
+text.zh_hant = "挑戰商店"
+
+[[add]]
+id = "VictoryRoadDeluxe.SuperVictoryRoad.Close"
+text.en = "Close"
+text.es = "Cerrar"
+text.fr = "Fermer"
+text.de = "Schließen"
+text.it = "Chiudi"
+text.pt = "Fechar"
+text.ja = "閉じる"
+text.zh_hans = "关闭"
+text.zh_hant = "關閉"

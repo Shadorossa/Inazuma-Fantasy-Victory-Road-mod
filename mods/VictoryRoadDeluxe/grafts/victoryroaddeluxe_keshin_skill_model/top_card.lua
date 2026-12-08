@@ -1,7 +1,7 @@
 -- ability_list_menu: the stack under the floating name band of the «Habilidades» aura tabs (owner 2026-12-06),
 -- [card.top]: one layer (victoryroaddeluxe_skill_top_card, Keshin/Menus/passive_box.toml, a copy of the passive box's
 -- card, B.open_copy) holding, `gap` px apart:
--- * the description (keshin, totem and mode change, [card.top.description]; owner: «sin el fondo negro ese», «La
+-- * the description (keshin and totem, [card.top.description]; owner: «sin el fondo negro ese», «La
 --   descripción puede ocupar 2 líneas, y debe estar pegada a la tarjeta de arriba»): the move's description
 --   (CMND_GET_SOCCER_SKILL_INFO field 5, the text the retail card shows on its third page) in at most `lines`
 --   centred lines under the band, centred on it as before the compact panel (owner 2026-12-07: the top card keeps
@@ -353,8 +353,11 @@ do
     place_page(kind.layer, lift, page_y)
     VictoryRoadDeluxe.skill_card.show_technique(kind.layer, n > 0)
     menu(C.MESH, kind.layer, PLATE, kind.body, 0)
-    if state.moves ~= nil and n > 0 then
+    -- the kind's own title: a card two kinds share (miximax, mode change) keeps no other kind's title
+    if kind.title ~= nil and n > 0 then
       menu(C.TEXT, kind.layer, FILL.TITLE, VRFW.host.text(kind.title), 0)
+    end
+    if state.moves ~= nil and n > 0 then
       fill_bar(kind.layer, state.moves[1])
       build_bars(state)
       for i = 2, n do

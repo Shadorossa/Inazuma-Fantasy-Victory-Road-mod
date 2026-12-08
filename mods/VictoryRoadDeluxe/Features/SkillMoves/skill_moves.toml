@@ -135,22 +135,3 @@ lose_clip = "skill_stumble"
 defender_clip_left = "skill_beaten_left"
 defender_clip_right = "skill_beaten_right"
 escape = { deg = 17, arc_deg = 120 }   # 戦1フェイント2左 入+戻 root +0.70 x, +2.33 z: forward, leaning his way; a blocker in front
-
-[[add]]
-id = "flick_touch"                 # Flick-up («Toque al aire») (row flick_touch), the key of flick_touch_input.toml
-option = "flick_touch"
-tunables = "skill_moves"
-gesture = "press"
-command = "CMD_FLICK_TOUCH"
-duel = false                       # no duel: while the ball is up a rival takes it as a loose ball
-cooldown_s = 0                     # no cooldown (owner 2026-12-03)
-clip = "flick_touch"
-tension = 0                        # free (owner 2026-12-03)
-move_s = 0.93                      # the clip: the knee touch and the foot touch of «Visto y no visto»
-# the foot touch at 0.90 s sends the ball up to land 0.6 m ahead of him (ball 2.26 m up in the cut-in); the owner's
-# window: while it is up the pass button sends a long lofted pass (the move stick aims; centred = the most advanced free
-# teammate), the shot button a volley (the game's own shot at the goal, out of the air); nothing pressed = it comes
-# back to his foot. An AI carrier passes 0.3 s after the lift (the FlickPass lever; VictoryRoadDeluxe declares none since
-# the AI levels were removed on 2026-12-07).
-lift = { at_s = 0.90, ahead_m = 0.6, height_m = 2.2 }
-window = { max_s = 1.2, pass_command = "CMD_PASS_01", shot_command = "CMD_KICK_01", aim_cone_deg = 40, min_pass_m = 15, free_m = 4, cpu_pass_s = 0.3 }

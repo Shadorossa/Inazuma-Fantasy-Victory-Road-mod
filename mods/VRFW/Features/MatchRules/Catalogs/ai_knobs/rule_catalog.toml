@@ -1851,34 +1851,25 @@ hook = "tackle_dodge"
 summary = "the side's carrier against a human side: a dodge the game rolls (`Match.CarrierDodgeRoll 0x1492490`, a draw below the carrier's `allCourtJustAvoidRate`, set it to 1 so the draw always passes) of a slide by the player the human controls is kept only when the side's `PadRead` released a tackle press of his within `window_s` (default 1) before; every other slide (an AI player's) is dodged. No dice: the read decides. Novice (no `PadRead`) dodges no slide of yours. Log `match ai: team T tackle dodge: carrier 0x… dodges | does not dodge the slide of 0x… (why)`, at most once a second per slide"
 
 [[VRFW.Rule.CatalogTeam]]
+id = "SlideDodge"
+kind = "table"
+keys = ["chance", "near_m"]
+min = 0.0
+max = 20.0
+key_ranges = { chance = [0.0, 1.0] }
+hook = "slide_dodge"
+summary = "the side's CPU carrier against a human side, offline (code `rt/match_ai_slide_dodge.rs`): each plain sliding tackle of a player of the human side (the game's slide actions; a special move is no plain slide) is dodged with the chance `chance` (default 1), drawn once per slide (no dice). The dodge is the game's own (`Match.CarrierDodgeRoll 0x1492490` post, then the AI's dodge action): a dodge the game rolled for a refused slide is taken back; a taken slide the game did not roll is forced once when the slider is within `near_m` (default 3.5) of the carrier in open play. Installed after `ChargeCarrier` and `TackleDodge`: its answer is final. Log `match ai: team T slide dodge: carrier 0x… dodges (the game's roll | forced: …) | does not dodge (draw D >= chance C) the slide of 0x…`, once per slide"
+
+[[VRFW.Rule.CatalogTeam]]
 id = "SkillMoves"
 kind = "table"
-keys = ["rate", "react_s", "every_s"]
+keys = ["rate", "react_s", "every_s", "moves"]
+list_keys = ["moves"]
 min = 0.0
 max = 60.0
 key_ranges = { rate = [0.0, 1.0] }
 hook = "skill_moves"
-summary = "in an offline match, the side's AI carrier does the declared skill moves (`VRFW.Match.SkillMove`, docs/framework/skill-move.md) against the opponent nearest him within the moves' reach: `react_s` (default 0.3) after that defender came in reach the side tries once for that approach when its draw falls under `rate` (default 0: never), at most once every `every_s` (default 3). It takes the move whose duel (the carrier's stat against the defender's, with element, distance, a committed defender and the move's power) it wins by the widest margin among those its tension covers, and none when no move wins. A misread (`LevelError`) misses the approach; a bad decision takes the next best move, which it may lose. The move is the user's: same clips, cost, holds, trigger and contact rulings. Log `match ai: team T skill moves: 0x… tries <move> against 0x… at D m (margin xM[, wins][, a bad decision]): started | NOT started`, or `…: no move it wins and can pay (N option(s))`"
-
-[[VRFW.Rule.CatalogTeam]]
-id = "FlickPass"
-kind = "table"
-keys = ["rate", "pressure_m", "every_s", "settle_s"]
-min = 0.0
-max = 60.0
-key_ranges = { rate = [0.0, 1.0], settle_s = [0.0, 2.0] }
-hook = "flick_pass"
-summary = "in an offline match, the side's AI carrier (any carrier no human controls: the rival, a CPU vs CPU side, the user's AI teammates; on a human side only after he held the ball `settle_s` (default 0.3) with the human control elsewhere) pressed by a rival within `pressure_m` (default 3) flicks the ball up and passes it long while it is up: the first declared skill move with a `lift` and a pass `window` (`VRFW.Match.SkillMove`, docs/framework/skill-move.md), its row on and its tension covered, only when a free teammate is there for the pass (the window's rule with no aim: the free one farthest along the attack). Once per pressure (that carrier, that rival) when its draw falls under `rate` (default 0: never), at most once every `every_s` (default 6). A misread (`LevelError`) misses the pressure. The pass goes `window.cpu_pass_s` after the ball went up. Log `match ai: team T flick pass: 0x… pressed by 0x… at D m: <move> started | no flick (…)`"
-
-[[VRFW.Rule.CatalogTeam]]
-id = "PowerShot"
-kind = "table"
-keys = ["rate", "strong", "move", "every_s", "max_m", "settle_s"]
-min = 0.0
-max = 60.0
-key_ranges = { rate = [0.0, 1.0], strong = [0.0, 1.0], move = [0.0, 1.0], settle_s = [0.0, 2.0] }
-hook = "power_shot"
-summary = "in an offline match, the side's AI carrier (any carrier no human controls; on a human side only after he held the ball `settle_s` (default 0.4) with the human control elsewhere) in open play, in the half it attacks and no farther than `max_m` (default 28) from the attacked goal, shoots with the power bar, no bar drawn (code `rt/match_ai_power_shot.rs`, run time `events/power_shot.rs`, docs/framework/power-shot.md): in the strong zone with the chance `strong` (default 0.3), else weak or wild half and half, at the near post, the centre or the far post; with the chance `move` (default 0) the declared shot move instead when the game says it is usable now (enough PE), else the bar shot. Once per carrier's possession when its draw falls under `rate` (default 0: never), at most once every `every_s` (default 12). A misread (`LevelError`) misses it. Only while a `VRFW.Match.PowerShot` declaration's option row is on. Log `match ai: team T power shot: …`"
+summary = "in an offline match, the side's AI carrier does the declared skill moves (`VRFW.Match.SkillMove`, docs/framework/skill-move.md) against the opponent nearest him within the moves' reach: `react_s` (default 0.3) after that defender came in reach the side tries once for that approach when its draw falls under `rate` (default 0: never), at most once every `every_s` (default 3). `moves` (a list of move keys, default every declared move) limits its options to those moves. It takes the move whose duel (the carrier's stat against the defender's, with element, distance, a committed defender and the move's power) it wins by the widest margin among those its tension covers, and none when no move wins. A misread (`LevelError`) misses the approach; a bad decision takes the next best move, which it may lose. The move is the user's: same clips, cost, holds, trigger and contact rulings. Log `match ai: team T skill moves: 0x… tries <move> against 0x… at D m (margin xM[, wins][, a bad decision]): started | NOT started`, or `…: no move it wins and can pay (N option(s))`"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "DuelCommitProbe"
@@ -2030,11 +2021,12 @@ summary = "in play, while the other side holds the ball, the side's players of t
 [[VRFW.Rule.CatalogTeam]]
 id = "ChargeCarrier"
 kind = "table"
-keys = ["block_after_contact_s", "opponent_ahead_m", "chance_per_opponent", "duration_s", "slide_steal_chance"]
+keys = ["block_after_contact_s", "opponent_ahead_m", "chance_per_opponent", "duration_s", "slide_steal_chance", "dodge_slides"]
 min = 0.0
 max = 100.0
+key_ranges = { dodge_slides = [0.0, 1.0] }
 hook = "charge_carrier"
-summary = "dash attacks only with the ball. The side's carrier decides once per possession for each opponent who comes within `opponent_ahead_m` (default 8) between him and the goal, at `chance_per_opponent` (default 0.5) x his `attackDashEnableRate`; a charge lasts `duration_s` (default 1). Without the ball the side's dash attack roll is cleared and a dash attack is refused. A dash attack that touches an opponent (`CarrierContact`) blocks that player's next one for `block_after_contact_s` (default 1.5) of play time, the game's own included. A slide of either side that reaches a charging carrier takes the ball at `slide_steal_chance` (default 0, at most 1)"
+summary = "dash attacks only with the ball. The side's carrier decides once per possession for each opponent who comes within `opponent_ahead_m` (default 8) between him and the goal, at `chance_per_opponent` (default 0.5) x his `attackDashEnableRate`; a charge lasts `duration_s` (default 1). Without the ball the side's dash attack roll is cleared and a dash attack is refused. A dash attack that touches an opponent (`CarrierContact`) blocks that player's next one for `block_after_contact_s` (default 1.5) of play time, the game's own included. A slide of either side that reaches a charging carrier takes the ball at `slide_steal_chance` (default 0, at most 1), and the game's dodge of a charging carrier is taken back, unless `dodge_slides` is 1 (default 0): then the side's charging carrier dodges a slide as any carrier"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "PassBeforeShot"
@@ -2179,10 +2171,12 @@ sprint_action = 20
 sprint_move_order = 2
 # the game's defence wall action (the executor table's id of CreateDefenseWall's caller, match-ai.md §9.7)
 wall_action = 28
-# the game's locomotion actions an order may rewrite: move (0), press (15), AI dash (20). Any other action the game picks
+# the game's locomotion actions an order may rewrite: move (0), go to a spot (3 and 4: one executor 0x1484820, v7.2.1
+# table 0x1E80DC0, a run to its target's spot through 0x16A6700 that stands once there: pure locomotion), press (15), AI
+# dash (20). Any other action the game picks
 # for a player with an order (a tackle, a slide, a dash attack, a block, a kick) runs untouched and commits him for
 # commit_ms, so an order never cuts it after a few frames (ai-move.md §4b; the log names each kept action id) [untested]
-steer_actions = [0, 15, 20]
+steer_actions = [0, 3, 4, 15, 20]
 commit_ms = 600
 # another lever takes a player only after his current order has held him this long; the same lever always refreshes
 switch_hold_ms = 300
@@ -2198,7 +2192,6 @@ min_samples = 4
 counter_shot_power_rate = 0.5
 counter_shot_tension_rate = 2.0
 shot_block_basic_rate = 0.1
-keeper_level_rate = 0.01
 # skillBattleWinPercent: [stronger / weaker <= ratio, the stronger side's chance]; beyond the last row it always wins
 duel_win_table = [[1.2, 0.5], [1.5, 0.6]]
 # the knobs that hold each row's ratio in the game: a profile that writes one moves that row of the estimate
@@ -2316,18 +2309,21 @@ build = 5
 id = "opponent_keeper_bar_above"
 min = 0.0
 max = 1.0
+measure = "above"
 summary = "the other side's keeper bar (KeeperBarSource) is above Value (a ratio)"
 
 [[VRFW.RuleCondition]]
 id = "opponent_ball_owner_stamina_below"
 min = 0.0
 max = 1.0
+measure = "below"
 summary = "the other side holds the ball and its owner's stamina ratio (StaminaResource) is below Value"
 
 [[VRFW.RuleCondition]]
 id = "opponent_received_pass_within"
 min = 0.0
 max = 30.0
+measure = "below"
 summary = "a player of the other side received a pass from a teammate less than Value seconds ago (he still holds the ball)"
 
 [[VRFW.RuleCondition]]
@@ -2338,31 +2334,36 @@ summary = "the side's own shoot zone is running"
 id = "own_possession_over"
 min = 0.0
 max = 60.0
+measure = "above"
 summary = "the side has held the ball (its players' touches and passes, a loose ball between them) for at least Value seconds"
 
 [[VRFW.RuleCondition]]
 id = "own_possession_under"
 min = 0.0
 max = 60.0
+measure = "below"
 summary = "the side won the ball less than Value seconds ago and still holds it"
 
 [[VRFW.RuleCondition]]
 id = "own_lost_ball_within"
 min = 0.0
 max = 30.0
+measure = "below"
 summary = "the side lost the ball to the other side less than Value seconds ago and the other side still holds it"
 
 [[VRFW.RuleCondition]]
 id = "own_lost_ball_over"
 min = 0.0
 max = 60.0
+measure = "above"
 summary = "the side lost the ball to the other side at least Value seconds ago and the other side still holds it (after its counter-press)"
 
 [[VRFW.RuleCondition]]
 id = "own_carrier_pressed_within"
 min = 0.0
 max = 30.0
-summary = "the side holds the ball in play and an outfield player of the other side stands within Value metres of its carrier (a player with an AI move order, such as a press order, counts at half his distance); it holds until nobody is within 1.5 x Value. Checked every frame: the layer switches at once (a fast release under pressure)"
+measure = "below"
+summary = "the side holds the ball in play and an outfield player of the other side stands within Value metres of its carrier (his real distance, whatever order he runs); once on it holds until nobody is within Value + the layer's ExitMargin (none = Value). Checked every frame: the layer switches at once (a fast release under pressure)"
 
 [[VRFW.RuleCondition]]
 id = "opponent_carrier_behind_line"
@@ -2372,46 +2373,54 @@ summary = "the side's BehindLineCover state holds: the other side's carrier got 
 id = "opponent_line_over"
 min = 0.0
 max = 120.0
+measure = "above"
 summary = "the side holds the ball and the other side's deepest outfield player stands at least Value metres in front of its own goal line (a high line: space behind it)"
 
 [[VRFW.RuleCondition]]
 id = "opponent_duel_side_bias_above"
 min = 0.5
 max = 1.0
+measure = "above"
 summary = "the other side's duel side steps / angled breakthroughs go to one side (of its attack) more than Value of the time (LearnUserMoves)"
 
 [[VRFW.RuleCondition]]
 id = "opponent_duel_pass_out_above"
 min = 0.0
 max = 1.0
+measure = "above"
 summary = "the other side passes out of a duel more than Value of its duel actions (LearnUserMoves)"
 
 [[VRFW.RuleCondition]]
 id = "opponent_shoots_from_here_above"
 min = 0.0
 max = 1.0
+measure = "above"
 summary = "the other side holds the ball and, in the third of the pitch where its carrier stands, more than Value of its kicks were shots (HumanHabits)"
 
 [[VRFW.RuleCondition]]
 id = "opponent_passes_often"
 min = 0.0
 max = 1.0
+measure = "above"
 summary = "more than Value of the other side's possessions end in a pass to a teammate (LearnUserMoves)"
 
 [[VRFW.RuleCondition]]
 id = "opponent_dribbles_often"
 min = 0.0
 max = 1.0
+measure = "above"
 summary = "more than Value of the other side's possessions end otherwise (carried on, lost, shot) (LearnUserMoves)"
 
 [[VRFW.RuleCondition]]
 id = "own_lead_at_least"
 min = 1.0
 max = 20.0
+measure = "above"
 summary = "the side leads by at least Value goals on the scoreboard (match info score bytes); checked every 10 frames"
 
 [[VRFW.RuleCondition]]
 id = "own_trail_at_least"
 min = 1.0
 max = 20.0
+measure = "above"
 summary = "the side trails by at least Value goals on the scoreboard (match info score bytes); checked every 10 frames"

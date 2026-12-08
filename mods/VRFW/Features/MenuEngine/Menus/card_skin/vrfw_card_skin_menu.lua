@@ -4,7 +4,7 @@
 -- it follows the interface theme: the game's black backdrop over the menu below, the header («Card look  n / total»),
 -- the player's big card in the look under the cursor on top, centred, with the worn line under it, then one game list
 -- row per look in a grid of [config.card_skin_menu] columns filled row by row (its rarity banner; the worn look's check
--- mark; a locked look's lock, token item icon and count; the row under the cursor lit as the game lights a focused list
+-- mark; a locked look's lock, then its token item's icon and «×n»; the row under the cursor lit as the game lights a focused list
 -- row), the button guide (Equip; Back is the game's return arrow). Up / Down move a grid row, Left / Right one look,
 -- Accept picks, Back leaves with no pick; the opening menu wears or unlocks the pick. The mouse (VRFW.pointer, one box
 -- per look's cell): hovering a look selects it, a click selects and picks it as Accept does (a locked look too: the
@@ -20,8 +20,9 @@ INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")
 local ART = "card_skin_menu"
 -- The plain shape and tint of a mark no mod declares (docs/framework/screen-art.md).
 local FALLBACK = {check = {"circle", {1, 0.86, 0.35}}, lock = {"square", {0.5, 0.5, 0.5}}}
--- The quads of one row in the part layer: row i owns instances (i - 1) * PARTS + slot, so each keeps its picture.
-local PARTS, PART = 4, {banner = 0, check = 1, lock = 2, icon = 3}
+-- The quads of one row in the part layer: row i owns instances (i - 1) * PARTS + slot, so each keeps its picture. Its
+-- token icon is instance i - 1 of the icon layer (an item icon quad: the plain part quads cannot show an item icon).
+local PARTS, PART = 3, {banner = 0, check = 1, lock = 2}
 -- The name the screen hides the parent's bars under (VRFW.menu_bars).
 local COVER_OWNER = "VRFW.card_skin_menu"
 local TEXT = {header = "vrfw_card_skin_header", worn = "vrfw_card_skin_worn", equip = "vrfw_card_skin_equip",
@@ -101,7 +102,8 @@ local function Names()
     guide_line = crc("mainmenu90_05_content_guide_line01"), cursor = crc("cmn05_01_cursor"),
     button_guide = crc("mainmenu01_06_base_button_guide"), button = crc("mainmenu01_07_button_guide"),
     back_arrow = crc("mainmenu01_10_return_arrow_button_guide"),
-    row = crc("vrfw_card_skin_row"), part = crc("vrfw_card_skin_part"), card = crc("vrfw_card_skin_card"),
+    row = crc("vrfw_card_skin_row"), part = crc("vrfw_card_skin_part"), icon = crc("vrfw_card_skin_icon"),
+    card = crc("vrfw_card_skin_card"),
     text = crc("vrfw_card_skin_text"), text_on = crc(line.TEXT_ON), text_off = crc(line.TEXT_OFF), row_meshes = meshes,
     plate_on = crc("_list_base_s01_on"), plate_off = crc("_list_base_s01_off"),
     sub_title = crc("_text_sub_title02"),
@@ -229,20 +231,20 @@ local function Mark(i, slot, role, on, x, y, w, h)
   Priority(N.part, idx, L.priority_part)
 end
 
--- Draws a locked row's token cost, right edge at x, middle at y: the token item's own icon (its own quad, so the icon
--- is asked once: Kit.item_icon) and «×n» left of it.
+-- Draws a locked row's token cost, middle at y, ending cost_dx left of x (the cell's right edge): «×n» in the last
+-- cost_text_w px and the token item's own icon cost_gap left of it (its own item icon quad, so the icon is asked
+-- once: Kit.item_icon), so the row reads lock, icon, «×n». A row with no cost draws neither.
 local function Cost(i, x, y)
-  local N, row, idx = S.N, S.rows[i], PartOf(i, PART.icon)
+  local N, row, idx = S.N, S.rows[i], i - 1
   if row.cost == nil then
-    Kit.hide_off_screen(N.part, idx)
-    Kit.hide_off_screen(N.text, i - 1)
+    Kit.hide_off_screen(N.icon, idx)
+    Kit.hide_off_screen(N.text, idx)
     return
   end
-  local icon_x = x - L.cost_dx - L.cost_icon / 2
-  Kit.item_icon(N.part, idx, row.cost.item, icon_x, y, L.cost_icon, L.cost_icon)
-  Priority(N.part, idx, L.priority_part)
-  Line(i - 1, Text(TEXT.cost, row.cost.count), icon_x - L.cost_icon / 2 - L.cost_gap - L.cost_text_w, y,
-    i == S.sel)
+  local text_x = x - L.cost_dx - L.cost_text_w
+  Kit.item_icon(N.icon, idx, row.cost.item, text_x - L.cost_gap - L.cost_icon / 2, y, L.cost_icon, L.cost_icon)
+  Priority(N.icon, idx, L.priority_part)
+  Line(idx, Text(TEXT.cost, row.cost.count), text_x, y, i == S.sel)
 end
 
 -- Draws row i: the game's list row (its lit plate while under the cursor), its banner and its marks.
@@ -433,6 +435,9 @@ local function OpenPools()
   for i = 0, MaxLooks() * PARTS - 1 do
     Menu(VRFW.commands.OPEN_LAYER, N.part, i)
   end
+  for i = 0, MaxLooks() - 1 do
+    Menu(VRFW.commands.OPEN_LAYER, N.icon, i)
+  end
   for i = 0, MaxLooks() do
     Menu(VRFW.commands.OPEN_LAYER, N.text, i)
   end
@@ -475,7 +480,7 @@ function OnSetupLayer(layer, idx)
     OpenPools()
   elseif layer == N.anchor or layer == N.row or layer == N.text then
     BlankListItem(layer, idx)
-  elseif layer == N.part then
+  elseif layer == N.part or layer == N.icon then
     Kit.hide_off_screen(layer, idx)
   elseif layer == N.card then
     VRFW.player_card.forget(layer, idx)

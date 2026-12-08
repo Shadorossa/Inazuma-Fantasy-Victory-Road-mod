@@ -1,13 +1,14 @@
 BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}
 
-if BasicQOL.album_pages == nil and VRFW.player_pages ~= nil and type(VRFW.player_pages.show_when) == "function" then
+if BasicQOL.album_pages == nil and VRFW.player_pages ~= nil and type(VRFW.player_pages.screen) == "function" then
   local A = {
     FLAG = VRFW.crc32("BasicQOL.album_plate"),
     ALBUM = VRFW.crc32("basicqol_album_menu"),
     CROSS_CALL = VRFW.commands.CROSS_CALL,
-    -- the team passives page follows the passive layout of the card's roster place (an album card is in no team:
-    -- VRFW.player_pages' for_card, passive-config.md section 2c), not this list
-    PAGES = {"VRFW.SixthSense", "BasicQOL.Career"},
+    SCREEN = "BasicQOL.album",
+    -- the album shows every player of the saga, owned or not: the pages about an owned player (his team's passives, his
+    -- equipment, his sixth sense item, his career) have nothing to show there
+    PAGES = {"VRFW.Equipment", "VRFW.TeamPassives", "VRFW.SixthSense", "BasicQOL.Career"},
   }
   BasicQOL.album_pages = A
 
@@ -17,11 +18,11 @@ if BasicQOL.album_pages == nil and VRFW.player_pages ~= nil and type(VRFW.player
   end
 
   -- an album card has none of these pages' retail content; a page a mod draws its own content on for him stays
-  for _, name in ipairs(A.PAGES) do
-    VRFW.player_pages.show_when(name, function(card)
-      return A.shown() or VRFW.player_pages.has_content(name, card)
-    end)
-  end
+  VRFW.player_pages.screen(A.SCREEN, {
+    active = function() return not A.shown() end,
+    hides = A.PAGES,
+    keep_content = true,
+  })
 
   -- whether a step lands on the first page, told to the album page
   VRFW.player_pages.on_step(function(nxt, o)

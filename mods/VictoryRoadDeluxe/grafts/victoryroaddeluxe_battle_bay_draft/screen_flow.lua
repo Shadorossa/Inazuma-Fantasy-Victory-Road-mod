@@ -527,12 +527,12 @@ function VictoryRoadDeluxe.battle_bay_draft_finish()
     return
   end
   VictoryRoadDeluxe.battle_bay_draft_panel()
-  VictoryRoadDeluxe.battle_bay_draft_log("complete: difficulty window")
+  VictoryRoadDeluxe.battle_bay_draft_log("complete: the tile's decide (the run starts with the grid's settings, run_settings.lua)")
   B.bypass = true
   local ok, err = pcall(OnDecideFocus, B.GRID, B.tile)
   B.bypass = false
   if not ok then
-    VictoryRoadDeluxe.battle_bay_draft_log("difficulty window error", tostring(err))
+    VictoryRoadDeluxe.battle_bay_draft_log("start error", tostring(err))
   end
 end
 

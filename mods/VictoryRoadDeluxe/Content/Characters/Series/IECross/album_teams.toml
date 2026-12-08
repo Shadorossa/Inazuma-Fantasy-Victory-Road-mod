@@ -1,0 +1,24 @@
+type = "BasicQOL.AlbumTeams"
+if_mod = "BasicQOL"
+# The album's «Equipo» pages of the «Inazuma Eleven Cross» series (owner 2026-12-08: each Cross team page shows its
+# full roster): Raimon (Cross), the Cross teams in the Cross tab's order, then Japan 2026, each with the Cross characters of its belong
+# team (belong_team_config.toml); the Cross characters of no team stay on the page of the Cross belong team.
+schema = 1
+
+[[BasicQOL.AlbumTeams]]
+series = "cross_chara_series"
+teams = [
+  { team = "VictoryRoadDeluxe.ct_cx_raimon", belong = "cross_raimon_belong_team" },
+  { team = "VictoryRoadDeluxe.ct_cx_royal_academy", belong = "cross_royal_academy_belong_team" },
+  { team = "VictoryRoadDeluxe.ct_cx_ramen_kidokawa" },
+  { team = "VictoryRoadDeluxe.ct_cx_ramen_akihabara" },
+  { team = "VictoryRoadDeluxe.ct_cx_ramen_raimon_ob" },
+  { team = "VictoryRoadDeluxe.ct_cx_kaizoku_occult" },
+  { team = "VictoryRoadDeluxe.ct_cx_kaizoku_nose" },
+  { team = "VictoryRoadDeluxe.ct_cx_kaizoku_ij", belong = "cross_inazuma_national_pirates_belong_team" },
+  { team = "VictoryRoadDeluxe.ct_cx_shin_mikage" },
+  { team = "VictoryRoadDeluxe.ct_cx_shin_zeus", belong = "cross_shin_zeus_belong_team" },
+  { team = "VictoryRoadDeluxe.ct_cx_pierrot_kfc" },
+  { team = "VictoryRoadDeluxe.ct_cx_pierrot_chaos", belong = "cross_chaos_circus_belong_team" },
+  { team = "VictoryRoadDeluxe.ct_cx_japan_2026" },
+]

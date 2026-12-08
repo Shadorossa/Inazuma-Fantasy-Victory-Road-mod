@@ -1,14 +1,14 @@
 -- VictoryRoadDeluxe real skill button, soccer_command_action_menu / soccer_battle_command_action_menu (docs/mods/victoryroaddeluxe-real-skill-draw.md).
--- In a focus duel a third action card stands in «Pase»'s row, right of it, under «Paso lateral» and at its size (owner
--- 2026-12-07), in the look of «Pase» (owner sketch B, 2026-11-28): the retail action plate object (a layer of
--- Features/RealSkill/real_skill_button.toml) with «Pase»'s own plate sprites and one row where the retail card's icon and
--- word stand: the chord of the real skill draw (the extra slot VictoryRoadDeluxe.real_skill_draw, RB then B) as the game's
--- button glyphs, which follow the active device, then the caption
--- «Skill» (owner 2026-12-06), in the text object's own style: the retail move-command font, white like «Pase». Greyed while it
--- cannot be used; while the team's cooldown runs the retail recast ring right of the plate (owner 2026-12-05) fills. It is
--- drawn only while the slot is offered (CMND_VRFW_XSLOT_BTN `has`: its option row on, an offline match, a move for the
--- controlled player's duel role) and while «Pase» and «Paso lateral» are shown, as they give its place. Every other place and
--- size is options.toml [config.real_skill_button]; the card takes the scale «Paso lateral» is drawn at. The engine is asked only inside the wrapped callbacks; CMND_VRFW_XSLOT_BTN only when the menu feed
+-- In a focus duel a third action card stands in «Pase»'s row, right of it with a gap (owner 2026-12-08), at «Paso lateral»'s
+-- size (owner 2026-12-07), in the look of «Pase» (owner sketch B, 2026-11-28; 2026-12-08: the same box and word style): the
+-- retail action plate object (a layer of Features/RealSkill/real_skill_button.toml) with «Pase»'s own plate sprites and, in
+-- its word slot, the word sprite «Skill» of the same kind as «Pase»'s (Features/RealSkill/real_skill_word). The chord of
+-- the real skill draw (the extra slot VictoryRoadDeluxe.real_skill_draw, RB then B), as the game's button glyphs that
+-- follow the active device, stands just left of the box, vertically centred on it, as the game sets a face button's glyph
+-- beside its plate. Greyed while it cannot be used; while the team's cooldown runs the retail recast ring right of the plate
+-- (owner 2026-12-05) fills. It is drawn only while the slot is offered (CMND_VRFW_XSLOT_BTN `has`: its option row on, an
+-- offline match, a move for the controlled player's duel role) and while «Pase» and «Paso lateral» are shown, as they give
+-- its place and size. Every place and size is options.toml [config.real_skill_button]. The engine is asked only inside the wrapped callbacks; CMND_VRFW_XSLOT_BTN only when the menu feed
 -- VRFW.xslot.btn brings a change (docs/framework/menu-event.md «Menu feeds»).
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.real_skill_button = VictoryRoadDeluxe.real_skill_button or {}
@@ -19,15 +19,12 @@ RS.CMND_BTN = @crc:CMND_VRFW_XSLOT_BTN@
 RS.CMND_CONFIG = @crc:CMND_VRFW_CONFIG_GET@
 RS.CMND_TEXT_SIZE = @crc:CMND_GET_MENU_TEXT_RECT_SIZE@ -- (layer, instance, text node) -> width, height of the node's text
 RS.CMND_TEXT_VISIBLE = @crc:CMND_SET_MENU_TEXT_VISIBLE@
--- The caption's text row: the id of its [[add]] in Features/RealSkill/menu_text.toml (a VRFW.Game.Text row's text id is
--- crc32 of that bare id, never of "<mod>.<id>"), resolved by VRFW.host.text.
-RS.NAME_TEXT = "real_skill_button"
 -- The retail action plates (4 instances; SetupBaseCmdInfo gives each its action) and the actions of «Pase» (gtxt_cmd09) and
 -- «Paso lateral» (gtxt_cmd08).
 RS.BASE_CMD = @crc:soccer08_08_cmd_act_base_cmd@
 RS.ACTION_PASS = 9
 RS.ACTION_STEP = 8
--- The added layers: the card, its recast gauge, its one-row caption (chord glyphs and word).
+-- The added layers: the card, its recast gauge, the chord's glyphs.
 RS.PLATE = @crc:vrd_real_skill_cmd@
 RS.GAUGE = @crc:vrd_real_skill_recast_gauge@
 RS.CAPTION = @crc:vrd_real_skill_caption@
@@ -44,16 +41,18 @@ RS.NODE_BLANK = @crc:_pos_base02@
 RS.NODE_BASE = @crc:_pos_base01@
 RS.NODE_RING = @crc:_pos_ring01@
 RS.NODE_TOUCH = @crc:_touch_cmd_base01@
--- «Pase»'s plate sprites in the plate's texture slots (retail SwapTextureBaseCmd for action 9).
+-- «Pase»'s plate sprites and the card's word in the plate's texture slots (retail SwapTextureBaseCmd for action 9; the word
+-- is served from the mod's own atlas by the sprite redirect Features/RealSkill/real_skill_word).
 RS.PLATE_ATLAS = VRFW.crc32("#/menu/00_soccer/soccer08/soccer08_08/<LG>/soccer08_08.g4tx")
 RS.PLATE_SPRITES = {
   {@crc:cmd_base01@, @crc:cmd_base02@},
   {@crc:cmd_base_add01@, @crc:cmd_base_add02@},
+  {@crc:gtxt_cmd01@, @crc:victoryroaddeluxe_gtxt_real_skill01@},
 }
--- The text object of the caption (cr_transform_name, the Spirit plates' name: style fs_sp_name_cmd01, the retail
--- move-command font, white, left-aligned): its text (box 640 x 40 hanging from (0, 20), so centred on the object's
--- _pos_base01, by which the layer is placed), and the parts of its layout it does not show (the pill band beside the text
--- and its text; the power-guide icon and the plus, which its layout parks off screen).
+-- The text object of the glyphs (cr_transform_name, the Spirit plates' name: style fs_sp_name_cmd01, the retail
+-- move-command font, gaiji 48, left-aligned): its text (box 640 x 40 hanging from (0, 20), so its left end and line centre
+-- are the object's _pos_base01, by which the layer is placed), and the parts of its layout it does not show (the pill band
+-- beside the text and its text; the power-guide icon and the plus, which its layout parks off screen).
 RS.TEXT = @crc:_text_btn01@
 RS.TEXT_UNUSED = @crc:_text_btn02@
 RS.TEXT_MESHES_UNUSED = {@crc:_pw_guide01@, @crc:_icon_pw_guide01@, @crc:_btn_plus01@}
@@ -196,41 +195,36 @@ local function SetGrey(grey)
   Menu(@crc:CMND_SKIP_ANIME@, RS.PLATE, anime, 0, grey and 0 or 2, 0)
 end
 
--- The caption's scale: [config] caption_scale, smaller when the row is wider than caption_room (plate units).
-local function CaptionScale()
-  local s = Config("caption_scale")
-  local ok, width = VRFW.host.try_menu_command(RS.CMND_TEXT_SIZE, RS.CAPTION, 0, RS.TEXT)
-  if ok and type(width) == "number" and width > 0 and width * s > Config("caption_room") then
-    s = Config("caption_room") / width
-  end
-  return s
-end
-
--- The caption row: the chord's glyph tags (CMND_VRFW_XSLOT_BTN, drawn by the text renderer as the active device's buttons,
--- the modifier first), a space and the word «Skill», in the text object's own colour (white, as «Pase»'s word). Set again
--- only when the glyphs change (another device) or the layer is set up again; the fitted scale is kept with it.
-local function SetCaption(glyphs)
-  if RS.caption_scale ~= nil and RS.glyphs == glyphs then
-    return RS.caption_scale
+-- The glyph row: the chord's glyph tags (CMND_VRFW_XSLOT_BTN, drawn by the text renderer as the active device's buttons,
+-- the modifier first). Set again only when the glyphs change (another device) or the layer is set up again; answers the
+-- row's width in its text units (0 while it cannot be read, logged once per row).
+local function SetGlyphs(glyphs)
+  if RS.glyphs == glyphs and RS.glyph_width ~= nil then
+    return RS.glyph_width
   end
   RS.glyphs = glyphs
-  RS.caption = RS.caption or VRFW.host.text(RS.NAME_TEXT)
-  local row = glyphs == "" and RS.caption or (glyphs .. " " .. RS.caption)
-  Menu(VRFW.commands.SET_MENU_TEXT_STRING, RS.CAPTION, RS.TEXT, row, 0)
-  RS.caption_scale = CaptionScale()
-  return RS.caption_scale
+  Menu(VRFW.commands.SET_MENU_TEXT_STRING, RS.CAPTION, RS.TEXT, glyphs, 0)
+  local ok, width = VRFW.host.try_menu_command(RS.CMND_TEXT_SIZE, RS.CAPTION, 0, RS.TEXT)
+  if glyphs == "" then
+    width = 0
+  elseif not ok or type(width) ~= "number" or width <= 0 then
+    Log("glyph row «" .. glyphs .. "»: no text width, placed from the box's left end")
+    width = 0
+  end
+  RS.glyph_width = width
+  return width
 end
 
--- The plate in «Pase»'s look, as retail SetupBaseCmdInfo / ResetBaseCmdInfo dress «Pase»: its plate sprites, the blank
--- plate hidden, no retail word, no rough play warning. The plate node _pos_base01 is never shown by a node command (retail
--- never does it for the action plates): showing a node shows its whole subtree again, so it brought back the word the
--- object ships with (gtxt_cmd01, «Chute») and the warning just hidden (owner 2026-11-30).
+-- The plate in «Pase»'s look, as retail SetupBaseCmdInfo / ResetBaseCmdInfo dress «Pase»: its plate sprites, the card's
+-- word in the word slot (never the word the object ships with, gtxt_cmd01 «Chute»), the blank plate hidden, no rough play
+-- warning. The plate node _pos_base01 is never shown by a node command (retail never does it for the action plates):
+-- showing a node shows its whole subtree again, the warning too (owner 2026-11-30).
 local function SetupPlate(layer, inst)
   for _, s in ipairs(RS.PLATE_SPRITES) do
     Menu(VRFW.commands.SET_SPRITE, layer, RS.PLATE_ATLAS, s[2], s[1], 0, inst)
   end
   Menu(VRFW.commands.NODE_VISIBLE, layer, RS.NODE_BLANK, false, inst)
-  Menu(VRFW.commands.SET_MESH_VISIBLE, layer, RS.NODE_LABEL, false, inst)
+  Menu(VRFW.commands.SET_MESH_VISIBLE, layer, RS.NODE_LABEL, true, inst)
   Menu(VRFW.commands.SET_MESH_VISIBLE, layer, RS.NODE_ROUGH_PLAY, false, inst)
 end
 
@@ -257,7 +251,7 @@ function RS.setup_layer(layer, inst)
   elseif layer == RS.CAPTION then
     Menu(VRFW.commands.SET_LAYER_VISIBLE, layer, inst, false)
     SetupText(layer, inst)
-    RS.places[layer], RS.caption_scale, RS.glyphs, RS.caption = nil, nil, nil, nil
+    RS.places[layer], RS.glyph_width, RS.glyphs = nil, nil, nil
   end
 end
 
@@ -319,9 +313,8 @@ function RS.frame()
   local index, step = RS.pass_index, RS.step_index
   local gx, gy
   if index ~= nil and step ~= nil then
-    -- the card's place: «Paso lateral»'s column, «Pase»'s row
-    gx = Global(RS.BASE_CMD, step, RS.NODE_BASE)
-    gy = select(2, Global(RS.BASE_CMD, index, RS.NODE_BASE))
+    -- the card's row: «Pase»'s centre
+    gx, gy = Global(RS.BASE_CMD, index, RS.NODE_BASE)
   end
   if ok ~= true or has ~= true or gx == nil or gy == nil then
     if RS.shown then
@@ -329,17 +322,21 @@ function RS.frame()
     end
     return
   end
-  -- the card: at «Paso lateral»'s scale (nil until the card's own probe has measured its span)
-  local s = PlateScale(step)
-  if not PlaceAt(RS.PLATE, RS.NODE_BASE, gx, gy, 0, 0, s or 1) or s == nil then
+  -- the card: at «Paso lateral»'s scale, right of «Pase» (drawn at its own scale) past a gap and the glyphs (nil until the
+  -- card's own probe has measured its span)
+  local s, sp = PlateScale(step), PlateScale(index)
+  local half, gs = Config("plate_half_width"), Config("glyph_scale")
+  local gw = SetGlyphs(type(glyphs) == "string" and glyphs or "") * gs
+  local dx = s ~= nil and sp ~= nil and (half * sp + (Config("pass_gap") + gw + Config("glyph_gap") + half) * s) or 0
+  if not PlaceAt(RS.PLATE, RS.NODE_BASE, gx, gy, dx, 0, s or 1) or s == nil or sp == nil then
     return
   end
   local px, py = Global(RS.PLATE, 0, RS.NODE_BASE)
   if px == nil then
     return
   end
-  local cs = SetCaption(type(glyphs) == "string" and glyphs or "")
-  PlaceAt(RS.CAPTION, RS.NODE_BASE, px, py, Config("caption_dx") * s, Config("caption_dy") * s, s * cs)
+  -- the glyphs: their right end a gap left of the box, on its line centre
+  PlaceAt(RS.CAPTION, RS.NODE_BASE, px, py, -(half + Config("glyph_gap") + gw) * s, Config("glyph_dy") * s, s * gs)
   PlaceAt(RS.GAUGE, RS.NODE_BASE, px, py, Config("gauge_dx") * s, Config("gauge_dy") * s, s * Config("gauge_scale"))
   SetGrey(ready ~= true)
   local cooling = type(share) == "number" and share < 1
@@ -351,7 +348,7 @@ function RS.frame()
     Menu(VRFW.commands.SET_LAYER_VISIBLE, RS.PLATE, 0, true)
     Menu(VRFW.commands.SET_LAYER_VISIBLE, RS.CAPTION, 0, true)
     RS.shown = true
-    Log("shown in «Pase»'s row under «Paso lateral» (action plates " .. tostring(index) .. " and " .. tostring(step) .. ", scale " .. string.format("%.2f", s) .. ", caption «" .. tostring(RS.caption) .. "»)")
+    Log("shown right of «Pase» (action plates " .. tostring(index) .. " and " .. tostring(step) .. ", scale " .. string.format("%.2f", s) .. ", «Pase» " .. string.format("%.2f", sp) .. ", glyphs «" .. tostring(RS.glyphs) .. "» width " .. string.format("%.1f", RS.glyph_width or 0) .. ")")
   end
 end
 
@@ -371,7 +368,7 @@ end)
 RS_Wrap("ResetBaseCmdInfo", function()
   RS.pass_index, RS.step_index = nil, nil
 end)
--- frame-calls: loop left: places the card in the pass button's row under the side step button each frame from the button state and the plate's position (the HUD moves the plate with no layer event)
+-- frame-calls: loop left: places the card right of the pass button each frame from the button state and the plate's position (the HUD moves the plate with no layer event)
 RS_Wrap("PostStep", function()
   RS.frame()
 end)

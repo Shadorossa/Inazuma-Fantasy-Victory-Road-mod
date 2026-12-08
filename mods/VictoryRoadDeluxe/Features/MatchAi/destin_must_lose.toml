@@ -1,15 +1,16 @@
 type = "VRFW.Match.Ai"
-switch = "legendary_ai"  # acts while the row «Legendary AI» acts in the match (options.toml)
+switch = "rival_difficulty"  # acts while «Rival difficulty» is not «Original» and acts in the match (options.toml)
 schema = 1
 # Legendary AI › «Destin Must Lose»: the Legendary AI as it played at the end of 2026-11-05 (scratch repository commit
 # 1054bdc9f3, LegendaryAI 2.19, VRFW 3.123), the «Hell» of that day (owner 2026-12-07). Ported faithfully: the same
 # class, profiles, team keys, situations and values (options.toml [config.destin_must_lose]); the mapping old -> new is
 # docs/plans/difficulty-rebuild.md «Destin Must Lose = Nov 5 Hell». Format: docs/framework/match-ai.md.
-# Only at Destin Must Lose: the levels table plays from level 6 (play_from), so Novice to Hell keep the game's own AI.
+# Every level plays this file (owner 2026-12-08): Destin Must Lose with these values, Novice to Hell with the values
+# the levels table moves toward the game's ([config.destin_must_lose_levels], each step a little weaker).
 # Side "rival" = the CPU team only; your AI teammates keep the game's AI, except the both-sides defensive range below.
 # Offline matches only (online and observed matches are never touched).
 
-# The row «Difficulty» picks the level: only its value 5 (Destin Must Lose, level 6) builds this file.
+# The row «Difficulty» picks the level: values 0 to 5 = levels 1 (Novice) to 6 (Destin Must Lose).
 [[VRFW.Match.AiLevels]]
 Option = "VictoryRoadDeluxe.rival_difficulty"
 Config = "destin_must_lose_levels"
@@ -86,6 +87,11 @@ fCharaTacticsStateChangeUpdateTime = "${config.destin_must_lose.retail_ai.global
 fCharaTacticsResetIntervalTime = "${config.destin_must_lose.retail_ai.globals.fCharaTacticsResetIntervalTime}"
 teamStrategyUpdateInterval = "${config.destin_must_lose.retail_ai.globals.teamStrategyUpdateInterval}"
 teamTacticsUpdateInterval = "${config.destin_must_lose.retail_ai.globals.teamTacticsUpdateInterval}"
+# no dice in a focus duel of two moves (owner 2026-12-08): the stronger power always wins. The retail win table gives
+# the stronger side only 50 % up to a ratio of 1.2 and 60 % up to 1.5; -1 skips each row (a shared knob: both teams)
+skillBattleWinPercent0_HighPowerRatio = "${config.destin_must_lose.retail_ai.globals.skillBattleWinPercent0_HighPowerRatio}"
+skillBattleWinPercent1_HighPowerRatio = "${config.destin_must_lose.retail_ai.globals.skillBattleWinPercent1_HighPowerRatio}"
+skillBattleWinPercent2_HighPowerRatio = "${config.destin_must_lose.retail_ai.globals.skillBattleWinPercent2_HighPowerRatio}"
 # fast release: a pass decision every 0.05-0.2 s (retail 0.5-3), the carrier holds the ball 0.1 s before an
 # automatic pass (retail 1.0), no reaction delay before a new plan (retail 0.1 + 0.2)
 passLotteryIntervalMin = "${config.destin_must_lose.retail_ai.globals.passLotteryIntervalMin}"
@@ -228,8 +234,16 @@ KickoffPress = "${config.destin_must_lose.press.kickoff_press}"
 KeeperHoldRespect = "${config.destin_must_lose.press.respect_keeper_hold}"
 # dash attacks all match, only with the ball: its carrier decides once for each of your players who comes ahead of him,
 # and a player whose dash attack touches someone starts none for block_after_contact_s; a slide that reaches a
-# charging carrier, of either team, takes the ball at slide_steal_chance
-ChargeCarrier = { block_after_contact_s = "${config.destin_must_lose.charge.block_after_contact_s}", opponent_ahead_m = "${config.destin_must_lose.charge.opponent_ahead_m}", chance_per_opponent = "${config.destin_must_lose.charge.chance_per_opponent}", duration_s = "${config.destin_must_lose.charge.duration_s}", slide_steal_chance = "${config.destin_must_lose.charge.slide_steal_chance}" }
+# charging carrier, of either team, takes the ball at slide_steal_chance; with dodge_slides its charging carrier still
+# dodges your slides (SlideDodge below decides)
+ChargeCarrier = { block_after_contact_s = "${config.destin_must_lose.charge.block_after_contact_s}", opponent_ahead_m = "${config.destin_must_lose.charge.opponent_ahead_m}", chance_per_opponent = "${config.destin_must_lose.charge.chance_per_opponent}", duration_s = "${config.destin_must_lose.charge.duration_s}", slide_steal_chance = "${config.destin_must_lose.charge.slide_steal_chance}", dodge_slides = "${config.destin_must_lose.charge.dodge_slides}" }
+# its ball carrier dodges your team's plain sliding tackles (not a special move's) with this chance, drawn per slide;
+# a slide the game's own roll skips is forced when the slider is within near_m (owner 2026-12-08)
+SlideDodge = { chance = "${config.destin_must_lose.slide_dodge.chance}", near_m = "${config.destin_must_lose.slide_dodge.near_m}" }
+# its ball carrier does the real-skill skill moves (Features/SkillMoves/skill_moves.toml) against the defender who
+# comes within the moves' reach ([config.skill_moves] reach_m), only one it wins and can pay, at most once every every_s
+# (owner 2026-12-08)
+SkillMoves = { rate = "${config.destin_must_lose.skill_moves.rate}", react_s = "${config.destin_must_lose.skill_moves.react_s}", every_s = "${config.destin_must_lose.skill_moves.every_s}", moves = "${config.destin_must_lose.skill_moves.moves}" }
 PressCarrier = { forwards = "${config.destin_must_lose.press.forwards}", midfielders = "${config.destin_must_lose.press.midfielders}", defenders = "${config.destin_must_lose.press.defenders}", range_m = "${config.destin_must_lose.press.range_m}", max = "${config.destin_must_lose.press.max}", speed_mult = "${config.destin_must_lose.press.speed_mult}", keep_m = "${config.destin_must_lose.press.keep_m}" }
 # when you attack, its 4 defenders hold one flat line just behind your most advanced forward (0.5 m) instead of
 # dropping deep; when you press pass or a through-ball lane to him opens, after 0.3 s it steps the line up 3.5 m
@@ -391,6 +405,8 @@ posOffsetRateDF = "${config.destin_must_lose.situations.own_possession_over.posO
 [[add.If]]
 When = "opponent_line_over"
 Value = "${config.destin_must_lose.situations.opponent_line_over.value}"
+ExitMargin = "${config.destin_must_lose.situations.opponent_line_over.exit_margin}"
+MinOnS = "${config.destin_must_lose.situations.opponent_line_over.min_on_s}"
 [add.If.Global]
 passPotentialToGoal = "${config.destin_must_lose.situations.opponent_line_over.passPotentialToGoal}"
 passFarDistBase = "${config.destin_must_lose.situations.opponent_line_over.passFarDistBase}"
@@ -404,6 +420,8 @@ throuthPassTargetLengthAdjustRate = "${config.destin_must_lose.situations.oppone
 [[add.If]]
 When = "own_carrier_pressed_within"
 Value = "${config.destin_must_lose.situations.own_carrier_pressed_within.value}"
+ExitMargin = "${config.destin_must_lose.situations.own_carrier_pressed_within.exit_margin}"
+MinOnS = "${config.destin_must_lose.situations.own_carrier_pressed_within.min_on_s}"
 [add.If.Global]
 passLotteryIntervalMin = "${config.destin_must_lose.situations.own_carrier_pressed_within.passLotteryIntervalMin}"
 passLotteryIntervalMax = "${config.destin_must_lose.situations.own_carrier_pressed_within.passLotteryIntervalMax}"

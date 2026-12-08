@@ -116,7 +116,7 @@ local function panel_row(move, team_info, open)
   open(L.panel)
   set_parts(L.panel, DETAIL.panel, false)
   local filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, chara, move,
-    {page = L.panel, open = open, restore = {nil, L.detail, 0, nil, nil}})
+    {page = L.panel, open = open})
   if not filled then
     Board.log("move panel row not drawn", VRFW.ids.hex_text(move), tostring(why))
     return false

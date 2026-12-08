@@ -180,7 +180,7 @@ function RV.label(m, v, sel, room)
   elseif v == "conflicts" then
     name, n = T("tab_conflicts"), #RV.of(m.id).conflicts
   elseif v == "settings" then
-    name, n = T("tab_settings"), #RV.set_rows(m)
+    name, n = T("tab_settings"), RV.setting_count(m)
   else
     name = T("btn_news")
   end

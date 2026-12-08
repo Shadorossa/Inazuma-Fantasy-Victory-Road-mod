@@ -1,5 +1,6 @@
 -- The Draft's «Random moves and talents» ([config.draft.random_moves]): the moves and Talents a normal player can use,
--- each drafted player's seeded set (weighted per his position) and the loadout rows that play it.
+-- each drafted player's seeded set (weighted per his position, or in «Chaos mode» by [config.draft.chaos] whatever his
+-- position) and the loadout rows that play it.
 local Shared = require "lib/battle_bay/draft/context"
 local Moves = VRFW.teams.member_moves
 local u32 = VRFW.ids.unsigned
@@ -68,8 +69,19 @@ local function read_rule()
       positions[floor(position)] = list
     end
   end
+  -- «Chaos mode» ([config.draft.chaos]): one weight list for every player, keeper kinds included
+  local chaos = {}
+  for kind, weight in pairs(VRFW.config("draft.chaos.weights", {})) do
+    weight = tonumber(weight) or 0
+    if weight > 0 then
+      chaos[#chaos + 1] = { kind = tostring(kind), weight = weight }
+    end
+  end
+  table.sort(chaos, function(a, b) return a.kind < b.kind end)
   return {
     positions = positions,
+    chaos = chaos,
+    chaos_talent_slot_weight = VRFW.config("draft.chaos.talent_slot_weight", 0, 0),
     obtainable_from = VRFW.config("draft.random_moves.obtainable_from", ""),
     max_performers = VRFW.config("draft.random_moves.max_performers", 1, 1, 4),
     learn_level = VRFW.config("draft.random_moves.learn_level", 1, 0, 255),
@@ -223,6 +235,9 @@ local function pool()
       kinds[k.kind] = kinds[k.kind] or VRFW.move_kinds.moves_of_kind(k.kind)
     end
   end
+  for _, k in ipairs(RULE.chaos) do
+    kinds[k.kind] = kinds[k.kind] or VRFW.move_kinds.moves_of_kind(k.kind)
+  end
   local obtainable, owhy = obtainable_moves()
   if not obtainable then
     warn("random moves: " .. tostring(owhy) .. ": every move of the skill table that passes the other rules is drawn")
@@ -292,9 +307,10 @@ local function first_free(rng, list, taken)
   return nil
 end
 
--- The Talents player `position` may draw now and their weights (default_weight unless a position entry names one).
+-- The Talents player `position` may draw now and their weights (default_weight unless a position entry names one;
+-- position nil: chaos, every Talent default_weight).
 local function talent_choices(position)
-  local weights = RULE.talent_weights[position] or {}
+  local weights = position and RULE.talent_weights[position] or {}
   local list, open = {}, {}
   for _, id in ipairs(pool().talents) do
     if talent_usable(id) then
@@ -308,20 +324,22 @@ end
 -- The six slots of player `card` of position `position`, drawn from seed `seed`: each slot a weighted pick between the
 -- position's move kinds and a Talent (slot_weight), then a move of that kind or a Talent, none twice; past the Talent
 -- limit (max_per_player) the Talent drops out and the slot draws a move. Nil when his position has no weights.
-local function draw(seed, card, position)
-  local weights = RULE.positions[position]
+-- `chaos`: the kinds and the Talent weight of [config.draft.chaos], the same for every position.
+local function draw(seed, card, position, chaos)
+  local weights = chaos and RULE.chaos or RULE.positions[position]
   if not weights or #weights == 0 then
     return nil
   end
   local p = pool()
   local rng = VRFW.random(RULE.random_name, { seed, card })
-  local talents, talent_open = talent_choices(position)
+  local talents, talent_open = talent_choices(not chaos and position or nil)
   local open = {}
   for i, k in ipairs(weights) do
     open[i] = #(p.by_kind[k.kind] or {}) > 0 and k.weight or 0
   end
   local talent_at = #weights + 1
-  open[talent_at] = (#talents > 0 and RULE.talent_limit > 0) and RULE.talent_slot_weight or 0
+  open[talent_at] = (#talents > 0 and RULE.talent_limit > 0)
+    and (chaos and RULE.chaos_talent_slot_weight or RULE.talent_slot_weight) or 0
   local set, taken, carried = {}, {}, 0
   while #set < Moves.SLOTS do
     local i = rng:weighted(open)
@@ -356,21 +374,22 @@ local function loadout_of(slot)
   return VRFW.crc32((RULE.loadout:gsub("{slot}", tostring(slot))))
 end
 
--- A draft's random moves from seed `seed`: { seed, sets = { [card] = { move ids } } } (a draft without them has nil).
-local function moves_of_seed(seed)
-  return { seed = u32(seed), sets = {} }
+-- A draft's random moves from seed `seed`: { seed, chaos, sets = { [card] = { move ids } } } (a draft without them has
+-- nil; chaos true: «Chaos mode», drawn by [config.draft.chaos]).
+local function moves_of_seed(seed, chaos)
+  return { seed = u32(seed), chaos = chaos == true or nil, sets = {} }
 end
 
 -- The random moves of a new draft whose own draw is seeded by `words`.
-local function new_moves(words)
-  return moves_of_seed(VRFW.random(RULE.random_name, words):u32())
+local function new_moves(words, chaos)
+  return moves_of_seed(VRFW.random(RULE.random_name, words):u32(), chaos)
 end
 
 -- The set of drafted player `p` (drawn once, then kept by the draft).
 local function set_of(m, p)
   local set = m.sets[p.param]
   if set == nil then
-    set = draw(m.seed, p.param, p.pos) or false
+    set = draw(m.seed, p.param, p.pos, m.chaos) or false
     m.sets[p.param] = set
     if not set then
       warn(string.format("random moves: position %d has no weights: %08X keeps his own moves", p.pos, p.param))
@@ -433,7 +452,7 @@ local function moves_doc(m)
     end
   end
   table.sort(sets, function(a, b) return a[1] < b[1] end)
-  return { seed = m.seed, sets = sets }
+  return { seed = m.seed, chaos = m.chaos, sets = sets }
 end
 
 -- The random moves of a stored roster document; a stored set with a move the pool no longer has, or with a Talent whose
@@ -442,7 +461,7 @@ local function moves_from_doc(doc)
   if type(doc) ~= "table" or type(doc.seed) ~= "number" then
     return nil
   end
-  local m = moves_of_seed(doc.seed)
+  local m = moves_of_seed(doc.seed, doc.chaos == true)
   local all = pool().all
   for _, e in ipairs(type(doc.sets) == "table" and doc.sets or {}) do
     if type(e) == "table" and type(e[1]) == "number" then
@@ -466,3 +485,6 @@ Shared.release_moves = release
 Shared.give_moves = give
 Shared.moves_doc = moves_doc
 Shared.moves_from_doc = moves_from_doc
+
+-- «Chaos mode» beyond the moves: the element, position, passives and spirit of each drafted player in his matches
+require "lib/battle_bay/draft/chaos"

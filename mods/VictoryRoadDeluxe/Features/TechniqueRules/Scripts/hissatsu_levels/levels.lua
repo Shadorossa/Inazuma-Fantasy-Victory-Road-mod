@@ -1,7 +1,7 @@
 -- The three ways a move gains grades, all into one store (owner 2026-11-16): a use in a match of the user's real team
--- (performed or won, by the move's family: [config.hissatsu_levels.count_on]), the raise item (+1) and the last grade
--- item (only from the grade before the last). Nothing else levels a move. Each new grade reaches the saved list and the
--- live match units.
+-- (performed or won, by the move's family: [config.hissatsu_levels.count_on]), the raise item (+1; as many as the uses of
+-- the new grade, owner 2026-12-08) and the last grade item (one, only from the grade before the last). Nothing else
+-- levels a move. Each new grade reaches the saved list and the live match units.
 
 local S = require("hissatsu_levels/settings")
 local Grades = require("hissatsu_levels/grades")
@@ -116,38 +116,53 @@ function M.uses(hdl, skill)
   return uses, g, Grades.next_at(g)
 end
 
---- The grade level item `item` raises a move from grade `old` to: the answer and the new grade (the rule of every use).
+--- The level item that gives grade `grade`: the last grade item on the last grade (when one is set), else the raise item.
+function M.item_of(grade)
+  if grade == S.rank_max and S.last_grade_item ~= 0 then return S.last_grade_item end
+  return S.raise_item
+end
+
+--- How many of its level item grade `grade` costs (owner 2026-12-08: the number its level cell shows): one last grade
+--- item for the last grade, else the uses that reach that grade ([config.hissatsu_levels] thresholds).
+function M.item_cost(grade)
+  if M.item_of(grade) == S.last_grade_item then return 1 end
+  return Grades.uses_for(grade)
+end
+
+--- The grade level item `item` raises a move from grade `old` to: the answer, the new grade and how many items it
+--- takes (0 when refused; the rule of every use).
 function M.item_target(item, old)
   local R = M.ITEM
   if item == S.raise_item then
-    if old >= S.rank_max - 1 then return R.capped, old end
-    return R.ok, old + 1
+    if old >= S.rank_max - 1 then return R.capped, old, 0 end
+    return R.ok, old + 1, M.item_cost(old + 1)
   elseif item == S.last_grade_item then
-    if old >= S.rank_max then return R.capped, old end
-    if old ~= S.rank_max - 1 then return R.needs_previous, old end
-    return R.ok, S.rank_max
+    if old >= S.rank_max then return R.capped, old, 0 end
+    if old ~= S.rank_max - 1 then return R.needs_previous, old, 0 end
+    return R.ok, S.rank_max, M.item_cost(S.rank_max)
   end
-  return R.not_an_item, old
+  return R.not_an_item, old, 0
 end
 
---- The grade item `item` gives move `skill` of saved player `hdl`: the answer, the old and the new grade; `apply` uses it.
+--- The grade item `item` gives move `skill` of saved player `hdl`: the answer, the old and the new grade and how many
+--- items that grade costs (0 when refused); `apply` sets the grade (the caller takes the items from the bag).
 function M.use_item(hdl, skill, item, apply)
   hdl, skill, item = u32(tonumber(hdl) or 0), u32(tonumber(skill) or 0), u32(tonumber(item) or 0)
   local R = M.ITEM
   local st = Store.current()
-  if not st or hdl == 0 or skill == 0 or item == 0 or not Records.is_saved(hdl) then return R.bad_args, 0, 0 end
-  if item ~= S.raise_item and item ~= S.last_grade_item then return R.not_an_item, 0, 0 end
-  if not Records.levelable(skill) then return R.no_grade, 0, 0 end
+  if not st or hdl == 0 or skill == 0 or item == 0 or not Records.is_saved(hdl) then return R.bad_args, 0, 0, 0 end
+  if item ~= S.raise_item and item ~= S.last_grade_item then return R.not_an_item, 0, 0, 0 end
+  if not Records.levelable(skill) then return R.no_grade, 0, 0, 0 end
   local where = Records.where(hdl, skill)
-  if not where then return R.not_listed, 0, 0 end
+  if not where then return R.not_listed, 0, 0, 0 end
   local uses, old = Store.get(st, hdl, skill)
-  local answer, want = M.item_target(item, old)
-  if answer ~= R.ok then return answer, old, old end
-  if apply ~= true and apply ~= 1 then return R.ok, old, want end
+  local answer, want, cost = M.item_target(item, old)
+  if answer ~= R.ok then return answer, old, old, 0 end
+  if apply ~= true and apply ~= 1 then return R.ok, old, want, cost end
   Store.put(st, hdl, skill, math.max(uses, Grades.uses_for(want)), want)
   st.earned = st.earned + 1
-  info(string.format("level item %s: chara %s move %s (from the %s) +%d -> +%d, %s", hex(item), hex(hdl), hex(skill), where, old, want, M.apply(hdl, skill, want)))
-  return R.ok, old, want
+  info(string.format("level item %s x%d: chara %s move %s (from the %s) +%d -> +%d, %s", hex(item), cost, hex(hdl), hex(skill), where, old, want, M.apply(hdl, skill, want)))
+  return R.ok, old, want, cost
 end
 
 return M

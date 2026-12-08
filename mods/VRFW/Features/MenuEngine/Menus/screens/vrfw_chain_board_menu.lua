@@ -157,7 +157,7 @@ local mslot_of = {}    -- match tile -> pool instance (tag / pill; orbs from msl
 local page_arrows = {} -- the page arrows drawn: {x, y, tile beyond it}
 local ready = false
 -- the input that opened this screen (Accept on the board) must not reach it.
-local open_guard = VRFW.key_repeat.wait(20)   -- 20 frames at 60 fps of real time (VRFW.key_repeat.wait)
+local open_guard              -- made by OnInit (VRFW.key_repeat.wait: VRFW is built after the chunk)
 local vrfw_co = nil
 local help_open = false
 local pay_check = nil  -- the board whose late chest payouts were already looked for (Step)
@@ -1739,10 +1739,12 @@ local function PayPending()
   end
   for _, t in ipairs(VRFW.chain.rank_unpaid(B)) do
     Log("rank reward pays late", B.key, B.tiles[t].id)
-    local given = VRFW.chain.pay_rank(B, t, true)
+    local given, why = VRFW.chain.pay_rank(B, t, true)
     if given == nil then
-      funcLuaCommand(C.SE, SE_NG)
-      Message(Kit.text(T.RANK_FULL), C.MSG_BUTTON_ACCEPT)
+      if why == "full" then
+        funcLuaCommand(C.SE, SE_NG)
+        Message(Kit.text(T.RANK_FULL), C.MSG_BUTTON_ACCEPT)
+      end
       break
     end
   end

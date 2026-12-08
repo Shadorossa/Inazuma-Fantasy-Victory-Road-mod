@@ -1,23 +1,28 @@
 # The «Habilidades» screen (ability_list_menu): on every tab, and on the skill board's picker (the same menu's second
 # script, ability_list_menu_on_bluebg), the list is drawn narrow (aura_list_layout.lua) with the 18 rows of its layout
 # (Keshin/Menus/ability_list_rows.toml); on the aura tabs the move card goes to the bottom of the right side
-# (card_place.lua) and the focused aura's model stands in the middle, always as tall, playing the menu loop a mod declares for it
+# (card_place.lua) and the focused aura's model stands in the middle, fitted whole to the box left of the card, playing the menu loop a mod declares for it
 # (VRFW.menu_loop), else its stand clip. Layer
 # victoryroaddeluxe_keshin_skill_model (Keshin/Menus/skill_model.toml); kinds and place in keshin_skill_model.toml.
 # On the Keshin tab the keshin's passive and on the Totems tab the totem's reel slots (a 2 x 3 grid of cell layers,
 # totem_cells.lua) show in a box under the move card (passive_box.lua, Keshin/Menus/passive_box.toml); the keshin, totem
 # and miximax cards keep one page, and under the floating name band the move's description on one line and one
 # «Supertécnica» box for every hyper kind (card_place.lua, top_card.lua).
-# On the plain move card (the move tabs) the move panel (skill_panel.lua, [panel]): a top row of two columns (the move's
-# preview picture in a frame with the preview key in its corner; the card's name band with the AT number, type pill,
-# tension and description), under it the move's passive or rules in a purple-bordered band and a row of level
-# rectangles, each the level's evolution mark and what that level gives the move, the player's level bordered on the
-# skill board's move pickers (level_box.lua, [levels]).
+# On the plain move card (the move tabs) the move panel (skill_panel.lua, [panel]; owner 2026-12-08, option B): right
+# of the list a top row with the move's preview picture (the preview key in its corner) and the plain card scaled as
+# one piece beside it on a dark description box, under it the move's passive or its technique passive rules in a
+# one-line matte band and a row of level cells, each the level's evolution mark, what that level gives the move and the
+# item that gives it, the player's level outlined in gold on the skill board's move pickers (level_box.lua, [levels]);
+# on a move of a technique family the description box is shorter and a «Familia» box under it shows the family's move
+# cards, L2 / R2 turning its pages (family_box.lua, family_box.toml).
 # The Awakening tab's player (its holder, else the captain) wears the awakening's coloured flames (the match's look).
+# Over the awakening card, the «Efectos del despertar» box: the effects the match's rules give that awakening
+# (CMND_VRFW_RULE_EFFECTS, asked once per card fill) in the game's words, and the furor per save while Furor is on
+# (effects_box.lua, [card.effects]).
 # R3 (keyboard P) opens a model viewer on an aura tab with a model: only the model and the header, turn, tilt and zoom
 # it, B back (model_viewer.lua). On the Keshin tab Y shows the focused keshin's armour instead of the keshin and back.
-# The skill board's pickers (VictoryRoadDeluxe.board_pick) show the same card, place, top card and box but no model; a Mix
-# create entry keeps its stripped retail card (owner 2026-12-07). Wrappers only; no engine call at chunk load.
+# The skill board's pickers (VictoryRoadDeluxe.board_pick) show the same card, place, top card, box and model (owner
+# 2026-12-08); a Mix create entry keeps its stripped retail card and no model (owner 2026-12-07). Wrappers only; no engine call at chunk load.
 name = "victoryroaddeluxe_keshin_skill_model"
 mod = "VictoryRoadDeluxe"
 order = 976
@@ -25,7 +30,7 @@ module = "lua_bridge"
 requires = []
 conflicts = []
 wraps = ["OnInit", "UpdateSkillDetailWindow", "UpdateAuraSkillDetailInfo", "OnChangeFocus", "OnAfterReceiveFilterParam", "OnBack", "Step", "OnFunction", "UpdateButtonGuide"]
-description = "«Habilidades»: the narrow 18-row list on every tab, the move card at the bottom right and the focused aura's 3D model in the middle on the aura tabs (an awakening's player with its flames), the keshin's passive or the totem's reel slots under its card, one page per card, the description line and one «Supertécnica» box under the name band, the move panel on the plain move card (preview frame beside the card's column, passive or rules, level rectangles)"
+description = "«Habilidades»: the narrow 18-row list on every tab, the move card at the bottom right and the focused aura's 3D model in the middle on the aura tabs (an awakening's player with its flames), the keshin's passive or the totem's reel slots under its card, one page per card, the description line and one «Supertécnica» box under the name band, the move panel around the plain move card (preview picture and key, the card on a description box, passive or rules, level cells, the move's family cards), the «Efectos del despertar» box over the awakening card"
 
 [[files]]
 stem = "ability_list_menu"
@@ -64,18 +69,39 @@ stem = "ability_list_menu"
   type = "append_block"
   source = "level_box.lua"
   marker = "victoryroaddeluxe_level_box"
-  tables = { "@LEVELS@" = "keshin_skill_model.toml#levels", "@CELLS@" = "keshin_skill_model.toml#passive.cells", "@CARD@" = "keshin_skill_model.toml#card", "@LAYOUT@" = "keshin_skill_model.toml#layout" }
+  tables = { "@LEVELS@" = "keshin_skill_model.toml#levels", "@CELLS@" = "keshin_skill_model.toml#passive.cells", "@CARD@" = "keshin_skill_model.toml#card" }
+
+  # the panel's «Familia» section (before skill_panel.lua, which lays it out)
+  [[files.ops]]
+  type = "append_block"
+  source = "family_box.lua"
+  marker = "victoryroaddeluxe_skill_family"
+  tables = { "@FAMILY@" = "family_box.toml#family", "@CARD@" = "keshin_skill_model.toml#card" }
 
   [[files.ops]]
   type = "append_block"
   source = "skill_panel.lua"
   marker = "victoryroaddeluxe_skill_panel"
-  tables = { "@PANEL@" = "keshin_skill_model.toml#panel", "@CARD@" = "keshin_skill_model.toml#card", "@LEVELS@" = "keshin_skill_model.toml#levels" }
+  tables = { "@PANEL@" = "keshin_skill_model.toml#panel", "@CARD@" = "keshin_skill_model.toml#card", "@LEVELS@" = "keshin_skill_model.toml#levels", "@FAMILY@" = "family_box.toml#family" }
+
+  # the move's clock and base cooldown left of the plain card's «TENSIÓN» label (after card_place.lua and
+  # skill_panel.lua: it follows the card's placing)
+  [[files.ops]]
+  type = "append_block"
+  source = "cooldown_row.lua"
+  marker = "victoryroaddeluxe_skill_cooldown_row"
+  tables = { "@COOLDOWN@" = "keshin_skill_model.toml#panel.cooldown" }
 
   [[files.ops]]
   type = "append_block"
   source = "top_card.lua"
   marker = "victoryroaddeluxe_skill_top_card"
+  tables = { "@CARD@" = "keshin_skill_model.toml#card" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "effects_box.lua"
+  marker = "victoryroaddeluxe_awakening_effects"
   tables = { "@CARD@" = "keshin_skill_model.toml#card" }
 
   [[files.ops]]

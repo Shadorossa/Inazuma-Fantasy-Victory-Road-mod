@@ -1,0 +1,35 @@
+# VRFW pass scramble rings: the game's «Choose!» screen (soccer_scramble_menu, and its coach AI script
+# soccer_scramble_coach_ai_menu) while a VRFW.Match.PassScramble declaration plays the scramble
+# (docs/framework/pass-scramble.md section 5). Under each ring its pair «own vs other» (element bonus included) in the
+# game's own big DF / AT number (own blue, other red, each with the DF / AT label of its side's role) instead of the
+# percentage and the two big numbers; a defending local side's rings sit over the passer side's players; no timing (the shrinking ring hidden,
+# thin bands, rank 0); the passer side gets the extra ring of an extra choice (its press comes as the menu feed
+# VRFW.pass_scramble). The stems have no framework host: the block wraps the globals below itself (a global one script
+# lacks is skipped). Answers: CMND_VRFW_PASS_SCRAMBLE_RINGS / _EXTRA; layers:
+# mods/VRFW/Features/MenuEngine/Menus/pass_scramble_rings.toml; places and look: options.toml
+# [config.pass_scramble_rings]. Wrappers and command hooks only; no engine call at load.
+name = "vrfw_pass_scramble_rings"
+mod = "VRFW"
+order = 920
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = ["InitializeScrambleMenu", "OnSetupLayer", "OnOpenLayer", "SetupScrambleGaugeBase", "UpdateScrambleGaugeRingVisible", "CalcNowScrambleRingRank", "GetGaugeMaterialColor", "SetVisibleScrambleStatusNumLayerAll"]
+description = "VRFW: the pass scramble's value rings on the game's «Choose!» screen"
+
+[[files]]
+stem = "soccer_scramble_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "pass_scramble_rings.lua"
+  marker = "vrfw pass scramble rings"
+
+# The coach AI variant of the screen runs its own script (its cursor plays the rings).
+[[files]]
+stem = "soccer_scramble_coach_ai_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "pass_scramble_rings.lua"
+  marker = "vrfw pass scramble rings"

@@ -212,6 +212,10 @@ local function start_now()
   Shared.PENDING, Shared.PENDING_DIFF = nil, nil
   local r1 = run.teams[T.opponent(run)]
   run.sess = { game = 0, diff = diff, player = run.player_team, r1 = r1 }
+  -- the grid's settings for every match of the run (battle_bay_run_settings.lua); a run started without them plays the
+  -- stored rival level
+  run.settings = Shared.PENDING_SETTINGS
+  Shared.PENDING_SETTINGS = nil
   run.loaded = false
   Shared.ARMED = nil
   Shared.select(Shared.kind_of(run.fmt))
@@ -237,12 +241,13 @@ function Tn.pend(run)
   return start_now()
 end
 
-function VictoryRoadDeluxe.BattleBayTournamentStart(diff)
+function VictoryRoadDeluxe.BattleBayTournamentStart(diff, settings)
   diff = U.int(diff, 0)
   if diff < 1 or diff > 16 then
     return { ok = false, why = "difficulty" }
   end
   Shared.PENDING_DIFF = diff
+  Shared.PENDING_SETTINGS = type(settings) == "string" and settings or nil
   local ok = start_now()
   return { ok = ok or (Shared.RUN ~= nil and Shared.RUN.k == 0 and not Shared.RUN.outcome), waiting = Shared.PENDING_DIFF ~= nil }
 end

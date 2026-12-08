@@ -8,8 +8,11 @@ schema = 2
 # row per look in a grid under it (save01_02_list_item: its plates, the lit one under the cursor), the game's rarity banners, check mark and lock, the
 # token item's own icon, the big card (the game's formation card, as the skill board's), the button guide.
 # Pools ([config.card_skin_menu] columns x max_rows = 3 x 4 = 12 looks): vrfw_card_skin_row one row per look,
-# vrfw_card_skin_part 4 quads per look (banner, check mark, lock, token icon), vrfw_card_skin_text one token count per
-# look plus the worn line.
+# vrfw_card_skin_part 3 quads per look (banner, check mark, lock), vrfw_card_skin_icon one token icon per look,
+# vrfw_card_skin_text one token count per look plus the worn line. The token icons are VRFW's item icon quad
+# vrfw_pick_overlay (Menus/pick_overlay.toml: cmn01_10_new_icon with the retail CMenuIconSwapComponent): the game's
+# item icon command paints only through that component, so on the plain part quads (vrfw_pc_plate, none) the icon
+# stayed blank and only «×n» showed (owner 2026-12-08).
 [[VRFW.MenuScreen]]
 name = "vrfw_card_skin_menu"
 like = "language_option_menu"
@@ -24,7 +27,8 @@ layer = [
     { layer = "save01_02_list_item", count = 1 },
     { layer = "cmn02_01_blackbg", object = "cmn02_01_blackbg" },  # the game's black backdrop object (the base screen has no such layer)
     { layer = "vrfw_card_skin_row", object = "save01_02_list_item", count = 12, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_card_skin_part", object = "vrfw_pc_plate", count = 48, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_card_skin_part", object = "vrfw_pc_plate", count = 36, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_card_skin_icon", object = "vrfw_pick_overlay", count = 12, align = [1, 8], scale = 0.20000000298023224 },
     { layer = "vrfw_card_skin_card", object = "vrfw_view_card", count = 1 },
     { layer = "vrfw_card_skin_text", object = "save01_02_list_item", count = 13, align = [1, 8], scale = 0.20000000298023224 },
     { layer = "mainmenu90_01_header" },
@@ -71,12 +75,13 @@ group_base = [
     { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
     { layer = "vrfw_card_skin_row", flags = [0, 0, 0, 0, 1, 0] },
     { layer = "vrfw_card_skin_part", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_card_skin_icon", flags = [0, 0, 0, 0, 1, 0] },
     { layer = "vrfw_card_skin_card", flags = [0, 0, 0, 0, 1, 0] },
     { layer = "vrfw_card_skin_text", flags = [0, 0, 0, 0, 1, 0] },
 ]
 group = [
     { group = "common", slice = [0, 3] },
-    { group = "vrfw_card_skin_menu", flags = [1], slice = [3, 10] },
+    { group = "vrfw_card_skin_menu", flags = [1], slice = [3, 11] },
 ]
 focus_group = [
     { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },

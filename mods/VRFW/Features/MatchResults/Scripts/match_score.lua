@@ -1,4 +1,12 @@
 
+-- The score of the match under way, read after it ends (VRFW.match_rank.last): written at once, since a friendly that
+-- returns to the title loads the slot from its file, which drops the mod data the game has not saved.
+local function keep(f, a)
+  VRFW.save.set("mr_last_for", f)
+  VRFW.save.set("mr_last_against", a)
+  VRFW.save.commit("mr_last_for", "mr_last_against")
+end
+
 local function store(m)
   if m == nil or m.score == nil or m.user_team == nil then
     return
@@ -11,28 +19,11 @@ local function store(m)
   if m.user_team == 1 then
     f, a = s1, s0
   end
-  VRFW.save.set("mr_last_for", f)
-  VRFW.save.set("mr_last_against", a)
+  keep(f, a)
 end
 
 VRFW.on("match:start", function(ev)
-  VRFW.save.set("mr_last_for", 0)
-  VRFW.save.set("mr_last_against", 0)
-  VRFW.save.set("mr_last_won", nil)
-  VRFW.save.set("mr_last_game", nil)
-  VRFW.save.set("mr_last_difficulty", nil)
-end)
-
--- The finished match's verdict, game and difficulty row, for the menus that record a won match's rank once they open
--- again (VRFW.free_match_rank).
-VRFW.on("script:signal:VRFW.match_result", function()
-  local r = VRFW.match.results.last()
-  if type(r) ~= "table" then
-    return
-  end
-  VRFW.save.set("mr_last_won", r.won == true)
-  VRFW.save.set("mr_last_game", r.game)
-  VRFW.save.set("mr_last_difficulty", r.difficulty)
+  keep(0, 0)
 end)
 
 VRFW.on("match:goal", function(ev)

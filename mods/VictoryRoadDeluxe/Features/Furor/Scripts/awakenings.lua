@@ -1,6 +1,7 @@
 -- Furor > the awakenings on the furor gauge: each running awakening drains its team's gauge at a share of the phase's drain,
 -- the team's furor phase ends the awakenings of that team, and a save by a keeper who runs the save awakening adds furor (match-resource.md §7c; the start gate and cost are data in
--- gauge.toml [add.form], the refusal during the phase is Furor/awakenings.toml).
+-- gauge.toml [add.form], the refusal during the phase is Furor/awakenings.toml; the awakenings' own effects hold with Furor
+-- on or off: Spirit/Rules/Behaviours/awakening_effects.toml).
 
 local GAUGE = "VictoryRoadDeluxe.furor_gauge"
 local PREFIX = "match:resource:" .. GAUGE .. ":"

@@ -107,7 +107,8 @@ local function base_total(base)
 end
 
 --- The free points (the Freedom) of card `card` at `level`: his own freedom on the stat curve; a card without own stats
---- takes the [config.training.freedom] fit of his position code `pos` on his untrained values `base`.
+--- or whose freedom is 0 or not declared takes the [config.training.freedom] fit of his position code `pos` on his
+--- untrained values `base`.
 function M.free_points(rules, card, level, pos, base)
   local own = Stats.freedom(card, level)
   if own then return own end

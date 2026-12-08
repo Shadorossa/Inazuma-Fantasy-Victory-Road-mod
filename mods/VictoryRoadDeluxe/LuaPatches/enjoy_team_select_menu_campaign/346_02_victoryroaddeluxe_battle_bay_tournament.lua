@@ -685,14 +685,16 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
   return answer
 end
 
--- Sends the difficulty to the tournament, then closes the grid.
+-- Sends the difficulty and the grid's settings (graft victoryroaddeluxe_battle_bay_draft, run_settings.lua) to the
+-- tournament, then closes the grid.
 function VictoryRoadDeluxe.battle_bay_tournament_grid_start()
   local idx = 0
   local okd, d = pcall(GetSelectDifficultyIdx)
   if okd and type(d) == "number" then
     idx = d
   end
-  local r = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.START, idx + 1)
+  local r = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.START, idx + 1,
+    VictoryRoadDeluxe.battle_bay_run_settings.text)
   VictoryRoadDeluxe.battle_bay_tournament_log("start: difficulty", idx + 1, type(r) == "table" and tostring(r.ok) or "busy")
   if type(r) == "table" and r.ok == false and not r.waiting then
     VictoryRoadDeluxe.battle_bay_tournament_grid_fail("start refused: " .. tostring(r.why))

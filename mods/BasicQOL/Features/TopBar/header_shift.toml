@@ -50,3 +50,18 @@ stem = "soccer_vs_cpu_list_menu"
 dy = "header_shift.dy"
 layers = ["cmn06_01_list_tab_attach", "mainmenu90_34_cpu_team_formation"]
 lists = [{ layer = "team05_03_soccer_cpu_opponent_list", node = "team05_03_output" }]
+
+# Name plates («Placas», user_name_plate_menu, from the team dock): the Z / C tab bar and both lists move up by their
+# own height, header_shift.name_plates_dy: the list layout starts at y 153 (the retail header plus the screen's own
+# band), not at the hubs' 122. The lists move by their root node, which carries the plate name preview (attached to
+# the list's _atc_choice_name_plate01), the dark band, the scissor and the scroll bar; the grid takes the freed height
+# as one more row (Features/TopBar/name_plates_list.toml). The background and the footer stay.
+[[add]]
+id = "name_plates"
+stem = "user_name_plate_menu"
+dy = "header_shift.name_plates_dy"
+layers = ["cmn06_02_list_tab_attach"]
+lists = [
+    { layer = "team09_01_user_name_plate_list", node = "team09_01_output" },
+    { layer = "team09_01_user_title_list", node = "team09_01_output" },
+]

@@ -71,6 +71,59 @@ if VRFW.face_icon == nil then
     return nil, "no character"
   end
 
+  -- The fixed role of `who` drawn outside a live team (no handle): its card's ({ card = id }, or a number that is a
+  -- card id), else its character's main card's (VRFW.character main_card: the first of its cards) - "coach",
+  -- "manager" or false (a player). Static data: kept per card / character for the session.
+  local roles = {}
+  local function card_role(card)
+    local c = card ~= nil and card ~= 0 and VRFW.character.card(card) or nil
+    if c == nil then
+      return nil
+    end
+    return (c.coach and "coach") or (c.manager and "manager") or false
+  end
+  local function fixed_role(who)
+    if VRFW.character == nil or (type(who) == "table" and type(who.handle) == "number" and who.handle ~= 0) then
+      return false
+    end
+    local card, chara
+    if type(who) == "number" then
+      card, chara = who, who
+    elseif type(who) == "table" then
+      card, chara = who.card, who.chara
+    end
+    local k = tostring(card) .. ":" .. tostring(chara)
+    if roles[k] == nil then
+      local role = card_role(card)
+      if role == nil and type(chara) == "number" and chara ~= 0 then
+        local ch = VRFW.character.character(chara)
+        role = ch ~= nil and card_role(ch.main_card) or nil
+      end
+      roles[k] = role or false
+    end
+    return roles[k]
+  end
+
+  -- `opts` with the fixed role of `who` (docs/framework/card-look.md «Fixed roles»): a coach or manager card drawn outside a
+  -- live team shows its role's outfit, not a team's kit. A caller's own role (opts.coach / opts.manager set, even
+  -- false) or an art face is kept as given.
+  local function with_role(who, opts)
+    if opts ~= nil and (opts.art ~= nil or opts.coach ~= nil or opts.manager ~= nil) then
+      return opts
+    end
+    local role = fixed_role(who)
+    if not role then
+      return opts
+    end
+    local o = {}
+    for k, v in pairs(opts or {}) do
+      o[k] = v
+    end
+    o.kit, o.keeper, o.use_args = nil, nil, nil
+    o.coach, o.manager = role == "coach", role == "manager"
+    return o
+  end
+
   local function fail(k, layer, idx, mesh, key, why, look)
     VRFW.host.menu_command(F.MESH_VISIBLE, layer, mesh, false, idx)
     local s = F.shown[k]
@@ -111,8 +164,9 @@ if VRFW.face_icon == nil then
     return true
   end
 
-  --- VRFW.face_icon.request(layer, idx, who, mesh, slot[, opts]): starts loading the face of `who`. Returns false when there is no face. Call only from OnInit, Step or another callback.
+  --- VRFW.face_icon.request(layer, idx, who, mesh, slot[, opts]): starts loading the face of `who` (a card or character drawn without a handle shows its fixed role, unless opts.coach / opts.manager say otherwise). Returns false when there is no face. Call only from OnInit, Step or another callback.
   function F.request(layer, idx, who, mesh, slot, opts)
+    opts = with_role(who, opts)
     local key, _, handle, kind = key_of(who)
     if key == nil then
       VRFW.host.menu_command(F.RESET, layer, idx, slot)
@@ -148,8 +202,9 @@ if VRFW.face_icon == nil then
     return state == "drawn" and "drawn" or "loading"
   end
 
-  --- VRFW.face_icon.face(layer, idx, who, mesh, slot[, opts]): paints the face of `who` (opts.art: an aura art type) on its instance: now when it is set up, else at its setup, and again at every later setup. Returns "drawn", "loading" (the instance is not set up yet) or the failure. Call only from OnInit, Step or another callback.
+  --- VRFW.face_icon.face(layer, idx, who, mesh, slot[, opts]): paints the face of `who` (opts.art: an aura art type; without a handle and without opts.coach / opts.manager, its fixed role) on its instance: now when it is set up, else at its setup, and again at every later setup. Returns "drawn", "loading" (the instance is not set up yet) or the failure. Call only from OnInit, Step or another callback.
   function F.face(layer, idx, who, mesh, slot, opts)
+    opts = with_role(who, opts)
     local k = layer .. ":" .. idx .. ":" .. mesh
     local key, why, handle, kind = key_of(who)
     if key == nil then

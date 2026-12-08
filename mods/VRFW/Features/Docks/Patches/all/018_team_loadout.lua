@@ -12,6 +12,7 @@ if VRFW.team_loadout == nil then
     ACTIVATE = VRFW.commands.VRFW_TEAM_LOADOUT_ACTIVATE,
     GET = VRFW.commands.VRFW_TEAM_LOADOUT_GET,
     PUT = VRFW.commands.VRFW_TEAM_LOADOUT_PUT,
+    PUT_RECORDS = VRFW.commands.VRFW_TEAM_LOADOUT_PUT_RECORDS,
     DROP = VRFW.commands.VRFW_TEAM_LOADOUT_DROP,
     RELEASE = VRFW.commands.VRFW_TEAM_LOADOUT_RELEASE,
     SHOW = VRFW.commands.VRFW_TEAM_LOADOUT_SHOW,
@@ -80,7 +81,8 @@ if VRFW.team_loadout == nil then
   --- what a player carries once he left the active team for none of the new one. An online mod's team payload fields take the same shape.
   --- spec.apply answers TL.BLOCKED when a part was refused because another player holds it (an item, a move copy).
   --- spec.begin() / spec.finish() (optional) run once around every switch that writes a player (a batch: one read cache,
-  --- one refresh).
+  --- one refresh). spec.collect_many(members, team) (optional) gives the values of several players at once,
+  --- { [handle] = value } (TL.records_of: a whole team's records in one go).
   function TL.field(key, spec)
     if type(key) ~= "string" or not key:find(".", 1, true) or type(spec) ~= "table" then
       return false, "a field needs a key <Mod>.<name> and a spec table"
@@ -91,13 +93,13 @@ if VRFW.team_loadout == nil then
     if spec.default ~= nil and type(spec.default) ~= "function" then
       return false, "a field's default must be a function"
     end
-    for _, name in ipairs({ "leave", "begin", "finish" }) do
+    for _, name in ipairs({ "leave", "begin", "finish", "collect_many" }) do
       if spec[name] ~= nil and type(spec[name]) ~= "function" then
         return false, "a field's " .. name .. " must be a function"
       end
     end
     TL.fields[key] = { collect = spec.collect, apply = spec.apply, default = spec.default, leave = spec.leave,
-      begin = spec.begin, finish = spec.finish }
+      begin = spec.begin, finish = spec.finish, collect_many = spec.collect_many }
     return true
   end
 
@@ -201,6 +203,59 @@ if VRFW.team_loadout == nil then
       end
     end
     return #lines > 0 and table.concat(lines, "\n") or nil
+  end
+
+  -- Field `key`'s values of players `handles` in team `team`, { [handle] = value }: its collect_many once when it has
+  -- one, else its collect per player.
+  local function field_values(key, handles, team)
+    local f, values = TL.fields[key], {}
+    if f.collect_many ~= nil then
+      local members = {}
+      for i, h in ipairs(handles) do
+        members[i] = { handle = h }
+      end
+      local ok, many = pcall(f.collect_many, members, team)
+      if ok and type(many) == "table" then
+        return many
+      end
+      log("field", key, "collect_many failed:", tostring(many))
+      return values
+    end
+    for _, h in ipairs(handles) do
+      local ok, v = pcall(f.collect, { handle = h }, team)
+      if not ok then
+        log("field", key, "collect failed for", hex(h), tostring(v))
+      else
+        values[h] = v
+      end
+    end
+    return values
+  end
+
+  --- Internal: The records of players `handles` (TL.collect of each), { [handle] = record }; a field with collect_many
+  --- reads them all in one call.
+  function TL.collect_all(handles, team)
+    local lines = {}
+    for _, key in ipairs(field_keys()) do
+      local values = field_values(key, handles, team)
+      for _, h in ipairs(handles) do
+        local v = values[h]
+        if v ~= nil then
+          local text = tostring(v)
+          if text:find("\n", 1, true) then
+            log("field", key, "value of", hex(h), "has a line break: left out")
+          else
+            lines[h] = lines[h] or {}
+            lines[h][#lines[h] + 1] = key .. "=" .. text
+          end
+        end
+      end
+    end
+    local out = {}
+    for h, list in pairs(lines) do
+      out[h] = table.concat(list, "\n")
+    end
+    return out
   end
 
   local function parse(record)
@@ -778,6 +833,17 @@ if VRFW.team_loadout == nil then
     return type(n) == "number" and n > 0
   end
 
+  --- Advanced: Puts every record of `records` ({ [charaStHdl] = record text }, as TL.records_of gives them) under team
+  --- `key` (team slot appearance 1 of each card, a record it already has there replaced), the store written once;
+  --- answers how many it keeps.
+  function TL.keep_all(key, records)
+    if type(key) ~= "string" or type(records) ~= "table" or next(records) == nil or state() == nil then
+      return 0
+    end
+    local n = call(C.PUT_RECORDS, key, TL.pack(records))
+    return type(n) == "number" and n or 0
+  end
+
   --- Advanced: The build slot (a set or an extra build) team slot (player `handle`, appearance `k`) plays in team `key`
   --- ("" or nil = the active team); nil when it names none yet.
   function TL.build_ref(key, handle, k)
@@ -1173,11 +1239,20 @@ if VRFW.team_loadout == nil then
     if key == nil or members == nil or st == nil then
       return out
     end
-    local wear = worn_by(st)
+    local wear, live = worn_by(st), {}
     for _, h in ipairs(members) do
-      local live = wear[h] ~= nil and wear[h].key == key
-      local record = live and TL.collect(h, { key = key, set = set }) or call(C.GET, key, h)
-      if type(record) == "string" and record ~= "" then
+      if wear[h] ~= nil and wear[h].key == key then
+        live[#live + 1] = h
+      else
+        local record = call(C.GET, key, h)
+        if type(record) == "string" and record ~= "" then
+          out[h] = record
+        end
+      end
+    end
+    -- the players who wear this team's build now: their current values, every field read once for all of them
+    for h, record in pairs(TL.collect_all(live, { key = key, set = set })) do
+      if record ~= "" then
         out[h] = record
       end
     end

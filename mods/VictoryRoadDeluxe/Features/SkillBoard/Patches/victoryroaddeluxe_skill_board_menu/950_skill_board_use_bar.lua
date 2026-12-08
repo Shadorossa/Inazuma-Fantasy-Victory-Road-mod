@@ -5,6 +5,13 @@
 -- victoryroaddeluxe_skill_board_use_bar and victoryroaddeluxe_skill_board_use_label of Features/SkillBoard/Menus/menu.toml;
 -- the text is Features/SkillBoard/Texts/hissatsu_levels.toml. The layers open and close with the screen (default group
 -- flags) and stay hidden until a move detail shows them (VRFW.paint.hidden / show, docs/framework/paint.md §5).
+-- On the bar's row, left of its use count (owner 2026-12-08, approved mockup: never over the AT number), the move's
+-- recast at this player's grade («● 90 s  12 ━━━━ 30»; owner 2026-12-08: «en el menú del jugador con nivel del
+-- jugador»): the game's green clock glyph and the seconds in the «TENSIÓN» label's own orange (255 135 0), from
+-- CMND_VICTORYROADDELUXE_MOVE_RECAST(move, chara) (the base recast plus the grades' recast growth), right-aligned
+-- left of the leftmost thing the row draws (the grade mark, else the count, else the bar) and centred on the row's
+-- line; nothing for a move without a recast. A move with a recast but no levels (no bar) gets it at the same place.
+-- Two more instances of the label layer; it shows for any move, levels or not.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.skill_board_use_bar = VictoryRoadDeluxe.skill_board_use_bar or {}
 do
@@ -15,6 +22,7 @@ do
   local menu, command = VRFW.host.menu_command, VRFW.host.command
   local COMMAND = {
     USES = VRFW.commands.VICTORYROADDELUXE_HISSATSU_USES,               -- (chara, move) -> uses, grade, uses of the next grade (0 = none)
+    RECAST = VRFW.commands.VICTORYROADDELUXE_MOVE_RECAST,               -- (move, chara) -> recast in seconds at his grade, 0 = none
     GRADE_COLOR = VRFW.commands.VICTORYROADDELUXE_HISSATSU_GRADE_COLOR, -- (grade) -> r, g, b 0..255
     MOVE_INFO = VRFW.commands.GET_SOCCER_SKILL_INFO,                    -- (move, field) -> known, value
     EXIST = VRFW.commands.IS_EXIST_LAYER,
@@ -46,8 +54,13 @@ do
   -- The screen's layers of the bar: the retail training gauge, stacked for the colour fade, and three text labels.
   local L_BAR, L_LABEL = crc("victoryroaddeluxe_skill_board_use_bar"), crc("victoryroaddeluxe_skill_board_use_label")
   local SEGMENTS = 8
-  local LABEL_MAX, LABEL_GRADE_NOW, LABEL_GRADE_NEXT = 0, 1, 2
-  local INSTANCES = {[L_BAR] = SEGMENTS, [L_LABEL] = 3}
+  local LABEL_MAX, LABEL_GRADE_NOW, LABEL_GRADE_NEXT, LABEL_CLOCK, LABEL_RECAST = 0, 1, 2, 3, 4
+  local INSTANCES = {[L_BAR] = SEGMENTS, [L_LABEL] = 5}
+  -- The recast row: the clock glyph, the seconds' text ({1} = the seconds), their colour (0xRRGGBB, the «TENSIÓN»
+  -- label's orange), the gaps (window units) between the row's leftmost part and the seconds (20: the approved mockup's
+  -- gap to a one-digit count) and between seconds and glyph.
+  local RECAST = {ICON = "[$gaiji_vroad_time02]", UNIT = crc("VictoryRoadDeluxe.MoveCooldownSeconds"), COLOUR = 0xFF8700,
+    GAP = 20, ICON_GAP = 6}
   -- The retail training gauge (team13_16_beans_gauge): its nodes, its number primitives and its own sizes.
   local GAUGE = {
     BAR_NODE = crc("_pos_bar01"), FILL = crc("_beans_bar01"), TRACK = crc("_beans_bar_base01"),
@@ -62,7 +75,9 @@ do
   local LABEL = {NODE = crc("_text_cmd_back01"), PLATES = {crc("_cmd_back_base01"), crc("_cmd_back_base01_add")},
     LEFT = -384, MIDDLE_Y = 144, SCALE = 0.6, UNIT_PX = 20}
   -- The bar's row under the tension row, in the window's units: the bar, the numbers at its ends, the grade marks beyond.
-  local ROW = {PITCH = 40, BAR_WIDTH = 160, BAR_HEIGHT = 20, GAP = 10, NUMBER_WIDTH = 48, DIGIT_HEIGHT = 24}
+  -- NUMBER_WIDTH holds three digits of DIGIT_WIDTH each (a «2» measured 16.4 units wide on the owner's 2026-12-08 shot).
+  local ROW = {PITCH = 40, BAR_WIDTH = 160, BAR_HEIGHT = 20, GAP = 10, NUMBER_WIDTH = 48, NUMBER_DIGITS = 3, DIGIT_HEIGHT = 24}
+  ROW.DIGIT_WIDTH = ROW.NUMBER_WIDTH / ROW.NUMBER_DIGITS
   local MAX_TEXT = crc("VictoryRoadDeluxe.HissatsuUseBarMax")
   local WHITE = {1, 1, 1}
 
@@ -157,10 +172,11 @@ do
     return {from[1] + (to[1] - from[1]) * share, from[2] + (to[2] - from[2]) * share, from[3] + (to[3] - from[3]) * share}
   end
 
-  -- Label `instance` with `text` anchored at x ("left", "right" or "centre"), centred on the line `middle_y`.
+  -- Label `instance` with `text` anchored at x ("left", "right" or "centre"), centred on the line `middle_y`; answers
+  -- the text's left edge (x for an empty text, which draws nothing).
   local function draw_label(instance, text, x, middle_y, unit, align, priority)
     if text == "" then
-      return
+      return x
     end
     local scale = unit * LABEL.SCALE
     for _, plate in ipairs(LABEL.PLATES) do
@@ -181,6 +197,7 @@ do
     menu(COMMAND.SCALE, L_LABEL, scale, scale, 1, instance)
     menu(COMMAND.POSITION, L_LABEL, left - LABEL.LEFT * scale, middle_y - LABEL.MIDDLE_Y * scale, 0, instance)
     VRFW.paint.show(L_LABEL, instance, true)
+    return left
   end
 
   -- Gauge `instance` on the row, filled to `rate` in colour `rgb`; instance 0 also draws the track and the two numbers.
@@ -228,24 +245,9 @@ do
     return {x = x, middle_y = y - (TENSION.SQUARE_HEIGHT / 2 + ROW.PITCH) * unit, unit = unit, priority = priority}
   end
 
-  -- Draws the wanted move's bar under the tension row of the screen's move detail window once every instance of the
-  -- bar's layers is set up; answers whether it is shown.
-  local function draw()
-    hide_all()
-    local want = UseBar.want
-    if want == nil or not all_ready() then
-      return false
-    end
-    local screen, move = want.screen, want.move
-    local detail = screen.detail_layer()
-    if not exists(detail) then
-      return false
-    end
-    local uses, grade, next_at = UseBar.progress(screen.chara(), move)
-    local place = uses ~= nil and row_place(detail) or nil
-    if place == nil then
-      return false
-    end
+  -- The use bar of `move` on row `place` (uses, grade, uses of the next grade from UseBar.progress); answers the
+  -- screen x where the row's left parts begin: the current grade's mark, else the use count, else the bar.
+  local function draw_bar(place, move, uses, grade, next_at)
     local function above(steps)
       return place.priority > 0 and place.priority + steps or 0
     end
@@ -264,13 +266,58 @@ do
     if at_max then
       draw_label(LABEL_MAX, VRFW.host.text(MAX_TEXT), place.x + ROW.BAR_WIDTH / 2 * place.unit, place.middle_y,
         place.unit, "centre", label_priority)
-    else
-      local edge = (ROW.GAP * 2 + ROW.NUMBER_WIDTH) * place.unit
-      draw_label(LABEL_GRADE_NOW, grade_mark(move, grade), place.x - edge, place.middle_y, place.unit, "right", label_priority)
-      draw_label(LABEL_GRADE_NEXT, grade_mark(move, grade + 1), place.x + ROW.BAR_WIDTH * place.unit + edge, place.middle_y,
-        place.unit, "left", label_priority)
+      return place.x
     end
-    return true
+    local edge = (ROW.GAP * 2 + ROW.NUMBER_WIDTH) * place.unit
+    draw_label(LABEL_GRADE_NEXT, grade_mark(move, grade + 1), place.x + ROW.BAR_WIDTH * place.unit + edge, place.middle_y,
+      place.unit, "left", label_priority)
+    local mark = grade_mark(move, grade)
+    if mark ~= "" then
+      return draw_label(LABEL_GRADE_NOW, mark, place.x - edge, place.middle_y, place.unit, "right", label_priority)
+    end
+    -- the count is right-aligned ROW.GAP left of the bar, DIGIT_WIDTH per digit
+    return place.x - (ROW.GAP + #tostring(math.floor(uses)) * ROW.DIGIT_WIDTH) * place.unit
+  end
+
+  -- The recast of `move` for `chara` on row `place`: its seconds right-aligned RECAST.GAP units left of screen x
+  -- `right` and the glyph left of them, both centred on the row's line; nothing for a move without a recast.
+  local function draw_recast(place, chara, move, right)
+    local seconds = (chara or 0) ~= 0 and tonumber((command(COMMAND.RECAST, move, chara))) or 0
+    if seconds <= 0 then
+      return
+    end
+    local priority = place.priority > 0 and place.priority + SEGMENTS + 1 or 0
+    local shown = string.format("%g", math.floor(seconds * 10 + 0.5) / 10)
+    local text = VRFW.text_fold.fill_template(VRFW.host.text(RECAST.UNIT), shown)
+    local left = draw_label(LABEL_RECAST, text, right - RECAST.GAP * place.unit, place.middle_y, place.unit, "right",
+      priority)
+    menu(VRFW.commands.TEXT_COLOUR, L_LABEL, LABEL_RECAST, LABEL.NODE, true, VRFW.text_colour(RECAST.COLOUR))
+    draw_label(LABEL_CLOCK, RECAST.ICON, left - RECAST.ICON_GAP * place.unit, place.middle_y, place.unit, "right",
+      priority)
+  end
+
+  -- Draws the wanted move's bar and its recast on the row under the tension row of the screen's move detail window
+  -- once every instance of the bar's layers is set up; answers whether the bar is shown.
+  local function draw()
+    hide_all()
+    local want = UseBar.want
+    if want == nil or not all_ready() then
+      return false
+    end
+    local screen, move = want.screen, want.move
+    local detail = screen.detail_layer()
+    if not exists(detail) then
+      return false
+    end
+    local place = row_place(detail)
+    if place == nil then
+      return false
+    end
+    local chara = screen.chara()
+    local uses, grade, next_at = UseBar.progress(chara, move)
+    local left = uses ~= nil and draw_bar(place, move, uses, grade, next_at) or place.x
+    draw_recast(place, chara, move, left)
+    return uses ~= nil
   end
 
   --- Shows the bar of `move` under the tension row of `screen`'s move detail window: now when the bar's layers are set

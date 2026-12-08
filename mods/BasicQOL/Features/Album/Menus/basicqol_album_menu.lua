@@ -218,12 +218,9 @@ local function RowKit(r)
   return kit or nil
 end
 
--- The look of a row's mini-face: a coach or manager card (the game's staff flags, row field 14) in the staff outfit,
--- as the game draws its own staff faces; a player in his team kit.
+-- The look of a row's mini-face: a player in his team kit; a coach or manager card gets its role's outfit from
+-- VRFW.face_icon's fixed roles (the row's card, docs/framework/card-look.md «Fixed roles»).
 local function FaceLook(r)
-  if r.staff ~= nil then
-    return { coach = r.staff == "coach", manager = r.staff == "manager" }
-  end
   return RowKit(r) or { use_args = true }
 end
 
@@ -257,7 +254,7 @@ local function FacePut(i, r, cx, cy)
   end
   if new or F.spot[i] ~= spot then
     F.spot[i] = spot
-    VRFW.face_icon.card(L.FACE, i, r.base, cx, cy, P.face, FaceLook(r))
+    VRFW.face_icon.card(L.FACE, i, { chara = r.base, card = r.param }, cx, cy, P.face, FaceLook(r))
   end
   Kit.set(L.FACE, i, "vis", C.VISIBLE, L.FACE, i, true)
 end
@@ -553,14 +550,18 @@ end
 
 -- One frame of the save's Chronicle and story wins, after the opening: asks VRFW.team_beaten about the next teams
 -- CMND_BASICQOL_ALBUM_TEAMS gives (at most the opening's teams_per_frame) and hands every answer, "team:chronicle:story"
--- (1 / 0), to CMND_BASICQOL_ALBUM_WINS. While the script's team index is still being built the walk waits for it. True
+-- (1 / 0), to CMND_BASICQOL_ALBUM_WINS. While the script's team index is still being built the walk waits for the menu
+-- feed BasicQOL.album_team_index (S.wins.waiting, cleared by OnTeamIndex) and asks nothing meanwhile. True
 -- once the walk ended having revealed someone, or when the opening was read before the index (its rows held by no team
 -- were shown locked): the page is read again then.
 local function WinsStep()
   local w = S.wins
-  if w == nil or w.done or not S.ok then return false end
+  if w == nil or w.done or w.waiting or not S.ok then return false end
   local answer = VRFW.host.command(CMD.TEAMS, S.data.teams_per_frame)
-  if type(answer) == "table" and answer.building then return false end
+  if type(answer) == "table" and answer.building then
+    w.waiting = true
+    return false
+  end
   if type(answer) == "table" and answer.reread then w.reread = true end
   local teams = type(answer) == "table" and answer.teams or nil
   if type(teams) ~= "table" or #teams == 0 then
@@ -576,6 +577,11 @@ local function WinsStep()
   end
   w.added = w.added + (tonumber((VRFW.host.command(CMD.WINS, table.concat(out, ",")))) or 0)
   return false
+end
+
+-- The script's team index is built (the menu feed's delivery): a walk that waited for it goes on.
+local function OnTeamIndex()
+  if S.wins ~= nil then S.wins.waiting = false end
 end
 
 -- «Equipo»: page S.page of the selected series' teams as rows (crest and name, one team a row, the players' row list);
@@ -646,7 +652,9 @@ local function Load()
     Log("no album data", tostring(t))
     return
   end
-  Log("page opened:", t.total, "player(s),", t.owned, "in the club")
+  -- the album action A runs (none: no action row is on, e.g. BasicQOL.album_recruit off, or online / a mode's slot)
+  local action = VRFW.album.action("Run", "function")
+  Log("page opened:", t.total, "player(s),", t.owned, "in the club, action", action ~= nil and tostring(action.id) or "none")
   if S.filter_spec ~= nil then FilterApply() end
   BuildTeamBar()
 end
@@ -1475,11 +1483,15 @@ Accept = function(by_pointer)
     return
   end
   if r.lock then
+    Log("locked row: where to get him", r.base)
     SourcesOpen()
     return
   end
   local a = VRFW.album.action("Run", "function")
-  if a == nil then return end
+  if a == nil then
+    Log("A: no album action on", r.param)
+    return
+  end
   if not r.owned and not r.buyable then
     NotBuyable(r)
     return
@@ -1620,7 +1632,12 @@ function OnInit()
   end
   S.crests, S.first_page, S.kits = { [L.CREST] = {}, [L.FW_CREST] = {} }, true, {}
   S.sources = nil
-  S.wins = { added = 0, done = false }
+  S.wins = { added = 0, done = false, waiting = false }
+  local heard, why = VRFW.menu_event.on("VRFW.feed:BasicQOL.album_team_index", 0, "BasicQOL.album_team_index@" .. tostring(S),
+    OnTeamIndex)
+  if not heard and why ~= VRFW.menu_event.LATER then
+    Log("team index feed not subscribed: a walk that waits for the index stays waiting")
+  end
   Load()
   Page.reports_up("basicqol_album_menu")   -- last: a page that never says it is up is closed by the Caseta
 end

@@ -81,7 +81,8 @@ name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_INFO"
 handler = "VictoryRoadDeluxe.BattleBayDraftInfo"
 needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
 
-# (row, -1 = read; direction) -> ok, scouts, gender, random moves (1 = on), whether the filtered pool fills a draft, its size
+# (row, -1 = read; direction) -> ok, scouts, gender, random moves (1 = on; on while chaos is), chaos mode (1 = on), whether
+# the filtered pool fills a draft, its size
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FILTERS"
 handler = "VictoryRoadDeluxe.BattleBayDraftFilters"
@@ -99,7 +100,8 @@ name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SLOTS"
 handler = "VictoryRoadDeluxe.BattleBayDraftSlots"
 needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
 
-# (place) -> ok, slot, position, x, y, pick or 0, placeholder (one place per call: the answers are capped)
+# (place) -> ok, slot, position, x, y, pick or 0, placeholder, role label text ids left / right ([config.draft.roles], 0 =
+# none) (one place per call: the answers are capped)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SLOT"
 handler = "VictoryRoadDeluxe.BattleBayDraftSlot"
@@ -158,7 +160,8 @@ handler = "VictoryRoadDeluxe.BattleBayDraftFormationPlace"
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_PACK"
 handler = "VictoryRoadDeluxe.BattleBayDraftPack"
 
-# -> ok, the layout of the kit unit and the tactic plates left of the pitch ([config.draft.side])
+# (part 0 / 1) -> ok, that part of the left panel's layout ([config.draft.side]: 0 kit unit and tactic plates, 1 panel,
+# headers, bands, staff headers, pitch labels)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SIDE"
 handler = "VictoryRoadDeluxe.BattleBayDraftSide"

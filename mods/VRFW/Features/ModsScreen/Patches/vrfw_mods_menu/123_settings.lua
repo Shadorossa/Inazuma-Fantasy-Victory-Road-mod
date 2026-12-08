@@ -13,16 +13,18 @@ RV.OPT = {ROWS = Crc("CMND_VRFW_OPTION_ROWS"), ROW = Crc("CMND_VRFW_OPTION_ROW")
           SET = Crc("CMND_VRFW_OPTION_SET"), STEP = Crc("CMND_VRFW_OPTION_STEP"), TEXT = Crc("CMND_VRFW_OPTION_TEXT"),
           CONFIRM = Crc("CMND_VRFW_OPTION_CONFIRM")}
 
--- every row of the settings registry, read once per RV.cache (emptied by OpenDetails)
+-- every row of the settings registry the Mods screen lists in the game's language (not a retail-tab row, not a row
+-- whose game_languages leave this language out), read once per RV.cache (emptied by OpenDetails)
 function RV.option_rows()
   local all = RV.cache.option_rows
   if all ~= nil then
     return all
   end
   all = {}
-  for i = 1, Int(Call(RV.OPT.ROWS)) do
+  local lang = Screen.lang() or Call(C.LANG) or 1
+  for i = 1, Int(Call(RV.OPT.ROWS, lang)) do
     local k, kind, storage, label, fallback, get, set, _gated, _fixed, parent, help, help_fb, category, default, restart, started_with,
-      declared_by, action = Call(RV.OPT.ROW, i)
+      declared_by, action, original = Call(RV.OPT.ROW, i, lang)
     -- a row with an action (a button of the settings menu, e.g. the walk's way back) is no setting of the mod's page
     if type(k) == "string" and not (type(action) == "string" and action ~= "") then
       all[#all + 1] = {key = k, kind = Str(kind), storage = Str(storage), label = Int(label), fallback = Str(fallback),
@@ -30,7 +32,7 @@ function RV.option_rows()
                        default = type(default) == "number" and default or nil, restart = restart == true,
                        parent = type(parent) == "string" and parent or nil,
                        started_with = type(started_with) == "number" and started_with or nil, mod = Str(declared_by),
-                       seq = i}
+                       original = type(original) == "number" and original or nil, seq = i}
     end
   end
   RV.cache.option_rows = all
@@ -173,6 +175,9 @@ function RV.value(r)
   if r.module ~= nil then
     return r.module.enabled and 1 or 0, true      -- A module mod: on = switched on.
   end
+  if r.action ~= nil then
+    return nil, true                              -- The profile button: no value, always usable.
+  end
   if r.kind == "lua" or r.storage == "lua" then
     return nil, false
   end
@@ -276,6 +281,93 @@ function RV.restore_mod(m)
     end
     Log("settings", m.id, "defaults", #changed)
   end
+  Draw()
+end
+
+-- The rows of the section row `r` is in among `rows` (the same section bar: its category, and its module group on a
+-- mod's page), the profile button left out.
+function RV.section_rows(rows, r)
+  local out = {}
+  for _, o in ipairs(rows) do
+    if o.action == nil and o.module == nil and o.category == r.category and o.group == r.group then
+      out[#out + 1] = o
+    end
+  end
+  return out
+end
+
+-- L3 on the settings (a page's "Settings" view or the Settings tab): after a yes, every changed setting of the focused
+-- row's section goes back to its default value.
+function RV.restore_section(m)
+  local rows = RV.set_rows(m)
+  local r = rows[RV.set_state().srow or 1]
+  local changed = {}
+  if r ~= nil and r.action == nil and r.module == nil then
+    for _, o in ipairs(RV.section_rows(rows, r)) do
+      local v, live = RV.value(o)
+      if live and (RV.row_state(o, v)) then
+        changed[#changed + 1] = o
+      end
+    end
+  end
+  if #changed == 0 then
+    funcLuaCommand(C.SE, SE_NG)
+    return
+  end
+  local section = r.category ~= 0 and RV.text_of(r.category, "") or ""
+  if section == "" then
+    section = r.group ~= nil and RV.group_name(r.group) or (m.name ~= "" and m.name or m.id)
+  end
+  if Ask(T("set_reset_section_ask", #changed, section)) then
+    for _, o in ipairs(changed) do
+      RV.store(o, o.default)
+    end
+    Log("settings", "section", section, "defaults", #changed)
+  end
+  Draw()
+end
+
+-- The sections the profile button sets ([config.mods_screen.profile] sections: text keys of section names), as the
+-- unsigned text ids of RV.by_section; read once (the framework's config does not change while the game runs).
+function RV.profile_sections()
+  local of = RV.PROFILE_SECTIONS
+  if of == nil then
+    of = {}
+    local keys = table.pack(Call(VRFW.commands.VRFW_CONFIG_GET, BASE, "mods_screen.profile.sections"))
+    for i = 1, keys.n do
+      if type(keys[i]) == "string" then
+        of[VRFW.ids.unsigned(Crc(keys[i]))] = true
+      end
+    end
+    if next(of) == nil then
+      Log("settings: [config.mods_screen.profile] sections missing: the profile button sets nothing")
+    end
+    RV.PROFILE_SECTIONS = of
+  end
+  return of
+end
+
+-- A on the profile button: «Original del juego» puts every row of the profile's sections that declares an `original`
+-- value at it, «Recomendado VRD» at its default; Back changes nothing.
+function RV.profile_flow(m)
+  local _, chosen = Ask(T("set_profile_ask"), {buttons = {TextIdKey("mods_menu.set_profile_original"),
+                                                          TextIdKey("mods_menu.set_profile_recommended")}})
+  if chosen ~= 0 and chosen ~= 1 then
+    Draw()
+    return
+  end
+  local sections, n = RV.profile_sections(), 0
+  for _, r in ipairs(RV.set_rows(m)) do
+    if r.original ~= nil and r.default ~= nil and sections[VRFW.ids.unsigned(r.category)] then
+      local want = chosen == 0 and r.original or r.default
+      local v, live = RV.value(r)
+      if live and v ~= nil and v ~= want and RV.store(r, want) then
+        n = n + 1
+      end
+    end
+  end
+  funcLuaCommand(C.SE, SE_MOVE)
+  Log("settings", "profile", chosen == 0 and "original" or "recommended", n)
   Draw()
 end
 
@@ -460,6 +552,11 @@ function RV.activate(m, n)
   end
   local p = RV.set_state()
   p.srow, p.szone = n, "rows"
+  if r.action == "profile" then
+    funcLuaCommand(C.SE, Screen.SE_OK)
+    StartCo(function() RV.profile_flow(m) end)
+    return
+  end
   if r.module == nil and r.kind == "colour" and select(2, RV.value(r)) then
     funcLuaCommand(C.SE, Screen.SE_OK)
     StartCo(function() RV.colour_flow(r) end)
@@ -586,21 +683,29 @@ function RV.help_title(r)
   return r.from ~= nil and (label .. "  ·  " .. RV.group_name(r.from)) or label
 end
 
--- a top bar (a module's, or a section's on a page of every mod's rows): its name and a thin line to the rows' end (one quad)
-function RV.draw_top_bar(style, name, x, y, w)
+-- a top bar (a module's, or a section's on a page of every mod's rows): its name and a thin line to the rows' end (one
+-- quad); `cont`: the bar repeated at the top of a column the section goes on in, its name with «(sigue)», fainter
+function RV.draw_top_bar(style, name, x, y, w, cont)
   local h = style.bar_h
+  if cont then
+    name = name .. " " .. T("set_continued")
+  end
   name = Cut(name, Fit(w - 60, 0.6))
-  Txt(style.l, "[CN]" .. name .. "[C]", x + 4, y + h / 2, 0.6)
+  Txt(style.l, (cont and "[CWG]" or "[CN]") .. name .. "[C]", x + 4, y + h / 2, 0.6)
   local lx = x + 18 + math.floor(Width(name, 0.6))
   if lx < x + w then
     Quad(style.q, SP("line"), lx, math.floor(y + h / 2), x + w - lx, 2)
   end
 end
 
--- a category's sub-header inside its mod: its name only, no plate, in the rows' label ink (the body under it is white)
-function RV.draw_category_bar(style, category, x, y, w)
+-- a category's sub-header inside its mod: its name only, no plate, in the rows' label ink (the body under it is white);
+-- `cont` as in RV.draw_top_bar
+function RV.draw_category_bar(style, category, x, y, w, cont)
   local name = RV.text_of(category, "")
-  Txt(style.l, "[CB]" .. Cut(name, Fit(w - 24, 0.58)) .. "[C]", x + 12, y + style.bar_h / 2, 0.58)
+  if cont then
+    name = name .. " " .. T("set_continued")
+  end
+  Txt(style.l, (cont and "[CWG]" or "[CB]") .. Cut(name, Fit(w - 24, 0.58)) .. "[C]", x + 12, y + style.bar_h / 2, 0.58)
 end
 
 -- The value box of a row (from x0, R.VALUE_W wide): the box, the picker arrows on the focused row, then a check box, a slider or the value's text.
@@ -617,6 +722,10 @@ function RV.draw_value(style, r, v, live, focused, x0, y, h)
   end
   local slider = count ~= nil and count >= R.GAUGE_MIN_VALUES
   Quad(style.q, SP("set_val" .. (slider and "_g" or "") .. (focused and "_sel" or "")), x0, y, R.VALUE_W, h, alpha)
+  if r.action ~= nil then
+    Txt(style.c, ink .. Cut(T("set_profile_pick"), Fit(R.VALUE_W - 30, R.VALUE_SCALE)) .. close, mid, cy, R.VALUE_SCALE)
+    return
+  end
   if r.module == nil and (r.kind == "lua" or r.storage == "lua") then
     Txt(style.c, ink .. Cut(T("set_lua"), Fit(R.VALUE_W - 30, R.NOTE_SCALE)) .. close, mid, cy, R.NOTE_SCALE)
     return
@@ -702,13 +811,13 @@ function RV.draw_row(style, r, x, y, w, h, focused)
   end
   local ink = focused and "" or (live and "[CB]" or "[CWG]")
   local close = ink ~= "" and "[C]" or ""
-  local changed = RV.row_state(r, v)
-  -- the mark column right before the value box: changed (left slot), restart (right slot)
+  local changed, pending = RV.row_state(r, v)
+  -- the mark column right before the value box: changed (left slot), a change that waits for a restart (right slot)
   local mx = vx - R.MARKS_W
   if changed then
     RV.art_quad(style.q, "changed", "icon_new03", mx, math.floor(cy - R.MARK_SIDE / 2), R.MARK_SIDE, R.MARK_SIDE)
   end
-  if r.restart then
+  if pending then
     RV.art_quad(style.q, "alert", "icon_error01", mx + R.MARK_SIDE + 4, math.floor(cy - R.MARK_SIDE / 2), R.MARK_SIDE, R.MARK_SIDE)
   end
   local label, chip = RV.set_label(r)
@@ -783,7 +892,7 @@ function RV.values_width(r)
   return w
 end
 
--- the help text of row r as wrapped lines in `room` (Fit / Screen.room; at most RV.ROW.HELP_LINES), and whether it has its own help
+-- the help text of row r as wrapped lines in `room` (Screen.room; at most RV.ROW.HELP_LINES), and whether it has its own help
 function RV.help_lines(r, room, maxl)
   local help = RV.set_help(r)
   return Wrap(help ~= "" and help or T("set_no_help"), room, maxl or RV.ROW.HELP_LINES), help ~= ""
@@ -795,7 +904,7 @@ function RV.draw_set_help(r, x, y, w, h)
   local hh = R.HELP_BAR_H
   Quad("P1", SP("hbar"), x, y, w, hh)
   Txt("PL", Cut(RV.help_title(r), Fit(w - 32, 0.66)), x + 16, y + hh / 2, 0.66)
-  local lines, own = RV.help_lines(r, Fit(w - 32, R.HELP_SCALE), math.max(1, math.min(R.HELP_LINES, math.floor((h - hh - 140) / R.HELP_LINE_H))))
+  local lines, own = RV.help_lines(r, Screen.room(w - 32, R.HELP_SCALE, true), math.max(1, math.min(R.HELP_LINES, math.floor((h - hh - 140) / R.HELP_LINE_H))))
   for k, l in ipairs(lines) do
     Txt("PL", (own and "[CB]" or "[CWG]") .. l .. "[C]", x + 16, y + hh + 24 + (k - 1) * R.HELP_LINE_H, R.HELP_SCALE)
   end
@@ -823,7 +932,8 @@ function RV.strip_layout(rows, w)
     vw = math.min(vw, w - 2 * pad)
     local values_x = w - pad - vw
     local help_w = values_x - (Screen.layout_value("mods_screen.layout.help_values_gap") or 0) - pad
-    -- the help runs over the whole column: a line wider than one text node is drawn in parts (Txt)
+    -- the help runs over the whole column, up to the value column: a line wider than one text node's box is drawn as
+    -- several nodes side by side (Txt), each part placed at its own measured width
     local room, hl = Screen.room(help_w, R.HELP_SCALE, true), 1
     for _, r in ipairs(rows) do
       hl = math.max(hl, #(RV.help_lines(r, room, R.STRIP_HELP_LINES)))
@@ -864,7 +974,8 @@ function RV.line_cost(l, rows)
   end
   local r = rows[l.items[1]]
   local v = RV.value(r)
-  local q = 3 + (r.nested and 1 or 0) + (RV.row_state(r, v) and 1 or 0) + (r.restart and 1 or 0)
+  local changed, pending = RV.row_state(r, v)
+  local q = 3 + (r.nested and 1 or 0) + (changed and 1 or 0) + (pending and 1 or 0)
   local count = nil
   if v ~= nil and not (r.module == nil and (r.kind == "lua" or r.storage == "lua")) then
     count = select(3, RV.fmt(r, v))
@@ -908,7 +1019,7 @@ function RV.pack_pages(lines, rows, avail, free)
         end
         for _, b in ipairs(bars) do
           local dq, dl, dc = RV.line_cost(lines[b], rows)
-          col.lines[#col.lines + 1] = {line = b, y = y}
+          col.lines[#col.lines + 1] = {line = b, y = y, cont = true}
           y, left.q, left.l, left.c = y + lines[b].h, left.q - dq, left.l - dl, left.c - dc
         end
       end
@@ -1018,11 +1129,11 @@ function RV.draw_settings(m, f)
       local l = lines[e.line]
       local y = py + e.y
       if l.kind == "head" and l.group ~= nil then
-        RV.draw_top_bar(style, RV.group_name(l.group), cx, y, pw)
+        RV.draw_top_bar(style, RV.group_name(l.group), cx, y, pw, e.cont)
       elseif l.kind == "head" and l.top then
-        RV.draw_top_bar(style, RV.text_of(l.category, ""), cx, y, pw)
+        RV.draw_top_bar(style, RV.text_of(l.category, ""), cx, y, pw, e.cont)
       elseif l.kind == "head" then
-        RV.draw_category_bar(style, l.category, cx, y, pw)
+        RV.draw_category_bar(style, l.category, cx, y, pw, e.cont)
       else
         local n = l.items[1]
         first, last = first or n, n
@@ -1132,9 +1243,29 @@ function RV.set_rows(m)
       end
     end
     r = RV.by_section(all)
+    -- the profile button heads the rows while one of them declares an `original` value in the profile's sections
+    local sections = RV.profile_sections()
+    for _, o in ipairs(r) do
+      if o.original ~= nil and sections[VRFW.ids.unsigned(o.category)] then
+        table.insert(r, 1, {action = "profile", key = "mods_menu.settings_profile", label = 0, fallback = T("set_profile"),
+                            help = 0, help_fb = T("set_profile_help"), category = 0, seq = 0})
+        break
+      end
+    end
     RV.cache[ck] = r
   end
   return r
+end
+
+-- How many settings mod m's settings list holds (its tab's count): its rows, the profile button left out.
+function RV.setting_count(m)
+  local n = 0
+  for _, r in ipairs(RV.set_rows(m)) do
+    if r.action == nil then
+      n = n + 1
+    end
+  end
+  return n
 end
 
 local function DrawDetails()
@@ -1178,13 +1309,14 @@ function CE.draw_all_settings()
   local K = Screen.K
   RV.draw_settings(Screen.base_mod(), {x = x0 + 32, y = y0 + 14, w = x1 - x0 - 64, bottom = y1 - 40, focused = ui.page == nil,
                                        styles = {RV.TAB_ROW, RV.PAGE_ROW}, empty = "set_none_all",
-                                       keys = K.L1 .. K.R1 .. " " .. K.A .. " " .. T("sc_change") .. "   ·   "})
+                                       keys = K.L1 .. K.R1 .. " " .. K.A .. " " .. T("sc_change") .. "   ·   " .. K.L3 .. " "
+                                              .. T("sc_reset_section") .. "   ·   "})
 end
 
 -- How many settings the Settings tab lists (its count badge on the tab bar).
 function CE.all_settings_count()
   local m = Screen.base_mod()
-  return m ~= nil and #RV.set_rows(m) or 0
+  return m ~= nil and RV.setting_count(m) or 0
 end
 
 -- A on the Settings tab: the focused row moves one step.
@@ -1205,6 +1337,16 @@ function CE.all_settings_step(d)
     return
   end
   RV.change(m, d)
+end
+
+-- L3 on the Settings tab: the focused row's section goes back to its defaults (RV.restore_section).
+function CE.all_settings_reset_section()
+  local m = Screen.base_mod()
+  if m == nil or #RV.set_rows(m) == 0 then
+    funcLuaCommand(C.SE, SE_NG)
+    return
+  end
+  StartCo(function() RV.restore_section(m) end)
 end
 
 -- An arrow on the Settings tab: up / down move between rows, left / right between the columns (past the last, to the

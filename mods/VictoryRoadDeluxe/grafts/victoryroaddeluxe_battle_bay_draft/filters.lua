@@ -1,11 +1,12 @@
 -- The Draft's start panel: the options panel (VictoryRoadDeluxe.battle_bay_draft_panel_run, panel.lua) whose rows are the
--- pool filters and «Random special moves» (the drafted players play drawn special moves).
+-- pool filters, «Random special moves» (the drafted players play drawn special moves) and «Chaos mode» (drawn from every
+-- kind whatever the position; it holds the random moves row on).
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.battle_bay_draft_filters = {
   CMD = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FILTERS@,
-  ROWS = { "scouts", "gender", "random_moves" },
+  ROWS = { "scouts", "gender", "random_moves", "chaos" },
   KEY = { scouts = @crc:VictoryRoadDeluxe.battle_bay_draft_filter_scouts@, gender = @crc:VictoryRoadDeluxe.battle_bay_draft_filter_gender@,
-    random_moves = @crc:VictoryRoadDeluxe.battle_bay_draft_filter_random_moves@ },
+    random_moves = @crc:VictoryRoadDeluxe.battle_bay_draft_filter_random_moves@, chaos = @crc:VictoryRoadDeluxe.battle_bay_draft_filter_chaos@ },
   VALUE = {}, ok = false, count = 0,
 }
 
@@ -58,13 +59,19 @@ function VictoryRoadDeluxe.battle_bay_draft_filters_start_text()
     or "VictoryRoadDeluxe.battle_bay_draft_filter_short"), F.count)
 end
 
--- Left / right on a row (called by name).
+-- Left / right on a row (called by name). A row the script holds (random moves while «Chaos mode» is on) keeps its
+-- value and answers the refused sound; every row is written again (chaos changes the random moves row too).
 function VictoryRoadDeluxe.battle_bay_draft_filter_move(row, dir)
+  local F = VictoryRoadDeluxe.battle_bay_draft_filters
+  local before = F.VALUE[F.ROWS[row + 1]]
   if not VictoryRoadDeluxe.battle_bay_draft_filters_read(row, dir == 1 and 1 or -1) then
     return
   end
-  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0004@)
-  VictoryRoadDeluxe.battle_bay_draft_filters_refresh(row)
+  local held = F.VALUE[F.ROWS[row + 1]] == before
+  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, held and VictoryRoadDeluxe.battle_bay_draft.SE_NG or @crc:sy0004@)
+  for r = 0, #F.ROWS - 1 do
+    VictoryRoadDeluxe.battle_bay_draft_filters_refresh(r)
+  end
   VictoryRoadDeluxe.battle_bay_draft_panel_set_start(VictoryRoadDeluxe.battle_bay_draft_filters_start_text())
 end
 

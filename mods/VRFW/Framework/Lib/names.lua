@@ -59,11 +59,16 @@ local function text_of(row)
   return type(v) == "string" and v or false
 end
 
---- Advanced: The file key of table `tbl` the game has open in language `lang`; nil when none.
+--- Advanced: The file key of table `tbl` the game shows in language `lang` (a redirect's served copy); nil for the game's own file.
+--- Before the game's first open of the table since its redirect was set, the key that open will get: a script that reads
+--- the names at its load (before the title opens the texts) reads the table the game will show, not the game's own one.
 function GT.shown_key(lang, tbl)
   if type(VRFW.files.opened) ~= "function" then return nil end
-  local ok, key = pcall(VRFW.files.opened, GT.text_path(lang, tbl))
-  if ok and type(key) == "string" and key ~= "" then return key end
+  local ok, last, _, target = pcall(VRFW.files.opened, GT.text_path(lang, tbl))
+  if not ok then return nil end
+  local key = last
+  if key == nil then key = target end
+  if type(key) == "string" and key ~= "" then return key end
   return nil
 end
 

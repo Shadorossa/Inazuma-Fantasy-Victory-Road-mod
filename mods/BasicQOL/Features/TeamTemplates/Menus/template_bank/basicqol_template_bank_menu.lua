@@ -10,7 +10,10 @@
 -- over the grid, Q / E (L2 / R2) and L1 / R1 turn the page («Página N / M»), Accept loads the focused template on the
 -- team dock, Back leaves. X (CMD_FUNC4) copies the focused template and Y (CMD_FUNC3) pastes the copy into the focused
 -- cell as a new team (its own stable id, the members' team loadouts with it); Select (CMD_FUNC2) opens the «File» window:
--- export the focused template to a team file (.vrtm) or import one into it (BasicQOL.team_file_flow). The team dock
+-- export the focused template to a team file (.vrtm) or import one into it (BasicQOL.team_file_flow). Alt (CMD_FUNC1)
+-- deletes the focused template's team after a yes / no window (never the team in use); R3 (CMD_FUNC6) picks the focused
+-- team up to move it: the cursor goes to any cell of any page, Accept puts it there (an empty cell) or swaps the two
+-- teams, Back leaves it where it was. The footer draws over the window's veil while it is open. The team dock
 -- leaves the shown and the active template in menu parameters and reads the pick (and whether a template changed)
 -- back from others; layout, sounds and parameter names:
 -- BasicQOL's options.toml [config.template_bank]; pictures: the screen art roles of screen `template_bank`.
@@ -27,9 +30,8 @@ local LAYOUT_NUMBERS = {"screen_w", "screen_h", "dim", "window_x", "window_y", "
   "rule", "title_x", "title_y", "page_x", "page_y", "list_x", "list_y", "list_w", "list_h", "grid_cols", "grid_rows",
   "grid_x", "grid_y", "grid_dx", "grid_dy", "tile_scale", "name_h", "active_w", "active_h", "active_dy", "active_alpha",
   "panel_x", "panel_y", "panel_w", "panel_h", "header_margin", "header_gap", "crest_scale",
-  "pitch_x", "pitch_y", "pitch_scale", "card_scale", "pitch_margin_side", "pitch_margin_top",
-  "pitch_margin_bottom", "page_glyph_spaces", "number_gap", "number_dy", "number_scale", "active_colour", "empty_colour",
-  "priority_dim",
+  "pitch_x", "pitch_y", "pitch_scale", "card_scale", "page_glyph_spaces", "number_gap", "number_dy", "number_scale", "active_colour", "empty_colour",
+  "priority_dim", "priority_guide", "moving_alpha",
   "priority_edge", "priority_window", "priority_bar", "priority_panel", "priority_active", "priority_pitch",
   "priority_tile", "priority_text", "plate_pool", "text_pool",
   "text_scale", "text_node_x", "guide_offset", "open_wait"}
@@ -47,6 +49,11 @@ local T = {
   KEY_FILE = "basicqol_template_bank_key_file", PASTE_OVERWRITE = "basicqol_template_bank_paste_overwrite",
   PASTE_FAIL = "basicqol_template_bank_paste_fail", PASTE_REPEATED = "basicqol_template_bank_paste_repeated",
   IMPORT_PICK = "basicqol_template_bank_import_pick", FILE_QUESTION = "basicqol_template_bank_file_question",
+  KEY_DELETE = "basicqol_template_bank_key_delete", KEY_MOVE = "basicqol_template_bank_key_move",
+  KEY_MOVE_HERE = "basicqol_template_bank_key_move_here", KEY_CANCEL = "basicqol_template_bank_key_cancel",
+  GLYPH_MOVE = "basicqol_template_bank_glyph_move", DELETE_QUESTION = "basicqol_template_bank_delete_question",
+  DELETE_IN_USE = "basicqol_template_bank_delete_in_use", DELETE_FAIL = "basicqol_template_bank_delete_fail",
+  MOVE_FAIL = "basicqol_template_bank_move_fail",
   EXPORT = "basicqol_team_file_export_row", IMPORT = "basicqol_team_file_import_row",
 }
 
@@ -67,13 +74,20 @@ local S = {
   grid = nil, crest = nil, -- the cells (VRFW.emblem_grid) and the preview's crest (a grid of one tile)
   focus = nil,             -- the template the preview shows
   copied = nil,            -- the template X copied, while the screen is open
-  changed = false,         -- a template was written (a paste or an import): the team dock draws its shown team again
+  moving = nil,            -- the template R3 picked up to move, while its new place is picked
+  changed = false,         -- a template was written (a paste, an import, a delete or a move): the dock draws its team again
   job = nil,               -- the running paste or «File» window (a coroutine: its windows wait), resumed each frame
-  press = nil,             -- the X / Select key presses (BasicQOL.menu_key, asked on input news only)
+  press = nil,             -- the X / Select / Alt / R3 key presses (BasicQOL.menu_key, asked on input news only)
   owner = nil,             -- the menu whose button guide this screen writes (the game's GUIDE_OWNER parameter); nil = its own
+  guide = nil,             -- the footer layers raised over the veil and the draw priority each one had: {layer, priority}
   used = {plate = 0, text = 0, plate_was = 0, text_was = 0},
   ready = false, closing = nil, lost = false,
-  dirty = false,           -- a cell or pool instance was set up again: its looks went back to the layout's, draw again
+  lineup_open = false,     -- the lineup's frame or cards have opened: the window's group opens them after the anchor
+                           -- that draws first, and their open puts them back where the layout has them (owner
+                           -- 2026-12-08: the first preview's cards sat right of and under the pitch), so the lineup
+                           -- is drawn only once they are open, and again after every open of theirs (Repair)
+  setup = {},              -- layer -> { [instance] = true } set up again since the last frame: their looks went back to
+                           -- the layout's, so only they are drawn again (a window opening over the bank changes no cell)
 }
 local Kit, Log = nil, nil
 
@@ -131,6 +145,7 @@ local function Names()
   return {
     menu = crc(L.menu), shown = crc(L.shown_param), active = crc(L.active_param), result = crc(L.result_param),
     changed = crc(L.changed_param), copy_key = crc("CMD_FUNC4"), paste_key = crc("CMD_FUNC3"), file_key = crc("CMD_FUNC2"),
+    delete_key = crc("CMD_FUNC1"), move_key = crc("CMD_FUNC6"), back_key = crc("CMD_BACK"),
     anchor = crc("save01_02_list_item"), header = crc("mainmenu90_01_header"),
     guide_line = crc("mainmenu90_05_content_guide_line01"), cursor = crc("cmn05_01_cursor"),
     button_guide = crc("mainmenu01_06_base_button_guide"), background = crc("mainmenu90_00_background"),
@@ -279,17 +294,13 @@ local function Header()
 end
 
 -- The team dock's lineup of a template at the panel's scale: the pitch in perspective with its starters' dock cards,
--- larger than the pitch's scale by card_scale (VRFW.lineup; BasicQOL's card spread keeps them apart at that size); the
--- whole cards kept inside the panel under the header, pitch_margin_* from the panel's sides and bottom and under the
--- header's crest (the lineup shrinks below pitch_scale when a formation would not fit); an empty template shows the
--- pitch alone.
+-- larger than the pitch's scale by card_scale (VRFW.lineup; BasicQOL's card spread keeps them apart at that size). The
+-- pitch is fixed at pitch_scale round (pitch_x, pitch_y), never fitted to the starters: a template of 11, 8 or 1
+-- starters (or an empty one) shows the same pitch at the same size and place, a missing starter's slot left empty.
 local function DrawLineup(card)
   local L = S.L
-  local _, crest_y, half = Header()
-  local fit = {L.panel_x - L.panel_w / 2 + L.pitch_margin_side, -(crest_y + half + L.pitch_margin_top),
-    L.panel_x + L.panel_w / 2 - L.pitch_margin_side, -(L.panel_y + L.panel_h / 2 - L.pitch_margin_bottom)}
   local o = {formation = 0, uniform = 0, starters = {}, x = L.pitch_x, y = -L.pitch_y, scale = L.pitch_scale,
-    card_scale = L.card_scale, priority = L.priority_pitch, fit = fit}
+    card_scale = L.card_scale, priority = L.priority_pitch}
   if card ~= false then
     o.formation, o.uniform, o.starters = Field(card, 0, "FORMATION"), Field(card, 0, "UNIFORM"), Starters(card)
   end
@@ -329,7 +340,9 @@ local function DrawPreview()
   Plate("panel", L.panel_x, L.panel_y, L.panel_w, L.panel_h, L.priority_panel)
   S.crest:set(1, {emblem = cell.emblem, generic = cell.generic, dim = cell.dim})
   VRFW.emblem_grid.highlight_tile(S.N.crest, 0, false)
-  DrawLineup(card)
+  if S.lineup_open then
+    DrawLineup(card)
+  end
   local _, crest_y, _, text_x = Header()
   if card == false then
     Line(Text(T.EMPTY), text_x, crest_y)
@@ -370,24 +383,38 @@ local function DrawFocusRing()
   Plate("active_ring", x, -y + L.active_dy, L.active_w, L.active_h, L.priority_active + 1)
 end
 
--- The labels of the page's cells: the active template's in the active colour, an empty template's dim, the others
--- their own colour.
-local function ColourLabels()
+-- The template being moved, when it is on the page shown: a brighter gold plate behind its crest and name.
+local function DrawMoving()
+  local L, k = S.L, S.moving ~= nil and CellOnPage(S.moving) or nil
+  if k == nil then
+    return
+  end
+  local x, y = S.grid:cell(k)
+  Plate("active", x, -y + L.active_dy, L.active_w, L.active_h, L.priority_active, L.moving_alpha)
+end
+
+-- The labels of page cell `k`: the active template's in the active colour, an empty template's dim, the others their
+-- own colour.
+local function ColourCell(k)
   local N, L, grid = S.N, S.L, S.grid
-  local page = grid:page()
-  for k = 0, grid.per - 1 do
-    local cell = grid.items[page * grid.per + k + 1]
-    local colour = nil
-    if cell ~= nil and cell.full then
-      colour = L.active_colour
-    elseif cell ~= nil and cell.empty then
-      colour = L.empty_colour
-    end
-    local first, last = grid:labels(k)
-    for j = first, last do
-      Kit.set(N.label, j, "colour", VRFW.commands.TEXT_COLOUR, N.label, j, VRFW.emblem_grid.LABEL_TEXT, colour ~= nil,
-        colour ~= nil and VRFW.text_colour(colour) or 0)
-    end
+  local cell = grid.items[grid:page() * grid.per + k + 1]
+  local colour = nil
+  if cell ~= nil and cell.full then
+    colour = L.active_colour
+  elseif cell ~= nil and cell.empty then
+    colour = L.empty_colour
+  end
+  local first, last = grid:labels(k)
+  for j = first, last do
+    Kit.set(N.label, j, "colour", VRFW.commands.TEXT_COLOUR, N.label, j, VRFW.emblem_grid.LABEL_TEXT, colour ~= nil,
+      colour ~= nil and VRFW.text_colour(colour) or 0)
+  end
+end
+
+-- The labels of every cell of the page.
+local function ColourLabels()
+  for k = 0, S.grid.per - 1 do
+    ColourCell(k)
   end
 end
 
@@ -416,6 +443,7 @@ local function DrawNow()
   S.focus = S.grid:selected_index()
   DrawWindow()
   DrawActive()
+  DrawMoving()
   DrawFocusRing()
   DrawPreview()
   ColourLabels()
@@ -435,24 +463,62 @@ local function Draw()
 end
 
 -- The footer: the game's button guide with Load (Accept), Page (L1 / R1, Z / C), Copy (X), Paste (Y, while a template
--- is copied) and File (Select), written into the top menu's guide when the team dock handed it over (as «Banco» writes
--- it: one footer on screen), else into this screen's own; Back is the game's return arrow guide. Written again when
--- the copy changes.
+-- is copied), File (Select), Delete (Alt) and Move (R3); while a team is being moved only «Move here» (Accept), Page
+-- and Cancel (Back). Written into the top menu's guide when the team dock handed it over (as «Banco» writes it: one
+-- footer on screen), else into this screen's own; Back is the game's return arrow guide. Written again when the copy
+-- or the move changes.
 local function UpdateButtonGuide()
   local N, L, K = S.N, S.L, VRFW.menu_keys
   local menu = S.owner or N.menu
-  local texts, glyphs, keys = {T.KEY_LOAD, T.KEY_PAGE, T.KEY_COPY}, {K.GLYPH_ENTER, K.GLYPH_FUNCL1, K.GLYPH_FUNC4},
-    {N.enter, N.page_key, N.copy_key}
-  if S.copied ~= nil then
-    texts[#texts + 1], glyphs[#glyphs + 1], keys[#keys + 1] = T.KEY_PASTE, K.GLYPH_FUNC3, N.paste_key
+  local ids, glyphs, keys, offsets = {}, {}, {}, {}
+  local function add(text, glyph, key)
+    ids[#ids + 1], glyphs[#glyphs + 1], keys[#keys + 1], offsets[#offsets + 1] = VRFW.crc32(text), glyph, key,
+      L.guide_offset
   end
-  texts[#texts + 1], glyphs[#glyphs + 1], keys[#keys + 1] = T.KEY_FILE, K.GLYPH_FUNC2, N.file_key
-  local ids, offsets = {}, {}
-  for i, key in ipairs(texts) do
-    ids[i], offsets[i] = VRFW.crc32(key), L.guide_offset
+  if S.moving ~= nil then
+    add(T.KEY_MOVE_HERE, K.GLYPH_ENTER, N.enter)
+    add(T.KEY_PAGE, K.GLYPH_FUNCL1, N.page_key)
+    add(T.KEY_CANCEL, K.GLYPH_BACK, N.back_key)
+  else
+    add(T.KEY_LOAD, K.GLYPH_ENTER, N.enter)
+    add(T.KEY_PAGE, K.GLYPH_FUNCL1, N.page_key)
+    add(T.KEY_COPY, K.GLYPH_FUNC4, N.copy_key)
+    if S.copied ~= nil then
+      add(T.KEY_PASTE, K.GLYPH_FUNC3, N.paste_key)
+    end
+    add(T.KEY_FILE, K.GLYPH_FUNC2, N.file_key)
+    add(T.KEY_DELETE, K.GLYPH_FUNC1, N.delete_key)
+    add(T.KEY_MOVE, VRFW.crc32(T.GLYPH_MOVE), N.move_key)
   end
   Menu(VRFW.commands.GUIDE_TEXTS, menu, N.button_guide, ids, glyphs, offsets, {}, {})
   Menu(VRFW.commands.GUIDE_KEYS, menu, N.button_guide, keys)
+end
+
+-- The footer layers over the window's veil: the window's plates draw at priority_dim and up in the one draw order of
+-- every open menu, so the top menu's button guide and return arrow (or this screen's own) are raised to priority_guide
+-- while it is open, as the game's team build window raises the guide it opens over; GiveGuideBack restores them.
+local function RaiseGuide()
+  local N, L = S.N, S.L
+  local menu = S.owner or N.menu
+  S.guide = {}
+  for _, layer in ipairs({N.button_guide, N.button, N.back_arrow}) do
+    local priority = Menu(VRFW.commands.GET_DRAW_PRIORITY, layer, 0, menu)
+    if type(priority) == "number" then
+      S.guide[#S.guide + 1] = {layer = layer, priority = priority}
+      Menu(VRFW.commands.SET_DRAW_PRIORITY, layer, 0, L.priority_guide, true, menu)
+    else
+      Log("footer: no draw priority of layer", layer, "in menu", menu, ": left under the veil")
+    end
+  end
+end
+
+-- Gives the footer layers RaiseGuide raised their own draw priority back.
+local function GiveGuideBack()
+  local menu = S.owner or S.N.menu
+  for _, raised in ipairs(S.guide or {}) do
+    Menu(VRFW.commands.SET_DRAW_PRIORITY, raised.layer, 0, raised.priority, true, menu)
+  end
+  S.guide = nil
 end
 
 -- The layers of this screen never drawn (the header, the background, the guide line), and those the top menu stands
@@ -484,13 +550,24 @@ local function Leave(pick)
   S.ready, S.closing = false, pick
 end
 
--- Draws template `n`'s cell and the preview again after a write (a paste or an import): its card is read anew and the
--- grid lists the pages the templates need now; the team dock draws its shown team again when the screen closes.
-local function Rewritten(n)
-  S.cards[n] = nil
+-- The grid lists template `n`'s page and a free cell after it (a team written into the last listed page's cell).
+local function ListUpTo(n)
+  local per = S.grid.per
+  S.listed = math.min(S.count, math.max(S.listed, (math.floor(n / per) + 1) * per))
+end
+
+-- Draws the cells of the templates `...` (only those on the page shown draw) and the window again after a write (a
+-- paste, an import, a delete or a move): their cards are read anew; the team dock draws its shown team again when the
+-- screen closes.
+local function Rewritten(...)
   S.changed = true
-  S.listed = ListedCount(S.count, S.grid.per)
-  S.grid:set(n, CellOf(n))
+  for _, n in ipairs({...}) do
+    S.cards[n] = nil
+    ListUpTo(n)
+  end
+  for _, n in ipairs({...}) do
+    S.grid:set(n, CellOf(n))
+  end
   Draw()
 end
 
@@ -542,15 +619,14 @@ local function PasteJob(from, to)
     VRFW.question.notice(Text(T.PASTE_FAIL))
     return
   end
-  local TL, kept = VRFW.team_loadout, 0
+  -- the records of the members who play in the pasted team, written in one store write
+  local TL, kept, wanted = VRFW.team_loadout, 0, {}
   local pasted = BasicQOL.template_cards.read(to)
   if TL ~= nil and type(key) == "string" and pasted ~= nil then
     for _, member in ipairs(pasted.members) do
-      local record = records[member.handle]
-      if record ~= nil and TL.keep(key, member.handle, record, true) then
-        kept = kept + 1
-      end
+      wanted[member.handle] = records[member.handle]
     end
+    kept = TL.keep_all(key, wanted)
   end
   Log("paste", from, "->", to, "as", tostring(key), "with", kept, "team loadout record(s)")
   Rewritten(to)
@@ -601,13 +677,138 @@ local function FileJob(template)
   end
 end
 
+-- Shows notice `text` in the game's message window (a job: the window waits inside it).
+local function NoticeJob(text)
+  VRFW.question.notice(text)
+end
+
+-- Deletes template `n`'s team (a job) once the player says yes: its cell shows «Vacía» and its team loadout records
+-- go; the focus and the page stay.
+local function DeleteJob(n)
+  if not VRFW.question.ask(Text(T.DELETE_QUESTION, n, NameOf(n, CardOf(n)))) then
+    return
+  end
+  local ok, key = Command(VRFW.crc32("CMND_BASICQOL_TEMPLATE_CLEAR"), n)
+  if ok ~= true then
+    Log("delete", n, "refused:", tostring(key))
+    VRFW.question.notice(Text(key == "in use" and T.DELETE_IN_USE or T.DELETE_FAIL, n))
+    return
+  end
+  local TL = VRFW.team_loadout
+  local dropped = (TL ~= nil and type(key) == "string") and TL.forget(key) or 0
+  Log("delete", n, "had", tostring(key), "with", dropped, "team loadout record(s)")
+  if S.copied == n then
+    S.copied = nil
+    UpdateButtonGuide()
+  end
+  Rewritten(n)
+end
+
+-- Alt: deletes the focused template's team; nothing on an empty cell (the refused sound), a notice on the team in use.
+local function Delete(n)
+  if CardOf(n) == false then
+    Sound(S.N.sound_refused)
+  elseif n == S.active then
+    Sound(S.N.sound_refused)
+    StartJob(NoticeJob, Text(T.DELETE_IN_USE, n))
+  else
+    StartJob(DeleteJob, n)
+  end
+end
+
+-- R3: picks template `n`'s team up to move it (an empty cell is refused); the footer shows «Move here» and «Cancel».
+local function PickUp(n)
+  if CardOf(n) == false then
+    Sound(S.N.sound_refused)
+    return
+  end
+  S.moving = n
+  Sound(S.N.sound_pick)
+  Log("move", n, "picked up")
+  UpdateButtonGuide()
+  Draw()
+end
+
+-- Ends the move with nothing more done: the mark and the move footer go.
+local function PutDown()
+  S.moving = nil
+  UpdateButtonGuide()
+  Draw()
+end
+
+-- A template's number after the move of `from` to `to`: the two swap, the others keep theirs.
+local function Swapped(n, from, to)
+  if n == from then
+    return to
+  elseif n == to then
+    return from
+  end
+  return n
+end
+
+-- Accept while moving: the picked team takes template `to` (an empty one) or swaps with its team; only those two
+-- templates are written. The active mark, the copy and the dock's shown template follow their teams.
+local function MoveTo(to)
+  local from = S.moving
+  if to == from then
+    Sound(S.N.sound_back)
+    PutDown()
+    return
+  end
+  local ok, why = Command(VRFW.crc32("CMND_BASICQOL_TEMPLATE_MOVE"), from, to)
+  if ok ~= true then
+    Log("move", from, "->", to, "refused:", tostring(why))
+    Sound(S.N.sound_refused)
+    PutDown()
+    StartJob(NoticeJob, Text(T.MOVE_FAIL))
+    return
+  end
+  Log("move", from, "->", to)
+  Sound(S.N.sound_pick)
+  S.active = S.active > 0 and Swapped(S.active, from, to) or S.active
+  S.shown = Swapped(S.shown, from, to)
+  S.copied = S.copied ~= nil and Swapped(S.copied, from, to) or nil
+  S.moving = nil
+  UpdateButtonGuide()
+  Rewritten(from, to)
+end
+
+-- One frame of the grid while a team is being moved: the cursor and the pages move as ever, Accept or R3 puts the team
+-- on the focused cell, Back leaves it where it was.
+local function StepMoving(act, move)
+  if move or (act ~= nil and act.act == "decide") then
+    MoveTo(S.grid.sel + 1)
+    return true
+  elseif act ~= nil and act.act == "back" then
+    Sound(S.N.sound_back)
+    Log("move", S.moving, "cancelled")
+    PutDown()
+    return true
+  end
+  return false
+end
+
 -- One frame of the grid's keys and pointer: a move or a page turn redraws the preview; X copies, Y pastes, Select opens
--- the «File» window.
+-- the «File» window, Alt deletes, R3 moves.
 local function StepGrid()
   local before = S.grid.sel
   local act = S.grid:step()
-  -- both keys are read every frame, so neither press is seen late
-  local copy, file = S.press.pressed(S.N.copy_key), S.press.pressed(S.N.file_key)
+  -- every key is read every frame, so no press is seen late
+  local P, N = S.press, S.N
+  local copy, file, delete, move = P.pressed(N.copy_key), P.pressed(N.file_key), P.pressed(N.delete_key),
+    P.pressed(N.move_key)
+  if S.moving ~= nil then
+    if StepMoving(act, move) then
+      return
+    end
+    if act ~= nil and act.act == "series" then
+      Turn(act.dir)
+    end
+    if S.grid.sel ~= before then
+      Draw()
+    end
+    return
+  end
   if act ~= nil and act.act == "all" then
     Paste(S.grid.sel + 1)
     return
@@ -616,6 +817,12 @@ local function StepGrid()
     return
   elseif file then
     StartJob(FileJob, S.grid.sel + 1)
+    return
+  elseif delete then
+    Delete(S.grid.sel + 1)
+    return
+  elseif move then
+    PickUp(S.grid.sel + 1)
     return
   elseif act ~= nil and act.act == "decide" then
     Sound(S.N.sound_pick)
@@ -635,6 +842,43 @@ local function StepGrid()
   end
 end
 
+-- Draws again only the instances set up (or, for the lineup's frame and cards, opened) since the last frame (S.setup):
+-- a cell's tile or label redraws that cell, the preview's crest the crest, a pool plate or text line or a lineup layer
+-- the window (its plates and lines are handed out in drawing order); a setup of any other layer needs nothing. A whole
+-- page is never drawn again here.
+local function Repair()
+  local N, setup, grid = S.N, S.setup, S.grid
+  S.setup = {}
+  local seen = {}
+  for layer, instances in pairs(setup) do
+    local n = 0
+    for _ in pairs(instances) do n = n + 1 end
+    seen[#seen + 1] = string.format("%s x%d", tostring(layer), n)
+  end
+  Log("set up or opened again:", table.concat(seen, ", "))
+  local cells, page = {}, grid:page()
+  for idx in pairs(setup[N.tile] or {}) do
+    cells[idx] = true
+  end
+  for idx in pairs(setup[N.label] or {}) do
+    cells[math.floor(idx / VRFW.emblem_grid.LABELS)] = true
+  end
+  for k in pairs(cells) do
+    if k >= 0 and k < grid.per then
+      local d = page * grid.per + k + 1
+      grid:draw_tile(k, d <= S.listed and d or nil)
+      ColourCell(k)
+    end
+  end
+  if setup[N.crest] ~= nil then
+    S.crest:draw_tile(0, 1)
+  end
+  if setup[N.plate] ~= nil or setup[N.text] ~= nil or setup[VRFW.lineup.FRAME] ~= nil
+      or setup[VRFW.lineup.CARD] ~= nil then
+    Draw()
+  end
+end
+
 local function CloseNow()
   local N, pick = S.N, S.closing
   S.closing = nil
@@ -643,6 +887,7 @@ local function CloseNow()
   VRFW.param.set(N.result, pick)
   VRFW.param.clear(N.changed)
   VRFW.param.set(N.changed, S.changed and 1 or 0)
+  GiveGuideBack()
   S.grid:close()
   S.crest:close()
   Command(VRFW.commands.CLOSE_MENU_OBJECT, N.menu)
@@ -705,7 +950,8 @@ end
 function OnInit()
   Log = VRFW.logger.new("BasicQOL template bank")
   S.ready, S.closing, S.lost, S.cards, S.texts, S.grid, S.crest, S.owner = false, nil, false, {}, {}, nil, nil, nil
-  S.copied, S.changed, S.job = nil, false, nil
+  S.copied, S.moving, S.changed, S.job, S.guide, S.setup = nil, nil, false, nil, nil, {}
+  S.lineup_open = false
   S.press = BasicQOL.menu_key.new_press()
   S.press.reset()
   local layout, missing = ReadLayout()
@@ -744,9 +990,9 @@ function OnSetupLayer(layer, idx)
     return
   end
   Kit.forget()
-  if S.ready and (layer == N.tile or layer == N.label or layer == N.crest or layer == N.plate or layer == N.text
-      or layer == VRFW.lineup.FRAME or layer == VRFW.lineup.CARD) then
-    S.dirty = true
+  if S.ready then
+    S.setup[layer] = S.setup[layer] or {}
+    S.setup[layer][idx or 0] = true
   end
   if NeverShown(layer) then
     Menu(VRFW.commands.SET_LAYER_VISIBLE, layer, idx or 0, false)
@@ -781,9 +1027,18 @@ function OnOpenLayer(layer, idx)
       return
     end
     UpdateButtonGuide()
+    RaiseGuide()
     Draw()
     Menu(VRFW.commands.SET_ENABLE_FREE_CURSOR_FOR_VIRTUAL_MOUSE, true, false, true)
     S.ready = true
+  elseif layer == VRFW.lineup.FRAME or layer == VRFW.lineup.CARD then
+    -- their open undoes a placement made before it: the lineup is drawn on the next Step (Repair), as a focus move
+    -- draws it, never from inside the open
+    S.lineup_open = true
+    if S.ready then
+      S.setup[layer] = S.setup[layer] or {}
+      S.setup[layer][idx or 0] = true
+    end
   elseif NeverShown(layer) then
     Menu(VRFW.commands.SET_LAYER_VISIBLE, layer, idx or 0, false)
   end
@@ -801,10 +1056,8 @@ function Step()
   if not S.ready then
     return
   end
-  if S.dirty then
-    S.dirty = false
-    S.grid:draw()
-    Draw()
+  if next(S.setup) ~= nil then
+    Repair()
   end
   if S.job ~= nil then
     ResumeJob()

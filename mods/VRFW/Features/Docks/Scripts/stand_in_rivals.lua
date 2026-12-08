@@ -148,7 +148,7 @@ end
 
 local function store(r, rec)
   VRFW.save.set(RECORD_PREFIX .. r.key, rec)
-  pcall(VRFW.save.commit)
+  pcall(VRFW.save.commit, RECORD_PREFIX .. r.key)
 end
 
 local function period_of(v)

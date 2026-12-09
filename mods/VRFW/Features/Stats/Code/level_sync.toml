@@ -32,11 +32,8 @@ write = "[state(VRFW.level_sync.request) + 4]:u32"
 # The match team build (0x15E9D60) makes each player's temporary match card at this level from the saved card named by opts + 0x20, so the game itself gives it that level's stats, moves and board.
 [[VRFW.Hook]]
 name = "LevelSync.MatchCopyLevel"
+game = "Match.CopyCreateCall"
 kind = "call"
-pattern = "48 8D 45 B0 B9 03 00 00 00 48 89 44 24 20 0F 44 D1 44 0F B7 CE 48 8D 4C 24 4C 45 8B C7 E8 ?? ?? ?? ?? 8B 4C 24 4C 85 C9"
-offset = 29
-rva = 0x15EA697
-target_rva = 0xE86380
 arguments = ["ptr", "u32", "u32", "u16", "ptr"]
 returns = "ptr"
 apply = "script"
@@ -44,7 +41,7 @@ apply = "script"
 # The block's byte +8 is 1 while the game builds the match card of a saved card, for the status level answers below.
 [[VRFW.Hook.answer]]
 phase = "pre"
-value = "if(mask([args[5] + 0x20]:u32, 0xF000) == 0, if([args[5] + 0x20]:u32 > 0, 1, 0), 0)"
+value = "if([args[5] + 0x20]:u32 > 0, if(mask([args[5] + 0x20]:u32, 0xF000) == 0, 1, if(mask([args[5] + 0x20]:u32, 0xF000) == 0x7000, 1, 0)), 0)"
 write = "[state(VRFW.level_sync.request) + 8]:u8"
 
 [[VRFW.Hook.answer]]
@@ -52,47 +49,47 @@ phase = "post"
 value = "0"
 write = "[state(VRFW.level_sync.request) + 8]:u8"
 
-# The card level of the rules whose moves come from that level (`moves = "level"`), most specific first; only copies of saved cards (pool 0).
+# The card level of the rules whose moves come from that level (`moves = "level"`), most specific first; only copies of saved cards (the club, pool 0, and the personal avatars, pool 7).
 
 # the match's game and row
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", equals = 0 }]
+when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", in = [0, 0x7000] }]
 table = "VRFW.LevelSync.CardRaise"
 key = ["[state(VRFW.level_sync.request) + 4]:u32", "[state(VRFW.level_sync.request)]:u8"]
 write = "args[4]"
 
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", equals = 0 }]
+when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", in = [0, 0x7000] }]
 value = "min(args[4], lookup(VRFW.LevelSync.CardCap, [state(VRFW.level_sync.request) + 4]:u32, [state(VRFW.level_sync.request)]:u8))"
 write = "args[4]"
 
 # the match's game, any row
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", equals = 0 }]
+when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", in = [0, 0x7000] }]
 table = "VRFW.LevelSync.CardRaise"
 key = ["[state(VRFW.level_sync.request) + 4]:u32", "0"]
 write = "args[4]"
 
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", equals = 0 }]
+when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", in = [0, 0x7000] }]
 value = "min(args[4], lookup(VRFW.LevelSync.CardCap, [state(VRFW.level_sync.request) + 4]:u32, 0))"
 write = "args[4]"
 
 # any game, the match's row
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", equals = 0 }]
+when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", in = [0, 0x7000] }]
 table = "VRFW.LevelSync.CardRaise"
 key = ["0", "[state(VRFW.level_sync.request)]:u8"]
 write = "args[4]"
 
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", equals = 0 }]
+when = [{ value = "[args[5] + 0x20]:u32", not = 0 }, { value = "mask([args[5] + 0x20]:u32, 0xF000)", in = [0, 0x7000] }]
 value = "min(args[4], lookup(VRFW.LevelSync.CardCap, 0, [state(VRFW.level_sync.request)]:u8))"
 write = "args[4]"
 
@@ -208,10 +205,10 @@ arguments = ["ptr"]
 returns = "u32"
 apply = "script"
 
-# only the user's players: saved characters and their match copies
+# only the user's players: saved characters (the club and the personal avatars) and their match copies
 [[VRFW.Hook.answer]]
 phase = "post"
-when = [{ value = "mask([args[1] + 0xD0]:u32, 0xF000)", in = [0, 0x3000] }]
+when = [{ value = "mask([args[1] + 0xD0]:u32, 0xF000)", in = [0, 0x3000, 0x7000] }]
 value = "VRFW.LevelSync.Shown(ret)"
 
 # every other team (the rival, a preset team): the level of a rule of both teams
@@ -227,10 +224,10 @@ arguments = ["ptr", "ptr"]
 returns = "u16"
 apply = "script"
 
-# only the user's players: saved characters and their match copies
+# only the user's players: saved characters (the club and the personal avatars) and their match copies
 [[VRFW.Hook.answer]]
 phase = "post"
-when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000] }]
+when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000, 0x7000] }]
 value = "VRFW.LevelSync.Shown(ret)"
 
 [[VRFW.Hook]]
@@ -241,10 +238,10 @@ arguments = ["ptr", "ptr"]
 returns = "u16"
 apply = "script"
 
-# only the user's players: saved characters and their match copies
+# only the user's players: saved characters (the club and the personal avatars) and their match copies
 [[VRFW.Hook.answer]]
 phase = "post"
-when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000] }]
+when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000, 0x7000] }]
 value = "VRFW.LevelSync.Shown(ret)"
 
 [[VRFW.Hook]]
@@ -255,10 +252,10 @@ arguments = ["ptr", "ptr"]
 returns = "u16"
 apply = "script"
 
-# only the user's players: saved characters and their match copies
+# only the user's players: saved characters (the club and the personal avatars) and their match copies
 [[VRFW.Hook.answer]]
 phase = "post"
-when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000] }]
+when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000, 0x7000] }]
 value = "VRFW.LevelSync.Shown(ret)"
 
 [[VRFW.Hook]]
@@ -269,10 +266,10 @@ arguments = ["ptr", "ptr"]
 returns = "u16"
 apply = "script"
 
-# only the user's players: saved characters and their match copies
+# only the user's players: saved characters (the club and the personal avatars) and their match copies
 [[VRFW.Hook.answer]]
 phase = "post"
-when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000] }]
+when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000, 0x7000] }]
 value = "VRFW.LevelSync.Shown(ret)"
 
 [[VRFW.Hook]]
@@ -283,10 +280,10 @@ arguments = ["ptr", "ptr"]
 returns = "u16"
 apply = "script"
 
-# only the user's players: saved characters and their match copies
+# only the user's players: saved characters (the club and the personal avatars) and their match copies
 [[VRFW.Hook.answer]]
 phase = "post"
-when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000] }]
+when = [{ value = "mask([[args[1] + 8]]:u32, 0xF000)", in = [0, 0x3000, 0x7000] }]
 value = "VRFW.LevelSync.Shown(ret)"
 
 # The match player build (0x1634620) stores the level of his card at soccer chara + 0x16, which the team level and the match screens read.

@@ -132,7 +132,8 @@ local FALLBACK = {
 -- Geometry from chain_board_art.py GEOM (screen pixels, y down).
 local G = {CX = 960, BOARD_W = 1760, GRID_H = 540, GRID_CY = 680, CELL_MAX = 180, GAP = 0.45, TILE = 0.78,
            ICON = 0.62, CHEST = 0.96, BADGE = 0.3, RING = 1.18, LINE = 12, ARROW = 56,
-           PICTURE_W = 2580 --[[a walk Picture: 1080 px high, as wide as a 3440 x 1440 screen (route-board.md §14)]], HEX_DX = 0.92, SLIDE_KEEP = 0.62, SLIDE_END = 2}
+           PICTURE_W = 2580 --[[a walk Picture: 1080 px high, as wide as a 3440 x 1440 screen (route-board.md §14)]], HEX_DX = 0.92, SLIDE_KEEP = 0.62, SLIDE_END = 2,
+           POINT_REACH = 0.75 --[[the overlay form's pointer reach round a piece, in cells: the nearest piece within it]]}
 -- Geometry of the team card (chain_board_art.py CARD).
 local CARD = {CX = 960, BOARD_CX = 540, CY = 236, W = 860, H = 176, CREST = 144, CREST_DX = 88, TEXT_DX = 32,
               NAME_Y = 186, NAME_S = 1.35, LINE_S = 0.8, LINE1_Y = 242, LINE2_Y = 284}
@@ -185,17 +186,25 @@ local function Int(v)
   return math.floor(v + 0.5)
 end
 
+local function Ask(text, opts)
+  funcLuaMenuCommand(C.MENU_ACTIVE, MENU, false)
+  local yes = VRFW.question.ask(text, opts)
+  funcLuaMenuCommand(C.MENU_ACTIVE, MENU, true)
+  return yes
+end
+
 --- Advanced: Namespace: mouse pointer tracker for menus; holds new().
 VRFW.pointer = VRFW.pointer or {}
---- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst), position, at, poll and reset.
+--- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst, point), position, at, poll, reset and use_stick.
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
-    news = nil, news_zones = nil}
+    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
   local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
   local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
   local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
   local function News()
     local news = VRFW.input_news
@@ -204,6 +213,11 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   local function M(cmd, ...)
     local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
     if ok then return a, b end
+    return nil
+  end
+  local function Ask(cmd, ...)
+    local ok, r = pcall(funcLuaCommand, cmd, ...)
+    if ok then return r end
     return nil
   end
   local function In(cmd, ctrl)
@@ -233,13 +247,31 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   function P.inst(layer, idx, hw, hh, id, edge)
     P.zones[#P.zones + 1] = {layer = layer, idx = idx, hw = hw, hh = hh, id = id, edge = edge}
   end
+  --- Adds a point zone (a node of a board drawn in perspective): the pointer takes the nearest point within `r` px.
+  function P.point(cx, cy, r, id, edge)
+    P.zones[#P.zones + 1] = {cx - r, cy - r, cx + r, cy + r, cx = cx, cy = cy, r = r, id = id, edge = edge}
+  end
   --- The pointer position: x, y, or nil when it is not available.
   function P.position()
     local x, y = M(POS)
     if type(x) == "number" and type(y) == "number" then return x, y end
     return nil
   end
-  --- The topmost zone under (x, y), or under the last pointer position; nil when there is none.
+  -- The point zone nearest to (x, y) within its radius, or nil.
+  local function NearestPoint(x, y)
+    local best, best_d = nil, nil
+    for _, z in ipairs(P.zones) do
+      if z.r ~= nil then
+        local d = (x - z.cx) ^ 2 + (y - z.cy) ^ 2
+        if d <= z.r * z.r and (best_d == nil or d < best_d) then
+          best, best_d = z, d
+        end
+      end
+    end
+    return best
+  end
+  --- The topmost zone under (x, y), or under the last pointer position; nil when there is none. A box or layer zone
+  --- wins over a point zone; among point zones the nearest point wins.
   function P.at(x, y)
     if x == nil then x, y = P.x, P.y end
     if x == nil then return nil end
@@ -250,11 +282,21 @@ VRFW.pointer.new = VRFW.pointer.new or function()
         if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx) <= z.hw and math.abs(-y - gy) <= z.hh then
           return z
         end
-      elseif x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then
+      elseif z.r == nil and x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then   -- point zones: NearestPoint
         return z
       end
     end
-    return nil
+    return NearestPoint(x, y)
+  end
+  --- Lets the right stick move the pointer: `speed` px a second at full tilt past the dead zone `dead` (0..1); the
+  --- pointer stays inside the box and point zones' bounds widened by `margin` px and starts at `from()` (x, y) or the last place.
+  --- nil turns it off. The stick is read in a frame with input news and then every frame while it is tilted.
+  function P.use_stick(speed, dead, margin, from)
+    if type(speed) ~= "number" or type(dead) ~= "number" then
+      P.stick, P.by_stick = nil, false
+      return
+    end
+    P.stick = {speed = speed, dead = dead, margin = margin or 0, from = from, moving = false}
   end
   -- (Enter / A with the pointer resting on empty space is a key Accept on the current selection)
   --- True when this press belongs to the pointer: a left click, or a click over a zone while the pointer is on.
@@ -267,18 +309,22 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   end
   --- Hands the cursor to the keys for this frame: pointer off, hover cleared, position remembered.
   function P.key_step()
-    P.on, P.hot, P.hot_zone = false, nil, nil
+    P.on, P.hot, P.hot_zone, P.by_stick = false, nil, nil, false
     local news = News()
     if news ~= nil and news == P.news then return end   -- the pointer has not moved since it was read
     P.news = news
     local x, y = P.position()
-    if x ~= nil then P.x, P.y = x, y end
+    if x ~= nil then P.x, P.y, P.rx, P.ry = x, y, x, y end
   end
   --- Clears the zones, the hover and the edge state, and remembers the pointer position.
   function P.reset()
     P.zones, P.on, P.hot, P.hot_zone, P.prev, P.edge_beat = {}, false, nil, nil, {}, nil
-    P.news, P.news_zones = nil, nil
+    P.news, P.news_zones, P.by_stick = nil, nil, false
     P.x, P.y = P.position()
+    P.rx, P.ry = P.x, P.y
+    if P.stick ~= nil then
+      P.stick.moving = false
+    end
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
@@ -296,6 +342,42 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       ev.edge = edge
     end
   end
+  -- The box and point zones' bounds widened by `margin`: where the stick pointer may go; nil when there is none.
+  local function Bounds(margin)
+    local b = nil
+    for _, z in ipairs(P.zones) do
+      if z.layer == nil then
+        b = b or {z[1], z[2], z[3], z[4]}
+        b[1], b[2], b[3], b[4] = math.min(b[1], z[1]), math.min(b[2], z[2]), math.max(b[3], z[3]), math.max(b[4], z[4])
+      end
+    end
+    if b ~= nil then
+      b[1], b[2], b[3], b[4] = b[1] - margin, b[2] - margin, b[3] + margin, b[4] + margin
+    end
+    return b
+  end
+  -- One frame of the right stick as a pointer (P.use_stick): moves P.x, P.y and marks ev.moved / ev.stick.
+  local function StickStep(ev)
+    local s = P.stick
+    local ax, ay = tonumber(Ask(VRFW.commands.ANALOG_VALUE, STICK_X)) or 0, tonumber(Ask(VRFW.commands.ANALOG_VALUE, STICK_Y)) or 0
+    local tilt = math.sqrt(ax * ax + ay * ay)
+    if tilt <= s.dead then
+      s.moving = false
+      return
+    end
+    s.moving = true
+    if not P.by_stick then
+      local fx, fy = nil, nil
+      if s.from ~= nil then fx, fy = s.from() end
+      P.x, P.y = fx or P.x, fy or P.y
+    end
+    local b = Bounds(s.margin)
+    if P.x == nil or b == nil then return end
+    local step = s.speed * (tonumber(Ask(VRFW.commands.FRAME_SECONDS)) or 0) * (tilt - s.dead) / ((1 - s.dead) * tilt)
+    P.x = math.max(b[1], math.min(b[3], P.x + ax * step))
+    P.y = math.max(b[2], math.min(b[4], P.y - ay * step))
+    P.on, P.by_stick, ev.moved, ev.stick = true, true, true, true
+  end
   -- A frame with no input news and the same zones: no key, click or move to read; the hover stays, an edge zone repeats.
   local function quiet()
     local ev = {changed = false, hot = P.hot}
@@ -306,7 +388,8 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   --- One frame of pointer input; answers this frame's event table. The keys and the pointer are read only in a frame with input news (VRFW.input_news) or new zones; a quiet frame answers the kept hover.
   function P.poll()
     local news = News()
-    if news ~= nil and news == P.news and P.news_zones == #P.zones then
+    local tilted = P.stick ~= nil and P.stick.moving
+    if news ~= nil and news == P.news and P.news_zones == #P.zones and not tilted then
       return quiet()
     end
     P.news, P.news_zones = news, #P.zones
@@ -314,13 +397,19 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     local x, y = P.position()
     if x ~= nil then
       local moved = M(MOVED) == true
-      if not moved and P.x ~= nil and (math.abs(x - P.x) > 1 or math.abs(y - P.y) > 1) then
+      if not moved and P.rx ~= nil and (math.abs(x - P.rx) > 1 or math.abs(y - P.ry) > 1) then
         moved = true
       end
-      P.x, P.y = x, y
+      P.rx, P.ry = x, y
       if moved then
+        P.x, P.y, P.by_stick = x, y, false   -- the mouse takes the pointer back from the stick
         P.on, ev.moved = true, true
+      elseif not P.by_stick then
+        P.x, P.y = x, y
       end
+    end
+    if P.stick ~= nil and not ev.moved then
+      StickStep(ev)
     end
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do
@@ -1019,6 +1108,9 @@ end
 
 local function DrawCursor()
   local p = pos[focus]
+  if Ptr.by_stick and mode == "board" then
+    p = {Ptr.x, Ptr.y}                 -- the right stick drives the ring as a free pointer
+  end
   if p == nil then
     Kit.hide_off_screen(L_UI, 0)
     return
@@ -1490,15 +1582,18 @@ local function DeclareZones()
     end
   elseif B ~= nil then
     local hw, hh = cell / 2, cell / 2
-    if OVERLAY.on ~= nil then
-      hw, hh = cell * 0.4, cell * 0.4          -- the piece (crest and base) round its point
-    elseif B.layout == "hex" then
+    if B.layout == "hex" then
       hw = cell * G.HEX_DX / 2
     elseif B.layout == "map" then
       hw, hh = B.node_size / 2, B.node_size / 2   -- free points: the plate itself (tiles may sit closer than a cell)
     end
     for t, p in pairs(pos) do
-      Ptr.box(p[1], p[2], hw, hh, t)
+      if OVERLAY.on ~= nil then
+        -- the pieces stand on a board seen in perspective: the pointer takes the nearest piece, not a square round it
+        Ptr.point(p[1], p[2], cell * G.POINT_REACH, t)
+      else
+        Ptr.box(p[1], p[2], hw, hh, t)
+      end
     end
     for _, a in ipairs(page_arrows) do
       Ptr.box(a[1], a[2], G.ARROW / 2, G.ARROW / 2, {arrow = a[3]})
@@ -1606,12 +1701,38 @@ end
 
 local DrawAll   -- defined below (ShowBoard / ShowList call it)
 
+-- The right stick as a free pointer on a board ([pointer] of VRFW's options.toml, docs/framework/pointer.md): it starts
+-- at the focused piece; the list takes no stick pointer.
+local stick_config = nil
+local function UseStick(on)
+  if not on then
+    Ptr.use_stick(nil)
+    return
+  end
+  if stick_config == nil then
+    local function get(key)
+      return tonumber(VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "pointer." .. key))
+    end
+    stick_config = {speed = get("stick_speed"), dead = get("stick_dead"), margin = get("stick_margin")}
+    if stick_config.speed == nil or stick_config.dead == nil then
+      Log("pointer", "pointer.stick_speed / pointer.stick_dead missing: no right stick pointer")
+    end
+  end
+  Ptr.use_stick(stick_config.speed, stick_config.dead, stick_config.margin, function()
+    local p = pos[focus]
+    if p ~= nil then
+      return p[1], p[2]
+    end
+  end)
+end
+
 -- Shows the board of a hub.
 local function ShowBoard(b)
   B = b
   mode = "board"
   help_open = false
   FirstFocus()
+  UseStick(true)
   for k = 0, N.TITLE - 1 do
     Kit.hide_off_screen(L_TITLE, k)
   end
@@ -1627,6 +1748,7 @@ end
 local function ShowList()
   mode = "list"
   help_open = false
+  UseStick(false)
   UpdateTitle()
   UpdateButtonGuide()
   DrawAll()
@@ -1837,9 +1959,10 @@ local function Decide()
   -- Checks the tile's match challenge.
   local challenge = VRFW.match_challenge
   local beaten = VRFW.chain.done(B, focus)
-  local refusal = challenge and challenge.refusal(tile.game, 0, tile.difficulty, beaten)
+  local route = B and B.title or nil
+  local warning = challenge and challenge.warning(tile.game, 0, tile.difficulty, beaten, route)
   local supplied = false
-  if refusal ~= nil then
+  if warning ~= nil then
     if challenge.supply_row(tile.game, tile.difficulty) ~= nil and not challenge.club_can_field(challenge.of(tile.game, tile.difficulty), 0) then
       supplied = true
       Log("challenge: the club cannot field it, supplied squad", tile.id)
@@ -1847,8 +1970,13 @@ local function Decide()
     else
       funcLuaCommand(C.SE, SE_NG)
       Log("challenge refused", tile.id)
-      Message(refusal, C.MSG_BUTTON_ACCEPT)
-      return
+      warning.wait = true
+      VRFW.team_warning.show(warning)
+      -- the window can switch the team: one that meets the challenge now goes on to the match
+      if challenge.warning(tile.game, 0, tile.difficulty, beaten, route) ~= nil then
+        return
+      end
+      Log("challenge met after a team change", tile.id)
     end
   end
   funcLuaCommand(C.SE, SE_DECIDE)
@@ -1995,6 +2123,9 @@ local function PollPointer()
   end
   if type(ev.hover) == "number" and ev.hover ~= focus then
     SetFocus(ev.hover, true)
+  end
+  if ev.stick then
+    DrawCursor()
   end
   if type(ev.click) == "number" then
     SetFocus(ev.click, false)
@@ -2269,6 +2400,7 @@ function OnOpenLayer(a1, a2)
     DrawAll()
     UpdateButtonGuide()
     Ptr.reset()
+    UseStick(mode == "board")
     DeclareZones()              -- Reset forgot the zones DrawAll declared
     ready = true
     if funcLuaCommand(C.FADE_DONE) then
@@ -2282,6 +2414,9 @@ end
 function OnDecideFocus(a1, a2)
   if vrfw_co ~= nil or not ready or not open_guard:over() or Ptr.owns() then
     return                      -- a pointer click is the pointer's (PollPointer)
+  end
+  if Ptr.by_stick and mode == "board" and not help_open and Ptr.at() == nil then
+    return                      -- the stick's ring rests off every piece: Accept picks nothing
   end
   if help_open then
     funcLuaCommand(C.SE, SE_BACK)

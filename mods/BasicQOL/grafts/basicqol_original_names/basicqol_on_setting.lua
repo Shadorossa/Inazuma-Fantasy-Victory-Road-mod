@@ -779,7 +779,7 @@ function BasicQOL.original_names.grid_keys_reset()
   local N = BasicQOL.original_names
   local G = N.grid
   for name, input in pairs(N.KEYS) do
-    BasicQOL.original_names.key_beat(name):hold(BasicQOL.menu_key.held(input) or nil)
+    BasicQOL.original_names.key_beat(name):hold(VRFW.key_repeat.held(input) or nil)
   end
   G.ptr_x, G.ptr_y = VRFW.host.menu_command(N.C.POINTER)
   G.ptr_news = nil
@@ -799,7 +799,7 @@ end
 function BasicQOL.original_names.pressed(name, repeats)
   local N = BasicQOL.original_names
   local G = N.grid
-  local now = BasicQOL.menu_key.held(N.KEYS[name])
+  local now = VRFW.key_repeat.held(N.KEYS[name])   -- a level, also for a key the game repeats
   local beat = N.key_beat(name):beat(now or nil, repeats == true)
   if now and not G.keys_seen then
     G.keys_seen = true

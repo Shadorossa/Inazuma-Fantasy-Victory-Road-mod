@@ -51,11 +51,17 @@ if BasicQOL.passive_dock == nil then
     -- under it) keeps the input the game gave it, which is off while the lineup screen is open. The veil keeps the
     -- screen running, so the menu camera the player page's 3D model draws through stays where it is (a suspend of
     -- that group moved it; a MENU_HIDE took only the pitch lines off and left the cards over the list).
+    local TL = VRFW.team_loadout
+    local shared = type(TL) == "table" and TL.edit_begin ~= nil and TL.edit_begin() or nil
     VRFW.menu_veil.hide(D.LINEUP_SET)
     local ok, err = pcall(VRFW.menu_input.while_off, D.FORMATION_MENU, S.run, handle, g_parentMenuId or 0)
     VRFW.menu_veil.show(D.LINEUP_SET)
     if not ok then
       error(err, 0)
+    end
+    -- a picked passive of a set two or more teams play: change it in all of them or make a copy (owner 2026-12-09)
+    if shared ~= nil then
+      VRFW.menu_input.while_off(D.FORMATION_MENU, TL.edit_end, shared)
     end
     if type(SetupDefaultFormationButtonGuide) == "function" then
       pcall(SetupDefaultFormationButtonGuide)

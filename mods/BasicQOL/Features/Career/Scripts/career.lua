@@ -832,6 +832,7 @@ end
 
 -- CMND_BASICQOL_CLUB_HISTORY_DETAIL(i) -> stadium map (0 unknown), possession seconds, shots and techniques of both
 -- sides (-1 unknown), then per goal: side (1 club, 2 rival), game second from kick-off (-1 unknown), scorer name, own goal
+-- (0 / 1), assist name ("" none or unknown)
 function BasicQOL.Career.ClubHistoryDetail(i)
   local r = history_row(i)
   if not r then return "" end
@@ -844,13 +845,14 @@ function BasicQOL.Career.ClubHistoryDetail(i)
   if e.goals then
     for _, g in ipairs(e.goals) do
       out[#out + 1], out[#out + 2], out[#out + 3], out[#out + 4] = g.side, g.second, name_of_param(g.scorer), g.own and 1 or 0
+      out[#out + 1] = (g.assist ~= nil and g.assist ~= 0) and name_of_param(g.assist) or ""
     end
   else
     -- a match recorded before the goal list: the club's scorers without their minutes
     for _, sc in ipairs(e.scorers) do
       local name = name_of_param(sc[1])
       for _ = 1, sc[2] do
-        out[#out + 1], out[#out + 2], out[#out + 3], out[#out + 4] = 1, -1, name, 0
+        out[#out + 1], out[#out + 2], out[#out + 3], out[#out + 4], out[#out + 5] = 1, -1, name, 0, ""
       end
     end
   end

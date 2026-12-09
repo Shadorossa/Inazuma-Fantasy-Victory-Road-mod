@@ -99,10 +99,35 @@ local function id_list(values, count)
   return out
 end
 
--- A stored set (the JSON the store keeps) as the set table. The stored format names the Spirit `hiper`: sets written
--- since CharacterReforged read unchanged.
+local successor_said = false
+-- The item id stored item `id` stands for now: what a save migration turned it into, 0 when one removed it
+-- (VRFW's ItemSuccessors.Of, made from the migrations themselves). A set never asks for an item the save no longer has.
+local function item_now(id)
+  if id == 0 then return 0 end
+  local ok, now = pcall(VRFW.call_export, "VRFW", "ItemSuccessors.Of", id)
+  if ok and type(now) == "number" then return u32(now) end
+  if not successor_said then
+    successor_said = true
+    err("the item successors are not readable (" .. tostring(now) .. "): stored item ids are read as they are")
+  end
+  return id
+end
+
+-- List `ids` with every item through item_now; answers how many changed.
+local function items_now(ids)
+  local changed = 0
+  for k, id in ipairs(ids) do
+    local now = item_now(id)
+    if now ~= id then ids[k], changed = now, changed + 1 end
+  end
+  return changed
+end
+
+-- A stored set (the JSON the store keeps) as the set table, and how many of its items a save migration replaced (the
+-- set reads the items they are now). The stored format names the Spirit `hiper`: sets written since CharacterReforged
+-- read unchanged.
 local function set_from_json(j)
-  if type(j) ~= "table" then return nil end
+  if type(j) ~= "table" then return nil, 0 end
   local set = {
     name = type(j.name) == "string" and j.name or "",
     moves = id_list(j.moves, 6),
@@ -119,7 +144,11 @@ local function set_from_json(j)
     set.training, set.training_pos = j.training, integer_of(j.training_pos) or 0
   end
   if type(j.learned) == "string" and j.learned:match("^[%x;]*$") then set.learned = j.learned end
-  return set
+  if type(j.look) == "string" then set.look = j.look end
+  local sixsense = item_now(set.sixsense)
+  local replaced = items_now(set.equip) + (sixsense ~= set.sixsense and 1 or 0)
+  set.sixsense = sixsense
+  return set, replaced
 end
 
 -- The sets of one player of the old file: a JSON list (null = empty) or an object keyed "1".."N".
@@ -128,7 +157,7 @@ local function sets_from_json(value)
   if type(value) ~= "table" then return sets end
   for key, j in pairs(value) do
     local index = type(key) == "number" and key or tonumber(key)
-    if index and index >= 1 and index == math.floor(index) then sets[index] = set_from_json(j) end
+    if index and index >= 1 and index == math.floor(index) then sets[index] = (set_from_json(j)) end
   end
   return sets
 end
@@ -145,6 +174,7 @@ local function set_to_json(set)
     if (set.training_pos or 0) ~= 0 then j.training_pos = set.training_pos end
   end
   if set.learned then j.learned = set.learned end
+  if set.look then j.look = set.look end
   return j
 end
 
@@ -171,10 +201,11 @@ local function saved_match(set)
 end
 
 local function describe(handle, set)
-  return string.format("%s set %q moves %s spirit %s mix %s equip %s custom passive %s passives %s configured %s role %s training %s",
+  return string.format("%s set %q moves %s spirit %s mix %s equip %s custom passive %s passives %s configured %s role %s training %s look %s",
     hex8(handle), set.name, hex_list(set.moves), hex8(set.spirit), hex8(set.mix or 0), hex_list(set.equip),
     hex8(set.sixsense), set.passives and hex_list(set.passives) or "none",
-    set.passive_cfg and hex_list(set.passive_cfg) or "none", tostring(set.role), tostring(set.training or "none"))
+    set.passive_cfg and hex_list(set.passive_cfg) or "none", tostring(set.role), tostring(set.training or "none"),
+    tostring(set.look or "none"))
 end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_PAGES () -> sets per page, pages, slots of each team.
@@ -220,12 +251,14 @@ local function encode_set(h, name, raw)
   end
   local learned = raw[ENCODE_VALUES + 5]
   if type(learned) == "string" and learned:match("^[%x;]*$") then set.learned = learned end
+  local look = raw[ENCODE_VALUES + 6]
+  if type(look) == "string" then set.look = look end
   return set_text(param_id, set), saved_match(set), set
 end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5,
---- role, kit, mix, training split "d0,...,d8", training position, learned moves "MOVE;..." in hex]) -> the
---- text the store keeps and its match; false, "" when the handle has no saved player.
+--- role, kit, mix, training split "d0,...,d8", training position, learned moves "MOVE;..." in hex, card look (worn
+--- card skin key, "" = the card's own look)]) -> the text the store keeps and its match; false, "" when the handle has no saved player.
 function VictoryRoadDeluxe.PlayerSets.Encode(handle, name, ...)
   local h = u32(handle)
   local text, match, set = encode_set(h, name, { ... })
@@ -264,16 +297,16 @@ function VictoryRoadDeluxe.PlayerSets.EncodeMany(players)
 end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_DECODE (text, handle) -> true, name, moves, spirit, equip, custom passive,
---- passives | false, configured | false, role | -1, kit, mix, training split | "", training position, learned moves | nil;
---- false, "" when the text is no set of this player.
+--- passives | false, configured | false, role | -1, kit, mix, training split | "", training position, learned moves | nil,
+--- card look | nil; false, "" when the text is no set of this player.
 function VictoryRoadDeluxe.PlayerSets.Decode(text, handle)
   local param_id = param_of(handle)
   if not param_id or type(text) ~= "string" then return false, "" end
   local ok, j = pcall(VRFW.json.decode, text)
   if not ok or type(j) ~= "table" or u32(integer_of(j.param_id) or 0) ~= param_id then return false, "" end
-  local set = set_from_json(j)
+  local set = (set_from_json(j))
   return true, set.name, set.moves, set.spirit, set.equip, set.sixsense, set.passives or false, set.passive_cfg or false,
-    set.role or -1, set.kit or 0, set.mix or 0, set.training or "", set.training_pos or 0, set.learned
+    set.role or -1, set.kit or 0, set.mix or 0, set.training or "", set.training_pos or 0, set.learned, set.look
 end
 
 --- The training split "d0,...,d8" build text `text` of player `handle` keeps ("" = untrained); nil when the text is no
@@ -283,19 +316,25 @@ function VictoryRoadDeluxe.PlayerSets.Training(text, handle)
   if not param_id or type(text) ~= "string" then return nil end
   local ok, j = pcall(VRFW.json.decode, text)
   if not ok or type(j) ~= "table" or u32(integer_of(j.param_id) or 0) ~= param_id then return nil end
-  return set_from_json(j).training or ""
+  return (set_from_json(j)).training or ""
 end
 
---- [[VRFW.TeamLoadout.Field]] rewriter (exported): build text `text` with every move whose mod is gone taken off, and
---- its match; nil when nothing changes or the text is no build. One notice when a move was taken off. The skill table
---- that could not be read takes nothing off (VRFW.move_kinds.exists).
+--- [[VRFW.TeamLoadout.Field]] rewriter (exported): build text `text` with every move whose mod is gone taken off and
+--- every item a save migration replaced written as it is now, and its match; nil when nothing changes or the text is
+--- no build. One notice when a move was taken off. The skill table that could not be read takes nothing off
+--- (VRFW.move_kinds.exists).
 function VictoryRoadDeluxe.RewriteBuild(text)
   local ok, j = pcall(VRFW.json.decode, text)
   if not ok or type(j) ~= "table" then return nil end
-  local set, removed = BuildClean.without_missing(set_from_json(j), VRFW.move_kinds.exists)
-  if removed == 0 then return nil end
-  info(string.format("build of card %s: %d move(s) of a mod that is gone taken off", hex8(integer_of(j.param_id) or 0), removed))
-  pcall(VRFW.call_script, "VictoryRoadDeluxe.PartnerGone.QueueMovesRemoved")
+  local read, replaced = set_from_json(j)
+  local set, removed = BuildClean.without_missing(read, VRFW.move_kinds.exists)
+  if removed == 0 and replaced == 0 then return nil end
+  local card = hex8(integer_of(j.param_id) or 0)
+  if replaced > 0 then info(string.format("build of card %s: %d item(s) a save migration replaced written as they are now", card, replaced)) end
+  if removed > 0 then
+    info(string.format("build of card %s: %d move(s) of a mod that is gone taken off", card, removed))
+    pcall(VRFW.call_script, "VictoryRoadDeluxe.PartnerGone.QueueMovesRemoved")
+  end
   return set_text(integer_of(j.param_id) or 0, set), saved_match(set)
 end
 
@@ -323,7 +362,8 @@ function VictoryRoadDeluxe.PlayerSets.Match(...)
 end
 
 -- The old per-player file of the slot. Reading a version 1-4 file keeps its sets as `pending`; the screen hands them to
--- the team loadout store (CMND_VRFW_TEAM_LOADOUT_SET_IMPORT) and only then version 5 is written, with the game's save.
+-- the team loadout store as sets of the card (CMND_VRFW_PLAYER_BUILD_IMPORT) and only then version 5 is written, with the
+-- game's save.
 local OLD_SETS = VRFW.save.doc.new(OLD_SETS_FILE, {
   version = OLD_SETS_DONE_VERSION,
   stage = true,
@@ -346,7 +386,7 @@ local OLD_SETS = VRFW.save.doc.new(OLD_SETS_FILE, {
 })
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_MIGRATION_PACK () -> the old file's sets as lines for
---- CMND_VRFW_TEAM_LOADOUT_SET_IMPORT and their count ("", 0 when none).
+--- CMND_VRFW_PLAYER_BUILD_IMPORT and their count ("", 0 when none).
 function VictoryRoadDeluxe.PlayerSets.MigrationPack()
   local doc = OLD_SETS:get()
   if type(doc) ~= "table" or type(doc.pending) ~= "table" then return "", 0 end
@@ -493,8 +533,8 @@ function VictoryRoadDeluxe.PlayerSets.ImportRead(index, handle, ticket)
   local mine = type(parts[own_id()]) == "table" and parts[own_id()] or {}
   out[#out + 1] = u32(resolve("move", mine.aura))
   local equip = type(set.equip) == "table" and set.equip or {}
-  for t = 1, 5 do out[#out + 1] = u32(resolve("item", equip[EQUIP_SLOTS[t]])) end
-  out[#out + 1] = u32(resolve("item", set.sixsense))
+  for t = 1, 5 do out[#out + 1] = item_now(u32(resolve("item", equip[EQUIP_SLOTS[t]]))) end
+  out[#out + 1] = item_now(u32(resolve("item", set.sixsense)))
   local role = integer_of(mine.role)
   out[#out + 1] = (role and role >= 0 and role <= ROLE_LAST) and role or -1
   local passives, configured = {}, {}

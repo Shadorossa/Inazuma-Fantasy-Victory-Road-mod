@@ -27,8 +27,9 @@ handler = "VictoryRoadDeluxe.Points.PegInfo"
 name = "CMND_VICTORYROADDELUXE_POINTS_ACTIVE_PARTS"
 handler = "VictoryRoadDeluxe.Points.ActiveParts"
 
-# Takes no argument: false while any of the PEG, SP and PE parts is off; else true, then the crc of every match HUD
-# layer of [config.hud_hidden_layers] (graft victoryroaddeluxe_points_hyper_gauge hides them).
+# Takes no argument: true, then the crc of every match HUD layer to keep hidden (graft
+# victoryroaddeluxe_points_hyper_gauge hides them): `hidden_layers` of [config.hud_hidden_layers] while the PEG, SP and
+# PE parts all run, `no_hyper_layers` in a match without hyper states; false when none; nothing before the match start.
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_POINTS_HUD_HIDDEN_LAYERS"
 handler = "VictoryRoadDeluxe.Points.HudHiddenLayers"

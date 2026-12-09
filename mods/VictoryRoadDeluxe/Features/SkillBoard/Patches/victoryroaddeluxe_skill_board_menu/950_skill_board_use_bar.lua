@@ -38,6 +38,8 @@ do
     NODE_POSITION = VRFW.commands.NODE_POSITION,
     NODE_SIZE = VRFW.commands.NODE_SIZE,
     GROUP_RATE = VRFW.commands.GROUP_RATE,
+    GROUP_RESET = VRFW.commands.GROUP_RESET,                            -- (layer, rate, group index, instance): binds a rate
+    GROUP_INDEX = VRFW.commands.GET_GROUP_INDEX,                        -- (layer, instance, group) -> group index
     PRIM_VALUE = VRFW.commands.PRIM_VALUE,
     PRIM_VISIBLE = VRFW.commands.PRIM_VISIBLE,
     SPRITE = VRFW.commands.SET_SPRITE,
@@ -329,8 +331,20 @@ do
 
   -- The bar's layers open and close with the screen and start hidden; a setup of one of their instances draws the
   -- wanted move again (the bar shows once its last instance is set up).
+  -- A gauge instance's two rates are bound to their animation at its setup, like the retail training screen does:
+  -- unbound, GROUP_RATE moves nothing and the fill stays empty at any count (owner 2026-12-09, «3 ━━ 10» never filled).
+  -- A bind starts the group over, so it runs once per setup, before the instance is drawn.
+  local function bind_rates(instance)
+    local group = tonumber((menu(COMMAND.GROUP_INDEX, L_BAR, instance, GAUGE.GROUP))) or 0
+    menu(COMMAND.GROUP_RESET, L_BAR, GAUGE.RATE, group, instance)
+    menu(COMMAND.GROUP_RESET, L_BAR, GAUGE.RATE_RED, group, instance)
+  end
+
   VRFW.paint.hidden({L_BAR, L_LABEL})
-  VRFW.paint.every(OWNER .. ".setup", function(layer)
+  VRFW.paint.every(OWNER .. ".setup", function(layer, instance)
+    if layer == L_BAR then
+      bind_rates(instance)
+    end
     if INSTANCES[layer] ~= nil and UseBar.want ~= nil then
       draw()
     end

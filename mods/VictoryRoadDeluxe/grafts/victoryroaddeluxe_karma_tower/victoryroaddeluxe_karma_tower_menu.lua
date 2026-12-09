@@ -999,6 +999,7 @@ local function PlayFloor(key)
       Log("talk cover off")
     end
   end
+  VRFW.discord.status("karma_tower", "karma_tower_floor", TowerName(shown.tower), shown.floor)
   local result, why = Tower.play(View(shown.tower), shown.floor, Resume, key, Cover)
   if result == "match" then
     return

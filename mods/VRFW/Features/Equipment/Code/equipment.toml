@@ -48,6 +48,35 @@ name = "VRFW.EquipBest"
 command = "CMND_EQUIP_OPTIMAL_ITEM"
 handler = "VRFW.equipment_bonus.equip_best"
 
+# After the game's own best equipment pick (no mod declares a bonus): the place «Equipamiento» sent is dropped.
+[[VRFW.CommandFilter]]
+name = "VRFW.EquipBestDone"
+command = "CMND_EQUIP_OPTIMAL_ITEM"
+phase = "after"
+handler = "VRFW.equipment_bonus.equip_best_done"
+
+# (charaHdl, scPosType bits) -> true: the place the player holds in the team «Equipamiento» edits (his starter place,
+# else his own position), sent just before the game's best equipment command; 0 = none (the game's role).
+[[VRFW.Command]]
+name = "CMND_VRFW_EQUIP_ROLE"
+handler = "VRFW.equipment_bonus.equip_role"
+
+# CharaEquipRole(charaHdl) -> the scPosType bits the best equipment pick scores by (the game's own filler and
+# VRFW.item.equip_best both ask it). The game reads the first team set holding the player; while «Equipamiento» runs its
+# best equipment, the table EquipRole.Place answers the place it sent instead.
+[[VRFW.Hook]]
+name = "VRFW.EquipRole"
+game = "Item.CharaEquipRole"
+kind = "function"
+arguments = ["u32"]
+returns = "u8"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "EquipRole.Place"
+key = ["args[1]"]
+write = "ret"
+
 # The team view of a match shows the match equipment of a rival: the equip handle of a chara slot, then that
 # handle's inventory field (the second has no name in the retail data: called by its hash).
 [[VRFW.CommandFilter]]

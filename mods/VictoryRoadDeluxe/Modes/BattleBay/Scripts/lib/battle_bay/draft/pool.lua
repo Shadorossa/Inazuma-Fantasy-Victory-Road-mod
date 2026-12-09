@@ -228,12 +228,16 @@ end
 -- how many persons of `list` ({ pos, chara } entries) each position has and how many in all, the persons of `skip`
 -- (chara -> true) left out: a person with cards of two positions counts in both, once in all
 local function persons_by_pos(list, skip)
-  local seen, by, total = {}, {}, 0
+  local seen, at_pos, by, total = {}, {}, {}, 0
   for _, p in ipairs(list) do
     if not (skip and skip[p.chara]) then
-      local k = p.pos .. ":" .. tostring(p.chara)
-      if not seen[k] then
-        seen[k] = true
+      local here = at_pos[p.pos]
+      if not here then
+        here = {}
+        at_pos[p.pos] = here
+      end
+      if not here[p.chara] then
+        here[p.chara] = true
         by[p.pos] = (by[p.pos] or 0) + 1
       end
       if not seen[p.chara] then

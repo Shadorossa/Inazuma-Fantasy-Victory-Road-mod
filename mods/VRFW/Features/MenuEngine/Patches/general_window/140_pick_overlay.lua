@@ -28,8 +28,8 @@ do
     "priority", "dim", "off_x", "off_y", "icon_count", "text_priority", "text_scale", "cost_gap",
     "label_centre_x", "label_middle_y", "label_unit_px"}
 
-  -- diag_said: the card fill's line of this open is written
-  local state = {opened = false, shown = nil, layout = nil, ok = nil, diag_said = false}
+  -- diag_said: the card fill's line of this open is written; icons[slot]: the item whose icon quad `slot` holds
+  local state = {opened = false, shown = nil, layout = nil, ok = nil, diag_said = false, icons = {}}
   local log = nil
 
   local function warn(...)
@@ -113,7 +113,7 @@ do
   end
 
   local function dim(layer, index, factor)
-    VRFW.host.menu_command(command("CMND_SET_PRIM_COLOR"), layer, index, MESH_QUAD, factor, factor, factor)
+    VRFW.screen_kit.tint(layer, index, factor, factor, factor)
   end
 
   -- Writes `text` on text instance `index` (its plates hidden) and answers its drawn width in screen px.
@@ -239,6 +239,9 @@ do
 
   -- Drops the paint `id` of instance `index` of `layer` and hides it.
   local function unpaint(layer, index, id)
+    if id == ICON_PAINT then
+      state.icons[index] = nil
+    end
     VRFW.paint.off(layer, index, id)
     VRFW.paint.unload(layer, index, ICON_LOAD)
     hide(layer, index)
@@ -262,9 +265,19 @@ do
       if cost ~= nil then
         if item ~= nil then
           local icon_x, factor = x + L.icon_size / 2, fields["zero" .. cost.place] == 1 and L.dim or 1
+          -- The icon is asked once per quad and item (docs/framework/paint.md): a new message with the same item on a
+          -- quad still set up only moves and dims it. Asking again set the blank sprite, which wipes the icon, and the
+          -- game's icon command does not paint an item its quad already holds, so every level step left both cost
+          -- icons blank (owner 2026-12-08). A later setup of the quad (a fresh instance) asks it again.
+          local keep = state.icons[slot] == item and VRFW.paint.ready(layer, slot)
           VRFW.paint.on(layer, slot, ICON_PAINT, function()
             place(layer, slot, icon_x, y, L.icon_size, L.icon_size)
-            item_icon(layer, slot, item)
+            if keep then
+              keep = false
+            else
+              item_icon(layer, slot, item)
+              state.icons[slot] = item
+            end
             dim(layer, slot, factor)
           end)
         else
@@ -328,7 +341,7 @@ do
       hide_all()
       follow_badges()
     end
-    state.opened, state.shown, state.diag_said = false, nil, false
+    state.opened, state.shown, state.diag_said, state.icons = false, nil, false, {}
   end
 
   -- frame-calls: reads only the pick window's Lua state each frame; it shows, draws or hides the layers only when the

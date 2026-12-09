@@ -116,6 +116,16 @@ handler = "VRFW.passive_config_service.place"
 needs = ["VRFW.PassiveSlotId"]
 
 [[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_CONFIG_CHOICES"  # (hdl) -> ok, the 5 stored choices of his own kind's layout, whatever his place (0 = default)
+handler = "VRFW.passive_config_service.choices"
+needs = ["VRFW.PassiveSlotId"]
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_CONFIG_CHOICES_PUT"  # (hdl, 5 ids; 0 = default) -> ok, changed: the 5 choices of his own kind's layout, whatever his place (a team set's passives)
+handler = "VRFW.passive_config_service.choices_put"
+needs = ["VRFW.PassiveSlotId"]
+
+[[VRFW.Command]]
 name = "CMND_VRFW_PASSIVE_CONFIG_RESET"  # (hdl) -> true when a configuration was removed
 handler = "VRFW.passive_config_service.reset"
 needs = ["VRFW.PassiveSlotId"]

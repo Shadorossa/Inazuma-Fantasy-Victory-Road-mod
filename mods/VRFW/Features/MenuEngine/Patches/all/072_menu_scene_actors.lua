@@ -143,6 +143,17 @@ do
       -- staff member with his own outfit (Camellia Travis …) wore the kit's staff outfit (0xE6C300). The match model
       -- (0x16ACF30) and the look refresh (0x1572E50) always ask 0xE6C130 first: the staff kinds pass true to match them.
       local own_costume = g.uniform_kind == "coach" or g.uniform_kind == "manager"
+      -- a player of the active team wears his card's look, as his menu models do (docs/framework/outfits.md §4.5):
+      -- the outfit he wears (fitted to his body), else his card look, else the team kit. The actor names only its
+      -- character, so the card comes from the active team set (VRFW.menu_scene_team_cards), never from a guess.
+      local card = (g.role == "player" or g.role == "keeper") and st.cards and st.cards[VRFW.ids.unsigned(tonumber(g.base) or 0)] or nil
+      if card ~= nil and kit ~= 0 then
+        local worn, from = VRFW.worn_look(card, kit, flags)
+        if type(worn) == "number" and worn ~= 0 and worn ~= kit then
+          Log("card", card, "of", g.base, "wears", Hex(worn), "(" .. tostring(from) .. ") instead of the kit", Hex(kit))
+          kit = worn
+        end
+      end
       h = F(A.KIT_CREATE, g.base, st.actor_type, g.x, g.y, g.z, 0, rot, 0, 9, true, false, 0, false, identity, 6, false, 255, kit,
         0xFFFF, flags, false, 0, 0, false, false, true, own_costume)
       how = "kit " .. Hex(kit) .. " flags " .. flags .. (own_costume and " own costume first" or "")
@@ -190,6 +201,9 @@ do
   end
 
   local function Sync(r)
+    -- the active team's saved cards by character, read once per list: its players wear their own look (Create)
+    local okc, cards = pcall(function() return VRFW.menu_scene_team_cards() end)
+    st.cards = okc and type(cards) == "table" and cards or {}
     local want, order = {}, {}
     for i = 1, tonumber(r.n) or 0 do
       local g = r[i]

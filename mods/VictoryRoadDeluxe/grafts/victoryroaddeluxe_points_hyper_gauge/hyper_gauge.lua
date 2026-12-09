@@ -59,24 +59,68 @@ function Hidden.keep(layer)
     instances[#instances + 1] = instance
   end
   Hidden.keepers[#Hidden.keepers + 1] = KeepLayerHidden("VictoryRoadDeluxe.points_hyper_gauge." .. layer, layer, { instances = instances })
+  Hidden.kept[#Hidden.kept + 1] = { layer = layer, instances = instances }
+end
+Hidden.kept = {}
+
+-- [debug] hyper_gauge_probe (docs/framework/debug-flags.md): before each re-hide, every kept instance is read
+-- (CMND_IS_LAYER_VISIBLE). A kept instance read shown was shown again since the last re-hide by no show request (the
+-- framework's hook turns those into hides): the engine's own show, or a menu animation. Logged: the first PROBE_LINES
+-- such reads, then one sum per PROBE_EVERY re-hides (none read shown = the per-update re-hide is not needed).
+local PROBE_LINES, PROBE_EVERY = 20, 3600
+local probe = nil -- { hides, shown, lines, since } while the switch is on; false when off
+
+local function probe_read(who)
+  if probe == nil then
+    local ok, on = pcall(funcLuaCommand, VRFW.commands.VRFW_DEBUG_SWITCH, "hyper_gauge_probe")
+    probe = ok and on == true and { hides = 0, shown = 0, lines = 0, since = 0 } or false
+  end
+  if probe == false or #Hidden.kept == 0 then
+    return
+  end
+  probe.hides = probe.hides + 1
+  local log = VRFW.logger.new("VictoryRoadDeluxe hyper gauge probe:")
+  for _, kept in ipairs(Hidden.kept) do
+    if VRFW.host.menu_command(Cmd.IS_OPEN_LAYER, kept.layer) == true then
+      for _, instance in ipairs(kept.instances) do
+        if VRFW.host.menu_command(Cmd.IS_LAYER_VISIBLE, kept.layer, instance) == true then
+          probe.shown = probe.shown + 1
+          if probe.lines < PROBE_LINES then
+            probe.lines = probe.lines + 1
+            log("layer", kept.layer, "instance", instance, "read SHOWN before re-hide #" .. probe.hides, "(" .. who .. ")",
+              "with no show request through the hook since the last re-hide")
+          end
+        end
+      end
+    end
+  end
+  if probe.hides - probe.since >= PROBE_EVERY then
+    log(probe.hides - probe.since, "re-hides,", probe.shown, "kept instance(s) read shown before them")
+    probe.since, probe.shown = probe.hides, 0
+  end
 end
 
 -- Hides the named layers again after the retail update drew them (the frames the engine re-shows them natively).
-local function hide_gauge()
+local function hide_gauge(who)
   Hidden.ask()
+  probe_read(who)
   for _, apply in ipairs(Hidden.keepers) do
     apply()
   end
 end
 
 -- Wraps a retail gauge update so the gauge is hidden right after it.
-local function hiding_after(retail_update)
+local function hiding_after(retail_update, who)
   return function(...)
     local result = pack(retail_update(...))
-    hide_gauge()
+    hide_gauge(who)
     return unpack(result, 1, result.n)
   end
 end
 
-wrap_when_hosted("UpdateHyperdimensionalPowerGauge", hiding_after, { id = "victoryroaddeluxe_points_hyper_gauge.own" })
-wrap_when_hosted("UpdateEnemyHyperdimensionalPowerGauge", hiding_after, { id = "victoryroaddeluxe_points_hyper_gauge.rival" })
+wrap_when_hosted("UpdateHyperdimensionalPowerGauge", function(retail_update)
+  return hiding_after(retail_update, "own gauge update")
+end, { id = "victoryroaddeluxe_points_hyper_gauge.own" })
+wrap_when_hosted("UpdateEnemyHyperdimensionalPowerGauge", function(retail_update)
+  return hiding_after(retail_update, "rival gauge update")
+end, { id = "victoryroaddeluxe_points_hyper_gauge.rival" })

@@ -122,11 +122,12 @@ if VRFW.grid == nil then
   --- Internal: the menu controls a menu input is read on: the menu control and its analog-move twin (the stick).
   local CTRLS = { 1332654303 --[[MENU_CTRL]], 2748927068 --[[MENU_CTRL_WITH_ANALOG_MOVE_FOCUS]] }
 
-  -- True while menu input `input` (a CMD_* hash) is down on either menu control: asked only in a frame with input news
-  -- (VRFW.input_news.down), a quiet frame answers the last read. Until 2026-12-05 every key of every open grid asked
-  -- both controls every frame (owner log 2026-12-05: ~150,000 CHECK_INPUT_CMD from the emblem grid alone).
+  -- True while menu input `input` (a CMD_* hash) is down on either menu control, as a level (VRFW.key_repeat.held: a
+  -- key the game repeats by itself through its held twin): asked only in a frame with input news, a quiet frame answers
+  -- the last read. Until 2026-12-05 every key of every open grid asked both controls every frame (owner log
+  -- 2026-12-05: ~150,000 CHECK_INPUT_CMD from the emblem grid alone).
   local function In(input)
-    return VRFW.input_news.down(input, CTRLS) == true
+    return VRFW.key_repeat.held(input, CTRLS)
   end
 
   --- Advanced: A key reader: `o.pad` = true reads the raw pad and keyboard (the menu's own input may be off),

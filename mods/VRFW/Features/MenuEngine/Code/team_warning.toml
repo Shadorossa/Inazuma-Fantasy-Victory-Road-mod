@@ -1,0 +1,14 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Team warning: the window that tells the player why his team cannot play (a match challenge refused), with his
+# team's lineup drawn like the team dock and the players that break the rule marked (Features/MenuEngine/Scripts/
+# team_warning.lua; docs/framework/team-warning.md).
+
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_WARNING_SET"  # (title, lines, count, hint, set, team type, marks, card) -> true: the next window's contents
+handler = "VRFW.team_warnings.set"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_TEAM_WARNING"  # () -> the window { title, lines, count, hint, set, team, marks, card, name, layout }; nil when none was set
+handler = "VRFW.team_warnings.get"

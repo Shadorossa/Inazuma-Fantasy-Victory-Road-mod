@@ -492,6 +492,32 @@ next_ip_off = 0x53
 rva = 0x220D608
 
 [[global]]
+name = "BattleBay.PickBlocks"
+site = "Match.BuildTeam"
+site_rva = 0xEA5A90
+disp_off = 0xD95
+next_ip_off = 0xD99
+rva = 0x22AD220
+doc = "the online pick blocks (lea r14 in TeamBuild): block = this + BattleBay.PickBlockIndex * BattleBay.PickBlockBytes"
+
+[[global]]
+name = "BattleBay.PickBlockIndex"
+site = "Match.BuildTeam"
+site_rva = 0xEA5A90
+disp_off = 0xDBC
+next_ip_off = 0xDC0
+rva = 0x220D912
+doc = "u8: the live online pick block (movzx eax, byte [rip] in TeamBuild)"
+
+[[global]]
+name = "Net.P2PListeners"
+site = "Net.P2PPump"
+site_rva = 0x130CE70
+disp_off = 0x5A
+next_ip_off = 0x5E
+rva = 0x22ACF60
+
+[[global]]
 name = "Net.Session"
 site = "BattleBay.SessionRead"
 site_rva = 0x124B410
@@ -1153,6 +1179,31 @@ doc = "teams of a team set whose members carry the set's organized bit (team 0 a
 name = "TeamInfo.NameBytes"
 value = 0x80
 doc = "bytes of a team's name at the start of [struct.TeamInfo] (teamName, up to TeamInfo.Members)"
+
+[[offset]]
+name = "TeamInfo.MemberCharaIds"
+value = 0x42C
+doc = "match team set (party +0x1E0 + side * 0x4A8) +0x42C: 29 u32, the chara id of the player each member slot holds, written as TeamBuild places a member (0xEA5480, next to the bond data at +0x2D0 + slot * 0xC)"
+
+[[offset]]
+name = "Team.LookName"
+value = 0x60
+doc = "Team.LookBuild out +0x60: the match team set's name (a pointer to UTF-8 text, at most TeamInfo.NameBytes with its end byte)"
+
+[[offset]]
+name = "BattleBay.PickBlockBytes"
+value = 0xA460
+doc = "bytes of one online pick block (BattleBay.PickBlocks + BattleBay.PickBlockIndex * this)"
+
+[[offset]]
+name = "BattleBay.PickSnapshot"
+value = 0xF18
+doc = "pick block +0xF18 + side * BattleBay.PickSnapshotBytes: the side's online team snapshot (TeamBuild builds a side from it when its snapshot test is reached; Team.SnapshotFill writes one)"
+
+[[offset]]
+name = "BattleBay.PickSnapshotBytes"
+value = 0x1958
+doc = "bytes of one side's online team snapshot: 29 entries of 0xD8, then a 0xE0 tail (+0x1878 name, +0x1944 formation = the ready int, +0x194C emblem)"
 
 [[offset]]
 name = "Game.PlayModeStory"
@@ -1911,6 +1962,46 @@ doc = "net manager + this = u8 init failed"
 name = "Net.ManagerRefused"
 value = 0x15E65
 doc = "net manager + this = u8 refused"
+
+[[offset]]
+name = "Net.CtlP2P"
+value = 0xAA0
+doc = "GameNet controller + this = the EOS P2P session object (Net.PacketSend's first argument, 0x260 bytes)"
+
+[[offset]]
+name = "Net.P2PSocketName"
+value = 0x104
+doc = "EOS P2P session + this = the socket name (char[33] of the EOS_P2P_SocketId at +0x100); empty = no socket"
+
+[[offset]]
+name = "Net.CtlMembers"
+value = 0x1CF48
+doc = "GameNet controller + this = the room members, Net.MemberSlots records of Net.MemberSize bytes; a record starts with its EOS_ProductUserId"
+
+[[offset]]
+name = "Net.MemberSize"
+value = 0x3C8
+doc = "the size of one room member record (Net.CtlMembers)"
+
+[[offset]]
+name = "Net.MemberSlots"
+value = 8
+doc = "the room member records (Net.CtlMembers)"
+
+[[offset]]
+name = "Net.MemberIndex"
+value = 0x3A8
+doc = "room member record + this = u8 member index (1-based)"
+
+[[offset]]
+name = "Net.MemberActive"
+value = 0x3B0
+doc = "room member record + this = u8 in the room"
+
+[[offset]]
+name = "Net.CtlLocalMember"
+value = 0x6D8
+doc = "GameNet controller + this = u8 this PC's member index"
 
 [[offset]]
 name = "BattleBay.GridMenuChoosingOne"

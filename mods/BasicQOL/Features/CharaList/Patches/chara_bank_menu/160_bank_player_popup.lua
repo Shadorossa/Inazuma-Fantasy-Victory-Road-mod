@@ -3,8 +3,11 @@
 -- own popup. The VRFW hidden card box opens from the team menu (docs/framework/card-box.md §4), not from here.
 -- Sets (docs/plans/bank-sets.md §4): A on a player filters the bank grid to his set cards (VRFW.bank_set_grid, which
 -- alone makes a new set from its «+» card); A on a set card opens this popup for that set: its screens edit that set
--- (he wears it meanwhile), «add to team» places him with it (VRFW.bank_sets), two more rows rename and delete it; a
--- miximax / change card is never placed in a team. Back on the popup returns to the filtered grid.
+-- (he wears it meanwhile; a set several teams play asks on leaving, when changed, whether the edit goes to all of
+-- them or to a copy),
+-- «add to team» places him with it (VRFW.bank_sets), «use in this team» makes the team in use play it, two more rows
+-- rename and delete it; a miximax / change card is never placed in a team. Back on the popup returns to the filtered
+-- grid.
 BasicQOL = BasicQOL or {}
 if BasicQOL.bank_popup == nil then
   local C = VRFW.commands
@@ -65,6 +68,7 @@ if BasicQOL.bank_popup == nil then
     card = nil,
     -- The texts of the set rows (bank_set_texts.toml).
     SET_TEXT = {
+      USE_IN_TEAM = crc32("BasicQOL.Bank.UseInTeam"),
       RENAME_SET = crc32("BasicQOL.Bank.RenameSet"), DELETE_SET = crc32("BasicQOL.Bank.DeleteSet"),
       RENAME_BUILD = crc32("BasicQOL.Bank.RenameBuild"), DELETE_BUILD = crc32("BasicQOL.Bank.DeleteBuild"),
       DELETE_ASK = "BasicQOL.Bank.DeleteAsk", DELETE_ASK_TEAMS = "BasicQOL.Bank.DeleteAskTeams",
@@ -299,14 +303,15 @@ if BasicQOL.bank_popup == nil then
       end
     end
     local _, appeared = guarded("screen", show_screen, menu, parameters, visit)
-    if slot ~= nil then
-      TL().set_wear(handle, nil)
-    end
     if visit.suspended then
       VRFW.host.menu_command(C.RESUME_LAYER_GROUP, P.BANK_MENU, 1)
     end
     if visit.plate_hidden then
       VRFW.host.menu_command(C.RESUME_MENU_OBJECT, P.PLATE_MENU)
+    end
+    -- after the bank is back: ending the wear may ask whether the edit of a shared set goes to all its teams
+    if slot ~= nil then
+      TL().set_wear(handle, nil)
     end
     -- Nothing of this call may reach another screen.
     clear_parameters(parameters)
@@ -411,6 +416,29 @@ if BasicQOL.bank_popup == nil then
     return TL().set_label(P.card.set)
   end
 
+  -- True when the popup's set may become the one its player plays in the team in use: a set (never a miximax / change
+  -- build), a player of that team, a set that team does not play for him yet.
+  local function usable_in_team(handle)
+    local set = P.card ~= nil and P.card.set or nil
+    if set == nil or set.locked or not TL().is_active_member(handle) then
+      return false
+    end
+    return TL().build_ref("", handle, 1) ~= set.slot
+  end
+
+  -- The team in use plays the popup's set for its player (owner 2026-12-09: «usar en este equipo»).
+  local function use_in_team(handle)
+    WaitCloseSubWindow(false)
+    local slot = P.card.set.slot
+    if TL().use_build(handle, 1, slot) then
+      funcLuaCommand(C.SND_PLAY_SE, P.SOUND_ACCEPT)
+      log("set", slot, "of", handle, "now played in the team in use")
+    else
+      refuse_sound()
+    end
+    back_to_bank(handle)
+  end
+
   -- Renames the popup's set (or extra build) with the game keyboard.
   local function rename_set(handle)
     WaitCloseSubWindow(false)
@@ -462,6 +490,8 @@ if BasicQOL.bank_popup == nil then
     return function() return P.card.set.locked and build_text or set_text end
   end
   local SET_ROWS = {
+    { name = "use in team", text = P.SET_TEXT.USE_IN_TEAM, run = use_in_team,
+      enabled = function(handle) return usable_in_team(handle) end },
     { name = "rename set", text = set_or_build(P.SET_TEXT.RENAME_SET, P.SET_TEXT.RENAME_BUILD), run = rename_set },
     { name = "delete set", text = set_or_build(P.SET_TEXT.DELETE_SET, P.SET_TEXT.DELETE_BUILD), run = delete_set },
   }

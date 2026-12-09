@@ -18,6 +18,12 @@ handler = "VictoryRoadDeluxe.SkillBoard.SlotLevel"
 name = "CMND_VICTORYROADDELUXE_BOARD_ROWS"
 handler = "VictoryRoadDeluxe.SkillBoard.Rows"
 
+# (handle) -> true, Spirit, Mix | false, reason: the Spirit and Mix rows any character with a record starts with (a
+# recruit's seed), as the rows store them; for the screens that show a player the user does not own; nothing is written
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BOARD_ROW_DEFAULTS"
+handler = "VictoryRoadDeluxe.SkillBoard.RowDefaults"
+
 # (card, owner handle | 0) -> true, then for each move slot 1..6 the card's set move (0 = none), the level he learns it
 # at and whether the owner (the user's saved copy a view screen shows, 0 = none) has learned it | false, reason; read-only
 [[VRFW.Command]]

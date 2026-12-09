@@ -41,7 +41,6 @@ if VRFW.match_challenge == nil then
     SKILL_NAME = VRFW.commands.SKILL_NAME,   -- (move name text id) -> the name
     SERIES = VRFW.commands.GET_CHARA_SERIES_INFO,
     TEXT_GET = VRFW.commands.TEXT_GET,    -- CMND_TEXT_GET
-    MSG_OPEN = VRFW.commands.MESSAGE_OPEN,
     SE = VRFW.commands.SND_PLAY_SE, SE_NG = 2086672038 --[[sy0003]],
     -- the framework's menu_text rows (crc32 of the row id)
     T = {
@@ -52,11 +51,17 @@ if VRFW.match_challenge == nil then
       ELEMENT = {[0] = 2593977113, [1] = 3986408335, [2] = 1955762741, [3] = 60138147, [4] = 2649831168},
       POSITION = {[1] = 1807914029, [2] = 4073440663, [3] = 2244801793, [4] = 464019618},
       F_SQUAD = "vrfw_mc_f_squad",   -- the text row's name (its id: VRFW.crc32)
+      HINT = "vrfw_mc_hint", HINT_LEVEL = "vrfw_mc_hint_level", HINT_TEAM = "vrfw_mc_hint_team",   -- the warning's last line (names, as F_SQUAD)
       F_ELEMENT = 3685919861, F_POSITION = 970726332, F_SERIES = 2001861548, F_TEAM = 3863514637, F_CHARA = 2064652193,
       F_LEVEL_MIN = 2369649544, F_LEVEL_MAX = 2972763345, F_LEVEL = 1769018739, F_RARITY_MIN = 266945921,
       F_RARITY_MAX = 870611672, F_RARITY = 4202775751, F_AVATAR = 1530300590, F_NOT = 2721797827, OR = 2007264933, AND = 3539978642,
       REQUIRED = 3122860320, REQUIRED_PLACES = 4094007390, WITH_REQUIRED = 206140731,
       MOVES_EQUIPPED = 2503286484,
+      -- the team warning's rule card (names, as F_SQUAD): the rule big, who it is for, a player's value it bounds
+      RULE_LEVEL = "vrfw_mc_rule_level", RULE_LEVEL_MIN = "vrfw_mc_rule_level_min", RULE_LEVEL_MAX = "vrfw_mc_rule_level_max",
+      SCOPE_SQUAD = "vrfw_mc_scope_squad", SCOPE_STARTERS = "vrfw_mc_scope_starters",
+      SCOPE_NONE_SQUAD = "vrfw_mc_scope_none_squad", SCOPE_NONE_STARTERS = "vrfw_mc_scope_none_starters",
+      VALUE_LEVEL = "vrfw_mc_value_level", VALUE_RARITY = "vrfw_mc_value_rarity",
     },
     -- the dock's positions (team 0: 0-10 starters, 11-18 bench, 19 coach, 20-28 reserves; team 1: 0-4, 5-15)
     LAST = {[0] = {starters = 10, squad = 18}, [1] = {starters = 4, squad = 15}},
@@ -647,8 +652,111 @@ if VRFW.match_challenge == nil then
     return pad .. fmt(MC.T.REQUIRED_PLACES, who, words(MC.T.POSITION, table.concat(r.places, ",")))
   end
 
-  --- Internal: The refusal text of a match row's challenge; nil when it is allowed.
-  function MC.refusal(game, tt, diff, beaten)
+  -- True when failed condition `k` of challenge i (a top-level condition, 1-based) bounds the players' level.
+  local function bounds_level(i, k)
+    local _, _, _, _, _, desc = VRFW.host.command(MC.CMD.REQ, i, tostring(k))
+    return type(desc) == "string" and desc:find("level=", 1, true) ~= nil
+  end
+
+  -- The text of a row named `name` (its id: VRFW.crc32), its {1}.. filled.
+  local function named(name, ...)
+    return fmt(VRFW.crc32(name), ...)
+  end
+
+  local function capital(s)
+    return (s:gsub("^%l", string.upper))
+  end
+
+  -- The filter keys of a filter description ("level=-90;element=3" -> {level = "-90", element = "3"}).
+  local function keys_of(desc)
+    local out = {}
+    for _, part in ipairs(parts_of(desc)) do
+      local k, v = part:match("^(%a+)=(.*)$")
+      if k ~= nil then
+        out[k] = v
+      end
+    end
+    return out
+  end
+
+  -- What a player's card shows for a failed filter (the value the rule bounds): "level", "rarity" or nil.
+  local function value_kind(keys)
+    if keys.level ~= nil then
+      return "level"
+    elseif keys.rarity ~= nil then
+      return "rarity"
+    end
+    return nil
+  end
+
+  --- Internal: The headline of failed condition k (1-based, top level; past the conditions: required starter k - nreq)
+  --- of challenge info c, for the team warning's rule card: rule (the big line), sub (the line under it: who it is for,
+  --- or the whole condition), and the player value the rule bounds ("level", "rarity" or nil).
+  function MC.headline(c, k)
+    local i = c.i
+    if k > c.nreq then
+      local line = MC.required_line(i, k - c.nreq) or ""
+      return line:gsub("^· ", ""), "", nil
+    end
+    local kind, lo, hi, own, _, desc, own_values = VRFW.host.command(MC.CMD.REQ, i, tostring(k))
+    desc = type(desc) == "string" and desc or ""
+    local only = keys_of(desc)
+    local keys = value_kind(only)
+    local own_text = type(own) == "number" and own ~= 0 and filled(own, values_of(own_values)) or ""
+    local starters = c.scope == "starters"
+    local rule
+    if next(only, next(only)) == nil and only.level ~= nil then
+      local a, z = bounds(only.level)
+      if a and z then
+        rule = named(MC.T.RULE_LEVEL, a, z)
+      elseif a then
+        rule = named(MC.T.RULE_LEVEL_MIN, a)
+      elseif z then
+        rule = named(MC.T.RULE_LEVEL_MAX, z)
+      end
+    end
+    rule = rule or capital(MC.filter(desc))
+    if kind == "every" then
+      return own_text ~= "" and own_text or rule, named(starters and MC.T.SCOPE_STARTERS or MC.T.SCOPE_SQUAD), keys
+    elseif kind == "none" then
+      return own_text ~= "" and own_text or rule,
+        named(starters and MC.T.SCOPE_NONE_STARTERS or MC.T.SCOPE_NONE_SQUAD), keys
+    end
+    local lines = MC.lines(i, tostring(k), 0, {})
+    local whole = (lines[1] or ""):gsub("^· ", "")
+    if kind == "count" then
+      return own_text ~= "" and own_text or rule, own_text ~= "" and "" or whole, nil
+    end
+    return whole, "", nil
+  end
+
+  --- Internal: The club's cards that meet challenge i (every club player the rules do not reject; team type tt), for the
+  --- team warning's «players who meet it» bank; nil when the club cannot be read.
+  function MC.eligible(i, tt, cleared)
+    local roster = VRFW.recruit ~= nil and VRFW.recruit.roster() or nil
+    if roster == nil then
+      return nil
+    end
+    local _, _, bad = VRFW.host.command(MC.CMD.CHECK, i, dock_of(roster), cleared and 1 or 0)
+    local rejected = {}
+    for _, k in ipairs(VRFW.ids.list(bad)) do
+      rejected[k] = true
+    end
+    local out = {}
+    for k, p in ipairs(roster) do
+      if not rejected[k] then
+        out[#out + 1] = u32(p.param)
+      end
+    end
+    MC.log("eligible", i, "players", #roster, "meet", #out)
+    return out
+  end
+
+  --- Internal: The refusal of a match row's challenge as a team warning window (VRFW.team_warning.show spec: the title,
+  --- the refusal and the failed rule lines, the count of players that break them, a hint, the active VS dock to draw and
+  --- the handles to mark, and the rule card's parts: VRFW.team_warning.show spec.card, docs/framework/team-warning.md);
+  --- nil when the team is allowed. `route` = the line the window shows top left (the board's name; nil = none).
+  function MC.warning(game, tt, diff, beaten, route)
     local i = MC.applies(game, diff, beaten)
     if i == nil then
       return nil
@@ -660,29 +768,37 @@ if VRFW.match_challenge == nil then
       return nil
     end
     local t = filled(c.title, c.values)
-    local lines = {fmt(MC.T.HEAD, t ~= "" and t or c.name)}
+    local lines = {text(MC.T.REFUSED) .. (c.scope == "starters" and (" " .. text(MC.T.STARTERS)) or "")}
     local d = filled(c.description, c.values)
     if d ~= "" then
       lines[#lines + 1] = d
     end
-    lines[#lines + 1] = text(MC.T.REFUSED) .. (c.scope == "starters" and (" " .. text(MC.T.STARTERS)) or "")
+    local level = false
     for _, k in ipairs(failed) do
       if k > c.nreq then
         lines[#lines + 1] = MC.required_line(i, k - c.nreq)
       else
         MC.lines(i, tostring(k), 0, lines)
+        level = level or bounds_level(i, k)
+      end
+    end
+    local marks, seen = {}, {}
+    local function mark(handle)
+      if handle ~= nil and not seen[handle] then
+        seen[handle] = true
+        marks[#marks + 1] = handle
       end
     end
     if #moved > 0 then
       local names = {}
       for n, o in ipairs(moved) do
-        if n > MC.MAX_NAMES then
-          break
+        mark(o.p.hdl)
+        if n <= MC.MAX_NAMES then
+          local nm = VRFW.host.command(MC.NAME, o.p.hdl)
+          local mv = move_name(o.move)
+          nm = type(nm) == "string" and nm or "?"
+          names[#names + 1] = mv ~= "" and (nm .. " (" .. mv .. ")") or nm
         end
-        local nm = VRFW.host.command(MC.NAME, o.p.hdl)
-        local mv = move_name(o.move)
-        nm = type(nm) == "string" and nm or "?"
-        names[#names + 1] = mv ~= "" and (nm .. " (" .. mv .. ")") or nm
       end
       local s = table.concat(names, text(MC.T.AND))
       if #moved > MC.MAX_NAMES then
@@ -690,23 +806,57 @@ if VRFW.match_challenge == nil then
       end
       lines[#lines + 1] = "· " .. fmt(MC.T.MOVES_EQUIPPED, s)
     end
-    if #bad > 0 then
-      local names = {}
-      for n, k in ipairs(bad) do
-        if n > MC.MAX_NAMES then
-          break
-        end
-        local p = ps[k]
-        local nm = p and VRFW.host.command(MC.NAME, p.hdl)
-        names[#names + 1] = type(nm) == "string" and nm or "?"
-      end
-      local s = table.concat(names, text(MC.T.AND))
-      if #bad > MC.MAX_NAMES then
-        s = fmt(MC.T.MORE, s, #bad - MC.MAX_NAMES)
-      end
-      lines[#lines + 1] = fmt(MC.T.OFFENDERS, s)
+    for _, k in ipairs(bad) do
+      mark(ps[k] and ps[k].hdl)
     end
-    return table.concat(lines, "\n")
+    -- the rule card: the first failed rule big, who it is for, how many players meet it, the ones who do not with the
+    -- value the rule bounds, the other failed rules under it
+    local rule, sub, vkind = "", "", nil
+    local extra = {}
+    for n, k in ipairs(failed) do
+      if n == 1 then
+        rule, sub, vkind = MC.headline(c, k)
+      else
+        local r2, s2 = MC.headline(c, k)
+        extra[#extra + 1] = s2 ~= "" and (r2 .. " · " .. s2) or r2
+      end
+    end
+    if rule == "" and #moved > 0 then
+      rule = lines[#lines]:gsub("^· ", "")
+    end
+    local by_hdl = {}
+    for _, p in ipairs(ps) do
+      by_hdl[p.hdl] = p
+    end
+    local function value_of(p)
+      if p == nil or vkind == nil then
+        return "", nil
+      end
+      local v = vkind == "level" and p.level or p.rarity
+      return named(vkind == "level" and MC.T.VALUE_LEVEL or MC.T.VALUE_RARITY, v), tostring(v)
+    end
+    local rows, badges = {}, {}
+    for _, h in ipairs(marks) do
+      local p = by_hdl[h]
+      local nm = VRFW.host.command(MC.NAME, h)
+      local long, short = value_of(p)
+      rows[#rows + 1] = {handle = h, name = type(nm) == "string" and nm or "?", value = long}
+      badges[h] = short or ""
+    end
+    local oks = {}
+    for _, p in ipairs(#bad > 0 and ps or {}) do
+      if not seen[p.hdl] then
+        oks[#oks + 1] = p.hdl
+      end
+    end
+    local card = {rule = rule, sub = sub, extra = extra, rows = rows, badges = badges, oks = oks,
+      route = type(route) == "string" and route or "",
+      total = #bad > 0 and #ps or 0, pass = #bad > 0 and (#ps - #bad) or 0,
+      challenge = {game = game, diff = diff, beaten = beaten == true, tt = tt or 0}}
+    return {title = fmt(MC.T.HEAD, t ~= "" and t or c.name), lines = lines,
+      count = #marks > 0 and fmt(MC.T.OFFENDERS, #marks) or "",
+      hint = text(VRFW.crc32(#marks == 0 and MC.T.HINT_TEAM or level and MC.T.HINT_LEVEL or MC.T.HINT)),
+      set = VRFW.host.command(MC.VS_SET), team = tt or 0, marks = marks, card = card}
   end
 
   --- Internal: The challenge status of a match row as a table; nil when there is none.
@@ -782,15 +932,15 @@ if VRFW.match_challenge == nil then
     end
   end
 
-  --- Internal: True when the match row's challenge lets the match start; a refusal shows its text.
+  --- Internal: True when the match row's challenge lets the match start; a refusal opens the team warning window.
   function MC.gate(game, tt, diff, beaten)
-    local msg = MC.refusal(game, tt, diff, beaten)
-    if msg == nil then
+    local warning = MC.warning(game, tt, diff, beaten)
+    if warning == nil then
       MC.arm_auras(game, diff, beaten)
       return true
     end
     pcall(funcLuaCommand, MC.SE, MC.SE_NG)
-    pcall(funcLuaCommand, MC.MSG_OPEN, msg, 0, 0, 0, 0, 0, false)
+    VRFW.team_warning.show(warning)
     return false
   end
 end

@@ -5,7 +5,7 @@ if VRFW.host ~= nil then
   local NO_TEAM = 255
   local ITEM_PARAM = VRFW.commands.GET_ITEM_PARAM          -- (item, 2) -> its category (230 = a synergy)
   local SYNERGY_CATEGORY = 230
-  local PAGE_FUNCTION = 3757123912       -- OnFunction argument of the members / effects page switch
+  local PAGE_FUNCTION = VRFW.menu_keys.SHOP_ITEM_Y   -- OnFunction argument of the members / effects page switch
   local SWITCH = VRFW.commands.VRFW_SYNERGY_SHOP_CONDITIONS
   local RULES = { checks = false, detail = DETAIL, hide_undrawn = true }
   -- the rows' extra layers: open with the screen, hidden at every setup until a panel shows them

@@ -69,6 +69,23 @@ function VRFW.card_styles.layers()
   return load()
 end
 
+--- CMND_VRFW_CARD_STAFF_ROLE(card id[, chara id]) -> "coach" (chara_param flag_37), "manager" (flag_38), false for a
+--- player card, nil for no such card. With no such card, the role of character `chara`'s main card (the first of its
+--- cards). The menus ask it (VRFW.card_style.staff_role, VRFW.face_icon's fixed roles): VRFW.character is a script VM
+--- table.
+function VRFW.card_styles.staff_role(id, chara)
+  local card = type(id) == "number" and id ~= 0 and VRFW.character.card(id) or nil
+  if card == nil and type(chara) == "number" and chara ~= 0 then
+    local character = VRFW.character.character(chara)
+    local main = character ~= nil and character.main_card or nil
+    card = type(main) == "number" and main ~= 0 and VRFW.character.card(main) or nil
+  end
+  if card == nil then
+    return nil
+  end
+  return (card.coach == true and "coach") or (card.manager == true and "manager") or false
+end
+
 -- the declarations are read while the script loads (the loader's thread), not in the first menu frame that asks
 local ok_load, why_load = pcall(load)
 if not ok_load then

@@ -28,6 +28,7 @@ entry_rot = { type = "number", min = -360, max = 360, default = 0.0, doc = "arri
 hide_layers = { type = "strings", doc = "layers of the menu kept hidden while the map is under it (names or 0x… ids): its full-screen background" }
 map_tags_on = { type = "strings", doc = "map tags switched on once the menu is open over the map (the token in the map's mesh names, e.g. SC: meshes named …_SC_ show; CMND_SET_MAP_TAG)" }
 map_tags_off = { type = "strings", doc = "map tags switched off once the menu is open over the map (e.g. a backdrop's tag)" }
+pitch = { type = "string", values = ["none", "full", "small"], default = "none", doc = "a stadium map's pitch, set once when the map is up, as a match sets it at its start (Field.VisualSetup): full = the 11-a-side white lines (line1) and goals (goal1 / goal2), small = the 5-a-side ones (line2, goal3 / goal4); none = nothing is set (outside a match the game sets neither, so both line sets and every goal show)" }
 close_menus = { type = "strings", doc = "menus closed when the menu opens over the map (names or 0x… ids): the field's own HUD (rpg_info_window and its pop-ups)" }
 title_play_mode = { type = "int", min = -1, max = 255, default = 6, doc = "the play-mode byte written when the field hands over to the title (6 = what the game's own title start writes, -1 = keep the field's)" }
 settle_frames = { type = "int", min = 1, max = 600, default = 30, doc = "frames of the field state with the map up before the hand-over to the title" }
@@ -179,7 +180,7 @@ back_pack = { type = "string", required = true, doc = "the motion pack of the ba
 missing_bank_clip = { type = "string", required = true, doc = "the clip of a person whose body has no photo_pack (立ち1L), in missing_bank_pack" }
 missing_bank_pack = { type = "string", required = true, doc = "the motion pack of missing_bank_clip (p010: every body has it)" }
 staff_clip = { type = "string", required = true, doc = "the managers' and the coach's clip, in staff_pack" }
-staff_pack = { type = "string", required = true, doc = "the motion pack of staff_clip (the NPC pack p060)" }
+staff_pack = { type = "string", required = true, doc = "the motion pack of staff_clip; a staff body whose bank lacks the clip plays missing_bank_clip" }
 staff_x = { type = "number", min = 0, max = 20, required = true, doc = "metres from the centre to the first staff member of each end (the next ones a spacing further out)" }
 staff_z = { type = "number", required = true, doc = "the staff's z (metres)" }
 captain_prop = { type = "string", default = "", doc = "a model the captain holds (retail i000188, the trophy): made as a scene character and held on captain_prop_bone by the engine's own link; empty = none" }

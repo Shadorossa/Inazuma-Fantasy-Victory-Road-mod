@@ -2896,6 +2896,9 @@ do
       rows = {}
     end
     local row = rows[slot + 1] or {move = 0}
+    if VRFW.plate_redraw ~= nil then
+      VRFW.plate_redraw.note("move row")     -- the redraw's log line tells whether the page change filled the rows
+    end
     local move = row.move
     local need = 0
     if F.row_locked(row) and row.lock.move ~= 0 and not IsAura(call, row.lock.move) then
@@ -3416,7 +3419,7 @@ do
   end
 
   -- The pointer moving in the right half of the screen while the plate shows does not switch the bank to its lineup.
-  B.POINTER_MOVED = {VRFW.commands.POINTER_MOVED, 879171363}   -- the pointer-moved command ids (two game builds)
+  B.POINTER_MOVED = {VRFW.commands.POINTER_MOVED, VRFW.commands.POINTER_MOVED_BY_MOUSE}   -- the pointer-moved commands (two game builds)
   VRFW.host.hook_command(B.POINTER_MOVED, function(nxt, id, ...)
     local moved = nxt(id, ...)
     if moved and B.inStep and B.ui == 0 and VictoryRoadDeluxe.PAGE_BANK_POINTER_KEEP ~= false and Want() then

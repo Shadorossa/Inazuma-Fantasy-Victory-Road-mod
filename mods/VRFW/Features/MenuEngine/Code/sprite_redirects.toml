@@ -50,3 +50,10 @@ builtin = "texture_pending"
 [[VRFW.Command]]
 name = "CMND_VRFW_TEXTURE_PIN_STATES"
 builtin = "texture_pin_states"
+
+# (texture crc, menu name, sprite) -> 0 no atlas a mod serves / 1 a served atlas no menu loaded / 2 its record exists:
+# asked by the image spill at the first failed sprite call per atlas and VM; case 1 writes one warning per atlas and
+# menu (a quad of an atlas its menu never loads keeps its object's own sprite, and nothing else says so).
+[[VRFW.Command]]
+name = "CMND_VRFW_SPRITE_ATLAS_CHECK"
+builtin = "sprite_atlas_check"

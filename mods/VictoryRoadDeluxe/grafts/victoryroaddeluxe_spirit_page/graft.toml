@@ -4,6 +4,8 @@
 # the Spirit part (mods/VictoryRoadDeluxe/Content/Techniques/Hypertechniques/Spirit/spirit_page), so it exists only while that part is on.
 # Layers: Interface/Menus/Spirit/spirit_page.toml; layout and policy: spirit_page_layout.toml (op key `tables`); the card
 # pieces are the match HUD's (victoryroaddeluxe_spirit_hud/spirit_card.lua). Runs after the player page block (order).
+# Its layers hide and show with the stats page (VictoryRoadDeluxe.player_page.on_page_shown: V «Ocultar estadísticas»,
+# the bank's search), since a hidden page does not hide the layers hung on its attach rows.
 name = "victoryroaddeluxe_spirit_page"
 mod = "VictoryRoadDeluxe"
 order = 980

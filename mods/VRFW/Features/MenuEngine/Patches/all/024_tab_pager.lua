@@ -84,6 +84,14 @@ if VRFW.tab_pager == nil then
     end
     pcall(s.bar, n)
     pcall(funcLuaMenuCommand, TP.FOCUS_COUNT, s.layer, n, 0, false)
+    self:set_focus(slot, n, rebuild)
+    self:log("page", p, "of", self:pages(), "slots", n, "focus", slot)
+  end
+
+  --- Internal: Moves the focus of the shown page (n slots) to `slot`, draws the selected tab and, with `rebuild`, has
+  --- the screen rebuild its list unless the focus move already made it (the screen's OnChangeFocus during the move).
+  function TP:set_focus(slot, n, rebuild)
+    local s = self.spec
     self.slot, self.turning, self.rebuilt = slot, true, false
     pcall(funcLuaMenuCommand, TP.FOCUS_SET, s.layer, slot, true)
     self.turning = false
@@ -93,7 +101,26 @@ if VRFW.tab_pager == nil then
     if rebuild and not self.rebuilt then
       s.changed()
     end
-    self:log("page", p, "of", self:pages(), "slots", n, "focus", slot)
+  end
+
+  --- Advanced: One tab step from `slot` (d = 1 next, -1 previous): inside the page the focus moves; past the page's last
+  --- tab the next page opens on its first tab, before its first tab the previous page on its last one, wrapping from
+  --- the last page to the first and back (the album's rule; a one-page bar wraps on itself). Answers true when it turned.
+  function TP:step(slot, d)
+    local n = #self:list(self.page)
+    local pages = self:pages()
+    local to = slot + d
+    if pages <= 1 and n > 0 then
+      to = to % n
+    end
+    if to >= 0 and to < n then
+      self:set_focus(to, n, true)
+      return false
+    end
+    local p = d > 0 and self.page % pages + 1 or (self.page - 2) % pages + 1
+    local first = p == 1 and 0 or self.spec.pinned
+    self:show(p, d > 0 and first or #self:list(p) - 1, true)
+    return true
   end
 
   --- Advanced: Moves the focus to `slot`, turning the page at the edge slots; answers true when it turned.

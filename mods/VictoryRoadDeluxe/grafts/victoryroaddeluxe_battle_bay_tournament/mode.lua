@@ -16,7 +16,7 @@ VictoryRoadDeluxe.battle_bay_tournament_mode_selector = {
   -- Geometry in screen px (y down)
   CX = 960, Y = 34, BG_EXTRA = 6, BG_H = 56, PILL_W = 172, PILL_H = 44, PILL_GAP = 6, KEY_W = 40, GAP = 8, PAD = 10,
   TEXT_S = 0.85, KEY_S = 0.85, DIM = 0.55, LOCK = 0.6, PRIO_TXT = 697,
-  Q = 36, NODE_QUAD = @crc:icon_new01@, MESH_QUAD = @crc:_icon_new01@,
+  Q = 36, NODE_QUAD = @crc:icon_new01@,
   N = {},
   shown = {}, atlas = nil, labels = {},
 }
@@ -61,7 +61,7 @@ local function quad(layer, i, spr, x, y, w, h, show, g)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, layer, w / M.Q, h / M.Q, 1, i)
   funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, M.atlas, spr, M.NODE_QUAD, 0, i)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, layer, x, -y, 0, i)
-  funcLuaMenuCommand(@crc:CMND_SET_PRIM_COLOR@, layer, i, M.MESH_QUAD, g, g, g)
+  VRFW.screen_kit.tint(layer, i, g, g, g)
 end
 
 -- One text (or key glyph) centred on (cx, y).

@@ -94,7 +94,11 @@ if BasicQOL.page == nil then
       end
       measured[key] = w
     end
-    return w or Page.text_width(s, tonumber(string.match(style, "^fs_(%d+)_")) or 0)
+    local px = tonumber(string.match(style, "^fs_(%d+)_")) or 0
+    -- a lone key glyph tag («<CMD_FUNCL1>») is drawn about one glyph size wide while the game measures it far narrower
+    -- (owner shot 2026-12-08: the words placed after it ran over it), so it takes at least the style's glyph size
+    if string.match(s, "^<[^<>]+>$") then return math.max(w or 0, px) end
+    return w or Page.text_width(s, px)
   end
 
   --- BasicQOL.page.text(kit, layer, style, s, x, y[, sc[, align]]): draws `s` on a free instance of `layer` with its
@@ -164,6 +168,25 @@ if BasicQOL.page == nil then
     SELECT = crc32("CMD_FUNC2"),
     X = crc32("CMD_FUNC4"),
   }
+
+  -- The menu parameters the album gives the player plate (personal_plate_menu): its player, level and rarity as the
+  -- retail open reads them (RegisterPropValue keys of the game's script, no names known), the album flag, the card,
+  -- the team that dresses it and the saved copy whose move set it shows.
+  Page.ALBUM_PLATE = {
+    P_PARAM = 3928123478, P_LEVEL = 3894267099, P_RARITY = 571278276,
+    FLAG = crc32("BasicQOL.album_plate"),
+    CARD = crc32("VRFW.plate_card"),
+    CARD_TEAM = crc32("VRFW.plate_card_team"),
+    SET_OWNER = crc32("VRFW.plate_set_owner"),
+  }
+
+  --- BasicQOL.page.album_plate_release(): clears every parameter the album gives the plate, so no other screen's plate
+  --- shows the album's player (the album's back, a plate that did not open, a presentation, the visit's end).
+  function Page.album_plate_release()
+    for _, k in pairs(Page.ALBUM_PLATE) do
+      if VRFW.param.has(k) then VRFW.param.clear(k) end
+    end
+  end
 
   --- BasicQOL.page.album_guide(multi): the album's footer [{text, icon, command, act}], in the order its pointer zones read it.
   function Page.album_guide(multi)

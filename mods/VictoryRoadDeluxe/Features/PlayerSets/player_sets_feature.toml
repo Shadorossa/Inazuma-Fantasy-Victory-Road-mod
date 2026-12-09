@@ -1,10 +1,10 @@
 type = "VRFW.Game.Code"
-# Player sets and the role medal of the skill board (Features/PlayerSets/Scripts). A player's saved sets live in the framework's
-# team loadout store, per team (CMND_VRFW_TEAM_LOADOUT_SET_*); the commands below are their codec, their share files and
+# Player sets and the role medal of the skill board (Features/PlayerSets/Scripts). A player's sets live in the framework's
+# team loadout store, per card (CMND_VRFW_PLAYER_BUILD_*); the commands below are their codec, their share files and
 # the import of the old per-player file; the role commands read and change the coach / manager medal.
 schema = 2
 
-# (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5, role, kit, mix, training split, position, learned moves]) -> text, match
+# (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5, role, kit, mix, training split, position, learned moves, card look]) -> text, match
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE"
 handler = "VictoryRoadDeluxe.PlayerSets.Encode"
@@ -15,7 +15,7 @@ handler = "VictoryRoadDeluxe.PlayerSets.Encode"
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE_MANY"
 handler = "VictoryRoadDeluxe.PlayerSets.EncodeMany"
 
-# (text, handle) -> true, name, moves, spirit, equip, custom passive, passives | false, configured | false, role, kit, mix, training split | "", position, learned moves | nil
+# (text, handle) -> true, name, moves, spirit, equip, custom passive, passives | false, configured | false, role, kit, mix, training split | "", position, learned moves | nil, card look | nil
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PLAYER_SET_DECODE"
 handler = "VictoryRoadDeluxe.PlayerSets.Decode"

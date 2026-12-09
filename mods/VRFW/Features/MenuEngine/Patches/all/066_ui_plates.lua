@@ -113,13 +113,17 @@ if VRFW.ui_plates == nil then
     return HR.POS_TYPE_ICON[t]
   end
 
-  --- The natural position type of a handle: t, or nil, true when it has no type yet.
+  --- The natural position type of a handle: t, or nil, true for staff (a badge the game counts, or a staff card's data
+  --- off a starter place: VRFW.card_style.header_staff_role) or no type yet.
   function HR.natural_type(hdl)
     if type(hdl) ~= "number" or hdl == 0 then
       return nil
     end
     local ok9, t9 = pcall(funcLuaCommand, C.CHARA, hdl, 9)
     if ok9 and type(t9) == "number" and (t9 < 0 or t9 > 3) then
+      return nil, true
+    end
+    if VRFW.card_style.header_staff_role(hdl) ~= nil then
       return nil, true
     end
     local okp, param = pcall(funcLuaCommand, C.CHARA, hdl, 4)

@@ -42,7 +42,6 @@ if VRFW.match_panel == nil then
   local L_PLATE = 837372328 --[[vrfw_mp_plate]]
   local L_LABEL = 1322307099 --[[vrfw_mp_label]]
   local NODE_QUAD = VRFW.name_ids.icon_new01         -- icon_new01 (the cmn01_10 quad's sprite node)
-  local MESH_QUAD = VRFW.name_ids._icon_new01          -- the cmn01_10 quad's mesh (CMND_SET_PRIM_COLOR)
   local Q = 36                         -- cmn01_10 quad size
   local TEXT_NODE = VRFW.name_ids._text_cmd_back01
   local TEXT_MESHES = {298211823 --[[_cmd_back_base01]], 2853207670 --[[_cmd_back_base01_add]]}
@@ -64,7 +63,7 @@ if VRFW.match_panel == nil then
   MP.LABELS = T_ROW0 + 2 * MP.ROWS_MAX
   local C = {
     LAYER_NUM = VRFW.commands.GET_CREATE_LAYER_NUM, VISIBLE = VRFW.commands.SET_LAYER_VISIBLE, SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE, POS = VRFW.commands.SET_LAYER_LOCAL_POS,
-    SPRITE = 558735651, PRIM_COLOR = VRFW.commands.SET_PRIM_COLOR, MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE, TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
+    SPRITE = 558735651, MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE, TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
     PAD = VRFW.commands.VRFW_INPUT_PAD, KEY = VRFW.commands.VRFW_INPUT_KEY,
     PAUSE = VRFW.commands.VRFW_GAME_PAUSE,
     SE = VRFW.commands.SND_PLAY_SE, SE_MOVE = 3848881948, SE_GO = 766561556 --[[sy0080]], SE_BACK = 202039849 --[[sy0006]],
@@ -135,7 +134,7 @@ if VRFW.match_panel == nil then
     VRFW.host.menu_command(C.SCALE, L_PLATE, w / Q, h / Q, 1, idx)
     VRFW.host.menu_command(C.SPRITE, L_PLATE, CRC32(sp[1]), CRC32(sp[2]), NODE_QUAD, 0, idx)
     local t = type(tint) == "table" and tint or nil
-    VRFW.host.menu_command(C.PRIM_COLOR, L_PLATE, idx, MESH_QUAD, t and t[1] or 1, t and t[2] or 1, t and t[3] or 1)
+    VRFW.screen_kit.tint(L_PLATE, idx, t and t[1] or 1, t and t[2] or 1, t and t[3] or 1)
     VRFW.host.menu_command(C.POS, L_PLATE, x, -y, 0, idx)
   end
 

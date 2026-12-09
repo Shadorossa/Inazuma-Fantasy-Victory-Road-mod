@@ -103,7 +103,7 @@ local L_ROW = @crc:save01_02_list_item@        -- save01_02_list_item (1 instanc
 local L_WINBASE = @crc:save01_03_detail_window_attach_base@    -- save01_03_detail_window_attach_base (inarogue_album_win.objbin)
 local L_WIN = @crc:save01_04_savedata_detail_window@         -- save01_04_savedata_detail_window (never shown)
 local L_CARD = @crc:team00_01_chara_card_for_list@       -- team00_01_chara_card_for_list (43 instances)
-local L_NEW = 1719256762
+local L_NEW = @crc:inarogue_mark@
 local FRONT_MARK = false
 local L_HEADER = @crc:mainmenu90_01_header@      -- mainmenu90_01_header
 local L_GUIDE_LINE = @crc:mainmenu90_05_content_guide_line01@ -- mainmenu90_05_content_guide_line01
@@ -112,16 +112,16 @@ local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  -- mainmenu01_06_base
 local L_BTN = @crc:mainmenu01_07_button_guide@           -- mainmenu01_07_button_guide
 local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        -- mainmenu01_10_return_arrow_button_guide
 local L_BOOK = @crc:rogue_album_book@
-local L_SLOT = 367115979
+local L_SLOT = @crc:inarogue_album_slot@
 local L_PLATE = @crc:rogue_album_plate@
-local L_EMBLEM = 1714943796
-local L_TEXT = 196999716
-local L_OVER = 219364853
-local L_LEAF = 2138086987
-local L_INFO_BG = 1283297728
+local L_EMBLEM = @crc:inarogue_album_emblem@
+local L_TEXT = @crc:rogue_album_text@
+local L_OVER = @crc:inarogue_album_over@
+local L_LEAF = @crc:inarogue_album_leaf@
+local L_INFO_BG = @crc:rogue_album_info_bg@
 local L_INFO = @crc:rogue_album_info@
-Tabs.L_BACK = 3558956955       -- inarogue_album_back x42: the rarity card base of an item / team sticker
-Tabs.L_ICON = 3699095415       -- inarogue_album_icon x42: the item icon / team crest on it
+Tabs.L_BACK = @crc:inarogue_album_back@       -- x42: the rarity card base of an item / team sticker
+Tabs.L_ICON = @crc:inarogue_album_icon@       -- x42: the item icon / team crest on it
 local BOOK_LAYERS = {[L_BOOK] = 1, [L_SLOT] = 42, [L_PLATE] = 14, [L_EMBLEM] = 8,
                      [L_TEXT] = 78, [L_OVER] = 2, [L_LEAF] = 1, [L_INFO_BG] = 1, [L_INFO] = 5,
                      [Tabs.L_BACK] = 42, [Tabs.L_ICON] = 42}
@@ -185,6 +185,7 @@ local K_FUNC2, K_R1, K_R2 = @crc:CMD_FUNC2@, @crc:CMD_FUNCR1@, @crc:CMD_FUNCR2@
 Tabs.I_FUNC3, Tabs.K_FUNC3 = 3794706590 --[[<CMD_FUNC3>: Y on a pad, V on the keyboard]], @crc:CMD_FUNC3@
 local SE_OK, SE_BACK = @crc:sy0000@, @crc:sy0006@
 local SE_PAGE = @crc:sy0000@
+local SE_ERROR = @crc:sy0003@
 
 -- textures and sprite nodes
 local TEX = "#/menu/220_img/rogue/rogue_album.g4tx"
@@ -684,6 +685,23 @@ local function DrawHeader(side, h, row_top, row)
 end
 
 -- Draws one page of the spread (side 0 left, 1 right).
+-- Declares the pointer zones of the drawn spread: page arrows, its slots, the tabs (at each page drawn, not each frame).
+local function PointerZones()
+  Ptr.begin()
+  Ptr.rect(G.BX, G.PY, G.LX + G.SX0 - G.BX - 8, G.PH, "prev")
+  local rx = PageX(1) + G.SX0 + (G.COLS - 1) * G.SDX + G.SW + 8
+  Ptr.rect(rx, G.PY, G.BX + G.BW - rx, G.PH, "next")
+  for k = 0, N_SLOTS - 1 do
+    if slot_pos[k] ~= nil then
+      local x, y = SlotXY(k)
+      Ptr.rect(x, y, G.SW, G.SH, k)
+    end
+  end
+  for t = 0, Tabs.N_TABS - 1 do
+    Ptr.rect(Tabs.tab_x(t) - Tabs.TAB_W / 2, G.IY + Tabs.TAB_Y - Tabs.TAB_H / 2, Tabs.TAB_W, Tabs.TAB_H, "tab" .. t)
+  end
+end
+
 local function DrawSide(side)
   local p = 2 * spread + side
   local rows = PageRows(p)
@@ -716,6 +734,7 @@ local function DrawSide(side)
     SetText(T_PAGE0 + side, nil)
     SetText(T_GLYPH0 + side, nil)
   end
+  PointerZones()
 end
 
 local function SlotOf(pos)
@@ -1073,6 +1092,41 @@ local function MoveBy(delta)
 end
 
 -- Moves the focus up or down.
+-- the list position of page p's first cell (last = true: its last cell), nil when the page has no cell
+local function PageCell(p, last)
+  local rows = PageRows(p)
+  if rows == nil then
+    return nil
+  end
+  local a, b, step = 0, G.ROWS - 1, 1
+  if last then
+    a, b, step = b, a, -1
+  end
+  for r = a, b, step do
+    local row = rows[r]
+    if row.kind == 2 and row.n > 0 then
+      return last and (row.first + row.n - 1) or row.first
+    end
+  end
+  return nil
+end
+
+-- Up / Down past a page's edge, as the BasicQOL album (owner 2026-12-09): Down to the next page's first cell, Up to the
+-- previous page's last cell (the other page of the spread, else the spread turned to), wrapping from the last page to
+-- the first and back; pages with no cell are passed over. One page with cells: the error sound.
+local function MoveAcrossPage(side, dir)
+  local here = 2 * spread + side
+  for step = 1, book.pages - 1 do
+    local p = (here + dir * step) % book.pages
+    local pos = PageCell(p, dir < 0)
+    if pos ~= nil then
+      TurnTo(math.floor(p / 2), pos)
+      return
+    end
+  end
+  funcLuaCommand(C.SE, SE_ERROR)
+end
+
 local function MoveVert(dir)
   local k = SlotOf(sel)
   if k == nil then
@@ -1096,6 +1150,7 @@ local function MoveVert(dir)
     end
     r = r + dir
   end
+  MoveAcrossPage(side, dir)
 end
 
 local function Page(dir)
@@ -1220,7 +1275,7 @@ end
 function OnSetupLayer(a1, a2)
   if a1 == L_HEADER then
     SetupRogueHeader(a1)
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, 359090089 --[[#/menu/220_img/rogue/rogue_mode.g4tx]], 3611235591 --[[rogue_mode_plate: INAROGUE's phoenix plate]], @crc:mode_base01@, 0, 0)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, a1, VRFW.crc32("#/menu/220_img/rogue/rogue_mode.g4tx"), @crc:rogue_mode_plate@ --[[INAROGUE's phoenix plate]], @crc:mode_base01@, 0, 0)
     funcLuaMenuCommand(C.TEXT, a1, @crc:_text_sub_title02@, T(TXT.title))
     OpenBookLayers()
   elseif a1 == L_ROW then
@@ -1351,21 +1406,8 @@ function OnBack(a1)
   return 1
 end
 
--- Declares pointer zones from the drawn spread.
+-- Polls the pointer over the zones the last drawn spread declared (PointerZones).
 local function PollPointer()
-  Ptr.begin()
-  Ptr.rect(G.BX, G.PY, G.LX + G.SX0 - G.BX - 8, G.PH, "prev")
-  local rx = PageX(1) + G.SX0 + (G.COLS - 1) * G.SDX + G.SW + 8
-  Ptr.rect(rx, G.PY, G.BX + G.BW - rx, G.PH, "next")
-  for k = 0, N_SLOTS - 1 do
-    if slot_pos[k] ~= nil then
-      local x, y = SlotXY(k)
-      Ptr.rect(x, y, G.SW, G.SH, k)
-    end
-  end
-  for t = 0, Tabs.N_TABS - 1 do
-    Ptr.rect(Tabs.tab_x(t) - Tabs.TAB_W / 2, G.IY + Tabs.TAB_Y - Tabs.TAB_H / 2, Tabs.TAB_W, Tabs.TAB_H, "tab" .. t)
-  end
   local ev = Ptr.poll()
   if flip ~= nil or closing or not ready or not open_guard:over() then
     return

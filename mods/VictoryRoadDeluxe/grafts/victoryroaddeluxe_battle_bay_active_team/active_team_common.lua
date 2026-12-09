@@ -7,6 +7,7 @@ do
   B.MIRROR = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_ACTIVE_TEAM_MIRROR@
   B.DOCK_LIST = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_PERSONAL_DOCKS@
   B.DOCK_READY = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_PERSONAL_DOCK_READY@
+  B.RUN_SET = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SET@
   B.TILE_RUN = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_RUN@
   B.TILE_PLAYS = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_PLAYS@
   B.SYNC = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_ACTIVE_TEAM_SYNC@
@@ -271,6 +272,19 @@ do
     return shown
   end
 
+  -- The players wear the sets of team set `set` (nil = the active team's again): a Personal Teams tile plays one of the
+  -- player's teams without making it the active team (VRFW.team_loadout.play; player sets phase 5).
+  function VictoryRoadDeluxe.battle_bay_play_sets(set, why)
+    local TL = VRFW.team_loadout
+    if TL == nil then
+      return
+    end
+    local ok, err = pcall(TL.play, set, why)
+    if not ok then
+      VictoryRoadDeluxe.battle_bay_active_team_log("sets of team set " .. tostring(set) .. " not worn: " .. tostring(err))
+    end
+  end
+
   -- Plays the template of a picked Personal Teams tile: it is put in a dock and the tile plays that team set. Answers false
   -- when the pick is refused (the template cannot be lined up or the template service refused it).
   function VictoryRoadDeluxe.battle_bay_personal_pick(team)
@@ -292,6 +306,7 @@ do
       VictoryRoadDeluxe.battle_bay_active_team_log("template " .. t .. ": its tile was not pointed at team set " .. set)
       return false
     end
+    B.dock_data[team].set = set
     VictoryRoadDeluxe.battle_bay_active_team_log("template " .. t .. " picked: team set " .. set .. ", kept for " .. owner)
     return true
   end

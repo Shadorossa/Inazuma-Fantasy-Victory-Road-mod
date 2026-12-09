@@ -26,6 +26,7 @@ local HELD_KEY, CONVERTED_KEY, CONVERTED_SEQ_KEY = "player_cards.held", "player_
 local CONVERTED_KEEP = 200
 
 local SCOUTS = nil   -- series -> { card, ... }, read at the first kick-off
+local BANK_TABS = nil   -- series type -> the declared series of a bank tab (its belong team and its teams' cards)
 local CONFIG_T = nil
 local check_club = false   -- a player joined the club since the last check
 
@@ -232,14 +233,48 @@ VRFW.on("save:slot_load", function()
   return nil
 end)
 
+-- The declared series with a bank tab (a belong team or teams, docs/framework/series.md §3) by series type: the tabs
+-- the spirit list adds after the game's (VRFW.bank_tabs), each with the set of its teams' cards.
+local function bank_tabs()
+  if BANK_TABS ~= nil then return BANK_TABS end
+  BANK_TABS = {}
+  local ok, list = pcall(VRFW.character.declared_series)
+  for _, d in ipairs(ok and type(list) == "table" and list or {}) do
+    local team = u32(tonumber(d.team) or 0)
+    local cards = {}
+    for _, t in ipairs(type(d.teams) == "table" and d.teams or {}) do
+      for _, c in ipairs(type(t.cards) == "table" and t.cards or {}) do cards[u32(c)] = true end
+    end
+    if (team ~= 0 or next(cards) ~= nil) and tonumber(d.type) ~= nil then
+      BANK_TABS[math.floor(d.type)] = { team = team, cards = cards }
+    end
+  end
+  return BANK_TABS
+end
+
+-- Whether card `card` is listed by the bank tab of `tab`, as the bank lists it: a card of its teams, or one whose
+-- character belongs to its belong team.
+local function in_bank_tab(card, tab)
+  if tab.cards[card] then return true end
+  if tab.team == 0 then return false end
+  local base = VRFW.character.base_of(card)
+  local ch = base and VRFW.character.character(base) or nil
+  for _, t in ipairs(ch and type(ch.teams) == "table" and ch.teams or {}) do
+    if u32(t) == tab.team then return true end
+  end
+  return false
+end
+
 --- CMND_VICTORYROADDELUXE_PLAYER_CARDS ([series]) -> the kept cards, oldest first; with a series type (not 0) only
---- the cards of that season (series_of: the spirit list's series tab).
+--- the cards of that season (series_of: the spirit list's series tab), or of that declared series' bank tab.
 function PC.List(series)
   series = math.floor(tonumber(series) or 0)
+  local tab = series ~= 0 and bank_tabs()[series] or nil
   local out = {}
   for _, c in ipairs(held()) do
     local card = u32(c)
-    if series == 0 or series_of(card) == series then out[#out + 1] = card end
+    local shown = series == 0 or (tab ~= nil and in_bank_tab(card, tab)) or (tab == nil and series_of(card) == series)
+    if shown then out[#out + 1] = card end
   end
   return out
 end

@@ -11,6 +11,9 @@ do
       B.page = 0
       VictoryRoadDeluxe.battle_bay_personal_docks_sync("hub opened")
       VRFW.host.command(B.SYNC)
+      -- a saved Campaign of a Personal Teams tile plays that team's sets; anything else the active team's
+      local run_set = VRFW.host.command(B.RUN_SET)
+      VictoryRoadDeluxe.battle_bay_play_sets((type(run_set) == "number" and run_set >= 0) and run_set or nil, "battle bay hub")
     end)
     if not ok_docks then
       VictoryRoadDeluxe.battle_bay_active_team_log("personal teams error", tostring(why_docks))

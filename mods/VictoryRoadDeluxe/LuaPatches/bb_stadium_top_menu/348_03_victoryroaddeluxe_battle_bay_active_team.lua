@@ -9,6 +9,7 @@ do
   B.MIRROR = 3882877753
   B.DOCK_LIST = 1511698598
   B.DOCK_READY = 468922544
+  B.RUN_SET = 2950376322
   B.TILE_RUN = 189943844
   B.TILE_PLAYS = 516703204
   B.SYNC = 3165339745
@@ -273,6 +274,19 @@ do
     return shown
   end
 
+  -- The players wear the sets of team set `set` (nil = the active team's again): a Personal Teams tile plays one of the
+  -- player's teams without making it the active team (VRFW.team_loadout.play; player sets phase 5).
+  function VictoryRoadDeluxe.battle_bay_play_sets(set, why)
+    local TL = VRFW.team_loadout
+    if TL == nil then
+      return
+    end
+    local ok, err = pcall(TL.play, set, why)
+    if not ok then
+      VictoryRoadDeluxe.battle_bay_active_team_log("sets of team set " .. tostring(set) .. " not worn: " .. tostring(err))
+    end
+  end
+
   -- Plays the template of a picked Personal Teams tile: it is put in a dock and the tile plays that team set. Answers false
   -- when the pick is refused (the template cannot be lined up or the template service refused it).
   function VictoryRoadDeluxe.battle_bay_personal_pick(team)
@@ -294,6 +308,7 @@ do
       VictoryRoadDeluxe.battle_bay_active_team_log("template " .. t .. ": its tile was not pointed at team set " .. set)
       return false
     end
+    B.dock_data[team].set = set
     VictoryRoadDeluxe.battle_bay_active_team_log("template " .. t .. " picked: team set " .. set .. ", kept for " .. owner)
     return true
   end
@@ -344,6 +359,9 @@ do
       B.page = 0
       VictoryRoadDeluxe.battle_bay_personal_docks_sync("hub opened")
       VRFW.host.command(B.SYNC)
+      -- a saved Campaign of a Personal Teams tile plays that team's sets; anything else the active team's
+      local run_set = VRFW.host.command(B.RUN_SET)
+      VictoryRoadDeluxe.battle_bay_play_sets((type(run_set) == "number" and run_set >= 0) and run_set or nil, "battle bay hub")
     end)
     if not ok_docks then
       VictoryRoadDeluxe.battle_bay_active_team_log("personal teams error", tostring(why_docks))

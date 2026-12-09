@@ -816,7 +816,9 @@ function Hud.Step()
       Hud.Why("opening layer " .. index)
       return
     end
-    if VRFW.host.menu_command(@crc:CMND_IS_LOADING_LAYER@, layer.id) == true then
+    -- the load is asked only until the layer's first set-up: an open layer stays loaded (asked every frame before,
+    -- owner log 2026-12-09: ~208,000 asks in two hours of matches)
+    if not furor_hud.init[index] and VRFW.host.menu_command(@crc:CMND_IS_LOADING_LAYER@, layer.id) == true then
       Hud.Why("layer " .. index .. " loading")
       return
     end

@@ -9,7 +9,14 @@
 -- the joint _atc_points_bar01 at the bottom-left corner of the icon's face plate (Features/MatchResources/Menus/buff_bar.toml):
 -- each part is sized and set on that joint in its pixels (y up), a gap under the plate, one stack slot under another.
 -- A part's sprite, size and place are sent only when they change, and once more when the game sets its layer up or opens
--- it again (OnSetupLayer / OnOpenLayer). Data: buff_bar.toml and the points HUD's looks.
+-- it again (OnSetupLayer / OnOpenLayer). A mode change entry gets the change mode bar instead of its ring (owner
+-- 2026-12-09, «Mitades fijas»): two halves side by side in its next stack slot, each as wide as half the plate, each
+-- filling on its own: the blue left half is the wait before his change can run again (full = ready; the Mix swap's
+-- wait from the `VRFW.xslot.change_wait` feed, full when he has none), the red right half the changed form's time left
+-- as the game hands it to its own ring (UpdateAuraActiveTimeGauge: time left over the form's time, which holds full
+-- for a form that does not drain, such as the Mix swap's permanent change). The parts live and die with their icon:
+-- the game closing or hiding an icon hides its parts in the same call (OnCloseLayer, SET_LAYER_VISIBLE), and a Step
+-- shows them only while the icon is open and shown, so a bar never stays on screen without its icon. Data: buff_bar.toml and the points HUD's looks.
 @UPV@
 --@lib vrfw_block_helpers.lua#WrapAfter
 
@@ -29,6 +36,7 @@ local BuffBar = {
   rows = nil,        -- { pe = { bar, icon }, peg = { bar, icon } }, made at the first Step
   sizes = nil,       -- the parts' sizes on the joint, worked out once (sizes())
   ring_hidden = {},  -- [instance] = the aura handle whose ring this graft hid
+  time_left = {},    -- [aura handle] = the share the game last gave his ring (UpdateAuraActiveTimeGauge)
   failed = false,
 }
 
@@ -61,6 +69,8 @@ local function sizes()
     bar_x = bar_x,
     bar_scale_x = bar_width / frame.width,
     bar_scale_y = thin.height / frame.height,
+    half_width = (L.face_width - L.change_gap) / 2,
+    half_scale_x = (L.face_width - L.change_gap) / 2 / frame.width,
   }
   return BuffBar.sizes
 end
@@ -94,7 +104,10 @@ end
 -- shares that run when they move, so a Step asks nobody. Taken at the first Step; nil = no feed reaches this VM (the
 -- commands are asked instead).
 local FEED_POOLS, FEED_STAMINA = "VRFW.feed:VictoryRoadDeluxe.points_pools", "VRFW.feed:VictoryRoadDeluxe.points_stamina"
+-- The Mix swap's waits (crates/vrfw/gameplay/matches/src/events/extra_slot/plates/swap.rs WAIT_FEED): handle, share.
+local FEED_WAIT = "VRFW.feed:VRFW.xslot.change_wait"
 local fed = nil                      -- { pools = { [handle] = { share, totem } }, stamina = { [handle] = share } }
+local waits = {}                     -- [handle] = the share of the wait done (1 = ready), from FEED_WAIT
 
 local function heard_pools(...)
   local pools, list = {}, { ... }
@@ -106,6 +119,12 @@ local function heard_stamina(...)
   local stamina, list = {}, { ... }
   for i = 1, #list - 1, 2 do stamina[list[i]] = list[i + 1] end
   fed.stamina = stamina
+end
+
+local function heard_waits(...)
+  local list, heard = { ... }, {}
+  for i = 1, #list - 1, 2 do heard[list[i]] = list[i + 1] end
+  waits = heard
 end
 
 local function listen()
@@ -121,6 +140,10 @@ local function listen()
   if not ((ok_pools or why_pools == events.LATER) and (ok_stamina or why_stamina == events.LATER)) then
     fed = nil
     log("no menu feed reaches this menu: the pools are asked every Step")
+  end
+  local ok_wait, why_wait = events.on(FEED_WAIT, 0, owner .. ".waits", heard_waits)
+  if not (ok_wait or why_wait == events.LATER) then
+    log("no change wait feed (" .. tostring(why_wait) .. "): the change mode bar's blue half shows full")
   end
 end
 
@@ -186,13 +209,14 @@ local function hide_meshes(part, instance, meshes)
   end
 end
 
--- A bar instance set up: rates bound, the retail text and empty meshes hidden, the bar's size.
-local function setup_bar(part, instance)
+-- A bar instance set up: rates bound, the retail text and empty meshes hidden, the bar's size (`scale_x`: the full
+-- bar's when nil).
+local function setup_bar(part, instance, scale_x)
   local L, size = BuffBar.L, sizes()
   menu(VRFW.commands.GROUP_RESET, part.layer, L.rate_bar, 0, instance)
   menu(VRFW.commands.GROUP_RESET, part.layer, L.rate_trail, 0, instance)
   hide_meshes(part, instance, L.hidden_meshes)
-  menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, part.layer, size.bar_scale_x, size.bar_scale_y, 1, instance)
+  menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, part.layer, scale_x or size.bar_scale_x, size.bar_scale_y, 1, instance)
   part.ready[instance] = true
 end
 
@@ -231,9 +255,10 @@ local function slot_top(slot)
   return -BuffBar.L.gap - slot * BuffBar.thin.stack_pitch
 end
 
--- Sets a bar on the joint (joint pixels, y up): the frame's left edge right of the icon column, the top of its visible
--- rows on its slot's top. Moved only when its slot changes.
-local function place_bar(part, instance, slot)
+-- Sets a bar on the joint (joint pixels, y up): the frame's left edge `at` right of the plate's left edge (the icon
+-- column's end when nil) at horizontal scale `scale_x` (the full bar's when nil), the top of its visible rows on its
+-- slot's top. Moved only when its slot changes.
+local function place_bar(part, instance, slot, at, scale_x)
   if part.slot[instance] == slot then
     return
   end
@@ -241,7 +266,7 @@ local function place_bar(part, instance, slot)
   local frame, size = BuffBar.frame, sizes()
   local left = frame.centre_x - frame.width / 2
   local top = frame.visible_centre_y + frame.visible_height / 2
-  local x = size.bar_x - left * size.bar_scale_x
+  local x = (at or size.bar_x) - left * (scale_x or size.bar_scale_x)
   local y = slot_top(slot) - top * size.bar_scale_y
   menu(VRFW.commands.SET_LAYER_LOCAL_POS, part.layer, x, y, 0, instance)
 end
@@ -288,9 +313,33 @@ local function draw_row(row, instance, slot, share, look, atlas, fill)
   return slot + 1
 end
 
--- The entry's aura ring hidden while `hide` (its PEG or SP bar shows). The retail update shows the ring again whenever it sets
--- the entry up (a new aura, the menu's layers set up again), so a wanted hide is checked against the layer; a ring this
--- graft hid comes back when that bar goes and the same aura still runs.
+-- Draws the change mode bar of a mode change entry in stack slot `slot`, or hides it when `wait` is nil: the blue half
+-- `wait` (the share of the wait done) on the left, the red half `time` (the share of the form's time left) on the
+-- right; answers the next free slot.
+local function draw_change(row, instance, slot, wait, time)
+  if wait == nil then
+    set_visible(row.bar, instance, false)
+    set_visible(row.time, instance, false)
+    return slot
+  end
+  local L, size = BuffBar.L, sizes()
+  for _, part in ipairs({ row.bar, row.time }) do
+    if not part.ready[instance] then
+      setup_bar(part, instance, size.half_scale_x)
+    end
+  end
+  draw_fill(row.bar, instance, wait, L.atlas, L.fill_change_wait)
+  draw_fill(row.time, instance, time, L.atlas, L.fill_change_time)
+  place_bar(row.bar, instance, slot, 0, size.half_scale_x)
+  place_bar(row.time, instance, slot, size.half_width + L.change_gap, size.half_scale_x)
+  set_visible(row.bar, instance, true)
+  set_visible(row.time, instance, true)
+  return slot + 1
+end
+
+-- The entry's aura ring hidden while `hide` (its PEG or SP bar or its change mode bar shows). The retail update shows
+-- the ring again whenever it sets the entry up (a new aura, the menu's layers set up again), so a wanted hide is
+-- checked against the layer; a ring this graft hid comes back when that bar goes and the same aura still runs.
 local function draw_ring(instance, handle, hide)
   local L = BuffBar.L
   local hidden = BuffBar.ring_hidden
@@ -318,23 +367,31 @@ local function rows()
     BuffBar.rows = {
       pe = { bar = new_part(L.pe_layer), icon = new_part(L.pe_resource_layer) },
       peg = { bar = new_part(L.layer), icon = new_part(L.resource_layer) },
+      -- the change mode bar: `bar` the blue half, `time` the red half
+      change = { bar = new_part(L.change_wait_layer), time = new_part(L.change_time_layer) },
     }
   end
   return BuffBar.rows
 end
 
--- True once every row's layers are loaded. The icon layers open and close with their bars (one layer group, the same
--- flags), so only the bars are asked each Step; an icon layer is asked again only after its bar was found not ready.
+-- True once every row's layers are loaded. A row's other layers (its icon, the change bar's red half) open and close
+-- with its bar (one layer group, the same flags), so only the bars are asked each Step; another layer is asked again
+-- only after its bar was found not ready.
 local function rows_open(all)
   local open = true
   for _, row in pairs(all) do
-    if not layer_open(row.bar) then
-      row.icon.loaded = false
-      open = false
-    end
-    if not row.icon.loaded then
-      row.icon.loaded = layer_open(row.icon)
-      open = open and row.icon.loaded
+    local bar_open = layer_open(row.bar)
+    open = open and bar_open
+    for key, part in pairs(row) do
+      if key ~= "bar" then
+        if not bar_open then
+          part.loaded = false
+        end
+        if not part.loaded then
+          part.loaded = layer_open(part)
+          open = open and part.loaded
+        end
+      end
     end
   end
   return open
@@ -379,9 +436,44 @@ local function relayer(layer, instance)
   end
 end
 
+-- The icon that carries instance `instance` (every instance when `instance` is not a number) is closed or hidden: its
+-- bars and resource icons go with it in the same call, and the next Step shows them only once the icon is open and
+-- shown again.
+local function carrier_gone(instance)
+  if BuffBar.rows == nil then
+    return
+  end
+  for _, row in pairs(BuffBar.rows) do
+    for _, part in pairs(row) do
+      if type(instance) == "number" then
+        set_visible(part, instance, false)
+      else
+        for shown_instance in pairs(part.shown) do
+          set_visible(part, shown_instance, false)
+        end
+      end
+    end
+  end
+end
+
+-- The game hands each running aura's ring its share (time left over the form's time) through
+-- UpdateAuraActiveTimeGauge(handle, share): kept for the change mode bar's red half, nothing sent here.
+local function keep_time_left(handle, share)
+  if type(handle) == "number" and type(share) == "number" then
+    BuffBar.time_left[handle] = math.max(0, math.min(share, 1))
+  end
+end
+
 local function listen_layers()
   if BuffBar.layers_listened then return end
   BuffBar.layers_listened = true
+  local ok_time, why_time = VRFW.host.wrap_once("UpdateAuraActiveTimeGauge", "VictoryRoadDeluxe.points_buff_bar", function(previous, handle, share, ...)
+    keep_time_left(handle, share)
+    return previous(handle, share, ...)
+  end)
+  if not ok_time then
+    log("no UpdateAuraActiveTimeGauge wrap (" .. tostring(why_time) .. "): the change mode bar's red half shows full")
+  end
   for _, point in ipairs({ "OnSetupLayer", "OnOpenLayer" }) do
     local ok, why = VRFW.host.wrap_once(point, "VictoryRoadDeluxe.points_buff_bar", function(previous, layer, instance, ...)
       relayer(layer, instance)
@@ -391,6 +483,24 @@ local function listen_layers()
       log("no " .. point .. " wrap (" .. tostring(why) .. "): bars are not drawn again after the game sets their layers up")
     end
   end
+  local portrait = unsigned(BuffBar.L.portrait_layer)
+  local ok, why = VRFW.host.wrap_once("OnCloseLayer", "VictoryRoadDeluxe.points_buff_bar", function(previous, layer, instance, ...)
+    local result = table.pack(previous(layer, instance, ...))
+    if unsigned(layer) == portrait then
+      carrier_gone(instance)
+    end
+    return table.unpack(result, 1, result.n)
+  end, { create = true })
+  if not ok then
+    log("no OnCloseLayer wrap (" .. tostring(why) .. "): bars leave a closed icon only at the next Step")
+  end
+  VRFW.host.hook_command(VRFW.commands.SET_LAYER_VISIBLE, function(nxt, id, layer, instance, on, ...)
+    local r = table.pack(nxt(id, layer, instance, on, ...))
+    if on ~= true and unsigned(layer) == portrait then
+      carrier_gone(instance)
+    end
+    return table.unpack(r, 1, r.n)
+  end, "VictoryRoadDeluxe.points_buff_bar", { menu = true })
 end
 
 local function step()
@@ -412,14 +522,18 @@ local function step()
   for instance = 0, count - 1 do
     local entry = entries[instance + 1]
     local handle = entry and entry.auraCharaHdl or 0
-    local stamina, pool, pool_look
-    if handle ~= 0 and layers.shown(L.portrait_layer, instance) then
+    local stamina, pool, pool_look, wait, time
+    if handle ~= 0 and layers.open(L.portrait_layer, instance) and layers.shown(L.portrait_layer, instance) then
       stamina = stamina_of(handle)
       pool, pool_look = pool_of(handle)
+      if entry.auraAttr == L.mode_change_attr then
+        wait, time = waits[handle] or 1, BuffBar.time_left[handle] or 1
+      end
     end
     local slot = draw_row(all.pe, instance, 0, stamina, looks.pe, L.pe_atlas, L.fill_pe)
-    draw_row(all.peg, instance, slot, pool, pool_look, L.atlas, pool_look and pool_look.fill_sprite)
-    draw_ring(instance, handle, pool ~= nil)
+    slot = draw_row(all.peg, instance, slot, pool, pool_look, L.atlas, pool_look and pool_look.fill_sprite)
+    draw_change(all.change, instance, slot, wait, time)
+    draw_ring(instance, handle, pool ~= nil or wait ~= nil)
   end
 end
 

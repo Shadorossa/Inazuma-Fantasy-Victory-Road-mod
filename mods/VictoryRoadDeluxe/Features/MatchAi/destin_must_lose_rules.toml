@@ -12,6 +12,7 @@ schema = 1
 # game's. Its power action fouls are their own rule (rival_power_action_foul.toml, all levels).
 [[add]]
 id = "dml_rival_charge_foul"
+online_policy = "off"
 on = "match:foul_chance:charge"
 when = { team = "rival", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { foul_mult = "${config.destin_must_lose.fouls.rival_dash_foul_scale}" }
@@ -24,24 +25,28 @@ do = { foul_mult = "${config.destin_must_lose.fouls.rival_dash_foul_scale}" }
 # The CPU's start is this file's: the Furor part's random CPU starts (Features/Furor/rules.toml) step aside.
 [[add]]
 id = "dml_furor_cpu_driven_on"
+online_policy = "off"
 on = "match:start"
 when = { option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { set_flag = "VictoryRoadDeluxe.furor_cpu_driven", clear_flag = ["VictoryRoadDeluxe.dml_rival_carrier", "VictoryRoadDeluxe.dml_zone_running"] }
 
 [[add]]
 id = "dml_furor_cpu_driven_off"
+online_policy = "off"
 on = "match:end"
 do = { clear_flag = ["VictoryRoadDeluxe.furor_cpu_driven", "VictoryRoadDeluxe.dml_rival_carrier", "VictoryRoadDeluxe.dml_zone_running"] }
 
 # The last ball carrier's side (a loose ball keeps the last one): its zone starts the phase only with its own carrier.
 [[add]]
 id = "dml_furor_rival_carrier"
+online_policy = "off"
 on = "match:possession"
 when = { team = "rival", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { set_flag = "VictoryRoadDeluxe.dml_rival_carrier" }
 
 [[add]]
 id = "dml_furor_user_carrier"
+online_policy = "off"
 on = "match:possession"
 when = { team = "user", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { clear_flag = "VictoryRoadDeluxe.dml_rival_carrier" }
@@ -49,6 +54,7 @@ do = { clear_flag = "VictoryRoadDeluxe.dml_rival_carrier" }
 # A scoring chance: a rival player gets the ball 22 m or less from your goal line (its shooting range).
 [[add]]
 id = "dml_furor_attack"
+online_policy = "off"
 on = "match:possession"
 [add.when]
 team = "rival"
@@ -63,17 +69,20 @@ log = "destin must lose furor: attack (shooting range)"
 # during its zone starts it too.
 [[add]]
 id = "dml_furor_zone_running_on"
+online_policy = "off"
 on = "match:state_enter:16"
 when = { option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { set_flag = "VictoryRoadDeluxe.dml_zone_running" }
 
 [[add]]
 id = "dml_furor_zone_running_off"
+online_policy = "off"
 on = "match:state_leave:16"
 do = { clear_flag = "VictoryRoadDeluxe.dml_zone_running" }
 
 [[add]]
 id = "dml_furor_zone"
+online_policy = "off"
 on = "match:state_enter:16"
 [add.when]
 flag = ["VictoryRoadDeluxe.furor_gauge.rival.full", "VictoryRoadDeluxe.dml_rival_carrier"]
@@ -84,6 +93,7 @@ log = "destin must lose furor: its shoot zone starts"
 
 [[add]]
 id = "dml_furor_zone_gauge_full"
+online_policy = "off"
 on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
 [add.when]
 team = "rival"
@@ -96,6 +106,7 @@ log = "destin must lose furor: gauge full during its shoot zone"
 # Behind late: from the second half's middle on, while trailing, at its next ball anywhere on the pitch.
 [[add]]
 id = "dml_furor_comeback"
+online_policy = "off"
 on = "match:possession"
 [add.when]
 team = "rival"
@@ -111,6 +122,7 @@ log = "destin must lose furor: comeback (trailing late)"
 # The gauge fills while it is behind late: at once, not at its next ball.
 [[add]]
 id = "dml_furor_comeback_gauge_full"
+online_policy = "off"
 on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
 [add.when]
 team = "rival"
@@ -126,6 +138,7 @@ log = "destin must lose furor: comeback (gauge full while trailing late)"
 # weaker shots, its defenders press harder. The actor is your player, so the rival's side is named.
 [[add]]
 id = "dml_furor_defend"
+online_policy = "off"
 on = "match:possession"
 [add.when]
 team = "user"
@@ -139,6 +152,7 @@ log = "destin must lose furor: defence (your carrier near its goal)"
 # Never wasted: in the last 15 % of each half a full gauge is used at its next ball (the phase goes on into the second half).
 [[add]]
 id = "dml_furor_no_waste"
+online_policy = "off"
 on = "match:possession"
 [add.when]
 team = "rival"
@@ -153,6 +167,7 @@ log = "destin must lose furor: end of half (no waste)"
 # The gauge fills in the last part of a half: used at once.
 [[add]]
 id = "dml_furor_no_waste_gauge_full"
+online_policy = "off"
 on = "script:signal:VictoryRoadDeluxe.furor_gauge.full"
 [add.when]
 team = "rival"

@@ -201,7 +201,24 @@ if VRFW.paint == nil then
     return P.overlay_layers
   end
 
-  --- VRFW.paint.show(layer, inst, on): shows (on true) or hides instance `inst` of a VRFW.paint.hidden layer: now when it is ready and its state changes, else at its setup, and again at every later setup. Call only from OnInit, Step or another callback.
+  --- Internal: the instance wait id of a show held until the instance's textures are in.
+  local SHOW_WAIT = "VRFW.paint.show"
+
+  --- Internal: shows or hides set-up instance `inst` of `layer`; a show while the instance's textures still load hides
+  --- it and shows it once they are in (owner 2026-12-09: nothing on screen until it is loaded), unless hidden meanwhile.
+  local function apply_shown(layer, inst, on)
+    if on and VRFW.host.menu_command(VRFW.commands.LAYER_TEXTURE_LOADING, layer, inst) == true
+        and P.loaded(layer, inst, SHOW_WAIT, function(l, i)
+          VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, l, i, P.shown(l, i))
+        end) then
+      on = false
+    elseif not on then
+      P.unload(layer, inst, SHOW_WAIT)
+    end
+    VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, layer, inst, on)
+  end
+
+  --- VRFW.paint.show(layer, inst, on): shows (on true) or hides instance `inst` of a VRFW.paint.hidden layer: now when it is ready and its state changes, else at its setup, and again at every later setup; a show while the instance's textures still load takes effect once they are in. Call only from OnInit, Step or another callback.
   function P.show(layer, inst, on)
     inst = inst or 0
     on = on == true
@@ -215,7 +232,7 @@ if VRFW.paint == nil then
     end
     by_inst[inst] = on or nil
     if P.ready(layer, inst) then
-      VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, layer, inst, on)
+      apply_shown(layer, inst, on)
     end
   end
 
@@ -237,7 +254,7 @@ if VRFW.paint == nil then
     by_inst[inst] = true
     take_stale(layer, inst)
     if P.hidden_layers[layer] then
-      VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, layer, inst, P.shown(layer, inst))
+      apply_shown(layer, inst, P.shown(layer, inst))
       -- debug level only, the first set-up instance of each hidden layer of the VM: which layer got its state at its
       -- setup (owner run 2026-12-04: instances of hidden layers seen on screen undrawn); a line per instance was up to
       -- 439 lines a second in a list menu (loader.log 2026-12-06)

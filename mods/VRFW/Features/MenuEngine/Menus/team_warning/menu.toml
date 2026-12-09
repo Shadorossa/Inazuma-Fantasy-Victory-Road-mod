@@ -1,0 +1,104 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The team warning window vrfw_team_warning_menu (its script vrfw_team_warning_menu.lua beside this file;
+# docs/framework/team-warning.md): why the player's team cannot play, over the menu that opens it. Left: the rule card
+# (a red chip, the rule, who it is for, a bar of the players who meet it, the ones who do not with their minifaces, and
+# the buttons «Cambiar de equipo» / «Ver jugadores que cumplen»). Right: the team's lineup drawn by the team dock's own
+# layers (VRFW.lineup): the formation frame with the pitch in perspective, its player cards in the formation and the
+# bench in a row under it, the coach's card, all from team_dock_menu and filled by the game's formation INCLUDE; a
+# player who breaks the rule gets a thin red outline and a red badge with his value, one who meets it a green check.
+# Plates are cmn01_10 quads (vrfw_pc_plate), every free text line a save list item (save01_02_list_item), the
+# minifaces the synergy list's face object (vrfw_team_warning_face).
+# Every layer shares one anchor (left, rate 0.2), so the window keeps its inner places at 16:9 and 21:9. The pools and
+# the lineup layers open and close with the window's group (flags [0, 1, 1, 0, 1, 0]); plates and text lines are hidden
+# off screen at their setup until drawn, the lineup layers VRFW.paint.hidden until drawn.
+# the miniface of a player row: the synergy condition list's character entry, only its face shown (the script hides
+# the rest at its setup)
+[[VRFW.MenuObject]]
+name = "vrfw_team_warning_face"
+from = "team16_03_synergy_chara_condition_list"
+priority = 1007
+
+[[VRFW.MenuScreen]]
+name = "vrfw_team_warning_menu"
+like = "language_option_menu"
+# input priority 240 as VRFW's list panel: above the menu it opens over, under the question windows
+set = { priority = 240 }
+base = "savedata_management_menu"
+script = "vrfw_team_warning_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "mainmenu90_00_background" },
+    { layer = "vrfw_team_warning_plate", object = "vrfw_pc_plate", count = 120, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_team_warning_text", object = "save01_02_list_item", count = 40, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_team_warning_face", object = "vrfw_team_warning_face", count = 6, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "soccer11_02_formation_frame", from = "team_dock_menu", align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "team00_01_chara_card_for_soccer", from = "team_dock_menu", align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "team00_01_chara_card_for_leader", from = "team_dock_menu", align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "team00_12_formation_style", from = "team_dock_menu", align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+# Accept presses the focused button, Back (or a right click) closes the window, the arrows move the focus between the
+# buttons, Tab (CMD_FUNC2) turns the help page; a click on a button presses it (the screen's pointer).
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "vrfw_tw_prev", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "vrfw_tw_prev", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "vrfw_tw_next", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "vrfw_tw_next", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "vrfw_tw_help", flag = 1 },
+]
+# the plain shapes, the header's own pictures, then what the dock's cards and name bar draw (faces, element icons,
+# level numbers, position badges)
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+    "#/menu/102_team/team00/team00_01/team00_01.g4tx",
+    "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx",
+    "#/menu/102_team/team00/team00_12/<LG>/team00_12.g4tx",
+    "#/menu/200_icon/15_icon_common/icon_common.g4tx",
+    "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx",
+    "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx",
+    "#/menu/200_icon/100_num/num_menu01.g4tx",
+    "#/menu/200_icon/100_num/<LG>/num_menu01.g4tx",
+    "#/menu/200_icon/100_num/num_lv.g4tx",
+    "#/menu/200_icon/100_num/num_menu02.g4tx",
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "vrfw_team_warning_plate", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "vrfw_team_warning_text", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "vrfw_team_warning_face", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "soccer11_02_formation_frame", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team00_01_chara_card_for_soccer", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team00_01_chara_card_for_leader", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "team00_12_formation_style", flags = [0, 1, 1, 0, 1, 0] },
+]
+group = [
+    { group = "common", slice = [0, 3] },
+    { group = "vrfw_team_warning_menu", flags = [1], slice = [3, 13] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []

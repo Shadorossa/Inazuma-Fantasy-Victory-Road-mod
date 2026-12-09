@@ -10,13 +10,34 @@ if VRFW.input_news == nil then
   local EVENT, OWNER = "VRFW.input", "VRFW.input_news"
   local news = 1                     -- news heard (the version)
   local started, deaf = false, false
+  -- [debug] input_news_probe (docs/framework/debug-flags.md): news counted by source, one log line per PROBE_EVERY
+  local PROBE_EVERY = 600
+  local probe = nil                  -- { [source] = count, n = total } while the switch is on
+
+  local function count(source)
+    if probe ~= nil then
+      probe[source] = (probe[source] or 0) + 1
+      probe.n = probe.n + 1
+      if probe.n >= PROBE_EVERY then
+        VRFW.logger.new("VRFW.input_news probe")(tostring(VRFW.host.script()), "news by source:", "event",
+          probe.event or 0, "menu presence", probe.presence or 0, "menu input switch", probe.menu_input or 0,
+          "deaf look", probe.deaf or 0, "touch", probe.touch or 0)
+        probe = {n = 0}
+      end
+    end
+  end
 
   local function heard()
     news = news + 1
+    count("event")
   end
 
   local function start()
     started = true
+    local ok, on = pcall(funcLuaCommand, VRFW.commands.VRFW_DEBUG_SWITCH, "input_news_probe")
+    if ok and on == true then
+      probe = {n = 0}
+    end
     local here = VRFW.host.script()
     -- the owner names this VM (a subscription replaces the one of the same owner in every VM, menu-event.md): two
     -- copies of one script each keep their own; bound to no menu (0), it lasts as long as this Lua state
@@ -26,11 +47,17 @@ if VRFW.input_news == nil then
       heard()                        -- input missed before the subscription
       local presence = VRFW.menu.presence
       if presence ~= nil and type(presence.on_change) == "function" then
-        presence.on_change(OWNER, heard)
+        presence.on_change(OWNER, function()
+          news = news + 1
+          count("presence")
+        end)
       end
       local menu_input = VRFW.menu_input
       if menu_input ~= nil and type(menu_input.on_change) == "function" then
-        menu_input.on_change(OWNER, heard)
+        menu_input.on_change(OWNER, function()
+          news = news + 1
+          count("menu_input")
+        end)
       end
     end
     -- no news reaches this VM until it listens: every look is news, the keys are read every frame. For good when it
@@ -52,6 +79,7 @@ if VRFW.input_news == nil then
     end
     if deaf then
       news = news + 1
+      count("deaf")
     end
     return news
   end
@@ -59,6 +87,7 @@ if VRFW.input_news == nil then
   --- VRFW.input_news.touch(): counts as news for this VM (a reader that changed what it reads, or a screen shown again). Call only from OnInit, Step or another callback.
   function N.touch()
     news = news + 1
+    count("touch")
   end
 
   local CHECK = VRFW.commands.CHECK_INPUT_CMD

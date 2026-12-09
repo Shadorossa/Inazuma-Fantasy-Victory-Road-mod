@@ -11,7 +11,16 @@ resource_layer = { crc = "victoryroaddeluxe_points_buff_resource" }
 pe_resource_layer = { crc = "victoryroaddeluxe_points_buff_pe_resource" }
 # the aura entry's player icon (one instance per entry, as the bar; it carries the bars and icons on its joint _atc_points_bar01)
 portrait_layer = { crc = "soccer00_53_aura_buff_chara_icon" }
-# the aura ring on the icon's corner (the retail recast gauge and its aura type icon), hidden while the entry's PEG or SP bar shows
+# the change mode bar's halves (a mode change entry): the blue wait before his change can run again, the red time left
+change_wait_layer = { crc = "victoryroaddeluxe_points_buff_change_wait" }
+change_time_layer = { crc = "victoryroaddeluxe_points_buff_change_time" }
+# the aura attribute of a mode change (retail ConvertAuraAttrToAuraType: 64 -> aura type 6, IsAuraSkillModeChange)
+mode_change_attr = 64
+# the halves' fills in the points HUD atlas: the SP blue and its red copy
+fill_change_wait = { crc = "victoryroaddeluxe_points_sp_fill01" }
+fill_change_time = { crc = "victoryroaddeluxe_points_change_red_fill01" }
+# the aura ring on the icon's corner (the retail recast gauge and its aura type icon), hidden while the entry's PEG or SP
+# bar or its change mode bar shows
 ring_layer = { crc = "soccer00_54_aura_recast_gauge" }
 # the retail gauge's meshes, rates and sprite slots (btl06_13_stamina_gauge), and the points HUD atlas (PEG / SP fills, resource icons)
 atlas = { crc = "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_hud.g4tx" }
@@ -35,4 +44,6 @@ resource_hidden_meshes = [{ crc = "_hp_bar02" }]
 face_width = 72
 resource_gap = 2
 gap = 4
+# between the change mode bar's two halves, which share the plate's width
+change_gap = 2
 rate_step = 0.0005

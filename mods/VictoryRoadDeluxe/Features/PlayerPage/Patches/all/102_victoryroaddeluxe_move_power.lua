@@ -11,6 +11,8 @@ if VictoryRoadDeluxe.move_power == nil then
     SKILL_INFO = C.GET_SOCCER_SKILL_INFO,
     POWER_FIELD = 6,                       -- CMND_GET_SOCCER_SKILL_INFO (move, 6[, chara, grade]) -> known, power
     CATEGORY_FIELD = 9,
+    BLOCK_CATEGORY = 3,                    -- the skill table category of block moves
+    SHOT_BLOCK_BIT = 16,                   -- skillEffectBitFlag: a block move that blocks shots (VRFW.move_badges.game_badge)
     ELEMENT_FIELD = 7,
     STATIC_POWER = C.VRFW_RULE_STATIC_MOVE_POWER,
     squad = { key = nil, moves = {} },     -- the playing team's members (their handles as the key) and the moves they carry
@@ -57,7 +59,9 @@ if VictoryRoadDeluxe.move_power == nil then
     local stats = page.match_stats(chara, carried)
     local _, category = VRFW.host.command(MP.SKILL_INFO, move, MP.CATEGORY_FIELD)
     local _, element = VRFW.host.command(MP.SKILL_INFO, move, MP.ELEMENT_FIELD)
-    local args = { move, tonumber(category) or 0, tonumber(element) or 0, power }
+    category = tonumber(category) or 0
+    local shot_block = category == MP.BLOCK_CATEGORY and VRFW.move_badges.flag(move, MP.SHOT_BLOCK_BIT)
+    local args = { move, category, shot_block and 1 or 0, tonumber(element) or 0, power }
     for si = 1, 7 do
       args[#args + 1] = stats[si] or 0
     end

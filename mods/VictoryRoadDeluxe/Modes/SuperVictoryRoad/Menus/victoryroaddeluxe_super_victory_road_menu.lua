@@ -341,8 +341,8 @@ function Run.own_want()
   if own == nil or (own.captain or 0) == 0 then
     return nil
   end
-  local want = {card = own.captain, static = true, fit = true, box = Box(layout.own_box), centre = layout.model_centre,
-    turn = layout.own_turn}
+  local want = {card = own.captain, hdl = own.captain_handle, static = true, fit = true, box = Box(layout.own_box),
+    centre = layout.model_centre, turn = layout.own_turn}
   if own.uniform ~= nil then
     want.uniform, want.kit_flags = own.uniform, layout.own_kit_flags
   else

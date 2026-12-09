@@ -6,8 +6,6 @@ if BasicQOL.album_visit == nil then
       CAM_GET = 1877348924, CAM_SET = 284729675, LAYER_VISIBLE = VRFW.commands.SET_LAYER_VISIBLE },
     PAGE = VRFW.crc32("basicqol_album_menu"),
     PLATE = VRFW.crc32("personal_plate_menu"),                   -- personal_plate_menu (opened by the page)
-    PLATE_FLAG = VRFW.crc32("BasicQOL.album_plate"),
-    PLATE_CARD = VRFW.crc32("VRFW.plate_card"),
     CAM = VRFW.crc32("MenuCamera"),
     BACKGROUND = VRFW.crc32("mainmenu90_00_background"),
     HEADER_TYPE = 9,
@@ -61,7 +59,8 @@ local function Visit()
   local how = Caseta.wait_closed(AL.PAGE)
   Background(true)
   local frames, asked = 0, nil
-  while VRFW.host.menu_command(AL.C.IS_MENU, AL.PLATE) == true and frames < AL.CLOSE_MAX do
+  -- the plate's presence is kept until a menu opens or closes (VRFW.menu.presence): the game is asked only around one
+  while VRFW.menu.presence.ask(VRFW.commands.IS_EXIST_MENU, AL.PLATE) and frames < AL.CLOSE_MAX do
     if asked == nil or frames - asked >= AL.CLOSE_AGAIN then
       VRFW.host.command(AL.C.CLOSE_MENU, AL.PLATE)
       asked = frames
@@ -69,8 +68,7 @@ local function Visit()
     frames = frames + 1
     coroutine.yield()
   end
-  if VRFW.param.has(AL.PLATE_FLAG) then VRFW.param.clear(AL.PLATE_FLAG) end
-  if VRFW.param.has(AL.PLATE_CARD) then VRFW.param.clear(AL.PLATE_CARD) end
+  Page.album_plate_release()
   CameraBack(cam)
   Caseta.go_back(row)
   Log("back from the page (" .. how .. ")" .. (frames >= AL.CLOSE_MAX and " (the plate was still there)" or ""))

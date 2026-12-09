@@ -114,7 +114,7 @@ S.ex = S.ex or {}
 local function ex(layer)
   local e = S.ex[layer]
   if not e then
-    e = { want = {}, built = {}, shown = {} }
+    e = { want = {}, built = {}, shown = {}, dressed = {} }
     S.ex[layer] = e
   end
   return e
@@ -149,9 +149,36 @@ local function hide_part(inst, mesh)
   M(SET_MESH_VISIBLE, ROW, mesh, false, inst)
 end
 
+-- a colour as text for the look key (nil: the default)
+local function rgb(c)
+  if type(c) ~= "table" then return tostring(c) end
+  return string.format("%.3f,%.3f,%.3f", c[1] or 0, c[2] or 0, c[3] or 0)
+end
+
+-- What `dress` sends for want `w` on `layer`, as one text: the same key means the instance already shows that look.
+local function look_key(layer, w)
+  if layer == L_ICON then
+    return tostring(w.done == true)
+  elseif layer == L_ROW then
+    return table.concat({ tostring(w.box ~= false), tostring(w.check == true), tostring(w.id ~= 0 and not w.loading),
+      rgb(w.plate), rgb(w.face_tint), tostring(w.face_alpha), tostring(w.plate_alpha), rgb(w.line), w.text or "" }, "|")
+  elseif layer == L_CREST then
+    return tostring(w.asked == true)
+  end
+  return tostring(w.grey == true) .. "|" .. rgb(w.plate)
+end
+
+-- Sends the look of extra instance k. A call with the look the instance already has sends nothing: every panel refresh
+-- dressed every instance again, 17-20 commands each, up to 2,000 in one frame (owner log 2026-12-09). The kept look is
+-- dropped at the instance's setup (extra_set_up), which puts the layout defaults back.
 local function dress(layer, k)
-  local w = ex(layer).want[k]
+  local e = ex(layer)
+  local w = e.want[k]
   if not w then return end
+  local key = look_key(layer, w)
+  local d = e.dressed[k]
+  if d ~= nil and d.w == w and d.key == key then return end
+  e.dressed[k] = { w = w, key = key }
   if layer == L_ICON then
     for _, m in ipairs({ CHECK_BOX, CHECK, LINE, FACE_BASE, FACE, SERIES[2], SERIES[3] }) do M(SET_MESH_VISIBLE, layer, m, false, k) end
     M(C.TEXT_VISIBLE, layer, TEXT_NAME, false, k)
@@ -224,6 +251,9 @@ local function ask(layer, k)
     M(VRFW.commands.SET_ICON_TEXTURE, layer, k, TILE_MESH, TILE_SLOT, w.id, 0)
     wait_picture(layer, k, w)
   elseif w.id ~= 0 and VRFW.face_icon.request(layer, k, w.id, FACE, FACE_SLOT) then
+    -- the face's frame waits with the face and shows with it once its texture is in (owner: no miniface part before
+    -- its picture)
+    if w.plate ~= false then VRFW.face_icon.companion(layer, k, FACE, FACE_BASE) end
     wait_picture(layer, k, w)
   end
 end
@@ -340,6 +370,7 @@ local function extra_set_up(layer, inst)
   local e = ex(layer)
   e.built[inst] = nil
   e.shown[inst] = false
+  e.dressed[inst] = nil
   local w = e.want[inst]
   if w then w.asked, w.ready, w.done = nil, nil, nil end
 end

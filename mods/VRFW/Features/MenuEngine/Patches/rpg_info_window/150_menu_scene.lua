@@ -59,7 +59,7 @@ do
     ROT = VRFW.commands.GET_SCN_CHARA_ROT,           -- (handle) -> ok, rx, ry, rz (radians)
     MAP_JUMP = VRFW.commands.RESERVE_MAP_JUMP,
     -- the ring: the retail quad of the HUD's cmn01_10_new_icon (instance 0) with VRFW's plain ring, tinted
-    RING = VRFW.crc32("cmn01_10_new_icon"), RING_NODE = 1909474081 --[[icon_new01]], RING_MESH = 312193881 --[[_icon_new01]],
+    RING = VRFW.crc32("cmn01_10_new_icon"), RING_NODE = 1909474081 --[[icon_new01]],
     RING_QUAD = 36,                                  -- the quad's own size (px)
     RING_CENTRE = { 132, 77 },                       -- the quad's centre from the layer's origin (px, y down)
     RING_ATLAS = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", RING_SPRITE = VRFW.crc32("vrfw_plain_ring"),
@@ -127,7 +127,7 @@ do
     end
     if r.loading then return end
     local c = ov.colour or OV.RING_COLOUR
-    VRFW.host.menu_command(VRFW.commands.SET_PRIM_COLOR, OV.RING, 0, OV.RING_MESH, c[1] / 255, c[2] / 255, c[3] / 255)
+    VRFW.screen_kit.tint(OV.RING, 0, c[1] / 255, c[2] / 255, c[3] / 255)
     local px, py = (sx + 1) * OV.SCREEN_HALF[1], (1 - sy) * OV.SCREEN_HALF[2]
     local kx, ky = 2 * rx * OV.SCREEN_HALF[1] / OV.RING_QUAD, 2 * ry * OV.SCREEN_HALF[2] / OV.RING_QUAD
     VRFW.host.menu_command(VRFW.commands.SET_LAYER_LOCAL_SCALE, OV.RING, kx, ky, 1, 0)

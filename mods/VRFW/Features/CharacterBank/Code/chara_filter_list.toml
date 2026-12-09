@@ -1,0 +1,112 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The row lists of the player filter windows (docs/framework/chara-filter-tab.md «The windows' row lists»).
+#
+# chara_filter_menu (CMenuListViewCharaFilter) keeps the open tab's rows as a list of (value, option) pairs and the
+# lines it shows as a second list; the retail code gives each room for 512. Its add (0x1033860) and its test
+# (0x10337C0) scan the pairs with a byte index: at 256 rows the byte wraps to 0 before it reaches the count, the scan
+# never ends and the game freezes as the window opens (player report 2026-12-09). The team tab (one row per team and
+# per series) and the passive tab (one row per filter passive) grow with the teams and passives mods add.
+#
+# The bank's team filter list (CMenuListViewCharaBankFilter) has room for 128 rows (one per team of the bank's cards,
+# plus 5 fixed rows) and scans them with a byte index too. The retail game already has 208 teams.
+#
+# Fix: every scan's index becomes 32-bit, and each list's room is sized when the window is made, from the game's own
+# tables (the counts include every row the mods add), so no row is ever left out:
+#   pairs = max(512, 9 x belong_team_config rows + 9, filter passive table rows); shown lines = 3 x pairs + 16
+#   bank team rows = max(128, belong_team_config rows + 5)
+
+# ------------------------------------------------------------------------------------------------ 32-bit scans
+
+[[VRFW.Patch]]
+name = "CharaFilterList.AddClear"
+edit = "Card.CharaFilterParamAdd.Clear.Wide"
+
+[[VRFW.Patch]]
+name = "CharaFilterList.AddRead"
+edit = "Card.CharaFilterParamAdd.Read.Wide"
+needs = ["CharaFilterList.AddClear"]
+
+[[VRFW.Patch]]
+name = "CharaFilterList.AddStep"
+edit = "Card.CharaFilterParamAdd.Step.Wide"
+needs = ["CharaFilterList.AddRead"]
+
+[[VRFW.Patch]]
+name = "CharaFilterList.HasClear"
+edit = "Card.CharaFilterParamHas.Clear.Wide"
+
+[[VRFW.Patch]]
+name = "CharaFilterList.HasRead"
+edit = "Card.CharaFilterParamHas.Read.Wide"
+needs = ["CharaFilterList.HasClear"]
+
+[[VRFW.Patch]]
+name = "CharaFilterList.HasStep"
+edit = "Card.CharaFilterParamHas.Step.Wide"
+needs = ["CharaFilterList.HasRead"]
+
+[[VRFW.Patch]]
+name = "CharaBankFilterList.TeamClear"
+edit = "Card.CharaBankFilterTeamHas.Clear.Wide"
+
+[[VRFW.Patch]]
+name = "CharaBankFilterList.TeamRead"
+edit = "Card.CharaBankFilterTeamHas.Read.Wide"
+needs = ["CharaBankFilterList.TeamClear"]
+
+[[VRFW.Patch]]
+name = "CharaBankFilterList.TeamStep"
+edit = "Card.CharaBankFilterTeamHas.Step.Wide"
+needs = ["CharaBankFilterList.TeamRead"]
+
+# ------------------------------------------------------------------------------------------------ the rooms
+
+# Each list's size and room change together: the stub writes both (the room before the game's own write), and the
+# game's own room write is removed only after the stub is in. If a later step fails, the game writes its smaller
+# room over a bigger list (never a room bigger than its list). A room above 255 needs the 32-bit scans first.
+
+# Stub over the shown-line list's size (rax = Game.Root, rbx = the window's list):
+#   ecx = 9 x [[root+198h]+58h] + 9          belong_team_config rows -> the team tab's most rows
+#   ecx = max(ecx, [[root+9F0h]+50h], 512)    the filter passive table's rows, the retail room
+#   [rbx+198D0h] = ecx                        the pairs' room
+#   eax = 3 x ecx + 16; [rbx+198B8h] = eax; [rsp+20h] = eax x 1Ch    the shown lines' room and size
+[[VRFW.Patch]]
+name = "CharaFilterList.Room"
+game = "Card.CharaFilterList.Room"
+kind = "stub"
+code = "48 8B 88 98 01 00 00 8B 49 58 8D 4C C9 09 48 8B 90 F0 09 00 00 8B 52 50 39 CA 0F 47 CA BA 00 02 00 00 39 D1 0F 42 CA 89 8B D0 98 01 00 8D 04 49 83 C0 10 89 83 B8 98 01 00 48 6B C0 1C 48 89 44 24 20"
+needs = ["CharaFilterList.AddStep", "CharaFilterList.HasStep"]
+
+[[VRFW.Patch]]
+name = "CharaFilterList.ShownCap"
+edit = "Card.CharaFilterList.ShownCap.Keep"
+needs = ["CharaFilterList.Room"]
+
+# Stub over the pairs' size: [rsp+30h] = [rbx+198D0h] x 12 (the room the Room stub wrote).
+[[VRFW.Patch]]
+name = "CharaFilterList.RowsSize"
+game = "Card.CharaFilterList.RowsSize"
+kind = "stub"
+code = "8B 83 D0 98 01 00 8D 04 40 48 C1 E0 02 48 89 44 24 30"
+needs = ["CharaFilterList.Room"]
+
+[[VRFW.Patch]]
+name = "CharaFilterList.RowsCap"
+edit = "Card.CharaFilterList.RowsCap.Keep"
+needs = ["CharaFilterList.RowsSize"]
+
+# Stub over the bank team list's size (rax = Game.Root, rbx = the list):
+#   ecx = max([[root+198h]+58h] + 5, 128); [rbx+198B8h] = ecx; [rsp+20h] = ecx x 12
+[[VRFW.Patch]]
+name = "CharaBankFilterList.Room"
+game = "Card.CharaBankFilterList.Room"
+kind = "stub"
+code = "48 8B 88 98 01 00 00 8B 49 58 83 C1 05 BA 80 00 00 00 39 D1 0F 42 CA 89 8B B8 98 01 00 8D 04 49 48 C1 E0 02 48 89 44 24 20"
+needs = ["CharaBankFilterList.TeamStep"]
+
+[[VRFW.Patch]]
+name = "CharaBankFilterList.Cap"
+edit = "Card.CharaBankFilterList.Cap.Keep"
+needs = ["CharaBankFilterList.Room"]

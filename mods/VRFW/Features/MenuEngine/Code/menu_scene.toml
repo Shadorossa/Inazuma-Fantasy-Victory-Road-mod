@@ -277,8 +277,14 @@ name = "MenuScene.CreateRequest"
 size = 0x78
 fields = { name = { at = 0x00, type = "ptr" }, class = { at = 0x10, type = "u32" }, at_2c = { at = 0x2C, type = "u32" }, kind = { at = 0x40, type = "u32" }, at_44 = { at = 0x44, type = "u32" }, flags_48 = { at = 0x48, type = "u32" }, flags_4c = { at = 0x4C, type = "u32" }, model = { at = 0x58, type = "u32" }, model_name = { at = 0x58, type = "ptr" }, at_6c = { at = 0x6C, type = "u32" } }
 
+# A scene's `pitch` (docs/framework/menu-scene.md «The pitch»): the match's field setup, called once when the scene's
+# stadium map is up: (0, 0, 1) shows the 11-a-side lines and goals, (0, 1, 0) the 5-a-side ones.
+[[VRFW.Function]]
+name = "MenuScene.PitchSetup"
+game = "Field.VisualSetup"
+
 # Probe (log only, «Pitch lines probe»): the globals the match's field setup (Field.VisualSetup, line1 / line2 and one
-# goal pair) reads, read once when a root menu's team photo opens.
+# goal pair) reads, read once when a root menu's team photo opens; Field.VisualState is also read before the pitch is set.
 [[VRFW.Global]]
 name = "menu_scene_stadium_model"
 game = "Field.StadiumModel"

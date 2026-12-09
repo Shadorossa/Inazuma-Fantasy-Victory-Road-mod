@@ -113,7 +113,9 @@ if rawget(VRFW.commands, "CHARA_STATUS") == nil then
   rawset(VRFW.commands, "TEXT_VISIBLE", 2735666188)      -- (layer, text node, on, instance)
   rawset(VRFW.commands, "SET_STRING_BUFFER", 2315959435) -- (index, text): a sub window item string
   rawset(VRFW.commands, "POINTER_POSITION", 558229292)   -- () -> the pointer position (screen pixels, y down)
+  rawset(VRFW.commands, "ANALOG_VALUE", 1440697067)      -- (index) -> a stick axis, -1..1 (2 / 3: the right stick x / y, above 0 = up)
   rawset(VRFW.commands, "POINTER_MOVED", 3272825600)     -- () -> whether the pointer moved this frame
+  rawset(VRFW.commands, "POINTER_MOVED_BY_MOUSE", 879171363) -- () -> the 7.02 menus' pointer test (chara_bank_menu, information_top_menu «ByMouse», kizuna_menu)
   rawset(VRFW.commands, "POINTER_ON_TOUCH", 2418128616)  -- menu (menu, layer, instance, touch joint) -> whether the pointer is on that touch box (retail stamp palette, camera options)
   rawset(VRFW.commands, "TEAM_MEMBER", 34355761)         -- (team, member, field[, index]) -> a team member's field (0 card, 6 level, 7 place, 10 a move)
   rawset(VRFW.commands, "LAYER_ROTATE", 3476640154)      -- menu (layer, x, y, z radians, instance): a layer's rotation
@@ -156,7 +158,7 @@ if rawget(VRFW.commands, "SET_FOCUS") == nil then
   rawset(VRFW.commands, "TEAM_POSITION_MEMBER", 1721292418) -- (set, team, position) -> ok, the member index there
   rawset(VRFW.commands, "FIRST_DOCK_SET", 4017866835)     -- () -> the team set of the first team dock
   rawset(VRFW.commands, "IS_OPENING_MENU_OBJECT", 667479479) -- (menu object) -> true while it opens
-  rawset(VRFW.commands, "MATERIAL_COLOR", 801406373)     -- menu (layer, instance, material, r, g, b)
+  rawset(VRFW.commands, "MATERIAL_COLOR", 801406373)     -- menu (layer, instance, colour preset of the object, r, g, b)
   rawset(VRFW.commands, "TEXT_SHADE", 2484004035)        -- menu (layer, instance, text node, shade): greys a text
   rawset(VRFW.commands, "TEXT_COLOUR", 2055142375)       -- menu (layer, instance, text node, on, VRFW.text_colour(0xRRGGBB)): a text's colour; on false = its own
   rawset(VRFW.commands, "LIST_REFRESH", 4114514990)       -- (list) -> redraws the rows on screen
@@ -195,6 +197,7 @@ if rawget(VRFW.commands, "FILL_PLAYER_CARD") == nil then
   rawset(VRFW.commands, "ITEM_WINDOW", 2127769271)       -- (11, text id, item) -> the retail item window, for RUN_INFO_WIN_STACK
   rawset(VRFW.commands, "CHARA_EDIT_PARTS_DONE", 437368529) -- menu () -> true once UPDATE_CHARA_EDIT_PARTS_PARAM has written the saved editor entry (retail chara_edit_recipe_menu OpenCharaCodeWindow)
   rawset(VRFW.commands, "CHARA_EDIT_CODE", 998518131)    -- menu (edit mode id) -> ok, the avatar code text of the saved editor entry (handler 0xCD9420, docs/formats/avatar-code.md)
+  rawset(VRFW.commands, "TEAM_TENSION", 3339985041)      -- (team) -> ok, the team's tension points now (retail soccer_menu_inc UpdateTeamTpRate)
 end
 
 -- OnFunction keys, menu parameters and text ids of the game's menus whose names are not known (VRFW.menu_keys.<NAME>).
@@ -225,6 +228,7 @@ if VRFW.menu_keys == nil then
   rawset(VRFW.menu_keys, "FORMATION", 813466851)        -- Parameter: the formation the team dock hands to equip_menu and the ability learning board.
   rawset(VRFW.menu_keys, "LIST_TAB_ITEM", 4044286600)    -- layer cmn06_20_list_tab_item: one plate instance per list tab
   rawset(VRFW.menu_keys, "SYNERGY_LIST", 1986515389)     -- layer team05_03_synergy_list: the synergy picker's rows
+  rawset(VRFW.menu_keys, "SHOP_ITEM_Y", 3757123912)      -- OnFunction of shop_menu_buy: Y on the item list (synergy page, description balloon)
 end
 
 -- Menu keys whose names are not known that several menu files used as numbers.

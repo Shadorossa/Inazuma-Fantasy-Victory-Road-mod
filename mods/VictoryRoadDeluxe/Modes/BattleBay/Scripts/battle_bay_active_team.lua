@@ -44,6 +44,18 @@ local DOCK_READY = {}
 -- The native blocks of the request mark and of the request's tile.
 local request_mark, request_tile = nil, nil
 
+-- `team` plays team set `set`: the match request answers' table, and the framework (an online Estadio BB pick of the
+-- tile then carries the game's snapshot of that set, docs/framework/bb-pages.md §7.1) -> true when the table took it.
+local function set_tile_set(team, set)
+  if not pcall(VRFW.native.table_set, SET_TABLE, team, set) then
+    return false
+  end
+  if VRFW.native.battle_bay_team_set ~= nil then
+    pcall(VRFW.native.battle_bay_team_set, team, set)
+  end
+  return true
+end
+
 -- Writes the tile tables of the native answers; a tile whose tables are not written plays its placeholders and is refused.
 local function set_up_tiles()
   if set_up then
@@ -70,7 +82,7 @@ local function set_up_tiles()
     local team = Tiles.resolve(tile.id).team
     -- a tile with no team dock gets its team set only when one of its templates is picked (BattleBayTilePlays)
     if team ~= 0 and pcall(VRFW.native.table_set, TILE_TABLE, team, 1)
-      and (tile.dock == Tiles.NO_DOCK or pcall(VRFW.native.table_set, SET_TABLE, team, tile.dock)) then
+      and (tile.dock == Tiles.NO_DOCK or set_tile_set(team, tile.dock)) then
       DOCK_OF[team] = tile.dock
       DOCK_LIST[#DOCK_LIST + 1] = string.format("%.0f:%d", team, tile.dock)
     else
@@ -316,7 +328,7 @@ function VictoryRoadDeluxe.BattleBayActiveTeamMirror(captain, lineup, set, emble
   set = tonumber(set)
   if dock_tile == 0 and set and set >= 0 and set < TEAM_SETS then
     mirrored_set = math.floor(set)
-    pcall(VRFW.native.table_set, SET_TABLE, ACTIVE, mirrored_set)
+    set_tile_set(ACTIVE, mirrored_set)
   end
   emblem, uniform = VRFW.ids.unsigned(tonumber(emblem) or 0) or 0, VRFW.ids.unsigned(tonumber(uniform) or 0) or 0
   local look = write_look(team, "tile", emblem, uniform)
@@ -495,6 +507,12 @@ function VictoryRoadDeluxe.BattleBayTileRun()
   return team, template
 end
 
+-- CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SET -> the team set the saved Campaign's Personal Teams tile plays; -1 when none
+function VictoryRoadDeluxe.BattleBayRunSet()
+  local set = DOCK_OF[run_tile()]
+  return (type(set) == "number" and set >= 0) and set or -1
+end
+
 -- CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_PLAYS (team, team set, template) -> true: the tile's matches play that team set
 function VictoryRoadDeluxe.BattleBayTilePlays(team, set, template)
   set_up_tiles()
@@ -502,7 +520,7 @@ function VictoryRoadDeluxe.BattleBayTilePlays(team, set, template)
   if not is_tile(team) or team == ACTIVE or set < 0 or template < 1 then
     return false
   end
-  if not pcall(VRFW.native.table_set, SET_TABLE, team, set) then
+  if not set_tile_set(team, set) then
     warn("personal tile " .. VRFW.ids.hex_text(team) .. ": team set " .. set .. " not written to the hook's table")
     return false
   end

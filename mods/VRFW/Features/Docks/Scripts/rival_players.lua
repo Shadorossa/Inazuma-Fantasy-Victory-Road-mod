@@ -306,18 +306,31 @@ local function with_members(rule, team, members)
   return out
 end
 
+-- the free miximax pairs of rival team `team`'s members (team member keys mix_partner / mix_moves) for the Mix slot;
+-- 0 drops them
+local function name_mix_pairs(team)
+  local ok, done, n = pcall(VRFW.extra_slot.rival_mix, u32(team or 0))
+  if not ok then
+    warn("VRFW.extra_slot.rival_mix: " .. tostring(done))
+  elseif done and (n or 0) > 0 then
+    info(string.format("team 0x%08X: %d miximax pair(s) of its members", u32(team), n))
+  end
+end
+
 local function apply(request)
   local off = select(2, pcall(VRFW.game.field, "Match.StartRequestInfo"))
   local at = (type(off) == "number" and request and request >= 0x10000) and (request + off) or nil
   local game, diff, mode = ME.match_of(at)
   if not game then
     clear()
+    name_mix_pairs(0)
     return
   end
   local rule = RP.rule(game, diff, mode, "rival")
   VRFW.time.mark_step("rule")
   clear()
   local team, from = rival_team(request, game, diff)
+  name_mix_pairs(team)
   -- the generic key Trained of the match's difficulty row (or of its rival team there): the rival comes trained
   local trained = VRFW.rival_keys(u32(game), diff, team)
   -- the rival team's own members (a team made from a team file: their trained points and passives)
@@ -593,6 +606,7 @@ local function forget_match()
   pcall(VRFW.native.match_copies_clear)
   COPY = {}
   clear()
+  name_mix_pairs(0)
 end
 
 VRFW.on("match:end", forget_match)

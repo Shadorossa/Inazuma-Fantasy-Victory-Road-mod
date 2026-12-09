@@ -1,0 +1,14 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The tint of the plain quad (cmn01_10_new_icon) every mod screen draws its shapes on. The game never tints that quad by
+# CMND_SET_PRIM_COLOR; CMND_MATERIAL_COLOR tints it through a colour preset of its object, and the retail object has
+# none. This set gives it the preset `vrfw_quad_tint` over its one material (icon_new01_mat_01, cmn01_10.g4pkm), and
+# every [[VRFW.MenuObject]] cloned from it starts from these rows, so each screen's own quad copy takes the tint too
+# (VRFW.screen_kit.tint, docs/framework/screen-art.md «Tints»).
+[[VRFW.MenuObjectSet]]
+object = "cmn01_10_new_icon"
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "vrfw_quad_tint", values = [{ crc = "icon_new01_mat_01" }] },
+]

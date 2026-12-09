@@ -11,6 +11,31 @@ menu = "chara_bank_menu_for_search"
 layer = "cmn06_20_list_tab_item"
 count = 13
 
+# L1 / R1 on the series tabs: the retail focus steps never leave the shown page, so they become functions that walk the tabs
+# across the bar's pages (past a page's last tab: the next page's first; before its first: the previous page's last;
+# wrapping), VRFW.bank_tabs (021_bank_tabs.lua) with VRFW.tab_pager step.
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+remove_commands = [
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
+]
+add_commands = [
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "vrfw_bank_tab_prev" },
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "vrfw_bank_tab_next" },
+]
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu_for_search"
+remove_commands = [
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
+]
+add_commands = [
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "vrfw_bank_tab_prev" },
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "vrfw_bank_tab_next" },
+]
+
 # The L2 / R2 prompts open and close with the bank (default group flags) and start hidden: the tab bar caps place
 # and show them on a paged bar (VRFW.bank_tabs, 021_bank_tabs.lua).
 [[VRFW.MenuPatch]]
@@ -20,6 +45,24 @@ add_layer = { name = "vrfw_bank_page_keys", object = "team00_40_change_page_guid
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu_for_search"
 add_layer = { name = "vrfw_bank_page_keys", object = "team00_40_change_page_guide", count = 2, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu_for_search", after = "team00_01_p4_check_mark" }] }
+
+# The spirit list (soccer_summon_menu) pages the same tabs while a mod's view is open (VRFW.spirit_list_view): L1 / R1
+# walk them across the pages, and the L2 / R2 prompts sit at the bar's ends (hidden on the game's own spirit list, one
+# page). Its bar keeps its 10 retail tab instances: a page is 10 tabs.
+[[VRFW.MenuPatch]]
+menu = "soccer_summon_menu"
+remove_commands = [
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
+]
+add_commands = [
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "vrfw_bank_tab_prev" },
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "vrfw_bank_tab_next" },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_summon_menu"
+add_layer = { name = "vrfw_bank_page_keys", object = "team00_40_change_page_guide", count = 2, after = "cmn01_15_egg_icon_tab", groups = [{ group = "soccer_summon_menu", after = "cmn01_15_egg_icon_tab" }] }
 
 [[VRFW.MenuLayout]]
 file = "common/menu/20_cmn/cmn06/cmn06_04/cmn06_04.g4pkm"

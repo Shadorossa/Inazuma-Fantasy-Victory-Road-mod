@@ -552,6 +552,39 @@ label.ja = "クロニクルのシーズンゲート"
 label.zh_hans = "编年史赛季之门"
 label.zh_hant = "編年史賽季之門"
 
+# Hyper techniques in matches (owner 2026-12-09, docs/plans/mods/victoryroaddeluxe-no-hyper.md): on = the game's keshin,
+# armours, miximax, totems, awakenings and mode changes; off = offline matches without any of them (the rules of
+# Content/Techniques/Hypertechniques/Spirit/Rules/Behaviours/no_hyper.toml, read through the match flag
+# VictoryRoadDeluxe.no_hyper set at each match start). Shown disabled and held on (`locked`, at `off_value` 1) until the
+# mode is complete (owner 2026-12-09: «por ahora que aparezca deshabilitada la opción»).
+
+[[add]]
+id = "hyper_states"
+category_key = "mod_options.category_techniques"
+kind = "toggle"
+label.en = "Hyper Moves"
+label.es = "Hipertécnicas"
+label.fr = "Hyper techniques"
+label.de = "Hyper-Techniken"
+label.it = "Ipertecniche"
+label.pt = "Hipertécnicas"
+label.ja = "超次元技"
+label.zh_hans = "超次元技能"
+label.zh_hant = "超次元技"
+help.en = "On: keshin, armours, miximax, totems and awakenings as in the game. Off: offline matches without them; their moves are used as normal moves. Not available yet."
+help.es = "Activado: keshin, armaduras, miximax, tótems y despertares como en el juego. Desactivado: partidos sin conexión sin ellos; sus técnicas se usan como técnicas normales. Aún no disponible."
+help.fr = "Activé : keshin, armures, miximax, totems et éveils comme dans le jeu. Désactivé : matchs hors ligne sans eux ; leurs techniques s'utilisent comme des techniques normales. Pas encore disponible."
+help.de = "An: Keshin, Rüstungen, Miximax, Totems und Erweckungen wie im Spiel. Aus: Offline-Spiele ohne sie; ihre Techniken werden als normale Techniken genutzt. Noch nicht verfügbar."
+help.it = "Attivo: keshin, armature, miximax, totem e risvegli come nel gioco. Disattivo: partite offline senza di essi; le loro tecniche si usano come tecniche normali. Non ancora disponibile."
+help.pt = "Ligado: keshin, armaduras, miximax, totens e despertares como no jogo. Desligado: partidas offline sem eles; as suas técnicas usam-se como técnicas normais. Ainda não disponível."
+help.ja = "オン：化身・アームド・ミキシマックス・ソウル・覚醒はゲーム通り。オフ：オフラインの試合でそれらなし。その技は通常の技として使う。まだ使用できない。"
+help.zh_hans = "开启：化身、化身武装、混合最大化、魂兽和觉醒与游戏相同。关闭：离线比赛中没有它们，其招式作为普通招式使用。尚不可用。"
+help.zh_hant = "開啟：化身、化身武裝、混合最大化、魂獸和覺醒與遊戲相同。關閉：離線比賽中沒有它們，其招式作為普通招式使用。尚不可用。"
+default = 1
+off_value = 1
+locked = true
+restart = false
+
 # The three pool rows (docs/plans/mods/victoryroaddeluxe-points-port.md). Each row switches the part of its name
 # (the KeshinPoints folders (`<kind>/KeshinPoints/`), Features/MatchResources/TotemPoints, the StaminaPoints folders (`<kind>/StaminaPoints/`)): off, that part is not read and its form runs on the retail rules.
 
@@ -968,35 +1001,6 @@ default = 1
 original = 0
 order = 310
 restart = true
-
-# Switches the Goalkeeper Barrier (Features/GoalkeeperBarrier, `switch = "goalkeeper_barrier"`): a live switch, read
-# again at every match setup, so the online host's value applies on both PCs; while off, its HUD command answers false.
-[[add]]
-id = "goalkeeper_barrier"
-category_key = "mod_options.category_gameplay"
-kind = "toggle"
-label.en = "Goalkeeper Barrier"
-label.es = "Barrera del portero"
-label.fr = "Barrière du gardien"
-label.de = "Torwart-Barriere"
-label.it = "Barriera del portiere"
-label.pt = "Barreira do goleiro"
-label.ja = "キーパーバリア"
-label.zh_hans = "门将屏障"
-label.zh_hant = "門將屏障"
-help.en = "The top 25 % of each keeper's bar is a bronze barrier: above 75 %, the shots he faces lose power."
-help.es = "El 25 % superior de la barra de cada portero es una barrera de bronce: por encima del 75 %, los tiros pierden fuerza."
-help.fr = "Les 25 % du haut de la barre de chaque gardien sont une barrière de bronze : au-dessus de 75 %, les tirs perdent de la force."
-help.de = "Die oberen 25 % der Leiste jedes Torwarts sind eine Bronzebarriere: über 75 % verlieren Schüsse auf ihn an Kraft."
-help.it = "Il 25 % alto della barra di ogni portiere è una barriera di bronzo: sopra il 75 % i tiri perdono potenza."
-help.pt = "Os 25 % de cima da barra de cada goleiro são uma barreira de bronze: acima de 75 %, os chutes perdem força."
-help.ja = "各キーパーのバーの上位25%が銅色のバリア。75%以上ある間は受けるシュートの威力が下がる。"
-help.zh_hans = "每名门将能量条最上方25%是铜色屏障：高于75%时，面对的射门威力降低。"
-help.zh_hant = "每名門將能量條最上方25%是銅色屏障：高於75%時，面對的射門威力降低。"
-default = 1
-original = 0
-order = 320
-live_switch = true
 
 # Keeper recovery: part of each save's damage to the keeper's bar is recoverable and flows back after a quiet time
 # (Features/KeeperRecovery/keeper_recovery.toml, docs/framework/keeper-recovery.md, docs/plans/mods/victoryroaddeluxe-keeper-recovery.md).
@@ -1779,6 +1783,14 @@ hidden_layers = [
     "soccer08_26_hyperdimensional_power_gauge_base_enemy",
     "soccer08_26_p1_hyperdimensional_power_one_gauge_enemy",
 ]
+# also hidden in a match without hyper states (row «Hipertécnicas» off): the hyper gauge and the aura slot guide
+no_hyper_layers = [
+    "soccer08_26_hyperdimensional_power_gauge_base",
+    "soccer08_26_p1_hyperdimensional_power_one_gauge",
+    "soccer08_26_hyperdimensional_power_gauge_base_enemy",
+    "soccer08_26_p1_hyperdimensional_power_one_gauge_enemy",
+    "soccer08_19b_aura_slot_guide",
+]
 # the height of the TENSION bar mesh _tension_bar_base01 (soccer08_03), layout units: the plate's top meets its bottom
 tension_bar_height = 28
 # the kizuna mesh's left end minus the TENSION mesh's left end that puts both right ends on one slant
@@ -1905,9 +1917,9 @@ retreat_m = 8.0
 # the keeper bar's level after a hit (share of its max) -> the share of the hit that is recoverable; below the last: none
 zones = [{ above = 0.6, share = 1.0 }, { above = 0.3, share = 0.5 }]
 # in-play seconds after the last shot before the recoverable part flows back, and the seconds it takes to flow back whole
-# (owner 2026-12-08: 25 s, 40 % of the old 10 s speed)
-regen_delay_s = 3.0
-regen_full_s = 25.0
+# (owner 2026-12-08: 25 s, 40 % of the old 10 s speed; owner 2026-12-09: 20 s quiet, speed down 60 % more: 62.5 s)
+regen_delay_s = 20.0
+regen_full_s = 62.5
 # a shot while recoverable damage is there turns this share of it permanent
 pressure_share = 0.5
 # a rebound shot this soon (in-play seconds) after the last one turns all of it permanent
@@ -3293,6 +3305,36 @@ help.zh_hans = "开启：替补球员的专属被动技能在替补席上以一�
 help.zh_hant = "開啟：替補球員的專屬被動技能在替補席上以一半效果生效，上場後為完整效果。關閉：僅場上球員。"
 default = 1
 
+# Percy Hurst's head (owner 2026-12-09; his name in each label is the game's own, chara_text row -1221334050): «Nuevo» reads his Model/ folder (the owner's head edit Perseus2 with the back hair
+# and the braid on the game's hair physics) and his chara_model head object row (Model/model.toml gates both on this
+# row); «Vanilla» reads neither: the game's own head, braid straight down the back, no physics of its own. Every screen
+# and every match load the same head, so the change needs a restart.
+[[add]]
+id = "percy_hurst_head"  # row key VictoryRoadDeluxe.percy_hurst_head; the gate of Content/Characters/Series/IEAres/c07080110_Percy_Hurst/Model/model.toml
+category_key = "mod_options.category_players"
+kind = "list"
+label.en = "Percy Hurst's head"
+label.es = "Cabeza de Percy Hurst"
+label.fr = "Tête de Percy Hurst"
+label.de = "Kopf von Percy Hurst"
+label.it = "Testa di Percy Hurst"
+label.pt = "Cabeça de Percy Hurst"
+label.ja = "経流背 有珠の頭"
+label.zh_hans = "经流背 有珠的头部"
+label.zh_hant = "經流背 有珠的頭部"
+help.en = "New: a new head with hair that swings as he moves. Vanilla: the game's own head."
+help.es = "Nuevo: una cabeza nueva con pelo que se mueve al correr y saltar. Vanilla: la cabeza del juego."
+help.fr = "Nouveau : une nouvelle tête aux cheveux qui bougent quand il court et saute. Vanilla : la tête du jeu."
+help.de = "Neu: ein neuer Kopf mit Haaren, die beim Laufen und Springen schwingen. Vanilla: der Kopf des Spiels."
+help.it = "Nuovo: una testa nuova con capelli che si muovono quando corre e salta. Vanilla: la testa del gioco."
+help.pt = "Novo: uma cabeça nova com cabelo que se mexe ao correr e saltar. Vanilla: a cabeça do jogo."
+help.ja = "新しい：走ったり跳んだりすると髪が揺れる新しい頭。バニラ：ゲーム本来の頭。"
+help.zh_hans = "新：跑动和跳跃时头发会摆动的新头部。原版：游戏原本的头部。"
+help.zh_hant = "新：跑動和跳躍時頭髮會擺動的新頭部。原版：遊戲原本的頭部。"
+values = [{ value = 0, name = "percy_hurst_head_vanilla", text = "Vanilla" }, { value = 1, name = "percy_hurst_head_new", text = "New" }]
+default = 1
+restart = true
+
 # Every short passive of the mod's characters ([edit.passive], docs/framework/mod-layout-v2.md section 9g) is read
 # while this row is on and counts in the own passives' cap.
 [defaults.short_passive]
@@ -3326,22 +3368,6 @@ help.pt = "Ativado: cada keshin tem uma Jogada Passiva enquanto está invocado s
 help.ja = "オン：両チームの化身がアームドなしで出ている間、パッシブを持つ。オフ：ゲーム通りなし。"
 help.zh_hans = "开启：双方的化身在未武装召唤期间带有被动技能。关闭：与原版相同，没有。"
 help.zh_hant = "開啟：雙方的化身在未武裝召喚期間帶有被動技能。關閉：與原版相同，沒有。"
-
-# The rows and settings of GoalkeeperBarrier.
-# Goalkeeper Barrier: its settings (read by scripts\goalkeeper_barrier.lua at the start; restart the game after a change).
-
-[config.goalkeeper_barrier]
-barrier_percent = 25.0
-mitigation = 1.4
-tension_discount = 0.30
-discount_expire_seconds = 0
-block_category = 3
-keeper_category = 4
-keeper_position = 0
-rescan_ms = 1000
-hud_fill_from = ["right", "left"]
-# hud_step_pixels: bar pixels per bronze step (one sprite each).
-hud_step_pixels = 3
 
 # The rows and settings of Furor.
 # Furor: its settings (read by scripts\banner.lua at the start; restart the game after a change).
@@ -3460,6 +3486,9 @@ chrono_stone = ["chrono_stone"]
 galaxy = ["galaxy"]
 strikers_xtreme = ["strikers"]  # Strikers 2012 Xtreme and GO Strikers 2013: the Strikers tab
 inazuma_eleven_123 = ["ie1", "ie2", "ie3"]
+ares = ["ares"]
+orion = ["orion"]
+cross = ["cross"]  # the Cross tab of VictoryRoadDeluxe (Content/Teams/IECross/free_match_tab.toml)
 victory_road = ["victory_road"]
 
 # The anniversary battle as a free-match class: row 8 of every free-match game (Teams/anniversary_battle.toml copies
@@ -7141,4 +7170,76 @@ fade_settle_frames = 4
 # take the card's name; their images (`free_match`, `battle_bay`, `free_walk`) are the cards' pictures as Discord assets
 free_match = { mode = "VictoryRoadDeluxe.free_match" }
 battle_bay = { mode = "VictoryRoadDeluxe.battle_bay" }
-free_walk = { mode = "VictoryRoadDeluxe.kizuna" }
+free_walk = { mode = "VictoryRoadDeluxe.kizuna", image = "kizuna" }
+
+[config.discord_presence.slots]
+# this mod's status lines (VRFW options.toml [config.discord_presence.slots]): the tower and floor played, the Battle
+# Bay tournament's round
+karma_tower = { field = "details", order = 30, keys = ["VictoryRoadDeluxe.karma_tower"] }
+battle_bay = { field = "details", order = 30, keys = ["battle_bay", "VictoryRoadDeluxe.battle_bay_tournament", "VictoryRoadDeluxe.battle_bay_league"] }
+
+[config.discord_presence.menus]
+victoryroaddeluxe_training_menu = { slot = "activity", text = "training_menu" }
+
+[config.discord_presence.text.en]
+karma_tower_floor = "{1} · floor {2}"
+battle_bay_round = "{1} · Battle Bay"
+battle_bay_matchday = "Matchday {1} · Battle Bay"
+training = "Training {1}"
+training_menu = "Training players"
+
+[config.discord_presence.text.es]
+karma_tower_floor = "{1} · planta {2}"
+battle_bay_round = "{1} · Battle Bay"
+battle_bay_matchday = "Jornada {1} · Battle Bay"
+training = "Entrenando a {1}"
+training_menu = "Entrenando jugadores"
+
+[config.discord_presence.text.fr]
+karma_tower_floor = "{1} · étage {2}"
+battle_bay_round = "{1} · Battle Bay"
+battle_bay_matchday = "Journée {1} · Battle Bay"
+training = "Entraîne {1}"
+training_menu = "Entraîne des joueurs"
+
+[config.discord_presence.text.de]
+karma_tower_floor = "{1} · Etage {2}"
+battle_bay_round = "{1} · Battle Bay"
+battle_bay_matchday = "Spieltag {1} · Battle Bay"
+training = "Trainiert {1}"
+training_menu = "Trainiert Spieler"
+
+[config.discord_presence.text.it]
+karma_tower_floor = "{1} · piano {2}"
+battle_bay_round = "{1} · Battle Bay"
+battle_bay_matchday = "Giornata {1} · Battle Bay"
+training = "Allena {1}"
+training_menu = "Allena i giocatori"
+
+[config.discord_presence.text.pt]
+karma_tower_floor = "{1} · andar {2}"
+battle_bay_round = "{1} · Battle Bay"
+battle_bay_matchday = "Rodada {1} · Battle Bay"
+training = "Treinando {1}"
+training_menu = "Treinando jogadores"
+
+[config.discord_presence.text.ja]
+karma_tower_floor = "{1}・{2}階"
+battle_bay_round = "{1}・Battle Bay"
+battle_bay_matchday = "第{1}節・Battle Bay"
+training = "{1}を特訓中"
+training_menu = "選手を特訓中"
+
+[config.discord_presence.text.zh_hans]
+karma_tower_floor = "{1} · 第{2}层"
+battle_bay_round = "{1} · Battle Bay"
+battle_bay_matchday = "第{1}轮 · Battle Bay"
+training = "训练{1}中"
+training_menu = "训练球员中"
+
+[config.discord_presence.text.zh_hant]
+karma_tower_floor = "{1} · 第{2}層"
+battle_bay_round = "{1} · Battle Bay"
+battle_bay_matchday = "第{1}輪 · Battle Bay"
+training = "訓練{1}中"
+training_menu = "訓練球員中"

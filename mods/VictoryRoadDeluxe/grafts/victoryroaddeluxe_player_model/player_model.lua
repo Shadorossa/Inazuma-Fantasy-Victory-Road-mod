@@ -366,7 +366,9 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
 
   -- the kit: a team member named through VRFW.plate_member wears his own team's kit (src "member"); else as the team dock's view: the page's team (SetShowTeamDockNo), else the
   -- active team; uniform = CMND_GET_TEAM_SET_INFO(team, 0, 7), else DEFAULT_UNIFORM_CRC; number = the member's; flags =
-  -- keeper 2 + captain 8. loader.log "PageModel kit <chara> <team> <uniform> <number> <flags> <src>" per build.
+  -- keeper 2 (VictoryRoadDeluxe.page_model.keeper_look) + captain 8; a player (no staff flags) wears his worn outfit, else his
+  -- switched-on card look (VRFW.worn_look, src "outfit" / "card look"). loader.log "PageModel kit <chara> <team> <uniform>
+  -- <number> <flags> <src>" per build.
   -- The model look: always the default one (0).
   function M.look()
     return 0
@@ -400,6 +402,20 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     end
     return t
   end
+  -- the keeper shirt: a starter of the kit's team wears it when his place there is the formation's goalkeeper place
+  -- (retail UpdateViewChara3DModel: the place decides, not the player); anyone else (bench, another team's page, the
+  -- album) when his best position is goalkeeper
+  function M.keeper_look(hdl, team)
+    local starter = team >= 0 and VRFW.team_starter_keeper(team, hdl) or nil
+    if starter ~= nil then
+      return starter
+    end
+    if type(GetSoccerCharaBestPositionTypeByStHdl) ~= "function" then
+      return false
+    end
+    local okp, p = pcall(GetSoccerCharaBestPositionTypeByStHdl, hdl)
+    return okp and p == 1
+  end
   function M.kit(hdl)
     local u, team, src = nil, -1, "default"
     -- a team member shown as a temporary character (a line-up viewer names him: VRFW.plate_member): his team's kit
@@ -422,8 +438,10 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     end
     local number, flags = 10, 0
     if type(hdl) == "number" and hdl ~= 0 then
+      local member = src == "member"                          -- he plays in the team whose kit he wears
       if team >= 0 then
         local slot = Num(@crc:CMND_GET_TEAM_CHARA_INDEX@, team, 0, hdl)           -- the member's slot in that team
+        member = slot ~= nil
         if slot ~= nil then
           number = Num(@crc:CMND_REJECT_ALIGN_HUMAN@, team, 0, slot, 2) or 1     -- his number in that team
         end
@@ -432,38 +450,48 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
           flags = flags + 8                                   -- captain
         end
       end
-      local pos = 0
-      if type(GetSoccerCharaBestPositionTypeByStHdl) == "function" then
-        local okp, p = pcall(GetSoccerCharaBestPositionTypeByStHdl, hdl)
-        pos = okp and type(p) == "number" and p or 0
-      end
-      if pos == 1 then
+      if M.keeper_look(hdl, team) then
         flags = flags + 2                                     -- keeper shirt
       end
-      -- staff look flags as the retail dock view passes them: coach 16, manager 32, alone; when the coach costume lookup
-      -- (2641567432(chara, flags, uniform)) finds a costume, uniform 0 (his own clothes)
+      -- staff look flags as the retail dock view passes them: coach 16, manager 32, alone. Outside a team he plays in
+      -- (album, bank, another team's page) his own clothes, uniform 0, as his face icon's fixed role; in it, uniform 0
+      -- when the coach costume lookup (2641567432(chara, flags, uniform)) finds a costume for the team's kit
       local staff = M.staff_flags(hdl)
       if staff ~= 0 then
         flags = staff
-        local chara = CharaOf(hdl)
-        local has, cos = VRFW.host.command(2641567432, chara, flags, u)
-        if chara ~= 0 and has == true and type(cos) == "number" and cos ~= 0 then
-          u = 0
+        if not member then
+          u, src = 0, "staff own"
+        else
+          local chara = CharaOf(hdl)
+          local has, cos = VRFW.host.command(2641567432, chara, flags, u)
+          if chara ~= 0 and has == true and type(cos) == "number" and cos ~= 0 then
+            u = 0
+          end
+        end
+      else
+        -- a player wears his worn outfit, else his card look when switched on (VRFW.worn_look), as in matches
+        local worn, from = VRFW.worn_look(hdl, u, flags)
+        if from ~= "screen" then
+          u, src = worn, from
         end
       end
     end
     return u, number, flags, src, team
   end
-  -- the retail CheckEnableSetDirector / CheckEnableSetManager (funcLuaCommand(2361903722, hdl, badge) -> ok, has):
-  -- 16 coach (abl_000002), 32 manager (abl_000003), 0 a player
+  -- the staff look flags: 16 coach, 32 manager, 0 a player. A staff badge he wears (the retail CheckEnableSetDirector /
+  -- CheckEnableSetManager, funcLuaCommand(2361903722, hdl, badge) -> ok, has: abl_000002 coach, abl_000003 manager),
+  -- else his card's staff role everywhere but on a starter place of the team set in use, as his header and card show
+  -- it (VRFW.card_style.header_staff_role, docs/framework/card-style.md «Staff cards»; owner 2026-12-09)
+  M.STAFF_FLAGS = {coach = 16, manager = 32}
   function M.staff_flags(hdl)
-    for _, s in ipairs({ {@crc:abl_000002@, 16}, {@crc:abl_000003@, 32} }) do   -- abl_000002 coach, abl_000003 manager
+    for _, s in ipairs({ {@crc:abl_000002@, M.STAFF_FLAGS.coach}, {@crc:abl_000003@, M.STAFF_FLAGS.manager} }) do
       local has, on = VRFW.host.command(VRFW.commands.CHARA_HAS_ABILITY, hdl, s[1])
       if has == true and on == true then
         return s[2]
       end
     end
-    return 0
+    local role = VRFW.card_style.header_staff_role(hdl)
+    return role ~= nil and M.STAFF_FLAGS[role] or 0
   end
 
   -- The form cycle: CMND_VRFW_FORM_LIST(hdl) -> n, forms in cycle order; CMND_VRFW_FORM_MODEL(hdl, form) -> model id.
@@ -567,17 +595,24 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
 
   -- The next form of the shown player (the key or a badge click); refused with the cannot sound while only level-locked
   -- forms are left. The page sets VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY on its form pages.
+  -- Returns true, or false and why the press did nothing.
   function M.form_press(why)
-    if M.phase ~= "ready" or VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY ~= true
-        or (M.form_wait ~= nil and not M.form_wait:over()) then
-      return false
+    if M.phase ~= "ready" then
+      return false, "model " .. tostring(M.phase)
+    end
+    if VictoryRoadDeluxe.PAGE_MODEL_FORM_KEY ~= true then
+      return false, "no form key on this page"
+    end
+    if M.form_wait ~= nil and not M.form_wait:over() then
+      return false, "repeat wait"
     end
     if #M.forms <= 1 then
       if M.locked_forms > 0 then
         M.form_pressed()
         Lc(PLAY_SE, M.FORMS.cannot_sound)
+        return false, "level-locked forms only"
       end
-      return false
+      return false, "one form"
     end
     M.form_pressed()
     M.fidx = M.fidx % #M.forms + 1
@@ -627,9 +662,19 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return true
   end
 
+  -- Drops the shown player's form list: the next build reads it again (his Spirit / Mix rows may change while the
+  -- page is closed or hidden, e.g. on the skill board, and the list is read only for a player it does not hold yet).
+  function M.forget_forms()
+    M.forms, M.fidx, M.fhdl, M.locked_forms = {0}, 1, nil, 0
+  end
+
   -- The form press of a key host entry on this menu (Features/PlayerPage/view_forms.toml, VRFW.key_hosts): the next form.
   function VictoryRoadDeluxe.page_model_view_forms_press()
-    return M.form_press("key")
+    local ok, refused = M.form_press("key")
+    if not ok then
+      M.line("PageModel form refused", "key", M.fhdl, refused)
+    end
+    return ok
   end
 
   -- The fit values, read once: tallest and shortest shown height, reference height, exponent, medium body height (metres).
@@ -790,7 +835,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       VRFW.host.command(LOG, "PageModel rules hide", tostring(h))
     end
     if h ~= nil and M.fhdl ~= nil then      -- no form list under a hiding menu: read again when the model builds
-      M.forms, M.fidx, M.fhdl, M.locked_forms = {0}, 1, nil, 0
+      M.forget_forms()
     end
     return h ~= nil
   end
@@ -1203,8 +1248,15 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
           M.wantTick = M.tick
         end
         M.want = a3
+        local redraw = VRFW.plate_redraw
         if M.built ~= a3 then
           M.n = 0
+        elseif redraw ~= nil and redraw.handle == a3 then
+          -- the build he wears changed (a set of his card shown): rebuilt as a player change, outfit and forms included
+          M.fhdl = nil
+          M.n = 0
+          M.mark_fresh()
+          redraw.note("model")
         elseif M.chara ~= 0 then
           -- the same handle now holds another player (the players-universe page re-creates its temporary member on
           -- the freed handle: SetPersonalPlateUniverseCharaParamId): rebuilt as a player change, with his own forms
@@ -1257,6 +1309,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
         M.want = nil
         pcall(M.release, "page closed")
         pcall(M.reset_form, "page closed")   -- the next visit starts Normal
+        M.forget_forms()                     -- and reads the player's forms again (an edit on the screen over it)
       end
       return table.unpack(r, 1, r.n)
     end

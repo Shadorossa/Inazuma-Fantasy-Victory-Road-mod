@@ -639,10 +639,14 @@ local function players()
           grant_flags = grant_flags, grant_lv = {}, bench = bench, share = bench and CS.bench_share or 1 }
         local t_worn = clock()
         part_us.static = part_us.static + (t_worn - t_static)
-        -- equipment passives: the user's own players, by what they wear; a rival player, by his match equipment
+        -- equipment passives: the user's own players, by what they wear; the other PC's player in a native online
+        -- match, by what his PC sent (online.md §3.2); a rival player, by his match equipment
         if #DATA.worn > 0 and not bench then
           entry.worn = st.worn
-          if not entry.worn and a.side == "rival" and rival_worn and rival_worn[card] then
+          local sent = a.side == "rival" and VRFW.passive_config.online.worn(hdl)
+          if sent then
+            entry.worn = worn_of(nil, sent)
+          elseif not entry.worn and a.side == "rival" and rival_worn and rival_worn[card] then
             entry.worn = worn_of(nil, rival_worn[card])
           end
           if entry.worn then
@@ -2756,9 +2760,10 @@ local function answer(key, ev)
     if ev.skill == nil and LAST_SHOT.skill ~= 0 then ev.skill = LAST_SHOT.skill end
   end
   if CS.stepping then VRFW.time.mark_step("event bookkeeping") end
-  local counted = DATA.counted_set[key]
+  -- a price quote (ev.quote, docs/framework/move-price.md) answers the same lasting effects and counts, gains or resets nothing
+  local counted = not CS.quoting and DATA.counted_set[key] or nil
   if counted then CS.count_event(key, who, ev, counted) end
-  local list = DATA.listen_set[key]
+  local list = not CS.quoting and DATA.listen_set[key] or nil
   -- the resets with after_effects: applied once the lasting effects of this event are answered
   local late
   if list then
@@ -3629,6 +3634,14 @@ for key in pairs(keys) do
     local inv = ANY_PASSIVE and INVALIDATE[k] or nil
     local cached = TICK_ON and CACHED_KEYS[k] and not DATA.listen_set[k] and not DATA.counted_set[k]
     local function handle(ev)
+      if ev.quote == 1 then
+        if cached then return cached_answer(k, ev) end
+        CS.quoting = true
+        local ok, out = pcall(answer, k, ev)
+        CS.quoting = false
+        if not ok then error(out, 0) end
+        return out
+      end
       if inv then inv(ev) end
       if cached then return cached_answer(k, ev) end
       return answer(k, ev)
@@ -3642,7 +3655,7 @@ for key in pairs(keys) do
 end
 if ANY_PASSIVE then
   for k, inv in pairs(INVALIDATE) do
-    if not keys[k] then VRFW.on(k, function(ev) inv(ev) end) end
+    if not keys[k] then VRFW.on(k, function(ev) if ev.quote ~= 1 then inv(ev) end end) end
   end
 end
 VRFW.on("match:start", function()

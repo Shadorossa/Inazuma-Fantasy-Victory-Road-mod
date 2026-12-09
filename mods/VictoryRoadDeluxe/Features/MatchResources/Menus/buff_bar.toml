@@ -40,6 +40,10 @@ copy = [
     { parameter = "NullLayerIndexName", match = { 3 = { crc = "soccer00_54_aura_recast_gauge" } }, values = { 1 = { crc = "victoryroaddeluxe_points_buff_resource" }, 2 = { crc = "_atc_points_bar01" }, 3 = { crc = "victoryroaddeluxe_points_buff_resource" } } },
     # soccer00_54_aura_recast_gauge -> victoryroaddeluxe_points_buff_pe_resource on _atc_points_bar01
     { parameter = "NullLayerIndexName", match = { 3 = { crc = "soccer00_54_aura_recast_gauge" } }, values = { 1 = { crc = "victoryroaddeluxe_points_buff_pe_resource" }, 2 = { crc = "_atc_points_bar01" }, 3 = { crc = "victoryroaddeluxe_points_buff_pe_resource" } } },
+    # soccer00_54_aura_recast_gauge -> victoryroaddeluxe_points_buff_change_wait on _atc_points_bar01
+    { parameter = "NullLayerIndexName", match = { 3 = { crc = "soccer00_54_aura_recast_gauge" } }, values = { 1 = { crc = "victoryroaddeluxe_points_buff_change_wait" }, 2 = { crc = "_atc_points_bar01" }, 3 = { crc = "victoryroaddeluxe_points_buff_change_wait" } } },
+    # soccer00_54_aura_recast_gauge -> victoryroaddeluxe_points_buff_change_time on _atc_points_bar01
+    { parameter = "NullLayerIndexName", match = { 3 = { crc = "soccer00_54_aura_recast_gauge" } }, values = { 1 = { crc = "victoryroaddeluxe_points_buff_change_time" }, 2 = { crc = "_atc_points_bar01" }, 3 = { crc = "victoryroaddeluxe_points_buff_change_time" } } },
 ]
 
 [[VRFW.MenuPatch]]
@@ -64,5 +68,20 @@ add_layer = { name = "victoryroaddeluxe_points_buff_resource", object = "victory
 [[VRFW.MenuPatch]]
 menu = "soccer_team_buff_icon_list_menu"
 add_layer = { name = "victoryroaddeluxe_points_buff_pe_resource", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_resource", groups = [
+    { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+# The change mode bar of a mode change entry (owner 2026-12-09, «Mitades fijas»): two half-width copies of the same
+# gauge side by side in the row's next stack slot, the blue half (the wait before his change can run again) on the
+# left, the red half (the changed form's time left) on the right; the entry's aura ring is hidden while it shows.
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "victoryroaddeluxe_points_buff_change_wait", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_pe_resource", groups = [
+    { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+add_layer = { name = "victoryroaddeluxe_points_buff_change_time", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_change_wait", groups = [
     { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
 ] }

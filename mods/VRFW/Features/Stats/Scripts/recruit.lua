@@ -65,31 +65,37 @@ local function in_fusion(handle)
   return false
 end
 
+-- A saved character of the user that counts as one of his players: a club bank player or a personal avatar (the
+-- avatar counts for «have player X at level N» and for fielding a challenge; `avatar` marks him so no caller spends him).
+local function counts(kind)
+  return kind == VRFW.character.bank_kind or kind == VRFW.character.avatar_kind
+end
+
 function Recruit.Holders(...)
   local want = {}
   for _, c in ipairs({ ... }) do want[u32(c)] = true end
   local out = {}
-  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level" })
+  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level", "kind" })
   if not ok or type(columns) ~= "table" then return out end
   for n, handle in ipairs(columns.handle) do
     local h, param = u32(handle), u32(columns.param[n])
-    if math.floor(h / 4096) % 16 == 0 and want[param] then
+    if counts(columns.kind[n]) and want[param] then
       local okR, record = pcall(VRFW.character.record, h)
       out[#out + 1] = { handle = h, param = param, level = tonumber(columns.level[n]) or 1, busy = in_fusion(h),
-        rarity = okR and record and record.rarity or 0 }
+        rarity = okR and record and record.rarity or 0, avatar = columns.kind[n] == VRFW.character.avatar_kind }
     end
   end
   return out
 end
 
--- every player of the club, as Holders reads it: { param, level, rarity }; nil = the club is not readable
+-- every player of the club, as Holders reads it (the personal avatars too): { param, level, rarity }; nil = the club is not readable
 function Recruit.Roster()
-  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level" })
+  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level", "kind" })
   if not ok or type(columns) ~= "table" then return nil end
   local out = {}
   for n, handle in ipairs(columns.handle) do
     local h = u32(handle)
-    if math.floor(h / 4096) % 16 == 0 then
+    if counts(columns.kind[n]) then
       local okR, record = pcall(VRFW.character.record, h)
       out[#out + 1] = { param = u32(columns.param[n]), level = tonumber(columns.level[n]) or 1, rarity = okR and record and record.rarity or 0 }
     end

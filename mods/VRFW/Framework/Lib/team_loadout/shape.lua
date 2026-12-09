@@ -1,10 +1,9 @@
 --- Advanced: Library: the shape of the team loadout store (document vrfw_team_loadouts.json, docs/framework/build-store.md)
 --- and its migrations. Pure functions over the document table: no engine call, no file access.
 ---
---- Version 6: { version, seeded, active = { key, set, members = { card id, one per appearance }, base = { key, members }
+--- Version 7: { version, seeded, active = { key, set, members = { card id, one per appearance }, base = { key, members }
 ---   | nil (while a lineup shows another team: the active team whose other players still wear its builds) },
 ---   teams = { [team key] = { [card id] = { { record = text, build = slot | nil }, ... one per appearance } } },
----   sets = { [team key] = { [card id] = { [slot] = { text, match } } } } (Character Reforged's saved sets per team),
 ---   builds = { [card id] = { [slot] = { kind, text, match, name = text | nil, partner = card id | nil, made = n } } },
 ---   orphans = the entries earlier versions could not key by card id, as they were }
 --- A team slot is (card id, appearance): appearance k is the k-th time the card stands in the team, renumbered when the
@@ -632,6 +631,41 @@ function M.to_v6(d, first, field)
     if next(lib) == nil then builds[card] = nil end
   end
   d.builds = builds
+  return stats
+end
+
+
+--- Advanced: Version 6 -> 7 (player sets as one system, docs/plans/mods/victoryroaddeluxe-player-sets.md §4.2): every
+--- team's saved sets (`sets[team][card]`, kept for online play) become sets of their card that no team plays, once per
+--- text (a text the card has as a set already adds nothing), teams in key order, each from its lowest slot. A set that
+--- finds no free set slot stays in `orphans.sets_v6` as it was. The `sets` table goes. Answers { sets, known, aside }.
+function M.to_v7(d, first)
+  local stats = { sets = 0, known = 0, aside = 0 }
+  local old = type(d.sets) == "table" and d.sets or {}
+  d.builds = type(d.builds) == "table" and d.builds or {}
+  d.orphans = type(d.orphans) == "table" and d.orphans or {}
+  for _, key in ipairs(sorted_keys(old, key_less)) do
+    for _, card in ipairs(sorted_keys(old[key])) do
+      local sets = old[key][card]
+      for _, e in ipairs(by_slot(sets, function(_, set) return type(set) == "table" end)) do
+        local library = d.builds[card] or {}
+        local r = M.library_add(library, e.entry.text, e.entry.match, first)
+        if r == true then
+          d.builds[card] = library
+          stats.sets = stats.sets + 1
+        elseif r == false then
+          stats.known = stats.known + 1
+        else
+          d.orphans.sets_v6 = d.orphans.sets_v6 or {}
+          d.orphans.sets_v6[key] = d.orphans.sets_v6[key] or {}
+          d.orphans.sets_v6[key][card] = d.orphans.sets_v6[key][card] or {}
+          d.orphans.sets_v6[key][card][tostring(e.slot)] = e.entry
+          stats.aside = stats.aside + 1
+        end
+      end
+    end
+  end
+  d.sets = nil
   return stats
 end
 

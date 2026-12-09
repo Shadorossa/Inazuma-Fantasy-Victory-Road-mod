@@ -1,0 +1,159 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Starling: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as his avatar code (owner, 2026-12-09 submission). The code is decoded at build
+# time (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read
+# or written. Position, element, stats (luck included), moves, spirit, passive and the description as the supporter
+# sent them; the passive had no name: Shooting Star.
+# Owner 2026-12-09: first-half boost +50 % (the supporter gave no number), no own_total cap (as Johan Tassman); only
+# Entertainer as his spirit (Snow Nymph Chione and Light-Speed Knight Sir Rabby left out: a card has one spirit slot);
+# the mode change «Switching Positions» left out (no such move in the game or the mods).
+[[add]]
+id = "starling"
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+order = 353  # after the last Community player (Natsumi, 352)
+gender = "male"
+name = { all = "Starling" }
+short = { all = "Starling" }
+upper = "STARLING"
+description = { all = """
+An unpredictable all-rounder who somehow
+knows how to play every position.""", es = """
+Un todoterreno imprevisible que, no se sabe
+cómo, sabe jugar en todas las posiciones.""", fr = """
+Un joueur polyvalent imprévisible qui, on ne
+sait comment, sait jouer à tous les postes.""", de = """
+Ein unberechenbarer Allrounder, der irgendwie
+auf jeder Position spielen kann.""", it = """
+Un tuttofare imprevedibile che, chissà come,
+sa giocare in ogni ruolo.""", pt = """
+Um jogador versátil e imprevisível que, de algum
+jeito, sabe jogar em todas as posições.""", ja = """
+予測不能なオールラウンダー。
+なぜかどのポジションでも
+プレーできる。""", zh_hans = """
+难以捉摸的全能型球员，
+不知为何能胜任
+所有位置。""", zh_hant = """
+難以捉摸的全能型球員，
+不知為何能勝任
+所有位置。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutMAA01"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 0)
+
+# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair and accessory as extra meshes
+# (Content/Characters/Series/IECommunity/c90800380_Starling/Model, Models/h90800380N, Content/Characters/Series/IECommunity/c90800380_Starling/c90800380_Starling.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000290"
+avatar_code = "Dxud 95Bq maqD xMgH LTpD PqD& 8hd= qpTw r864 YEDN 6*ys Fjap WGEs ?5qD EhDV wr&* wf9x 7&ge rp9k >"
+[add.new_model.cells]
+body = "body_male"  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800380/c90800380.g4md"  # face51_nose02
+head_texture_path = "_face/20_EDIT/c90800380/c90800380.g4tx"
+skin_color = "#EFA477"  # the code's skin colour
+exmesh_1 = "h908003801"  # crc32("h908003801"): hairU038 (a hairU style: no front hair model)
+exmesh_2 = "h908003802"  # crc32("h908003802"): accessory015
+exmesh_3 = 0  # no more extra meshes
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000290"  # template: Daniel Hatch's card
+order = 353
+position = "fw"
+element = "wind"
+stats = { kick = 297, control = 218, technique = 302, pressure = 202, physical = 202, intelligence = 218, agility = 1, luck = 391, freedom = 136 }
+moves = [
+    { move = "whs03230", level = 1 },                     # Starstriker
+    { move = "whs00440", level = 20 },                    # Eternal Blizzard
+    { move = "who01420", level = 38 },                    # Divine Dummy
+    { move = "who01450", level = 60 },                    # Starstruck
+    { move = "whd00900", level = 80 },                    # Mystic Mist
+    { move = "whd10130", level = 100 },                   # Dramatic Swipe
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wko02030", level = 20 },                    # slot 9, the aura slot: Entertainer (his main spirit)
+  ]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Starling: Shooting Star — first half: all his stats +50 %; second half: all his stats at a quarter (-75 %)
+[[add.embed.add]]
+id = "c90800380_shooting_star"
+blocks = ["starling_stats_self_50_first_half", "starling_stats_self_minus75_second_half", "starling_card_c90800380"]
+# no own_total cap: its 25 % would hold the +50 % at +25 % and the -75 % at -25 % (Johan Tassman precedent)
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.starling"
+passive = "c90800380_shooting_star"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Shooting Star
+[[add.embed.VRFW.Half]]
+id = "starling_half_1"
+halves = [1]
+
+[[add.embed.VRFW.Half]]
+id = "starling_half_2"
+halves = [2]
+
+# the first-half boost: the supporter gave no number, +50 % (owner 2026-12-09)
+[[add.embed.VRFW.Stat]]
+id = "starling_stats_self_50_first_half"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+mode = "percent"
+value = 50
+target = "self"
+when = ["starling_half_1"]
+
+# «a quarter of the original»: -75 %
+[[add.embed.VRFW.Stat]]
+id = "starling_stats_self_minus75_second_half"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+mode = "percent"
+value = -75
+target = "self"
+when = ["starling_half_2"]
+
+[[add.embed.VRFW.GamePassive]]
+id = "starling_card_c90800380"
+passive = "own_c90800380"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800380"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shooting Star[C]\\n1st half: all parameters [CPASSIVE01]+50%[C]\\n2nd half: all parameters [CPASSIVE01]-75%[C]"
+description.es = "[CPASSIVE01]Estrella fugaz[C]\\n1.ª parte: todos los parámetros [CPASSIVE01]+50 %[C]\\n2.ª parte: todos los parámetros [CPASSIVE01]-75 %[C]"
+description.fr = "[CPASSIVE01]Étoile filante[C]\\n1re mi-temps : tous les paramètres [CPASSIVE01]+50 %[C]\\n2e mi-temps : tous les paramètres [CPASSIVE01]-75 %[C]"
+description.de = "[CPASSIVE01]Sternschnuppe[C]\\n1. Halbzeit: alle Werte [CPASSIVE01]+50 %[C]\\n2. Halbzeit: alle Werte [CPASSIVE01]-75 %[C]"
+description.it = "[CPASSIVE01]Stella cadente[C]\\n1° tempo: tutti i parametri [CPASSIVE01]+50%[C]\\n2° tempo: tutti i parametri [CPASSIVE01]-75%[C]"
+description.pt = "[CPASSIVE01]Estrela cadente[C]\\n1º tempo: todos os parâmetros [CPASSIVE01]+50%[C]\\n2º tempo: todos os parâmetros [CPASSIVE01]-75%[C]"
+description.ja = "[CPASSIVE01]流れ星[C]\\n前半：全パラメータ[CPASSIVE01]+50％[C]\\n後半：全パラメータ[CPASSIVE01]-75％[C]"
+description.zh_hans = "[CPASSIVE01]流星[C]\\n上半场：全部参数[CPASSIVE01]+50%[C]\\n下半场：全部参数[CPASSIVE01]-75%[C]"
+description.zh_hant = "[CPASSIVE01]流星[C]\\n上半場：全部參數[CPASSIVE01]+50%[C]\\n下半場：全部參數[CPASSIVE01]-75%[C]"

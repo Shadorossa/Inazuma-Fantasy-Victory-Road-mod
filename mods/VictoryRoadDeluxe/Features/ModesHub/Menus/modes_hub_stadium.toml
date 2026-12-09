@@ -18,6 +18,8 @@ menu = "title_menu_2"
 selectable = true
 map = "s14g001"  # with no home stadium: the Legendary Football Frontier Stadium (retail soccer_game_config: the Creatures of the Night final)
 map_from = "home_stadium"
+# the 11-a-side white lines and goals, the 5-a-side ones hidden (owner 2026-12-09: outside a match both sets showed)
+pitch = "full"
 field_mode = "modes_hub_stadium"
 # the walker (the save's avatar) arrives behind the camera, out of the shot
 entry_x = 0.0
@@ -109,8 +111,9 @@ back_clip_fallback = "VS画面ポーズ1L"
 back_pack = "p010"
 missing_bank_clip = "立ち1L"
 missing_bank_pack = "p010"
-staff_clip = "NPC腕組み立ち1L"
-staff_pack = "p060"
+# The staff cross their arms in the stand of their body's base pack p010, which every body holds and its model loads with it (owner 2026-12-09: the coach stood in a T-pose with the NPC pack p060 clip NPC腕組み立ち1L).
+staff_clip = "VS画面ポーズ1L"
+staff_pack = "p010"
 staff_x = 3.5
 staff_z = -2.6
 # No captain_prop: the retail photo's trophy i000188 is an item model (data/common/chr/_item/i000188), and the scene

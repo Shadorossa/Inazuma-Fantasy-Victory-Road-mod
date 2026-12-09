@@ -204,6 +204,13 @@ table = "Passive.ModeOff"
 key = ["state(VRFW.mode.current)"]
 write = "[args[1]]:u32"
 
+# a match member the other PC owns in a native online match: the slot answers his PC sent in its match manifest
+# (Features/Passives/Scripts/passive_online.lua, online.md §3.2)
+[[VRFW.Hook.answer]]
+table = "Passive.OnlineSlot"
+key = ["args[2]", "args[3]"]
+write = "[args[1]]:u32"
+
 # a match member that is no saved player (a CPU rival) in a roster place of the other passive layout
 # (passive-config.md section 2c): the slot answers of that layout
 [[VRFW.Hook.answer]]
@@ -227,6 +234,11 @@ key = ["slot"]
 [[VRFW.Hook.answer]]
 table = "Passive.ModeOff"
 key = ["state(VRFW.mode.current)"]
+
+# the other PC's match members in a native online match: the unlocks his PC sent
+[[VRFW.Hook.answer]]
+table = "Passive.OnlineOpen"
+key = ["args[1]", "args[2]"]
 
 # and their unlocks (1 for a slot holding a passive)
 [[VRFW.Hook.answer]]

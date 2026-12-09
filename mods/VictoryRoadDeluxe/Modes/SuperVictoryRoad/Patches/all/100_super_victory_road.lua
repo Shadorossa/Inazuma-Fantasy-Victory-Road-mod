@@ -353,8 +353,8 @@ do
     return M.dossiers[level.id]
   end
 
-  -- The player's own side of the VS poster: the active 11-a-side team's { captain = card, name, crest = emblem key,
-  -- uniform } (VRFW.team.active; a team set the game does not answer gives nil). Asked again on every call: the team
+  -- The player's own side of the VS poster: the active 11-a-side team's { captain = card, captain_handle, name,
+  -- crest = emblem key, uniform } (VRFW.team.active; a team set the game does not answer gives nil). Asked again on every call: the team
   -- dock may change it.
   function M.own()
     local team = VRFW.team.active(0)
@@ -365,7 +365,8 @@ do
     if team.emblem ~= nil then
       crest = tostring(VRFW.host.command(VRFW.commands.VRFW_EMBLEM_KEY, team.emblem) or "")
     end
-    return {captain = team.captain or 0, name = team.name or "", crest = crest, uniform = team.uniform}
+    return {captain = team.captain or 0, captain_handle = team.captain_handle, name = team.name or "", crest = crest,
+      uniform = team.uniform}
   end
 
   -- What the run of `level` has done for `mission`: { done = paid before, now, target, failed = the run can no

@@ -16,7 +16,7 @@ doc_es = "Función de un mod que reescribe en cada guardado los textos que guard
 doc = "at each save (save:before) the framework hands every stored text of this field to the mod's exported function `rewrite` (VRFW.call_export): it answers the new text and its match, or nil to keep the text"
 field = { type = "string", required = true, doc = "the record line key of the mod's field (`<key>=<value>` in the dock records)" }
 rewrite = { type = "string", required = true, doc = "the name of the function in the mod's [exports] functions (called as <prefix>.<name>(text, card id)): answers the new text and its match, or nil" }
-library = { type = "bool", default = false, doc = "true when the mod's texts also fill the saved sets and the build library (CMND_VRFW_TEAM_LOADOUT_SET_* / CMND_VRFW_PLAYER_BUILD_*)" }
+library = { type = "bool", default = false, doc = "true when the mod's texts are the cards' builds (sets and extra builds, CMND_VRFW_PLAYER_BUILD_*)" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 
 [add.entry.Field.id]

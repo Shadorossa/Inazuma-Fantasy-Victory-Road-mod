@@ -42,12 +42,11 @@ if VRFW.top_bar == nil then
   local HEADER = VRFW.name_ids.mainmenu90_01_header            
   local NODE_POS = VRFW.commands.NODE_POSITION
   local NODE_QUAD = VRFW.name_ids.icon_new01        -- icon_new01 (the cmn01_10 quad's sprite node)
-  local MESH_QUAD = VRFW.name_ids._icon_new01         -- its mesh (CMND_SET_PRIM_COLOR)
   local Q = 36                        -- cmn01_10 quad size
   local VRFW_Cmd = VRFW.commands -- the D6 MENU_ACTIVE line of C keeps its HEAD text
   local C = {
     LAYER_NUM = VRFW.commands.GET_CREATE_LAYER_NUM, DRAW_PRIO = VRFW.commands.SET_DRAW_PRIORITY --[[CMND_SET_DRAW_PRIORITY (layer, idx, prio, children)]], IS_OPEN = VRFW.commands.IS_OPEN_MENU_OBJECT, EXISTS = VRFW.commands.IS_EXIST_MENU_OBJECT,
-    VISIBLE = VRFW.commands.SET_LAYER_VISIBLE, SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE, POS = VRFW.commands.SET_LAYER_LOCAL_POS, SPRITE = 558735651, PRIM_COLOR = VRFW.commands.SET_PRIM_COLOR,
+    VISIBLE = VRFW.commands.SET_LAYER_VISIBLE, SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE, POS = VRFW.commands.SET_LAYER_LOCAL_POS, SPRITE = 558735651,
     CHECK_INPUT = VRFW.commands.CHECK_INPUT_CMD, MENU_CTRL = 1332654303, ANALOG_CTRL = 2748927068 --[[MENU_CTRL_WITH_ANALOG_MOVE_FOCUS]],
     KEY = 333012723 --[[CMD_VRFW_TOPBAR_ON]],
     OPEN = 4165572102 --[[CMD_VRFW_TOPBAR_OPEN: the bar's open button, a mod's rebindable input action, e.g. L3 / N]],
@@ -484,7 +483,7 @@ if VRFW.top_bar == nil then
         Quad(L_DICON, k - 1, it.tex_crc, it.spr, DropCellX(left, cell, k), middle_y, icon_h * (it.aspect or 1),
           it.tex ~= nil, icon_h)
         local grey = (TB.block or it.cur) and 0.55 or 1
-        funcLuaMenuCommand(C.PRIM_COLOR, L_DICON, k - 1, MESH_QUAD, grey, grey, grey)
+        VRFW.screen_kit.tint(L_DICON, k - 1, grey, grey, grey)
       else
         Quad(L_DICON, k - 1, nil, nil, 0, 0, 0, false)
       end
@@ -561,7 +560,7 @@ if VRFW.top_bar == nil then
         local iw, ih = IconSize(i)
         Quad(L_ICON, idx, e.tex_crc, e.spr, X(i), TB.Y, iw * sc, true, ih * sc)
         local g = (TB.block and not cur) and 0.55 or 1
-        funcLuaMenuCommand(C.PRIM_COLOR, L_ICON, idx, MESH_QUAD, g, g, g)
+        VRFW.screen_kit.tint(L_ICON, idx, g, g, g)
         local plate = sel and "vrfw_tb_hover" or (cur and "vrfw_tb_current" or nil)
         if plate ~= nil and TB.plate_tex ~= nil then
           Quad(L_PLATE, idx, TB.plate_tex, CRC32(plate), X(i), TB.Y, W(i) + TB.PLATE - TB.SIZE * TB.CELL_K, true, TB.PLATE)

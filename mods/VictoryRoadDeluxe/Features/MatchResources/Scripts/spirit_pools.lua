@@ -365,36 +365,54 @@ VRFW.on("match:move_check", function(ev)
   return nil
 end)
 
--- Pays a group keshin's move: every member pays his share; answers its pool aura when it was such a move.
-local function pay_partner_move(hdl, skill)
+-- A price quote (ev.quote, docs/framework/move-price.md): names the pool that would pay `amount` of the move and what
+-- player `hdl` holds in it, and pays nothing.
+local function quote_pool(hdl, pool_aura, amount)
+  local v = Pools.get(hdl, pool_aura)
+  VRFW.move_price_pool(Pools.is_totem(pool_aura) and 2 or 1, amount, v and v.cur or 0)
+end
+
+-- Pays a group keshin's move: every member pays his share; answers its pool aura when it was such a move (a price
+-- quote only names it).
+local function pay_partner_move(hdl, skill, quote)
   local partner_move, spirit, members = aura_rule("partner_move", hdl)
   if partner_move ~= skill or type(members) ~= "table" then return nil end
   local pool_aura = Pools.pool_aura_of(spirit)
   local pool = pool_aura and Pools.info(pool_aura)
   if pool == nil then return nil end
   local share = pool.move_cost / math.max(#members, 1)
+  if quote then
+    quote_pool(hdl, pool_aura, share)
+    return pool_aura
+  end
   for _, h in ipairs(members) do Pools.pay(h, pool_aura, share, true) end
   info(string.format("group keshin %s: %s used its move: %.1f PEG from each of %d", Auras.key(pool_aura), hex(hdl), share, #members))
   return pool_aura
 end
 
--- The running form's own moves are paid from its pool; with a keshin out every move may pay its tension in PEG.
+-- The running form's own moves are paid from its pool; with a keshin out every move may pay its tension in PEG. A price
+-- quote (ev.quote == 1) answers the same and only names the pool (VRFW.move_price_pool): nothing is paid or settled.
 VRFW.on("match:tension_pay:skill", function(ev)
   local hdl = ev.actor and ev.actor.handle
   local skill = ev.skill
   if hdl == nil or skill == nil or not start() or exempt(hdl) then return nil end
   local p = player_of(hdl)
   if p == nil then return nil end
+  local quote = ev.quote == 1
   local form = p.form
   if form == nil then
-    local pool_aura = Route.is_spirit_move(skill) and pay_partner_move(hdl, skill)
+    local pool_aura = Route.is_spirit_move(skill) and pay_partner_move(hdl, skill, quote)
     if not pool_aura then return nil end
-    settle(p, pool_aura)
+    if not quote then settle(p, pool_aura) end
     if C.move_tension_free then return { cost_mult = 0 } end
     return nil
   end
   local tension = tonumber(ev.cost) or 0
   local route = Route.route(C, form, skill, tension)
+  if route == "keshin_out_peg" and quote then
+    quote_pool(hdl, form.pool_aura, tension)
+    return { cost_mult = 0 }
+  end
   if route == "keshin_out_peg" then
     local left = Pools.pay(hdl, form.pool_aura, tension, true) or 0
     info(string.format("actor %s: keshin out: move %s costs its tension %d in PEG: %.0f left", hex(hdl), hex(skill), tension, left))
@@ -404,6 +422,11 @@ VRFW.on("match:tension_pay:skill", function(ev)
   if route ~= "spirit" then return nil end
   local partners = aura_rule("shared_partners", hdl, form.pool_aura) or {}
   local share = form.move_cost / (1 + #partners)
+  if quote then
+    quote_pool(hdl, form.pool_aura, share)
+    if C.move_tension_free then return { cost_mult = 0 } end
+    return nil
+  end
   for _, h in ipairs(partners) do Pools.pay(h, form.pool_aura, share, true) end
   local left = Pools.pay(hdl, form.pool_aura, share, true) or 0
   info(string.format("actor %s: %s move %s costs %.0f %s: %.0f left", hex(hdl), form.totem and "totem" or (form.armour and "armour" or "keshin"),
@@ -447,33 +470,62 @@ function VictoryRoadDeluxe.Points.ActiveParts()
   return true, peg and 1 or 0, sp and 1 or 0, pe and 1 or 0
 end
 
--- The crc of every match HUD layer of [config.hud_hidden_layers], read once.
-local hud_hidden_layers = nil
-local function hidden_layer_ids()
-  if hud_hidden_layers == nil then
-    hud_hidden_layers = {}
-    for _, name in ipairs(VRFW.config("hud_hidden_layers.hidden_layers", {})) do
+-- The crc of every layer name of [config.hud_hidden_layers] list `key`, read once per list.
+local layer_lists = {}
+local function layer_ids(key)
+  if layer_lists[key] == nil then
+    local ids = {}
+    for _, name in ipairs(VRFW.config("hud_hidden_layers." .. key, {})) do
       if type(name) == "string" and name ~= "" then
-        hud_hidden_layers[#hud_hidden_layers + 1] = VRFW.crc32(name)
+        ids[#ids + 1] = VRFW.crc32(name)
+      end
+    end
+    layer_lists[key] = ids
+  end
+  return layer_lists[key]
+end
+
+-- The match without hyper states (row «Hipertécnicas» off): the flag Rules/Behaviours/no_hyper.toml sets at each
+-- match start. Known once this script saw the match start (before it, the flag of the match is not decided yet).
+local NO_HYPER_FLAG = "VictoryRoadDeluxe.no_hyper"
+local match_seen = false
+VRFW.on("match:start", function()
+  match_seen = true
+  return nil
+end)
+VRFW.on("match:end", function()
+  match_seen = false
+  return nil
+end)
+
+-- Command: the match HUD layers to keep hidden, as true and their crcs; false when none. While the three pools all
+-- run, the hyper gauge layers (they pay every cost it paid); in a match without hyper states, the layers of
+-- `no_hyper_layers` too (the hyper gauge and the aura slot guide: no form starts). Nothing (ask again) until the
+-- match start decided the match's flag.
+function VictoryRoadDeluxe.Points.HudHiddenLayers()
+  if not match_seen then return nil end
+  local out, seen = {}, {}
+  local function add(ids)
+    for _, id in ipairs(ids) do
+      if not seen[id] then
+        seen[id] = true
+        out[#out + 1] = id
       end
     end
   end
-  return hud_hidden_layers
-end
-
--- Command: false while any pool part is off (the hyper gauge still pays something); else true and the layers that the
--- match HUD hides, since the three pools pay every cost the hyper gauge paid.
-function VictoryRoadDeluxe.Points.HudHiddenLayers()
   local peg, sp, pe = active_parts()
-  if not (peg and sp and pe) then return false end
-  return true, table.unpack(hidden_layer_ids())
+  if peg and sp and pe then add(layer_ids("hidden_layers")) end
+  if (tonumber(VRFW.flag(NO_HYPER_FLAG)) or 0) ~= 0 then add(layer_ids("no_hyper_layers")) end
+  if #out == 0 then return false end
+  return true, table.unpack(out)
 end
 
--- With the PEG, SP and PE pools all off, an aura's own move (a keshin's, the move a miximax gives) pays the team's
--- tension through the game's own pay instead of the hyper gauge (lib/points/aura_move_tension.lua).
+-- An aura's own move that no running pool pays (a keshin's with the PEG off, a totem's with the SP off, the move a
+-- miximax gives) pays the team's tension through the game's own pay instead of the hyper gauge or nothing
+-- (lib/points/aura_move_tension.lua). Waits until the pools know which parts run.
 VRFW.on("match:action_commit", function(ev)
-  local peg, sp, pe = active_parts()
-  if peg or sp or pe then return nil end
+  start()
+  if not started then return nil end
   AuraMoveTension.commit(ev.args and ev.args[1], info, warn)
   return nil
 end)

@@ -1,0 +1,55 @@
+type = "VRFW.Framework.Migration"
+# Three special outfits only repeated a look another item already gives (owner 2026-12-09): Cade's school blazer with
+# his backpack (cade_outfit_2) and Winsor's school blazer (winsor_compete_outfit) are the Nagumohara school uniform of
+# their body, which the game's costume item cos_u110055 «Nagumohara Uniform 06 (M)» gives (0x0A80A144, model
+# u11010070); Cade's white kit (cade_outfit_1) is his body's version of the Nagumohara team kit, a kit item
+# (uni_u110101, list invFashion), never an outfit. An owned copy of the two blazers becomes that costume item in place
+# (`item_id`; a worn copy keeps its handle, so the player keeps wearing it). An owned copy of the white kit is removed
+# (owner: «Quítalo»): its entry is emptied and every player stops wearing it. The ids of the three outfits are numbers
+# of the id registry `item` (they came from InazumaFantasy and kept their numbers, migration 0500), so each step reads
+# its number there; `overflow` covers the outfits past the game's 200 costume records.
+schema = 1
+number = 524
+id = "VictoryRoadDeluxe.school_outfits_removed"
+description = "Owned Cade and Winsor school blazers become the Nagumohara Uniform 06; Cade's white kit outfit is removed"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.cade_outfit_2"
+from = "0x########"
+to = "cos_u110055"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.winsor_compete_outfit"
+from = "0x########"
+to = "cos_u110055"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_remove_items"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+space = "item"
+registry_key = "VictoryRoadDeluxe.cade_outfit_1"
+from = "0x########"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

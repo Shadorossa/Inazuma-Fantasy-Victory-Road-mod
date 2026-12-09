@@ -327,6 +327,7 @@ name = "Net.PacketSend"
 pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 60 80 B9 28"
 rva = 0x1265380
 steal = 0xF
+doc = "v7.2.1: PacketSend(p2p session, EOS_ProductUserId* to, data, u32 len 1..0x492, unused, u8 channel) -> bool: EOS_P2P_SendPacket on the session's socket (+0x100), reliable ordered; false unless the session is ready (+0x128) and named (+0x104)"
 
 [[function]]
 name = "Net.BlobSend"
@@ -349,6 +350,19 @@ rva = 0x127B440
 name = "Net.Dispatch"
 pattern = "4C 8B DC 55 53 56 57 41 57 49 8D AB E8 FD FF FF 48 81 EC F0 02 00 00 41 0F 29 7B B8"
 rva = 0x13038E0
+
+[[function]]
+name = "Net.P2PPump"
+pattern = "4C 8B DC 55 41 55 49 8D AB E8 FA FF FF 48 81 EC 08 06 00 00 45 0F 29 4B 98 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 A0 04 00 00 80 B9 AB 01 00 00"
+rva = 0x130CE70
+steal = 0x14
+doc = "v7.2.1: GameNet step (ctl, f32 dt), game thread, every frame: while ctl+0x1AB, drains EOS_P2P_ReceivePacket (any socket, any channel, max 0x492 bytes) into the listener list Net.P2PListeners, then its tick list; the VRFW EOS link sends and registers here (docs/framework/online.md)"
+
+[[function]]
+name = "Net.P2PListenerAdd"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B F2 48 8D 59 10 48 8B 7B 08 48 8B 0B 48 8B 01 FF 90 A0 00 00 00"
+rva = 0x1264360
+doc = "v7.2.1: AddListener(list = Net.P2PListeners, const u64 delegate[4]): a 0x30-byte node {next, prev, delegate} from the list's allocator, appended; the pump calls delegate[0](&delegate, EOS_P2P_SocketId*, peer, u8 channel, {data, len}*)"
 
 [[function]]
 name = "Net.StopOnline"
@@ -1200,6 +1214,14 @@ pattern = "48 83 EC 28 83 FA 06 73 7C 48 89 5C 24 20 8B DA"
 rva = 0x15DEE50
 
 [[function]]
+name = "Technique.AuraSlotFill"
+pattern = "48 89 4C 24 08 53 55 57 41 56 48 83 EC 38 48 8B 1D ?? ?? ?? ?? 49 8B F9 41 0F B6 E8 4C 8B F2"
+rva = 0x15E8B30
+arguments = ["ptr", "ptr", "u8", "ptr"]
+returns = "void"
+doc = "AuraSlotFill(unused, actor, slot, &aura): fills the actor's aura slot record actor+0x288+slot*0x20 from the aura's data (variant character handle +0, bits +0x1C, load flag +0x1D); ReplaceUnitSkill calls it, then Technique.AuraSlotLoad, then Transform.PrepareMetamorphVariant"
+
+[[function]]
 name = "Technique.AuraSlotLoad"
 pattern = "48 83 EC 28 83 FA 06 0F 83 ?? ?? ?? ?? 48 89 5C 24 20"
 rva = 0x15DEFA0
@@ -1978,12 +2000,14 @@ doc = "u64(renderer, render context, pass (+8 kind: 0 main), draw item (+0x18 mo
 name = "Render.SetResource"
 pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 20 48 63 F2 4D 8B F1 4C 8B D6"
 rva = 0x4A2560
+steal = 0xF
 doc = "void(render context, i32 stage, u32 slot, resource, i32 raw, u32, u64, u8): caches a resource for stage/slot like Render.SetTexture; raw != 0 = a shader resource view bound as it is (AddRef now, Release when replaced)"
 
 [[function]]
 name = "Render.ClearResource"
 pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 49 63 D8 45 0F B6 F9 48 63 F2"
 rva = 0x4A12A0
+steal = 0xF
 doc = "void(render context, i32 stage, u32 slot, u8 drop sampler): empties a stage/slot of the cache (Release of a raw view) and clears its dirty bit"
 
 [[function]]
@@ -2055,6 +2079,13 @@ pattern = "48 89 74 24 10 57 48 83 EC 20 4C 8B D1 BF 01 00 00 00 41 0F B6 C9 D3 
 rva = 0x5583F0
 arguments = ["ptr", "u8", "u8", "u8"]
 doc = "void LayerHideBit(layer, visible, children, bit): clears (visible) or sets bit `bit` of the layer's hide mask (MenuLayer.HideMask +0x134), then the draw flag (bit 2 of +0x7C) of its node (+0x10) and, with children, of every child node is «mask == 0»; children walks the node unchecked, so only a loaded layer (Object set) may take it. CMND_SET_LAYER_VISIBLE 0xCEBCA0 and LAYER_VISIBLE_ALL 0xCEBA60 call it with bit 7; VRFW's menu veil with its own bit"
+
+[[function]]
+name = "Menu.LayerSetMeshVisible"
+pattern = "85 D2 74 65 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 41 0F B6 F0 8B FA 48 8B D9 E8 ?? ?? ?? ?? 84 C0 74 35 48 8B 43"
+rva = 0x55AEA0
+arguments = ["ptr", "u32", "u8"]
+doc = "void LayerSetMeshVisible(layer instance, mesh name hash, bool): sets one mesh bit of the instance's model (layer +0x10 object, its +0xF0 model; 0x4FAD00), as CMND_SET_MESH_VISIBLE 0xD08090 and the picture slots of CMenuIconSwapComponent (0x2FE4E0) do. Called only (its first bytes hold a short jump: not hookable as is)"
 
 [[function]]
 name = "Menu.LayerSetScale"
@@ -3018,6 +3049,13 @@ pattern = "4C 8B DC 55 56 49 8D AB 38 FD FF FF 48 81 EC B8 03 00 00 48 8B 05 ?? 
 rva = 0xEA5A90
 steal = 0x13
 doc = "v7.2.1: TeamBuild(u8 side, TeamSetup*), push rsi instead of push rdi: the same 19-byte prologue length"
+
+[[function]]
+name = "Team.SnapshotFill"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 30 4C 8B 1D ?? ?? ?? ?? 48 8B D9 45 33 C0 45 0F B6 F1 0F B6 FA 49 8B 8B B0 69 00 00"
+rva = 0xEAF8B0
+arguments = ["ptr", "u8", "ptr", "u8"]
+doc = "TeamSnapshotFill(buf of BattleBay.PickSnapshotBytes, team set 0..15, unused, flag): the online team snapshot of a team set (29 entries of 0xD8 + a 0xE0 tail; entries 0x12B7550 -> 0x12B6AB0); flag only feeds integrity bits in modes 2/3/4"
 
 [[function]]
 name = "Card.CountBasaraInTeam"
@@ -4650,4 +4688,6 @@ doc = "(pool [[Scene.CharaObjectRoot] + 0x50], u32* handle out, request*) -> han
 name = "Field.VisualSetup"
 pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 48 8B EC 48 83 EC 30 48 8B 1D ?? ?? ?? ?? 41 0F B6 F0 48 8B 3D ?? ?? ?? ?? 48 85 DB 0F 84 ?? ?? ?? ?? 41 B1 01 88 97 79 05 00 00"
 rva = 0x161BFF0
-doc = "(?, small match) at match init (from 0x161D5E0): with Field.StadiumModel set, stores the small-match byte at [Field.VisualState] + 0x579 and shows map node line1 (11-a-side) or line2 (small match) and one goal pair through 0x17931A0 (model, &node hash, &visibility); not called, read for its globals"
+arguments = ["ptr", "u8", "u8"]
+returns = "void"
+doc = "(unused, small match, eleven) at match init: an 11-a-side match passes (.., 0, 1) (0xF49930), a small match (.., small, 0) (0xF66670). With Field.StadiumModel set it stores the small-match byte at [Field.VisualState] + 0x579 (no null check: the caller checks Field.VisualState) and sets map node visibility through 0x17931A0 (list, &node crc32, &{shown, forced, alpha, fade}): 0x14161B2D0 shows goal1 / goal2 (11-a-side) or goal3 / goal4 (small), 0x14161BF30 shows node 0x5E3DE477 when eleven is 1 else 0x232B318C, then line1 (11-a-side) or line2 (small) shows and goal5..goal12 are hidden. Called by the menu scenes (MenuScene.PitchSetup, docs/framework/menu-scene.md «The pitch»)"

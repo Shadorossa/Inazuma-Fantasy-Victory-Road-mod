@@ -16,19 +16,29 @@ name.zh_hant = "深色"
 # The value of «Interface theme» (0 is off) and its text.
 value = 1
 text = "ui_theme_dark"
-# Every menu folder (keys relative to data/); the longer matching prefix wins between include and exclude.
+# The UI folders the theme recolours (keys relative to data/): an explicit allow-list, owner 2026-12-09 «el color de
+# contraste o el tema oscuro NUNCA tienen que afectar a las texturas de jugadores o de miximax». A folder not listed is
+# never touched: the icon and art folders (200_icon: faces, portraits, miximax icons, card art; 220_img: pictures and
+# mods' art), the maps (13_map, 90_map, 210_minimap), the gallery (112_gallery) and the character, model and effect
+# folders outside dx11/menu. The longer matching prefix wins between include and exclude.
 include = [
-    "dx11/menu",
-    # the framework's save slot cards (a UI atlas inside the excluded art folder)
+    "dx11/menu/00_soccer", "dx11/menu/01_rpg", "dx11/menu/02_btl", "dx11/menu/10_win", "dx11/menu/11_loading",
+    "dx11/menu/20_cmn", "dx11/menu/30_vsroute", "dx11/menu/31_universe", "dx11/menu/50_title", "dx11/menu/51_save",
+    "dx11/menu/55_information", "dx11/menu/60_story", "dx11/menu/75_vroad", "dx11/menu/91_quest",
+    "dx11/menu/100_mainmenu", "dx11/menu/100_topmenu", "dx11/menu/101_member", "dx11/menu/102_team",
+    "dx11/menu/103_item", "dx11/menu/104_bookmark", "dx11/menu/105_datafile", "dx11/menu/106_info", "dx11/menu/107_vs",
+    "dx11/menu/108_option", "dx11/menu/109_system", "dx11/menu/110_playguide", "dx11/menu/113_activity",
+    "dx11/menu/115_calendar", "dx11/menu/121_inacord", "dx11/menu/121_quest", "dx11/menu/122_opponent",
+    "dx11/menu/125_multi", "dx11/menu/150_list", "dx11/menu/150_shop", "dx11/menu/160_town", "dx11/menu/161_avatar",
+    "dx11/menu/163_help", "dx11/menu/600_event", "dx11/menu/901_temp",
+    # the framework's save slot cards (a UI atlas of the art folder)
     "dx11/menu/220_img/vrfw_slot",
     "dx11/menu/50_title/title00/title00_10", "dx11/menu/50_title/title00/title00_10_demo01",
     "dx11/menu/50_title/title00/title00_12",
-    # (mods add the folders of their own atlases in their rules files: content/themes/*.toml, the VRFW.Menu.ThemeRule type, schema 1)
+    # (mods add the folders of their own UI atlases in their rules files: VRFW.theme_rules, an `include` each)
 ]
-mod_atlases = ["dx11/menu/220_img"]
 exclude = [
-    "dx11/menu/200_icon", "dx11/menu/220_img", "dx11/menu/210_minimap", "dx11/menu/13_map", "dx11/menu/90_map",
-    "dx11/menu/112_gallery", "dx11/menu/50_title/title00",
+    "dx11/menu/50_title/title00",
     # the match's TENSIÓN gauge (bar, track, label plate): kept as the game draws it
     "dx11/menu/00_soccer/soccer08/soccer08_03",
     # the Kizuna power gauge (plate, % digits, label) and the hyperdimensional power gauge (frame, bar, icon, rings)
@@ -43,10 +53,6 @@ exclude = [
     "dx11/menu/00_soccer/soccer20/soccer20_01", "dx11/menu/00_soccer/soccer20/soccer20_02",
     "dx11/menu/00_soccer/soccer20/soccer20_03", "dx11/menu/00_soccer/soccer20/soccer20_04",
     "dx11/menu/00_soccer/soccer20/soccer20_05",
-    "dx11/menu/220_img/telop_waza", "dx11/menu/220_img/ev_telop", "dx11/menu/220_img/telop_stadium",
-    "dx11/menu/220_img/udon_cut_img",
-    # the showroom screen's own flat palette: it reads the same in every theme (docs/framework/showroom.md §4)
-    "dx11/menu/220_img/vrfw_showroom_flat",
 ]
 
 [palette]
@@ -71,7 +77,7 @@ dark_chroma = 0.74
 # First match wins; unmatched sprites are classified from their pixels (`auto`).
 # Element textures (owner 2026-11-30): nothing that shows an element (wind, forest, fire, mountain, void / neutral)
 # takes the theme: the element icons, the plates behind them, the element move plates and their element-coloured
-# frames keep the game's colours in every atlas (the icon atlases of 200_icon are excluded above). The sprite sets are
+# frames keep the game's colours in every atlas (the icon atlases of 200_icon are not in the list above). The sprite sets are
 # the game's element naming: `type0N` / `type_*` = the element (icon_cmd_type01 = wind ... 04 = mountain, 05 void,
 # 00 neutral), the move plates are one per element (cmd_base_<kind>01..05).
 [[VRFW.Menu.ThemeSprite]]
@@ -637,7 +643,10 @@ enabled = true
 # Colour token of the style name -> palette key (k = grey ink, b = blue ink; w white stays).
 map = { k = "text", b = "accent_hi", g = "accent_hi", balloon01 = "text", fs_30_y_cc_2d0_001_sclw = "accent_hi", fs_32_y_cc_2d1_001 = "accent_hi" }
 # The Mercado list rows (shop01_21 keeps its bright plates, the Diamante one is a rainbow) keep their retail ink.
-keep_styles = ["fs_market_list01", "fs_market_list11"]
+# A special move's name at its last grade (retail GetSkillEvoFontStyleForCommand / ForDetailWindow grade 5) sits on
+# the move's element plate, retail art the theme keeps: its red ink (240,50,0) stays inside its cream halo. Lifted for
+# contrast against `card` it went salmon and melted into the halo, a blurred name (owner 2026-12-08).
+keep_styles = ["fs_market_list01", "fs_market_list11", "fs_sp_name_cmd01_lv5", "fs_sp_name_win01_lv5"]
 # Text over light art (speech balloons) keeps its retail ink.
 keep_tokens = ["balloon", "talk01", "sentence02"]
 # Every other style stays readable on the dark rows (WCAG contrast against `card`).
@@ -669,8 +678,11 @@ white = "bg"
 [tint]
 # The sprite table of the game's atlases under these rules (vrfw theme-table, docs/tools/theme-table.md).
 table = "theme_tables/dark.vrtt"
-# The game's pixel programs that draw the menus bind this constant buffer and read their atlas at t0.
-cbuffer = "CBUSE_UB_MENU_RENDER_IDX"
+# The only shader effects whose pixel programs take the tint: the four the menu packs draw their atlases with (an
+# allow-list read from the game's shader library). Every other program (characters, cut-ins, technique scenes, the
+# match, bustups, captures) is never touched, whatever constant buffer it binds.
+effects = ["Menu_T1", "Menu_T1M2", "Menu_T2M3", "Menu_T1M2x4"]
+# They read their atlas at t0.
 texture_slot = 0
 # The slot the sprite table takes in those programs (they use t0 to t2).
 table_slot = 13

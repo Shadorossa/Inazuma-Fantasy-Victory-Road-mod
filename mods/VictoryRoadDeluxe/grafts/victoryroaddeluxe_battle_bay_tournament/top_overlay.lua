@@ -75,7 +75,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_quad(layer, spr, x, y, w, h, co
   funcLuaMenuCommand(C.SCALE, layer, w / G.Q, h / G.Q, 1, i)
   funcLuaMenuCommand(C.SPRITE, layer, atlas or VictoryRoadDeluxe.battle_bay_tournament.ART, spr, VictoryRoadDeluxe.battle_bay_tournament.NODE_QUAD, 0, i)
   funcLuaMenuCommand(C.POS, layer, x, -y, 0, i)
-  funcLuaMenuCommand(C.PRIM_COLOR, layer, i, VictoryRoadDeluxe.battle_bay_tournament.MESH_QUAD, col[1], col[2], col[3])
+  VRFW.screen_kit.tint(layer, i, col[1], col[2], col[3])
   return i
 end
 

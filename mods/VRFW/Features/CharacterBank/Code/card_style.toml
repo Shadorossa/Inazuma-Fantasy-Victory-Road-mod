@@ -8,3 +8,10 @@ schema = 2
 [[VRFW.Command]]
 name = "CMND_VRFW_CARD_STYLES"
 handler = "VRFW.card_styles.layers"
+
+# (card id[, chara id]) -> the card's staff role from the game's chara_param staff flags: "coach", "manager", false for a
+# player card, nil for no such card; with no such card, the role of the character's main card. The menus ask it through VRFW.card_style.staff_role: VRFW.character lives in the script
+# VM only, never in a menu VM.
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_STAFF_ROLE"
+handler = "VRFW.card_styles.staff_role"

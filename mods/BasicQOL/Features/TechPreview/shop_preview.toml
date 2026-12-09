@@ -1,10 +1,11 @@
 type = "VRFW.Menu"
 # The shop's move card with the move's banner on top (owner 2026-12-08, approved mockup, «Solo imagen fija»; patch
 # Patches/shop_menu_buy/410_shop_preview.lua, docs/mods/basicqol.md B9 «Shop move banner»). The retail card
-# (team02_02_skill_detail_info) keeps its parts, 30 px lower, its own plate hidden; two copies of the aura card
-# (team00_30, the shop menu already loads its atlas) hang on the cards' anchor before it in the draw order: one shows
-# only its plate as the grown card's rounded box (VRFW UI palette), one shows one quad (the move's banner, or the
-# element icon on a move without a preview.png) and one text node (the full-screen preview key and its label).
+# (team02_02_skill_detail_info) keeps its parts, 30 px lower, its own plate hidden; one copy of the aura card
+# (team00_30, the shop menu already loads its atlas) hangs on the cards' anchor before it in the draw order and shows
+# its plate as the grown card's rounded box (VRFW UI palette), one quad over it (the move's banner, or the element icon
+# on a move without a preview.png) and one text node (the full-screen preview key and its label). Box and banner are
+# ONE layer: two copies of one object tie in draw priority, so a box on its own layer drew over the banner's quad.
 schema = 2
 
 # The copies' object: the aura card without its anchor and armed list, with colour presets on its plate material
@@ -18,25 +19,20 @@ add = [
     { block = "CMenuChangeMaterialColor", parameter = "basicqol_shop_card_plate_tint", values = [{ crc = "fs_win_base01_mat_01" }] },
 ]
 
-# The grown card's box, then the banner: both after team00_21_item_detail, the layer before team02_02 in shop_menu
-# (MENU_LAYER_INFO order), so the card draws over them (its name band over the banner's bottom edge). No opening group
-# (flags[1] = 0): the patch opens them.
+# The grown card (its box under the banner): after team00_21_item_detail, the layer before team02_02 in shop_menu
+# (MENU_LAYER_INFO order), so the card draws over it (its name band over the banner's bottom edge). No opening group
+# (flags[1] = 0): the patch opens it.
 [[VRFW.MenuPatch]]
 menu = "shop_menu"
-add_layer = { name = "basicqol_shop_card_back", object = "basicqol_shop_card_part", count = 1, after = "team00_21_item_detail", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] }
+add_layer = { name = "basicqol_shop_card_banner", object = "basicqol_shop_card_part", count = 1, after = "team00_21_item_detail", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] }
 # the box's white rounded shape (VRFW.ui_palette), loaded with the screen
 resources = ["#/menu/220_img/vrfw_ui_flat/vrfw_ui_flat.g4tx"]
 
-[[VRFW.MenuPatch]]
-menu = "shop_menu"
-add_layer = { name = "basicqol_shop_card_banner", object = "basicqol_shop_card_part", count = 1, after = "basicqol_shop_card_back", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] }
-
-# Both hang on the move cards' anchor (item01_20 `_atc_spwin02`, as team02_02): the patch places them in its pixels.
+# It hangs on the move cards' anchor (item01_20 `_atc_spwin02`, as team02_02): the patch places it in its pixels.
 [[VRFW.MenuPatch]]
 menu = "shop_menu"
 layer = "item01_20_detail_win_attach_locator"
-attach = [{ layer = "basicqol_shop_card_back", joint = "_atc_spwin02" },
-  { layer = "basicqol_shop_card_banner", joint = "_atc_spwin02" }]
+attach = [{ layer = "basicqol_shop_card_banner", joint = "_atc_spwin02" }]
 
 [[VRFW.MenuPatch.embed]]
 type = "VRFW.Game.Text"

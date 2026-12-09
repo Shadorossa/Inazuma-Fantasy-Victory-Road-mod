@@ -80,7 +80,7 @@ if VRFW.card_layout == nil then
   -- line wider than the pitch) stack in rows, each round at a smaller scale down to smallest_scale, and every caller gets
   -- the spread place of its card. The card scale a shrink needs is set on the card layer the caller then places.
   local S = {
-    POSITION_INFO = 4,                -- CMND_GET_SOCCER_FORMATION_INFO kind: a pitch slot's place in the formation
+    POSITION_INFO = VRFW.formation_place.POSITION_INFO,   -- a pitch slot's place in the formation (089_formation_place)
     KEEPER_INFO = 5,                  -- CMND_GET_SOCCER_FORMATION_INFO kind: 0 = the keeper's slot (formation, slot)
     BIG_CARD_ARG = 8,                 -- the CalcFormationIconPosition argument (after slot, formation, mode, frame) that
                                       -- turns the callers' keeper lift on
@@ -167,6 +167,29 @@ if VRFW.card_layout == nil then
       return m.w, m.h
     end
     return game_card_size()
+  end
+
+  --- Advanced: The box card (layer, idx) is drawn in on screen (layer space, y up) as left, bottom, right, top: its card
+  --- layout's size marks read where they are drawn, else the game's own card centred on the instance's root at `scale`
+  --- (the scale the screen set on it) times the formation spread's shrink of that card. Nil when unknown. Call only from
+  --- a callback.
+  function L.screen_box(layer, idx, scale)
+    local m = L.marks(layer, idx)
+    if type(m) == "table" then
+      local mesh_at = VRFW.commands.GET_MESH_GLOBAL_POSITION
+      local ax, ay = VRFW.host.menu_command(mesh_at, layer, idx, L.ORIGIN_MARK)
+      local bx, by = VRFW.host.menu_command(mesh_at, layer, idx, L.SIZE_MARK)
+      if type(ax) == "number" and type(ay) == "number" and type(bx) == "number" and type(by) == "number" then
+        return math.min(ax, bx), math.min(ay, by), math.max(ax, bx), math.max(ay, by)
+      end
+    end
+    local gx, gy = VRFW.host.menu_command(VRFW.commands.LAYER_GLOBAL_POSITION, layer, idx)
+    local w, h = game_card_size()
+    if type(gx) ~= "number" or type(gy) ~= "number" or w == nil then
+      return nil
+    end
+    local s = (scale or 1) * (S.shrunk[key(layer, idx)] or 1)
+    return gx - w * s / 2, gy - h * s / 2, gx + w * s / 2, gy + h * s / 2
   end
 
   -- the pitch layers (VRFW options.toml [config.formation_pitch]): card layers, the empty slots placed with them, the size

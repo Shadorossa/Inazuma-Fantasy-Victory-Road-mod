@@ -3,7 +3,7 @@
 -- asked for that match on the row «Rival difficulty», the commentator set where the game reads it. A run started before
 -- the settings existed gets no answer and plays as before (the stored rival level, the game's commentator).
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
-VictoryRoadDeluxe.battle_bay_run_match = {
+VictoryRoadDeluxe.battle_bay_run_match_ids = {
   MATCH = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_MATCH@,
   CAMPAIGN_MATCH = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SETTINGS_CAMPAIGN_MATCH@,
   COMMENTATOR = 4223057703 --[[the match's commentator param (retail SetSelectCommentatorId)]],
@@ -17,7 +17,7 @@ function VictoryRoadDeluxe.battle_bay_run_match_apply(ok, level, commentator)
   end
   VictoryRoadDeluxe.battle_bay_difficulty_play(level)
   if type(commentator) == "number" and commentator ~= 0 then
-    funcLuaCommand(VRFW.commands.PARAM_SET, VictoryRoadDeluxe.battle_bay_run_match.COMMENTATOR, 0, commentator, 1)
+    funcLuaCommand(VRFW.commands.PARAM_SET, VictoryRoadDeluxe.battle_bay_run_match_ids.COMMENTATOR, 0, commentator, 1)
   end
   return true
 end
@@ -27,10 +27,10 @@ function VictoryRoadDeluxe.battle_bay_run_match(text)
   if type(text) ~= "string" then
     return false
   end
-  return VictoryRoadDeluxe.battle_bay_run_match_apply(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_run_match.MATCH, text))
+  return VictoryRoadDeluxe.battle_bay_run_match_apply(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_run_match_ids.MATCH, text))
 end
 
 -- The Campaign's next match (nothing when another mode borrows its fields or the Campaign keeps no settings).
 function VictoryRoadDeluxe.battle_bay_run_match_campaign()
-  return VictoryRoadDeluxe.battle_bay_run_match_apply(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_run_match.CAMPAIGN_MATCH))
+  return VictoryRoadDeluxe.battle_bay_run_match_apply(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_run_match_ids.CAMPAIGN_MATCH))
 end

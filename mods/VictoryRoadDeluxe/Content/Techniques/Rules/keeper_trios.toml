@@ -1,0 +1,57 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Keeper moves of three players (owner 2026-12-09: «Sí, combinada de 3», «Sí, todas»). Rule: every catch row (whk*)
+# whose cut-in has three player seats (event packs `_c000N01_s00` / `s01` / `s02`) and whose skill_config row says solo
+# (partnerType 0) becomes a three-player combined move: the shape of the retail three-player keeper move whk01500 (the
+# same kind of row with partnerType 3), its two partners chosen like every combined move's. The retail fixed partner
+# pairs are lifted too (owner 2026-12-09: «Compañeros libres»): any two team mates. The cast log names the handles each
+# cut-in gets (`cast: event 0x<crc32 of the event name>`, e.g. 0x3FD47872 = ev63_01520_1).
+# Left out (owner 2026-12-09): Mugen the Hand (whk00240) and Clone Block (whk00320). Their extra seats are clones of the
+# keeper himself, not team mates, so they stay one-player moves as in retail.
+
+# Triple Defence; retail partners Jack Wallside and Tod Ironside, lifted
+[[edit]]
+id = "whk00080"
+users = 3
+partners = []
+
+# Infinite Wall; retail partners Mark Hillvalley and Herb Sherman, lifted
+[[edit]]
+id = "whk00230"
+users = 3
+partners = []
+
+# Triple God Hand
+[[edit]]
+id = "whk00380"
+users = 3
+
+# Triple God Hand, its override row
+[[edit]]
+id = "whk00380_or"
+users = 3
+
+# High Voltage
+[[edit]]
+id = "whk00680"
+users = 3
+
+# Diamond Igloo, its override row (whk01500 itself is a three-player move already)
+[[edit]]
+id = "whk01500_or"
+users = 3
+
+# Parada de Asura
+[[edit]]
+id = "whk01520"
+users = 3
+
+# Majin Merge, the override row of Parada de Asura
+[[edit]]
+id = "whk01520_or"
+users = 3
+
+# God Hand of Friendship
+[[edit]]
+id = "whk01680"
+users = 3

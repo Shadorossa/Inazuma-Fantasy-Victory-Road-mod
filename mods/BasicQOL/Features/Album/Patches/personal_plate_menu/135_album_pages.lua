@@ -12,21 +12,21 @@ if BasicQOL.album_pages == nil and VRFW.player_pages ~= nil and type(VRFW.player
   }
   BasicQOL.album_pages = A
 
-  -- false while the album page shows the plate
-  function A.shown()
-    return not VRFW.param.has(A.FLAG)
+  -- true while the album page shows the plate
+  function A.on()
+    return VRFW.param.has(A.FLAG)
   end
 
   -- an album card has none of these pages' retail content; a page a mod draws its own content on for him stays
   VRFW.player_pages.screen(A.SCREEN, {
-    active = function() return not A.shown() end,
+    active = function() return A.on() end,
     hides = A.PAGES,
     keep_content = true,
   })
 
   -- whether a step lands on the first page, told to the album page
   VRFW.player_pages.on_step(function(nxt, o)
-    if not A.shown() then
+    if A.on() then
       VRFW.host.command(A.CROSS_CALL, A.ALBUM, "BasicQOL.album_plate_first_page", o[1] == nil or o[1] == nxt)
     end
   end)
@@ -43,14 +43,25 @@ if BasicQOL.album_learn_locks == nil and VRFW.host ~= nil and type(VRFW.host.on)
   }
   BasicQOL.album_learn_locks = L
 
+  -- the game's learn table of card `hdl`: {moves, levels}, asked once per plate row (`row` keeps it), or false
+  function L.learnable(hdl, row)
+    if row.learnable == nil then
+      local found, moves, levels = VRFW.host.command(MC.LEARNABLE, hdl)
+      row.learnable = found == true and type(moves) == "table" and { moves, type(levels) == "table" and levels or {} }
+        or false
+    end
+    return row.learnable
+  end
+
   -- the level card `hdl` learns `move` at (0 = no learn level), from the framework, else the game's learn table
-  function L.need(hdl, move)
+  function L.need(hdl, move, row)
     local need = VRFW.host.command(MC.LEARN_LEVEL, hdl, move)
     if type(need) == "number" and need >= 0 then
       return need
     end
-    local found, moves, levels = VRFW.host.command(MC.LEARNABLE, hdl)
-    if found == true and type(moves) == "table" and type(levels) == "table" then
+    local learn = L.learnable(hdl, row)
+    if learn then
+      local moves, levels = learn[1], learn[2]
       for i, id in pairs(moves) do
         if VRFW.ids.unsigned(id) == move then
           return tonumber(levels[i]) or 0
@@ -60,23 +71,23 @@ if BasicQOL.album_learn_locks == nil and VRFW.host ~= nil and type(VRFW.host.on)
     return 0
   end
 
-  function L.locked_level(hdl, move)
+  function L.locked_level(hdl, move, row)
     local album = BasicQOL.album_pages
-    if album == nil or album.shown() or move == 0 then
+    if album == nil or not album.on() or move == 0 then
       return 0
     end
-    local need = L.need(hdl, move)
+    local need = L.need(hdl, move, row)
     return need > L.SHOWN_LEVEL and need or 0
   end
 
-  function L.row_move(hdl, slot)
+  function L.row_move(hdl, slot, row)
     local move = VRFW.ids.unsigned(VRFW.host.command(MC.GET_SKILL, hdl, slot) or 0)
     if move ~= 0 then
       return move
     end
-    local found, moves = VRFW.host.command(MC.LEARNABLE, hdl)
-    if found == true and type(moves) == "table" and slot < #moves then
-      return VRFW.ids.unsigned(moves[slot + 1])
+    local learn = L.learnable(hdl, row)
+    if learn and slot < #learn[1] then
+      return VRFW.ids.unsigned(learn[1][slot + 1])
     end
     return 0
   end
@@ -89,11 +100,12 @@ if BasicQOL.album_learn_locks == nil and VRFW.host ~= nil and type(VRFW.host.on)
         return nxt(hdl, slot, ...)
       end
       local album = BasicQOL.album_pages
-      if album == nil or album.shown() then
+      if album == nil or not album.on() then
         return nxt(hdl, slot, ...)
       end
-      local move = L.row_move(hdl, slot)
-      local need = L.locked_level(hdl, move)
+      local row = {}
+      local move = L.row_move(hdl, slot, row)
+      local need = L.locked_level(hdl, move, row)
       if need == 0 then
         return nxt(hdl, slot, ...)
       end

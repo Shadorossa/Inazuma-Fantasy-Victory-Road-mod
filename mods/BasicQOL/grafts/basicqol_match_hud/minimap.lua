@@ -9,6 +9,11 @@
 -- pitch quad's corner joint, both read after the turn (so either orientation is placed by its own drawn size); one probe
 -- move gives how a local step of the layer moves the centre on screen, then each Step corrects the layer until the
 -- centre is on the target (at most hud_layout.minimap_moves_max corrections per anchor). Values: options.toml [config.hud_layout] minimap_*.
+-- The probe starts only from a still map: right after the layer opens, its joints still read the place it had before
+-- the game laid it out (2026-12-09: the first read gave (1920, 128), the next one (1806, -362), so the probe took that
+-- jump for its own step, measured a unit of (-11.4, -49) instead of about (1, 1), and every correction pushed the map
+-- further down and right, off the screen). A correction that leaves the map further from its target than before
+-- proves the unit wrong: it is dropped and measured again from a still map.
 -- Layer, mesh and event names: minimap_layout.toml [minimap] and [anchor]; this menu: [constant_menu].
 local Minimap = {
   NAMES = @MINIMAP@,
@@ -25,6 +30,8 @@ local Minimap = {
   opened = false,
   unit = nil,      -- { x, y }: global units per local unit of the layer, from the probe
   probe = nil,
+  still = nil,     -- { x, y }: the last map centre read while waiting for the map to stand still before the probe
+  last_error = nil, -- the distance to the target before the last correction
   moves = 0,
   failed = false,
   logger = nil,
@@ -48,7 +55,7 @@ local function on_anchor(right, bottom)
   local a = Minimap.anchor
   if a == nil or a.right ~= right or a.bottom ~= bottom then
     Minimap.anchor = { right = right, bottom = bottom }
-    Minimap.moves = 0
+    Minimap.moves, Minimap.last_error = 0, nil
     Minimap.due, Minimap.opened = true, false
   end
 end
@@ -85,8 +92,18 @@ local function local_position()
   return x, y, type(z) == "number" and z or 0
 end
 
--- One probe move, measured on the next Step: true once the unit is known.
+-- True once the map centre read the same on two Steps in a row (the game has laid the layer out and nothing moves it).
+local function standing_still(gx, gy)
+  local s, snap = Minimap.still, BasicQOL.hud_layout.MINIMAP_SNAP
+  Minimap.still = { x = gx, y = gy }
+  return s ~= nil and math.abs(gx - s.x) <= snap and math.abs(gy - s.y) <= snap
+end
+
+-- One probe move from a still map, measured on the next Step: true once the unit is known.
 local function probe(gx, gy)
+  if Minimap.probe == nil and not standing_still(gx, gy) then
+    return false
+  end
   local lx, ly, lz = local_position()
   if lx == nil then
     return false
@@ -110,6 +127,7 @@ local function probe(gx, gy)
     return false
   end
   Minimap.unit = { x = ux, y = uy }
+  Minimap.probe, Minimap.still, Minimap.last_error = nil, nil, nil
   log("probe unit", ux, uy)
   return true
 end
@@ -137,6 +155,7 @@ local function step()
   if not open then
     -- A reopened layer starts from the game's own transform.
     Minimap.open, Minimap.turned, Minimap.moves = false, false, 0
+    Minimap.still, Minimap.last_error = nil, nil
     Minimap.due = not Minimap.opened   -- closed after it was open: measured again at its next set-up / open
     return
   end
@@ -170,6 +189,14 @@ local function step()
     return
   end
   Minimap.settled_logged = false
+  local error = math.max(math.abs(ex), math.abs(ey))
+  if Minimap.last_error ~= nil and error > Minimap.last_error then
+    log("the last correction moved the map away from its target", "map", gx, gy, "target", tx, ty,
+      "- the unit", Minimap.unit.x, Minimap.unit.y, "is measured again")
+    Minimap.unit, Minimap.last_error = nil, nil
+    return
+  end
+  Minimap.last_error = error
   local lx, ly, lz = local_position()
   if lx == nil then
     return
@@ -186,6 +213,7 @@ for _, point in ipairs({ "OnSetupLayer", "OnOpenLayer" }) do
     local result = table.pack(previous(layer, ...))
     if layer == Minimap.NAMES.layer then
       Minimap.open, Minimap.turned, Minimap.moves = false, false, 0
+      Minimap.still, Minimap.last_error = nil, nil
       Minimap.due, Minimap.opened = true, false
     end
     return table.unpack(result, 1, result.n)

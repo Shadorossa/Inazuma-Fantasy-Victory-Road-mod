@@ -269,7 +269,7 @@ VictoryRoadDeluxe.battle_bay_tournament_picker = {
   MARK = @crc:victoryroaddeluxe_battle_bay_pick_mark@, SPR = @crc:victoryroaddeluxe_battle_bay_mode_art_check@, ATLAS = "#/menu/220_img/victoryroaddeluxe_battle_bay_mode_art/victoryroaddeluxe_battle_bay_mode_art.g4tx",
   NUMBER = @crc:victoryroaddeluxe_battle_bay_pick_number@,
   N = 40,                    -- instances of the mark and number layers
-  DX = 30, DY = -30, SIZE = 40, Q = 36, NODE_QUAD = @crc:icon_new01@, MESH_QUAD = @crc:_icon_new01@,
+  DX = 30, DY = -30, SIZE = 40, Q = 36, NODE_QUAD = @crc:icon_new01@,
   NUMBER_DX = -34, NUMBER_SCALE = 0.8, NUMBER_PRIORITY = 698,   -- the pick number: left of the check mark
   KEY = @crc:CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH@,
 }
@@ -335,7 +335,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick_marks(show)
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, P.MARK, P.SIZE / P.Q, P.SIZE / P.Q, 1, i)
         funcLuaMenuCommand(VRFW.commands.SET_SPRITE, P.MARK, P.atlas, P.SPR, P.NODE_QUAD, 0, i)
         funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, P.MARK, x, -y, 0, i)
-        funcLuaMenuCommand(@crc:CMND_SET_PRIM_COLOR@, P.MARK, i, P.MESH_QUAD, 1, 1, 1)
+        VRFW.screen_kit.tint(P.MARK, i, 1, 1, 1)
       end
       pcall(VictoryRoadDeluxe.battle_bay_tournament_grid_pick_number, i, on, number, x, y)
     end

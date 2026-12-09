@@ -197,9 +197,78 @@ local function series_album_teams(declared_series)
   return out
 end
 
--- The «Equipo» groups of series `s` (index `si`) from its album teams: each team's rows of its cards in slot order, then
--- the series' rows of its belong team, then one group of the series' rows no team holds, under the series' own team.
-local function album_team_groups(si, s, list, teams, own_team, by_base, card_base)
+-- The staff role of card `param`, from the game's chara_param staff flags (VRFW.character.card): "coach", "manager",
+-- or "" for a player: the role filter, the page's face key (the face itself takes VRFW.face_icon's fixed role) and the
+-- order inside a team (staff last).
+local function row_staff(param)
+  local card = VRFW.character.card(param)
+  if card == nil then
+    return ""
+  end
+  return (card.coach and "coach") or (card.manager and "manager") or ""
+end
+
+-- The order of a row inside a team (owner 2026-12-08): the players by the shirt number each has in that team, then the
+-- players with no number there, then the staff. A key per row: class * TEAM_KEY_CLASS + shirt number.
+local TEAM_KEY_CLASS = 100000
+local NUMBERED, UNNUMBERED, STAFF = 1, 2, 3
+
+-- [entry] = the shirt number of each row of `list` in the team table's teams `teams` (VRFW.catalogue.members): the team
+-- holding the most rows of `list` first (then table order), each row his number in the first team that gives him one;
+-- `entry_of(card)` = the row of a member card (nil = none). Two versions of a character are two rows, each his own number.
+local function shirt_numbers(teams, list, entry_of)
+  local wanted = {}
+  for _, e in ipairs(list) do wanted[e] = true end
+  local ranked = {}
+  for i, t in ipairs(teams) do
+    local members, held = Catalogue.members(t), 0
+    for _, m in ipairs(members) do
+      if wanted[entry_of(m.card)] then held = held + 1 end
+    end
+    if held > 0 then ranked[#ranked + 1] = { members = members, held = held, index = i } end
+  end
+  table.sort(ranked, function(a, b)
+    if a.held ~= b.held then return a.held > b.held end
+    return a.index < b.index
+  end)
+  local out = {}
+  for _, r in ipairs(ranked) do
+    for _, m in ipairs(r.members) do
+      local e = entry_of(m.card)
+      if e and wanted[e] and out[e] == nil and (m.number or 0) > 0 then out[e] = m.number end
+    end
+  end
+  return out
+end
+
+-- The order key inside a team of row `e` (TEAM_KEY_CLASS): `numbers` from shirt_numbers, `is_staff(e)` true for staff.
+local function team_key(e, numbers, is_staff)
+  if is_staff(e) then return STAFF * TEAM_KEY_CLASS end
+  local n = numbers[e]
+  if n then return NUMBERED * TEAM_KEY_CLASS + n end
+  return UNNUMBERED * TEAM_KEY_CLASS
+end
+
+-- Sorts the rows `list` of one team by team_key, rows of one key in the order they had; answers the keys, by position.
+local function sort_in_team(list, numbers, is_staff)
+  local key, place = {}, {}
+  for i, e in ipairs(list) do
+    key[e], place[e] = team_key(e, numbers, is_staff), i
+  end
+  table.sort(list, function(a, b)
+    if key[a] ~= key[b] then return key[a] < key[b] end
+    return place[a] < place[b]
+  end)
+  local keys = {}
+  for i, e in ipairs(list) do keys[i] = key[e] end
+  return keys
+end
+
+-- The «Equipo» groups of series `s` (index `si`) from its album teams: each team's rows of its cards and the series' rows
+-- of its belong team, in team order (sort_in_team: shirt numbers in that team, then players with none, then staff), then
+-- one group of the series' rows no team holds, under the series' own team, in the series' order (`keys` = [entry] = key;
+-- `entry_of(card)` = the row of a card).
+local function album_team_groups(si, s, list, teams, own_team, entry_of, keys, is_staff)
   local groups, placed = {}, {}
   for _, t in ipairs(teams) do
     local g = { team = t.team, ty = s.ty, si = si, list = {}, emblem = t.emblem, own = true }
@@ -211,7 +280,7 @@ local function album_team_groups(si, s, list, teams, own_team, by_base, card_bas
         g.list[#g.list + 1] = e
       end
     end
-    for _, m in ipairs(Catalogue.members(t.team)) do add(by_base[card_base[u32(m.card)] or 0]) end
+    for _, m in ipairs(Catalogue.members(t.team)) do add(entry_of(m.card)) end
     if t.belong ~= 0 then
       for _, e in ipairs(list) do
         for _, b in ipairs(e.teams) do
@@ -219,11 +288,17 @@ local function album_team_groups(si, s, list, teams, own_team, by_base, card_bas
         end
       end
     end
-    if #g.list > 0 then groups[#groups + 1] = g end
+    if #g.list > 0 then
+      g.keys = sort_in_team(g.list, shirt_numbers({ t.team }, g.list, entry_of), is_staff)
+      groups[#groups + 1] = g
+    end
   end
-  local rest = { team = own_team, ty = s.ty, si = si, list = {} }
+  local rest = { team = own_team, ty = s.ty, si = si, list = {}, keys = {} }
   for _, e in ipairs(list) do
-    if not placed[e] then rest.list[#rest.list + 1] = e end
+    if not placed[e] then
+      rest.list[#rest.list + 1] = e
+      rest.keys[#rest.keys + 1] = keys[e]
+    end
   end
   if #rest.list > 0 then groups[#groups + 1] = rest end
   return groups
@@ -405,9 +480,36 @@ local function build()
       of_param[p] = e
     end
   end
-  -- "Game": each series' players by the series' team order, then sort_order (0 last), serial_no, the tie_break column; its tab
-  -- on the bar page and at the order its VRFW.Series gives, with its tab icons
-  -- a team series' tab: the rows of its teams' cards, team by team in slot order (a row once), besides their own
+  -- the order inside a team: staff from the row's card, shirt numbers from the team table (team_key)
+  local staff_of = {}
+  local function is_staff(e)
+    local s = staff_of[e]
+    if s == nil then
+      s = row_staff(e.param) ~= ""
+      staff_of[e] = s
+    end
+    return s
+  end
+  local function entry_of(card) return by_base[card_base[u32(card)] or 0] end
+  -- [crest] = the team table's teams with that crest, in table order: the teams a belong team's crest stands for
+  local teams_of_crest = nil
+  local function crest_teams(crest)
+    if teams_of_crest == nil then
+      teams_of_crest = {}
+      for _, t in ipairs(Catalogue.team_ids() or {}) do
+        local c = Catalogue.match_team_crest(t)
+        if c ~= 0 then
+          teams_of_crest[c] = teams_of_crest[c] or {}
+          table.insert(teams_of_crest[c], t)
+        end
+      end
+    end
+    return teams_of_crest[crest] or {}
+  end
+  -- "Game": each series' players by the series' team order, inside a team by team_key (shirt number in the team table's
+  -- teams of the belong team's crest in the series' era, then no number, then staff), then sort_order (0 last),
+  -- serial_no, the tie_break column; its tab on the bar page and at the order its VRFW.Series gives, with its tab icons
+  -- a team series' tab: the rows of its teams' cards, team by team in team order (a row once), besides their own
   -- series' tab; its «Equipo» pages are its teams, each with every row of its cards
   local function team_series_tab(si, s, teams)
     local list, seen, groups = {}, {}, {}
@@ -415,17 +517,22 @@ local function build()
       local g = { team = u32(t.team), ty = s.ty, si = si, list = {}, emblem = u32(t.emblem), own = true }
       local in_team = {}
       for _, c in ipairs(t.cards or {}) do
-        local e = by_base[card_base[u32(c)] or 0]
+        local e = entry_of(c)
         if e and not in_team[e] then
           in_team[e] = true
           g.list[#g.list + 1] = e
+        end
+      end
+      if #g.list > 0 then
+        g.keys = sort_in_team(g.list, shirt_numbers({ g.team }, g.list, entry_of), is_staff)
+        groups[#groups + 1] = g
+        for _, e in ipairs(g.list) do
           if not seen[e] then
             seen[e] = true
             list[#list + 1] = e
           end
         end
       end
-      if #g.list > 0 then groups[#groups + 1] = g end
     end
     return list, groups
   end
@@ -460,8 +567,25 @@ local function build()
           list[#list + 1] = e
         end
       end
+      -- each belong team's rows keyed by team_key, numbers from the team table's teams of its crest in this era
+      local of_team, key = {}, {}
+      for _, e in ipairs(list) do
+        local t = e.team or 0
+        of_team[t] = of_team[t] or {}
+        table.insert(of_team[t], e)
+      end
+      local era = Catalogue.era_of_type(s.ty)
+      for t, rows_of_team in pairs(of_team) do
+        local row = t ~= 0 and Catalogue.team(t) or nil
+        local crest = (row and era and u32(row.emblems[era] or 0)) or 0
+        local numbers = crest ~= 0 and shirt_numbers(crest_teams(crest), rows_of_team, entry_of) or {}
+        for _, e in ipairs(rows_of_team) do key[e] = team_key(e, numbers, is_staff) end
+      end
       table.sort(list, function(a, b)
         if rank[a] ~= rank[b] then return rank[a] < rank[b] end
+        local ta, tb = a.team or 0, b.team or 0
+        if ta ~= tb then return ta < tb end
+        if key[a] ~= key[b] then return key[a] < key[b] end
         local oa, ob = order_of[a], order_of[b]
         local sa, sb = oa.sort > 0 and oa.sort or NO_RANK, ob.sort > 0 and ob.sort or NO_RANK
         if sa ~= sb then return sa < sb end
@@ -470,12 +594,14 @@ local function build()
       end)
       if #list > 0 then
         local tab = tabs[s.id] or {}
-        series[#series + 1] = { si = si, ty = s.ty or 0, name_text = s.name_text, list = list,
+        local keys = {}
+        for i, e in ipairs(list) do keys[i] = key[e] end
+        series[#series + 1] = { si = si, ty = s.ty or 0, name_text = s.name_text, list = list, keys = keys,
                                 page = tab.page or GAME_PAGE, order = tab.order or GAME_ORDER,
                                 icon = tab.icon, icon_off = tab.icon_off }
         if album_teams[s.id] then
-          series[#series].groups = album_team_groups(si, s, list, album_teams[s.id], own_team_of[s.id] or 0, by_base,
-                                                     card_base)
+          series[#series].groups = album_team_groups(si, s, list, album_teams[s.id], own_team_of[s.id] or 0, entry_of,
+                                                     key, is_staff)
         end
       end
     end
@@ -483,22 +609,23 @@ local function build()
   for _, e in ipairs(entries) do
     e.team = e.team or first_team(e.teams)
   end
-  -- "Team": one group per team of each series, in the series' team order
+  -- "Team": one group per team of each series, in the series' team order; `keys` = each row's team_key, by position
   local teams = {}
   for _, s in ipairs(series) do
     if s.groups then
       for _, g in ipairs(s.groups) do teams[#teams + 1] = g end
     else
       local of_team = {}
-      for _, e in ipairs(s.list) do
+      for i, e in ipairs(s.list) do
         local t = e.team or 0
         local g = of_team[t]
         if g == nil then
-          g = { team = t, ty = s.ty, si = s.si, list = {} }
+          g = { team = t, ty = s.ty, si = s.si, list = {}, keys = {} }
           of_team[t] = g
           teams[#teams + 1] = g
         end
         g.list[#g.list + 1] = e
+        g.keys[#g.keys + 1] = s.keys[i]
       end
     end
   end
@@ -807,17 +934,36 @@ local function append(into, list)
   for _, e in ipairs(list) do into[#into + 1] = e end
 end
 
+-- Sorts a page that holds several teams' rows (`g.list`, `g.keys` by position) by the rows' team keys, rows of one key
+-- in the order they had: one team's order inside the merged page (shirt numbers, no number, staff).
+local function sort_merged_page(g)
+  local key, place = {}, {}
+  for i, e in ipairs(g.list) do
+    key[e], place[e] = g.keys[i], i
+  end
+  table.sort(g.list, function(a, b)
+    if key[a] ~= key[b] then return key[a] < key[b] end
+    return place[a] < place[b]
+  end)
+end
+
 local function team_pages(raw, min_players, others_label)
   local merged, by_label, by_crest = {}, {}, {}
   for _, g in ipairs(raw) do
     local into = (g.label and by_label[g.label]) or (g.crest ~= 0 and by_crest[g.crest]) or nil
     if not into then
-      into = { label = g.label, list = {}, si = g.si, emblem = g.emblem }
+      into = { label = g.label, list = {}, keys = {}, si = g.si, emblem = g.emblem }
       merged[#merged + 1] = into
       if g.label then by_label[g.label] = into end
+    else
+      into.parts = true
     end
     append(into.list, g.list)
+    append(into.keys, g.keys)
     if g.crest ~= 0 and by_crest[g.crest] == nil then by_crest[g.crest] = into end
+  end
+  for _, g in ipairs(merged) do
+    if g.parts then sort_merged_page(g) end
   end
   local pages, others = {}, nil
   for _, g in ipairs(merged) do
@@ -840,6 +986,18 @@ local function named(L, list)
     end
   end
   return out
+end
+
+-- named() of a team's rows `list` with their team keys `keys` (by position): the named rows and their keys
+local function named_keyed(L, list, keys)
+  local out, out_keys = {}, {}
+  for i, e in ipairs(list) do
+    if L.name[e] ~= "" then
+      out[#out + 1] = e
+      out_keys[#out_keys + 1] = keys[i]
+    end
+  end
+  return out, out_keys
 end
 
 -- Numbers the bar pages of `groups` (sorted by page) 1, 2, ... in order, so that no page is empty; a group without a
@@ -942,13 +1100,14 @@ local function language_of(lang, spec, other_label, special_label, other_teams_l
     raw = {}
   end
   for _, t in ipairs(roster.teams) do
-    local list = named(L, t.list)
+    local list, keys = named_keyed(L, t.list, t.keys)
     if #list > 0 then
       if t.si ~= raw_si then
         flush()
         raw_si = t.si
       end
-      raw[#raw + 1] = { label = team_name(B, t.team), list = list, si = t.si, crest = t.crest, emblem = t.emblem }
+      raw[#raw + 1] = { label = team_name(B, t.team), list = list, keys = keys, si = t.si, crest = t.crest,
+                        emblem = t.emblem }
     end
   end
   flush()
@@ -1371,16 +1530,6 @@ function BasicQOL.Album.Search(text)
   return #found
 end
 
--- The staff role of card `param`, from the game's chara_param staff flags (VRFW.character.card): "coach", "manager",
--- or "" for a player: the role filter and the page's face key (the face itself takes VRFW.face_icon's fixed role).
-local function row_staff(param)
-  local card = VRFW.character.card(param)
-  if card == nil then
-    return ""
-  end
-  return (card.coach and "coach") or (card.manager and "manager") or ""
-end
-
 -- an entry's teams with their shown names: { { team, name }, ... } (the page's team-beaten rule reads them)
 local function row_teams(L, e)
   local out = {}
@@ -1498,8 +1647,8 @@ end
 -- the rarity's `buyable` (a reward-only rarity such as the Momento cards is never signed for a price); owned copy = the
 -- handle of the club's highest-level copy of the row (0 = none), whose learned moves the plate shows; staff = the
 -- card's staff role ("coach", "manager" or "", row_staff); a locked row adds field 15, its crest (locked_crest).
--- `ahead` = { {base, param, staff}, ... }: the mini-faces of the next page (the page after the last is the first), so
--- the page loads them before it is turned to; none when the group has one page.
+-- `ahead` = { {base, param, staff}, ... }: the mini-faces of the next page and of the previous one (wrapping: the page
+-- after the last is the first), so the page loads them before it is turned to either way; none with one page.
 function BasicQOL.Album.Page(kind, group, page, per)
   local L = view
   if L == nil or roster == nil then
@@ -1536,8 +1685,10 @@ function BasicQOL.Album.Page(kind, group, page, per)
     end
   end
   out.ahead = {}
-  if pages > 1 then
-    local first = (page % pages) * per
+  local near = pages > 1 and { page % pages + 1 } or {}
+  if pages > 2 then near[2] = (page - 2) % pages + 1 end
+  for _, p in ipairs(near) do
+    local first = (p - 1) * per
     for k = 1, per do
       local e = g.list[first + k]
       if e == nil then break end

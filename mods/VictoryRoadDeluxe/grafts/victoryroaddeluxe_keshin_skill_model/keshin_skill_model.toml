@@ -541,11 +541,19 @@ body_stand = { crc = "立ち1L" }
 # standing in the body stand clip `body_stand` (as a miximax player); Y again, or another row, shows the keshin. The
 # guide entry (order `order`, glyph text `glyph`) reads `guide[1]` while the keshin shows and `guide[2]` while the
 # armour does; a keshin without armour has none.
+# On the skill board's Keshin picker (owner 2026-12-09: «el modelo de armadura debe salir con el personaje que estás
+# viendo»; only the Keshin tab) a keshin shows first as the picked-for player wearing the armour a match puts on him for
+# it: his own model built on the framework's armour form `form` (CMND_VRFW_FORM_MODEL(card, form, keshin), the form
+# viewer's armour form), standing in `body_stand`, in the active team's kit (`kit = "team"`, dressed as [model.team]
+# says; the armour replaces what it covers); a keshin with no armour for him shows him as he is. Y shows the keshin
+# alone and back: `guide[2]` while the player shows, `guide[3]` while the keshin does.
 [model.armour]
 kind = "keshin"
 command = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR"
 function = "VictoryRoadDeluxe.KeshinArmour.Toggle"
-guide = ["VictoryRoadDeluxe.KeshinArmourShow", "VictoryRoadDeluxe.KeshinArmourBack"]
+guide = ["VictoryRoadDeluxe.KeshinArmourShow", "VictoryRoadDeluxe.KeshinArmourBack", "VictoryRoadDeluxe.KeshinArmourPlayer"]
+form = 2
+kit = "team"
 glyph = "VictoryRoadDeluxe.KeshinArmourKey"
 order = 210
 body_stand = { crc = "立ち1L" }
@@ -570,9 +578,10 @@ sections = { first = "", loop = "loop", last = "", mode = 1 }
 # The active team's members (the team dock's set, CMND_GET_VS_USE_TEAM_SET): `slots` member slots of a team set,
 # positions 0 to `last_starter` are on the pitch, CMND_GET_TEAM_SET_INFO field `captain_field` (set, 0, field, card
 # handle) answers whether a card is the captain (retail IsCaptainChara). The kit of a kind with `kit = "team"`: the
-# set's uniform (field `kit_field`), plus look flag `keeper_flag` (keeper shirt) for a player whose best position
-# (retail GetSoccerCharaBestPositionTypeByStHdl) is `keeper_position` and `captain_flag` (captain's band) for the
-# captain, as the player page passes them to SetupCharaModel.
+# set's uniform (field `kit_field`), plus look flag `keeper_flag` (keeper shirt) for a starter in the formation's
+# goalkeeper place (VRFW.team_starter_keeper), for anyone else when his best position (retail
+# GetSoccerCharaBestPositionTypeByStHdl) is `keeper_position`, and `captain_flag` (captain's band) for the captain, as
+# the player page passes them to SetupCharaModel.
 [model.team]
 slots = 29
 last_starter = 10

@@ -18,7 +18,7 @@
 #   * A row the badge pass never reaches (the chara edit status screens) is drawn by calling VRFW.move_badges.row.
 #   * A screen that scales a plate at run time does it through VRFW.move_badges.set_row_scale; the slots take the
 #     plate's scale through their attach. A list row (placed by its list view) is scaled by
-#     VRFW.move_badges.set_list_row_scale: its root joint and its slots' root joints, never its layer scale.
+#     VRFW.move_badges.set_list_row_scale: its root joint only (the slots' attach carries it), never its layer scale.
 #   * List rows (ability_list_menu): the slots follow the list view's row shows and hides at OnListLayerAllUpdated, a
 #     fill that skips the badge pass releases them (UpdateListItem), the name box narrows for the badges (`text`).
 # Always on; with no mod registering a badge the rows stay retail. Wrappers only (retail first, its results returned); no

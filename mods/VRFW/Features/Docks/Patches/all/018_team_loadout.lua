@@ -176,9 +176,10 @@ if VRFW.team_loadout == nil then
   --- is not the active one), else the active team; nil when the game does not answer. A shown team whose lineup is gone
   --- is forgotten here.
   function TL.playing_set()
-    local shown = tonumber(call(C.SHOWN))
+    local answer, held = call(C.SHOWN)
+    local shown = tonumber(answer)
     if shown ~= nil and shown >= 0 then
-      if lineup_up() and TL.team_key(shown) ~= nil then
+      if (held == true or lineup_up()) and TL.team_key(shown) ~= nil then
         return shown
       end
       call(C.SHOW, -1)
@@ -488,37 +489,59 @@ if VRFW.team_loadout == nil then
     return w ~= nil and w.key or nil
   end
 
-  -- The active set holds no team (a story party, a mode's own party): the teams worn last keep their players' values,
-  -- they leave them (each field's leave), and no team is active until a team set is again.
+  -- Cards `handles` keep what they wear in the team slot they wear it in (`wear[h]` = { key, set, appearance }): read per
+  -- team in one go (a field's collect_many: one call for the team, not one per card; owner log 2026-12-09, a team
+  -- switch read and encoded each card on its own). Answers how many records were kept and { [handle] = record }.
+  local function keep_worn(handles, wear)
+    local groups, teams = {}, {}
+    for _, h in ipairs(handles) do
+      local w = wear[h]
+      if w ~= nil then
+        if groups[w.key] == nil then
+          groups[w.key] = { team = w, handles = {} }
+          teams[#teams + 1] = w.key
+        end
+        table.insert(groups[w.key].handles, h)
+      end
+    end
+    local kept, records = 0, {}
+    for _, key in ipairs(teams) do
+      local group = groups[key]
+      local read = TL.collect_all(group.handles, group.team)
+      for _, h in ipairs(group.handles) do
+        local record = read[h]
+        if record ~= nil then
+          local n = call(C.PUT, key, h, record, wear[h].appearance or 1)
+          kept = kept + ((type(n) == "number" and n > 0) and 1 or 0)
+          records[h] = record
+        end
+      end
+    end
+    return kept, records
+  end
+
+  -- The active set holds no team (a story party, a mode's own party): the teams worn last keep their players' values and
+  -- the players go on wearing them, unwritten; no team is active until a team set is again (the store names the team
+  -- released, so the next switch knows who wears it and frees a part one of them holds for a card that needs it).
   local function release(why)
     local st = state()
     if st == nil or not st.seeded or st.key == nil then
       return false
     end
     local wear, order = worn_by(st)
-    local kept = 0
     field_hooks("begin")
-    for _, h in ipairs(order) do
-      local w = wear[h]
-      kept = kept + (store({ w.key }, h, w, w.appearance) > 0 and 1 or 0)
-    end
-    for _, h in ipairs(order) do
-      leave(h, wear[h])
-    end
+    local kept = keep_worn(order, wear)
     field_hooks("finish")
     call(C.RELEASE)
-    log(tostring(why) .. ":", "the active set holds no team: team", st.key, "released, kept", kept, "left", #order)
+    log(tostring(why) .. ":", "the active set holds no team: team", st.key, "released, kept", kept, "untouched", #order)
     return true
   end
 
   --- Advanced: Makes the players carry the values of the team they wear (TL.playing_set: the team the lineup shows, else
   --- the active one): the players of the team they wore keep theirs in it first. An active set that holds no team
-  --- releases the team active last (its players leave it). `why` names the trigger in the log. Off online and on a slot
-  --- a mode reserved.
+  --- releases the team active last (its players keep wearing its builds). `why` names the trigger in the log. Off on a
+  --- slot a mode reserved; online too it runs on this PC's own players (player sets phase 5).
   function TL.sync(why)
-    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
-      return false
-    end
     local set = TL.playing_set()
     local key = TL.team_key(set)
     if key == nil then
@@ -549,8 +572,9 @@ if VRFW.team_loadout == nil then
     end
     -- What each card wears now and what he must wear: a member of the team the players wear (the shown one, else the
     -- active one) wears its build; while a team is shown, the active team's other players keep wearing theirs (carried);
-    -- anyone else wears none. Only a card whose worn team changes is written: the team he wore keeps his values first
-    -- (all cards before any write, so a part one frees is free for the next), then he leaves it or enters the new one.
+    -- anyone else keeps what he wears, unwritten. Only a card whose worn team changes is written: the team he wore keeps
+    -- his values first (all cards before any write), then he enters the new one; a card that plays in no team leaves his
+    -- only when he holds a part an entering card needs.
     -- Each team slot the game plays is kept and written by its own appearance (played_slots).
     local wear, worn_order = worn_by(st)
     local target, order = {}, {}
@@ -576,28 +600,29 @@ if VRFW.team_loadout == nil then
     local function same(w, t)
       return w ~= nil and t ~= nil and w.key == t.key and w.appearance == t.appearance
     end
+    -- Back from a party that held no team (the story, a mode's own party): the released team kept its players' values
+    -- when it was released, so what the party wrote on them (the story's writes, edits made there) stays in the party
+    -- (owner 2026-12-09): they are not kept again and each of them is written again, also back into the same team.
+    local released = st.key == nil and st.base ~= nil
     local changed = {}
     for _, h in ipairs(order) do
-      if not same(wear[h], target[h]) then changed[#changed + 1] = h end
+      if (released and wear[h] ~= nil) or not same(wear[h], target[h]) then changed[#changed + 1] = h end
     end
-    local kept, entered, defaults, gone, blocked = 0, 0, 0, 0, {}
+    local kept, entered, defaults, gone, untouched, blocked = 0, 0, 0, 0, 0, {}
     if #changed > 0 then
       field_hooks("begin")
       local known = {}
-      for _, h in ipairs(changed) do
-        local w = wear[h]
-        if w ~= nil then
-          local n, record = store({ w.key }, h, w, w.appearance)
-          kept = kept + (n > 0 and 1 or 0)
-          known[h] = record
-        end
+      if not released then
+        kept, known = keep_worn(changed, wear)
       end
+      -- A card that plays in no team now keeps what he wears (his team keeps it above): nothing is written on him.
+      local departed = {}
       for _, h in ipairs(changed) do
         if wear[h] ~= nil and target[h] == nil then
-          leave(h, wear[h])
-          gone = gone + 1
+          departed[#departed + 1] = h
         end
       end
+      untouched = #departed
       for _, h in ipairs(changed) do
         local t = target[h]
         if t ~= nil then
@@ -606,6 +631,23 @@ if VRFW.team_loadout == nil then
           if how == "default" then defaults = defaults + 1 end
           if refused then blocked[#blocked + 1] = h end
         end
+      end
+      -- A part the new team gives is held by a departed card (an item the bank has once, a move copy): the departed
+      -- cards leave their team (each field's leave frees its parts), then the refused cards are written again.
+      if #blocked > 0 and #departed > 0 then
+        for _, h in ipairs(departed) do
+          leave(h, wear[h])
+          gone = gone + 1
+        end
+        untouched = 0
+        local refused_again = {}
+        for _, h in ipairs(blocked) do
+          local _, refused = enter(h, target[h], target[h].appearance)
+          if refused then refused_again[#refused_again + 1] = h end
+        end
+        log(tostring(why) .. ":", #blocked, "card(s) refused a part a departed card held: the", #departed,
+          "departed card(s) left team", tostring(st.key))
+        blocked = refused_again
       end
       -- A part the shown team gives is held by a carried player (an item, a move copy): the carried players keep their
       -- values in the active team and leave it, then the refused cards are written again.
@@ -642,7 +684,7 @@ if VRFW.team_loadout == nil then
     end
     if #changed > 0 then
       log(tostring(why) .. ":", "team", tostring(st.key), "->", key, "changed", #changed, "kept", kept, "written", entered,
-        "defaults", defaults, "left", gone, "carried", #carried)
+        "defaults", defaults, "left", gone, "untouched", untouched, "carried", #carried)
     end
     return true
   end
@@ -736,35 +778,42 @@ if VRFW.team_loadout == nil then
 
   --- Advanced: Makes the players wear the builds of team set `set` while the lineup screen shows it (nil = the active
   --- team again): the team they wore keeps their values first, so an edit made meanwhile stays in the shown team only.
-  --- `why` names the trigger in the log. Off online.
+  --- `why` names the trigger in the log.
   function TL.show(set, why)
-    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
+    -- SHOWN answers the shown set and whether a mode holds it: only the first is a number (tonumber's second argument
+    -- would be the base)
+    local shown = call(C.SHOWN)
+    local want = (type(set) == "number" and set >= 0) and set or -1
+    if tonumber(shown) ~= want then
+      call(C.SHOW, want)
+    end
+    return TL.sync(why)
+  end
+
+  --- Advanced: Makes the players wear the builds of team set `set`, which a mode plays without making it the active team
+  --- and with no lineup screen (a Battle Bay Personal Teams tile): kept until TL.play(nil) or a lineup shows a team, then
+  --- the active team's builds again at that switch. `why` names the trigger in the log.
+  function TL.play(set, why)
+    local shown, held = call(C.SHOWN)
+    local want = (type(set) == "number" and set >= 0) and set or -1
+    if want == -1 and held ~= true then
       return false
     end
-    local shown = tonumber(call(C.SHOWN))
-    local want = (type(set) == "number" and set >= 0) and set or -1
-    if shown ~= want then
-      call(C.SHOW, want)
+    if tonumber(shown) ~= want or held ~= (want >= 0) then
+      call(C.SHOW, want, want >= 0)
     end
     return TL.sync(why)
   end
 
   --- Advanced: Makes team set `set` the team set in use while a team list shows it (nil = none: the worn team again):
   --- the roster signal's scripts (the roles its staff slots give, its roster places) follow it; the players keep wearing
-  --- their builds. A lineup's shown team wins over it. Off online.
+  --- their builds. A lineup's shown team wins over it.
   function TL.view(set)
-    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
-      return false
-    end
     return call(C.VIEW, (type(set) == "number" and set >= 0) and set or -1) == true
   end
 
-  --- Advanced: True when player `handle` plays in the team whose builds the players wear (TL.playing_set; a seeded save,
-  --- not online).
+  --- Advanced: True when player `handle` plays in the team whose builds the players wear (TL.playing_set; a seeded save).
   function TL.is_active_member(handle)
-    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
-      return false
-    end
     local st = state()
     local members = st ~= nil and st.seeded and TL.members(TL.playing_set()) or nil
     return members ~= nil and contains(members, handle)
@@ -1103,6 +1152,11 @@ if VRFW.team_loadout == nil then
   -- him } }.
   local wearing = {}
 
+  --- Advanced: The menu event a screen sends with a card's handle when the build he wears changed under the plate that
+  --- shows him (TL.set_wear): every set card is the same handle, so the plate redraws him as a new player
+  --- (VRFW.plate_redraw).
+  TL.WORN_EVENT = "VRFW.team_loadout.worn"
+
   -- Writes value `value` of build field `field` on card `handle` (only that field: the others stay as they are).
   local function write_build(handle, field, value)
     field_hooks("begin")
@@ -1112,17 +1166,22 @@ if VRFW.team_loadout == nil then
   end
 
   -- Ends wear `w` of card `handle`: what he wears now goes into the build when it changed (an edit made while he wore
-  -- it), then he wears the value he wore before again (the build's new value when the team he wears plays that build).
+  -- it; a set two or more teams play asks first, TL.shared_change), then he wears the value he wore before again (the
+  -- build's new value when the team he wears plays that build). Call from a coroutine that may show a window.
   local function wear_end(handle, w)
     local now = parse(TL.collect(handle))[w.field]
     local back = w.before
     if now ~= nil and now ~= "" and now ~= w.value then
-      if call(C.BUILD_PUT, handle, w.slot, now, w.match or "") == true then
-        local key = wears(state(), handle)
-        if key ~= nil and TL.build_ref(key, handle, 1) == w.slot then
+      local key = wears(state(), handle)
+      local plays = key ~= nil and TL.build_ref(key, handle, 1) == w.slot
+      -- a set two or more teams play: the edit goes to all of them or to a copy (the team in use moves to it when it
+      -- played the set)
+      local target = TL.shared_change(handle, w.slot, w.value, now, plays and key or nil, 1)
+      if target ~= w.slot or call(C.BUILD_PUT, handle, w.slot, now, w.match or "") == true then
+        if plays then
           back = now
         end
-        log("set wear", hex(handle), "build", w.slot, "kept the edits made while he wore it")
+        log("set wear", hex(handle), "build", w.slot, "kept the edits made while he wore it in build", target)
       else
         log("set wear", hex(handle), "build", w.slot, "refused the edits made while he wore it")
       end
@@ -1142,6 +1201,7 @@ if VRFW.team_loadout == nil then
       if w ~= nil then
         wearing[handle] = nil
         wear_end(handle, w)
+        VRFW.menu_event.emit(TL.WORN_EVENT, handle)
       end
       return true
     end
@@ -1168,6 +1228,7 @@ if VRFW.team_loadout == nil then
     wearing[handle] = { slot = slot, field = field, match = match, before = before,
       value = parse(TL.collect(handle))[field] }
     log("set wear", hex(handle), "wears build", slot, blocked and "(a part another player holds left out)" or "")
+    VRFW.menu_event.emit(TL.WORN_EVENT, handle)
     return true, blocked and TL.BLOCKED or nil
   end
 
@@ -1196,6 +1257,172 @@ if VRFW.team_loadout == nil then
   local function set_text(key, ...)
     local s = call(C.TEXT_GET, VRFW.crc32(key))
     return VRFW.text_fold.fill_template(type(s) == "string" and s or "", ...)
+  end
+
+  -- The texts of the question after an edit of a set several teams play (Texts/player_sets.toml).
+  local SHARED_TEXT = { ASK = "VRFW.PlayerSetSharedAsk", ALL = "VRFW.PlayerSetSharedAll", COPY = "VRFW.PlayerSetSharedCopy" }
+
+  --- Advanced: How many teams play build `slot` of player `handle`'s card now (their current members; TL.sets);
+  --- `teams` = TL.teams_now() when the caller has it.
+  function TL.set_teams(handle, slot, teams)
+    for _, s in ipairs(TL.sets(handle, teams)) do
+      if s.slot == slot then
+        local n = 0
+        for _ in pairs(s.keys or {}) do n = n + 1 end
+        return n
+      end
+    end
+    return 0
+  end
+
+  -- The question for player `handle` (`n` teams): true for «all», false for «copy». Back shows it again (the edit is
+  -- made: it must go somewhere); a window that never comes up counts as «all», and so does a caller outside a
+  -- coroutine (no window can wait there), with a log line naming it.
+  local function ask_all(handle, n)
+    local _, main = coroutine.running()
+    if main then
+      log("shared set of", hex(handle), "changed where no window can show: the edit goes to all", n, "teams")
+      return true
+    end
+    local name = call(C.CHARA_NAME, call(C.CHARA_STATUS, handle, CHARA_FIELD))
+    local text = set_text(SHARED_TEXT.ASK, n, type(name) == "string" and name or "")
+    while true do
+      local all, chosen = VRFW.question.ask(text, { buttons = { SHARED_TEXT.ALL, SHARED_TEXT.COPY } })
+      if all or chosen == nil then return true end
+      if chosen == 1 then return false end
+    end
+  end
+
+  --- Advanced: After a screen changed build `slot` of player `handle`'s card from build field value `before` to `now`
+  --- (owner 2026-12-09: asked on leaving the screen, only when something changed): when two or more teams play it,
+  --- asks «Este set de {2} lo usan {1} equipos. ¿Cambiar en todos o crear copia?». «All» answers `slot` (the caller
+  --- keeps `now` there: every team plays it). «Copy» makes a new set holding `now`, team slot (`key`, appearance `k`)
+  --- plays it (nil `key`: no team moves, owner: a bank copy of a set the team in use does not play stays in no team),
+  --- the set keeps `before`, and answers the copy's slot. One team or none answers `slot` with no question. Call only
+  --- from a callback or coroutine that may show a window.
+  function TL.shared_change(handle, slot, before, now, key, k)
+    if now == nil or now == before then
+      return slot
+    end
+    local card = card_of(handle)
+    local n = TL.set_teams(card, slot)
+    if n < 2 or ask_all(handle, n) then
+      return slot
+    end
+    local _, match = call(C.BUILD_GET, card, slot)
+    local copy, why = TL.set_create(card, now, match)
+    if copy == nil then
+      log("shared set", hex(card), slot, "not copied:", tostring(why), "- the edit goes to every team")
+      return slot
+    end
+    if key ~= nil then call(C.REF_PUT, key, card, k or 1, copy) end
+    if type(before) == "string" then call(C.BUILD_PUT, card, slot, before, match or "") end
+    log("shared set", hex(card), slot, "played by", n, "teams: the edit went to the new set", copy)
+    return copy
+  end
+
+  -- The players of the team in use whose set two or more teams play, before an edit screen opens: { { handle, card,
+  -- k, slot, before } }; nil when none (or no team in use). A card a screen wears a set on (TL.set_wear)
+  -- is left out: the wear's end asks for him.
+  local function shared_snapshot()
+    local set = TL.playing_set()
+    local key, field = TL.team_key(set), call(C.BUILD_FIELD)
+    local members = key ~= nil and state() ~= nil and TL.members(set) or nil
+    if members == nil or type(field) ~= "string" or field == "" then return nil end
+    local teams, out = TL.teams_now(), {}
+    for _, s in ipairs(played_slots(members)) do
+      local slot = wearing[s.card] == nil and TL.build_ref(key, s.card, s.appearance) or nil
+      if slot ~= nil and TL.set_teams(s.card, slot, teams) >= 2 then
+        out[#out + 1] = { handle = s.handle, card = s.card, k = s.appearance, slot = slot, key = key,
+          before = parse(TL.collect(s.handle))[field] }
+      end
+    end
+    return #out > 0 and { field = field, players = out } or nil
+  end
+
+  -- After an edit screen: each player of snapshot `snap` whose build changed, and whose set does not hold the change
+  -- already (a bank wear kept it and asked), is asked about (TL.shared_change); «all» keeps the new build in his set at
+  -- once, so every team plays it.
+  local function shared_check(snap)
+    for _, p in ipairs(snap ~= nil and snap.players or {}) do
+      local now = parse(TL.collect(p.handle))[snap.field]
+      local held, match = call(C.BUILD_GET, p.card, p.slot)
+      -- another screen asked already: the set holds the change, or the team moved to a copy
+      local asked = now == held or TL.build_ref(p.key, p.card, p.k) ~= p.slot
+      if now ~= nil and now ~= p.before and not asked then
+        local target = TL.shared_change(p.handle, p.slot, p.before, now, p.key, p.k)
+        if target == p.slot then
+          call(C.BUILD_PUT, p.card, p.slot, now, match or "")
+        end
+      end
+    end
+  end
+
+  --- Advanced: Marks the start of an edit of the team in use's players by a session that is no menu of its own (the
+  --- passive editor on the player page): answers a token for TL.edit_end, nil when no player's set is shared.
+  function TL.edit_begin()
+    return shared_snapshot()
+  end
+
+  --- Advanced: Ends the edit TL.edit_begin started: asks about each shared set that changed (TL.shared_change). Call
+  --- from a coroutine that may show a window.
+  function TL.edit_end(token)
+    if token ~= nil then shared_check(token) end
+  end
+
+  -- The menu events an edit screen sends when it opens and closes (payload: its stem); the screens it opens from hear
+  -- them in their own Lua state, read the snapshot there and ask there.
+  local EDIT_EVENT = { OPEN = "VRFW.team_loadout.edit_open", CLOSE = "VRFW.team_loadout.edit_close",
+    ASKING = "VRFW.team_loadout.edit_asking" }
+  -- In a screen edit screens open from: the snapshot of the edit screen open now, the one of a closed edit screen
+  -- waiting for its question at the next step, and the question's coroutine.
+  local edit_open, edit_done, edit_co = nil, nil, nil
+
+  --- Advanced: Menu `stem` edits the players of the team in use (a skill board, the equipment screen), opened from the
+  --- menus `back_stems` (the team dock, a lineup screen). When it opens, the menu it opens from reads the builds of
+  --- the team's players whose set two or more teams play; when it closes, that menu asks at its next step, its input
+  --- off meanwhile, about each one that changed (TL.shared_change; owner 2026-12-09: on leaving, only when something
+  --- changed). The two screens run in their own Lua states: they talk through menu events. Nothing runs per frame but
+  --- a nil check.
+  function TL.edit_screen(stem, back_stems)
+    local id = "VRFW.team_loadout.shared." .. stem
+    VRFW.host.on(stem, "OnInit", { id = id .. ".open", phase = "before", create = true, fn = function()
+      VRFW.menu_event.emit(EDIT_EVENT.OPEN, stem)
+    end })
+    VRFW.host.on(stem, "FinalizeMenu", { id = id .. ".close", phase = "before", create = true, fn = function()
+      VRFW.menu_event.emit(EDIT_EVENT.CLOSE, stem)
+    end })
+    for _, back in ipairs(back_stems or {}) do
+      local menu, owner = VRFW.crc32(back), id .. "@" .. back
+      VRFW.host.on(back, "OnInit", { id = id .. ".listen", phase = "after", create = true, fn = function()
+        VRFW.menu_event.on(EDIT_EVENT.OPEN, menu, owner .. ".open", function(edited)
+          if edited ~= stem or edit_open ~= nil then return end
+          local ok, snap = pcall(shared_snapshot)
+          edit_open = ok and snap or nil
+          if not ok then log("shared set snapshot failed:", tostring(snap)) end
+        end)
+        VRFW.menu_event.on(EDIT_EVENT.CLOSE, menu, owner .. ".close", function(edited)
+          if edited ~= stem then return end
+          edit_done, edit_open = edit_done or edit_open, nil
+        end)
+        -- another screen of the edit's back screens asks: this one drops its copy of the edit
+        VRFW.menu_event.on(EDIT_EVENT.ASKING, menu, owner .. ".asking", function(edited)
+          if edited == stem then edit_done = nil end
+        end)
+      end })
+      VRFW.host.on(back, "Step", { id = id .. ".ask", phase = "after", create = true, fn = function()
+        if edit_done == nil and edit_co == nil then return end
+        if edit_co == nil then
+          local snap = edit_done
+          edit_done = nil
+          VRFW.menu_event.emit(EDIT_EVENT.ASKING, stem)
+          edit_co = coroutine.create(function() VRFW.menu_input.while_off(menu, shared_check, snap) end)
+        end
+        local ok, e = coroutine.resume(edit_co)
+        if not ok then log("shared set question failed:", tostring(e)) end
+        if not ok or coroutine.status(edit_co) == "dead" then edit_co = nil end
+      end })
+    end
   end
 
   -- The automatic name of extra build `set`: its kind's text with the partner's name.

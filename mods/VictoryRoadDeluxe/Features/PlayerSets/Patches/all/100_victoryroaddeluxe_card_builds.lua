@@ -1,8 +1,8 @@
 -- lua_patch.scope: used
 -- Card builds (docs/plans/mods/victoryroaddeluxe-card-builds.md): build slot N of a card is what he wears in team dock N
--- (moves, Spirit, Mix, equipment, custom passive, configured passives, training split), kept by itself in the team
+-- (moves, Spirit, Mix, equipment with the outfit, custom passive, configured passives, training split, card look), kept by itself in the team
 -- loadout field "VictoryRoadDeluxe.build"; the card's library keeps the builds of no dock («Guardadas»). Move levels are
--- never part of a build: they belong to the card and the move (owner 2026-11-27). Never online. B.MENUS names the menus
+-- never part of a build: they belong to the card and the move (owner 2026-11-27). Online too (owner 2026-12-09). B.MENUS names the menus
 -- that switch teams or edit builds, so the loader runs this file in them.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 if VictoryRoadDeluxe.card_builds == nil then
@@ -12,13 +12,14 @@ if VictoryRoadDeluxe.card_builds == nil then
     MOVE_SLOTS = 6, EQUIP_SLOTS = 5, PASSIVE_SLOTS = 5,
     SPIRIT_SLOT = 7, MIX_SLOT = 8,                   -- the board slots of the Spirit and Mix rows (BOARD_PLACE / BOARD_RESET)
     SLOT_CLOSED = "locked",                          -- BOARD_CAN_PLACE's reason for a move slot his level has not opened
-    ENCODE_VALUES = 29,                              -- the positional values of PLAYER_SET_ENCODE after handle and name
+    ENCODE_VALUES = 30,                              -- the positional values of PLAYER_SET_ENCODE after handle and name
     BOARD_ROW_VALUES = 3,                            -- BOARD_ROWS answers move, start move and opening level per slot
     EQUIPPED_COUNT = 556568075,                      -- retail command: (inventory handle) -> the copies worn
     SWITCH_SCREENS = { "soccer_team_dock_menu", "soccer_battle_setting_flow_formation_menu" },  -- screens whose switch shows a notice
     MENUS = { "soccer_team_dock_menu", "soccer_battle_setting_flow_formation_menu", "team_dock_formation_menu",
               "victoryroaddeluxe_skill_board_menu", "vrfw_skill_slot_menu", "soccer_vs_mydock_menu", "sub_window_group",
-              "chara_bank_menu" },
+              "chara_bank_menu", "enjoy_team_select_menu_campaign", "enjoy_team_select_menu_offline", "bb_stadium_top_menu",
+              "soccer_top_menu" },             -- the Battle Bay tiles and hub play a team's sets (TL.play)
   }
   --- Card builds of Victory Road Deluxe: the build of a player, writing one, the vanilla build and the build library.
   VictoryRoadDeluxe.card_builds = B
@@ -53,6 +54,8 @@ if VictoryRoadDeluxe.card_builds == nil then
         PASSIVE_SLOT = V.VRFW_PASSIVE_CONFIG_SLOT,
         PASSIVE_SET = V.VRFW_PASSIVE_CONFIG_SET,
         PASSIVE_PLACE = V.VRFW_PASSIVE_CONFIG_PLACE,
+        PASSIVE_CHOICES = V.VRFW_PASSIVE_CONFIG_CHOICES,
+        PASSIVE_CHOICES_PUT = V.VRFW_PASSIVE_CONFIG_CHOICES_PUT,
         INVENTORY_OF_SLOT = V.INVENTORY_OF_SLOT,
         ITEM_OF_INVENTORY = V.ITEM_OF_INVENTORY,
         ADD_ITEM = V.ADD_ITEM_ONLY,
@@ -60,13 +63,14 @@ if VictoryRoadDeluxe.card_builds == nil then
         ITEM_COUNT = V.GET_ITEM_NUM,
         REMOVE_EQUIP = V.REMOVE_EQUIP,
         EQUIP_ITEM = V.EQUIP_ITEM,
-        -- the card's build library while builds run, the active team's saved sets while they do not
+        -- the card's sets (one set system, docs/plans/mods/victoryroaddeluxe-player-sets.md)
         CARD = { GET = V.VRFW_PLAYER_BUILD_GET, PUT = V.VRFW_PLAYER_BUILD_PUT, FIND = V.VRFW_PLAYER_BUILD_FIND,
                  IMPORT = V.VRFW_PLAYER_BUILD_IMPORT },
-        TEAM = { GET = V.VRFW_TEAM_LOADOUT_SET_GET, PUT = V.VRFW_TEAM_LOADOUT_SET_PUT, FIND = V.VRFW_TEAM_LOADOUT_SET_FIND,
-                 IMPORT = V.VRFW_TEAM_LOADOUT_SET_IMPORT },
         LIST = V.VRFW_PLAYER_BUILD_LIST,
         TEAM_RECORD = V.VRFW_TEAM_LOADOUT_GET,
+        SKINS_DECLARED = V.VRFW_CARD_SKIN_DECLARED,
+        SKIN_WORN = V.VRFW_CARD_SKIN_WORN,
+        SKIN_WEAR = V.VRFW_CARD_SKIN_WEAR,
       }
     end
     return C
@@ -99,15 +103,10 @@ if VictoryRoadDeluxe.card_builds == nil then
     return out
   end
 
-  --- True while builds run: not online.
-  function B.on()
-    return not (type(VRFW.team_dock) == "table" and VRFW.team_dock.online())
-  end
-
   -- ------------------------------------------------------------------------------------------ the codec and the store
-  --- The store the set lists read: { GET, PUT, FIND, IMPORT } of the card's library while builds run, else of the team.
+  --- The store the set lists read: { GET, PUT, FIND, IMPORT } of the card's sets.
   function B.store()
-    return B.on() and cmd().CARD or cmd().TEAM
+    return cmd().CARD
   end
 
   -- The positional values of PLAYER_SET_ENCODE after handle and name for build `set` (nil gaps where a part is absent).
@@ -129,6 +128,7 @@ if VictoryRoadDeluxe.card_builds == nil then
     v[27] = set.training
     v[28] = set.training_pos or 0
     v[29] = set.learned
+    v[30] = set.look
     return v
   end
 
@@ -174,6 +174,9 @@ if VictoryRoadDeluxe.card_builds == nil then
     end
     if type(r[14]) == "string" then
       set.learned = r[14]
+    end
+    if type(r[15]) == "string" then
+      set.look = r[15]
     end
     return set
   end
@@ -364,6 +367,20 @@ if VictoryRoadDeluxe.card_builds == nil then
   end
   B.equipment = equipment
 
+  local skins_declared = nil
+  --- The card look (VRFW card skin) the player wears: its key, "" for the card's own look; nil while no mod declares
+  --- a card skin (the set keeps no look then). The outfit and the alternate styles are items of equipment slot 5.
+  function B.card_look(handle)
+    if skins_declared == nil then
+      skins_declared = call(cmd().SKINS_DECLARED) == true
+    end
+    if not skins_declared then
+      return nil
+    end
+    local key = call(cmd().SKIN_WORN, handle)
+    return type(key) == "string" and key or ""
+  end
+
   --- The item on the player's custom passive slot (0 when empty or unreadable).
   function B.custom_passive(handle)
     local status, _, item = call(cmd().CUSTOM_PASSIVE, handle, 0, 0)
@@ -398,21 +415,24 @@ if VictoryRoadDeluxe.card_builds == nil then
   local function read(handle)
     local answer = table.pack(call(cmd().BOARD_READ, handle))
     local read_ok = answer[1] == true
-    local set = { name = "", moves = {}, equip = equipment(handle), custom = B.custom_passive(handle) }
+    local set = { name = "", moves = {}, equip = equipment(handle), custom = B.custom_passive(handle),
+      look = B.card_look(handle) }
     for row = 1, B.MOVE_SLOTS do
       set.moves[row] = read_ok and u32(answer[2 + row]) or 0
     end
     set.spirit = read_ok and u32(answer[9]) or 0
     set.mix = read_ok and u32(answer[10]) or 0
-    local passive_ok, mode = call(cmd().PASSIVE_INFO, handle)
+    local passive_ok = call(cmd().PASSIVE_INFO, handle)
     if passive_ok == true then
-      set.passives, set.configured, set.passive_locked, set.passive_mode = {}, {}, {}, mode
+      set.passives = {}
       for slot = 0, B.PASSIVE_SLOTS - 1 do
-        local id, configured, locked = call(cmd().PASSIVE_SLOT, handle, slot)
+        local id = call(cmd().PASSIVE_SLOT, handle, slot)
         set.passives[slot + 1] = type(id) == "number" and u32(id) or 0
-        set.configured[slot + 1] = (configured == true and type(id) == "number") and u32(id) or 0
-        set.passive_locked[slot + 1] = locked == true
       end
+      -- the set's own choices are the stored ones of his own kind, whatever his place (a player outside the team reads
+      -- them too, and a choice of a slot not open yet is kept): they never depend on the team position (owner 2026-12-09)
+      local chosen = table.pack(call(cmd().PASSIVE_CHOICES, handle))
+      if chosen[1] == true then set.configured = ids({ table.unpack(chosen, 2, 1 + B.PASSIVE_SLOTS) }, B.PASSIVE_SLOTS) end
     end
     local ok, split, pos = call(cmd().TRAINING_POINTS, handle)
     if ok == true and type(split) == "string" then
@@ -440,6 +460,8 @@ if VictoryRoadDeluxe.card_builds == nil then
   local function untrained(split)
     return split == nil or not tostring(split):find("[1-9]")
   end
+  --- The training split of an untrained player (TRAINING_WRITE): nine zeros.
+  B.UNTRAINED = ("0,"):rep(8) .. "0"
 
   --- True when player `handle` wears nothing a vanilla player lacks: no Spirit or Mix move, no move on a board slot other
   --- than that slot's start move (a vanilla player's moves are his start moves, which change with his level), and no
@@ -514,9 +536,21 @@ if VictoryRoadDeluxe.card_builds == nil then
     for slot = 1, B.MOVE_SLOTS do want[slot] = set.moves[slot] end
     want[B.SPIRIT_SLOT], want[B.MIX_SLOT] = set.spirit, set.mix
     free_moved_slots(handle, now, want)
+    local rows = nil                                 -- BOARD_ROWS, read once when an empty slot of a bare build needs it
     for slot = 1, B.MIX_SLOT do
       local move = want[slot] or 0
-      if move ~= 0 and move ~= now[slot] then        -- a stored empty slot keeps the current one
+      -- a stored empty slot keeps the current one, except in a bare build (a set), where it plays the card's default
+      -- for that slot (owner 2026-12-09): his start move, an empty Spirit / Mix. Else the Spirit / Mix of one set stayed
+      -- on the player in every set whose own slot is empty, and their records kept it. The Spirit / Mix slot is emptied
+      -- with a placement of nothing: BOARD_RESET gives those rows a recruit's seed (row_default), a move of his learn
+      -- list the set never had
+      if move == 0 and set.bare and now[slot] ~= 0 and slot > B.MOVE_SLOTS then
+        call(cmd().BOARD_PLACE, handle, slot, 0)
+      elseif move == 0 and set.bare and now[slot] ~= 0 then
+        rows = rows or table.pack(call(cmd().BOARD_ROWS, handle))
+        local start = u32(rows[3 + (slot - 1) * B.BOARD_ROW_VALUES] or 0)
+        if rows[1] ~= true or now[slot] ~= start then call(cmd().BOARD_RESET, handle, slot) end
+      elseif move ~= 0 and move ~= now[slot] then
         local placed, why = call(cmd().BOARD_PLACE, handle, slot, move)
         if placed ~= true then
           -- a move whose mod is gone leaves a truly empty slot, as one that never had a move
@@ -574,60 +608,65 @@ if VictoryRoadDeluxe.card_builds == nil then
     end
   end
 
+  -- The set's passive choices, written whole: a bare build (a set) without any is the card's defaults (no choice);
+  -- they go to his own kind's choices whatever his place, so a player outside the team keeps them too.
   local function write_passives(handle, set, skip, cur)
-    if set.configured == nil then
+    local want = set.configured
+    if want == nil and set.bare then want = { 0, 0, 0, 0, 0 } end
+    if want == nil or cur.configured == nil then
       return
     end
-    if cur.passive_mode ~= 1 or cur.configured == nil then
-      for k = 1, B.PASSIVE_SLOTS do
-        if set.configured[k] ~= 0 then skip("locked", "passive_slot", k) end
-      end
+    local same = true
+    for k = 1, B.PASSIVE_SLOTS do same = same and (want[k] or 0) == (cur.configured[k] or 0) end
+    if same then
       return
     end
-    local held = {}                                    -- each slot's configured passive (0 = default) and lock
-    for slot = 0, B.PASSIVE_SLOTS - 1 do
-      held[slot] = { id = cur.configured[slot + 1] or 0, locked = cur.passive_locked[slot + 1] == true }
-    end
-    for slot = 0, B.PASSIVE_SLOTS - 1 do               -- the slots the set does not configure go back to default first
-      local h = held[slot]
-      if h.id ~= 0 and not h.locked and h.id ~= set.configured[slot + 1] then
-        call(cmd().PASSIVE_SET, handle, slot, 0)
-        h.id = 0
-      end
-    end
-    for slot = 0, B.PASSIVE_SLOTS - 1 do
-      local want = set.configured[slot + 1]
-      local locked, configured, id = held[slot].locked, held[slot].id ~= 0, held[slot].id
-      if want ~= 0 and not (configured and id == want) then
-        if locked then
-          skip("locked", "passive_slot", slot + 1)
-        elseif call(cmd().PASSIVE_SET, handle, slot, want) ~= true then
-          skip("fail", "passive_slot", slot + 1)
-        end
-      end
+    local args = {}
+    for k = 1, B.PASSIVE_SLOTS do args[k] = want[k] or 0 end
+    if call(cmd().PASSIVE_CHOICES_PUT, handle, table.unpack(args, 1, B.PASSIVE_SLOTS)) ~= true then
+      skip("fail", "passive_slot", 0)
     end
   end
 
   local function write_training(handle, set, skip, cur)
-    if set.training == nil or (set.training == cur.training and (set.training_pos or 0) == (cur.training_pos or 0)) then
+    local want, pos = set.training, set.training_pos or 0
+    -- a bare build (a set) with no split of its own is untrained: else the split of the set he wore stayed on him
+    if want == nil and set.bare and not (untrained(cur.training) and (cur.training_pos or 0) == 0) then
+      want, pos = B.UNTRAINED, 0
+    end
+    if want == nil or (want == cur.training and pos == (cur.training_pos or 0)) then
       return
     end
-    local ok, why = call(cmd().TRAINING_WRITE, handle, set.training, set.training_pos or 0)
+    local ok, why = call(cmd().TRAINING_WRITE, handle, want, pos)
     if ok ~= true and why ~= "training off" then
       skip("fail", "training", 0)
       log("training not written", hex(handle), tostring(why))
     end
   end
 
-  -- The moves learned by a book: the set's list (nil keeps the player's own).
+  -- The moves learned by a book: the set's list (nil keeps the player's own, except in a bare build: none).
   local function write_learned(handle, set, skip, cur)
-    if set.learned == nil or set.learned == cur.learned then
+    local want = set.learned
+    if want == nil and set.bare then want = "" end
+    if want == nil or want == (cur.learned or "") then
       return
     end
-    local ok, why = call(cmd().LEARNED_SET, handle, set.learned)
+    local ok, why = call(cmd().LEARNED_SET, handle, want)
     if ok ~= true then
       skip("fail", "learned", 0)
       log("learned moves not written", hex(handle), tostring(why))
+    end
+  end
+
+  -- The card look: the set's skin (a set without a look, made before looks were kept, leaves his look as it is). A
+  -- look that cannot be worn (a skin of a mod that is off) is logged only: it changes no play.
+  local function write_look(handle, set, cur)
+    if set.look == nil or cur.look == nil or set.look == cur.look then
+      return
+    end
+    local ok = call(cmd().SKIN_WEAR, handle, set.look)
+    if ok ~= true then
+      log("card look not worn", hex(handle), set.look, tostring(ok))
     end
   end
 
@@ -645,8 +684,9 @@ if VictoryRoadDeluxe.card_builds == nil then
       custom = function() write_custom_passive(handle, set, skip, cur) end,
       passives = function() write_passives(handle, set, skip, cur) end,
       training = function() write_training(handle, set, skip, cur) end,
+      look = function() write_look(handle, set, cur) end,
     }
-    for _, name in ipairs({ "learned", "moves", "equipment", "custom", "passives", "training" }) do
+    for _, name in ipairs({ "learned", "moves", "equipment", "custom", "passives", "training", "look" }) do
       local ok, err = pcall(steps[name])
       if not ok then
         log("write", name, "failed for", hex(handle), tostring(err))
@@ -675,11 +715,8 @@ if VictoryRoadDeluxe.card_builds == nil then
         call(cmd().BOARD_RESET, handle, slot)
       end
     end
-    local zeros = {}
-    for k = 1, 9 do zeros[k] = "0" end
     local bare = { moves = {}, equip = {}, custom = 0, spirit = 0, mix = 0, bare = true,
-      configured = { 0, 0, 0, 0, 0 }, training = table.concat(zeros, ","), training_pos = 0 }
-    if untrained(cur.training) and (cur.training_pos or 0) == 0 then bare.training = nil end
+      configured = { 0, 0, 0, 0, 0 } }
     B.write(handle, bare, function(reason, kind, value)
       log("vanilla:", hex(handle), kind, hex(value), reason)
     end, { moves = false, now = cur })
@@ -734,9 +771,6 @@ if VictoryRoadDeluxe.card_builds == nil then
 
   -- The text of the player's current build for a dock record (no line break: the codec writes one-line JSON).
   local function collect(member, team)
-    if not B.on() then
-      return nil
-    end
     return (B.encode(member.handle, keep_locked_moves(B.current(member.handle), member.handle, team), ""))
   end
 
@@ -754,7 +788,7 @@ if VictoryRoadDeluxe.card_builds == nil then
   -- PLAYER_SET_ENCODE_MANY call (a team copy: one call and one log line, not one per player).
   local function collect_many(members, team)
     local out = {}
-    if not B.on() or #members == 0 then
+    if #members == 0 then
       return out
     end
     local players = {}
@@ -791,12 +825,11 @@ if VictoryRoadDeluxe.card_builds == nil then
   end
 
   local function apply(_, member, value, team)
-    if not B.on() then
-      return
-    end
-    local set = value ~= B.VANILLA and B.decode(value, member.handle) or nil
+    -- the empty set ("", a set made by «+») is the card's defaults, like the vanilla build: no line of a bad build
+    local empty = value == B.VANILLA or value == ""
+    local set = not empty and B.decode(value, member.handle) or nil
     if set == nil then
-      if value ~= B.VANILLA then log("dock record of", hex(member.handle), "is no build of his: vanilla") end
+      if not empty then log("dock record of", hex(member.handle), "is no build of his: vanilla") end
       B.vanilla(member.handle)
       return
     end
@@ -830,23 +863,19 @@ if VictoryRoadDeluxe.card_builds == nil then
     B.note("missing", B.text(B.MISSING_TEXT))
   end
 
-  -- A first time in a team: a player who wears more than vanilla keeps what he wears (the next switch keeps it as this
-  -- dock's build, so nothing he wears is lost); a vanilla player stays vanilla.
+  -- A team slot whose set holds no build (a first time in a team, or an empty set): the card's defaults (owner
+  -- 2026-12-09: a player entering a team with no set gets a new empty set). What he wore stays in the set of the team
+  -- he wore it in (the switch keeps it before he enters).
   local function default(member, team)
-    if not B.on() then
-      return
-    end
     local h = member.handle
-    if B.is_vanilla(B.current(h), h) then
-      return
+    if not B.is_vanilla(B.current(h), h) then
+      log("empty set of", hex(h), "in", tostring(team.key), ": the card's defaults")
     end
-    log("first entry of", hex(h), "in", tostring(team.key), ": his current build becomes this dock's build")
+    B.vanilla(h)
   end
 
   local function leave(member)
-    if B.on() then
-      B.vanilla(member.handle)
-    end
+    B.vanilla(member.handle)
   end
 
   -- The parts a dock switch left out are shown once the screen steps again (the switch runs inside the game's hooks).

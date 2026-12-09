@@ -234,7 +234,10 @@ do
 
   -- The retail remove key reads the focused row instance as the equipment slot, true only while rows and slots share
   -- their order; with the title row first every slot sits one instance down. The remove runs with the focused row
-  -- answered as its slot (its row type); the title row has no item to remove (retail: the refusal sound).
+  -- answered as its slot (its row type) for that first read only: the redraw that follows (UpdateEquipCondition ->
+  -- UpdateEquipItemInfo, which hangs the cursor on the focused row instance and shows its item) must read the real
+  -- row, else the cursor lands one row up while the focus frame stays (owner 2026-12-09). The title row has no item
+  -- to remove (retail: the refusal sound).
   function OnFunction(a1, a2)
     if a1 ~= T.FN_REMOVE or VRFW.equip_select.story() or T.row_index() < 0 then
       return T.prev_on_function(a1, a2)
@@ -248,8 +251,10 @@ do
       funcLuaCommand(T.SOUND, T.SOUND_REFUSED)
       return
     end
+    local answered = false
     local function focused_slot(nxt, cmd, layer, ...)
-      if layer == T.L_ROW then
+      if layer == T.L_ROW and not answered then
+        answered = true
         return slot
       end
       return nxt(cmd, layer, ...)

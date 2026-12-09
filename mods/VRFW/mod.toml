@@ -1,7 +1,7 @@
 id = "VRFW"
 # The framework's own name and description (the Mods screen and ModManager show them).
 name = "VRFW"
-version = "0.4.3"
+version = "0.4.4"
 vrfw = "0.4.0"
 description.en = "The Victory Road modding framework: it loads every mod, serves their files and data to the game and gives them one stable API (TOML, Lua and Rust). Every other mod needs it."
 description.es = "El framework de modding de Victory Road: carga cada mod, sirve sus archivos y datos al juego y les da una API estable (TOML, Lua y Rust). Todos los demás mods lo necesitan."
@@ -91,10 +91,11 @@ tables = ["Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen", "Passiv
 # ShareMember.*: the [[VRFW.Share.MemberInfo]] providers of a team file member's card, passives and look (CardSkinApply: the look an import puts back)
 # (Features/ShareFiles/MemberInfo), called by VRFW.share at each team export; CardHolders.*: the [[VRFW.CardHolder]]
 # providers of the players the team docks and the team loadouts hold (Features/CharacterBank/card_holders.toml), CardHolders.Held:
-# every provider's answer in one list (Scripts/card_holders.lua); TeamLoadout.WornSets / PlacingSet: what each member of the
+# every provider's answer in one list (Scripts/card_holders.lua); ItemSuccessors.Of: the item id a stored one stands for now
+# after the item migrations (Features/Inventory/Scripts/item_successors.lua); TeamLoadout.WornSets / PlacingSet: what each member of the
 # worn team plays and the set named for a placement, TeamLoadout.BuildGet: the text of one build of a card, TeamLoadout.Members:
 # the member handles of a team set, which the team looks list (lib/team_loadout/look_players) (Features/Docks/Scripts/team_loadout.lua).
-functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held", "TeamLoadout.WornSets", "TeamLoadout.PlacingSet", "TeamLoadout.BuildGet", "TeamLoadout.Members"]
+functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held", "ItemSuccessors.Of", "TeamLoadout.WornSets", "TeamLoadout.PlacingSet", "TeamLoadout.BuildGet", "TeamLoadout.Members"]
 
 [layout]
 script_folders = ["archetypes", "camera_drives", "community_links", "contact_maps", "data_compilers", "editor", "random_teams", "redeem_codes", "screen_art", "story_start", "talk_templates"]
@@ -215,15 +216,6 @@ category_advanced.pt = "Avançado"
 category_advanced.ja = "詳細設定"
 category_advanced.zh_hans = "高级"
 category_advanced.zh_hant = "進階"
-category_online.en = "Online and Discord"
-category_online.es = "Online y Discord"
-category_online.fr = "En ligne et Discord"
-category_online.de = "Online und Discord"
-category_online.it = "Online e Discord"
-category_online.pt = "Online e Discord"
-category_online.ja = "オンラインとDiscord"
-category_online.zh_hans = "在线与Discord"
-category_online.zh_hant = "線上與Discord"
 chara_filter_tab_shared.en = "More filters"
 chara_filter_tab_shared.es = "Más filtros"
 chara_filter_tab_shared.fr = "Plus de filtres"
@@ -1449,15 +1441,6 @@ cutin_speed_lines.pt = "Linhas de velocidade"
 cutin_speed_lines.ja = "カットインの集中線"
 cutin_speed_lines.zh_hans = "特写集中线"
 cutin_speed_lines.zh_hant = "特寫集中線"
-discord_presence.en = "Discord status"
-discord_presence.es = "Estado en Discord"
-discord_presence.fr = "Statut Discord"
-discord_presence.de = "Discord-Status"
-discord_presence.it = "Stato su Discord"
-discord_presence.pt = "Status no Discord"
-discord_presence.ja = "Discordステータス"
-discord_presence.zh_hans = "Discord 状态"
-discord_presence.zh_hant = "Discord 狀態"
 dep_missing.en = "Not installed"
 dep_missing.es = "No instalado"
 dep_missing.fr = "Non installé"

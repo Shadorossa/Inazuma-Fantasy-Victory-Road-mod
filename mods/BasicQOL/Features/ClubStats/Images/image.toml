@@ -177,3 +177,27 @@ id = "basicqol_club_stats_album_marked_bar"
 x = 800
 y = 712
 size = [32, 44]
+
+# the album row's count badge (owner 2026-12-09): a slanted plate half the card's height, the row plate's slant
+# (16.5 px over 44), framed like the game's own badges (owner 2026-12-09, «badgeedge2»): a dark frame 1 texel wide all
+# the way round, a light teal line 1.5 texels inside it (whole on any pixel grid: a 1 texel line broke up in game
+# and left only the corners), a dark teal fill and a dark drop 1 texel below; drawn at its shown size (24 units, one
+# texel per unit, never shrunk into steps), edges anti-aliased, clear texels in the frame colour (no light fringe when
+# filtered); three slices, each cut edge repeated 2 texels beside it so filtering at the cut adds no seam
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_club_stats_album_badge_l"
+x = 440
+y = 864
+size = [12, 24]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_club_stats_album_badge_m"
+x = 468
+y = 864
+size = [2, 24]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_club_stats_album_badge_r"
+x = 476
+y = 864
+size = [12, 24]

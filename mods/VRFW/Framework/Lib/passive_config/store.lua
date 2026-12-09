@@ -1,6 +1,7 @@
 --- Advanced: Library: the per-save-slot store of passive choices (document passive_config.json, docs/framework/passive-config.md).
---- A store is { version, slot, watermark, players = { [card id] = { param, player = { 5 ids }, staff = { 5 ids } } },
---- orphans }: `player` holds the choices of the player layout (a pitch, bench or reserve place), `staff` those of the
+--- A store is { version, slot, watermark, old_avatars, players = { [card id] = { param, player = { 5 ids }, staff = { 5 ids } } },
+--- orphans }: `old_avatars` lists the card ids of the personal avatars the save held when the watermark was set (an avatar has
+--- no get order, so the watermark alone cannot date him); `player` holds the choices of the player layout (a pitch, bench or reserve place), `staff` those of the
 --- staff layout (a coach or manager place); a layout with no choice is absent. The layout keys the choices, not the
 --- card's badge, so a role that follows the place never swaps them. A player with no choice left in either is removed.
 --- `orphans` keeps, as read, the version 1 players whose handle named no card at the migration (docs/framework/card-id.md).
@@ -33,7 +34,7 @@ end
 
 --- Advanced: An empty store of save slot `slot`.
 function M.new(slot)
-  return { version = M.VERSION, slot = slot, watermark = nil, players = {}, orphans = {} }
+  return { version = M.VERSION, slot = slot, watermark = nil, old_avatars = nil, players = {}, orphans = {} }
 end
 
 -- Version 1 (players by handle) -> 2 (players by card id); a player whose handle the slot no longer knows goes to
@@ -132,9 +133,22 @@ function M.reset(st, hdl)
   return had
 end
 
---- Advanced: True when a character obtained in `get_order` is older than the store's watermark (or none is set yet).
-function M.is_old(st, get_order)
-  return st.watermark == nil or get_order <= st.watermark
+--- Advanced: True when a character obtained in `get_order` (card id `key`) is older than the store's watermark (or none
+--- is set yet). A personal avatar (get order 0) is old when the save held him at the watermark (`old_avatars`).
+function M.is_old(st, get_order, key)
+  if st.watermark == nil then return true end
+  if get_order ~= 0 then return get_order <= st.watermark end
+  return st.old_avatars == nil or (key ~= nil and st.old_avatars[key] == true)
+end
+
+--- Advanced: The `old_avatars` set of `handles` (the personal avatars' handles): { [card id] = true }.
+function M.avatar_keys(handles)
+  local set = {}
+  for _, h in ipairs(handles) do
+    local key = M.key(h)
+    if key then set[key] = true end
+  end
+  return set
 end
 
 --- Advanced: The handles the configured characters hold now ({ [hdl] = true }; a card not in the bank is left out).
@@ -175,6 +189,12 @@ function M.from_doc(doc, slot)
   local st = M.new(slot)
   if type(doc.watermark) == "number" then st.watermark = doc.watermark end
   if type(doc.orphans) == "table" then st.orphans = doc.orphans end
+  if type(doc.old_avatars) == "table" then
+    st.old_avatars = {}
+    for _, key in ipairs(doc.old_avatars) do
+      if type(key) == "string" then st.old_avatars[key] = true end
+    end
+  end
   if doc.players ~= nil and type(doc.players) ~= "table" then return nil, "players: not an object" end
   for k, e in pairs(doc.players or {}) do
     if type(k) ~= "string" then return nil, "players." .. tostring(k) .. ": not { param, player, staff }" end
@@ -192,7 +212,13 @@ function M.to_doc(st)
   for k, e in pairs(st.players) do
     players[k] = { param = e.param, [M.PLAYER] = copy(e[M.PLAYER]), [M.STAFF] = copy(e[M.STAFF]) }
   end
-  return { version = M.VERSION, slot = st.slot, watermark = st.watermark, players = players, orphans = st.orphans }
+  local avatars = nil
+  if st.old_avatars ~= nil then
+    avatars = {}
+    for key in pairs(st.old_avatars) do avatars[#avatars + 1] = key end
+    table.sort(avatars)
+  end
+  return { version = M.VERSION, slot = st.slot, watermark = st.watermark, old_avatars = avatars, players = players, orphans = st.orphans }
 end
 
 local function same_slots(a, b)

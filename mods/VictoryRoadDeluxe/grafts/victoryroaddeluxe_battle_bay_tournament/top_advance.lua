@@ -470,8 +470,28 @@ function VictoryRoadDeluxe.battle_bay_tournament_turn(d)
   VictoryRoadDeluxe.battle_bay_tournament_draw(pages[k])
 end
 
+-- The rounds that have a name, counted from the final (VictoryRoadDeluxe.battle_bay_tournament_round_<n> texts).
+local NAMED_ROUNDS = 3
+
+-- Shows the next match's round on Discord: a knockout round by its name, else the matchday.
+local function ShowRoundOnDiscord()
+  local info = VictoryRoadDeluxe.battle_bay_tournament_info()
+  local round = tonumber(info.next_round) or 0
+  if info.next_stage == "ko" and round >= 1 and round <= NAMED_ROUNDS then
+    local ok, name = pcall(funcLuaCommand, VRFW.commands.VRFW_TEXT_GET, "VictoryRoadDeluxe.battle_bay_tournament_round_" .. round)
+    if ok and type(name) == "string" and name ~= "" then
+      VRFW.discord.status("battle_bay", "battle_bay_round", name)
+      return
+    end
+  end
+  if round >= 1 then
+    VRFW.discord.status("battle_bay", "battle_bay_matchday", round)
+  end
+end
+
 -- Starts the next match.
 function VictoryRoadDeluxe.battle_bay_tournament_play_next()
+  ShowRoundOnDiscord()
   -- Write the tournament's match into the campaign block (CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE).
   local prep = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.PREPARE)
   if type(prep) ~= "table" or not prep.ok then

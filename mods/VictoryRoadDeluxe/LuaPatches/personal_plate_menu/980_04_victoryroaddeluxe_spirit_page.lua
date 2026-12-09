@@ -326,6 +326,7 @@ end
   S.drawn = nil                                                  -- what the page shows now (S.draw_key), nil = nothing
   S.stale = false                                                -- a menu opened or closed since the last draw
   S.in_show = false
+  S.page_hidden = false                                          -- the plate's stats page is hidden (nothing drawn)
 
   local logger = nil
   function S.log(...)
@@ -543,7 +544,25 @@ end)()
     return value
   end
 
-  -- The halves of card `card` ({aura, mix, aura_need, mix_need}): the plate's member, a match member or the framework's skill set.
+  -- The halves of a saved player: the framework's skill set (its provider answers only the user's saved players).
+  local function SavedHalves(card)
+    local answered, aura, mix = VRFW.host.command(640242939, card)
+    if answered ~= true then
+      return nil
+    end
+    return {aura = VRFW.ids.unsigned(aura), mix = VRFW.ids.unsigned(mix)}
+  end
+
+  -- The halves of a player the user does not own (album, scout, a rival): the rows a recruit of him starts with.
+  local function DefaultHalves(card)
+    local answered, aura, mix = VRFW.host.command(3492488235, card)
+    if answered ~= true then
+      return nil
+    end
+    return {aura = VRFW.ids.unsigned(aura), mix = VRFW.ids.unsigned(mix)}
+  end
+
+  -- The halves of card `card` ({aura, mix, aura_need, mix_need}): the plate's member, a match member, a saved player or the rows he would start with.
   function Slots.of(card)
     if type(card) ~= "number" or card == 0 then
       return nil
@@ -555,13 +574,9 @@ end)()
         return WithLocked(card, {aura = VRFW.ids.unsigned(set.aura), mix = VRFW.ids.unsigned(set.mix)})
       end
     end
-    local value = MatchMemberHalves(card)
+    local value = MatchMemberHalves(card) or SavedHalves(card) or DefaultHalves(card)
     if value == nil then
-      local answered, aura, mix = VRFW.host.command(640242939, card)
-      if answered ~= true then
-        return nil
-      end
-      value = {aura = VRFW.ids.unsigned(aura), mix = VRFW.ids.unsigned(mix)}
+      return nil
     end
     return WithLocked(card, value)
   end
@@ -796,6 +811,13 @@ end)()
       return 0
     end
     local o = MoveRowOptions()
+    if fusion ~= nil then
+      -- the passed move at the level it keeps (the partner's, special move levels), not a list place it may not have
+      local _, grade = VRFW.host.command(390665716, chara, move)
+      if type(grade) == "number" and grade >= 0 then
+        o.grade = grade
+      end
+    end
     local okf, err
     if need > 0 then
       -- not learned yet: the list row's lock and its learn level, as the technique rows
@@ -1209,6 +1231,10 @@ end)()
 
   local function ShowInner(chara, retry)
     Listen()
+    if S.page_news_missing then
+      S.page_news_missing = false
+      S.log("no player page block in this screen: the page's layers do not follow a hidden stats page")
+    end
     S.hide_windows()
     S.attach(true)
     S.on = true
@@ -1242,7 +1268,7 @@ end)()
 
   -- Draws the page for card `chara` (never re-entered from a callback its own drawing fires).
   function S.show(chara, retry)
-    if S.page_type() == nil or not S.exists(L.status) or S.in_show then
+    if S.page_type() == nil or not S.exists(L.status) or S.in_show or S.page_hidden then
       return
     end
     S.in_show = true
@@ -1360,5 +1386,25 @@ end)()
   VRFW.host.on(S.STEM, "UpdatePageInfo", {id = "VictoryRoadDeluxe.spirit_page_draw", phase = "after", fn = function()
     S.hide()
   end})
+
+  -- The stats page hidden (V «Ocultar estadísticas», the bank's search) takes the page's layers with it: they are
+  -- separate layers on the page's attach rows, which a hidden page does not hide. Shown again, the page draws again.
+  local player_page = VictoryRoadDeluxe.player_page
+  if type(player_page) == "table" and type(player_page.on_page_shown) == "function" then
+    player_page.on_page_shown("VictoryRoadDeluxe.spirit_page", function(shown)
+      if not shown then
+        S.page_hidden = true
+        S.hide()
+      elseif S.page_hidden then
+        S.page_hidden = false
+        local chara = S.selected_chara(nil)
+        if S.shown_type ~= nil and S.shown_type == S.page_type() and chara ~= 0 then
+          S.show(chara)
+        end
+      end
+    end)
+  else
+    S.page_news_missing = true                -- logged at the first draw (no engine call at load)
+  end
 end)()
 -- ===== EVT victoryroaddeluxe_spirit_page plate END =====

@@ -1,0 +1,13 @@
+type = "VRFW.Menu.ThemeRule"
+# The archetype tag icons of the player's type tag (image.toml, victoryroaddeluxe_tag_*, packed into the game's page atlas
+# team11_01) for the framework's dark theme (merged into every theme with id "dark"). They keep their white in every
+# theme (owner 2026-12-09: an archetype icon is never darkened). Without this rule the theme classed each icon by its
+# pixels: a glyph with little cover stayed, a fuller one (noble, divine, guardian, ...) passed as a light plate
+# («surface») and took the dark card colour, almost invisible on the tag's dark band.
+schema = 1
+theme = "dark"
+
+[[VRFW.Menu.ThemeRuleSprite]]
+match = "victoryroaddeluxe_tag_*"
+class = "keep"
+file = "team11/team11_01/"

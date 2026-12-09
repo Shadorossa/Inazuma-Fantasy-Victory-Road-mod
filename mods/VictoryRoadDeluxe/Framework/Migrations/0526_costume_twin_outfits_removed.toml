@@ -1,0 +1,41 @@
+type = "VRFW.Framework.Migration"
+# Two outfits removed from the shop (owner 2026-12-09): Nikas's and Ivan Mercer's outfits are the same clothes as the
+# game's costume items «Conjunto con estilo» (cos_u110004) and «Conjunto activo» (cos_u110005). An owned copy becomes
+# that game costume item, in place (`item_id`; a worn copy keeps its handle, so the player keeps wearing it). The ids
+# are numbers of the id registry `item`, so each step reads its number there; `overflow` covers the outfits past the
+# game's 200 costume records.
+schema = 1
+number = 526
+id = "VictoryRoadDeluxe.costume_twin_outfits_removed"
+description = "Owned Nikas and Ivan Mercer outfits become the game costume items with the same clothes"
+phase = "game_save"
+
+# nikas_outfit: to cos_u110004, «Conjunto con estilo»: the same black jacket
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.nikas_outfit"
+from = "0x########"
+to = "cos_u110004"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# ivan_mercer_outfit: to cos_u110005, «Conjunto activo»: the same red track jacket
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.ivan_mercer_outfit"
+from = "0x########"
+to = "cos_u110005"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

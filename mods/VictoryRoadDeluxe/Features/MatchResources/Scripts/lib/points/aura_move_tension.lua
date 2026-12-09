@@ -1,6 +1,7 @@
--- The tension of an aura's own move while the PEG, SP and PE pools are all off (owner 2026-12-01): a keshin's (or its
--- armour's, or a totem's) move and the move a miximax gives pay the team's TENSION like any special move; the aura's
--- start keeps the game's hyper gauge and time. With any pool on, the pools pay these moves (Scripts/spirit_pools.lua).
+-- The tension of an aura's own move that no running pool pays (owner 2026-12-01, 2026-12-09): a keshin's (or its
+-- armour's) move while the PEG pool is off, a totem's move while the SP pool is off, and the move a miximax gives (no pool
+-- pays it) pay the team's TENSION like any special move; the aura's start keeps the game's hyper gauge and time. A move
+-- its pool pays is left to the pools (Scripts/spirit_pools.lua).
 --
 -- The game pays a pending action in `Duel.ProcessPending` (hook `match:action_commit`): with the no-cost flag nothing is
 -- paid; with the hyper gauge flag the cost goes to the hyper gauge; else a negative pending cost is looked up by the
@@ -13,6 +14,7 @@ local Auras = VRFW.auras
 local Memory = VRFW.memory
 local band, bnot = bit32.band, bit32.bnot
 local Route = require "lib/points/route"
+local Pools = require "lib/points/pools"
 
 local M = {}
 
@@ -73,8 +75,24 @@ local function aura_move_source(a, actor, skill)
   return nil
 end
 
--- `match:action_commit` pre with every pool off: an aura move the game would not pay from the tension pays its slot cost
--- there. `info` / `warn` are the caller's log lines.
+-- True when a running pool pays move `skill` of source `source` (aura_move_source) of the player at actor record `a`: a
+-- spirit's own move whose running aura has a pool (an armour's runs on its keshin's); a spirit move whose aura does not
+-- run on him (a group keshin's move) on the keshin pool. A miximax's moves have no pool.
+local function pool_pays(a, source, skill)
+  if source ~= "spirit" then return false end
+  for _, aura in ipairs({ a.SummonSkill or 0, a.MetaSkill or 0 }) do
+    if aura ~= 0 then
+      local pool_aura = Pools.is_armour(aura) and Auras.spirit(aura) or aura
+      if Route.own_moves({ aura = aura, pool_aura = pool_aura })[skill] then
+        return Pools.pool_aura_of(aura) ~= nil
+      end
+    end
+  end
+  return Pools.on(Pools.KESHIN)
+end
+
+-- `match:action_commit` pre, the pools started: an aura move the game would not pay from the tension and no running pool
+-- pays pays its slot cost there. `info` / `warn` are the caller's log lines.
 function M.commit(actor, info, warn)
   if actor == nil or not Memory.is_pointer(actor) then return end
   local a = Memory.read_struct(ACTOR, actor)
@@ -91,7 +109,7 @@ function M.commit(actor, info, warn)
       break
     end
   end
-  if skill == nil then return end
+  if skill == nil or pool_pays(a, source, skill) then return end
   local hex = VRFW.ids.hex_text
   local _, price = M.slot_cost(actor, skill)
   if price == nil or price <= 0 then
@@ -100,7 +118,7 @@ function M.commit(actor, info, warn)
     return
   end
   local wrote = write_actor(actor, "PendCost", price) and write_actor(actor, "PendFlags", band(flags, bnot(FLAG_HYPER_GAUGE + FLAG_NO_COST)))
-  info(string.format("actor %s: %s move %s, every pool off: %s; its tension %d %s (pending flags 0x%X, kind %d)", hex(a.Hdl),
+  info(string.format("actor %s: %s move %s, no pool pays it: %s; its tension %d %s (pending flags 0x%X, kind %d)", hex(a.Hdl),
     source, hex(skill), hyper and "the game sent it to the hyper gauge" or "the game charged nothing", price,
     wrote and "paid through the game's tension pay" or "NOT written", flags, kind))
 end

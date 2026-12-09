@@ -60,9 +60,19 @@ do
     return true
   end
 
+  -- The level move `move` has for `owner` (the special move levels' store; a miximax's passed move: the partner's), nil
+  -- while the levels are off: the plate draws that grade, not the one of a list the move may not be on.
+  local function stored_grade(owner, move)
+    local _, grade = VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_HISSATSU_USES@, owner, move)
+    if type(grade) == "number" and grade >= 0 then
+      return grade
+    end
+    return nil
+  end
+
   -- The panel's row: `move` owned by `owner` (the base when the owner's fill fails) and its gauge, in the PEG look when
-  -- `peg` is the Spirit's pool; no move: no row and no gauge at all.
-  local function card_move(move, owner, peg, team_info, open)
+  -- `peg` is the Spirit's pool; no move: no row and no gauge at all. `graded`: drawn at the owner's stored grade.
+  local function card_move(move, owner, peg, team_info, open, graded)
     local L = DETAIL.layers
     if move == 0 then
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, L.panel_row, 0, false)
@@ -70,9 +80,10 @@ do
       VRFW.ui_plates.move_plate.tension_off(L.panel, 0)
       return false
     end
-    local options = {page = L.panel, open = open}
+    local options = {page = L.panel, open = open, grade = graded and stored_grade(owner, move) or nil}
     local filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, owner, move, options)
     if not filled and owner ~= chara then
+      options.grade = graded and stored_grade(chara, move) or nil
       filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, chara, move, options)
     end
     if not filled then
@@ -148,7 +159,7 @@ do
       shown_move = has_move and aura_move or 0
       peg = Card.peg_info(move)
     end
-    local row = card_move(shown_move, owner, peg, team_info, open)
+    local row = card_move(shown_move, owner, peg, team_info, open, f ~= nil)
     pcall(Card.peg_pool, L.panel, peg)
     local pool = row and pool_gauge(peg, open)
     if not pool then

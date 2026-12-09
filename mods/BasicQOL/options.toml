@@ -1715,3 +1715,43 @@ matches_required_created_role = 0
 budget = 2000000
 memory_kb = 32768
 allow = []
+
+[config.discord_presence.menus]
+# Discord Rich Presence (VRFW docs/framework/discord-presence.md): the album screen, then its counts (owned / total)
+basicqol_album_menu = { slot = "activity", text = "album_open" }
+
+[config.discord_presence.text.en]
+album_open = "Looking at the album"
+album = "Album {1}/{2}"
+
+[config.discord_presence.text.es]
+album_open = "Mirando el álbum"
+album = "Álbum {1}/{2}"
+
+[config.discord_presence.text.fr]
+album_open = "Regarde l'album"
+album = "Album {1}/{2}"
+
+[config.discord_presence.text.de]
+album_open = "Schaut ins Album"
+album = "Album {1}/{2}"
+
+[config.discord_presence.text.it]
+album_open = "Guarda l'album"
+album = "Album {1}/{2}"
+
+[config.discord_presence.text.pt]
+album_open = "Vendo o álbum"
+album = "Álbum {1}/{2}"
+
+[config.discord_presence.text.ja]
+album_open = "アルバムを閲覧中"
+album = "アルバム {1}/{2}"
+
+[config.discord_presence.text.zh_hans]
+album_open = "查看图鉴中"
+album = "图鉴 {1}/{2}"
+
+[config.discord_presence.text.zh_hant]
+album_open = "查看圖鑑中"
+album = "圖鑑 {1}/{2}"

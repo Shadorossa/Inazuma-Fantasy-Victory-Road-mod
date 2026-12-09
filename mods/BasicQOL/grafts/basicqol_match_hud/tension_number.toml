@@ -1,0 +1,25 @@
+# The tension number graft data of the BasicQOL match HUD (tension_number.lua): layer, primitive and function names,
+# written into the Lua by graft.toml (op key `tables`; `{ crc = "<name>" }` is the CRC-32 of the name,
+# docs/internal/graft-compiler.md). The number layers are declared in mods/BasicQOL/Features/HudLayout/tension_number.toml.
+
+# The number primitive of the plate layout (soccer08_04.g4pkm) and its second number, the «MAX» value the game shows
+# when the kizuna plate is full (hidden in the copies).
+number = { crc = "num_kizuna01" }
+max_number = { crc = "num_kizuna02" }
+
+# The orange of the TENSION bar fill (soccer08_03 tension_bar01, mean of its opaque pixels 254, 167, 0), rgb 0..1.
+colour = [1.0, 0.655, 0.0]
+
+# Each side: the retail tension update that asks its team's points, the kizuna plate the number follows and the
+# number layer; `blind`: the side the game blinds (IsBlind: the rival's gauges online, rival_gauges.lua), where the
+# number shows only while the game shows the gauges.
+[[sides]]
+update = "UpdateTeamTpRate"
+kizuna = { crc = "soccer08_04_kizuna_power" }
+number_layer = { crc = "basicqol_tension_number" }
+
+[[sides]]
+update = "UpdateEnemyTeamTpRate"
+kizuna = { crc = "soccer08_04_kizuna_power_enemy" }
+number_layer = { crc = "basicqol_tension_number_enemy" }
+blind = true

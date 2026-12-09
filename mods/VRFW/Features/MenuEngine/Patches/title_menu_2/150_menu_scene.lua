@@ -93,7 +93,6 @@ local MS = {
   FRAME = 3295131811,        -- vrfw_ms_frame
   FRAME_QUAD = 36,           -- the quad's own size (px)
   FRAME_SPRITE_NODE = VRFW.name_ids.icon_new01,   -- icon_new01: the quad's sprite
-  FRAME_MESH = VRFW.name_ids._icon_new01,    -- _icon_new01: the quad's mesh (its colour)
   FRAME_ATLAS = 528860506,   -- #/menu/220_img/vrfw_plain/vrfw_plain.g4tx
   FRAME_SQUARE = 1334397707, -- vrfw_plain_square (white)
   FRAME_COLOUR = { 0.32, 0.72, 1.0 },   -- the game's light blue
@@ -102,7 +101,6 @@ local MS = {
   FLOOD_COLOUR = { 1.0, 0.96, 0.86 },   -- warm daylight
   SPRITE = 558735651,
   ROTATE = 3476640154,       -- (layer, x, y, z radians, instance)
-  PRIM_COLOR = VRFW.commands.SET_PRIM_COLOR,    -- (layer, instance, mesh, r, g, b)
   MAP_TAG = VRFW.commands.SET_MAP_TAG,
   DOOR_OPEN = VRFW.commands.DOOR_OPEN,
   DOOR_TYPE = VRFW.commands.GET_DOOR_TYPE,
@@ -694,7 +692,7 @@ local function MS_FrameDraw(outline, hidden)
     local sent = ms.frame_sent[k]
     if sent == nil then
       VRFW.host.menu_command(MS.SPRITE, MS.FRAME, MS.FRAME_ATLAS, MS.FRAME_SQUARE, MS.FRAME_SPRITE_NODE, 0, k)
-      VRFW.host.menu_command(MS.PRIM_COLOR, MS.FRAME, k, MS.FRAME_MESH, MS.FRAME_COLOUR[1], MS.FRAME_COLOUR[2], MS.FRAME_COLOUR[3])
+      VRFW.screen_kit.tint(MS.FRAME, k, MS.FRAME_COLOUR[1], MS.FRAME_COLOUR[2], MS.FRAME_COLOUR[3])
     end
     if sent == nil or sent[1] ~= ax or sent[2] ~= ay or sent[3] ~= bx or sent[4] ~= by then
       VRFW.host.menu_command(MS.SCALE, MS.FRAME, math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2) / MS.FRAME_QUAD, t / MS.FRAME_QUAD, 1, k)
@@ -987,7 +985,7 @@ local function MS_FloodFrame()
   if not VRFW.paint.shown(MS.FRAME, q) then
     VRFW.host.menu_command(MS.SPRITE, MS.FRAME, MS.FRAME_ATLAS, MS.FRAME_SQUARE, MS.FRAME_SPRITE_NODE, 0, q)
   end
-  VRFW.host.menu_command(MS.PRIM_COLOR, MS.FRAME, q, MS.FRAME_MESH, MS.FLOOD_COLOUR[1], MS.FLOOD_COLOUR[2], MS.FLOOD_COLOUR[3])
+  VRFW.screen_kit.tint(MS.FRAME, q, MS.FLOOD_COLOUR[1], MS.FLOOD_COLOUR[2], MS.FLOOD_COLOUR[3])
   VRFW.host.menu_command(MS.ROTATE, MS.FRAME, 0, 0, 0, q)
   VRFW.host.menu_command(MS.SCALE, MS.FRAME, math.max(fw, 1) / MS.FRAME_QUAD, math.max(fh, 1) / MS.FRAME_QUAD, 1, q)
   VRFW.host.menu_command(MS.POS, MS.FRAME, fx, -fy, 0, q)

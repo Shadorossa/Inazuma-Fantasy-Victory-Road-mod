@@ -60,11 +60,29 @@ if VRFW.key_hosts == nil then
     if news ~= nil and news == h.pressed then return end
     h.pressed = news
     run(h)
-    VRFW.menu_event.emit(K.EVENT, h.host)
+    local heard = VRFW.menu_event.emit(K.EVENT, h.host)
+    Log(h.host, "press", tostring(this_stem()), "entries here " .. #entries(h), "heard by " .. tostring(heard))
+  end
+
+  -- Takes the key's function in the screen's function handler `name` (before the screen's own code).
+  local function take_in(name)
+    VRFW.host.wrap(name, function(orig)
+      return function(a1, ...)
+        local h = K.by_function[a1]
+        if h ~= nil then
+          local ok, err = pcall(press, h)
+          if not ok then Log(h.host, "press failed", tostring(err)) end
+          return 1
+        end
+        return orig(a1, ...)
+      end
+    end, {id = "VRFW.key_hosts." .. name})
   end
 
   -- This VM's part, once at its OnInit: hear the presses other VMs take (when it has entries) and take the key's
-  -- function in its own OnFunction (before the screen's handler, which never knows it).
+  -- function in its own OnFunction, and in OnFunctionCommon on the screens that have one: the formation screens send
+  -- the CMD_FUNCTION rows of their formation layers there, never to OnFunction (the retail R3 row of
+  -- team02_01_attach_formation_frame / soccer11_01_formation_bg reaches OnFunctionCommon the same way).
   local function install_vm()
     if K.installed then return end
     K.installed = true
@@ -79,17 +97,10 @@ if VRFW.key_hosts == nil then
         if h ~= nil then run(h) end
       end)
     end
-    VRFW.host.wrap("OnFunction", function(orig)
-      return function(a1, ...)
-        local h = K.by_function[a1]
-        if h ~= nil then
-          local ok, err = pcall(press, h)
-          if not ok then Log(h.host, "press failed", tostring(err)) end
-          return 1
-        end
-        return orig(a1, ...)
-      end
-    end, {id = "VRFW.key_hosts"})
+    take_in("OnFunction")
+    if type(OnFunctionCommon) == "function" then
+      take_in("OnFunctionCommon")
+    end
   end
 
   --- VRFW.key_hosts.attach(host, key): the entries of extension point `host` run on a press of the key `key` =

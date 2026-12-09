@@ -2,6 +2,7 @@
     G.EQ_ICON = @crc:victoryroaddeluxe_item_card_icons@
     table.insert(G.HOST_LAYERS, G.EQ_ICON)
     G.icReady = {}
+    G.icLook = {}                                          -- layer:instance -> the look IconSlot last sent (LookKey)
     G.icRgb = {}                                           -- layer:instance:node -> the forced text colour (nil = none)
 
     -- The served theme's palette colour `key` as 0xRRGGBB, nil without a served theme.
@@ -28,14 +29,38 @@
     G.EQ_ICON_PRIMS = {@crc:num_equip01@, @crc:num_have01@}           -- the card's E / stock numbers
     local M_SLOT, M_ITEM = @crc:_win_item_base01@, @crc:_icon_item_dmy01@
 
-    -- Shows icon instance `k` at (x, y) as a text, a sprite, a position badge, a slot icon or an item icon.
+    -- One text for what IconSlot sends: the same text means the instance already wears that look.
+    local function LookKey(x, y, kind, value, worn, scale, prio)
+      local v = value
+      if type(value) == "table" then
+        local parts = {}
+        for i = 1, 4 do
+          parts[i] = tostring(value[i])
+        end
+        v = table.concat(parts, ",") .. "," .. tostring(value.text) .. "," .. tostring(value.style) .. ","
+          .. tostring(value.scale) .. "," .. tostring(value.rgb)
+      end
+      return string.format("%s|%.2f|%.2f|%s|%s|%s|%s", kind, x, y, tostring(v), tostring(worn), tostring(scale),
+        tostring(prio))
+    end
+
+    -- Shows icon instance `k` at (x, y) as a text, a sprite, a position badge, a slot icon or an item icon. A call with
+    -- the look the shown instance already wears sends nothing (every card redraw sent each instance's 15-20 commands
+    -- again, up to 1,000 in one frame: owner log 2026-12-09).
     local function IconSlot(k, x, y, kind, value, worn, scale)
       scale = scale or 1
       local L, S = G.EQ_ICON, IC.set_icons
+      local rk = ReadyKey(L, k)
       if not Ready(L, k) then
-        G.icReady[ReadyKey(L, k)] = nil
+        G.icReady[rk] = nil
+        G.icLook[rk] = nil
         return false
       end
+      local look = LookKey(x, y, kind, value, worn, scale, G.icPrioBase)
+      if G.icReady[rk] and G.icLook[rk] == look and Cmd(C.IS_VIS, L, k) == true then
+        return true
+      end
+      G.icLook[rk] = look
       if not G.icReady[ReadyKey(L, k)] then
         G.icReady[ReadyKey(L, k)] = true
         for _, m in ipairs(G.EQ_ICON_MESHES) do
@@ -128,6 +153,10 @@
         if a1 == G.EQ_ICON or a1 == G.EQ_DOTS or a1 == G.EQ_YPAGE then
           Cmd(C.VIS, a1, a2 or 0, false)
           G.icReady[ReadyKey(a1, a2 or 0)] = nil   -- a new instance (a group opened again): its meshes set up again
+          G.icLook[ReadyKey(a1, a2 or 0)] = nil
+        end
+        if a1 == IC.layer and (a2 or 0) == 0 then
+          G.icLaidOut = nil                         -- the card's nodes are back at the objbin's places (G.item_card)
         end
         return table.unpack(r, 1, r.n)
       end

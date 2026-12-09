@@ -21,6 +21,7 @@ VictoryRoadDeluxe.spirit_page = type(VictoryRoadDeluxe.spirit_page) == "table" a
   S.drawn = nil                                                  -- what the page shows now (S.draw_key), nil = nothing
   S.stale = false                                                -- a menu opened or closed since the last draw
   S.in_show = false
+  S.page_hidden = false                                          -- the plate's stats page is hidden (nothing drawn)
 
   local logger = nil
   function S.log(...)
@@ -201,6 +202,10 @@ end)()
 
   local function ShowInner(chara, retry)
     Listen()
+    if S.page_news_missing then
+      S.page_news_missing = false
+      S.log("no player page block in this screen: the page's layers do not follow a hidden stats page")
+    end
     S.hide_windows()
     S.attach(true)
     S.on = true
@@ -234,7 +239,7 @@ end)()
 
   -- Draws the page for card `chara` (never re-entered from a callback its own drawing fires).
   function S.show(chara, retry)
-    if S.page_type() == nil or not S.exists(L.status) or S.in_show then
+    if S.page_type() == nil or not S.exists(L.status) or S.in_show or S.page_hidden then
       return
     end
     S.in_show = true
@@ -352,4 +357,24 @@ end)()
   VRFW.host.on(S.STEM, "UpdatePageInfo", {id = "VictoryRoadDeluxe.spirit_page_draw", phase = "after", fn = function()
     S.hide()
   end})
+
+  -- The stats page hidden (V «Ocultar estadísticas», the bank's search) takes the page's layers with it: they are
+  -- separate layers on the page's attach rows, which a hidden page does not hide. Shown again, the page draws again.
+  local player_page = VictoryRoadDeluxe.player_page
+  if type(player_page) == "table" and type(player_page.on_page_shown) == "function" then
+    player_page.on_page_shown("VictoryRoadDeluxe.spirit_page", function(shown)
+      if not shown then
+        S.page_hidden = true
+        S.hide()
+      elseif S.page_hidden then
+        S.page_hidden = false
+        local chara = S.selected_chara(nil)
+        if S.shown_type ~= nil and S.shown_type == S.page_type() and chara ~= 0 then
+          S.show(chara)
+        end
+      end
+    end)
+  else
+    S.page_news_missing = true                -- logged at the first draw (no engine call at load)
+  end
 end)()

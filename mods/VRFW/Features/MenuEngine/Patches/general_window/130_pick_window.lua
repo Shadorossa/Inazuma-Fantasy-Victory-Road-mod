@@ -131,13 +131,9 @@ do
     return state.overlays[state.shown], state.shown_text, state.texts[state.shown]
   end
 
+  -- True while input `key` is down on a menu control, as a level (VRFW.key_repeat.held).
   local function held(key)
-    for _, control in ipairs(CONTROLS) do
-      if VRFW.host.command(VRFW.commands.CHECK_INPUT_CMD, control, key) == true then
-        return true
-      end
-    end
-    return false
+    return VRFW.key_repeat.held(key, CONTROLS)
   end
 
   -- Shows message `index`: the retail text change, then the text node written whole.

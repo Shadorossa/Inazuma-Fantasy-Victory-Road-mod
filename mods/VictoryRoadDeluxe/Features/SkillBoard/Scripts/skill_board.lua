@@ -4,6 +4,7 @@
 
 local Rules = require "lib/board_rules"
 local Uses = require "lib/club_uses"
+local Learnable = require "lib/miximax_learnable"
 
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.SkillBoard = VictoryRoadDeluxe.SkillBoard or {}
@@ -21,14 +22,15 @@ local ENTRY_VERSION = 2
 local ROW_DEFAULT_ENTRIES = 9
 local OTHER_ROW = { spirit = "mix", mix = "spirit" }
 
--- The default move of row `row` ("spirit" or "mix") of saved player `hdl` (card `card`): the first move of his learn
--- list's entries 1-9 the row accepts for him that his other row does not hold; 0 when none. The one rule of a recruit's
--- seed (seed_rows) and a row's reset (Board.Reset), so the two give the same move.
-local function row_default(row, hdl, card)
+-- The default move of row `row` ("spirit" or "mix") of player `hdl` (card `card`): the first move of his learn list's
+-- entries 1-9 the row accepts for him that his other row does not hold (`other`, as that row stores it; default: what
+-- it holds now); 0 when none. The one rule of a recruit's seed (seed_rows), a row's reset (Board.Reset) and the rows a
+-- player not in the club shows (Board.RowDefaults), so all give the same move.
+local function row_default(row, hdl, card, other)
   local Slots = Rules.slots()
   local list = Rules.learn_list(card, hdl)
   if not Slots or type(list) ~= "table" then return 0 end
-  local other = u32(Slots.Get(OTHER_ROW[row], hdl) or 0)
+  other = u32(other or Slots.Get(OTHER_ROW[row], hdl) or 0)
   for i = 1, math.min(ROW_DEFAULT_ENTRIES, #list) do
     local move = u32(list[i].move or 0)
     local stored = move ~= 0 and Slots.AcceptsFor(row, hdl, move) or nil
@@ -488,6 +490,23 @@ function Board.Reset(handle, slot)
   return Board.Place(hdl, slot, move)
 end
 
+--- CMND_VICTORYROADDELUXE_BOARD_ROW_DEFAULTS(handle) -> true, Spirit, Mix | false, reason: the Spirit and Mix rows any
+--- character with a record starts with, as the rows store them (a recruit's seed: row_default, the Mix row past the
+--- Spirit one), for the screens that show a player the user does not own (album, scout, rivals). Nothing is written.
+function Board.RowDefaults(handle)
+  local hdl = handle_arg(handle)
+  local card = player(hdl)
+  if not card then return false, "no_record" end
+  if not Rules.rules() then return false, "off" end
+  local Slots = Rules.slots()
+  if not Slots then return false, "no_slots" end
+  local spirit = row_default("spirit", hdl, card, 0)
+  spirit = spirit ~= 0 and u32(Slots.AcceptsFor("spirit", hdl, spirit) or 0) or 0
+  local mix = row_default("mix", hdl, card, spirit)
+  mix = mix ~= 0 and u32(Slots.AcceptsFor("mix", hdl, mix) or 0) or 0
+  return true, spirit, mix
+end
+
 --- The skill set provider of the framework (VRFW.skill_set.provide): the saved player's Spirit and Mix rows and his six
 --- board moves, nil for any other character. The Spirit and Mix rows live in the Spirit part's store, so they are
 --- answered whether or not the book holds an entry of his current card; without one, his six moves are the start his
@@ -521,8 +540,8 @@ function Board.Moves(handle)
   return current_moves(hdl, card, level)
 end
 
---- Board.Moves of every saved player of `handles`, in the same order, in one call (the miximax partner list reads a
---- whole bank at once): the cards, levels and entries come from one read of the saved players (Book:entries_of), never a
+--- Board.Moves of every saved player of `handles`, in the same order, in one call (Board.Teachers reads a whole bank at
+--- once): the cards, levels and entries come from one read of the saved players (Book:entries_of), never a
 --- record read per player, and the start moves of players without an entry are worked out once per card, level and
 --- board (they depend on nothing else), so a bank of thousands costs about one learn list read per player without one.
 function Board.MovesOf(handles)
@@ -546,6 +565,32 @@ function Board.MovesOf(handles)
         starts[key] = moves
       end
       out[i] = moves
+    end
+  end
+  return out
+end
+
+--- The cards of `handles` whose board moves (Board.MovesOf) hold one saved card `base` may learn by a miximax
+--- (lib/miximax_learnable: not on his board, not a real skill), in the order given: the Spirit part's miximax partner
+--- list asks it for a whole bank at once (VRFW.call_script), so the answer is the short list of ids, worked out here
+--- where the moves are, each distinct move tested once.
+function Board.Teachers(base, handles)
+  local who = Learnable.learner(Board.Moves(base))
+  local given = type(handles) == "table" and handles or {}
+  local lists = Board.MovesOf(given)
+  local can, out = {}, {}
+  for i, h in ipairs(given) do
+    for _, m in ipairs(lists[i]) do
+      local ok = can[m]
+      if ok == nil then
+        local move = u32(m)
+        ok = move ~= 0 and Learnable.refusal(who, move) == Learnable.ALLOWED
+        can[m] = ok
+      end
+      if ok then
+        out[#out + 1] = h
+        break
+      end
     end
   end
   return out

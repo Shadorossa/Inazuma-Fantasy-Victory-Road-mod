@@ -168,6 +168,21 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return VRFW.host.layer_exists(l)
   end
 
+  -- The pieces drawn on the stats page in this screen (another block's own layers: the Spirit page) by id: fn(shown) runs
+  -- when the page shows or hides (V «Ocultar estadísticas», the bank's search), so they hide and show with it.
+  G.page_watchers = G.page_watchers or {}
+  function G.on_page_shown(id, fn)
+    G.page_watchers[id] = fn
+  end
+  function G.page_shown_news(shown)
+    for id, fn in pairs(G.page_watchers) do
+      local ok, err = pcall(fn, shown)
+      if not ok then
+        Log("PlayerPage page watcher " .. tostring(id) .. " failed", tostring(err))
+      end
+    end
+  end
+
   -- Calls a per-frame or event piece by name.
   G.tryLogged, G.tryOff = G.tryLogged or {}, G.tryOff or {}
   function G.try(name, ...)
@@ -453,6 +468,13 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- page's open to its first page change they stay hidden with the game's own hide (the one every page change starts
   -- with); the page change shows what its page holds. A child layer the screen opens inside that window is hidden too.
   -- A page change that came between the page's setup and its open (G.pageFilled) leaves the open alone.
+  -- The hide runs once per batch of opens, not once per open (owner log 2026-12-09: ~700 commands a frame from
+  -- SetVisibleStatusBaseChildLayerAll and the move badges' follow under it, one sweep per opened layer). The engine
+  -- delivers the opens from one queue (CMenuController task phase 2: every menu's Step, whose layer machine queues the
+  -- setup / open messages, then the queue drain 0x54F720 -> OnSetupLayer / OnOpenLayer, opens queued by an open
+  -- included); phase 4 runs every menu's PostStep, before anything draws. So an open inside the wait only marks the
+  -- sweep due (G.unfilledDue), and G.unfilled_flush runs it first thing in PostStep, before any PostStep code; a page
+  -- change, the page's open end refill and the page's close run it first too, so the order hide-then-show is kept.
   -- A child's setup puts the layout's defaults back (template boxes, «Armadura» rows, tension bars), shown: hidden at
   -- its open it had still been drawn once (owner 2026-12-05: one frame of the raw panel on every screen with the page,
   -- after the open-time hides). So each child instance is hidden at its setup (G.hide_child_at_setup), before any
@@ -482,9 +504,17 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       SetVisibleStatusBaseChildLayerAll(false)
     end
   end
+  G.unfilledDue = false                   -- an open inside the wait asked for the hide (G.unfilled_flush)
+  function G.unfilled_flush()
+    if G.unfilledDue then
+      G.unfilledDue = false
+      G.hide_unfilled()
+    end
+  end
   -- A page change (fname with player a1 and page a2) showed and filled every open child; it is the one G.change_again
   -- runs again.
   function G.filled(fname, a1, a2)
+    pcall(G.unfilled_flush)               -- the opens' hide before the page change shows
     G.fillWait, G.pageFilled, G.refillDue = false, true, false
     G.lastChange = {fname = fname, a1 = a1, a2 = a2}
   end
@@ -505,7 +535,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       end
     end
     if G.fillWait then
-      G.hide_unfilled()
+      G.unfilledDue = true                -- hidden once after this batch of opens (G.unfilled_flush)
     elseif G.pageFilled and G.FILL_CHILDREN[layer] then
       Cmd(C.VIS, layer, inst or 0, false)
       G.refillDue = true
@@ -538,6 +568,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       return
     end
     G.pageOpening = false
+    pcall(G.unfilled_flush)
     if G.fillWait then
       if type(UpdatePersonalPlatePage) == "function" then
         UpdatePersonalPlatePage()
@@ -740,6 +771,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- The per-frame body runs after the screen's PostStep.
   function G.frame_wrap(orig)
     return function(...)
+      if G.unfilledDue then
+        pcall(G.unfilled_flush)                -- the opens of this frame are all in: one hide before any PostStep code
+      end
       local r = Pack(orig(...))
       G.frameSteps = (G.frameSteps or 0) + 1
       -- Applies to every host, the paged player page too.
@@ -786,7 +820,11 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           -- the banks hide their lineup under the shown page on this news instead of asking every frame
           VRFW.menu_event.emit("VictoryRoadDeluxe.plate_page_shown", shown == true)
         end
+        local turned = (shown == true) ~= (G.pageShown == true)
         G.pageShown, G.officeShown, G.layoutDue = shown, office, true
+        if turned then
+          G.page_shown_news(shown == true)
+        end
       end
       if G.H.pages and On() then
         G.try("refill_due_run")              -- children opened after the page's fill: shown and filled before the layout
@@ -994,6 +1032,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   PlayerPageWrap("OnCloseLayer", function(orig)
     return function(a1, ...)
+      if a1 == G.PAGE and G.unfilledDue then
+        pcall(G.unfilled_flush)               -- the hide its opens asked for, while the page is still open
+      end
       local r = Pack(orig(a1, ...))
       G.closingAsk = true                   -- a layer closed: the host may be closing (G.host_closing_now)
       if a1 == G.PAGE then

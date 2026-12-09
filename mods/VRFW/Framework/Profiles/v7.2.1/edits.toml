@@ -276,6 +276,78 @@ write = "EB 4E"
 doc = "jmp instead of je: the season category test never runs (every player passes it)"
 
 [[edit]]
+name = "Card.CharaFilterParamAdd.Clear.Wide"
+site = "Card.CharaFilterParamAdd.Clear"
+write = "45 31 D2"
+doc = "xor r10d, r10d: a 32-bit index"
+
+[[edit]]
+name = "Card.CharaFilterParamAdd.Read.Wide"
+site = "Card.CharaFilterParamAdd.Read"
+write = "44 89 D0 90"
+doc = "mov eax, r10d + nop"
+
+[[edit]]
+name = "Card.CharaFilterParamAdd.Step.Wide"
+site = "Card.CharaFilterParamAdd.Step"
+write = "41 FF C2 44 89 D0 90"
+doc = "inc r10d; mov eax, r10d + nop: the scan ends at any count"
+
+[[edit]]
+name = "Card.CharaFilterParamHas.Clear.Wide"
+site = "Card.CharaFilterParamHas.Clear"
+write = "31 C0"
+doc = "xor eax, eax: a 32-bit index"
+
+[[edit]]
+name = "Card.CharaFilterParamHas.Read.Wide"
+site = "Card.CharaFilterParamHas.Read"
+write = "89 C1 90"
+doc = "mov ecx, eax + nop"
+
+[[edit]]
+name = "Card.CharaFilterParamHas.Step.Wide"
+site = "Card.CharaFilterParamHas.Step"
+write = "FF C0 89 C1 90"
+doc = "inc eax; mov ecx, eax + nop: the scan ends at any count (the answers stay mov al, 1 / xor al, al)"
+
+[[edit]]
+name = "Card.CharaBankFilterList.Cap.Keep"
+site = "Card.CharaBankFilterList.Cap"
+write = "66 2E 0F 1F 84 00 00 00 00 00"
+doc = "nop (10 bytes): the room stays the one the Room stub wrote"
+
+[[edit]]
+name = "Card.CharaBankFilterTeamHas.Clear.Wide"
+site = "Card.CharaBankFilterTeamHas.Clear"
+write = "31 C9"
+doc = "xor ecx, ecx: a 32-bit index"
+
+[[edit]]
+name = "Card.CharaBankFilterTeamHas.Read.Wide"
+site = "Card.CharaBankFilterTeamHas.Read"
+write = "89 C8 90"
+doc = "mov eax, ecx + nop"
+
+[[edit]]
+name = "Card.CharaBankFilterTeamHas.Step.Wide"
+site = "Card.CharaBankFilterTeamHas.Step"
+write = "FF C1 89 C8 90"
+doc = "inc ecx; mov eax, ecx + nop: the scan ends at any count"
+
+[[edit]]
+name = "Card.CharaFilterList.ShownCap.Keep"
+site = "Card.CharaFilterList.ShownCap"
+write = "66 2E 0F 1F 84 00 00 00 00 00"
+doc = "nop (10 bytes): the shown-row room stays the one the Room stub wrote"
+
+[[edit]]
+name = "Card.CharaFilterList.RowsCap.Keep"
+site = "Card.CharaFilterList.RowsCap"
+write = "66 2E 0F 1F 84 00 00 00 00 00"
+doc = "nop (10 bytes): the (value, option) room stays the one the Room stub wrote"
+
+[[edit]]
 name = "Chronicle.SeasonRunningFlagRead.False"
 site = "Chronicle.SeasonRunningFlagRead"
 write = "31 D2 0F 1F 44 00 00"

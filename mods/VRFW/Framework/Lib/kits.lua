@@ -150,11 +150,11 @@ function M.of(card, team)
     if u then src = "roster" end
   end
   if u == nil then flags = 0 end
-  -- staff cards: the coach's / manager's own clothes (the costume the game looks up with that bit)
-  if p ~= nil and p[3] then
-    flags = 16
-  elseif p ~= nil and p[4] then
-    flags = 32
+  -- staff cards: the coach's / manager's own clothes, no team kit (uniform 0 with the coach / manager bit, as his face
+  -- icon draws a fixed role: docs/framework/card-look.md «Fixed roles»); a team kit with that bit dressed every coach
+  -- whose costume the game does not list for that kit in the generic staff tracksuit
+  if p ~= nil and (p[3] or p[4]) then
+    u, src, flags = nil, "own", p[3] and 16 or 32
   end
   CACHE[cache_key] = { u or 0, flags, src }
   return u or 0, flags, src

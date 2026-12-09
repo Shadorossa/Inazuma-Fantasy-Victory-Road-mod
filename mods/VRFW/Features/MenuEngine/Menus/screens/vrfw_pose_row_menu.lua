@@ -159,17 +159,25 @@ local function Int(v)
   return math.floor(v + 0.5)
 end
 
+local function Ask(text, opts)
+  funcLuaMenuCommand(C.MENU_ACTIVE, MENU, false)
+  local yes = VRFW.question.ask(text, opts)
+  funcLuaMenuCommand(C.MENU_ACTIVE, MENU, true)
+  return yes
+end
+
 --- Advanced: Namespace: mouse pointer tracker for menus; holds new().
 VRFW.pointer = VRFW.pointer or {}
---- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst), position, at, poll and reset.
+--- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst, point), position, at, poll, reset and use_stick.
 VRFW.pointer.new = VRFW.pointer.new or function()
   local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
-    news = nil, news_zones = nil}
+    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
   local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
   local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
   local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
   local function News()
     local news = VRFW.input_news
@@ -178,6 +186,11 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   local function M(cmd, ...)
     local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
     if ok then return a, b end
+    return nil
+  end
+  local function Ask(cmd, ...)
+    local ok, r = pcall(funcLuaCommand, cmd, ...)
+    if ok then return r end
     return nil
   end
   local function In(cmd, ctrl)
@@ -207,13 +220,31 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   function P.inst(layer, idx, hw, hh, id, edge)
     P.zones[#P.zones + 1] = {layer = layer, idx = idx, hw = hw, hh = hh, id = id, edge = edge}
   end
+  --- Adds a point zone (a node of a board drawn in perspective): the pointer takes the nearest point within `r` px.
+  function P.point(cx, cy, r, id, edge)
+    P.zones[#P.zones + 1] = {cx - r, cy - r, cx + r, cy + r, cx = cx, cy = cy, r = r, id = id, edge = edge}
+  end
   --- The pointer position: x, y, or nil when it is not available.
   function P.position()
     local x, y = M(POS)
     if type(x) == "number" and type(y) == "number" then return x, y end
     return nil
   end
-  --- The topmost zone under (x, y), or under the last pointer position; nil when there is none.
+  -- The point zone nearest to (x, y) within its radius, or nil.
+  local function NearestPoint(x, y)
+    local best, best_d = nil, nil
+    for _, z in ipairs(P.zones) do
+      if z.r ~= nil then
+        local d = (x - z.cx) ^ 2 + (y - z.cy) ^ 2
+        if d <= z.r * z.r and (best_d == nil or d < best_d) then
+          best, best_d = z, d
+        end
+      end
+    end
+    return best
+  end
+  --- The topmost zone under (x, y), or under the last pointer position; nil when there is none. A box or layer zone
+  --- wins over a point zone; among point zones the nearest point wins.
   function P.at(x, y)
     if x == nil then x, y = P.x, P.y end
     if x == nil then return nil end
@@ -224,11 +255,21 @@ VRFW.pointer.new = VRFW.pointer.new or function()
         if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx) <= z.hw and math.abs(-y - gy) <= z.hh then
           return z
         end
-      elseif x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then
+      elseif z.r == nil and x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then   -- point zones: NearestPoint
         return z
       end
     end
-    return nil
+    return NearestPoint(x, y)
+  end
+  --- Lets the right stick move the pointer: `speed` px a second at full tilt past the dead zone `dead` (0..1); the
+  --- pointer stays inside the box and point zones' bounds widened by `margin` px and starts at `from()` (x, y) or the last place.
+  --- nil turns it off. The stick is read in a frame with input news and then every frame while it is tilted.
+  function P.use_stick(speed, dead, margin, from)
+    if type(speed) ~= "number" or type(dead) ~= "number" then
+      P.stick, P.by_stick = nil, false
+      return
+    end
+    P.stick = {speed = speed, dead = dead, margin = margin or 0, from = from, moving = false}
   end
   -- (Enter / A with the pointer resting on empty space is a key Accept on the current selection)
   --- True when this press belongs to the pointer: a left click, or a click over a zone while the pointer is on.
@@ -241,18 +282,22 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   end
   --- Hands the cursor to the keys for this frame: pointer off, hover cleared, position remembered.
   function P.key_step()
-    P.on, P.hot, P.hot_zone = false, nil, nil
+    P.on, P.hot, P.hot_zone, P.by_stick = false, nil, nil, false
     local news = News()
     if news ~= nil and news == P.news then return end   -- the pointer has not moved since it was read
     P.news = news
     local x, y = P.position()
-    if x ~= nil then P.x, P.y = x, y end
+    if x ~= nil then P.x, P.y, P.rx, P.ry = x, y, x, y end
   end
   --- Clears the zones, the hover and the edge state, and remembers the pointer position.
   function P.reset()
     P.zones, P.on, P.hot, P.hot_zone, P.prev, P.edge_beat = {}, false, nil, nil, {}, nil
-    P.news, P.news_zones = nil, nil
+    P.news, P.news_zones, P.by_stick = nil, nil, false
     P.x, P.y = P.position()
+    P.rx, P.ry = P.x, P.y
+    if P.stick ~= nil then
+      P.stick.moving = false
+    end
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
@@ -270,6 +315,42 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       ev.edge = edge
     end
   end
+  -- The box and point zones' bounds widened by `margin`: where the stick pointer may go; nil when there is none.
+  local function Bounds(margin)
+    local b = nil
+    for _, z in ipairs(P.zones) do
+      if z.layer == nil then
+        b = b or {z[1], z[2], z[3], z[4]}
+        b[1], b[2], b[3], b[4] = math.min(b[1], z[1]), math.min(b[2], z[2]), math.max(b[3], z[3]), math.max(b[4], z[4])
+      end
+    end
+    if b ~= nil then
+      b[1], b[2], b[3], b[4] = b[1] - margin, b[2] - margin, b[3] + margin, b[4] + margin
+    end
+    return b
+  end
+  -- One frame of the right stick as a pointer (P.use_stick): moves P.x, P.y and marks ev.moved / ev.stick.
+  local function StickStep(ev)
+    local s = P.stick
+    local ax, ay = tonumber(Ask(VRFW.commands.ANALOG_VALUE, STICK_X)) or 0, tonumber(Ask(VRFW.commands.ANALOG_VALUE, STICK_Y)) or 0
+    local tilt = math.sqrt(ax * ax + ay * ay)
+    if tilt <= s.dead then
+      s.moving = false
+      return
+    end
+    s.moving = true
+    if not P.by_stick then
+      local fx, fy = nil, nil
+      if s.from ~= nil then fx, fy = s.from() end
+      P.x, P.y = fx or P.x, fy or P.y
+    end
+    local b = Bounds(s.margin)
+    if P.x == nil or b == nil then return end
+    local step = s.speed * (tonumber(Ask(VRFW.commands.FRAME_SECONDS)) or 0) * (tilt - s.dead) / ((1 - s.dead) * tilt)
+    P.x = math.max(b[1], math.min(b[3], P.x + ax * step))
+    P.y = math.max(b[2], math.min(b[4], P.y - ay * step))
+    P.on, P.by_stick, ev.moved, ev.stick = true, true, true, true
+  end
   -- A frame with no input news and the same zones: no key, click or move to read; the hover stays, an edge zone repeats.
   local function quiet()
     local ev = {changed = false, hot = P.hot}
@@ -280,7 +361,8 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   --- One frame of pointer input; answers this frame's event table. The keys and the pointer are read only in a frame with input news (VRFW.input_news) or new zones; a quiet frame answers the kept hover.
   function P.poll()
     local news = News()
-    if news ~= nil and news == P.news and P.news_zones == #P.zones then
+    local tilted = P.stick ~= nil and P.stick.moving
+    if news ~= nil and news == P.news and P.news_zones == #P.zones and not tilted then
       return quiet()
     end
     P.news, P.news_zones = news, #P.zones
@@ -288,13 +370,19 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     local x, y = P.position()
     if x ~= nil then
       local moved = M(MOVED) == true
-      if not moved and P.x ~= nil and (math.abs(x - P.x) > 1 or math.abs(y - P.y) > 1) then
+      if not moved and P.rx ~= nil and (math.abs(x - P.rx) > 1 or math.abs(y - P.ry) > 1) then
         moved = true
       end
-      P.x, P.y = x, y
+      P.rx, P.ry = x, y
       if moved then
+        P.x, P.y, P.by_stick = x, y, false   -- the mouse takes the pointer back from the stick
         P.on, ev.moved = true, true
+      elseif not P.by_stick then
+        P.x, P.y = x, y
       end
+    end
+    if P.stick ~= nil and not ev.moved then
+      StickStep(ev)
     end
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do
@@ -359,8 +447,14 @@ VRFW.keys = VRFW.keys or (function()
     CHECK_INPUT = 4265778440,    -- CMND_CHECK_INPUT_CMD (control, command) -> true while held
   }
   K.CONTROLS = {K.MENU_CTRL, K.MENU_CTRL_ANALOG}
-  --- True when input cmd is held; with ctrl, on that controller only.
+  --- True when input cmd is held; with ctrl, on that controller only. The game is asked only in a frame with input news (VRFW.input_news.down); a quiet frame answers the last read.
   function K.held(cmd, ctrl)
+    -- a screen's per-frame key read asked the game every frame (owner log 2026-12-09: ~330,000 checks of the player
+    -- page's arrow keys in two hours)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or K.CONTROLS)
+    end
     if ctrl ~= nil then
       local ok, r = pcall(funcLuaCommand, K.CHECK_INPUT, ctrl, cmd)
       return ok and r == true
@@ -397,7 +491,7 @@ local Kit, Ptr                  -- set in OnInit
 
 --- Advanced: Namespace: 3D character model preview helper for menus; holds new().
 VRFW.chara_model = VRFW.chara_model or {}
---- Advanced: Creates a character model preview (layer, opts: log, logs = its line cap, ...); answers a table with show(pid), show_chara(chara, motion[, pack, fallback, speed, hidden]), hide, conceal, reveal, release, ok, idle and step; `ready` is true once a show_chara model is built, posing and shown (or kept hidden).
+--- Advanced: Creates a character model preview (layer, opts: log, logs = its line cap, ...); answers a table with show(pid), show_chara(chara, motion[, pack, fallback, speed, hidden, kit, model]), hide, conceal, reveal, release, ok, idle and step; `ready` is true once a show_chara model is built, posing and shown (or kept hidden).
 VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   opts = opts or {}
   local M = {pid = nil, chara = nil, pend = nil, build = nil, hide_build = false, logs = 0, failed = false, ready = false,
@@ -452,7 +546,17 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
     end
     return 0
   end
-  local function Setup(chara, pid, motion, n, uniform, flags)
+  -- The instance's entry model (VRFW.commands.MODEL_SET): a form's model id (an armour on the player, from
+  -- CMND_VRFW_FORM_MODEL) set before the character, as retail's model script reads it; cleared again for the next build
+  -- that has none (the script keeps it).
+  local function Entry(model)
+    if model ~= 0 or M.entry then
+      MC(VRFW.commands.MODEL_SET, layer, 0, model)
+      M.entry = model ~= 0
+    end
+  end
+  local function Setup(chara, pid, motion, n, uniform, flags, model)
+    Entry(model or 0)
     MC(59611540, layer, 0, chara, M.SLOT)
     MC(186863317 --[[CMND_SET_SCN_CHARA_REGIST_TYPE]], layer, 0, 4, M.SLOT)
     MC(3290636356, layer, 0, uniform, motion, flags, M.SLOT)
@@ -497,14 +601,14 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
         Visible(false)
         return
       end
-      local ok, err = pcall(Setup, P.chara, P.pid, P.motion, P.body, P.uniform, P.flags)
+      local ok, err = pcall(Setup, P.chara, P.pid, P.motion, P.body, P.uniform, P.flags, P.model)
       Visible(false)
       P.built, P.n = true, 0
       M.build = {n = 0, seen = false, ok = 0, done = false}
       -- a new model plays at its clips' own speed: a speed set on the model before is not on this one
       M.sped = false
       M.pid, M.chara, M.clip, M.pack, M.speed = P.pid, P.chara, P.clip, P.pack, P.speed
-      M.uniform, M.flags = P.uniform, P.flags
+      M.uniform, M.flags, M.model = P.uniform, P.flags, P.model or 0
       Log("build", P.pid, P.chara, P.motion, string.format("uniform 0x%08X flags %d", P.uniform, P.flags), tostring(ok),
         tostring(err))
       return
@@ -619,6 +723,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   -- Hides the model and frees the slot.
   local function Free()
     Visible(false)
+    Entry(0)
     MC(59611540, layer, 0, 0, M.SLOT)
     -- Clears the slot's own model key.
     MC(2232914067 --[[CMND_CHARA_MODEL_CHANGE]], layer, 0, 0, 9, M.SLOT, M.KEY)
@@ -702,21 +807,24 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   --- Shows character id chara itself, for a model of its own (a spirit, a prop): no pose; motion = its stand clip or nil.
   --- pack: a motion pack path loaded onto the model before motion plays; fallback: the clip played when it does not load;
   --- speed: the speed its clips play at (nil = their own speed); hidden: built, posed and kept hidden (a preload; show it
-  --- with reveal()); kit: {uniform, flags} the player wears (SetupCharaModel's uniform and look flags; nil = uniform 0,
-  --- his default clothes).
-  function M.show_chara(chara, motion, pack, fallback, speed, hidden, kit)
+  --- with reveal()); kit: {uniform, flags[, hdl]} the player wears (SetupCharaModel's uniform and look flags; nil =
+  --- uniform 0, his default clothes; hdl = the saved player, whose worn outfit or card look wins: VRFW.worn_look); model: the entry model id the character is built on (a form's model, CMND_VRFW_FORM_MODEL;
+  --- nil or 0 = none).
+  function M.show_chara(chara, motion, pack, fallback, speed, hidden, kit, model)
     M.release_wanted = false
     if type(chara) ~= "number" or chara == 0 then
       M.hide()
       return
     end
     local uniform, flags = kit ~= nil and kit.uniform or 0, kit ~= nil and kit.flags or 0
+    if kit ~= nil and kit.hdl ~= nil then uniform = VRFW.worn_look(kit.hdl, uniform, flags) end
+    model = type(model) == "number" and model or 0
     local P = M.pend
-    if P ~= nil and P.pid == chara and P.uniform == uniform and P.flags == flags then
+    if P ~= nil and P.pid == chara and P.uniform == uniform and P.flags == flags and (P.model or 0) == model then
       P.hidden = hidden == true
       return
     end
-    if P == nil and M.pid == chara and M.uniform == uniform and M.flags == flags then
+    if P == nil and M.pid == chara and M.uniform == uniform and M.flags == flags and (M.model or 0) == model then
       if BuildDone() and M.ready then
         if hidden ~= true then
           Visible(true)
@@ -725,14 +833,14 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
         -- built but its clip not confirmed (a show cancelled mid-way): its clip plays again before it shows
         M.ready = false
         M.pend = {pid = chara, chara = M.chara, n = 0, built = true, hidden = hidden == true, uniform = uniform,
-          flags = flags}
+          flags = flags, model = model}
       end
       return
     end
     Visible(false)
     M.failed, M.ready = false, false   -- a new character gets its own build check
     M.pend = {pid = chara, chara = chara, motion = 1, body = -1, uniform = uniform, flags = flags, clip = motion,
-      pack = pack, fallback = fallback, speed = speed, n = 0, built = false, hidden = hidden == true}
+      pack = pack, fallback = fallback, speed = speed, n = 0, built = false, hidden = hidden == true, model = model}
     PendStep()
   end
   --- Hides the model without cancelling its show: a build under way goes on and ends hidden (ready for reveal()).

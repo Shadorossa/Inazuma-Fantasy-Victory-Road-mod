@@ -417,7 +417,9 @@ tension_count = 10
 # real-time beat, so the pace is the same at any frame rate (until 2026-12-07 a held key acted every frame: at 140 fps
 # the cursor and the points ran). The `value_keys` step a stat's value on a stat row on their own, faster beat (owner
 # 2026-12-08: the menus' 300 / 83 ms was slow for the points): the first repeat value_first_ms after the press, then
-# one every value_every_ms; held big_after_ms or more, a step is big_step points. Elsewhere they keep the cursor beat.
+# one every value_every_ms. The step grows the longer the key is held (owner 2026-12-09): each `value_steps` row gives
+# its `points` per beat from `after_ms` held on (rows in growing after_ms; the first row is the press). FUNC2's big
+# steps step at least big_step points. Elsewhere the value keys keep the cursor beat.
 # The mode waits at most open_wait frames for its gauges to open.
 [keys]
 open_wait = 30
@@ -425,7 +427,12 @@ repeating = ["up", "down", "left", "right", "mouse_left"]
 value_keys = ["left", "right", "mouse_left"]
 value_first_ms = 250
 value_every_ms = 50
-big_after_ms = 1000
+value_steps = [
+    { after_ms = 0, points = 1 },
+    { after_ms = 600, points = 5 },
+    { after_ms = 1500, points = 10 },
+    { after_ms = 3000, points = 25 },
+]
 big_step = 10
 back_glyph = 1582778933   # <CMD_BACK>
 back_text = 430212020      # the game's «Back»

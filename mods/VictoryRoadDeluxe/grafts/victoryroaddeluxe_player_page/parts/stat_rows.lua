@@ -138,8 +138,18 @@
   end
 
   -- `gain_h`: the gain quad's height (nil: the track's), centred on the track.
+  -- What bar_quads last sent per bar instance (dropped when the instance is set up again or draws segmented).
+  G.barLook = G.barLook or {}
   function G.bar_quads(k, r, r2, sx, sy, gain_h)
     local GG = G.GG
+    -- the same bar again sends nothing: every stats redraw sent each bar's ~20 commands again (owner log 2026-12-09)
+    local mark, R = G.row_mark(k)
+    local look = string.format("%.4f|%.4f|%.4f|%.4f|%s|%s|%s", r, r2, sx, sy, tostring(gain_h), tostring(mark),
+      tostring(mark ~= nil and R.margin or nil))
+    if G.barLook[k] == look then
+      return
+    end
+    G.barLook[k] = look
     for _, m in ipairs(GG.HIDE) do
       Cmd(C.MESH, G.BAR, m, false, k)
     end
@@ -154,7 +164,6 @@
     Cmd(C.NODE_POS, G.BAR, k, GG.GAIN_QUAD, 1, -(track_h - gain_h) / 2)
     Cmd(C.NODE_SCALE, G.BAR, k, GG.GAIN_QUAD, math.max(gain_w, GG.MIN_W), gain_h)
     Cmd(C.MESH, G.BAR, GG.GAIN_QUAD, r2 > r and gain_w >= GG.MIN_W, k)
-    local mark, R = G.row_mark(k)
     if mark ~= nil then
       local m, Q = R.margin or 0, G.GAUGE
       Cmd(C.NODE_POS, G.BAR, k, GG.GAIN_QUAD, 0, -m)
@@ -346,6 +355,7 @@
         BarNode(k, sx, sy)
         RowIcon(k, g)
         G.segmentSprite[k * 2], G.segmentSprite[k * 2 + 1] = nil, nil   -- the game's sprites again
+        G.barLook[k] = nil                                               -- set up again: its quads sent again
       end
       local col, row = math.floor(k / 4), k % 4
       Cmd(C.POS, G.BAR, G.ROW_X0[col] + Q.X, G.ROW_Y[row] + Q.H / 2, 0, k)
@@ -353,6 +363,7 @@
       local top = math.max((G.tops ~= nil and G.tops[g] or scale) + gain, 1)
       local v = G.vals[g] or 0
       if Segmented(k) then
+        G.barLook[k] = nil                                               -- segment_bar moves the same quads
         G.segment_bar(k, g, v, gain, top, sx, sy)
       else
         local r = math.max(0, math.min(1, v / top))

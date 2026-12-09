@@ -1,0 +1,75 @@
+type = "VRFW.Menu"
+# Match HUD move price: on each move row of the command menu, what using the move now costs, as a number left of its
+# tension squares (graft basicqol_match_hud, plate_cost.lua; docs/framework/move-price.md). One layer, one instance per
+# move row, hung on the row's _pos_base01 by a NullLayerIndexName attach row (row instance i carries instance i), like
+# the VRFW badge slots (mods/VRFW/Features/MenuEngine/Menus/MoveBadges/move_badge_slots.toml).
+# * Object: a copy of the row object without its attach, touch and pad blocks, on a copied layout where only the row's
+#   power number (num_at_cmd01) and its name text (_text_cmd_sp01, here the pool's short name) are left.
+# * Place (row units, y up, from the row's output joint): the squares' joint _pos_cmd_tp_cube01 stands at (-134, -37)
+#   and its five 20 x 20 squares span x -174 .. -94, so the squares' centre line is y -37 and their left end x -174.
+#   The number is right-aligned at its joint and its digits (40 high at scale 1, retail _num_at_cmd_dmy01) hang down
+#   from it: at half size its joint sits 10 above their centre line; its x here is only the start, the graft puts it
+#   `gap` left of the squares the game shows at each draw (Graft/basicqol_match_hud/plate_cost.toml). The name text
+#   box (retail 310 x 52 from its top-left) is drawn at half size, its left end left of a 3-digit number, centred on the same line.
+schema = 2
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
+from = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
+joint = "_num_at_cmd01"
+parent = "soccer08_10_output"
+translate = [-180.0, -27.0, 0.0]
+scale = [0.5, 0.5, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
+joint = "_text_cmd_sp01"
+parent = "soccer08_10_output"
+translate = [-250.0, -24.0, 0.0]
+scale = [155.0, 26.0, 1.0]
+
+# Every other group of the row is not drawn in the copy (size 0).
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
+joint = "_pos_base02"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
+joint = "_pos_cmd_base_sp_effect01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
+joint = "_pos_cmd_tp_cube01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "basicqol_plate_cost_row"
+from = "soccer08_10_focus_battle_skill_cmd"
+priority = 302
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting", "MenuVirtualPadComponent"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm" } },
+]
+
+# Row instance i carries instance i of the price layer on _pos_base01.
+[[VRFW.MenuObjectSet]]
+object = "soccer08_10_focus_battle_skill_cmd"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "basicqol_plate_cost" }] },
+]
+
+# In the row's layer group with the default flags (the screen opens and closes it with the rows); the graft shows an
+# instance only after the game has drawn its row.
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "basicqol_plate_cost", object = "basicqol_plate_cost_row", count = 6, align = [0, 0], scale = 1, after = "soccer08_10_cmd_act_skill_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_10_cmd_act_skill_cmd" }, { group = "soccer_battle_command_action_menu", after = "soccer08_10_cmd_act_skill_cmd" }] }

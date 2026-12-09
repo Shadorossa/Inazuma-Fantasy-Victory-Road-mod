@@ -1,0 +1,137 @@
+type = "VRFW.Team"
+read_order = "Chronicle"
+schema = 3
+
+# Las Víboras Nocturnas of Chronicle's «Cadena del Abuelo» (chain cs_grandfather, tile m15): the Chrono Stone miximax of
+# their players in the Mix slot (owner 2026-12-09). In Chrono Stone's own Grandfather route (scr_br_0015, btl2504)
+# every player has a miximax with another player; the game has a command for only one of those pairs:
+# Destra × Zanark Avalonic. Every player already plays his Chrono Stone keshin (retail loadouts, learn level 1).
+[[edit]]
+id = "tm_cro_legend_GO2_09"  # Víboras Nocturnas / The Night Vipers
+
+[[edit.member]]
+slot = 8
+patch = true
+moves = { whs01470 = 1, whs01620 = 1, who00990 = 1, whs01680 = 1 }  # Doomsword Slash, Entropic Arrows, Bungee Ball Burst, Zero Magnum
+aura = "wks00800"  # Evera
+mix = "wmm_zanark_avalonic"  # Mix with Zanark Avalonic (Content/Techniques/Hypertechniques/Spirit/Hissatsu/zanark_miximax.toml)
+
+[[edit.member]]
+slot = 0  # Dvalin
+patch = true
+moves = { whk00410 = 1, whs00650 = 1, whk00840 = 1, whk00900 = 1, wkk00940 = 1 }  # Wormhole, Gungnir, Shot Stopper, Gravity Point, Arges
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c05021010"  # Norimaru Gazen
+mix_moves = ["whk00800"]  # Shadow Catch
+
+[[edit.member]]
+slot = 1  # Jeff Iron
+patch = true
+moves = { whs01510 = 1, who00670 = 1, whs00790 = 1, who01000 = 1, wkd00890 = 1 }  # Bouncing Bomb, Pyrokinetic, Atomic Flare, Plasma Cut, Zhuque
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04014510"  # Dave Dreem
+mix_moves = ["who00810"]  # Dance on Air
+
+[[edit.member]]
+slot = 2  # Dracon Yale
+patch = true
+moves = { whd00750 = 1, who00790 = 1, whs00990 = 1, whd01100 = 1, wkd00320 = 1 }  # Whirlpool, Criss-Cross, The Typhoon, Okehazama Ravine, Dragoon
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c05021830"  # Ayt Bee
+mix_moves = ["whd01110", "who00680"]  # Acrobotics, Log Roll
+
+[[edit.member]]
+slot = 3  # Venom Braggard
+patch = true
+moves = { whd01040 = 1, who00430 = 1, whd00730 = 1, whd01020 = 1, wad00672 = 1 }  # Asterocks, Southern Cross, Hunter's Net, Jungle Jam, wad00672
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04012850"  # Sylvia Lagus
+mix_moves = ["whd00500"]  # Whirlwind Force
+
+[[edit.member]]
+slot = 4  # Rhys Semanrime
+patch = true
+moves = { whd00810 = 1, whk00020 = 1, whs00510 = 1, whd01080 = 1, wkd00420 = 1 }  # Pancake Defence, Power Shield, Meteor Blade, Overnight Fortress, Berserker
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04014670"  # Boo Fonte
+mix_moves = ["who00040", "whd01080"]  # Illusory Ball, Overnight Fortress
+
+[[edit.member]]
+slot = 5  # Zaphod Riker
+patch = true
+moves = { who00700 = 1, whd00020 = 1, who00670 = 1, who00080 = 1, was00120 = 1 }  # Grand Slam, Killer Slide, Pyrokinetic, Zigzag Spark, was00120
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04014490"  # Rick Whited
+mix_moves = ["who00040"]  # Illusory Ball
+
+[[edit.member]]
+slot = 6  # Giulio Acuto
+patch = true
+moves = { who00040 = 1, whs01580 = 1, whd00780 = 1, whs01310 = 1, wko00150 = 1 }  # Illusory Ball, Doom Dive Drive, Cyclone Sprint, Emperor Penguin X, Phantasma
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04003250"  # Federigo Cinco
+mix_moves = ["who00730", "whd01100"]  # Hey Presto, Okehazama Ravine
+
+[[edit.member]]
+slot = 7  # Caesar Lionheart
+patch = true
+moves = { whd00800 = 1, who00170 = 1, who00930 = 1, whs01630 = 1, wko00680 = 1 }  # Killer Whale, Mole Fake, Heart Beat, Brimstone Rain, Lycaon
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04003290"  # Fivier Saviola
+mix_moves = ["whs01630"]  # Brimstone Rain
+
+[[edit.member]]
+slot = 9  # Bash Lancer
+patch = true
+moves = { whs01400 = 1, who00960 = 1, whs02020 = 1, who01040 = 1, wks00280 = 1 }  # Doom Spear, Guided Collide, Dimensional Deluge, Format Disk, Black Butcher
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c05023500"  # Wolfram Vulpeen
+mix_moves = ["whs02290", "who01040"]  # Werewolf Howl, Format Disk
+
+[[edit.member]]
+slot = 10  # Mystral Callous
+patch = true
+moves = { whs01470 = 1, whs01580 = 1, whs01620 = 1, whs01980 = 1, wks00450 = 1 }  # Doomsword Slash, Doom Dive Drive, Entropic Arrows, Fission and Fusion, Neptune
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04011410"  # Hilda Brunner
+mix_moves = ["whs01980"]  # Fission and Fusion
+
+[[edit.member]]
+slot = 11  # Nero Night
+patch = true
+moves = { whk00890 = 1, whk01030 = 1, whk01050 = 1, whk01110 = 1, wkk00500 = 1 }  # Bridge to Nowhere, Gyro-Blocker, Fist Beam, Crescent Cross, Koro-Koro-Gon
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c05021920"  # Jay Yuu
+mix_moves = ["whk01050", "whk01110"]  # Fist Beam, Crescent Cross
+
+[[edit.member]]
+slot = 12  # Nate Gobby
+patch = true
+moves = { whd00890 = 1, whs01470 = 1, whs00500 = 1, who00960 = 1, wkd00210 = 1 }  # Great Wall, Doomsword Slash, Astro Break, Guided Collide, White Rook
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c05023230"  # Djung Hamstah
+mix_moves = ["whd01140", "who00960"]  # Particle Accelerator, Guided Collide
+
+[[edit.member]]
+slot = 13  # Dirk Point
+patch = true
+moves = { whs00500 = 1, who00780 = 1, who00740 = 1, whd00020 = 1, wko00480 = 1 }  # Astro Break, Blast Mine, Easy Breezy, Killer Slide, Tachyon
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04000860"  # Zaphod Riker
+mix_moves = ["who00080", "whd00020"]  # Zigzag Spark, Killer Slide
+
+[[edit.member]]
+slot = 14  # Reggie Alldark
+patch = true
+moves = { whd00720 = 1, who00930 = 1, who00170 = 1, whd00820 = 1, wko00470 = 1 }  # Mystifying Mist, Heart Beat, Mole Fake, Slice and Dice, Sirena
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04001490"  # Dakkar Nemo
+mix_moves = ["who00790", "whs00990"]  # Criss-Cross, The Typhoon
+
+[[edit.member]]
+slot = 15  # Sophie Spencer
+patch = true
+moves = { whs00650 = 1, whs01980 = 1, whs02060 = 1, whs01590 = 1, wks00020 = 1 }  # Gungnir, Fission and Fusion, Cupid's Arrow, Will-o'-the-Wisp Shot, Lancelot
+mix = "wmm_evt"  # free miximax, its Chrono Stone pair
+mix_partner = "c04013880"  # Ruff Weedon
+mix_moves = ["whs01590"]  # Will-o'-the-Wisp Shot

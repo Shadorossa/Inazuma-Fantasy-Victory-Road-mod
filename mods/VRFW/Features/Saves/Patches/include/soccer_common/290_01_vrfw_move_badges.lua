@@ -247,14 +247,13 @@ function VRFW.move_badges.sync_own_slot(slot, inst)
 end
 
 -- The paint of a badge slot instance (VRFW.paint): runs at every setup of a slot instance (the setup puts the layout's
--- sprite-less quad in) and when a row fill changes its claim. The claimed sprite, scale and priority go on it, then its
+-- sprite-less quad in) and when a row fill changes its claim. The claimed sprite and priority go on it, then its
 -- visibility; an unclaimed instance hides.
 function VRFW.move_badges.paint_slot(slot, inst)
   local row = VRFW.move_badges.row_of(slot)
   if row == nil then
     return
   end
-  VRFW.move_badges.scale_slot(slot, inst, row)
   local claim = VRFW.move_badges.get(VRFW.move_badges.slotted, slot, inst)
   if claim ~= nil then
     funcLuaMenuCommand(VRFW.move_badges.SPRITE_CMD, slot, VRFW.move_badges.ICON_TEX, claim.sprite, VRFW.move_badges.SUB_PH, 0, inst)
@@ -369,20 +368,16 @@ function VRFW.move_badges.set_row_scale(row, inst, x, y)
 end
 
 --- Sets the scale of list row instance (row, inst), a row a list view places at its locators (the move list of
---- ability_list_menu), on its root joint `node`, and the same scale on the root joint of each of its badge slots
---- (SHIFT_JOINT, the joint the slot's quad hangs on): row and slots scale about the same point, the row's _pos_base01,
---- so the badges keep their place in the row at any scale. Never the row instance's layer scale: with it the list
---- rows' badges stayed where they were drawn instead of riding their rows through the list's scroll and tab changes
---- (owner 2026-12-07, after VictoryRoadDeluxe's narrow list moved from the root joint to the layer scale on
---- 2026-12-06), and a root joint scale reaches no attached layer (its slots stayed at the retail size, 2026-12-06), so
---- the slots get theirs. Kept per row instance and sent again at every setup of the row or of a slot instance (the
---- setup puts the layout's scale back).
+--- ability_list_menu), on its root joint `node`. Its badge slots take it with no command of their own: the attach on the
+--- row's _pos_base01 carries the root joint's scale like the layer scale (set_row_scale), so the slots ride the row at
+--- the row's size and place. Scaling the slots' root joints too (2026-12-07 to 2026-12-09) drew the badges at the scale
+--- squared, 0.44 on the 0.66 narrow list, over the names' last letters (owner capture 2026-12-09). Never the row
+--- instance's layer scale: with it the list rows' badges stayed where they were drawn instead of riding their rows
+--- through the list's scroll and tab changes (owner 2026-12-07). Kept per row instance and sent again at every setup of
+--- the row (the setup puts the layout's scale back).
 function VRFW.move_badges.set_list_row_scale(row, inst, node, s)
   VRFW.move_badges.put(VRFW.move_badges.joint_scales, row, inst, {node = node, scale = s})
   VRFW.move_badges.paint_row_scale(row, inst)
-  for _, slot in ipairs(VRFW.move_badges.slots(row)) do
-    VRFW.move_badges.scale_slot(slot, inst, row)
-  end
 end
 
 -- Sends the root joint scale of list row instance (row, inst), if set_list_row_scale gave it one.
@@ -390,14 +385,6 @@ function VRFW.move_badges.paint_row_scale(row, inst)
   local held = VRFW.move_badges.get(VRFW.move_badges.joint_scales, row, inst)
   if held ~= nil then
     funcLuaMenuCommand(VRFW.commands.NODE_SIZE, row, inst, held.node, held.scale, held.scale)
-  end
-end
-
--- Gives slot instance (slot, inst) the root joint scale of its list row instance, if set_list_row_scale gave it one.
-function VRFW.move_badges.scale_slot(slot, inst, row)
-  local held = VRFW.move_badges.get(VRFW.move_badges.joint_scales, row, inst)
-  if held ~= nil and VRFW.paint.ready(slot, inst) then
-    funcLuaMenuCommand(VRFW.commands.NODE_SIZE, slot, inst, VRFW.move_badges.SHIFT_JOINT, held.scale, held.scale)
   end
 end
 

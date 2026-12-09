@@ -585,10 +585,13 @@ S5 = { at = 0xBC, type = "u32" }
 UnitHdl = { at = 0x368, type = "u32" }
 
 [struct.TeamConfig]
-size = 0x78
+size = 0xD8
 [struct.TeamConfig.fields]
 MemberCount = { at = 0x70, type = "i32" }
 Members = { at = 0x68, type = "ptr" }
+# The tactic id list the records' tactics slices index (u32 ids) and its count (TeamBuild 0xEA5A90).
+TacticCount = { at = 0xD0, type = "i32" }
+Tactics = { at = 0xC8, type = "ptr" }
 
 [struct.TeamSet]
 size = 0x874
@@ -645,13 +648,21 @@ Number = { at = 0xC, type = "u16" }
 Position = { at = 0xE, type = "u8" }
 
 [struct.TeamRecord]
-size = 0x30
+size = 0x50
 [struct.TeamRecord.fields]
+# The team's level (TeamBuild: a member's level = this + his row's level offset, at most 99) and its AI step.
+Level = { at = 0x4, type = "u16" }
+AiStep = { at = 0x6, type = "u8" }
+# The name text id (resolved to the team name at the match's team set build).
+Name = { at = 0x14, type = "u32" }
 Formation = { at = 0x18, type = "u32" }
 Uniform = { at = 0x1C, type = "u32" }
 Emblem = { at = 0x20, type = "u32" }
 Count = { at = 0x2C, type = "u32" }
 First = { at = 0x28, type = "u32" }
+# The team's tactics slice in the team table's tactic id list (TeamBuild reads at most four).
+TacticsFirst = { at = 0x38, type = "u32" }
+TacticsCount = { at = 0x3C, type = "u32" }
 
 # A character's data (VRFW.character.record(handle).addr, the record + 8): the skill board and the role medal.
 [struct.CharaData]
@@ -700,6 +711,9 @@ Beans = { at = 0x90, type = "i32" }
 Bonus1 = { at = 0x30, type = "i32" }
 Bonus2 = { at = 0x50, type = "i32" }
 Bonus3 = { at = 0x70, type = "i32" }
+# HumanGetLevel (0xD8A5C0) caps the record's own level with this u16 when it is not 0 (written by the capped team
+# copies 0xD60EA0 / 0xEA6C85, the save load and two handle setters; read from no card data).
+LevelCap = { at = 0x12E, type = "u16" }
 
 # An inventory record (Board.InvRecord(items, inventory handle)): the item, its stock and the copies equipped.
 [struct.InventoryRecord]

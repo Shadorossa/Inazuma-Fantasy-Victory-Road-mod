@@ -43,6 +43,8 @@ if VRFW.image_spill == nil then
     own_pinned = 0,             -- of those, the ones the framework took its reference on
     own_pinned_reported = 0,
     own_copies_reported = 0,
+    ATLAS_CHECK = VRFW.commands.VRFW_SPRITE_ATLAS_CHECK,   -- CMND_VRFW_SPRITE_ATLAS_CHECK(crc, menu, sprite): tells a served atlas no menu loaded
+    atlas_checked = {},         -- atlas crc -> true once a failed sprite call on it was asked about
   }
   --- Internal: State of the image spill: moves menu image atlases to a second holder when the first is full.
   VRFW.image_spill = S
@@ -343,6 +345,20 @@ if VRFW.image_spill == nil then
     end
   end
 
+  -- A sprite call that answered false on an atlas a mod serves and no menu loaded is told by the framework, once per
+  -- atlas and menu (CMND_VRFW_SPRITE_ATLAS_CHECK): such a quad keeps its object's own sprite and nothing else says so.
+  -- Only failed calls ask, once per atlas and VM.
+  local function check_atlas(tex, spr, ok, ...)
+    if ok == false and tex ~= nil then
+      local id = type(tex) == "string" and VRFW.crc32(tex) or unsigned(tex)
+      if type(id) == "number" and not S.atlas_checked[id] then
+        S.atlas_checked[id] = true
+        pcall(funcLuaCommand, S.ATLAS_CHECK, id, tostring(_ENV.__menuObjName or "?"), tostring(spr))
+      end
+    end
+    return ok, ...
+  end
+
   local function make(real)
     local function load_game_atlas(path, ...)
       if S.atlases == nil then read_atlases() end
@@ -396,6 +412,7 @@ if VRFW.image_spill == nil then
             end
           end
         end
+        return check_atlas(tex, spr, real(...))
       elseif cmd == S.VISIBLE then
         return set_visible(real, ...)
       elseif cmd == S.LOAD_TEX then

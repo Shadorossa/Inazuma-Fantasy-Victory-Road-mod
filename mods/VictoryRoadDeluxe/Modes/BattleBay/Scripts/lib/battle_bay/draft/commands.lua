@@ -36,6 +36,7 @@ local filter_step = Shared.filter_step
 local filtered_players = Shared.filtered_players
 local slots_feasible = Shared.slots_feasible
 local formation_slots = Shared.formation_slots
+local pool_formations = Shared.pool_formations
 local pool_fillable = Shared.pool_fillable
 local new_moves = Shared.new_moves
 
@@ -390,14 +391,7 @@ function VictoryRoadDeluxe.BattleBayDraftFormations(start)
   local current = (r.draft and r.draft.formation) or r.pool.formation
   if not (r.draft and r.draft.fm_offer) and r.pool.players ~= (r.src.base or r.src.all) then
     -- a filtered pool offers the formations it can fill (once: the draft keeps its offer)
-    local can = {}
-    for _, id in ipairs(list) do
-      local slots = formation_slots(id)
-      if slots and slots_feasible(slots, r.pool.players, {}) then
-        can[#can + 1] = id
-      end
-    end
-    list = can
+    list = pool_formations(list, r.pool.players)
   end
   list = formation_offer(r.draft, list)
   local out = { true, #list, current }

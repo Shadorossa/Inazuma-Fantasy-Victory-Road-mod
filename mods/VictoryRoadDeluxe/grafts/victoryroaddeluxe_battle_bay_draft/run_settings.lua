@@ -418,6 +418,9 @@ function VictoryRoadDeluxe.battle_bay_run_settings_draw_button(i)
     funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, S.BUTTON, node, VRFW.host.text(text_id), i)
   end
   funcLuaMenuCommand(@crc:CMND_PLAY_ANIME_TYPE@, S.BUTTON, i, S.FOCUS_ANIME, 2, S.FOCUS_STYLE)
+  -- The layer opens with its cursor trace on and never takes the pad focus (FUNC3 or a click opens it), so the
+  -- trace goes off here: else the menu cursor parks on the button whatever holds the focus.
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, S.BUTTON, i, S.CURSOR, false)
 end
 
 -- Shows or hides the top bar button (hidden while the Draft or the squad viewer is up).
@@ -433,10 +436,18 @@ if VRFW.footer_prompts ~= nil then
     icon = VRFW.menu_keys.GLYPH_FUNC3,
     command = @crc:CMD_FUNC3@,
     order = 90,
+    mouse = false,   -- the mouse clicks the button on the top bar itself
     when = function()
       local roster = VictoryRoadDeluxe.battle_bay_roster
       return VictoryRoadDeluxe.battle_bay_run_settings_free() and (roster == nil or roster.guide_on == true)
     end,
+  })
+  -- The mouse row of the team pick drops the game's Accept too: a click on a crest picks it. In mouse mode the row's
+  -- buttons are wider and the right-aligned row grew over the screen's own line (docs/framework/footer-prompts.md §6.5).
+  VRFW.footer_prompts.mouse_skip({
+    name = "VictoryRoadDeluxe.battle_bay_team_pick_accept",
+    menu = "enjoy_team_select_menu_campaign",
+    icon = VRFW.menu_keys.GLYPH_ENTER,
   })
 end
 

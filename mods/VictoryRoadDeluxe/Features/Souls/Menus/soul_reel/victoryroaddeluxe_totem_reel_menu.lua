@@ -21,7 +21,7 @@ local MENU = "victoryroaddeluxe_totem_reel_menu"
 local LOG_TAG = "victoryroaddeluxe totem reel"
 -- The screen's layers and their pieces.
 local LAYER_NAME = { QUAD = "victoryroaddeluxe_totem_reel_quad", TEXT = "victoryroaddeluxe_totem_reel_text" }
-local QUAD = { SLOT = "icon_new01", MESH = "_icon_new01", SIDE = 36 }   -- cmn01_10: the quad's sprite slot, mesh, side
+local QUAD = { SLOT = "icon_new01", SIDE = 36 }   -- cmn01_10: the quad's sprite slot, side
 local TXT = { NODE = "_text_cmd_back01", PLATE_MESHES = { "_cmd_back_base01", "_cmd_back_base01_add" },
   BOX_LEFT = -384, BOX_MID_Y = 144, STYLE = "fs2_26_w_lc_2d2_001_nr", STYLE_PX = 26 }
 local ATLAS = "#/menu/02_btl/victoryroaddeluxe_totem_reel/victoryroaddeluxe_totem_reel.g4tx"
@@ -132,7 +132,7 @@ local function Quad(i, tex, sprite, cx, cy, w, h, alpha, priority, tint)
   Kit.set(L, i, "pos", Cmd.SET_LAYER_LOCAL_POS, L, Round(cx), Round(-cy), 0, i)
   Kit.set(L, i, "prio", Cmd.SET_DRAW_PRIORITY, L, i, priority, true)
   local t = tint or { 1, 1, 1 }
-  Kit.set(L, i, "tint", Cmd.SET_PRIM_COLOR, L, i, Crc(QUAD.MESH), t[1], t[2], t[3])
+  Kit.colour(L, i, t)
   Kit.set(L, i, "a", Cmd.SET_LAYER_MODEL_ALPHA, L, i, 0, Round(alpha))
   Kit.set(L, i, "vis", Cmd.SET_LAYER_VISIBLE, L, i, true)
 end

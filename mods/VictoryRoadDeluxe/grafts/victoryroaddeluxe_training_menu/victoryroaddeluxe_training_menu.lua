@@ -360,6 +360,9 @@ local function LoadPlayer(h, fresh)
       name = n
     end
   end
+  if name ~= "" then
+    VRFW.discord.status("activity", "training", name)
+  end
   if loader and hdl ~= 0 then
     Call(TR.INFO, hdl, fresh and 1 or 0)
   end

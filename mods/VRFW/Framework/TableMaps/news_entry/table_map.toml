@@ -74,6 +74,7 @@ flag = { type = "string", required = true }  # the global bit flag (a VRFW.Frame
 flag_no = { column = "flag_no", type = "int", required = true }  # the notice's read mark: a number no other notice uses (docs/framework/news-entry.md §2)
 title = { text = "post_text", text_id = "{mod}.news.{key}.title", text_field = "text", required = true }
 banner_title = { type = "bool", default = true }  # false: the title shows only in the detail window (a picture that carries its own lettering)
+overview_title = { type = "bool", default = false }  # true: the title shows in the banner's two-line overview place, as the game's update news lay it out (with banner_title = false)
 body = { column = "detail_window_main_txt_id_crc", text = "post_text", text_id = "{mod}.news.{key}.body", text_field = "text", required = true }
 [VRFW.Framework.TableMapMap.derive]
 is_advance_notice = false
@@ -81,7 +82,7 @@ banner_img_id_crc = { crc32 = "{mod}.news.{key}.picture" }
 banner_title_text_id_crc = { lua = "news_entry.lua:banner_title" }
 banner_graphics_text_id_crc = 729228751  # the game's empty text overlay (banner02_0001.g4tx), as its titled notices use
 banner_title_text_font_style_type = 2  # the titled notices' style
-banner_overview_two_line_text_id_crc = 0
+banner_overview_two_line_text_id_crc = { lua = "news_entry.lua:overview_title" }
 banner_overview_two_line_text_font_style_type = 1
 banner_overview_one_line_text_id_crc = 0
 banner_overview_one_line_text_font_style_type = 4

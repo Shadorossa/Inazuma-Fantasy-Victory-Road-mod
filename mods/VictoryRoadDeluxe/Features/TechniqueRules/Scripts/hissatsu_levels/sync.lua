@@ -267,11 +267,15 @@ function M.on_install(ev)
     if not own then
       install_rival(unit, slot, chara, cur, id)
     else
-      local _, g = Store.get(st, own, id)
+      -- a move his miximax lends him (a plate press installs it here) has the partner's grade
+      local from = Records.level_owner(own, id)
+      local _, g = Store.get(st, from, id)
       local want = Records.grade_for(id, Rules.state_on("max_grade_states") and S.rank_max or g)
       if want ~= cur and Records.write_unit_rank(unit, slot, want) then
         install_logged = install_logged + 1
-        if install_logged <= S.log_lines then
+        if from ~= own then
+          info(string.format("match install: chara %s (owner %s) miximax move %s at partner %s's grade %d -> %d", hex(chara), hex(own), hex(id), hex(from), cur, want))
+        elseif install_logged <= S.log_lines then
           info(string.format("match install: chara %s (owner %s) move %s live grade %d -> %d", hex(chara), hex(own), hex(id), cur, want))
         end
       end

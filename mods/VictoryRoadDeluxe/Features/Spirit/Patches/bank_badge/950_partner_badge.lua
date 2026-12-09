@@ -185,7 +185,8 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
     Badge.forget()
     Badge.cornered = {}
   end })
-  -- A list drawn before the locks or the pairs were answered is drawn again once they are.
+  -- A list drawn before the locks or the pairs were answered is drawn again once they are; a filtered set grid is
+  -- drawn again through the grid (the game's UpdateList would rebuild the full bank and end the filter).
   -- frame-calls: asks the uses and locks only while a list was drawn before they answered; idle frames call nothing
   VRFW.host.on(stem, "Step", { id = ID .. ".retry", phase = "after", fn = function()
     local redraw = false
@@ -195,7 +196,13 @@ if stem ~= nil and VictoryRoadDeluxe.partner_badge[stem] == nil then
     if Badge.missed and locks() ~= nil then
       redraw = redraw or next(Badge.map) ~= nil
     end
-    if redraw and type(UpdateList) == "function" then
+    if not redraw then
+      return
+    end
+    local grid = VRFW.bank_set_grid
+    if grid ~= nil and grid.on ~= nil then
+      grid.refresh()
+    elseif type(UpdateList) == "function" then
       pcall(UpdateList)
     end
   end })

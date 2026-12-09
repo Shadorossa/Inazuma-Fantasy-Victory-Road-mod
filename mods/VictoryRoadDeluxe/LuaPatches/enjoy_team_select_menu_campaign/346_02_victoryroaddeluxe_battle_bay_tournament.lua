@@ -526,7 +526,7 @@ VictoryRoadDeluxe.battle_bay_tournament_picker = {
   MARK = 2345492145, SPR = 3296941451, ATLAS = "#/menu/220_img/victoryroaddeluxe_battle_bay_mode_art/victoryroaddeluxe_battle_bay_mode_art.g4tx",
   NUMBER = 2181745248,
   N = 40,                    -- instances of the mark and number layers
-  DX = 30, DY = -30, SIZE = 40, Q = 36, NODE_QUAD = 1909474081, MESH_QUAD = 312193881,
+  DX = 30, DY = -30, SIZE = 40, Q = 36, NODE_QUAD = 1909474081,
   NUMBER_DX = -34, NUMBER_SCALE = 0.8, NUMBER_PRIORITY = 698,   -- the pick number: left of the check mark
   KEY = 1520620745,
 }
@@ -592,7 +592,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick_marks(show)
         funcLuaMenuCommand(3778714801, P.MARK, P.SIZE / P.Q, P.SIZE / P.Q, 1, i)
         funcLuaMenuCommand(VRFW.commands.SET_SPRITE, P.MARK, P.atlas, P.SPR, P.NODE_QUAD, 0, i)
         funcLuaMenuCommand(1389957207, P.MARK, x, -y, 0, i)
-        funcLuaMenuCommand(855211291, P.MARK, i, P.MESH_QUAD, 1, 1, 1)
+        VRFW.screen_kit.tint(P.MARK, i, 1, 1, 1)
       end
       pcall(VictoryRoadDeluxe.battle_bay_tournament_grid_pick_number, i, on, number, x, y)
     end
@@ -904,7 +904,7 @@ VictoryRoadDeluxe.battle_bay_tournament_mode_selector = {
   -- Geometry in screen px (y down)
   CX = 960, Y = 34, BG_EXTRA = 6, BG_H = 56, PILL_W = 172, PILL_H = 44, PILL_GAP = 6, KEY_W = 40, GAP = 8, PAD = 10,
   TEXT_S = 0.85, KEY_S = 0.85, DIM = 0.55, LOCK = 0.6, PRIO_TXT = 697,
-  Q = 36, NODE_QUAD = 1909474081, MESH_QUAD = 312193881,
+  Q = 36, NODE_QUAD = 1909474081,
   N = {},
   shown = {}, atlas = nil, labels = {},
 }
@@ -949,7 +949,7 @@ local function quad(layer, i, spr, x, y, w, h, show, g)
   funcLuaMenuCommand(3778714801, layer, w / M.Q, h / M.Q, 1, i)
   funcLuaMenuCommand(VRFW.commands.SET_SPRITE, layer, M.atlas, spr, M.NODE_QUAD, 0, i)
   funcLuaMenuCommand(1389957207, layer, x, -y, 0, i)
-  funcLuaMenuCommand(855211291, layer, i, M.MESH_QUAD, g, g, g)
+  VRFW.screen_kit.tint(layer, i, g, g, g)
 end
 
 -- One text (or key glyph) centred on (cx, y).

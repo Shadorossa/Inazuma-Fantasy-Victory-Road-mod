@@ -221,13 +221,15 @@ local function left_out(r, at, auras, obtainable)
 end
 
 local POOL = nil   -- { by_kind = { [kind] = { move ids, table order } }, all = { [move] = true } }
+-- the job that reads the pool ahead, a slice per frame, started by a new draft with random moves (the first pick
+-- read it inside its own call: 746 ms on the game thread, owner log 2026-12-09 00:56:46)
+local POOL_JOB = "battle bay draft moves pool"
+local STEP_ROWS = 256   -- skill table rows the pool walk reads between two job steps
 
 -- The technique pool, read once: the served skill table's moves (the game's and the installed mods') that are not
 -- locked, need no more than max_performers players, are no aura command's move and some source lets a player obtain.
-local function pool()
-  if POOL then
-    return POOL
-  end
+-- In the pool job the frame may end between its pieces (VRFW.job.step); POOL is set only once the pool is whole.
+local function build_pool()
   local t0 = VRFW.now_ms()
   local kinds = {}
   for _, list in pairs(RULE.positions) do
@@ -238,50 +240,78 @@ local function pool()
   for _, k in ipairs(RULE.chaos) do
     kinds[k.kind] = kinds[k.kind] or VRFW.move_kinds.moves_of_kind(k.kind)
   end
+  VRFW.job.step()
   local obtainable, owhy = obtainable_moves()
+  VRFW.job.step()
   if not obtainable then
     warn("random moves: " .. tostring(owhy) .. ": every move of the skill table that passes the other rules is drawn")
   end
   local auras = aura_command_moves()
   local talents = RULE.talent_kind ~= "" and VRFW.move_kinds.moves_of_kind(RULE.talent_kind) or {}
   local sold = sold_moves()
+  VRFW.job.step()
   local rows, at = VRFW.move_kinds.rows({ "skill_id", "partner_type", "is_disable_playable_until_next_patch" })
-  POOL = { by_kind = {}, all = {}, talents = {}, talent_gate = {} }
+  local out = { by_kind = {}, all = {}, talents = {}, talent_gate = {} }
   for kind in pairs(kinds) do
-    POOL.by_kind[kind] = {}
+    out.by_kind[kind] = {}
   end
   local left = { locked = 0, combo = 0, aura = 0, unobtainable = 0 }
-  for _, r in ipairs(rows or {}) do
+  for k, r in ipairs(rows or {}) do
+    if k % STEP_ROWS == 0 then VRFW.job.step() end
     local id = u32(r[at.skill_id] or 0)
     local why = id ~= 0 and not talents[id] and left_out(r, at, auras, obtainable) or nil
     if talents[id] then
       -- a Talent: sold by some shop and not locked (a player's own passive is sold by none)
       if sold[id] ~= nil and (tonumber(r[at.is_disable_playable_until_next_patch]) or 0) == 0 then
-        POOL.talents[#POOL.talents + 1] = id
-        POOL.talent_gate[id] = sold[id]
-        POOL.all[id] = true
+        out.talents[#out.talents + 1] = id
+        out.talent_gate[id] = sold[id]
+        out.all[id] = true
       end
     elseif why then
       left[why] = left[why] + 1
     elseif id ~= 0 then
       for kind, set in pairs(kinds) do
         if set[id] then
-          local list = POOL.by_kind[kind]
+          local list = out.by_kind[kind]
           list[#list + 1] = id
-          POOL.all[id] = true
+          out.all[id] = true
         end
       end
     end
   end
   local sizes = {}
-  for kind, list in pairs(POOL.by_kind) do
+  for kind, list in pairs(out.by_kind) do
     sizes[#sizes + 1] = kind .. " " .. #list
   end
-  sizes[#sizes + 1] = "talents " .. #POOL.talents
+  sizes[#sizes + 1] = "talents " .. #out.talents
   table.sort(sizes)
   info(string.format("random moves pool: %s (left out: locked %d, combo %d, aura command %d, no source %d) in %d ms",
     table.concat(sizes, ", "), left.locked, left.combo, left.aura, left.unobtainable, VRFW.now_ms() - t0))
+  return out
+end
+
+-- The technique pool: the job's when it ran, else read now (a running job ends in this call first).
+local function pool()
+  if POOL == nil and VRFW.job.running(POOL_JOB) then
+    VRFW.job.finish(POOL_JOB)
+  end
+  if POOL == nil then
+    POOL = build_pool()
+  end
   return POOL
+end
+
+-- Starts reading the pool over the next frames, when it is not read and not being read already.
+local function prepare_pool()
+  if POOL ~= nil or VRFW.job.running(POOL_JOB) then
+    return
+  end
+  VRFW.job.start(POOL_JOB, function()
+    local p = build_pool()
+    if POOL == nil then
+      POOL = p
+    end
+  end)
 end
 
 -- True when Talent `id` may be drawn now: the option its shop file needs and the one [config.talents.needs_option]
@@ -382,6 +412,7 @@ end
 
 -- The random moves of a new draft whose own draw is seeded by `words`.
 local function new_moves(words, chaos)
+  prepare_pool()
   return moves_of_seed(VRFW.random(RULE.random_name, words):u32(), chaos)
 end
 
@@ -421,7 +452,9 @@ local function give(r, want)
   end
   local n = 0
   for _, s in ipairs(r.pool.slots) do
-    local p = want[s.slot] and r.pool.by[want[s.slot]]
+    -- a coach / manager place holds staff: no moves and no loadout row of its own (in «Chaos mode» the draw is the
+    -- same for every position, so staff picks drew sets that no row could play: owner log 2026-12-09, slots 16-19)
+    local p = s.pos <= Shared.POS_DF and want[s.slot] and r.pool.by[want[s.slot]]
     local set = p and set_of(m, p)
     if set then
       local ok, why = Moves.set(r.pool.team, s.slot, loadout_of(s.slot), set, levels)

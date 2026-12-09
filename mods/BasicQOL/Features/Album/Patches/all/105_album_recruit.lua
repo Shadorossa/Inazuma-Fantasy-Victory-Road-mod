@@ -22,7 +22,7 @@ if BasicQOL.album_recruit == nil then
   end
 
   local function whole(number)
-    return math.floor((tonumber(number) or 0) + 0.5)
+    return VRFW.album.whole(number)
   end
 
   -- True while the loaded save is one the cheat may write to: a save is loaded, it is not the online slot, and no

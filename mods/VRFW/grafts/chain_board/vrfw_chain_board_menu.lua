@@ -130,7 +130,8 @@ local FALLBACK = {
 -- Geometry from chain_board_art.py GEOM (screen pixels, y down).
 local G = {CX = 960, BOARD_W = 1760, GRID_H = 540, GRID_CY = 680, CELL_MAX = 180, GAP = 0.45, TILE = 0.78,
            ICON = 0.62, CHEST = 0.96, BADGE = 0.3, RING = 1.18, LINE = 12, ARROW = 56,
-           PICTURE_W = 2580 --[[a walk Picture: 1080 px high, as wide as a 3440 x 1440 screen (route-board.md §14)]], HEX_DX = 0.92, SLIDE_KEEP = 0.62, SLIDE_END = 2}
+           PICTURE_W = 2580 --[[a walk Picture: 1080 px high, as wide as a 3440 x 1440 screen (route-board.md §14)]], HEX_DX = 0.92, SLIDE_KEEP = 0.62, SLIDE_END = 2,
+           POINT_REACH = 0.75 --[[the overlay form's pointer reach round a piece, in cells: the nearest piece within it]]}
 -- Geometry of the team card (chain_board_art.py CARD).
 local CARD = {CX = 960, BOARD_CX = 540, CY = 236, W = 860, H = 176, CREST = 144, CREST_DX = 88, TEXT_DX = 32,
               NAME_Y = 186, NAME_S = 1.35, LINE_S = 0.8, LINE1_Y = 242, LINE2_Y = 284}
@@ -822,6 +823,9 @@ end
 
 local function DrawCursor()
   local p = pos[focus]
+  if Ptr.by_stick and mode == "board" then
+    p = {Ptr.x, Ptr.y}                 -- the right stick drives the ring as a free pointer
+  end
   if p == nil then
     Kit.hide_off_screen(L_UI, 0)
     return
@@ -1293,15 +1297,18 @@ local function DeclareZones()
     end
   elseif B ~= nil then
     local hw, hh = cell / 2, cell / 2
-    if OVERLAY.on ~= nil then
-      hw, hh = cell * 0.4, cell * 0.4          -- the piece (crest and base) round its point
-    elseif B.layout == "hex" then
+    if B.layout == "hex" then
       hw = cell * G.HEX_DX / 2
     elseif B.layout == "map" then
       hw, hh = B.node_size / 2, B.node_size / 2   -- free points: the plate itself (tiles may sit closer than a cell)
     end
     for t, p in pairs(pos) do
-      Ptr.box(p[1], p[2], hw, hh, t)
+      if OVERLAY.on ~= nil then
+        -- the pieces stand on a board seen in perspective: the pointer takes the nearest piece, not a square round it
+        Ptr.point(p[1], p[2], cell * G.POINT_REACH, t)
+      else
+        Ptr.box(p[1], p[2], hw, hh, t)
+      end
     end
     for _, a in ipairs(page_arrows) do
       Ptr.box(a[1], a[2], G.ARROW / 2, G.ARROW / 2, {arrow = a[3]})
@@ -1409,12 +1416,38 @@ end
 
 local DrawAll   -- defined below (ShowBoard / ShowList call it)
 
+-- The right stick as a free pointer on a board ([pointer] of VRFW's options.toml, docs/framework/pointer.md): it starts
+-- at the focused piece; the list takes no stick pointer.
+local stick_config = nil
+local function UseStick(on)
+  if not on then
+    Ptr.use_stick(nil)
+    return
+  end
+  if stick_config == nil then
+    local function get(key)
+      return tonumber(VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "pointer." .. key))
+    end
+    stick_config = {speed = get("stick_speed"), dead = get("stick_dead"), margin = get("stick_margin")}
+    if stick_config.speed == nil or stick_config.dead == nil then
+      Log("pointer", "pointer.stick_speed / pointer.stick_dead missing: no right stick pointer")
+    end
+  end
+  Ptr.use_stick(stick_config.speed, stick_config.dead, stick_config.margin, function()
+    local p = pos[focus]
+    if p ~= nil then
+      return p[1], p[2]
+    end
+  end)
+end
+
 -- Shows the board of a hub.
 local function ShowBoard(b)
   B = b
   mode = "board"
   help_open = false
   FirstFocus()
+  UseStick(true)
   for k = 0, N.TITLE - 1 do
     Kit.hide_off_screen(L_TITLE, k)
   end
@@ -1430,6 +1463,7 @@ end
 local function ShowList()
   mode = "list"
   help_open = false
+  UseStick(false)
   UpdateTitle()
   UpdateButtonGuide()
   DrawAll()
@@ -1617,9 +1651,10 @@ local function Decide()
   -- Checks the tile's match challenge.
   local challenge = VRFW.match_challenge
   local beaten = VRFW.chain.done(B, focus)
-  local refusal = challenge and challenge.refusal(tile.game, 0, tile.difficulty, beaten)
+  local route = B and B.title or nil
+  local warning = challenge and challenge.warning(tile.game, 0, tile.difficulty, beaten, route)
   local supplied = false
-  if refusal ~= nil then
+  if warning ~= nil then
     if challenge.supply_row(tile.game, tile.difficulty) ~= nil and not challenge.club_can_field(challenge.of(tile.game, tile.difficulty), 0) then
       supplied = true
       Log("challenge: the club cannot field it, supplied squad", tile.id)
@@ -1627,8 +1662,13 @@ local function Decide()
     else
       funcLuaCommand(C.SE, SE_NG)
       Log("challenge refused", tile.id)
-      Message(refusal, C.MSG_BUTTON_ACCEPT)
-      return
+      warning.wait = true
+      VRFW.team_warning.show(warning)
+      -- the window can switch the team: one that meets the challenge now goes on to the match
+      if challenge.warning(tile.game, 0, tile.difficulty, beaten, route) ~= nil then
+        return
+      end
+      Log("challenge met after a team change", tile.id)
     end
   end
   funcLuaCommand(C.SE, SE_DECIDE)
@@ -1761,6 +1801,9 @@ local function PollPointer()
   end
   if type(ev.hover) == "number" and ev.hover ~= focus then
     SetFocus(ev.hover, true)
+  end
+  if ev.stick then
+    DrawCursor()
   end
   if type(ev.click) == "number" then
     SetFocus(ev.click, false)
@@ -2035,6 +2078,7 @@ function OnOpenLayer(a1, a2)
     DrawAll()
     UpdateButtonGuide()
     Ptr.reset()
+    UseStick(mode == "board")
     DeclareZones()              -- Reset forgot the zones DrawAll declared
     ready = true
     if funcLuaCommand(C.FADE_DONE) then
@@ -2048,6 +2092,9 @@ end
 function OnDecideFocus(a1, a2)
   if vrfw_co ~= nil or not ready or not open_guard:over() or Ptr.owns() then
     return                      -- a pointer click is the pointer's (PollPointer)
+  end
+  if Ptr.by_stick and mode == "board" and not help_open and Ptr.at() == nil then
+    return                      -- the stick's ring rests off every piece: Accept picks nothing
   end
   if help_open then
     funcLuaCommand(C.SE, SE_BACK)

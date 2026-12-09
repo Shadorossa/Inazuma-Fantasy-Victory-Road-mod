@@ -143,6 +143,8 @@ if VRFW.model_card == nil then
         uniform = type(kit) == "table" and tonumber(kit.uniform) or 0
         flags = type(kit) == "table" and tonumber(kit.flags) or 0
       end
+      -- a saved player (w.hdl) wears his worn outfit, else his switched-on card look
+      if w.hdl ~= nil then uniform = VRFW.worn_look(w.hdl, uniform, flags) end
       local motion = 1
       local has, v = VRFW.host.command(VRFW.commands.GET_CHARA_INFO, w.card, 21)
       if has == true and type(v) == "number" and v ~= 0 then motion = v end

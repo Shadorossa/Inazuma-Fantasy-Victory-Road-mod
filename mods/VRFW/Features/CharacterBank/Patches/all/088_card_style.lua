@@ -50,11 +50,26 @@ if VRFW.card_style == nil then
   local HAS_ABILITY = Cmd.CHARA_HAS_ABILITY
   local CHARA_INFO = Cmd.GET_CHARA_INFO    -- (chara param id, 8) -> the card's rarity
   local STATUS_RARITY_FIELD, PARAM_RARITY_FIELD = 12, 8
-  local CARD_DEFAULTS = {nil, nil, nil, true, false, 0, 0, 0, false, false}
-  local LAST_DEFAULTED_ARGUMENT = 10
+  -- The retail values of a card command's arguments a caller may leave out (the formation fills of
+  -- soccer_formation_menu_inc pass them so): 4 big card, 5 coach, 6 slot position, 7-8 0, 9-10 false, 11 rarity (0 = the
+  -- card's own), 12 0, 13 false, 14 main member (false off a team's player places), 15 0, 16-17 false.
+  local CARD_DEFAULTS = {nil, nil, nil, true, false, 0, 0, 0, false, false, 0, 0, false, false, 0, false, false}
+  local LAST_DEFAULTED_ARGUMENT, LAST_STAFF_DEFAULTED_ARGUMENT = 10, 17
   local CARD_COACH_ARGUMENT, CARD_SLOT_ARGUMENT, CARD_RARITY_ARGUMENT, CARD_MANAGER_ARGUMENT = 5, 6, 11, 18
+  -- A card command's main member flag (a starter's place: retail IsMainMember of the slot) and its forced player
+  -- uniform flag (retail: on when the card is no staff card).
+  local CARD_MAIN_MEMBER_ARGUMENT, CARD_PLAYER_UNIFORM_ARGUMENT = 14, 23
+  -- The status plate fill UpdateCharaStatusPlateInfoByCharaStHdl's coach and manager arguments (its A13 / A18: retail
+  -- passes CheckEnableSetDirector / CheckEnableSetManager; a staff plate hides the position badge and dresses the
+  -- portrait in the role's outfit).
+  local PLATE_COACH_ARGUMENT, PLATE_MANAGER_ARGUMENT = 14, 19
+  -- The card nodes the game hides after it fills a coach card (retail UpdateMemberCharaIconInfoByChrStHdl: a fill with
+  -- isForceLeader hides both; they hold the team leader marks of the card object, big and small).
+  local COACH_HIDDEN_NODES = {"_pos_leader01", "_pos_leader02"}
+  -- The card layers whose fills place a player on a formation slot (the slot's position bits in argument 6): the
+  -- formation screens' and the Estadio BB team pick's mini pitches (enjoy_team_select_menu UpdateFormation, left / right).
   local FORMATION_LAYER_NAMES = {"team00_01_chara_card_for_soccer", "team00_01_chara_card_for_leader",
-    "team00_01_chara_card_for_move"}
+    "team00_01_chara_card_for_move", "team00_01_chara_card_left", "team00_01_chara_card_right"}
   local CARD_MESHES = {{"icon_chr_base01_l01", "icon_chr_base01_l%02d"}, {"icon_chr_base01_s01", "icon_chr_base01_s%02d"},
     {"icon_chr_color01_l01", "icon_chr_color01_l%02d"}, {"icon_chr_color01_s01", "icon_chr_color01_s%02d"}}
   local DIRECTOR_ABILITY, MANAGER_ABILITY = "abl_000002", "abl_000003"
@@ -144,7 +159,8 @@ if VRFW.card_style == nil then
   -- option and the skin screen all run in other menus: VRFW.menu.presence.on_change) or a skin command of this VM runs.
   -- A bank open drew each card's facts again per card fill, with a clock read per fill (owner log 2026-12-03).
   local function NewFacts()
-    return {rarity = {}, param_rarity = {}, ability = {}, card = {}, position = {}, param_position = {}, flattening = nil}
+    return {rarity = {}, param_rarity = {}, ability = {}, card = {}, position = {}, param_position = {}, staff_role = {},
+      flattening = nil}
   end
 
   local function Forget()
@@ -646,6 +662,77 @@ if VRFW.card_style == nil then
     return nil
   end
 
+  --- Advanced: The staff role of a card's data: "coach" (chara_param flag_37), "manager" (flag_38), nil for a player
+  --- card. `card` is a status handle or a table of card fields (charaStHdl / charaParamId). A staff card is drawn as the
+  --- game's staff card of that role everywhere but on a player place of a team (docs/framework/card-style.md «Staff
+  --- cards»), whatever badge he wears.
+  function S.staff_role(card)
+    local hdl, param = CardFields(card)
+    local id = DrawnCard(hdl, param)
+    if id == nil then
+      return nil
+    end
+    -- VRFW.character is a script VM table: a menu VM asks the script VM (CMND_VRFW_CARD_STAFF_ROLE)
+    return Fact("staff_role", id, function()
+      return VRFW.host.command(Cmd.VRFW_CARD_STAFF_ROLE, id)
+    end) or nil
+  end
+
+  -- The team slot of a team set's member (TEAM_SET_MEMBER field), and its playing team.
+  local MEMBER_SLOT_FIELD, PLAYING_TEAM = 1, 0
+
+  -- True when saved player `hdl` stands on a starter place (a slot below the starter count) of the team set in use
+  -- (VRFW.team_loadout.playing_set: the team a lineup shows, else the active one). Asked at a plate fill, never kept:
+  -- a lineup moves players without a menu change.
+  local function PlaysAsStarter(hdl)
+    local loadout = rawget(VRFW, "team_loadout")
+    local set = type(loadout) == "table" and loadout.playing_set() or nil
+    local members = set ~= nil and loadout.members(set) or nil
+    if members == nil then
+      return false
+    end
+    for i, member in ipairs(members) do
+      if member == hdl then
+        local ok, slot = VRFW.host.command(Cmd.TEAM_SET_MEMBER, set, PLAYING_TEAM, i - 1, MEMBER_SLOT_FIELD)
+        return ok == true and type(slot) == "number" and slot >= 0 and slot < VRFW.team_slots().STARTER_COUNT
+      end
+    end
+    return false
+  end
+
+  --- Advanced: The staff role the player header of saved player `hdl` shows: his card's (S.staff_role), except while he
+  --- plays as a starter of the team set in use, where his header shows the player he plays as, like his pitch card
+  --- (owner 2026-12-09). Nil for a player. Call only from a menu callback.
+  function S.header_staff_role(hdl)
+    local role = S.staff_role(hdl)
+    if role == nil or PlaysAsStarter(hdl) then
+      return nil
+    end
+    return role
+  end
+
+  -- After a fill that drew a card as the coach card because of its data: the nodes the game's own coach fill hides, so
+  -- the card is the game's coach card (a caller that sends the coach flag hides them itself).
+  local function HideCoachNodes(raw, layer, idx)
+    for _, node in ipairs(COACH_HIDDEN_NODES) do
+      pcall(raw, Cmd.NODE_VISIBLE, layer, Crc(node), false, idx or 0)
+    end
+  end
+
+  -- The coach / manager flags a card command draws a card with, and whether they changed: the caller's when it gives
+  -- one (a badge, a staff slot) or when the card stands on a player place of a team (a formation layer's card that is
+  -- not a bench card: the game draws it as the player he plays as there); else the role of the card's data.
+  local function StaffFlags(card, layer, coach, manager, mainMember)
+    if coach == true or manager == true or (IsFormationCard(layer) and mainMember ~= false) then
+      return coach, manager, false
+    end
+    local role = S.staff_role(card)
+    if role == nil then
+      return coach, manager, false
+    end
+    return role == "coach", role == "manager", true
+  end
+
   -- The layer key of a card's position; an unknown position takes the layers' `unknown_position`.
   local function PositionKey(rarity, positionType)
     return POSITION_KEYS[positionType or -1] or Value(rarity, "unknown_position")
@@ -791,9 +878,24 @@ if VRFW.card_style == nil then
     end
   end
 
+  -- A starter card of a formation layer sent with no slot position bits falls back to the player's own position (the
+  -- game shows no position badge then): logged once per layer, so a team whose formation answers no bits shows up.
+  local slotless_told = {}
+  local function TellSlotless(layer, param, mainMember)
+    if mainMember == false or slotless_told[layer] or not IsFormationCard(layer) then
+      return
+    end
+    slotless_told[layer] = true
+    VRFW.logger.new("VRFW.card_style")("formation card with no slot position bits: layer", layer, "card", param,
+      "(drawn by the player's own position)")
+  end
+
   local function CardCommand(raw, id, ...)
     local args = Pack(...)
     local card = {rarity = args[CARD_RARITY_ARGUMENT], overwritePosType = args[CARD_SLOT_ARGUMENT]}
+    if TypeOfSlotBits(card.overwritePosType) == nil then
+      TellSlotless(args[1], args[3], args[CARD_MAIN_MEMBER_ARGUMENT])
+    end
     -- A card by param id carries no saved player: only on a layer of the player's own side it takes the skin and board
     -- role of his saved player of that character (OwnSideOwner); a rival of the same character never does.
     local hdl = nil
@@ -804,22 +906,36 @@ if VRFW.card_style == nil then
       card.charaParamId = args[3]
       hdl = OwnSideOwner(args[1], args[3])
     end
-    local rarity = StyledRarityArgument(card, args[1], args[CARD_COACH_ARGUMENT], args[CARD_MANAGER_ARGUMENT], hdl)
+    local coach, manager, staffed = StaffFlags(card, args[1], args[CARD_COACH_ARGUMENT], args[CARD_MANAGER_ARGUMENT],
+      args[CARD_MAIN_MEMBER_ARGUMENT])
+    local rarity = StyledRarityArgument(card, args[1], coach, manager, hdl)
     local result
-    if rarity == nil then
+    if rarity == nil and not staffed then
       result = Pack(pcall(raw, id, ...))
     else
       local count = args.n
-      for i = count + 1, LAST_DEFAULTED_ARGUMENT do
+      local last = staffed and CARD_MANAGER_ARGUMENT or CARD_RARITY_ARGUMENT
+      for i = count + 1, staffed and LAST_STAFF_DEFAULTED_ARGUMENT or LAST_DEFAULTED_ARGUMENT do
         args[i] = CARD_DEFAULTS[i]
       end
-      args[CARD_RARITY_ARGUMENT] = rarity
-      if count < CARD_RARITY_ARGUMENT then
-        count = CARD_RARITY_ARGUMENT
+      if rarity ~= nil then
+        args[CARD_RARITY_ARGUMENT] = rarity
+      end
+      if staffed then
+        args[CARD_COACH_ARGUMENT], args[CARD_MANAGER_ARGUMENT] = coach, manager
+        if count >= CARD_PLAYER_UNIFORM_ARGUMENT then
+          args[CARD_PLAYER_UNIFORM_ARGUMENT] = false
+        end
+      end
+      if count < last then
+        count = last
       end
       result = Pack(pcall(raw, id, table.unpack(args, 1, count)))
     end
     if result[1] then
+      if staffed and coach then
+        HideCoachNodes(raw, args[1], args[2])
+      end
       UndoStaffSwap(raw, args[1], args[2], card, rarity)
       TrackAnimation(args[1], args[2], card.charaStHdl, card.charaParamId)
       ShowMovingFrame(raw, args[1], args[2], card, rarity, args[CARD_SIZE_ARGUMENT])
@@ -835,14 +951,25 @@ if VRFW.card_style == nil then
     local card = {charaStHdl = given.charaStHdl, charaParamId = given.charaParamId, rarity = given.rarity,
       overwritePosType = given.overwritePosType}
     local hdl = IsId(given.charaStHdl) and given.charaStHdl or OwnSideOwner(given.layerName, given.charaParamId)
-    local rarity = StyledRarityArgument(card, given.layerName, given.isForceLeader, given.isManager, hdl)
-    local givenRarity = given.rarity
+    local coach, manager, staffed = StaffFlags(card, given.layerName, given.isForceLeader, given.isManager,
+      given.isMainMember)
+    local rarity = StyledRarityArgument(card, given.layerName, coach, manager, hdl)
+    local givenRarity, givenCoach, givenManager, givenUniform = given.rarity, given.isForceLeader, given.isManager,
+      given.isForcePlayerUniform
     if rarity ~= nil then
       given.rarity = rarity
     end
+    if staffed then
+      given.isForceLeader, given.isManager, given.isForcePlayerUniform = coach, manager, false
+    end
     local result = Pack(pcall(raw, id, ...))
-    given.rarity = givenRarity         -- the caller's table back as it gave it
+    -- the caller's table back as it gave it
+    given.rarity, given.isForceLeader, given.isManager = givenRarity, givenCoach, givenManager
+    given.isForcePlayerUniform = givenUniform
     if result[1] then
+      if staffed and coach then
+        HideCoachNodes(raw, given.layerName, given.layerIdx)
+      end
       UndoStaffSwap(raw, given.layerName, given.layerIdx, card, rarity)
       TrackAnimation(given.layerName, given.layerIdx, card.charaStHdl, card.charaParamId)
       ShowMovingFrame(raw, given.layerName, given.layerIdx, card, rarity, given.isBigCardType)
@@ -935,16 +1062,39 @@ if VRFW.card_style == nil then
 
   local PLATE_FUNCTIONS = {
     {name = "UpdateCharaStatusPlateInfoByCharaStHdl", position = StatusType, rarity_argument = 8,
-      title_rarity = "GetCharaStatusRarity"},
+      title_rarity = "GetCharaStatusRarity", staff = "arguments"},
     {name = "UpdateCharaStatusPlateInfoByCharaStHdlUseAttributeBg", position = StatusType, rarity_argument = 8,
       title_rarity = "GetCharaStatusRarity"},
     {name = "UpdateCharaStatusPlateInfoByCharaParamId", position = ParamType, rarity_argument = 7,
-      title_rarity = "GetCharaParamRarity"},
+      title_rarity = "GetCharaParamRarity", staff = "position_mesh"},
     {name = "UpdateCharaStatusPlateInfoByCharaId", rarity_argument = 8},
     -- SwapPersonalPlateTexture(hdl, layer, inst): the personal plate (team11_01) of an owned player, in the look he wears
     {name = "SwapPersonalPlateTexture", position = StatusType, handle_argument = 1},
     {name = "SwapPersonalPlateTextureByCharaParamId"},
   }
+
+  -- A plate of a staff card's data is the game's staff plate wherever it is drawn (the player page, the bank, the album):
+  -- a fill by handle takes the role as its coach / manager arguments (a caller's own role is kept; none while he plays as
+  -- a starter of the team set in use: S.header_staff_role); a fill by param id,
+  -- which has none, answers the role so the position badge goes after it, as the game's staff plate has none.
+  local function StaffPlate(entry, args, card)
+    if entry.staff == "arguments" then
+      if args[PLATE_COACH_ARGUMENT] == true or args[PLATE_MANAGER_ARGUMENT] == true then
+        return nil
+      end
+      local role = S.header_staff_role(card)
+      if role ~= nil then
+        args[PLATE_COACH_ARGUMENT], args[PLATE_MANAGER_ARGUMENT] = role == "coach", role == "manager"
+        if args.n < PLATE_MANAGER_ARGUMENT then
+          args.n = PLATE_MANAGER_ARGUMENT
+        end
+      end
+      return nil
+    elseif entry.staff == "position_mesh" and IsId(card) then
+      return S.staff_role({charaParamId = card})
+    end
+    return nil
+  end
 
   -- The rarity a plate is filled with: a restyled rarity is drawn as the rarity it is used as.
   local function PlateRarity(rarity)
@@ -985,6 +1135,7 @@ if VRFW.card_style == nil then
         local args = Pack(...)
         local previousPosition, previousDepth = S.plate_position, S.plate_depth
         local card = args[entry.handle_argument or PLATE_HANDLE_ARGUMENT]
+        local staffRole = StaffPlate(entry, args, card)
         if entry.position ~= nil then
           local ok, positionType = pcall(entry.position, card)
           S.plate_position = (ok and positionType ~= nil) and positionType or false
@@ -1007,6 +1158,10 @@ if VRFW.card_style == nil then
           VRFW.host.menu_command(Cmd.SET_MESH_VISIBLE, args[1], row.RARITY.MESH, false, args[2] or 0)
         else
           result = Pack(pcall(original, table.unpack(args, 1, args.n)))
+        end
+        local rows = staffRole ~= nil and result[1] and type(VRFW.ui_plates) == "table" and VRFW.ui_plates.header_row
+        if type(rows) == "table" then
+          VRFW.host.menu_command(Cmd.SET_MESH_VISIBLE, args[1], rows.POS, false, args[2] or 0)   -- the position badge
         end
         S.plate_position, S.plate_depth = previousPosition, previousDepth
         S.skin_depth, S.plate_look = previousSkin, previousLook
@@ -1166,13 +1321,11 @@ if VRFW.card_style == nil then
     end
   end
 
-  --- Internal: At the first menu command of a VM whose script draws cards (088_card_style_attach.lua): with a declared
-  --- layer, the card commands are hooked and the game functions (the ones defined after the patch files loaded too)
-  --- are wrapped; else nothing is hooked.
+  --- Internal: At the first menu command of a VM whose script draws cards (088_card_style_attach.lua): the card
+  --- commands are hooked and the game functions (the ones defined after the patch files loaded too) are wrapped, with
+  --- or without a declared layer (staff cards are drawn as the game's staff cards in every such VM).
   function S.attach()
-    local layers = Layers()
-    if layers ~= nil and (#layers > 0 or next(S.animations) ~= nil or next(S.moving_frames) ~= nil
-        or VRFW.host.command(Cmd.VRFW_CARD_SKIN_DECLARED) == true) then
+    if Layers() ~= nil then
       local ids = {}
       for id in pairs(HANDLERS) do
         ids[#ids + 1] = id

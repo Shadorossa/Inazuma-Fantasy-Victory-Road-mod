@@ -117,6 +117,12 @@ name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_RUN"
 handler = "VictoryRoadDeluxe.BattleBayTileRun"
 needs = ["battle_bay_session", "BattleBaySession"]
 
+# -> the team set the saved Campaign's Personal Teams tile plays (its players wear that team's sets); -1 when none.
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SET"
+handler = "VictoryRoadDeluxe.BattleBayRunSet"
+needs = ["battle_bay_session", "BattleBaySession"]
+
 # (team, team set, template) -> true: the Personal Teams tile's matches play that team set, kept for its saved Campaign.
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_PLAYS"

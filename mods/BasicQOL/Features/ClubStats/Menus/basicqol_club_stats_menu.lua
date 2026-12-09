@@ -3,7 +3,7 @@ INCLUDE("LUA_PROG_COMMON")
 
 -- The framework names are read in Names() at the first callback: VRFW exists only once the patch files ran, after this
 -- chunk loaded (docs/framework/recipes.md, menu screen scripts).
-local CMD, C, L, L_LINE, LINE_TEXT, FN, QUAD, QUAD_MESH, SY_MOVE, SY_ERROR, MINI, FLAT
+local CMD, C, L, L_LINE, LINE_TEXT, FN, QUAD, SY_MOVE, SY_ERROR, MINI, FLAT
 local QUAD_SIDE = 36               -- the cmn01_10 quad side
 
 local function Names()
@@ -13,11 +13,11 @@ local function Names()
   C = {
     LANG = VRFW.commands.GET_LANGUAGE_CODE, SND = VRFW.commands.SND_PLAY, POS = VRFW.commands.SET_LAYER_LOCAL_POS, SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE,
     SPRITE = VRFW.commands.SET_SPRITE, ALPHA = VRFW.commands.SET_LAYER_MODEL_ALPHA, MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE, SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
-    COLOUR = VRFW.commands.SET_PRIM_COLOR, ROTATE = VRFW.commands.LAYER_ROTATE, MAP_NAME = VRFW.commands.GET_MAP_NAME,
+    PRIM_COLOR = VRFW.commands.SET_PRIM_COLOR, TEXT_COLOUR = VRFW.commands.TEXT_COLOUR, MAP_NAME = VRFW.commands.GET_MAP_NAME,
   }
   -- the page's layers (Menus/menu.toml)
   L = { BACK = VRFW.crc32("basicqol_cst_back"), PLATE = VRFW.crc32("basicqol_cst_plate"), ICON = VRFW.crc32("basicqol_cst_icon"),
-    LINE = VRFW.crc32("basicqol_cst_line"), FACE = VRFW.crc32("basicqol_cst_face"), TEXT = VRFW.crc32("basicqol_cst_text") }
+    FACE = VRFW.crc32("basicqol_cst_face"), TEXT = VRFW.crc32("basicqol_cst_text") }
   L_LINE = VRFW.crc32("mainmenu90_05_content_guide_line01")
   LINE_TEXT = VRFW.crc32("_text_guide01")
   -- the anchor's functions (crc32 of the cmd row names)
@@ -26,7 +26,6 @@ local function Names()
     [VRFW.crc32("basicqol_cst_mode_prev")] = "mode_prev", [VRFW.crc32("basicqol_cst_mode_next")] = "mode_next",
     [VRFW.crc32("basicqol_cst_sort")] = "sort" }
   QUAD = VRFW.crc32("icon_new01")            -- icon_new01: the cmn01_10 quad's sprite slot
-  QUAD_MESH = VRFW.name_ids._icon_new01      -- the quad's mesh (its tint)
   SY_MOVE, SY_ERROR = VRFW.crc32("sy0005"), VRFW.crc32("sy0003")
   -- the white shapes the page tints (VRFW.ui_palette's atlas: no theme recolours it, so a tint gives its colour exactly)
   FLAT = { tex = VRFW.ui_palette.ATLAS, square = VRFW.ui_palette.SQUARE, circle = VRFW.ui_palette.CIRCLE }
@@ -50,18 +49,20 @@ local TINT = {
   club = { 0.24, 0.48, 0.86 },
   medal = { { 0.93, 0.74, 0.20 }, { 0.72, 0.75, 0.79 }, { 0.78, 0.50, 0.26 } },
 }
+-- the exact inks (0xRRGGBB, VRFW.commands.TEXT_COLOUR) of the closed tab on the gold band and of a rank on its medal
+local INK = { tab_off = 0x5C3E16, medal = 0x221E18 }
 local RESULT_TINT = { TINT.win, TINT.draw, TINT.loss }
 local RESULT_LETTER = { "ResultWin", "ResultDraw", "ResultLoss" }
 -- the palette roles (VRFW.ui_palette) of the page's own plain boxes and the empty part of its bars
-local ROLE = { box = "panel", track = "cell" }
-local KEY_GAP, TAB_GAP = 12, 56   -- space between a key glyph and its words, space between the two tabs
-local DIM_TAB_SCALE = 26 / 28      -- the closed tab's grey style is 28 px, the band's white one 26: same size on screen
+local ROLE = { box = "panel", track = "cell", line = "cell" }
+local KEY_GAP, TAB_GAP = 10, 40   -- space between a key glyph and its words, space between the two tabs
 -- bottom: the lowest y the page draws at; the retail guide line under it («Totales del club desde…»,
 -- mainmenu90_05_content_guide_line01) starts at about 917 (owner shot 2026-12-08), so the lists end above it
 local P = { x = 60, width = 1800, top = 84, bottom = 900, block_title = 32, cell_h = 84, cell_gap = 10, block_gap = 16,
   section_h = 40, columns_h = 32, row_h = 52, row_gap = 2, history_rows = 5, face = 44, facebox = 48,
   band_gap = 10, head_gap = 6, bar_w = 8, bar_gap = 16, detail_gap = 14, box_gap = 12, box_pad = 20,
   records_w = 600, records_gap = 20, dot = 18, dot_gap = 8, pill_w = 104, pill_h = 38, medal = 40,
+  goal_line = 34, mvp_h = 64, form_label = 22,
   filter_at = 0.6 }   -- filter_at: the mode filter's centre, as a share of the band (between the tabs and the right end)
 -- the players list leaves room for the records box on its right
 P.players_w = P.width - P.records_w - P.records_gap
@@ -70,9 +71,8 @@ P.history_w = P.width
 -- the first list row's top: under the totals, the band and the column heads
 P.list_top = P.top + P.block_title + P.cell_h + P.band_gap + P.section_h + P.head_gap + P.columns_h + P.head_gap
 -- the players list shows the rows that fit above the bottom (scrolled with a scrollbar past them); the match history
--- shows history_rows and the selected match's boxes fill the rest
+-- shows the matches it has, history_rows at most, and the selected match's boxes fill the rest under them
 P.player_rows = math.floor((P.bottom - P.list_top + P.row_gap) / (P.row_h + P.row_gap))
-P.detail_h = P.bottom - (P.list_top + P.history_rows * (P.row_h + P.row_gap) - P.row_gap + P.detail_gap)
 -- the players columns (centres; name and goals per match: left edges); every column sits inside the row frame, whose
 -- right end (slanted cap) is at P.x + players_w - bar_w - bar_gap
 local COL = { rank = 100, face = 158, name = 196, matches = 640, goals = 750, assists = 860, mvp = 970, gpm = 1032,
@@ -172,8 +172,7 @@ local function Quad(layer, tex, sprite, x, y, w, h, alpha, rgb)
   Kit.set(layer, i, "sp", C.SPRITE, layer, VRFW.ids.crc32(tex), VRFW.ids.crc32(sprite), QUAD, 0, i)
   Kit.set(layer, i, "pos", C.POS, layer, x + w / 2, -(y + h / 2), 0, i)
   Kit.set(layer, i, "a", C.ALPHA, layer, i, 0, alpha or 1)
-  local c = rgb or TINT.white
-  Kit.set(layer, i, "col", C.COLOUR, layer, i, QUAD_MESH, c[1], c[2], c[3])
+  Kit.colour(layer, i, rgb or TINT.white)
   return i
 end
 
@@ -201,12 +200,18 @@ local function RoleTint(role)
   return tint
 end
 
--- a line piece from (x1, y1) to (x2, y2), `thick` px, on the always turned line layer
-local function Segment(x1, y1, x2, y2, thick, rgb)
-  local dx, dy = x2 - x1, y2 - y1
-  local len = math.sqrt(dx * dx + dy * dy)
-  local i = Quad(L.LINE, FLAT.tex, FLAT.square, (x1 + x2 - len) / 2, (y1 + y2 - thick) / 2, len, thick, 1, rgb)
-  if i ~= nil then Kit.set(L.LINE, i, "rot", C.ROTATE, L.LINE, 0, 0, math.atan2(-dy, dx), i) end
+-- the text inks of this draw, role -> 0xRRGGBB (asked once per draw, like role_tints)
+local role_inks = {}
+
+-- the text ink (0xRRGGBB) of palette role `role` for a text on the page's boxes; nil (the style's own ink) for a role
+-- the palette lacks
+local function RoleInk(role)
+  local ink = role_inks[role]
+  if ink == nil then
+    ink = VRFW.ui_palette.hex(role) or false
+    role_inks[role] = ink
+  end
+  return ink or nil
 end
 
 -- True once texture file `tex` came in (RequestTextures asked for it in OnInit).
@@ -265,15 +270,23 @@ local function Cursor(x, y, h)
   end
 end
 
--- a text whose left edge is x (align 0), centre (0.5) or right edge (1) is at x; answers its instance and its width
--- on screen (the game's measure, BasicQOL.page.text)
-local function Text(s, x, y, style, sc, align)
-  return Page.text(Kit, L.TEXT, STYLE[style] or STYLE.cell, s, x, y, sc, align)
+-- a text whose left edge is x (align 0), centre (0.5) or right edge (1) is at x, in its style's ink or in exact ink
+-- `ink` (0xRRGGBB); answers its instance and its width on screen (the game's measure, BasicQOL.page.text)
+local function Text(s, x, y, style, sc, align, ink)
+  local i, w = Page.text(Kit, L.TEXT, STYLE[style] or STYLE.cell, s, x, y, sc, align)
+  if i ~= nil and ink ~= nil then
+    -- an exact ink goes after the text on every draw (a new string may reset it); the next plain text there clears it
+    M(C.TEXT_COLOUR, L.TEXT, i, Page.TXT.NODE, true, VRFW.text_colour(ink))
+    Kit.forget(L.TEXT, i, "ink")
+  elseif i ~= nil then
+    Kit.set(L.TEXT, i, "ink", C.TEXT_COLOUR, L.TEXT, i, Page.TXT.NODE, false, 0)
+  end
+  return i, w
 end
 
 -- a text centred on cx
-local function TextC(s, cx, y, style, sc)
-  return Text(s, cx, y, style, sc, 0.5)
+local function TextC(s, cx, y, style, sc, ink)
+  return Text(s, cx, y, style, sc, 0.5, ink)
 end
 
 -- a text whose right edge is `rx`
@@ -294,7 +307,7 @@ local function Face(key, cx, cy, size)
   if S.faces[i] ~= key then
     for _, m in ipairs(MINI.HIDE) do M(C.MESH_VISIBLE, L.FACE, m, false, i) end
     M(MINI.TEXT_VISIBLE, L.FACE, MINI.TEXT, false, i)
-    M(C.COLOUR, L.FACE, i, MINI.MESH, 1, 1, 1)
+    M(C.PRIM_COLOR, L.FACE, i, MINI.MESH, 1, 1, 1)
     S.faces[i] = key
   end
   VRFW.face_icon.face(L.FACE, i, key, MINI.MESH, MINI.SLOT)
@@ -309,7 +322,7 @@ local function Crest(key, x, y, size)
 end
 
 local function BeginFrame()
-  role_tints = {}
+  role_tints, role_inks = {}, {}
   Kit.begin()
 end
 
@@ -414,9 +427,9 @@ local function Detail(r)
   if v[1] ~= "" and v[1] ~= nil then
     d.stadium = tonumber(v[1]) or 0
     for k = 0, 2 do d.pairs[k + 1] = { tonumber(v[2 + 2 * k]) or -1, tonumber(v[3 + 2 * k]) or -1 } end
-    for k = 8, v.n - 3, 4 do
+    for k = 8, v.n - 4, 5 do
       d.goals[#d.goals + 1] = { side = tonumber(v[k]) or 1, second = tonumber(v[k + 1]) or -1, name = tostring(v[k + 2] or ""),
-        own = tonumber(v[k + 3]) == 1 }
+        own = tonumber(v[k + 3]) == 1, assist = tostring(v[k + 4] or "") }
     end
   end
   r.detail = d
@@ -598,7 +611,7 @@ local function Rank(rank, cx, cy)
   local medal = TINT.medal[rank]
   if medal then
     Shape(L.ICON, "circle", cx - P.medal / 2, cy - P.medal / 2, P.medal, P.medal, medal)
-    TextC(tostring(rank), cx, cy, "pill")
+    TextC(tostring(rank), cx, cy, "pill", 1, INK.medal)
     return
   end
   TextC(tostring(rank), cx, cy, "cell")
@@ -658,7 +671,8 @@ local function DrawBand(x, y, w)
   local cx = x + 52 + (kw or 0) + KEY_GAP
   local names = { Fill("Players", #S.rows), Fill("History", #S.hist) }
   for k, name in ipairs(names) do
-    local _, nw = Text(name, cx, mid, k == S.tab and "section" or "dim", k == S.tab and 1 or DIM_TAB_SCALE)
+    -- the open tab in the band's white, the closed one in the band's dark ink
+    local _, nw = Text(name, cx, mid, "section", 1, 0, k ~= S.tab and INK.tab_off or nil)
     cx = cx + (nw or 0) + (k == 1 and TAB_GAP or KEY_GAP)
   end
   Text(right, cx, mid, "section")
@@ -702,37 +716,141 @@ local function Minute(second)
   return Fill("Minute", tostring(math.floor(second / 60) + 1))
 end
 
-local GOAL_LINES = 5
-local function DrawMatchBox(r, d, x, y, w, h)
-  local ix, iy, iw = Box(x, y, w, h, Fill("DetailTitle", tostring(r.number), RivalName(r)))
-  ResultPill(r, ix + 70, iy + 30, 140, 54, "score")
-  local place = MapName(d.stadium)
-  Text(Fit(place ~= "" and Fill("DetailPlace", place, Day(r.day)) or Day(r.day), iw - 160, 28), ix + 160, iy + 30, "dim")
-  local cw = iw / 2
-  for side = 1, 2 do
-    local line = 0
-    for _, g in ipairs(d.goals) do
-      if g.side == side and line < GOAL_LINES then
-        local gy = iy + 86 + line * 34
-        local gx = ix + (side - 1) * cw
-        Shape(L.ICON, "circle", gx, gy - 6, 12, 12, side == 1 and TINT.win or TINT.loss)
-        Text(Minute(g.second), gx + 20, gy, "dim")
-        local name = g.name ~= "" and g.name or Tx("Unknown")
-        if g.own then name = name ~= Tx("Unknown") and (name .. " " .. Tx("OwnGoal")) or Tx("OwnGoal") end
-        Text(Fit(name, cw - 100, 28), gx + 84, gy, "cell")
-        line = line + 1
+-- `s` cut into at most `lines` lines of `px` wide at glyph size `size`, at the spaces (the last line cut to fit)
+local function Wrap(s, px, size, lines)
+  local out, line = {}, ""
+  for word in string.gmatch(s, "%S+") do
+    local try = line == "" and word or (line .. " " .. word)
+    if line ~= "" and Page.text_width(try, size) > px and #out < lines - 1 then
+      out[#out + 1] = line
+      line = word
+    else
+      line = try
+    end
+  end
+  out[#out + 1] = Fit(line, px, size)
+  return out
+end
+
+-- one side's goals grouped by scorer, in the order of their first goal: { name, goals, minutes (the known ones) }
+local function ScorerLines(d, side)
+  local list, at = {}, {}
+  for _, g in ipairs(d.goals) do
+    if g.side == side then
+      local name = g.name ~= "" and g.name or Tx("Unknown")
+      if g.own then name = name ~= Tx("Unknown") and (name .. " " .. Tx("OwnGoal")) or Tx("OwnGoal") end
+      local e = at[name]
+      if e == nil then
+        e = { name = name, goals = 0, minutes = {} }
+        at[name] = e
+        list[#list + 1] = e
       end
+      e.goals = e.goals + 1
+      if g.second >= 0 then e.minutes[#e.minutes + 1] = Minute(g.second) end
+    end
+  end
+  return list
+end
+
+-- a side's scorers from (x, y) down, `lines` at most in a column `w` wide: a dot of the side's colour, the name with
+-- its goals («Jade Beor ×2») and the known minutes grey; «Sin goles» grey when the side scored none
+local function DrawScorers(list, x, y, w, lines, dot)
+  if #list == 0 then
+    Text(Tx("NoGoals"), x, y, "dim")
+    return
+  end
+  for k, e in ipairs(list) do
+    if k > lines then break end
+    local gy = y + (k - 1) * P.goal_line
+    Shape(L.ICON, "circle", x, gy - 6, 12, 12, dot)
+    local name = e.goals > 1 and Fill("ScorerGoals", e.name, tostring(e.goals)) or e.name
+    local _, nw = Text(Fit(name, w - 24, 28), x + 24, gy, "cell", 1, 0, RoleInk("text"))
+    local room = w - 24 - (nw or 0) - 12
+    if #e.minutes > 0 and room > 40 then
+      Text(Fit(table.concat(e.minutes, Tx("ListSeparator")), room, 28), x + 36 + (nw or 0), gy, "dim")
     end
   end
 end
 
--- one two-sided bar: club share from the left (club colour), rival from the right (red); «-» when unknown
+-- the goals and assists of the match's MVP («2 goles · 1 asistencia»); "" when he made none
+local function MvpNumbers(r, d)
+  local goals, assists = 0, 0
+  for _, sc in ipairs(r.scorers) do
+    if sc.name == r.mvp then goals = sc.goals end
+  end
+  for _, g in ipairs(d.goals) do
+    if g.side == 1 and g.assist == r.mvp then assists = assists + 1 end
+  end
+  local g = goals > 0 and Fill(goals == 1 and "GoalOne" or "GoalMany", tostring(goals)) or nil
+  local a = assists > 0 and Fill(assists == 1 and "AssistOne" or "AssistMany", tostring(assists)) or nil
+  if g and a then return Fill("MvpNumbers", g, a) end
+  return g or a or ""
+end
+
+-- a thin line across a box at y
+local function Divider(x, y, w)
+  Shape(L.ICON, "square", x, y - 1, w, 2, RoleTint(ROLE.line))
+end
+
+local RESULT_WORDS = { "DetailWin", "DetailDraw", "DetailLoss" }
+
+-- the selected match: the score pill with the result against the rival and the date / stadium under it; both sides'
+-- scorers (the club left, the rival right); the MVP at the bottom with his face, name and numbers
+local function DrawMatchBox(r, d, x, y, w, h)
+  local ix, iy, iw = Box(x, y, w, h, Fill("DetailTitle", tostring(r.number), ModeName(r.mode)))
+  ResultPill(r, ix + 75, iy + 30, 150, 60, "score")
+  local tx = ix + 176
+  Text(Fit(Fill(RESULT_WORDS[r.result] or "DetailDraw", RivalName(r)), iw - 176, 28), tx, iy + 14, "cell", 1, 0, RoleInk("text"))
+  local place = MapName(d.stadium)
+  Text(Fit(place ~= "" and Fill("DetailPlace", place, Day(r.day)) or Day(r.day), iw - 176, 28), tx, iy + 48, "dim")
+  Divider(ix, iy + 80, iw)
+  local cw = math.floor(iw / 2)
+  Text(Tx("DetailClub"), ix, iy + 106, "label")
+  Text(Tx("ColRival"), ix + cw, iy + 106, "label")
+  local foot = y + h - P.mvp_h
+  local g0 = iy + 144
+  local lines = math.max(1, math.floor((foot - 16 - g0) / P.goal_line) + 1)
+  DrawScorers(ScorerLines(d, 1), ix, g0, cw - 20, lines, TINT.win)
+  DrawScorers(ScorerLines(d, 2), ix + cw, g0, iw - cw, lines, TINT.loss)
+  Divider(ix, foot, iw)
+  local my = foot + P.mvp_h / 2 - 6
+  local _, lw = Text(Tx("ColMvp"), ix, my, "label")
+  if r.mvp == "" then
+    Text(Tx("Unknown"), ix + (lw or 0) + 20, my, "dim")
+    return
+  end
+  local fx = ix + (lw or 0) + 20
+  if r.mvp_base ~= 0 then
+    Face(r.mvp_base, fx + 22, my, 40)
+    fx = fx + 56
+  end
+  local numbers = MvpNumbers(r, d)
+  local _, nw = TextR(numbers, ix + iw, my, "dim")
+  Text(Fit(r.mvp, ix + iw - (nw or 0) - 24 - fx, 30), fx, my, "cell", 1, 0, RoleInk("text"))
+end
+
+-- the match's possession, shots and techniques as two-sided bars: club share from the left (club colour), rival from
+-- the right (red); one grey sentence instead when the match kept none of them (matches before the figures were saved)
 local FIGURES = { { "Possession", true }, { "Shots", false }, { "Techniques", false } }
 local function DrawFiguresBox(d, x, y, w, h)
   local ix, iy, iw = Box(x, y, w, h, Tx("Figures"))
+  local any = false
+  for k = 1, #FIGURES do
+    local p = d.pairs[k]
+    if p and p[1] >= 0 and p[2] >= 0 then any = true end
+  end
+  if not any then
+    local cy = iy + (h - 44) / 2 - 20
+    TextC(Fit(Tx("FiguresNone"), iw, 28), ix + iw / 2, cy, "dim")
+    for k, line in ipairs(Wrap(Tx("FiguresNoneHelp"), iw, 22, 2)) do
+      TextC(line, ix + iw / 2, cy + 18 + k * 28, "label")
+    end
+    return
+  end
+  local step = math.min(92, (h - 44 - P.box_pad) / #FIGURES)
   for k, f in ipairs(FIGURES) do
     local us, them = d.pairs[k] and d.pairs[k][1] or -1, d.pairs[k] and d.pairs[k][2] or -1
-    local fy = iy + 12 + (k - 1) * 92
+    local fy = iy + 12 + (k - 1) * step
     TextC(Tx(f[1]), ix + iw / 2, fy, "dim")
     local known = us >= 0 and them >= 0
     local total = known and us + them or 0
@@ -745,7 +863,7 @@ local function DrawFiguresBox(d, x, y, w, h)
         a, b = tostring(us), tostring(them)
       end
     end
-    Text(a, ix, fy, known and "cell" or "dim")
+    Text(a, ix, fy, "cell", 1, 0, known and RoleInk("text") or nil)
     TextR(b, ix + iw, fy, known and "cell_bad" or "dim")
     local by = fy + 30
     Shape(L.ICON, "square", ix, by, iw, 10, RoleTint(ROLE.track))
@@ -757,42 +875,52 @@ local function DrawFiguresBox(d, x, y, w, h)
   end
 end
 
--- goals for (green) and against (red) of the last FORM_MATCHES matches of the filter, oldest left
+-- the last FORM_MATCHES matches of the filter, one slot each (oldest left): goals for as a green bar up from the
+-- middle line, goals against as a red bar down, both scaled to the most goals shown; an empty slot is a short dash
 local function DrawFormBox(x, y, w, h)
   local ix, iy, iw = Box(x, y, w, h, Tx("Form"))
   local n = math.min(FORM_MATCHES, #S.hist)
   local legend_y = y + h - 26
-  Shape(L.ICON, "circle", ix, legend_y - 6, 12, 12, TINT.win)
-  local _, fw = Text(Tx("FormFor"), ix + 18, legend_y, "dim")
-  local lx = ix + 18 + (fw or 0) + 30
-  Shape(L.ICON, "circle", lx, legend_y - 6, 12, 12, TINT.loss)
-  Text(Tx("FormAgainst"), lx + 18, legend_y, "dim")
-  if n == 0 then return end
+  if n == 0 then
+    TextC(Tx("HistoryNone"), ix + iw / 2, iy + (legend_y - iy) / 2, "dim")
+    return
+  end
+  Shape(L.ICON, "square", ix, legend_y - 8, 16, 16, TINT.win)
+  local _, fw = Text(Tx("FormFor"), ix + 26, legend_y, "label")
+  local lx = ix + 26 + (fw or 0) + 34
+  Shape(L.ICON, "square", lx, legend_y - 8, 16, 16, TINT.loss)
+  Text(Tx("FormAgainst"), lx + 26, legend_y, "label")
   local top_goals = 1
   for k = 1, n do top_goals = math.max(top_goals, S.hist[k].gf, S.hist[k].ga) end
-  local cy0, ch = iy + 16, h - 44 - 16 - 48
-  Text(tostring(top_goals), ix, cy0, "dim")
-  Text("0", ix, cy0 + ch, "dim")
-  local gx, gw = ix + 40, iw - 40
-  Shape(L.ICON, "square", gx, cy0 + ch, gw, 2, RoleTint(ROLE.track))
-  local step = n > 1 and gw / (n - 1) or 0
-  local function point(k, goals)   -- k = 1 for the oldest match shown
-    return gx + (n > 1 and (k - 1) * step or gw / 2), cy0 + ch - ch * goals / top_goals
-  end
-  for _, line in ipairs({ { "gf", TINT.win }, { "ga", TINT.loss } }) do
-    local px, py = nil, nil
-    for k = 1, n do
-      local x2, y2 = point(k, S.hist[n - k + 1][line[1]])
-      if px then Segment(px, py, x2, y2, 3, line[2]) end
-      Shape(L.ICON, "circle", x2 - 5, y2 - 5, 10, 10, line[2])
-      px, py = x2, y2
+  -- the chart between the title and the legend: the middle line, half its height up and down, room for the labels
+  local base_y = math.floor((iy + legend_y - 30) / 2)
+  local half = math.floor((legend_y - 30 - iy) / 2) - P.form_label
+  local ax = ix + 34
+  Text(tostring(top_goals), ix, base_y - half, "dim")
+  Text("0", ix, base_y, "dim")
+  Text(tostring(top_goals), ix, base_y + half, "dim")
+  Shape(L.ICON, "square", ax, base_y - 1, ix + iw - ax, 2, RoleTint(ROLE.track))
+  local sw = (ix + iw - ax) / FORM_MATCHES
+  local bw = math.min(32, math.floor(sw * 0.6))
+  for k = 1, FORM_MATCHES do
+    local cx = ax + sw * (k - 0.5)
+    local r = k <= n and S.hist[n - k + 1] or nil
+    if r == nil then
+      Shape(L.ICON, "square", cx - 10, base_y - 2, 20, 4, RoleTint(ROLE.track))
+    else
+      local up, down = math.floor(half * r.gf / top_goals), math.floor(half * r.ga / top_goals)
+      if up > 0 then Shape(L.ICON, "square", cx - bw / 2, base_y - up, bw, up, TINT.win) end
+      if down > 0 then Shape(L.ICON, "square", cx - bw / 2, base_y, bw, down, TINT.loss) end
+      TextC(tostring(r.gf), cx, base_y - up - 16, r.gf > 0 and "cell" or "dim", 0.8, r.gf > 0 and RoleInk("text") or nil)
+      TextC(tostring(r.ga), cx, base_y + down + 16, r.ga > 0 and "cell" or "dim", 0.8, r.ga > 0 and RoleInk("text") or nil)
     end
   end
 end
 
+-- the selected match's boxes from y down to the page's bottom: the match, its figures and the filter's form
 local function DrawDetail(x, y, w)
   local r = S.hist[S.hsel]
-  local h = P.detail_h
+  local h = P.bottom - y
   local w1, w2 = math.floor(w * 0.40), math.floor(w * 0.28)
   local w3 = w - w1 - w2 - 2 * P.box_gap
   if r ~= nil then
@@ -803,16 +931,17 @@ local function DrawDetail(x, y, w)
   DrawFormBox(x + w1 + w2 + 2 * P.box_gap, y, w3, h)
 end
 
--- the records box beside the players list
+-- the records box beside the players list: per record its grey label and its value under it (the biggest win as a
+-- green score pill with its date on the right), a thin line between records
 local function DrawRecords(x, y, w, h)
   local ix, iy, iw = Box(x, y, w, h, Tx("Records"))
   local t = S.totals
   local dash = Tx("Unknown")
   local scorer, mvp = Best(S.rows, "goals"), Best(S.rows, "mvp")
   local function run(v) return (t and v and v >= 0) and tostring(v) or dash end
+  local won = t ~= nil and t.best_day > 0
   local entries = {
-    { "RecBiggestWin", (t and t.best_day > 0) and string.format("%d-%d", t.best_for, t.best_against) or dash,
-      (t and t.best_day > 0) and Day(t.best_day) or nil },
+    { "RecBiggestWin", won and string.format("%d-%d", t.best_for, t.best_against) or dash, won and Day(t.best_day) or nil },
     { "RecTopScorer", scorer and Fill("RecPlayerValue", scorer.name, tostring(scorer.goals)) or dash },
     { "RecMostMvp", mvp and Fill("RecPlayerValue", mvp.name, tostring(mvp.mvp)) or dash },
     { "RecWinRun", run(t and t.best_win_run) },
@@ -822,9 +951,17 @@ local function DrawRecords(x, y, w, h)
   local eh = (h - 44 - P.box_pad) / #entries
   for k, e in ipairs(entries) do
     local ey = iy + (k - 1) * eh
-    Text(Fit(Tx(e[1]), iw, 22), ix, ey + 16, "label")
-    Text(Fit(e[2], iw - 140, 32), ix, ey + 52, e[2] == dash and "empty" or "value")
-    if e[3] then TextR(e[3], ix + iw, ey + 52, "dim") end
+    Text(Fit(Tx(e[1]), iw, 22), ix, ey + 14, "label")
+    local vy = ey + 46
+    if k == 1 and won then
+      Shape(L.ICON, "square", ix, vy - 20, P.pill_w, 40, TINT.win)
+      TextC(e[2], ix + P.pill_w / 2, vy, "pill")
+    else
+      Text(Fit(e[2], iw - 140, 32), ix, vy, e[2] == dash and "empty" or "value", 1, 0,
+        e[2] ~= dash and RoleInk("text") or nil)
+    end
+    if e[3] then TextR(e[3], ix + iw, vy, "dim") end
+    if k < #entries then Divider(ix, ey + eh - 4, iw) end
   end
 end
 
@@ -852,6 +989,8 @@ local function DrawPlayers(x, y)
   DrawRecords(x + P.players_w + P.records_gap, y, P.records_w, P.columns_h + P.head_gap + ListHeight(P.player_rows))
 end
 
+-- the match history: as many rows as it has matches, history_rows at most (one row for the empty line), and the
+-- selected match's boxes right under them down to the page's bottom
 local function DrawHistory(x, y)
   local hs = 0.8
   local cy = y + P.columns_h / 2
@@ -863,15 +1002,16 @@ local function DrawHistory(x, y)
   Text(Tx("ColMvp"), HCOL.mvp_face - 20, cy, "head", hs)
   Text(Tx("ColScorers"), HCOL.scorers, cy, "head", hs)
   local y0 = y + P.columns_h + P.head_gap
+  local shown = math.max(1, math.min(#S.hist, P.history_rows))
   local yl = y0
-  if #S.hist == 0 then EmptyLine(Tx("HistoryNone"), x + P.history_w / 2, y0, P.history_rows) end
-  for k = 0, P.history_rows - 1 do
+  if #S.hist == 0 then EmptyLine(Tx("HistoryNone"), x + P.history_w / 2, y0, shown) end
+  for k = 0, shown - 1 do
     local r = S.hist[S.htop + k]
     if r == nil then break end
     DrawHistoryRow(r, yl, S.htop + k == S.hsel)
     yl = yl + P.row_h + P.row_gap
   end
-  local y1 = y0 + ListHeight(P.history_rows)
+  local y1 = y0 + ListHeight(shown)
   DrawScrollbar(x + P.history_w - P.bar_w, y0, y1)
   DrawDetail(x, y1 + P.detail_gap, P.history_w)
 end

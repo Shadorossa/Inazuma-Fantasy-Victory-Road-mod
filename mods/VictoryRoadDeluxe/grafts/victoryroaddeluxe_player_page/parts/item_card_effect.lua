@@ -395,16 +395,23 @@
     end
 
     -- Lays the card's nodes out on its rect (hosts that relayout the game's card); pending until its layer is open.
+    -- The layout is the same on every page (the rect has one height), and the game never moves these nodes
+    -- (equip_menu_inc only shows the card and sets its icons), so it is sent once per layer instance: G.icLaidOut
+    -- is cleared at the layer's setup (the instance comes back with the objbin's places), while the layer is not
+    -- open, and back from the picker group. The card's layer is in equip_menu's «common» group, which has no script:
+    -- its OnSetupLayer goes to equip_menu_select, whose retail OnSetupLayer handles the common status base too.
     function G.item_card()
       local L, i = IC.layer, 0
       if not Exists(L) or Opened(L, i) ~= true then
         G.itemCardPending = true
+        G.icLaidOut = nil
         return
       end
       G.itemCardPending = false
-      if IC.relayout == false then
+      if IC.relayout == false or G.icLaidOut then
         return
       end
+      G.icLaidOut = true
       local rect = G.item_card_rect()
       local h = rect[4] - rect[2]
       -- The base sits at the card's `anchor`.

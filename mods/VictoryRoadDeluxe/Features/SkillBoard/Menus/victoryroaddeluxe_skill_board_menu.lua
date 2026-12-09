@@ -552,6 +552,8 @@ function setup_chara_model(a1, a2)
   if funcLuaCommand(3372444427, chara) then
     shoe_model = 0
   end
+  -- his worn outfit, else his switched-on card look, wins over the kit (coaches and managers keep theirs)
+  uniform = VRFW.worn_look(chara, uniform, pose)
   funcLuaMenuCommand(VRFW.commands.MODEL_KIT, a1, a2, uniform, slot, pose, 0, shoe_model)
   funcLuaMenuCommand(3986622543, a1, a2, 0, 3505099195)
   if main_menu then
@@ -3510,9 +3512,19 @@ do
     return true
   end
 
+  -- The level move `move` has for `owner` (the special move levels' store; a miximax's passed move: the partner's), nil
+  -- while the levels are off: the plate draws that grade, not the one of a list the move may not be on.
+  local function stored_grade(owner, move)
+    local _, grade = VRFW.host.command(390665716, owner, move)
+    if type(grade) == "number" and grade >= 0 then
+      return grade
+    end
+    return nil
+  end
+
   -- The panel's row: `move` owned by `owner` (the base when the owner's fill fails) and its gauge, in the PEG look when
-  -- `peg` is the Spirit's pool; no move: no row and no gauge at all.
-  local function card_move(move, owner, peg, team_info, open)
+  -- `peg` is the Spirit's pool; no move: no row and no gauge at all. `graded`: drawn at the owner's stored grade.
+  local function card_move(move, owner, peg, team_info, open, graded)
     local L = DETAIL.layers
     if move == 0 then
       funcLuaMenuCommand(711242136, L.panel_row, 0, false)
@@ -3520,9 +3532,10 @@ do
       VRFW.ui_plates.move_plate.tension_off(L.panel, 0)
       return false
     end
-    local options = {page = L.panel, open = open}
+    local options = {page = L.panel, open = open, grade = graded and stored_grade(owner, move) or nil}
     local filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, owner, move, options)
     if not filled and owner ~= chara then
+      options.grade = graded and stored_grade(chara, move) or nil
       filled, why = VRFW.ui_plates.move_plate.fill(L.panel_row, 0, chara, move, options)
     end
     if not filled then
@@ -3598,7 +3611,7 @@ do
       shown_move = has_move and aura_move or 0
       peg = Card.peg_info(move)
     end
-    local row = card_move(shown_move, owner, peg, team_info, open)
+    local row = card_move(shown_move, owner, peg, team_info, open, f ~= nil)
     pcall(Card.peg_pool, L.panel, peg)
     local pool = row and pool_gauge(peg, open)
     if not pool then
@@ -4390,12 +4403,10 @@ local function player_sets_part()
   }
   local TEXT = {
     BUTTON = 530792215, NO_TEAM = 4167920130,
-    BUTTON_GUIDE = 1739826931, GUIDE = 14634375,
-    NUMBER = 3006631038, EMPTY = 2726737782,
-    LOAD = 3729710316, DELETE = 532148141,
-    RENAME = 4231579492, SAVE = K.save_text,
+    BUTTON_GUIDE = 1739826931, EMPTY = 2726737782,
+    DELETE = 532148141, RENAME = 4231579492,
     NAME_TITLE = 963555502, SUMMARY_PASSIVE = 1290056074,
-    ASK_OVERWRITE = 3179163098, ASK_DELETE = 1124702874,
+    ASK_DELETE = 1124702874,
     ASK_NAME = 3610428285, KEYBOARD_FAILED = 2485268775,
     LOADED_SKIPPED = 2623272755, PASSIVE_SLOT = 3964312611,
     TRAINING = 975980124, LEARNED = 401044518,
@@ -4405,14 +4416,11 @@ local function player_sets_part()
       locked = 4145847091,
     },
     EXPORT = 1730774462, IMPORT = 3102432567,
-    EXPORT_DESCRIPTION = 315999595,
-    IMPORT_DESCRIPTION = 464735922,
     EXPORT_DONE = 1037878343, EXPORT_FAILED = 1346623159,
-    EXPORT_EMPTY = 3243664051, IMPORT_NONE = 2919941011,
+    IMPORT_NONE = 2919941011,
     IMPORT_GUIDE = 2828156969, IMPORT_BAD = 2744095839,
     IMPORT_CHECKSUM = 3056060235,
-    IMPORT_OTHER = 191785717,
-    IMPORT_DONE = 3250004983, IMPORT_SKIPPED = 1322067152,
+    IMPORT_OTHER = 191785717, IMPORT_SKIPPED = 1322067152,
     -- the dock slots while card builds run (build slot N = team dock N)
     DOCK_ROW = 2170742770, DOCK_ABSENT = 3946365542,
     DOCK_UNNAMED = 2654574568, SAVED_ROW = 4275297540,
@@ -4420,13 +4428,11 @@ local function player_sets_part()
     SAVED_GUIDE = 1619172678, ASK_COPY = 4108948479,
     ASK_IMPORT = 845862927, PAGES = 3800948051,
   }
-  -- Extension points of the set rows and of the export / import row (Interface/Menus/SkillBoard/player_sets_hosts.toml), key CMD_FUNC2.
-  local HOST = {ROW = "VictoryRoadDeluxe.player_sets.row_action", FILE = "VictoryRoadDeluxe.player_sets.file_action"}
   -- The card builds module (Features/PlayerSets/all_scripts/100_victoryroaddeluxe_card_builds.lua): the codec, the store and the writers.
   -- The patch files build it after this chunk has run, so it is read at each use, never while the chunk loads (a
   -- nil index here stops the whole screen script).
   local Builds = setmetatable({}, {__index = function(_, key) return VictoryRoadDeluxe.card_builds[key] end})
-  local P = {page = 1, selected = 0, list = nil, layout = nil, migrated = false}
+  local P = {list = nil, migrated = false}
 
   local function call(command, ...)
     local answer = table.pack(pcall(VRFW.host.command, command, ...))
@@ -4460,14 +4466,9 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- the store
-  -- Saved sets live per card while card builds run, else per team: usable offline, on a slot no mode reserved, and
-  -- with a team active for the team's sets.
+  -- The card's sets are usable on a slot no mode reserved (the store answers), online too.
   local function usable()
-    if VRFW.team_dock.online() then
-      return false
-    end
-    local ok, _, key = call(CMD.STORE_STATE)
-    return ok == true and (Builds.on() or (type(key) == "string" and key ~= ""))
+    return call(CMD.STORE_STATE) == true
   end
 
   -- The old per-player file's sets go into the store once per visit, as soon as a team is active.
@@ -4531,18 +4532,6 @@ local function player_sets_part()
     return call(Builds.store().PUT, chara, index, "", "") == true
   end
 
-  -- Every saved match build `set` fits, one per line.
-  local function match_text(set)
-    local v = build_values(set)
-    v[#v + 1] = set.mix or 0
-    for k = 1, Builds.PASSIVE_SLOTS do
-      v[#v + 1] = set.configured ~= nil and (set.configured[k] or 0) or nil
-    end
-    v[20] = set.role or -1
-    local found = call(CMD.MATCH, table.unpack(v, 1, 20))
-    return type(found) == "string" and found or ""
-  end
-
   -- -------------------------------------------------------------------------------------------- the current build
   -- The shown player's build as a set: closed rows count as empty.
   local function current()
@@ -4565,176 +4554,11 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- the pages
-  local function layout()
-    if P.layout == nil then
-      local per, _, slots = call(CMD.PAGES)
-      per, slots = tonumber(per), tonumber(slots)
-      if per == nil or slots == nil then
-        Board.log("player set pages missing")
-        per, slots = S.list.file_row, 0
-      end
-      per = math.max(1, math.min(math.floor(per), S.list.file_row))
-      slots = math.max(0, math.floor(slots))
-      P.layout = {per = per, pages = math.max(1, math.ceil(slots / per)), slots = slots}
-    end
-    return P.layout
-  end
-
-  local function current_page()
-    local o = layout()
-    local found = tonumber(call(Builds.store().FIND, chara, match_text(current()))) or -1
-    return (found >= 0 and found < o.slots) and math.floor(found / o.per) + 1 or 1
-  end
-
-  local function guide_line()
-    local o = layout()
-    local line = text(TEXT.GUIDE)
-    if o.pages > 1 then
-      local word = text(K.page_word)
-      line = line .. "     <CMD_FUNCL1>   " .. (word ~= "" and (word .. " ") or "") .. P.page .. "/" .. o.pages
-        .. "   <CMD_FUNCR1>"
-    end
-    return line
-  end
-
-  -- The first entry of extension point `host` available for `ctx`, or nil.
-  local function host_action(host, ctx)
-    for _, entry in ipairs(Board.host_entries(host)) do
-      local entry_ctx = {key = entry.key}
-      for k, v in pairs(ctx) do entry_ctx[k] = v end
-      if Board.host_call(entry, "available", entry_ctx) == true then
-        return {entry = entry, ctx = entry_ctx}
-      end
-    end
-    return nil
-  end
-
-  local function row_action(e)
-    return e ~= nil and e.index ~= nil and host_action(HOST.ROW, {chara = chara, set = e.index, filled = e.set ~= nil})
-      or nil
-  end
-
-  local function action_text(action, phase)
-    local answer = Board.host_call(action.entry, phase, action.ctx)
-    if type(answer) == "number" then
-      return answer
-    end
-    local label = action.entry.text
-    return type(label) == "number" and label or type(label) == "string" and label ~= "" and VRFW.crc32(label) or 0
-  end
-
-  local function build_list()
-    local here = {}
-    for m in match_text(current()):gmatch("[^\n]+") do here[m] = true end
-    local o = layout()
-    P.page = math.max(1, math.min(P.page, o.pages))
-    local list = {}
-    for index = (P.page - 1) * o.per, math.min(P.page * o.per, o.slots) - 1 do
-      local set = read(index)
-      local title = text(TEXT.NUMBER, index + 1)
-      local e = {index = index, set = set, current = set ~= nil and here[set.match] == true}
-      if set == nil then
-        e.name = title .. " · " .. text(TEXT.EMPTY)
-      else
-        e.name = set.name ~= "" and (title .. " · " .. set.name) or title
-        local action = row_action(e)
-        local state = action ~= nil and Board.host_call(action.entry, "row_text", action.ctx) or nil
-        if type(state) == "string" and state ~= "" then
-          e.name = e.name .. "  " .. state
-        end
-      end
-      list[#list + 1] = e
-    end
-    while #list < S.list.file_row do
-      list[#list + 1] = {kind = "pad", name = ""}
-    end
-    list[#list + 1] = {kind = "file", names = {text(TEXT.EXPORT), text(TEXT.IMPORT)}}
-    P.list = list
-    return list
-  end
-
-  -- -------------------------------------------------------------------------------------------- rows and panel
-  local function face(k, kit)
-    local LIST = S.list
-    local param = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, Board.HALF_LOCK.card_field) or 0
-    local key = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 1) or 0
-    local keeper_ok, keeper = pcall(MENU_DEF.IsKeeper, param)
-    VRFW.face_icon.forget(L.row, k, LIST.icon_mesh)
-    VRFW.face_icon.face(L.row, k, {handle = chara, kind = 255, chara = key}, LIST.icon_mesh, LIST.icon_slot,
-      {kit = kit or 0, keeper = keeper_ok and keeper == true})
-  end
-
-  local function draw_row(k, e, selected)
-    if e.kind == "file" then
-      Board.sets_file_row(k, e.names, selected, Board.sets_half())
-      return
-    end
-    Board.sets_row_base(L.row, k, {name = e.name, grey = e.set == nil, check = e.current}, selected)
-    if e.set ~= nil then
-      pcall(face, k, e.set.kit)
-    end
-  end
-
-  local function file_kind()
-    return Board.sets_half() == 0 and "export" or "import"
-  end
 
   -- The readers the set preview (parts/set_preview.lua) names a set's contents with.
-  local preview_names = {move = move_name, item = item_name, equipment = equipment}
-
-  local function focus(e)
-    if P.mode ~= nil then
-      P.mode.guide = guide_line()
-    end
-    if e == nil or e.kind ~= nil or e.set == nil then
-      Board.sets_preview_hide()
-    end
-    if e == nil or e.kind == "pad" then
-      Board.sets_panel("", text(TEXT.BUTTON_GUIDE))
-    elseif e.kind == "file" then
-      local export = file_kind() == "export"
-      Board.sets_panel(e.names[export and 1 or 2], text(export and TEXT.EXPORT_DESCRIPTION or TEXT.IMPORT_DESCRIPTION,
-        P.selected + 1))
-    else
-      P.selected = e.index
-      if e.set == nil then
-        Board.sets_panel(e.name, text(TEXT.BUTTON_GUIDE))
-      else
-        local page_guide = Board.sets_preview_show(e.name, e.set, preview_names)
-        if P.mode ~= nil then
-          P.mode.guide = P.mode.guide .. "     " .. page_guide
-        end
-      end
-    end
-  end
 
   local function key(text_id, glyph, input, act)
     return {text = text_id, glyph = glyph, input = input, act = act}
-  end
-
-  local function keys(e)
-    if e ~= nil and e.kind == "pad" then
-      return {}
-    elseif e ~= nil and e.kind == "file" then
-      local kind = file_kind()
-      local list = {key(kind == "export" and TEXT.EXPORT or TEXT.IMPORT, K.glyph_enter, K.enter, kind)}
-      local action = host_action(HOST.FILE, {chara = chara})
-      local label = action ~= nil and action_text(action, "text") or 0
-      if label ~= 0 then
-        list[#list + 1] = key(label, K.glyph_func2, K.func2, "file_action")
-      end
-      return list
-    elseif e == nil or e.set == nil then
-      return {key(TEXT.SAVE, K.glyph_enter, K.enter, "save")}
-    end
-    local list = {key(TEXT.LOAD, K.glyph_enter, K.enter, "load"), key(TEXT.SAVE, K.glyph_func4, K.func4, "save"),
-      key(TEXT.RENAME, K.glyph_func1, K.func1, "rename"), key(TEXT.DELETE, K.glyph_func3, K.func3, "delete")}
-    local action = row_action(e)
-    local label = action ~= nil and action_text(action, "text") or 0
-    if label ~= 0 then
-      list[#list + 1] = key(label, K.glyph_func2, K.func2, "row_action")
-    end
-    return list
   end
 
   -- Up / Down skip the padding rows; Left / Right move between export and import on the last row and
@@ -4745,24 +4569,6 @@ local function player_sets_part()
       to = to + direction
     end
     return list[to + 1] ~= nil and to or false
-  end
-
-  local function side(list, selected)
-    local e = list[selected + 1]
-    if e ~= nil and e.kind == nil and e.set ~= nil then
-      return Board.sets_preview_turn(e.set) or nil
-    elseif e == nil or e.kind ~= "file" then
-      return nil
-    end
-    local half = Board.sets_half()
-    if half == 0 and Board.sets_key(K.right) then
-      Board.sets_set_half(1)
-      return true
-    elseif half == 1 and Board.sets_key(K.left) then
-      Board.sets_set_half(0)
-      return true
-    end
-    return nil
   end
 
   -- -------------------------------------------------------------------------------------------- the keyboard
@@ -4810,18 +4616,6 @@ local function player_sets_part()
     return typed
   end
 
-  local function save(index)
-    local set = current()
-    local first = first_move(set)
-    local name = ask_name(first ~= 0 and move_name(first) or text(TEXT.NUMBER, index + 1))
-    if type(name) ~= "string" or name == "" then
-      name = first ~= 0 and move_name(first) or text(TEXT.NUMBER, index + 1)
-    end
-    local ok = write(index, set, VRFW.text_fold.cut(name, S.keyboard.name_cut))
-    Board.log("player set save", index, name, ok)
-    Board.sound(ok and "DECIDE" or "REFUSED")
-  end
-
   -- -------------------------------------------------------------------------------------------- loading a set
   -- The inventory handle of an owned copy of `item` nobody wears; 0 and the skip reason when there is none.
   local function skip_text(reason, kind, value)
@@ -4846,17 +4640,15 @@ local function player_sets_part()
   -- unlocked is kept there with its slot locked, so it is no part left out.
   local function load(set)
     local skipped = {}
-    local copying = Builds.on()
     local function skip(reason, kind, value)
-      if not (copying and kind == "move" and reason == "notown") then
+      if not (kind == "move" and reason == "notown") then
         skipped[#skipped + 1] = skip_text(reason, kind, value)
       end
     end
     if Board.read_only() then
       skip("locked", "move", first_move(set))
     end
-    local writer = copying and Builds.copy or Builds.write
-    writer(chara, set, skip, {moves = not Board.read_only()})
+    Builds.copy(chara, set, skip, {moves = not Board.read_only()})
     Board.log("player set load", set.name, "skipped", #skipped)
     if #skipped > 0 then
       Board.sound("REFUSED")
@@ -4893,16 +4685,6 @@ local function player_sets_part()
       Board.sound("REFUSED")
       VRFW.question.notice(text(TEXT.EXPORT_FAILED))
     end
-  end
-
-  local function export(index)
-    local set = read(index)
-    if set == nil then
-      Board.sound("REFUSED")
-      VRFW.question.notice(text(TEXT.EXPORT_EMPTY, index + 1))
-      return
-    end
-    export_set(set)
   end
 
   -- The listed share file the player takes from the game's own list -> its index; nil when none is taken.
@@ -5025,50 +4807,11 @@ local function player_sets_part()
     return set, skipped
   end
 
-  -- Imports a share file into saved set `index`.
-  local function import(index)
-    local set, skipped = read_share()
-    if set == nil then
-      return
-    end
-    if read(index) ~= nil and not VRFW.question.ask(text(TEXT.ASK_OVERWRITE, index + 1)) then
-      Board.sound("BACK")
-      return
-    end
-    local name = set.name ~= "" and set.name or text(TEXT.NUMBER, index + 1)
-    local ok = write(index, set, name)
-    Board.log("player set import", index, name, "ok", tostring(ok))
-    Board.sound(ok and "DECIDE" or "REFUSED")
-    if not ok then
-      VRFW.question.notice(text(TEXT.IMPORT_BAD))
-    elseif #skipped > 0 then
-      VRFW.question.notice(text(TEXT.IMPORT_SKIPPED, table.concat(skipped, ", ")))
-    else
-      VRFW.question.notice(text(TEXT.IMPORT_DONE, index + 1))
-    end
-  end
-
-  -- -------------------------------------------------------------------------------------------- the list's actions
+  -- -------------------------------------------------------------------------------------------- the saved builds' actions
+  -- Renames or deletes the saved build of cell `e` (a «Guardadas» cell).
   local function act(action, e)
-    local index = e ~= nil and e.index or nil
-    if action == "export" then
-      export(P.selected)
-    elseif action == "import" then
-      import(P.selected)
-    elseif action == "load" then
-      Board.sound("DECIDE")
-      return "close"
-    elseif action == "file_action" or action == "row_action" then
-      local found = action == "file_action" and host_action(HOST.FILE, {chara = chara}) or row_action(e)
-      local done = found ~= nil and Board.host_call(found.entry, "press", found.ctx) == true
-      Board.sound(done and "DECIDE" or "REFUSED")
-    elseif action == "save" then
-      if e.set ~= nil and not VRFW.question.ask(text(TEXT.ASK_OVERWRITE, index + 1)) then
-        Board.sound("BACK")
-      else
-        save(index)
-      end
-    elseif action == "rename" then
+    local index = e.index
+    if action == "rename" then
       Board.sound("DECIDE")
       local name = ask_name(e.set.name)
       if name == false then
@@ -5084,7 +4827,6 @@ local function player_sets_part()
         Board.sound("BACK")
       end
     end
-    return "stay"
   end
 
   -- -------------------------------------------------------------------------------------------- the dock slots
@@ -5369,43 +5111,7 @@ local function player_sets_part()
       return
     end
     Board.sound("DECIDE")
-    P.layout = nil
-    if Builds.on() then
-      open_docks()
-      return
-    end
-    P.page = current_page()
-    local list = build_list()
-    local init = 0
-    for k, e in ipairs(list) do
-      if e.current then init = k - 1 end
-    end
-    P.selected = list[init + 1].index or 0
-    Board.sets_set_half(0)
-    local mode = {row = draw_row, focus = focus, keys = keys, act = act, refresh = build_list, side = side, vert = vertical,
-      guide = guide_line()}
-    mode.turn = function(direction)
-      local o = layout()
-      if o.pages <= 1 then
-        return false
-      end
-      P.page = (P.page - 1 + direction) % o.pages + 1
-      mode.guide = guide_line()
-      return true
-    end
-    P.mode = mode
-    Board.sets_preview_reset()
-    local pick, action = Board.sets_list(list, init, mode)
-    P.mode = nil
-    Board.sets_preview_hide()
-    local picked = P.list ~= nil and P.list[pick + 1] or nil
-    if action == "load" and picked ~= nil and picked.index ~= nil then
-      local set = read(picked.index)
-      if set ~= nil then
-        load(set)
-        Board.refresh()
-      end
-    end
+    open_docks()
   end
 
   -- -------------------------------------------------------------------------------------------- the button
@@ -6491,7 +6197,7 @@ card_skin_button_part()
 -- adds at that total. The retail stat radar stays hidden: the rows already show every value, and the radar lay under
 -- the card. Rules and storage are the training runtime (CMND_VICTORYROADDELUXE_TRAINING_*);
 -- layers: Menus/SkillBoard/training_mode.toml; values: training_mode_layout.toml.
-Board.TRAINING = {layers = {panel = 222879074, row = 1140946328, gauge = 2215706695, talent = 628488734, arrow = 2010308691, keys = 1536910661, card = 4177639802, head = 1223087925, use_line = 1087653015, orb = 3259944268, page_band = 327872979}, counts = {rows = 9, arrow_rows = 9, keys = 2, stat_rows = 8, orbs = 3}, priority = {panel = 499, backing = 501, row = 502, gauge = 503, talent = 504, arrow = 504, keys = 505, card = 655, band = 660, head_track = 670, head = 671, use = 671, orb = 505}, stats = {slots = 9, names = {493890773, 3206121007, 3492422219, 3740714941, 2851206955, 2895498128, 3773956166, 1534012310, 29160542}, fallback_rows = {0, 1, 2, 3, 4, 5, 6, 8}, radar_axes = 7, radar_entries = 8, status_field = 14}, positions = {names = {3549312468, 3734264026, 1473290723, 2249333418}}, atlas = {own = 4061691096}, scale = {floor = 100, headroom = 1.15, step = 50}, row = {list_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660}, focus = 155463921, text = 456522680, style = 2566500265, plate = 970690259, plate_box = {-283, 36, 303, 80}, dim_alpha = 0.45}, position_row = {centre_x = 0, text_x = -214, line_dy = 0, key_gap = 30, dim_alpha = 0.6, icon_size = {56, 40}, icon_pad = 8, space_width = 9, char_width = 17, arrow_left = "←", arrow_right = "→", icon_mesh = 303536660, icon_slot = 1875672568}, orbs = {rise = 232, pitch = 84, icon = 64, empty_alpha = 0.4, icon_mesh = 303536660, icon_slot = 1875672568, focus = 155463921, focus_slot = 3319891473, focus_sprite = 1745300776, count_text = 456522680, count_style = 1807169031, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 2420990283, 3880407517, 4025646555, 2334051246, 2583835390}}, touch = {row = 688754292, key_ring = 3449512431}, gauge = {number_current = 3484572139, number_next = 1455097937, number_max = 1533119290, rate = 1200811757, rate_lowered = 2611748497, rate_group = 1996459178, icon_mesh = 3653430537, icon_slot = 1677943612, icon_atlas = 502529699, origin = 1517329426, origin_x = 160, scale = 0.78, bar = 3407907417, track_size = {176, 16}, track_at = {-64, -13}, bar_x = {-69, 141}, bar_height = 20, bar_top = -10, slash = 3341153111, pill = 3904782638, pill_slot = 1215825632, icon_pad = 8, icon_y = 28, moves = {{node = 3992708499, at = {53, 32}}, {node = 3341153111, at = {53, 28}}, {node = 1962062889, at = {75, 26}}}}, talent = {atlas = 3831516206, sprite = 591388682, quad = 720708095, slot = 2201244747, hidden = {3904782638, 3653430537, 3341153111, 501779097}, fill_at = {-59, -13}, fill_w = 166, height = 16}, backing = {x0 = 86, x1 = 294, sprite = 368695137, parked_x = -5000}, icons = {retail_count = 7}, key_rings = {scale = 0.5, text = 950238781, rate = 1996459178, left_dx = -80, right_dx = 140, dy = 0, glyph_left = 539198717, glyph_right = 2378766013}, arrows = {up = 1286461467, down = 1363743068, sides = {1597519943, 1233172029}, number = 95753510, number_styles = {2612831244, 45479350, 563832214, 1261127012, 601742287, 1231944509}, atlas = 270816588, up_sprite = {1543931338, 3306148976}, down_sprite = {1105349773, 3639287095}}, card_text = {label = 13159896, value = 16777215, max_label = 15911244}, palette = {legend = "text", free = "purple_text", cell = "cell", name = "text", amount = "green_text"}, head = {track_x = 20, track_y = 86, track_w = 911, track_h = 20, legend_x = 20, legend_y = 114, legend_h = 26, legend_square = 16, legend_gap = 8, legend_spacing = 24, legend_w = 160, legend_style = 1248062840, legend_fit_style = 3856921893, fill = 970690259, fill_slot = 2417687399, legend_mesh = 2583835390, legend_slot = 1453818910, label_text = 456522680, value_text = 2185013762, spare_text = 4114324116, atlas = 4061691096, segments = {{sprite = 3382217206, square = 2425632733, label = 326728212}, {sprite = 2604372191, square = 3978418917, label = 3653366875}, {sprite = 3870880667, square = 79658452, label = 2923699122}}, track_sprite = 3095515702, preview_sprite = 327090846, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660, 155463921, 2420990283, 4025646555, 3880407517, 2334051246, 2583835390, 810719638}}, total = {x = 640, y = 0, label_size = {150, 22}, value_size = {150, 44}, cap_size = {140, 28}, cap_format = "/ %d", label_style = 1807169031, value_style = 1229841141, cap_style = 2853358826}, uses = {pad = 20, top = 152, columns = 2, rows = 3, cell = {449, 44}, gap = {13, 8}, icon_at = {10, 8, 28, 28}, plate = 2583835390, plate_slot = 1453818910, cell_tint = 1174661011, icon_mesh = 303536660, icon_slot = 1875672568, name_text = 456522680, amount_text = 4114324116, hidden_texts = {2185013762}, name_style = 2534584229, amount_style = 2473950641, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 155463921, 2420990283, 3880407517, 4025646555, 2334051246}, decimals = 2, amount_format = "%g"}, card = {x0 = 985, x1 = 1920, pad = 12, icon = 56, gap = 10, name_x = -261, band_y = 188, band_height = 72, icon_y = 180, overhang_top = 6, overhang_side = 8, page_gap = 4, band_sprite = 1574850602, band_slot = 243934124, bands = {1125548721, 3384915402}, icon_mesh = 2164615260, icon_slot = 566439826, name = 1704438437, name_at = {-261, 182, 240, 36}, flavor = 691026122, band_default = {-275, 200, 525, 128}, icon_default = {78, 214, 170, 170}, name_default = {-261, 176, 497, 36}, flavor_default = {-335, 96, 911, 112}, white_card_atlas = 3044635609, white_card_sprite = 4216311846, bottom_pad = 14, hidden_locators = {2313134961, 923022909, 4081284803}, hidden_meshes = {563708378, 1013569271, 559600405, 1220252763, 1252573939, 3543352325, 3303013605, 3516146179, 656425078}, hidden_texts = {1899787537}, hidden_numbers = {2223127589, 3424269865}, tension_format = "_tension_on%02d", tension_count = 10}, keys = {open_wait = 30, repeating = {"up", "down", "left", "right", "mouse_left"}, value_keys = {"left", "right", "mouse_left"}, value_first_ms = 250, value_every_ms = 50, big_after_ms = 1000, big_step = 10, back_glyph = 1582778933, back_text = 430212020}, sounds = {cursor = 2500047763}, runtime = {off_reason = "training off", pool_rule = "pool"}, texts = {guide = 1435125760, total_label = 3313470707, max_label = 2486541311, use_label = 3069681449, free_left = 1093879251, decimal_mark = 1078926078, no_trade = 1442502531, floor_base = 4116808802, floor = 3926655822, cap = 3382966714, pool_empty = 2404651749, position_label = 1292869471, position_guide = 2302019714, position_single = 2682366457, ask_position = 665185940, ask_discard = 2797176340, ask_switch = 572621265, ask_reset = 708193837, save_failed = 127676228, saved = 2913601093, no_loader = 1863844885, no_data = 4181558489, orb_count = 1803590988, orb_level = 1957893437, orb_confirm = 2077961793, orb_done = 1201005225, orb_none = 673710797, orb_guide = 617029147, ask_level = 3762380147}}
+Board.TRAINING = {layers = {panel = 222879074, row = 1140946328, gauge = 2215706695, talent = 628488734, arrow = 2010308691, keys = 1536910661, card = 4177639802, head = 1223087925, use_line = 1087653015, orb = 3259944268, page_band = 327872979}, counts = {rows = 9, arrow_rows = 9, keys = 2, stat_rows = 8, orbs = 3}, priority = {panel = 499, backing = 501, row = 502, gauge = 503, talent = 504, arrow = 504, keys = 505, card = 655, band = 660, head_track = 670, head = 671, use = 671, orb = 505}, stats = {slots = 9, names = {493890773, 3206121007, 3492422219, 3740714941, 2851206955, 2895498128, 3773956166, 1534012310, 29160542}, fallback_rows = {0, 1, 2, 3, 4, 5, 6, 8}, radar_axes = 7, radar_entries = 8, status_field = 14}, positions = {names = {3549312468, 3734264026, 1473290723, 2249333418}}, atlas = {own = 4061691096}, scale = {floor = 100, headroom = 1.15, step = 50}, row = {list_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660}, focus = 155463921, text = 456522680, style = 2566500265, plate = 970690259, plate_box = {-283, 36, 303, 80}, dim_alpha = 0.45}, position_row = {centre_x = 0, text_x = -214, line_dy = 0, key_gap = 30, dim_alpha = 0.6, icon_size = {56, 40}, icon_pad = 8, space_width = 9, char_width = 17, arrow_left = "←", arrow_right = "→", icon_mesh = 303536660, icon_slot = 1875672568}, orbs = {rise = 232, pitch = 84, icon = 64, empty_alpha = 0.4, icon_mesh = 303536660, icon_slot = 1875672568, focus = 155463921, focus_slot = 3319891473, focus_sprite = 1745300776, count_text = 456522680, count_style = 1807169031, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 2420990283, 3880407517, 4025646555, 2334051246, 2583835390}}, touch = {row = 688754292, key_ring = 3449512431}, gauge = {number_current = 3484572139, number_next = 1455097937, number_max = 1533119290, rate = 1200811757, rate_lowered = 2611748497, rate_group = 1996459178, icon_mesh = 3653430537, icon_slot = 1677943612, icon_atlas = 502529699, origin = 1517329426, origin_x = 160, scale = 0.78, bar = 3407907417, track_size = {176, 16}, track_at = {-64, -13}, bar_x = {-69, 141}, bar_height = 20, bar_top = -10, slash = 3341153111, pill = 3904782638, pill_slot = 1215825632, icon_pad = 8, icon_y = 28, moves = {{node = 3992708499, at = {53, 32}}, {node = 3341153111, at = {53, 28}}, {node = 1962062889, at = {75, 26}}}}, talent = {atlas = 3831516206, sprite = 591388682, quad = 720708095, slot = 2201244747, hidden = {3904782638, 3653430537, 3341153111, 501779097}, fill_at = {-59, -13}, fill_w = 166, height = 16}, backing = {x0 = 86, x1 = 294, sprite = 368695137, parked_x = -5000}, icons = {retail_count = 7}, key_rings = {scale = 0.5, text = 950238781, rate = 1996459178, left_dx = -80, right_dx = 140, dy = 0, glyph_left = 539198717, glyph_right = 2378766013}, arrows = {up = 1286461467, down = 1363743068, sides = {1597519943, 1233172029}, number = 95753510, number_styles = {2612831244, 45479350, 563832214, 1261127012, 601742287, 1231944509}, atlas = 270816588, up_sprite = {1543931338, 3306148976}, down_sprite = {1105349773, 3639287095}}, card_text = {label = 13159896, value = 16777215, max_label = 15911244}, palette = {legend = "text", free = "purple_text", cell = "cell", name = "text", amount = "green_text"}, head = {track_x = 20, track_y = 86, track_w = 911, track_h = 20, legend_x = 20, legend_y = 114, legend_h = 26, legend_square = 16, legend_gap = 8, legend_spacing = 24, legend_w = 160, legend_style = 1248062840, legend_fit_style = 3856921893, fill = 970690259, fill_slot = 2417687399, legend_mesh = 2583835390, legend_slot = 1453818910, label_text = 456522680, value_text = 2185013762, spare_text = 4114324116, atlas = 4061691096, segments = {{sprite = 3382217206, square = 2425632733, label = 326728212}, {sprite = 2604372191, square = 3978418917, label = 3653366875}, {sprite = 3870880667, square = 79658452, label = 2923699122}}, track_sprite = 3095515702, preview_sprite = 327090846, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {3515732558, 3830297508, 303536660, 155463921, 2420990283, 4025646555, 3880407517, 2334051246, 2583835390, 810719638}}, total = {x = 640, y = 0, label_size = {150, 22}, value_size = {150, 44}, cap_size = {140, 28}, cap_format = "/ %d", label_style = 1807169031, value_style = 1229841141, cap_style = 2853358826}, uses = {pad = 20, top = 152, columns = 2, rows = 3, cell = {449, 44}, gap = {13, 8}, icon_at = {10, 8, 28, 28}, plate = 2583835390, plate_slot = 1453818910, cell_tint = 1174661011, icon_mesh = 303536660, icon_slot = 1875672568, name_text = 456522680, amount_text = 4114324116, hidden_texts = {2185013762}, name_style = 2534584229, amount_style = 2473950641, shown_locators = {1307475940, 3571920478, 2749374152}, hidden_meshes = {970690259, 3515732558, 3830297508, 810719638, 155463921, 2420990283, 3880407517, 4025646555, 2334051246}, decimals = 2, amount_format = "%g"}, card = {x0 = 985, x1 = 1920, pad = 12, icon = 56, gap = 10, name_x = -261, band_y = 188, band_height = 72, icon_y = 180, overhang_top = 6, overhang_side = 8, page_gap = 4, band_sprite = 1574850602, band_slot = 243934124, bands = {1125548721, 3384915402}, icon_mesh = 2164615260, icon_slot = 566439826, name = 1704438437, name_at = {-261, 182, 240, 36}, flavor = 691026122, band_default = {-275, 200, 525, 128}, icon_default = {78, 214, 170, 170}, name_default = {-261, 176, 497, 36}, flavor_default = {-335, 96, 911, 112}, white_card_atlas = 3044635609, white_card_sprite = 4216311846, bottom_pad = 14, hidden_locators = {2313134961, 923022909, 4081284803}, hidden_meshes = {563708378, 1013569271, 559600405, 1220252763, 1252573939, 3543352325, 3303013605, 3516146179, 656425078}, hidden_texts = {1899787537}, hidden_numbers = {2223127589, 3424269865}, tension_format = "_tension_on%02d", tension_count = 10}, keys = {open_wait = 30, repeating = {"up", "down", "left", "right", "mouse_left"}, value_keys = {"left", "right", "mouse_left"}, value_first_ms = 250, value_every_ms = 50, value_steps = {{after_ms = 0, points = 1}, {after_ms = 600, points = 5}, {after_ms = 1500, points = 10}, {after_ms = 3000, points = 25}}, big_step = 10, back_glyph = 1582778933, back_text = 430212020}, sounds = {cursor = 2500047763}, runtime = {off_reason = "training off", pool_rule = "pool"}, texts = {guide = 1435125760, total_label = 3313470707, max_label = 2486541311, use_label = 3069681449, free_left = 1093879251, decimal_mark = 1078926078, no_trade = 1442502531, floor_base = 4116808802, floor = 3926655822, cap = 3382966714, pool_empty = 2404651749, position_label = 1292869471, position_guide = 2302019714, position_single = 2682366457, ask_position = 665185940, ask_discard = 2797176340, ask_switch = 572621265, ask_reset = 708193837, save_failed = 127676228, saved = 2913601093, no_loader = 1863844885, no_data = 4181558489, orb_count = 1803590988, orb_level = 1957893437, orb_confirm = 2077961793, orb_done = 1201005225, orb_none = 673710797, orb_guide = 617029147, ask_level = 3762380147}}
 -- The player page's stat icons (its [chart_numbers.stats]): the gauges show the same icons as the page's stat rows.
 Board.PAGE_STATS = {words = {"kick", "control", "technique", "pressure", "physical", "intelligence", "agility"}, icons = {kick = "01", control = "02", technique = "03", intelligence = "04", pressure = "05", physical = "06", agility = "07"}, icon_atlas = 2077180352, icon_sprite = "victoryroaddeluxe_item_card_stat%s", luck = {stat = 8, atlas = 2138298518, sprite = 3513789197, plain_sprite = 608786871}}
 -- The part runs as its own function so its locals do not count against the screen chunk's 200.
@@ -8124,12 +7830,30 @@ local function training_mode_part()
   end
   -- The keys that step a stat's value ([keys] value_keys): on a stat row they repeat on their own, faster beat
   -- (value_first_ms, then every value_every_ms; owner 2026-12-08); elsewhere (the position row, the orbs) on the
-  -- menus' cursor beat. The repeat from which a held key steps big_step points: the first at or past big_after_ms held.
+  -- menus' cursor beat.
   local VALUE_KEYS = {}
   for _, name in ipairs(TL.keys.value_keys) do
     VALUE_KEYS[name] = true
   end
-  local BIG_REPEATS = 1 + math.max(0, math.ceil((TL.keys.big_after_ms - TL.keys.value_first_ms) / TL.keys.value_every_ms))
+  -- The step of a held value key by time held ([keys] value_steps, owner 2026-12-09): each row's points from the first
+  -- repeat at or past its after_ms held (the n-th repeat comes value_first_ms + (n - 1) * value_every_ms after the press).
+  local VALUE_STEPS = {}
+  for _, row in ipairs(TL.keys.value_steps) do
+    local from = row.after_ms <= 0 and 0
+      or 1 + math.max(0, math.ceil((row.after_ms - TL.keys.value_first_ms) / TL.keys.value_every_ms))
+    VALUE_STEPS[#VALUE_STEPS + 1] = {from = from, points = row.points}
+  end
+
+  -- The points one beat of a value key steps on its `repeats`-th repeat (0 = its press).
+  local function value_step(repeats)
+    local points = 1
+    for _, row in ipairs(VALUE_STEPS) do
+      if repeats >= row.from then
+        points = row.points
+      end
+    end
+    return points
+  end
 
   -- The beat of key `name` (VRFW.key_repeat), made on its first read: the menus' cursor beat, or with `value` the
   -- value keys' beat ([keys] value_first_ms / value_every_ms).
@@ -8149,14 +7873,14 @@ local function training_mode_part()
   end
 
   -- This frame's presses: {[name] = 0} on the frame a key goes down, {[name] = n} on the n-th repeat of a held
-  -- repeating key (VRFW.key_repeat: real time, the same pace at any frame rate). A menu input answers true for as long
-  -- as the key is held (Board.sets_key, the game's CHECK_INPUT_CMD), so a key acts only on its press and its repeats.
+  -- repeating key (VRFW.key_repeat: real time, the same pace at any frame rate). Keys are read as levels
+  -- (VRFW.key_repeat.held: true for as long as the key is held), so a key acts only on its press and its repeats.
   -- A value key reads both its beats (they agree on the press), the stat rows taking the value beat's repeats.
   local function read_presses()
     local presses = {}
     local value_row = on_value_row()
     for _, name in ipairs(KEY_NAMES) do
-      local held = Board.sets_key(K[name]) or nil
+      local held = VRFW.key_repeat.held(K[name], K.controls) or nil
       presses[name] = key_beat(name):beat(held, REPEATING[name] == true)
       if VALUE_KEYS[name] then
         local value = key_beat(name, true):beat(held, true)
@@ -8171,7 +7895,7 @@ local function training_mode_part()
   -- Takes the keys held now as already pressed (the Accept that opened the mode acts on nothing).
   local function hold_keys()
     for _, name in ipairs(KEY_NAMES) do
-      local held = Board.sets_key(K[name]) or nil
+      local held = VRFW.key_repeat.held(K[name], K.controls) or nil
       key_beat(name):hold(held)
       if VALUE_KEYS[name] then
         key_beat(name, true):hold(held)
@@ -8179,8 +7903,8 @@ local function training_mode_part()
     end
   end
 
-  -- Left / Right on a stat row: one point, or a big step once the key is held [keys] big_after_ms (from its BIG_REPEATS-th
-  -- repeat on; `repeats`: how many times the held key repeated, 0 on its press) or with the big steps on. On the position row only the press
+  -- Left / Right on a stat row: the points of [keys] value_steps for how long the key is held (`repeats`: how many times
+  -- the held key repeated, 0 on its press), at least big_step with the big steps on. On the position row only the press
   -- switches (a held key would switch back and forth); the switch may ask first, so the keys held after it count as
   -- already pressed.
   local function step(direction, repeats)
@@ -8199,7 +7923,10 @@ local function training_mode_part()
       return
     end
     local KS = TL.keys
-    local amount = (M.big_steps or repeats >= BIG_REPEATS) and KS.big_step or 1
+    local amount = value_step(repeats)
+    if M.big_steps then
+      amount = math.max(amount, KS.big_step)
+    end
     local s = M.stats[M.selected]
     local ok, stop, reached = VRFW.host.command(RUNTIME.SET, M.handle, M.selected, s.delta + direction * amount)
     if type(reached) ~= "number" or integer(reached) == s.delta then

@@ -1,0 +1,44 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# The shop's white mannequins for the body groups the game has none for (owner 2026-12-09). The game's outfit preview
+# (shop_menu_buy, upvalue t14 of ChangeCharaModels) has a mannequin per body group 0..17, but groups 10..17 (the female
+# builds body_smallfemale .. body_musclethickfemale) only borrow the male mannequin of the same skeleton, whose body is
+# another group: clothes made for a female build have no mesh for it, so the framework's preview
+# (Features/Shops/Patches/shop_menu_buy/160_shop_outfits.lua) fell back to a character. Each mannequin here is the
+# game's mannequin of that skeleton (its body mesh and faceless head) on the female body of the group. The game's
+# mannequin heads have one shape for both sexes and each fits only its own skeleton: the female one (c21000020) sits
+# inside the shoulders of a tall body, so each keeps the head of its skeleton's mannequin.
+# Only the groups an outfit is made for: 10 (a character_special_outfits member) and 14 (Helene Justitia's clothes,
+# u11170500). The chara id is crc32 of the row name; mods/VRFW/options.toml [config.shop] mannequin_rows lists both.
+
+# body group 14 (body_tallfemale, skeleton c000301): chara 0x64220EFE
+[[add]]
+id = "shop_mannequin_tallfemale"
+template = "mannequin_friend_female"
+order = 900
+battle = false
+row = "vrfw_mannequin_tallfemale"
+
+[add.new_model]
+id = "vrfw_mannequin_tallfemale_model"  # crc32("mdl_vrfw_mannequin_tallfemale")
+from = "mannequin_friend_tall"  # crc32("mdl_mannequin_friend_tall"): the tall mannequin (body_tall, group 4, skeleton c000301)
+order = 900
+[add.new_model.cells]
+body = "body_tallfemale"
+
+# body group 10 (body_smallfemale, skeleton c000201): chara 0xF6AB6496
+[[add]]
+id = "shop_mannequin_smallfemale"
+template = "mannequin_friend_female"
+order = 901
+battle = false
+row = "vrfw_mannequin_smallfemale"
+
+[add.new_model]
+id = "vrfw_mannequin_smallfemale_model"  # crc32("mdl_vrfw_mannequin_smallfemale")
+from = "mannequin_friend_small"  # crc32("mdl_mannequin_friend_small"): the small mannequin (body_small, group 2, skeleton c000201)
+order = 901
+[add.new_model.cells]
+body = "body_smallfemale"

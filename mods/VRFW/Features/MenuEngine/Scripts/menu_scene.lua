@@ -456,6 +456,7 @@ local function start()
         x = v.entry_x, y = v.entry_y, z = v.entry_z, rot = v.entry_rot,
         entry_point = (v.entry_point ~= "" and D.id_of(v.entry_point)) or 0,
         hide_layers = hide, close_menus = close, map_tags_on = tags_on, map_tags_off = tags_off, title_play_mode = v.title_play_mode,
+        pitch = v.pitch or "none",
         settle_frames = v.settle_frames, timeout_ms = math.floor(v.timeout_seconds * 1000),
         stuck_margin_ms = math.floor(v.stuck_margin_seconds * 1000),
         npc_spawn_radius = v.npc_spawn_radius or 0, people_reread = v.people_reread == true,
@@ -1317,6 +1318,7 @@ local function on_field_frame(ev)
     state_news()   -- the map is up (MenuScene.State's 6th value)
     run.up_at = t
     if spawn_radius_early then spawn_radius_early(s) end
+    MenuScene.PitchSet(s)
     MenuScene.CameraStart(s)
     info(string.format("map %s up (frame %d, %d ms after loading): %s (%d people); npc_setting read: %s",
       s.map, run.calls, math.floor(age), people and string.format("settle %d..%d ms: until the field's NPC update is done + %d ms",
@@ -1341,6 +1343,29 @@ local function on_field_frame(ev)
     return nil
   end
   return MenuScene.HandOverNow(s, machine, nil)
+end
+
+-- The scene's `pitch` on its stadium map, once when the map is up (docs/framework/menu-scene.md «The pitch»): the
+-- match's own field setup (Field.VisualSetup) with a match start's arguments. full = (0, 0, 1), what the game passes for
+-- an 11-a-side match: line1 and goal1 / goal2 shown, line2 and goal3 / goal4 hidden, goal5..goal12 hidden; small =
+-- (0, 1, 0), what a small match passes. The setup writes its small-match byte into [Field.VisualState] + 0x579 without a
+-- check, so it runs only while that global holds its object (made at game start, kept for the session).
+function MenuScene.PitchSet(s)
+  if s.pitch ~= "full" and s.pitch ~= "small" then return end
+  local at = Memory.global_addr("menu_scene_field_visual_state")
+  local state = at and Memory.read_pointer(at)
+  if not state or state == 0 then
+    warn(string.format("%s: pitch %s not set on %s: Field.VisualState holds no object", s.key, s.pitch, s.map))
+    return
+  end
+  local small = s.pitch == "small" and 1 or 0
+  local ok, err = pcall(VRFW.call, "MenuScene.PitchSetup", 0, small, 1 - small)
+  if ok then
+    info(string.format("%s: pitch %s set on %s (%s shown, the other lines and goals hidden)", s.key, s.pitch, s.map,
+      small == 1 and "line2, goal3 / goal4" or "line1, goal1 / goal2"))
+  else
+    warn(string.format("%s: pitch %s not set on %s: %s", s.key, s.pitch, s.map, tostring(err)))
+  end
 end
 
 -- A root menu over the scene opens as the title's top menu (title_main, MenuScene.RootPending), never through the rpg
@@ -2920,6 +2945,21 @@ function Photo.read_ahead_done(ph)
   info(string.format("photo: %s: read-ahead done (%s pack file(s) dropped)", ph.name, ok and tostring(n) or ("? " .. tostring(n))))
 end
 
+-- A staff member's motion bank (his skeleton's [[VRFW.Menu.ScenePhotoBank]] set, else his motion set) and whether its
+-- staff_pack holds staff_clip: the staff pose is a per-body clip (c000201 / c000202 have no NPC腕組み立ち1L in p060), and
+-- a clip the bank lacks leaves the body in its bind pose (docs/framework/menu-scene.md "Staff T-pose").
+function Photo.staff_bank(s, ph, p)
+  local skeleton = VRFW.character.skeleton(p.base)
+  local bank = (skeleton and Photo.banks[skeleton]) or p.set
+  local held, path = Photo.holds(bank, ph.staff_pack, { ph.staff_clip })
+  if not held and not Photo.logged["staff:" .. tostring(p.base)] then
+    Photo.logged["staff:" .. tostring(p.base)] = true
+    info(string.format("photo: %s: staff %s (skeleton %s, motion set %s): %s has no %s: %s %s", s.key, Id.hex_text(p.base),
+      tostring(skeleton), tostring(bank), tostring(path), ph.staff_clip, ph.missing_bank_pack, ph.missing_bank_clip))
+  end
+  return bank, held == true
+end
+
 -- The scene's people as the team photo of the root menu that is up (run.photo): the players and the staff of the actor
 -- list laid out by the retail photo rule (VRFW.photo.layout), each with the clip and the motion pack of his spot. A
 -- body without the photo pack (the skeleton's [[VRFW.Menu.ScenePhotoBank]] row names the set whose packs it plays)
@@ -2972,7 +3012,10 @@ function Photo.actors(s, ph, placed)
           end
         end
       end
-      people[#people + 1], who[#who + 1] = person, { p = p, bank = (role == "player" and person.photo_bank) and bank or p.set }
+      if role == "staff" then
+        bank, person.staff_held = Photo.staff_bank(s, ph, p)
+      end
+      people[#people + 1], who[#who + 1] = person, { p = p, bank = (role == "staff" or person.photo_bank) and bank or p.set }
     end
   end
   local ok, laid = pcall(VRFW.photo.layout, ph, people)
@@ -2984,6 +3027,8 @@ function Photo.actors(s, ph, placed)
   for _, spot in ipairs(laid.spots) do
     local w, person = who[spot.person], people[spot.person]
     local p = w.p
+    -- a staff body whose bank lacks staff_clip plays the plain stand every body holds (a missing clip is the bind pose)
+    if spot.place == "staff" and not person.staff_held then spot.clip, spot.pack = ph.missing_bank_clip, ph.missing_bank_pack end
     local clip = spot.clip == "#own" and person.own_hash or D.id_of(spot.clip)
     local set = spot.place == "missing_bank" and p.set or w.bank
     local id = string.format("photo:%s:%.0f:%s:%s:%.0f:%.0f%s@%.2f,%.2f", ph.name, p.base, set, spot.pack, p.kit_id, clip,

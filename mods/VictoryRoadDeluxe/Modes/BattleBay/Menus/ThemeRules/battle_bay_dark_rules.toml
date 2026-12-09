@@ -2,10 +2,12 @@ type = "VRFW.Menu.ThemeRule"
 # The Battle Bay part's rules for the framework's dark theme (merged into every theme with id "dark").
 schema = 1
 theme = "dark"
-# the League hub (its own atlas)
-include = ["dx11/menu/220_img/victoryroaddeluxe_battle_bay_league_art"]
-# the Draft pack opening (darkness, glows, flashes) and the bracket's score digits keep their colours
-exclude = ["dx11/menu/220_img/victoryroaddeluxe_battle_bay_draft_pack", "dx11/menu/220_img/vrfw_bracket_num"]
+# the League hub, the tournament bracket and the mode art (their own atlases; owner 2026-12-09: UI)
+include = [
+    "dx11/menu/220_img/victoryroaddeluxe_battle_bay_league_art", "dx11/menu/220_img/victoryroaddeluxe_battle_bay_bracket",
+    "dx11/menu/220_img/victoryroaddeluxe_battle_bay_mode_art",
+]
+# (the Draft pack opening and the bracket's score digits are not listed: they keep their colours)
 
 [[VRFW.Menu.ThemeRuleSprite]]
 match = "victoryroaddeluxe_battle_bay_league_art_hero"

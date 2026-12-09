@@ -95,7 +95,6 @@ VictoryRoadDeluxe.battle_bay_tournament.SPR_STRIP = {
 VictoryRoadDeluxe.battle_bay_tournament.PLATE_SPRITE = @crc:list_base_xs01_off@
 VictoryRoadDeluxe.battle_bay_tournament.PLATE_ATLAS = 143680280
 VictoryRoadDeluxe.battle_bay_tournament.WHITE = { 1, 1, 1 }
-VictoryRoadDeluxe.battle_bay_tournament.MESH_QUAD = @crc:_icon_new01@
 VictoryRoadDeluxe.battle_bay_tournament.NODE_QUAD = @crc:icon_new01@
 -- Score digit sizes.
 VictoryRoadDeluxe.battle_bay_tournament.NUM = { W = 22, H = 29, GAP = 32, PAIR_H = 90, HEIGHT = 0.55, H_MIN = 13, H_MAX = 26, SPACE = 4, ADV = 0.78,

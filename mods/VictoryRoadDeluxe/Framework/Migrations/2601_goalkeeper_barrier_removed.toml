@@ -1,0 +1,23 @@
+type = "VRFW.Framework.Migration"
+# The Goalkeeper Barrier (row goalkeeper_barrier, Features/GoalkeeperBarrier) was removed (owner 2026-12-09): its stored
+# row value and a player's config.toml overrides of [config.goalkeeper_barrier] have no reader, so they go. The keeper
+# bar mesh it carried (soccer00_01_kp) stays, now beside Features/KeeperRecovery.
+schema = 1
+number = 2601
+id = "VictoryRoadDeluxe.goalkeeper_barrier_removed"
+description = "The removed Goalkeeper Barrier row loses its stored value and config overrides"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "VictoryRoadDeluxe.goalkeeper_barrier"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.VictoryRoadDeluxe.goalkeeper_barrier"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "VictoryRoadDeluxe.goalkeeper_barrier"

@@ -1640,12 +1640,30 @@ local function training_mode_part()
   end
   -- The keys that step a stat's value ([keys] value_keys): on a stat row they repeat on their own, faster beat
   -- (value_first_ms, then every value_every_ms; owner 2026-12-08); elsewhere (the position row, the orbs) on the
-  -- menus' cursor beat. The repeat from which a held key steps big_step points: the first at or past big_after_ms held.
+  -- menus' cursor beat.
   local VALUE_KEYS = {}
   for _, name in ipairs(TL.keys.value_keys) do
     VALUE_KEYS[name] = true
   end
-  local BIG_REPEATS = 1 + math.max(0, math.ceil((TL.keys.big_after_ms - TL.keys.value_first_ms) / TL.keys.value_every_ms))
+  -- The step of a held value key by time held ([keys] value_steps, owner 2026-12-09): each row's points from the first
+  -- repeat at or past its after_ms held (the n-th repeat comes value_first_ms + (n - 1) * value_every_ms after the press).
+  local VALUE_STEPS = {}
+  for _, row in ipairs(TL.keys.value_steps) do
+    local from = row.after_ms <= 0 and 0
+      or 1 + math.max(0, math.ceil((row.after_ms - TL.keys.value_first_ms) / TL.keys.value_every_ms))
+    VALUE_STEPS[#VALUE_STEPS + 1] = {from = from, points = row.points}
+  end
+
+  -- The points one beat of a value key steps on its `repeats`-th repeat (0 = its press).
+  local function value_step(repeats)
+    local points = 1
+    for _, row in ipairs(VALUE_STEPS) do
+      if repeats >= row.from then
+        points = row.points
+      end
+    end
+    return points
+  end
 
   -- The beat of key `name` (VRFW.key_repeat), made on its first read: the menus' cursor beat, or with `value` the
   -- value keys' beat ([keys] value_first_ms / value_every_ms).
@@ -1665,14 +1683,14 @@ local function training_mode_part()
   end
 
   -- This frame's presses: {[name] = 0} on the frame a key goes down, {[name] = n} on the n-th repeat of a held
-  -- repeating key (VRFW.key_repeat: real time, the same pace at any frame rate). A menu input answers true for as long
-  -- as the key is held (Board.sets_key, the game's CHECK_INPUT_CMD), so a key acts only on its press and its repeats.
+  -- repeating key (VRFW.key_repeat: real time, the same pace at any frame rate). Keys are read as levels
+  -- (VRFW.key_repeat.held: true for as long as the key is held), so a key acts only on its press and its repeats.
   -- A value key reads both its beats (they agree on the press), the stat rows taking the value beat's repeats.
   local function read_presses()
     local presses = {}
     local value_row = on_value_row()
     for _, name in ipairs(KEY_NAMES) do
-      local held = Board.sets_key(K[name]) or nil
+      local held = VRFW.key_repeat.held(K[name], K.controls) or nil
       presses[name] = key_beat(name):beat(held, REPEATING[name] == true)
       if VALUE_KEYS[name] then
         local value = key_beat(name, true):beat(held, true)
@@ -1687,7 +1705,7 @@ local function training_mode_part()
   -- Takes the keys held now as already pressed (the Accept that opened the mode acts on nothing).
   local function hold_keys()
     for _, name in ipairs(KEY_NAMES) do
-      local held = Board.sets_key(K[name]) or nil
+      local held = VRFW.key_repeat.held(K[name], K.controls) or nil
       key_beat(name):hold(held)
       if VALUE_KEYS[name] then
         key_beat(name, true):hold(held)
@@ -1695,8 +1713,8 @@ local function training_mode_part()
     end
   end
 
-  -- Left / Right on a stat row: one point, or a big step once the key is held [keys] big_after_ms (from its BIG_REPEATS-th
-  -- repeat on; `repeats`: how many times the held key repeated, 0 on its press) or with the big steps on. On the position row only the press
+  -- Left / Right on a stat row: the points of [keys] value_steps for how long the key is held (`repeats`: how many times
+  -- the held key repeated, 0 on its press), at least big_step with the big steps on. On the position row only the press
   -- switches (a held key would switch back and forth); the switch may ask first, so the keys held after it count as
   -- already pressed.
   local function step(direction, repeats)
@@ -1715,7 +1733,10 @@ local function training_mode_part()
       return
     end
     local KS = TL.keys
-    local amount = (M.big_steps or repeats >= BIG_REPEATS) and KS.big_step or 1
+    local amount = value_step(repeats)
+    if M.big_steps then
+      amount = math.max(amount, KS.big_step)
+    end
     local s = M.stats[M.selected]
     local ok, stop, reached = VRFW.host.command(RUNTIME.SET, M.handle, M.selected, s.delta + direction * amount)
     if type(reached) ~= "number" or integer(reached) == s.delta then

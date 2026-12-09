@@ -639,6 +639,8 @@ if VRFW.recruit == nil then
     for _, x in ipairs(R.holders(cards)) do
       if x.busy then
         busy = true
+      elseif x.avatar then
+        -- a personal avatar counts as a player the user has, but is never released nor spent
       elseif h == nil then
         h = x
       end

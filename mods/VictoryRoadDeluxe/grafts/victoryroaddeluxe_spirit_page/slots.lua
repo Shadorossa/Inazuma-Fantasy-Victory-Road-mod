@@ -94,7 +94,25 @@
     return value
   end
 
-  -- The halves of card `card` ({aura, mix, aura_need, mix_need}): the plate's member, a match member or the framework's skill set.
+  -- The halves of a saved player: the framework's skill set (its provider answers only the user's saved players).
+  local function SavedHalves(card)
+    local answered, aura, mix = VRFW.host.command(@crc:CMND_VRFW_SKILL_SET@, card)
+    if answered ~= true then
+      return nil
+    end
+    return {aura = VRFW.ids.unsigned(aura), mix = VRFW.ids.unsigned(mix)}
+  end
+
+  -- The halves of a player the user does not own (album, scout, a rival): the rows a recruit of him starts with.
+  local function DefaultHalves(card)
+    local answered, aura, mix = VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_BOARD_ROW_DEFAULTS@, card)
+    if answered ~= true then
+      return nil
+    end
+    return {aura = VRFW.ids.unsigned(aura), mix = VRFW.ids.unsigned(mix)}
+  end
+
+  -- The halves of card `card` ({aura, mix, aura_need, mix_need}): the plate's member, a match member, a saved player or the rows he would start with.
   function Slots.of(card)
     if type(card) ~= "number" or card == 0 then
       return nil
@@ -106,13 +124,9 @@
         return WithLocked(card, {aura = VRFW.ids.unsigned(set.aura), mix = VRFW.ids.unsigned(set.mix)})
       end
     end
-    local value = MatchMemberHalves(card)
+    local value = MatchMemberHalves(card) or SavedHalves(card) or DefaultHalves(card)
     if value == nil then
-      local answered, aura, mix = VRFW.host.command(@crc:CMND_VRFW_SKILL_SET@, card)
-      if answered ~= true then
-        return nil
-      end
-      value = {aura = VRFW.ids.unsigned(aura), mix = VRFW.ids.unsigned(mix)}
+      return nil
     end
     return WithLocked(card, value)
   end

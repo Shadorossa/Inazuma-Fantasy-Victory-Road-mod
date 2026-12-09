@@ -3,8 +3,8 @@
 -- the info boxes' title row («Familia: <name>», [family] title_style) and the family's moves as the skill board's move
 -- card at the board's size ([family.cards] scale; the retail move plate filled by the retail fill,
 -- VRFW.ui_plates.move_plate.row: element band, element icon, name, AT / DF and power), as many columns and rows as the
--- box holds, the focused move's card with its focus frame. The cards are pages: every family of the move in order;
--- L2 / R2 turn them (input rows Keshin/Menus/family_box.toml, taken in OnFunction; not while the model viewer is open,
+-- box holds, none with a focus frame (the cursor stays on the move list, never on these cards; owner 2026-12-09). The
+-- cards are pages: every family of the move in order; L2 / R2 turn them (input rows Keshin/Menus/family_box.toml, taken in OnFunction; not while the model viewer is open,
 -- which zooms with them). With more than one page the title shows «· page/pages» across all families and the L2 / R2
 -- key glyphs flank it ([family.glyphs]). Families: CMND_VICTORYROADDELUXE_MOVE_FAMILIES (VRFW.move_families, the
 -- [[VRFW.HissatsuFamily]] declarations the family passive rules use; the command leaves out the override moves, the rows
@@ -49,7 +49,7 @@ do
   }
   local CARDS = G.cards
   local CARD_LAYER = VRFW.crc32(CARDS.layer)
-  -- the cards' paint after the move plate's: place, scale, draw priority, focus frame and power
+  -- the cards' paint after the move plate's: place, scale, draw priority and power
   local PAINT_PLACE = "VictoryRoadDeluxe.skill_family.place"
 
   local function menu(cmd, ...)
@@ -228,12 +228,12 @@ do
   -- the layer's instances open and close with the screen's layer group (VRFW.paint.hidden): never opened by hand
   local function keep_open() end
 
-  -- Fills card instance `k` with `row`'s move, its visual centre at `x`, `y` (anchor px, y up), outlined when it is the
-  -- focused move: the retail fill through VRFW.ui_plates.move_plate.row pointed at the card, which puts the screen's
-  -- setting back after it (a paint of the instance: now when it is set up, else at its setup, and at every later
-  -- one); without a player the fill draws no power, so the card shows the move's own (`power`); then this paint places it and puts the
-  -- focus frame back (the fill hides it), at scale `s`. A fill refused at once logs one line per opening.
-  local function card_on(state, k, row, x, y, s, current, priority)
+  -- Fills card instance `k` with `row`'s move, its visual centre at `x`, `y` (anchor px, y up): the retail fill through
+  -- VRFW.ui_plates.move_plate.row pointed at the card, which puts the screen's setting back after it (a paint of the
+  -- instance: now when it is set up, else at its setup, and at every later one); without a player the fill draws no
+  -- power, so the card shows the move's own (`power`); then this paint places it at scale `s`. The fill hides the
+  -- card's focus frame and nothing shows it again. A fill refused at once logs one line per opening.
+  local function card_on(state, k, row, x, y, s, priority)
     local chara = chara_of()
     local called, ok, why = pcall(VRFW.ui_plates.move_plate.row, CARD_LAYER, k, chara, row.move, {
       open = keep_open,
@@ -259,7 +259,6 @@ do
       if priority > 0 then
         menu(VRFW.commands.SET_DRAW_PRIORITY, layer, inst, priority, true)
       end
-      menu(C.MESH, layer, VRFW.ui_plates.move_plate.FOCUS, current, inst)
     end)
     VRFW.paint.show(CARD_LAYER, k, true)
   end
@@ -302,7 +301,6 @@ do
     show_glyphs(state, #pages > 1)
     local priority = tonumber((menu(VRFW.commands.GET_DRAW_PRIORITY, BACK_LAYER, 0))) or 0
     priority = priority > 0 and priority + 1 or 0
-    local cur = VRFW.ids.unsigned(move)
     local span = L.columns * L.card_w + (L.columns - 1) * CARDS.gap
     local left, top = box.left + (box.width - span) / 2, box.top - CARDS.top
     for k = 0, CARDS.count - 1 do
@@ -311,7 +309,7 @@ do
         local col, line = k % L.columns, math.floor(k / L.columns)
         local x = left + col * (L.card_w + CARDS.gap) + L.card_w / 2
         local y = top - line * (L.card_h + CARDS.row_gap) - L.card_h / 2
-        card_on(state, k, row, x, y, L.scale, row.alt[cur] == true, priority)
+        card_on(state, k, row, x, y, L.scale, priority)
       else
         card_off(k)
       end

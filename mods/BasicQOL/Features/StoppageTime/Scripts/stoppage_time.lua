@@ -91,7 +91,14 @@ local S = {
   telop_text = nil,    -- "+N" from the half's regular end to its end, nil = no telop
   cutin_running = false, -- a cut-in is playing
   skip_logged = nil,
+  guest = false,       -- the guest of a native online match: the room host counts and ends the half
 }
+
+-- who decides the added time and the half end here: "this_pc", "online_host" or "online_guest"
+local function decider()
+  local ok, who = pcall(VRFW.match.period_decider)
+  return (ok and type(who) == "string") and who or "this_pc"
+end
 
 local function telop_notify()
   local ok, menu = pcall(VRFW.call, "BasicQOL.StoppageMenuFind", VRFW.crc32(TELOP_MENU))
@@ -164,12 +171,18 @@ local function start_half(p)
   else
     why, by_tag = blocked()
   end
+  S.guest = decider() == "online_guest"
+  if S.guest and why == nil then
+    why = "online guest: the room host counts the added time and ends the half, this PC shows his +N"
+  end
   S.counting = why == nil
   if by_tag then
     if S.skip_logged ~= why then
       S.skip_logged = why
       log(string.format("no added time in this match (%s, skip_match_tags)", why))
     end
+  elseif S.guest then
+    log(string.format("half %d: %s", p.half, why))
   elseif why then
     log(string.format("half %d: no added time (%s)", p.half, why))
   end
@@ -248,7 +261,7 @@ local function blow_whistle(why)
 end
 
 local function whistle(why)
-  if S.whistled or not S.over_time then return end
+  if S.guest or S.whistled or not S.over_time then return end
   if play_running() then
     S.pending_whistle = S.pending_whistle or why
     return
@@ -473,15 +486,33 @@ VRFW.on("match:time_up:regular", function()
   if SETTINGS.telop and minutes > 0 then
     telop_set(telop_text(minutes))
   end
-  log(string.format("half %d: +%d min at clock %.0f, length %d (%.0f s of events: %s; added time %d -> %d game s, write %s)",
-    p.half, minutes, p.clock, p.length, S.total, summary(), p.added, math.max(want, p.added), tostring(wrote)))
+  local who = decider()
+  local ok_sent, sent = pcall(VRFW.match.announce_added, minutes)
+  log(string.format("half %d: +%d min at clock %.0f, length %d (%.0f s of events: %s; added time %d -> %d game s, write %s), decided by %s%s",
+    p.half, minutes, p.clock, p.length, S.total, summary(), p.added, math.max(want, p.added), tostring(wrote), who,
+    who == "online_host" and ((ok_sent and sent) and ", sent to the guest" or ", NOT sent to the guest") or ""))
+  return nil
+end)
+
+-- The guest of a native online match: the room host's announced minutes and added time arrived.
+VRFW.on("native_online:added_time", function(ev)
+  local p = current()
+  if p == nil or not S.guest or ev.half ~= p.half then return nil end
+  local minutes = tonumber(ev.minutes) or -1
+  if minutes < 0 or S.announced == minutes then return nil end
+  S.announced = minutes
+  if SETTINGS.telop and minutes > 0 then
+    telop_set(telop_text(minutes))
+  end
+  log(string.format("half %d: +%d min from the room host (his added time %d game s), shown here; this PC is the online guest and decides nothing",
+    p.half, minutes, tonumber(ev.added) or -1))
   return nil
 end)
 
 -- the announced time is used up, or a limit set after it is reached
 VRFW.on("match:time_up:end", function()
   local p = current()
-  if p == nil or S.announced == nil or not SETTINGS.play_on or S.whistled then return nil end
+  if p == nil or S.guest or S.announced == nil or not SETTINGS.play_on or S.whistled then return nil end
   -- only at the end itself (length + added time, the trigger's 2 s lead)
   if p.clock < p.length + p.added - 3 then return nil end
   S.over_time = true

@@ -32,12 +32,13 @@ needs = ["Party.LogicalToPhysical", "vrfw_team_loadout_party"]
 name = "CMND_VRFW_TEAM_LOADOUT_ACTIVATE"
 handler = "TeamLoadout.Activate"
 
-# (team set, -1 = none) -> true when kept: the team set a lineup screen shows, whose builds the players wear meanwhile
+# (team set, -1 = none[, held]) -> true when kept: the team set a lineup screen shows, whose builds the players wear
+# meanwhile; held = a mode plays it with no lineup (TL.play), kept until the next SHOW
 [[VRFW.Command]]
 name = "CMND_VRFW_TEAM_LOADOUT_SHOW"
 handler = "TeamLoadout.Show"
 
-# () -> the team set a lineup screen shows (the players wear its builds), -1 when none
+# () -> the team set a lineup screen shows (the players wear its builds), -1 when none; true when a mode holds it
 # (team set, -1 = none) -> true when kept: the team set a team list shows, the team set in use (worn_set) while no
 # lineup shows one; its builds are not worn
 [[VRFW.Command]]
@@ -80,31 +81,11 @@ name = "CMND_VRFW_TEAM_LOADOUT_DROP"
 handler = "TeamLoadout.Drop"
 
 # (live team keys "k,k,...", key prefix, field key[, a value that is no build]) -> kept, gone: every kept team whose key
-# starts with the prefix and is not listed (a deleted or replaced dock) leaves each team slot's dock build and its saved
-# sets in the cards' saved builds (once per text), then its records go; a team whose builds find no free saved slot stays
+# starts with the prefix and is not listed (a deleted or replaced dock) leaves each team slot's build line a record still
+# holds in the cards' sets (once per text), then its records go; a team whose builds find no free set slot stays
 [[VRFW.Command]]
 name = "CMND_VRFW_TEAM_LOADOUT_KEEP_GONE"
 handler = "TeamLoadout.KeepGone"
-
-# (charaStHdl, slot) -> the text and match of that saved set in the active team; nil when the slot is empty
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LOADOUT_SET_GET"
-handler = "TeamLoadout.SetGet"
-
-# (charaStHdl, slot, text, match) -> true when kept in the active team; an empty text empties the slot
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LOADOUT_SET_PUT"
-handler = "TeamLoadout.SetPut"
-
-# (charaStHdl, matches one per line) -> the first slot of the active team whose match is listed; -1 when none
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LOADOUT_SET_FIND"
-handler = "TeamLoadout.SetFind"
-
-# (lines "handle hex<TAB>slot<TAB>text<TAB>match") -> written, kept, saved: each set goes to every team of the player
-[[VRFW.Command]]
-name = "CMND_VRFW_TEAM_LOADOUT_SET_IMPORT"
-handler = "TeamLoadout.SetImport"
 
 # Builds of each card (docs/framework/build-store.md): sets (kind set) from slot 1 below [config.limits]
 # extra_build_first, extra builds (kinds miximax, change) from it up; every team slot names the build it plays.

@@ -71,7 +71,7 @@ local RETAIL = {
 local ART = 3201721854
 local ART_NUM = 4021109445
 local PLATE_ATLAS = 143680280
-local NODE_QUAD, MESH_QUAD = "icon_new01", "_icon_new01"
+local NODE_QUAD = "icon_new01"
 local WHITE = { 1, 1, 1 }
 
 -- the geometry, screen px (y down) of the 1920 x 1080 menu camera
@@ -235,7 +235,7 @@ local function Quad(k, spr, x, y, w, h, col, prio, atlas)
   M("SCALE", layer, w / G.Q, h / G.Q, 1, i)
   funcLuaMenuCommand(N_CMD.SPRITE, layer, atlas or ART, type(spr) == "string" and Crc(spr) or spr, Crc(NODE_QUAD), 0, i)
   M("POS", layer, x, -y, 0, i)
-  M("PRIM_COLOR", layer, i, Crc(MESH_QUAD), col[1], col[2], col[3])
+  VRFW.screen_kit.tint(layer, i, col[1], col[2], col[3])
   return i
 end
 

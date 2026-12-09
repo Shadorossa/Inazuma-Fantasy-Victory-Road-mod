@@ -16,6 +16,12 @@ set = [
 name = "basicqol_shootout_text"
 from = "soccer00_81_approval_command_button"
 
+# the scoreboard atlas (Images/shootout_scoreboard): the menu must load it, or CMND_SET_SPRITE finds no texture and every
+# quad keeps its clone's sprite (the red «!» new icon of cmn01_10, the panel stretched to a red ellipse)
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+resources = ["#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx"]
+
 [[VRFW.MenuPatch]]
 menu = "soccer_constant_menu"
 add_layer = { name = "basicqol_shootout_panel", object = "basicqol_shootout_quad", count = 1, after = "soccer00_02_kp2_kp_empty_enemy", groups = [

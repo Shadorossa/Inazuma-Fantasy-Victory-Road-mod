@@ -3,13 +3,45 @@
   "OnOpenLayer",
   "OnSetupLayer",
   "OnInit",
-  "Step"
+  "Step",
+  "OnFunction"
  ],
+ "chapter_next_menu": {
+  "script": "chapter_next_menu",
+  "require": [
+   "OnOpenStaffroll"
+  ],
+  "forbid": [
+   "OnOpenLayer"
+  ],
+  "ambiguous": [
+   "chapter_end_menu"
+  ],
+  "chunk_crc": 1490620317,
+  "chunk_size": 1359
+ },
+ "chapter_title_menu": {
+  "script": "chapter_title_menu_0.00.00.00",
+  "require": [
+   "OpenChapterLayer",
+   "OnCloseLayer"
+  ],
+  "forbid": [],
+  "ambiguous": []
+ },
  "soccer_constant_menu": {
   "script": "soccer_constant_menu_1.03.19.00",
   "require": [
    "PlayStampPopupCoroutine",
    "InitializeGlobalValues"
+  ],
+  "forbid": [],
+  "ambiguous": []
+ },
+ "soccer_summon_menu": {
+  "script": "soccer_summon_menu_6.00.34.00",
+  "require": [
+   "SelectSpiritItem"
   ],
   "forbid": [],
   "ambiguous": []

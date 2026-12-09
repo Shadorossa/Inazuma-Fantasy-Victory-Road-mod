@@ -23,7 +23,12 @@ if VRFW.bank_tabs == nil then
     tabs = nil,
     tables = {},              -- stem -> the tab table the screen's code reads
     all_tables = {},          -- stem -> every tab table found (the live one last)
+    retail = {},              -- stem -> the retail rows of each table of all_tables, same order
+    opts = {},                -- stem -> the screen's attach options (BT.attach)
     pagers = {},              -- stem -> VRFW.tab_pager of a paged bar
+    steppers = {},            -- stem -> VRFW.tab_pager of the bar, one page or more (L1 / R1 steps)
+    FN_PREV = VRFW.crc32("vrfw_bank_tab_prev"),   -- L1 / R1 rows of the tab layer (Menus/bank_tabs.toml)
+    FN_NEXT = VRFW.crc32("vrfw_bank_tab_next"),
     caps = {},
     CAPS_LAYER = 1323657004,
     SE_MOVE = VRFW.name_ids.sy0005,
@@ -66,12 +71,15 @@ if VRFW.bank_tabs == nil then
     return BT.tabs
   end
 
-  --- Internal: Append the declared tabs to tab table `t` (once each) and make it the table of `stem`.
+  --- Internal: Append the declared tabs to tab table `t` (once each) and make it the table of `stem`. A screen whose
+  --- tabs name their series by `seriesId` alone (opts.loose) lists a declared tab from its «all» list (series 0), as
+  --- the bank does through `seriesType` 0: the screen's own code then cuts the list.
   function BT.apply(t, stem)
     if type(t) ~= "table" then
       return
     end
     BT.tables[stem] = t
+    local loose = BT.opts[stem] ~= nil and BT.opts[stem].loose == true
     for i, d in ipairs(BT.list()) do
       local have = false
       for _, e in ipairs(t) do
@@ -80,32 +88,34 @@ if VRFW.bank_tabs == nil then
         end
       end
       if not have then
-        t[#t + 1] = {tabType = 0, seriesId = d.series, seriesType = 0, tabIconType = BT.MARK + i, evtTeam = d.team,
+        t[#t + 1] = {tabType = 0, seriesId = loose and 0 or d.series, seriesType = 0, tabIconType = BT.MARK + i, evtTeam = d.team,
           vrfwTab = d.key, vrfwIndex = i}
       end
     end
     BT.log(stem, "tabs", #t)
   end
 
-  --- Internal: True when v looks like a retail tab table.
-  function BT.is_tab_table(v)
+  --- Internal: True when v looks like a retail tab table (`loose`: rows of `seriesId` and `tabIconType` only, the
+  --- spirit list's shape; else the bank's rows with `tabType` and `seriesType` too).
+  function BT.is_tab_table(v, loose)
     if type(v) ~= "table" or #v < 2 then
       return false
     end
     for i = 1, #v do
       local e = v[i]
-      if type(e) ~= "table" or e.tabType == nil or e.seriesType == nil or e.tabIconType == nil then
+      if type(e) ~= "table" or e.seriesId == nil or e.tabIconType == nil
+          or (not loose and (e.tabType == nil or e.seriesType == nil)) then
         return false
       end
     end
     return true
   end
 
-  --- Internal: The retail tab tables reachable from locals table L.
-  function BT.find(L)
+  --- Internal: The retail tab tables reachable from locals table L (nil: the script's globals only).
+  function BT.find(L, loose)
     local found, seen, live = {}, {}, nil
     local function add(v)
-      if not seen[v] and BT.is_tab_table(v) then
+      if not seen[v] and BT.is_tab_table(v, loose) then
         seen[v] = true
         found[#found + 1] = v
       end
@@ -230,14 +240,67 @@ if VRFW.bank_tabs == nil then
     end
   end
 
-  --- Internal: The tab pager of `stem`; nil when it has no tabs.
+  --- Internal: Finds the tab tables of `stem` once (locals L, or nil) and keeps a copy of each one's retail rows.
+  function BT.collect(stem, L)
+    if BT.all_tables[stem] ~= nil then
+      return
+    end
+    local found = BT.find(L, BT.opts[stem].loose == true)
+    local rows = {}
+    for k, t in ipairs(found) do
+      rows[k] = {}
+      for i = 1, #t do
+        rows[k][i] = t[i]
+      end
+    end
+    BT.all_tables[stem], BT.retail[stem] = found, rows
+    BT.log(stem, "tab tables", #found)
+  end
+
+  --- Internal: The tab tables of `stem` back to their retail rows, the declared tabs appended when `declared`, and the
+  --- screen's pagers built anew (the live table last: it becomes BT.tables[stem]).
+  function BT.fill(stem, declared)
+    for k, t in ipairs(BT.all_tables[stem] or {}) do
+      for i = #t, 1, -1 do
+        t[i] = nil
+      end
+      for i, e in ipairs(BT.retail[stem][k]) do
+        t[i] = e
+      end
+      if declared then
+        BT.apply(t, stem)
+      else
+        BT.tables[stem] = t
+      end
+    end
+    local pager = BT.pager(stem)
+    BT.steppers[stem] = pager
+    BT.pagers[stem] = pager ~= nil and pager:pages() > 1 and pager or nil
+  end
+
+  --- Internal: The tabs per page of `stem`: its declared screen's ([[VRFW.Card.FilterScreen]] tabs_per_page, pinned),
+  --- else the retail tab count (opts.page_retail: the bar's own tab instances), else one page of every tab.
+  function BT.page_size(stem, t)
+    local ok, _, per, pinned = VRFW.host.try_command(BT.CMD_TABS, stem)
+    if ok and type(per) == "number" and per > 0 and per <= BT.TAB_INSTANCES then
+      return per, type(pinned) == "number" and pinned or 0
+    end
+    local rows = BT.retail[stem]
+    if BT.opts[stem].page_retail and rows ~= nil and rows[#rows] ~= nil then
+      return #rows[#rows], 0
+    end
+    return #t, 0
+  end
+
+  --- Internal: The tab pager of `stem` (one page or more); nil when it has no tabs.
   function BT.pager(stem)
     local t = BT.tables[stem]
     if t == nil or VRFW.tab_pager == nil then
       return nil
     end
-    local ok, _, per, pinned = VRFW.host.try_command(BT.CMD_TABS, stem)
-    if not ok or type(per) ~= "number" or per <= 0 or per > BT.TAB_INSTANCES or #t <= per then
+    local o = BT.opts[stem]
+    local per, pinned = BT.page_size(stem, t)
+    if #t == 0 then
       return nil
     end
     local entries = {}
@@ -261,20 +324,52 @@ if VRFW.bank_tabs == nil then
         LISTVIEW.SetupTabIcon(BT.TAB_ITEM, slot, e.tabIconType, true)
       end,
       bar = function(n)
-        LISTVIEW.UpdateAttachTabNum(n, BT.BAR)
+        LISTVIEW.UpdateAttachTabNum(n, o.bar)
       end,
-      changed = function()
-        if type(OnListTabChanged) == "function" then
-          OnListTabChanged()
-        end
-      end,
+      changed = o.changed,
     })
-    if pager:pages() <= 1 then
-      return nil
-    end
     pager:reset()
     BT.log(stem, "pages", pager:pages(), "per page", per, "pinned", pager.spec.pinned)
     return pager
+  end
+
+  --- Internal: Turns the page of the paged bar of `stem` (d = 1 next, -1 previous, wrapping) and focuses its first tab;
+  --- answers false when the bar has one page.
+  function BT.turn(stem, d)
+    local pager = BT.pagers[stem]
+    if pager == nil then
+      return false
+    end
+    local pages = pager:pages()
+    local p = d > 0 and pager.page % pages + 1 or (pager.page - 2) % pages + 1
+    VRFW.host.command(VRFW.commands.SND_PLAY_SE, BT.SE_MOVE)
+    pager:show(p, 0, true)
+    return true
+  end
+
+  --- Internal: The game's series type of declared tab entry `e` (the series row the series declaration writes); 0 when
+  --- unknown.
+  function BT.series_type(e)
+    local d = e ~= nil and e.vrfwIndex ~= nil and BT.list()[e.vrfwIndex] or nil
+    if d == nil then
+      return 0
+    end
+    local ok, okc, kind = VRFW.host.try_menu_command(BT.SERIES_INFO, 0, d.series)
+    return ok and okc and type(kind) == "number" and kind or 0
+  end
+
+  --- Internal: Writes the series name of the current declared tab of `stem` on the screen's title text (opts.title).
+  function BT.show_name(stem)
+    local e = BT.current(stem)
+    local title = BT.opts[stem].title
+    if e == nil or title == nil then
+      return
+    end
+    local d = BT.list()[e.vrfwIndex]
+    local ok, okc, name = VRFW.host.try_menu_command(BT.SERIES_INFO, 1, d ~= nil and d.series or e.seriesId)
+    if ok and okc and type(name) == "string" then
+      funcLuaMenuCommand(BT.SET_TEXT, title.layer, title.node, name)
+    end
   end
 
   --- Internal: The L2 / R2 prompts in the end caps of a paged bar (the engine draws the keys of the device in use).
@@ -288,29 +383,48 @@ if VRFW.bank_tabs == nil then
     }
   end
 
-  --- Internal: Installs the bank tabs on menu `stem` through VRFW.host.
-  function BT.attach(stem)
+  --- Internal: Installs the bank tabs on menu `stem` through VRFW.host. `opts` (default: the bank's screens):
+  --- `open_when` = a function asked before each OnInit: the tables are found then (the script needs no host) and hold
+  --- the declared tabs only while it answers true, the retail rows otherwise; `loose` = tab rows of `seriesId` and
+  --- `tabIconType` only; `page_retail` = a page holds as many tabs as the retail table; `bar` = the tab bar layer of
+  --- LISTVIEW.UpdateAttachTabNum (nil: the script's own); `changed` = rebuilds the screen's list after a page turn;
+  --- `title` = {layer, node} of the current tab's series name.
+  function BT.attach(stem, opts)
     if VRFW.host == nil then
       return
     end
-    VRFW.host.on(stem, "@edit", {
-      id = "menu_engine.bank_tabs",
-      fn = function(L)
-        BT.wrap()
-        if BT.tables[stem] == nil then
-          local found = BT.find(L)
-          for _, t in ipairs(found) do
-            BT.apply(t, stem)       -- the live table last: it becomes BT.tables[stem]
-          end
-          BT.all_tables[stem] = found
-          BT.log(stem, "tab tables", #found)
-          BT.pagers[stem] = BT.pager(stem)
+    opts = opts or {}
+    BT.opts[stem] = {
+      open_when = opts.open_when, loose = opts.loose, page_retail = opts.page_retail,
+      title = opts.title or (opts.open_when == nil and {layer = BT.BAR, node = BT.TEXT_MESH} or nil),
+      bar = opts.open_when == nil and BT.BAR or opts.bar,
+      changed = opts.changed or function()
+        if type(OnListTabChanged) == "function" then
+          OnListTabChanged()
         end
       end,
-    })
+    }
+    if opts.open_when == nil then
+      VRFW.host.on(stem, "@edit", {
+        id = "menu_engine.bank_tabs",
+        fn = function(L)
+          BT.wrap()
+          if BT.tables[stem] == nil then
+            BT.collect(stem, L)
+            BT.fill(stem, true)
+          end
+        end,
+      })
+    end
     VRFW.host.on(stem, "OnInit", {
       id = "menu_engine.bank_tabs", phase = "before",
       fn = function()
+        if opts.open_when ~= nil then
+          BT.wrap()
+          BT.collect(stem, nil)
+          local ok, on = pcall(opts.open_when)
+          BT.fill(stem, ok and on == true)
+        end
         local pager = BT.pagers[stem]
         if pager ~= nil and pager.page ~= 1 then
           pager:reset()             -- the screen opens on page 1
@@ -331,7 +445,7 @@ if VRFW.bank_tabs == nil then
     VRFW.host.on(stem, "OnChangeFocus", {
       id = "menu_engine.bank_tabs", phase = "around",
       fn = function(nxt, a1, ...)
-        local pager = BT.pagers[stem]
+        local pager = BT.steppers[stem]
         if a1 == BT.TAB_ITEM and pager ~= nil and pager.turning then
           local slot = VRFW.host.menu_command(BT.FOCUSED, BT.TAB_ITEM)
           if slot ~= nil then
@@ -352,10 +466,24 @@ if VRFW.bank_tabs == nil then
             or CF.plate_open(stem) or not CF.idle(stem) then
           return nxt(a1, a2, ...)
         end
-        local pages = pager:pages()
-        local p = a2 == S.next and pager.page % pages + 1 or (pager.page - 2) % pages + 1
+        BT.turn(stem, a2 == S.next and 1 or -1)
+      end,
+    })
+    -- L1 / R1 (the tab layer's rows, Menus/bank_tabs.toml, in place of the retail focus steps) walk the tabs across the
+    -- pages: past a page's last tab the next page opens on its first tab, and back (VRFW.tab_pager step)
+    VRFW.host.on(stem, "OnFunction", {
+      id = "menu_engine.bank_tabs_step", phase = "around",
+      fn = function(nxt, a1, ...)
+        local pager = BT.steppers[stem]
+        if pager == nil or (a1 ~= BT.FN_PREV and a1 ~= BT.FN_NEXT) then
+          return nxt(a1, ...)
+        end
+        local slot = VRFW.host.menu_command(BT.FOCUSED, BT.TAB_ITEM)
+        if type(slot) ~= "number" then
+          return
+        end
         VRFW.host.command(VRFW.commands.SND_PLAY_SE, BT.SE_MOVE)
-        pager:show(p, 0, true)
+        pager:step(slot, a1 == BT.FN_NEXT and 1 or -1)
       end,
     })
     VRFW.host.on(stem, "ChangeSeriesTabByCharaStHdl", {
@@ -415,7 +543,7 @@ if VRFW.bank_tabs == nil then
     VRFW.host.on(stem, "OnListTabChanged", {
       id = "menu_engine.bank_tabs", phase = "after",
       fn = function()
-        local pager = BT.pagers[stem]
+        local pager = BT.steppers[stem]
         if pager ~= nil and not pager.turning then
           local slot = VRFW.host.menu_command(BT.FOCUSED, BT.TAB_ITEM)
           if type(slot) == "number" then
@@ -425,16 +553,20 @@ if VRFW.bank_tabs == nil then
         if IsSeriesSelectEnabled ~= nil and not IsSeriesSelectEnabled() then
           return
         end
-        local e = BT.current(stem)
-        if e == nil then
-          return
-        end
-        local ok, okc, name = VRFW.host.try_menu_command(BT.SERIES_INFO, 1, e.seriesId)
-        if ok and okc and type(name) == "string" then
-          funcLuaMenuCommand(BT.SET_TEXT, BT.BAR, BT.TEXT_MESH, name)
-        end
+        BT.show_name(stem)
       end,
     })
+    -- a screen without OnListTabChanged (opts.title): the declared tab's series name after the screen's own focus code
+    if opts.title ~= nil then
+      VRFW.host.on(stem, "OnChangeFocus", {
+        id = "menu_engine.bank_tabs_name", phase = "after",
+        fn = function(_, a1)
+          if a1 == BT.TAB_ITEM then
+            BT.show_name(stem)
+          end
+        end,
+      })
+    end
   end
 
   --- Internal: Namespace of the bank tabs: extra tab icons and labels added to the bank list views.

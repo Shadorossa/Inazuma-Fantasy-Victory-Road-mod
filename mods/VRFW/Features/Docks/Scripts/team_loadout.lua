@@ -1,7 +1,7 @@
 -- Team loadouts: the store of what each player carries in each team (docs/framework/team-loadout.md) and of each card's
 -- builds (docs/framework/build-store.md). The menu side (Features/Docks/Patches/all/018_team_loadout.lua) reads the
--- players and writes them; this script keeps, per save slot: each team slot's record (card, appearance), each team's
--- saved sets of each player, and each card's builds (saved builds below the first extra slot, extra builds from it up).
+-- players and writes them; this script keeps, per save slot: each team slot's record (card, appearance) and each card's
+-- builds (sets below the first extra slot, extra builds from it up).
 
 TeamLoadout = TeamLoadout or {}
 
@@ -12,8 +12,9 @@ local Shape = require "lib/team_loadout/shape"
 
 -- version 4 keyed every player by card id (docs/framework/card-id.md); version 5 keeps team slots (card, appearance)
 -- and build kinds with extra builds (player builds v2 phase 2); version 6 keeps the builds as the cards' sets and every
--- team slot names the set it plays (docs/plans/bank-sets.md)
-local FILE_VERSION = 6
+-- team slot names the set it plays (docs/plans/bank-sets.md); version 7 keeps no per-team saved sets: they are sets of
+-- the card (docs/plans/mods/victoryroaddeluxe-player-sets.md)
+local FILE_VERSION = 7
 local PARTY = "vrfw_team_loadout_party"
 local FIRST_TEAM = 0 -- the team of a squad that plays (the others are the bench pages of that squad)
 local EXTRA_FIRST_KEY = "limits.extra_build_first"
@@ -32,12 +33,10 @@ local function orphan_spots(d)
   local o = type(d.orphans) == "table" and d.orphans or {}
   local first = extra_first()
   local spots = {}
-  for _, store in ipairs({ "teams", "sets" }) do
-    for key, kept in pairs(type(o[store]) == "table" and o[store] or {}) do
-      local live = type(d[store]) == "table" and d[store][key] or nil
-      if type(live) == "table" then
-        spots[#spots + 1] = { live, kept, store == "teams" and Shape.appearances_of_record or nil }
-      end
+  for key, kept in pairs(type(o.teams) == "table" and o.teams or {}) do
+    local live = type(d.teams) == "table" and d.teams[key] or nil
+    if type(live) == "table" then
+      spots[#spots + 1] = { live, kept, Shape.appearances_of_record }
     end
   end
   if first ~= nil then
@@ -69,13 +68,13 @@ local DOC = VRFW.save.doc.new("vrfw_team_loadouts.json", {
   card_keys = true,
   log = "team_loadout",
   orphans = orphan_spots,
-  default = function() return { version = FILE_VERSION, seeded = false, teams = {}, sets = {}, builds = {}, orphans = {} } end,
+  default = function() return { version = FILE_VERSION, seeded = false, teams = {}, builds = {}, orphans = {} } end,
   -- Version 1 kept no saved sets (they start empty); version 2 kept no build library: the saved sets are copied into it;
   -- version 3 keyed the players by handle; version 4 kept one record per card and team and no build kinds; version 5
-  -- kept each team slot's dock build in its record and the saved builds apart.
+  -- kept each team slot's dock build in its record and the saved builds apart; version 6 kept each team's saved sets.
   migrate = function(d, slot)
     local from = tonumber(d.version)
-    if from ~= 1 and from ~= 2 and from ~= 3 and from ~= 4 and from ~= 5 then
+    if from ~= 1 and from ~= 2 and from ~= 3 and from ~= 4 and from ~= 5 and from ~= 6 then
       return nil, "version " .. tostring(d.version) .. " is unknown"
     end
     local first, fwhy = extra_first()
@@ -105,10 +104,15 @@ local DOC = VRFW.save.doc.new("vrfw_team_loadouts.json", {
     else
       d.teams = type(d.teams) == "table" and d.teams or {}
     end
-    local s6 = Shape.to_v6(d, first, build_field())
+    if from < 6 then
+      local s6 = Shape.to_v6(d, first, build_field())
+      info(string.format("slot %s: vrfw_team_loadouts.json version %d -> 6 (%d team slot build(s) as sets, %d saved build(s) as sets, %d kept aside)",
+        tostring(slot), from, s6.team_sets, s6.saved_sets, s6.aside))
+    end
+    local s7 = Shape.to_v7(d, first)
     d.version = FILE_VERSION
-    info(string.format("slot %s: vrfw_team_loadouts.json version %d -> %d (%d team slot build(s) as sets, %d saved build(s) as sets, %d kept aside)",
-      tostring(slot), from, FILE_VERSION, s6.team_sets, s6.saved_sets, s6.aside))
+    info(string.format("slot %s: vrfw_team_loadouts.json version %d -> %d (%d team saved set(s) as sets of the card, %d the card had already, %d kept aside)",
+      tostring(slot), from, FILE_VERSION, s7.sets, s7.known, s7.aside))
     return d
   end,
   decode = function(d)
@@ -119,12 +123,16 @@ local DOC = VRFW.save.doc.new("vrfw_team_loadouts.json", {
       if next(out) ~= nil then teams[key] = out end
     end
     d.teams = teams
-    d.sets = type(d.sets) == "table" and d.sets or {}
+    d.sets = nil
     d.builds = type(d.builds) == "table" and d.builds or {}
     d.orphans = type(d.orphans) == "table" and d.orphans or {}
     d.seeded = d.seeded == true
     if type(d.active) ~= "table" or type(d.active.key) ~= "string" then
       d.active = nil
+    end
+    if d.active ~= nil or type(d.released) ~= "table" or type(d.released.key) ~= "string"
+      or type(d.released.members) ~= "table" then
+      d.released = nil
     end
     d.version = FILE_VERSION
     return d
@@ -188,8 +196,9 @@ local WORN_SET_STATE, ROSTER_SIGNAL = "VRFW.team_loadout.worn_set", "VRFW.team_r
 local published = nil   -- "set:members" last published
 
 -- Per save slot, memory only (a restart or a slot load forgets them): the team set a lineup screen shows, while the
--- players wear that team's builds, and the team set a team list shows (its builds are not worn).
-local SHOWN, VIEWED = {}, {}
+-- players wear that team's builds, and the team set a team list shows (its builds are not worn). HELD marks a shown
+-- team set a mode plays without a lineup (TL.play: a Battle Bay Personal Teams tile): it stays shown with no lineup up.
+local SHOWN, VIEWED, HELD = {}, {}, {}
 -- The menu feed of the shown team set (-1 = none), sent when SHOW changes it: a lineup screen hears that another screen
 -- let its team go without asking CMND_VRFW_TEAM_LOADOUT_SHOWN on a timer (owner log 2026-12-06: ~4 reads a second).
 local SHOWN_FEED = "VRFW.team_loadout_shown"
@@ -224,12 +233,38 @@ local function publish_worn(doc)
   if not sent then warn("signal " .. ROSTER_SIGNAL .. " not sent: " .. tostring(serr)) end
 end
 
-local function save(doc, slot, what)
+-- The documents changed since the game last saved ({ [slot] = { doc, what } }): a change only marks its slot's document;
+-- the document is encoded and staged once, with the game's save (save:before) or before a reset that keeps the game.
+-- Until 2026-12-09 every change encoded the whole document (every team's records and every card's sets): a team switch
+-- (one PUT per player, then ACTIVATE) encoded it 20-40 times in one frame (owner log: TeamLoadout.Activate frame
+-- 194 ms, PUT 1.3 ms each, script memory churn). Before the slot is ready a change is written at once, as before.
+local changed_docs = {}
+
+local function write(doc, slot, what)
   local ok, why = DOC:put(doc, slot)
   if not ok then
     warn(string.format("slot %d: %s not kept (%s)", slot, what, tostring(why)))
   end
   return ok
+end
+
+local function save(doc, slot, what)
+  if not VRFW.save.doc.ready() then
+    return write(doc, slot, what)
+  end
+  changed_docs[slot] = { doc = doc, what = what }
+  return true
+end
+
+-- Stages the changed documents (`kept_only`: only those the store still holds, the others belong to a slot left since).
+local function flush(kept_only)
+  local list = changed_docs
+  changed_docs = {}
+  for slot, c in pairs(list) do
+    if not kept_only or DOC:get(slot) == c.doc then
+      write(c.doc, slot, c.what)
+    end
+  end
 end
 
 -- The words of a comma list, empty entries left out.
@@ -298,6 +333,16 @@ function build_field()
 end
 
 -- Card ids `ids` as the handles they hold now, "h,h,..." (a card that left the bank is left out).
+-- Card id -> live handle of the cards of id lists `...` only (one bank walk in Rust; the whole bank's map was a text per
+-- card of thousands: TeamLoadout.State 5.2 ms, owner log 2026-12-09).
+local function live_of(...)
+  local wanted = {}
+  for _, ids in ipairs({ ... }) do
+    for _, id in ipairs(ids or {}) do wanted[id] = true end
+  end
+  return Keys.handles_of(wanted)
+end
+
 local function live_hexes(ids, live)
   local list = {}
   for _, id in ipairs(ids or {}) do
@@ -307,8 +352,8 @@ local function live_hexes(ids, live)
 end
 
 -- CMND_VRFW_TEAM_LOADOUT_STATE () -> usable, seeded, worn team key ("" = none), its team set (-1 = none), its members
--- "h,h,...", the active team key whose other players still wear its builds while the worn team is shown ("" = none),
--- those players "h,h,..."
+-- "h,h,...", the active team key whose other players still wear its builds while the worn team is shown, or while no
+-- team is active the team released last, whose players still wear its builds ("" = none), those players "h,h,..."
 function TeamLoadout.State()
   local doc = slot_doc()
   if doc == nil then
@@ -316,7 +361,11 @@ function TeamLoadout.State()
   end
   local a = doc.active
   if a == nil then
-    return true, doc.seeded, "", -1, "", "", ""
+    local r = doc.released
+    if r == nil then
+      return true, doc.seeded, "", -1, "", "", ""
+    end
+    return true, doc.seeded, "", -1, "", r.key, live_hexes(r.members, live_of(r.members))
   end
   local base = a.base or {}
   local ok, slot = pcall(VRFW.slots.active)
@@ -324,7 +373,7 @@ function TeamLoadout.State()
   if given ~= nil and given.key == a.key and given.set == (integer(a.set) or -1) and given.base_key == (base.key or "") then
     return true, doc.seeded, a.key, given.set, given.members, given.base_key, given.base
   end
-  local live = Keys.handles()
+  local live = live_of(a.members, base.members)
   return true, doc.seeded, a.key, integer(a.set) or -1, live_hexes(a.members, live), base.key or "",
     live_hexes(base.members, live)
 end
@@ -359,6 +408,7 @@ function TeamLoadout.Activate(key, set, members, seeded, base_key, base_members)
     base = { key = base_key, members = card_ids(base_members) }
   end
   doc.active = { key = key, set = integer(set) or -1, members = card_ids(members), base = base }
+  doc.released = nil
   HANDLES[slot] = { key = key, set = doc.active.set, members = tostring(members or ""), base_key = base and base_key or "",
     base = base and tostring(base_members or "") or "" }
   if seeded == true then
@@ -371,8 +421,9 @@ function TeamLoadout.Activate(key, set, members, seeded, base_key, base_members)
   return save(doc, slot, "active team " .. key)
 end
 
--- CMND_VRFW_TEAM_LOADOUT_SHOW (team set, -1 = none) -> true when kept: the team the players wear while a lineup shows it
-function TeamLoadout.Show(set)
+-- CMND_VRFW_TEAM_LOADOUT_SHOW (team set, -1 = none[, held]) -> true when kept: the team the players wear while a lineup
+-- shows it; `held` = a mode plays it without a lineup (kept until another SHOW)
+function TeamLoadout.Show(set, held)
   local ok, slot = pcall(VRFW.slots.active)
   local n = integer(set)
   if not ok or type(slot) ~= "number" or slot == 0 or n == nil then
@@ -380,6 +431,7 @@ function TeamLoadout.Show(set)
   end
   local was = SHOWN[slot]
   SHOWN[slot] = n >= 0 and n or nil
+  HELD[slot] = SHOWN[slot] ~= nil and held == true or nil
   VRFW.menu_feed.set(SHOWN_FEED, { SHOWN[slot] or -1 })
   -- a lineup let its team go over a team list: the list's team set is the one in use again at once
   if was ~= nil and SHOWN[slot] == nil and VIEWED[slot] ~= nil then
@@ -401,22 +453,25 @@ function TeamLoadout.View(set)
   return true
 end
 
--- CMND_VRFW_TEAM_LOADOUT_SHOWN () -> the team set a lineup shows (the players wear its builds), -1 when none
+-- CMND_VRFW_TEAM_LOADOUT_SHOWN () -> the team set a lineup shows (the players wear its builds), -1 when none; true when
+-- a mode holds it with no lineup (TL.play)
 function TeamLoadout.Shown()
   local ok, slot = pcall(VRFW.slots.active)
   if not ok then
-    return -1
+    return -1, false
   end
-  return SHOWN[slot] or -1
+  return SHOWN[slot] or -1, HELD[slot] == true
 end
 
--- CMND_VRFW_TEAM_LOADOUT_RELEASE () -> true when kept: no team is active (the active set holds none)
+-- CMND_VRFW_TEAM_LOADOUT_RELEASE () -> true when kept: no team is active (the active set holds none); the team active
+-- last stays named as released, its members still wearing its builds
 function TeamLoadout.Release()
   local doc, slot = slot_doc()
   if doc == nil or doc.active == nil then
     return false
   end
   local before = doc.active.key
+  doc.released = { key = before, members = doc.active.members }
   doc.active = nil
   info(string.format("slot %d: active team %s released", slot, tostring(before)))
   publish_worn(doc)
@@ -477,7 +532,7 @@ function TeamLoadout.PutRecords(key, packed)
 end
 
 -- CMND_VRFW_TEAM_LOADOUT_DROP (team key[, charaStHdl[, appearance]]) -> how many records were dropped; no handle drops
--- the whole team and its saved sets, no appearance every appearance of the card (the later ones move down one)
+-- the whole team, no appearance every appearance of the card (the later ones move down one)
 function TeamLoadout.Drop(key, handle, appearance)
   local doc, slot = slot_doc()
   local team = doc ~= nil and type(key) == "string" and doc.teams[key] or nil
@@ -490,7 +545,6 @@ function TeamLoadout.Drop(key, handle, appearance)
       for _, a in ipairs(list) do if a.record ~= nil then count = count + 1 end end
     end
     doc.teams[key] = nil
-    doc.sets[key] = nil
   elseif card(handle) ~= nil then
     count = Shape.drop(doc, key, card(handle), appearance ~= nil and appearance_of(appearance) or nil)
   end
@@ -515,19 +569,17 @@ end
 -- The kept teams whose key starts with `prefix` and is not in `alive` ({ [key] = true }), sorted.
 local function gone_teams(doc, prefix, alive)
   local seen, out = {}, {}
-  for _, store in ipairs({ doc.teams, doc.sets }) do
-    for key in pairs(store) do
-      if not seen[key] and not alive[key] and key:sub(1, #prefix) == prefix then
-        seen[key] = true
-        out[#out + 1] = key
-      end
+  for key in pairs(doc.teams) do
+    if not seen[key] and not alive[key] and key:sub(1, #prefix) == prefix then
+      seen[key] = true
+      out[#out + 1] = key
     end
   end
   table.sort(out)
   return out
 end
 
--- Team `key`'s field `field` values and saved sets into its cards' libraries; answers how many were added and false when
+-- Team `key`'s field `field` values into its cards' libraries; answers how many were added and false when
 -- a library had no free saved slot for one of them (the team then stays).
 local function keep_in_libraries(doc, key, field, no_build, first)
   local kept, fits = 0, true
@@ -540,18 +592,13 @@ local function keep_in_libraries(doc, key, field, no_build, first)
       end
     end
   end
-  for h, sets in pairs(doc.sets[key] or {}) do
-    local added, full = Shape.library_add_sets(library_of(doc, h, true), sets, first)
-    kept = kept + added
-    if full > 0 then fits = false end
-  end
   return kept, fits
 end
 
 -- CMND_VRFW_TEAM_LOADOUT_KEEP_GONE (live team keys "k,k,...", key prefix, field key[, a value that is no build]) -> kept,
 -- gone. A kept team whose key starts with the prefix and is not listed (a deleted or replaced dock; never the active
 -- team) goes: the sets its team slots played stay on the cards; a build line a record still holds (one that found no
--- set slot at the version 6 migration) and the team's saved sets become sets of the card (once per text). A team whose
+-- set slot at the version 6 migration) becomes a set of the card (once per text). A team whose
 -- builds do not all find a free set slot stays, so no build is lost.
 function TeamLoadout.KeepGone(live, prefix, field, no_build)
   local doc, save_slot, first = slot_doc()
@@ -567,6 +614,7 @@ function TeamLoadout.KeepGone(live, prefix, field, no_build)
     alive[doc.active.key] = true
     if doc.active.base ~= nil then alive[doc.active.base.key] = true end
   end
+  if doc.released ~= nil then alive[doc.released.key] = true end
   local gone = gone_teams(doc, prefix, alive)
   if #gone == 0 then
     return 0, 0
@@ -576,7 +624,7 @@ function TeamLoadout.KeepGone(live, prefix, field, no_build)
     local n, fits = keep_in_libraries(doc, key, field, no_build, first)
     kept = kept + n
     if fits then
-      doc.teams[key], doc.sets[key] = nil, nil
+      doc.teams[key] = nil
       dropped[#dropped + 1] = key
     else
       warn(string.format("slot %d: gone team %s kept: a card's saved builds are full", save_slot, key))
@@ -593,37 +641,8 @@ function TeamLoadout.KeepGone(live, prefix, field, no_build)
   return kept, #dropped
 end
 
--- Saved sets: numbered slots of each player in each team; the commands read and write those of the active team.
-
 local function active_key(doc)
   return doc ~= nil and doc.active ~= nil and doc.active.key or nil
-end
-
--- The saved sets of player `h` (card id) in team `key` ({ [slot text] = { text, match } }); made when `make` (nil `h`: none).
-local function sets_of(doc, key, h, make)
-  if h == nil then return nil end
-  local team = doc.sets[key]
-  if team == nil and make then
-    team = {}
-    doc.sets[key] = team
-  end
-  local sets = team ~= nil and team[h] or nil
-  if sets == nil and make then
-    sets = {}
-    team[h] = sets
-  end
-  return sets
-end
-
--- Drops the empty tables of player `h` (card id) in team `key`.
-local function prune(doc, key, h)
-  local team = doc.sets[key]
-  if team ~= nil and team[h] ~= nil and next(team[h]) == nil then
-    team[h] = nil
-  end
-  if team ~= nil and next(team) == nil then
-    doc.sets[key] = nil
-  end
 end
 
 -- A slot number (a whole number >= 0); nil otherwise.
@@ -656,35 +675,6 @@ local function find_in(sets, matches, below)
     end
   end
   return best
-end
-
--- CMND_VRFW_TEAM_LOADOUT_SET_GET (charaStHdl, slot) -> the text and match of that saved set in the active team; nil when the slot is empty
-function TeamLoadout.SetGet(handle, slot)
-  local doc = slot_doc()
-  local key, n = active_key(doc), slot_of(slot)
-  if key == nil or n == nil or handle == nil then
-    return nil
-  end
-  local sets = sets_of(doc, key, card(handle), false)
-  local set = sets ~= nil and sets[tostring(n)] or nil
-  if type(set) ~= "table" then
-    return nil
-  end
-  return set.text, set.match
-end
-
--- CMND_VRFW_TEAM_LOADOUT_SET_PUT (charaStHdl, slot, text, match) -> true when kept in the active team; an empty text empties the slot
-function TeamLoadout.SetPut(handle, slot, text, match)
-  local doc, save_slot = slot_doc()
-  local key, n = active_key(doc), slot_of(slot)
-  local h = handle ~= nil and card(handle) or nil
-  if key == nil or n == nil or h == nil or type(text) ~= "string" then
-    return false
-  end
-  local sets = sets_of(doc, key, h, true)
-  sets[tostring(n)] = text ~= "" and { text = text, match = type(match) == "string" and match or "" } or nil
-  prune(doc, key, h)
-  return save(doc, save_slot, string.format("saved set %d of %s in %s", n, h, key))
 end
 
 -- Text `text` of player `h` (card id) through rewriter `r`: the new text and match, or nil when it keeps the text.
@@ -726,7 +716,7 @@ local function rewrite_sets(r, sets, h)
 end
 
 --- Hands every stored text of the active slot to the mods' rewriters ([[VRFW.TeamLoadout.Field]]): the field's lines of
---- every team slot's record, and with `library` the saved sets and every build of the card (saved and extra). Answers
+--- every team slot's record, and with `library` every build of the card (saved and extra). Answers
 --- how many texts changed.
 function TeamLoadout.Rewrite()
   local list = rewriters()
@@ -744,9 +734,6 @@ function TeamLoadout.Rewrite()
       end
     end
     if r.library then
-      for _, team in pairs(doc.sets) do
-        for h, sets in pairs(team) do changed = changed + rewrite_sets(r, sets, h) end
-      end
       for h, library in pairs(doc.builds) do changed = changed + rewrite_sets(r, library, h) end
     end
   end
@@ -757,84 +744,48 @@ function TeamLoadout.Rewrite()
   return changed
 end
 
--- A stored text goes stale only when the installed mods change (a move whose mod is gone), and they do not change while
--- the game runs: the texts of a slot are rewritten at its first save after a slot load (or an import), not at every save
--- (the walk over every record and set cost 50-117 ms per save in the 2026-11-24 log).
+-- A stored text goes stale only when the installed mods change (a move whose mod is gone, an item a save migration
+-- replaced), and they do not change while the game runs: the texts of a slot are rewritten once at its load, before any
+-- screen compares a set's match (an outfit set showed as not current until the first save, 2026-12-09), and again at the
+-- next save after an import; not at every save (the walk over every record and set cost 50-117 ms per save in the
+-- 2026-11-24 log).
 local rewritten_slot = nil
+local function rewrite_once()
+  local _, slot = slot_doc()
+  if slot ~= nil and slot ~= rewritten_slot then
+    local ok, why = pcall(TeamLoadout.Rewrite)
+    if ok then
+      rewritten_slot = slot
+    else
+      warn("field rewrite failed: " .. tostring(why))
+    end
+  end
+end
+
 VRFW.on("save:slot_load", function()
+  changed_docs = {}                                  -- a load replaces the game: its changes not saved are gone
   rewritten_slot = nil
   placing = {}
-  SHOWN, VIEWED, HANDLES = {}, {}, {}
+  SHOWN, VIEWED, HELD, HANDLES = {}, {}, {}, {}
   published = nil
+  rewrite_once()
   publish_worn(slot_doc())
 end)
 
 VRFW.on("save:before", function()
-  local _, slot = slot_doc()
-  if slot == nil or slot == rewritten_slot then return end
-  local ok, why = pcall(TeamLoadout.Rewrite)
-  if ok then
-    rewritten_slot = slot
-  else
-    warn("field rewrite failed: " .. tostring(why))
-  end
+  rewrite_once()
+  flush(true)
 end)
 
--- CMND_VRFW_TEAM_LOADOUT_SET_FIND (charaStHdl, matches one per line) -> the first slot of the active team whose match is listed; -1 when none
-function TeamLoadout.SetFind(handle, matches)
-  local doc = slot_doc()
-  local key = active_key(doc)
-  return find_in(key ~= nil and handle ~= nil and sets_of(doc, key, card(handle), false) or nil, matches)
-end
-
--- CMND_VRFW_TEAM_LOADOUT_SET_IMPORT (lines "handle hex<TAB>slot<TAB>text<TAB>match") -> written, kept, saved.
--- Each set goes to every team that keeps a record of the player (the active team when none); a slot that holds a set keeps it.
-function TeamLoadout.SetImport(pack)
-  rewritten_slot = nil   -- an imported text may name moves this install does not have
-  local doc, save_slot = slot_doc()
-  local active = active_key(doc)
-  if active == nil or type(pack) ~= "string" then
-    return 0, 0, false
+-- A reset that keeps the game in memory keeps its staged documents (docs/framework/save-slots.md §2.3): the changes
+-- not staged yet are staged first (the store forgets its documents at a reset); any other reset drops them.
+VRFW.on("game:reset", function(ev)
+  if ev ~= nil and ev.game_kept == 1 then
+    flush(false)
+  else
+    changed_docs = {}
   end
-  local written, kept, teams_of = 0, 0, {}
-  for line in pack:gmatch("[^\n]+") do
-    local word, s, text, match = line:match("^(%x+)\t(%d+)\t([^\t]+)\t([^\t]*)$")
-    local n = slot_of(tonumber(s))
-    local h = word ~= nil and card_of_word(word) or nil
-    if h ~= nil and n ~= nil then
-      local keys = teams_of[h]
-      if keys == nil then
-        keys = {}
-        for key, team in pairs(doc.teams) do
-          if team[h] ~= nil then
-            keys[#keys + 1] = key
-          end
-        end
-        if #keys == 0 then
-          keys[1] = active
-        end
-        teams_of[h] = keys
-      end
-      for _, key in ipairs(keys) do
-        local sets = sets_of(doc, key, h, true)
-        if sets[tostring(n)] ~= nil then
-          kept = kept + 1
-        else
-          sets[tostring(n)] = { text = text, match = match }
-          written = written + 1
-        end
-      end
-    end
-  end
-  if written == 0 then
-    return 0, kept, true
-  end
-  local ok = save(doc, save_slot, written .. " imported saved set(s)")
-  if ok then
-    info(string.format("slot %d: %d saved set(s) imported into their teams, %d slot(s) already held one", save_slot, written, kept))
-  end
-  return written, kept, ok
-end
+end)
 
 -- Builds: each card's sets (slots from 1 to below the first extra slot) and extra builds (miximax, change, from it up);
 -- every team slot names the build it plays (docs/framework/build-store.md, docs/plans/bank-sets.md).
@@ -914,6 +865,7 @@ end
 -- CMND_VRFW_PLAYER_BUILD_IMPORT (lines "handle hex<TAB>slot<TAB>text<TAB>match") -> written, kept, saved: each build
 -- becomes a new set of its card (after his highest set) unless a set holds that text already; the slot is not kept
 function TeamLoadout.BuildImport(pack)
+  rewritten_slot = nil   -- an imported text may name moves this install does not have
   local doc, save_slot, first = slot_doc()
   if doc == nil or type(pack) ~= "string" then
     return 0, 0, false
@@ -1190,9 +1142,9 @@ VRFW.on("match:start_request", function()
   else
     info(string.format("match start: %d member set(s) handed to the match", tonumber(n) or 0))
   end
-  local doc = slot_doc()
+  local doc, slot = slot_doc()
   local a = doc ~= nil and doc.active or nil
-  if a == nil then
+  if a == nil or HELD[slot] then                     -- a team set a mode plays (TL.play) is not the party's active one
     return
   end
   local okp, party = pcall(VRFW.game.global, PARTY)
@@ -1205,19 +1157,37 @@ VRFW.on("match:start_request", function()
 end)
 
 CardHolders = CardHolders or {}
+-- True when library `library` keeps a build the player would lose with the card: an extra build, or a set with a text
+-- or a name of its own (an unnamed empty set is what any card plays without one).
+local function keeps_builds(library)
+  for _, b in pairs(type(library) == "table" and library or {}) do
+    if type(b) == "table" and (b.kind ~= Shape.SET or (type(b.text) == "string" and b.text ~= "") or type(b.name) == "string") then
+      return true
+    end
+  end
+  return false
+end
+
 --- The [exports] function CardHolders.TeamLoadouts() ([[VRFW.CardHolder]] of Features/CharacterBank/card_holders.toml): the card ids
---- of every team slot the active slot's teams keep (a card twice in a team once); nil and why when the store is not readable.
+--- of every team slot the active slot's teams keep (a card twice in a team once) and of every card whose builds hold
+--- something (a set made in the bank, the sets a deleted dock left on its cards, an extra build): the card box's release
+--- rule never takes such a copy, so no set is left under a card the slot no longer has. nil and why when the store is
+--- not readable.
 function CardHolders.TeamLoadouts()
   local doc = slot_doc()
   if doc == nil then return nil, "the team loadouts of this slot are not readable" end
   local seen, out = {}, {}
-  for _, team in pairs(doc.teams) do
-    for card in pairs(team) do
-      if not seen[card] then
-        seen[card] = true
-        out[#out + 1] = card
-      end
+  local function add(card)
+    if not seen[card] then
+      seen[card] = true
+      out[#out + 1] = card
     end
+  end
+  for _, team in pairs(doc.teams) do
+    for card in pairs(team) do add(card) end
+  end
+  for card, library in pairs(doc.builds) do
+    if keeps_builds(library) then add(card) end
   end
   return out
 end

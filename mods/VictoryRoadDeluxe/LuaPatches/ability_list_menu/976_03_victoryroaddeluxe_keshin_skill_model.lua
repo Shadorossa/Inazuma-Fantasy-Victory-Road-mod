@@ -17,7 +17,7 @@ do
   -- The layers of the left block and the root joint of each: a layer placed by the screen (one instance) moves with
   -- the block; a layer whose instances the list or the tab bar places at its locators (rows, tab plates, the cursor,
   -- the empty-list mark) keeps its place and only takes the scale. The move rows take it through
-  -- VRFW.move_badges.set_list_row_scale (their root joint and their badge slots' root joints), so the badges ride
+  -- VRFW.move_badges.set_list_row_scale (their root joint; their badge slots' attach carries it), so the badges ride
   -- their rows at the row's size and place.
   local PARTS = {
     { layer = 1887158505, node = 412930093, moves = true },
@@ -754,7 +754,10 @@ end
 -- focused keshin's armour instead of the keshin and back: the armour its carrier wears for it, else its first one
 -- (CMND_VICTORYROADDELUXE_KESHIN_ARMOUR, scripts VM), its armoured variant card standing as a miximax player does; a
 -- new row shows its keshin again; a keshin without armour has no guide entry and Y does nothing. The focused keshin's
--- other model preloads first.
+-- other model preloads first. On the skill board's Keshin picker (owner 2026-12-09, «el modelo de armadura debe salir
+-- con el personaje que estás viendo») a keshin shows first as the picked-for player wearing that keshin's armour, the
+-- armour a match puts on him for it (CMND_VRFW_FORM_MODEL(card, armour form, keshin): his own model with the armour's
+-- clothes; no armour for him: the player as he is, in the team's kit); Y shows the keshin alone and back.
 -- Event-driven: the card fill (UpdateSkillDetailWindow) asks for the focused move's model (a cached one shows at once,
 -- another after [model] settle_steps), a row draw records its move, a tab, filter or sort that leaves the list empty
 -- hides the model, the screen's Back frees them all; Step works only while a model settles, builds, loads its pack, is
@@ -764,7 +767,7 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.keshin_skill_model = VictoryRoadDeluxe.keshin_skill_model or {}
 --- Advanced: Namespace: 3D character model preview helper for menus; holds new().
 VRFW.chara_model = VRFW.chara_model or {}
---- Advanced: Creates a character model preview (layer, opts: log, logs = its line cap, ...); answers a table with show(pid), show_chara(chara, motion[, pack, fallback, speed, hidden]), hide, conceal, reveal, release, ok, idle and step; `ready` is true once a show_chara model is built, posing and shown (or kept hidden).
+--- Advanced: Creates a character model preview (layer, opts: log, logs = its line cap, ...); answers a table with show(pid), show_chara(chara, motion[, pack, fallback, speed, hidden, kit, model]), hide, conceal, reveal, release, ok, idle and step; `ready` is true once a show_chara model is built, posing and shown (or kept hidden).
 VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   opts = opts or {}
   local M = {pid = nil, chara = nil, pend = nil, build = nil, hide_build = false, logs = 0, failed = false, ready = false,
@@ -819,7 +822,17 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
     end
     return 0
   end
-  local function Setup(chara, pid, motion, n, uniform, flags)
+  -- The instance's entry model (VRFW.commands.MODEL_SET): a form's model id (an armour on the player, from
+  -- CMND_VRFW_FORM_MODEL) set before the character, as retail's model script reads it; cleared again for the next build
+  -- that has none (the script keeps it).
+  local function Entry(model)
+    if model ~= 0 or M.entry then
+      MC(VRFW.commands.MODEL_SET, layer, 0, model)
+      M.entry = model ~= 0
+    end
+  end
+  local function Setup(chara, pid, motion, n, uniform, flags, model)
+    Entry(model or 0)
     MC(59611540, layer, 0, chara, M.SLOT)
     MC(186863317 --[[CMND_SET_SCN_CHARA_REGIST_TYPE]], layer, 0, 4, M.SLOT)
     MC(3290636356, layer, 0, uniform, motion, flags, M.SLOT)
@@ -864,14 +877,14 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
         Visible(false)
         return
       end
-      local ok, err = pcall(Setup, P.chara, P.pid, P.motion, P.body, P.uniform, P.flags)
+      local ok, err = pcall(Setup, P.chara, P.pid, P.motion, P.body, P.uniform, P.flags, P.model)
       Visible(false)
       P.built, P.n = true, 0
       M.build = {n = 0, seen = false, ok = 0, done = false}
       -- a new model plays at its clips' own speed: a speed set on the model before is not on this one
       M.sped = false
       M.pid, M.chara, M.clip, M.pack, M.speed = P.pid, P.chara, P.clip, P.pack, P.speed
-      M.uniform, M.flags = P.uniform, P.flags
+      M.uniform, M.flags, M.model = P.uniform, P.flags, P.model or 0
       Log("build", P.pid, P.chara, P.motion, string.format("uniform 0x%08X flags %d", P.uniform, P.flags), tostring(ok),
         tostring(err))
       return
@@ -986,6 +999,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   -- Hides the model and frees the slot.
   local function Free()
     Visible(false)
+    Entry(0)
     MC(59611540, layer, 0, 0, M.SLOT)
     -- Clears the slot's own model key.
     MC(2232914067 --[[CMND_CHARA_MODEL_CHANGE]], layer, 0, 0, 9, M.SLOT, M.KEY)
@@ -1069,21 +1083,24 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   --- Shows character id chara itself, for a model of its own (a spirit, a prop): no pose; motion = its stand clip or nil.
   --- pack: a motion pack path loaded onto the model before motion plays; fallback: the clip played when it does not load;
   --- speed: the speed its clips play at (nil = their own speed); hidden: built, posed and kept hidden (a preload; show it
-  --- with reveal()); kit: {uniform, flags} the player wears (SetupCharaModel's uniform and look flags; nil = uniform 0,
-  --- his default clothes).
-  function M.show_chara(chara, motion, pack, fallback, speed, hidden, kit)
+  --- with reveal()); kit: {uniform, flags[, hdl]} the player wears (SetupCharaModel's uniform and look flags; nil =
+  --- uniform 0, his default clothes; hdl = the saved player, whose worn outfit or card look wins: VRFW.worn_look); model: the entry model id the character is built on (a form's model, CMND_VRFW_FORM_MODEL;
+  --- nil or 0 = none).
+  function M.show_chara(chara, motion, pack, fallback, speed, hidden, kit, model)
     M.release_wanted = false
     if type(chara) ~= "number" or chara == 0 then
       M.hide()
       return
     end
     local uniform, flags = kit ~= nil and kit.uniform or 0, kit ~= nil and kit.flags or 0
+    if kit ~= nil and kit.hdl ~= nil then uniform = VRFW.worn_look(kit.hdl, uniform, flags) end
+    model = type(model) == "number" and model or 0
     local P = M.pend
-    if P ~= nil and P.pid == chara and P.uniform == uniform and P.flags == flags then
+    if P ~= nil and P.pid == chara and P.uniform == uniform and P.flags == flags and (P.model or 0) == model then
       P.hidden = hidden == true
       return
     end
-    if P == nil and M.pid == chara and M.uniform == uniform and M.flags == flags then
+    if P == nil and M.pid == chara and M.uniform == uniform and M.flags == flags and (M.model or 0) == model then
       if BuildDone() and M.ready then
         if hidden ~= true then
           Visible(true)
@@ -1092,14 +1109,14 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
         -- built but its clip not confirmed (a show cancelled mid-way): its clip plays again before it shows
         M.ready = false
         M.pend = {pid = chara, chara = M.chara, n = 0, built = true, hidden = hidden == true, uniform = uniform,
-          flags = flags}
+          flags = flags, model = model}
       end
       return
     end
     Visible(false)
     M.failed, M.ready = false, false   -- a new character gets its own build check
     M.pend = {pid = chara, chara = chara, motion = 1, body = -1, uniform = uniform, flags = flags, clip = motion,
-      pack = pack, fallback = fallback, speed = speed, n = 0, built = false, hidden = hidden == true}
+      pack = pack, fallback = fallback, speed = speed, n = 0, built = false, hidden = hidden == true, model = model}
     PendStep()
   end
   --- Hides the model without cancelling its show: a build under way goes on and ends hidden (ready for reveal()).
@@ -1141,7 +1158,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
 end
 do
   local K = VictoryRoadDeluxe.keshin_skill_model
-  local G = {aura_category = 8, settle_steps = 12, layers = {"victoryroaddeluxe_keshin_skill_model", "victoryroaddeluxe_keshin_skill_model_2", "victoryroaddeluxe_keshin_skill_model_3"}, neighbour_reach = 120, park = {0.0, -100.0, 0.0}, reveal_scale = 0.001, fade_steps = 8, play_wait_steps = 60, avoid = {{left = 970, top = 192, bottom = 423}, {left = 1277, top = 423, bottom = 790}}, fit = {{auras = {"wks00530"}, top = 5.7}}, frame = {body = {50, 75}, gap = 24, top = 278, bottom = 1080, centre = 931, right = 1920, steps = 24}, camera = {px_per_metre = 291.7, distance = 10.5, eye_height = 1.5, screen_centre = {960, 540}}, kinds = {keshin = {test = "IsAuraSkillKeshin", strict = true, stand = 1652922282, speed = 0.5}, soul = {test = "IsAuraSkillSoul", speed = 0.5}, miximax = {test = "IsAuraSkillMixiMax", body_stand = 2263925137}, mode_change = {test = "IsAuraSkillModeChange", shows = "form", body_stand = 2263925137}, awakening = {test = "IsAuraSkillAwakeningPower", shows = "holder", fallback = "captain", look = true, kit = "team", body_stand = 2263925137}}, armour = {kind = "keshin", command = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR", ["function"] = "VictoryRoadDeluxe.KeshinArmour.Toggle", guide = {"VictoryRoadDeluxe.KeshinArmourShow", "VictoryRoadDeluxe.KeshinArmourBack"}, glyph = "VictoryRoadDeluxe.KeshinArmourKey", order = 210, body_stand = 2263925137}, look = {loading_kind = 1, root_bone = "c_global_0_0", scale_with_model = true, sections = {first = "", loop = "loop", last = "", mode = 1}}, team = {slots = 29, last_starter = 10, captain_field = 8, kit_field = 7, keeper_position = 1, keeper_flag = 2, captain_flag = 8}}
+  local G = {aura_category = 8, settle_steps = 12, layers = {"victoryroaddeluxe_keshin_skill_model", "victoryroaddeluxe_keshin_skill_model_2", "victoryroaddeluxe_keshin_skill_model_3"}, neighbour_reach = 120, park = {0.0, -100.0, 0.0}, reveal_scale = 0.001, fade_steps = 8, play_wait_steps = 60, avoid = {{left = 970, top = 192, bottom = 423}, {left = 1277, top = 423, bottom = 790}}, fit = {{auras = {"wks00530"}, top = 5.7}}, frame = {body = {50, 75}, gap = 24, top = 278, bottom = 1080, centre = 931, right = 1920, steps = 24}, camera = {px_per_metre = 291.7, distance = 10.5, eye_height = 1.5, screen_centre = {960, 540}}, kinds = {keshin = {test = "IsAuraSkillKeshin", strict = true, stand = 1652922282, speed = 0.5}, soul = {test = "IsAuraSkillSoul", speed = 0.5}, miximax = {test = "IsAuraSkillMixiMax", body_stand = 2263925137}, mode_change = {test = "IsAuraSkillModeChange", shows = "form", body_stand = 2263925137}, awakening = {test = "IsAuraSkillAwakeningPower", shows = "holder", fallback = "captain", look = true, kit = "team", body_stand = 2263925137}}, armour = {kind = "keshin", command = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR", ["function"] = "VictoryRoadDeluxe.KeshinArmour.Toggle", guide = {"VictoryRoadDeluxe.KeshinArmourShow", "VictoryRoadDeluxe.KeshinArmourBack", "VictoryRoadDeluxe.KeshinArmourPlayer"}, form = 2, kit = "team", glyph = "VictoryRoadDeluxe.KeshinArmourKey", order = 210, body_stand = 2263925137}, look = {loading_kind = 1, root_bone = "c_global_0_0", scale_with_model = true, sections = {first = "", loop = "loop", last = "", mode = 1}}, team = {slots = 29, last_starter = 10, captain_field = 8, kit_field = 7, keeper_position = 1, keeper_flag = 2, captain_flag = 8}}
   local OWNER = "VictoryRoadDeluxe.keshin_skill_model"   -- its name for VRFW.focus.show_kind
   local C = {
     LIST = 571205469,
@@ -1166,6 +1183,8 @@ do
     VS_SET = 3713813716,         -- () -> the active team set
     TEAM_SET_INFO = 1033065575,    -- (set, team, field, ...) -> ok, value
     ARMOUR = 1011296436,  -- (keshin move) -> armour move, its variant card (0: none)
+    FORM_MODEL = 1264240712,         -- (card handle, form, keshin move) -> the form's model id (0: none)
+    FORM_CLEAR = 2038320023,         -- () the form model pick dropped
     LOOK = 1686486550,           -- (awakening, element) -> the character effect trigger it shows (0: none)
     LOOK_EFFECTS = 2652637809,  -- (trigger) -> n, then effect, bone for each
     LOAD_EFFECT = 2434531010,            -- (effect)
@@ -1346,29 +1365,35 @@ do
   end
 
   -- The kit player card `hdl` wears on a kind with `kit = "team"`, as the player page dresses him: the active team's
-  -- uniform, the keeper shirt for a keeper, the captain's band; nil (his default clothes) without a team kit.
+  -- uniform, the keeper shirt for a keeper, the captain's band; his default clothes without a team kit. `hdl` goes
+  -- with it, so his worn outfit or card look wins (VRFW.chara_model show_chara).
   local function kit_of(kind, hdl)
     if kind.kit ~= "team" or hdl == 0 then
       return nil
     end
     local uniform = team_uniform()
     if uniform == 0 then
-      return nil
+      return { uniform = 0, flags = 0, hdl = hdl }
     end
     local T, flags = G.team, 0
-    local best = rawget(_ENV, "GetSoccerCharaBestPositionTypeByStHdl")
-    if type(best) == "function" then
-      local ok, position = pcall(best, hdl)
-      if ok and position == T.keeper_position then
-        flags = flags + T.keeper_flag
+    local set = VRFW.host.command(C.VS_SET)
+    -- a starter wears the keeper shirt when his place is the formation's goalkeeper place; anyone else by best position
+    local keeper = type(set) == "number" and VRFW.team_starter_keeper(set, hdl) or nil
+    if keeper == nil then
+      local best = rawget(_ENV, "GetSoccerCharaBestPositionTypeByStHdl")
+      if type(best) == "function" then
+        local ok, position = pcall(best, hdl)
+        keeper = ok and position == T.keeper_position
       end
     end
-    local set = VRFW.host.command(C.VS_SET)
+    if keeper then
+      flags = flags + T.keeper_flag
+    end
     local ok, is = VRFW.host.command(C.TEAM_SET_INFO, set, 0, T.captain_field, hdl)
     if ok == true and is == true then
       flags = flags + T.captain_flag
     end
-    return { uniform = uniform, flags = flags }
+    return { uniform = uniform, flags = flags, hdl = hdl }
   end
 
   -- The character effect trigger of the look move `move` shows on the player of card handle `hdl` (his element picks
@@ -1571,11 +1596,16 @@ do
   K.rows = {}
   local clock = 0
 
-  -- The Keshin tab's armour ([model.armour]): the kind whose moves have one, and the focused keshin's armour
-  -- { move, armour = its move (nil: none), chara = its character, on = shown instead of the keshin }, nil before a fill.
+  -- The Keshin tab's armour ([model.armour]): the kind whose moves have one, and the focused keshin's other view
+  -- { move, armour = its move (nil: none), chara = the character it shows (nil: no other view), on = shown instead of
+  -- the keshin }, nil before a fill; on the skill board's picker { move, chara = the picked-for player's character,
+  -- wearer = his card handle, player = true, on } (his model in the keshin's armour, shown first).
   local ARMOUR = G.armour
   local ARMOUR_KIND = G.kinds[ARMOUR.kind]
   K.armour = nil
+  -- A form model pick of ours is in force (CMND_VRFW_FORM_MODEL): dropped before a build without one and when the
+  -- screen goes.
+  K.form_on = false
 
   -- The armour of keshin move `move` (unsigned) as K.armour holds it, shown off.
   local function armour_of(move)
@@ -1588,12 +1618,34 @@ do
     return { move = move, armour = VRFW.ids.unsigned(armour), chara = chara, on = false }
   end
 
-  -- The model move `move` shows: { key, chara, clip, pack, stand, speed, bounds, top }, or nil (no model); with
-  -- `armour` the focused keshin's armour (K.armour) instead, standing as [model.armour] says.
+  -- The other view of keshin move `move` (unsigned) as K.armour holds it: on the skill board's picker the picked-for
+  -- player in its armour, shown first; elsewhere its armour model (armour_of), shown off.
+  local function view_of(move)
+    local hdl = picked_for()
+    if hdl == 0 then
+      return armour_of(move)
+    end
+    local chara = chara_of_card(hdl)
+    if chara == 0 then
+      return { move = move }
+    end
+    return { move = move, chara = chara, wearer = hdl, player = true, on = true }
+  end
+
+  -- The model move `move` shows: { key, chara, clip, pack, stand, speed, bounds, top, form }, or nil (no model); with
+  -- `armour` the focused keshin's other view (K.armour) instead, standing as [model.armour] says: its armour model, or
+  -- on the picker the picked-for player built on his armour form for that keshin (`form` = { hdl, spirit }).
   local function want_of(move, armour)
     local kind = type(move) == "number" and move ~= 0 and kind_of(move) or nil
     local chara, hdl = nil, 0
-    if kind ~= nil and armour ~= nil then
+    if kind ~= nil and armour ~= nil and armour.player then
+      local kit = kit_of(ARMOUR, armour.wearer)
+      local spirit = VRFW.ids.unsigned(move)
+      return { key = tostring(armour.chara) .. ":armour " .. tostring(spirit) .. ":" ..
+          (kit ~= nil and (kit.uniform .. ":" .. kit.flags) or "own"),
+        chara = armour.chara, clip = ARMOUR.body_stand, stand = ARMOUR.body_stand, kit = kit,
+        form = { hdl = armour.wearer, spirit = spirit } }, ARMOUR
+    elseif kind ~= nil and armour ~= nil then
       move, chara, kind = armour.armour, armour.chara, ARMOUR
     elseif kind ~= nil then
       chara, hdl = chara_of(kind, move)
@@ -1778,8 +1830,20 @@ do
       log("evict", slot.want.key, "for", want.key)
     end
     slot.want = want
+    -- a player in a keshin's armour: the framework's form pick for him (in force while his model builds and loads; one
+    -- model builds at a time), its model the entry model he is built on; any other build drops a pick of ours
+    local model = 0
+    if want.form ~= nil then
+      local m = VRFW.host.command(C.FORM_MODEL, want.form.hdl, G.armour.form, want.form.spirit)
+      model = type(m) == "number" and m or 0
+      K.form_on = true
+      log("armour form", want.key, model)
+    elseif K.form_on then
+      VRFW.host.command(C.FORM_CLEAR)
+      K.form_on = false
+    end
     funcLuaMenuCommand(C.POS, slot.layer, 0, G.park[1], G.park[2], G.park[3], 0)
-    slot.model.show_chara(want.chara, want.clip, want.pack, want.stand, want.speed, hidden, want.kit)
+    slot.model.show_chara(want.chara, want.clip, want.pack, want.stand, want.speed, hidden, want.kit, model)
     log(hidden and "preload" or "build", want.key)
   end
 
@@ -1800,16 +1864,18 @@ do
     K.queue, K.window = {}, {}
   end
 
-  --- True when the focused keshin has an armour Y can show; `on` = its armour shows now.
-  function K.has_armour(on)
+  --- True when the focused keshin has another view Y can show (its armour; on the picker the player in it); `on` = that
+  --- view shows now; `player` = the picker's player view (true), the armour model (false), either (nil).
+  function K.has_armour(on, player)
     local a = K.armour
-    return a ~= nil and a.armour ~= nil and K.focused ~= nil and a.on == on
+    return a ~= nil and a.chara ~= nil and K.focused ~= nil and a.on == on
+      and (player == nil or (a.player == true) == player)
   end
 
-  --- Y on the Keshin tab: the focused keshin's armour instead of the keshin, or back; the guide names the other.
+  --- Y on the Keshin tab: the focused keshin's other view instead of the keshin, or back; the guide names the other.
   function K.toggle_armour()
     local a = K.armour
-    if a == nil or a.armour == nil or K.focused == nil then
+    if a == nil or a.chara == nil or K.focused == nil then
       return
     end
     a.on = not a.on
@@ -1824,6 +1890,10 @@ do
     K.drop()
     look_unload(nil)
     K.captain, K.uniform, K.armour = nil, nil, nil
+    if K.form_on then
+      VRFW.host.command(C.FORM_CLEAR)
+      K.form_on = false
+    end
     for _, slot in ipairs(K.slots) do
       slot.want = nil
       if slot.model ~= nil then
@@ -1875,12 +1945,12 @@ do
   local function aim(move)
     local want, kind = nil, nil
     local id = type(move) == "number" and VRFW.ids.unsigned(move) or 0
-    -- a new row: its keshin's armour read once, its keshin shown
+    -- a new row: its keshin's other view read once (the keshin shown first; on the picker the player in its armour)
     if K.armour == nil or K.armour.move ~= id then
       local tab = id ~= 0 and kind_of(move) or nil
-      K.armour = tab ~= nil and tab == ARMOUR_KIND and armour_of(id) or { move = id }
+      K.armour = tab ~= nil and tab == ARMOUR_KIND and view_of(id) or { move = id }
     end
-    local armour = K.armour.armour ~= nil and K.armour or nil
+    local armour = K.armour.chara ~= nil and K.armour or nil
     if id ~= 0 and not VictoryRoadDeluxe.skill_card.retail(id) then
       want, kind = want_of(move, armour ~= nil and armour.on and armour or nil)
       kind = kind ~= nil and armour ~= nil and armour.on and ARMOUR_KIND or kind
@@ -1913,8 +1983,9 @@ do
     conceal()
     K.window = { [want.key] = true }
     K.queue = {}
-    -- the focused keshin's other model (its armour or the keshin) first, so Y shows it at once
-    if armour ~= nil then
+    -- the focused keshin's other model (its armour, the player in it, or the keshin) first, so Y shows it at once
+    local armour = K.armour
+    if armour ~= nil and armour.chara ~= nil and armour.move == VRFW.ids.unsigned(move) then
       local other = want_of(move, (not armour.on) and armour or nil)
       if other ~= nil and not K.window[other.key] then
         K.window[other.key] = true
@@ -1922,7 +1993,9 @@ do
       end
     end
     for _, n in ipairs(neighbours_of(VRFW.ids.unsigned(move))) do
-      local w = want_of(n)
+      -- on the picker a keshin neighbour preloads as it will show first: the player in its armour
+      local view = picked_for() ~= 0 and kind_of(n) == ARMOUR_KIND and view_of(n) or nil
+      local w = want_of(n, view ~= nil and view.on and view or nil)
       if w ~= nil and not K.window[w.key] then
         K.window[w.key] = true
         K.queue[#K.queue + 1] = w
@@ -2160,10 +2233,11 @@ do
   end)
 
   -- its guide entry, «Ver armadura» while the keshin shows and «Ver keshin» while the armour does, only for a keshin
-  -- with an armour (the guide is set by the screen after the card fill; Y sets it again)
+  -- with an armour; on the skill board's picker «Ver keshin» while the player shows and «Ver jugador» while the keshin
+  -- does (the guide is set by the screen after the card fill; Y sets it again)
   if VRFW.footer_prompts ~= nil then
     local stem = VRFW.host.stem()
-    for i, on in ipairs({ false, true }) do
+    for i, view in ipairs({ { on = false, player = false }, { on = true }, { on = false, player = true } }) do
       VRFW.footer_prompts.add({
         name = "VictoryRoadDeluxe.KeshinArmour." .. i,
         menu = stem,
@@ -2172,7 +2246,7 @@ do
         command = VRFW.crc32(ARMOUR.command),
         order = ARMOUR.order,
         when = function()
-          return K.has_armour(on)
+          return K.has_armour(view.on, view.player)
         end,
       })
     end
@@ -3430,8 +3504,8 @@ end
 -- the info boxes' title row («Familia: <name>», [family] title_style) and the family's moves as the skill board's move
 -- card at the board's size ([family.cards] scale; the retail move plate filled by the retail fill,
 -- VRFW.ui_plates.move_plate.row: element band, element icon, name, AT / DF and power), as many columns and rows as the
--- box holds, the focused move's card with its focus frame. The cards are pages: every family of the move in order;
--- L2 / R2 turn them (input rows Keshin/Menus/family_box.toml, taken in OnFunction; not while the model viewer is open,
+-- box holds, none with a focus frame (the cursor stays on the move list, never on these cards; owner 2026-12-09). The
+-- cards are pages: every family of the move in order; L2 / R2 turn them (input rows Keshin/Menus/family_box.toml, taken in OnFunction; not while the model viewer is open,
 -- which zooms with them). With more than one page the title shows «· page/pages» across all families and the L2 / R2
 -- key glyphs flank it ([family.glyphs]). Families: CMND_VICTORYROADDELUXE_MOVE_FAMILIES (VRFW.move_families, the
 -- [[VRFW.HissatsuFamily]] declarations the family passive rules use; the command leaves out the override moves, the rows
@@ -3476,7 +3550,7 @@ do
   }
   local CARDS = G.cards
   local CARD_LAYER = VRFW.crc32(CARDS.layer)
-  -- the cards' paint after the move plate's: place, scale, draw priority, focus frame and power
+  -- the cards' paint after the move plate's: place, scale, draw priority and power
   local PAINT_PLACE = "VictoryRoadDeluxe.skill_family.place"
 
   local function menu(cmd, ...)
@@ -3655,12 +3729,12 @@ do
   -- the layer's instances open and close with the screen's layer group (VRFW.paint.hidden): never opened by hand
   local function keep_open() end
 
-  -- Fills card instance `k` with `row`'s move, its visual centre at `x`, `y` (anchor px, y up), outlined when it is the
-  -- focused move: the retail fill through VRFW.ui_plates.move_plate.row pointed at the card, which puts the screen's
-  -- setting back after it (a paint of the instance: now when it is set up, else at its setup, and at every later
-  -- one); without a player the fill draws no power, so the card shows the move's own (`power`); then this paint places it and puts the
-  -- focus frame back (the fill hides it), at scale `s`. A fill refused at once logs one line per opening.
-  local function card_on(state, k, row, x, y, s, current, priority)
+  -- Fills card instance `k` with `row`'s move, its visual centre at `x`, `y` (anchor px, y up): the retail fill through
+  -- VRFW.ui_plates.move_plate.row pointed at the card, which puts the screen's setting back after it (a paint of the
+  -- instance: now when it is set up, else at its setup, and at every later one); without a player the fill draws no
+  -- power, so the card shows the move's own (`power`); then this paint places it at scale `s`. The fill hides the
+  -- card's focus frame and nothing shows it again. A fill refused at once logs one line per opening.
+  local function card_on(state, k, row, x, y, s, priority)
     local chara = chara_of()
     local called, ok, why = pcall(VRFW.ui_plates.move_plate.row, CARD_LAYER, k, chara, row.move, {
       open = keep_open,
@@ -3686,7 +3760,6 @@ do
       if priority > 0 then
         menu(VRFW.commands.SET_DRAW_PRIORITY, layer, inst, priority, true)
       end
-      menu(C.MESH, layer, VRFW.ui_plates.move_plate.FOCUS, current, inst)
     end)
     VRFW.paint.show(CARD_LAYER, k, true)
   end
@@ -3729,7 +3802,6 @@ do
     show_glyphs(state, #pages > 1)
     local priority = tonumber((menu(VRFW.commands.GET_DRAW_PRIORITY, BACK_LAYER, 0))) or 0
     priority = priority > 0 and priority + 1 or 0
-    local cur = VRFW.ids.unsigned(move)
     local span = L.columns * L.card_w + (L.columns - 1) * CARDS.gap
     local left, top = box.left + (box.width - span) / 2, box.top - CARDS.top
     for k = 0, CARDS.count - 1 do
@@ -3738,7 +3810,7 @@ do
         local col, line = k % L.columns, math.floor(k / L.columns)
         local x = left + col * (L.card_w + CARDS.gap) + L.card_w / 2
         local y = top - line * (L.card_h + CARDS.row_gap) - L.card_h / 2
-        card_on(state, k, row, x, y, L.scale, row.alt[cur] == true, priority)
+        card_on(state, k, row, x, y, L.scale, priority)
       else
         card_off(k)
       end

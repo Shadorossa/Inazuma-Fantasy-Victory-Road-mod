@@ -12,7 +12,9 @@ if VRFW.screen_kit == nil then
   }
   local QUAD_SLOT, QUAD_SIDE = 1909474081 --[[icon_new01]], 36
 
-  local QUAD_MESH = VRFW.name_ids._icon_new01    -- the cmn01_10 quad's mesh (K.colour)
+  -- the cmn01_10 quad's colour preset (Menus/quad_tint.toml: every clone of the quad object has it); the game never tints
+  -- that quad by CMND_SET_PRIM_COLOR
+  local QUAD_TINT = VRFW.name_ids.vrfw_quad_tint
   local CURSOR_LOCATOR = VRFW.name_ids.cursor
   local FOCUS_SET, LIST_NUM = VRFW.commands.FOCUS_MOVE, VRFW.commands.FOCUS_COUNT  -- (layer, row) the list focus / (layer, n) the list size
   local OFF_SCREEN = 4000
@@ -45,7 +47,6 @@ if VRFW.screen_kit == nil then
     local quad_slot, quad_side = opts.quad_slot or QUAD_SLOT, opts.quad_side or QUAD_SIDE
     kits = kits + 1
     local paint_id = "VRFW.screen_kit." .. kits
-    local quad_mesh = opts.quad_mesh or QUAD_MESH
     local sent, opened, shown, used, loaded, prio, full = {}, {}, {}, {}, {}, {}, {}
     local tinted = {}
     -- the item icon quads: Key(layer, idx) -> {layer, idx, item} of the icon asked on it (K.item_icon)
@@ -280,9 +281,9 @@ if VRFW.screen_kit == nil then
       K.set(layer, idx, "pos", C.POS, layer, x, -y, 0, idx)
     end
 
-    --- Colours (layer, idx) with `rgb`.
+    --- Colours (layer, idx) with `rgb` (its white sprite times `rgb`), sent only when it changed.
     function K.colour(layer, idx, rgb)
-      K.set(layer, idx, "col", VRFW.commands.SET_PRIM_COLOR, layer, idx, quad_mesh, rgb[1], rgb[2], rgb[3])
+      K.set(layer, idx, "col", VRFW.commands.MATERIAL_COLOR, layer, idx, QUAD_TINT, rgb[1], rgb[2], rgb[3])
     end
 
     --- Shows a quad of texture `tex_crc`; answers false when the sprite was refused.
@@ -390,9 +391,9 @@ if VRFW.screen_kit == nil then
       return VRFW.text_fold.fill_template(K.text(id), ...)
     end
 
-    --- True while `key` is held.
+    --- True while `key` is held (VRFW.key_repeat.held: a level, also for a key the game repeats by itself).
     function K.key_pressed(key)
-      return VRFW.keys.held(key)
+      return VRFW.key_repeat.held(key)
     end
 
     --- Marks `name` reported this frame.
@@ -474,11 +475,16 @@ if VRFW.screen_kit == nil then
   end
 
   --- Advanced: Screen kit: the new constructor and the command constants C.
-  -- QUAD_SIDE: the side in px of the cmn01_10 quad at scale 1, which every quad drawing scales from; QUAD_SLOT and
-  -- QUAD_MESH: that quad's sprite node (icon_new01) and its mesh (CMND_SET_PRIM_COLOR). CURSOR_LOCATOR: the list item's
+  -- QUAD_SIDE: the side in px of the cmn01_10 quad at scale 1, which every quad drawing scales from; QUAD_SLOT: that
+  -- quad's sprite node (icon_new01); QUAD_TINT: its colour preset (CMND_MATERIAL_COLOR). tint(layer, idx, r, g, b):
+  -- colours a quad of any clone of the cmn01_10 quad object at once (a screen without a kit). CURSOR_LOCATOR: the list item's
   -- cursor locator that open_list_anchor stops tracing. TEXT_LINE: the node names of the save list item a screen uses
   -- as a text line (save01_02_list_item): its light and dark text nodes and the meshes of its row look it hides.
-  VRFW.screen_kit = {new = New, C = C, QUAD_SIDE = QUAD_SIDE, QUAD_SLOT = QUAD_SLOT, QUAD_MESH = QUAD_MESH,
+  local function Tint(layer, idx, r, g, b)
+    Menu(VRFW.commands.MATERIAL_COLOR, layer, idx, QUAD_TINT, r, g, b)
+  end
+
+  VRFW.screen_kit = {new = New, C = C, QUAD_SIDE = QUAD_SIDE, QUAD_SLOT = QUAD_SLOT, QUAD_TINT = QUAD_TINT, tint = Tint,
     CURSOR_LOCATOR = CURSOR_LOCATOR,
     TEXT_LINE = {TEXT_ON = "_text_list01_on", TEXT_OFF = "_text_list01_off",
       ROW_MESHES = {"_list_base_s01_on", "_list_base_s01_off", "_list_base_s01_ok", "_list_base_s01_ol",

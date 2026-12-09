@@ -15,9 +15,11 @@ if VRFW.album == nil then
     return VRFW.text_fold.fill_template(VRFW.host.text(key), table.unpack(values, 1, select("#", ...)))
   end
 
-  local function whole(number)
+  --- VRFW.album.whole(number): a count or price rounded to the nearest whole number (0 for a value that is no number).
+  function Album.whole(number)
     return math.floor((tonumber(number) or 0) + 0.5)
   end
+  local whole = Album.whole
 
   local function action_on(a, field, kind)
     if type(a) ~= "table" or type(a.On) ~= "function" or type(a[field]) ~= kind then return false end

@@ -550,6 +550,8 @@ function setup_chara_model(a1, a2)
   if funcLuaCommand(3372444427, chara) then
     shoe_model = 0
   end
+  -- his worn outfit, else his switched-on card look, wins over the kit (coaches and managers keep theirs)
+  uniform = VRFW.worn_look(chara, uniform, pose)
   funcLuaMenuCommand(VRFW.commands.MODEL_KIT, a1, a2, uniform, slot, pose, 0, shoe_model)
   funcLuaMenuCommand(3986622543, a1, a2, 0, 3505099195)
   if main_menu then

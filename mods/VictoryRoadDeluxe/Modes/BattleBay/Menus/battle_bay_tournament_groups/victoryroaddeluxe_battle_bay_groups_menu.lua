@@ -4,7 +4,7 @@ INCLUDE("LUA_PROG_BASE")
 local MENU, CMD_VIEW, ART
 local ART_PATH = "#/menu/220_img/victoryroaddeluxe_battle_bay_bracket/victoryroaddeluxe_battle_bay_bracket.g4tx"
 -- The cmn01_10 quad's sprite node and mesh and its own size (px at scale 1): the screen kit's, read in OnInit.
-local NODE_QUAD, MESH_QUAD, Q
+local NODE_QUAD, Q
 
 -- The layers of the table (names; their ids are read in OnInit).
 local L_NAME = {
@@ -50,7 +50,7 @@ local function ReadNames()
     VS_SET = cmd.GET_VS_USE_TEAM_SET,         -- -> the active VS team set
     SET_INFO = cmd.GET_TEAM_SET_INFO,         -- (set, team, field, …) -> ok, value
   }
-  NODE_QUAD, MESH_QUAD, Q = kit.QUAD_SLOT, kit.QUAD_MESH, kit.QUAD_SIDE
+  NODE_QUAD, Q = kit.QUAD_SLOT, kit.QUAD_SIDE
   local id = VRFW.name_ids
   MESH_EMBLEM, TXT_ON, TXT_OFF = id._icon_emblem_dmy01, id._text_list01_on, id._text_list01_off
   MENU, CMD_VIEW, ART = id.victoryroaddeluxe_battle_bay_groups_menu, cmd.VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_VIEW, id[ART_PATH]
@@ -255,7 +255,7 @@ local function Quad(k, spr, x, y, w, h)
   funcLuaMenuCommand(C.SCALE, l, w / Q, h / Q, 1, i)
   SetSprite(l, ART, spr, NODE_QUAD, i)
   funcLuaMenuCommand(C.POS, l, x, -y, 0, i)
-  funcLuaMenuCommand(C.PRIM_COLOR, l, i, MESH_QUAD, 1, 1, 1)
+  VRFW.screen_kit.tint(l, i, 1, 1, 1)
 end
 
 -- a flat quad from (x0, y0) to (x1, y1)
@@ -556,7 +556,7 @@ local function BigCard(kind, x, y, w, h)
   funcLuaMenuCommand(C.SCALE, l, fw / Q, fh / Q, 1, i)
   SetSprite(l, A.atlas, c.crc, NODE_QUAD, i)
   funcLuaMenuCommand(C.POS, l, x - A.L * sx + fw / 2, -(y - A.T * sy + fh / 2), 0, i)
-  funcLuaMenuCommand(C.PRIM_COLOR, l, i, MESH_QUAD, 1, 1, 1)
+  VRFW.screen_kit.tint(l, i, 1, 1, 1)
   return A.SK * sx
 end
 
@@ -695,7 +695,7 @@ local function QuadA(k, atlas, spr, x, y, w, h)
   funcLuaMenuCommand(C.SCALE, l, w / Q, h / Q, 1, i)
   SetSprite(l, VRFW.ids.crc32(atlas), VRFW.ids.crc32(spr), NODE_QUAD, i)
   funcLuaMenuCommand(C.POS, l, x, -y, 0, i)
-  funcLuaMenuCommand(C.PRIM_COLOR, l, i, MESH_QUAD, 1, 1, 1)
+  VRFW.screen_kit.tint(l, i, 1, 1, 1)
 end
 
 -- a sprite of the League art (victoryroaddeluxe_battle_bay_league_art) at its own size, its box's top left at (x, y) (the cards' margins around it)

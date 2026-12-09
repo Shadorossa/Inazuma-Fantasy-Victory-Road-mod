@@ -396,6 +396,9 @@ do
       rows = {}
     end
     local row = rows[slot + 1] or {move = 0}
+    if VRFW.plate_redraw ~= nil then
+      VRFW.plate_redraw.note("move row")     -- the redraw's log line tells whether the page change filled the rows
+    end
     local move = row.move
     local need = 0
     if F.row_locked(row) and row.lock.move ~= 0 and not IsAura(call, row.lock.move) then
@@ -833,6 +836,21 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   local function Exists(l)
     return VRFW.host.layer_exists(l)
+  end
+
+  -- The pieces drawn on the stats page in this screen (another block's own layers: the Spirit page) by id: fn(shown) runs
+  -- when the page shows or hides (V «Ocultar estadísticas», the bank's search), so they hide and show with it.
+  G.page_watchers = G.page_watchers or {}
+  function G.on_page_shown(id, fn)
+    G.page_watchers[id] = fn
+  end
+  function G.page_shown_news(shown)
+    for id, fn in pairs(G.page_watchers) do
+      local ok, err = pcall(fn, shown)
+      if not ok then
+        Log("PlayerPage page watcher " .. tostring(id) .. " failed", tostring(err))
+      end
+    end
   end
 
   -- Calls a per-frame or event piece by name.
@@ -3349,8 +3367,18 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   end
 
   -- `gain_h`: the gain quad's height (nil: the track's), centred on the track.
+  -- What bar_quads last sent per bar instance (dropped when the instance is set up again or draws segmented).
+  G.barLook = G.barLook or {}
   function G.bar_quads(k, r, r2, sx, sy, gain_h)
     local GG = G.GG
+    -- the same bar again sends nothing: every stats redraw sent each bar's ~20 commands again (owner log 2026-12-09)
+    local mark, R = G.row_mark(k)
+    local look = string.format("%.4f|%.4f|%.4f|%.4f|%s|%s|%s", r, r2, sx, sy, tostring(gain_h), tostring(mark),
+      tostring(mark ~= nil and R.margin or nil))
+    if G.barLook[k] == look then
+      return
+    end
+    G.barLook[k] = look
     for _, m in ipairs(GG.HIDE) do
       Cmd(C.MESH, G.BAR, m, false, k)
     end
@@ -3365,7 +3393,6 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     Cmd(C.NODE_POS, G.BAR, k, GG.GAIN_QUAD, 1, -(track_h - gain_h) / 2)
     Cmd(C.NODE_SCALE, G.BAR, k, GG.GAIN_QUAD, math.max(gain_w, GG.MIN_W), gain_h)
     Cmd(C.MESH, G.BAR, GG.GAIN_QUAD, r2 > r and gain_w >= GG.MIN_W, k)
-    local mark, R = G.row_mark(k)
     if mark ~= nil then
       local m, Q = R.margin or 0, G.GAUGE
       Cmd(C.NODE_POS, G.BAR, k, GG.GAIN_QUAD, 0, -m)
@@ -3557,6 +3584,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         BarNode(k, sx, sy)
         RowIcon(k, g)
         G.segmentSprite[k * 2], G.segmentSprite[k * 2 + 1] = nil, nil   -- the game's sprites again
+        G.barLook[k] = nil                                               -- set up again: its quads sent again
       end
       local col, row = math.floor(k / 4), k % 4
       Cmd(C.POS, G.BAR, G.ROW_X0[col] + Q.X, G.ROW_Y[row] + Q.H / 2, 0, k)
@@ -3564,6 +3592,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local top = math.max((G.tops ~= nil and G.tops[g] or scale) + gain, 1)
       local v = G.vals[g] or 0
       if Segmented(k) then
+        G.barLook[k] = nil                                               -- segment_bar moves the same quads
         G.segment_bar(k, g, v, gain, top, sx, sy)
       else
         local r = math.max(0, math.min(1, v / top))
@@ -3767,17 +3796,25 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
 -- A piece of the player page block (player_page.lua).
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
+  local function Ask(text, opts)
+    funcLuaMenuCommand(C.MENU_ACTIVE, MENU, false)
+    local yes = VRFW.question.ask(text, opts)
+    funcLuaMenuCommand(C.MENU_ACTIVE, MENU, true)
+    return yes
+  end
+
   --- Advanced: Namespace: mouse pointer tracker for menus; holds new().
   VRFW.pointer = VRFW.pointer or {}
-  --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst), position, at, poll and reset.
+  --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst, point), position, at, poll, reset and use_stick.
   VRFW.pointer.new = VRFW.pointer.new or function()
     local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
-      news = nil, news_zones = nil}
+      news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
     local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
     local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
     local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
     local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
     local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+    local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
     -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
     local function News()
       local news = VRFW.input_news
@@ -3786,6 +3823,11 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     local function M(cmd, ...)
       local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
       if ok then return a, b end
+      return nil
+    end
+    local function Ask(cmd, ...)
+      local ok, r = pcall(funcLuaCommand, cmd, ...)
+      if ok then return r end
       return nil
     end
     local function In(cmd, ctrl)
@@ -3815,13 +3857,31 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     function P.inst(layer, idx, hw, hh, id, edge)
       P.zones[#P.zones + 1] = {layer = layer, idx = idx, hw = hw, hh = hh, id = id, edge = edge}
     end
+    --- Adds a point zone (a node of a board drawn in perspective): the pointer takes the nearest point within `r` px.
+    function P.point(cx, cy, r, id, edge)
+      P.zones[#P.zones + 1] = {cx - r, cy - r, cx + r, cy + r, cx = cx, cy = cy, r = r, id = id, edge = edge}
+    end
     --- The pointer position: x, y, or nil when it is not available.
     function P.position()
       local x, y = M(POS)
       if type(x) == "number" and type(y) == "number" then return x, y end
       return nil
     end
-    --- The topmost zone under (x, y), or under the last pointer position; nil when there is none.
+    -- The point zone nearest to (x, y) within its radius, or nil.
+    local function NearestPoint(x, y)
+      local best, best_d = nil, nil
+      for _, z in ipairs(P.zones) do
+        if z.r ~= nil then
+          local d = (x - z.cx) ^ 2 + (y - z.cy) ^ 2
+          if d <= z.r * z.r and (best_d == nil or d < best_d) then
+            best, best_d = z, d
+          end
+        end
+      end
+      return best
+    end
+    --- The topmost zone under (x, y), or under the last pointer position; nil when there is none. A box or layer zone
+    --- wins over a point zone; among point zones the nearest point wins.
     function P.at(x, y)
       if x == nil then x, y = P.x, P.y end
       if x == nil then return nil end
@@ -3832,11 +3892,21 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx) <= z.hw and math.abs(-y - gy) <= z.hh then
             return z
           end
-        elseif x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then
+        elseif z.r == nil and x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then   -- point zones: NearestPoint
           return z
         end
       end
-      return nil
+      return NearestPoint(x, y)
+    end
+    --- Lets the right stick move the pointer: `speed` px a second at full tilt past the dead zone `dead` (0..1); the
+    --- pointer stays inside the box and point zones' bounds widened by `margin` px and starts at `from()` (x, y) or the last place.
+    --- nil turns it off. The stick is read in a frame with input news and then every frame while it is tilted.
+    function P.use_stick(speed, dead, margin, from)
+      if type(speed) ~= "number" or type(dead) ~= "number" then
+        P.stick, P.by_stick = nil, false
+        return
+      end
+      P.stick = {speed = speed, dead = dead, margin = margin or 0, from = from, moving = false}
     end
     -- (Enter / A with the pointer resting on empty space is a key Accept on the current selection)
     --- True when this press belongs to the pointer: a left click, or a click over a zone while the pointer is on.
@@ -3849,18 +3919,22 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     --- Hands the cursor to the keys for this frame: pointer off, hover cleared, position remembered.
     function P.key_step()
-      P.on, P.hot, P.hot_zone = false, nil, nil
+      P.on, P.hot, P.hot_zone, P.by_stick = false, nil, nil, false
       local news = News()
       if news ~= nil and news == P.news then return end   -- the pointer has not moved since it was read
       P.news = news
       local x, y = P.position()
-      if x ~= nil then P.x, P.y = x, y end
+      if x ~= nil then P.x, P.y, P.rx, P.ry = x, y, x, y end
     end
     --- Clears the zones, the hover and the edge state, and remembers the pointer position.
     function P.reset()
       P.zones, P.on, P.hot, P.hot_zone, P.prev, P.edge_beat = {}, false, nil, nil, {}, nil
-      P.news, P.news_zones = nil, nil
+      P.news, P.news_zones, P.by_stick = nil, nil, false
       P.x, P.y = P.position()
+      P.rx, P.ry = P.x, P.y
+      if P.stick ~= nil then
+        P.stick.moving = false
+      end
       for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
       for _, ctrl in ipairs(CTRLS) do
         for _, c in ipairs(NAV) do Edge(c, ctrl) end
@@ -3878,6 +3952,42 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         ev.edge = edge
       end
     end
+    -- The box and point zones' bounds widened by `margin`: where the stick pointer may go; nil when there is none.
+    local function Bounds(margin)
+      local b = nil
+      for _, z in ipairs(P.zones) do
+        if z.layer == nil then
+          b = b or {z[1], z[2], z[3], z[4]}
+          b[1], b[2], b[3], b[4] = math.min(b[1], z[1]), math.min(b[2], z[2]), math.max(b[3], z[3]), math.max(b[4], z[4])
+        end
+      end
+      if b ~= nil then
+        b[1], b[2], b[3], b[4] = b[1] - margin, b[2] - margin, b[3] + margin, b[4] + margin
+      end
+      return b
+    end
+    -- One frame of the right stick as a pointer (P.use_stick): moves P.x, P.y and marks ev.moved / ev.stick.
+    local function StickStep(ev)
+      local s = P.stick
+      local ax, ay = tonumber(Ask(VRFW.commands.ANALOG_VALUE, STICK_X)) or 0, tonumber(Ask(VRFW.commands.ANALOG_VALUE, STICK_Y)) or 0
+      local tilt = math.sqrt(ax * ax + ay * ay)
+      if tilt <= s.dead then
+        s.moving = false
+        return
+      end
+      s.moving = true
+      if not P.by_stick then
+        local fx, fy = nil, nil
+        if s.from ~= nil then fx, fy = s.from() end
+        P.x, P.y = fx or P.x, fy or P.y
+      end
+      local b = Bounds(s.margin)
+      if P.x == nil or b == nil then return end
+      local step = s.speed * (tonumber(Ask(VRFW.commands.FRAME_SECONDS)) or 0) * (tilt - s.dead) / ((1 - s.dead) * tilt)
+      P.x = math.max(b[1], math.min(b[3], P.x + ax * step))
+      P.y = math.max(b[2], math.min(b[4], P.y - ay * step))
+      P.on, P.by_stick, ev.moved, ev.stick = true, true, true, true
+    end
     -- A frame with no input news and the same zones: no key, click or move to read; the hover stays, an edge zone repeats.
     local function quiet()
       local ev = {changed = false, hot = P.hot}
@@ -3888,7 +3998,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     --- One frame of pointer input; answers this frame's event table. The keys and the pointer are read only in a frame with input news (VRFW.input_news) or new zones; a quiet frame answers the kept hover.
     function P.poll()
       local news = News()
-      if news ~= nil and news == P.news and P.news_zones == #P.zones then
+      local tilted = P.stick ~= nil and P.stick.moving
+      if news ~= nil and news == P.news and P.news_zones == #P.zones and not tilted then
         return quiet()
       end
       P.news, P.news_zones = news, #P.zones
@@ -3896,13 +4007,19 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       local x, y = P.position()
       if x ~= nil then
         local moved = M(MOVED) == true
-        if not moved and P.x ~= nil and (math.abs(x - P.x) > 1 or math.abs(y - P.y) > 1) then
+        if not moved and P.rx ~= nil and (math.abs(x - P.rx) > 1 or math.abs(y - P.ry) > 1) then
           moved = true
         end
-        P.x, P.y = x, y
+        P.rx, P.ry = x, y
         if moved then
+          P.x, P.y, P.by_stick = x, y, false   -- the mouse takes the pointer back from the stick
           P.on, ev.moved = true, true
+        elseif not P.by_stick then
+          P.x, P.y = x, y
         end
+      end
+      if P.stick ~= nil and not ev.moved then
+        StickStep(ev)
       end
       for _, ctrl in ipairs(CTRLS) do
         for _, c in ipairs(NAV) do
@@ -4539,6 +4656,13 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- page's open to its first page change they stay hidden with the game's own hide (the one every page change starts
   -- with); the page change shows what its page holds. A child layer the screen opens inside that window is hidden too.
   -- A page change that came between the page's setup and its open (G.pageFilled) leaves the open alone.
+  -- The hide runs once per batch of opens, not once per open (owner log 2026-12-09: ~700 commands a frame from
+  -- SetVisibleStatusBaseChildLayerAll and the move badges' follow under it, one sweep per opened layer). The engine
+  -- delivers the opens from one queue (CMenuController task phase 2: every menu's Step, whose layer machine queues the
+  -- setup / open messages, then the queue drain 0x54F720 -> OnSetupLayer / OnOpenLayer, opens queued by an open
+  -- included); phase 4 runs every menu's PostStep, before anything draws. So an open inside the wait only marks the
+  -- sweep due (G.unfilledDue), and G.unfilled_flush runs it first thing in PostStep, before any PostStep code; a page
+  -- change, the page's open end refill and the page's close run it first too, so the order hide-then-show is kept.
   -- A child's setup puts the layout's defaults back (template boxes, «Armadura» rows, tension bars), shown: hidden at
   -- its open it had still been drawn once (owner 2026-12-05: one frame of the raw panel on every screen with the page,
   -- after the open-time hides). So each child instance is hidden at its setup (G.hide_child_at_setup), before any
@@ -4568,9 +4692,17 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       SetVisibleStatusBaseChildLayerAll(false)
     end
   end
+  G.unfilledDue = false                   -- an open inside the wait asked for the hide (G.unfilled_flush)
+  function G.unfilled_flush()
+    if G.unfilledDue then
+      G.unfilledDue = false
+      G.hide_unfilled()
+    end
+  end
   -- A page change (fname with player a1 and page a2) showed and filled every open child; it is the one G.change_again
   -- runs again.
   function G.filled(fname, a1, a2)
+    pcall(G.unfilled_flush)               -- the opens' hide before the page change shows
     G.fillWait, G.pageFilled, G.refillDue = false, true, false
     G.lastChange = {fname = fname, a1 = a1, a2 = a2}
   end
@@ -4591,7 +4723,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       end
     end
     if G.fillWait then
-      G.hide_unfilled()
+      G.unfilledDue = true                -- hidden once after this batch of opens (G.unfilled_flush)
     elseif G.pageFilled and G.FILL_CHILDREN[layer] then
       Cmd(C.VIS, layer, inst or 0, false)
       G.refillDue = true
@@ -4624,6 +4756,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       return
     end
     G.pageOpening = false
+    pcall(G.unfilled_flush)
     if G.fillWait then
       if type(UpdatePersonalPlatePage) == "function" then
         UpdatePersonalPlatePage()
@@ -4826,6 +4959,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- The per-frame body runs after the screen's PostStep.
   function G.frame_wrap(orig)
     return function(...)
+      if G.unfilledDue then
+        pcall(G.unfilled_flush)                -- the opens of this frame are all in: one hide before any PostStep code
+      end
       local r = Pack(orig(...))
       G.frameSteps = (G.frameSteps or 0) + 1
       -- Applies to every host, the paged player page too.
@@ -4872,7 +5008,11 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           -- the banks hide their lineup under the shown page on this news instead of asking every frame
           VRFW.menu_event.emit("VictoryRoadDeluxe.plate_page_shown", shown == true)
         end
+        local turned = (shown == true) ~= (G.pageShown == true)
         G.pageShown, G.officeShown, G.layoutDue = shown, office, true
+        if turned then
+          G.page_shown_news(shown == true)
+        end
       end
       if G.H.pages and On() then
         G.try("refill_due_run")              -- children opened after the page's fill: shown and filled before the layout
@@ -5184,6 +5324,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.EQ_ICON = 2410657334
     table.insert(G.HOST_LAYERS, G.EQ_ICON)
     G.icReady = {}
+    G.icLook = {}                                          -- layer:instance -> the look IconSlot last sent (LookKey)
     G.icRgb = {}                                           -- layer:instance:node -> the forced text colour (nil = none)
 
     -- The served theme's palette colour `key` as 0xRRGGBB, nil without a served theme.
@@ -5210,14 +5351,38 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     G.EQ_ICON_PRIMS = {3974820126, 3334923667}           -- the card's E / stock numbers
     local M_SLOT, M_ITEM = 2885220123, 303536660
 
-    -- Shows icon instance `k` at (x, y) as a text, a sprite, a position badge, a slot icon or an item icon.
+    -- One text for what IconSlot sends: the same text means the instance already wears that look.
+    local function LookKey(x, y, kind, value, worn, scale, prio)
+      local v = value
+      if type(value) == "table" then
+        local parts = {}
+        for i = 1, 4 do
+          parts[i] = tostring(value[i])
+        end
+        v = table.concat(parts, ",") .. "," .. tostring(value.text) .. "," .. tostring(value.style) .. ","
+          .. tostring(value.scale) .. "," .. tostring(value.rgb)
+      end
+      return string.format("%s|%.2f|%.2f|%s|%s|%s|%s", kind, x, y, tostring(v), tostring(worn), tostring(scale),
+        tostring(prio))
+    end
+
+    -- Shows icon instance `k` at (x, y) as a text, a sprite, a position badge, a slot icon or an item icon. A call with
+    -- the look the shown instance already wears sends nothing (every card redraw sent each instance's 15-20 commands
+    -- again, up to 1,000 in one frame: owner log 2026-12-09).
     local function IconSlot(k, x, y, kind, value, worn, scale)
       scale = scale or 1
       local L, S = G.EQ_ICON, IC.set_icons
+      local rk = ReadyKey(L, k)
       if not Ready(L, k) then
-        G.icReady[ReadyKey(L, k)] = nil
+        G.icReady[rk] = nil
+        G.icLook[rk] = nil
         return false
       end
+      local look = LookKey(x, y, kind, value, worn, scale, G.icPrioBase)
+      if G.icReady[rk] and G.icLook[rk] == look and Cmd(C.IS_VIS, L, k) == true then
+        return true
+      end
+      G.icLook[rk] = look
       if not G.icReady[ReadyKey(L, k)] then
         G.icReady[ReadyKey(L, k)] = true
         for _, m in ipairs(G.EQ_ICON_MESHES) do
@@ -5310,6 +5475,10 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         if a1 == G.EQ_ICON or a1 == G.EQ_DOTS or a1 == G.EQ_YPAGE then
           Cmd(C.VIS, a1, a2 or 0, false)
           G.icReady[ReadyKey(a1, a2 or 0)] = nil   -- a new instance (a group opened again): its meshes set up again
+          G.icLook[ReadyKey(a1, a2 or 0)] = nil
+        end
+        if a1 == IC.layer and (a2 or 0) == 0 then
+          G.icLaidOut = nil                         -- the card's nodes are back at the objbin's places (G.item_card)
         end
         return table.unpack(r, 1, r.n)
       end
@@ -5828,16 +5997,23 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
 
     -- Lays the card's nodes out on its rect (hosts that relayout the game's card); pending until its layer is open.
+    -- The layout is the same on every page (the rect has one height), and the game never moves these nodes
+    -- (equip_menu_inc only shows the card and sets its icons), so it is sent once per layer instance: G.icLaidOut
+    -- is cleared at the layer's setup (the instance comes back with the objbin's places), while the layer is not
+    -- open, and back from the picker group. The card's layer is in equip_menu's «common» group, which has no script:
+    -- its OnSetupLayer goes to equip_menu_select, whose retail OnSetupLayer handles the common status base too.
     function G.item_card()
       local L, i = IC.layer, 0
       if not Exists(L) or Opened(L, i) ~= true then
         G.itemCardPending = true
+        G.icLaidOut = nil
         return
       end
       G.itemCardPending = false
-      if IC.relayout == false then
+      if IC.relayout == false or G.icLaidOut then
         return
       end
+      G.icLaidOut = true
       local rect = G.item_card_rect()
       local h = rect[4] - rect[2]
       -- The base sits at the card's `anchor`.
@@ -6369,6 +6545,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       PlayerPageWrap("OnChangeLayerGroup", function(orig)
         return function(group, ...)
           local r = Pack(orig(group, ...))
+          if group == IC.select_group then
+            G.icLaidOut = nil                       -- laid out again once after the picker (G.item_card)
+          end
           if group == IC.select_group and type(UpdateEquipItemInfo) == "function" then
             G.icPreviewing = false
             pcall(UpdateEquipItemInfo)
@@ -6483,6 +6662,9 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   PlayerPageWrap("OnCloseLayer", function(orig)
     return function(a1, ...)
+      if a1 == G.PAGE and G.unfilledDue then
+        pcall(G.unfilled_flush)               -- the hide its opens asked for, while the page is still open
+      end
       local r = Pack(orig(a1, ...))
       G.closingAsk = true                   -- a layer closed: the host may be closing (G.host_closing_now)
       if a1 == G.PAGE then

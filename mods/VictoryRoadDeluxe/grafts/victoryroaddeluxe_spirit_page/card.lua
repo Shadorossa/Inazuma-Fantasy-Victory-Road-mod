@@ -202,6 +202,13 @@
       return 0
     end
     local o = MoveRowOptions()
+    if fusion ~= nil then
+      -- the passed move at the level it keeps (the partner's, special move levels), not a list place it may not have
+      local _, grade = VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_HISSATSU_USES@, chara, move)
+      if type(grade) == "number" and grade >= 0 then
+        o.grade = grade
+      end
+    end
     local okf, err
     if need > 0 then
       -- not learned yet: the list row's lock and its learn level, as the technique rows

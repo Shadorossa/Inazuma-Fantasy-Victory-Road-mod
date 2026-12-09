@@ -1,0 +1,48 @@
+# The move price graft data of the BasicQOL match HUD (plate_cost.lua): layer, primitive, command and text names and the
+# colours, written into the Lua by graft.toml (op key `tables`; `{ crc = "<name>" }` is the CRC-32 of the name,
+# docs/internal/graft-compiler.md). The price layer is declared in mods/BasicQOL/Features/HudLayout/plate_cost.toml.
+
+# The retail move rows (their instance i carries instance i of the price layer) and the price layer.
+rows = { crc = "soccer08_10_cmd_act_skill_cmd" }
+layer = { crc = "basicqol_plate_cost" }
+
+# The price layer's number primitive (the row's power number), the joint it hangs on (placed by the graft), and
+# its text node (the pool's short name).
+number = { crc = "num_at_cmd01" }
+number_joint = { crc = "_num_at_cmd01" }
+label = { crc = "_text_cmd_sp01" }
+
+# What using a move now would take (VRFW, docs/framework/move-price.md).
+price = { crc = "CMND_VRFW_MOVE_PRICE" }
+
+# Colours, rgb 0..1: the price as the game sets it (the orange of the TENSION bar fill, as the tension number), cheaper
+# or dearer than that, and a price the player cannot pay now.
+colours.base = [1.0, 0.655, 0.0]
+colours.cheaper = [0.35, 0.86, 0.35]
+colours.dearer = [0.94, 0.27, 0.27]
+colours.unaffordable = [0.6, 0.6, 0.6]
+
+# The row's tension squares (retail soccer08_10.g4pkm, row units, from the row's output joint): the meshes the game
+# shows for a price (the first n of them, retail UpdateSkillCmdDrawMesh), their joint _pos_cmd_tp_cube01 at x -134 on
+# which the game centres the shown squares, each square's size and the step from one square to the next (the five
+# squares stand at -10, 5, -25, 20, -40 from the joint, laid out from the middle outwards).
+squares.meshes = [{ crc = "_cmd_tp_cube01" }, { crc = "_cmd_tp_cube02" }, { crc = "_cmd_tp_cube03" },
+                  { crc = "_cmd_tp_cube04" }, { crc = "_cmd_tp_cube05" }]
+squares.centre_x = -134.0
+squares.size = 20.0
+squares.step = 15.0
+
+# Row units between the number's right end and the left end of the shown squares.
+gap = 5.0
+
+# The pools another mod pays a move from, by the price's pool kind: the short name's text key and the colour of the
+# pool's points bar (mean of the opaque pixels of VictoryRoadDeluxe's victoryroaddeluxe_points_hud peg / sp fill).
+[[pools]]
+kind = 1
+text = "BasicQOL.plate_cost_pool_1"
+colour = [0.733, 0.482, 0.949]
+
+[[pools]]
+kind = 2
+text = "BasicQOL.plate_cost_pool_2"
+colour = [0.482, 0.733, 0.949]

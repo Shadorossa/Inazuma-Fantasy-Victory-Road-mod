@@ -4,6 +4,7 @@ if VRFW.face_icon == nil then
     FACE = VRFW.commands.FACE_ICON,
     RESET = VRFW.commands.MODEL_SLOT_RESET,
     SWAP = VRFW.commands.FACE_ICON_ART,   -- (layer, idx, mesh, slot, chara, 0, art type, true, true, true, 5)
+    COMPANION = VRFW.commands.VRFW_PICTURE_COMPANION,   -- (layer, idx, picture mesh, companion mesh) -> held
     MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE,   -- (layer, mesh, on, idx)
     NODE_VISIBLE = 2158717427,   -- (layer, node, on, idx)
     TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE,   -- (layer, text node, on, idx)
@@ -72,18 +73,12 @@ if VRFW.face_icon == nil then
   end
 
   -- The fixed role of `who` drawn outside a live team (no handle): its card's ({ card = id }, or a number that is a
-  -- card id), else its character's main card's (VRFW.character main_card: the first of its cards) - "coach",
-  -- "manager" or false (a player). Static data: kept per card / character for the session.
+  -- card id), else its character's main card's (the first of its cards) - "coach", "manager" or false (a player).
+  -- The scripts VM answers it (CMND_VRFW_CARD_STAFF_ROLE): a menu VM has no VRFW.character. Static data: kept per
+  -- card / character for the session.
   local roles = {}
-  local function card_role(card)
-    local c = card ~= nil and card ~= 0 and VRFW.character.card(card) or nil
-    if c == nil then
-      return nil
-    end
-    return (c.coach and "coach") or (c.manager and "manager") or false
-  end
   local function fixed_role(who)
-    if VRFW.character == nil or (type(who) == "table" and type(who.handle) == "number" and who.handle ~= 0) then
+    if type(who) == "table" and type(who.handle) == "number" and who.handle ~= 0 then
       return false
     end
     local card, chara
@@ -94,12 +89,7 @@ if VRFW.face_icon == nil then
     end
     local k = tostring(card) .. ":" .. tostring(chara)
     if roles[k] == nil then
-      local role = card_role(card)
-      if role == nil and type(chara) == "number" and chara ~= 0 then
-        local ch = VRFW.character.character(chara)
-        role = ch ~= nil and card_role(ch.main_card) or nil
-      end
-      roles[k] = role or false
+      roles[k] = VRFW.host.command(VRFW.commands.VRFW_CARD_STAFF_ROLE, card or 0, chara or 0) or false
     end
     return roles[k]
   end
@@ -179,8 +169,8 @@ if VRFW.face_icon == nil then
     return "VRFW.face_icon " .. tostring(mesh)
   end
 
-  -- The face paint of one mesh: the face asked for once on the set-up instance and its mesh shown (the engine applies
-  -- the face when its texture is in).
+  -- The face paint of one mesh: the face asked for once on the set-up instance and its mesh shown. The framework keeps
+  -- the mesh hidden until the face's texture is in, and the engine shows it then (docs/framework/paint.md §4).
   local function face_paint(k, want)
     return function(layer, idx)
       local asked, why = request(layer, idx, want.key, want.mesh, want.slot, want.opts, want.handle, want.kind)
@@ -259,6 +249,14 @@ if VRFW.face_icon == nil then
       F.card_key[k] = mode
     end
     return F.face(layer, idx, who, C.MESH, C.SLOT, opts)
+  end
+
+  --- VRFW.face_icon.companion(layer, idx, mesh, companion): the part drawn round a face just asked on `mesh` (its frame,
+  --- mesh `companion`) waits hidden with it and shows with it once its texture is in (docs/framework/paint.md §4). Call
+  --- right after request / face; returns true when held (false: no face of that mesh is pending, the part follows the
+  --- script). Call only from OnInit, Step or another callback.
+  function F.companion(layer, idx, mesh, companion)
+    return VRFW.host.command(F.COMPANION, layer, idx, mesh, companion) == true
   end
 
   --- VRFW.face_icon.pending(): whether a face waits for its instance's setup. Safe at load.

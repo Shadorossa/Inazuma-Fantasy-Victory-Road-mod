@@ -546,19 +546,36 @@ local function unlocked_retail(hdl, k)
 end
 
 -- the store of the active save slot and its slot; the archetype watermark is set once (archetype mode)
+-- the personal avatars' handles among the saved characters (an avatar has no get order: the watermark records them by card id)
+local function avatar_handles(cols)
+  local list = {}
+  for i, h in ipairs(cols.handle) do
+    if cols.kind[i] == VRFW.character.avatar_kind then list[#list + 1] = h end
+  end
+  return list
+end
+
 local function store()
   local st, slot = DOC:get()
-  if not WATERMARK_DUE or st.watermark ~= nil or mode_slot() or not R.archetype_mode(RULES) then return st, slot end
+  if not WATERMARK_DUE or mode_slot() or not R.archetype_mode(RULES) then return st, slot end
+  if st.watermark ~= nil and st.old_avatars ~= nil then return st, slot end
   WATERMARK_DUE = false
-  local orders = VRFW.character.saved_columns({ "get_order" }).get_order
+  local cols = VRFW.character.saved_columns({ "handle", "get_order", "kind" })
+  local orders = cols.get_order
   if #orders == 0 then return st, slot end
-  local max = 0
-  for _, order in ipairs(orders) do max = math.max(max, order) end
-  st.watermark = max
+  local avatars = avatar_handles(cols)
+  -- a store from before the avatar list: the avatars the save holds now are the ones it held at its watermark
+  local fresh = st.watermark == nil
+  if fresh then
+    local max = 0
+    for _, order in ipairs(orders) do max = math.max(max, order) end
+    st.watermark = max
+  end
+  st.old_avatars = Store.avatar_keys(avatars)
   local ok, where = DOC:put(st, slot, true)
   if ok then
-    info(string.format("slot %s: watermark get_order %d (%d saved characters): they keep their old archetype as 2 archetype passives (%s)",
-      tostring(slot), max, #orders, tostring(where)))
+    info(string.format("slot %s: watermark get_order %d (%d saved characters, %d personal avatar(s)%s): they keep their old archetype as 2 archetype passives (%s)",
+      tostring(slot), st.watermark, #orders, #avatars, fresh and "" or ", avatars added to an older watermark", tostring(where)))
   else
     err("cannot write the store: " .. tostring(where))
   end
@@ -597,7 +614,7 @@ local function probe(hdl)
   return { owner = owner, param = rec.param, rarity = rarity, card = card, role = role, rolled = rolled, get_order = rec.get_order or 0,
     main_position = POSITION[rec.param] or 0, special = own_of(rec, badge, 1) or 0, who = { rec.param, BASES[rec.param] or 0 },
     cross = card ~= natural, layout = Store.layout_of(card), hidden = R.place_hides(RULES, at and at.place), rec = rec,
-    badge = badge }
+    badge = badge, natural = natural }
 end
 
 local function subject(pr, base, old)
@@ -634,7 +651,7 @@ local function view(hdl, copy)
   local base = base_slots(hdl, copy, pr.owner == hdl and pr or nil)
   if pr.card == R.BLOCKED then return pr, base, nil, base, {} end
   local st, slot = store()
-  local s = subject(pr, base, Store.is_old(st, pr.get_order))
+  local s = subject(pr, base, Store.is_old(st, pr.get_order, Store.key(pr.owner)))
   -- the choices of the layout his place gives him (player or staff), whatever his badge
   local stored = Store.get(st, pr.owner, pr.param, pr.layout)
   if stored then
@@ -1465,6 +1482,58 @@ function PC.set(h, slot, id)
     id == 0 and "default" or string.format("0x%08X", id), eff[k], id_list(after or {})))
   refresh_player(h)
   return true, 0
+end
+
+-- (owner, chara_param, store layout, subject) of the card's own kind (his place left aside) for a set's choices; nil
+-- when he is no saved player of his own or nothing of his is configurable (a slot a mode reserved)
+local function own_kind(h)
+  local pr = (ACTIVE and h) and probe(h) or nil
+  if not pr or pr.owner ~= h or pr.natural == R.BLOCKED then return nil end
+  local s = subject(pr, { 0, 0, 0, 0, 0 }, false)
+  s.card = pr.natural
+  return pr.owner, pr.param, Store.layout_of(pr.natural), s
+end
+
+--- Internal: CMND_VRFW_PASSIVE_CONFIG_CHOICES: true and the 5 stored choices (0 = the slot's default) of player `h` in
+--- the layout of his own kind, whatever his place (a team set's passives, docs/plans/mods/victoryroaddeluxe-player-sets.md
+--- §4.3: they never depend on the team position); a choice of a slot not open yet is answered too. False when the
+--- service is off or `h` is no saved player.
+function PC.choices(h)
+  local owner, param, layout = own_kind(arg_u32(h))
+  if not owner then return false end
+  local stored = Store.get(store(), owner, param, layout) or {}
+  local out = {}
+  for k = 1, N do out[k] = stored[k] or 0 end
+  return true, table.unpack(out, 1, N)
+end
+
+--- Internal: CMND_VRFW_PASSIVE_CONFIG_CHOICES_PUT: the 5 choices `...` (0 = default) become player `h`'s stored choices
+--- in the layout of his own kind, whatever his place: the team set he wears writes them whole. A choice stays in its
+--- slot when the slot's kind takes it (open or not yet: a closed slot keeps it stored); when one does not, all are
+--- re-placed under his slot rules (slots.place). Answers true (and whether the store changed); false when the service
+--- is off or `h` is no saved player.
+function PC.choices_put(h, ...)
+  h = arg_u32(h)
+  local ids = {}
+  for k = 1, N do ids[k] = arg_u32((select(k, ...))) or 0 end
+  follow_slots()
+  local owner, param, layout, s = own_kind(h)
+  if not owner then return false end
+  local placed = ids
+  for k = 1, N do
+    if ids[k] ~= 0 and not S.kind_accepts(CAT, s, RULES, k, ids[k]) then
+      placed = S.place(CAT, s, RULES, ids)
+      break
+    end
+  end
+  local st = store()
+  local changed = false
+  for k = 1, N do changed = Store.set(st, owner, param, k, placed[k] or 0, layout) or changed end
+  if not changed then return true, false end
+  if not save(st) then return false end
+  info(string.format("chara 0x%08X (param 0x%08X): set choices %s (%s layout)", owner, param, id_list(placed), layout))
+  refresh_player(owner)
+  return true, true
 end
 
 --- Internal: CMND_VRFW_PASSIVE_CONFIG_PLACE: the 5 passive ids `...` (a build's slots) re-placed under the slot rules

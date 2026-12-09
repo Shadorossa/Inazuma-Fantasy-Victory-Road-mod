@@ -1,0 +1,11 @@
+type = "VRFW.Game.File"
+# The mini-face kit busts of the outfits whose clothes the game ships no bust for (the formation and team screens draw a
+# player's face over the bust of the clothes he wears, `uniform/<bust stem>_l.g4tx`; without it the game shows the team
+# kit's bust). One-piece clothes: the bust is named after the texture stem and is the same for every body.
+# 3D renders of the real clothes on their own character by vrfw-render (`portrait::kit_bust`, example kit_bust_batch,
+# 2026-12-09); the build checks every outfit has its bust (docs/framework/outfits.md §3). The .g4tx files ship in the
+# release, not in git: `_frozen_assets.tsv` beside the files (family `character_outfits`).
+schema = 1
+
+[[add]]
+game_path = "menu/200_icon/10_icon_chr/uniform"

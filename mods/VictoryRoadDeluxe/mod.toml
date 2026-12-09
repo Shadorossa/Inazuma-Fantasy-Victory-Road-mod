@@ -2,7 +2,7 @@
 # merges (listed in conflicts; docs/plans/mods/victoryroaddeluxe-board-port.md).
 id = "VictoryRoadDeluxe"
 name = "Victory Road Deluxe"
-version = "0.4.3"
+version = "0.4.4"
 vrfw = "0.4.0"
 description.en = "A complete overhaul of Victory Road."
 description.es = "Overhaul completo de Victory Road."
@@ -20,7 +20,7 @@ tags = ["Gameplay", "Characters", "Teams"]
 # memory / call / hook / state: the player training (player records, game functions, hooks and states; its save file
 # needs no permission; the no-rarities script (Features/Rarities/Scripts/no_rarities.lua) writes the passive rarity table VRFW's rarity hooks read), the special move levels (Features/TechniqueRules/Scripts/hissatsu_levels.lua), the move card commands of the MoveCard folders (`<kind>/MoveCard/`), the free-match
 # shuffle, pachanga and Players Universe commands of the Chronicle folders (`<kind>/Chronicle/`), and the football parts (they read the match:
-# friendlies and barrier; they hook the move recast and the foul chance); command: the commands
+# friendlies; they hook the move recast and the foul chance); command: the commands
 # the game Lua asks. The scripts, the player page grafts, the training window and the team dock row run on the Lua bridge.
 permissions = ["memory", "call", "hook", "state", "command"]
 loader_modules = ["lua_bridge"]
@@ -5829,6 +5829,25 @@ rival_difficulty_legend.pt = "Destin tem de perder"
 rival_difficulty_legend.ja = "デスティン・マスト・ルーズ"
 rival_difficulty_legend.zh_hans = "天命必须落败"
 rival_difficulty_legend.zh_hant = "天命必須落敗"
+# The value names of the row «Percy Hurst's head» (options.toml percy_hurst_head).
+percy_hurst_head_vanilla.en = "Vanilla"
+percy_hurst_head_vanilla.es = "Vanilla"
+percy_hurst_head_vanilla.fr = "Vanilla"
+percy_hurst_head_vanilla.de = "Vanilla"
+percy_hurst_head_vanilla.it = "Vanilla"
+percy_hurst_head_vanilla.pt = "Vanilla"
+percy_hurst_head_vanilla.ja = "バニラ"
+percy_hurst_head_vanilla.zh_hans = "原版"
+percy_hurst_head_vanilla.zh_hant = "原版"
+percy_hurst_head_new.en = "New"
+percy_hurst_head_new.es = "Nuevo"
+percy_hurst_head_new.fr = "Nouveau"
+percy_hurst_head_new.de = "Neu"
+percy_hurst_head_new.it = "Nuovo"
+percy_hurst_head_new.pt = "Novo"
+percy_hurst_head_new.ja = "新しい"
+percy_hurst_head_new.zh_hans = "新"
+percy_hurst_head_new.zh_hant = "新"
 # The value names of the row «Pass scramble» (options.toml pass_scramble).
 pass_scramble_vanilla.en = "Original"
 pass_scramble_vanilla.es = "Original"

@@ -51,15 +51,16 @@ local function Names()
   -- the player plate the page opens (personal_plate_menu in its players-universe mode)
   PLATE = {
     MENU = VRFW.crc32("personal_plate_menu"), PAGE = VRFW.crc32("team11_01_personal_plate"),
-    P_PARAM = 3928123478, P_LEVEL = 3894267099, P_RARITY = 571278276,
-    FLAG = VRFW.crc32("BasicQOL.album_plate") --[[BasicQOL.album_plate: set while this page shows the plate]],
+    P_PARAM = BasicQOL.page.ALBUM_PLATE.P_PARAM, P_LEVEL = BasicQOL.page.ALBUM_PLATE.P_LEVEL,
+    P_RARITY = BasicQOL.page.ALBUM_PLATE.P_RARITY,
+    FLAG = BasicQOL.page.ALBUM_PLATE.FLAG --[[BasicQOL.album_plate: set while this page shows the plate]],
     SET = VRFW.commands.PLATE_SET --[[(param, level, rarity, false): the plate's player]],
     PAGE_PREV = 567813453, PAGE_NEXT = 2019940505, PAGE_UPDATE = VRFW.commands.UPDATE_PERSONAL_PLATE_PAGE_INFO,
     RARITY_DEFAULT = 4, WAIT = 180,
     REST = 8,
-    CARD = VRFW.crc32("VRFW.plate_card"),
-    CARD_TEAM = VRFW.crc32("VRFW.plate_card_team"),            -- VRFW.plate_card_team: the team that dresses that card
-    SET_OWNER = VRFW.crc32("VRFW.plate_set_owner"),            -- VRFW.plate_set_owner: the plate shows the card's whole move set, learned by this saved copy (0 = none)
+    CARD = BasicQOL.page.ALBUM_PLATE.CARD,
+    CARD_TEAM = BasicQOL.page.ALBUM_PLATE.CARD_TEAM,            -- VRFW.plate_card_team: the team that dresses that card
+    SET_OWNER = BasicQOL.page.ALBUM_PLATE.SET_OWNER,            -- VRFW.plate_set_owner: the plate shows the card's whole move set, learned by this saved copy (0 = none)
   }
   SY_MOVE, SY_PAGE, SY_ERROR, SY_BACK = VRFW.crc32("sy0005"), VRFW.crc32("sy0009"), VRFW.crc32("sy0003"), VRFW.crc32("sy0006")
   -- a team crest's nodes on basicqol_alb_crest (the emblem list row team06_02, only its emblem quad shown)
@@ -76,7 +77,7 @@ local STYLE = {
   head = "fs2_26_w_lc_2d2_001_nr",
 }
 local P = { x = 60, width = 900, type_y = 168, type_h = 44, tabs_y = 206, tab_h = 58, tab_gap = 4, key_w = 46,
-  band_y = 274, band_h = 40, top = 280, cols = 2, rows = 10, row_h = 50, row_gap = 4, col_gap = 14, bar_gap = 10, face = 50, extra_icon = 25, extra_gap = 6, extra_unit = 13.25, box_body = 114, box_gap = 8, box_pad = 10, name_pad = 22,
+  band_y = 274, band_h = 40, top = 280, cols = 2, rows = 10, row_h = 50, row_gap = 4, col_gap = 14, bar_gap = 10, face = 50, extra_icon = 25, extra_unit = 13.25,
   extra_scale = 0.75, name_scale = 0.95, name_min = 0.78, name_unit = 15.5, band_text_x = 36, band_right = 70, band_count_w = 260, crest = 34, row_crest = 44, page_y = 878, badge_x = 1880, badge_y = 912, badge_h = 44 }
 P.col_w = math.floor((P.width - P.col_gap) / 2)
 local ROW = { cap = 32, left = 26.125, right = 11, slant = 15.125, edge_inset = 5 }  -- edge_inset: the plate's visible top and bottom margin
@@ -104,9 +105,8 @@ local LOCK = { atlas = "#/menu/102_team/team00/team00_01/team00_01.g4tx", sprite
 -- the bust's bottom meets the row plate's bottom edge
 local FACE_LIFT = 3
 local KIND_GAME, KIND_TEAM, KIND_SEARCH = 2, 3, 4
-local FACE_POOL = 2 * PER_PAGE      -- mini-face instances: the shown page's and the next page's
+local FACE_POOL = 3 * PER_PAGE      -- mini-face instances: the shown page's, the next page's and the previous page's
 local FACE_OFF = -4000              -- x of a mini-face kept loaded off the screen
-local EXTRA_RETRIES = 30
 -- the pointer zones lit on hover (a row takes the selection instead)
 local HOVER_LIT = { type = true, type_key = true, group = true, group_key = true, bar_page = true, page = true }
 local HOVER_ALPHA = 0.5
@@ -173,10 +173,14 @@ local function RowPlate(layer, look, x, y, w)
   Quad(layer, ART, SPRITE .. "album_" .. look .. "_r", x + w - c, y, c, P.row_h)
 end
 
-local function RowLayout(r, rw)
-  if r == nil or r.extra == nil then return rw, nil end
-  return rw - P.box_body - P.box_gap, P.box_body + ROW.left + ROW.right
-end
+-- The row's count badge (owner 2026-12-09: «menos alto y en el centro del borde derecho de la tarjeta»): half the
+-- card's height, the row plate's slant, its middle on the card's slanted right edge (half on the card, half past it);
+-- the card keeps its whole width. Sizes in screen units: `h` the sprite height (its frame and dark drop included),
+-- `cap` a side slice's width, `edge_in` the card's right edge at mid height from the row's end, `extra` what the drawn
+-- quads add to the width measured at mid height (clear px and slant), `max_w` the widest at mid height (its outer
+-- half stays clear of the next column's card, 51 units away), `min_w`, `pad`, `icon`, `gap`, `scale` of the count.
+local BADGE = { h = 24, cap = 12, edge_in = 18.5, extra = 10.25, max_w = 94, min_w = 52, pad = 6, icon = 16, gap = 4,
+  scale = 0.6 }
 
 local function Cursor(x, y, h)
   local R = RETAIL.cursor
@@ -302,7 +306,9 @@ local function ParamClear(k)
   if VRFW.param.has(k) then VRFW.param.clear(k) end
 end
 
-local function PlateExists() return M(C.IS_MENU, PLATE.MENU) == true end
+-- whether the plate exists: kept until a menu opens or closes somewhere (VRFW.menu.presence), so a wait for it asks the
+-- game only around a change
+local function PlateExists() return VRFW.menu.presence.ask(VRFW.commands.IS_EXIST_MENU, PLATE.MENU) end
 
 -- a row with no card to show on the plate: a locked player («???») or a team of «Equipo»'s list
 local function NoCard(r)
@@ -376,7 +382,7 @@ local function PlateShow(by_pointer)
     if P_.state ~= "hidden" then PlateHide() end
     return
   end
-  if P_.state == "hidden" or (P_.state == nil and not PlateExists()) then
+  if P_.state == "hidden" or P_.state == "failed" or (P_.state == nil and not PlateExists()) then
     PlateOpen(r)
     return
   end
@@ -415,8 +421,9 @@ local function PlateStep()
       if P_.pending ~= nil then PlateApply() end
     end
   elseif P_.seen or S.frame - P_.at > PLATE.WAIT then
-    Log("the plate did not open")
+    Log("the plate did not open: the next row shown opens it again")
     P_.state = "failed"
+    Page.album_plate_release()
   end
 end
 
@@ -441,6 +448,19 @@ end
 local function Groups()
   if S.kind == KIND_TEAM then return S.team_bar or {} end
   return S.data and S.data.groups and S.data.groups[S.kind] or {}
+end
+
+-- A group's key that outlives a new read of the album (its label, series and name; its place in the list does not)
+local function GroupKey(g)
+  if g == nil then return nil end
+  return tostring(g[1]) .. "|" .. tostring(g[3]) .. "|" .. tostring(g[6])
+end
+
+local function GroupIndex(gl, key)
+  for i, g in ipairs(gl or {}) do
+    if GroupKey(g) == key then return i end
+  end
+  return nil
 end
 
 -- The «Equipo» bar: the «Juego» bar's series that have teams, with their tabs, icons and bar pages (renumbered so that
@@ -517,22 +537,16 @@ local function LockExtra()
   return { text = "", count = 0, atlas = LOCK.atlas, sprite = LOCK.sprite }
 end
 
--- the row extras of the first offered AlbumActions entry with RowExtras
+-- the row extras of the first offered AlbumActions entry with RowExtras, read once a page (its answer is whole: no retry)
 local function LoadRowExtras()
-  S.extra_retries = S.extra_retries - 1
   local a = VRFW.album.action("RowExtras", "function")
-  if a == nil then
-    S.extra_retries = 0
-    return
-  end
+  if a == nil then return end
   local ok, extras = pcall(a.RowExtras, S.rows)
   if not ok then
     Log("row extras error", tostring(extras))
-    S.extra_retries = 0
     return
   end
   if type(extras) == "table" then
-    S.extra_retries = 0
     for k, r in ipairs(S.rows) do
       local e = extras[k]
       local whole = type(e) == "table" and type(e.text) == "string" and type(e.atlas) == "string"
@@ -606,7 +620,6 @@ end
 
 local function LoadPage()
   S.rows, S.ahead, S.faces_dirty = {}, {}, true
-  S.extra_retries = 0
   if TeamsView() then return TeamRows() end
   local t = VRFW.host.command(CMD.PAGE, S.kind, PageGroup(), S.page, PER_PAGE)
   if type(t) ~= "table" then
@@ -633,7 +646,6 @@ local function LoadPage()
   end
   S.sel = math.max(1, math.min(#S.rows, S.sel))
   S.dirty = true
-  S.extra_retries = EXTRA_RETRIES
   LoadRowExtras()
   SetLine()
   PlateShow()
@@ -655,6 +667,7 @@ local function Load()
   -- the album action A runs (none: no action row is on, e.g. BasicQOL.album_recruit off, or online / a mode's slot)
   local action = VRFW.album.action("Run", "function")
   Log("page opened:", t.total, "player(s),", t.owned, "in the club, action", action ~= nil and tostring(action.id) or "none")
+  VRFW.discord.status("activity", "album", t.owned or 0, t.total or 0)
   if S.filter_spec ~= nil then FilterApply() end
   BuildTeamBar()
 end
@@ -772,26 +785,13 @@ local function DrawStripBar(gl, y, h)
       drawn = Quad(L.ICON, atlas, sprite, x + (tw - iw) / 2, by, iw, bh, on and 1 or 0) ~= nil
     end
     if not drawn then
-      -- the label centred on its segment, right of the crest when there is one
-      local lx, lw = x, tw
-      if sg.emblem and sg.emblem ~= 0 then
-        local cs = bh - 4
-        local cx = x + 8
-        if sg.left then
-          local nw = math.min(Page.text_width(sg.label, 26), tw - cs - 40)
-          cx = x + (tw - (cs + 8 + nw)) / 2
-        end
-        Crest(sg.emblem, cx + cs / 2, by + bh / 2, cs)
-        lx, lw = cx + cs + 8, tw - (cx - x) - cs - 8
-      end
+      -- the label centred on its segment
       local sc = 0.9
       if sg.left then
-        local t = Fit(sg.label, lw - 12, 26)
-        local nx = lx
-        if not (sg.emblem and sg.emblem ~= 0) then nx = x + (tw - Page.text_width(t, 26)) / 2 end
-        Text(t, nx, by + bh / 2 + 1, "section")
+        local t = Fit(sg.label, tw - 12, 26)
+        Text(t, x + (tw - Page.text_width(t, 26)) / 2, by + bh / 2 + 1, "section")
       else
-        Text(Fit(sg.label, lw - 12, 28 * sc), lx + lw / 2 - TXT_BOX_W / 2 * sc, by + bh / 2 + 1, "bar", sc)
+        Text(Fit(sg.label, tw - 12, 28 * sc), x + tw / 2 - TXT_BOX_W / 2 * sc, by + bh / 2 + 1, "bar", sc)
       end
     end
   end
@@ -831,7 +831,7 @@ local function FaceAt(k)
   return fx + P.face / 2, ry + P.row_h / 2 - FACE_LIFT
 end
 
--- The pool's faces for the rows read last (S.rows) and the next page (S.ahead): a face already loaded keeps its
+-- The pool's faces for the rows read last (S.rows) and the next and previous pages (S.ahead): a face already loaded keeps its
 -- instance; a new one takes an empty instance, else one whose face neither page shows. Run once per page read and
 -- after an instance's setup, never per frame.
 local function PlaceFaces()
@@ -897,7 +897,7 @@ end
 local function DrawSelection()
   if S.rows[S.sel] == nil then return end
   local rx, ry, rw = RowAt(S.sel)
-  RowPlate(L.ICON, "focus", rx, ry, (RowLayout(S.rows[S.sel], rw)))
+  RowPlate(L.ICON, "focus", rx, ry, rw)
   Cursor(rx + 6, ry + P.row_h / 2, 38)
 end
 
@@ -909,22 +909,34 @@ local function DrawHover()
   Kit.quad(L.ICON, RETAIL.list.tex, RETAIL.list.focus, z.x, z.y, z.w, z.h, { alpha = HOVER_ALPHA })
 end
 
+-- the pointer zone of footer entry `entry`: {x, y, w, act}, or nil while the Caseta has not placed its button yet
 local function GuideZone(entry, text, v)
   local x, y = M(VRFW.commands.GET_MESH_GLOBAL_POSITION, GUIDE.BUTTON, entry, GUIDE.GLYPH, CASETA.MENU)
-  if type(x) ~= "number" or type(y) ~= "number" or (x == 0 and y == 0) then return end
-  local w = Page.text_width(GameTx(text), GUIDE.TEXT_PX)
-  Zone(x, -y, GUIDE.GLYPH_W + GUIDE.GAP + w, GUIDE.GLYPH_W, "guide", v)
+  if type(x) ~= "number" or type(y) ~= "number" or (x == 0 and y == 0) then return nil end
+  return { x, -y, GUIDE.GLYPH_W + GUIDE.GAP + Page.text_width(GameTx(text), GUIDE.TEXT_PX), v }
 end
 
+-- The footer's pointer zones, read from the Caseta once a footer (its entries) and kept for every redraw after
 local function GuideZones()
-  for i, e in ipairs(Page.album_guide(S.multi)) do GuideZone(i - 1, e.text, e.act) end
+  local entries = Page.album_guide(S.multi)
+  local key = {}
+  for _, e in ipairs(entries) do key[#key + 1] = tostring(e.text) .. ":" .. tostring(e.act) end
+  key = table.concat(key, ",")
+  local kept = S.guide_zones
+  if kept == nil or kept.key ~= key then
+    kept = { key = key, zones = {}, done = true }
+    for i, e in ipairs(entries) do
+      local z = GuideZone(i - 1, e.text, e.act)
+      if z == nil then kept.done = false else kept.zones[#kept.zones + 1] = z end
+    end
+    if kept.done then S.guide_zones = kept end   -- a button not placed yet: read again at the next redraw
+  end
+  for _, z in ipairs(kept.zones) do Zone(z[1], z[2], z[3], GUIDE.GLYPH_W, "guide", z[4]) end
 end
 
 local function DrawRow(r, k)
   local rx, ry, rw = RowAt(k)
-  local plate_w, box_w = RowLayout(r, rw)
-  RowPlate(L.PLATE, "row", rx, ry, plate_w)
-  if box_w ~= nil then RowPlate(L.PLATE, "row", rx + rw - box_w, ry, box_w) end
+  RowPlate(L.PLATE, "row", rx, ry, rw)
   Zone(rx, ry, rw, P.row_h, "row", k)
   local cy = ry + P.row_h / 2
   local marked = S.multi and S.marks[r.param] ~= nil
@@ -954,14 +966,23 @@ local function DrawRow(r, k)
   local name, name_right, scale, size = r.name ~= "" and r.name or "-", rx + rw - 40, P.name_scale, 26
   local extra = r.extra
   if extra ~= nil then
-    local mid = rx + rw - box_w + ROW.left + P.box_body / 2 - ROW.slant / 2
-    local room = P.box_body - 2 * P.box_pad - P.extra_gap - P.extra_icon
-    local width, tscale = VRFW.text_fold.units(extra.text) * P.extra_unit, P.extra_scale
+    -- the count badge on the card's right edge, above the focus frame: its width follows the count
+    local B = BADGE
+    local room = B.max_w - 2 * B.pad - B.gap - B.icon
+    local tscale = B.scale
+    local width = VRFW.text_fold.units(extra.text) * P.extra_unit * tscale / P.extra_scale
     if width > room then tscale, width = tscale * room / width, room end
-    local gx = mid - (width + P.extra_gap + P.extra_icon) / 2
-    Text(extra.text, gx, cy + 2, "name", tscale)
-    Quad(L.ICON, extra.atlas, extra.sprite, gx + width + P.extra_gap, cy - P.extra_icon / 2, P.extra_icon, P.extra_icon)
-    name_right = rx + plate_w - P.name_pad
+    local bw = math.max(B.min_w, width + B.gap + B.icon + 2 * B.pad)
+    local mid = rx + rw - B.edge_in
+    local qw = bw + B.extra
+    local bx = mid - qw / 2
+    Quad(L.ICON, ART, SPRITE .. "album_badge_l", bx, cy - B.h / 2, B.cap, B.h, 1)
+    Quad(L.ICON, ART, SPRITE .. "album_badge_m", bx + B.cap, cy - B.h / 2, qw - 2 * B.cap, B.h, 1)
+    Quad(L.ICON, ART, SPRITE .. "album_badge_r", bx + qw - B.cap, cy - B.h / 2, B.cap, B.h, 1)
+    local gx = mid - (width + B.gap + B.icon) / 2
+    Text(extra.text, gx, cy + 1, "name", tscale)
+    Quad(L.ICON, extra.atlas, extra.sprite, gx + width + B.gap, cy - B.icon / 2, B.icon, B.icon, 2)
+    name_right = mid - bw / 2 - B.pad                     -- the name runs to the badge
     local fit = (name_right - nx) / (VRFW.text_fold.units(name) * P.name_unit)
     scale = P.name_scale * math.max(P.name_min, math.min(1, fit))
     size = 0.99 * P.name_unit / Page.GLYPH_SHARE * scale / P.name_scale
@@ -1216,11 +1237,23 @@ local function Draw()
   EndFrame()
 end
 
+local TurnPage
+
+-- A key move past the page's last cell (d > 0) or before its first (d < 0) goes on in reading order, wrapping like
+-- the page keys: Down to the next page's first cell, Up to the previous page's last cell (LoadPage clamps the cell to
+-- the page read, so a short last page gives its last cell). One page: the error sound, as the page keys.
+local function MoveAcrossPage(d)
+  if S.pages > 1 then S.sel = d > 0 and 1 or PER_PAGE end
+  TurnPage(d)
+end
+
 -- by_pointer: the move came from the mouse (hover or wheel)
 local function Move(d, by_pointer)
   local n = #S.rows
   if n == 0 then return end
-  local s = math.max(1, math.min(n, S.sel + d))
+  local to = S.sel + d
+  if not by_pointer and (to < 1 or to > n) then return MoveAcrossPage(d) end
+  local s = math.max(1, math.min(n, to))
   if s == S.sel then return end
   S.sel = s
   Snd(SY_MOVE)
@@ -1229,7 +1262,7 @@ local function Move(d, by_pointer)
   PlateShow(by_pointer)
 end
 
-local function TurnPage(d)
+function TurnPage(d)
   if S.pages <= 1 then
     Snd(SY_ERROR)
     return
@@ -1297,7 +1330,7 @@ end
 local function OpenTeam(index)
   local bar = Groups()[S.group]
   if bar == nil or bar.teams[index] == nil then return end
-  S.team_sel[S.group] = index
+  S.team_sel[GroupKey(bar)] = GroupKey((S.data.groups[KIND_TEAM] or {})[bar.teams[index]])
   S.team, S.page, S.sel = bar.teams[index], 1, 1
   Snd(SY_PAGE)
   LoadPage()
@@ -1305,7 +1338,11 @@ end
 
 -- the opened team's list back to its series' team list, on the team's row
 local function CloseTeam()
-  local index = S.team_sel[S.group] or 1
+  local bar, teams = Groups()[S.group], S.data.groups[KIND_TEAM] or {}
+  local key, index = bar ~= nil and S.team_sel[GroupKey(bar)] or nil, 1
+  for k, t in ipairs(bar ~= nil and bar.teams or {}) do
+    if GroupKey(teams[t]) == key then index = k break end
+  end
   S.team, S.page, S.sel = nil, math.floor((index - 1) / PER_PAGE) + 1, (index - 1) % PER_PAGE + 1
   Snd(SY_BACK)
   LoadPage()
@@ -1389,13 +1426,37 @@ local function Unmark(param)
   S.marked = S.marked - 1
 end
 
--- the album read again after the club changed
+-- the tab and opened team of place `at` ({kind, group, team}) as keys, and back to indexes in the album read again
+-- (a tab or team gone: the first tab, no team)
+local function PlaceKeys(at)
+  local gl = at.kind == KIND_TEAM and (S.team_bar or {}) or (S.data and S.data.groups[at.kind] or {})
+  return { group = GroupKey(gl[at.group]), team = at.team and GroupKey((S.data.groups[KIND_TEAM] or {})[at.team]) }
+end
+
+local function PlaceIndexes(at, keys)
+  local gl = at.kind == KIND_TEAM and (S.team_bar or {}) or (S.data and S.data.groups[at.kind] or {})
+  at.group = GroupIndex(gl, keys.group) or 1
+  at.team = keys.team and GroupIndex(S.data.groups[KIND_TEAM], keys.team) or nil
+  if keys.team ~= nil and at.team == nil then at.page, at.sel = 1, 1 end
+end
+
+local ClearSearch
+
+-- the album read again after the club changed: the tab, the opened team and a search are kept by key
 local function ReloadClub()
+  local places = { S }
+  if S.before ~= nil then places[2] = S.before end
+  local keys = {}
+  for k, at in ipairs(S.ok and places or {}) do keys[k] = PlaceKeys(at) end
   Load()
-  if S.ok then
-    if S.search ~= nil then VRFW.host.command(CMD.SEARCH, S.search.text) end
-    LoadPage()
+  if not S.ok then return end
+  for k, at in ipairs(places) do
+    if keys[k] ~= nil then PlaceIndexes(at, keys[k]) end
   end
+  if S.search ~= nil and (tonumber(VRFW.host.command(CMD.SEARCH, S.search.text)) or 0) == 0 then
+    return ClearSearch()
+  end
+  LoadPage()
 end
 
 -- What the album shows, as one set: the page, the Caseta under it (its footer) and the hub's top menu (the common
@@ -1415,10 +1476,7 @@ local ACTION_PAGE = {
       coroutine.yield()
     end
     S.plate = nil
-    ParamClear(PLATE.FLAG)
-    ParamClear(PLATE.CARD)
-    ParamClear(PLATE.CARD_TEAM)
-    ParamClear(PLATE.SET_OWNER)
+    Page.album_plate_release()
     Log("veiled for the presentation", VRFW.menu_veil.hide(Veiled()))
   end,
   -- signed = the cards signed from the marks, when there were marks
@@ -1517,7 +1575,7 @@ local function TaskStep()
 end
 
 -- Back to the tab, page and row the search came from.
-local function ClearSearch()
+function ClearSearch()
   local b = S.before
   S.search, S.before = nil, nil
   S.kind, S.group, S.page, S.sel, S.team = b.kind, b.group, b.page, b.sel, b.team
@@ -1615,7 +1673,7 @@ function OnInit()
   VRFW.chara_filter_window.receive(FILTER.OWNER)
   S.kind, S.group, S.page, S.sel, S.rows, S.zones = KIND_GAME, 1, 1, 1, {}, {}
   S.faces, S.ahead, S.faces_dirty = { of = {}, at = {}, open = {}, spot = {} }, {}, false
-  S.team, S.team_bar, S.team_sel = nil, {}, {}
+  S.team, S.team_bar, S.team_sel, S.guide_zones = nil, {}, {}, nil
   -- the «Equipo» rows' crest size (options.toml [config.album.team_rows]); not a number: logged, no crest is drawn
   S.team_crest = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "BasicQOL", TEAM_ROWS.CREST)
   if type(S.team_crest) ~= "number" then
@@ -1712,9 +1770,7 @@ function OnBack(a1)
   end
   Cover(false)
   if PlateExists() then VRFW.host.command(C.CLOSE_MENU, PLATE.MENU) end
-  pcall(ParamClear, PLATE.CARD)
-  pcall(ParamClear, PLATE.CARD_TEAM)
-  pcall(ParamClear, PLATE.SET_OWNER)
+  pcall(Page.album_plate_release)
   Log("page closed")
 end
 
@@ -1722,7 +1778,6 @@ function Step()
   S.frame = S.frame + 1
   if not S.ready then return end
   PlateStep()
-  if (S.extra_retries or 0) > 0 then LoadRowExtras() end
   if WinsStep() then ReloadClub() end
   if S.task ~= nil then
     TaskStep()

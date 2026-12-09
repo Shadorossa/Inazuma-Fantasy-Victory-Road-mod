@@ -1119,9 +1119,13 @@ if VRFW.chain == nil then
     return VRFW.match_rank.for_order(sum / #boards, nil, rounding)
   end
 
-  --- Internal: Stores the board tile and slot of the match about to start.
+  --- Internal: Stores the board tile and slot of the match about to start, and shows the board on Discord.
   function CH.set_pending(b, t, slot)
     pcall(funcLuaCommand, CH.SAVE_SET, CH.OWNER, CH.PENDING, b.key .. "|" .. tostring(t) .. "|" .. tostring(slot or -1), 1)
+    if b.matches > 0 and b.title ~= "" then
+      -- Discord's Chronicle line: the board and the match played of its matches
+      VRFW.discord.status("chronicle", "route", b.title, math.min(CH.won(b) + 1, b.matches), b.matches)
+    end
   end
 
   --- Internal: Chain key, tile, opener's slot of the match started from a board (nil = none).

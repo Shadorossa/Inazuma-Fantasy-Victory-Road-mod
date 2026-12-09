@@ -3,9 +3,13 @@
 if VRFW.footer_prompts == nil then
   local F = {
     GUIDE = VRFW.name_ids.mainmenu01_06_base_button_guide,
-    GUIDE_TEXTS = 2209673388,    -- (menu, guide, texts, glyphs, offsets, spare1, spare2)
-    GUIDE_KEYS = 452337289,      -- (menu, guide, commands)
-    STEP = 18,
+    GUIDE_TEXTS = 2209673388,    -- (menu, guide, texts, glyphs, gaps, y offsets, grey, use_gaps, use_y, mirror, anchor, entry layer, keep, copy, align)
+    GUIDE_KEYS = 452337289,      -- (menu, guide, commands[, copy])
+    STEP = 18,                   -- the gap before an added entry (a gap, not a column: footer-prompts.md §6.3)
+    MOUSE_COPY = 3,              -- the GUIDE_TEXTS / GUIDE_KEYS copy selector of the mouse row (§6.4)
+    KEEP_ALIGN = 3,              -- the GUIDE_TEXTS alignment value that keeps the guide's own (§6.3)
+    mouse_skips = {},            -- name -> a game entry the mouse row leaves out (mouse_skip)
+    mouse_rows = {},             -- "menu:layer" -> the row a guide's click commands still wait for (send_mouse_row)
     decls = {},                  -- name -> declaration
     attached = {},
     wrapping = {},
@@ -83,8 +87,8 @@ if VRFW.footer_prompts == nil then
     texts[#texts + 1] = d.text
     glyphs[#glyphs + 1] = d.icon
     if type(offs) == "table" then
-      local last = offs[#offs]
-      offs[#offs + 1] = (type(last) == "number") and (last + F.STEP) or (#offs * F.STEP)
+      -- the same small gap before every entry but a row's first (its distance from the anchor): gaps add up
+      offs[#offs + 1] = #offs > 0 and F.STEP or 0
     end
     if type(s1) == "table" then
       s1[#s1 + 1] = 0
@@ -188,6 +192,26 @@ if VRFW.footer_prompts == nil then
     local call = o.call or funcLuaMenuCommand
     pcall(call, F.GUIDE_TEXTS, menu, layer, texts, glyphs, offs, s1, s2)
     pcall(call, F.GUIDE_KEYS, menu, layer, cmds)
+    -- entries with `mouse = false` (a thing the player clicks on screen) are left out of the mouse row (§6.5)
+    local mouse, dropped = { {}, {}, {}, {}, {}, {} }, false
+    for i = 1, #texts do
+      local d = type(entries) == "table" and entries[i] or nil
+      if type(d) == "table" and d.mouse == false then
+        dropped = true
+      else
+        for k, list in ipairs({ texts, glyphs, offs, s1, s2, cmds }) do
+          mouse[k][#mouse[k] + 1] = list[i]
+        end
+      end
+    end
+    if dropped then
+      if #mouse[3] > 0 then
+        mouse[3][1] = offs[1]
+      end
+      pcall(call, F.GUIDE_TEXTS, menu, layer, mouse[1], mouse[2], mouse[3], mouse[4], mouse[5], true, false, false, 0,
+        0, false, F.MOUSE_COPY, F.KEEP_ALIGN)
+      pcall(call, F.GUIDE_KEYS, menu, layer, mouse[6], F.MOUSE_COPY)
+    end
     return #texts
   end
 
@@ -336,6 +360,52 @@ if VRFW.footer_prompts == nil then
     end
   end
 
+  --- Advanced: Leaves a game entry of `menu`'s guide (by its glyph `icon`) out of the mouse row, for a thing the player
+  --- clicks on the screen itself (a grid's tiles take a click as Accept); answers true, or false, why.
+  function F.mouse_skip(d)
+    if type(d) ~= "table" or type(d.name) ~= "string" or type(d.menu) ~= "string" or type(d.icon) ~= "number" then
+      return false, "a mouse skip needs a name, a menu and an icon"
+    end
+    F.mouse_skips[d.name] = d
+    return true
+  end
+
+  -- The places of a guide's final row the mouse row leaves out: a game entry `mouse_skip` names, an added or replacing
+  -- declaration with `mouse = false`. Nil when it keeps every place.
+  local function mouse_drops(stem, glyphs, replaced, appended, first_added)
+    local drop, any = {}, false
+    for _, d in pairs(F.mouse_skips) do
+      if d.menu == stem and shown(d) then
+        for i = 1, first_added - 1 do
+          if glyphs[i] == d.icon and replaced[i] == nil then
+            drop[i], any = true, true
+          end
+        end
+      end
+    end
+    for at, d in pairs(replaced) do
+      if d.mouse == false then
+        drop[at], any = true, true
+      end
+    end
+    for k, d in ipairs(appended) do
+      if d.mouse == false then
+        drop[first_added + k - 1], any = true, true
+      end
+    end
+    return any and drop or nil
+  end
+
+  -- Writes the mouse row of a guide (copy MOUSE_COPY) once its click commands `keys` are known: the full row minus the
+  -- places `row.drop` marks (footer-prompts.md §6.5: size a row for mouse mode). `send` is the command call to use.
+  local function send_mouse_row(send, menu, layer, row, keys)
+    local a, drop = row.args, row.drop
+    send(F.GUIDE_TEXTS, menu, layer, without_marked(a[3], drop), without_marked(a[4], drop), without_marked(a[5], drop),
+      without_marked(a[6], drop), without_marked(a[7], drop), a[8] ~= false, a[9] == true, a[10] == true, 0, 0, false,
+      F.MOUSE_COPY, a[15] or F.KEEP_ALIGN)
+    send(F.GUIDE_KEYS, menu, layer, without_marked(keys, drop), F.MOUSE_COPY)
+  end
+
   --- Advanced: Hides a retail footer prompt (by its text, its icon or its input commands `keys`); answers true, or false, why.
   function F.hide(d)
     if type(d) ~= "table" or type(d.name) ~= "string"
@@ -363,10 +433,23 @@ if VRFW.footer_prompts == nil then
     return out
   end
 
-  -- the guide call of a script with the entries added: runs nxt(...) with the two guide commands rewritten
+  -- whether any prompt or mouse skip is declared for `menu` (its `when` not asked)
+  local function declares(menu)
+    for _, list in ipairs({F.decls, F.mouse_skips}) do
+      for _, d in pairs(list) do
+        if d.menu == menu then
+          return true
+        end
+      end
+    end
+    return false
+  end
+
+  -- the guide call of a script with the entries added: runs nxt(...) with the two guide commands rewritten; the
+  -- entries' `when` is asked when the guide is written, so state the other around handlers of the same function set
+  -- before it counts whatever their order
   local function call_with_entries(stem, layers, nxt, ...)
-    local list = F.entries(stem)
-    if #list == 0 or type(funcLuaMenuCommand) ~= "function" then
+    if not declares(stem) or type(funcLuaMenuCommand) ~= "function" then
       return nxt(...)
     end
     F.wrapping[stem] = (F.wrapping[stem] or 0) + 1
@@ -381,10 +464,22 @@ if VRFW.footer_prompts == nil then
               args[i] = copy(args[i])
             end
           end
-          replaced, appended = add_entries(list, args[3], args[4], args[5], args[6], args[7], nil)
+          local first_added = #args[3] + 1
+          replaced, appended = add_entries(F.entries(stem), args[3], args[4], args[5], args[6], args[7], nil)
+          -- a call that names its own copy (arg 14) is left as it is
+          local drop = (args[14] == nil or args[14] == 0) and mouse_drops(stem, args[4], replaced, appended, first_added) or nil
+          F.mouse_rows[tostring(args[1]) .. ":" .. tostring(lay)] = drop and {args = args, drop = drop} or nil
           return orig(cmd, table.unpack(args, 1, args.n))
         elseif layers[lay] and cmd == F.GUIDE_KEYS and type(a) == "table" then
-          return VRFW.host.call_with_arg(orig, 4, with_commands(a, replaced, appended), cmd, ...)
+          local keys = with_commands(a, replaced, appended)
+          local r = table.pack(VRFW.host.call_with_arg(orig, 4, keys, cmd, ...))
+          local at = tostring(args[1]) .. ":" .. tostring(lay)
+          local row = F.mouse_rows[at]
+          F.mouse_rows[at] = nil
+          if row ~= nil and args[4] == nil then   -- a call that names no copy wrote all three: the mouse row follows
+            send_mouse_row(orig, args[1], lay, row, keys)
+          end
+          return table.unpack(r, 1, r.n)
         end
         return orig(cmd, ...)
       end

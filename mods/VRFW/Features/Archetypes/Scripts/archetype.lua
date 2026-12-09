@@ -626,6 +626,8 @@ local ON = start()
 
 if ON then
   VRFW.on("match:start", function() reset_match() end)
+  -- the passive slots of some players changed in the match (the other PC's players in a native online match): read again
+  VRFW.on("script:signal:VRFW.passives.refresh", function() ID_CACHE = {} end)
 
   VRFW.on("match:end", function()
     clear_effects()

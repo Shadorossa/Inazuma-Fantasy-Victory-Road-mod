@@ -86,8 +86,8 @@ if VRFW.team == nil then
     return ""
   end
 
-  --- Advanced: Team `team` (0 = 11-a-side, 1 = 5-a-side) of the active VS team set: { set, captain = card, name,
-  --- emblem = id, uniform = id } (a field the game does not answer is nil); nil when no set is active.
+  --- Advanced: Team `team` (0 = 11-a-side, 1 = 5-a-side) of the active VS team set: { set, captain = card,
+  --- captain_handle, name, emblem = id, uniform = id } (a field the game does not answer is nil); nil when no set is active.
   function T.active(team)
     team = math.floor(tonumber(team) or 0)
     local set = VRFW.host.command(T.VS_SET)
@@ -98,7 +98,9 @@ if VRFW.team == nil then
       return nil
     end
     local name = field(T.NAME)
-    return { set = set, captain = T.captain(team), name = type(name) == "string" and expand_tags(name) or nil,
+    local captain, captain_handle = T.captain(team)
+    return { set = set, captain = captain, captain_handle = captain_handle,
+      name = type(name) == "string" and expand_tags(name) or nil,
       emblem = tonumber(field(T.EMBLEM, 0)), uniform = tonumber(field(T.UNIFORM)) }
   end
 

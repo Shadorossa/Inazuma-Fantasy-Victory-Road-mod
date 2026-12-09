@@ -13,6 +13,7 @@ if VRFW.host ~= nil then
     BODIES = 3358195198,              -- (uniform) -> has, its body types
     CHARA_INFO = VRFW.commands.GET_CHARA_INFO,  -- (character, 22, 0) -> has, his body type
     XFORM_TARGET = VRFW.commands.VRFW_ITEM_XFORM_TARGET,
+    CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,  -- (mod, path) -> a value of the mod's [config]
   }
   local COSTUME = 140                 -- item category of costumes
   local BODY_INFO = 22                -- GET_CHARA_INFO field of the body type
@@ -33,6 +34,7 @@ if VRFW.host ~= nil then
     { 1275840522, 1591269689, 2506065662, 3704418768 },
   }
   local POSE_DEFAULT = 1325728155
+  local Log = VRFW.logger.new("VRFW.ShopOutfits")
 
   local function L()
     local h = VRFW.host.hosts[STEM]
@@ -63,27 +65,77 @@ if VRFW.host ~= nil then
     return list
   end
 
-  -- true when the character's body type is one of the list
-  local function fits(chara, list)
-    local has, body = VRFW.host.command(CMD.CHARA_INFO, chara, BODY_INFO, 0)
-    if has ~= true then return false end
+  local function listed(body, list)
     for _, b in ipairs(list) do
       if b == body then return true end
     end
     return false
   end
 
-  -- the game's preview model of the first listed body type the condition allows (its costume rule) whose own body type
-  -- is in the list, 0 none (the game has preview models for some body types only)
-  local function body_model(list, cond)
+  -- the character's body type, nil when the game gives none
+  local function body_of(chara)
+    local has, body = VRFW.host.command(CMD.CHARA_INFO, chara, BODY_INFO, 0)
+    if has ~= true or type(body) ~= "number" then return nil end
+    return body
+  end
+
+  -- true when the character's body type is one of the list
+  local function fits(chara, list)
+    local body = body_of(chara)
+    return body ~= nil and listed(body, list)
+  end
+
+  -- [config.shop] mannequin_bodies / mannequin_rows: body type -> the framework's own mannequin, read once
+  local own_mannequins
+  local function own_mannequin(body)
+    if own_mannequins == nil then
+      own_mannequins = {}
+      local bodies_of = table.pack(VRFW.host.command(CMD.CONFIG_GET, VRFW.save.FRAMEWORK, "shop.mannequin_bodies"))
+      local rows = table.pack(VRFW.host.command(CMD.CONFIG_GET, VRFW.save.FRAMEWORK, "shop.mannequin_rows"))
+      if bodies_of.n ~= rows.n then Log("config shop.mannequin_bodies and shop.mannequin_rows differ in length") end
+      for i = 1, math.min(bodies_of.n, rows.n) do
+        if type(bodies_of[i]) == "number" and type(rows[i]) == "string" then
+          own_mannequins[bodies_of[i]] = VRFW.crc32(rows[i])
+        end
+      end
+    end
+    return own_mannequins[body] or 0
+  end
+
+  -- The body type a game mannequin is made on: the first body type of the game's mannequin list that names it (the
+  -- body types without a mannequin of their own borrow the one of a body type listed before them).
+  local function mannequin_body(models, model)
+    for k, m in ipairs(models) do
+      if m == model then return k - 1 end
+    end
+    return nil
+  end
+
+  -- The preview mannequin of the first listed body type the condition allows (its costume rule) whose own body type is
+  -- in the list, 0 none: the framework's own mannequin of that body type first, then the game's. `notes` gathers one
+  -- word per body type for the log.
+  local function body_model(list, cond, notes)
     local h = L()
     local models, male = h.t14, h.t15
-    if type(models) ~= "table" or type(male) ~= "table" then return 0 end
+    if type(models) ~= "table" or type(male) ~= "table" then
+      notes[#notes + 1] = "no mannequin table"
+      return 0
+    end
     for _, b in ipairs(list) do
       local k = b + 1
       if (cond ~= COND_MALE or male[k] == true) and (cond ~= COND_FEMALE or male[k] == false) then
+        local own = own_mannequin(b)
+        if own ~= 0 then
+          notes[#notes + 1] = string.format("body %d: own mannequin 0x%08X", b, own)
+          return own
+        end
         local model = models[k] or 0
-        if model ~= 0 and fits(model, list) then return model end
+        local made_on = model ~= 0 and mannequin_body(models, model) or nil
+        notes[#notes + 1] = string.format("body %d: game mannequin 0x%08X made on body %s, game body read %s", b, model,
+          tostring(made_on), tostring(model ~= 0 and body_of(model) or nil))
+        if made_on ~= nil and listed(made_on, list) then return model end
+      else
+        notes[#notes + 1] = string.format("body %d: sex differs from condition %s", b, tostring(cond))
       end
     end
     return 0
@@ -107,10 +159,21 @@ if VRFW.host ~= nil then
     end
     local list = bodies(uniform)
     if who ~= 0 and list ~= nil and not fits(who, list) then who = 0 end
-    local model = (who == 0 and list ~= nil) and body_model(list, cond) or 0
+    local notes = {}
+    local model = (who == 0 and list ~= nil) and body_model(list, cond, notes) or 0
     -- No preview model of those body types: the condition's first character (one of them) wears it, never a body without its mesh.
     if who == 0 and model == 0 and list ~= nil and first ~= 0 and fits(first, list) then who = first end
     local own_view = VRFW.host.command(CMD.VIEW_CHARA, a1)
+    if not same then
+      local shown = who ~= 0 and string.format("character 0x%08X", who)
+        or model ~= 0 and string.format("mannequin 0x%08X", model)
+        or type(own_view) == "number" and own_view ~= 0 and string.format("item's own character 0x%08X", own_view)
+        or "game's default"
+      if who == 0 and model == 0 then notes[#notes + 1] = "no mannequin for these body types" end
+      Log(string.format("item 0x%08X uniform 0x%08X bodies {%s} condition %s first 0x%08X (body %s): %s; shows %s",
+        a1, uniform, list and table.concat(list, ",") or "none", tostring(cond), first,
+        tostring(first ~= 0 and body_of(first) or nil), table.concat(notes, "; "), shown))
+    end
     local poses = POSES[count] or {}
     for i = 0, count - 1 do
       local k = i + 1

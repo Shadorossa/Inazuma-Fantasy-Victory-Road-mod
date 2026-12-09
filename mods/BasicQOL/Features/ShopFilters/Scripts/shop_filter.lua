@@ -247,7 +247,11 @@ VRFW.on("hook:ShopTabOf:post", function(ev)
     slot_of_item[item] = slot
   end
   if item ~= 0 then
-    row_of_item[item] = { row = row, shop = rec.shop }
+    -- the same row of the same shop keeps its record (its costs are read once: costs_of)
+    local at = row_of_item[item]
+    if at == nil or at.row ~= row or at.shop ~= rec.shop then
+      row_of_item[item] = { row = row, shop = rec.shop }
+    end
   end
   if name_search_drops(item) or stock_view_drops(row, rec.shop) then
     return { ret = NO_TAB }
@@ -431,10 +435,21 @@ do
     return rows
   end
 
+  -- the costs read per listing ({ row, shop } of row_of_item -> costs; a row not read is asked again): a listing's row
+  -- is the shop's static table, so its costs are read once. Every filter window open read every row's costs again
+  -- from memory (CMND_BASICQOL_ITEM_FILTER 50-70 ms on a 371-row tab: owner log 2026-12-09); a listing by another row
+  -- reads them again.
+  local costs_read = setmetatable({}, { __mode = "k" })
   -- the costs of the row that listed `item` last (VRFW.shop.row_costs: no purchase count read), nil when none
   local function costs_of(item)
     local at = row_of_item[item]
-    return at and VRFW.shop.row_costs(at.row, at.shop) or nil
+    if not at then return nil end
+    local costs = costs_read[at]
+    if costs == nil then
+      costs = VRFW.shop.row_costs(at.row, at.shop)
+      costs_read[at] = costs
+    end
+    return costs
   end
 
   -- the first price slot a row charges: { slot, count }, nil when it charges none (only item costs, or free)

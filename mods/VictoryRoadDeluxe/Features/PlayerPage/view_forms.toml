@@ -7,7 +7,8 @@ schema = 2
 # (mods/VictoryRoadDeluxe/Features/PlayerPage/Graft/victoryroaddeluxe_player_model/player_model_forms.toml).
 # The key reaches the game as an input row of the screens that show the plate, on the layers of their R3 row (as
 # Menus/plate_keys.toml): CMD_BASICQOL_VIEW_FORMS -> CMD_FUNCTION BasicQOL.view_forms, which the key host takes in the
-# screen's OnFunction and hands to the plate's script. A press no row took switched the free cursor to key mode and put
+# screen's OnFunction (OnFunctionCommon on the formation screens) and hands to the plate's script; a press the model
+# refuses writes "PageModel form refused" with the reason in loader.log. A press no row took switched the free cursor to key mode and put
 # the mouse pointer at the top-left corner (owner bug 2026-12-05).
 
 [[add]]

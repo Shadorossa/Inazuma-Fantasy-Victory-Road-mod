@@ -17,8 +17,14 @@ VRFW.keys = VRFW.keys or (function()
     CHECK_INPUT = 4265778440,    -- CMND_CHECK_INPUT_CMD (control, command) -> true while held
   }
   K.CONTROLS = {K.MENU_CTRL, K.MENU_CTRL_ANALOG}
-  --- True when input cmd is held; with ctrl, on that controller only.
+  --- True when input cmd is held; with ctrl, on that controller only. The game is asked only in a frame with input news (VRFW.input_news.down); a quiet frame answers the last read.
   function K.held(cmd, ctrl)
+    -- a screen's per-frame key read asked the game every frame (owner log 2026-12-09: ~330,000 checks of the player
+    -- page's arrow keys in two hours)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or K.CONTROLS)
+    end
     if ctrl ~= nil then
       local ok, r = pcall(funcLuaCommand, K.CHECK_INPUT, ctrl, cmd)
       return ok and r == true

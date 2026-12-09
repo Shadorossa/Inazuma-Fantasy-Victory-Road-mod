@@ -392,6 +392,9 @@ do
       rows = {}
     end
     local row = rows[slot + 1] or {move = 0}
+    if VRFW.plate_redraw ~= nil then
+      VRFW.plate_redraw.note("move row")     -- the redraw's log line tells whether the page change filled the rows
+    end
     local move = row.move
     local need = 0
     if F.row_locked(row) and row.lock.move ~= 0 and not IsAura(call, row.lock.move) then

@@ -1,0 +1,12 @@
+type = "VRFW.Framework.Migration"
+# Discord Rich Presence is always on (owner 2026-12-09): its row discord_presence and the section «Online and Discord»
+# are gone, so a stored value of the row has no reader and is removed.
+schema = 1
+number = 28
+id = "VRFW.discord_presence_always_on"
+description = "The row discord_presence is removed: Discord Rich Presence is always on"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_option_row"
+id = "mod_options.discord_presence"

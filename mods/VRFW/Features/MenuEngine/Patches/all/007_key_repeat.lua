@@ -4,7 +4,10 @@
 -- repeats, runs at the frame rate (owner shot at 140 fps, 2026-12-07). A beat answers the press, then a repeat after
 -- FIRST_MS and every EVERY_MS of the framework clock (CMND_VRFW_CLOCK_MS): the same pace at any frame rate. The clock is
 -- read only on a press and while a repeating key is held: a quiet frame asks the game nothing. A wait (an opening
--- guard that ignores input for a while) is timed the same way: the clock is read only while it runs.
+-- guard that ignores input for a while) is timed the same way: the clock is read only while it runs. A beat needs a
+-- level: read a menu input through VRFW.key_repeat.held, which reads a key the game repeats by itself (CMD_UP / DOWN /
+-- LEFT / RIGHT) through its held twin; on the game's repeat frames alone every repeat looks like a new press (owner
+-- 2026-12-09: a held d-pad never sped up).
 -- Defines functions only: no engine call at load time.
 if VRFW.key_repeat == nil then
   local Beat = {}
@@ -14,7 +17,7 @@ if VRFW.key_repeat == nil then
   --- Internal: metatable index of a wait.
   Wait.__index = Wait
 
-  --- Advanced: Namespace of the held key's beat: new([first_ms, every_ms]), wait(frames), the default repeat timing (ms).
+  --- Advanced: Namespace of the held key's beat: new([first_ms, every_ms]), held(command[, controls]), wait(frames), the default repeat timing (ms).
   VRFW.key_repeat = {
     --- Advanced: Milliseconds a held key waits before its first repeat (18 frames at 60 fps).
     FIRST_MS = 300,
@@ -25,6 +28,38 @@ if VRFW.key_repeat == nil then
   local function now()
     local ms = VRFW.host.command(VRFW.commands.VRFW_CLOCK_MS)
     return type(ms) == "number" and ms or 0
+  end
+
+  -- Repeating menu input hash -> the hash of its held level, read from VRFW's [config.key_repeat] at the first held().
+  local twins = nil
+
+  local function held_twins()
+    if twins ~= nil then
+      return twins
+    end
+    twins = {}
+    local get = VRFW.commands.VRFW_CONFIG_GET
+    local repeating = { VRFW.host.command(get, "VRFW", "key_repeat.repeating_inputs") }
+    local held = { VRFW.host.command(get, "VRFW", "key_repeat.held_inputs") }
+    for i, name in ipairs(repeating) do
+      if type(name) == "string" and type(held[i]) == "string" then
+        twins[VRFW.crc32(name)] = VRFW.crc32(held[i])
+      end
+    end
+    if next(twins) == nil or #repeating ~= #held then
+      VRFW.logger.new("VRFW.key_repeat").once_in_session("twins", "options.toml [config.key_repeat]: "
+        .. "repeating_inputs and held_inputs must be two lists of input names of the same length; read "
+        .. #repeating .. " and " .. #held .. ": a held repeating key repeats at the game's pace")
+    end
+    return twins
+  end
+
+  --- Advanced: True while menu input `command` (a CMD_* hash) is down on any of `controls` (default both menu
+  --- controls), as a level a beat can time: a command the game repeats by itself (input_ctrl binding type 5: true on
+  --- the press, then only on the game's own repeat frames) is read through its held twin ([config.key_repeat],
+  --- CMD_LEFT -> CMD_LEFT_ON). Read through VRFW.input_news.down: a quiet frame asks the game nothing.
+  function VRFW.key_repeat.held(command, controls)
+    return VRFW.input_news.down(held_twins()[command] or command, controls) == true
   end
 
   --- Advanced: A beat for one key (or one group of keys, such as a direction): nothing held yet; it repeats after

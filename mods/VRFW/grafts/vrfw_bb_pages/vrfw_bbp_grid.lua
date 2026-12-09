@@ -65,8 +65,8 @@ VRFW.battle_bay_pages = {
   DIM = 0.55,
   PRIO = 690,
   Q = 36,                                 -- cmn01_10 quad size
-  NODE_QUAD = @crc:icon_new01@ --[[icon_new01]], MESH_QUAD = 312193881,
-  C_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, C_POS = @crc:CMND_SET_LAYER_LOCAL_POS@, C_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, C_SPRITE = 558735651, C_PRIM_COLOR = @crc:CMND_SET_PRIM_COLOR@,
+  NODE_QUAD = @crc:icon_new01@ --[[icon_new01]],
+  C_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, C_POS = @crc:CMND_SET_LAYER_LOCAL_POS@, C_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@, C_SPRITE = 558735651,
   ART_PAINT = "VRFW.battle_bay_pages.art",
   page = 1, pages = 1, count = 28, p1slot = -1, cat = 1, cats = 1, total = 1, season = 0, seasons = 0,
   catinfo = {}, cat_cursor = {}, zone_turn = {}, seasoninfo = {}, textures = {}, tex_ready = false, hidden = false,
@@ -196,7 +196,7 @@ local function BBP_Quad(layer, idx, icon, spr, x, y, w, h, on, dim)
   funcLuaMenuCommand(B.C_SPRITE, layer, icon.tex_crc, spr or icon.spr, B.NODE_QUAD, 0, idx)
   funcLuaMenuCommand(B.C_POS, layer, x, -y, 0, idx)
   local g = dim and B.DIM or 1
-  funcLuaMenuCommand(B.C_PRIM_COLOR, layer, idx, B.MESH_QUAD, g, g, g)
+  VRFW.screen_kit.tint(layer, idx, g, g, g)
 end
 
 -- One text or key glyph, its CENTRE at (cx, y), `scale` (1).
@@ -917,9 +917,13 @@ do
       end
       return 1
     end
+    -- the online variant has no OnFunction of its own: the page keys are its only functions
+    if fn == nil then
+      return 0
+    end
     return fn(a1, a2, ...)
   end
-  if type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnFunction, fn) end
+  if fn ~= nil and type(VRFW) == "table" and type(VRFW.host) == "table" then VRFW.host.record_wrapper(OnFunction, fn) end
 
   local back = OnBack
   function OnBack(a1, a2, ...)

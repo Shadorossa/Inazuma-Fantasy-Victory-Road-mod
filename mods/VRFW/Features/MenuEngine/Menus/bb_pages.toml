@@ -23,25 +23,25 @@ set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 692 }
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "vrfw_bb_strip_bg", object = "vrfw_bb_strip_bg", count = 9, align = [1, 9], scale = 0.2, after = "win05_02_general_sub_list_item", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0] }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "cmn02_01_blackbg" }] }
+add_layer = { name = "vrfw_bb_strip_bg", object = "vrfw_bb_strip_bg", count = 9, align = [1, 9], scale = 0.2, after = "win05_02_general_sub_list_item", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0] }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "cmn02_01_blackbg" }, { group = "enjoy_team_select_menu", flags = [0, 1, 0, 0, 1, 0] }] }
 resources = ["#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"]
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "vrfw_bb_page_guide", object = "team00_40_change_page_guide", count = 6, after = "vrfw_bb_strip_bg", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_strip_bg" }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_strip_bg" }] }
+add_layer = { name = "vrfw_bb_page_guide", object = "team00_40_change_page_guide", count = 6, after = "vrfw_bb_strip_bg", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_strip_bg" }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_strip_bg" }, { group = "enjoy_team_select_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_strip_bg" }] }
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "vrfw_bb_tab_plate", object = "vrfw_bb_tab_plate", count = 8, align = [1, 8], scale = 0.2, after = "vrfw_bb_page_guide", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_page_guide" }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_page_guide" }] }
+add_layer = { name = "vrfw_bb_tab_plate", object = "vrfw_bb_tab_plate", count = 8, align = [1, 8], scale = 0.2, after = "vrfw_bb_page_guide", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_page_guide" }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_page_guide" }, { group = "enjoy_team_select_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_page_guide" }] }
 resources = ["#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx"]
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "vrfw_bb_tab_icon", object = "vrfw_bb_tab_icon", count = 8, align = [1, 8], scale = 0.2, after = "vrfw_bb_tab_plate", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_plate" }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_plate" }] }
+add_layer = { name = "vrfw_bb_tab_icon", object = "vrfw_bb_tab_icon", count = 8, align = [1, 8], scale = 0.2, after = "vrfw_bb_tab_plate", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_plate" }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_plate" }, { group = "enjoy_team_select_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_plate" }] }
 
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
-add_layer = { name = "vrfw_bb_season_icon", object = "vrfw_bb_season_icon", count = 3, align = [1, 8], scale = 0.2, after = "vrfw_bb_tab_icon", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_icon" }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_icon" }] }
+add_layer = { name = "vrfw_bb_season_icon", object = "vrfw_bb_season_icon", count = 3, align = [1, 8], scale = 0.2, after = "vrfw_bb_tab_icon", groups = [{ group = "enjoy_team_select_menu_offline", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_icon" }, { group = "enjoy_team_select_menu_campaign", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_icon" }, { group = "enjoy_team_select_menu", flags = [0, 1, 0, 0, 1, 0], after = "vrfw_bb_tab_icon" }] }
 resources = ["#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"]
 
 [[VRFW.MenuPatch]]

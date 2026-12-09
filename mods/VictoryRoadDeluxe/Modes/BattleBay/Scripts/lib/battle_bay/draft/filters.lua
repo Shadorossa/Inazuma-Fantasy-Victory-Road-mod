@@ -178,16 +178,11 @@ local function filtered_players(src)
   return out
 end
 
--- can `players` fill the places of `slots` still open (`picks` by place index)?
-local function slots_feasible(slots, players, picks)
-  local picked, need = {}, {}
+-- can a pool of `have` persons per position (`free` persons in all) fill the places of `slots` still open (`picks` by
+-- place index)? Reads only the counts: a check of many formations counts the pool once (pool_formations).
+local function counts_fill(slots, have, free, picks)
+  local need = {}
   local open = 0
-  for k, id in pairs(picks) do
-    if slots[k] and slots[k].pos <= POS_DF then
-      picked[person_of(id)] = true
-    end
-  end
-  local have, free = persons_by_pos(players, picked)
   for k, s in ipairs(slots) do
     if not picks[k] and s.pos <= POS_DF then
       open = open + 1
@@ -202,6 +197,18 @@ local function slots_feasible(slots, players, picks)
     end
   end
   return free >= open
+end
+
+-- can `players` fill the places of `slots` still open (`picks` by place index)?
+local function slots_feasible(slots, players, picks)
+  local picked = {}
+  for k, id in pairs(picks) do
+    if slots[k] and slots[k].pos <= POS_DF then
+      picked[person_of(id)] = true
+    end
+  end
+  local have, free = persons_by_pos(players, picked)
+  return counts_fill(slots, have, free, picks)
 end
 
 Shared.formation_list = nil -- defined with the formation offer, below
@@ -219,6 +226,24 @@ local function formation_slots(id)
   return FORMATION_SLOTS[id] or nil
 end
 
+-- the formations of `list` that `players` can fill with no pick yet, in list order (`first` = stop at the first). The
+-- pool is counted once for the whole list: a count per formation walked every player (~5,000) per formation and used
+-- up the call's budget (owner log 2026-12-09 00:56:33, CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FORMATIONS).
+local function pool_formations(list, players, first)
+  local have, free = persons_by_pos(players)
+  local out = {}
+  for _, id in ipairs(list) do
+    local slots = formation_slots(id)
+    if slots and counts_fill(slots, have, free, {}) then
+      out[#out + 1] = id
+      if first then
+        break
+      end
+    end
+  end
+  return out
+end
+
 -- the pool the player's filters leave fills a draft: true (and the formation to start in, when the team's own cannot be filled)
 local function pool_fillable(r, players)
   if slots_feasible(r.pool.slots, players, {}) then
@@ -226,11 +251,9 @@ local function pool_fillable(r, players)
   end
   local ok, list = pcall(Shared.formation_list)
   if ok then
-    for _, id in ipairs(list) do
-      local slots = formation_slots(id)
-      if slots and slots_feasible(slots, players, {}) then
-        return true, id
-      end
+    local id = pool_formations(list, players, true)[1]
+    if id then
+      return true, id
     end
   end
   return false
@@ -244,4 +267,5 @@ Shared.filter_step = filter_step
 Shared.filtered_players = filtered_players
 Shared.slots_feasible = slots_feasible
 Shared.formation_slots = formation_slots
+Shared.pool_formations = pool_formations
 Shared.pool_fillable = pool_fillable

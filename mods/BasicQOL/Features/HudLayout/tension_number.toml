@@ -1,0 +1,75 @@
+type = "VRFW.Menu"
+# Match HUD tension number: each team's current tension as a plain number under its TENSION bar, left of the kizuna %
+# plate (own team and rival). Each number is a copy of the retail kizuna plate layer (soccer08_04_kizuna_power[_enemy]):
+# same layout file, same anchors, so it sits where the plate sits and follows it. In the copy only the number is drawn
+# and its joint is moved left of the plate. Drawn by the graft basicqol_match_hud (tension_number.lua).
+schema = 2
+
+# The copy of the plate layout (soccer08_04.g4pkm). Joints, relative to _pos_offset01 (the plate's left end, its
+# centre line): the plate quad _kizuna_base01 is 192 x 36 (x 0..192); the number hangs from _pos_num_kizuna01 at
+# (165, 11), its digits (28 x 23 each) grow to the left of it.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm"
+from = "common/menu/00_soccer/soccer08/soccer08_04/soccer08_04.g4pkm"
+
+# The number's right end 8 left of the plate (retail 165, 11), one digit height (23) lower than the retail number
+# (owner 2026-12-09: at 11 it covered the TENSION label and the top edge of the bar).
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm"
+joint = "_pos_num_kizuna01"
+translate = [-8.0, -12.0, 0.0]
+
+# The plate, the «%» sign, the MAX text and the blind cover are not drawn in the copy (size 0; retail 192 x 36,
+# 20 x 12, 64 x 32, 104 x 20).
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm"
+joint = "_kizuna_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm"
+joint = "_kizuna_gtxt_percent01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm"
+joint = "_kizuna_gtxt_max01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm"
+joint = "_kizuna_blind01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "basicqol_tension_number"
+from = "soccer08_04_kizuna_power"
+remove_block = ["CMenuNumRoll"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_04/soccer08_04.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "basicqol_tension_number_enemy"
+from = "soccer08_04_kizuna_power_enemy"
+remove_block = ["CMenuNumRoll"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_04/soccer08_04.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/basicqol_tension_number/basicqol_tension_number.g4pkm" } },
+]
+
+# The copies drop the plate's number roll: the graft writes each new value at once.
+
+# Not opened by a layer group: the graft opens each copy when the game opens its kizuna plate, and closes it with it.
+[[VRFW.MenuPatch]]
+menu = "soccer_menu"
+add_layer = { name = "basicqol_tension_number", object = "basicqol_tension_number", count = 1, after = "soccer08_04_kizuna_power_enemy", groups = [
+    { group = "soccer_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_menu"
+add_layer = { name = "basicqol_tension_number_enemy", object = "basicqol_tension_number_enemy", count = 1, after = "basicqol_tension_number", groups = [
+    { group = "soccer_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }

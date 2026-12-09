@@ -234,6 +234,10 @@ menu_flow = true
 # the Player Bank open probe (docs/framework/debug-flags.md): the first Player Bank of the session logs each list rebuild
 # with its caller and the card level fills before it; on until the bank's repeated card fills (2026-12-03) are traced
 bank_open_probe = true
+# the Player Bank name search probe (docs/framework/debug-flags.md): one line per entry into the bank's name search, focus
+# on its search field and decide on it, with the keys held, the pointer state and the caller; on until A opening the
+# name search with a pad (owner 2026-12-09) is traced
+bank_search_probe = true
 # the command caller census (docs/framework/debug-flags.md): every menu script counts its commands by command and
 # calling Lua line and logs the most counted in one `command census:` line per window; on while the card menus' lag is
 # measured (owner 2026-11-25), off once they are smooth
@@ -249,6 +253,13 @@ command_callers_sample = 64
 # `command_hooks` line in the session (a per-frame call loop; docs/internal/lua-hosts.md). Above the retail player
 # plate's own ~75 a frame (2026-11-29 census: its PostStep's 0x25E47B45 and IS_OPEN_LAYER)
 command_callers_frame_budget = 100
+# the input news probe (docs/framework/debug-flags.md): what made the menus' input news (controller action bits, pointer,
+# learned keys, pad; in each menu script the menu presence / input switch / deaf looks), one summed line per 10 s / 600
+# news; on until the cause of news in almost every frame (owner census 2026-12-09) is found
+input_news_probe = true
+# the hyper gauge probe (docs/framework/debug-flags.md): before each per-update re-hide of the hidden hyper gauge, its
+# kept instances are read; a shown one was shown again by the engine (no show request): on until that is settled
+hyper_gauge_probe = true
 free_gacha = false
 # how many of the cost item the free gacha keeps (the bag's room for the item caps it)
 free_gacha_stock = 999
@@ -638,6 +649,22 @@ ring_band = 0.02
 probe_lines = 60
 
 # ---------------------------------------------------------------- pick windows (docs/framework/level-picker.md)
+[config.pointer]
+# The right stick as a free menu pointer (VRFW.pointer use_stick, docs/framework/pointer.md), on the screens that turn it
+# on (the chain board): stick_speed = the px a second the pointer moves at full tilt (a 1080 px high screen),
+# stick_dead = the stick's dead zone (0..1), stick_margin = how far past the screen's pointer zones it may go (px).
+stick_speed = 900
+stick_dead = 0.2
+stick_margin = 60
+
+[config.key_repeat]
+# VRFW.key_repeat.held (docs/framework/grid.md «Auto-repeat»): the menu inputs the game repeats by itself (input_ctrl
+# binding type 5: true on the press, then only on its own repeat frames) and, pair by pair, their held levels (type 2:
+# true every frame the key is down, d-pad and keyboard, in MENU_CTRL and MENU_CTRL_WITH_ANALOG_MOVE_FOCUS). A beat reads
+# the held level, so a held key repeats on the beat's own timing.
+repeating_inputs = ["CMD_UP", "CMD_DOWN", "CMD_LEFT", "CMD_RIGHT"]
+held_inputs = ["CMD_UP_ON", "CMD_DOWN_ON", "CMD_LEFT_ON", "CMD_RIGHT_ON"]
+
 [config.question_pick]
 # VRFW.question.pick: a held left / right key steps once, then again after repeat_delay_frames and every
 # repeat_every_frames (frames at 60 fps, timed in real time: the same pace at any frame rate); a left click steps down left of the window's middle and up right of it, in two zones of
@@ -816,6 +843,136 @@ sound_back = "sy0006"
 open_wait = 60
 menu = "vrfw_list_panel_menu"
 result = "VRFW.ListPanel.Pick"
+
+# ---------------------------------------------------------------- team warning window (Features/MenuEngine/Menus/team_warning)
+[config.team_warning]
+# The team warning window vrfw_team_warning_menu (docs/framework/team-warning.md; Features/MenuEngine/Scripts/team_warning.lua
+# serves this section to it). Design screen px (1920 x 1080, y down); every text's left edge is at its x, its middle at
+# its y. One compact card in the middle of the screen (owner 2026-12-09, approved mockup «Sí, así»): dim = the shade's
+# opacity over the menu below (light: the menu stays in sight); the card is window_w x window_h round (window_x,
+# window_y) with an edge px red border; its top strip is strip_h px high and holds the route (or the title) from route_x
+# at route_scale and «Equipo N · formation» from team_x at team_scale, both at top_y; a divider edge px wide and
+# divider_h high round (divider_x, divider_y) parts the rule card (left) from the lineup (right). Rule card (texts from
+# text_x): the chip chip_w x chip_h round (chip_x, chip_y), its word chip_pad from its left edge at chip_scale; the rule
+# at rule_y (rule_scale); who it is for at sub_y (sub_scale); up to extra_max other rules from extra_y, extra_dy apart
+# (extra_scale); «Cumplen N / M» at meets_y and its bar bar_w x bar_h round (bar_x, bar_y); «No cumplen» at failing_y,
+# then up to rows_max player rows from rows_y, row_dy apart (row_scale): the miniface centred on face_x at face_scale
+# (face_cx = the face's centre in its object, unscaled), the name from name_x, the value from value_x; then «y N más».
+# Buttons: change_* and eligible_* (centre, size), a button_edge px edge round each (gold on the focused one), their
+# labels button_text_dx from the left edge at button_scale. Help page (Tab): its title at chip_y, the window's title at
+# help_y, the rule lines help_gap under it, help_dy apart. Right: the team dock's pitch round (pitch_x, pitch_y) at
+# pitch_scale (its field is 696 x 664 at scale 1), its cards card_scale times that (VRFW.lineup); the bench cards in a
+# row from (bench_x, bench_y), bench_step px apart, at bench_scale; the coach's card at (coach_x, coach_y) at
+# coach_scale, at the bench row's end; «Banquillo» from bench_label_x and «Entrenador» from coach_label_x at label_y
+# (label_scale). A card that breaks the rule is outlined mark_line px thick just outside the box it is drawn in
+# (VRFW.card_layout.screen_box), with a badge_w x badge_h badge whose right edge is badge_dx px right of the box's and
+# whose middle is badge_dy px under its top, holding his value badge_text_dx from its centre at badge_text_scale; one
+# that meets it gets a check_size check there, its sign check_text_dx from its centre at check_text_scale. priority_* =
+# the draw priorities (frame: strip, divider, button edges, bar; panel: chip, buttons, bar fill; the lineup's cards at
+# priority_pitch + 1); text_scale / text_node_x = the save list item's text size and how far right of its origin it
+# draws; open_wait = the frames the screen may take to appear; sound_* = close, focus move, a button pressed, a button
+# that cannot act; menu = the screen.
+screen_w = 1920
+screen_h = 1080
+dim = 0.45
+window_x = 960
+window_y = 520
+window_w = 1180
+window_h = 660
+edge = 3
+strip_h = 70
+divider_x = 855
+divider_y = 552
+divider_h = 540
+text_x = 400
+top_y = 225
+route_x = 400
+route_scale = 1.05
+team_x = 1110
+team_scale = 0.85
+chip_x = 465
+chip_y = 290
+chip_w = 130
+chip_h = 36
+chip_pad = 14
+chip_scale = 0.7
+rule_y = 348
+rule_scale = 1.45
+sub_y = 398
+sub_scale = 0.75
+extra_y = 430
+extra_dy = 30
+extra_max = 1
+extra_scale = 0.65
+meets_y = 466
+bar_x = 610
+bar_y = 494
+bar_w = 420
+bar_h = 14
+failing_y = 532
+rows_y = 570
+row_dy = 44
+rows_max = 3
+face_x = 420
+face_scale = 0.55
+face_cx = 63
+name_x = 456
+value_x = 760
+row_scale = 0.75
+help_y = 340
+help_dy = 34
+help_gap = 50
+pitch_x = 1200
+pitch_y = 482
+pitch_scale = 0.56
+card_scale = 0.8
+bench_x = 922
+bench_y = 768
+bench_step = 96
+bench_scale = 0.42
+coach_x = 1460
+coach_y = 768
+coach_scale = 0.42
+label_y = 714
+label_scale = 0.6
+bench_label_x = 880
+coach_label_x = 1415
+mark_line = 2
+badge_w = 40
+badge_h = 20
+badge_dx = 4
+badge_dy = 0
+badge_text_dx = -14
+badge_text_scale = 0.5
+check_size = 20
+check_text_dx = -6
+check_text_scale = 0.5
+change_x = 610
+change_y = 752
+change_w = 420
+change_h = 48
+eligible_x = 610
+eligible_y = 812
+eligible_w = 420
+eligible_h = 42
+button_edge = 3
+button_text_dx = 24
+button_scale = 0.8
+priority_dim = 1001
+priority_window = 1002
+priority_frame = 1003
+priority_panel = 1004
+priority_pitch = 1005
+priority_mark = 1008
+priority_text = 1009
+text_scale = 0.8
+text_node_x = 226
+open_wait = 60
+sound_close = "sy0000"
+sound_move = "sy0005"
+sound_decide = "sy0000"
+sound_refused = "sy0003"
+menu = "vrfw_team_warning_menu"
 
 # ---------------------------------------------------------------- card skin screen (Features/MenuEngine/Menus/card_skin)
 [config.card_skin_menu]
@@ -1048,6 +1205,8 @@ test_ruleset = ""
 challenges = true
 # online: the longest a guest's match setup waits for the room host's ruleset (docs/framework/online.md §2), in ms
 online_rules_wait_ms = 5000
+# online Estadio BB: the longest a side's team build waits for the other player's pick (docs/framework/bb-pages.md §7), in ms
+online_pick_wait_ms = 5000
 
 [config.telop]
 live_switch = true
@@ -1134,7 +1293,7 @@ colour_swatch_gap = 10
 order = [
   "mod_options.category_match", "mod_options.category_gameplay", "mod_options.category_techniques", "mod_options.category_players",
   "mod_options.category_ai_difficulty", "mod_options.category_camera", "mod_options.category_banners", "mod_options.category_graphics",
-  "mod_options.category_interface", "mod_options.category_audio", "mod_options.category_mode", "mod_options.category_online",
+  "mod_options.category_interface", "mod_options.category_audio", "mod_options.category_mode",
   "mod_options.category_cheats", "mod_options.category_advanced",
 ]
 
@@ -1152,7 +1311,7 @@ notice_owners = ["Copyright (C) 2024 Advanced Micro Devices, Inc."]
 notice_licences = ["credits_licence_mit"]
 
 [config.discord_presence]
-# Discord Rich Presence (docs/framework/discord-presence.md), shown while the row «Discord status» is on.
+# Discord Rich Presence (docs/framework/discord-presence.md), always on.
 # The Discord application's id (public, Developer Portal › the app › General Information); empty = the presence is idle.
 application_id = "1579789018982260766"
 # the least time between two updates sent to Discord (its limit: 5 updates per 20 s) and, with no Discord client
@@ -1160,19 +1319,39 @@ application_id = "1579789018982260766"
 min_interval_ms = 4000
 retry_s = 30
 # the Rich Presence asset keys uploaded to the application (Developer Portal › Rich Presence › Art Assets); a mode
-# whose image key is not listed shows fallback_image; small_image is always shown, with the text small_text
-assets = ["logo", "free_match", "battle_bay", "free_walk", "story", "chronicle", "victory_road", "career_mode", "crazy_rules",
-  "inarogue", "karma_tower", "super_victory_road", "victorydle"]
-small_image = "logo"
+# whose image key is not listed shows fallback_image
+assets = ["logo", "vr_logo", "battle_bay", "battle_bay_campaign", "battle_bay_league", "battle_bay_multiplayer",
+  "battle_bay_one_on_one", "battle_bay_tournament", "career_mode", "chronicle", "crazy_rules", "free_match",
+  "free_match_cpu", "free_match_my_teams", "free_match_online", "inarogue", "karma_tower", "kizuna", "story",
+  "super_victory_road", "victory_road", "victorydle"]
 fallback_image = "logo"
-small_text = "game"
+# the small image: the Victory Road logo in the menus, the title and the walks; the Inazuma Eleven Fantasy logo while
+# playing: a match, the keys of `playing`, every declared mode (playing_mod_modes)
+small_image = "vr_logo"
+small_image_playing = "logo"
+playing = ["story", "chronicle", "victory_road", "match", "pachanga"]
+playing_mod_modes = true
+# the small image's hover text ({version} = the version of mod version_mod)
+small_text = "small_text"
+version_mod = "InazumaFantasy"
+# the profile's button: the public download page of the releases
+button_text = "download"
+button_url = "https://github.com/Shadorossa/Inazuma-Fantasy-Victory-Road-mod/releases"
 # the entry of a current-mode key with none of its own that is no declared mode (the title, the boot, unknown)
 default_entry = "menus"
-# the match line ({own} / {rival} = the scoreboard's team names, {for} / {against} = the user's and the rival's goals) and
-# the line with the half (the text keys of half_texts, by the game's match phase: 1 and 3 the first, 2 and 4 the second)
+# the match line: {score} = score ({own} / {rival} = the scoreboard's team names, {for} / {against} = the user's and the
+# rival's goals), then by period: a half with the scoreboard clock's minute, a period without it, extra time ({half} =
+# the period's text), the penalty shootout ({pk_for} / {pk_against} = its goals)
 score = "{own} {for}-{against} {rival}"
-score_half = "{score} · {half}"
-half_texts = ["half_1", "half_2"]
+line_minute = "{score} · {minute}'"
+line_half = "{score} · {half}"
+line_extra = "{score} · {half} {minute}'"
+line_penalties = "{score} · {half} {pk_for}-{pk_against}"
+# the text keys of the periods by the game's match phase 1..5 (halves 1, 2, extra time 3, 4, the shootout 5)
+phase_texts = ["half_1", "half_2", "extra_time", "extra_time", "penalties"]
+# a match no human side plays (CPU vs CPU, Commander mode): Discord's «Watching» activity type and its first line
+watching_type = 3
+watching_text = "watching"
 
 [config.discord_presence.modes]
 # current-mode key (docs/internal/services.md §2) -> its name (`mode` = a declared mode's name, `text` = a key of the
@@ -1185,7 +1364,29 @@ victory_road = { text = "victory_road" }
 match = { text = "match" }
 pachanga = { text = "match" }
 
-# the texts of the entries and lines above, one table per game language (a missing one reads the English text)
+[config.discord_presence.slots]
+# status lines the game's screens set and clear (CMND_VRFW_DISCORD_STATUS(slot, text key, values…), Lua
+# VRFW.discord.status): `field` = details (first line) / state (second line; a match line wins) / large_text (the large
+# image's hover), `order` = the higher of two lines of one field wins, `keys` = shown only while one of these
+# current-mode keys holds (empty = always), `seconds` = shown that long after it was set (0 = until cleared). Every
+# mod may add slots in its own [config.discord_presence.slots].
+online = { field = "details", order = 60, keys = ["match"] }
+online_room = { field = "state", order = 5 }
+team = { field = "large_text", order = 10, keys = ["match"] }
+activity = { field = "details", order = 50 }
+scouted = { field = "state", order = 40, seconds = 8 }
+story = { field = "details", order = 20, keys = ["story"] }
+chronicle = { field = "details", order = 20, keys = ["chronicle"] }
+
+[config.discord_presence.menus]
+# a menu (script stem) that sets a slot while it is open: the slot's text key; the screen may set it again with values
+team_dock_menu = { slot = "activity", text = "editing_team" }
+soccer_team_dock_menu = { slot = "activity", text = "editing_team" }
+team_dock_formation_menu = { slot = "activity", text = "editing_team" }
+soccer_summon_menu = { slot = "activity", text = "scouting" }
+rpg_select_scout_chara_menu = { slot = "activity", text = "scouting" }
+
+# the texts of the entries, lines and slots above, one table per game language (a missing one reads the English text)
 [config.discord_presence.text.en]
 menus = "In the menus"
 match = "Match"
@@ -1194,7 +1395,19 @@ chronicle = "Chronicle Mode"
 victory_road = "Victory Road"
 half_1 = "1st half"
 half_2 = "2nd half"
-game = "Inazuma Eleven: Victory Road"
+extra_time = "Extra time"
+penalties = "Penalties"
+watching = "Watching a match"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "Download Inazuma Eleven Fantasy"
+online = "Online vs {1}"
+online_room = "Playing online"
+team = "{1} · Lv. {2}"
+editing_team = "Editing the team"
+scouting = "Scouting players"
+scouted = "Signed {1}!"
+chapter = "Chapter {1}"
+route = "{1} · team {2}/{3}"
 
 [config.discord_presence.text.es]
 menus = "En el menú"
@@ -1204,7 +1417,19 @@ chronicle = "Modo Crónica"
 victory_road = "Victory Road"
 half_1 = "Primera mitad"
 half_2 = "Segunda mitad"
-game = "Inazuma Eleven: Victory Road"
+extra_time = "Prórroga"
+penalties = "Penaltis"
+watching = "Viendo un partido"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "Descargar Inazuma Eleven Fantasy"
+online = "Online contra {1}"
+online_room = "Jugando online"
+team = "{1} · Nv. {2}"
+editing_team = "Editando equipo"
+scouting = "Fichando jugadores"
+scouted = "¡Ha fichado a {1}!"
+chapter = "Capítulo {1}"
+route = "{1} · equipo {2}/{3}"
 
 [config.discord_presence.text.fr]
 menus = "Dans les menus"
@@ -1214,7 +1439,19 @@ chronicle = "Mode Chronique"
 victory_road = "Victory Road"
 half_1 = "Première mi-temps"
 half_2 = "Seconde mi-temps"
-game = "Inazuma Eleven: Victory Road"
+extra_time = "Prolongations"
+penalties = "Tirs au but"
+watching = "Regarde un match"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "Obtenir Inazuma Eleven Fantasy"
+online = "En ligne contre {1}"
+online_room = "Joue en ligne"
+team = "{1} · Niv. {2}"
+editing_team = "Modifie son équipe"
+scouting = "Recrute des joueurs"
+scouted = "{1} a rejoint l'équipe !"
+chapter = "Chapitre {1}"
+route = "{1} · équipe {2}/{3}"
 
 [config.discord_presence.text.de]
 menus = "In den Menüs"
@@ -1224,7 +1461,19 @@ chronicle = "Chronik-Modus"
 victory_road = "Siegesstraße"
 half_1 = "1. Halbzeit"
 half_2 = "2. Halbzeit"
-game = "Inazuma Eleven: Victory Road"
+extra_time = "Verlängerung"
+penalties = "Elfmeterschießen"
+watching = "Schaut ein Spiel"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "Inazuma Eleven Fantasy laden"
+online = "Online gegen {1}"
+online_room = "Spielt online"
+team = "{1} · Lv. {2}"
+editing_team = "Bearbeitet das Team"
+scouting = "Wirbt Spieler an"
+scouted = "{1} verpflichtet!"
+chapter = "Kapitel {1}"
+route = "{1} · Team {2}/{3}"
 
 [config.discord_presence.text.it]
 menus = "Nei menu"
@@ -1234,7 +1483,19 @@ chronicle = "Modalità Cronache"
 victory_road = "Victory Road"
 half_1 = "Primo tempo"
 half_2 = "Secondo tempo"
-game = "Inazuma Eleven: Victory Road"
+extra_time = "Tempi supplementari"
+penalties = "Rigori"
+watching = "Guarda una partita"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "Scarica Inazuma Eleven Fantasy"
+online = "Online contro {1}"
+online_room = "Gioca online"
+team = "{1} · Liv. {2}"
+editing_team = "Modifica la squadra"
+scouting = "Ingaggia giocatori"
+scouted = "Ha ingaggiato {1}!"
+chapter = "Capitolo {1}"
+route = "{1} · squadra {2}/{3}"
 
 [config.discord_presence.text.pt]
 menus = "Nos menus"
@@ -1244,7 +1505,19 @@ chronicle = "Modo Crônica"
 victory_road = "Victory Road"
 half_1 = "Primeiro tempo"
 half_2 = "Segundo tempo"
-game = "Inazuma Eleven: Victory Road"
+extra_time = "Prorrogação"
+penalties = "Pênaltis"
+watching = "Assistindo a uma partida"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "Baixar Inazuma Eleven Fantasy"
+online = "Online contra {1}"
+online_room = "Jogando online"
+team = "{1} · Nv. {2}"
+editing_team = "Editando o time"
+scouting = "Recrutando jogadores"
+scouted = "Contratou {1}!"
+chapter = "Capítulo {1}"
+route = "{1} · time {2}/{3}"
 
 [config.discord_presence.text.ja]
 menus = "メニュー画面"
@@ -1254,7 +1527,19 @@ chronicle = "クロニクル"
 victory_road = "ヴィクトリーロード"
 half_1 = "前半戦"
 half_2 = "後半戦"
-game = "イナズマイレブン 英雄たちのヴィクトリーロード"
+extra_time = "延長戦"
+penalties = "PK戦"
+watching = "試合観戦中"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "Inazuma Eleven Fantasyをダウンロード"
+online = "{1}とオンライン対戦"
+online_room = "オンラインでプレイ中"
+team = "{1}・Lv.{2}"
+editing_team = "チーム編集中"
+scouting = "選手をスカウト中"
+scouted = "{1}をスカウト！"
+chapter = "第{1}章"
+route = "{1}・チーム {2}/{3}"
 
 [config.discord_presence.text.zh_hans]
 menus = "菜单中"
@@ -1264,7 +1549,19 @@ chronicle = "编年史模式"
 victory_road = "胜利之路"
 half_1 = "上半场"
 half_2 = "下半场"
-game = "闪电十一人 英雄们的胜利之路"
+extra_time = "加时赛"
+penalties = "点球大战"
+watching = "观看比赛中"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "下载 Inazuma Eleven Fantasy"
+online = "在线对战 {1}"
+online_room = "在线游玩中"
+team = "{1}・Lv.{2}"
+editing_team = "编辑队伍中"
+scouting = "招募球员中"
+scouted = "招募了{1}！"
+chapter = "第{1}章"
+route = "{1} · 队伍 {2}/{3}"
 
 [config.discord_presence.text.zh_hant]
 menus = "選單中"
@@ -1274,7 +1571,19 @@ chronicle = "編年史模式"
 victory_road = "勝利之路"
 half_1 = "上半場"
 half_2 = "下半場"
-game = "閃電十一人 英雄們的勝利之路"
+extra_time = "延長賽"
+penalties = "點球大戰"
+watching = "觀看比賽中"
+small_text = "Inazuma Eleven Fantasy {version}"
+download = "下載 Inazuma Eleven Fantasy"
+online = "線上對戰 {1}"
+online_room = "線上遊玩中"
+team = "{1}・Lv.{2}"
+editing_team = "編輯隊伍中"
+scouting = "招募球員中"
+scouted = "招募了{1}！"
+chapter = "第{1}章"
+route = "{1} · 隊伍 {2}/{3}"
 
 [config.colour_picker]
 # The Mods screen's picker of a `colour` settings row (docs/framework/mods-panel.md «Colour rows»); screen px at 1920 x 1080.
@@ -1326,6 +1635,11 @@ max_pages = 5
 [config.shop]
 aura_cards = true
 synergy_conditions = true
+# The framework's own shop mannequins (Features/Shops/Characters/shop_mannequins.toml): the body groups the game has no
+# mannequin of their own for, and the row of the mannequin of each, in the same order. The outfit preview
+# (Patches/shop_menu_buy/160_shop_outfits.lua) tries them before the game's mannequins.
+mannequin_bodies = [10, 14]
+mannequin_rows = ["vrfw_mannequin_smallfemale", "vrfw_mannequin_tallfemale"]
 
 # ---------------------------------------------------------------- file picks
 [config.files]
@@ -1643,6 +1957,10 @@ exe_filter = "*.exe"
 anti_cheat_folders = ["easyanticheat", "epiconlineservices"]
 anti_cheat_marks = ["eossdk", "anticheat"]
 anti_cheat_prefixes = ["eac"]
+# The game's own programs in a game folder: a plan never writes one of VRFW's programs over them, nor copies one of them
+# over another file (the shared copy step's guard, crate::versions::plan::guard), and the patched anti-cheat launcher
+# pick refuses them.
+game_exes = ["nie.exe", "gamebootstrapper.exe"]
 # Top folders of a game folder that hold VRFW's tools, not the game.
 tool_folders = ["vrfw_backups", "vrfw_loader", "vrfw_loader.migrated"]
 # The framework's own programs in a game folder (lower-case name prefixes): never part of a stored build.
@@ -1693,6 +2011,9 @@ selection = "selection.toml"
 # Left beside the launcher's settings by a Vanilla Play through Steam: the restarted launcher plays at once.
 steam_handoff = "steam_handoff"
 version_track = "version_track.txt"
+# The last question the launcher's opening showed for a channel (another version's mods): later openings stay silent on
+# it, Search for update still asks.
+opening_shown = "opening_shown.txt"
 # A copy of localconfig.vdf before the launch option is written.
 localconfig_backup = "localconfig_{account}_{stamp}.vdf"
 # The version identifier's caches, in the engine cache.
@@ -1726,6 +2047,13 @@ min_text_size = 11.0
 background = "Features/Launcher/background.png"
 # The window's title bar and taskbar icon, in the framework's mod folder (the exe keeps its own copy).
 icon = "Features/Launcher/app_icon.png"
+
+# Windows' per-program compatibility settings (crates/vrfw/apps/src/versions/elevation.rs): the key, under HKCU (this
+# user) and HKLM (every user), whose values are exe paths, and the setting «Run this program as an administrator». Play
+# reads them to name the file a player marked; the launcher never changes them.
+[defaults.boot_splash.launcher.compat]
+layers_key = 'Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
+run_as_admin = "RUNASADMIN"
 
 # The Microsoft Visual C++ 2015-2022 x64 runtime the game's mod DLLs import (crates/vrfw/pipeline/src/apps/launcher/vc_runtime.rs).
 # At the launcher's start it counts as present when one registry key under HKLM has `installed_value` = 1 and
@@ -1976,6 +2304,8 @@ rules = "rules"
 data = "data"
 
 [defaults.boot_splash.text.en.launcher]
+download_required = "Download {required}"
+cancel = "Cancel"
 home = "Home"
 gv_steam_short = "Steam's game folder"
 gv_stored_short = "Stored in the library"
@@ -2076,7 +2406,10 @@ applying = "Installing, please wait..."
 finished = "Update installed. Play loads it."
 finished_kept = "Update installed. {kept} files you changed stayed as they are. Play loads it."
 error_offline = "Could not connect. You can still play."
-error_signature = "The update failed its security check and was refused. You can still play."
+error_signature = "The update was downloaded twice and both times it arrived changed: it does not match its signature, so it was not installed. This is usually the connection, a proxy or an antivirus that checks downloads. Try again later or on another network. You can still play."
+error_not_pinned = "The new version is still being published and not all of its files have reached the server yet. Try again in a few minutes. You can still play."
+error_newer_format = "This update needs a newer launcher. Open the Inazuma Fantasy installer to bring it up to date. You can still play."
+error_release_outside = "This version brings a mod your installation does not know yet. Open the Inazuma Fantasy installer to update. You can still play."
 error_key_changed = "This repository's signing key changed since you added it, so it was refused. Add it again only if its author announced a new key."
 error_game_version = "This update is for another game version. Nothing was changed."
 error_loader_version = "This update needs a manual reinstall. Nothing was changed."
@@ -2121,6 +2454,7 @@ play_refused = "The game was not started: {why}"
 play_mods_older = "The game could not be started: update the mods to the launcher's version. Log: {log}"
 game_starting = "Starting the game…"
 game_closed = "The game closed while it was starting (exit code {code}). Look at the logs: {log} and {loader_log}"
+eac_repair = "Repair Easy Anti-Cheat"
 remove_vanilla_loader = "Take the loader out"
 restore_files = "Repair files"
 close_game = "Close and play"
@@ -2319,7 +2653,7 @@ gv_paste_waiting = "Paste it in the console's bottom bar and press Enter. It is 
 gv_download_stalled = "Steam has not started. Paste it in the console and press Enter."
 gv_steam_downloading = "Steam is downloading: {done} of {total}"
 gv_downloading_unknown = "Steam is downloading: {done}"
-gv_no_room = "Steam's download drive has no room for this version."
+gv_no_room = "Steam's download drive has no room for this version. Free up space on that drive and try again."
 gv_redirect_no_library = "Choose the library folder first."
 gv_redirect_busy = "Steam's download folder already has files, so it was not moved. Free up space instead."
 gv_redirect_failed = "Steam's download folder could not be moved. See the launcher log."
@@ -2367,8 +2701,8 @@ launch_option_none = "None"
 remove = "Remove"
 launch_option_removed = "Launch option removed from Steam."
 window_title = "VRFW"
-build_unknown = "Unknown game version ({version}). Downgrade the game to {required} (the Inazuma Fantasy installer does it for you).\n\nLog: {log}"
-build_unknown_no_version = "Unknown game version. Downgrade the game to {required} (the Inazuma Fantasy installer does it for you).\n\nLog: {log}"
+build_unknown = "Your game is on version {version} and the mods only work with {required}. Open the game with VRFWLauncher.exe: it can download {required} and use it to play with mods (your Steam game does not change).\n\nLog: {log}"
+build_unknown_no_version = "Your game is on a version the mods do not work with: they only work with {required}. Open the game with VRFWLauncher.exe: it can download {required} and use it to play with mods (your Steam game does not change).\n\nLog: {log}"
 framework_off = "The framework mod VRFW is not loaded ({why}). The game cannot run without it: open the Inazuma Fantasy launcher and press Search for update, which restores it.\n\nLog: {log}"
 build_modified = "Modified {required} executable. Restore it with Steam's «Verify integrity of game files».\n\nLog: {log}"
 data_folder_failed = "VRFW could not prepare its data folder, so the game will close. Your data was left as it was.\n\n{why}"
@@ -2563,6 +2897,8 @@ rules = "reglas"
 data = "datos"
 
 [defaults.boot_splash.text.es.launcher]
+download_required = "Descargar {required}"
+cancel = "Cancelar"
 home = "Inicio"
 gv_steam_short = "Carpeta del juego de Steam"
 gv_stored_short = "Guardada en la biblioteca"
@@ -2663,7 +2999,10 @@ applying = "Instalando, espera..."
 finished = "Actualización instalada. Jugar la carga."
 finished_kept = "Actualización instalada. {kept} archivos que cambiaste se quedaron como estaban. Jugar la carga."
 error_offline = "No se pudo conectar. Puedes jugar igualmente."
-error_signature = "La actualización no pasó la comprobación de seguridad y se rechazó. Puedes jugar igualmente."
+error_signature = "La actualización se descargó dos veces y las dos llegó cambiada: no coincide con su firma, así que no se instaló. Suele ser la conexión, un proxy o un antivirus que revisa las descargas. Prueba más tarde o con otra red. Puedes jugar igualmente."
+error_not_pinned = "La nueva versión aún se está publicando y no todos sus archivos han llegado al servidor. Prueba dentro de unos minutos. Puedes jugar igualmente."
+error_newer_format = "Esta actualización necesita un launcher más nuevo. Abre el instalador de Inazuma Fantasy para ponerlo al día. Puedes jugar igualmente."
+error_release_outside = "Esta versión trae un mod que tu instalación todavía no conoce. Abre el instalador de Inazuma Fantasy para actualizar. Puedes jugar igualmente."
 error_key_changed = "La clave de firma de este repositorio cambió desde que lo añadiste, así que se rechazó. Vuelve a añadirlo solo si su autor anunció una clave nueva."
 error_game_version = "Esta actualización es para otra versión del juego. No se ha cambiado nada."
 error_loader_version = "Esta actualización necesita reinstalar a mano. No se ha cambiado nada."
@@ -2708,6 +3047,7 @@ play_refused = "El juego no se ha iniciado: {why}"
 play_mods_older = "El juego no pudo iniciarse: actualiza los mods a la versión del launcher. Registro: {log}"
 game_starting = "Iniciando el juego…"
 game_closed = "El juego se cerró al iniciar (código de salida {code}). Mira los registros: {log} y {loader_log}"
+eac_repair = "Reparar Easy Anti-Cheat"
 remove_vanilla_loader = "Quitar el loader"
 restore_files = "Reparar archivos"
 close_game = "Cerrar y jugar"
@@ -2906,7 +3246,7 @@ gv_paste_waiting = "Pégalo en la barra de abajo de la consola y pulsa Intro. Ya
 gv_download_stalled = "Steam no ha empezado. Pégalo en la consola y pulsa Intro."
 gv_steam_downloading = "Steam descarga: {done} de {total}"
 gv_downloading_unknown = "Steam descarga: {done}"
-gv_no_room = "La unidad de descargas de Steam no tiene sitio para esta versión."
+gv_no_room = "La unidad de descargas de Steam no tiene sitio para esta versión. Libera espacio en esa unidad y vuelve a intentarlo."
 gv_redirect_no_library = "Elige primero la carpeta de la biblioteca."
 gv_redirect_busy = "La carpeta de descargas de Steam ya tiene archivos, así que no se ha movido. Libera espacio."
 gv_redirect_failed = "No se pudo mover la carpeta de descargas de Steam. Mira el registro del launcher."
@@ -2954,8 +3294,8 @@ launch_option_none = "Ninguna"
 remove = "Quitar"
 launch_option_removed = "Opción de arranque quitada de Steam."
 window_title = "VRFW"
-build_unknown = "Versión del juego desconocida ({version}). Baja el juego a la {required} (el instalador de Inazuma Fantasy lo hace por ti).\n\nLog: {log}"
-build_unknown_no_version = "Versión del juego desconocida. Baja el juego a la {required} (el instalador de Inazuma Fantasy lo hace por ti).\n\nLog: {log}"
+build_unknown = "Tu juego está en la versión {version} y los mods solo funcionan con la {required}. Abre el juego con VRFWLauncher.exe: puede descargar la {required} y usarla para jugar con mods (no cambia tu juego de Steam).\n\nLog: {log}"
+build_unknown_no_version = "Tu juego está en una versión con la que los mods no funcionan: solo funcionan con la {required}. Abre el juego con VRFWLauncher.exe: puede descargar la {required} y usarla para jugar con mods (no cambia tu juego de Steam).\n\nLog: {log}"
 framework_off = "El mod del framework VRFW no se carga ({why}). El juego no puede ir sin él: abre el launcher de Inazuma Fantasy y pulsa Buscar actualización, que lo restaura.\n\nLog: {log}"
 build_modified = "Ejecutable de la {required} modificado. Restáuralo con «Verificar la integridad de los archivos del juego» de Steam.\n\nLog: {log}"
 data_folder_failed = "VRFW no pudo preparar su carpeta de datos, así que el juego se cerrará. Tus datos quedan como estaban.\n\n{why}"
@@ -3150,6 +3490,8 @@ rules = "règles"
 data = "données"
 
 [defaults.boot_splash.text.fr.launcher]
+download_required = "Télécharger la {required}"
+cancel = "Annuler"
 home = "Accueil"
 clear_cache = "Vider le cache"
 clear_cache_yes = "Vider"
@@ -3206,7 +3548,10 @@ applying = "Installation, veuillez patienter..."
 finished = "Mise à jour installée. Jouer la charge."
 finished_kept = "Mise à jour installée. {kept} fichiers que tu as modifiés sont restés tels quels. Jouer la charge."
 error_offline = "Connexion impossible. Vous pouvez quand même jouer."
-error_signature = "La mise à jour a échoué au contrôle de sécurité et a été refusée. Vous pouvez quand même jouer."
+error_signature = "La mise à jour a été téléchargée deux fois et elle est arrivée modifiée les deux fois : elle ne correspond pas à sa signature, elle n'a donc pas été installée. C'est souvent la connexion, un proxy ou un antivirus qui contrôle les téléchargements. Réessaie plus tard ou sur un autre réseau. Tu peux quand même jouer."
+error_not_pinned = "La nouvelle version est encore en cours de publication et tous ses fichiers ne sont pas encore sur le serveur. Réessaie dans quelques minutes. Tu peux quand même jouer."
+error_newer_format = "Cette mise à jour a besoin d'un lanceur plus récent. Ouvre l'installateur d'Inazuma Fantasy pour le mettre à jour. Tu peux quand même jouer."
+error_release_outside = "Cette version apporte un mod que ton installation ne connaît pas encore. Ouvre l'installateur d'Inazuma Fantasy pour mettre à jour. Tu peux quand même jouer."
 error_key_changed = "La clé de signature de ce dépôt a changé depuis que vous l'avez ajouté : il a été refusé. Ajoutez-le de nouveau seulement si son auteur a annoncé une nouvelle clé."
 error_game_version = "Cette mise à jour concerne une autre version du jeu. Rien n'a changé."
 error_loader_version = "Cette mise à jour demande une réinstallation manuelle. Rien n'a changé."
@@ -3244,6 +3589,7 @@ play_refused = "Le jeu n'a pas été lancé : {why}"
 play_mods_older = "Le jeu n'a pas pu démarrer : mets les mods à jour à la version du lanceur. Journal : {log}"
 game_starting = "Lancement du jeu…"
 game_closed = "Le jeu s'est fermé au démarrage (code de sortie {code}). Consulte les journaux : {log} et {loader_log}"
+eac_repair = "Réparer Easy Anti-Cheat"
 remove_vanilla_loader = "Retirer le chargeur"
 restore_files = "Réparer les fichiers"
 close_game = "Fermer et jouer"
@@ -3495,7 +3841,7 @@ gv_paste_waiting = "Colle-la dans la barre du bas de la console et appuie sur En
 gv_download_stalled = "Steam n'a pas démarré. Colle-la dans la console et appuie sur Entrée."
 gv_steam_downloading = "Steam télécharge : {done} sur {total}"
 gv_downloading_unknown = "Steam télécharge : {done}"
-gv_no_room = "Le disque de téléchargement de Steam n'a pas la place pour cette version."
+gv_no_room = "Le disque de téléchargement de Steam n'a pas la place pour cette version. Libère de la place sur ce disque et réessaie."
 gv_redirect_no_library = "Choisis d'abord le dossier de la bibliothèque."
 gv_redirect_busy = "Le dossier de téléchargement de Steam contient déjà des fichiers, il n'a pas été déplacé. Libère de l'espace."
 gv_redirect_failed = "Le dossier de téléchargement de Steam n'a pas pu être déplacé. Vois le journal du launcher."
@@ -3541,8 +3887,8 @@ launch_option_none = "Aucune"
 remove = "Retirer"
 launch_option_removed = "Option de lancement retirée de Steam."
 window_title = "VRFW"
-build_unknown = "Version du jeu inconnue ({version}). Rétrogradez le jeu en {required} (l'installateur d'Inazuma Fantasy le fait pour vous).\n\nLog : {log}"
-build_unknown_no_version = "Version du jeu inconnue. Rétrogradez le jeu en {required} (l'installateur d'Inazuma Fantasy le fait pour vous).\n\nLog : {log}"
+build_unknown = "Ton jeu est en version {version} et les mods ne marchent qu'avec la {required}. Ouvre le jeu avec VRFWLauncher.exe : il peut télécharger la {required} et l'utiliser pour jouer avec des mods (ton jeu Steam ne change pas).\n\nLog : {log}"
+build_unknown_no_version = "Ton jeu est dans une version où les mods ne marchent pas : ils ne marchent qu'avec la {required}. Ouvre le jeu avec VRFWLauncher.exe : il peut télécharger la {required} et l'utiliser pour jouer avec des mods (ton jeu Steam ne change pas).\n\nLog : {log}"
 framework_off = "Le mod du framework VRFW n'est pas chargé ({why}). Le jeu ne peut pas fonctionner sans lui : ouvre le launcher d'Inazuma Fantasy et appuie sur Chercher une mise à jour, qui le restaure.\n\nLog : {log}"
 build_modified = "Exécutable {required} modifié. Restaurez-le avec « Vérifier l'intégrité des fichiers du jeu » de Steam.\n\nLog : {log}"
 data_folder_failed = "VRFW n'a pas pu préparer son dossier de données, le jeu va donc se fermer. Vos données n'ont pas été modifiées.\n\n{why}"
@@ -3737,6 +4083,8 @@ rules = "Regeln"
 data = "Daten"
 
 [defaults.boot_splash.text.de.launcher]
+download_required = "{required} herunterladen"
+cancel = "Abbrechen"
 home = "Start"
 clear_cache = "Cache leeren"
 clear_cache_yes = "Leeren"
@@ -3793,7 +4141,10 @@ applying = "Wird installiert, bitte warten..."
 finished = "Update installiert. Spielen lädt es."
 finished_kept = "Update installiert. {kept} von dir geänderte Dateien blieben unverändert. Spielen lädt es."
 error_offline = "Keine Verbindung möglich. Du kannst trotzdem spielen."
-error_signature = "Das Update hat die Sicherheitsprüfung nicht bestanden. Du kannst trotzdem spielen."
+error_signature = "Das Update wurde zweimal heruntergeladen und kam beide Male verändert an: Es passt nicht zu seiner Signatur und wurde daher nicht installiert. Meist liegt das an der Verbindung, einem Proxy oder einem Virenscanner, der Downloads prüft. Versuche es später oder in einem anderen Netz erneut. Du kannst trotzdem spielen."
+error_not_pinned = "Die neue Version wird gerade veröffentlicht und noch nicht alle Dateien sind auf dem Server. Versuche es in ein paar Minuten erneut. Du kannst trotzdem spielen."
+error_newer_format = "Dieses Update braucht einen neueren Launcher. Öffne den Inazuma-Fantasy-Installer, um ihn zu aktualisieren. Du kannst trotzdem spielen."
+error_release_outside = "Diese Version bringt einen Mod mit, den deine Installation noch nicht kennt. Öffne den Inazuma-Fantasy-Installer zum Aktualisieren. Du kannst trotzdem spielen."
 error_key_changed = "Der Signaturschlüssel dieses Repositorys hat sich seit dem Hinzufügen geändert, daher wurde es abgelehnt. Füge es nur erneut hinzu, wenn sein Autor einen neuen Schlüssel angekündigt hat."
 error_game_version = "Dieses Update ist für eine andere Spielversion. Nichts wurde geändert."
 error_loader_version = "Dieses Update erfordert eine manuelle Neuinstallation. Nichts wurde geändert."
@@ -3831,6 +4182,7 @@ play_refused = "Das Spiel wurde nicht gestartet: {why}"
 play_mods_older = "Das Spiel konnte nicht gestartet werden: aktualisiere die Mods auf die Version des Launchers. Protokoll: {log}"
 game_starting = "Das Spiel wird gestartet…"
 game_closed = "Das Spiel hat sich beim Start geschlossen (Exitcode {code}). Sieh in die Protokolle: {log} und {loader_log}"
+eac_repair = "Easy Anti-Cheat reparieren"
 remove_vanilla_loader = "Loader entfernen"
 restore_files = "Dateien reparieren"
 close_game = "Schließen und spielen"
@@ -4082,7 +4434,7 @@ gv_paste_waiting = "Füge ihn in die untere Leiste der Konsole ein und drücke E
 gv_download_stalled = "Steam hat nicht gestartet. Füge ihn in die Konsole ein und drücke Eingabe."
 gv_steam_downloading = "Steam lädt herunter: {done} von {total}"
 gv_downloading_unknown = "Steam lädt herunter: {done}"
-gv_no_room = "Auf Steams Download-Laufwerk ist kein Platz für diese Version."
+gv_no_room = "Auf Steams Download-Laufwerk ist kein Platz für diese Version. Mach auf diesem Laufwerk Platz frei und versuche es erneut."
 gv_redirect_no_library = "Wähle zuerst den Bibliotheksordner."
 gv_redirect_busy = "Steams Download-Ordner enthält schon Dateien und wurde nicht verschoben. Schaffe Platz."
 gv_redirect_failed = "Steams Download-Ordner konnte nicht verschoben werden. Siehe Launcher-Log."
@@ -4128,8 +4480,8 @@ launch_option_none = "Keine"
 remove = "Entfernen"
 launch_option_removed = "Startoption aus Steam entfernt."
 window_title = "VRFW"
-build_unknown = "Unbekannte Spielversion ({version}). Setze das Spiel auf {required} zurück (der Inazuma-Fantasy-Installer erledigt das für dich).\n\nLog: {log}"
-build_unknown_no_version = "Unbekannte Spielversion. Setze das Spiel auf {required} zurück (der Inazuma-Fantasy-Installer erledigt das für dich).\n\nLog: {log}"
+build_unknown = "Dein Spiel hat Version {version}, die Mods laufen nur mit {required}. Öffne das Spiel mit VRFWLauncher.exe: Er kann {required} herunterladen und damit mit Mods spielen (dein Steam-Spiel bleibt, wie es ist).\n\nLog: {log}"
+build_unknown_no_version = "Dein Spiel hat eine Version, mit der die Mods nicht laufen: Sie laufen nur mit {required}. Öffne das Spiel mit VRFWLauncher.exe: Er kann {required} herunterladen und damit mit Mods spielen (dein Steam-Spiel bleibt, wie es ist).\n\nLog: {log}"
 framework_off = "Der Framework-Mod VRFW wird nicht geladen ({why}). Ohne ihn läuft das Spiel nicht: Öffne den Inazuma-Fantasy-Launcher und drücke auf Nach Update suchen, das stellt ihn wieder her.\n\nLog: {log}"
 build_modified = "Veränderte {required}-Exe-Datei. Stelle sie mit Steams „Dateien auf Fehler überprüfen“ wieder her.\n\nLog: {log}"
 data_folder_failed = "VRFW konnte seinen Datenordner nicht vorbereiten, daher wird das Spiel geschlossen. Deine Daten bleiben unverändert.\n\n{why}"
@@ -4324,6 +4676,8 @@ rules = "regole"
 data = "dati"
 
 [defaults.boot_splash.text.it.launcher]
+download_required = "Scarica la {required}"
+cancel = "Annulla"
 home = "Home"
 clear_cache = "Svuota cache"
 clear_cache_yes = "Svuota"
@@ -4380,7 +4734,10 @@ applying = "Installazione, attendi..."
 finished = "Aggiornamento installato. Gioca lo carica."
 finished_kept = "Aggiornamento installato. {kept} file che hai modificato sono rimasti com'erano. Gioca lo carica."
 error_offline = "Connessione non riuscita. Puoi giocare comunque."
-error_signature = "L'aggiornamento non ha superato il controllo di sicurezza ed è stato rifiutato. Puoi giocare comunque."
+error_signature = "L'aggiornamento è stato scaricato due volte ed è arrivato modificato entrambe le volte: non corrisponde alla sua firma, quindi non è stato installato. Di solito è la connessione, un proxy o un antivirus che controlla i download. Riprova più tardi o con un'altra rete. Puoi giocare comunque."
+error_not_pinned = "La nuova versione è ancora in pubblicazione e non tutti i suoi file sono già sul server. Riprova tra qualche minuto. Puoi giocare comunque."
+error_newer_format = "Questo aggiornamento richiede un launcher più recente. Apri l'installer di Inazuma Fantasy per aggiornarlo. Puoi giocare comunque."
+error_release_outside = "Questa versione porta una mod che la tua installazione non conosce ancora. Apri l'installer di Inazuma Fantasy per aggiornare. Puoi giocare comunque."
 error_key_changed = "La chiave di firma di questo repository è cambiata da quando l'hai aggiunto, quindi è stato rifiutato. Aggiungilo di nuovo solo se il suo autore ha annunciato una nuova chiave."
 error_game_version = "Questo aggiornamento è per un'altra versione del gioco. Nulla è cambiato."
 error_loader_version = "Questo aggiornamento richiede una reinstallazione manuale. Nulla è cambiato."
@@ -4418,6 +4775,7 @@ play_refused = "Il gioco non è stato avviato: {why}"
 play_mods_older = "Il gioco non è stato avviato: aggiorna le mod alla versione del launcher. Registro: {log}"
 game_starting = "Avvio del gioco…"
 game_closed = "Il gioco si è chiuso all'avvio (codice di uscita {code}). Guarda i registri: {log} e {loader_log}"
+eac_repair = "Ripara Easy Anti-Cheat"
 remove_vanilla_loader = "Togli il loader"
 restore_files = "Ripara file"
 close_game = "Chiudi e gioca"
@@ -4669,7 +5027,7 @@ gv_paste_waiting = "Incollalo nella barra in basso della console e premi Invio. 
 gv_download_stalled = "Steam non è partito. Incollalo nella console e premi Invio."
 gv_steam_downloading = "Steam sta scaricando: {done} di {total}"
 gv_downloading_unknown = "Steam sta scaricando: {done}"
-gv_no_room = "Il disco di download di Steam non ha spazio per questa versione."
+gv_no_room = "Il disco di download di Steam non ha spazio per questa versione. Libera spazio su quel disco e riprova."
 gv_redirect_no_library = "Scegli prima la cartella della libreria."
 gv_redirect_busy = "La cartella di download di Steam ha già file, quindi non è stata spostata. Libera spazio."
 gv_redirect_failed = "Impossibile spostare la cartella di download di Steam. Vedi il log del launcher."
@@ -4715,8 +5073,8 @@ launch_option_none = "Nessuna"
 remove = "Rimuovi"
 launch_option_removed = "Opzione di avvio rimossa da Steam."
 window_title = "VRFW"
-build_unknown = "Versione del gioco sconosciuta ({version}). Riporta il gioco alla {required} (l'installer di Inazuma Fantasy lo fa per te).\n\nLog: {log}"
-build_unknown_no_version = "Versione del gioco sconosciuta. Riporta il gioco alla {required} (l'installer di Inazuma Fantasy lo fa per te).\n\nLog: {log}"
+build_unknown = "Il tuo gioco è alla versione {version} e le mod funzionano solo con la {required}. Apri il gioco con VRFWLauncher.exe: può scaricare la {required} e usarla per giocare con le mod (il tuo gioco di Steam non cambia).\n\nLog: {log}"
+build_unknown_no_version = "Il tuo gioco è a una versione con cui le mod non funzionano: funzionano solo con la {required}. Apri il gioco con VRFWLauncher.exe: può scaricare la {required} e usarla per giocare con le mod (il tuo gioco di Steam non cambia).\n\nLog: {log}"
 framework_off = "La mod del framework VRFW non viene caricata ({why}). Il gioco non può funzionare senza: apri il launcher di Inazuma Fantasy e premi Cerca aggiornamento, che la ripristina.\n\nLog: {log}"
 build_modified = "Eseguibile {required} modificato. Ripristinalo con «Verifica integrità dei file di gioco» di Steam.\n\nLog: {log}"
 data_folder_failed = "VRFW non è riuscito a preparare la sua cartella dei dati, quindi il gioco verrà chiuso. I tuoi dati sono rimasti come erano.\n\n{why}"
@@ -4911,6 +5269,8 @@ rules = "regras"
 data = "dados"
 
 [defaults.boot_splash.text.pt.launcher]
+download_required = "Baixar a {required}"
+cancel = "Cancelar"
 home = "Início"
 clear_cache = "Limpar cache"
 clear_cache_yes = "Limpar"
@@ -4967,7 +5327,10 @@ applying = "Instalando, aguarde..."
 finished = "Atualização instalada. Jogar a carrega."
 finished_kept = "Atualização instalada. {kept} arquivos que você alterou permaneceram como estavam. Jogar a carrega."
 error_offline = "Não foi possível conectar. Você ainda pode jogar."
-error_signature = "A atualização falhou na verificação de segurança e foi recusada. Você ainda pode jogar."
+error_signature = "A atualização foi baixada duas vezes e chegou alterada nas duas: não corresponde à sua assinatura, então não foi instalada. Normalmente é a conexão, um proxy ou um antivírus que verifica os downloads. Tente mais tarde ou em outra rede. Você pode jogar mesmo assim."
+error_not_pinned = "A nova versão ainda está sendo publicada e nem todos os arquivos chegaram ao servidor. Tente de novo em alguns minutos. Você pode jogar mesmo assim."
+error_newer_format = "Esta atualização precisa de um launcher mais novo. Abra o instalador do Inazuma Fantasy para atualizá-lo. Você pode jogar mesmo assim."
+error_release_outside = "Esta versão traz um mod que a sua instalação ainda não conhece. Abra o instalador do Inazuma Fantasy para atualizar. Você pode jogar mesmo assim."
 error_key_changed = "A chave de assinatura deste repositório mudou desde que você o adicionou, então ele foi recusado. Adicione-o de novo só se o autor anunciou uma chave nova."
 error_game_version = "Esta atualização é para outra versão do jogo. Nada foi alterado."
 error_loader_version = "Esta atualização exige reinstalação manual. Nada foi alterado."
@@ -5005,6 +5368,7 @@ play_refused = "O jogo não foi iniciado: {why}"
 play_mods_older = "O jogo não pôde ser iniciado: atualiza os mods para a versão do launcher. Registo: {log}"
 game_starting = "A iniciar o jogo…"
 game_closed = "O jogo fechou ao iniciar (código de saída {code}). Vê os registos: {log} e {loader_log}"
+eac_repair = "Reparar Easy Anti-Cheat"
 remove_vanilla_loader = "Retirar o loader"
 restore_files = "Reparar arquivos"
 close_game = "Fechar e jogar"
@@ -5256,7 +5620,7 @@ gv_paste_waiting = "Cole na barra inferior do console e aperte Enter. Já está 
 gv_download_stalled = "A Steam não começou. Cole no console e aperte Enter."
 gv_steam_downloading = "A Steam está baixando: {done} de {total}"
 gv_downloading_unknown = "A Steam está baixando: {done}"
-gv_no_room = "O drive de downloads da Steam não tem espaço para esta versão."
+gv_no_room = "O drive de downloads da Steam não tem espaço para esta versão. Libere espaço nessa unidade e tente de novo."
 gv_redirect_no_library = "Escolha primeiro a pasta da biblioteca."
 gv_redirect_busy = "A pasta de downloads da Steam já tem arquivos, então não foi movida. Libere espaço."
 gv_redirect_failed = "Não foi possível mover a pasta de downloads da Steam. Veja o log do launcher."
@@ -5302,8 +5666,8 @@ launch_option_none = "Nenhuma"
 remove = "Remover"
 launch_option_removed = "Opção de arranque removida do Steam."
 window_title = "VRFW"
-build_unknown = "Versão do jogo desconhecida ({version}). Volte o jogo para a {required} (o instalador do Inazuma Fantasy faz isso por você).\n\nLog: {log}"
-build_unknown_no_version = "Versão do jogo desconhecida. Volte o jogo para a {required} (o instalador do Inazuma Fantasy faz isso por você).\n\nLog: {log}"
+build_unknown = "Seu jogo está na versão {version} e os mods só funcionam com a {required}. Abra o jogo com o VRFWLauncher.exe: ele pode baixar a {required} e usá-la para jogar com mods (seu jogo da Steam não muda).\n\nLog: {log}"
+build_unknown_no_version = "Seu jogo está numa versão com a qual os mods não funcionam: eles só funcionam com a {required}. Abra o jogo com o VRFWLauncher.exe: ele pode baixar a {required} e usá-la para jogar com mods (seu jogo da Steam não muda).\n\nLog: {log}"
 framework_off = "O mod do framework VRFW não foi carregado ({why}). O jogo não funciona sem ele: abra o launcher do Inazuma Fantasy e prima Procurar atualização, que o restaura.\n\nLog: {log}"
 build_modified = "Executável da {required} modificado. Restaure-o com «Verificar integridade dos arquivos» da Steam.\n\nLog: {log}"
 data_folder_failed = "O VRFW não conseguiu preparar a sua pasta de dados, por isso o jogo será fechado. Os seus dados ficaram como estavam.\n\n{why}"
@@ -5498,6 +5862,8 @@ rules = "ルール"
 data = "データ"
 
 [defaults.boot_splash.text.ja.launcher]
+download_required = "{required} をダウンロード"
+cancel = "キャンセル"
 home = "ホーム"
 clear_cache = "キャッシュを削除"
 clear_cache_yes = "削除"
@@ -5554,7 +5920,10 @@ applying = "インストール中です。お待ちください..."
 finished = "アップデートをインストールしました。プレイすると反映されます。"
 finished_kept = "アップデートをインストールしました。変更したファイル{kept}個はそのまま残りました。プレイすると反映されます。"
 error_offline = "接続できませんでした。このままプレイできます。"
-error_signature = "セキュリティ確認に失敗したため拒否しました。このままプレイできます。"
+error_signature = "アップデートを2回ダウンロードしましたが、2回とも内容が変わって届きました。署名と一致しないため、インストールしませんでした。多くの場合、回線、プロキシ、またはダウンロードを検査するウイルス対策ソフトが原因です。時間をおくか、別のネットワークで試してください。このままでも遊べます。"
+error_not_pinned = "新しいバージョンはまだ公開中で、すべてのファイルがサーバーに届いていません。数分後にもう一度試してください。このままでも遊べます。"
+error_newer_format = "このアップデートには新しいランチャーが必要です。Inazuma Fantasy のインストーラーを開いて最新にしてください。このままでも遊べます。"
+error_release_outside = "このバージョンには、お使いのインストールがまだ知らない MOD が含まれています。Inazuma Fantasy のインストーラーを開いて更新してください。このままでも遊べます。"
 error_key_changed = "追加した後にこのリポジトリの署名キーが変わったため、拒否しました。作者が新しいキーを告知した場合だけ、もう一度追加してください。"
 error_game_version = "別のゲームバージョン用のアップデートです。何も変更していません。"
 error_loader_version = "手動での再インストールが必要です。何も変更していません。"
@@ -5592,6 +5961,7 @@ play_refused = "ゲームを開始できませんでした：{why}"
 play_mods_older = "ゲームを開始できませんでした：MOD をランチャーのバージョンに更新してください。ログ：{log}"
 game_starting = "ゲームを起動しています…"
 game_closed = "ゲームが起動中に終了しました（終了コード {code}）。ログを確認してください：{log} と {loader_log}"
+eac_repair = "Easy Anti-Cheat を修復"
 remove_vanilla_loader = "ローダーを取り除く"
 restore_files = "ファイルを修復"
 close_game = "閉じてプレイ"
@@ -5843,7 +6213,7 @@ gv_paste_waiting = "コンソール下部のバーに貼り付けてEnterを押�
 gv_download_stalled = "Steamが開始していません。コンソールに貼り付けてEnterを押してください。"
 gv_steam_downloading = "Steamがダウンロード中：{done} / {total}"
 gv_downloading_unknown = "Steamがダウンロード中：{done}"
-gv_no_room = "Steamのダウンロード先ドライブに、このバージョンの空きがありません。"
+gv_no_room = "Steamのダウンロード先ドライブに、このバージョンの空きがありません。 そのドライブの空き容量を増やして、もう一度試してください。"
 gv_redirect_no_library = "先にライブラリフォルダを選んでください。"
 gv_redirect_busy = "Steamのダウンロードフォルダにファイルがあるため移動しませんでした。空きを作ってください。"
 gv_redirect_failed = "Steamのダウンロードフォルダを移動できません。ランチャーのログを見てください。"
@@ -5889,8 +6259,8 @@ launch_option_none = "なし"
 remove = "削除"
 launch_option_removed = "起動オプションを Steam から削除しました。"
 window_title = "VRFW"
-build_unknown = "不明なゲームバージョンです（{version}）。ゲームを{required}にダウングレードしてください（Inazuma Fantasyのインストーラーが代わりに行います）。\n\nログ：{log}"
-build_unknown_no_version = "不明なゲームバージョンです。ゲームを{required}にダウングレードしてください（Inazuma Fantasyのインストーラーが代わりに行います）。\n\nログ：{log}"
+build_unknown = "お使いのゲームはバージョン {version} ですが、MOD は {required} でしか動きません。VRFWLauncher.exe でゲームを開いてください。{required} をダウンロードして、MOD で遊ぶのに使えます（Steam のゲームは変わりません）。\n\nログ: {log}"
+build_unknown_no_version = "お使いのゲームは MOD が動かないバージョンです。MOD は {required} でしか動きません。VRFWLauncher.exe でゲームを開いてください。{required} をダウンロードして、MOD で遊ぶのに使えます（Steam のゲームは変わりません）。\n\nログ: {log}"
 framework_off = "フレームワークMOD「VRFW」が読み込まれていません（{why}）。これがないとゲームは動きません。Inazuma Fantasyのランチャーを開き、「アップデートを確認」を押すと復元されます。\n\nログ：{log}"
 build_modified = "改変された{required}の実行ファイルです。Steamの「ゲームファイルの整合性を確認」で元に戻してください。\n\nログ：{log}"
 data_folder_failed = "VRFWはデータフォルダーを準備できなかったため、ゲームを終了します。データは元のままです。\n\n{why}"
@@ -6085,6 +6455,8 @@ rules = "规则"
 data = "数据"
 
 [defaults.boot_splash.text.zh_hans.launcher]
+download_required = "下载 {required}"
+cancel = "取消"
 home = "主页"
 clear_cache = "清除缓存"
 clear_cache_yes = "清除"
@@ -6141,7 +6513,10 @@ applying = "正在安装,请稍候..."
 finished = "更新已安装。开始游戏时会加载。"
 finished_kept = "更新已安装。你改过的 {kept} 个文件保持原样。开始游戏时会加载。"
 error_offline = "无法连接。你仍可以开始游戏。"
-error_signature = "更新未通过安全检查,已被拒绝。你仍可以开始游戏。"
+error_signature = "更新下载了两次，两次收到的内容都被改动过：与签名不符，因此没有安装。通常是网络连接、代理或检查下载的杀毒软件造成的。请稍后再试或换一个网络。你仍然可以游戏。"
+error_not_pinned = "新版本仍在发布中，并非所有文件都已到达服务器。请几分钟后再试。你仍然可以游戏。"
+error_newer_format = "此更新需要更新版本的启动器。请打开 Inazuma Fantasy 安装程序进行更新。你仍然可以游戏。"
+error_release_outside = "此版本带有你的安装尚不认识的模组。请打开 Inazuma Fantasy 安装程序进行更新。你仍然可以游戏。"
 error_key_changed = "自你添加以来,此仓库的签名密钥已更改,因此被拒绝。只有作者公布了新密钥时才重新添加。"
 error_game_version = "此更新适用于其他游戏版本。未做任何更改。"
 error_loader_version = "此更新需要手动重新安装。未做任何更改。"
@@ -6179,6 +6554,7 @@ play_refused = "游戏未启动：{why}"
 play_mods_older = "游戏无法启动：请将模组更新到启动器的版本。日志：{log}"
 game_starting = "正在启动游戏…"
 game_closed = "游戏在启动时关闭（退出代码 {code}）。请查看日志：{log} 和 {loader_log}"
+eac_repair = "修复 Easy Anti-Cheat"
 remove_vanilla_loader = "移出加载器"
 restore_files = "修复文件"
 close_game = "关闭并开始游戏"
@@ -6430,7 +6806,7 @@ gv_paste_waiting = "粘贴到控制台底部输入栏并按回车。已复制。
 gv_download_stalled = "Steam 未开始。请粘贴到控制台并按回车。"
 gv_steam_downloading = "Steam 正在下载：{done} / {total}"
 gv_downloading_unknown = "Steam 正在下载：{done}"
-gv_no_room = "Steam 的下载驱动器没有足够空间存放此版本。"
+gv_no_room = "Steam 的下载驱动器没有足够空间存放此版本。请在该磁盘上腾出空间后再试一次。"
 gv_redirect_no_library = "请先选择库文件夹。"
 gv_redirect_busy = "Steam 下载文件夹已有文件，因此未移动。请腾出空间。"
 gv_redirect_failed = "无法移动 Steam 下载文件夹。请查看启动器日志。"
@@ -6476,8 +6852,8 @@ launch_option_none = "无"
 remove = "移除"
 launch_option_removed = "已从 Steam 移除启动选项。"
 window_title = "VRFW"
-build_unknown = "未知的游戏版本（{version}）。请将游戏降级到 {required}（Inazuma Fantasy 安装程序会替你完成）。\n\n日志：{log}"
-build_unknown_no_version = "未知的游戏版本。请将游戏降级到 {required}（Inazuma Fantasy 安装程序会替你完成）。\n\n日志：{log}"
+build_unknown = "你的游戏是 {version} 版本，而模组只能在 {required} 上运行。请用 VRFWLauncher.exe 打开游戏：它可以下载 {required}，用它来玩模组（不会改变你的 Steam 游戏）。\n\n日志：{log}"
+build_unknown_no_version = "你的游戏版本无法运行模组：模组只能在 {required} 上运行。请用 VRFWLauncher.exe 打开游戏：它可以下载 {required}，用它来玩模组（不会改变你的 Steam 游戏）。\n\n日志：{log}"
 framework_off = "框架MOD VRFW 未加载（{why}）。没有它游戏无法运行：请打开 Inazuma Fantasy 启动器并按检查更新，即可恢复。\n\n日志：{log}"
 build_modified = "{required} 可执行文件已被修改。请用 Steam 的“验证游戏文件的完整性”恢复它。\n\n日志：{log}"
 data_folder_failed = "VRFW 无法准备其数据文件夹，因此游戏将关闭。你的数据保持原样。\n\n{why}"
@@ -6672,6 +7048,8 @@ rules = "規則"
 data = "資料"
 
 [defaults.boot_splash.text.zh_hant.launcher]
+download_required = "下載 {required}"
+cancel = "取消"
 home = "主頁"
 clear_cache = "清除快取"
 clear_cache_yes = "清除"
@@ -6728,7 +7106,10 @@ applying = "正在安裝,請稍候..."
 finished = "更新已安裝。開始遊戲時會載入。"
 finished_kept = "更新已安裝。你改過的 {kept} 個檔案保持原樣。開始遊戲時會載入。"
 error_offline = "無法連線。你仍可以開始遊戲。"
-error_signature = "更新未通過安全檢查,已被拒絕。你仍可以開始遊戲。"
+error_signature = "更新下載了兩次，兩次收到的內容都被改動過：與簽章不符，因此沒有安裝。通常是網路連線、代理伺服器或檢查下載的防毒軟體造成的。請稍後再試或換一個網路。你仍然可以遊戲。"
+error_not_pinned = "新版本仍在發布中，並非所有檔案都已到達伺服器。請幾分鐘後再試。你仍然可以遊戲。"
+error_newer_format = "此更新需要較新版本的啟動器。請開啟 Inazuma Fantasy 安裝程式進行更新。你仍然可以遊戲。"
+error_release_outside = "此版本帶有你的安裝尚不認識的模組。請開啟 Inazuma Fantasy 安裝程式進行更新。你仍然可以遊戲。"
 error_key_changed = "自你加入以來,此儲存庫的簽章金鑰已變更,因此被拒絕。只有作者公布了新金鑰時才重新加入。"
 error_game_version = "此更新適用於其他遊戲版本。未做任何變更。"
 error_loader_version = "此更新需要手動重新安裝。未做任何變更。"
@@ -6767,6 +7148,7 @@ play_refused = "遊戲未啟動：{why}"
 play_mods_older = "遊戲無法啟動：請將模組更新到啟動器的版本。記錄：{log}"
 game_starting = "正在啟動遊戲…"
 game_closed = "遊戲在啟動時關閉（結束代碼 {code}）。請查看記錄：{log} 和 {loader_log}"
+eac_repair = "修復 Easy Anti-Cheat"
 remove_vanilla_loader = "移出載入器"
 restore_files = "修復檔案"
 close_game = "關閉並開始遊戲"
@@ -7018,7 +7400,7 @@ gv_paste_waiting = "貼到主控台底部輸入列並按 Enter。已複製。"
 gv_download_stalled = "Steam 未開始。請貼到主控台並按 Enter。"
 gv_steam_downloading = "Steam 正在下載：{done} / {total}"
 gv_downloading_unknown = "Steam 正在下載：{done}"
-gv_no_room = "Steam 的下載磁碟機沒有足夠空間存放此版本。"
+gv_no_room = "Steam 的下載磁碟機沒有足夠空間存放此版本。請在該磁碟上騰出空間後再試一次。"
 gv_redirect_no_library = "請先選擇庫資料夾。"
 gv_redirect_busy = "Steam 下載資料夾已有檔案，因此未移動。請騰出空間。"
 gv_redirect_failed = "無法移動 Steam 下載資料夾。請查看啟動器記錄。"
@@ -7064,8 +7446,8 @@ launch_option_none = "無"
 remove = "移除"
 launch_option_removed = "已從 Steam 移除啟動選項。"
 window_title = "VRFW"
-build_unknown = "未知的遊戲版本（{version}）。請將遊戲降級至 {required}（Inazuma Fantasy 安裝程式會替你完成）。\n\n日誌：{log}"
-build_unknown_no_version = "未知的遊戲版本。請將遊戲降級至 {required}（Inazuma Fantasy 安裝程式會替你完成）。\n\n日誌：{log}"
+build_unknown = "你的遊戲是 {version} 版本，而模組只能在 {required} 上運作。請用 VRFWLauncher.exe 開啟遊戲：它可以下載 {required}，用它來玩模組（不會改變你的 Steam 遊戲）。\n\n記錄：{log}"
+build_unknown_no_version = "你的遊戲版本無法執行模組：模組只能在 {required} 上運作。請用 VRFWLauncher.exe 開啟遊戲：它可以下載 {required}，用它來玩模組（不會改變你的 Steam 遊戲）。\n\n記錄：{log}"
 framework_off = "框架MOD VRFW 未載入（{why}）。沒有它遊戲無法執行：請開啟 Inazuma Fantasy 啟動器並按檢查更新，即可還原。\n\n日誌：{log}"
 build_modified = "{required} 執行檔已被修改。請用 Steam 的「驗證遊戲檔案的完整性」還原它。\n\n日誌：{log}"
 data_folder_failed = "VRFW 無法準備其資料夾，因此遊戲將關閉。你的資料保持原樣。\n\n{why}"
@@ -8667,26 +9049,6 @@ row_key = "vrfw_set_voice_lang"
 # First child of "Game settings".
 order = 101
 owner = "audio_engine"
-
-# Discord Rich Presence (docs/framework/discord-presence.md): the current mode, its time and the match scoreline on the
-# player's Discord profile; live, no restart. Idle while [config.discord_presence] application_id is empty.
-[[add]]
-id = "discord_presence"
-category_key = "mod_options.category_online"
-kind = "toggle"
-label = "discord_presence"
-help.en = "Shows your mode and match score on your Discord profile."
-help.es = "Muestra tu modo y el marcador del partido en tu perfil de Discord."
-help.fr = "Affiche ton mode et le score du match sur ton profil Discord."
-help.de = "Zeigt Modus und Spielstand in deinem Discord-Profil."
-help.it = "Mostra la modalità e il punteggio della partita sul profilo Discord."
-help.pt = "Mostra seu modo e o placar da partida no seu perfil do Discord."
-help.ja = "Discordのプロフィールにモードと試合のスコアを表示します。"
-help.zh_hans = "在 Discord 个人资料中显示当前模式和比赛比分。"
-help.zh_hant = "在 Discord 個人檔案中顯示目前模式和比賽比分。"
-default = 1
-order = 190
-owner = "mod_options"
 
 # Menu music: BGM played by the menus (framework mechanism, hook menu_music).
 [[add]]

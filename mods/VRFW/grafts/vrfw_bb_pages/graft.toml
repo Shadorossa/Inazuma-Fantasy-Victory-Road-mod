@@ -6,7 +6,9 @@
 #   enjoy_team_select_menu_campaign  (CMD_FUNC2, Tab) seasons; the line above the grid; empty slots of a short page
 #                                    hidden; campaign + vrfw_bbp_campaign.lua (redraw after the difficulty window)
 #                                    vrfw_bbp_random.lua (both): the team panel of an undrawn random tile («?» cards)
-#   enjoy_team_select_menu (online)  vrfw_bbp_online.lua: the game's own list, no pages (quick match, private rooms)
+#   enjoy_team_select_menu (online)  vrfw_bbp_online.lua first (private rooms): the game's own list, or every team
+#                                    when both players' mods match (bb-pages.md §7.1); then vrfw_bbp_grid.lua and
+#                                    vrfw_bbp_random.lua as offline (the strip stays off on the game's own list)
 # With one category of one page and no season carousel nothing is shown (the retail grid). Globals only (VRFW.battle_bay_pages*);
 # nothing runs at chunk load.
 name = "vrfw_bb_pages"
@@ -52,7 +54,7 @@ stem = "enjoy_team_select_menu_campaign"
   marker = "vrfw_bb_pages random"
 
 
-# the online grid (quick match / private rooms): the game's own list only (vrfw_bbp_online.lua)
+# the online grid (private rooms): the online block first, so the grid's OnInit queries after the list was chosen
 [[files]]
 stem = "enjoy_team_select_menu"
 
@@ -60,3 +62,13 @@ stem = "enjoy_team_select_menu"
   type = "append_block"
   source = "vrfw_bbp_online.lua"
   marker = "vrfw_bb_pages online"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "vrfw_bbp_grid.lua"
+  marker = "vrfw_bb_pages"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "vrfw_bbp_random.lua"
+  marker = "vrfw_bb_pages random"

@@ -460,13 +460,34 @@ function BasicQOL.career_page.layers()
   return {BasicQOL.career_page.PANEL, BasicQOL.career_page.CELL, BasicQOL.career_page.CELLT, BasicQOL.career_page.TEXT, BasicQOL.career_page.TEXTB, BasicQOL.career_page.BAND, BasicQOL.career_page.ICON}
 end
 
+-- The instances of the page's layers the page showed: [layer][instance] = true. A setup hides an instance (the layers
+-- are VRFW.paint.hidden) and drops it here; nothing else shows them.
+BasicQOL.career_page.lit = BasicQOL.career_page.lit or {}
+
+-- Shows or hides instance k of layer L and keeps the shown ones in BasicQOL.career_page.lit.
+function BasicQOL.career_page.set_visible(L, k, on)
+  funcLuaMenuCommand(BasicQOL.career_page.C.LAYER_VISIBLE, L, k, on)
+  local lit = BasicQOL.career_page.lit
+  if on then
+    lit[L] = lit[L] or {}
+    lit[L][k] = true
+  elseif lit[L] ~= nil then
+    lit[L][k] = nil
+  end
+end
+
+-- Hides every shown instance of the page's layers but `except` ([layer][instance] = true). Only the instances the
+-- page showed are asked and hidden: until 2026-12-09 every instance of every layer was asked whether it is open and
+-- hidden again, about 320 commands for each new plan (owner log 2026-12-09, `960_h1_basicqol_car:468`).
 function BasicQOL.career_page.hide_all(except)
-  local C = BasicQOL.career_page.C
-  for _, L in ipairs(BasicQOL.career_page.layers()) do
-    if BasicQOL.career_page.exists(L) then
-      for k = 0, BasicQOL.career_page.count(L) - 1 do
-        if not (except and except[L] and except[L][k]) and BasicQOL.career_page.is_open(L, k) then
-          funcLuaMenuCommand(C.LAYER_VISIBLE, L, k, false)
+  local cp = BasicQOL.career_page
+  for L, set in pairs(cp.lit) do
+    for k in pairs(set) do
+      if not (except and except[L] and except[L][k]) then
+        if cp.is_open(L, k) then
+          cp.set_visible(L, k, false)
+        else
+          set[k] = nil
         end
       end
     end
@@ -539,7 +560,7 @@ function BasicQOL.career_page.quad(L, i, x0, y0, x1, y1, origin)
     funcLuaMenuCommand(C.SCALE, L, sx, sy, 1, i)
     funcLuaMenuCommand(C.POS, L, x0 - o[1] - f[1] * sx, o[2] - y0 + f[2] * sy, 0, i)
   end
-  funcLuaMenuCommand(C.LAYER_VISIBLE, L, i, true)
+  BasicQOL.career_page.set_visible(L, i, true)
   return true
 end
 
@@ -554,12 +575,12 @@ function BasicQOL.career_page.apply(geo)
   BasicQOL.career_page.visible = true
   BasicQOL.career_page.strips(false)
   if BasicQOL.career_page.is_open(BasicQOL.career_page.PANEL, 0) then
-    funcLuaMenuCommand(C.LAYER_VISIBLE, BasicQOL.career_page.PANEL, 0, true)
+    BasicQOL.career_page.set_visible(BasicQOL.career_page.PANEL, 0, true)
   end
   for _, t in ipairs(plan.texts) do
     if BasicQOL.career_page.is_open(t[1], t[2]) then
       funcLuaMenuCommand(C.POS, t[1], geo.center + t[3] - x0, o[2] - (geo.top + t[4]), 0, t[2])
-      funcLuaMenuCommand(C.LAYER_VISIBLE, t[1], t[2], true)
+      BasicQOL.career_page.set_visible(t[1], t[2], true)
     end
   end
   for _, c in ipairs(plan.chips) do
@@ -567,7 +588,7 @@ function BasicQOL.career_page.apply(geo)
     if BasicQOL.career_page.is_open(BasicQOL.career_page.CELLT, k) then
       local dx = geo.center + c[2] - (x0 + BasicQOL.career_page.CELL_DX * k)
       funcLuaMenuCommand(C.POS, BasicQOL.career_page.CELLT, dx, o[2] - (geo.top + c[3]), 0, k)
-      funcLuaMenuCommand(C.LAYER_VISIBLE, BasicQOL.career_page.CELLT, k, true)
+      BasicQOL.career_page.set_visible(BasicQOL.career_page.CELLT, k, true)
     end
   end
   for _, q in ipairs(plan.quads) do
@@ -669,7 +690,7 @@ function BasicQOL.career_page.hide_due()
   for L, set in pairs(due) do
     for k in pairs(set) do
       if cp.is_open(L, k) then
-        funcLuaMenuCommand(cp.C.LAYER_VISIBLE, L, k, false)
+        cp.set_visible(L, k, false)
       end
     end
   end
@@ -816,6 +837,12 @@ for _, fname in ipairs({"OnSetupLayer", "OnOpenLayer", "OnOpenEndLayer"}) do
     local r = orig(layer, inst, ...)
     if fname == "OnSetupLayer" and BasicQOL.career_page.QUAD_TRACE[layer] ~= nil and type(inst) == "number" then
       BasicQOL.career_page.quadReady[layer * 16 + inst] = nil
+    end
+    if fname == "OnSetupLayer" then
+      local set = BasicQOL.career_page.lit[layer]
+      if set ~= nil then
+        set[type(inst) == "number" and inst or 0] = nil   -- a setup hides the instance (VRFW.paint.hidden)
+      end
     end
     BasicQOL.career_page.note_layer(layer, inst)
     BasicQOL.career_page.apply_due = true

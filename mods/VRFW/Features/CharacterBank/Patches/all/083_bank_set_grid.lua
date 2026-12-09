@@ -120,9 +120,13 @@ if VRFW.bank_set_grid == nil then
   end
 
   -- The focused set card wears its set (his page shows its stats); nil slot = what he wore before.
+  -- Another set of the same card goes straight on him (TL.set_wear ends the one he wore): one build change, so the plate
+  -- redraws him once (TL.WORN_EVENT).
   local function wear(handle, slot)
     local worn = G.worn
-    if worn ~= nil and (worn.handle ~= handle or worn.slot ~= slot) then
+    if worn ~= nil and worn.handle == handle and slot ~= nil and worn.slot ~= slot then
+      G.worn = nil
+    elseif worn ~= nil and (worn.handle ~= handle or worn.slot ~= slot) then
       TL().set_wear(worn.handle, nil)
       G.worn = nil
     end
@@ -131,6 +135,7 @@ if VRFW.bank_set_grid == nil then
       if ok == true then
         G.worn = { handle = handle, slot = slot }
       else
+        TL().set_wear(handle, nil)                  -- the set he wore before the refused one ends too
         log("set", slot, "of", VRFW.ids.hex_text(handle), "not worn:", tostring(why))
       end
     end

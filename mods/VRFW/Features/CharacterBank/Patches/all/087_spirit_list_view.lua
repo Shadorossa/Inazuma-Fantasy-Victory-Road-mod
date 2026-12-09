@@ -44,5 +44,14 @@ if VRFW.spirit_list_view == nil then
     return nil
   end
 
+  --- Advanced: The view the summon menu opening now shows (opened from the team dock while a view exists); nil when the
+  --- screen opens as the game's own spirit list. Asked at the opening, before the retail OnInit.
+  function V.opening()
+    if MENU_DEF == nil or MENU_DEF.GetParentMenuID() ~= VRFW.name_ids.soccer_team_dock_menu then
+      return nil
+    end
+    return V.active()
+  end
+
   VRFW.spirit_list_view = V
 end

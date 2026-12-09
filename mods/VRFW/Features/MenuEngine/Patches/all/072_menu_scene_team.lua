@@ -8,20 +8,31 @@ if VRFW.menu_scene_team == nil then
     SET_INFO = VRFW.commands.GET_TEAM_SET_INFO,
     CHARA_BASE = VRFW.commands.VRFW_CHARA_BASE,    -- CMND_VRFW_CHARA_BASE (card) -> chara_base
     MOTION_SET = VRFW.commands.VRFW_CHARA_MOTION_SET,
-    FORMATION_INFO = VRFW.commands.GET_SOCCER_FORMATION_INFO,  -- (6, formation, place) -> scPosType bits of the place
     MEMBER_SLOTS = 29,         -- the slots a team set holds
     FORMATION_FIELD = 4,       -- CMND_GET_TEAM_SET_INFO field: the set's formation
     UNIFORM_FIELD = 7,         -- CMND_GET_TEAM_SET_INFO field: the set's chosen kit (retail soccer_formation_menu: uniformId)
-    PLACE_KIND = 6,            -- CMND_GET_SOCCER_FORMATION_INFO kind: a formation place's scPosType bits
-    KEEPER_BIT = 16,           -- scPosType bit of the goalkeeper's place (16 GK, 32 DF, 64 MF, 128 FW)
     CAPTAIN_MARK = "captain",  -- the last field of the captain's member item (menu_scene.lua reads it)
   }
 
-  -- Whether formation place `pos` of the set's formation is the goalkeeper's: he wears the keeper version of the kit.
-  local function keeper_place(formation, pos)
-    if type(formation) ~= "number" then return false end
-    local ok, bits = VRFW.host.command(T.FORMATION_INFO, T.PLACE_KIND, formation, pos)
-    return ok and type(bits) == "number" and math.floor(bits / T.KEEPER_BIT) % 2 == 1
+  --- Internal: The saved card of each character of the active team set, `{ [chara_base] = card handle }` (empty with no
+  --- active team set): a scene actor built from the active team names only its character, and its look (VRFW.worn_look:
+  --- the outfit he wears, else his card look, else the team kit) is the card's. Asked once per actor list, never per frame.
+  function VRFW.menu_scene_team_cards()
+    local out = {}
+    local set = VRFW.host.command(T.VS_SET)
+    if type(set) ~= "number" or set < 0 then return out end
+    for k = 0, T.MEMBER_SLOTS - 1 do
+      local has, hdl = VRFW.host.command(T.MEMBER, set, 0, k, 0)
+      if has and type(hdl) == "number" and hdl ~= 0 then
+        local card = VRFW.host.command(T.STATUS, hdl, 4)
+        local base = type(card) == "number" and card ~= 0 and VRFW.host.command(T.CHARA_BASE, card) or nil
+        if type(base) == "number" and base ~= 0 then
+          local key = VRFW.ids.unsigned(base)
+          if out[key] == nil then out[key] = hdl end
+        end
+      end
+    end
+    return out
   end
 
   --- Internal: The team parts for the menu scene: text ("player|keeper|manager|coach:<chara_base>:<motion set>[:captain]",
@@ -63,7 +74,7 @@ if VRFW.menu_scene_team == nil then
       local mset = type(base) == "number" and VRFW.host.command(T.MOTION_SET, base) or nil
       if type(base) == "number" and base ~= 0 and type(mset) == "string" then
         local role = pos <= slots.LAST_BENCH_SLOT and "player" or (pos <= slots.LAST_MANAGER_SLOT and "manager" or "coach")
-        if role == "player" and pos < slots.STARTER_COUNT and keeper_place(formation, pos) then
+        if role == "player" and pos < slots.STARTER_COUNT and VRFW.formation_keeper_place(formation, pos) then
           role = "keeper"
           counts.keepers = counts.keepers + 1
         end

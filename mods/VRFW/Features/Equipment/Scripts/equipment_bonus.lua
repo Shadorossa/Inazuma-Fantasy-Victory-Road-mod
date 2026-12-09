@@ -142,11 +142,32 @@ function EquipmentBonus.rival_inventory_field(inventory, field)
   return true, field == ITEM_FIELD and item or 0
 end
 
--- [[VRFW.CommandFilter]] of the game's best equipment command: false = the game's own pick runs.
+-- The native table the hook VRFW.EquipRole answers Item.CharaEquipRole from: [charaHdl] = scPosType bits.
+local ROLE_TABLE = "EquipRole.Place"
+
+-- CMND_VRFW_EQUIP_ROLE(chara, bits): the place the player holds in the screen's team, kept for the best equipment
+-- command that follows (0 = none: the game's own role).
+function EquipmentBonus.equip_role(chara, bits)
+  clear(ROLE_TABLE)
+  if type(bits) == "number" and bits > 0 then
+    local ok, problem = pcall(VRFW.native.table_set, ROLE_TABLE, unsigned(chara), bits)
+    if not ok then warn(ROLE_TABLE .. ": " .. tostring(problem)) end
+  end
+  return true
+end
+
+-- [[VRFW.CommandFilter]] of the game's best equipment command: false = the game's own pick runs (it drops the place
+-- in equip_best_done).
 function EquipmentBonus.equip_best(chara)
   if not DECLARED then return false end
   local ok, handled = pcall(VRFW.item.equip_best, unsigned(chara))
+  clear(ROLE_TABLE)
   return ok and handled == true
+end
+
+-- [[VRFW.CommandFilter]] after the game's own best equipment pick: the place sent for it is dropped.
+function EquipmentBonus.equip_best_done()
+  clear(ROLE_TABLE)
 end
 
 VRFW.on("match:start_request", function(event)

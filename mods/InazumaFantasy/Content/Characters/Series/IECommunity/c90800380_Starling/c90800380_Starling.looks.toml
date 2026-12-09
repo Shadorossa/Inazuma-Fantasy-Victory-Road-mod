@@ -1,0 +1,19 @@
+type = "VRFW.Look"
+schema = 2
+
+# Starling's hair and accessory (Content/Characters/Series/IECommunity/c90800380_Starling/character.toml): the extra meshes
+# of his avatar code (hairU038, a style with no front hair model, and accessory015), baked by `vrfw character from-player`
+# (docs/tools/character.md) with his hair colour. Like the game's own editor-made characters, they are drawn as the model
+# row's extra meshes, attach type of the twin body's skeleton (body_male, c000101: 0).
+
+[[VRFW.LookExmesh]]
+id = "h908003801"  # hairU038
+rows = [
+  ["_face/20_EDIT/h908003801/h908003801.g4md", "_face/20_EDIT/h908003801/h908003801.g4tx", 0],
+]
+
+[[VRFW.LookExmesh]]
+id = "h908003802"  # accessory015
+rows = [
+  ["_face/20_EDIT/h908003802/h908003802.g4md", "_face/20_EDIT/h908003802/h908003802.g4tx", 0],
+]

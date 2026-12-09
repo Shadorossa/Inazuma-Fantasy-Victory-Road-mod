@@ -1,11 +1,14 @@
 -- The shop's move card with the move's banner on top (owner 2026-12-08, approved mockup; docs/mods/basicqol.md B9
 -- «Shop move banner»). On a move manual's card (team02_02) the card grows upward: its box (a rounded box of the VRFW UI
--- palette, layer basicqol_shop_card_back) from the banner's top down to the card's bottom, the card's own plate hidden
--- and its parts `shift` px lower; the banner (the move's technique_banner picture: a band of its preview.png, faded
--- at the bottom) on top, under the card's red name band; a move without a preview.png shows its element icon there.
+-- palette) from the banner's top down to the card's bottom, the card's own plate hidden and its parts `shift` px lower;
+-- the banner (the move's technique_banner picture: a band of its preview.png, faded at the bottom) on top, under the
+-- card's red name band; a move without a preview.png shows its element icon there. Box and banner are one layer
+-- (basicqol_shop_card_banner: its plate under its quad): two copies of one object tie in draw priority, so a box on a
+-- layer of its own drew over the banner.
 -- The full-screen preview key with «Ver a pantalla completa» sits in the banner's corner while BasicQOL's technique
 -- preview would play on this screen. Event-driven: the card fill (UpdateSelectItemInfo) picks the move, a show or hide
--- of the card shows or hides the parts; a picture's atlas is loaded once, the config read once per opening. Values:
+-- of the card shows or hides the parts, and the banner copy or the card done loading (OnOpenEndLayer) draws the
+-- focused row's parts anew (the first row at the screen's opening is filled while they still load); a picture's atlas is loaded once, the config read once per opening. Values:
 -- options.toml [config.shop_preview]; layers: shop_preview.toml.
 BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}
 if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
@@ -16,8 +19,8 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
   local CARD = name.team02_02_skill_detail_info
   local CARD_PLATE = name._sp_win_base01
   local ANCHOR = name.item01_20_detail_win_attach_locator
-  local BACK, BANNER = name.basicqol_shop_card_back, name.basicqol_shop_card_banner
-  -- the copies' parts (team00_30): the plate, the quad on page02, the text node on page03
+  local BANNER = name.basicqol_shop_card_banner
+  -- the copy's parts (team00_30): the plate, the quad on page02 (drawn over the plate), the text node on page03
   local PART = {
     PLATE = name._fs_win_base01, PLATE_SLOT = name.sp_win_base01, TINT = name.basicqol_shop_card_plate_tint,
     QUAD = name._passive_teambuff_icon_dmy01, QUAD_SLOT = name.passive_teambuff_icon_dmy01,
@@ -47,8 +50,8 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
   }
   local PAINT = { BOX = ID .. "box", BANNER = ID .. "banner", ICON = ID .. "icon" }
 
-  local S = { cfg = nil, built = false, move = nil, shown = false, retail = nil, pictures = {}, banner = nil }
-  --- Internal: Namespace: the shop move card's banner state (cfg, built, move, shown, retail card place, pictures).
+  local S = { cfg = nil, built = false, move = nil, shown = false, retail = nil, pictures = {}, banner = nil, hint = nil }
+  --- Internal: Namespace: the shop move card's banner state (cfg, built, move, shown, retail card place, pictures, hint text).
   BasicQOL.shop_preview = S
 
   local Log = VRFW.logger.new("BasicQOL shop_preview")
@@ -84,10 +87,8 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
     return cfg
   end
 
-  -- Opens copy `layer` hidden on the anchor, showing only page joints `pages`, text nodes `texts` and its plate when
-  -- `plate`.
-  local function open_copy(layer, pages, texts, plate)
-    menu(C.OPEN, layer, 0)
+  -- Sets copy `layer` up hidden on the anchor, showing only its plate, page joints `pages` and text nodes `texts`.
+  local function set_up_copy(layer, pages, texts)
     menu(C.TRACE, ANCHOR, 0, layer, true)
     local shown_pages, kept = {}, {}
     for _, p in ipairs(pages) do shown_pages[p] = true end
@@ -101,39 +102,44 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
     for _, mesh in ipairs(HIDE_MESHES) do
       menu(C.MESH, layer, mesh, false, 0)
     end
-    menu(C.MESH, layer, PART.PLATE, plate == true, 0)
+    menu(C.MESH, layer, PART.PLATE, true, 0)
     for _, text in ipairs(ALL_TEXTS) do
       menu(VRFW.commands.TEXT_VISIBLE, layer, text, kept[text] == true, 0)
     end
     menu(C.VISIBLE, layer, 0, false)
   end
 
-  -- Both copies, once per opening: the box (plate only) and the banner (its quad and the hint's text node).
+  -- The copy's set-up: the box (its plate), the banner (its quad) and the hint's text node, on the anchor.
+  local function set_up(cfg)
+    set_up_copy(BANNER, { PART.QUAD_PAGE, PART.TEXT_PAGE }, { PART.TEXT })
+    menu(C.POS, BANNER, cfg.left, cfg.banner_top, 0, 0)
+    menu(VRFW.commands.TEXT_STYLE, BANNER, 0, PART.TEXT, VRFW.crc32(cfg.hint_style))
+  end
+
+  -- The copy opened once per opening. The first card fill comes while it still loads, when its commands do not
+  -- stick: its open end (OnOpenEndLayer, below) sets it up again and draws the focused row's parts.
   local function build(cfg)
     if S.built then
       return
     end
     S.built = true
-    open_copy(BACK, {}, {}, true)
-    open_copy(BANNER, { PART.QUAD_PAGE, PART.TEXT_PAGE }, { PART.TEXT }, false)
-    menu(C.POS, BACK, cfg.left, cfg.banner_top, 0, 0)
-    menu(C.POS, BANNER, cfg.left, cfg.banner_top, 0, 0)
-    menu(VRFW.commands.TEXT_STYLE, BANNER, 0, PART.TEXT, VRFW.crc32(cfg.hint_style))
+    menu(C.OPEN, BANNER, 0)
+    set_up(cfg)
   end
 
   -- The box: the palette's rounded shape on the copy's nine-slice plate, round the whole grown card (its margin
   -- outside), tinted its role's colour once the atlas is in.
   local function paint_box(cfg)
     local margin = VRFW.ui_palette.ROUND_MARGIN
-    menu(VRFW.commands.NODE_POSITION, BACK, 0, PART.PLATE, AXIS.X, -margin)
-    menu(VRFW.commands.NODE_POSITION, BACK, 0, PART.PLATE, AXIS.Y, margin)
-    menu(VRFW.commands.NODE_SIZE, BACK, 0, PART.PLATE, cfg.card_width + 2 * margin, cfg.box_height + 2 * margin)
+    menu(VRFW.commands.NODE_POSITION, BANNER, 0, PART.PLATE, AXIS.X, -margin)
+    menu(VRFW.commands.NODE_POSITION, BANNER, 0, PART.PLATE, AXIS.Y, margin)
+    menu(VRFW.commands.NODE_SIZE, BANNER, 0, PART.PLATE, cfg.card_width + 2 * margin, cfg.box_height + 2 * margin)
     local r, g, b = VRFW.ui_palette.rgb(cfg.box_role)
     VRFW.paint.texture(VRFW.ui_palette.ATLAS, PAINT.BOX, function()
-      menu(VRFW.commands.SET_SPRITE, BACK, VRFW.crc32(VRFW.ui_palette.ATLAS), VRFW.crc32(VRFW.ui_palette.ROUND),
+      menu(VRFW.commands.SET_SPRITE, BANNER, VRFW.crc32(VRFW.ui_palette.ATLAS), VRFW.crc32(VRFW.ui_palette.ROUND),
         PART.PLATE_SLOT, 0, 0)
       if r ~= nil then
-        menu(VRFW.commands.MATERIAL_COLOR, BACK, 0, PART.TINT, r, g, b)
+        menu(VRFW.commands.MATERIAL_COLOR, BANNER, 0, PART.TINT, r, g, b)
       end
     end)
   end
@@ -187,12 +193,17 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
     end)
   end
 
-  -- The preview key and its label in the banner's corner while BasicQOL's technique preview would play here.
+  -- The preview key and its label in the banner's corner while BasicQOL's technique preview would play here; written
+  -- only when it changes (the card fill runs once per list row as the list builds).
   local function show_hint(cfg)
     local T = BasicQOL.tech_preview
     local on = type(T) == "table" and type(T.want) == "function" and T.want() == true
+    local text = on and VRFW.host.text(KEY_GLYPH) .. " " .. VRFW.host.text(LABEL) or false
+    if text == S.hint then
+      return
+    end
+    S.hint = text
     if on then
-      local text = VRFW.host.text(KEY_GLYPH) .. " " .. VRFW.host.text(LABEL)
       menu(C.TEXT, BANNER, PART.TEXT, text, 0)
       local wide = tonumber((menu(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, BANNER, 0, PART.TEXT, text))) or 0
       -- the text draws centred on its box: the box's centre at the text's middle
@@ -233,18 +244,31 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
       build(cfg)
       place_card(cfg, true)
       if not S.shown then
-        menu(C.VISIBLE, BACK, 0, true)
         menu(C.VISIBLE, BANNER, 0, true)
         paint_box(cfg)
       end
       paint_banner(cfg, S.move)
       show_hint(cfg)
     elseif S.shown then
-      menu(C.VISIBLE, BACK, 0, false)
       menu(C.VISIBLE, BANNER, 0, false)
       place_card(cfg, false)
     end
     S.shown = on
+  end
+
+  -- The focus settled: draws the focused row's parts anew, whatever was sent before (sent while a layer loaded, it
+  -- did not stick). The one path for a layer's open end; every other entry point (open, tab, search, filter, purchase)
+  -- refills the card through UpdateSelectItemInfo.
+  local function settle()
+    local cfg = config()
+    if cfg == nil then
+      return
+    end
+    if S.built then
+      set_up(cfg)
+    end
+    S.shown, S.banner, S.hint = false, nil, nil
+    refresh()
   end
 
   local function guarded(why, fn, ...)
@@ -255,10 +279,10 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
   end
 
   -- a full-screen takeover of the screen (BasicQOL's technique preview) hides these too (VRFW.paint.overlays)
-  VRFW.paint.overlay({ BACK, BANNER })
+  VRFW.paint.overlay({ BANNER })
 
   VRFW.host.on(STEM, "OnInit", { id = ID .. "OnInit", phase = "before", fn = function()
-    S.cfg, S.built, S.move, S.shown, S.retail, S.pictures, S.banner = nil, false, nil, false, nil, {}, nil
+    S.cfg, S.built, S.move, S.shown, S.retail, S.pictures, S.banner, S.hint = nil, false, nil, false, nil, {}, nil, nil
   end })
 
   -- the focused row's card: a move manual's move (its item's move; 0 = not a manual), then the parts follow the card
@@ -269,6 +293,13 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
       S.move = type(move) == "number" and move ~= 0 and move or nil
       guarded("card fill", refresh)
     end })
+
+  -- the banner copy or the card done loading: the focused row's parts drawn on the loaded layers
+  VRFW.host.on(STEM, "OnOpenEndLayer", { id = ID .. "OnOpenEndLayer", phase = "after", fn = function(_, layer)
+    if layer == BANNER or layer == CARD then
+      guarded("open end", settle)
+    end
+  end })
 
   -- a show or hide of the card after its fill (a locked row hides it, VRFW shop_locks; another kind of item)
   VRFW.host.hook_command(C.VISIBLE, function(nxt, id, layer, instance, on, ...)

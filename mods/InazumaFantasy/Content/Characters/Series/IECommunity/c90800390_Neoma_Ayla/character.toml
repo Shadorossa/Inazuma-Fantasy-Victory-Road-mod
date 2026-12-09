@@ -1,0 +1,183 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Neoma Ayla: defender of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
+# game's character editor and sent as her avatar code (owner, 2026-12-09 submission). The code is decoded at build
+# time (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read
+# or written. Position, element, stats (luck included), moves, spirit, passive and the description as the supporter
+# sent them.
+# Owner 2026-12-09: «Galactica Fall» is Galactic GigaFall (whs02630); Devouring Eclipse is in neither the game nor the
+# mods: its slot stays empty.
+# Her spirit «Glenr» and «Midnight Sun-Bringer Glenr» are one spirit in Victory Road (wko00820; its armed form
+# wao00820 is the game's own).
+[[add]]
+id = "neoma_ayla"
+template = "c01000220"  # template: Peter Drent (defender of Joseph King's team)
+order = 354  # after the last Community player (Starling, 353)
+gender = "female"
+name = { all = "Neoma Ayla" }
+short = { all = "Neoma Ayla" }
+upper = "NEOMA AYLA"
+description = { all = """
+Known as the Lady of the Eclipse, this proud and
+enigmatic player shared her childhood with Beta
+before the conflicts of the future set them apart.""", es = """
+Conocida como la Dama del Eclipse, esta jugadora
+orgullosa y enigmática compartió su infancia con Beta
+antes de que los conflictos del futuro los separaran.""", fr = """
+Surnommée la Dame de l'Éclipse, cette joueuse fière
+et énigmatique a grandi avec Beta avant que les
+conflits du futur ne les opposent.""", de = """
+Die stolze, rätselhafte Spielerin, bekannt als Dame
+der Finsternis, verbrachte ihre Kindheit mit Beta, bis
+die Konflikte der Zukunft sie zu Gegnern machten.""", it = """
+Nota come la Dama dell'Eclissi, questa giocatrice
+fiera ed enigmatica è cresciuta con Beta prima che
+i conflitti del futuro li dividessero.""", pt = """
+Conhecida como a Dama do Eclipse, esta jogadora
+orgulhosa e enigmática passou a infância com Beta
+até os conflitos do futuro os separarem.""", ja = """
+「日食の貴婦人」と呼ばれる
+誇り高く謎めいた選手。
+ベータと幼少期を共にしたが、
+未来の争いが二人を引き裂いた。""", zh_hans = """
+人称“日食女士”，
+骄傲而神秘的球员。
+她与贝塔共度童年，
+却因未来的纷争而分道扬镳。""", zh_hant = """
+人稱「日食女士」，
+驕傲而神秘的球員。
+她與貝塔共度童年，
+卻因未來的紛爭而分道揚鑣。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
+voice_bank = "scoutFAW02"  # the code's editor voice (field 76, m_CharaEditVoiceInfoList row 93)
+
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair and accessory as extra meshes
+# (Content/Characters/Series/IECommunity/c90800390_Neoma_Ayla/Model, Models/h90800390N, Content/Characters/Series/IECommunity/c90800390_Neoma_Ayla/c90800390_Neoma_Ayla.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+[add.new_model]
+from = "c01000220"
+avatar_code = "D&w- 3V!= ux*J uRd& $6f- 4g8s EW-Y eXp= W5cj GT$D tmXQ 5g!p WGCi D3#B 5-*M x3fW >c3C =aAw rp6* w"
+[add.new_model.cells]
+body = "body_female"  # body_female (skeleton c000101): the retail twin of the code's body type edit_body_female, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+head_mesh_path = "_face/20_EDIT/c90800390/c90800390.g4md"  # face51_nose01
+head_texture_path = "_face/20_EDIT/c90800390/c90800390.g4tx"
+skin_color = "#FBDED3"  # the code's skin colour
+exmesh_1 = "h908003901"  # crc32("h908003901"): hairF011
+exmesh_2 = "h908003902"  # crc32("h908003902"): hairB013
+exmesh_3 = "h908003903"  # crc32("h908003903"): accessory012
+facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
+
+[[add.cards]]
+from = "c01000220"  # template: Peter Drent's card
+order = 354
+position = "df"
+element = "fire"
+stats = { kick = 320, control = 410, technique = 410, pressure = 120, physical = 120, intelligence = 410, agility = 320, luck = 200, freedom = 142 }
+moves = [
+    { move = "VictoryRoadDeluxe.judgement_ray_moon", level = 1 },  # Judgment Ray (Moon) (VictoryRoadDeluxe, SD)
+    { move = "who00630", level = 20 },                    # Ultra Moon
+    { move = "InazumaFantasy.last_eclipse", level = 38 },  # Last Eclipse (Content/Techniques/Hissatsu/IEGO)
+    { move = "whs02630", level = 60 },                    # Galactic GigaFall (for «Galactica Fall», owner 2026-12-09)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 5: Devouring Eclipse, not in the game or the mods)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 6)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 7)
+    { move = 0x00000000, level = 0 },                     # (empty, slot 8)
+    { move = "wko00820", level = 20 },                    # slot 9, the aura slot: Midnight Sun-Bringer Glenr
+  ]
+
+# The Second Phase group of her passive: the players of the Second Stage Children's teams in the game's belong table
+# (Ragnah, Gihl, Gahl, Zan, Lunar Howl, Nosfanatica: VictoryRoadDeluxe's second_stage and team pools; Children of the
+# Night is a mix of Lunar Howl and Nosfanatica players) and Fei Rune, Zanark Avalonic, Flora and Beta (every version).
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+[[add.embed.VRFW.SynergyPool]]
+id = "second_phase_and_beta"
+teams = [
+    "0x3CDF7869",   # Ragnah
+    "0x1ABB067A",   # Gihl
+    "0x85423719",   # Gahl
+    "0x2892DD7D",   # Zan
+    "0xE34B936A",   # Lunar Howl
+    "0x7479FCE3",   # Nosfanatica
+]
+charas = ["c05021500", "c05028150", "c05020110", "c05024920", "c05020700", "c11905050"]  # Zanark (and his Cao Cao miximax card), Fei Rune, Flora, Beta (GO and Victory Road rows)
+
+# Her own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Neoma Ayla: Eclipse of the Second Phase — her Control and Technique +5 % for each teammate on the pitch who is Beta
+# or of the Second Phase group (max 5: +25 %)
+[[add.embed.add]]
+id = "c90800390_eclipse_of_the_second_phase"
+blocks = ["neoma_count_second_phase", "neoma_stat_control_technique_5", "neoma_card_c90800390"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.neoma_ayla"
+passive = "c90800390_eclipse_of_the_second_phase"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Eclipse of the Second Phase
+[[add.embed.VRFW.Trait]]
+id = "neoma_trait_second_phase"
+team_groups = ["InazumaFantasy.second_phase_and_beta"]
+
+[[add.embed.VRFW.Count]]
+id = "neoma_count_second_phase"
+trait = "neoma_trait_second_phase"
+side = "team"
+max = 5
+others = true
+
+[[add.embed.VRFW.Stat]]
+id = "neoma_stat_control_technique_5"
+stats = ["control", "technique"]
+mode = "percent"
+value = 5
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "neoma_card_c90800390"
+passive = "own_c90800390"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800390"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Eclipse of the Second Phase[C]\\nPer teammate on the pitch who is [CR]Beta[C] or of the [CR]Second Phase[C]:\\nher Control and Technique [CPASSIVE01]+5%[C] (max +25%)"
+description.es = "[CPASSIVE01]Eclipse de la Segunda Fase[C]\\nPor cada compañero en el campo que sea [CR]Beta[C] o de la [CR]Segunda Fase[C]:\\nsu Control y Técnica [CPASSIVE01]+5 %[C] (máx. +25 %)"
+description.fr = "[CPASSIVE01]Éclipse de la Seconde Phase[C]\\nPar coéquipier sur le terrain qui est [CR]Beta[C] ou de la [CR]Seconde Phase[C] :\\nson Contrôle et sa Technique [CPASSIVE01]+5 %[C] (max +25 %)"
+description.de = "[CPASSIVE01]Finsternis der Zweiten Phase[C]\\nPro Mitspieler auf dem Platz, der [CR]Beta[C] ist oder zur [CR]Zweiten Phase[C] gehört:\\nihre Kontrolle und Technik [CPASSIVE01]+5 %[C] (max. +25 %)"
+description.it = "[CPASSIVE01]Eclissi della Seconda Fase[C]\\nPer ogni compagno in campo che è [CR]Beta[C] o della [CR]Seconda Fase[C]:\\nil suo Controllo e la sua Tecnica [CPASSIVE01]+5%[C] (max +25%)"
+description.pt = "[CPASSIVE01]Eclipse da Segunda Fase[C]\\nPara cada colega em campo que seja [CR]Beta[C] ou da [CR]Segunda Fase[C]:\\nseu Controle e Técnica [CPASSIVE01]+5%[C] (máx. +25%)"
+description.ja = "[CPASSIVE01]セカンドステージの日食[C]\\nフィールドの味方の[CR]ベータ[C]か[CR]セカンドステージ[C]1人につき：\\n自身のコントロールとテクニック[CPASSIVE01]+5％[C]（最大+25％）"
+description.zh_hans = "[CPASSIVE01]第二阶段之蚀[C]\\n场上每有一名队友是[CR]贝塔[C]或[CR]第二阶段[C]成员：\\n自身控球与技巧[CPASSIVE01]+5%[C]（最多+25%）"
+description.zh_hant = "[CPASSIVE01]第二階段之蝕[C]\\n場上每有一名隊友是[CR]貝塔[C]或[CR]第二階段[C]成員：\\n自身控球與技巧[CPASSIVE01]+5%[C]（最多+25%）"

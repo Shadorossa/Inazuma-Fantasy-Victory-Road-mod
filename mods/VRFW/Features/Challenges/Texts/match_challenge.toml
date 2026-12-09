@@ -126,18 +126,57 @@ text.ja = "次のすべて："
 text.zh_hans = "满足以下全部条件："
 text.zh_hant = "滿足以下全部條件："
 
-# the players who break the challenge (names, comma-joined)
+# the team warning window's count of the players who break the challenge ({1}); (!) = their red badge on the lineup
 [[add]]
 id = "vrfw_mc_offenders"
-text.en = "Not allowed: {1}"
-text.es = "No cumplen: {1}"
-text.fr = "Non conformes : {1}"
-text.de = "Nicht erlaubt: {1}"
-text.it = "Non ammessi: {1}"
-text.pt = "Não cumprem: {1}"
-text.ja = "条件外：{1}"
-text.zh_hans = "不符合：{1}"
-text.zh_hant = "不符合：{1}"
+text.en = "{1} do not meet it (!)"
+text.es = "{1} no cumplen (!)"
+text.fr = "{1} ne le remplissent pas (!)"
+text.de = "{1} erfüllen sie nicht (!)"
+text.it = "{1} non la rispettano (!)"
+text.pt = "{1} não cumprem (!)"
+text.ja = "{1}人が条件外（！）"
+text.zh_hans = "{1}人不符合（！）"
+text.zh_hant = "{1}人不符合（！）"
+
+# the team warning window's last line when a failed condition bounds the players' level
+[[add]]
+id = "vrfw_mc_hint_level"
+text.en = "Change your team or lower the level of the marked players."
+text.es = "Cambia de plantilla o baja de nivel a los marcados."
+text.fr = "Change d'équipe ou baisse le niveau des joueurs marqués."
+text.de = "Wechsle das Team oder senke das Level der markierten Spieler."
+text.it = "Cambia squadra o abbassa il livello dei giocatori segnati."
+text.pt = "Troque de time ou baixe o nível dos jogadores marcados."
+text.ja = "チームを変えるか、印の付いた選手のレベルを下げよう。"
+text.zh_hans = "请更换队伍，或降低被标记球员的等级。"
+text.zh_hant = "請更換隊伍，或降低被標記球員的等級。"
+
+# the team warning window's last line for any other condition
+[[add]]
+id = "vrfw_mc_hint"
+text.en = "Change your team or swap out the marked players."
+text.es = "Cambia de plantilla o sustituye a los marcados."
+text.fr = "Change d'équipe ou remplace les joueurs marqués."
+text.de = "Wechsle das Team oder tausche die markierten Spieler aus."
+text.it = "Cambia squadra o sostituisci i giocatori segnati."
+text.pt = "Troque de time ou substitua os jogadores marcados."
+text.ja = "チームを変えるか、印の付いた選手を入れ替えよう。"
+text.zh_hans = "请更换队伍，或替换被标记的球员。"
+text.zh_hant = "請更換隊伍，或替換被標記的球員。"
+
+# the team warning window's last line when no player is marked (the team as a whole falls short, e.g. too few of a kind)
+[[add]]
+id = "vrfw_mc_hint_team"
+text.en = "Change your team's lineup to meet the challenge."
+text.es = "Cambia la plantilla para cumplir el desafío."
+text.fr = "Change la composition de ton équipe pour remplir le défi."
+text.de = "Ändere die Aufstellung, um die Herausforderung zu erfüllen."
+text.it = "Cambia la formazione per rispettare la sfida."
+text.pt = "Mude a escalação para cumprir o desafio."
+text.ja = "チャレンジの条件を満たすようにメンバーを変えよう。"
+text.zh_hans = "请调整阵容以符合挑战条件。"
+text.zh_hant = "請調整陣容以符合挑戰條件。"
 
 [[add]]
 id = "vrfw_mc_more"
@@ -547,3 +586,114 @@ text.pt = "Ninguém pode ter uma Técnica Especial proibida equipada: {1}"
 text.ja = "禁止された必殺技を装備している選手がいます：{1}"
 text.zh_hans = "有球员装备了被禁止的必杀技：{1}"
 text.zh_hant = "有球員裝備了被禁止的必殺技：{1}"
+
+# the team warning's rule card: the rule in big letters when it only bounds the players' level ({1} / {2} = levels)
+[[add]]
+id = "vrfw_mc_rule_level_max"
+text.en = "Level {1} or lower"
+text.es = "Nivel {1} o menos"
+text.fr = "Niveau {1} ou moins"
+text.de = "Level {1} oder weniger"
+text.it = "Livello {1} o meno"
+text.pt = "Nível {1} ou menos"
+text.ja = "レベル{1}以下"
+text.zh_hans = "等级{1}以下"
+text.zh_hant = "等級{1}以下"
+
+[[add]]
+id = "vrfw_mc_rule_level_min"
+text.en = "Level {1} or higher"
+text.es = "Nivel {1} o más"
+text.fr = "Niveau {1} ou plus"
+text.de = "Level {1} oder mehr"
+text.it = "Livello {1} o più"
+text.pt = "Nível {1} ou mais"
+text.ja = "レベル{1}以上"
+text.zh_hans = "等级{1}以上"
+text.zh_hant = "等級{1}以上"
+
+[[add]]
+id = "vrfw_mc_rule_level"
+text.en = "Level {1} to {2}"
+text.es = "Nivel {1} a {2}"
+text.fr = "Niveau {1} à {2}"
+text.de = "Level {1} bis {2}"
+text.it = "Livello da {1} a {2}"
+text.pt = "Nível {1} a {2}"
+text.ja = "レベル{1}～{2}"
+text.zh_hans = "等级{1}～{2}"
+text.zh_hant = "等級{1}～{2}"
+
+# the line under the rule: who must meet it
+[[add]]
+id = "vrfw_mc_scope_squad"
+text.en = "For every player, bench included"
+text.es = "Para todos los jugadores, banquillo incluido"
+text.fr = "Pour tous les joueurs, remplaçants compris"
+text.de = "Für alle Spieler, Bank eingeschlossen"
+text.it = "Per tutti i giocatori, panchina compresa"
+text.pt = "Para todos os jogadores, banco incluído"
+text.ja = "ベンチを含む全選手"
+text.zh_hans = "所有球员，包括替补"
+text.zh_hant = "所有球員，包括替補"
+
+[[add]]
+id = "vrfw_mc_scope_starters"
+text.en = "For the starting eleven"
+text.es = "Para los titulares"
+text.fr = "Pour les titulaires"
+text.de = "Für die Startelf"
+text.it = "Per i titolari"
+text.pt = "Para os titulares"
+text.ja = "スタメンの選手"
+text.zh_hans = "首发球员"
+text.zh_hant = "先發球員"
+
+[[add]]
+id = "vrfw_mc_scope_none_squad"
+text.en = "No player may have it, bench included"
+text.es = "Ningún jugador puede tenerlo, banquillo incluido"
+text.fr = "Aucun joueur ne peut l'avoir, remplaçants compris"
+text.de = "Kein Spieler darf es haben, Bank eingeschlossen"
+text.it = "Nessun giocatore può averlo, panchina compresa"
+text.pt = "Nenhum jogador pode ter, banco incluído"
+text.ja = "ベンチを含め、該当する選手は使えない"
+text.zh_hans = "任何球员都不能符合，包括替补"
+text.zh_hant = "任何球員都不能符合，包括替補"
+
+[[add]]
+id = "vrfw_mc_scope_none_starters"
+text.en = "No starter may have it"
+text.es = "Ningún titular puede tenerlo"
+text.fr = "Aucun titulaire ne peut l'avoir"
+text.de = "Kein Startspieler darf es haben"
+text.it = "Nessun titolare può averlo"
+text.pt = "Nenhum titular pode ter"
+text.ja = "スタメンに該当する選手は使えない"
+text.zh_hans = "首发球员都不能符合"
+text.zh_hant = "先發球員都不能符合"
+
+# a player row's value the rule bounds ({1} = the value)
+[[add]]
+id = "vrfw_mc_value_level"
+text.en = "Lv {1}"
+text.es = "Nv {1}"
+text.fr = "Niv {1}"
+text.de = "Lv {1}"
+text.it = "Liv {1}"
+text.pt = "Nv {1}"
+text.ja = "Lv{1}"
+text.zh_hans = "Lv{1}"
+text.zh_hant = "Lv{1}"
+
+[[add]]
+id = "vrfw_mc_value_rarity"
+text.en = "Rarity {1}"
+text.es = "Rareza {1}"
+text.fr = "Rareté {1}"
+text.de = "Seltenheit {1}"
+text.it = "Rarità {1}"
+text.pt = "Raridade {1}"
+text.ja = "レア度{1}"
+text.zh_hans = "稀有度{1}"
+text.zh_hant = "稀有度{1}"

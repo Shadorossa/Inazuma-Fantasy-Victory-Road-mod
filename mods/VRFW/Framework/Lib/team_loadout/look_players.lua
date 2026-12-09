@@ -58,4 +58,22 @@ function M.member_entries(set, value)
   return entries, words
 end
 
+--- Advanced: The native table entries naming the saved card of each character of team set `set` ({ { 2, chara id },
+--- saved card handle }: a scene character names only its character) and the listed handles as text words; nil + why
+--- when the members are not readable.
+function M.chara_entries(set)
+  local keys, words = M.member_keys(set)
+  if keys == nil then return nil, words end
+  local entries, card = {}, nil
+  for _, key in ipairs(keys) do
+    -- member_keys lists each card first, then its character
+    if key[1] == KIND_CARD then
+      card = key[2]
+    elseif key[1] == KIND_CHARA and card ~= nil then
+      entries[#entries + 1] = { key, card }
+    end
+  end
+  return entries, words
+end
+
 return M

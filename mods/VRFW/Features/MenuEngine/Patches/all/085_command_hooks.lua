@@ -78,6 +78,12 @@ if VRFW.host.hook_command == nil then
   -- 18:52-18:53: four slow frames in «menus» of ~2,845 commands each, 0x99871CC5 452, 0x214DA123 212), and the
   -- 60-second census lines drown such a frame in the per-frame callers.
   local BURST_CALLS = 500
+  -- A frame is a game frame (CMND_VRFW_FRAME_NUMBER), read at this menu's Step and every FRAME_CHECK counted commands.
+  -- Until 2026-12-09 only the menu's Step ended a frame: a script that skips its Step (the BasicQOL technique preview
+  -- while its cut-in plays) merged hundreds of frames into one burst (owner log 17:55:41, 832 frames of one command
+  -- each read as «a burst of 1815 commands»). Up to FRAME_CHECK commands of a new frame may still count in the frame
+  -- before it when no Step ran between them.
+  local FRAME_CHECK = 64
   local census = nil                 -- nil = switch not read yet, false = off, else { n, tick, by, every_s, top, sample,
                                      -- frame_budget, frames, over }
   local census_debug = nil           -- the debug library the census reads callers with
@@ -109,6 +115,7 @@ if VRFW.host.hook_command == nil then
     c.frame_budget = (ok and type(budget) == "number" and budget >= 1) and budget or nil   -- nil = no budget
     c.frames, c.over, c.win_calls, c.win_by = 0, 0, 0, {}
     c.frame_calls, c.frame_by = 0, {}
+    c.frame_no, c.frame_check = nil, FRAME_CHECK
     return c
   end
 
@@ -165,6 +172,23 @@ if VRFW.host.hook_command == nil then
 
   local census_window_callers
 
+  -- The number of the running game frame (CMND_VRFW_FRAME_NUMBER), nil when the loader answers none (no frames marked:
+  -- this menu's Step alone ends a frame then). The read passes this VM's dispatcher: reading_frame keeps it uncounted.
+  local reading_frame = false
+  local function frame_number()
+    local f = _ENV.funcLuaCommand
+    if type(f) ~= "function" then
+      return nil
+    end
+    reading_frame = true
+    local ok, n = pcall(f, VRFW.commands.VRFW_FRAME_NUMBER)
+    reading_frame = false
+    if ok and type(n) == "number" and n > 0 then
+      return n
+    end
+    return nil
+  end
+
   -- The frame that just ended, when it was a burst (BURST_CALLS commands or more): one line per menu and top caller.
   local function census_burst()
     local calls, by = census.frame_calls, census.frame_by
@@ -194,6 +218,8 @@ if VRFW.host.hook_command == nil then
   -- burst (owner log 2026-12-01: the Player Bank's first open, 8.8 k commands, named no caller).
   local function census_frame()
     if census then
+      census.frame_no = frame_number()
+      census.frame_check = FRAME_CHECK
       census.frames = census.frames + 1
       local heavy = census.frame_budget ~= nil and census.frame_calls > census.frame_budget
       census_burst()
@@ -275,6 +301,20 @@ if VRFW.host.hook_command == nil then
   end
 
   local function census_count(c)
+    if reading_frame then
+      return                         -- the census's own frame read
+    end
+    census.frame_check = census.frame_check - 1
+    if census.frame_check <= 0 then
+      census.frame_check = FRAME_CHECK
+      local now = frame_number()
+      if now ~= nil and now ~= census.frame_no then
+        if census.frame_no ~= nil then
+          census_burst()             -- a game frame ended with no Step of this menu
+        end
+        census.frame_no = now
+      end
+    end
     census.n = census.n + 1
     census.frame_calls = census.frame_calls + 1
     census.tick = census.tick - 1

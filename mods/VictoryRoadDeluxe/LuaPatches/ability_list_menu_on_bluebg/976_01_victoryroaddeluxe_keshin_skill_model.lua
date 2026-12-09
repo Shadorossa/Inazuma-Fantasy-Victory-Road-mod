@@ -17,7 +17,7 @@ do
   -- The layers of the left block and the root joint of each: a layer placed by the screen (one instance) moves with
   -- the block; a layer whose instances the list or the tab bar places at its locators (rows, tab plates, the cursor,
   -- the empty-list mark) keeps its place and only takes the scale. The move rows take it through
-  -- VRFW.move_badges.set_list_row_scale (their root joint and their badge slots' root joints), so the badges ride
+  -- VRFW.move_badges.set_list_row_scale (their root joint; their badge slots' attach carries it), so the badges ride
   -- their rows at the row's size and place.
   local PARTS = {
     { layer = 1887158505, node = 412930093, moves = true },

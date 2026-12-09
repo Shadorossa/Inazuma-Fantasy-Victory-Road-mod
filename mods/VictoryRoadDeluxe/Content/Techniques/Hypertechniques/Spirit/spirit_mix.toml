@@ -56,6 +56,13 @@ pad = "RB+RIGHT"
 key = "L"
 hold_ms = 150  # 0.15 s (owner 2026-12-05): a shorter press turns the technique page
 
+# «Hipertécnicas» off (row VictoryRoadDeluxe.hyper_states, flag set by Rules/Behaviours/no_hyper.toml): no form starts and
+# each row offers the moves its forms grant as normal moves (owner 2026-12-09): a tap turns a row with several moves to the
+# next one, a hold fires the shown move; on the keyboard Shift + the row's key turns it, the key alone fires.
+[add.forms_off]
+flag = "no_hyper"
+turn_key = "SHIFT"
+
 # the rival (CPU) uses his Spirit and Mix slots through the same plate decision: open play, while no aura of his runs
 [add.cpu]
 chance = 0.3
@@ -81,6 +88,10 @@ skill_list = true
 list_auras_out = true
 # both slots open at the learn level of the player's first Spirit or Mix move of his learn list
 learn_lock = true
+# Story mode (owner 2026-12-09): the user's players play the game's own setup, so a scripted story match gets the keshin
+# and miximax its script names (Cedric's Protoanimador then Animador, Cade's Raika miximax) at any level: the match list
+# as the game builds it (no aura left out, no learn level lock), no Spirit / Mix store, no board slot
+game_setup_modes = ["story"]
 
 # around the running keshin: plate 0 its armour, its own move on plate 1 while the Mix slot is idle
 [add.spirit]

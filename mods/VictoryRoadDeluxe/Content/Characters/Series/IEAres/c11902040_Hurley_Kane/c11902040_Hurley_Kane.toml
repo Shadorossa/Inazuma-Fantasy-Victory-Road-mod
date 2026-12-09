@@ -1,0 +1,77 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_32"  # sheet number 32, head c11902040
+template = "stan_proud"
+row = "c11902040"
+voice = "none"
+
+[add.base_row]
+name_text = 0xD98A928A
+short_name_text = 0xD9BE3206
+upper_name_text = 0xD98A928A
+model = 0x3C5DCA89
+description_text = 0
+# owner 2026-12-09: an Ares-era Hurley Kane, not a Chrono Stone one (the template Stan Proud gave him go2 and its team)
+series = "chara_series_ares"  # 0x6461BCB4, the retail Ares series row: his album tab
+team_1 = 0x2B7F33B4  # the retail no-school belong team of the Ares extras of VR rows (c11907050-080)
+in_go2 = 0
+in_ares = 1
+
+[[add.cards]]
+id = "unused_faces_face_32_card"
+from = "c01000100_5"
+rank = 3
+element = "fire"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11902040"  # face_32
+hair = "#DC9C90"
+face = "#BE8E68"
+iris = "#3B3C63"
+skin = "#BE8E68"
+zones = { face = "c11902040_face.png" }
+
+# Hurley Kane: own stats and own passive Hurricane Kick (owner 2026-12-03): first third of each half: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_32"
+
+[[edit.cards]]
+id = "unused_faces_face_32_card"
+growth = "normal"
+stats = { kick = 336, control = 236, technique = 258, pressure = 184, physical = 208, intelligence = 197, agility = 193, freedom = 138 }  # own stats: the VRD stats of its template card c01000100_5 with its own shift (+8 kick, +8 agility, -8 intelligence, -8 control)
+
+[edit.passive]
+id = "hurricane_kick"
+name.en = "Hurricane Kick"
+name.es = "Patada huracán"
+name.fr = "Coup ouragan"
+name.de = "Hurrikan-Kick"
+name.it = "Calcio uragano"
+name.pt = "Chute furacão"
+name.ja = "ハリケーンキック"
+name.zh_hans = "飓风飞踢"
+name.zh_hant = "颶風飛踢"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "first_third"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_32"
+tags = ["striker"]

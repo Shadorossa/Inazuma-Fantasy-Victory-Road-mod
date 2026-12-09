@@ -27,12 +27,10 @@ local function player_sets_part()
   }
   local TEXT = {
     BUTTON = @crc:VictoryRoadDeluxe.PlayerSetButton@, NO_TEAM = @crc:VictoryRoadDeluxe.PlayerSetNoTeam@,
-    BUTTON_GUIDE = @crc:VictoryRoadDeluxe.PlayerSetButtonGuide@, GUIDE = @crc:VictoryRoadDeluxe.PlayerSetGuide@,
-    NUMBER = @crc:VictoryRoadDeluxe.PlayerSetNumber@, EMPTY = @crc:VictoryRoadDeluxe.PlayerSetEmpty@,
-    LOAD = @crc:VictoryRoadDeluxe.PlayerSetLoad@, DELETE = @crc:VictoryRoadDeluxe.PlayerSetDelete@,
-    RENAME = @crc:VictoryRoadDeluxe.PlayerSetRename@, SAVE = K.save_text,
+    BUTTON_GUIDE = @crc:VictoryRoadDeluxe.PlayerSetButtonGuide@, EMPTY = @crc:VictoryRoadDeluxe.PlayerSetEmpty@,
+    DELETE = @crc:VictoryRoadDeluxe.PlayerSetDelete@, RENAME = @crc:VictoryRoadDeluxe.PlayerSetRename@,
     NAME_TITLE = @crc:VictoryRoadDeluxe.PlayerSetNameTitle@, SUMMARY_PASSIVE = @crc:VictoryRoadDeluxe.PlayerSetSummaryPassive@,
-    ASK_OVERWRITE = @crc:VictoryRoadDeluxe.PlayerSetAskOverwrite@, ASK_DELETE = @crc:VictoryRoadDeluxe.PlayerSetAskDelete@,
+    ASK_DELETE = @crc:VictoryRoadDeluxe.PlayerSetAskDelete@,
     ASK_NAME = @crc:VictoryRoadDeluxe.PlayerSetAskName@, KEYBOARD_FAILED = @crc:VictoryRoadDeluxe.PlayerSetKeyboardFailed@,
     LOADED_SKIPPED = @crc:VictoryRoadDeluxe.PlayerSetLoadedSkipped@, PASSIVE_SLOT = @crc:VictoryRoadDeluxe.PlayerSetPassiveSlot@,
     TRAINING = @crc:VictoryRoadDeluxe.CardBuildTraining@, LEARNED = @crc:VictoryRoadDeluxe.CardBuildLearned@,
@@ -42,14 +40,11 @@ local function player_sets_part()
       locked = @crc:VictoryRoadDeluxe.PlayerSetSkipLocked@,
     },
     EXPORT = @crc:VictoryRoadDeluxe.PlayerSetExport@, IMPORT = @crc:VictoryRoadDeluxe.PlayerSetImport@,
-    EXPORT_DESCRIPTION = @crc:VictoryRoadDeluxe.PlayerSetExportDescription@,
-    IMPORT_DESCRIPTION = @crc:VictoryRoadDeluxe.PlayerSetImportDescription@,
     EXPORT_DONE = @crc:VictoryRoadDeluxe.PlayerSetExportDone@, EXPORT_FAILED = @crc:VictoryRoadDeluxe.PlayerSetExportFailed@,
-    EXPORT_EMPTY = @crc:VictoryRoadDeluxe.PlayerSetExportEmpty@, IMPORT_NONE = @crc:VictoryRoadDeluxe.PlayerSetImportNone@,
+    IMPORT_NONE = @crc:VictoryRoadDeluxe.PlayerSetImportNone@,
     IMPORT_GUIDE = @crc:VictoryRoadDeluxe.PlayerSetImportGuide@, IMPORT_BAD = @crc:VictoryRoadDeluxe.PlayerSetImportBad@,
     IMPORT_CHECKSUM = @crc:VictoryRoadDeluxe.PlayerSetImportChecksum@,
-    IMPORT_OTHER = @crc:VictoryRoadDeluxe.PlayerSetImportOtherPlayer@,
-    IMPORT_DONE = @crc:VictoryRoadDeluxe.PlayerSetImportDone@, IMPORT_SKIPPED = @crc:VictoryRoadDeluxe.PlayerSetImportSkipped@,
+    IMPORT_OTHER = @crc:VictoryRoadDeluxe.PlayerSetImportOtherPlayer@, IMPORT_SKIPPED = @crc:VictoryRoadDeluxe.PlayerSetImportSkipped@,
     -- the dock slots while card builds run (build slot N = team dock N)
     DOCK_ROW = @crc:VictoryRoadDeluxe.CardBuildDockRow@, DOCK_ABSENT = @crc:VictoryRoadDeluxe.CardBuildDockAbsent@,
     DOCK_UNNAMED = @crc:VictoryRoadDeluxe.CardBuildDockUnnamed@, SAVED_ROW = @crc:VictoryRoadDeluxe.CardBuildSavedRow@,
@@ -57,13 +52,11 @@ local function player_sets_part()
     SAVED_GUIDE = @crc:VictoryRoadDeluxe.CardBuildSavedGuide@, ASK_COPY = @crc:VictoryRoadDeluxe.CardBuildAskCopy@,
     ASK_IMPORT = @crc:VictoryRoadDeluxe.CardBuildAskImport@, PAGES = @crc:VictoryRoadDeluxe.CardBuildPages@,
   }
-  -- Extension points of the set rows and of the export / import row (Interface/Menus/SkillBoard/player_sets_hosts.toml), key CMD_FUNC2.
-  local HOST = {ROW = "VictoryRoadDeluxe.player_sets.row_action", FILE = "VictoryRoadDeluxe.player_sets.file_action"}
   -- The card builds module (Features/PlayerSets/all_scripts/100_victoryroaddeluxe_card_builds.lua): the codec, the store and the writers.
   -- The patch files build it after this chunk has run, so it is read at each use, never while the chunk loads (a
   -- nil index here stops the whole screen script).
   local Builds = setmetatable({}, {__index = function(_, key) return VictoryRoadDeluxe.card_builds[key] end})
-  local P = {page = 1, selected = 0, list = nil, layout = nil, migrated = false}
+  local P = {list = nil, migrated = false}
 
   local function call(command, ...)
     local answer = table.pack(pcall(VRFW.host.command, command, ...))
@@ -97,14 +90,9 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- the store
-  -- Saved sets live per card while card builds run, else per team: usable offline, on a slot no mode reserved, and
-  -- with a team active for the team's sets.
+  -- The card's sets are usable on a slot no mode reserved (the store answers), online too.
   local function usable()
-    if VRFW.team_dock.online() then
-      return false
-    end
-    local ok, _, key = call(CMD.STORE_STATE)
-    return ok == true and (Builds.on() or (type(key) == "string" and key ~= ""))
+    return call(CMD.STORE_STATE) == true
   end
 
   -- The old per-player file's sets go into the store once per visit, as soon as a team is active.
@@ -168,18 +156,6 @@ local function player_sets_part()
     return call(Builds.store().PUT, chara, index, "", "") == true
   end
 
-  -- Every saved match build `set` fits, one per line.
-  local function match_text(set)
-    local v = build_values(set)
-    v[#v + 1] = set.mix or 0
-    for k = 1, Builds.PASSIVE_SLOTS do
-      v[#v + 1] = set.configured ~= nil and (set.configured[k] or 0) or nil
-    end
-    v[20] = set.role or -1
-    local found = call(CMD.MATCH, table.unpack(v, 1, 20))
-    return type(found) == "string" and found or ""
-  end
-
   -- -------------------------------------------------------------------------------------------- the current build
   -- The shown player's build as a set: closed rows count as empty.
   local function current()
@@ -202,176 +178,11 @@ local function player_sets_part()
   end
 
   -- -------------------------------------------------------------------------------------------- the pages
-  local function layout()
-    if P.layout == nil then
-      local per, _, slots = call(CMD.PAGES)
-      per, slots = tonumber(per), tonumber(slots)
-      if per == nil or slots == nil then
-        Board.log("player set pages missing")
-        per, slots = S.list.file_row, 0
-      end
-      per = math.max(1, math.min(math.floor(per), S.list.file_row))
-      slots = math.max(0, math.floor(slots))
-      P.layout = {per = per, pages = math.max(1, math.ceil(slots / per)), slots = slots}
-    end
-    return P.layout
-  end
-
-  local function current_page()
-    local o = layout()
-    local found = tonumber(call(Builds.store().FIND, chara, match_text(current()))) or -1
-    return (found >= 0 and found < o.slots) and math.floor(found / o.per) + 1 or 1
-  end
-
-  local function guide_line()
-    local o = layout()
-    local line = text(TEXT.GUIDE)
-    if o.pages > 1 then
-      local word = text(K.page_word)
-      line = line .. "     <CMD_FUNCL1>   " .. (word ~= "" and (word .. " ") or "") .. P.page .. "/" .. o.pages
-        .. "   <CMD_FUNCR1>"
-    end
-    return line
-  end
-
-  -- The first entry of extension point `host` available for `ctx`, or nil.
-  local function host_action(host, ctx)
-    for _, entry in ipairs(Board.host_entries(host)) do
-      local entry_ctx = {key = entry.key}
-      for k, v in pairs(ctx) do entry_ctx[k] = v end
-      if Board.host_call(entry, "available", entry_ctx) == true then
-        return {entry = entry, ctx = entry_ctx}
-      end
-    end
-    return nil
-  end
-
-  local function row_action(e)
-    return e ~= nil and e.index ~= nil and host_action(HOST.ROW, {chara = chara, set = e.index, filled = e.set ~= nil})
-      or nil
-  end
-
-  local function action_text(action, phase)
-    local answer = Board.host_call(action.entry, phase, action.ctx)
-    if type(answer) == "number" then
-      return answer
-    end
-    local label = action.entry.text
-    return type(label) == "number" and label or type(label) == "string" and label ~= "" and VRFW.crc32(label) or 0
-  end
-
-  local function build_list()
-    local here = {}
-    for m in match_text(current()):gmatch("[^\n]+") do here[m] = true end
-    local o = layout()
-    P.page = math.max(1, math.min(P.page, o.pages))
-    local list = {}
-    for index = (P.page - 1) * o.per, math.min(P.page * o.per, o.slots) - 1 do
-      local set = read(index)
-      local title = text(TEXT.NUMBER, index + 1)
-      local e = {index = index, set = set, current = set ~= nil and here[set.match] == true}
-      if set == nil then
-        e.name = title .. " · " .. text(TEXT.EMPTY)
-      else
-        e.name = set.name ~= "" and (title .. " · " .. set.name) or title
-        local action = row_action(e)
-        local state = action ~= nil and Board.host_call(action.entry, "row_text", action.ctx) or nil
-        if type(state) == "string" and state ~= "" then
-          e.name = e.name .. "  " .. state
-        end
-      end
-      list[#list + 1] = e
-    end
-    while #list < S.list.file_row do
-      list[#list + 1] = {kind = "pad", name = ""}
-    end
-    list[#list + 1] = {kind = "file", names = {text(TEXT.EXPORT), text(TEXT.IMPORT)}}
-    P.list = list
-    return list
-  end
-
-  -- -------------------------------------------------------------------------------------------- rows and panel
-  local function face(k, kit)
-    local LIST = S.list
-    local param = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, Board.HALF_LOCK.card_field) or 0
-    local key = funcLuaCommand(VRFW.commands.CHARA_STATUS, chara, 1) or 0
-    local keeper_ok, keeper = pcall(MENU_DEF.IsKeeper, param)
-    VRFW.face_icon.forget(L.row, k, LIST.icon_mesh)
-    VRFW.face_icon.face(L.row, k, {handle = chara, kind = 255, chara = key}, LIST.icon_mesh, LIST.icon_slot,
-      {kit = kit or 0, keeper = keeper_ok and keeper == true})
-  end
-
-  local function draw_row(k, e, selected)
-    if e.kind == "file" then
-      Board.sets_file_row(k, e.names, selected, Board.sets_half())
-      return
-    end
-    Board.sets_row_base(L.row, k, {name = e.name, grey = e.set == nil, check = e.current}, selected)
-    if e.set ~= nil then
-      pcall(face, k, e.set.kit)
-    end
-  end
-
-  local function file_kind()
-    return Board.sets_half() == 0 and "export" or "import"
-  end
 
   -- The readers the set preview (parts/set_preview.lua) names a set's contents with.
-  local preview_names = {move = move_name, item = item_name, equipment = equipment}
-
-  local function focus(e)
-    if P.mode ~= nil then
-      P.mode.guide = guide_line()
-    end
-    if e == nil or e.kind ~= nil or e.set == nil then
-      Board.sets_preview_hide()
-    end
-    if e == nil or e.kind == "pad" then
-      Board.sets_panel("", text(TEXT.BUTTON_GUIDE))
-    elseif e.kind == "file" then
-      local export = file_kind() == "export"
-      Board.sets_panel(e.names[export and 1 or 2], text(export and TEXT.EXPORT_DESCRIPTION or TEXT.IMPORT_DESCRIPTION,
-        P.selected + 1))
-    else
-      P.selected = e.index
-      if e.set == nil then
-        Board.sets_panel(e.name, text(TEXT.BUTTON_GUIDE))
-      else
-        local page_guide = Board.sets_preview_show(e.name, e.set, preview_names)
-        if P.mode ~= nil then
-          P.mode.guide = P.mode.guide .. "     " .. page_guide
-        end
-      end
-    end
-  end
 
   local function key(text_id, glyph, input, act)
     return {text = text_id, glyph = glyph, input = input, act = act}
-  end
-
-  local function keys(e)
-    if e ~= nil and e.kind == "pad" then
-      return {}
-    elseif e ~= nil and e.kind == "file" then
-      local kind = file_kind()
-      local list = {key(kind == "export" and TEXT.EXPORT or TEXT.IMPORT, K.glyph_enter, K.enter, kind)}
-      local action = host_action(HOST.FILE, {chara = chara})
-      local label = action ~= nil and action_text(action, "text") or 0
-      if label ~= 0 then
-        list[#list + 1] = key(label, K.glyph_func2, K.func2, "file_action")
-      end
-      return list
-    elseif e == nil or e.set == nil then
-      return {key(TEXT.SAVE, K.glyph_enter, K.enter, "save")}
-    end
-    local list = {key(TEXT.LOAD, K.glyph_enter, K.enter, "load"), key(TEXT.SAVE, K.glyph_func4, K.func4, "save"),
-      key(TEXT.RENAME, K.glyph_func1, K.func1, "rename"), key(TEXT.DELETE, K.glyph_func3, K.func3, "delete")}
-    local action = row_action(e)
-    local label = action ~= nil and action_text(action, "text") or 0
-    if label ~= 0 then
-      list[#list + 1] = key(label, K.glyph_func2, K.func2, "row_action")
-    end
-    return list
   end
 
   -- Up / Down skip the padding rows; Left / Right move between export and import on the last row and
@@ -382,24 +193,6 @@ local function player_sets_part()
       to = to + direction
     end
     return list[to + 1] ~= nil and to or false
-  end
-
-  local function side(list, selected)
-    local e = list[selected + 1]
-    if e ~= nil and e.kind == nil and e.set ~= nil then
-      return Board.sets_preview_turn(e.set) or nil
-    elseif e == nil or e.kind ~= "file" then
-      return nil
-    end
-    local half = Board.sets_half()
-    if half == 0 and Board.sets_key(K.right) then
-      Board.sets_set_half(1)
-      return true
-    elseif half == 1 and Board.sets_key(K.left) then
-      Board.sets_set_half(0)
-      return true
-    end
-    return nil
   end
 
   -- -------------------------------------------------------------------------------------------- the keyboard
@@ -447,18 +240,6 @@ local function player_sets_part()
     return typed
   end
 
-  local function save(index)
-    local set = current()
-    local first = first_move(set)
-    local name = ask_name(first ~= 0 and move_name(first) or text(TEXT.NUMBER, index + 1))
-    if type(name) ~= "string" or name == "" then
-      name = first ~= 0 and move_name(first) or text(TEXT.NUMBER, index + 1)
-    end
-    local ok = write(index, set, VRFW.text_fold.cut(name, S.keyboard.name_cut))
-    Board.log("player set save", index, name, ok)
-    Board.sound(ok and "DECIDE" or "REFUSED")
-  end
-
   -- -------------------------------------------------------------------------------------------- loading a set
   -- The inventory handle of an owned copy of `item` nobody wears; 0 and the skip reason when there is none.
   local function skip_text(reason, kind, value)
@@ -483,17 +264,15 @@ local function player_sets_part()
   -- unlocked is kept there with its slot locked, so it is no part left out.
   local function load(set)
     local skipped = {}
-    local copying = Builds.on()
     local function skip(reason, kind, value)
-      if not (copying and kind == "move" and reason == "notown") then
+      if not (kind == "move" and reason == "notown") then
         skipped[#skipped + 1] = skip_text(reason, kind, value)
       end
     end
     if Board.read_only() then
       skip("locked", "move", first_move(set))
     end
-    local writer = copying and Builds.copy or Builds.write
-    writer(chara, set, skip, {moves = not Board.read_only()})
+    Builds.copy(chara, set, skip, {moves = not Board.read_only()})
     Board.log("player set load", set.name, "skipped", #skipped)
     if #skipped > 0 then
       Board.sound("REFUSED")
@@ -530,16 +309,6 @@ local function player_sets_part()
       Board.sound("REFUSED")
       VRFW.question.notice(text(TEXT.EXPORT_FAILED))
     end
-  end
-
-  local function export(index)
-    local set = read(index)
-    if set == nil then
-      Board.sound("REFUSED")
-      VRFW.question.notice(text(TEXT.EXPORT_EMPTY, index + 1))
-      return
-    end
-    export_set(set)
   end
 
   -- The listed share file the player takes from the game's own list -> its index; nil when none is taken.
@@ -662,50 +431,11 @@ local function player_sets_part()
     return set, skipped
   end
 
-  -- Imports a share file into saved set `index`.
-  local function import(index)
-    local set, skipped = read_share()
-    if set == nil then
-      return
-    end
-    if read(index) ~= nil and not VRFW.question.ask(text(TEXT.ASK_OVERWRITE, index + 1)) then
-      Board.sound("BACK")
-      return
-    end
-    local name = set.name ~= "" and set.name or text(TEXT.NUMBER, index + 1)
-    local ok = write(index, set, name)
-    Board.log("player set import", index, name, "ok", tostring(ok))
-    Board.sound(ok and "DECIDE" or "REFUSED")
-    if not ok then
-      VRFW.question.notice(text(TEXT.IMPORT_BAD))
-    elseif #skipped > 0 then
-      VRFW.question.notice(text(TEXT.IMPORT_SKIPPED, table.concat(skipped, ", ")))
-    else
-      VRFW.question.notice(text(TEXT.IMPORT_DONE, index + 1))
-    end
-  end
-
-  -- -------------------------------------------------------------------------------------------- the list's actions
+  -- -------------------------------------------------------------------------------------------- the saved builds' actions
+  -- Renames or deletes the saved build of cell `e` (a «Guardadas» cell).
   local function act(action, e)
-    local index = e ~= nil and e.index or nil
-    if action == "export" then
-      export(P.selected)
-    elseif action == "import" then
-      import(P.selected)
-    elseif action == "load" then
-      Board.sound("DECIDE")
-      return "close"
-    elseif action == "file_action" or action == "row_action" then
-      local found = action == "file_action" and host_action(HOST.FILE, {chara = chara}) or row_action(e)
-      local done = found ~= nil and Board.host_call(found.entry, "press", found.ctx) == true
-      Board.sound(done and "DECIDE" or "REFUSED")
-    elseif action == "save" then
-      if e.set ~= nil and not VRFW.question.ask(text(TEXT.ASK_OVERWRITE, index + 1)) then
-        Board.sound("BACK")
-      else
-        save(index)
-      end
-    elseif action == "rename" then
+    local index = e.index
+    if action == "rename" then
       Board.sound("DECIDE")
       local name = ask_name(e.set.name)
       if name == false then
@@ -721,7 +451,6 @@ local function player_sets_part()
         Board.sound("BACK")
       end
     end
-    return "stay"
   end
 
   -- -------------------------------------------------------------------------------------------- the dock slots
@@ -1006,43 +735,7 @@ local function player_sets_part()
       return
     end
     Board.sound("DECIDE")
-    P.layout = nil
-    if Builds.on() then
-      open_docks()
-      return
-    end
-    P.page = current_page()
-    local list = build_list()
-    local init = 0
-    for k, e in ipairs(list) do
-      if e.current then init = k - 1 end
-    end
-    P.selected = list[init + 1].index or 0
-    Board.sets_set_half(0)
-    local mode = {row = draw_row, focus = focus, keys = keys, act = act, refresh = build_list, side = side, vert = vertical,
-      guide = guide_line()}
-    mode.turn = function(direction)
-      local o = layout()
-      if o.pages <= 1 then
-        return false
-      end
-      P.page = (P.page - 1 + direction) % o.pages + 1
-      mode.guide = guide_line()
-      return true
-    end
-    P.mode = mode
-    Board.sets_preview_reset()
-    local pick, action = Board.sets_list(list, init, mode)
-    P.mode = nil
-    Board.sets_preview_hide()
-    local picked = P.list ~= nil and P.list[pick + 1] or nil
-    if action == "load" and picked ~= nil and picked.index ~= nil then
-      local set = read(picked.index)
-      if set ~= nil then
-        load(set)
-        Board.refresh()
-      end
-    end
+    open_docks()
   end
 
   -- -------------------------------------------------------------------------------------------- the button

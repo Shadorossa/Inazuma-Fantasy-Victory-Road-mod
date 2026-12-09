@@ -21,6 +21,7 @@ local function Build()
   M = {LINK = LINK}
   M.OWNER = "VictoryRoadDeluxe.pair_panel@victoryroaddeluxe_pair_panel_menu"
   M.PREVIEW = VRFW.commands.VICTORYROADDELUXE_MIXIMAX_PREVIEW         -- (base, partner, move, partner set) -> ok, mask, g0..g8, kind, pe, pe favoured, pe base
+  M.USES = VRFW.commands.VICTORYROADDELUXE_HISSATSU_USES               -- (chara, move) -> uses, grade, uses of the next grade
   M.CHARA_STAT = 1938088826                                        -- (card, stat) -> the card's stat
   M.STAT_COUNT = 9
   M.L_CARD = crc("victoryroaddeluxe_pair_card")                    -- x2: the base's and the partner's card
@@ -257,7 +258,10 @@ local function draw_plate()
     return
   end
   if not M.plate_filled then
-    local ok, err = VRFW.ui_plates.move_plate.row(L, 0, d.partner, d.move)
+    -- the partner's own level of the move (special move levels), not a list place it may not have
+    local _, grade = VRFW.host.command(M.USES, d.partner, d.move)
+    local ok, err = VRFW.ui_plates.move_plate.row(L, 0, d.partner, d.move,
+      {grade = (type(grade) == "number" and grade >= 0) and grade or nil})
     if not ok then
       if not M.plate_failed then
         M.plate_failed = true

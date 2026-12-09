@@ -105,7 +105,7 @@ end
 
 -- The skill board's read of a player's six moves; the skill board runs in its own VM, so it is reached through VRFW.call_script.
 local BOARD_MOVES = "VictoryRoadDeluxe.SkillBoard.Moves"
-local BOARD_MOVES_OF = "VictoryRoadDeluxe.SkillBoard.MovesOf"
+local BOARD_TEACHERS = "VictoryRoadDeluxe.SkillBoard.Teachers"
 
 local board_moves_failed = false
 local function moves_failed(path, why)
@@ -122,13 +122,16 @@ local function board_moves(hdl)
   return ok and type(moves) == "table" and moves or {}
 end
 
--- The board moves of every card of `handles` (u32 already) read in one cross-script call (a call per card cost a
--- third of a second for a bank of thousands): the lists in the same order (an empty list for a card without moves).
-local function board_moves_of(handles)
-  local ok, lists = pcall(VRFW.call_script, BOARD_MOVES_OF, handles)
-  if not ok then moves_failed(BOARD_MOVES_OF, lists) end
-  if not ok or type(lists) ~= "table" then lists = {} end
-  return lists
+-- The cards of `handles` (u32 already) that hold a board move base card `base` may learn by a miximax, as a set
+-- ([handle] = true): the skill board answers it where the moves live, in one cross-script call for a bank of any size
+-- (a call per card cost a third of a second for a bank of thousands; pulling every card's six moves across to test
+-- them here is the work the skill board's VM does at once). A failed call answers no card (logged once).
+local function teachers_of(base, handles)
+  local ok, list = pcall(VRFW.call_script, BOARD_TEACHERS, base, handles)
+  if not ok then moves_failed(BOARD_TEACHERS, list) end
+  local set = {}
+  for _, h in ipairs(ok and type(list) == "table" and list or {}) do set[u32(h)] = true end
+  return set
 end
 
 -- What base card `base` may learn by a miximax: his board moves, read once per base.
@@ -303,9 +306,9 @@ end
 --- in one answer (Pairing.Pick): code 0 when some saved card may be his partner (else the Set code: 1, 11, 15, 19,
 --- 23, 24), the allowed handles and the refused ones with a text of their own (no move to learn), packed. The base
 --- is read once, the partners come from the club index, the stored pairs are read once into one Pairing.Checker, the
---- framework's rule is asked once for every character, the board moves once for the cards the pair check lets through,
---- and whether the base may learn a move once per distinct move: no game read per partner, and a partner costs a few
---- table reads (a bank of thousands of cards used to cost more than the script's whole budget: owner log 2026-12-01).
+--- framework's rule is asked once for every character, and the skill board answers once which of the cards the pair
+--- check lets through can teach the base a move (SkillBoard.Teachers): no game read per partner, and a partner costs a
+--- few table reads (a bank of thousands of cards used to cost more than the script's whole budget: owner log 2026-12-01).
 --- The refusal order is pair_code's: the pair check, then no move to learn, then the framework's rule.
 function VictoryRoadDeluxe.Miximax.Candidates(b)
   local base = u32(b)
@@ -336,24 +339,9 @@ function VictoryRoadDeluxe.Miximax.Candidates(b)
     if code == 0 and who then through[#through + 1] = row[1] end
   end
   if #through > 0 then
-    -- [move] = whether the base may learn it, worked out once per distinct move
-    local learnable = {}
-    local lists = board_moves_of(through)
-    for i, h in ipairs(through) do
-      local has = false
-      for _, m in ipairs(type(lists[i]) == "table" and lists[i] or {}) do
-        local can = learnable[m]
-        if can == nil then
-          local move = u32(m)
-          can = move ~= 0 and Learnable.refusal(who, move) == Learnable.ALLOWED
-          learnable[m] = can
-        end
-        if can then
-          has = true
-          break
-        end
-      end
-      if not has then codes[h] = NO_MOVE_TO_LEARN end
+    local teachers = teachers_of(base, through)
+    for _, h in ipairs(through) do
+      if not teachers[h] then codes[h] = NO_MOVE_TO_LEARN end
     end
   end
   local allows = framework_allows(card, VictoryRoadDeluxe.Pairing.Characters(view))
@@ -488,6 +476,22 @@ function VictoryRoadDeluxe.Miximax.FusionGet(card)
     off, label ~= "" and label or text_of("pair_inactive_label"), in_team, element
 end
 
+--- (card, move) -> the partner card of card `card`'s miximax (his running fusion or his saved owner's, else his stored
+--- one, as FusionGet) when that fusion passes him `move`, 0 when it does not: an inherited move keeps the partner's
+--- level (hissatsu_levels records.lua level_owner). Asked only for a move his own list and board do not hold.
+function VictoryRoadDeluxe.Miximax.MoveLender(card, move)
+  card, move = u32(card), u32(move)
+  if card == 0 or move == 0 then return 0 end
+  local l = record_or_owner(card)
+  local f = l and l.f or stored_of(card)
+  if not f then return 0 end
+  for _, m in ipairs(type(f.moves) == "table" and f.moves or {}) do
+    if u32(m) == move then return u32(f.partner_hdl) end
+  end
+  if u32(f.move or 0) == move then return u32(f.partner_hdl) end
+  return 0
+end
+
 -- Why the page gains of a base card are none (base -> reason, "" = given): one loader.log line when it changes. The page
 -- asks once per player shown (its availability is kept until the page closes), never per frame.
 local GAINS_WHY = {}
@@ -543,6 +547,13 @@ end
 local PE_SOURCE = "miximax"
 local PE_ON = {}                                     -- actor handle -> PE added this fusion
 
+-- the fusion aura actor `hdl` runs now (0 = none)
+local function fused_aura(hdl)
+  local ok, players = pcall(VRFW.extra_slot.players)
+  local p = ok and type(players) == "table" and players[hdl] or nil
+  return type(p) == "table" and u32(p.fusion or 0) or 0
+end
+
 -- the stat transfer and the PE of a fusion that starts in the match
 local function on_fusion_start(ev)
   local a = ev and ev.actor
@@ -550,6 +561,13 @@ local function on_fusion_start(ev)
   -- the actor's card is a match copy; its saved owner holds the stored pair
   local chara = u32(a.chara or 0)
   local l = record_or_owner(chara)
+  -- a stored pair gives its stats only to the miximax it made: a match script's miximax (the story) keeps the game's own
+  local aura = fused_aura(a.handle)
+  if l and aura ~= 0 and u32(l.f.move or 0) ~= aura then
+    info(string.format("match: actor %s chara %s: fusion %s is not his stored pair's %s (retail stats, no PE)", hex(a.handle),
+      hex(chara), hex(aura), hex(u32(l.f.move or 0))))
+    return
+  end
   local mask, g = nil, nil
   if l then mask, g = StatTransfer.Gains(l) end
   if not mask then

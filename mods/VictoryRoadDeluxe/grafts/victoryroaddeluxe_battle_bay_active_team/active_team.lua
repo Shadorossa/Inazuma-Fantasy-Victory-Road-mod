@@ -95,6 +95,9 @@ Wrap("VictoryRoadDeluxe.battle_bay_active_team", "OnDecideFocus", { around = fun
       if picked ~= true then
         return
       end
+      VictoryRoadDeluxe.battle_bay_play_sets(B.dock_data[team].set, "battle bay tile")
+    elseif team == B.TEAM then
+      VictoryRoadDeluxe.battle_bay_play_sets(nil, "battle bay active team tile")
     end
   end
   return decide(a1, a2, ...)

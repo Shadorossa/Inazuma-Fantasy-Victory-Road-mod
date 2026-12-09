@@ -79,7 +79,7 @@ if VRFW.direct_row == nil then
   local settle, wait = nil, nil   -- [config.direct_row] settle_frames / wait_frames, read with the request
   local defer_saves = nil         -- [config.direct_row] defer_saves, read with the pass-through (1: its own autosaves are owed to the host)
   local drawn = {}                -- [sprite crc32] = {layer, row}: where this menu last drew the sprite
-  local pass = nil                -- this menu is passed through: {frames, quiet, opened = {menu = true}, destination, held, back}
+  local pass = nil                -- this menu is passed through: {frames, quiet, opened = {menu = true}, destination, held, back, shows_itself}
   local pass_checked = false      -- whether this VM asked once if it is the pass-through
   local cursor_wanted = true      -- the cursor visibility the menu itself last asked for, given back when it is the player's
   local hiding = false            -- this file sets the cursor's visibility itself (not the menu's own wish)
@@ -766,13 +766,19 @@ if VRFW.direct_row == nil then
         return
       end
       if pass.after_match then
-        -- back from the match its row started: no row is asked again, the menu goes back once it takes input
+        -- back from the match its row started: no row is asked again. The menu takes input before it reopens the
+        -- screen the match came from (the stadium reopens the team grid from a coroutine of its Step, well after
+        -- its list takes input), so input alone is no sign: it goes back once it asked its own fade-in (its page is
+        -- what it shows, no screen comes) and took input for `settle` frames; a screen it reopens is the
+        -- destination above. A menu that neither fades in nor opens a screen goes back after `wait_frames`.
+        -- Before 2026-12-09 it went back after `settle` frames of input: the hand-over to the host ran while the
+        -- stadium opened the grid, which stayed drawn over the modes hub (owner, train79).
         if Fading() or not TakesInput() then
           pass.quiet = 0
         else
           pass.quiet = pass.quiet + 1
-          if settle ~= nil and pass.quiet >= settle then
-            Back("back from the match its row started")
+          if (pass.shows_itself and settle ~= nil and pass.quiet >= settle) or (wait ~= nil and pass.quiet >= wait) then
+            Back(pass.shows_itself and "back from the match its row started" or "back from the match: no screen reopened")
           end
         end
         return
@@ -976,6 +982,10 @@ if VRFW.direct_row == nil then
         log(HERE, "is passed through: its fade-in is held until a menu it opened is up")
       end
       pass.held = true
+      if pass.after_match and pass.destination == nil and not pass.shows_itself then
+        pass.shows_itself = true   -- back from a match to its own page: no screen of it reopens
+        log(HERE, "back from the match, it fades in on its own page")
+      end
       TakesItselfBack("its own fade-in")
       return true
     end

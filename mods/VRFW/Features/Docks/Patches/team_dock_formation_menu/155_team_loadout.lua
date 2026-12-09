@@ -63,4 +63,19 @@ if VRFW.host ~= nil and VRFW.team_loadout ~= nil then
   VRFW.host.on(STEM, "Step", {id = "VRFW.team_loadout.lineup", phase = "after", fn = function()
     wear(viewed(), "lineup")
   end})
+
+  -- The screen closes: the players wear the active team's builds again (the shown team keeps its edits). The screen
+  -- itself lets its team go, whatever opens next: a lineup left straight for a match (the dock closing with it) kept the
+  -- shown team worn into the match, built with that team's builds, until the pre-match screen rewrote the players
+  -- inside the match.
+  VRFW.host.on(STEM, "FinalizeMenu", {id = "VRFW.team_loadout.lineup", phase = "before", create = true, fn = function()
+    if S.shown == nil then
+      return
+    end
+    S.shown = nil
+    local ok, e = pcall(TL.show, nil, "lineup closed")
+    if not ok then
+      TL.log("lineup: the shown team was not let go:", tostring(e))
+    end
+  end})
 end

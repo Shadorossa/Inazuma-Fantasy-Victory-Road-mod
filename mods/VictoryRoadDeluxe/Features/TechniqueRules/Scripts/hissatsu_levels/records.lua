@@ -277,4 +277,17 @@ function M.where(hdl, skill)
   return nil
 end
 
+--- The saved player whose level move `skill` of saved player `own` has: `own`, or the partner of his miximax when the
+--- fusion passes him that move and his own list and board do not hold it (owner 2026-12-09: an inherited move keeps
+--- the partner's level, in the menus and in the match; its uses count for the partner). `own` itself when unknown.
+function M.level_owner(own, skill)
+  if not own or own == 0 or skill == 0 or M.where(own, skill) then return own end
+  local mx = VictoryRoadDeluxe.Miximax
+  if type(mx) ~= "table" or type(mx.MoveLender) ~= "function" then return own end
+  local ok, partner = pcall(mx.MoveLender, own, skill)
+  partner = ok and u32(tonumber(partner) or 0) or 0
+  if partner == 0 then return own end
+  return M.saved_owner(partner) or own
+end
+
 return M

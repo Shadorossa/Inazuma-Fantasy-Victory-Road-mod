@@ -212,15 +212,15 @@ local NUMBER_ITEM = 2
 
 -- The kit a squad member wears in team set `set` in his role (`keeper`): { uniform, number, flags }, as the team dock's
 -- model view dresses him; the card look run time then gives the team's kit combination or keeper swap for that role.
--- `uniform` is an unsigned 32-bit id (a crc, often from 2^31 up). nil when the set has no kit.
+-- His worn outfit, else his switched-on card look, wins over the kit (VRFW.worn_look). `uniform` is an unsigned 32-bit
+-- id (a crc, often from 2^31 up). nil when the set has no kit and he wears no look of his own.
 local function KitOf(set, hdl, keeper)
   local T = BasicQOL.tech_preview
   if type(set) ~= "number" or set < 0 then return nil end
-  local okk, uniform = VRFW.host.command(T.TEAM_SET_INFO, set, 0, KIT_FIELD)
-  if okk ~= true or type(uniform) ~= "number" then return nil end
-  uniform = VRFW.ids.unsigned(uniform)
-  if uniform == 0 then return nil end
   local flags = keeper and KEEPER_FLAG or 0
+  local okk, kit = VRFW.host.command(T.TEAM_SET_INFO, set, 0, KIT_FIELD)
+  local uniform = VRFW.ids.unsigned(VRFW.worn_look(hdl, okk == true and type(kit) == "number" and kit or 0, flags))
+  if uniform == 0 then return nil end
   local hasc, captain = VRFW.host.command(T.TEAM_SET_INFO, set, 0, CAPTAIN_FIELD, hdl)
   if hasc == true and captain == true then flags = flags + CAPTAIN_FLAG end
   local number = 0

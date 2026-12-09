@@ -52,13 +52,23 @@ local function count_use(hdl, skill)
   if not a or a.team == nil or a.team ~= Records.user_team() then return end
   local unit = VRFW.players.unit_of(a.address) or 0
   local chara = Records.is_address(unit) and Records.unit_chara(unit) or 0
-  local own = Records.saved_owner(chara)
-  if not own then return end
+  local player = Records.saved_owner(chara)
+  if not player then return end
+  -- a move his miximax passes him counts for the partner, whose level it has
+  local own = Records.level_owner(player, skill)
   local uses, old, g = Store.add_use(st, own, skill)
   -- the new grade reaches the saved lists and every live unit at once (power and recast of the next use)
   if g > old then
-    info(string.format("chara %s move %s: %d uses; GRADE UP +%d -> +%d: %s%s", hex(own), hex(skill), uses, old, g,
-      M.apply(own, skill, g), Banner.show(skill, g)))
+    local lent = ""
+    if own ~= player and Records.is_address(unit) then
+      local slot = Records.unit_slot(unit, skill)
+      if slot and Records.write_unit_rank(unit, slot, g) then
+        Records.apply_recast(unit, slot)
+        lent = string.format(", lent to %s in slot %d", hex(player), slot)
+      end
+    end
+    info(string.format("chara %s move %s: %d uses; GRADE UP +%d -> +%d: %s%s%s", hex(own), hex(skill), uses, old, g,
+      M.apply(own, skill, g), lent, Banner.show(skill, g)))
   end
 end
 
@@ -104,13 +114,14 @@ function M.of_card(hdl)
   return out
 end
 
---- The uses and grade of move `skill` of character `hdl` (or his saved owner) and the uses of the next grade.
+--- The uses and grade of move `skill` of character `hdl` (or his saved owner; a move his miximax passes him: the
+--- partner's) and the uses of the next grade.
 function M.uses(hdl, skill)
   hdl, skill = u32(tonumber(hdl) or 0), u32(tonumber(skill) or 0)
   if hdl == 0 or skill == 0 then return M.ITEM.bad_args, M.ITEM.bad_args, 0 end
   local st = Store.current()
   if not st or not Records.levelable(skill) then return 0, 0, 0 end
-  local own = Records.saved_owner(hdl)
+  local own = Records.level_owner(Records.saved_owner(hdl), skill)
   if not own then return 0, 0, 0 end
   local uses, g = Store.get(st, own, skill)
   return uses, g, Grades.next_at(g)

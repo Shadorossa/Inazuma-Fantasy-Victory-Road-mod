@@ -1,0 +1,177 @@
+type = "VRFW.Framework.Migration"
+# Eleven special outfits removed from the shop (owner 2026-12-09): they were a character's own copy of a school uniform
+# the game's costume items already give. Erdem, Peake Fletcher, Milo, Sentry Scarborough and Hawky wore the Northbright
+# uniform, Eleanor the Raimon uniform, Eamon, Davin, Huxley Tagg and Fergus Lougdon the Nagumohara blazer; eshin's
+# outfit (a Raimon T-shirt) has no game costume of its own and goes. An owned copy becomes the game costume item that
+# gives the same clothes, in place (`item_id`; a worn copy keeps its handle, so the player keeps wearing it); an owned
+# eshin outfit is removed (its entry is emptied and every player stops wearing it). The ids are numbers of the id
+# registry `item`, so each step reads its number there; `overflow` covers the outfits past the game's 200 costume
+# records.
+schema = 1
+number = 525
+id = "VictoryRoadDeluxe.uniform_outfits_removed"
+description = "Owned school uniform outfits of eleven characters become the game's uniform costume items; eshin's outfit is removed"
+phase = "game_save"
+
+# erdem_outfit: to cos_u110061, Northbright Uniform 01 (M): the same closed jacket
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.erdem_outfit"
+from = "0x########"
+to = "cos_u110061"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# peake_fletcher_outfit: to cos_u110061, Northbright Uniform 01 (M): the same closed jacket
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.peake_fletcher_outfit"
+from = "0x########"
+to = "cos_u110061"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# milo_outfit: to cos_u110062, Northbright Uniform 02 (M): the open jacket
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.milo_outfit"
+from = "0x########"
+to = "cos_u110062"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# sentry_scarborough_outfit: to cos_u110062, Northbright Uniform 02 (M): the open jacket
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.sentry_scarborough_outfit"
+from = "0x########"
+to = "cos_u110062"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# hawky_outfit: to cos_u110065, Northbright Uniform 02 (F): the long-sleeve sailor top
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.hawky_outfit"
+from = "0x########"
+to = "cos_u110065"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# eleanor_outfit: to cos_u110069, Raimon Uniform 2nd (F): the blazer with the pink bow
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.eleanor_outfit"
+from = "0x########"
+to = "cos_u110069"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# eamon_outfit: to cos_u110050, Nagumohara Uniform 01 (M): the same blazer and tie
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.eamon_outfit"
+from = "0x########"
+to = "cos_u110050"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# davin_outfit: to cos_u110050, Nagumohara Uniform 01 (M): the same school blazer (his is worn open, no tie)
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.davin_outfit"
+from = "0x########"
+to = "cos_u110050"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# huxley_tagg_outfit: to cos_u110050, Nagumohara Uniform 01 (M): the same school blazer (his is worn open, no tie)
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.huxley_tagg_outfit"
+from = "0x########"
+to = "cos_u110050"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# fergus_lougdon_outfit: to cos_u110050, Nagumohara Uniform 01 (M): the same school blazer (his is worn open, no tie)
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id"]
+space = "item"
+registry_key = "VictoryRoadDeluxe.fergus_lougdon_outfit"
+from = "0x########"
+to = "cos_u110050"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"
+
+# eshin_outfit: removed
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_remove_items"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+space = "item"
+registry_key = "VictoryRoadDeluxe.eshin_outfit"
+from = "0x########"
+overflow = "{saves}/slot*/VRFW/inventory_overflow.bin"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

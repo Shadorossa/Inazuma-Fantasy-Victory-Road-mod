@@ -194,6 +194,9 @@
       PlayerPageWrap("OnChangeLayerGroup", function(orig)
         return function(group, ...)
           local r = Pack(orig(group, ...))
+          if group == IC.select_group then
+            G.icLaidOut = nil                       -- laid out again once after the picker (G.item_card)
+          end
           if group == IC.select_group and type(UpdateEquipItemInfo) == "function" then
             G.icPreviewing = false
             pcall(UpdateEquipItemInfo)

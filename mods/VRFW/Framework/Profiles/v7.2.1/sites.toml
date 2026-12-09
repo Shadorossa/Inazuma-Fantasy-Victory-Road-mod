@@ -970,6 +970,17 @@ expect = "05"
 doc = "the post chain's tonemap choice: displacement of the jae that skips the tonemap pass at a scene tonemap rate of 0 or below"
 
 [[site]]
+name = "Match.CopyCreateCall"
+kind = "call"
+pattern = "48 8D 45 B0 B9 03 00 00 00 48 89 44 24 20 0F 44 D1 44 0F B7 CE 48 8D 4C 24 4C 45 8B C7 E8 ?? ?? ?? ?? 8B 4C 24 4C 85 C9"
+offset = 0x1D
+rva = 0x15EA697
+target_rva = 0xE86380
+arguments = ["ptr", "u32", "u32", "u16", "ptr"]
+returns = "ptr"
+doc = "the match team build (0x15E9D60) makes each player's match card: CreateChara(&new handle, pool 3 / 0xC, card, level, opts); opts + 0x20 = the saved character it copies (the club's pool 0, a personal avatar's pool 7), [&new handle] = the copy"
+
+[[site]]
 name = "Match.BuildCharaLevelCall"
 kind = "call"
 pattern = "00 00 48 8D 55 7F 4C 8B 75 77 49 8B CF C6 45 7F 00 41 0F B6 7E 08 E8 ?? ?? ?? ?? 45 8B 06 44 0F B7 C8 49 8B D5"
@@ -2151,6 +2162,141 @@ offset = 0xF
 rva = 0x1036E54
 expect = "48 8D 0D ?? ?? ?? ??"
 doc = "CMenuListViewCharaFilter tab type of a tab 0x1036E20: lea rcx, <album type list>; the bank list's lea is 10 bytes before; cmove at +7"
+
+[[site]]
+name = "Card.CharaFilterParamAdd.Clear"
+kind = "code"
+pattern = "44 8B 99 C0 98 01 00 45 32 D2 8B FA 48 8B D9 45 85 DB 74 42 48 8B 89 C8 98 01 00 66 66 66 0F 1F 84 00 00 00 00 00 41 0F B6 C2 48 8D 14 40 F2 0F 10 04 91 F2 0F 11 04 24 39 3C 24 75 0D 48 8B 04 24 48 C1 E8 20 41 3B C0 74 33 41 FE C2 41 0F B6 C2 41 3B C3 72 D0"
+offset = 0x7
+rva = 0x103386A
+expect = "45 32 D2"
+doc = "CMenuListViewCharaFilter param add 0x1033860 (a tab's (value, option) list at +0x198C8, count +0x198C0, room +0x198D0 = 512): xor r10b, r10b, the duplicate scan's byte index"
+
+[[site]]
+name = "Card.CharaFilterParamAdd.Read"
+kind = "code"
+pattern = "44 8B 99 C0 98 01 00 45 32 D2 8B FA 48 8B D9 45 85 DB 74 42 48 8B 89 C8 98 01 00 66 66 66 0F 1F 84 00 00 00 00 00 41 0F B6 C2 48 8D 14 40 F2 0F 10 04 91 F2 0F 11 04 24 39 3C 24 75 0D 48 8B 04 24 48 C1 E8 20 41 3B C0 74 33 41 FE C2 41 0F B6 C2 41 3B C3 72 D0"
+offset = 0x26
+rva = 0x103386A
+expect = "41 0F B6 C2"
+doc = "CMenuListViewCharaFilter param add 0x1033860: movzx eax, r10b, the scan's entry index"
+
+[[site]]
+name = "Card.CharaFilterParamAdd.Step"
+kind = "code"
+pattern = "44 8B 99 C0 98 01 00 45 32 D2 8B FA 48 8B D9 45 85 DB 74 42 48 8B 89 C8 98 01 00 66 66 66 0F 1F 84 00 00 00 00 00 41 0F B6 C2 48 8D 14 40 F2 0F 10 04 91 F2 0F 11 04 24 39 3C 24 75 0D 48 8B 04 24 48 C1 E8 20 41 3B C0 74 33 41 FE C2 41 0F B6 C2 41 3B C3 72 D0"
+offset = 0x4A
+rva = 0x103386A
+expect = "41 FE C2 41 0F B6 C2"
+doc = "CMenuListViewCharaFilter param add 0x1033860: inc r10b; movzx eax, r10b before cmp eax, count: a byte never reaches a count of 256 or more (endless loop)"
+
+[[site]]
+name = "Card.CharaFilterParamHas.Clear"
+kind = "code"
+pattern = "44 8B 91 C0 98 01 00 32 C0 45 85 D2 74 3C 4C 8B 99 C8 98 01 00 0F 1F 80 00 00 00 00 0F B6 C8 4C 8D 0C 49 F2 43 0F 10 04 8B F2 0F 11 04 24 39 14 24 75 0D 48 8B 0C 24 48 C1 E9 20 41 3B C8 74 11 FE C0 0F B6 C8 41 3B CA 72 D2"
+offset = 0x7
+rva = 0x10337C4
+expect = "32 C0"
+doc = "CMenuListViewCharaFilter param test 0x10337C0 (same list): xor al, al, the scan's byte index (al is also the answer)"
+
+[[site]]
+name = "Card.CharaFilterParamHas.Read"
+kind = "code"
+pattern = "44 8B 91 C0 98 01 00 32 C0 45 85 D2 74 3C 4C 8B 99 C8 98 01 00 0F 1F 80 00 00 00 00 0F B6 C8 4C 8D 0C 49 F2 43 0F 10 04 8B F2 0F 11 04 24 39 14 24 75 0D 48 8B 0C 24 48 C1 E9 20 41 3B C8 74 11 FE C0 0F B6 C8 41 3B CA 72 D2"
+offset = 0x1C
+rva = 0x10337C4
+expect = "0F B6 C8"
+doc = "CMenuListViewCharaFilter param test 0x10337C0: movzx ecx, al, the scan's entry index"
+
+[[site]]
+name = "Card.CharaFilterParamHas.Step"
+kind = "code"
+pattern = "44 8B 91 C0 98 01 00 32 C0 45 85 D2 74 3C 4C 8B 99 C8 98 01 00 0F 1F 80 00 00 00 00 0F B6 C8 4C 8D 0C 49 F2 43 0F 10 04 8B F2 0F 11 04 24 39 14 24 75 0D 48 8B 0C 24 48 C1 E9 20 41 3B C8 74 11 FE C0 0F B6 C8 41 3B CA 72 D2"
+offset = 0x40
+rva = 0x10337C4
+expect = "FE C0 0F B6 C8"
+doc = "CMenuListViewCharaFilter param test 0x10337C0: inc al; movzx ecx, al before cmp ecx, count: a byte never reaches a count of 256 or more (endless loop)"
+
+[[site]]
+name = "Card.CharaBankFilterList.Room"
+kind = "code"
+pattern = "48 8B 88 E0 69 00 00 48 89 8B 80 BD 00 00 48 C7 44 24 20 00 06 00 00"
+offset = 0xE
+rva = 0x103207C
+expect = "48 C7 44 24 20 00 06 00 00"
+doc = "CMenuListViewCharaBankFilter (bank team filter list) ctor 0x1032010: mov qword [rsp+20h], 600h, the size asked for the row list (128 rows of 12 bytes); rax = Game.Root here (loaded at 0x1032075), rbx = the list"
+
+[[site]]
+name = "Card.CharaBankFilterList.Cap"
+kind = "code"
+pattern = "48 89 BB B0 98 01 00 C7 83 B8 98 01 00 80 00 00 00"
+offset = 0x7
+rva = 0x10320CC
+expect = "C7 83 B8 98 01 00 80 00 00 00"
+doc = "CMenuListViewCharaBankFilter (bank team filter list) ctor 0x1032010: mov dword [rbx+198B8h], 80h, the row list's room (128)"
+
+[[site]]
+name = "Card.CharaBankFilterTeamHas.Clear"
+kind = "code"
+pattern = "44 8B 85 A8 98 01 00 32 C9 45 85 C0 74 30 4C 8B 8D B0 98 01 00 66 0F 1F 44 00 00 0F B6 C1 48 8D 14 40 41 80 3C 91 01 75 0B 41 39 74 91 04 0F 84 D2 00 00 00 FE C1 0F B6 C1 41 3B C0 72 DD"
+offset = 0x7
+rva = 0x10317B5
+expect = "32 C9"
+doc = "CMenuListViewCharaBankFilter team rows 0x10315D0 (one row per belong team of the bank's cards): xor cl, cl, the duplicate scan's byte index"
+
+[[site]]
+name = "Card.CharaBankFilterTeamHas.Read"
+kind = "code"
+pattern = "44 8B 85 A8 98 01 00 32 C9 45 85 C0 74 30 4C 8B 8D B0 98 01 00 66 0F 1F 44 00 00 0F B6 C1 48 8D 14 40 41 80 3C 91 01 75 0B 41 39 74 91 04 0F 84 D2 00 00 00 FE C1 0F B6 C1 41 3B C0 72 DD"
+offset = 0x1B
+rva = 0x10317B5
+expect = "0F B6 C1"
+doc = "CMenuListViewCharaBankFilter team rows 0x10315D0: movzx eax, cl, the scanned row"
+
+[[site]]
+name = "Card.CharaBankFilterTeamHas.Step"
+kind = "code"
+pattern = "44 8B 85 A8 98 01 00 32 C9 45 85 C0 74 30 4C 8B 8D B0 98 01 00 66 0F 1F 44 00 00 0F B6 C1 48 8D 14 40 41 80 3C 91 01 75 0B 41 39 74 91 04 0F 84 D2 00 00 00 FE C1 0F B6 C1 41 3B C0 72 DD"
+offset = 0x34
+rva = 0x10317B5
+expect = "FE C1 0F B6 C1"
+doc = "CMenuListViewCharaBankFilter team rows 0x10315D0: inc cl; movzx eax, cl before cmp eax, count: a byte never reaches a count of 256 or more (endless loop)"
+
+[[site]]
+name = "Card.CharaFilterList.Room"
+kind = "code"
+pattern = "48 8B 88 E0 69 00 00 48 89 8B 80 BD 00 00 48 C7 44 24 20 00 38 00 00"
+offset = 0xE
+rva = 0x1037082
+expect = "48 C7 44 24 20 00 38 00 00"
+doc = "CMenuListViewCharaFilter (player filter window) ctor 0x1036FF0: mov qword [rsp+20h], 3800h, the size asked for the shown-row list (512 rows of 0x1C bytes, +0x198B0); rax = Game.Root here (loaded at 0x103707B), rbx = the list"
+
+[[site]]
+name = "Card.CharaFilterList.ShownCap"
+kind = "code"
+pattern = "48 89 BB B0 98 01 00 C7 83 B8 98 01 00 00 02 00 00 48 C7 44 24 30 00 18 00 00"
+offset = 0x7
+rva = 0x10370D2
+expect = "C7 83 B8 98 01 00 00 02 00 00"
+doc = "CMenuListViewCharaFilter (player filter window) ctor 0x1036FF0: mov dword [rbx+198B8h], 200h, the shown-row list's room (512)"
+
+[[site]]
+name = "Card.CharaFilterList.RowsSize"
+kind = "code"
+pattern = "48 89 BB B0 98 01 00 C7 83 B8 98 01 00 00 02 00 00 48 C7 44 24 30 00 18 00 00"
+offset = 0x11
+rva = 0x10370D2
+expect = "48 C7 44 24 30 00 18 00 00"
+doc = "CMenuListViewCharaFilter (player filter window) ctor 0x1036FF0: mov qword [rsp+30h], 1800h, the size asked for the tab's (value, option) list (512 rows of 12 bytes, +0x198C8)"
+
+[[site]]
+name = "Card.CharaFilterList.RowsCap"
+kind = "code"
+pattern = "48 89 BB C8 98 01 00 C7 83 D0 98 01 00 00 02 00 00"
+offset = 0x7
+rva = 0x1037125
+expect = "C7 83 D0 98 01 00 00 02 00 00"
+doc = "CMenuListViewCharaFilter (player filter window) ctor 0x1036FF0: mov dword [rbx+198D0h], 200h, the tab's (value, option) list room (512)"
 
 [[site]]
 name = "Card.SeasonFilterRowsRebuild"
@@ -4510,3 +4656,12 @@ kind = "data"
 pattern = "C6 44 24 30 07 4C 8D 44 24 30 8B 97 B0 01 00 00 48 8D 0D ?? ?? ?? ?? E8"
 rva = 0x18139F0
 doc = "the character object update 0x1813910: lea rcx,[rip+X] of the first hide table before its test 0x17A7410(table, object category +0x1B0, &level)"
+
+[[site]]
+name = "Match.BuildTeamModeTest"
+kind = "code"
+pattern = "4C 89 75 D0 45 38 A1 E2 26 00 00 0F 85 ?? ?? ?? ?? 41 80 F8 01 77 ?? 49 8D 90 E4 20 00 00"
+offset = 0x4
+rva = 0xEA6867
+expect = "45 38 A1 E2 26 00 00 0F 85 EE 04 00 00"
+doc = "TeamBuild 0xEA5A90: cmp [session+0x26E2], r12b (4) + jne to the snapshot test 0xEA6D66 (test dl, dl = the snapshot flag): the online Estadio BB mode test, before the side snapshot; the bb_team snapshot stub sends one VRFW-armed call to the snapshot test with dl = 1"

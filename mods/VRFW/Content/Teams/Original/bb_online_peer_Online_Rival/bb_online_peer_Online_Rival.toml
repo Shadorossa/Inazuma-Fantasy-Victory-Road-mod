@@ -1,0 +1,101 @@
+type = "VRFW.Team"
+
+schema = 3
+
+language = "en"
+
+
+# The other player's team in an online Estadio BB room (docs/framework/bb-pages.md §7): a slot team the player's
+# pick is written into before that side is built (record and member rows, vrfw_base::services::native_online::bb_team).
+# The rows below are placeholders, one per member slot a team_config team has (0-20, bb_team::MAX_ROWS = 21): every
+# row a pick may fill. Never list this team anywhere.
+[[add]]
+id = "bb_online_peer"
+based_on = "tm_cro_ie1_1320"
+roster = "exact"
+name = { all = "Online rival", es = "Rival en línea" }
+short = { all = "Online rival", es = "Rival en línea" }
+
+[[add.member]]
+card = "c01000350"
+slot = 0
+
+[[add.member]]
+card = "c01000520"
+slot = 1
+
+[[add.member]]
+card = "c01000720"
+slot = 2
+
+[[add.member]]
+card = "c01000740"
+slot = 3
+
+[[add.member]]
+card = "c01000760"
+slot = 4
+
+[[add.member]]
+card = "c01000940"
+slot = 5
+
+[[add.member]]
+card = "c01000960"
+slot = 6
+
+[[add.member]]
+card = "c01001140"
+slot = 7
+
+[[add.member]]
+card = "c01001150"
+slot = 8
+
+[[add.member]]
+card = "c01001160"
+slot = 9
+
+[[add.member]]
+card = "c01001350"
+slot = 10
+
+[[add.member]]
+card = "c01001360"
+slot = 11
+
+[[add.member]]
+card = "c01001520"
+slot = 12
+
+[[add.member]]
+card = "c01001530"
+slot = 13
+
+[[add.member]]
+card = "c01001560"
+slot = 14
+
+[[add.member]]
+card = "c01001720"
+slot = 15
+
+[[add.member]]
+card = "c01001750"
+slot = 16
+
+[[add.member]]
+card = "c01001930"
+slot = 17
+
+[[add.member]]
+card = "c01001940"
+slot = 18
+
+[[add.member]]
+card = "c01001950"
+slot = 19
+
+[[add.member]]
+card = "c01001960"
+slot = 20

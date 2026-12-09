@@ -1,0 +1,11 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Move price (docs/framework/move-price.md): what using a move now would take, for a plate to show.
+
+# (soccer handle, move) -> ok, cost, base, affordable, pool kind (0 tension / 1 PEG / 2 SP), pool amount, pool
+# left: asked like the move's payment without paying it (the rules on a copy of their cooldowns, the scripts with
+# ev.quote = 1); cost and base in tension points; false when no slot of his holds the move or no match runs.
+[[VRFW.Command]]
+name = "CMND_VRFW_MOVE_PRICE"
+builtin = "move_price"

@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps OnInit at load, in every menu)
+-- lua_patch.scope: menus (wraps OnInit at load, in every menu)
 -- VRFW › hand-over landing (docs/framework/modes-hub.md §46): the root menu a VRFW.reset.hand_over named, once it opens
 -- with no game reset, logs that it landed and sets the game's VS menu state again when the hand-over asked for it
 -- (InitState cleared the first VS flag on the way): a match started from it comes back to the VS root, as after the

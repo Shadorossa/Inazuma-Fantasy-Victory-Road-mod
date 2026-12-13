@@ -1,4 +1,4 @@
--- lua_patch.scope: every (replaces SwapLayerGamePhaseHalfIconTex at load)
+-- lua_patch.scope: wraps SwapLayerGamePhaseHalfIconTex
 
 -- VRFW extra-time half label (rule engine): the scoreboard's half picture of the match HUD.
 do

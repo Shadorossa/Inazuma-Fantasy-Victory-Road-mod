@@ -1,23 +1,59 @@
 type = "VRFW.Framework.TableMap"
-# Maps the `series` type (VRFW.Series, Series/**/*.toml) to the game's character series rows (character/chara_series_config):
-# one row per series a mod adds, after the game's own, in the series' `order` (docs/framework/series.md). The row's name
-# is the text `<id>_name` of chara_add_info_text, written from the entry's `name`. The keys an entry may have are the
-# schema's (Framework/Schemas/series.toml, the one list): the type's code (crates/vrfw/pipeline/src/types/series.rs) checks
-# them there and hands this map only the keys below; it reads the series' presentation (bank tab, album page) itself.
-schema = 1
+# Maps the `series` type (VRFW.Series, Content/Series/<Section>/<Section>.toml) to the game's character series rows
+# (character/chara_series_config): one row per series a mod adds, after the game's own, in the series' `order`
+# (docs/framework/series.md). The row's name is the text `<mod>.<section>.name` of chara_add_info_text, written from the
+# entry's `name`. The keys an entry may have are the schema's (Framework/Schemas/series.toml, the one list): the type's
+# code (crates/vrfw/pipeline/src/types/series.rs) checks them there and hands this map only the keys below, with the
+# entry's `row` (its row id: the number its mod pins for `<mod>.<section>` in NumberPins `chara_series`, else crc32 of
+# it) and `series_type` (NumberPins `chara_series_type`); it reads the series' presentation (tabs, album) itself.
+# A series whose members come by its own belong team (`belong_team = true`) gets its `belong` (the number its mod pins for
+# `<mod>.<section>` in NumberPins `belong_team`, else crc32 of it) and `binder` (206 + its series type): the second map
+# writes its belong team row (character/belong_team_config), named by the text `<mod>.<section>.belong_name` of
+# team_text, written from the same `name`; no crest, team numbers 999, no kit.
 
 [[VRFW.Framework.TableMapMap]]
 entry = "series"
 table = "character/chara_series"
 mode = "append"
 key = "key"
-row_key = { crc32 = "{key}" }
+row_key = "{row}"
 order = "order"
 unique = true
 count = "new series"
 [VRFW.Framework.TableMapMap.fields]
-key = { type = "string", check = "name", required = true, max_len = 64 }
-series_type = { column = "chara_series_type", type = "int", required = true }  # a number past the game's series types, one per series
-name = { column = "chara_series_name_text_id", text = "chara_add_info_text", text_id = "{key}_name", text_field = "noun", required = true }
+key = { type = "string", check = "key", required = true, max_len = 64 }  # the section (`IECross`)
+row = { type = "int", required = true }  # given by the type's code
+series_type = { column = "chara_series_type", type = "int", required = true }  # given by the type's code
+name = { column = "chara_series_name_text_id", text = "chara_add_info_text", text_id = "{mod}.{key}.name", text_field = "noun", required = true }
 order = { type = "int", default = 100 }
-section = { type = "string", check = "key", max_len = 64 }  # the layout section: its name check
+belong = { type = "int" }  # given by the type's code: the second map's
+binder = { type = "int" }  # given by the type's code: the second map's
+
+[[VRFW.Framework.TableMapMap]]
+entry = "series"
+table = "character/belong_team"
+mode = "append"
+key = "key"
+when = "belong"
+row_key = "{belong}"
+order = "order"
+unique = true
+count = "new belong teams"
+[VRFW.Framework.TableMapMap.fields]
+key = { type = "string", check = "key", required = true, max_len = 64 }
+row = { type = "int", required = true }
+series_type = { type = "int", required = true }
+name = { column = "team_name_text_id", text = "team_text", text_id = "{mod}.{key}.belong_name", text_field = "noun", required = true }
+order = { type = "int", default = 100 }
+belong = { type = "int", required = true }
+binder = { column = "binder_team_order_type", type = "int", required = true }
+[VRFW.Framework.TableMapMap.derive]
+team_number_ie1 = 999
+team_number_ie2 = 999
+team_number_ie3 = 999
+team_number_go1 = 999
+team_number_go2 = 999
+team_number_go3 = 999
+team_number_ares = 999
+team_number_orion = 999
+team_number_v = 999

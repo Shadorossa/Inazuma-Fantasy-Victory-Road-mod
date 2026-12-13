@@ -23,20 +23,20 @@ VRFW.host.wrap_once("OpenAtKpPowerInfoTelop", "BasicQOL.shot_readout", function(
   if critical[1] or critical[2] then
     local layout = VRFW.host.command(@crc:CMND_BASICQOL_DUEL_PLATE_LAYOUT@)
     BasicQOLShotReadout_tags = BasicQOL.power_counter.NewTags(critical, layout, VRFW.logger.new("BETTERUI_POWER_COUNTER"))
+    BasicQOL.power_counter.ShowTags(BasicQOLShotReadout_tags)
   end
   if type(previous) == "function" then
     return previous(...)
   end
 end)
 
-VRFW.host.wrap_once("PostStep", "BasicQOL.shot_readout", function(previous, ...)
-  if BasicQOLShotReadout_tags ~= nil then
-    BasicQOL.power_counter.StepTags(BasicQOLShotReadout_tags)
-  end
+-- the tag layer ended opening: the waiting tags are placed (no frame asks the layer meanwhile)
+VRFW.host.wrap_once("OnOpenEndLayer", "BasicQOL.shot_readout", function(previous, layer, ...)
+  BasicQOL.power_counter.TagLayerOpened(BasicQOLShotReadout_tags, layer)
   if type(previous) == "function" then
-    return previous(...)
+    return previous(layer, ...)
   end
-end)
+end, {create = true})
 
 VRFW.host.wrap_once("OnOpenLayer", "BasicQOL.shot_readout", function(previous, layer, index, ...)
   if layer == @crc:basicqol_power_counter_crit@ then

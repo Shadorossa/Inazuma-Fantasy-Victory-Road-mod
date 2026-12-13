@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Isaias_Setik"
+tags = ["mystic", "wall"]
+
+[edit.model]
+colours = { hair = "#D0BF93", face = "#D89F5C", iris = "", skin = "#D89F5C" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 184, control = 189, technique = 185, pressure = 238, physical = 240, intelligence = 266, agility = 205, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Tusk_Force" = 1,
+  "VR.Technique.Shadow_Stitch" = 20,
+  "VR.Technique.Harvest" = 30,
+  "VR.Technique.Duskfall" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Soul Reaper",
+  es = "Segador de almas",
+  fr = "Faucheur d'âmes",
+  de = "Seelenernter",
+  it = "Mietitore di anime",
+  pt = "Ceifador de almas",
+  ja = "魂の刈り手",
+  zh_hans = "灵魂收割者",
+  zh_hant = "靈魂收割者",
+}
+effects = { agility = "-1%", per = { who = "mystic", max = 4 }, to = "rival" }

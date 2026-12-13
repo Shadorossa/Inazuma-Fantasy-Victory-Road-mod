@@ -20,9 +20,9 @@ if VRFW.equip_grid == nil then
     TAB_NAME = VRFW.name_ids._text_list_tab01,
     -- retail tab icon types: 74 all, 42 + series type for a series (chara_bank_menu)
     ICON_ALL = 74, ICON_SERIES = 42,
-    -- The tab icon atlas, the tab's two icon slots (as the retail LISTVIEW.SetupTabIcon names them) and its plate.
+    -- The tab icon atlas and the tab's two icon slots (as the retail LISTVIEW.SetupTabIcon names them; a mod tab's
+    -- icon is painted by VRFW.tab_pager.paint_icon).
     ICON_ATLAS = 1395458492, ICON_SLOT_ON = 3229351341, ICON_SLOT_OFF = 380437824,
-    TAB_PLATE = VRFW.name_ids._icon_base01,
     -- the retail tab bar holds at most 10 tabs (LISTVIEW.UpdateAttachTabNum traces 1 to 10 tab locators)
     BAR_CAPACITY = 10,
     -- The retail filter array is an allow list of (listItemType, value, option): type 1 is one series box, its value the
@@ -55,10 +55,12 @@ if VRFW.equip_grid == nil then
   --- and the rows shown: the list object's mLineNum and mViewNum in the screen's menus TOML), mod_tabs = { list_command (-> array of
   --- { key, mod, icon, icon_off, emblems }), select_command (key or "") } for the mods' tabs after the game's, and
   --- tab_keys = { previous, next } (function key ids) for a bar the picker steps itself: one tab per key over every
-  --- tab, the bar's shown tabs following the step when there are more than it holds (no page keys), and lead = {
-  --- handle, draw(layer, instance), worn() } for a list that starts with a tile of the screen's own (a lead row of
+  --- tab, the bar's shown tabs following the step when there are more than it holds (L2 / R2 turn the bar's pages
+  --- through the automatic page keys, VRFW.tab_pages), page_caps = { offset, width } for their prompts in the bar's end
+  --- caps (VRFW.tab_bar_caps cap_offset / cap_width), and leads = { {
+  --- handle, draw(layer, instance), worn() } } for a list that starts with tiles of the screen's own (the lead rows of
   --- VRFW.picker_list.lead: `handle` names no inventory item, `draw` paints the tile, `worn` says whether it shows the
-  --- worn plate; handle nil = no lead tile).
+  --- worn plate; handle nil = no such tile).
   function Grid.new(rules)
     local series_list = VRFW.host.command(rules.tabs_command)
     if type(series_list) ~= "table" then
@@ -98,6 +100,7 @@ if VRFW.equip_grid == nil then
     if rules.tab_keys ~= nil or #picker.entries > Grid.BAR_CAPACITY then
       picker.pager = VRFW.tab_pager.new({
         name = rules.stem, layer = Grid.TAB, per_page = Grid.BAR_CAPACITY, pinned = 0, entries = picker.entries,
+        caps = rules.page_caps,
         show = function(list)
           picker.tabs = list
         end,
@@ -126,9 +129,7 @@ if VRFW.equip_grid == nil then
       LISTVIEW.SetupTabIcon(layer, slot, tab.icon, true)
       return
     end
-    funcLuaMenuCommand(Grid.C.SPRITE, layer, Grid.ICON_ATLAS, tab.sprite, Grid.ICON_SLOT_ON, 0, slot)
-    funcLuaMenuCommand(Grid.C.SPRITE, layer, Grid.ICON_ATLAS, tab.sprite_off, Grid.ICON_SLOT_OFF, 0, slot)
-    funcLuaMenuCommand(Grid.C.MESH_VISIBLE, layer, Grid.TAB_PLATE, true, slot)
+    VRFW.tab_pager.paint_icon(layer, slot, Grid.ICON_ATLAS, tab.sprite, tab.sprite_off, true)
   end
 
   --- The list shows the items of the tab on `slot` of the shown page: a mod tab's set is kept by the framework's
@@ -205,7 +206,10 @@ if VRFW.equip_grid == nil then
   --- After the retail OnSetupLayer: the bar sized for the tabs, each tab's icon, the fade bands and the tile's dress.
   function Picker:setup_layer(layer, instance)
     local rules = self.rules
-    if layer == Grid.TAB_BAR then
+    -- a page prompt waits hidden until the caps place it (a bar of one page: never)
+    if self.pager ~= nil and self.pager:setup_layer(layer, instance) then
+      return
+    elseif layer == Grid.TAB_BAR then
       LISTVIEW.UpdateAttachTabNum(#self.tabs)
       LISTVIEW.SetBgTextureListTab(Grid.BAR_WIDE_BAND, layer)
       funcLuaMenuCommand(Grid.C.TEXT_VISIBLE, layer, Grid.TAB_NAME, false, 0)
@@ -230,6 +234,9 @@ if VRFW.equip_grid == nil then
     elseif layer == Grid.TAB and instance == 0 then
       -- The retail screen has one tab and one focus slot: like the character bank, the tab layer gets one slot per tab.
       funcLuaMenuCommand(Grid.C.FOCUS_NUM, layer, #self.tabs)
+      if self.pager ~= nil then
+        self.pager:open_layer(layer, instance)
+      end
     elseif layer == self.rules.item then
       self.shown[instance], self.tiles[instance] = nil, nil
     elseif self.hidden[layer] then
@@ -271,11 +278,7 @@ if VRFW.equip_grid == nil then
     local tab = type(focused) == "number" and self.tabs[focused + 1] or nil
     if self.pager ~= nil and tab ~= nil then
       -- A page turn moves the focus itself: the pager learns that the screen showed the tab, as in the character bank.
-      if self.pager.turning then
-        self.pager:focus(focused)
-      else
-        self.pager.slot = focused
-      end
+      self.pager:sync(focused)
     end
     if tab == nil or tab == self.current then
       self.log("tab focus: callback instance " .. tostring(instance) .. ", focused " .. tostring(focused) .. ", no change")
@@ -295,8 +298,8 @@ if VRFW.equip_grid == nil then
     return 2 + math.floor(k / own), pinned + k % own
   end
 
-  --- A function key of the screen: true when it was a tab key (rules.tab_keys) and the next or previous tab of every
-  --- tab is shown (wrapping at the ends); the bar shows that tab's part of the list when it holds fewer tabs.
+  --- A function key of the screen: true when it was a tab key (rules.tab_keys) and the next or previous tab of every tab is shown (wrapping at the ends); the bar shows that
+  --- tab's part of the list when it holds fewer tabs.
   function Picker:function_key(command)
     local keys = self.rules.tab_keys
     if self.pager == nil or keys == nil or (command ~= keys.previous and command ~= keys.next) then
@@ -365,31 +368,32 @@ if VRFW.equip_grid == nil then
   function Picker:update_line(layer, instance, handle, focused)
     local rules = self.rules
     local tile = self.tiles[instance]
-    local lead = self:is_lead(handle)
+    local lead = self:lead_of(handle)
     if tile == nil or tile.handle ~= handle then
-      -- the lead tile names no item: the screen draws it (item false)
-      local item = lead or funcLuaCommand(Grid.C.ITEM_ID, handle, 0)
+      -- a lead tile names no item: the screen draws it (item false)
+      local item = lead ~= nil or funcLuaCommand(Grid.C.ITEM_ID, handle, 0)
       if not item then
         return
       end
-      tile = { handle = handle, item = not lead and item }
+      tile = { handle = handle, item = lead == nil and item }
       self.tiles[instance] = tile
       -- a tile shows another row: the list scrolled or was built again, the fade bands are placed again
       self.edges_due = true
     end
     local item = tile.item
     local tiles = VRFW.emblem_grid
-    if not rules.keep_icons or self.shown[instance] ~= item then
-      self.shown[instance] = item
-      if lead then
-        rules.lead.draw(layer, instance)
+    local picture = item or handle
+    if not rules.keep_icons or self.shown[instance] ~= picture then
+      self.shown[instance] = picture
+      if lead ~= nil then
+        lead.draw(layer, instance)
       else
         rules.draw_icon(layer, instance, item)
       end
     end
     local worn
-    if lead then
-      worn = rules.lead.worn() == true
+    if lead ~= nil then
+      worn = lead.worn() == true
     else
       worn = self:worn_of(item)
     end
@@ -421,12 +425,20 @@ if VRFW.equip_grid == nil then
     if lit and self.edges_due then
       self:place_edges(instance)
     end
+    -- the page prompts are placed over the first frames of the screen only (while the caps wait for the bar)
+    if lit and self.pager ~= nil then
+      self.pager:caps_step()
+    end
   end
 
-  --- True when `handle` is the lead tile's (rules.lead).
-  function Picker:is_lead(handle)
-    local lead = self.rules.lead
-    return lead ~= nil and lead.handle ~= nil and handle == lead.handle
+  --- The lead tile (rules.leads) of `handle`; nil for an inventory item's.
+  function Picker:lead_of(handle)
+    for _, lead in ipairs(self.rules.leads or {}) do
+      if lead.handle ~= nil and handle == lead.handle then
+        return lead
+      end
+    end
+    return nil
   end
 
   --- Runs `load(handle)`, the screen's preview of the focused item, and logs who asked for it.
@@ -434,7 +446,7 @@ if VRFW.equip_grid == nil then
     local waited = self.pending ~= nil and self.frame - self.moved_at or 0
     self.pending, self.previewed = nil, handle
     load(handle)
-    local item = handle ~= 0 and not self:is_lead(handle) and funcLuaCommand(Grid.C.ITEM_ID, handle, 0) or 0
+    local item = handle ~= 0 and self:lead_of(handle) == nil and funcLuaCommand(Grid.C.ITEM_ID, handle, 0) or 0
     self.log("preview: handle " .. tostring(handle) .. ", item " .. tostring(item) .. ", asked by " .. tostring(asked_by)
       .. ", after " .. tostring(waited) .. " frame(s) of rest")
   end

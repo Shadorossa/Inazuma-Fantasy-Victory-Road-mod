@@ -1,0 +1,125 @@
+type = "VRFW.Framework.Celebration"
+# How a mod's own goal celebration is made from the files of its folder (docs/internal/types/celebration.md section 5).
+# Compiled into the framework: a mod cannot change it.
+
+# The game celebration whose event_env_config row, sounds and light a celebration without a `template` takes.
+template = "ev71_10020"
+
+# The command lists of a celebration whose folder ships its own points (the packs of `point_eff`); it needs no list of its
+# own. One row is one command: [frame, command, section, arguments...]; a frame is a number, "end" or "end-<frames>".
+# {event} = the event, {folder} = its folder, {light} = the light list, {length} = the frames of its camera,
+# {prop} / {effect} = each prop / each effect object its folder holds. The rows about an actor without packs are left out.
+evt = [
+    [0, 0xFD044302, 1, "c0010", 0, "{length}", "NONE"], # CUT_DEFINE
+    [0, 0xA184E174, 100, "{folder}/{event}_camera.g4cm"], # LOAD_CAMERA
+    [0, 0x799A1EBA, 100, "point_eff", "common/event/ev_point/point_eff/point_eff.g4sk", 1, 0], # LOAD_ACTOR_RESOURCE
+    [0, 0x799A1EBA, 100, "point_s00", "common/event/ev_point/point/point.g4sk", 1, 0], # LOAD_ACTOR_RESOURCE
+    [0, 0x35746E60, 100, "c00<TYPE><NO>_s00_p<VARIATION>", "INVARID", 6, 0, 0, 0, 1], # LOAD_ACTOR_CHARA
+    [0, 0x799A1EBA, 100, "b000001_s00_p<VARIATION>", "b000001", 0, 0, 0, 0, 0, 0, "NONE", 0, 0, 0, 0], # LOAD_ACTOR_RESOURCE
+    [0, 0x799A1EBA, 100, "point_s90", "common/event/ev_point/point/point.g4sk", 1, 0], # LOAD_ACTOR_RESOURCE
+    [0, 0x799A1EBA, 100, "{prop}_s00_p00", "{prop}", 0, 0, 0, 0, 0, 0, "NONE", 0, 0, 0, 0], # LOAD_ACTOR_RESOURCE
+    [0, 0x799A1EBA, 100, "point_s80", "common/event/ev_point/point/point.g4sk", 1, 0], # LOAD_ACTOR_RESOURCE
+    [0, 0xA8C45AA2, 100, "{light}"], # LOAD_LIGHT_LIST
+    [0, 0xD552FA5D, 102, "point_eff", "{folder}/{event}_<CHARA>_<CUT>.g4pk", "/scene/c0010/load/point_eff##エフェクト用配置ポイント/", "c0010"], # LOAD_ACTOR_MOTION
+    [0, 0xD552FA5D, 102, "b000001_s00_p<VARIATION>", "{folder}/{event}_<CHARA>_<CUT>.g4pk", "/scene/c0010/load/b000001_s00_p<VARIATION>##ボール/", "c0010"], # LOAD_ACTOR_MOTION
+    [0, 0xD552FA5D, 102, "c00<TYPE><NO>_s00_p<VARIATION>", "{folder}/{event}_<CHARA>_<CUT>.g4pk", "/scene/c0010/load/c00<TYPE><NO>_s00_p<VARIATION>##共通リグ/", "c0010"], # LOAD_ACTOR_MOTION
+    [0, 0xD552FA5D, 102, "{prop}_s00_p00", "{folder}/{event}_<CHARA>_<CUT>.g4pk", "/scene/c0010/load/{prop}_s00_p00##小道具/", "c0010"], # LOAD_ACTOR_MOTION
+    [0, 0xD552FA5D, 102, "point_s00", "{folder}/{event}_<CHARA>_<CUT>.g4pk", "/scene/c0010/load/point_s00##配置ポイント/", "c0010"], # LOAD_ACTOR_MOTION
+    [0, 0xD552FA5D, 102, "point_s90", "{folder}/{event}_<CHARA>_<CUT>.g4pk", "/scene/c0010/load/point_s90##配置ポイント/", "c0010"], # LOAD_ACTOR_MOTION
+    [0, 0xD552FA5D, 102, "point_s80", "{folder}/{event}_<CHARA>_<CUT>.g4pk", "/scene/c0010/load/point_s80##配置ポイント/", "c0010"], # LOAD_ACTOR_MOTION
+    [0, 0xDDC9D278, 105],
+    [0, 0xDDC9D278, 105],
+    [0, 0x65B17A68, 106, "c00<TYPE><NO>_s00_p<VARIATION>", 0],
+    [0, 0x8B9492DD, 106, "c00<TYPE><NO>_s00_p<VARIATION>"], # ACTOR_DECLARE
+    [0, 0x8B9492DD, 106, "b000001_s00_p<VARIATION>"], # ACTOR_DECLARE
+    [0, 0x8B9492DD, 106, "{prop}_s00_p00"], # ACTOR_DECLARE
+    [0, 0xBF205D4E, 106],
+    [0, 0x682C8656, 106, "c0010", "RESET_DEF"],
+    [0, 0xAFE3804D, 110, "point_eff", 1], # ACTOR_VISIBLE
+    [0, 0xAFE3804D, 110, "point_s00", 1], # ACTOR_VISIBLE
+    [0, 0xFBBCCB17, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0],
+    [0, 0xC5C98AD3, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0], # ACTOR_OPTION_A
+    [0, 0x1C645E1F, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 1.0, 1.0, 1.0, 0], # ACTOR_SCALE
+    [0, 0x92AF8079, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0, 1],
+    [0, 0xBD9E73F6, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0],
+    [0, 0xAFE3804D, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0], # ACTOR_VISIBLE
+    [0, 0xFBBCCB17, 110, "b000001_s00_p<VARIATION>", 0],
+    [0, 0xC5C98AD3, 110, "b000001_s00_p<VARIATION>", 0], # ACTOR_OPTION_A
+    [0, 0x1C645E1F, 110, "b000001_s00_p<VARIATION>", 1.0, 1.0, 1.0, 0], # ACTOR_SCALE
+    [0, 0x92AF8079, 110, "b000001_s00_p<VARIATION>", 0, 1],
+    [0, 0xBD9E73F6, 110, "b000001_s00_p<VARIATION>", 0],
+    [0, 0xAFE3804D, 110, "b000001_s00_p<VARIATION>", 0], # ACTOR_VISIBLE
+    [0, 0xE4131379, 110, "b000001_s00_p<VARIATION>", 0],
+    [0, 0xAFE3804D, 110, "point_s90", 1], # ACTOR_VISIBLE
+    [0, 0xFBBCCB17, 110, "{prop}_s00_p00", 0],
+    [0, 0xC5C98AD3, 110, "{prop}_s00_p00", 0], # ACTOR_OPTION_A
+    [0, 0x1C645E1F, 110, "{prop}_s00_p00", 1.0, 1.0, 1.0, 0], # ACTOR_SCALE
+    [0, 0x92AF8079, 110, "{prop}_s00_p00", 0, 1],
+    [0, 0xBD9E73F6, 110, "{prop}_s00_p00", 0],
+    [0, 0xAFE3804D, 110, "{prop}_s00_p00", 0], # ACTOR_VISIBLE
+    [0, 0xE4131379, 110, "{prop}_s00_p00", 0],
+    [0, 0xAFE3804D, 110, "point_s80", 1], # ACTOR_VISIBLE
+    [0, 0x8BC2ABE4, 110, "CCameraCtrlEvent", 0.1],
+    [0, 0x9DB8AB4C, 110, "CCameraCtrlEvent", 5000],
+    [0, 0x0E78BCB7, 110, 0, 0], # FADE
+    [0, 0x0E78BCB7, 110, 2, 0], # FADE
+    [0, 0xFE393582, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "TYPE", "01"], # ACTOR_TEMPLATE_ASSIGN
+    [0, 0xA2D1F942, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "point_s00", "evp01", 0.0, 0.0, 0.0, 1], # ACTOR_ATTACH_POINT
+    [0, 0xF7099ABE, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0.0, 0.0, 0.0], # ACTOR_ATTACH_ROTATION
+    [0, 0xFE393582, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "TYPE", "02"], # ACTOR_TEMPLATE_ASSIGN
+    [0, 0xA2D1F942, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "point_s00", "evp02", 0.0, 0.0, 0.0, 1], # ACTOR_ATTACH_POINT
+    [0, 0xF7099ABE, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0.0, 0.0, 0.0], # ACTOR_ATTACH_ROTATION
+    [0, 0xFE393582, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "TYPE", "03"], # ACTOR_TEMPLATE_ASSIGN
+    [0, 0xA2D1F942, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "point_s00", "evp03", 0.0, 0.0, 0.0, 1], # ACTOR_ATTACH_POINT
+    [0, 0xF7099ABE, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0.0, 0.0, 0.0], # ACTOR_ATTACH_ROTATION
+    [0, 0xFE393582, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "TYPE", "04"], # ACTOR_TEMPLATE_ASSIGN
+    [0, 0xA2D1F942, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "point_s00", "evp04", 0.0, 0.0, 0.0, 1], # ACTOR_ATTACH_POINT
+    [0, 0xF7099ABE, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0.0, 0.0, 0.0], # ACTOR_ATTACH_ROTATION
+    [0, 0xA2D1F942, 110, "b000001_s00_p<VARIATION>", "point_s90", "evp01", 0.0, 0.0, 0.0, 1], # ACTOR_ATTACH_POINT
+    [0, 0xF7099ABE, 110, "b000001_s00_p<VARIATION>", 0.0, 0.0, 0.0], # ACTOR_ATTACH_ROTATION
+    [0, 0xA2D1F942, 110, "{prop}_s00_p00", "point_s80", "evp01", 0.0, 0.0, 0.0, 1], # ACTOR_ATTACH_POINT
+    [0, 0xF7099ABE, 110, "{prop}_s00_p00", 0.0, 0.0, 0.0], # ACTOR_ATTACH_ROTATION
+    [0, 0xE540F1AE, 110, "c0010", 2, 0],
+    [0, 0xA9BDE997, 110, "point_eff", "c0010", 272, 0, 0, "{folder}/{event}_<CHARA>_<CUT>.g4pk", 0], # ACTOR_PLAY_ANIM
+    [0, 0xA9BDE997, 110, "b000001_s00_p<VARIATION>", "c0010", 272, 0, 0, "{folder}/{event}_<CHARA>_<CUT>.g4pk", 0], # ACTOR_PLAY_ANIM
+    [0, 0xAFE3804D, 110, "b000001_s00_p<VARIATION>", 1], # ACTOR_VISIBLE
+    [0, 0xB9FC8079, 110, "b000001_s00_p<VARIATION>", "c0010"],
+    [0, 0xA9BDE997, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "c0010", 272, 0, 0, "{folder}/{event}_<CHARA>_<CUT>.g4pk", 0], # ACTOR_PLAY_ANIM
+    [0, 0xAFE3804D, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 1], # ACTOR_VISIBLE
+    [0, 0xB9FC8079, 110, "c00<TYPE><NO>_s00_p<VARIATION>", "c0010"],
+    [0, 0xA9BDE997, 110, "{prop}_s00_p00", "c0010", 272, 0, 0, "{folder}/{event}_<CHARA>_<CUT>.g4pk", 0], # ACTOR_PLAY_ANIM
+    [0, 0xAFE3804D, 110, "{prop}_s00_p00", 1], # ACTOR_VISIBLE
+    [0, 0xB9FC8079, 110, "{prop}_s00_p00", "c0010"],
+    [0, 0xA9BDE997, 110, "point_s00", "c0010", 272, 0, 0, "{folder}/{event}_<CHARA>_<CUT>.g4pk", 0], # ACTOR_PLAY_ANIM
+    [0, 0xA9BDE997, 110, "point_s90", "c0010", 272, 0, 0, "{folder}/{event}_<CHARA>_<CUT>.g4pk", 0], # ACTOR_PLAY_ANIM
+    [0, 0xA9BDE997, 110, "point_s80", "c0010", 272, 0, 0, "{folder}/{event}_<CHARA>_<CUT>.g4pk", 0], # ACTOR_PLAY_ANIM
+    [0, 0xB9FC8079, 110, "EventMap", "c0010"],
+    [0, 0xB9FC8079, 110, "point_light", "c0010"],
+    [0, 0x664FD679, 110, "score_display"], # MENU_OPEN
+    ["end-51", 0x0E78BCB7, 110, 1, 0], # FADE
+    ["end-1", 0xFF07951E, 900, "score_display"], # MENU_CLOSE
+    ["end", 0xAFE3804D, 110, "c00<TYPE><NO>_s00_p<VARIATION>", 0], # ACTOR_VISIBLE
+    ["end", 0xAFE3804D, 110, "b000001_s00_p<VARIATION>", 0], # ACTOR_VISIBLE
+    ["end", 0xAFE3804D, 110, "{prop}_s00_p00", 0], # ACTOR_VISIBLE
+    ["end", 0x7EE3A490, 900, "point_eff", "/scene/c0010/load/point_eff##エフェクト用配置ポイント/"], # RELEASE_ACTOR_MOTION
+    ["end", 0x7EE3A490, 900, "b000001_s00_p<VARIATION>", "/scene/c0010/load/b000001_s00_p<VARIATION>##ボール/"], # RELEASE_ACTOR_MOTION
+    ["end", 0x7EE3A490, 900, "c00<TYPE><NO>_s00_p<VARIATION>", "/scene/c0010/load/c00<TYPE><NO>_s00_p<VARIATION>##共通リグ/"], # RELEASE_ACTOR_MOTION
+    ["end", 0x7EE3A490, 900, "{prop}_s00_p00", "/scene/c0010/load/{prop}_s00_p00##小道具/"], # RELEASE_ACTOR_MOTION
+    ["end", 0x7EE3A490, 900, "point_s00", "/scene/c0010/load/point_s00##配置ポイント/"], # RELEASE_ACTOR_MOTION
+    ["end", 0x7EE3A490, 900, "point_s90", "/scene/c0010/load/point_s90##配置ポイント/"], # RELEASE_ACTOR_MOTION
+    ["end", 0x7EE3A490, 900, "point_s80", "/scene/c0010/load/point_s80##配置ポイント/"], # RELEASE_ACTOR_MOTION
+    ["end", 0xB4CD69F7, 1000, "{length}"], # EVENT_LENGTH
+]
+eff = [
+    [0, 0x799A1EBA, 100, "{effect}", "common/effect/event/ev71/{effect}/{effect}.objbin", 1, 0], # LOAD_ACTOR_RESOURCE
+    [0, 0x96CCCA47, 100, "ega0001"], # LOAD_EFFECT
+    [0, 0x27B4468E, 105, "ega0001", "ega0001"], # REGISTER_EFFECT
+    [0, 0x8B9492DD, 106, "{effect}"], # ACTOR_DECLARE
+    [0, 0x36E5B708, 106, "ega0001", 1, 0, 0, 0], # PLAY_EFFECT
+    [0, 0xA2D1F942, 110, "{effect}", "point_eff", "evp_eff01", 0.0, 0.0, 0.0, 1], # ACTOR_ATTACH_POINT
+    [0, 0xF7099ABE, 110, "{effect}", 0.0, 0.0, 0.0], # ACTOR_ATTACH_ROTATION
+    [0, 0xC5C98AD3, 110, "{effect}", 0], # ACTOR_OPTION_A
+    [0, 0xA9BDE997, 110, "{effect}", "c0010", 272, 0, 0, "NONE", 0], # ACTOR_PLAY_ANIM
+    [0, 0xAFE3804D, 110, "{effect}", 1], # ACTOR_VISIBLE
+    ["end", 0xAFE3804D, 110, "{effect}", 0], # ACTOR_VISIBLE
+]

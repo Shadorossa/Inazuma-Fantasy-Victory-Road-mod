@@ -1,4 +1,4 @@
--- Save documents: a text kept per save slot (or "global"), with backups. Call: in a handler (not while the script loads).
+-- Save documents: a text kept per save slot (or "global", or a game mode's folder "mode:<Mode>"), with backups. Call: in a handler (not while the script loads).
 --- Library: save slot text documents and their stores.
 
 local Doc = {}
@@ -19,7 +19,7 @@ function Doc.slot()
   return s
 end
 
---- VRFW.save.doc.read_text(name[, scope]): the text kept under `name` (scope: a slot or "global"). Returns the text, nil when none, or nil and the error. Call: in a handler (not while the script loads).
+--- VRFW.save.doc.read_text(name[, scope]): the text kept under `name` (scope: a slot, "global" or "mode:<Mode>"). Returns the text, nil when none, or nil and the error. Call: in a handler (not while the script loads).
 function Doc.read_text(name, scope)
   local ok, text, why = pcall(VRFW.save.blob, name, scope)
   if not ok then return nil, tostring(text) end
@@ -59,7 +59,7 @@ local Store = {}
 Store.__index = Store
 
 local function scope_of(self, slot)
-  if self.global then return "global" end
+  if self.global then return self.fixed end
   return slot
 end
 
@@ -209,6 +209,9 @@ function Store:write(doc, slot, now)
   if self.waiting ~= nil and self.waiting == (self.global and "global" or slot) then
     return false, self.name .. ": its migration waits for the slot's cards"
   end
+  -- a store whose owner refuses writes for now (a game mode's folder of a later build: VRFW.save.mode)
+  local refused = self.opts.refuse and self.opts.refuse()
+  if refused then return false, self.name .. ": " .. tostring(refused) end
   -- the locked slot (the untouched original save) needs no case here: the save engine keeps its blobs in memory for the session
   local ok, text = pcall(self.text_of, self, doc, slot)
   if not ok then return false, "cannot encode: " .. tostring(text) end
@@ -302,9 +305,18 @@ end
 --- VRFW.save.doc.new(name, opts): a store for document `name`; opts gives its version, codec and scope, `keep_unchanged = true` for a store whose every change of its document goes through put (a slot load then keeps the decoded document when the slot's file is the text it was read from or last written as), and `card_keys = true` for a store keyed by card id whose migration reads the slot's cards, with `orphans = function(doc)` naming where it keeps its orphans so each read gives back those a personal avatar now names (docs/framework/card-id.md). Call: at load or in a handler.
 function Doc.new(name, opts)
   opts = opts or {}
-  local self = setmetatable({ name = name, opts = opts, global = opts.scope == "global", tag = opts.log or name }, Store)
+  -- a store of no slot: "global", or a game mode's folder ("mode:<Mode>", VRFW.save.mode)
+  local fixed = (opts.scope == "global" or VRFW.save.mode.is_scope(opts.scope)) and opts.scope or nil
+  local self = setmetatable({ name = name, opts = opts, global = fixed ~= nil, fixed = fixed, tag = opts.log or name }, Store)
   stores[#stores + 1] = self
   return self
+end
+
+--- Internal: drops the kept documents of the stores of scope `scope` (a game mode's folder taken out of use).
+function Doc.forget_scope(scope)
+  for _, s in ipairs(stores) do
+    if s.fixed == scope then s:forget() end
+  end
 end
 
 -- a slot the game loads from its file: the cached documents are read again (writes staged and not saved are gone)

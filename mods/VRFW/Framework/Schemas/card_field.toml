@@ -1,16 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the card fields: extra stats and extra slots of a card that a mod adds, declared so editors read them like the game's own data.
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Card.Field"
 version = 1
-label = "Card fields"
-label_es = "Campos de carta"
-doc = "A mod's own stats and slots of every card: where each value is stored, how a card without one gets it, and which moves a slot takes."
-doc_es = "Las estadísticas y huecos propios de un mod en cada carta: dónde se guarda cada valor, cómo lo obtiene una carta sin él y qué técnicas admite un hueco."
+label = {
+  en = "Card fields",
+  es = "Campos de carta",
+}
+doc = {
+  en = "A mod's own stats and slots of every card: where each value is stored, how a card without one gets it, and which moves a slot takes.",
+  es = "Las estadísticas y huecos propios de un mod en cada carta: dónde se guarda cada valor, cómo lo obtiene una carta sin él y qué técnicas admite un hueco.",
+}
 
 [add.entry.CardStat]
 doc = "an extra stat of every card: stored under `stat` of the character type's `stats` table (its chara_param column), it follows the growth curve of the stats system like the game's stats"
@@ -24,7 +27,6 @@ derive_from = { type = "strings", doc = "the stats `derive = \"mean\"` averages 
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"
 
 [add.entry.CardSlot]
 doc = "an extra slot of every card that holds one aura command: the move of the learn list slot `learn_slot` when its aura type is one of the slot's types, else the card's entry in `card_table`; slots with the same learn_slot share it, the first declared that has a move of its types holds it"
@@ -38,4 +40,3 @@ card_table = { type = "string", doc = "a table of card id -> aura command for th
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

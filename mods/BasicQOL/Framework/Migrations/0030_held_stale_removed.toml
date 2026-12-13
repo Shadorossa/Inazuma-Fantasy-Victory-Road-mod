@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# BasicQOL.PadHeld (CMND_BASICQOL_PAD_HELD) had no caller and is removed (2026-12-11): every BasicQOL key read goes
+# through VRFW.input_news. Its tunable combo_partners.held_stale_ms ([config.combo_partners]) has no reader, so a
+# player's config.toml override of it is removed.
+number = 30
+id = "BasicQOL.held_stale_removed"
+description = "The config override of combo_partners.held_stale_ms is removed (BasicQOL.PadHeld is gone)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.combo_partners.held_stale_ms"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.combo_partners.held_stale_ms"

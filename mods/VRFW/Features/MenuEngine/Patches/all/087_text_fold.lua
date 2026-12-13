@@ -7,6 +7,7 @@ if VRFW.text_fold == nil then
   local GROUPS = {
     A = "ÀÁÂÃÄÅàáâãäå", C = "Çç", E = "ÈÉÊËèéêë", I = "ÌÍÎÏìíîï", N = "Ññ", O = "ÒÓÔÕÖØòóôõöø",
     U = "ÙÚÛÜùúûü", Y = "Ýýÿ",
+    SS = "ßẞ",
   }
 
   local T = {}
@@ -194,7 +195,32 @@ if VRFW.text_fold.units == nil then
     return out
   end
 
-  --- VRFW.text_fold.measured_lines(s, room, o): s (the game's line breaks taken as spaces) broken into lines at most `room` wide as `o.width(piece)` measures a word or a Japanese / Chinese character (`o.space`: a space's width), each line `{ w, runs = { { text, w, space } … } }`: runs at most `o.box` wide (a text node draws one run without breaking it again), `space` true when a space comes before the run. A word wider than the box is broken between its characters; no line starts with a closing mark. Call only where `o.width` may run.
+  -- The last line of measured_lines cut to `room` with `ellipsis` after it: the most whole characters (markup never
+  -- split) whose width with the ellipsis fits, as one run.
+  local function cut_line(line, room, ellipsis, width)
+    local list = atoms(T.line_text(line))
+    local function prefix(n)
+      local out = {}
+      for i = 1, n do
+        out[i] = list[i].text
+      end
+      return (table.concat(out):gsub(" +$", ""))
+    end
+    local low, high = 0, #list
+    while low < high do
+      local mid = math.ceil((low + high) / 2)
+      if width(prefix(mid) .. ellipsis) <= room then
+        low = mid
+      else
+        high = mid - 1
+      end
+    end
+    local text = prefix(low) .. ellipsis
+    local w = width(text)
+    line.w, line.runs, line.cut = w, {{text = text, w = w, space = false}}, true
+  end
+
+  --- VRFW.text_fold.measured_lines(s, room, o): s (the game's line breaks taken as spaces) broken into lines at most `room` wide as `o.width(piece)` measures a word or a Japanese / Chinese character (`o.space`: a space's width), each line `{ w, runs = { { text, w, space } … } }`: runs at most `o.box` wide (a text node draws one run without breaking it again), `space` true when a space comes before the run. A word wider than the box is broken between its characters; no line starts with a closing mark. `o.tail`: a text glued after the last word with a space (it never starts a line alone). `o.most`: at most that many lines, the last one holding the rest (its `w` may pass `room`); with `o.ellipsis` too, a last line wider than `room` is cut with that text after it as one run, and gets `cut = true`. Call only where `o.width` may run.
   function T.measured_lines(s, room, o)
     local box, space, cache = math.min(o.box or room, room), o.space or 0, {}
     local function width(text)
@@ -205,11 +231,21 @@ if VRFW.text_fold.units == nil then
       end
       return w
     end
+    local list = pieces(s, function(word) return width(word) > box end)
+    if o.tail ~= nil and o.tail ~= "" then
+      local last = list[#list]
+      if last ~= nil then
+        last.text = last.text .. " " .. o.tail
+      else
+        list[1] = {text = o.tail, glue = false}
+      end
+    end
     local lines, line = {}, nil
-    for _, p in ipairs(pieces(s, function(word) return width(word) > box end)) do
+    for _, p in ipairs(list) do
       local pw = width(p.text)
       local gap = (line ~= nil and #line.runs > 0 and not p.glue) and space or 0
-      if line == nil or (#line.runs > 0 and line.w + gap + pw > room and not NO_LINE_START[p.text]) then
+      local full = o.most ~= nil and #lines >= o.most
+      if line == nil or (#line.runs > 0 and not full and line.w + gap + pw > room and not NO_LINE_START[p.text]) then
         line, gap = {w = 0, runs = {}}, 0
         lines[#lines + 1] = line
       end
@@ -220,6 +256,9 @@ if VRFW.text_fold.units == nil then
         line.runs[#line.runs + 1] = {text = p.text, w = pw, space = gap > 0}
       end
       line.w = line.w + gap + pw
+    end
+    if o.most ~= nil and o.ellipsis ~= nil and line ~= nil and line.w > room then
+      cut_line(line, room, o.ellipsis, width)
     end
     return lines
   end

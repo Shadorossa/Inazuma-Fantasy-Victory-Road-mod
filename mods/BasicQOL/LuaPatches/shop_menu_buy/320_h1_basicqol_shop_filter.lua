@@ -5,8 +5,6 @@ BasicQOL.shop_filter = BasicQOL.shop_filter or {}
 BasicQOL.shop_filter.SHOP = 3170360552
 BasicQOL.shop_filter.MENU = 4116121052
 BasicQOL.shop_filter.WIN = 758265787
-BasicQOL.shop_filter.LIST = 2569990914
-BasicQOL.shop_filter.TABS = 4044286600
 BasicQOL.shop_filter.ATTACH = 1887158505
 -- menu parameters the item filter window reads: the menu that opened it and the inventory type it filters
 BasicQOL.shop_filter.KEY_MENU = 2640949932
@@ -23,15 +21,18 @@ BasicQOL.shop_filter.PARAMS = {}
 BasicQOL.shop_filter.RECV = nil
 BasicQOL.shop_filter.CO = nil
 BasicQOL.shop_filter.LIVE = false
-BasicQOL.shop_filter.WAIT = 900
+BasicQOL.shop_filter.UP_EVENT = "BasicQOL.shop_filter.window_up"
 
 function BasicQOL.shop_filter.log(...)
   BasicQOL.shop_filter.logger = BasicQOL.shop_filter.logger or VRFW.logger.new("BasicQOL shop_filter")
   BasicQOL.shop_filter.logger(...)
 end
 
-function BasicQOL.shop_filter.exists(m)
-  return funcLuaMenuCommand(2231168902, m) == true
+-- A started real-time wait of options.toml [config.shop_filter] `key` seconds (an error names a missing key).
+function BasicQOL.shop_filter.wait(key)
+  local w = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "shop_filter." .. key, "number"))
+  w:start()
+  return w
 end
 
 function BasicQOL.shop_filter.slot()
@@ -69,14 +70,12 @@ function BasicQOL.shop_filter.icon(slot)
   end
 end
 
-function BasicQOL.shop_filter.refresh()
-  funcLuaMenuCommand(VRFW.commands.LIST_BIND_TABS, BasicQOL.shop_filter.TABS, BasicQOL.shop_filter.LIST)
-  funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_ROW, BasicQOL.shop_filter.LIST, 0)
-  funcLuaMenuCommand(VRFW.commands.FOCUS_SET, 3747827324, 0, true)
-end
-
 function BasicQOL.shop_filter.can_open()
   if not BasicQOL.shop_filter.LIVE or BasicQOL.shop_filter.CO ~= nil or (type(BasicQOL) == "table" and BasicQOL.shop_leaving ~= nil) then
+    return nil
+  end
+  -- the key first: asked of the game only on input news, so a quiet frame asks nothing (the tab only with the key down)
+  if not VRFW.input_news.down(BasicQOL.shop_filter.BUTTON) then
     return nil
   end
   local slot = BasicQOL.shop_filter.slot()
@@ -84,22 +83,9 @@ function BasicQOL.shop_filter.can_open()
   if inv == nil then
     return nil
   end
-  if not BasicQOL.menu_key.held(BasicQOL.shop_filter.BUTTON) then
-    return nil
-  end
-  local why = nil
-  if funcLuaCommand(1215256347) == true then
-    why = "fade"
-  elseif BasicQOL.shop_filter.exists(968210065) then
-    why = "sub_window"
-  elseif BasicQOL.shop_filter.exists(449578137) then
-    why = "general_window"
-  elseif BasicQOL.shop_filter.exists(BasicQOL.shop_filter.MENU) then
-    why = "filter open"
-  elseif BasicQOL.shop_filter.exists(1427722143) then
-    why = "personal plate"
-  end
-  if why ~= nil then
+  -- the buy list's busy answer (Patches/shop_menu_buy/890_shop_list.lua)
+  local busy, why = VRFW.menu.busy()
+  if busy then
     BasicQOL.shop_filter.log("key ignored", slot, why)
     return nil
   end
@@ -119,10 +105,19 @@ function BasicQOL.shop_filter.open(slot, inv)
   if VRFW ~= nil and VRFW.item_filter_sections ~= nil then
     VRFW.item_filter_sections.tell(BasicQOL.shop_filter.SHOP, "context", 0)
   end
+  -- the window tells when its list ended opening (basicqol_sf_window.lua, menu event): no game call a frame meanwhile
+  local up = false
+  if not VRFW.menu_event.on(BasicQOL.shop_filter.UP_EVENT, BasicQOL.shop_filter.SHOP, "BasicQOL.shop_filter.open",
+    function() up = true end) then
+    BasicQOL.shop_filter.log("the window-up event could not be subscribed: the saved filter waits its time out")
+  end
   funcLuaCommand(433545986, BasicQOL.shop_filter.MENU)
-  local n = 0
-  while n < BasicQOL.shop_filter.WAIT and funcLuaCommand(3693934564, BasicQOL.shop_filter.MENU, BasicQOL.shop_filter.WIN) ~= true do
-    n = n + 1
+  local wait = BasicQOL.shop_filter.wait("window_open_seconds")
+  while not up do
+    if wait:over() then
+      BasicQOL.shop_filter.log("the filter window's list did not end opening within", wait.seconds, "s: no saved filter sent")
+      break
+    end
     coroutine.yield()
   end
   local p = BasicQOL.shop_filter.PARAMS[slot]
@@ -132,11 +127,12 @@ function BasicQOL.shop_filter.open(slot, inv)
       p[#p + 1] = {listItemType = 8, value = c, option = 0}
     end
   end
-  if #p > 0 then
+  if up and #p > 0 then
     local flat = BasicQOL.shop_filter.flat(p)
     funcLuaMenuCommand(986162705, BasicQOL.shop_filter.MENU, #flat, flat)
   end
-  while BasicQOL.shop_filter.exists(BasicQOL.shop_filter.MENU) do
+  -- kept until a menu opens or closes (VRFW.menu.presence): the game is asked only around the window's close
+  while VRFW.menu.presence.ask(VRFW.commands.IS_EXIST_MENU, BasicQOL.shop_filter.MENU) do
     coroutine.yield()
   end
   if BasicQOL.shop_filter.RECV ~= nil then
@@ -159,7 +155,7 @@ function BasicQOL.shop_filter.apply(slot, inv, params)
     return
   end
   BasicQOL.shop_filter.PARAMS[slot] = params
-  BasicQOL.shop_filter.refresh()
+  BasicQOL.shop_list.rebuild()
 end
 
 function BasicQOL.shop_filter.resume(...)
@@ -230,7 +226,7 @@ BasicQOL.shop_filter.wrap("OnShopInit", function(orig)
     BasicQOL.shop_filter.PARAMS = {}
     -- a filter left by a shop that never closed (title reset) would already have trimmed the first build
     if BasicQOL.shop_filter.reset() > 0 then
-      BasicQOL.shop_filter.refresh()
+      BasicQOL.shop_list.rebuild()
     end
     BasicQOL.shop_filter.icon(BasicQOL.shop_filter.slot())
     return table.unpack(r, 1, r.n)
@@ -254,7 +250,7 @@ BasicQOL.shop_filter.wrap("UpdateTabNameByShopSlotType", function(orig)
   end
 end)
 
--- frame-calls: the filter key is asked of the game only on input news (BasicQOL.menu_key) and the filter window's
+-- frame-calls: the filter key is asked of the game only on input news (VRFW.input_news) and the filter window's
 -- coroutine runs only while it is open; the staff banner is kept hidden by its own hooks (basicqol_sf_banner.lua)
 BasicQOL.shop_filter.wrap("Step", function(orig)
   return function(...)

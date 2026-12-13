@@ -41,12 +41,14 @@ if VRFW.album == nil then
   end
 
   --- VRFW.album.prices(rows, level): the album price of `rows` at join level `level` that the first entry of
-  --- VRFW.album_prices answers: { count per row }, the currency's icon atlas, its sprite, its item id (nil = free);
-  --- nil when no entry answers.
+  --- VRFW.album_prices answers: { count per row }, in the currency of the action that charges it; false and the reason when that entry refuses or fails to price them (the signing is refused); nil when no entry
+  --- answers.
   function Album.prices(rows, level)
     for _, source in ipairs(VRFW.album_prices or {}) do
-      local ok, counts, atlas, sprite, item = pcall(source, rows, level)
-      if ok and type(counts) == "table" then return counts, atlas, sprite, item end
+      local ok, counts, why = pcall(source, rows, level)
+      if not ok then return false, "an album price entry failed: " .. tostring(counts) end
+      if type(counts) == "table" then return counts end
+      if counts == false then return false, tostring(why) end
     end
     return nil
   end
@@ -82,7 +84,8 @@ if VRFW.album == nil then
   ---     partial } (album.md lists their arguments);
   ---   on(): true while the action is offered; join_level(): the level the action asks a signing to join at (the
   ---     framework's join-level rule, VRFW.recruit.join_level, may raise it);
-  ---   prices(rows, level): { count per row }, the currency's icon atlas, its sprite, its item id (nil = free);
+  ---   prices(rows, level): { count per row }, the currency's icon atlas, its sprite, its item id (nil = free); false
+  ---     and the reason when no price can be made (the signing is refused and logged);
   ---   one_card_per_player(): optional, false while a copy of an owned player may be signed (default: never);
   ---   log: the log line's name.
   function Album.recruit_action(spec)
@@ -148,7 +151,12 @@ if VRFW.album == nil then
         return false
       end
       local level = join_level()
-      local counts, _, _, item = spec.prices({row}, level)
+      local counts, why_unpriced, _, item = spec.prices({row}, level)
+      if counts == false then
+        R.log(label .. " refused: no price", row.param, tostring(why_unpriced))
+        VRFW.question.notice(say(T.failed, name))
+        return false
+      end
       local count = whole(type(counts) == "table" and counts[1] or 0)
       local price = item ~= nil and {item = item, count = count} or nil
       local have = balance(item)
@@ -200,7 +208,12 @@ if VRFW.album == nil then
         VRFW.question.notice(only_name and say(T.owned, only_name) or say(T.failed_many))
         return false
       end
-      local counts, _, _, item = spec.prices(signable, level)
+      local counts, why_unpriced, _, item = spec.prices(signable, level)
+      if counts == false then
+        R.log(label .. " of marked players refused: no price", #signable, tostring(why_unpriced))
+        VRFW.question.notice(only_name and say(T.failed, only_name) or say(T.failed_many))
+        return false
+      end
       local cards, count_of, total = {}, {}, 0
       for k, row in ipairs(signable) do
         cards[k] = row.param

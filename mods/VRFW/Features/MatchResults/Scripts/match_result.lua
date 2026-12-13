@@ -1,3 +1,4 @@
+-- vrfw: order = 490
 
 local Results = VRFW.match.results
 local Memory = VRFW.memory
@@ -16,6 +17,9 @@ local RESULT_OVERRIDE_FLAGS, RESULT_OVERRIDE_WON, RESULT_WON = 0xD74, 0xD75, 0xD
 local RESULT_OVERRIDE_LOST, RESULT_OVERRIDE_DRAWN, RESULT_LOST, RESULT_DRAWN = 0xD76, 0xD77, 0xDE9, 0xDEA
 -- the match request's teams (scripts\team_lineup.lua's block): +0 the player's team, +4 the rival
 local MATCH_TEAMS_KEY = "VRFW.team_lineup.match_teams"
+-- the team id each side (0 / 1) was built from (the match engine's TeamBuild, docs/internal/types/rule.md): the teams of
+-- a match whose request names none (Chronicle routes, the story), known from the setup on, before the first kick-off
+local SIDE_TEAM_KEY = "match.team"
 -- the match teams of the party (MatchExpParty): the formation and the place of every member
 local LINEUP = VRFW.game.fields({
   player_team = "MatchInfo.PlayerTeam", teams = "Party.MatchTeams", team_size = "PartyMatchTeam",
@@ -48,6 +52,12 @@ local function read_match(m)
       m.player_team, m.rival_team = u32(mine), u32(rival)
     end
   end
+  local function built(side)
+    local ok, team = pcall(VRFW.state.get, SIDE_TEAM_KEY .. side)
+    return ok and type(team) == "number" and u32(team) or 0
+  end
+  if (m.player_team or 0) == 0 then m.player_team = built(m.user_side) end
+  if (m.rival_team or 0) == 0 then m.rival_team = built(1 - m.user_side) end
 end
 
 local function new_match(ev)
@@ -111,7 +121,18 @@ end
 
 VRFW.on("match:start", function(ev)
   new_match(ev)
-  -- the kick-off teams for any mod (VRFW.match.results.kickoff), then the signal
+  return nil
+end)
+
+-- The match's first kick-off: the kick-off teams for any mod (VRFW.match.results.kickoff), then the signal. Not at
+-- match:start: the sides are built after it, and a match whose request names no team (a Chronicle route) had no rival
+-- team there (player cards never armed, owner 2026-12-10).
+VRFW.on("match:kickoff", function()
+  if LIVE == nil or LIVE.kickoff_sent then
+    return nil
+  end
+  LIVE.kickoff_sent = true
+  read_match(LIVE)
   Results.write_kickoff(LIVE.player_team, LIVE.rival_team)
   local ok, e = pcall(VRFW.signal, "VRFW.match_kickoff")
   if not ok then warn("signal VRFW.match_kickoff not sent: " .. tostring(e)) end

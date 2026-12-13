@@ -4,7 +4,6 @@ do
   local C = {
     GUIDE_STATE = VRFW.commands.VRFW_RULE_GO_AHEAD_GUIDE,  -- CMND_VRFW_RULE_GO_AHEAD_GUIDE () -> sprite, grey, bar share (-1 none), bar usable
     LOG = VRFW.commands.VRFW_LOG,         -- CMND_VRFW_LOG
-    CONFIG = VRFW.commands.VRFW_CONFIG_GET,
     TRACE = VRFW.commands.SET_LAYER_ATTACH_LOCATOR_TRACE,
     SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE,
     POS = VRFW.commands.SET_LAYER_LOCAL_POS,
@@ -47,8 +46,9 @@ do
     return VRFW.host.menu_command(...)
   end
 
-  local function Setting(key)
-    return VRFW.host.command(C.CONFIG, "VRFW", "go_ahead_guide." .. key)
+  -- The values of options.toml [config.go_ahead_guide] `key`, of type `kind` (no default: VRFW.host.config raises).
+  local function Setting(key, kind)
+    return VRFW.host.config("VRFW", "go_ahead_guide." .. key, kind)
   end
 
   -- options.toml [config.go_ahead_guide], read once: the bar's numbers, the plate quad's size and the visible box of
@@ -57,30 +57,24 @@ do
     if bar.config == nil then
       local c = { sprites = {} }
       for _, key in ipairs({ "bar_gap", "bar_height", "bar_steps" }) do
-        local v = Setting(key)
-        c[key] = type(v) == "number" and v or 0
+        c[key] = Setting(key, "number")
       end
       c.bar_steps = math.max(1, math.floor(c.bar_steps))
-      local style = Setting("bar_style")
+      local style = Setting("bar_style", "string")
       c.line = style == "line"
       if style ~= "line" and style ~= "gauge" then
         VRFW.host.command(C.LOG, "VRFW go_ahead_guide", "bar_style is not \"gauge\" or \"line\": gauge")
       end
       if c.line then
-        local r, g, b = Setting("line_track_rgb")
-        c.track_rgb = { type(r) == "number" and r or 0, type(g) == "number" and g or 0, type(b) == "number" and b or 0 }
-        local a = Setting("line_track_alpha")
-        c.track_alpha = type(a) == "number" and math.max(0, math.min(1, a)) or 0
+        c.track_rgb = { Setting("line_track_rgb", "number") }
+        c.track_alpha = math.max(0, math.min(1, Setting("line_track_alpha", "number")))
       end
-      local w, h = Setting("plate_size")
-      c.plate_width, c.plate_height = type(w) == "number" and w or 0, type(h) == "number" and h or 0
-      local x, y = Setting("plate_corner")
-      c.corner_x, c.corner_y = type(x) == "number" and x or 0, type(y) == "number" and y or 0
-      local slot = Setting("plate_slot")
-      c.plate_slot = type(slot) == "string" and VRFW.crc32(slot) or nil
-      for _, name in ipairs({ Setting("plate_sprite_names") }) do
+      c.plate_width, c.plate_height = Setting("plate_size", "number")
+      c.corner_x, c.corner_y = Setting("plate_corner", "number")
+      c.plate_slot = VRFW.crc32(Setting("plate_slot", "string"))
+      for _, name in ipairs({ Setting("plate_sprite_names", "string") }) do
         if type(name) == "string" then
-          local box = { Setting("plate_sprites." .. name) }
+          local box = { Setting("plate_sprites." .. name, "number") }
           if #box == 6 and box[5] > 0 and box[6] > 0 then
             c.sprites[VRFW.crc32(name)] = box
           else

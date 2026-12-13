@@ -1,6 +1,5 @@
 # VRFW › game profile v7.2.1 › sites (docs/framework/game-build.md).
 type = "VRFW.GameProfile"
-schema = 1
 
 [[site]]
 name = "Technique.SkillTabsCount"
@@ -4665,3 +4664,18 @@ offset = 0x4
 rva = 0xEA6867
 expect = "45 38 A1 E2 26 00 00 0F 85 EE 04 00 00"
 doc = "TeamBuild 0xEA5A90: cmp [session+0x26E2], r12b (4) + jne to the snapshot test 0xEA6D66 (test dl, dl = the snapshot flag): the online Estadio BB mode test, before the side snapshot; the bb_team snapshot stub sends one VRFW-armed call to the snapshot test with dl = 1"
+
+# The engine's memory pools (debug::lua_memory, the `memory:` line). The G4TX loader 0x52E0B0 takes its pool from the
+# pool table: `mov rax, [g_pools]` ... `mov rcx, [rax+rcx*8]` ... `call [rax+28h]` (the pool's Alloc).
+[[site]]
+name = "Memory.PoolTableRead"
+kind = "code"
+pattern = "48 8B 05 ?? ?? ?? ?? 48 8D 94 24 80 00 00 00 44 03 F1 41 8D 0C 2E 48 89 8C 24 80 00 00 00 49 8B CC 83 E1 7F 48 8B 0C C8"
+rva = 0x52E117
+
+# The managed-heap pool constructor 0x2F0760 stores its final vtable (`lea rax, [vtable]; mov [rdx], rax`).
+[[site]]
+name = "Memory.ManagedHeapVtableStore"
+kind = "code"
+pattern = "48 8D 05 ?? ?? ?? ?? 48 89 02 48 8B C2 44 88 92 99 00 00 00 44 89 92 9C 00 00 00 C7 82 A0 00 00 00 10 00 00 00"
+rva = 0x2F07FB

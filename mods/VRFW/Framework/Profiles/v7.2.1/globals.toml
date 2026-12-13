@@ -1,6 +1,5 @@
 # VRFW › game profile v7.2.1 › globals (docs/framework/game-build.md).
 type = "VRFW.GameProfile"
-schema = 1
 
 [[global]]
 name = "BattleBay.AttachLockIcon"
@@ -1091,6 +1090,26 @@ value = 0x3C
 doc = "entries of a team's goal list ([struct.MatchGoalList] Goals, each [struct.MatchGoal]); later goals reuse the last"
 
 [[offset]]
+name = "Ball.SecondPosition"
+value = 0x1520
+doc = "Vec3 of the ball (Ball.Global): its second position, read by some callers of Shot.IsInZoneArea"
+
+[[offset]]
+name = "SetPiece.Spot"
+value = 0x50
+doc = "Vec3 of the restart info (Match.SetPiece): the set-piece spot"
+
+[[offset]]
+name = "Shot.ZoneAreaCallerSpot"
+value = 0x50
+doc = "Vec3 at rbx of the Shot.IsInZoneArea caller told apart by its return bytes (shot_rules.toml): the spot it tests"
+
+[[offset]]
+name = "Shot.ZoneAreaCallerStackPos"
+value = 0x38
+doc = "Vec3 on the stack (rsp at Shot.IsInZoneArea entry) of the caller told apart by its return bytes (shot_rules.toml): the position it tests"
+
+[[offset]]
 name = "Ball.OwnerTeam"
 value = 0x1498
 doc = "u8 of the ball-owner block: the team of the owner actor (Ball.Owner)"
@@ -1119,6 +1138,146 @@ doc = "u8 of the play data block ([g_gameRoot] + Game.RootPlayData): the play mo
 name = "Party.MatchTeams"
 value = 0x1E0
 doc = "ptr of the party block ([g_gameRoot] + Game.RootParty): the two match teams, each [struct.PartyMatchTeam]"
+
+[[offset]]
+name = "CharaData.AttributeCoach"
+value = 0x10
+doc = "bit of CharaData.Attribute: the player was created as coach (the game sets it from the place it creates him in, 0xEADE70: 19)"
+
+[[offset]]
+name = "CharaData.AttributeManager"
+value = 0x20
+doc = "bit of CharaData.Attribute: the player was created as manager (0xEADE70: places 16-18)"
+
+[[offset]]
+name = "Item.CollectionCapacity"
+value = 0x898
+doc = "records an item collection holds ([struct.ItemCollection]: the inventory lists, the move list view's held items at view + 0x1E0)"
+
+[[offset]]
+name = "Game.RootItemTable"
+value = 0x248
+doc = "[g_gameRoot] + this = the item table Item.RecordOf and Item.SkillItemRecordOf take (the move list's builders 0xD96600 / 0xD955B0)"
+
+[[offset]]
+name = "Game.RootSkillKindTable"
+value = 0x960
+doc = "[g_gameRoot] + this = the skill kind table ([struct.SkillKindTable]) the aura builder 0xD955B0 reads for sub kind Item.SubKindKindTable"
+
+[[offset]]
+name = "Item.KindAura"
+value = 0xA0
+doc = "ItemRecord.Kind of an aura item (Item.SkillItemRecordOf; the aura builder 0xD955B0)"
+
+[[offset]]
+name = "Item.SubKindKindTable"
+value = 0xB1
+doc = "ItemRecord.SubKind of an aura whose kind is its row's in the skill kind table (Game.RootSkillKindTable); any other: its skill's SkillInfo.Category"
+
+[[offset]]
+name = "AbilityList.ShootKind"
+value = 0x1E
+doc = "ItemRecord.Kind of the move kind the builder 0xD9AB00 lists with mask AbilityList.ShootMask (0xD96600)"
+
+[[offset]]
+name = "AbilityList.ShootMask"
+value = 0x2000
+doc = "the move list tab mask bit of item kind AbilityList.ShootKind (0xD9AB00 calls 0xD96600 with it)"
+
+[[offset]]
+name = "AbilityList.ShootPass"
+value = 0x40002000
+doc = "the mask Item.TestSeriesStat takes for item kind AbilityList.ShootKind (tab mask & this)"
+
+[[offset]]
+name = "AbilityList.DribbleKind"
+value = 0x28
+doc = "ItemRecord.Kind of the move kind the builder 0xD9AB00 lists with mask AbilityList.DribbleMask (0xD96600)"
+
+[[offset]]
+name = "AbilityList.DribbleMask"
+value = 0x4000
+doc = "the move list tab mask bit of item kind AbilityList.DribbleKind (0xD9AB00 calls 0xD96600 with it)"
+
+[[offset]]
+name = "AbilityList.DribblePass"
+value = 0x40004000
+doc = "the mask Item.TestSeriesStat takes for item kind AbilityList.DribbleKind (tab mask & this)"
+
+[[offset]]
+name = "AbilityList.BlockKind"
+value = 0x32
+doc = "ItemRecord.Kind of the move kind the builder 0xD9AB00 lists with mask AbilityList.BlockMask (0xD96600)"
+
+[[offset]]
+name = "AbilityList.BlockMask"
+value = 0x8000
+doc = "the move list tab mask bit of item kind AbilityList.BlockKind (0xD9AB00 calls 0xD96600 with it)"
+
+[[offset]]
+name = "AbilityList.BlockPass"
+value = 0x40008000
+doc = "the mask Item.TestSeriesStat takes for item kind AbilityList.BlockKind (tab mask & this)"
+
+[[offset]]
+name = "AbilityList.CatchKind"
+value = 0x3C
+doc = "ItemRecord.Kind of the move kind the builder 0xD9AB00 lists with mask AbilityList.CatchMask (0xD96600)"
+
+[[offset]]
+name = "AbilityList.CatchMask"
+value = 0x10000
+doc = "the move list tab mask bit of item kind AbilityList.CatchKind (0xD9AB00 calls 0xD96600 with it)"
+
+[[offset]]
+name = "AbilityList.CatchPass"
+value = 0x40010000
+doc = "the mask Item.TestSeriesStat takes for item kind AbilityList.CatchKind (tab mask & this)"
+
+[[offset]]
+name = "AbilityList.Move50Kind"
+value = 0x50
+doc = "ItemRecord.Kind of the move kind the builder 0xD9AB00 lists with mask AbilityList.Move50Mask (0xD96600)"
+
+[[offset]]
+name = "AbilityList.Move50Mask"
+value = 0x20000
+doc = "the move list tab mask bit of item kind AbilityList.Move50Kind (0xD9AB00 calls 0xD96600 with it)"
+
+[[offset]]
+name = "AbilityList.Move50Pass"
+value = 0x20000
+doc = "the mask Item.TestSeriesStat takes for item kind AbilityList.Move50Kind (tab mask & this)"
+
+[[offset]]
+name = "AbilityList.Move8CKind"
+value = 0x8C
+doc = "ItemRecord.Kind of the move kind the builder 0xD9AB00 lists with mask AbilityList.Move8CMask (0xD96600)"
+
+[[offset]]
+name = "AbilityList.Move8CMask"
+value = 0x200000
+doc = "the move list tab mask bit of item kind AbilityList.Move8CKind (0xD9AB00 calls 0xD96600 with it)"
+
+[[offset]]
+name = "AbilityList.Move8CPass"
+value = 0x40200000
+doc = "the mask Item.TestSeriesStat takes for item kind AbilityList.Move8CKind (tab mask & this)"
+
+[[offset]]
+name = "AbilityList.MoveBits"
+value = 0x23E000
+doc = "the move list tab mask bits that list moves (the six AbilityList.*Mask)"
+
+[[offset]]
+name = "AbilityList.AuraBitFirst"
+value = 31
+doc = "the first of the five tab mask bits of the aura kinds 1, 2, 3, 4 and AbilityList.AuraKindMixiMax (bits 31-35, the builder 0xD955B0's order)"
+
+[[offset]]
+name = "AbilityList.AuraKindMixiMax"
+value = 8
+doc = "the aura kind of the Mix-Max tab: its auras are the aura table's rows ([struct.AuraTable])"
 
 [[offset]]
 name = "Card.SpiritListCapacity"
@@ -1209,6 +1368,11 @@ doc = "bytes of one side's online team snapshot: 29 entries of 0xD8, then a 0xE0
 name = "Game.PlayModeStory"
 value = 0x2
 doc = "Game.PlayMode of the story: the game shows only the 2 story team sets as docks"
+
+[[offset]]
+name = "Chara.StoryPlayerAttribute"
+value = 0x80
+doc = "CharaData.Attribute bit of a story roster player: the bank list builder (0xD6C000) lists such a record only in the story play mode (Game.PlayModeStory), and a record without it only outside it"
 
 [[offset]]
 name = "Party.TeamSetMemberCount"
@@ -1729,6 +1893,31 @@ value = 0x16C
 doc = "a material set + this: u16 meshes (bits of Model.MaterialSetMeshVisible)"
 
 [[offset]]
+name = "Model.MeshNameRoot"
+value = 0x198
+doc = "a model (Object.ModelLink - Object.ModelLinkBack) + this: ptr to its mesh name root; [root] = the first entry, whose + Model.MeshNameTable is the name table"
+
+[[offset]]
+name = "Model.MeshNameTable"
+value = 0x20
+doc = "the first entry of Model.MeshNameRoot + this: ptr to the mesh name table"
+
+[[offset]]
+name = "Model.MeshNameCount"
+value = 0x20
+doc = "the mesh name table + this: u16 mesh count"
+
+[[offset]]
+name = "Model.MeshNameStart"
+value = 0x70
+doc = "the mesh name table + this: u16; the names (u32 crc each) start at the table + (this + Model.MeshNameBase) x 4, one per mesh in the order of the material sets' visibility bits"
+
+[[offset]]
+name = "Model.MeshNameBase"
+value = 0x0A
+doc = "the mesh name table + this: u16 added to Model.MeshNameStart"
+
+[[offset]]
 name = "Model.MaterialSetMeshAlpha"
 value = 0x118
 doc = "a material set + this: ptr to one f32 alpha per mesh (Model.MaterialSetMeshCount of them; the draw pass 0xFA4C10 writes 1.0 into it)"
@@ -1889,6 +2078,11 @@ value = 0x918
 doc = "[g_gameRoot] + this = the soccer game table (game infos +0x48, difficulty rows +0x68)"
 
 [[offset]]
+name = "Game.RootCharaParts"
+value = 0x158
+doc = "[g_gameRoot] + this = the clothes, shoes, gloves and extra mesh table (chara_parts; clothes models +0xC8, rows +0x48)"
+
+[[offset]]
 name = "Game.RootUniformTable"
 value = 0xA18
 doc = "[g_gameRoot] + this = the uniform table"
@@ -1934,11 +2128,6 @@ value = 0xC0
 doc = "[g_sceneSoccer] + this = the scene command queue"
 
 [[offset]]
-name = "Match.SceneSeedTable"
-value = 0xF0
-doc = "[g_sceneSoccer] + this = the match random seed table"
-
-[[offset]]
 name = "Match.SceneInputControls"
 value = 0xC8
 doc = "[g_sceneSoccer] + this = the input controllers"
@@ -1974,29 +2163,44 @@ value = 0x104
 doc = "EOS P2P session + this = the socket name (char[33] of the EOS_P2P_SocketId at +0x100); empty = no socket"
 
 [[offset]]
-name = "Net.CtlMembers"
-value = 0x1CF48
-doc = "GameNet controller + this = the room members, Net.MemberSlots records of Net.MemberSize bytes; a record starts with its EOS_ProductUserId"
+name = "Net.CtlPeerIds"
+value = 0x18
+doc = "GameNet controller + this = the P2P peers' EOS_ProductUserId handles, Net.PeerSlots u64 (0 = free); written by 0x1306630 when the game's own control exchange (channel 2, kinds 2/3, 0x130CB00) hears a room member; Net.PacketSend's second argument points at one. v7.2.1, static RE 2026-12-11"
 
 [[offset]]
-name = "Net.MemberSize"
-value = 0x3C8
-doc = "the size of one room member record (Net.CtlMembers)"
+name = "Net.CtlPeerIndexes"
+value = 0xA
+doc = "GameNet controller + this = the member index (u8, 1-based, 0 = free) of each Net.CtlPeerIds slot"
 
 [[offset]]
-name = "Net.MemberSlots"
+name = "Net.PeerSlots"
 value = 8
-doc = "the room member records (Net.CtlMembers)"
+doc = "the P2P peer slots of a GameNet controller (Net.CtlPeerIds / Net.CtlPeerIndexes)"
 
 [[offset]]
-name = "Net.MemberIndex"
-value = 0x3A8
-doc = "room member record + this = u8 member index (1-based)"
+name = "Match.SetupStateStepA.State"
+value = 0x20
+doc = "Match.SetupStateStepA: this + offset = its u8 state"
 
 [[offset]]
-name = "Net.MemberActive"
-value = 0x3B0
-doc = "room member record + this = u8 in the room"
+name = "Match.SetupStateStepA.BuildState"
+value = 5
+doc = "the state of Match.SetupStateStepA that calls Match.Setup 0x16B2470"
+
+[[offset]]
+name = "Match.SetupStateStepB.State"
+value = 0x8
+doc = "Match.SetupStateStepB: this + offset = its u32 state"
+
+[[offset]]
+name = "Match.SetupStateStepB.BuildState"
+value = 3
+doc = "the state of Match.SetupStateStepB that calls Match.Setup 0x16B2470"
+
+[[offset]]
+name = "Chara.TeamPassiveSetFromMenu.Chara"
+value = 0x4620
+doc = "Chara.TeamPassiveSetFromMenu: menu + offset = u32 handle of the character whose team passive entry it sets"
 
 [[offset]]
 name = "Net.CtlLocalMember"
@@ -2336,11 +2540,6 @@ value = 0xFF
 doc = "most rows of one list the retail build reads: its row counter is one byte (a list of 256+ rows wraps it and reads past the rows); the edits Effect.TriggerRows.* widen it to 32 bits"
 
 [[offset]]
-name = "Input.SoccerCtrlTeam"
-value = 0x10
-doc = "CSoccerCtrl + this: the user entry's team (u32), written by the controller setup 0x16BE100 next to the flags +0x14"
-
-[[offset]]
 name = "Match.UnitStride"
 value = 0x380
 doc = "size of one match unit of [Match.SoccerUnits] (ActorUnit 0x15DD690: units + (handle & 0xFFFF) * this)"
@@ -2516,6 +2715,26 @@ value = 0x58
 doc = "u32* AddRecord(container, u32* outHandle, item, i32 count, u8 alwaysNew, u8 modeBits, u8 optionBits): stacks on the item's record or takes the first free slot of the container's own number of slots (handle 0 = none free)"
 
 [[offset]]
+name = "Inventory.VtClearCount"
+value = 0x18
+doc = "ClearCount(container): the records in use set to 0 (Inventory.ClearCount)"
+
+[[offset]]
+name = "Inventory.VtAddFromRecord"
+value = 0x20
+doc = "the add from another record's mode and option bytes (Inventory.AddFromRecord)"
+
+[[offset]]
+name = "Inventory.VtRemoveRecord"
+value = 0x28
+doc = "RemoveRecord(container, u32* handle): Reset of the handle's slot and the records in use minus 1 (Inventory.RemoveRecord)"
+
+[[offset]]
+name = "Inventory.RecordCount"
+value = 0x10
+doc = "u32 of a record: the stack count (Item.Subtract)"
+
+[[offset]]
 name = "Inventory.RecordVtReset"
 value = 0xE0
 doc = "Reset(slot): zeroes the slot's record (its handle too: the slot is free)"
@@ -2586,6 +2805,31 @@ value = 0x3002A
 doc = "u8 of the inventory: non-zero = every item fits every play mode"
 
 [[offset]]
+name = "Inventory.RecordHandle"
+value = 0x0
+doc = "u32 of a record: its inventory handle, 0 = unused (Inventory.FindStack's answer)"
+
+[[offset]]
+name = "Inventory.SlotRecordPointer"
+value = 0x8
+doc = "the record pointer of a slot (Inventory.SlotRecord: `mov rax, [rcx+8]; ret`)"
+
+[[offset]]
+name = "Inventory.ItemModeMask"
+value = 0x3
+doc = "the bits of Inventory.ItemModeBits Inventory.FindStack tests: with Inventory.AllModes set any non-zero value fits, else (bits == Inventory.ItemModeOnly) must equal its modeItem argument"
+
+[[offset]]
+name = "Inventory.ItemModeOnly"
+value = 0x1
+doc = "Inventory.ItemModeBits & Inventory.ItemModeMask of an item of play mode Inventory.ModeItemPlayMode only"
+
+[[offset]]
+name = "Inventory.RecordOptionBit"
+value = 3
+doc = "the bit of Inventory.RecordOptionBits Inventory.FindStack compares with its option argument"
+
+[[offset]]
 name = "Inventory.ModeItemPlayMode"
 value = 2
 doc = "the play mode (Game.PlayMode) whose items carry Inventory.ItemModeBits = 1; in any other mode the filler skips them"
@@ -2629,6 +2873,11 @@ doc = "the last grade byte of a special move (+5): CMND_SET_SKILL_RANK 0xC24980 
 name = "Match.UnitSkillSlots"
 value = 6
 doc = "move slots of one match unit, the first at MatchUnit.S0 (MatchSkillInstall 0x1606470 fills them from the six-entry skill_list)"
+
+[[offset]]
+name = "Chara.Stats"
+value = 8
+doc = "stats of a character's stat arrays (CharaStatusParams.Base, Bonus1-3, Beans: one i32 per stat)"
 
 [[offset]]
 name = "Chara.SkillListSlots"
@@ -2752,6 +3001,41 @@ doc = "shop menu: the first row slot (Shop.MenuRowSize bytes each; +0 = the row 
 name = "Shop.MenuRowSize"
 value = 0x18
 doc = "shop menu: the size of one row slot"
+
+[[offset]]
+name = "Shop.MenuRowsMax"
+value = 0x140
+doc = "shop menu: the row slots of a tab (the constructor clears 0x1E00 bytes at Shop.MenuRows)"
+
+[[offset]]
+name = "Shop.MenuTabCount"
+value = 0x1FE8
+doc = "shop menu: u32, the tabs the menu shows"
+
+[[offset]]
+name = "Shop.MenuTabs"
+value = 0x1FEC
+doc = "shop menu: the tab ids it shows (u32 each, Shop.MenuTabCount of them, at most Shop.MenuTabsMax)"
+
+[[offset]]
+name = "Shop.MenuTabsMax"
+value = 21
+doc = "shop menu: the most tabs of Shop.MenuTabs"
+
+[[offset]]
+name = "Shop.MenuShop"
+value = 0x2040
+doc = "shop menu: u32, the id of the shop record the menu lists"
+
+[[offset]]
+name = "Shop.MenuNewItems"
+value = 0x2054
+doc = "shop menu: the item ids marked «new» (u32 each, a 0 ends the list; at most Shop.MenuNewItemsMax)"
+
+[[offset]]
+name = "Shop.MenuNewItemsMax"
+value = 10
+doc = "shop menu: the most item ids of Shop.MenuNewItems"
 
 [[offset]]
 name = "Shop.MenuRowGoods"
@@ -3141,3 +3425,143 @@ doc = "Scene.HideLevels + this: the menus' level (4): u8 on, u32 group mask at +
 name = "Scene.CharaObjectCategory"
 value = 0x1B0
 doc = "a character object + this: u32 category bits the hide levels test (Scene.HideLevels): 0x400 = a menu's model, 0x10 = an event's own object (LOAD_ACTOR_RESOURCE 0xF44770, made event characters 0xF43960)"
+
+[[offset]]
+name = "Chara.CapsuleShape"
+value = 0x98
+doc = "Chara.CapsuleBuild collider + this: u32 shape (0 capsule, 1 box), from the params' +0x30"
+
+[[offset]]
+name = "Chara.CapsuleRadius"
+value = 0x9C
+doc = "collider + this: f32 radius kept from the last build (0 = take the params')"
+
+[[offset]]
+name = "Chara.CapsuleHeight"
+value = 0xA0
+doc = "collider + this: f32 height kept from the last build (0 = take the params')"
+
+[[offset]]
+name = "Chara.CapsuleController"
+value = 0x60
+doc = "collider + this: the PhysX controller Chara.CapsuleBuild creates (null when PhysX refused the size)"
+
+[[offset]]
+name = "Chara.CapsuleParamRadius"
+value = 0x0
+doc = "Chara.CapsuleBuild params + this: f32 radius (model)"
+
+[[offset]]
+name = "Chara.CapsuleParamHeight"
+value = 0x4
+doc = "params + this: f32 height (model)"
+
+[[offset]]
+name = "Chara.CapsuleParamRadiusMin"
+value = 0x10
+doc = "params + this: f32 least radius (0 or less: none)"
+
+[[offset]]
+name = "Chara.CapsuleParamRadiusMax"
+value = 0x14
+doc = "params + this: f32 most radius (0 or less: none)"
+
+[[offset]]
+name = "Chara.CapsuleParamTotalMin"
+value = 0x18
+doc = "params + this: f32 least height + 2 radius (0 or less: none)"
+
+[[offset]]
+name = "Chara.CapsuleParamTotalMax"
+value = 0x1C
+doc = "params + this: f32 most height + 2 radius (0 or less: none)"
+
+[[offset]]
+name = "Chara.CapsuleParamRadiusScale"
+value = 0x20
+doc = "params + this: f32 radius factor"
+
+[[offset]]
+name = "Chara.CapsuleParamHeightScale"
+value = 0x24
+doc = "params + this: f32 height factor"
+
+[[offset]]
+name = "Chara.CapsuleParamShape"
+value = 0x30
+doc = "params + this: u32 shape"
+
+[[offset]]
+name = "Chara.CapsuleParamFresh"
+value = 0x35
+doc = "params + this: u8, set: the params' radius and height replace the kept ones"
+
+[[offset]]
+name = "Chara.SlotCollider"
+value = 0x738
+doc = "chara object + this: the collider Chara.CapsuleBuild sizes"
+
+[[offset]]
+name = "Chara.SlotModelSize"
+value = 0x758
+doc = "chara object + this: the model size object the capsule params come from (0xBC5DE0 radius, 0xBC5E20 height)"
+
+[[offset]]
+name = "Chara.ModelSizeBase"
+value = 0x8
+doc = "model size object + this: its base data (f32 radius at +0x10, f32 height at +0x14)"
+
+[[offset]]
+name = "Chara.ModelSizeBaseRadius"
+value = 0x10
+doc = "model size base data + this: f32 radius"
+
+[[offset]]
+name = "Chara.ModelSizeBaseHeight"
+value = 0x14
+doc = "model size base data + this: f32 height"
+
+[[offset]]
+name = "Chara.ModelSizeScale"
+value = 0x40
+doc = "model size object + this: f32 x, f32 y scale"
+
+[[offset]]
+name = "Chara.ModelSizeRadiusAdd"
+value = 0x48
+doc = "model size object + this: f32 added to the radius"
+
+[[offset]]
+name = "Chara.ModelSizeHeightFactor"
+value = 0x80
+doc = "model size object + this: f32 height factor (computed once, Chara.ModelSizeReady)"
+
+[[offset]]
+name = "Chara.ModelSizeRadiusFactor"
+value = 0x84
+doc = "model size object + this: f32 radius factor (computed once)"
+
+[[offset]]
+name = "Chara.ModelSizeReady"
+value = 0x88
+doc = "model size object + this: u8, set once the factors are computed"
+
+# The engine's memory pool table (struct MemoryPools): the factory 0xFE85A0 builds one allocator per config row of
+# app_config's MEM_DEF_INFO into 0x236B890 and sets this variable to that array (count +8 = 0x30).
+[[global]]
+name = "Memory.Pools"
+site = "Memory.PoolTableRead"
+site_rva = 0x52E117
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x22D5910
+
+# vtable of game::TAllocatorChecked<lives::CManagedHeapMemoryBase, CAtomicLock, CMemNoDebug, 1>: the managed-heap pools
+# (every pool but the double-buffer, two-sides, TLSF, GPU and script pools), struct ManagedHeapPool.
+[[global]]
+name = "Memory.ManagedHeapVtable"
+site = "Memory.ManagedHeapVtableStore"
+site_rva = 0x2F07FB
+disp_off = 0x3
+next_ip_off = 0x7
+rva = 0x19FEF40

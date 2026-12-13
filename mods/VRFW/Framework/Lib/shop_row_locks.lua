@@ -1,4 +1,4 @@
---- Advanced: Library: shop row locks ([[VRFW.Shop.RowLock]], docs/framework/shop-locks.md «Rows locked until earned»): rows a shop lists that stay locked until their item is earned in play (VRFW.earned), unless a condition lifts the lock (a cheat row). The items are the ones whose own record names the lock (`shop_lock`).
+--- Advanced: Library: shop row locks ([[VRFW.Shop.RowLock]], docs/framework/shop-locks.md «Rows locked until earned»): rows a shop lists that stay locked until their item is earned in play (VRFW.earned), unless a condition lifts the lock (a cheat row). The items are the sold items of the shop merge categories that name the lock (`lock`).
 local M = {}
 
 local D = VRFW.declarations
@@ -19,7 +19,7 @@ local OFF_MODES = nil
 -- { { key, mod, on = conditions } }: the switches that skip every requirement of every shop row ([[VRFW.Shop.UnlockAll]])
 local UNLOCK_ALL = nil
 
---- Internal: The declared row locks (read once): { { key, mod, shops = set | nil, items = set, lifted, text, unlock } }. The rules, their items (every record that names a lock: `shop_lock`), the off modes and the switches are the prebuilt table `shop_row_locks`, built in Rust from the declarations (prebuilt/shop_locks.rs); its lines are logged here.
+--- Internal: The declared row locks (read once): { { key, mod, shops = set | nil, items = set, lifted, text, unlock } }. The rules, their items (the sold items of every shop category that names a lock: `lock`), the off modes and the switches are the prebuilt table `shop_row_locks`, built in Rust from the declarations (prebuilt/shop_locks.rs); its lines are logged here.
 function M.rules()
   if RULES ~= nil then return RULES end
   local P = VRFW.prebuilt("shop_row_locks")

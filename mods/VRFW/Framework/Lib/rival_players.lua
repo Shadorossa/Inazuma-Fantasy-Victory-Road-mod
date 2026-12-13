@@ -11,7 +11,9 @@ M.FLAG = "VRFW.rival_players"
 --- Advanced: The signal a training mod sends when its recorded training is complete.
 M.TRAINED_SIGNAL = M.FLAG .. ".trained"
 
---- Advanced: The rivals of the current match: { game, difficulty, play_mode, level, cards = { { card, place }, ... } }, or nil when the rule set up none.
+--- Advanced: The rivals of the current match: { game, difficulty, play_mode, level, cards = { { card, place, training }, ... } }, or nil when the rule set up none.
+--- `training`: the stat indices his team member row asks his training to spend points on, first to last (member key
+--- `training`), nil = his position's.
 function M.applied()
   local count = math.floor(tonumber(VRFW.flag(M.FLAG .. ".count")) or 0)
   if count <= 0 then
@@ -23,7 +25,12 @@ function M.applied()
   local mode = number("play_mode")
   local rivals = { game = number("game"), difficulty = number("difficulty"), play_mode = mode ~= -1 and mode or nil, level = number("level"), cards = {} }
   for k = 1, count do
-    rivals.cards[k] = { card = u32(number("card." .. k) or 0), place = math.floor(number("place." .. k) or 0) }
+    local wish = {}
+    for n = 1, math.floor(number("wish." .. k .. ".count") or 0) do
+      local i = number("wish." .. k .. "." .. n)
+      if i then wish[#wish + 1] = math.floor(i) end
+    end
+    rivals.cards[k] = { card = u32(number("card." .. k) or 0), place = math.floor(number("place." .. k) or 0), training = #wish > 0 and wish or nil }
   end
   return rivals
 end

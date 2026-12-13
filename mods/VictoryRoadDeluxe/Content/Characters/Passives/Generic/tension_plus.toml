@@ -1,5 +1,4 @@
 type = "VRFW.Passive"
-schema = 1
 # «PT+», a generic passive (its game passive is the VRFW.Hissatsu embed below): a player carrying its game passive in a passive slot raises his
 # team's full tension gauge by the % its game row holds, of the maximum the team started the match with (game_value:
 # the row's value, the number its text shows, is the one source). Carriers add: team maximum = starting maximum
@@ -7,19 +6,18 @@ schema = 1
 # Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
-id = "tension_plus"
+id = "Tension_Plus"
 blocks = ["tension_plus_at_half_start", "tension_plus_once_per_match", "tension_plus_team_max"]
 carried_by = ["victoryroaddeluxe_tension_plus"]
 game_value = true
 
 [[add.embed]]
 type = "VRFW.Passive.Block"
-schema = 1
 
 # the first half start he plays (a substitute: the next half start on the pitch), once per match
 [[add.embed.VRFW.Trigger]]
 id = "tension_plus_at_half_start"
-on = "half_start"
+on = "VR.Event.Half_Start"
 
 [[add.embed.VRFW.Limit]]
 id = "tension_plus_once_per_match"
@@ -35,7 +33,6 @@ team = "carrier"
 # its game passive (the game row: the value, the texts)
 [[add.embed]]
 type = "VRFW.Hissatsu"
-schema = 3
 language = "none"
 
 # «PT+», a generic passive (a general slot, «Equipo» category; owner 2026-11-25, the 3DS «PT +N» books): the full
@@ -104,7 +101,6 @@ zh_hant = "本隊士氣上限<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
 
 [[add.embed]]
 type = "VRFW.Passive.Config"
-schema = 1
 
 # «PT+» in the passive lists (docs/framework/passive-config.md): a bigger full tension gauge for the carrier's team, + its value in % of the
 # starting maximum per carrier (its effect is the passive above). A general passive: coaches and managers

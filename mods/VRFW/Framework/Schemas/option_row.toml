@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declares `[[VRFW.OptionRow]]` entries (content/option_rows/*.toml): extra values for a row of the game's settings menu.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.OptionRow"
 version = 1
-label = "Option rows"
-label_es = "Filas de opciones"
-doc = "One more value in a row of the game's settings menu, chosen like the game's own."
-doc_es = "Un valor más en una fila del menú de ajustes del juego, elegido como los del propio juego."
+label = {
+  en = "Option rows",
+  es = "Filas de opciones",
+}
+doc = {
+  en = "One more value in a row of the game's settings menu, chosen like the game's own.",
+  es = "Un valor más en una fila del menú de ajustes del juego, elegido como los del propio juego.",
+}
 
 [add.entry.OptionRow]
 doc = "one more value in a row of the game's settings menu (setting_menu): shown and chosen like the game's own, kept in an option value of the declaring mod"
@@ -25,4 +28,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

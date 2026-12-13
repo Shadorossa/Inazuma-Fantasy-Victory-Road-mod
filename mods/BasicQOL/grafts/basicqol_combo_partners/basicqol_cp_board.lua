@@ -6,7 +6,7 @@ do
   BasicQOL.combo_partners.CURSOR = @crc:cmn05_01_cursor_ability_learning@ -- cmn05_01_cursor_ability_learning
   -- the board's OnFunction id of the X key
   BasicQOL.combo_partners.FN_X = 3091144369
-  BasicQOL.combo_partners.PRIO = {BG = 600, LIST = 601, ITEM = 602}
+  BasicQOL.combo_partners.PRIO = {BG = 600, BACK = 601, LIST = 602, ITEM = 603}
   BasicQOL.combo_partners.co = nil
   local OWNER = "BasicQOL.combo_partners"
 

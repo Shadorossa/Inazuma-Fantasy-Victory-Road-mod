@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the game's move row icon and move detail card fills in every menu that has them)
+-- lua_patch.scope: wraps SetupCommandActionSkillInfoCategoryIcon SetupPersonalPlateSkillDetailInfo
 -- VRFW › technique looks, hooks (docs/framework/technique-look.md): after the game's own fill, a move whose kind has a
 -- look (VRFW.TechniqueLook) is drawn by VRFW.technique_looks (066_technique_looks.lua, loaded on the first such fill).
 --   * SetupCommandActionSkillInfoCategoryIcon (soccer_common): the last step of every move row fill (move lists, the

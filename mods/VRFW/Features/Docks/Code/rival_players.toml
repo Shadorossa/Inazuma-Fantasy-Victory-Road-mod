@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Rival players (content\rival_players\*.toml, type VRFW.Team.RivalPlayer, schema 1; run time scripts\rival_players.lua).
 
@@ -14,7 +13,7 @@ returns = "ptr"
 [[VRFW.Hook.answer]]
 table = "VRFW.RivalPassiveSlot"
 field = "id"
-key = ["[record(args[2]) + 4]:u32", "args[3]"]
+key = ["[record(args[2]) + CharaData.Card]", "args[3]"]
 when = { value = "owned(args[2])", equals = 0 }
 write = "[args[1]]:u32"
 
@@ -30,7 +29,7 @@ returns = "bool"
 [[VRFW.Hook.answer]]
 table = "VRFW.RivalPassiveSlot"
 field = "open"
-key = ["[record(args[1]) + 4]:u32", "args[2]"]
+key = ["[record(args[1]) + CharaData.Card]", "args[2]"]
 when = { value = "owned(args[1])", equals = 0 }
 
 [[VRFW.MatchStat]]

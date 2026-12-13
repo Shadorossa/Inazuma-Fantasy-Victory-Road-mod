@@ -1,3 +1,4 @@
+-- vrfw: order = 540
 -- Menu loops: the declared VRFW.Menu.Loop clips, one winner per aura move and per model (docs/framework/menu-loop.md).
 
 --- Internal: The declared menu loops of the script VM, answered by CMND_VRFW_MENU_LOOP.
@@ -12,7 +13,7 @@ local DEFAULTS = "menu_loop"
 -- The mark in `pack` replaced by the declaration's model.
 local MODEL_MARK = "{model}"
 
-local BY_AURA = {}   -- aura move id -> { clip = crc32, pack = game path }
+local BY_AURA = {}   -- aura move id -> { clip = crc32, pack = game path } or { like = aura move id }
 local BY_MODEL = {}  -- model character id -> { clip = crc32, pack = game path }
 
 -- A declaration field as trimmed text; nil when it is not text or empty.
@@ -34,6 +35,10 @@ end
 
 -- The clip name and pack path of declaration `d`, its mod's defaults filling what it leaves out; nil and the reason when one is missing.
 local function loop_of(d, cache)
+  local like = text_of(d.v.like)
+  if like ~= nil then
+    return { like = VRFW.ids.unsigned(D.id_of(like)) }
+  end
   local defaults = mod_defaults(d.mod, cache)
   local clip = text_of(d.v.clip) or text_of(defaults.clip)
   local pack = text_of(d.v.pack) or text_of(defaults.pack)
@@ -89,8 +94,11 @@ local function winners(decls)
   return auras, models
 end
 
--- The answered form of a winning loop: the clip's crc32 and the pack path.
+-- The answered form of a winning loop: the clip's crc32 and the pack path, or the aura move it plays the loop of.
 local function answer(w)
+  if w.loop.like ~= nil then
+    return { like = w.loop.like }
+  end
   return { clip = VRFW.crc32(w.loop.clip), pack = w.loop.pack }
 end
 
@@ -121,6 +129,10 @@ end
 --- model character `chara`; 0 when neither has one.
 function VRFW.menu_loops.find(move, chara)
   local loop = BY_AURA[VRFW.ids.unsigned(move)] or BY_MODEL[VRFW.ids.unsigned(chara)]
+  if loop ~= nil and loop.like ~= nil then
+    local row = VRFW.auras.load() and VRFW.auras.row(loop.like)
+    loop = BY_AURA[loop.like] or BY_MODEL[row and row.chara or 0]
+  end
   if loop == nil then
     return 0
   end

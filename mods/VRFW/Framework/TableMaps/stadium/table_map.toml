@@ -1,5 +1,4 @@
 type = "VRFW.Framework.TableMap"
-schema = 1
 
 [[VRFW.Framework.TableMapMap]]
 entry = "stadium"
@@ -17,8 +16,8 @@ unlock_item = { type = "id" }
 [VRFW.Framework.TableMapMap.refs]
 unlock_item = "item"
 [VRFW.Framework.TableMapMap.derive]
-c1 = { lua = "stadium.lua:order" }
-c2 = { lua = "stadium.lua:condition" }
-c3 = "#/menu/220_img/stadium/{picture}.g4tx"
+sort_order = { lua = "stadium.lua:order" }
+condition = { lua = "stadium.lua:condition" }
+picture_path = "#/menu/220_img/stadium/{picture}.g4tx"
 c4 = { crc32 = "{picture}_01" }
 c5 = { crc32 = "{picture}_02" }

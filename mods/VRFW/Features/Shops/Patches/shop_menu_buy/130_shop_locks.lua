@@ -89,8 +89,7 @@ if VRFW.host ~= nil then
   local Log = VRFW.logger.new("VRFW.ShopLocks")
 
   local function L()
-    local h = VRFW.host.hosts[STEM]
-    return h and h.L or {}
+    return VRFW.host.locals(STEM) or {}
   end
   local function local_of(name)
     local ok, v = pcall(function() return L()[name] end)

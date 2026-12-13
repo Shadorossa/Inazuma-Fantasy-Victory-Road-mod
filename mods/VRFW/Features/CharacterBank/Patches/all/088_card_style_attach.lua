@@ -1,4 +1,4 @@
--- lua_patch.scope: every (hooks the first menu command of every menu VM; the card style library loads only where cards are drawn)
+-- lua_patch.scope: menus (hooks the first menu command of every menu VM; the card style library loads only where cards are drawn)
 
 -- VRFW.card_style's attachment (088_card_style.lua is its library, loaded on first use): at load no command can be
 -- called, so the first menu command of the VM decides. A script that draws player cards or plates attaches the card

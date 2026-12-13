@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the level-use items: an item used on a player gives him levels, with an amount window (docs/framework/item-level-use.md).
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 id = "VRFW.Item.LevelUse"
 version = 1
-label = "Level-use items"
-label_es = "Objetos de nivel"
-doc = "Using the item on a player in the item use menu gives him `levels` levels per unit, up to his level cap, after an amount window."
-doc_es = "Usar el objeto en un jugador en el menú de uso de objetos le da `levels` niveles por unidad, hasta su tope, tras una ventana de cantidad."
+label = {
+  en = "Level-use items",
+  es = "Objetos de nivel",
+}
+doc = {
+  en = "Using the item on a player in the item use menu gives him `levels` levels per unit, up to his level cap, after an amount window.",
+  es = "Usar el objeto en un jugador en el menú de uso de objetos le da `levels` niveles por unidad, hasta su tope, tras una ventana de cantidad.",
+}
 
 [add.entry.ItemLevelUse]
 doc = "an item that gives levels instead of its retail EXP: the item use menu asks how many units first and shows the level they reach"
@@ -22,4 +25,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

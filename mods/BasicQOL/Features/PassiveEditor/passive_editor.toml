@@ -7,7 +7,6 @@ type = "VRFW.Menu"
 #   basicqol_passive_row         a list row: the technique list row (team08_02), taller, with the passive icon block
 #   basicqol_passive_filter      the category header: the dock number plate (team01_05) reduced to its arrows and L1 / R1
 #                                glyphs
-schema = 2
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_passive_list/basicqol_passive_list.g4pkm"
@@ -257,15 +256,15 @@ set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_01/team08_01.g4pkm" }, values = { 1 = "common/menu/102_team/team08/basicqol_passive_list/basicqol_passive_list.g4pkm" } },
     # The frame's own attach row (a tab) becomes the first list row's. An attach row is [trace, node, layer, instance]:
     # crc32 of basicqol_passive_row0 .. 5, of _list01 .. _list06 and of basicqol_passive_row.
-    { parameter = "NullLayerName", match = { 1 = 0xC58C2211, 2 = 0x61605A5B, 3 = 0xB7B5EDE0, 4 = 0 }, values = { 1 = 0x80F36EF8, 2 = 0x070F650A, 3 = 0x99634383 } },
+    { parameter = "NullLayerName", match = { 1 = "list_empty_icon", 2 = "_atc_icon_empty01", 3 = "cmn01_40_list_base_empty", 4 = 0 }, values = { 1 = "basicqol_passive_row0", 2 = "_list01", 3 = "basicqol_passive_row" } },
 ]
 add = [
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team08/team08_01/team08_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/basicqol_passive_list/basicqol_passive_list.g4pkm" } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xF7F45E6E, 0x9E0634B0, 0x99634383, 1], after = { parameter = "NullLayerName", match = { 1 = 0x80F36EF8, 2 = 0x070F650A, 3 = 0x99634383, 4 = 0 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x6EFD0FD4, 0xE9010426, 0x99634383, 2], after = { parameter = "NullLayerName", match = { 1 = 0xF7F45E6E, 2 = 0x9E0634B0, 3 = 0x99634383, 4 = 1 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x19FA3F42, 0x77659185, 0x99634383, 3], after = { parameter = "NullLayerName", match = { 1 = 0x6EFD0FD4, 2 = 0xE9010426, 3 = 0x99634383, 4 = 2 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x879EAAE1, 0x0062A113, 0x99634383, 4], after = { parameter = "NullLayerName", match = { 1 = 0x19FA3F42, 2 = 0x77659185, 3 = 0x99634383, 4 = 3 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xF0999A77, 0x996BF0A9, 0x99634383, 5], after = { parameter = "NullLayerName", match = { 1 = 0x879EAAE1, 2 = 0x0062A113, 3 = 0x99634383, 4 = 4 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_passive_row1", "_list02", "basicqol_passive_row", 1], after = { parameter = "NullLayerName", match = { 1 = "basicqol_passive_row0", 2 = "_list01", 3 = "basicqol_passive_row", 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_passive_row2", "_list03", "basicqol_passive_row", 2], after = { parameter = "NullLayerName", match = { 1 = "basicqol_passive_row1", 2 = "_list02", 3 = "basicqol_passive_row", 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_passive_row3", "_list04", "basicqol_passive_row", 3], after = { parameter = "NullLayerName", match = { 1 = "basicqol_passive_row2", 2 = "_list03", 3 = "basicqol_passive_row", 4 = 2 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_passive_row4", "_list05", "basicqol_passive_row", 4], after = { parameter = "NullLayerName", match = { 1 = "basicqol_passive_row3", 2 = "_list04", 3 = "basicqol_passive_row", 4 = 3 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_passive_row5", "_list06", "basicqol_passive_row", 5], after = { parameter = "NullLayerName", match = { 1 = "basicqol_passive_row4", 2 = "_list05", 3 = "basicqol_passive_row", 4 = 4 } } },
 ]
 
 [[VRFW.MenuObject]]
@@ -275,8 +274,8 @@ keep_name = true
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_02/team08_02.g4pkm" }, values = { 1 = "common/menu/102_team/team08/basicqol_passive_row/basicqol_passive_row.g4pkm" } },
     # The text styles: focused fs_filter_passive01 (white), unfocused fs_28_k_lc_2d0_001_nr (the plate row's grey).
-    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = 0xF95C4E77 } },
-    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = 0x79D8048A } },
+    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = "fs_filter_passive01" } },
+    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = "fs_28_k_lc_2d0_001_nr" } },
 ]
 
 [[VRFW.MenuObject]]

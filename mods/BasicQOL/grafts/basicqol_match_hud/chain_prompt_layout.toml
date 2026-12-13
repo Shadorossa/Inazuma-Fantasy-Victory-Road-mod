@@ -4,10 +4,12 @@
 # quad's joint is the quad's top-left corner (its layout translation), the quad hangs right and down from it.
 # The player's tunables are BasicQOL options.toml [config.hud_layout] chain_prompt_*.
 
+names = ["telop", "back", "back_sprite", "back_slot", "back_mesh", "back_glow", "back_text"]
+
 [prompt]
 # The game's telop (soccer_zone_menu): «¡Oportunidad de cadena de tiros!» on the shooter's side, «¡Alerta de cadena de
 # tiros!» on the rival's, a retail picture per language (soccer10_02/<LG>/soccer10_02.g4tx).
-telop = { crc = "soccer10_02_shoot_chain_telop" }
+telop = "soccer10_02_shoot_chain_telop"
 # soccer10_02.g4pkm: the picture _telop_shootchain01 (560 x 120) hangs from its joint at (-280, 60) of _scl_telop01,
 # which sits at (0, 348) (_pos_base01): (-280, 408) of the layer. The layer is anchored at the screen centre.
 picture_x = -280
@@ -25,15 +27,15 @@ banner_bottom = 252
 
 # The soft dark backing: an added layer of soccer_zone_menu (Features/ChainPrompt/menu.toml) whose plate
 # mesh _cmd_back_base01 (128 x 48) is centred on its object's origin; the layer has no anchor, so its origin is the
-# layout's top-left corner. The sprite (Features/ChainPrompt/image.toml) is 128 x 48 with its dark core
+# layout's top-left corner. The sprite (Features/ChainPrompt/menu.image.toml) is 128 x 48 with its dark core
 # 104 x 24 in the middle and a blurred edge around it.
-back = { crc = "basicqol_chain_prompt_back" }
+back = "basicqol_chain_prompt_back"
 back_atlas = "#/menu/00_soccer/basicqol_chain_prompt/basicqol_chain_prompt.g4tx"
-back_sprite = { crc = "basicqol_chain_prompt_back01" }
-back_slot = { crc = "cmd_back_base01" }
-back_mesh = { crc = "_cmd_back_base01" }
-back_glow = { crc = "_cmd_back_base01_add" }
-back_text = { crc = "_text_cmd_back01" }
+back_sprite = "basicqol_chain_prompt_back01"
+back_slot = "cmd_back_base01"
+back_mesh = "_cmd_back_base01"
+back_glow = "_cmd_back_base01_add"
+back_text = "_text_cmd_back01"
 back_w = 128
 back_h = 48
 back_core_w = 104

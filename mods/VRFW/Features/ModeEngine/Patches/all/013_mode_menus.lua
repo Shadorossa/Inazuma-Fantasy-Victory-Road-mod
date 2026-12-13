@@ -22,7 +22,7 @@ do
     end
     local VH = VRFW.host
     if type(VH) == "table" and type(VH.on) == "function" then
-      pcall(VH.on, stem, "OnInit", {id = "VRFW.mode_menus", phase = "after", fn = function(r, ...)
+      pcall(VH.on, stem, "OnInit", {hosted_only = true, id = "VRFW.mode_menus", phase = "after", fn = function(r, ...)
         report()
       end})
     end

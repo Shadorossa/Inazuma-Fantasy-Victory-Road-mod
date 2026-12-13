@@ -1,0 +1,66 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+# owner 2026-12-10: «Este Darren debería estar en Ares» (no retail Ares row of him exists), listed in the album's Ares tab
+# base_row.series: 0x6461BCB4, the retail Ares series row: his album tab
+# base_row.team_1: the retail no-school belong team of the Ares extras of VR rows (c11907050-080)
+# base_row.in_ares: the retail Ares rows' flags: in_ares 1, in_victory_road 0
+[[add]]
+id = "Face_31"
+template = "VR.Character.Stan_Proud"
+
+[add.base]
+voice = false
+name_text = 0x96CB044D
+short_name_text = 0x96FFA4C1
+upper_name_text = 0x96CB044D
+model = 0x731C5C4E
+description_text = 0
+series = "VR.Series.IEAres"
+team_1 = 0x2B7F33B4
+in_go2 = 0
+in_ares = 1
+
+[add.model]
+colours = { hair = "#73642B", face = "#FDC7A1", iris = "#58596D", skin = "#FCC7A1", zones = { face = "c11902030_face.png" } }
+
+[add.param]
+id = "unused_faces_face_31_card"
+from = "VR.Character.Riccardo_Di_Rigo@GO2"
+rank = 3
+element = "forest"
+position = "mf"
+sub_position = "mf"
+
+# Darren LaChance: own stats and own passive Last Chance (owner 2026-12-03): when he wins a duel: tension +2 (3 times per half)
+# owner 2026-12-10: the Ares Raimon field kit, as Victoria Vanguard (face_29) and Sonny Wright's Raimon wear it (retail
+# c07010010-c07010110: clothes u070101_10, shoes s070101_10); his head's own model row had a white shirt and light-blue shorts
+# cards.stats: own stats: the VRD stats of its template card c05028040 with its own shift (+8 pressure, +8 technique, -8 intelligence, -8 kick)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Face_31"
+tags = ["trickster", "rebel"]
+
+[edit.model]
+clothes = "u070101_10"
+shoes = "s070101_10"
+
+[edit.param]
+stats = { kick = 238, control = 271, technique = 250, pressure = 227, physical = 186, intelligence = 273, agility = 194, freedom = 138 }
+rank = 0
+
+[edit.passive]
+name = {
+  en = "Last Chance",
+  es = "Última oportunidad",
+  fr = "Dernière chance",
+  de = "Letzte Chance",
+  it = "Ultima occasione",
+  pt = "Última chance",
+  ja = "ラストチャンス",
+  zh_hans = "最后的机会",
+  zh_hant = "最後的機會",
+}
+effects = { tension = "+2", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

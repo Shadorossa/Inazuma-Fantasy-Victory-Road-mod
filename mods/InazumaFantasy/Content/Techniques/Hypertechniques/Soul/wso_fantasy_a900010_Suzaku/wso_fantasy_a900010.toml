@@ -1,0 +1,35 @@
+type = "VRFW.Hissatsu"
+# The Suzaku totem's command; its model, menu row and summon are a900010.toml beside this file, its move
+# Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/.
+
+# The totem: a copy of the Phoenichias totem's command with its own model, name, fire element and move. It gets its own
+# manual item (redeem code Content/RedeemCodes.toml).
+[[VRFW.HissatsuAuraCommand]]
+id = "wso_fantasy_a900010"
+from = "VR.Totem.Phoenichias"
+manual = true
+technique = "InazumaFantasy.Technique.Suzaku_Radiance"
+name = {
+  en = "Suzaku Totem",
+  es = "Tótem Suzaku",
+  fr = "Totem Suzaku",
+  de = "Suzaku-Totem",
+  it = "Totem di Suzaku",
+  pt = "Totem: Suzaku",
+  ja = "ソウル・スザク",
+  zh_hans = "魂兽·朱雀",
+  zh_hant = "魂獸·朱雀",
+}
+description = {
+  en = "A celestial bird of fire that guards the south.\nIts feathers burn with the light of the sun.",
+  es = "Un ave celestial de fuego que guarda el sur.\nSus plumas arden con el brillo del sol.",
+  fr = "Un oiseau céleste de feu qui garde le sud.\nSes plumes brûlent de l'éclat du soleil.",
+  de = "Ein himmlischer Feuervogel, der den Süden\nbewacht. Seine Federn glühen wie die Sonne.",
+  it = "Un uccello celeste di fuoco che protegge il sud.\nLe sue piume ardono della luce del sole.",
+  pt = "Uma ave celeste de fogo que guarda o sul.\nAs suas penas ardem com a luz do sol.",
+  ja = "南を守る炎の霊鳥。\nその羽は太陽の光のように燃えている。",
+  zh_hans = "守护南方的火焰神鸟。\n其羽毛如阳光般燃烧。",
+  zh_hant = "守護南方的火焰神鳥。\n其羽毛如陽光般燃燒。",
+}
+# aura_chara = its model; element 3 = fire (as wso000440, the fire totem Brachias); order after Phoenichias (2110).
+cells = { aura_chara = "a900010", element = 3, order = 2115 }

@@ -1,3 +1,4 @@
+-- vrfw: order = 900
 -- Stat uses: every active mod's VRFW.Character.StatUse declarations (docs/framework/stat-uses.md), the match actions that
 -- depend on each stat, answered to the menus that show a stat by CMND_VRFW_STAT_USE.
 

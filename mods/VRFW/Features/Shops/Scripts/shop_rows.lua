@@ -1,3 +1,4 @@
+-- vrfw: order = 820
 -- Locked shop rows.
 
 ShopRows = ShopRows or {}
@@ -43,6 +44,12 @@ local rd = VRFW.memory.read
 local seen_epoch = nil
 local reset_by_event = false
 local row_verdicts, shop_lists = {}, {}
+-- The hook's answer for each row in the open menu, by the row's address: { blob, passed, ret }. The game asks every
+-- row's condition again many times a second while a shop list shows (181 calls a second, owner log 2026-12-11); the
+-- answer of a row with the same condition blob and the same answer of the game is given again without reading the
+-- row, its twins' conditions or the locks. Forgotten at every menu opening, purchase and item added, and with the rows
+-- (reset_rows).
+local answers = {}
 -- shop id -> item -> the row an unlock-all switch lists for that item (one row per item, the first the builder asks)
 local opened_rows = {}
 local SKIP = "ShopRows.Skip"
@@ -53,7 +60,7 @@ local function forget_skips()
 end
 local function reset_rows()
   locked_rows, locked_items, inst_row, inst_item = {}, {}, {}, {}
-  row_verdicts, shop_lists, opened_rows = {}, {}, {}
+  row_verdicts, shop_lists, opened_rows, answers = {}, {}, {}, {}
   forget_skips()
   shops = {}
   for id, r in pairs(DECLARED) do shops[id] = r end
@@ -223,11 +230,8 @@ local function first_opened(shop_id, item, row)
   return true
 end
 
--- EvalCondition of a shop row (r14 = the row, rbx = SHOP_INFO), after the game's answer
-local function row_cond_post(ev)
-  check_reset()
-  local passed = ev.ret ~= 0 and ev.ret ~= false
-  local blob, row, shop = ev.args[1], ev.regs.r14, ev.regs.rbx
+-- The hook's answer for row `row` (condition `blob`, the game's answer `passed`) of shop `shop` (see row_cond_post)
+local function decide(passed, blob, row, shop)
   local row_id = rd("u32", row) or 0
   local item = rd("u32", row and row + ROW_ITEM) or 0
   local shop_id = rd("u32", shop) or 0
@@ -281,6 +285,19 @@ local function row_cond_post(ev)
     info(string.format("shop 0x%08X row 0x%08X (item 0x%08X) listed as locked (first hit; %s)", shop_id, row_id, item, (shops[shop_id] or all_rule).key))
   end
   return { ret = 1 }
+end
+
+-- EvalCondition of a shop row (r14 = the row, rbx = SHOP_INFO), after the game's answer: decided once per row and
+-- menu (answers)
+local function row_cond_post(ev)
+  check_reset()
+  local passed = ev.ret ~= 0 and ev.ret ~= false
+  local blob, row = ev.args[1], ev.regs.r14
+  local a = row and answers[row]
+  if a and a.blob == blob and a.passed == passed then return a.ret end
+  local ret = decide(passed, blob, row, ev.regs.rbx)
+  if row then answers[row] = { blob = blob, passed = passed, ret = ret } end
+  return ret
 end
 
 -- List item fill (layerItem, &args, &row): layer instance -> row id
@@ -390,7 +407,7 @@ function ShopRows.Shops(...)
   if #ids > 0 then
     shops = {}
     all_rule = nil
-    row_verdicts = {}
+    row_verdicts, answers = {}, {}
     forget_skips()
     for _, id in ipairs(ids) do shops[id] = DECLARED[id] or { key = "CMND_VRFW_SHOP_LOCK_SHOPS", keep = {}, items = nil } end
     info(string.format("CMND_VRFW_SHOP_LOCK_SHOPS: %d shop(s) until the title (live %s)", #ids, tostring(LIVE)))
@@ -569,6 +586,15 @@ if LIVE then
   local warmed, why = pcall(warm_sources)
   if not warmed then warn("sources not read at the load: " .. tostring(why)) end
   VRFW.on("hook:ShopRows.Condition:post", row_cond_post)
+  -- the kept answers go when what decides them may have changed: a menu that opens (progress, the unlock-all setting),
+  -- a purchase or an item added to the bag (a twin row's holding condition, an earned row) in the shop itself
+  local function forget_answers()
+    answers = {}
+    return nil
+  end
+  VRFW.on("menu:open:post", forget_answers)
+  VRFW.on("shop:purchase:post", forget_answers)
+  VRFW.on("item:added:post", forget_answers)
   VRFW.on("hook:ShopRows.Fill", row_fill_pre)
 end
 

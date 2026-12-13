@@ -1,5 +1,4 @@
 type = "VRFW.Passive"
-schema = 1
 # «Cuando el equipo recibe una falta, tensión del rival -5», a «Juego sucio» archetype passive (its game passive is
 # the VRFW.Hissatsu embed below): each foul his team suffers takes from the offending team the tension points its game
 # row holds (game_value: the row's value is the one source). 5 points: between the retail rival-foul passives of
@@ -9,7 +8,7 @@ schema = 1
 # Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
-id = "rough_play_foul_tension"
+id = "Rough_Play_Foul_Tension"
 blocks = ["rough_play_foul_tension_fouled", "rough_play_foul_tension_rival_loss"]
 carried_by = ["victoryroaddeluxe_rough_play_foul_tension"]
 game_value = true
@@ -17,12 +16,11 @@ unique_group = "rough_play_foul_tension"
 
 [[add.embed]]
 type = "VRFW.Passive.Block"
-schema = 1
 
 # a foul his team suffers (the fouled player is anyone of his team)
 [[add.embed.VRFW.Trigger]]
 id = "rough_play_foul_tension_fouled"
-on = "match:foul_suffered"
+on = "VR.Event.Foul_Suffered"
 by = "team"
 
 # - 1 tension point per point of the game passive's value for the other team
@@ -34,7 +32,6 @@ team = "carrier_opponent"
 # its game passive (the game row: the value, the texts)
 [[add.embed]]
 type = "VRFW.Hissatsu"
-schema = 3
 language = "none"
 
 # Built like the game's ps10086 (category 10 = the «Juego sucio» passives, build icon 4), team target 4, the Tension
@@ -101,7 +98,6 @@ zh_hant = "隊伍被犯規時，對手士氣<PASSIVE_COLOR>-<VALUE>[C]<OVER_PASS
 
 [[add.embed]]
 type = "VRFW.Passive.Config"
-schema = 1
 
 # offered in the passive lists next to the game's own archetype passives (docs/framework/passive-config.md)
 [[add.embed.VRFW.Passive.ConfigPassive]]

@@ -10,7 +10,7 @@
 -- one local for the whole block (the chunk's local budget is shared)
 local red_cards = {
   LAYER = @crc:basicqol_red_card@,
-  FEED = "VRFW.feed:BasicQOL.red_cards",
+  FEED = "BasicQOL.red_cards",
   counts = {[0] = 0, [1] = 0},        -- the feed's counts (own, rival)
   listened = false,                   -- the feed subscription was asked (once per VM)
   EDGE_TABLE = "*/Hud.ScoreboardEdge",
@@ -18,7 +18,7 @@ local red_cards = {
   ATLAS_PATH = VRFW.atlases.CARD_BASES,
   ATLAS = VRFW.crc32(VRFW.atlases.CARD_BASES),
   TEXTURE_PAINT = "BasicQOL.red_cards.atlas",
-  SPRITE = 1800009755,                -- icon_card_r01
+  SPRITE = @crc:icon_card_r01@,
   -- the stamina gauge copy (frame-only layout, VRFW hud_frame_layout.toml): the frame quad that draws the sprite and
   -- its texture slot
   DRAW_NODE = @crc:_hp_base01@,
@@ -49,19 +49,16 @@ end
 -- options.toml [config.red_cards], read once
 function RedCards.Config()
   if red_cards.config == nil then
-    local function get(key, default)
-      local value = VRFW.host.command(@crc:CMND_VRFW_CONFIG_GET@, "BasicQOL", "red_cards." .. key)
-      if type(value) ~= type(default) then
-        RedCards.Log("options.toml [config.red_cards]", key, "missing:", default, "is used")
-        return default
-      end
-      return value
+    local function get(key, kind)
+      return VRFW.host.config("BasicQOL", "red_cards." .. key, kind)
     end
     red_cards.config = {
-      width = get("card_width", 0), height = get("card_height", 0), gap = get("gap", 0), margin = get("margin", 0),
-      outward = {[0] = get("own_side", "outer") ~= "inner", [1] = get("rival_side", "outer") ~= "inner"},
-      max_icons = get("max_icons", 0),
-      plate = {outer = get("plate_outer_reach", 0), inner = get("plate_inner_reach", 0), middle = get("plate_middle", 0)},
+      width = get("card_width", "number"), height = get("card_height", "number"), gap = get("gap", "number"),
+      margin = get("margin", "number"),
+      outward = {[0] = get("own_side", "string") ~= "inner", [1] = get("rival_side", "string") ~= "inner"},
+      max_icons = get("max_icons", "number"),
+      plate = {outer = get("plate_outer_reach", "number"), inner = get("plate_inner_reach", "number"),
+        middle = get("plate_middle", "number")},
     }
   end
   return red_cards.config
@@ -76,14 +73,8 @@ end
 -- Subscribes this VM to the counts once.
 function RedCards.Listen()
   red_cards.listened = true
-  local events = VRFW.menu_event
-  local owner = "BasicQOL.red_cards@" .. tostring(red_cards):gsub("^table: ", "")
-  local ok, why = false, nil
-  if events ~= nil then
-    ok, why = events.on(red_cards.FEED, 0, owner, RedCards.Feed)
-  end
-  if not ok and why ~= (events ~= nil and events.LATER or nil) then
-    RedCards.Log("no menu feed reaches this menu: no red card icons", why)
+  if not VRFW.menu_event.listen(red_cards.FEED, "BasicQOL.red_cards", RedCards.Feed) then
+    RedCards.Log("no menu feed reaches this menu: no red card icons")
   end
 end
 
@@ -96,14 +87,19 @@ function RedCards.Count(side)
   return math.min(math.floor(n), RedCards.Config().max_icons, red_cards.per_side or 0)
 end
 
--- A side's edge: outward reach, middle height, inward reach (layout units from its locator).
+-- A side's edge: outward reach, middle height, inward reach (layout units from its locator). A gauge declares its whole
+-- width (field 0) and its inward reach (field 2): its outward reach is their difference.
 function RedCards.Edge(side)
   local plate = RedCards.Config().plate
   local function field(f, default)
     local v = VRFW.host.command(@crc:CMND_VRFW_NATIVE_TABLE_GET@, red_cards.EDGE_TABLE, side, f)
     return type(v) == "number" and v or default
   end
-  return field(0, plate.outer), field(1, plate.middle), field(2, plate.inner)
+  local width, inward = field(0, nil), field(2, nil)
+  if width == nil or inward == nil then
+    return plate.outer, field(1, plate.middle), plate.inner
+  end
+  return width - inward, field(1, plate.middle), inward
 end
 
 -- The left edge (layout units right of the side's locator) of the side's k-th icon, k = 1 next to the gauge or plate.

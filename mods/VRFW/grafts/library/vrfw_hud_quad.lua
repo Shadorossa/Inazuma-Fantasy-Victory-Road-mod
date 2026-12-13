@@ -10,11 +10,9 @@ if VRFW.hud_quad == nil then
   Quad.LOCATOR_SPAN = 670
   --- Advanced: The frame quad _hp_base01 of the game's stamina gauge (btl06_13_stamina_gauge), the usual source of an added sprite layer: x, y, w, h in the layer's local units at scale 1.
   Quad.STAMINA_FRAME = {x = 94, y = -816, w = 476, h = 44}
-  -- Probe and placement tuning: one probe move (local units), frames to wait after a move, the tries while an open
-  -- animation still moves the quad, the relative x / y unit difference accepted as uniform, frames between two
-  -- corrections, and the error (global units) under which a placement counts as settled.
-  Quad.PROBE_STEP = 100
-  Quad.PROBE_WAIT = 2
+  -- Probe and placement tuning (the probe move and its wait are VRFW.unit_probe's): the tries while an open animation
+  -- still moves the quad, the relative x / y unit difference accepted as uniform, frames between two corrections, and
+  -- the error (global units) under which a placement counts as settled.
   Quad.PROBE_TRIES = 6
   Quad.UNIT_TOLERANCE = 0.02
   Quad.SETTLE = 1
@@ -33,7 +31,7 @@ if VRFW.hud_quad == nil then
   function Quad.scoreboard()
     local ids = VRFW.name_ids
     local layer = ids.soccer00_01_kp_scoreboard_kp
-    if VRFW.host.menu_command(VRFW.commands.IS_OPEN_LAYER, layer, 0) ~= true then
+    if VRFW.host.layers.open(layer, 0) ~= true then -- the kept answer (VRFW.host.layers)
       return nil
     end
     local own_x, own_y = Quad.global(layer, 0, ids._pos_hp01)
@@ -58,7 +56,7 @@ if VRFW.hud_quad == nil then
 
   --- Advanced: Forgets the measurement and the placement (the layer closed or opened again).
   function Placer:reset()
-    self.mapping, self.probing, self.placed, self.tries = nil, nil, nil, nil
+    self.mapping, self.probing, self.placed, self.tries, self.units = nil, nil, nil, nil, nil
   end
 
   --- Advanced: Measures the layer's local units one step per call; true once measured, false while measuring or when the layer cannot be placed.
@@ -67,15 +65,38 @@ if VRFW.hud_quad == nil then
       return self.mapping ~= false
     end
     local menu = VRFW.host.menu_command
-    local p = self.probing
-    if p == nil then
-      self.probing = {stage = 1, wait = Quad.PROBE_WAIT}
+    if self.probing == nil then
       menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, self.layer, 1, 1, 1, self.instance)
-      menu(VRFW.commands.SET_LAYER_LOCAL_POS, self.layer, 0, 0, 0, self.instance)
+      self.probing = VRFW.unit_probe.new({
+        place = function(x, y) menu(VRFW.commands.SET_LAYER_LOCAL_POS, self.layer, x, y, 0, self.instance) end,
+        read = function() return Quad.global(self.layer, self.instance, self.node) end,
+      })
+      self.units, self.scale_wait = nil, nil
+    end
+    if self.units == nil then
+      local units = self.probing:step()
+      if units == nil then
+        return false
+      end
+      if units == false then
+        self.mapping = false
+        return false
+      end
+      -- An open animation still moving the quad shows as x and y units that differ: measure again.
+      self.tries = (self.tries or 0) + 1
+      local unit_x, unit_y = units.unit_x, units.unit_y
+      if math.abs(unit_x - unit_y) > Quad.UNIT_TOLERANCE * math.max(math.abs(unit_x), math.abs(unit_y))
+          and self.tries < Quad.PROBE_TRIES then
+        self.probing = nil
+        return false
+      end
+      -- the probe put the origin back: at scale 2 the node moves by its own local offset once more
+      self.units, self.scale_wait = units, VRFW.unit_probe.WAIT
+      menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, self.layer, 2, 2, 1, self.instance)
       return false
     end
-    if p.wait > 0 then
-      p.wait = p.wait - 1
+    if self.scale_wait > 0 then
+      self.scale_wait = self.scale_wait - 1
       return false
     end
     local x, y = Quad.global(self.layer, self.instance, self.node)
@@ -83,38 +104,33 @@ if VRFW.hud_quad == nil then
       self.mapping = false
       return false
     end
-    if p.stage == 1 then
-      p.x1, p.y1, p.stage, p.wait = x, y, 2, Quad.PROBE_WAIT
-      menu(VRFW.commands.SET_LAYER_LOCAL_POS, self.layer, Quad.PROBE_STEP, Quad.PROBE_STEP, 0, self.instance)
-      return false
-    end
-    if p.stage == 2 then
-      p.x2, p.y2, p.stage, p.wait = x, y, 3, Quad.PROBE_WAIT
-      menu(VRFW.commands.SET_LAYER_LOCAL_POS, self.layer, 0, 0, 0, self.instance)
-      menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, self.layer, 2, 2, 1, self.instance)
-      return false
-    end
-    local unit_x, unit_y = (p.x2 - p.x1) / Quad.PROBE_STEP, (p.y2 - p.y1) / Quad.PROBE_STEP
-    if math.abs(unit_x) < 0.05 or math.abs(unit_y) < 0.05 then
-      self.mapping = false
-      return false
-    end
-    -- An open animation still moving the quad shows as x and y units that differ: measure again.
-    self.tries = (self.tries or 0) + 1
-    if math.abs(unit_x - unit_y) > Quad.UNIT_TOLERANCE * math.max(math.abs(unit_x), math.abs(unit_y))
-        and self.tries < Quad.PROBE_TRIES then
-      self.probing = nil
-      return false
-    end
-    -- at scale 2 the node moved by its own local offset once more: that offset, in global units
-    local node_x, node_y = x - p.x1, y - p.y1
-    self.mapping = {unit_x = unit_x, unit_y = unit_y, node_x = node_x, node_y = node_y,
-      origin_x = p.x1 - node_x, origin_y = p.y1 - node_y}
+    local u = self.units
+    local node_x, node_y = x - u.x0, y - u.y0
+    self.mapping = {unit_x = u.unit_x, unit_y = u.unit_y, node_x = node_x, node_y = node_y,
+      origin_x = u.x0 - node_x, origin_y = u.y0 - node_y}
     return true
   end
 
-  --- Advanced: Places the quad with its top-left corner `left` layout units right of and `top` above the global point (anchor_x, anchor_y), `width` x `height` layout units, `board` = global units per layout unit across; true once it stands there. Call probe() first.
-  function Placer:place(anchor_x, anchor_y, board, left, top, width, height)
+  --- Internal: Reads where the last placement put the quad and moves the measured origin by the error; marks the placement settled once within SNAP.
+  function Placer:correct(placed)
+    local map = self.mapping
+    local x, y = Quad.global(self.layer, self.instance, self.node)
+    if x == nil then
+      return
+    end
+    local origin_x = x - map.unit_x * placed.px - placed.sx * map.node_x
+    local origin_y = y - map.unit_y * placed.py - placed.sy * map.node_y
+    local error_x, error_y = origin_x - map.origin_x, origin_y - map.origin_y
+    if math.abs(error_x) <= Quad.SNAP and math.abs(error_y) <= Quad.SNAP then
+      placed.settled = true
+    end
+    if math.abs(error_x) > 0.5 or math.abs(error_y) > 0.5 then
+      map.origin_x, map.origin_y = origin_x, origin_y
+    end
+  end
+
+  --- Advanced: Places the quad with its top-left corner `left` layout units right of and `top` above the global point (anchor_x, anchor_y), `width` x `height` layout units, `board` = global units per layout unit across; true once it stands there. `moving` = a quad placed anew every frame (a sparkle): no correction read, it counts as standing there at once. Call probe() first.
+  function Placer:place(anchor_x, anchor_y, board, left, top, width, height, moving)
     local map = self.mapping
     if not map then
       return false
@@ -122,20 +138,12 @@ if VRFW.hud_quad == nil then
     local menu = VRFW.host.menu_command
     local src = self.source
     local placed = self.placed
-    if placed and placed.wait > 0 then
-      placed.wait = placed.wait - 1
-    elseif placed then
-      local x, y = Quad.global(self.layer, self.instance, self.node)
-      if x ~= nil then
-        local origin_x = x - map.unit_x * placed.px - placed.sx * map.node_x
-        local origin_y = y - map.unit_y * placed.py - placed.sy * map.node_y
-        local error_x, error_y = origin_x - map.origin_x, origin_y - map.origin_y
-        if math.abs(error_x) <= Quad.SNAP and math.abs(error_y) <= Quad.SNAP then
-          placed.settled = true
-        end
-        if math.abs(error_x) > 0.5 or math.abs(error_y) > 0.5 then
-          map.origin_x, map.origin_y = origin_x, origin_y
-        end
+    -- a moving quad is placed anew each frame: no correction read
+    if placed and not moving then
+      if placed.wait > 0 then
+        placed.wait = placed.wait - 1
+      else
+        self:correct(placed)
       end
     end
     local board_y = board * map.unit_y / map.unit_x
@@ -148,7 +156,8 @@ if VRFW.hud_quad == nil then
         or math.abs(placed.sx - sx) > 0.0005 or math.abs(placed.sy - sy) > 0.0005 then
       menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, self.layer, sx, sy, 1, self.instance)
       menu(VRFW.commands.SET_LAYER_LOCAL_POS, self.layer, px, py, 0, self.instance)
-      self.placed = {px = px, py = py, sx = sx, sy = sy, wait = Quad.SETTLE, settled = placed ~= nil and placed.settled}
+      self.placed = {px = px, py = py, sx = sx, sy = sy, wait = moving and 0 or Quad.SETTLE,
+        settled = moving == true or (placed ~= nil and placed.settled)}
       return self.placed.settled
     end
     return placed.settled

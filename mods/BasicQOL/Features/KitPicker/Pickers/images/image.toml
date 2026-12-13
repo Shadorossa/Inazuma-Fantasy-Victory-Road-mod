@@ -1,9 +1,8 @@
 type = "VRFW.Image"
-schema = 1
 atlas = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
 # The kit and emblem pickers' own atlas (Features/KitPicker/Pickers), drawn at boot from the player's game files: the grey hex
 # of the items the team does not wear, the white fade bands over the grid's top and bottom edges (built masks) and the
-# «C» of the kit picker's kit combination tile.
+# «C» of the kit picker's kit combination tile and the same letter in many colours of its kit designs tile.
 
 # the retail emblem tile plate (vs01_43) without its colour
 [[VRFW.ImageRecipe]]
@@ -14,7 +13,7 @@ ops = [{ op = "saturate", factor = 0.0 }, { op = "affine", mul = [1.35, 1.35, 1.
 
 [[VRFW.ImageTexture]]
 id = "basicqol_picker_art"
-size = [204, 276]
+size = [268, 276]
 
 [[VRFW.ImageTexture.sprites]]
 id = "basicqol_picker_hex_grey"
@@ -37,3 +36,10 @@ png = "fade_bottom.png"
 id = "basicqol_picker_combination"
 y = 148
 png = "combination.png"
+
+# the kit designs tile beside it (the «C» round the colour wheel)
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_picker_designs"
+x = 140
+y = 148
+png = "designs.png"

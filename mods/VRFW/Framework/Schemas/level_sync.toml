@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema for [[VRFW.LevelSync]] (content\level_sync\*.toml); an unknown key, wrong type or out-of-range value drops that declaration with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Framework.LevelSync"
 version = 1
-label = "Level sync"
-label_es = "Nivel sincronizado"
-doc = "The user's team (or both teams) plays the matches of the given games, difficulties or modes at one level; saved players keep their own level."
-doc_es = "El equipo del usuario juega los partidos de los juegos o dificultades indicados a un único nivel; los jugadores guardados conservan el suyo."
+label = {
+  en = "Level sync",
+  es = "Nivel sincronizado",
+}
+doc = {
+  en = "The user's team (or both teams) plays the matches of the given games, difficulties or modes at one level; saved players keep their own level.",
+  es = "El equipo del usuario juega los partidos de los juegos o dificultades indicados a un único nivel; los jugadores guardados conservan el suyo.",
+}
 
 [add.entry.LevelSync]
 doc = "the user's team plays the matches of the given games and / or difficulty rows at one level: each player's match card has the stats of that level and, by `moves`, the moves and board of that level or of his saved card (the saved players keep their level, EXP, boards and moves); with teams = both every other player is a card of that level too; the first declaration of a game / row pair is used, a later one of the same pair is left out"
@@ -29,4 +32,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

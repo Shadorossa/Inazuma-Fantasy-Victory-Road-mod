@@ -1,0 +1,180 @@
+type = "VRFW.Image"
+# Match HUD tension number digits: the digits of the kizuna plate number (num_at_cmd02_0..9 of num_at.g4tx, 48 x 40,
+# white) painted with the fill of the TENSION bar (soccer08_03 texture tension_bar01: its 276 x 13 fill, orange-red
+# 255 91 0 on the left to yellow 254 244 0 on the right) squeezed to the digit, so each digit runs from the bar's left
+# colour to its right one (owner 2026-12-10: «el mismo degradado que tiene la barra de tensión»). Drawn by the tension
+# number of both teams (tension_number.toml: its own number row basicqol_num_tension01, sprite prefix
+# basicqol_num_tension_, no tint; menu_graphic_number_config.toml). The digits join the number atlas the game draws
+# the kizuna number from, so the number row keeps that atlas.
+atlas = "#/menu/200_icon/100_num/num_at.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "basicqol_num_tension"
+size = [480, 40]
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_0"
+x = 0
+size = [48, 40]
+recipe = "digit_0"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_1"
+x = 48
+size = [48, 40]
+recipe = "digit_1"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_2"
+x = 96
+size = [48, 40]
+recipe = "digit_2"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_3"
+x = 144
+size = [48, 40]
+recipe = "digit_3"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_4"
+x = 192
+size = [48, 40]
+recipe = "digit_4"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_5"
+x = 240
+size = [48, 40]
+recipe = "digit_5"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_6"
+x = 288
+size = [48, 40]
+recipe = "digit_6"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_7"
+x = 336
+size = [48, 40]
+recipe = "digit_7"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_8"
+x = 384
+size = [48, 40]
+recipe = "digit_8"
+
+[[VRFW.ImageTexture.sprites]]
+id = "basicqol_num_tension_9"
+x = 432
+size = [48, 40]
+recipe = "digit_9"
+
+# The bar's fill: rows 29..41 and columns 30..305 of the 336 x 72 texture are opaque.
+[[VRFW.ImageRecipe]]
+id = "bar"
+game = "#/menu/00_soccer/soccer08/soccer08_03/soccer08_03.g4tx"
+texture = "tension_bar01"
+ops = [{ op = "crop", box = [30, 29, 306, 42] }, { op = "resize", size = [48, 40] }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_0"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_0"
+
+[[VRFW.ImageRecipe]]
+id = "digit_0"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_0" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_1"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_1"
+
+[[VRFW.ImageRecipe]]
+id = "digit_1"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_1" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_2"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_2"
+
+[[VRFW.ImageRecipe]]
+id = "digit_2"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_2" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_3"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_3"
+
+[[VRFW.ImageRecipe]]
+id = "digit_3"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_3" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_4"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_4"
+
+[[VRFW.ImageRecipe]]
+id = "digit_4"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_4" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_5"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_5"
+
+[[VRFW.ImageRecipe]]
+id = "digit_5"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_5" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_6"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_6"
+
+[[VRFW.ImageRecipe]]
+id = "digit_6"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_6" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_7"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_7"
+
+[[VRFW.ImageRecipe]]
+id = "digit_7"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_7" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_8"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_8"
+
+[[VRFW.ImageRecipe]]
+id = "digit_8"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_8" }]
+
+[[VRFW.ImageRecipe]]
+id = "shape_9"
+game = "#/menu/200_icon/100_num/num_at.g4tx"
+sprite = "num_at_cmd02_9"
+
+[[VRFW.ImageRecipe]]
+id = "digit_9"
+from = "bar"
+ops = [{ op = "alpha_from", image = "shape_9" }]

@@ -220,7 +220,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     if ok then return r end
     return nil
   end
+  -- A key's level: through VRFW.input_news.down, so a pointer move alone (no key news) asks the game no key again.
   local function In(cmd, ctrl)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or CTRL) == true
+    end
     local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
     return ok and r == true
   end
@@ -538,18 +543,19 @@ local OVERLAY = {P = 2339267890 --[[crc32 vrfw_chain_overlay: the walking node's
                          "orb_spacing", "ring_width", "ring_height", "card_y"},
                  BADGE_KEYS = {"pill_width", "first_socket", "rank_centre", "rank_size", "orb_scale"}}
 
--- The overlay form's piece look of the board's mod ([config.chain_overlay]), or nil (the plain plates).
+-- The overlay form's piece look of the board's mod ([config.chain_overlay], which a board's mod may leave out), or nil
+-- (the plain plates).
 local function OverlayLook()
   local mod = B ~= nil and B.mod or ""
   local function get(path)
-    return VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, mod, path)
+    return VRFW.host.config_optional(mod, path, "number")
   end
   if mod == "" then
     return nil
   end
   local L = {}
   for _, k in ipairs(OVERLAY.KEYS) do
-    L[k] = tonumber(get("chain_overlay." .. k))
+    L[k] = get("chain_overlay." .. k)
     if L[k] == nil then
       Log("overlay", mod, "chain_overlay." .. k, "missing: the plain plates")
       return nil
@@ -1711,7 +1717,7 @@ local function UseStick(on)
   end
   if stick_config == nil then
     local function get(key)
-      return tonumber(VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "pointer." .. key))
+      return VRFW.host.config_or_warn("VRFW", "pointer." .. key, "number")
     end
     stick_config = {speed = get("stick_speed"), dead = get("stick_dead"), margin = get("stick_margin")}
     if stick_config.speed == nil or stick_config.dead == nil then
@@ -2355,8 +2361,7 @@ end
 function OnSetupLayer(a1, a2)
   Kit.forget()                  -- a layer that (re)opens has none of the commands sent so far
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961, 253801632, 3969848060, 1144161661, 3293713115, 253801632, 1152304044, 305955024, 3007971317)
-    UpdateHeader(3586861540)
+    VRFW.top_header.setup(a1, nil, VRFW.top_header.SAVE_SCREEN_TITLE)
     UpdateTitle()
     OpenOwnLayers()
   elseif a1 == L_ROW or a1 == L_TITLE or a1 == L_CARDTXT then

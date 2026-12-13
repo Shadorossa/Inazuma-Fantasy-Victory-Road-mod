@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.FreeMatchPage"
 version = 1
-label = "Free match pages"
-label_es = "Páginas de partido libre"
-doc = "A free-match tab split into pages, each page listing the rows of another tab."
-doc_es = "Una pestaña de partido libre dividida en páginas, cada una con las filas de otra pestaña."
+label = {
+  en = "Free match pages",
+  es = "Páginas de partido libre",
+}
+doc = {
+  en = "A free-match tab split into pages, each page listing the rows of another tab.",
+  es = "Una pestaña de partido libre dividida en páginas, cada una con las filas de otra pestaña.",
+}
 
 [add.entry.FreeMatchPage]
 doc = "a free-match tab («Competir contra bots» / the office hub list) in pages: page k lists the rows of another tab index"
@@ -20,4 +23,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

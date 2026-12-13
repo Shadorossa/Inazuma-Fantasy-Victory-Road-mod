@@ -17,7 +17,7 @@ VRFW.battle_bay_pages_online = {
   PAGES_UI = true,
   -- The handshake outcome feed (online.md §5): a grid opened on the game's own list while the handshake was pending
   -- is built again with every team when the outcome turns «match» (bb-pages.md §7.1).
-  OUTCOME_FEED = "VRFW.feed:VRFW.native_online",
+  OUTCOME_FEED = "VRFW.native_online",
   OUTCOME_MATCH = 2,
   -- true while the grid shows the game's own list
   retail_shown = false,
@@ -102,14 +102,14 @@ do
       VRFW.battle_bay_pages_online.log("online error " .. tostring(err))
     end
     local O = VRFW.battle_bay_pages_online
-    local heard, why = VRFW.menu_event.on(O.OUTCOME_FEED, 0, O.OWNER .. ".outcome", function(outcome)
+    local heard = VRFW.menu_event.listen(O.OUTCOME_FEED, O.OWNER .. ".outcome", function(outcome)
       local rok, rerr = pcall(O.reload, outcome)
       if not rok then
         O.log("online reload error " .. tostring(rerr))
       end
     end)
-    if not heard and why ~= VRFW.menu_event.LATER then
-      O.log("the handshake outcome feed does not reach this grid: it stays on the list it opened with (" .. tostring(why) .. ")")
+    if not heard then
+      O.log("the handshake outcome feed does not reach this grid: it stays on the list it opened with")
     end
     return table.unpack(r, 1, r.n)
   end

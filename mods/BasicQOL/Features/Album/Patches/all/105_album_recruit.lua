@@ -16,9 +16,22 @@ if BasicQOL.album_recruit == nil then
     ONLINE_SLOT = 1,
   }
 
-  -- Value `key` of options.toml [config.album_recruit].
-  local function tunable(key)
-    return VRFW.host.command(C.VRFW_CONFIG_GET, "BasicQOL", K.CONFIG .. key)
+  -- Value `key` of options.toml [config.album_recruit], of Lua type `kind` (an error names a missing or mistyped one).
+  local function tunable(key, kind)
+    return VRFW.host.config("BasicQOL", K.CONFIG .. key, kind)
+  end
+
+  -- The price of a rarity: its own rarity_price.<rarity> when the table lists that rarity, else default_price (the
+  -- table lists only the rarities that cost something else, so a missing row is no missing setting). A listed row
+  -- that is no number is an error naming it.
+  local function rarity_price(rarity)
+    local key = K.CONFIG .. "rarity_price." .. math.floor(rarity)
+    local own = VRFW.host.config_optional("BasicQOL", key)
+    if own == nil then return tunable("default_price", "number") end
+    if type(own) ~= "number" then
+      error("options.toml of BasicQOL: " .. key .. " must be a number, got " .. type(own))
+    end
+    return own
   end
 
   local function whole(number)
@@ -36,7 +49,7 @@ if BasicQOL.album_recruit == nil then
 
   -- The level a signed player joins at, [config.album_recruit] join_level.
   local function join_level()
-    return math.max(1, whole(tunable("join_level") or 1))
+    return math.max(1, whole(tunable("join_level", "number")))
   end
 
   -- The price of a row from [config.album_recruit]: rarity_price of the card's rarity (or default_price) + per_level x
@@ -44,18 +57,29 @@ if BasicQOL.album_recruit == nil then
   local function table_price(row, level)
     local rarity = tonumber(row.rarity) or -1
     if rarity < 0 then rarity = VRFW.recruit.card_rarity(row.param) end
-    local base = tonumber(tunable("rarity_price." .. math.floor(rarity))) or tonumber(tunable("default_price")) or 0
-    return VRFW.recruit.price(whole(base + (tonumber(tunable("per_level")) or 0) * level))
+    local base = rarity_price(rarity)
+    return VRFW.recruit.price(whole(base + tunable("per_level", "number") * level))
   end
 
-  -- The prices of `rows`: the album price a mod gives first, else the table of [config.album_recruit].
+  -- The prices of `rows`: `counts` a mod gave (VRFW.album.prices), else the table of [config.album_recruit]; always in
+  -- the currency of [config.album_recruit], with its icon atlas.
+  local function own_prices(rows, level, counts)
+    if counts == nil then
+      counts = {}
+      for k, row in ipairs(rows) do counts[k] = table_price(row, level) end
+    end
+    local currency = tunable("currency", "string")
+    return counts, tunable("icon_atlas", "string"), currency, VRFW.crc32(currency)
+  end
+
+  -- The prices of `rows` (own_prices); false and the reason when a mod refuses to price them or a setting of
+  -- [config.album_recruit] is missing or wrong, so the signing is refused and logged instead of costing nothing.
   local function prices(rows, level)
-    local counts, atlas, sprite, item = VRFW.album.prices(rows, level)
-    if counts ~= nil then return counts, atlas, sprite, item end
-    counts = {}
-    for k, row in ipairs(rows) do counts[k] = table_price(row, level) end
-    local currency = tostring(tunable("currency"))
-    return counts, tunable("icon_atlas"), currency, VRFW.crc32(currency)
+    local given, why = VRFW.album.prices(rows, level)
+    if given == false then return false, tostring(why) end
+    local ok, counts, atlas, sprite, item = pcall(own_prices, rows, level, given)
+    if not ok then return false, tostring(counts) end
+    return counts, atlas, sprite, item
   end
 
   BasicQOL.album_recruit = VRFW.album.recruit_action({

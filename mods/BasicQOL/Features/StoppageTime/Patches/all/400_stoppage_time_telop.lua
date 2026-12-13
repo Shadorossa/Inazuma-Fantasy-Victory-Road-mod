@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the soccer constant menu at load)
+-- lua_patch.scope: wraps OnOpenSoccerConstantMenuLayer
 
 
 if type(OnOpenSoccerConstantMenuLayer) == "function" then

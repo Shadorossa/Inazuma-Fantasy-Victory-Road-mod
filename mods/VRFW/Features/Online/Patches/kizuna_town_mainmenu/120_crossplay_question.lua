@@ -17,8 +17,7 @@ if type(VRFW.host) == "table" and type(ChangePlayModeOnline) == "function" then
   local function known()
     if answers == nil then
       local function number(key)
-        local v = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", CONFIG .. key)
-        return type(v) == "number" and v or nil
+        return VRFW.host.config_or_warn("VRFW", CONFIG .. key, "number")
       end
       local platform, query, privilege = number("crossplay_privilege_platform"), number("crossplay_privilege_query"), number("crossplay_privilege")
       if platform == nil or query == nil or privilege == nil then

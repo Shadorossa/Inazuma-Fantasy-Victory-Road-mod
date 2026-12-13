@@ -1,3 +1,4 @@
+-- vrfw: order = 220
 -- The equipment bonus (docs/framework/equipment-bonus.md), glue only: the points VRFW.item.equipment_additions works
 -- out are kept in the two native tables the match stats of Features/Equipment/Code/equipment.toml read, the game's best equipment
 -- command goes to VRFW.item.equip_best, and the team view shows the match equipment of the rivals.
@@ -12,7 +13,7 @@ local MatchEquipment = VRFW.match.equipment
 -- The match equipment rules are read at load, so the match request stays short.
 MatchEquipment.prepare()
 
--- Some mod declares a bonus (an item with scale_stats or a set tier): without one no table is kept.
+-- Some mod declares a bonus (an item with equipment stats or a set tier): without one no table is kept.
 local DECLARED = VRFW.item.equipment_bonus_declared()
 -- [saved character handle, stat] = points; [rival card, stat] = points.
 local PLAYER_TABLE, RIVAL_TABLE = "VRFW.EquipmentStatAdd", "VRFW.RivalEquipmentStatAdd"
@@ -182,9 +183,11 @@ end)
 
 VRFW.on("match:end", function() set_rival_view(nil) end)
 
-VRFW.on("game:reset", function()
+-- A reset that keeps the game in memory (a straight reset, a title return right after a save: ev.game_kept = 1) loads
+-- the same players back and no save:slot_load follows: their points stay.
+VRFW.on("game:reset", function(ev)
   set_rival_view(nil)
-  clear(PLAYER_TABLE)
+  if not (ev ~= nil and ev.game_kept == 1) then clear(PLAYER_TABLE) end
   clear(RIVAL_TABLE)
   RIVALS_FILLED = false
 end)

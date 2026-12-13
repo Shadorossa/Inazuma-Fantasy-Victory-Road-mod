@@ -1,7 +1,6 @@
 type = "VRFW.Framework.ScriptJobPolicy"
 # How the scripts' deferred work (`VRFW.job`, docs/internal/scripts.md §3.11) shares the game's frames. Compiled into
 # the framework: a mod cannot change it.
-schema = 1
 
 [slice]
 # A job's slice yields at its next `VRFW.job.step()` once it ran this many milliseconds.
@@ -26,3 +25,9 @@ headroom_ms = 2.0
 # job slices always get the rest); the rest run in the next frames. A slot load's 3608 held lists ran in one 292 ms
 # call before (owner log 2026-11-26).
 ms = 3.0
+
+[tidy]
+# After a script's last job ends, the collector finishes its running cycle and one more in steps of this many kilobytes,
+# within the job time of the next frames: a job's walk leaves its garbage in the heap until the script allocates again
+# (VictoryRoadDeluxe career.lua stayed at 52 MB after its slot load warm-up, owner log 2026-12-11).
+step_kb = 64

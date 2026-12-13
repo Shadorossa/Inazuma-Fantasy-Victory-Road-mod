@@ -1,35 +1,38 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # God Strike: a solo wind shot from the god half of Penguin Reckoning (whs03250); power 100-640, TP 100, recast 90 s.
 
 [[add]]
-id = "god_strike"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs03250"
+id = "God_Strike"
+series = "VR.Series.IEAres"
+base = "VR.Technique.Penguin_Reckoning"
+growth_type = "plus_y"
 manual = true
 users = 1
 element = "wind"
-power_min = 100
-power_max = 640
+power = { min = 100, max = 640 }
 tp = 100
-name.en = "God Strike"
-name.es = "Remate divino"
-name.fr = "Frappe divine"
-name.de = "Göttlicher Schlag"
-name.it = "Colpo Divino"
-name.pt = "Golpe Divino"
-name.ja = "ゴッドストライク"
-name.zh_hans = "神圣一击"
-name.zh_hant = "神聖一擊"
-description.en = "A golden angel descends behind the\nshooter and blesses a divine shot."
-description.es = "Un ángel dorado desciende tras el\ntirador y bendice un disparo divino."
-description.fr = "Un ange doré descend derrière le\ntireur et bénit un tir divin."
-description.de = "Ein goldener Engel steigt hinter dem\nSchützen herab und segnet einen göttlichen Schuss."
-description.it = "Un angelo dorato scende alle spalle del\ntiratore e benedice un tiro divino."
-description.pt = "Um anjo dourado desce atrás do\natacante e abençoa um chute divino."
-description.ja = "黄金の天使が舞い降り\n神のシュートを放つ！"
-description.zh_hans = "金色天使降临在射手身后，\n祝福这一记神圣射门。"
-description.zh_hant = "金色天使降臨在射手身後，\n祝福這一記神聖射門。"
+name = {
+  en = "God Strike",
+  es = "Remate divino",
+  fr = "Frappe divine",
+  de = "Göttlicher Schlag",
+  it = "Colpo Divino",
+  pt = "Golpe Divino",
+  ja = "ゴッドストライク",
+  zh_hans = "神圣一击",
+  zh_hant = "神聖一擊",
+}
+description = {
+  en = "A golden angel descends behind the\nshooter and blesses a divine shot.",
+  es = "Un ángel dorado desciende tras el\ntirador y bendice un disparo divino.",
+  fr = "Un ange doré descend derrière le\ntireur et bénit un tir divin.",
+  de = "Ein goldener Engel steigt hinter dem\nSchützen herab und segnet einen göttlichen Schuss.",
+  it = "Un angelo dorato scende alle spalle del\ntiratore e benedice un tiro divino.",
+  pt = "Um anjo dourado desce atrás do\natacante e abençoa um chute divino.",
+  ja = "黄金の天使が舞い降り\n神のシュートを放つ！",
+  zh_hans = "金色天使降临在射手身后，\n祝福这一记神圣射门。",
+  zh_hant = "金色天使降臨在射手身後，\n祝福這一記神聖射門。",
+}
 [add.animation]
 from = "ev60_03250"
 id = "ev60_83250"
@@ -43,3 +46,10 @@ cuts = [
     { from_event = "ev60_03250", cut = "c0700", seats = { s00 = "s01" }, hide = ["ev60_03251_s00_p<VARIATION>"] },
     { from_event = "ev60_03250", cut = "c0800", seats = { s00 = "s01" }, hide = ["ev60_03251_s00_p<VARIATION>"] },
   ]
+
+# God Strike: a copy of Penguin Reckoning's object (ev600325gs) with the devil half's pieces and penguin trails
+# hidden.
+[add.effect]
+
+[add.effect.colors]
+effect = { alpha = 0.0, pieces = ["Effect_T3Threshold_20", "Effect_T3Threshold_18", "Effect_T3Threshold_19", "Effect_T3Threshold_17", "Effect_T1_01", "Effect_T3Threshold_03", "Effect_T3Threshold_01", "Effect_T1_02", "Effect_ThresholdGrd_01", "Effect_ThresholdGrd_02", "Effect_ThresholdGrd_03", "Effect_ThresholdGrd_04", "Effect_ThresholdGrd_116", "Effect_ThresholdGrd_117", "Effect_FakeParticle_01", "Effect_T3Threshold_14", "Effect_T3Threshold_16", "Effect_ThresholdGrd_21", "Effect_ThresholdGrd_22", "Effect_ThresholdGrd_23", "Effect_ThresholdGrd_24", "Effect_ThresholdGrd_25", "Effect_ThresholdGrd_26", "Effect_ThresholdGrd_27", "Effect_ThresholdGrd_28", "Effect_ThresholdGrd_29"] }

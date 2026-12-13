@@ -10,7 +10,6 @@ BasicQOL.shop_market_menu = @crc:market_menu@
 BasicQOL.shop_header = @crc:mainmenu90_01_header@
 BasicQOL.shop_guide = @crc:mainmenu01_07_button_guide@
 BasicQOL.shop_gone = {@crc:shop_menu@, @crc:shop_menu_basara_top@}
-BasicQOL.shop_market_wait = 900
 BasicQOL.shop_market = {depth = 0, muted = 0}
 
 function BasicQOL.shop_market_log(...)
@@ -22,21 +21,17 @@ function BasicQOL.shop_market_has(k)
   return VRFW.param.has(k)
 end
 
+-- A menu parameter, deleted as it is read (VRFW.param.take; nil when missing).
 function BasicQOL.shop_market_take(k)
-  if not BasicQOL.shop_market_has(k) then
-    return nil
-  end
-  local v = VRFW.param.get(k)
-  VRFW.param.clear(k)
-  return v
+  return VRFW.param.take(k)
 end
 
+-- A menu parameter written anew (VRFW.param.replace), or deleted when `v` is nil.
 function BasicQOL.shop_market_set(k, v)
-  if BasicQOL.shop_market_has(k) then
+  if v == nil then
     VRFW.param.clear(k)
-  end
-  if v ~= nil then
-    VRFW.param.set(k, v)
+  else
+    VRFW.param.replace(k, v)
   end
 end
 
@@ -71,19 +66,30 @@ VRFW.host.hook_command({VRFW.commands.MENU_RESUME, @crc:CMND_MAKE_ACHIEVE_MESSAG
   return nxt(c, a, b, ...)
 end, OWNER, {menu = true})
 
--- list index of the next / previous entry (wrapping), nil when there is no other one
+-- list index of the next / previous entry whose shop may open (wrapping; a locked shop is skipped, VRFW.shop_lock), nil
+-- when there is no other one
 function BasicQOL.shop_market_next(idx, v)
   local n = funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, BasicQOL.shop_market_list)
   if type(n) ~= "number" or n < 2 or type(idx) ~= "number" then
     BasicQOL.shop_market_log("no other entry", tostring(n), tostring(idx))
     return nil
   end
-  return (idx + (v == 1 and 1 or -1)) % n
+  local shops = VRFW.host.local_value("market_menu", "t")
+  local step = v == 1 and 1 or -1
+  for k = 1, n - 1 do
+    local nxt = (idx + k * step) % n
+    if not VRFW.shop_lock.locked(shops[nxt + 1]) then return nxt end
+    BasicQOL.shop_market_log("skips locked entry", nxt)
+  end
+  BasicQOL.shop_market_log("no other entry may open", tostring(n), tostring(idx))
+  return nil
 end
 
+-- The shop is gone (asked again only after a menu opened or closed: VRFW.menu.presence), then no fade and no PEAV
+-- registration runs (asked only once the shop is gone).
 function BasicQOL.shop_market_ready()
   for _, m in ipairs(BasicQOL.shop_gone) do
-    if funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, m) == true then
+    if VRFW.menu.presence.ask(VRFW.commands.IS_EXIST_MENU, m) then
       return false
     end
   end
@@ -133,18 +139,22 @@ VRFW.host.wrap_once("OnDecideFocus", OWNER, function(prev, a1, a2, ...)
       break -- left with B: the retail lines already ran
     end
     local nxt = BasicQOL.shop_market_next(idx, v)
-    local f = 0
-    while f < BasicQOL.shop_market_wait and not BasicQOL.shop_market_ready() do
-      f = f + 1
+    local seconds = VRFW.host.config("BasicQOL", "shop_shortcuts.switch_seconds", "number")
+    local wait = VRFW.key_repeat.wait_seconds(seconds)
+    wait:start()
+    local ready = BasicQOL.shop_market_ready()
+    while not ready and not wait:over() do
       coroutine.yield()
+      ready = BasicQOL.shop_market_ready()
     end
     BasicQOL.shop_market_take(BasicQOL.shop_cycle_key)
-    if nxt == nil or f >= BasicQOL.shop_market_wait then
-      BasicQOL.shop_market_log("switch cancelled", tostring(idx), tostring(nxt), f)
+    if nxt == nil or not ready then
+      BasicQOL.shop_market_log("switch cancelled", tostring(idx), tostring(nxt),
+        ready and "" or ("the shop was not gone within " .. seconds .. " s"))
       BasicQOL.shop_market_restore()
       break
     end
-    BasicQOL.shop_market_log("switch", idx, "->", nxt, "muted", BasicQOL.shop_market.muted, "waited", f)
+    BasicQOL.shop_market_log("switch", idx, "->", nxt, "muted", BasicQOL.shop_market.muted)
     BasicQOL.shop_market.muted = 0
     idx = nxt
     r = table.pack(pcall(OnDecideFocus, a1, nxt))

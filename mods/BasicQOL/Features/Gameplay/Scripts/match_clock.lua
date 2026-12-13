@@ -1,3 +1,4 @@
+-- vrfw: allow = ["effects"]
 -- Match clock: the option row `match_clock` gives the real seconds one minute of the match clock lasts at normal speed.
 -- The rate is written at the match start and again at each kick-off, because the game writes its own rate there.
 -- An online (synced) match keeps the game's rate: VRFW refuses the write there, so both PCs run one clock.

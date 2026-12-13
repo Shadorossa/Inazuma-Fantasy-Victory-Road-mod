@@ -1,0 +1,11 @@
+type = "VRFW.Image"
+
+# The credits screen's pictures (docs/framework/credits-screen.md): one atlas per PNG of this folder,
+# #/menu/220_img/inazuma_fantasy_credits/<file name>.g4tx. Each person's card (Content/Credits/<id>.toml) points at
+# its own PNG here; until the person's picture is in, the file is the plain placeholder. To put a picture in, replace
+# inazuma_fantasy_credit_<id>.png with a square PNG of the same name (256 x 256, uncut): no TOML changes. The build
+# rounds every picture's corners (owner 2026-12-13: square pictures with slightly rounded corners, no circles): radius
+# 18 of 256 px, about 8 px at the grid's picture size.
+[[VRFW.ImageSet]]
+atlas_dir = "#/menu/220_img/inazuma_fantasy_credits"
+ops = [{ op = "round_corners", radius = 18 }]

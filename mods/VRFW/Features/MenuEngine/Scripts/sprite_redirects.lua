@@ -1,3 +1,4 @@
+-- vrfw: order = 880
 -- Sprite redirect.
 
 SpriteRedirects = SpriteRedirects or {}

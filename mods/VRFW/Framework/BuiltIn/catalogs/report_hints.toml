@@ -1,5 +1,4 @@
 type = "VRFW.Framework.Catalog"
-schema = 1
 # Fix hints per report code, shown by the Mods panel report, `vrfw check` and `vrfw explain`.
 # `fallback` is the hint the Mods panel shows for a code that has none here.
 fallback = "read the message: it names what failed; the lines before it in loader.log say more"
@@ -15,6 +14,14 @@ text = "add the key; the type's page in docs/internal/types/ lists the required 
 [[hint]]
 code = "bad_value"
 text = "write a value of the expected kind (the message says which: a number, a string, one of a list)"
+
+[[hint]]
+code = "default_written"
+text = "remove the line: the field already has that value when it is left out (`vrfw upgrade-files` removes them all)"
+
+[[hint]]
+code = "ungiven"
+text = "sell them in a shop file (`[[edit.sell]]` of VRFW.Shop, `items`) or name them in a reward; ignore it for things only other teams wear"
 
 [[hint]]
 code = "parse_error"
@@ -151,6 +158,10 @@ text = "add the named mod to `requires` in mod.toml, or to `optional` when your 
 [[hint]]
 code = "manifest"
 text = "fix mod.toml: id, name, version and the lists `requires` / `conflicts`"
+
+[[hint]]
+code = "no_manifest"
+text = "pick the folder that holds mod.toml, not the one above it or one inside it"
 
 [[hint]]
 code = "file_override"

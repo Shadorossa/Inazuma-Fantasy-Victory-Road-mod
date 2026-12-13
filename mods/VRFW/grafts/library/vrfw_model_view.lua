@@ -42,14 +42,6 @@ function MV.offer(rules)
   return nil
 end
 
--- Asks that menu to open the retail view, which runs its own visual check mode.
-MV.CROSS_CALL = 830228314              -- (menu crc, global function name, ...) in that menu's VM
---- Calls the view function of `rules` in `menu` over a cross-menu call; answers that call's result.
-function MV.open_view(rules, menu)
-  local fn = type(rules) == "table" and rules.view_func or "EVT_FVD_Open"
-  return VRFW.host.command(MV.CROSS_CALL, menu, fn)
-end
-
 --- Moves the view camera to the retail offset; answers has, x, y, z of the camera before the move.
 function MV.camera()
   local has, x, y, z = VRFW.host.command(MV.CAM_GET, MV.CAM)

@@ -27,9 +27,15 @@ local function register(Pages)
   local ANIME_ACTIVE, ANIME_DEFAULT = crc32("Active"), crc32("Default")   -- The row's «Active» look, as the game's rows get it.
   local TEXT_NAME = crc32("_text_name01")
   local FACE, FACE_SLOT = crc32("_icon_chr_dmy01"), crc32("icon_chr_dmy01")
-  local HEAD_HIDE = { 4051829508, crc32("_icon_check01"), 3231997250, 1504513272, 782908526 }   -- Check box, check, series icons x3.
+  local HEAD_HIDE = { crc32("_icon_check_box01"), crc32("_icon_check01"), crc32("_icon_series_dmy01"), 1504513272, 782908526 }   -- Check box, check, series icons x3.
   local SCROLL_MESHES = { crc32("_scr_line01"), crc32("_scr_obj01") }
-  local OPENING_STEPS = 300                    -- Steps the instances may take to load before the page gives up
+  -- The instances may take options.toml [config.passives] page_load_seconds (real seconds) to load before the page
+  -- gives up, logged.
+  local function load_wait()
+    local w = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "passives.page_load_seconds", "number"))
+    w:start()
+    return w
+  end
 
   -- Layout (screen px, y down): the frame's list area (soccer11_21: scroll bar 251..939, first row at x 539; the
   -- second column mirrors it about the screen centre), the row (soccer11_20: 828 x 92, rows 84 apart as in the list),
@@ -40,7 +46,7 @@ local function register(Pages)
   local HEAD_H, HEAD_HALF_H, HEAD_INSET = 96, 50, 24
   local CARD_GAP = 18
 
-  local S = { slots = nil, cards = {}, elems = {}, total = 0, scroll = 0, max_scroll = 0, active = false, opening = 0,
+  local S = { slots = nil, cards = {}, elems = {}, total = 0, scroll = 0, max_scroll = 0, active = false, opening = nil,
     ready = false, row_set = {}, head_set = {}, row_key = {}, head_key = {}, held = {} }
 
   local function cmd(...)
@@ -224,7 +230,7 @@ local function register(Pages)
   local function pressed(name)
     local now = false
     for _, key in ipairs(KEYS[name]) do
-      if BasicQOL.menu_key.held(key, MENU_CTRL) then
+      if VRFW.input_news.down(key, MENU_CTRL) then
         now = true
       end
     end
@@ -243,7 +249,7 @@ local function register(Pages)
       S.elems, S.total, S.max_scroll = lay_out(S.cards)
       log(string.format("layout: %d element(s), content %d px, list %d px, max scroll %d px", #S.elems, S.total,
         LIST_BOTTOM - LIST_TOP - TOP_PAD, S.max_scroll))
-      S.scroll, S.active, S.ready, S.opening = 0, false, false, 0
+      S.scroll, S.active, S.ready, S.opening = 0, false, false, nil
       S.row_set, S.head_set, S.row_key, S.head_key, S.held = {}, {}, {}, {}, {}
       S.drawn, S.analog_seen = nil, false
       VRFW.face_icon.forget(HEAD)
@@ -254,7 +260,7 @@ local function register(Pages)
       if ready() then
         draw()
       else
-        S.opening = OPENING_STEPS
+        S.opening = load_wait()
       end
     end,
     leave = function()
@@ -263,13 +269,13 @@ local function register(Pages)
       hide_from(S.head_set, HEAD, 0, HEAD_COUNT)
     end,
     step = function()
-      if S.opening > 0 then
-        S.opening = S.opening - 1
+      if S.opening ~= nil then
         if ready() then
-          S.opening = 0
+          S.opening = nil
           draw()
-        elseif S.opening == 0 then
-          log("rows did not load: page left empty")
+        elseif S.opening:over() then
+          log("rows did not load within", S.opening.seconds, "s: page left empty")
+          S.opening = nil
         end
         return
       end
@@ -278,7 +284,7 @@ local function register(Pages)
       end
       local step = (pressed("down") and ROW_STEP or 0) - (pressed("up") and ROW_STEP or 0)
       -- Diagnostics: the up / down presses the analog-focus control sees while the menu control does not.
-      local analog = BasicQOL.menu_key.held(KEYS.down[1], ANALOG_CTRL) or BasicQOL.menu_key.held(KEYS.up[1], ANALOG_CTRL)
+      local analog = VRFW.input_news.down(KEYS.down[1], ANALOG_CTRL) or VRFW.input_news.down(KEYS.up[1], ANALOG_CTRL)
       if analog and not S.analog_seen and step == 0 and not S.held.up and not S.held.down then
         log("up / down seen on the analog-focus control only: no scroll")
       end

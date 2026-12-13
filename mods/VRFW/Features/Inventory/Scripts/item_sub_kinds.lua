@@ -1,3 +1,4 @@
+-- vrfw: order = 410
 -- Item sub-kinds by name (docs/framework/item-sub-kinds.md): the declared VRFW.Item.SubKind with a shop slot fill the
 -- native answer table of the hook ItemShopSlot (Features/Shops/Code/item_shop_slots.toml), so the shops list their items in that game
 -- tab. Those with `shop_card_as` are listed for the shop menu (CMND_VRFW_ITEM_SHOP_CARDS), which draws their items' card as

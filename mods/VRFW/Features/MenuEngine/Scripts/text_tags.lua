@@ -1,3 +1,4 @@
+-- vrfw: order = 1030
 
 TextTags = TextTags or {}
 

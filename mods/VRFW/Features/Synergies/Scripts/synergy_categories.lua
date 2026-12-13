@@ -1,3 +1,4 @@
+-- vrfw: order = 940
 -- Synergy categories (docs/framework/synergy.md §10): both slots list every synergy, the list keeps the synergies of the category tab the screen selected (grouped by category when none is selected), the icons get their category's plates, and the menus ask the equip rule.
 VRFW.synergy_category_commands = VRFW.synergy_category_commands or {}
 

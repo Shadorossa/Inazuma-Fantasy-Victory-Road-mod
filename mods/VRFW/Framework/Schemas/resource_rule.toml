@@ -1,17 +1,21 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema for match resource rules (content\resource_rules\*.toml); an unknown key, wrong type or out-of-range value drops that declaration with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Rule.ResourceRule"
 version = 1
-label = "Resource rules"
-label_es = "Reglas de recursos"
-doc = "What a shot does with one of the engine's team gauges (spends it, gives part back)."
-doc_es = "Lo que hace un tiro con uno de los medidores de equipo del motor (lo gasta, devuelve una parte)."
+label = {
+  en = "Resource rules",
+  es = "Reglas de recursos",
+}
+doc = {
+  en = "What a shot does with one of the engine's team gauges (spends it, gives part back).",
+  es = "Lo que hace un tiro con uno de los medidores de equipo del motor (lo gasta, devuelve una parte).",
+}
 
 [add.entry.ShotSpend]
+layered = true
 doc = "what a shot does with one of the engine's team gauges (the retail shot spends the whole gauge and gives back the archetype's return rate of it)"
 # later mod in load order wins per key
 gauge = { type = "name", required = true, doc = "the engine's gauge: kizuna (the team's kizuna power, ShootStart's spend at Kizuna.SpendOnShot)" }
@@ -27,4 +31,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "the rule's name (log, report)"
-v1_key = "name"

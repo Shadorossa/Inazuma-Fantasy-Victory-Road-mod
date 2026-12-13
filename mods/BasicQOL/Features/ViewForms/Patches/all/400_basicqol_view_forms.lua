@@ -1,4 +1,4 @@
--- lua_patch.scope: every (attaches the «Cambiar forma» key host at load, in every menu its entries may name)
+-- lua_patch.scope: menus (attaches the «Cambiar forma» key host at load, in every menu its entries may name)
 
 -- «Cambiar forma»: the key of the input action BasicQOL.ViewForms.Cycle runs the entries of the extension point
 -- BasicQOL.view_forms (Features/ViewForms/view_forms.toml) through VRFW.key_hosts; any mod plugs its own entry and the

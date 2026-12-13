@@ -1,0 +1,47 @@
+type = "VRFW.Achievement"
+# Arion Sherwind's «Momento» card with Matei Gryphon (Features/Rarities/MomentCards/arion_sherwind_gryphon.toml): every match
+# tile of every GO, Chrono Stone and Galaxy Taisen Route (Content/Teams/Chronicle/chain_go_*, chain_cs_*, chain_gx_*: the
+# boards whose readable names start with the series prefix) won with rank S or better (owner 2026-11-23). Measured from
+# the save slot's chain progress at every chain win, so a slot that already holds the ranks earns it. His SD figure 490016400 (Raimon
+# GO kit) stands on the pedestal.
+
+order = 6
+title = {
+  en = "Wings of the Gryphon",
+  es = "Alas del Grifo",
+  fr = "Les ailes du Griffon",
+  de = "Flügel des Greifen",
+  it = "Ali del Grifone",
+  pt = "Asas do Grifo",
+  ja = "グリフォンの翼",
+  zh_hans = "狮鹫之翼",
+  zh_hant = "獅鷲之翼",
+}
+description = {
+  en = "Win every match of every GO, Chrono Stone and Galaxy Taisen Route with rank S or better.",
+  es = "Gana todos los partidos de todas las cadenas de partidos de GO, Chrono Stone y Galaxy con rango S o superior.",
+  fr = "Gagne tous les matchs de toutes les Taisen Route de GO, Chrono Stone et Galaxy avec le rang S ou mieux.",
+  de = "Gewinne jedes Spiel aller Taisen Routes von GO, Chrono Stone und Galaxy mit Rang S oder besser.",
+  it = "Vinci ogni partita di tutte le Taisen Route di GO, Chrono Stone e Galaxy con grado S o superiore.",
+  pt = "Vença todos os jogos de todas as Taisen Route de GO, Chrono Stone e Galaxy com nível S ou superior.",
+  ja = "GO・クロノ・ストーン・ギャラクシーのすべての対戦ルートの全試合に、Sランク以上で勝利する。",
+  zh_hans = "以S级或更高评级赢得GO、时空之石和银河的所有对战路线的全部比赛。",
+  zh_hant = "以S級或更高評級贏得GO、時空之石和銀河的所有對戰路線的全部比賽。",
+}
+progress = {
+  en = "Matches at rank S",
+  es = "Partidos con rango S",
+  fr = "Matchs au rang S",
+  de = "Spiele mit Rang S",
+  it = "Partite con grado S",
+  pt = "Jogos com nível S",
+  ja = "Sランクの試合",
+  zh_hans = "S级比赛",
+  zh_hant = "S級比賽",
+}
+figure = "VictoryRoadDeluxe.Figure.Arion_Sherwind_New_Raimon"
+grade = "A"
+on = "VR.Event.Chain_Won"
+chains = ["VictoryRoadDeluxe.go_*", "VictoryRoadDeluxe.cs_*", "VictoryRoadDeluxe.gx_*"]
+rank_at_least = "S"
+reward_cards = { c04000080_moment_card = 1 }                   # Arion Sherwind (Momento), at level 1

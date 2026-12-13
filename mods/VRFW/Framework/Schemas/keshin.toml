@@ -1,0 +1,33 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of a warrior spirit (type VRFW.Keshin, docs/framework/mod-layout-v2.md section 9l). The walk turns a spirit into the
+# declarations that do what it says: its points bar, its tags, the passives its effects are, the text and the icon of its
+# skill, the command and the card of its armour (crates/vrfw/base/src/mods/v2/spirits.rs); this schema describes the same keys
+# for the checker and the editors.
+
+[[add]]
+id = "VRFW.Keshin"
+version = 1
+label = {
+  en = "Spirits",
+  es = "Espíritus guerreros",
+}
+doc = {
+  en = "What a mod gives a warrior spirit: its points, its tags, its effects, its armour and its menu animation.",
+  es = "Lo que un mod da a un espíritu guerrero: sus puntos, sus etiquetas, sus efectos, su armadura y su animación de los menús.",
+}
+
+[add.entry.Keshin]
+entry_table = "edit"
+doc = "one spirit: every key may be left out, and the game's own stays"
+points = { type = "table", doc = "its points bar, `{ max = 240, technique_cost = 90, atk = 170 }`", fields = { max = { type = "int", min = 1, doc = "the full bar" }, technique_cost = { type = "int", min = 0, doc = "what its own technique costs" }, atk = { type = "int", min = 0, doc = "the power the cost of its armour follows" } } }
+tags = { type = "strings", default = [], ref = "passive_tag", doc = "its tags, what other spirits count: `<Mod>.Tag.<Name>`; the text `tag_<name>` of the mod names each one" }
+effects = { type = "effects", doc = "what it does while it is out, in lines, as a passive (section 9g): `{ shot_power = \"+10%\", if = { active = \"VR.Keshin.Great_Genie\" } }`. The lines in a row with one event, one count and one reach are one passive; the text and the icon of its skill are made from them" }
+icon = { type = "any", doc = "the icon of its skill, only when it is not the one of its first effect: a sprite of the mod by its name, or the number of one of the game (`25`)" }
+armour = { type = "any", doc = "its own armour: the model folder of its clothes (`\"knik02\"`), or `{ model = \"knik02\", id = \"was_fantasy_k002060\" }` when the id of its command is not the spirit's with `wa` for `wk`. A spirit of the game with an armour of the game writes nothing" }
+menu_animation = { type = "string", default = "", ref = "aura", doc = "the spirit whose animation the menus play for this one; its own one is `Animations/menu_<model>.g4pk` beside the file and is not written" }
+
+[add.entry.Keshin.id]
+type = "string"
+required = true
+ref = "aura"
+doc = "the spirit (`VR.Keshin.Apollo`); the story forms of a spirit take what it has"

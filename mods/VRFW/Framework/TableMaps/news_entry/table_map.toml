@@ -2,7 +2,6 @@ type = "VRFW.Framework.TableMap"
 # Maps [[news_entry]] (Interface/Menus/NewsEntries/**/*.toml) to the game's «Información» banners (post/post_notice_config):
 # one banner background row (the entry's picture), one badge row, one icon row, one banner picture row and one notice row, listed first, shown
 # while the entry's global bit flag is on (docs/framework/news-entry.md).
-schema = 1
 
 # The banner background: the picture `#/menu/220_img/banner_img/<image>.g4tx` (a 664x248 texture the mod builds).
 [[VRFW.Framework.TableMapMap]]
@@ -60,6 +59,9 @@ banner_badge_id_crc = { crc32 = "{mod}.news.{key}.badge" }
 banner_icon_id_crc = { crc32 = "{mod}.news.{key}.icon" }
 
 # The notice: first in the list, shown while `flag` is on; its title on the banner (unless `banner_title = false`) and in the detail window.
+# The mods' notices are listed by their `kind`, in the order of `order_rank` (owner 2026-12-10: event days, then mod
+# updates, then event weeks, then the rest); inside a kind the newer one first (a later mod, then a later file), then
+# the file's own order. The list is the same whichever mod is applied last.
 [[VRFW.Framework.TableMapMap]]
 entry = "news_entry"
 table = "post/post_notice_info"
@@ -67,9 +69,12 @@ mode = "append"
 key = "key"
 row_key = { crc32 = "{mod}.news.{key}" }
 first = true
+order = "kind"
+order_rank = ["event_day", "update", "event_week", "other"]
 unique = true
 count = "news entries"
 [VRFW.Framework.TableMapMap.fields]
+kind = { type = "string", check = "name", default = "other" }  # event_day (a one-day event), update (a mod's release or update news), event_week (a week-long event), other
 flag = { type = "string", required = true }  # the global bit flag (a VRFW.Framework.Flag the mod declares and sets)
 flag_no = { column = "flag_no", type = "int", required = true }  # the notice's read mark: a number no other notice uses (docs/framework/news-entry.md §2)
 title = { text = "post_text", text_id = "{mod}.news.{key}.title", text_field = "text", required = true }

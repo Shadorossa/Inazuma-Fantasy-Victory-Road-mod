@@ -13,7 +13,6 @@ if VRFW.host ~= nil then
     BODIES = 3358195198,              -- (uniform) -> has, its body types
     CHARA_INFO = VRFW.commands.GET_CHARA_INFO,  -- (character, 22, 0) -> has, his body type
     XFORM_TARGET = VRFW.commands.VRFW_ITEM_XFORM_TARGET,
-    CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,  -- (mod, path) -> a value of the mod's [config]
   }
   local COSTUME = 140                 -- item category of costumes
   local BODY_INFO = 22                -- GET_CHARA_INFO field of the body type
@@ -37,8 +36,7 @@ if VRFW.host ~= nil then
   local Log = VRFW.logger.new("VRFW.ShopOutfits")
 
   local function L()
-    local h = VRFW.host.hosts[STEM]
-    return h and h.L or {}
+    return VRFW.host.locals(STEM) or {}
   end
 
   -- true for a new outfit of a mod
@@ -90,8 +88,8 @@ if VRFW.host ~= nil then
   local function own_mannequin(body)
     if own_mannequins == nil then
       own_mannequins = {}
-      local bodies_of = table.pack(VRFW.host.command(CMD.CONFIG_GET, VRFW.save.FRAMEWORK, "shop.mannequin_bodies"))
-      local rows = table.pack(VRFW.host.command(CMD.CONFIG_GET, VRFW.save.FRAMEWORK, "shop.mannequin_rows"))
+      local bodies_of = table.pack(VRFW.host.config_or_warn(VRFW.save.FRAMEWORK, "shop.mannequin_bodies", "number"))
+      local rows = table.pack(VRFW.host.config_or_warn(VRFW.save.FRAMEWORK, "shop.mannequin_rows", "string"))
       if bodies_of.n ~= rows.n then Log("config shop.mannequin_bodies and shop.mannequin_rows differ in length") end
       for i = 1, math.min(bodies_of.n, rows.n) do
         if type(bodies_of[i]) == "number" and type(rows[i]) == "string" then

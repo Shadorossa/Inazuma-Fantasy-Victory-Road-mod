@@ -1,3 +1,6 @@
+-- vrfw: budget = 500000, memory_kb = 8192
+-- BasicQOL's scripts of the technique search (docs/mods/basicqol.md).
+-- Technique search of the ability list (Features/TechniqueSearch/ability_search.toml): copies at most 3200 rows once per build.
 -- Technique search and «Habilidades» rail filter of the ability list (Features/TechniqueSearch/Patches/ability_list_menu/900_technique_search.lua):
 -- after each build of the list, the rows the menu judged as not matching leave; rows it has not judged yet stay and wait
 -- in `pending` with their owned and equipped copies. A build that leaves rows to judge is told to the menu with the
@@ -5,12 +8,20 @@
 local Memory = VRFW.memory
 local BUILD_FEED = "BasicQOL.ability_search"
 
--- CMenuListViewAbility: rows at +0x19F10 (16 bytes each, item id at +4), count at +0x26710 (docs/game/ui/miximax-partner-bank.md §6)
-local LIST = { ENTRIES = 0x19F10, ENTRY_SIZE = 0x10, ENTRY_ITEM = 0x4, COUNT = 0x26710, CAPACITY = 0xC80 }
-local WORDS = 4      -- u32 words of a row
-local ITEM_WORD = 2  -- the word of the item id (+4)
-local OWNED_WORD = 3 -- the copies owned (+8), as the game's «every copy equipped» check reads it
-local EQUIPPED_WORD = 4  -- the copies equipped: the low u16 of +0xC
+-- The move list view and its rows (game profile structs AbilityListView / AbilityListRow; a struct name answers its size); nil and the missing name when
+-- the profile lacks one (the search then leaves the list as the game built it).
+local F, missing = VRFW.game.fields({ entries = "AbilityListView.Entries", count = "AbilityListView.Count",
+  row_size = "AbilityListRow", item = "AbilityListRow.Item", owned = "AbilityListRow.Owned", equipped = "AbilityListRow.Equipped" })
+if F == nil then
+  VRFW.error("ability_search: game profile field " .. tostring(missing) .. " missing: the technique search filter is off")
+end
+local WORD = 4  -- bytes of a u32 column
+local floor = math.floor
+local LIST = F and { ENTRIES = F.entries, ENTRY_SIZE = F.row_size, COUNT = F.count, CAPACITY = floor((F.count - F.entries) / F.row_size) }
+local WORDS = F and floor(F.row_size / WORD)            -- u32 words of a row
+local ITEM_WORD = F and floor(F.item / WORD) + 1        -- the word of the item id
+local OWNED_WORD = F and floor(F.owned / WORD) + 1      -- the copies owned
+local EQUIPPED_WORD = F and floor(F.equipped / WORD) + 1  -- the copies equipped: the low u16 of its word
 local U16 = 0x10000
 
 local search = { on = false, view = 0, decided = {}, pending = {}, serial = 0 }
@@ -23,7 +34,7 @@ end
 local function read_columns(view, n)
   local columns = {}
   for w = 1, WORDS do
-    columns[w] = Memory.read_array("u32", view + LIST.ENTRIES + 4 * (w - 1), n, LIST.ENTRY_SIZE)
+    columns[w] = Memory.read_array("u32", view + LIST.ENTRIES + WORD * (w - 1), n, LIST.ENTRY_SIZE)
     if type(columns[w]) ~= "table" then
       return nil
     end
@@ -41,7 +52,7 @@ local function write_rows(view, columns, n, kept)
     for k = #kept + 1, n do
       column[k] = 0
     end
-    if Memory.write_array("u32", view + LIST.ENTRIES + 4 * (w - 1), column, LIST.ENTRY_SIZE) == false then
+    if Memory.write_array("u32", view + LIST.ENTRIES + WORD * (w - 1), column, LIST.ENTRY_SIZE) == false then
       return false
     end
   end
@@ -50,7 +61,7 @@ end
 
 VRFW.on("hook:BasicQOL.AbilityListBuild:post", function(ev)
   local view = ev.args[1]
-  if not Memory.is_pointer(view) then
+  if LIST == nil or not Memory.is_pointer(view) then
     return nil
   end
   local n = Memory.read("u32", view + LIST.COUNT)

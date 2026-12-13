@@ -1,4 +1,4 @@
--- lua_patch.scope: every (tells the other menus when this one opens, closes or is asked to close)
+-- lua_patch.scope: menus (tells the other menus when this one opens, closes or is asked to close)
 
 -- VRFW.menu.presence: answers about other menus (does menu X exist, is it closing) kept until a menu opens or closes
 -- somewhere. Every menu script tells the others (menu event "VRFW.menus_changed") at its OnInit, at its FinalizeMenu
@@ -142,7 +142,7 @@ if VRFW.menu.presence == nil then
       local menu_host = VRFW.host.hosts[HERE]
       return menu_host ~= nil and menu_host.active == true
     end
-    VRFW.host.on(HERE, "FinalizeMenu", { id = OWNER .. ".finalize", phase = "before", create = true,
+    VRFW.host.on(HERE, "FinalizeMenu", { hosted_only = true, id = OWNER .. ".finalize", phase = "before", create = true,
       fn = function() pcall(tell) end })
     -- a script with no host (every VRFW-made screen: card skin, list panel, question...) never runs host handlers, so
     -- its FinalizeMenu is wrapped instead: until 2026-12-07 such a menu told only its close request, a waiter whose

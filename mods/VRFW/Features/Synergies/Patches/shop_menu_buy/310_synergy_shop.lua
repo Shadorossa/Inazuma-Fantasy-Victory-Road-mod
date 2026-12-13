@@ -13,8 +13,7 @@ if VRFW.host ~= nil then
   local on = nil                         -- the switch, asked at the first draw of a shop
 
   local function L()
-    local h = VRFW.host.hosts ~= nil and VRFW.host.hosts[STEM] or nil
-    return h ~= nil and h.L or nil
+    return VRFW.host.locals(STEM)
   end
 
   local function enabled()

@@ -1,25 +1,28 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Team.KitVariant"
-version = 1
-label = "Kit variants"
-label_es = "Variantes de equipación"
-doc = "Pairs of team kits the kit picker switches with X (a kit and the same kit without sponsor, for example). The team wears the one chosen; the choice is kept per kit in the save."
-doc_es = "Parejas de equipaciones que el selector de equipación alterna con X (una equipación y la misma sin publicidad, por ejemplo). El equipo lleva la elegida; la elección se guarda por equipación en la partida."
+version = 2
+label = {
+  en = "Kit variants",
+  es = "Variantes de equipación",
+}
+doc = {
+  en = "Groups of kit variants: a team kit and the same kit changed (without sponsor, for example), switched with X in the kit picker. Each variant kit says the kit of the game it is a variant of and its group (`variant_of`, `group`); the group gives the prompts. The team wears the one chosen; the choice is kept per kit in the save.",
+  es = "Grupos de variantes de equipación: una equipación de equipo y la misma cambiada (sin publicidad, por ejemplo), que el selector de equipación alterna con X. Cada equipación variante dice de qué equipación del juego es variante y su grupo (`variant_of`, `group`); el grupo da los textos. El equipo lleva la elegida; la elección se guarda por equipación en la partida.",
+}
 
 [add.entry.KitVariant]
-doc = "kits[i] and variants[i] are one pair (uniform_config nameIds, or key names whose crc32 they are); a kit in two pairs keeps the first one loaded"
-kits = { type = "ids", required = true, doc = "the kits worn by default" }
-variants = { type = "ids", required = true, doc = "the variant of each kit, in the same order" }
-label = { type = "string", required = true, doc = "text key of the X prompt while the kit is shown" }
-variant_label = { type = "string", required = true, doc = "text key of the X prompt while the variant is shown" }
+doc = "a group (its file Features/KitVariants/<Group>.toml: label, variant_label), or the pairs the walk makes of a kit that writes variant_of (group, kits, variants: kits[i] and variants[i] are one pair); a kit in two pairs keeps the first one loaded"
+label = { type = "text", doc = "a group's prompt of X while the kit is shown" }
+variant_label = { type = "text", doc = "a group's prompt of X while the variant is shown" }
+group = { type = "string", doc = "the group of the pairs: the id of a group of the same mod" }
+kits = { type = "ids", doc = "the kits worn by default (made by the walk)" }
+variants = { type = "ids", doc = "the variant of each kit, in the same order (made by the walk)" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 
 [add.entry.KitVariant.id]
 type = "name"
 required = true
-doc = "the pairs' name in their mod (a-z 0-9 _)"
-v1_key = "name"
+doc = "a group's name in its mod (its file's name), or the variant kit's"

@@ -1,7 +1,5 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 3
-language = "en"
 
 # Rin Nonomi (野乃見 リン): the manager and mechanic of the ship in Inazuma Eleven Cross (Cross story chapters 4 and 5,
 # speaker «Rin» of the Karma Tower Cross story). Cross ships her head (c90000030, Models/c90000030) and her own full body
@@ -11,100 +9,108 @@ language = "en"
 # instead, and her card is a clone of Celia's first card (stats of her own design in Characters/Roster/cross_series.toml) with moves chosen
 # for a mechanic (scans, gears, robotics). Names: the Cross Japanese name and the Chinese names of the Karma Tower
 # Cross story; the other languages write her given name first.
-[[add]]
-id = "rin_nonomi"  # Rin Nonomi
-template = "c02024740"  # template: Celia Hills (a manager)
-order = 94
-gender = "female"
-name = { all = "Rin Nonomi", ja = "[野乃見/ののみ] リン", zh_hans = "野乃见 凛", zh_hant = "野乃見 凜" }
-short = { all = "Rin", ja = "リン", zh_hans = "凛", zh_hant = "凜" }
-upper = "NONOMI"
-description = { all = """
-The ship's manager and mechanic.
-She gives her all
-to be of help to everyone.""", es = """
-Mánager y mecánica del barco.
-Lo da todo para ser
-de ayuda a los demás.""", fr = """
-Manager et mécanicienne du navire.
-Elle fait de son mieux
-pour aider tout le monde.""", de = """
-Managerin und Mechanikerin des Schiffs.
-Sie gibt alles,
-um allen zu helfen.""", it = """
-Manager e meccanica della nave.
-Dà il massimo
-per essere d'aiuto a tutti.""", pt = """
-Manager e mecânica do navio.
-Dá tudo para ser
-útil a todos.""", ja = """
-[船/ふね]のマネージャー[兼/けん]メカニック。
-みんなの[役/やく]に[立/た]てるよう
-[精一杯/せいいっぱい]がんばる。""", zh_hans = """
-船上的经理兼机械师。
-为了能帮上大家的忙
-而竭尽全力。""", zh_hant = """
-船上的經理兼機械師。
-為了能幫上大家的忙
-而竭盡全力。""" }
-team = "cross_belong_team"  # crc32("cross_belong_team")
-voice = "none"
-
-[add.base_row]
-team_2 = 0  # no team of origin: the template's teams are cleared
-team_3 = 0
-
 # Her own Cross model on Celia Hills' model row and c000101 female body: the Cross head, and her clothes as the model's
 # own clothes, as Celia's tracksuit: the game shows them where it shows a character's own clothes, and a team kit
 # replaces them in a match (ForceKit 0).
-[add.new_model]
-from = "c02024740"  # model of c02024740 (Celia Hills)
+# Celia Hills' first card (MF / DF, wind) with moves for a mechanic.
+# cards.offpitch_kit: her own clothes (her Cross hoodie u90000030_10, c90000030_Rin_Nonomi.looks.toml), her face icons only
+# base_row.team_2: no team of origin: the template's teams are cleared
+[[add]]
+id = "Rin_Nonomi"
+template = "VR.Character.Celia_Hills@IE1"
+
+[add.base]
+name = {
+  en = "Rin Nonomi",
+  es = "Rin Nonomi",
+  fr = "Rin Nonomi",
+  de = "Rin Nonomi",
+  it = "Rin Nonomi",
+  pt = "Rin Nonomi",
+  ja = "[野乃見/ののみ] リン",
+  zh_hans = "野乃见 凛",
+  zh_hant = "野乃見 凜",
+}
+short = {
+  en = "Rin",
+  es = "Rin",
+  fr = "Rin",
+  de = "Rin",
+  it = "Rin",
+  pt = "Rin",
+  ja = "リン",
+  zh_hans = "凛",
+  zh_hant = "凜",
+}
+upper = "NONOMI"
+description = {
+  en = """
+The ship's manager and mechanic.
+She gives her all
+to be of help to everyone.""",
+  es = """
+Mánager y mecánica del barco.
+Lo da todo para ser
+de ayuda a los demás.""",
+  fr = """
+Manager et mécanicienne du navire.
+Elle fait de son mieux
+pour aider tout le monde.""",
+  de = """
+Managerin und Mechanikerin des Schiffs.
+Sie gibt alles,
+um allen zu helfen.""",
+  it = """
+Manager e meccanica della nave.
+Dà il massimo
+per essere d'aiuto a tutti.""",
+  pt = """
+Manager e mecânica do navio.
+Dá tudo para ser
+útil a todos.""",
+  ja = """
+[船/ふね]のマネージャー[兼/けん]メカニック。
+みんなの[役/やく]に[立/た]てるよう
+[精一杯/せいいっぱい]がんばる。""",
+  zh_hans = """
+船上的经理兼机械师。
+为了能帮上大家的忙
+而竭尽全力。""",
+  zh_hant = """
+船上的經理兼機械師。
+為了能幫上大家的忙
+而竭盡全力。""",
+}
+gender = "female"
+team = "cross_belong_team"
+voice = false
+team_2 = 0
+team_3 = 0
+
+[add.model]
 order = 102
-[add.new_model.cells]
-head_mesh_path = "_face/90_CROSS/c90000030/c90000030.g4md"
-clothes = "u90000030_10"  # crc32("u90000030_10"), her own clothes, Looks/clothes.toml
-shoes = 0  # her shoes are part of her own clothes
+clothes = "u90000030_10"
+shoes = 0
 gloves = 0
 
-# Celia Hills' first card (MF / DF, wind) with moves for a mechanic.
-[[add.cards]]
-from = "c02024740"  # Celia Hills' first card (c02024740)
-order = 99
+[add.param]
 element = "wind"
 position = "mf"
 sub_position = "df"
-offpitch_kit = "victoryroaddeluxe_uni_rin_nonomi_own"  # her own clothes (her Cross hoodie u90000030_10, Looks/clothes.toml), her face icons only
+offpitch_kit = "VictoryRoadDeluxe.Kit.Rin_Nonomi_Own"
 
-[add.cards.moves]
-whd00140 = 1  # Defence Scan
-who00130 = 13  # Attack Scan
-whd01110 = 20  # Acrobotics
-whs02090 = 30  # Accelerator Gears
-whs02560 = 38  # Overclock Spiral
-whd00010 = 43  # The Wall
-
-# A manager card (chara_param flag_38 = 1, her template's): managers keep their retail look, so without a rule her face
-# icons drew the game's staff outfit. She has her own non-kit clothes, which a manager keeps (owner 2026-11-26): the
-# rule below (staff = true) gives her face icons her own clothes' bust (uniform/u90000030_l.g4tx of this part); her 3D
-# model and her match look are untouched.
-[[add.embed]]
-type = "VRFW.Look"
-schema = 2
-
-[[add.embed.VRFW.LookKit]]
-game_id = "victoryroaddeluxe_uni_rin_nonomi_own"
-[[add.embed.VRFW.LookKit.model]]
-type = 0
-fielder = "u90000030_10"
-keeper = "u90000030_10"
-[[add.embed.VRFW.LookKit.model]]
-type = 1
-fielder = "u90000030_10"
-keeper = "u90000030_10"
+[add.skills]
+techniques = {
+  "VR.Technique.Defence_Scan" = 1,
+  "VR.Technique.Attack_Scan" = 13,
+  "VR.Technique.Acrobotics" = 20,
+  "VR.Technique.Accelerator_Gears" = 30,
+  "VR.Technique.Overclock_Spiral" = 38,
+  "VR.Technique.The_Wall" = 43,
+}
 
 [[add.embed]]
 type = "VRFW.Card.Look"
-schema = 1
 
 [[add.embed.add]]
 id = "rin_nonomi_own_clothes_face"
@@ -118,27 +124,26 @@ priority = 20
 # would add nothing (loader warning «that character is not sold in any shop», 2026-11-19).
 
 # Rin Nonomi: Tune-Up — in the first third of each half: her tension cost -6 %
+# cards.stats: own design, total 1865 (Cross cards 1824-1915): a mechanic and manager, a support line (technique, intelligence, pressure), a weak shot
 [[edit]]
-id = "VictoryRoadDeluxe.rin_nonomi"
+id = "VictoryRoadDeluxe.Character.Rin_Nonomi"
 
-[[edit.cards]]
-id = "c90000030_card"
-growth_pattern = 1
-growth = "normal"
-stats = { kick = 196, control = 248, technique = 276, pressure = 232, physical = 172, intelligence = 279, agility = 214, freedom = 138 }  # own design, total 1865 (Cross cards 1824-1915): a mechanic and manager, a support line (technique, intelligence, pressure), a weak shot
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 196, control = 248, technique = 276, pressure = 232, physical = 172, intelligence = 279, agility = 214, freedom = 138 }
+rank = 0
 
 # Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
-id = "tune_up"
-name.en = "Tune-Up"
-name.es = "Puesta a punto"
-name.fr = "Réglage"
-name.de = "Feinabstimmung"
-name.it = "Messa a punto"
-name.pt = "Afinação"
-name.ja = "チューンアップ"
-name.zh_hans = "调校"
-name.zh_hant = "調校"
-icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
-when = "first_third"
-tension_cost = "-6%"
+name = {
+  en = "Tune-Up",
+  es = "Puesta a punto",
+  fr = "Réglage",
+  de = "Feinabstimmung",
+  it = "Messa a punto",
+  pt = "Afinação",
+  ja = "チューンアップ",
+  zh_hans = "调校",
+  zh_hant = "調校",
+}
+effects = { tension_cost = "-6%", if = { third = "first" } }

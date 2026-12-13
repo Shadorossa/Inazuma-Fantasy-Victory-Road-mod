@@ -15,7 +15,6 @@ if_option = "card_level_name"
 # * Card instance i carries badge instance i (`attach` with `indexed`): one row per card size, on _pos_base01 (large)
 #   and _pos_base02 (small); the script turns on the row of the size the card shows.
 # * The number is the plate's own number primitive (font num_menu01, as on the Chronicle command screen).
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "basicqol_player_level_badge"
@@ -25,7 +24,7 @@ priority = 655
 # CMND_MATERIAL_COLOR names a preset of this block)
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
-    { block = "CMenuChangeMaterialColor", parameter = "basicqol_level_badge_tint", values = [{ crc = "sync_base01_mat_01" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "basicqol_level_badge_tint", values = ["sync_base01_mat_01"] },
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/20_cmn/cmn01/cmn01_26/cmn01_26.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn01/cmn01_26/cmn01_26.g4pkm" } } },
 ]
 

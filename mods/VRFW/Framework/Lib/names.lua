@@ -32,9 +32,19 @@ function GT.language(code, ...)
   return FALLBACK
 end
 
---- Internal: Text `s` without its furigana and outer spaces.
+--- VRFW.names.without_furigana(s): text `s` of a game text table with each `[kanji/kana]` reduced to its kanji, outer spaces trimmed. Call: anywhere.
 function GT.without_furigana(s)
   return (s:gsub("%[([^/%]]*)/[^%]]*%]", "%1"):gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+--- VRFW.names.furigana_reading(s): text `s` with each `[kanji/kana]` replaced by its kana (the reading a name sorts by). Call: anywhere.
+function GT.furigana_reading(s)
+  return (s:gsub("%[[^/%]]*/([^%]]*)%]", "%1"))
+end
+
+--- VRFW.names.is_placeholder(s): true for a text row that holds no text a player reads: empty, or the game's `<…>` placeholder. Call: anywhere.
+function GT.is_placeholder(s)
+  return type(s) ~= "string" or s == "" or s:sub(1, 1) == "<"
 end
 
 local function read_file(lang, tbl, ids, key)
@@ -109,13 +119,31 @@ function GT.texts(tbl, lang, ids, key)
   return out
 end
 
+--- VRFW.names.text(tbl, id[, lang]): text `id` of game text table `tbl` in language `lang` (default: the game's language), from English when that language has no such text; furigana removed. nil when neither has it. Call: at load or in a handler.
+function GT.text(tbl, id, lang)
+  if type(id) ~= "number" or id == 0 then return nil end
+  if lang == nil then
+    local ok, l = pcall(VRFW.files.game_language)
+    lang = ok and type(l) == "string" and l ~= "" and l or FALLBACK
+  end
+  for _, l in ipairs(lang == FALLBACK and { lang } or { lang, FALLBACK }) do
+    local s = GT.texts(tbl, l, { id })[id]
+    if not GT.is_placeholder(s) then return GT.without_furigana(s) end
+  end
+  return nil
+end
+
 local function names(tbl, ids, lang, keep_furigana)
   local texts = GT.texts(tbl, lang, ids)
   local out = {}
   for _, id in ipairs(ids) do
     local s = texts[id]
-    if s and s ~= "" and not keep_furigana then s = GT.without_furigana(s) end
-    out[id] = s or ""
+    if GT.is_placeholder(s) then
+      s = ""
+    elseif not keep_furigana then
+      s = GT.without_furigana(s)
+    end
+    out[id] = s
   end
   return out
 end

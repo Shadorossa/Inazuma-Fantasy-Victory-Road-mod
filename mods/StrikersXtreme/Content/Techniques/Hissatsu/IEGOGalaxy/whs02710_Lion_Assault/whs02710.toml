@@ -1,0 +1,31 @@
+type = "VRFW.Hissatsu"
+# Lion Assault and its fire / mountain versions Doruga and Goliger Assault: one flight.
+
+[[edit]]
+id = ["VR.Technique.Lion_Assault", "VR.Technique.Doruga_Assault", "VR.Technique.Goliger_Assault"]
+trajectory = { points = [[0.0, 3.0]] }
+
+[[edit]]
+id = "VR.Technique.Lion_Assault"
+
+# Lion Assault: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "lion_assault"
+base = "VR.Effect.Technique_Shot_Forest"
+object = "Effects/ev6271la00/ev6271la00.objbin"
+
+[[edit]]
+id = "VR.Technique.Doruga_Assault"
+
+[edit.shot_aura]
+id = "lion_assault_fire"
+aura = "lion_assault"
+like = "VR.Effect.Technique_Shot_Fire"
+
+[[edit]]
+id = "VR.Technique.Goliger_Assault"
+
+[edit.shot_aura]
+id = "lion_assault_mountain"
+aura = "lion_assault"
+like = "VR.Effect.Technique_Shot_Mountain"

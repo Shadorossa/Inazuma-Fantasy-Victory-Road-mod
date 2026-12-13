@@ -8,7 +8,8 @@ local ROWS = nil
 local AT_LEVEL = nil
 local LEVEL_OF = nil
 
---- Internal: Every difficulty row.
+--- Advanced: Every difficulty row, by its id: the rows of every active mod's [defaults.match_difficulty] merged by id
+--- (a later mod's keys over an earlier one's). Read once; do not change the table. Call: at load or in a handler.
 function M.rows()
   if ROWS ~= nil then
     return ROWS

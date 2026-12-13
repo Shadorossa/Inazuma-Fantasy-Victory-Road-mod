@@ -1,3 +1,4 @@
+-- vrfw: order = 270
 
 Flow = Flow or {}
 
@@ -27,24 +28,24 @@ local function start()
   end
   local decls, skipped = D.load(schema, warn)
   for _, d in ipairs(decls) do
-    local t = TOGGLES[d.v.name]
+    local t = TOGGLES[d.v.id]
     if not t then
       local names = {}
       for k in pairs(TOGGLES) do names[#names + 1] = k end
       table.sort(names)
-      warn(string.format("%s: unknown toggle `%s` (%s): left out", d.where, d.v.name, table.concat(names, ", ")))
-    elseif d.v.name == "match_exit" and d.v.value ~= "game" and (type(d.v.play_modes) ~= "table" or #d.v.play_modes == 0) then
+      warn(string.format("%s: unknown toggle `%s` (%s): left out", d.where, d.v.id, table.concat(names, ", ")))
+    elseif d.v.id == "match_exit" and d.v.value ~= "game" and (type(d.v.play_modes) ~= "table" or #d.v.play_modes == 0) then
       warn(string.format("%s: match_exit = %q needs play_modes (the play modes whose matches it covers): left out", d.where, d.v.value))
     elseif not t.values[d.v.value] then
       local vals = {}
       for k in pairs(t.values) do vals[#vals + 1] = k end
       table.sort(vals)
-      warn(string.format("%s: %s = %q: one of %s: left out", d.where, d.v.name, d.v.value, table.concat(vals, ", ")))
+      warn(string.format("%s: %s = %q: one of %s: left out", d.where, d.v.id, d.v.value, table.concat(vals, ", ")))
     else
-      if BY[d.v.name] and VALUE[d.v.name] ~= d.v.value then
-        info(string.format("%s = %q of %s replaces %q of %s (later mod wins)", d.v.name, d.v.value, d.mod, VALUE[d.v.name], BY[d.v.name].mod))
+      if BY[d.v.id] and VALUE[d.v.id] ~= d.v.value then
+        info(string.format("%s = %q of %s replaces %q of %s (later mod wins)", d.v.id, d.v.value, d.mod, VALUE[d.v.id], BY[d.v.id].mod))
       end
-      VALUE[d.v.name], BY[d.v.name] = d.v.value, d
+      VALUE[d.v.id], BY[d.v.id] = d.v.value, d
     end
   end
   if BY.match_exit and type(BY.match_exit.v.play_modes) == "table" then

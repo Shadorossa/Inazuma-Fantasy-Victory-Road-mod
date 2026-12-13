@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 # Draw priorities 741-744: over the Caseta's art and VRFW prompts (700), under the game's keyboard (875-885).
 
 [[VRFW.MenuObject]]
@@ -29,13 +28,11 @@ set = [
     { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 744 } },
 ]
 
-# a team crest: the emblem list row (team06_02), only its emblem quad shown; no hit zone; its atlas named
+# a team crest: a plain quad the screen gives the crest's own large texture (VRFW.screen_kit crest)
 [[VRFW.MenuObject]]
 name = "basicqol_alb_crest"
-from = "team06_02_emblem_list_item"
-remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+from = "cmn01_10_new_icon"
 priority = 743
-add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team06/team06_02/team06_02.g4tx"] }]
 
 # the «where to get him» window's layers, above the page
 [[VRFW.MenuObject]]
@@ -56,10 +53,8 @@ set = [
 # the «where to get him» window's crest: basicqol_alb_crest above the window's plate
 [[VRFW.MenuObject]]
 name = "basicqol_alb_fw_crest"
-from = "team06_02_emblem_list_item"
-remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+from = "cmn01_10_new_icon"
 priority = 748
-add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team06/team06_02/team06_02.g4tx"] }]
 
 # page background in the BACKGROUND pass (m_drawType 1), so the plate's 3D model draws over it.
 [[VRFW.MenuObject]]
@@ -105,13 +100,14 @@ commands = [
     { layer = "save01_02_list_item", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = "basicqol_alb_multi", flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = "basicqol_alb_filter", flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "basicqol_alb_select_key", flag = 1 },
+    # R3 / N: the album's quick settings panel (VRFW.quick_settings, the rows tagged screens = ["album"])
+    { layer = "save01_02_list_item", input = "CMD_FUNC6", command = "CMD_FUNCTION", arg = "basicqol_alb_settings", flag = 1 },
 ]
 resources = [
     "#/menu/220_img/basicqol_club_stats/basicqol_club_stats.g4tx",
     "#/menu/51_save/save01/save01_02/save01_02.g4tx",
     "#/menu/20_cmn/cmn05/cmn05_01/cmn05_01.g4tx",
     "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx",
-    "#/menu/102_team/team06/team06_02/team06_02.g4tx",
     "#/menu/20_cmn/cmn06/cmn06_01/cmn06_01.g4tx",
     "#/menu/20_cmn/cmn06/cmn06_20/cmn06_20.g4tx",
     "#/menu/10_win/win07/win07_01/<LG>/win07_01.g4tx",
@@ -143,7 +139,7 @@ group_base = [
 group = [
     { group = "basicqol_album_menu", flags = [1], slice = [0, 11] },   # every group_base row above
 ]
-focus_base = [[0x3A06AC3D, 0, 0]]
+focus_base = [["button", 0, 0]]
 focus_group = [
     { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
 ]

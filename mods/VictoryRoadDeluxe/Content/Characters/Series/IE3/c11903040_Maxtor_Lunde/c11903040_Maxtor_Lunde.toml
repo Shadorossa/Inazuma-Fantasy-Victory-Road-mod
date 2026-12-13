@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Maxtor_Lunde"
+tags = ["veteran", "wall"]
+
+[edit.model]
+colours = { hair = "#CB8025", face = "#EDB991", iris = "#000000", skin = "#EDB991" }
+
+[edit.param]
+stats = { kick = 209, control = 192, technique = 177, pressure = 252, physical = 208, intelligence = 282, agility = 207, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Blade_Attack" = 13,
+  "VR.Technique.The_Mountain" = 20,
+  "VR.Technique.Stone_Prison" = 30,
+  "VR.Technique.Odin_Sword" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Unmoving Summit",
+  es = "Cumbre inmóvil",
+  fr = "Sommet immobile",
+  de = "Unbewegter Gipfel",
+  it = "Vetta immobile",
+  pt = "Cume imóvel",
+  ja = "不動の頂",
+  zh_hans = "不动之巅",
+  zh_hant = "不動之巔",
+}
+effects = { pressure = "+5%", if = { score = "winning" } }

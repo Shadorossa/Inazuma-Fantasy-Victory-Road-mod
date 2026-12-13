@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Kit combination (docs/framework/kit-combination.md): the four kits a team set wears (field players and keepers, home
 # and away), kept in the save per team set (Scripts/kit_combination.lua); the card look run time dresses the players
@@ -17,3 +16,41 @@ handler = "KitCombination.Choice"
 [[VRFW.Command]]
 name = "CMND_VRFW_KIT_COMBINATION_PREVIEW"
 handler = "KitCombination.Preview"
+
+# The kit designs (docs/framework/kit-colours.md): combinations with a name and the player's colours, kept per slot.
+
+# ([team set]) -> { { id, name, kits = { 4 }, colours = { 4 }, missing } }, and the id of the one the team set wears (0)
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_DESIGNS"
+handler = "KitCombination.Designs"
+
+# (team set; the four kits, each followed by its colours) -> true: their textures are made, nothing is saved; the menu feed
+# "VRFW.kit_colours" gives the kit each look then wears; CMND_VRFW_KIT_COMBINATION_PREVIEW ends it
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_DESIGN_PREVIEW"
+handler = "KitCombination.PreviewDesign"
+
+# (kit, look 1-4) -> the sections a player can colour { { id, name, colour } }; nil while they are read (feed "VRFW.kit_sections")
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_SECTIONS"
+handler = "KitCombination.Sections"
+
+# (id, 0 = new; name; the four kits, each followed by its colours) -> the design's id, 0 when it is not saved
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_DESIGN_SAVE"
+handler = "KitCombination.SaveDesign"
+
+# (id, name) -> true when it has the new name
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_DESIGN_NAME"
+handler = "KitCombination.NameDesign"
+
+# (id) -> true when it is gone; the team sets that wore it wear their own kit
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_DESIGN_DELETE"
+handler = "KitCombination.DeleteDesign"
+
+# (team set, id) -> true when the team set wears it, in place of its combination
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_DESIGN_WEAR"
+handler = "KitCombination.WearDesign"

@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+# Gigaton Head: shot flight, one straight level line at header height (1.70 m) from the kick point to the goal.
+
+[[edit]]
+id = "VR.Technique.Gigaton_Head"
+trajectory = { points = [[0.0, 1.70]] }
+
+# Gigaton Head: in-flight shot aura (the cut-in's spinning golden fist with the ball glowing on its knuckles, spirals, white trail, wind waves, wind clouds, lightning and flame halo) and the gold ring that pulses on the pitch where the header is struck; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "gigaton_head"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6070gh00/ev6070gh00.objbin"
+ground_effect = { base = "VR.Effect.Normal_Shot", object = "Effects/ev6070gg00/ev6070gg00.objbin", clips = { in = "in", loop = "loop", out = "out" }}

@@ -1,3 +1,4 @@
+-- vrfw: order = 422
 -- Kit combination (docs/framework/kit-combination.md): a team set whose players wear four kits of the player's choice,
 -- one per look: the field players and the keepers, at home and away (each kit in its row of that side). The choice is
 -- kept per team set in the save; the card look run time (crates/vrfw/game/scripts/src/scripts/native/card_look.rs)
@@ -5,6 +6,10 @@
 -- lists in one native table. A preview (a picker) shows a combination, or none, for the team set in use without saving
 -- it. The table is written at a choice, a preview, a roster signal and a match start: nothing is read per frame. Look
 -- only: no gameplay data.
+--
+-- A kit design (docs/framework/kit-colours.md) is a combination with a name whose four kits have colours of the
+-- player's choice. The slot keeps a list of them; a team set wears one by its id, so a team set wears one thing: its
+-- own kit, a combination or a design.
 
 KitCombination = KitCombination or {}
 
@@ -13,9 +18,12 @@ local LookPlayers = require "lib/team_loadout/look_players"
 local info, warn = VRFW.logger("kit_combination")
 
 -- the save document of the choices: { version, sets = { [team set] = { field_home, keeper_home, field_away,
--- keeper_away } } } (kit uniform ids, 0 = the team's kit)
+-- keeper_away } or { design = id } }, designs = { { id, name, looks = { [look] = { kit, colours } } } }, last_design }
+-- (kit uniform ids, 0 = the team's kit; colours: the text of VRFW's kit colours, "FFEF61=1E6FD9 mark=FFFFFF", each
+-- section by its colour in the kit's palette, none = the kit's own). A design keeps the id of a kit whose mod is not
+-- there now: the look then wears the team's kit, and the design is whole again when the mod is back.
 local BLOB = "vrfw_kit_combination.json"
-local FILE_VERSION = 1
+local FILE_VERSION = 2
 -- The keeper kit choices this document replaces ({ version, sets = { [team set] = keeper kit } }, 2026-12-07): read
 -- into the document of their slot (players in the team's kit, keepers in the chosen kit), then set aside. A Lua step:
 -- the team's kit lives only in the game's memory, so a combination keeps 0 there.
@@ -27,6 +35,9 @@ local LOOKS = { "field_home", "keeper_home", "field_away", "keeper_away" }
 -- The native table the card look run time reads: { kind, id, look } of the team set's players
 -- (lib/team_loadout/look_players) -> the kit of that look.
 local TABLE = "KitCombination"
+
+-- The most designs a slot keeps, and the most characters of a design's name.
+local MAX_DESIGNS, MAX_NAME = 50, 24
 
 local ROSTER_SIGNAL = "script:signal:VRFW.team_roster"
 
@@ -64,6 +75,52 @@ local function combination_text(c)
   return table.concat(words, "/")
 end
 
+-- A design's colours text as the save keeps it: its "<section>=<colour>" words, the ones that are not one left out.
+local function colours_of(value)
+  local words = {}
+  for word in string.gmatch(type(value) == "string" and value or "", "%S+") do
+    local section, colour = string.match(word, "^(%w+)=(%x+)$")
+    if section ~= nil and #colour == 6 and (section == "mark" or (#section == 6 and not string.find(section, "%X"))) then
+      words[#words + 1] = word
+    end
+  end
+  return table.concat(words, " ")
+end
+
+-- A design's name: its control characters taken out, cut to MAX_NAME characters (never inside one).
+local function name_of(value)
+  local name = string.gsub(type(value) == "string" and value or "", "%c", "")
+  local kept, count = {}, 0
+  for char in string.gmatch(name, "[%z\1-\127\194-\244][\128-\191]*") do
+    count = count + 1
+    if count > MAX_NAME then break end
+    kept[count] = char
+  end
+  return (string.gsub(table.concat(kept), "^%s*(.-)%s*$", "%1"))
+end
+
+-- A design read from the save or given by a caller, in its saved form; nil when it is not one.
+local function design_of(value)
+  if type(value) ~= "table" or type(value.looks) ~= "table" or kit_of(value.id) == nil or value.id == 0 then return nil end
+  local d = { id = value.id, name = name_of(value.name), looks = {} }
+  for _, look in ipairs(LOOKS) do
+    local l = value.looks[look]
+    local kit = type(l) == "table" and kit_of(l.kit) or nil
+    if kit == nil or kit == 0 then return nil end
+    local colours = colours_of(l.colours)
+    d.looks[look] = { kit = kit, colours = colours ~= "" and colours or nil }
+  end
+  return d
+end
+
+-- The design `id` of document `f` and its place in the list; nil when there is none.
+local function find_design(f, id)
+  for i, d in ipairs(f.designs) do
+    if d.id == id then return d, i end
+  end
+  return nil
+end
+
 -- The former keeper kit choices of `slot` as combinations; nil when that slot has none.
 local function former_sets(slot)
   local text, why = VRFW.save.doc.read_text(FORMER_BLOB, slot)
@@ -86,17 +143,39 @@ end
 
 local STORE
 STORE = VRFW.save.doc.new(BLOB, {
+  version = FILE_VERSION,
   aside = false,
   pretty = true,
   log = "kit combination",
   default = function(slot)
     local sets = slot ~= nil and former_sets(slot) or nil
-    return { version = FILE_VERSION, sets = sets or {}, from_former = sets ~= nil }
+    return { version = FILE_VERSION, sets = sets or {}, designs = {}, last_design = 0, from_former = sets ~= nil }
+  end,
+  -- version 1 had the combinations alone, in the same form
+  migrate = function(f)
+    if f.version ~= 1 then return nil, "unknown version " .. tostring(f.version) end
+    f.version = FILE_VERSION
+    return f
   end,
   decode = function(f)
+    local designs, last = {}, kit_of(f.last_design) or 0
+    for _, value in ipairs(type(f.designs) == "table" and f.designs or {}) do
+      local d = design_of(value)
+      if d ~= nil then
+        designs[#designs + 1] = d
+        last = math.max(last, d.id)
+      else
+        warn("a kit design of the save is not one: left out")
+      end
+    end
+    f.designs, f.last_design = designs, last
     local sets = {}
     for key, value in pairs(type(f.sets) == "table" and f.sets or {}) do
-      sets[tostring(key)] = combination_of(value)
+      if type(value) == "table" and value.design ~= nil then
+        sets[tostring(key)] = find_design(f, value.design) and { design = value.design } or nil
+      else
+        sets[tostring(key)] = combination_of(value)
+      end
     end
     f.sets, f.version = sets, FILE_VERSION
     return f
@@ -120,19 +199,56 @@ STORE = VRFW.save.doc.new(BLOB, {
 
 -- the entries last written to the table, as text (an unchanged list is not written again)
 local published = nil
--- the combination a picker shows for a team set, not saved: { set, combination } (combination nil = none)
+-- what a picker shows for a team set, not saved: { set, combination, looks } (combination nil = none; looks: the four
+-- { kit, colours } of a design whose textures are made while it shows)
 local preview = nil
 
--- The combination the players of team set `set` wear now: the preview's, else the saved one; nil = none.
+-- The kits of design `d` by look: a kit that is not in the game now (its mod is off) is the team's, 0.
+local function kits_of(d)
+  local c = {}
+  for _, look in ipairs(LOOKS) do
+    local kit = d.looks[look].kit
+    c[look] = VRFW.kits.exists(kit) and kit or 0
+  end
+  return c
+end
+
+-- The combination the players of team set `set` wear now: the preview's, else the saved one or its design's; nil = none.
 local function shown(set)
   if preview ~= nil and preview.set == set then return preview.combination end
   local f = STORE:get()
-  return type(f) == "table" and f.sets[set_key(set)] or nil
+  local worn = type(f) == "table" and f.sets[set_key(set)] or nil
+  if worn == nil or worn.design == nil then return worn end
+  local d = find_design(f, worn.design)
+  return d and combination_of(kits_of(d)) or nil
+end
+
+-- The design a picker shows (of any team set), else the one the team set in use, `set`, has on (none with a combination
+-- or its own kit): its kits' textures are made in its colours, and the players wear them as soon as they are there (the
+-- kits' own colours until then).
+local function wear_colours(set)
+  if preview ~= nil and (preview.set == set or preview.looks ~= nil) then
+    VRFW.kit_colours.wear(preview.looks)
+    return
+  end
+  local f = set >= 0 and STORE:get() or nil
+  local worn = type(f) == "table" and f.sets[set_key(set)] or nil
+  local d = worn ~= nil and worn.design ~= nil and find_design(f, worn.design) or nil
+  if d == nil then
+    VRFW.kit_colours.wear()
+    return
+  end
+  local looks = {}
+  for i, look in ipairs(LOOKS) do
+    looks[i] = d.looks[look]
+  end
+  VRFW.kit_colours.wear(looks)
 end
 
 -- The players of the team set in use with its combination (none without one) into the native table.
 local function publish(why)
   local set = LookPlayers.worn_set()
+  wear_colours(set)
   local c = set >= 0 and shown(set) or nil
   local entries, words = {}, {}
   if c ~= nil then
@@ -169,8 +285,8 @@ end
 
 --- CMND_VRFW_KIT_COMBINATION (team set[, combination]) -> true and the four kits field_home, keeper_home, field_away,
 --- keeper_away (0 = the team's kit), false when the team set has none; with `combination` (the four kits, by name or in
---- that order, or as four arguments) it is saved first, `false` clears it. A combination that is not one is refused:
---- false.
+--- that order, or as four arguments) it is saved first, `false` clears it (a design the team set wears too). A
+--- combination that is not one is refused: false. A team set that wears a design has no combination: false.
 function KitCombination.Choice(set, ...)
   if type(set) ~= "number" or set < 0 then return false end
   local combination = given(...)
@@ -196,7 +312,7 @@ function KitCombination.Choice(set, ...)
     publish("choice")
   end
   local c = f.sets[key]
-  if c == nil then return false end
+  if c == nil or c.design ~= nil then return false end
   return true, c.field_home, c.keeper_home, c.field_away, c.keeper_away
 end
 
@@ -217,6 +333,123 @@ function KitCombination.Preview(set, ...)
   end
   publish(combination == nil and "preview end" or "preview")
   return true
+end
+
+-- The four { kit, colours } of a design's kits and colour texts as a menu passes them (kit, colours, kit, colours...).
+local function looks_of(...)
+  local words, looks = { ... }, {}
+  for i = 1, #LOOKS do
+    looks[i] = { kit = words[2 * i - 1], colours = words[2 * i] }
+  end
+  return looks
+end
+
+--- CMND_VRFW_KIT_DESIGN_PREVIEW (team set, kit, colours, kit, colours, kit, colours, kit, colours) -> true: the textures
+--- of these four kits in these colours are made, in the order home player, home keeper, away player, away keeper, and
+--- nothing is saved. The menu feed "VRFW.kit_colours" (a count, then four kits; none when nothing is coloured) gives the
+--- kit each look then wears, 0 for a kit that is not in the game now. CMND_VRFW_KIT_COMBINATION_PREVIEW ends it.
+function KitCombination.PreviewDesign(set, ...)
+  if type(set) ~= "number" or set < 0 then return false end
+  local looks = looks_of(...)
+  for _, look in ipairs(looks) do
+    if kit_of(look.kit) == nil then return false end
+    if not VRFW.kits.exists(look.kit) then look.kit, look.colours = 0, nil end
+    look.colours = colours_of(look.colours)
+  end
+  preview = { set = set, looks = looks }
+  publish("design preview")
+  return true
+end
+
+--- CMND_VRFW_KIT_SECTIONS (kit, look) -> the sections a player can colour of the kit in look 1 to 4 (home player, home
+--- keeper, away player, away keeper): { { id, name, colour } }, empty for a kit without a palette; nil while they are
+--- read (the menu feed "VRFW.kit_sections" tells when they are there).
+function KitCombination.Sections(kit, look)
+  if kit_of(kit) == nil or LOOKS[look] == nil then return {} end
+  return VRFW.kit_colours.sections(kit, look)
+end
+
+-- Writes the document after a change of the designs (`what`, for the log) and dresses the players again; true when kept.
+local function keep_designs(f, what)
+  local ok, where = STORE:put(f, nil, true)
+  if ok then
+    info(string.format("kit design %s -> %s", what, tostring(where)))
+  else
+    warn(string.format("kit design %s: not saved (%s)", what, tostring(where)))
+  end
+  publish("design")
+  return ok == true
+end
+
+--- CMND_VRFW_KIT_DESIGNS ([team set]) -> the slot's kit designs in the order they were made, each { id, name, kits =
+--- { the four kits }, colours = { their four colour texts, "" = the kit's own }, missing = true when a kit's mod is off },
+--- and the id of the design the team set wears (0 = none).
+function KitCombination.Designs(set)
+  local f = STORE:get()
+  local list, worn = {}, 0
+  if type(f) ~= "table" then return list, worn end
+  for i, d in ipairs(f.designs) do
+    local row = { id = d.id, name = d.name, kits = {}, colours = {}, missing = false }
+    for k, look in ipairs(LOOKS) do
+      row.kits[k], row.colours[k] = d.looks[look].kit, d.looks[look].colours or ""
+      row.missing = row.missing or not VRFW.kits.exists(row.kits[k])
+    end
+    list[i] = row
+  end
+  local of_set = type(set) == "number" and f.sets[set_key(set)] or nil
+  return list, of_set ~= nil and of_set.design or 0
+end
+
+--- CMND_VRFW_KIT_DESIGN_SAVE (id, name, kit, colours, kit, colours, kit, colours, kit, colours) -> the design's id, 0
+--- when it was not saved. id 0 = a new design. The kits with their colour texts come in the order home player, home
+--- keeper, away player, away keeper.
+function KitCombination.SaveDesign(id, name, ...)
+  local f, given_looks = STORE:get(), looks_of(...)
+  if type(f) ~= "table" then return 0 end
+  local looks = {}
+  for i, look in ipairs(LOOKS) do
+    looks[look] = given_looks[i]
+  end
+  local old, at = find_design(f, id)
+  local want = design_of({ id = old and id or f.last_design + 1, name = name, looks = looks })
+  if want == nil or (old == nil and (id ~= 0 or #f.designs >= MAX_DESIGNS)) then
+    warn(string.format("kit design %s: not a design, or the slot has %d already: not saved", tostring(id), MAX_DESIGNS))
+    return 0
+  end
+  f.designs[at or #f.designs + 1] = want
+  f.last_design = math.max(f.last_design, want.id)
+  return keep_designs(f, string.format("%d «%s» saved", want.id, want.name)) and want.id or 0
+end
+
+--- CMND_VRFW_KIT_DESIGN_NAME (id, name) -> true when design `id` has the new name.
+function KitCombination.NameDesign(id, name)
+  local f = STORE:get()
+  local d = type(f) == "table" and find_design(f, id) or nil
+  local text = name_of(name)
+  if d == nil or text == "" then return false end
+  d.name = text
+  return keep_designs(f, string.format("%d named «%s»", id, text))
+end
+
+--- CMND_VRFW_KIT_DESIGN_DELETE (id) -> true when design `id` is gone; the team sets that wore it wear their own kit.
+function KitCombination.DeleteDesign(id)
+  local f = STORE:get()
+  if type(f) ~= "table" then return false end
+  local d, at = find_design(f, id)
+  if d == nil then return false end
+  table.remove(f.designs, at)
+  for key, worn in pairs(f.sets) do
+    if worn.design == id then f.sets[key] = nil end
+  end
+  return keep_designs(f, string.format("%d «%s» deleted", id, d.name))
+end
+
+--- CMND_VRFW_KIT_DESIGN_WEAR (team set, id) -> true when the team set wears design `id` (in place of its combination).
+function KitCombination.WearDesign(set, id)
+  local f = STORE:get()
+  if type(set) ~= "number" or set < 0 or type(f) ~= "table" or find_design(f, id) == nil then return false end
+  f.sets[set_key(set)] = { design = id }
+  return keep_designs(f, string.format("%d worn by team set %s", id, set_key(set)))
 end
 
 VRFW.on(ROSTER_SIGNAL, function()

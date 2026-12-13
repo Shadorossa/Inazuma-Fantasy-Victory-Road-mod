@@ -2,16 +2,19 @@ type = "VRFW.Framework.DeclSchema"
 # Schema of the flag declarations (type VRFW.Framework.Flag, schema 1, a mod's content\flags\**\*.toml): global bit flags a mod's
 # scripts read and write in the save, added to the game's flag_config. The flag type builds them; this schema
 # describes the same keys for the checker and the editors.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Framework.Flag"
 version = 1
-label = "Flags"
-label_es = "Banderas"
-doc = "One global bit flag."
-doc_es = "Una bandera global de un bit."
+label = {
+  en = "Flags",
+  es = "Banderas",
+}
+doc = {
+  en = "One global bit flag.",
+  es = "Una bandera global de un bit.",
+}
 
 [add.entry.Flag]
 entry_table = "flag"

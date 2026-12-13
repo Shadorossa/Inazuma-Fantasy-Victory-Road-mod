@@ -1,8 +1,7 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Character stats: the providers report and the own stats of the cards on the stat curve (runtime: scripts/chara_stats.lua; docs/framework/character-stats.md).
-# The script fills the tables: VRFW.CharaStats.Card (card: growth, multiplier, agility_rank), VRFW.CharaStats.Value (card, stat),
+# The script fills the tables: VRFW.CharaStats.Card (card: growth, agility_rank), VRFW.CharaStats.Value (card, stat),
 # VRFW.CharaStats.Factor (level: one field per growth type), VRFW.CharaStats.Plain (level) and VRFW.CharaStats.Curve
 # (1: top, highest, run_speed_band, plain and the growth fields at the top level).
 
@@ -45,11 +44,11 @@ name = "VRFW.CharaStats.FactorOf"
 parameters = ["P", "L"]
 value = "if(lookup(VRFW.CharaStats.Card:growth, P) == 0, lookup_or(VRFW.CharaStats.Factor:slow, lookup(VRFW.CharaStats.Curve:slow, 1), L), if(lookup(VRFW.CharaStats.Card:growth, P) == 1, lookup_or(VRFW.CharaStats.Factor:normal, lookup(VRFW.CharaStats.Curve:normal, 1), L), lookup_or(VRFW.CharaStats.Factor:fast, lookup(VRFW.CharaStats.Curve:fast, 1), L)))"
 
-# A card's stat at a level is its reference-level value times its growth factor at that level and its rarity multiplier.
+# A card's stat at a level is its reference-level value times its growth factor at that level.
 [[VRFW.Formula]]
 name = "VRFW.CharaStats.At"
 parameters = ["P", "I", "L"]
-value = "clamp(round(lookup(VRFW.CharaStats.Value, P, I) * VRFW.CharaStats.FactorOf(P, L) * lookup(VRFW.CharaStats.Card:multiplier, P)), 0, lookup(VRFW.CharaStats.Curve:highest, 1))"
+value = "clamp(round(lookup(VRFW.CharaStats.Value, P, I) * VRFW.CharaStats.FactorOf(P, L)), 0, lookup(VRFW.CharaStats.Curve:highest, 1))"
 
 # A game value V of a card without own stats at level L above the game's cap.
 [[VRFW.Formula]]
@@ -87,21 +86,21 @@ kind = "function"
 # A card without own stats above the game's cap: the game computes its cap value (grown past it after the call).
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ state = "VRFW.chara_stats.past_cap", equals = 1 }, { value = ["xform_param([args[4] + 0x24]:u32, [args[3]]:u32)"], not_in_table = "VRFW.CharaStats.Card" }]
+when = [{ state = "VRFW.chara_stats.past_cap", equals = 1 }, { value = ["xform_param([args[4] + StatusOptions.Handle], [args[3]]:u32)"], not_in_table = "VRFW.CharaStats.Card" }]
 value = "min(args[2], state(VRFW.level.retail))"
 write = "args[2]"
 
 # A card with own stats: out[i] = floor(f32(curve value x opts->mult[i])).
 [[VRFW.Hook.answer]]
-each = { count = "8", max = 8 }
-when = { value = ["xform_param([args[4] + 0x24]:u32, [args[3]]:u32)"], in_table = "VRFW.CharaStats.Card" }
-value = "floor(f32(VRFW.CharaStats.At(xform_param([args[4] + 0x24]:u32, [args[3]]:u32), i, args[2]) * [args[4] + i * 4]:f32))"
+each = { count = "Chara.Stats", max = "Chara.Stats" }
+when = { value = ["xform_param([args[4] + StatusOptions.Handle], [args[3]]:u32)"], in_table = "VRFW.CharaStats.Card" }
+value = "floor(f32(VRFW.CharaStats.At(xform_param([args[4] + StatusOptions.Handle], [args[3]]:u32), i, args[2]) * [args[4] + StatusOptions.Mult + i * 4]:f32))"
 write = "[args[1] + i * 4]:i32"
 
 # A card without own stats above the game's cap: its cap value grown to the asked level (rdx keeps the level the caller asked).
 [[VRFW.Hook.answer]]
 each = { count = "7", max = 7 }
-when = [{ state = "VRFW.chara_stats.past_cap", equals = 1 }, { value = ["xform_param([args[4] + 0x24]:u32, [args[3]]:u32)"], not_in_table = "VRFW.CharaStats.Card" }]
+when = [{ state = "VRFW.chara_stats.past_cap", equals = 1 }, { value = ["xform_param([args[4] + StatusOptions.Handle], [args[3]]:u32)"], not_in_table = "VRFW.CharaStats.Card" }]
 value = "if(mask(regs.rdx, 0xFFFF) > state(VRFW.level.retail), VRFW.CharaStats.PastCap([args[1] + i * 4]:i32, mask(regs.rdx, 0xFFFF)), [args[1] + i * 4]:i32)"
 write = "[args[1] + i * 4]:i32"
 

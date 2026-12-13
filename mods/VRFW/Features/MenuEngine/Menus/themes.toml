@@ -1,18 +1,19 @@
 type = "VRFW.Menu.Theme"
-schema = 1
 # Built-in matte dark theme.
 
 [theme]
 id = "dark"
-name.ja = "ダーク"
-name.en = "Dark"
-name.es = "Oscuro"
-name.fr = "Sombre"
-name.de = "Dunkel"
-name.it = "Scuro"
-name.pt = "Escuro"
-name.zh_hans = "深色"
-name.zh_hant = "深色"
+name = {
+  en = "Dark",
+  es = "Oscuro",
+  fr = "Sombre",
+  de = "Dunkel",
+  it = "Scuro",
+  pt = "Escuro",
+  ja = "ダーク",
+  zh_hans = "深色",
+  zh_hant = "深色",
+}
 # The value of «Interface theme» (0 is off) and its text.
 value = 1
 text = "ui_theme_dark"
@@ -646,7 +647,12 @@ map = { k = "text", b = "accent_hi", g = "accent_hi", balloon01 = "text", fs_30_
 # A special move's name at its last grade (retail GetSkillEvoFontStyleForCommand / ForDetailWindow grade 5) sits on
 # the move's element plate, retail art the theme keeps: its red ink (240,50,0) stays inside its cream halo. Lifted for
 # contrast against `card` it went salmon and melted into the halo, a blurred name (owner 2026-12-08).
-keep_styles = ["fs_market_list01", "fs_market_list11", "fs_sp_name_cmd01_lv5", "fs_sp_name_win01_lv5"]
+# A Diamante (Fabled / basara) player's name and grade on his status plate, and his name on his card, sit on his holo
+# rarity art, retail art the theme keeps (status_chr_base01_s10, the card frame group 10): their dark grey ink (70,70,70)
+# with its white outline stays. Lifted for contrast against `card` the name went pale on the pale holo band of the
+# player header (owner 2026-12-10, «Nikas Himmelstein»).
+keep_styles = ["fs_market_list01", "fs_market_list11", "fs_sp_name_cmd01_lv5", "fs_sp_name_win01_lv5",
+               "fs_status_name01_basara", "fs_status_grade01_basara", "fs_chrcard_name01_basara"]
 # Text over light art (speech balloons) keeps its retail ink.
 keep_tokens = ["balloon", "talk01", "sentence02"]
 # Every other style stays readable on the dark rows (WCAG contrast against `card`).

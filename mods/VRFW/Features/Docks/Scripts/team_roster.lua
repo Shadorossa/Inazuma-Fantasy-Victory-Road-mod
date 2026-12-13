@@ -1,3 +1,4 @@
+-- vrfw: order = 1000
 -- Team roster writes (Features/Docks/Code/team_roster.toml; docs/framework/passive-config.md section 2c): the game's placement
 -- commands of the team editor signal VRFW.team_roster (VRFW's own squad writes signal it too, team_docks.lua); a
 -- listener (`script:signal:VRFW.team_roster`) reads the rosters again when it next needs them.

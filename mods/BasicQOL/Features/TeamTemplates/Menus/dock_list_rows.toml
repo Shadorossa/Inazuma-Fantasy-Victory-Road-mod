@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 # The rows of the game's team list window (sub_window type 2: free match «change team», tournament menus) on their own
 # layout copy: the top bar's team panel shares mainmenu90_31.g4pkm, and another mod's scale of it must not reach the list.
@@ -33,8 +32,8 @@ keep_name = true
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/100_mainmenu/mainmenu90/mainmenu90_31/mainmenu90_31.g4pkm" }, values = { 1 = "common/menu/100_mainmenu/mainmenu90/basicqol_dock_list_row/basicqol_dock_list_row.g4pkm" } },
     # The team number shows a template number (template_numbers.toml)
-    { parameter = "DispMaxValue", match = { 1 = 0xEE61E814 }, values = { 2 = 999 } },
-    { parameter = "DispMaxValue", match = { 1 = 0x7768B9AE }, values = { 2 = 999 } },
+    { parameter = "DispMaxValue", match = { 1 = "num_sdock01" }, values = { 2 = 999 } },
+    { parameter = "DispMaxValue", match = { 1 = "num_sdock02" }, values = { 2 = 999 } },
 ]
 
 [[VRFW.MenuPatch]]

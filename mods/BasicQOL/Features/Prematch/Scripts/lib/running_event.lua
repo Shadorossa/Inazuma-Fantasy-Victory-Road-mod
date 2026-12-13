@@ -1,9 +1,9 @@
 -- The event the game plays now (a pre-match scene, a technique cut-in): read it, name it, run it to its end.
--- Structs in Features/Prematch/Patches/prematch.toml; used by prematch_skip.lua and cutin_skip.lua.
+-- Structs in Features/Prematch/prematch.toml; used by prematch_skip.lua and cutin_skip.lua.
 local running_event = {}
 
--- The event manager holds its slots from its own address, one every SLOT_SIZE bytes (BasicQOL.EventSlot size).
-local SLOT_SIZE = 0x7E0
+-- The event manager holds its slots from its own address, one every SLOT_SIZE bytes (the profile's EventSlot size).
+local SLOT_SIZE = VRFW.memory.size_of("EventSlot")
 local SLOT_COUNT = 20
 -- An event name is read up to its first zero byte, this many bytes at most.
 local NAME_MAX = 32
@@ -28,11 +28,11 @@ end
 
 -- The event's name from its event_env_config row, "" when it cannot be read.
 local function name_of(slot)
-  local row = slot.name_row ~= 0 and VRFW.memory.struct("BasicQOL.EventNameRow", slot.name_row)
-  if not row or row.name == 0 then
+  local row = slot.NameRow ~= 0 and VRFW.memory.struct("EventNameRow", slot.NameRow)
+  if not row or row.Name == 0 then
     return ""
   end
-  return read_text(row.name)
+  return read_text(row.Name)
 end
 
 -- The event's name for a log line, or its row id when the name cannot be read.
@@ -40,8 +40,8 @@ local function label_of(slot, name)
   if name ~= "" then
     return name
   end
-  local row = slot.name_row ~= 0 and VRFW.memory.struct("BasicQOL.EventNameRow", slot.name_row)
-  return row and string.format("unnamed (row id 0x%08X)", row.id) or "unnamed (no row)"
+  local row = slot.NameRow ~= 0 and VRFW.memory.struct("EventNameRow", slot.NameRow)
+  return row and string.format("unnamed (row id 0x%08X)", row.Id) or "unnamed (no row)"
 end
 
 -- The running event: { slot, timeline, address, index, name, label }, or { why } when there is none.
@@ -50,16 +50,19 @@ function running_event.current()
   if type(manager) ~= "number" or manager == 0 then
     return { why = "no event manager" }
   end
-  local index = VRFW.memory.struct("BasicQOL.EventManager", manager).current
+  if not SLOT_SIZE then
+    return { why = "the game profile has no EventSlot size" }
+  end
+  local index = VRFW.memory.struct("EventManager", manager).Current
   if index >= SLOT_COUNT then
     return { why = "current slot " .. index .. " out of range" }
   end
   local address = manager + index * SLOT_SIZE
-  local slot = VRFW.memory.struct("BasicQOL.EventSlot", address)
+  local slot = VRFW.memory.struct("EventSlot", address)
   if not slot then
     return { why = "slot " .. index .. " not readable" }
   end
-  local timeline = slot.timeline ~= 0 and VRFW.memory.struct("BasicQOL.EventTimeline", slot.timeline)
+  local timeline = slot.Timeline ~= 0 and VRFW.memory.struct("EventTimeline", slot.Timeline)
   if not timeline then
     return { why = "slot " .. index .. " has no timeline" }
   end
@@ -72,13 +75,13 @@ end
 function running_event.run_to_end(event)
   local slot, timeline = event.slot, event.timeline
   VRFW.call("Audio.StopEventSounds", event.address, 0.0, 1)
-  if (slot.cuts ~= 0 and slot.cut_count ~= 0) or slot.free_seek ~= 0 then
+  if (slot.Cuts ~= 0 and slot.CutCount ~= 0) or slot.FreeSeek ~= 0 then
     VRFW.call("Event.Seek", event.address, -1.0)
   else
-    VRFW.call("Event.TimelineSeek", slot.timeline, -1.0, 1)
+    VRFW.call("Event.TimelineSeek", slot.Timeline, -1.0, 1)
   end
-  slot.skip_to = -1.0
-  return timeline.state == running_event.TIMELINE_ENDED
+  slot.SkipTo = -1.0
+  return timeline.State == running_event.TIMELINE_ENDED
 end
 
 return running_event

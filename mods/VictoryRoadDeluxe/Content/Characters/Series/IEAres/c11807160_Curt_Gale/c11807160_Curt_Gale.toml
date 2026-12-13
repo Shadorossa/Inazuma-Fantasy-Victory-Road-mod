@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Curt_Gale"
+tags = ["divine", "acrobat"]
+
+[edit.model]
+colours = { hair = "#618295", face = "#F6C9A0", iris = "#000000", skin = "#F6C9A0" }
+
+[edit.param]
+stats = { kick = 211, control = 236, technique = 231, pressure = 193, physical = 186, intelligence = 215, agility = 205, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Super_Sumo_Stomp" = 1,
+  "VR.Technique.Double_Touch" = 13,
+  "VR.Technique.Heel_Drop" = 30,
+  "VR.Technique.The_Ikaros" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Flight of Icarus",
+  es = "Vuelo de Ícaro",
+  fr = "Vol d'Icare",
+  de = "Flug des Ikarus",
+  it = "Volo di Icaro",
+  pt = "Voo de Ícaro",
+  ja = "イカロスの飛翔",
+  zh_hans = "伊卡洛斯之翔",
+  zh_hant = "伊卡洛斯之翔",
+}
+effects = { chain_shot_power = "+6%", if = { ball = "anyone", zone = "rival_half" } }
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_ball"

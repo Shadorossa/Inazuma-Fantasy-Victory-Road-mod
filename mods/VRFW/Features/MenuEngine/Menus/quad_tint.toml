@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 # The tint of the plain quad (cmn01_10_new_icon) every mod screen draws its shapes on. The game never tints that quad by
 # CMND_SET_PRIM_COLOR; CMND_MATERIAL_COLOR tints it through a colour preset of its object, and the retail object has
@@ -10,5 +9,5 @@ schema = 2
 object = "cmn01_10_new_icon"
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
-    { block = "CMenuChangeMaterialColor", parameter = "vrfw_quad_tint", values = [{ crc = "icon_new01_mat_01" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "vrfw_quad_tint", values = ["icon_new01_mat_01"] },
 ]

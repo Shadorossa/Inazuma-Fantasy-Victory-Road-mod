@@ -1,7 +1,5 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 3
-language = "en"
 
 # Farley Seabrook (Cross カナタ, Kanata): the twin younger brother of the Inazuma Eleven Cross protagonist, who is
 # Rayley Seabrook in this mod (rayley_seabrook.toml; the Karma Tower Cross story casts him as the protagonist). Kanata
@@ -12,99 +10,123 @@ language = "en"
 # Riccardo Di Rigo's first card with stats of his own design (Characters/Roster/cross_series.toml). Names: «Farley
 # Seabrook» (the owner's name for the family) in the Latin-script languages, the Cross カナタ in Japanese and the
 # Chinese 彼方 of the Karma Tower Cross story.
-[[add]]
-id = "farley_seabrook"  # Farley Seabrook
-template = "spike_pitt"  # template: Spike Pitt (as his twin Rayley Seabrook)
-order = 95
-gender = "male"
-name = { all = "Farley Seabrook", ja = "カナタ", zh = "彼方" }
-short = { all = "Farley", ja = "カナタ", zh = "彼方" }
-upper = "SEABROOK"
-description = { all = """
-Rayley's twin brother, the genius
-Inazuma Japan scouted, who vanished
-and was forgotten by almost everyone.""", es = """
-El hermano gemelo de Rayley, el genio
-que fichó Inazuma Japón, desapareció
-y casi todos lo olvidaron.""", fr = """
-Le frère jumeau de Rayley, le génie
-recruté par Inazuma Japan, a disparu
-et presque tout le monde l'a oublié.""", de = """
-Rayleys Zwillingsbruder, das Genie, das
-Inazuma Japan entdeckt hat, verschwand
-und fast alle haben ihn vergessen.""", it = """
-Il gemello di Rayley, il genio scoperto
-dall'Inazuma Japan, è scomparso
-e quasi tutti lo hanno dimenticato.""", pt = """
-O irmão gémeo de Rayley, o génio
-que o Inazuma Japan recrutou, desapareceu
-e quase todos o esqueceram.""", ja = """
-レイリーの[双子/ふたご]の[弟/おとうと]。
-イナズマジャパンにスカウトされた[天才/てんさい]だが
-[姿/すがた]を[消/け]し、みんなに[忘/わす]れられた。""", zh_hans = """
-雷利的双胞胎弟弟。
-被闪电日本相中的天才，
-却消失了，几乎被所有人遗忘。""", zh_hant = """
-雷利的雙胞胎弟弟。
-被閃電日本相中的天才，
-卻消失了，幾乎被所有人遺忘。""" }
-team = "cross_belong_team"  # crc32("cross_belong_team")
-voice = "none"
-
-[add.base_row]
-team_2 = 0  # no team of origin: the template's teams are cleared
-team_3 = 0
-
 # The Cross head on Cedric Freud's model row, the body his twin Rayley Seabrook plays with.
-[add.new_model]
-from = "c11010050"  # model of c11010050 (Cedric Freud)
-order = 103
-[add.new_model.cells]
-head_mesh_path = "_face/90_CROSS/c90000001/c90000001.g4md"
-
 # A clone of Riccardo Di Rigo's first card (his twin's card template), wind like his brother, MF / FW for the genius
 # tactician, and moves of twins and copies (Double Touch, Twin Boost) and of reading the game (Matrix Eye, Copy Cut).
-[[add.cards]]
-from = "c04000090"  # Riccardo Di Rigo's first card (c04000090)
-order = 100
+# base_row.team_2: no team of origin: the template's teams are cleared
+[[add]]
+id = "Farley_Seabrook"
+template = "VR.Character.Spike_Pitt"
+
+[add.base]
+name = {
+  en = "Farley Seabrook",
+  es = "Farley Seabrook",
+  fr = "Farley Seabrook",
+  de = "Farley Seabrook",
+  it = "Farley Seabrook",
+  pt = "Farley Seabrook",
+  ja = "カナタ",
+  zh_hans = "彼方",
+  zh_hant = "彼方",
+}
+short = {
+  en = "Farley",
+  es = "Farley",
+  fr = "Farley",
+  de = "Farley",
+  it = "Farley",
+  pt = "Farley",
+  ja = "カナタ",
+  zh_hans = "彼方",
+  zh_hant = "彼方",
+}
+upper = "SEABROOK"
+description = {
+  en = """
+Rayley's twin brother, the genius
+Inazuma Japan scouted, who vanished
+and was forgotten by almost everyone.""",
+  es = """
+El hermano gemelo de Rayley, el genio
+que fichó Inazuma Japón, desapareció
+y casi todos lo olvidaron.""",
+  fr = """
+Le frère jumeau de Rayley, le génie
+recruté par Inazuma Japan, a disparu
+et presque tout le monde l'a oublié.""",
+  de = """
+Rayleys Zwillingsbruder, das Genie, das
+Inazuma Japan entdeckt hat, verschwand
+und fast alle haben ihn vergessen.""",
+  it = """
+Il gemello di Rayley, il genio scoperto
+dall'Inazuma Japan, è scomparso
+e quasi tutti lo hanno dimenticato.""",
+  pt = """
+O irmão gémeo de Rayley, o génio
+que o Inazuma Japan recrutou, desapareceu
+e quase todos o esqueceram.""",
+  ja = """
+レイリーの[双子/ふたご]の[弟/おとうと]。
+イナズマジャパンにスカウトされた[天才/てんさい]だが
+[姿/すがた]を[消/け]し、みんなに[忘/わす]れられた。""",
+  zh_hans = """
+雷利的双胞胎弟弟。
+被闪电日本相中的天才，
+却消失了，几乎被所有人遗忘。""",
+  zh_hant = """
+雷利的雙胞胎弟弟。
+被閃電日本相中的天才，
+卻消失了，幾乎被所有人遺忘。""",
+}
+gender = "male"
+team = "cross_belong_team"
+voice = false
+team_2 = 0
+team_3 = 0
+
+[add.model]
+from = "c11010050"
+order = 103
+
+[add.param]
+from = "VR.Character.Riccardo_Di_Rigo@GO1"
 element = "wind"
 position = "mf"
 sub_position = "fw"
 
-[add.cards.moves]
-who00300 = 1  # Double Touch
-who10110 = 13  # Matrix Eye
-whd01250 = 20  # Copy Cut
-whs00020 = 30  # Twin Boost
-whs00210 = 38  # Cross Drive
-whs00770 = 43  # Twin Boost F
-
-# An office row on the page of his card template, beside his brother's.
-[add.recruit]
-beside = "c04000090"
+[add.skills]
+techniques = {
+  "VR.Technique.Double_Touch" = 1,
+  "VR.Technique.Matrix_Eye" = 13,
+  "VR.Technique.Copy_Cut" = 20,
+  "VR.Technique.Twin_Boost" = 30,
+  "VR.Technique.Cross_Drive" = 38,
+  "VR.Technique.Twin_Boost_F" = 43,
+}
 
 # Farley Seabrook: Winning Pattern — in the opponent's half: his shot power +6 %
+# cards.stats: own design, total 1868 (Cross cards 1824-1915): the genius tactician, shot, technique and intelligence; a light body
 [[edit]]
-id = "VictoryRoadDeluxe.farley_seabrook"
+id = "VictoryRoadDeluxe.Character.Farley_Seabrook"
 
-[[edit.cards]]
-id = "c90000001_card"
-growth_pattern = 1
-growth = "normal"
-stats = { kick = 300, control = 268, technique = 284, pressure = 190, physical = 168, intelligence = 290, agility = 196, freedom = 137 }  # own design, total 1868 (Cross cards 1824-1915): the genius tactician, shot, technique and intelligence; a light body
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 300, control = 268, technique = 284, pressure = 190, physical = 168, intelligence = 290, agility = 196, freedom = 137 }
+rank = 0
 
 # Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
-id = "winning_pattern"
-name.en = "Winning Pattern"
-name.es = "Patrón ganador"
-name.fr = "Schéma gagnant"
-name.de = "Siegesmuster"
-name.it = "Schema vincente"
-name.pt = "Padrão vencedor"
-name.ja = "必勝パターン"
-name.zh_hans = "必胜模式"
-name.zh_hant = "必勝模式"
-icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
-when = "opponent_half"
-shot_power = "+6%"
+name = {
+  en = "Winning Pattern",
+  es = "Patrón ganador",
+  fr = "Schéma gagnant",
+  de = "Siegesmuster",
+  it = "Schema vincente",
+  pt = "Padrão vencedor",
+  ja = "必勝パターン",
+  zh_hans = "必胜模式",
+  zh_hant = "必勝模式",
+}
+effects = { shot_power = "+6%", if = { zone = "rival_half" } }

@@ -1,3 +1,4 @@
+-- vrfw: order = 455
 -- Team warning (docs/framework/team-warning.md): what the team warning window shows, set by the menu that opens it
 -- (VRFW.team_warning.show, Features/MenuEngine/Patches/all/083_team_warning.lua) and served with the window's layout to
 -- the screen (Features/MenuEngine/Menus/team_warning). Menus live in other Lua VMs: the contents travel here.

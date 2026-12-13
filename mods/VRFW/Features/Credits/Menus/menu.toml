@@ -1,0 +1,85 @@
+type = "VRFW.Menu"
+
+# The credits screen vrfw_credits_menu (its script vrfw_credits_menu.lua beside this file; docs/framework/
+# credits-screen.md): the category tabs of the active mods' VRFW.Menu.CreditSection declarations (L1 / R1), the cards of
+# the shown tab as a paged grid on the left (picture, the name under it; page dots under the grid), on the right the
+# player of the card under the cursor as a 3D model from the waist up (VRFW.model_card) with the person's card over his
+# hip (picture, the name right of it and the badge of the tab's role under the name, the description under them),
+# built from the game's own pieces: its own full-screen background (mainmenu90_00_background), the header, the button
+# guide; every box is the plain art's rounded box (VRFW.screen_art.round_box). Pools (Lua POOL and QUAD of the script; [config.credits_menu]
+# grid_cols x grid_rows <= 28 cells): vrfw_credits_quad = 6 tab boxes of 9 pieces + the lit frame's 9 + 8 page dots +
+# the card's 9 + the badge's 9 pieces and its fade + its icon + 6 tab icons; vrfw_credits_pfp = 28 cell pictures + the
+# card's picture; vrfw_credits_text = 6 tab labels (a tab with no icon) + 28 cell names + 4 lines (name, description,
+# page line, badge name) + the L1 and R1 glyphs of the tab bar. The model card: vrfw_credits_model (the player) and
+# vrfw_credits_backdrop (the background-pass copy of the background, shown in its place while a player shows).
+[[VRFW.MenuScreen]]
+name = "vrfw_credits_menu"
+like = "language_option_menu"
+# input priority 240 as the list panel: above the menu it opens over, under the question / message windows
+set = { priority = 240 }
+base = "savedata_management_menu"
+script = "vrfw_credits_menu.lua"
+
+[VRFW.MenuScreen.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "mainmenu90_00_background" },
+    { layer = "vrfw_credits_backdrop", object = "vrfw_model_card_backdrop", count = 1 },
+    { layer = "vrfw_credits_model", object = "vrfw_model_card", count = 1 },
+    { layer = "vrfw_credits_quad", object = "vrfw_pc_plate", count = 97, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_credits_pfp", object = "vrfw_pc_plate", count = 29, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_credits_text", object = "save01_02_list_item", count = 40, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+# The directions move the cursor in the grid, L1 / R1 change the tab (CMD_FUNCTION VRFW.credits_menu_up / _down / _left /
+# _right / _tab_previous / _tab_next); Back / right click leave. Accept does nothing: a card has no action.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VRFW.credits_menu_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VRFW.credits_menu_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "VRFW.credits_menu_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "VRFW.credits_menu_right", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "VRFW.credits_menu_tab_previous", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "VRFW.credits_menu_tab_next", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+]
+# the background, the plain sprites of the tiles, badges and picture placeholder, and the header; the pictures' and role
+# icons' own atlases are loaded when a card shows them (the screen kit's texture loads)
+resources = [
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_00/mainmenu90_00.g4tx",
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "vrfw_credits_backdrop", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "vrfw_credits_model", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "vrfw_credits_quad", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_credits_pfp", flags = [0, 0, 0, 0, 1, 0] },
+    { layer = "vrfw_credits_text", flags = [0, 0, 0, 0, 1, 0] },
+]
+# the screen's group loads its group_base rows after the three common ones up to the model card (the script opens the pools)
+group = [
+    { group = "common", slice = [0, 3] },
+    { group = "vrfw_credits_menu", flags = [1], slice = [3, 11] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []

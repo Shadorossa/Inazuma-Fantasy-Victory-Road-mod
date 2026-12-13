@@ -39,7 +39,7 @@ function ItemFilter.server(spec)
   local served = {}
   for _, f in ipairs(VRFW.declarations.entries(TYPE)) do
     local d = f.record
-    if d.serve == spec.command and type(d.name) == "string" then served[#served + 1] = d end
+    if d.serve == spec.command and type(d.id) == "string" then served[#served + 1] = d end
   end
 
   -- [section name] = its rows in a fixed order (a row's value = its place): { name, label, test, inventories }.
@@ -52,17 +52,17 @@ function ItemFilter.server(spec)
         if type(r.each) == "string" then
           local okL, list = pcall(spec.list, r.each)
           if not okL or type(list) ~= "table" then
-            warn(d.name .. ": list \"" .. r.each .. "\" gave no rows (" .. tostring(list) .. ")")
+            warn(d.id .. ": list \"" .. r.each .. "\" gave no rows (" .. tostring(list) .. ")")
             list = {}
           end
           for _, e in ipairs(list) do rows[#rows + 1] = e end
         elseif type(r.name) == "string" and type(r.test) == "string" then
           rows[#rows + 1] = { name = r.name, label = label_of(r.text), test = r.test, needs_player = r.needs_player == true }
         else
-          warn(d.name .. ": a row has neither each nor name and test (left out)")
+          warn(d.id .. ": a row has neither each nor name and test (left out)")
         end
       end
-      sections[d.name] = rows
+      sections[d.id] = rows
     end
     return sections
   end

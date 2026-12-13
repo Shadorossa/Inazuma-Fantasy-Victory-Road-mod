@@ -9,7 +9,6 @@ type = "VRFW.Menu"
 #   (the atlases a tab names are its mod's screen resources).
 # * Layer: opened by the script (flags [0, 0, 0, 0, 1, 0]) only on ranked rows, with the count, align and scale of the
 #   row's other attached layer (the clear orbs); 12 instances (the rows of the longest free match list, 10 rows).
-schema = 2
 
 [[VRFW.MenuLayout]]
 file = "common/menu/75_vroad/vroad01/vroad01_71/vroad01_71_vrfw_fm_rank_badge.g4pkm"
@@ -43,7 +42,7 @@ add = [
 [[VRFW.MenuObjectSet]]
 object = "mainmenu90_19_vs_cpu_list_item"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_fm_rank_badge" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_fm_rank_badge"] },
 ]
 
 # The badge layer opens and closes with the list (default group flags) and is hidden at its setup until a row draws it:

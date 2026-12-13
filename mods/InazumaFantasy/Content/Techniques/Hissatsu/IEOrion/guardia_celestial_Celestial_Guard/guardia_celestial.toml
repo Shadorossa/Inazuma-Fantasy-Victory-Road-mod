@@ -1,23 +1,68 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Guardia celestial: Ultramanos magicas (whk01660) with only its central giant, golden, in a rainbow aura. Its cut-ins
 # (Content/Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/guardia_celestial_Celestial_Guard.animations.toml) drop the two side giants; the effect object and the giant ev63_91660 (Content/Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/Models/ev63_91660,
 # row Content/Characters/move_models.toml) come from Content/Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/Effects/guardia_celestial.toml, the spliced sound from Sounds/guardia_celestial.toml.
 
 [[add]]
-id = "guardia_celestial"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk01660"
+id = "Guardia_Celestial"
+base = "VR.Technique.Mega_Majin_Trio"
+growth_type = "go"
 manual = true
-event = "InazumaFantasy.guardia_celestial"
+event = "InazumaFantasy.Technique.Guardia_Celestial"
 fail_event = "InazumaFantasy.guardia_celestial_fail"
 description_text = "base"
-name.es = "Guardia celestial"
-name.en = "Celestial Guard"
-name.fr = "Garde céleste"
-name.de = "Himmelswacht"
-name.it = "Guardia Celeste"
-name.pt = "Guarda Celestial"
-name.ja = "セレスティアルガード"
-name.zh_hans = "天界守护"
-name.zh_hant = "天界守護"
+name = {
+  en = "Celestial Guard",
+  es = "Guardia celestial",
+  fr = "Garde céleste",
+  de = "Himmelswacht",
+  it = "Guardia Celeste",
+  pt = "Guarda Celestial",
+  ja = "セレスティアルガード",
+  zh_hans = "天界守护",
+  zh_hant = "天界守護",
+}
+
+# Guardia celestial (Content/Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/guardia_celestial.toml):
+# its events load a copy of Ultramanos magicas' effect object (ev63016600 -> ev630166gc; the game's object is
+# untouched).
+# the torn burst behind the keeper is the object's particles
+# Material of the four impact winds beside Fujin (_290_Fhit_wind2_ura, _290_hit_wind1_ura, _400_hit_wind1,
+# _400_hit_wind2).
+[[add.effect]]
+
+[add.effect.colors]
+effect = { hue = 52.0, pieces = ["BallAura_01", "BallAura_02", "BallAura_03", "BallAura_04", "ev63016600_ef_03", "ev63016600_ef_11", "ev63016600_ef_26", "ev63016600_ef_30", "ev63016600_ef_36", "ev63016600_ef_47", "ev63016600_ef_48", "ev63016600_ef_49", "ev63016600_ef_54", "ev63016600_ef_59", "ev63016600_ef_62", "ev63016600_ef_63", "ev63016600_ef_64", "ev63016600_ef_67", "ev63016600_ef_68", "ev63016600_ef_69", "ev63016600_ef_71", "KeeperHit_01", "KeeperHit_02", "KeeperHit_05", "KeeperHit_Fake_parColor", "Effect_T3ThresholdF_55", "Effect_T3ThresholdF_57", "Effect_T3ThresholdF_58", "Effect_ThresholdGrd_49", "Effect_ThresholdGrd_218", "Effect_ThresholdGrd_low_01", "Effect_T1_01", "Effect_FakeParticle_01", "Effect_T3Threshold_04", "Effect_ThresholdGrd_20", "Effect_ThresholdGrd_low_05", "Effect_ThresholdGrd_low_06", "Effect_ThresholdGrd_low_07", "Effect_ThresholdGrd_low_08", "Effect_ThresholdGrd_low_09", "Effect_ThresholdGrd_low_10", "Effect_ThresholdGrd_low_11", "Effect_ThresholdGrd_low_12", "Effect_ThresholdGrd_low_02", "Effect_ThresholdGrd_low_13", "Effect_ThresholdGrd_08", "Effect_ThresholdGrd_22", "Effect_T1_low_03", "Effect_ThresholdGrd_low_14", "Effect_ThresholdGrd_low_15", "Effect_ThresholdGrd_low_16", "Effect_ThresholdGrd_low_17", "Effect_T1_low_04", "Effect_ThresholdGrd_low_23", "Effect_T1_low_05", "Effect_ThresholdGrd_low_24", "Effect_ThresholdGrd_low_25", "Effect_T1_low_06", "Effect_ThresholdGrd_low_26", "Effect_ThresholdGrd_low_33", "Effect_BallAura1_01", "Effect_BallAura1_02", "Effect_BallAura1_03", "Effect_BallAura1_04", "Effect_ThresholdGrd_43", "Effect_T1M1Rim_01", "Effect_ThresholdGrd_44", "Effect_T1M1Rim_02", "Effect_ThresholdGrd_45", "Effect_ThresholdGrd_46", "Effect_ThresholdGrd_47", "Effect_ThresholdGrd_48", "particles"] }
+effect_2 = { alpha = 0.0, pieces = ["Effect_ThresholdGrd_10", "Effect_ThresholdGrd_09", "Effect_ThresholdGrd_11", "Effect_ThresholdGrd_12", "Effect_ThresholdGrd_13", "Effect_ThresholdGrd_14", "Effect_ThresholdGrd_15", "Effect_ThresholdGrd_16", "Effect_T3Threshold_01", "Effect_T3Threshold_02", "Effect_ThresholdGrd_low_03", "Effect_ThresholdGrd_low_04", "Effect_T3Threshold_03", "Effect_T3ThresholdF_01", "Effect_T3ThresholdF_02", "Effect_T3ThresholdF_03", "Effect_T3ThresholdF_04", "Effect_T3ThresholdF_05", "Effect_T3ThresholdF_06", "Effect_T3ThresholdF_07", "Effect_T3ThresholdF_08", "Effect_Water1_01", "Effect_Water1_02", "Effect_T3ThresholdF_11", "Effect_T3ThresholdF_12", "Effect_T1_low_01", "Effect_T1_low_02", "Effect_ThresholdGrd_low_18", "Effect_ThresholdGrd_low_19", "Effect_ThresholdGrd_low_20", "Effect_ThresholdGrd_low_21", "Effect_ThresholdGrd_low_22", "Effect_ThresholdGrd_33", "Effect_ThresholdGrd_low_27", "Effect_ThresholdGrd_low_28", "Effect_ThresholdGrd_low_29", "Effect_ThresholdGrd_low_30", "Effect_ThresholdGrd_low_31", "Effect_ThresholdGrd_low_32"] }
+
+# The rainbow area round the keeper (owner 2026-12-06): Mano ultradimensional's dome (ev63005000 -> ev630050gc; the
+# game's object is untouched) with only its dome meshes drawn, 1.6 times bigger.
+# half see-through, so the keeper and the ball show inside it
+[[add.effect]]
+object = "ev63005000"
+id = "ev630050gc"
+events = []
+
+[[add.effect.scale]]
+factor = 1.6
+joint = "doom"
+
+[add.effect.colors]
+effect = { alpha_times = 0.35, pieces = ["Effect_ThresholdGrd_low_05", "Effect_ThresholdGrd_low_06", "Effect_ThresholdGrd_low_07", "Effect_ThresholdGrd_16", "Effect_T1_low_05", "Effect_T1_low_06", "Effect_T3ThresholdF_07", "Effect_T3ThresholdF_08", "Effect_T1M1Rim_02", "Effect_T3ThresholdF_09", "Effect_T3ThresholdF_01", "Effect_T3ThresholdF_10", "Effect_T3ThresholdF_02", "Effect_T1_low_07", "Effect_T3ThresholdF_03", "Effect_T3ThresholdF_04", "Effect_T1M1Flow_01", "Effect_T1M1Flow_02"] }
+piece = { image = "Effects/textures/guardia_celestial_rainbow.png", pieces = ["w103500_ef_22", "w103500_ef_61", "w103500_ef_62", "w103500_ef_63"] }
+spark = { hide = true, pieces = ["_400_slash_waveB_ura_p28", "_460_slash_waveB_p28", "_495_slash_waveA_p28", "_550_c_BallAura_sub_p28", "_551_c_BallAura_p28", "_552_c_BallAura_p28", "_553_c_BallAura_sub_p28", "_556_c41_ball_hit_wave_p29", "_100_ryuhai_back1", "_110_hand_light_1_1", "_110_hand_light_ground1", "_176_doom_spark_1_1", "_176_doom_spark_1_2", "_325_hand_light_1_2", "_325_hand_light_ground2", "_400_hand_light_1_3", "_400_hand_light_ground3", "_400_slash_waveB_ura", "_400_spark1_1", "_400_spark1_2", "_400_spark2_1", "_400_spark2_2", "_400_spark3_1_Z", "_400_spark3_2_Z", "_400_spark4_1_Z", "_400_spark4_2_Z", "_400_spark4_3", "_400_spark4_4", "_400_spark5_1", "_400_spark5_2", "_450_c42_doom_groud_wave_fail", "_460_slash_waveB", "_460_slash_waveC", "_461_slash_waveC_red", "_465_c3_bsll_hit_wave_ura", "_465_doom_spark_2_1", "_465_doom_spark_2_2", "_495_slash_waveA", "_495_slash_waveA1", "_496_slash_waveA_red1_b", "_498_slash_waveA_red1", "_550_c_BallAura_sub", "_551_c_BallAura", "_552_c_BallAura", "_553_c_BallAura_sub", "_554_c3_bsll_hit_wave", "_555_c3_BallAura_Light_side_Z", "_556_c3_BallAura_Light_center_Z", "_860_c42_hit_ring1"] }
+
+[[add.event_effect]]
+object = "ev630050gc"
+actor = "ev630050gc"
+cuts = ["c0020", "c0030", "c0040"]
+clips = { c0020 = "c0401", c0030 = "c0401", c0040 = "c0401" }
+clip_frames = [5, 44]
+attach = { point = "point_eff", locator = "evp_eff01", offset = [0.0, 0.0, -14.0] }
+
+# The golden giant with its aura (Content/Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/Models/ev63_91660; row move_model_guardia_celestial of Content/Characters/move_models.toml).
+[[add.event_command]]
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_01660_s00_p<VARIATION>"]
+set = ["ev63_01660_s00_p<VARIATION>", "ev63_91660"]

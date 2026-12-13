@@ -1,0 +1,15 @@
+type = "VRFW.Hissatsu"
+# Inazuma-1: shot flight, one level line at 0.9 m (the cut-in ball flies level at 0.80-0.92 m over cut c0030).
+
+[[edit]]
+id = "VR.Technique.Inazuma_1"
+trajectory = { points = [[0.0, 0.9]] }
+
+# Inazuma-1: in-flight shot aura (the cut-in's orange and yellow glow round the ball, its front light and lightning);
+# its object ev6005in00 is built from the recipe ShotFxes/inazuma_1.toml and served by the game files beside it. The
+# glow is centred on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+[edit.shot_aura]
+id = "inazuma_1"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "ev6005in00"
+ball_offset = [0.0, -0.14, 0.0]

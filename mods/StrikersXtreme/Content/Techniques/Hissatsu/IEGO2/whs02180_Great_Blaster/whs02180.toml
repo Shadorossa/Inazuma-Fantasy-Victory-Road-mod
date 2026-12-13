@@ -1,0 +1,14 @@
+type = "VRFW.Hissatsu"
+# Great Blaster: shot flight, one straight level line 2.2 m up.
+
+[[edit]]
+id = "VR.Technique.Great_Blaster"
+trajectory = { points = [[0.0, 2.2]] }
+
+# Great Blaster: in-flight shot aura; its objects are frozen built files beside this file.
+# `whs02180_or` is the override the game fires instead of `whs02180` when the shooter pair knows White Hurricane
+# (whs01670) and Supernatural Strike (whs01660); the rule on `whs02180` covers it (and `whs02180_mm`).
+[edit.shot_aura]
+id = "great_blaster"
+base = "VR.Effect.Technique_Shot_Void"
+object = "Effects/ev6218gb00/ev6218gb00.objbin"

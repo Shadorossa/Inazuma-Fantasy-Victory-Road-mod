@@ -1,21 +1,14 @@
+-- vrfw: read_order = "StoppageTime", switch = "stoppage_time", budget = 200000, memory_kb = 8192, allow = ["effects", "save", "flags"]
+-- The built-in values, kept over the mod's [defaults.script] (options.toml).
 
 BasicQOL = BasicQOL or {}
 BasicQOL.StoppageTime = BasicQOL.StoppageTime or {}
 local info = VRFW.logger("stoppage_time")
 
-local clamp = VRFW.value.clamp   -- a config number with a default, kept inside its range
-
-local function list_setting(t, k, default)
-  local v = t and t[k]
-  if type(v) ~= "table" then return default end
-  return v
-end
-
-local RAW = VRFW.config("stoppage_time", {})
-local RAW_PLAY_ON = VRFW.config("play_on", {})
-local RAW_TELOP = VRFW.config("stoppage_telop", {})
-local SECONDS = type(RAW.seconds) == "table" and RAW.seconds or {}
-local TECHNIQUE = type(RAW.technique) == "table" and RAW.technique or {}
+-- The settings are options.toml [config.stoppage_time] (with .seconds and .technique), [config.play_on] and
+-- [config.stoppage_telop], read strictly (VRFW.settings): a missing or out-of-range value stops this script with an
+-- error naming it, never a default written again here.
+local get, of_type = VRFW.settings.get, VRFW.settings.of_type
 
 local function set_of(list)
   local s = {}
@@ -24,40 +17,42 @@ local function set_of(list)
 end
 
 local SETTINGS = {
-  halves = set_of(list_setting(RAW, "halves", { 1, 2, 3, 4 })),
-  round_up = RAW.rounding == "up",
-  min_minutes = clamp(RAW.min_minutes, 1, 0, 60),
-  max_minutes = clamp(RAW.max_minutes, 5, 0, 60),
-  blocked_modes = list_setting(RAW, "blocked_modes", { "story" }),
-  blocked_states = list_setting(RAW, "blocked_states", { "match.challenge.active", "match.training" }),
-  skip_match_tags = list_setting(RAW, "skip_match_tags", { "pachanga" }),
-  log = RAW.log ~= false,
+  halves = set_of(of_type("stoppage_time.halves", "table")),
+  round_up = of_type("stoppage_time.rounding", "string") == "up",
+  min_minutes = math.floor(get("stoppage_time.min_minutes", 0, 60)),
+  max_minutes = math.floor(get("stoppage_time.max_minutes", 0, 60)),
+  blocked_modes = of_type("stoppage_time.blocked_modes", "table"),
+  blocked_states = of_type("stoppage_time.blocked_states", "table"),
+  skip_match_tags = of_type("stoppage_time.skip_match_tags", "table"),
+  log = of_type("stoppage_time.log", "boolean"),
   seconds = {
-    foul = clamp(SECONDS.foul, 15, 0, 600),
-    technique = clamp(SECONDS.technique, 5, 0, 600),
-    keeper_scene = clamp(SECONDS.keeper_scene, 5, 0, 600),
-    goal = clamp(SECONDS.goal, 30, 0, 600),
-    substitution = clamp(SECONDS.substitution, 20, 0, 600),
+    foul = get("stoppage_time.seconds.foul", 0, 600),
+    technique = get("stoppage_time.seconds.technique", 0, 600),
+    keeper_scene = get("stoppage_time.seconds.keeper_scene", 0, 600),
+    goal = get("stoppage_time.seconds.goal", 0, 600),
+    substitution = get("stoppage_time.seconds.substitution", 0, 600),
   },
-  technique_groups = set_of(list_setting(TECHNIQUE, "groups", { "shot", "dribble", "defense" })),
-  play_on = RAW_PLAY_ON.enabled ~= false,
-  own_half_until = clamp(RAW_PLAY_ON.own_half_until, 0.5, 0, 1),
-  near_goal_from = clamp(RAW_PLAY_ON.near_goal_from, 0.7, 0, 1),
-  back_pass_margin = clamp(RAW_PLAY_ON.back_pass_margin, 0.05, 0, 1),
-  max_overrun = clamp(RAW_PLAY_ON.max_overrun_seconds, 110, 0, 600),
-  midfield_max_overrun = clamp(RAW_PLAY_ON.midfield_max_overrun_seconds, 45, 0, 600),
-  wait_step = clamp(RAW_PLAY_ON.wait_step_seconds, 30, 1, 120),
-  wait_max = clamp(RAW_PLAY_ON.wait_max_seconds, 90, 0, 600),
-  shot_settle = clamp(RAW_PLAY_ON.shot_settle_seconds, 30, 1, 120),
-  end_states = list_setting(RAW_PLAY_ON, "end_states", { 12, 17 }),
-  telop = RAW_TELOP.enabled ~= false,
-  telop_x = clamp(RAW_TELOP.center_x, 960, 0, 1920),
-  telop_y = clamp(RAW_TELOP.middle_y, 148, 0, 1080),
-  telop_height = clamp(RAW_TELOP.text_height, 28, 8, 120),
-  telop_end_states = list_setting(RAW_TELOP, "end_states", { 2, 3, 6, 7, 8, 11, 22, 28 }),
+  technique_groups = set_of(of_type("stoppage_time.technique.groups", "table")),
+  play_on = of_type("play_on.enabled", "boolean"),
+  own_half_until = get("play_on.own_half_until", 0, 1),
+  near_goal_from = get("play_on.near_goal_from", 0, 1),
+  back_pass_margin = get("play_on.back_pass_margin", 0, 1),
+  max_overrun = get("play_on.max_overrun_seconds", 0, 600),
+  midfield_max_overrun = get("play_on.midfield_max_overrun_seconds", 0, 600),
+  wait_step = get("play_on.wait_step_seconds", 1, 120),
+  wait_max = get("play_on.wait_max_seconds", 0, 600),
+  shot_settle = get("play_on.shot_settle_seconds", 1, 120),
+  end_states = of_type("play_on.end_states", "table"),
+  telop = of_type("stoppage_telop.enabled", "boolean"),
+  telop_x = get("stoppage_telop.center_x", 0, 1920),
+  telop_y = get("stoppage_telop.middle_y", 0, 1080),
+  telop_height = get("stoppage_telop.text_height", 8, 120),
+  telop_end_states = of_type("stoppage_telop.end_states", "table"),
 }
-SETTINGS.min_minutes, SETTINGS.max_minutes = math.floor(SETTINGS.min_minutes), math.floor(SETTINGS.max_minutes)
-if SETTINGS.max_minutes < SETTINGS.min_minutes then SETTINGS.max_minutes = SETTINGS.min_minutes end
+if SETTINGS.max_minutes < SETTINGS.min_minutes then
+  error("options.toml [config.stoppage_time] max_minutes " .. SETTINGS.max_minutes .. " is below min_minutes "
+    .. SETTINGS.min_minutes)
+end
 
 local function log(...)
   if SETTINGS.log then info(...) end

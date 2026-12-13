@@ -6,7 +6,7 @@ local u32 = Id.unsigned
 local info, warn = VRFW.logger("synergy_categories")
 
 -- the type of the synergy files: their [[VRFW.SynergyCategory]] records and the [[VRFW.SynergyRules]] equip rule
-local SYNERGY_TYPE, SYNERGY_SCHEMA = "VRFW.Synergy", 1
+local SYNERGY_TYPE = "VRFW.Synergy"
 -- The [[VRFW.SynergyRules]] `equip` value that activates the rule.
 local RULE_DISTINCT = "distinct_category"
 local KEYS = { id = true, extends = true, order = true, name = true, description = true, colour = true, sheet = true,
@@ -83,8 +83,8 @@ local function join(cat, synergies, where)
   end
 end
 
-local function rules_of(schema, d, f)
-  for _, r in ipairs(VRFW.declarations.records(schema, d, "SynergyRules") or {}) do
+local function rules_of(schema, f)
+  for _, r in ipairs(VRFW.declarations.records(schema, f, "SynergyRules") or {}) do
     if r.equip == RULE_DISTINCT then
       RULE = RULE or {}
       RULE[#RULE + 1] = tostring(f.mod)
@@ -103,20 +103,18 @@ local function read()
   local ok, files = pcall(VRFW.files.declarations, SYNERGY_TYPE)
   for _, f in ipairs((schema and ok and type(files) == "table") and files or {}) do
     local d = f.data or {}
-    if tonumber(d.schema) == nil or tonumber(d.schema) == SYNERGY_SCHEMA then
-      for i, c in ipairs(VRFW.declarations.records(schema, d, "SynergyCategory") or {}) do
-        local x, why = read_category(f.mod, f.file, c, i)
-        if not x then warn(why .. ": left out")
-        elseif x.extends then extensions[#extensions + 1] = x
-        elseif BY_KEY[x.key] then warn(x.where .. ": category " .. x.key .. " is declared twice: the second left out")
-        else
-          x.count = 0
-          BY_KEY[x.key] = x
-          CATS[#CATS + 1] = x
-        end
+    for i, c in ipairs(VRFW.declarations.records(schema, f, "SynergyCategory") or {}) do
+      local x, why = read_category(f.mod, f.file, c, i)
+      if not x then warn(why .. ": left out")
+      elseif x.extends then extensions[#extensions + 1] = x
+      elseif BY_KEY[x.key] then warn(x.where .. ": category " .. x.key .. " is declared twice: the second left out")
+      else
+        x.count = 0
+        BY_KEY[x.key] = x
+        CATS[#CATS + 1] = x
       end
-      rules_of(schema, d, f)
     end
+    rules_of(schema, f)
   end
   table.sort(CATS, function(a, b)
     if a.order ~= b.order then return a.order < b.order end

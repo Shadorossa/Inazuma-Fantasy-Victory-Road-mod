@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # The one always-on detour on the game's bright fade FadeLayerTo (Render.BrightFadeLayer); every framework service that changes a fade adds its native answer here.
 # Pre: the fade's seconds scaled by the PC pacing preset (tables VRFW.PcPacing and VRFW.PcPacing.PlayModes, Features/Transitions/Scripts/pc_pacing.lua).
@@ -47,8 +46,8 @@ when = [
   { value = "state(match.play_mode)", not_in_table = "VRFW.PcPacing.WhitePlayModes" },
 ]
 each = { count = "3", max = 3 }
-value = "if(Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x0C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x1C]:f32, mask(args[2], 0xFFFFFFFF)) * ([args[3]]:f32 == 1) * ([args[3] + 4]:f32 == 1) * ([args[3] + 8]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32 == 1), lookup(VRFW.PcPacing.FadeColour, i), [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32)"
-write = "[args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32"
+value = "if(Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartAlpha]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetAlpha]:f32, mask(args[2], 0xFFFFFFFF)) * ([args[3] + FloatColour.Red]:f32 == 1) * ([args[3] + FloatColour.Green]:f32 == 1) * ([args[3] + FloatColour.Blue]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32 == 1), lookup(VRFW.PcPacing.FadeColour, i), [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32)"
+write = "[args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32"
 
 # Target colour on the same scope: a white target (args[4] = 1, 1, 1) of a fade that starts on the pacing colour or is recoloured takes it.
 [[VRFW.Hook.answer]]
@@ -59,18 +58,18 @@ when = [
   { value = "state(match.play_mode)", not_in_table = "VRFW.PcPacing.WhitePlayModes" },
 ]
 each = { count = "3", max = 3 }
-value = "if(max(PcPacing.IsFadeColour([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 4]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 8]:f32), Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x0C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x1C]:f32, mask(args[2], 0xFFFFFFFF))) * ([args[4]]:f32 == 1) * ([args[4] + 4]:f32 == 1) * ([args[4] + 8]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32 == 1), lookup(VRFW.PcPacing.FadeColour, i), [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32)"
-write = "[args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32"
+value = "if(max(PcPacing.IsFadeColour([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartRed]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartGreen]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartBlue]:f32), Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartAlpha]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetAlpha]:f32, mask(args[2], 0xFFFFFFFF))) * ([args[4] + FloatColour.Red]:f32 == 1) * ([args[4] + FloatColour.Green]:f32 == 1) * ([args[4] + FloatColour.Blue]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetRed + i * 4]:f32 == 1), lookup(VRFW.PcPacing.FadeColour, i), [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetRed + i * 4]:f32)"
+write = "[args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetRed + i * 4]:f32"
 
 # Start colour: a white start (args[3] = 1, 1, 1) of a recoloured fade takes the theme's colour, channel by channel.
 [[VRFW.Hook.answer]]
 phase = "post"
 each = { count = "3", max = 3 }
-value = "if(Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x0C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x1C]:f32, mask(args[2], 0xFFFFFFFF)) * ([args[3]]:f32 == 1) * ([args[3] + 4]:f32 == 1) * ([args[3] + 8]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32 == 1), lookup(Theme.FadeWhite, i), [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32)"
-write = "[args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32"
+value = "if(Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartAlpha]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetAlpha]:f32, mask(args[2], 0xFFFFFFFF)) * ([args[3] + FloatColour.Red]:f32 == 1) * ([args[3] + FloatColour.Green]:f32 == 1) * ([args[3] + FloatColour.Blue]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32 == 1), lookup(Theme.FadeWhite, i), [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32)"
+write = "[args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32"
 
 [[VRFW.Hook.answer]]
 phase = "post"
 each = { count = "3", max = 3 }
-value = "if(max(Theme.IsFadeColour([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 4]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 8]:f32), Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x0C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x1C]:f32, mask(args[2], 0xFFFFFFFF))) * ([args[4]]:f32 == 1) * ([args[4] + 4]:f32 == 1) * ([args[4] + 8]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32 == 1), lookup(Theme.FadeWhite, i), [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32)"
-write = "[args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32"
+value = "if(max(Theme.IsFadeColour([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartRed]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartGreen]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartBlue]:f32), Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.StartAlpha]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetAlpha]:f32, mask(args[2], 0xFFFFFFFF))) * ([args[4] + FloatColour.Red]:f32 == 1) * ([args[4] + FloatColour.Green]:f32 == 1) * ([args[4] + FloatColour.Blue]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetRed + i * 4]:f32 == 1), lookup(Theme.FadeWhite, i), [args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetRed + i * 4]:f32)"
+write = "[args[1] + mask(args[2], 0xFFFFFFFF) * size(BrightFadeLayer) + BrightFadeLayer.TargetRed + i * 4]:f32"

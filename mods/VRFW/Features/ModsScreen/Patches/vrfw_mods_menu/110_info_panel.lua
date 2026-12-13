@@ -107,13 +107,12 @@ function INFO.description(m)
   return s, false, s
 end
 
-function CE.round_box(layer, flat, disc, x, y, w, h, r)
-  Quad(layer, SP(flat), x + r, y, w - 2 * r, h)
-  Quad(layer, SP(flat), x, y + r, r, h - 2 * r)
-  Quad(layer, SP(flat), x + w - r, y + r, r, h - 2 * r)
-  for _, c in ipairs({{x, y}, {x + w - 2 * r, y}, {x, y + h - 2 * r}, {x + w - 2 * r, y + h - 2 * r}}) do
-    Quad(layer, SP(disc), c[1], c[2], 2 * r, 2 * r)
-  end
+-- A box of the screen's atlas colour `colour` (its flat sprite and its four `<colour>_round_*` corners) on layer
+-- `layer`: w x h from (x, y), corners of radius r (VRFW.screen_art.round_box lays the pieces).
+function CE.round_box(layer, colour, x, y, w, h, r)
+  VRFW.screen_art.round_box(x, y, w, h, r, function(q)
+    Quad(layer, SP(q.corner and colour .. "_" .. q.shape or colour), q.cx - q.w / 2, q.cy - q.h / 2, q.w, q.h)
+  end)
 end
 
 -- the navy box of the list (it ends above the button guide), w wide (the whole width when nil)
@@ -123,7 +122,7 @@ function CE.list_box(w)
     Quad("Q0", SP("navy"), G.BOX_X, G.BOX_Y, w, G.BOX_BOTTOM - G.BOX_Y, G.BACKDROP_ALPHA)
     return
   end
-  CE.round_box("Q0", "navy", "disc_navy", G.BOX_X, G.BOX_Y, G.BOX_W, G.BOX_BOTTOM - G.BOX_Y, G.BOX_R)
+  CE.round_box("Q0", "navy", G.BOX_X, G.BOX_Y, G.BOX_W, G.BOX_BOTTOM - G.BOX_Y, G.BOX_R)
 end
 
 -- a mod's icon: its mod.toml `icon`, else its initials in the neutral frame; s = side (36 a row, 96 the panel)
@@ -189,7 +188,7 @@ function CE.panel_frame()
   Quad("Q0", SP("hstripes"), x, y, 64, hh)
   Quad("Q0", SP("hbar_l"), x + 44, y, 40, hh)
   Quad("Q0", SP("hbar"), x + 84, y, 1920 - (x + 84), hh)
-  CE.round_box("Q0", "white", "disc_white", x, G.PANEL_BODY_Y, G.PANEL_W, G.PANEL_BODY_H, G.PANEL_R)
+  CE.round_box("Q0", "white", x, G.PANEL_BODY_Y, G.PANEL_W, G.PANEL_BODY_H, G.PANEL_R)
 end
 
 -- the framework's parts (the names its mod.toml `provides`): a requirement on one is a requirement on the framework

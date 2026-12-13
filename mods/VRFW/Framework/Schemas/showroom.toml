@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Menu.Showroom type, schema 1 (docs/framework/showroom.md): a «collection in rooms»
 # screen a mod declares; the framework pages, filters, sorts and counts its source's entries (CMND_VRFW_SHOWROOM_*).
-schema = 1
 
 [[add]]
 id = "VRFW.Menu.Showroom"
 version = 1
-label = "Showrooms"
-label_es = "Salas de exposición"
-doc = "A collection shown in rooms: one tab per group of the source's entries, rooms of one place per layout place, a detail panel, filters, sorts and claims."
-doc_es = "Una colección expuesta en salas: una pestaña por grupo de las entradas de la fuente, salas de un sitio por sitio del diseño, panel de detalle, filtros, orden y reclamaciones."
+label = {
+  en = "Showrooms",
+  es = "Salas de exposición",
+}
+doc = {
+  en = "A collection shown in rooms: one tab per group of the source's entries, rooms of one place per layout place, a detail panel, filters, sorts and claims.",
+  es = "Una colección expuesta en salas: una pestaña por grupo de las entradas de la fuente, salas de un sitio por sitio del diseño, panel de detalle, filtros, orden y reclamaciones.",
+}
 
 [add.entry.Showroom]
 doc = "one showroom screen: its source command and the places of one room (their count is the room's size: rooms are computed, never declared)"
@@ -17,7 +20,7 @@ source = { type = "string", required = true, doc = "the game Lua command (CMND_�
 sprite_suffix = { type = "string", default = "_sprite", doc = "the naming rule of an entry's pictures: a model id <mod>.<name> (a figure, a base) is drawn as the image <mod>.<name><sprite_suffix>" }
 dark_suffix = { type = "string", default = "_dark", doc = "the picture of a figure not earned yet: its sprite's image id followed by this (a solid black silhouette)" }
 top_bar = { type = "bool", default = true, doc = "the shortcuts of the top bar show at the header's right" }
-title = { type = "string", default = "", doc = "the text key of the screen's title in the header" }
+title = { type = "text", default = "", doc = "the text key of the screen's title in the header" }
 sub = { type = "string", default = "", doc = "the text key of the line after the title" }
 art = { type = "string", default = "", doc = "the screen art screen (VRFW.Menu.ScreenArt) of the room's pictures: wall, floor, wall_pool, floor_pool, light_cone, pedestal_<kind>, door_lit, door_dark, plaque_lit, plaque_dark, focus_frame, claim_badge; a role nobody declares is the screen's own flat art (screen art showroom)" }
 figure_atlas = { type = "string", default = "#/menu/220_img/{sprite}/{sprite}.g4tx", doc = "the atlas of an entry's figure sprite, {sprite} = its sprite name (the colour one: the dark one is in the same atlas)" }
@@ -32,4 +35,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _): CMND_VRFW_SHOWROOM_* load and query the screen under it"
-v1_key = "name"

@@ -1,3 +1,6 @@
+-- vrfw: order = 670
+-- VRFW's scripts of Interface Transitions: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- PC pacing (docs/framework/pc-pacing.md): the option row mod_options.pc_pacing picks a preset of [config.pc_pacing]
 -- (each [config.pc_pacing.<preset>] names the row value that picks it: «PC», «Instant») or, for a value without one,
 -- «Retail» (the game's own timings).

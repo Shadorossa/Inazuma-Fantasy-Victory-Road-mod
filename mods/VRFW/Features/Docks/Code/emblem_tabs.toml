@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Emblem picker tabs of the mods (logic scripts\emblem_tabs.lua, declarations content\emblem_tabs, type emblem_tab).
 
@@ -19,6 +18,12 @@ arguments = ["ptr", "u32", "u8", "ptr"]
 [[VRFW.Command]]
 name = "CMND_VRFW_EMBLEM_TABS"
 handler = "EmblemTabs.List"
+
+# (key, emblem) -> the name text of the series tab's team that wears the emblem and the name text of the series
+# (each 0 = none)
+[[VRFW.Command]]
+name = "CMND_VRFW_EMBLEM_TAB_NAMES"
+handler = "EmblemTabs.Names"
 
 # (key): the tab whose emblems the picker's list keeps from its next rebuild on, "" for no tab -> the tab's emblem count
 [[VRFW.Command]]

@@ -1,6 +1,4 @@
 type = "VRFW.Character"
-schema = 3
-language = "en"
 
 # The shop's white mannequins for the body groups the game has none for (owner 2026-12-09). The game's outfit preview
 # (shop_menu_buy, upvalue t14 of ChangeCharaModels) has a mannequin per body group 0..17, but groups 10..17 (the female
@@ -15,30 +13,32 @@ language = "en"
 
 # body group 14 (body_tallfemale, skeleton c000301): chara 0x64220EFE
 [[add]]
-id = "shop_mannequin_tallfemale"
+id = "Shop_Mannequin_Tallfemale"
 template = "mannequin_friend_female"
-order = 900
-battle = false
-row = "vrfw_mannequin_tallfemale"
+cards = false
 
-[add.new_model]
-id = "vrfw_mannequin_tallfemale_model"  # crc32("mdl_vrfw_mannequin_tallfemale")
-from = "mannequin_friend_tall"  # crc32("mdl_mannequin_friend_tall"): the tall mannequin (body_tall, group 4, skeleton c000301)
+[add.base]
+row = "vrfw_mannequin_tallfemale"
+playable = false
+
+[add.model]
+id = "vrfw_mannequin_tallfemale_model"
+from = "mannequin_friend_tall"
 order = 900
-[add.new_model.cells]
-body = "body_tallfemale"
+body = "tall_female"
 
 # body group 10 (body_smallfemale, skeleton c000201): chara 0xF6AB6496
 [[add]]
-id = "shop_mannequin_smallfemale"
+id = "Shop_Mannequin_Smallfemale"
 template = "mannequin_friend_female"
-order = 901
-battle = false
-row = "vrfw_mannequin_smallfemale"
+cards = false
 
-[add.new_model]
-id = "vrfw_mannequin_smallfemale_model"  # crc32("mdl_vrfw_mannequin_smallfemale")
-from = "mannequin_friend_small"  # crc32("mdl_mannequin_friend_small"): the small mannequin (body_small, group 2, skeleton c000201)
+[add.base]
+row = "vrfw_mannequin_smallfemale"
+playable = false
+
+[add.model]
+id = "vrfw_mannequin_smallfemale_model"
+from = "mannequin_friend_small"
 order = 901
-[add.new_model.cells]
 body = "body_smallfemale"

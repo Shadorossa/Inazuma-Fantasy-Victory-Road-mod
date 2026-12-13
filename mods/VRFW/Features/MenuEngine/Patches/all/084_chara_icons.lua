@@ -52,6 +52,28 @@ if VRFW.chara_icons == nil then
     return I.lang
   end
 
+  --- VRFW.chara_icons.position_icon(position): the game's position badge of a position value (1 GK, 2 FW, 3 MF, 4 DF, as a card's chara info field 11) as { tex, sprite }, or nil. Safe at load.
+  function I.position_icon(position)
+    local t = I.ICON_TYPE[position]
+    if t == nil then
+      return nil
+    end
+    local sprite
+    if type(GetSoccerCharaPositionIconByPosIconType) == "function" then
+      local ok, s = pcall(GetSoccerCharaPositionIconByPosIconType, t)
+      if ok and type(s) == "number" and s ~= 0 then
+        sprite = s
+      end
+    else
+      tell("GetSoccerCharaPositionIconByPosIconType")
+    end
+    sprite = sprite or crc(string.format(I.POSITION_SPRITE, 4 - t))
+    if sprite == nil then
+      return nil
+    end
+    return {tex = string.format(I.POSITION_TEX, lang_dir()), sprite = sprite}
+  end
+
   --- VRFW.chara_icons.position(card): the position icon of a card, or nil. Safe at load.
   function I.position(card)
     if type(card) ~= "number" or card == 0 then
@@ -59,23 +81,7 @@ if VRFW.chara_icons == nil then
     end
     local v = I.positions[card]
     if v == nil then
-      local t = I.ICON_TYPE[info(card, 11)]
-      v = false
-      if t ~= nil then
-        local sprite
-        if type(GetSoccerCharaPositionIconByPosIconType) == "function" then
-          local ok, s = pcall(GetSoccerCharaPositionIconByPosIconType, t)
-          if ok and type(s) == "number" and s ~= 0 then
-            sprite = s
-          end
-        else
-          tell("GetSoccerCharaPositionIconByPosIconType")
-        end
-        sprite = sprite or crc(string.format(I.POSITION_SPRITE, 4 - t))
-        if sprite then
-          v = {tex = string.format(I.POSITION_TEX, lang_dir()), sprite = sprite}
-        end
-      end
+      v = I.position_icon(info(card, 11)) or false
       I.positions[card] = v
     end
     return v or nil

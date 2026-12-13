@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Match.Ai type, schema 1 (Match/Ai/**/*.toml; docs/framework/match-ai.md): [[VRFW.MatchAI]], [[VRFW.MatchAIClass]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Match.Ai"
 version = 1
-label = "Match AI classes"
-label_es = "Clases de IA de partido"
-doc = "A new AI class for matches: a game class plus its member values."
-doc_es = "Una clase de IA nueva para partidos: una clase del juego más los valores de sus miembros."
+label = {
+  en = "Match AI classes",
+  es = "Clases de IA de partido",
+}
+doc = {
+  en = "A new AI class for matches: a game class plus its member values.",
+  es = "Una clase de IA nueva para partidos: una clase del juego más los valores de sus miembros.",
+}
 
 [add.entry.MatchAI]
 Name = { type = "string", required = true, doc = "<ModPrefix>.<Name>" }

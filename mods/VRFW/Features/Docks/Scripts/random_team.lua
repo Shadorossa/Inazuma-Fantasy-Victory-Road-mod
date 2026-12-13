@@ -1,3 +1,4 @@
+-- vrfw: order = 710
 -- Random team service.
 
 RandomTeam = RandomTeam or {}
@@ -15,7 +16,7 @@ local RECORD_STRIDE = 0x50
 local REC_FIRST, REC_COUNT = 0x28, 0x2C
 local STARTER_SLOTS, BENCH_LAST = 11, 18
 -- the random team files, read by their type wherever they sit, and their format version
-local TYPE, SCHEMA = "VRFW.Team.RandomTeam", 1
+local TYPE = "VRFW.Team.RandomTeam"
 
 local info, warn, err = VRFW.logger("random_team")
 
@@ -42,30 +43,19 @@ local function set_field(s, field, v)
   return (pcall(function() s[field] = v end))
 end
 
-local function active_mods()
-  local out = {}
-  local ok, decl = pcall(VRFW.files.declarations, "mod.toml")
-  if ok and type(decl) == "table" then
-    for _, d in ipairs(decl) do
-      if type(d.mod) == "string" then out[d.mod] = true end
-    end
-  end
-  return out
-end
 
 local RULES, POOLS, LOOKS = nil, {}, {}
 local RULE_LIST = {}
 local NEED_COLS = {}      -- chara_param columns the tiers read (name or 0-based number)
-local MODS = {}
 
 local POSITION_WORD = { GK = C.POS_GK, FW = C.POS_FW, MF = C.POS_MF, DF = C.POS_DF }
-local FILTER_KEYS = { Element = true, Position = true, Rarity = true, Series = true, AppearsIn = true, Set = true, Team = true, Cards = true,
-  Characters = true, Mod = true, Gender = true, Columns = true, IfMod = true }
-local STAGE_KEYS = { Stage = true, Stages = true, Level = true, LevelSpread = true, Step = true, RarityWeights = true,
-  Tier = true, Formations = true, MaxSame = true, ElementWeights = true, Theme = true }
-local RULE_KEYS = { Name = true, Pool = true, Look = true, Slots = true, Formations = true, BenchKeeper = true,
-  Unique = true, Version = true, TierColumn = true, MaxSame = true, ElementWeights = true, Theme = true, Level = true,
-  LevelSpread = true, Step = true, RarityWeights = true, Tier = true, Stage = true }
+local FILTER_KEYS = { element = true, position = true, rarity = true, series = true, appears_in = true, set = true, team = true, cards = true,
+  characters = true, mod = true, gender = true, columns = true }
+local STAGE_KEYS = { stage = true, stages = true, level = true, level_spread = true, step = true, rarity_weights = true,
+  tier = true, formations = true, max_same = true, element_weights = true, theme = true }
+local RULE_KEYS = { name = true, pool = true, look = true, slots = true, formations = true, bench_keeper = true,
+  unique = true, version = true, tier_column = true, max_same = true, element_weights = true, theme = true, level = true,
+  level_spread = true, step = true, rarity_weights = true, tier = true, stage = true }
 
 local function unknown_keys(where, t, known)
   for k in pairs(t) do
@@ -90,49 +80,46 @@ local function keys_of(set)
   return a
 end
 
--- a filter row as a framework card-set rule, evaluated by VRFW.character.select; nil when IfMod names an inactive mod.
+-- a filter row as a framework card-set rule, evaluated by VRFW.character.select (a row gated by `if_mod` / `if_not_mod`
+-- reaches it only while its gate holds: VRFW.files.declarations applies the gates)
 local function compile_filter(where, f)
   unknown_keys(where, f, FILTER_KEYS)
-  if type(f.IfMod) == "string" and f.IfMod ~= "" and not MODS[f.IfMod] then
-    info(where .. ": IfMod " .. f.IfMod .. " is not active (row left out)")
-    return nil
-  end
   local out = {}
-  out.element = keys_of(C.number_set(f.Element))
-  out.position = keys_of(C.number_set(f.Position, function(x)
+  out.element = keys_of(C.number_set(f.element))
+  out.position = keys_of(C.number_set(f.position, function(x)
     if type(x) == "number" then return floor(x) end
     if type(x) == "string" then return POSITION_WORD[x:upper()] end
     return nil
   end))
-  out.rarity = keys_of(C.number_set(f.Rarity))
-  out.gender = keys_of(C.number_set(f.Gender))
-  if f.Series ~= nil then out.series = list_of(f.Series) end
-  if f.AppearsIn ~= nil then out.appears_in = list_of(f.AppearsIn) end
-  if f.Set ~= nil then
+  out.rarity = keys_of(C.number_set(f.rarity))
+  out.gender = keys_of(C.number_set(f.gender))
+  if f.series ~= nil then out.series = list_of(f.series) end
+  if f.appears_in ~= nil then out.appears_in = list_of(f.appears_in) end
+  if f.set ~= nil then
     local sets = {}
-    for _, x in ipairs(list_of(f.Set)) do
+    for _, x in ipairs(list_of(f.set)) do
       if type(x) == "string" then sets[#sets + 1] = x end
     end
     out.set = sets
   end
-  out.team = keys_of(C.number_set(f.Team, function(x) return id_of("team", x) end))
-  out.cards = keys_of(C.number_set(f.Cards, function(x) return id_of("chara", x) end))
-  out.characters = keys_of(C.number_set(f.Characters, function(x) return id_of("character", x) end))
-  if f.Mod ~= nil then
+  out.team = keys_of(C.number_set(f.team, function(x) return id_of("team", x) end))
+  out.cards = keys_of(C.number_set(f.cards, function(x) return id_of("chara", x) end))
+  out.characters = keys_of(C.number_set(f.characters, function(x) return id_of("character", x) end))
+  if f.mod ~= nil then
     local m = {}
-    for _, x in ipairs(list_of(f.Mod)) do
+    for _, x in ipairs(list_of(f.mod)) do
       if type(x) == "string" then m[#m + 1] = x end
     end
     out.mod = m
   end
-  if type(f.Columns) == "table" then
+  if type(f.columns) == "table" then
     local cols = {}
-    for col, r in pairs(f.Columns) do
+    for col, r in pairs(f.columns) do
       local rr = C.range(r)
       if rr then
         cols[tostring(col)] = rr
       else
-        warn(where .. ": Columns." .. tostring(col) .. " needs a number or [min, max] (ignored)")
+        warn(where .. ": columns." .. tostring(col) .. " needs a number or [min, max] (ignored)")
       end
     end
     if next(cols) ~= nil then out.columns = cols end
@@ -142,8 +129,8 @@ end
 
 local function theme_of(t)
   if type(t) ~= "table" then return nil end
-  local chance = tonumber(t.Chance) or 0
-  local weight = tonumber(t.Weight) or 4
+  local chance = tonumber(t.chance) or 0
+  local weight = tonumber(t.weight) or 4
   if chance <= 0 then return nil end
   return { chance = math.min(1, chance), weight = math.max(0, weight) }
 end
@@ -151,28 +138,27 @@ end
 -- the strength / mix keys a rule and its stage rows share
 local function strength(src, into)
   into = into or {}
-  if src.Level ~= nil then into.level = C.range(src.Level) end
-  if src.LevelSpread ~= nil then into.spread = math.max(0, floor(tonumber(src.LevelSpread) or 0)) end
-  if src.Step ~= nil then into.step = math.max(0, math.min(4, floor(tonumber(src.Step) or 0))) end
-  if src.RarityWeights ~= nil then into.rarity_w = C.weights(src.RarityWeights) end
-  if src.Tier ~= nil then into.tier = C.range(src.Tier) end
-  if src.Formations ~= nil then
+  if src.level ~= nil then into.level = C.range(src.level) end
+  if src.level_spread ~= nil then into.spread = math.max(0, floor(tonumber(src.level_spread) or 0)) end
+  if src.step ~= nil then into.step = math.max(0, math.min(4, floor(tonumber(src.step) or 0))) end
+  if src.rarity_weights ~= nil then into.rarity_w = C.weights(src.rarity_weights) end
+  if src.tier ~= nil then into.tier = C.range(src.tier) end
+  if src.formations ~= nil then
     into.formations = {}
-    for _, f in ipairs(list_of(src.Formations)) do
+    for _, f in ipairs(list_of(src.formations)) do
       local id = id_of("formation", f)
       if id then into.formations[#into.formations + 1] = id end
     end
   end
-  if src.MaxSame ~= nil then into.max_same = math.max(1, floor(tonumber(src.MaxSame) or 1)) end
-  if src.ElementWeights ~= nil then into.element_w = C.weights(src.ElementWeights) end
-  if src.Theme ~= nil then into.theme = theme_of(src.Theme) end
+  if src.max_same ~= nil then into.max_same = math.max(1, floor(tonumber(src.max_same) or 1)) end
+  if src.element_weights ~= nil then into.element_w = C.weights(src.element_weights) end
+  if src.theme ~= nil then into.theme = theme_of(src.theme) end
   return into
 end
 
 local function load_decls()
   if RULES then return end
   RULES = {}
-  MODS = active_mods()
   local ok, files = pcall(VRFW.files.declarations, TYPE)
   if not ok or type(files) ~= "table" then
     warn("declarations not readable: " .. tostring(files))
@@ -181,24 +167,20 @@ local function load_decls()
   local rules = {}
   for _, f in ipairs(files) do
     local data = type(f.data) == "table" and f.data or {}
-    if tonumber(data.schema) ~= nil and tonumber(data.schema) ~= SCHEMA then
-      warn(string.format("mods/%s/%s: schema %s of %s, expected %d (read anyway)", tostring(f.mod), tostring(f.file),
-        tostring(data.schema), TYPE, SCHEMA))
-    end
     local v = type(data.VRFW) == "table" and data.VRFW or {}
     for i, p in ipairs(type(v.RandomTeamPool) == "table" and v.RandomTeamPool or {}) do
       local where = string.format("mods/%s/%s: [[VRFW.RandomTeamPool]] #%d", f.mod, f.file, i)
-      local key = full(f.mod, p.Name)
+      local key = full(f.mod, p.name)
       if not key then
-        warn(where .. ": Name missing (left out)")
+        warn(where .. ": name missing (left out)")
       else
         local pool = { key = key, include = {}, exclude = {}, where = where }
-        for k, row in ipairs(list_of(p.Include)) do
-          local c = type(row) == "table" and compile_filter(where .. " Include #" .. k, row)
+        for k, row in ipairs(list_of(p.include)) do
+          local c = type(row) == "table" and compile_filter(where .. " include #" .. k, row)
           if c then pool.include[#pool.include + 1] = c end
         end
-        for k, row in ipairs(list_of(p.Exclude)) do
-          local c = type(row) == "table" and compile_filter(where .. " Exclude #" .. k, row)
+        for k, row in ipairs(list_of(p.exclude)) do
+          local c = type(row) == "table" and compile_filter(where .. " exclude #" .. k, row)
           if c then pool.exclude[#pool.exclude + 1] = c end
         end
         if POOLS[key] then warn(where .. ": " .. key .. " declared again (the later one wins)") end
@@ -207,22 +189,19 @@ local function load_decls()
     end
     for i, l in ipairs(type(v.RandomTeamLook) == "table" and v.RandomTeamLook or {}) do
       local where = string.format("mods/%s/%s: [[VRFW.RandomTeamLook]] #%d", f.mod, f.file, i)
-      local key = full(f.mod, l.Name)
+      local key = full(f.mod, l.name)
       if not key then
-        warn(where .. ": Name missing (left out)")
+        warn(where .. ": name missing (left out)")
       else
         local look = { key = key, entries = {} }
-        for k, e in ipairs(list_of(l.Entry)) do
+        local kit = l.kit ~= nil and id_of("kit", l.kit) or nil
+        for k, e in ipairs(list_of(l.entry)) do
           if type(e) == "table" then
-            if type(e.IfMod) == "string" and e.IfMod ~= "" and not MODS[e.IfMod] then
-              -- an entry of a mod that is not active: left out
-            else
-              look.entries[#look.entries + 1] = { n = k, name = e.Text ~= nil and id_of("text", e.Text) or nil,
-                text = type(e.Text) == "string" and e.Text or nil,
-                emblem = e.Emblem ~= nil and id_of("emblem", e.Emblem) or nil,
-                kit = e.Kit ~= nil and id_of("kit", e.Kit) or nil,
-                team = e.Team ~= nil and id_of("team", e.Team) or nil }
-            end
+            look.entries[#look.entries + 1] = { n = k, name = e.text ~= nil and id_of("text", e.text) or nil,
+              text = type(e.text) == "string" and e.text or nil,
+              emblem = e.emblem ~= nil and id_of("emblem", e.emblem) or nil,
+              kit = e.kit ~= nil and id_of("kit", e.kit) or e.team == nil and kit or nil,
+              team = e.team ~= nil and id_of("team", e.team) or nil }
           end
         end
         if #look.entries == 0 then warn(where .. ": no entry (the slot teams keep their own name / emblem / kit)") end
@@ -232,16 +211,16 @@ local function load_decls()
     for i, r in ipairs(type(data.add) == "table" and data.add or {}) do
       local where = string.format("mods/%s/%s: [[add]] #%d", f.mod, f.file, i)
       unknown_keys(where, r, RULE_KEYS)
-      local key = full(f.mod, r.Name)
+      local key = full(f.mod, r.name)
       if not key then
-        warn(where .. ": Name missing (left out)")
+        warn(where .. ": name missing (left out)")
       else
-        local rule = { key = key, crc = crc(key), mod = f.mod, where = where, pool = full(f.mod, r.Pool),
-          look = r.Look ~= nil and full(f.mod, r.Look) or nil, slots = {}, slot_keys = {},
-          bench_keeper = r.BenchKeeper == true, unique = r.Unique == "card" and "card" or "character",
-          version = floor(tonumber(r.Version) or 1), tier_col = r.TierColumn, stages = {} }
+        local rule = { key = key, crc = crc(key), mod = f.mod, where = where, pool = full(f.mod, r.pool),
+          look = r.look ~= nil and full(f.mod, r.look) or nil, slots = {}, slot_keys = {},
+          bench_keeper = r.bench_keeper == true, unique = r.unique == "card" and "card" or "character",
+          version = floor(tonumber(r.version) or 1), tier_col = r.tier_column, stages = {} }
         if rule.tier_col ~= nil then NEED_COLS[rule.tier_col] = true end
-        for _, s in ipairs(list_of(r.Slots)) do
+        for _, s in ipairs(list_of(r.slots)) do
           local id = id_of("team", s)
           if id then
             rule.slots[#rule.slots + 1] = id
@@ -249,16 +228,16 @@ local function load_decls()
           end
         end
         rule.base = strength(r)
-        for k, s in ipairs(list_of(r.Stage)) do
+        for k, s in ipairs(list_of(r.stage)) do
           if type(s) == "table" then
-            unknown_keys(where .. " Stage #" .. k, s, STAGE_KEYS)
+            unknown_keys(where .. " stage #" .. k, s, STAGE_KEYS)
             local st = strength(s)
-            st.range = C.range(s.Stages) or C.range(s.Stage) or { k, k }
+            st.range = C.range(s.stages) or C.range(s.stage) or { k, k }
             rule.stages[#rule.stages + 1] = st
           end
         end
-        if not rule.pool then warn(where .. ": Pool missing") end
-        if #rule.slots == 0 then warn(where .. ": Slots missing (the rule cannot build)") end
+        if not rule.pool then warn(where .. ": pool missing") end
+        if #rule.slots == 0 then warn(where .. ": slots missing (the rule cannot build)") end
         if rules[key] then warn(where .. ": " .. key .. " declared again (the later one wins)") end
         rules[key] = rule
       end

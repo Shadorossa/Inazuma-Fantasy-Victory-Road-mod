@@ -1,3 +1,6 @@
+-- vrfw: order = 110
+-- VRFW's scripts of Characters Stats: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 CharaStats = CharaStats or {}
 
 local E = VRFW.entries
@@ -48,7 +51,7 @@ local function publish_cards()
   local ranks = Stats.agility_ranks()
   local rows, values, count = {}, {}, 0
   for key, p in pairs(Stats.cards()) do
-    rows[#rows + 1] = { key, { growth = p.growth, multiplier = p.multiplier, agility_rank = ranks[key] or 0.5 } }
+    rows[#rows + 1] = { key, { growth = p.growth, agility_rank = ranks[key] or 0.5 } }
     for i = 0, Stats.INDEX.luck do values[#values + 1] = { { key, i }, p.values[i] or 0 } end
     count = count + 1
   end
@@ -106,8 +109,8 @@ local function publish()
   local speed = publish_run_speed(curve)
   set_state("VRFW.chara_stats.past_cap", curve.cap > curve.retail and 1 or 0)
   set_state("VRFW.chara_stats.ready", 1)
-  info(string.format("stat curve %s: %d cards with own stats published in %d ms; level cap %d (game %d, reference %d); run speed %s",
-    tostring(curve.key), count, VRFW.now_ms() - t0, curve.cap, curve.retail, curve.reference,
+  info(string.format("stat curve: %d cards with own stats published in %d ms; level cap %d (game %d, reference %d); run speed %s",
+    count, VRFW.now_ms() - t0, curve.cap, curve.retail, curve.reference,
     speed and string.format("+-%d %%", math.floor(curve.run_speed_band * 100 + 0.5)) or "off"))
   if count == 0 then warn("no card has own stats: every player keeps the game's stats") end
 end

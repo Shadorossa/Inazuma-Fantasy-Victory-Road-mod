@@ -1,3 +1,4 @@
+-- vrfw: order = 423
 -- Team characters (docs/framework/outfits.md §4.5): the saved card of each character of the team set in use, in one
 -- native table. A scene character (the main menu's team banner, a team photo, a menu scene's actors) names only its
 -- character; the card look run time (crates/vrfw/game/scripts/src/scripts/native/card_look.rs `saved_player_of_chara`)

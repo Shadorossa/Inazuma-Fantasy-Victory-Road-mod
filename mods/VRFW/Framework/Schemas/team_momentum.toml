@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema for team momentum gauges (content\team_momentum\*.toml); an unknown key, wrong type or out-of-range value drops that declaration with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Match.TeamMomentum"
 version = 1
-label = "Team momentum"
-label_es = "Impulso de equipo"
-doc = "A team gauge driven by time and match events, with levels and phases."
-doc_es = "Un medidor de equipo movido por el tiempo y los eventos del partido, con niveles y fases."
+label = {
+  en = "Team momentum",
+  es = "Impulso de equipo",
+}
+doc = {
+  en = "A team gauge driven by time and match events, with levels and phases.",
+  es = "Un medidor de equipo movido por el tiempo y los eventos del partido, con niveles y fases.",
+}
 
 [add.entry.TeamMomentum]
 provides = "team_momentum"
@@ -32,7 +35,6 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "the momentum's name; key <mod>.<name> (commands, flags, signals)"
-v1_key = "name"
 
 [add.entry.MomentumGain]
 doc = "an amount added to a team momentum when a rule trigger fires"

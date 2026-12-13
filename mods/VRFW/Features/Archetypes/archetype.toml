@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Team-build archetypes declared by mods (content\archetypes\*.toml, type VRFW.Character.Archetype, schema 1; run time scripts\archetype.lua).
 
@@ -95,8 +94,8 @@ fallback = 0
 
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ value = "[[args[1]] + 4]:u8", in = [1, 3] }, { value = "[[args[1]]]:u32", not = 0xC4DC849A }]
-value = "if(lookup(Archetype.Team, [actor([args[1] + 8]:u32) + 0xD0]:u8) == if([[args[1]] + 4]:u8 == 3, [[args[1]]]:f32, [[args[1]]]:i32), 1, 0)"
+when = [{ value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind]", in = [1, 3] }, { value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]", not = 0xC4DC849A }]
+value = "if(lookup(Archetype.Team, [actor([args[1] + PassiveCallbackArgs.Handle]) + Actor.Team]) == if([[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind] == 3, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:f32, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:i32), 1, 0)"
 
 [[VRFW.Hook]]
 name = "ArchRankAtLeast"
@@ -107,8 +106,8 @@ fallback = 0
 
 [[VRFW.Hook.answer]]
 phase = "pre"
-when = [{ value = "[[args[1]] + 4]:u8", in = [1, 3] }, { value = "[[args[1]]]:u32", not = 0xC4DC849A }]
-value = "if(lookup(Archetype.Rank, [actor([args[1] + 8]:u32) + 0xD0]:u8) >= if([[args[1]] + 4]:u8 == 3, [[args[1]]]:f32, [[args[1]]]:i32), 1, 0)"
+when = [{ value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind]", in = [1, 3] }, { value = "[[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]", not = 0xC4DC849A }]
+value = "if(lookup(Archetype.Rank, [actor([args[1] + PassiveCallbackArgs.Handle]) + Actor.Team]) >= if([[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Kind] == 3, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:f32, [[args[1] + PassiveCallbackArgs.Param] + PassiveParam.Value]:i32), 1, 0)"
 
 # ResolveExecCondition(id): shared resolver, called per condition row at table load.
 [[VRFW.Hook]]
@@ -151,9 +150,9 @@ write = "[args[1]]:u32"
 
 [[VRFW.Hook.answer]]
 table = "*/Passive.OwnSlot"
-key = ["[record(args[2]) + 4]:u32", "args[3]"]
+key = ["[record(args[2]) + CharaData.Card]", "args[3]"]
 when = [
-  { value = "[record(args[2]) + 0x1BC]:u32", equals = 0 },
+  { value = "[record(args[2]) + CharaData.Badge]", equals = 0 },
 ]
 write = "[args[1]]:u32"
 
@@ -174,15 +173,15 @@ table = "*/Passive.AllOpen"
 key = ["slot"]
 when = [
   { value = "owner(args[1])", not = 0 },
-  { value = "[record(owner(args[1])) + 0x1BC]:u32", equals = 0 },
-  { value = "[record(args[1]) + 0xEC + args[2] * 12]:u32", not = 0 },
+  { value = "[record(owner(args[1])) + CharaData.Badge]", equals = 0 },
+  { value = "[record(args[1]) + CharaData.TeamPassives + args[2] * size(TeamPassiveEntry) + TeamPassiveEntry.Id]", not = 0 },
 ]
 
 [[VRFW.Hook.answer]]
 table = "*/Passive.OwnOpen"
-key = ["[record(args[1]) + 4]:u32", "args[2]"]
+key = ["[record(args[1]) + CharaData.Card]", "args[2]"]
 when = [
-  { value = "[record(args[1]) + 0x1BC]:u32", equals = 0 },
+  { value = "[record(args[1]) + CharaData.Badge]", equals = 0 },
 ]
 
 [[VRFW.Hook]]
@@ -256,7 +255,7 @@ returns = "ptr"
 
 [[VRFW.Hook.answer]]
 table = "*/Passive.SignatureSlot"
-key = ["slot", "[record(args[2]) + 4]:u32"]
+key = ["slot", "[record(args[2]) + CharaData.Card]"]
 write = "[args[1]]:u32"
 
 [[VRFW.Hook.answer]]
@@ -276,7 +275,7 @@ returns = "u8"
 
 [[VRFW.Hook.answer]]
 table = "*/Passive.SignatureOpen"
-key = ["slot", "[record([args[1]]:u32) + 4]:u32"]
+key = ["slot", "[record([args[1]]:u32) + CharaData.Card]"]
 
 [[VRFW.Hook.answer]]
 table = "*/Passive.SignatureOnly"

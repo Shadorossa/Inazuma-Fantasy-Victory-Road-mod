@@ -1,3 +1,4 @@
+-- vrfw: order = 421
 -- Keeper swap (docs/framework/keeper-swap.md): a team set whose field players wear the keeper look of its kit and whose
 -- keepers wear the field look. The choice is kept per team set in the save; the card look run time
 -- (crates/vrfw/game/scripts/src/scripts/native/card_look.rs) turns the keeper bit of the match models, the menu models,

@@ -1,12 +1,21 @@
+-- vrfw: budget = 500000, memory_kb = 8192
+-- BasicQOL's scripts of the shop filter (docs/mods/basicqol.md).
+-- Shop filter and technique search, shop side (Features/ShopFilters/shop_filter.toml); fills the game's filter block per tab build.
 -- Shop filter and technique name search, shop side: the hooks of Features/ShopFilters/shop_filter.toml drop the rows of a shop tab
 -- the player's filter (the game's item filter window) or name search rejects; the grafts basicqol_shop_filter and
 -- Features/TechniqueSearch/Patches/shop_menu_buy and Features/ShopFilters/Patches/shop_menu_buy call the commands below.
 local Memory = VRFW.memory
--- CMenuListViewShop: a row's item id, the shop view's shop record, the «new» id list and its length, rows per tab
-local ROW_ITEM = 0x4
-local VIEW_SHOP = 0x2040
-local VIEW_NEW_LIST, NEW_LIST_MAX = 0x2054, 10
-local MAX_TAB_ROWS = 0x140
+-- CMenuListViewShop (game profile): a row's item id, the shop view's shop record, the «new» id list and its length,
+-- rows per tab. A missing name stops the script with its name: every hook below reads them.
+local View, missing = VRFW.game.fields({ row_item = "ShopRow.Item", shop = "Shop.MenuShop", new_list = "Shop.MenuNewItems",
+  new_max = "Shop.MenuNewItemsMax", tab_rows = "Shop.MenuRowsMax" })
+if View == nil then
+  error("game profile field " .. tostring(missing) .. " missing: the shop filter cannot read the shop menu")
+end
+local ROW_ITEM = View.row_item
+local VIEW_SHOP = View.shop
+local VIEW_NEW_LIST, NEW_LIST_MAX = View.new_list, View.new_max
+local MAX_TAB_ROWS = View.tab_rows
 local NO_TAB = 0xFFFFFFFF
 
 local Id = VRFW.ids
@@ -186,8 +195,9 @@ local slot_of_item, inv_of_slot = {}, {}
 -- the raw shop row each seen item was listed by last: { row = address, shop = shop id } (VRFW.shop.row_facts / row_costs read it)
 local row_of_item = {}
 
--- The stock view of the limited rows (rows with a purchase limit, ShopRow.Stock > 0; the others are never hidden):
--- nil = every row, "sold_out" = rows whose limit is reached are hidden, "unbought" = only rows never bought stay.
+-- The stock view of the limited rows (VRFW.shop.row_facts `limit`: the row's purchase limit, or the bag's max_stack for
+-- an item never used up; rows without a limit are never hidden): nil = every row, "sold_out" = rows with nothing left
+-- are hidden, "unbought" = only rows with their whole limit left stay.
 local STOCK_VIEWS = { [0] = false, [1] = "sold_out", [2] = "unbought" }
 local stock_view = nil
 
@@ -196,13 +206,13 @@ local function stock_view_drops(row, shop)
     return false
   end
   local facts = VRFW.shop.row_facts(row, shop)
-  if facts == nil or facts.stock == 0 then
+  if facts == nil or facts.limit == nil then
     return false
   end
   if stock_view == "sold_out" then
     return facts.remaining == 0
   end
-  return facts.bought > 0
+  return facts.remaining < facts.limit
 end
 
 local name_search = nil

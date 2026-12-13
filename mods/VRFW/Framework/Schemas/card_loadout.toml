@@ -1,0 +1,28 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.CardLoadout type, schema 1 (docs/framework/card-loadout.md): the slots a card build
+# has (moves, the Spirit and Mix rows of the skill board, equipment, passives), read by the mods' Lua and the ModManager.
+
+[[add]]
+id = "VRFW.CardLoadout"
+version = 1
+label = {
+  en = "Card loadout",
+  es = "Ranuras de la carta",
+}
+doc = {
+  en = "How many move, equipment and passive slots a card build has, and which skill board slots hold the Spirit and the Mix.",
+  es = "Cuántas ranuras de supertécnica, equipamiento y pasiva tiene una carta, y qué ranuras del tablero llevan el Spirit y el Mix.",
+}
+
+[add.entry.CardLoadout]
+doc = "the slots of every card build; the later mod in load order wins (Framework/Lib/card_loadout.lua, VRFW.card_loadout.get)"
+moves = { type = "int", required = true, min = 1, max = 9, doc = "the move slots of the build (the skill board's move rows 1..moves)" }
+spirit_slot = { type = "int", default = 0, min = 0, max = 9, doc = "the skill board slot that holds the Spirit (0 = none)" }
+mix_slot = { type = "int", default = 0, min = 0, max = 9, doc = "the skill board slot that holds the Mix (0 = none)" }
+equipment = { type = "int", required = true, min = 0, max = 5, doc = "the equipment slots of the build" }
+passives = { type = "int", required = true, min = 0, max = 5, doc = "the passive slots of the build" }
+
+[add.entry.CardLoadout.id]
+type = "name"
+required = true
+doc = "key <mod>.<id> (a-z 0-9 _): names the loadout in the log lines"

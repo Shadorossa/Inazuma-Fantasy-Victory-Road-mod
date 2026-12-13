@@ -1,87 +1,33 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "lukas_schmidt"  # Lukas Schmidt
-
-[edit.moves]
-who00510 = 1  # Bewilder Blast
-whd00630 = 1  # Power Charge
-whd00110 = 26  # Horn Train
-whs00340 = 62  # God Knows
-
-[[edit.cards]]
-id = "c03032850"  # DF/MF · mountain
-rank = 3
-growth = "normal"
-stats = { kick = 236, control = 203, technique = 216, pressure = 232, physical = 250, intelligence = 296, agility = 236, freedom = 11 }
-cells = { rogue_rarity = 1 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c03032850"
+id = "VR.Character.Lukas_Schmidt"
 tags = ["beast"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#D6D8E0", face = "#FFE0B3", iris = "#458BC7", skin = "#FFE0B3" }
 
-[[edit.embed.add]]
-id = "c03032850_freight_train"
-blocks = ["ie3_when_block_won_by_team", "ie3_by_brocken_brigade", "ie3_stack_max3_0s_per_half", "ie3_stat_self_physical_5", "ie3_card_c03032850"]
-icon = "VictoryRoadDeluxe.passive_physical_self_event"
-caps = ["own_total"]
+[edit.param]
+stats = { kick = 236, control = 203, technique = 216, pressure = 232, physical = 250, intelligence = 296, agility = 236, freedom = 11 }
 
-[[edit.embed.VRFW.Character]]
-character = "c03032850"
-passive = "c03032850_freight_train"
+[edit.skills]
+techniques = {
+  "VR.Technique.Bewilder_Blast" = 1,
+  "VR.Technique.Power_Charge" = 1,
+  "VR.Technique.Horn_Train" = 26,
+  "VR.Technique.God_Knows" = 62,
+}
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.By]]
-id = "ie3_by_brocken_brigade"
-trait = "ie3_trait_brocken_brigade"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "ie3_card_c03032850"
-passive = "signature_c03032850"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c03032850"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Freight Train[C]\\nWhen a teammate from [CPASSIVE01]Brocken Brigade[C] wins a block:\\nphysical [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
-description.es = "[CPASSIVE01]Tren de mercancías[C]\\nCuando un aliado de [CPASSIVE01]Brigada Brocken[C] gana un bloqueo:\\nfísico [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
-description.fr = "[CPASSIVE01]Train de marchandises[C]\\nQuand un allié de [CPASSIVE01]Brocken Bogue[C] remporte un blocage :\\nphysique [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
-description.de = "[CPASSIVE01]Güterzug[C]\\nWenn ein Mitspieler von [CPASSIVE01]Brocken Brigade[C] einen Block gewinnt:\\nPhysis [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
-description.it = "[CPASSIVE01]Treno merci[C]\\nQuando un alleato di [CPASSIVE01]Brigata Brocken[C] vince un blocco:\\nforma [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
-description.pt = "[CPASSIVE01]Trem de carga[C]\\nQuando um aliado de [CPASSIVE01]Brigada de Brocken[C] ganha um bloqueio:\\nfísico [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
-description.ja = "[CPASSIVE01]貨物列車[C]\\n[CPASSIVE01]ブロッケンボーグ[C]の味方のブロック成功時：\\nフィジカル[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
-description.zh_hans = "[CPASSIVE01]货运列车[C]\\n[CPASSIVE01]布罗肯堡[C]的队友拦截成功时：体格[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
-description.zh_hant = "[CPASSIVE01]貨運列車[C]\\n[CPASSIVE01]布洛肯要塞[C]的隊友攔截成功時：體格[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c03032850"
-hair = "#D6D8E0"
-face = "#FFE0B3"
-iris = "#458BC7"
-skin = "#FFE0B3"
+[edit.passive]
+name = {
+  en = "Freight Train",
+  es = "Tren de mercancías",
+  fr = "Train de marchandises",
+  de = "Güterzug",
+  it = "Treno merci",
+  pt = "Trem de carga",
+  ja = "貨物列車",
+  zh_hans = "货运列车",
+  zh_hant = "貨運列車",
+}
+effects = { physical = "+5%", on = { event = "VR.Event.Block_Won", by = "brocken_brigade", self = true }, stack = { max = 3, per = "half" } }

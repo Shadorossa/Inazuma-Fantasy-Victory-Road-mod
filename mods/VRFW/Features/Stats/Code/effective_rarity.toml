@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Effective rarity (docs/framework/effective-rarity.md): the rarity the game uses for a card, read from two exported tables
 # (saved rarity -> rarity used): `Chara.StatsRarity` for the base stats, `Chara.EffectiveRarity` for the passives and the
@@ -9,7 +8,7 @@ schema = 2
 # rarity sees the replaced value. A site whose bytes are not the profile's (another build) keeps the game's code.
 
 # GetParamStatus(param row, level, &param id, &status options): the base stats of a card. The options carry the rarity
-# at +0x20 (owned refresh 0xD89E50, match build 0x1634380 and the status command 0xC31430 on v7.2.1), so the stats
+# (StatusOptions.Rarity; owned refresh 0xD89E50, match build 0x1634380 and the status command 0xC31430 on v7.2.1), so the stats
 # rarity holds for every card that asks, the user's and the opponents'.
 [[VRFW.Hook]]
 name = "VRFW.StatusRarity"
@@ -20,8 +19,8 @@ arguments = ["ptr", "u16", "ptr", "ptr"]
 [[VRFW.Hook.answer]]
 phase = "pre"
 table = "*/Chara.StatsRarity"
-key = ["[args[4] + 0x20]:u32"]
-write = "[args[4] + 0x20]:u32"
+key = ["[args[4] + StatusOptions.Rarity]"]
+write = "[args[4] + StatusOptions.Rarity]"
 
 # RarityVersion(&out, &passive id, rarity): a passive's version at a rarity (passive_skill_rarity_table idList).
 [[VRFW.Hook]]

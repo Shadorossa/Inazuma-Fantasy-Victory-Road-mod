@@ -22,23 +22,20 @@ if BasicQOL.passive_session == nil then
   BasicQOL.passive_session = S
   local log = VRFW.logger.new("BasicQOL passive session")
 
-  --- BasicQOL.passive_session.tunable(key): a number of options.toml [config.passives], or nil (logged once) when missing.
+  --- BasicQOL.passive_session.tunable(key): a number of options.toml [config.passives], read once; an error names a missing one.
   function S.tunable(key)
     local value = S.tunables[key]
     if value == nil then
-      value = VRFW.host.command(C.VRFW_CONFIG_GET, "BasicQOL", "passives." .. key)
-      if type(value) ~= "number" then
-        log("options.toml [config.passives] " .. key .. " missing")
-        value = false
-      end
+      value = VRFW.host.config("BasicQOL", "passives." .. key, "number")
       S.tunables[key] = value
     end
-    return value or nil
+    return value
   end
 
   -- Waits until the plate ends the session; false when the plate never took the request.
-  local function wait_for_plate(frames_to_take)
-    local waited = 0
+  local function wait_for_plate(seconds_to_take)
+    local wait = VRFW.key_repeat.wait_seconds(seconds_to_take)
+    wait:start()
     while true do
       coroutine.yield()
       if VRFW.param.has(S.KEY_DONE) then
@@ -46,8 +43,8 @@ if BasicQOL.passive_session == nil then
         return true
       end
       if VRFW.param.has(S.KEY_REQUEST) then
-        waited = waited + 1
-        if waited > frames_to_take then
+        if wait:over() then
+          log("the player plate did not take the editor request within", seconds_to_take, "s: refused")
           VRFW.param.clear(S.KEY_REQUEST)
           VRFW.param.clear(S.KEY_PARENT)
           VRFW.host.command(C.SND_PLAY_SE, S.SOUND_REFUSED)
@@ -75,17 +72,14 @@ if BasicQOL.passive_session == nil then
   --- BasicQOL.passive_session.run(handle, parent, rules): runs an editor session for a player from a menu coroutine; the layer group of rules.hide_menu, when given, is suspended until the plate ends it (once, not per frame). Answers whether the plate took it.
   function S.run(handle, parent, rules)
     local menu, hide, show = screen_hider(rules)
-    local frames_to_take = S.tunable("editor_take_frames")
-    if frames_to_take == nil then
-      return false
-    end
+    local seconds_to_take = S.tunable("editor_take_seconds")
     hide()
     log("open: suspended layer group (0 = none)", menu)
     VRFW.param.clear(S.KEY_DONE)
     VRFW.param.replace(S.KEY_PARENT, parent or 0)
     VRFW.param.replace(S.KEY_REQUEST, handle)
     VRFW.menu_event.emit(S.REQUEST_EVENT)
-    local taken = wait_for_plate(frames_to_take)
+    local taken = wait_for_plate(seconds_to_take)
     coroutine.yield()
     show()
     log("close: resumed layer group (0 = none)", menu, "taken", tostring(taken))

@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+
+# a game card Victory Road Deluxe does not change: its INAROGUE tier
+[[edit]]
+id = "VR.Character.Trevor_Cook@Ares"
+tags = ["speedster", "acrobat"]
+
+[edit.base]
+birthday = { month = 11, day = 1 }
+
+[edit.model]
+colours = { hair = "#7E6E4A", face = "#FDC7A1", iris = "#477895", skin = "#FDC7A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 213, control = 198, technique = 215, pressure = 248, physical = 223, intelligence = 302, agility = 198, freedom = 143 }
+rank = 3
+growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Sparky_Spin" = 13,
+  "VR.Technique.Spinning_Cut" = 20,
+  "VR.Technique.Cyclone" = 30,
+  "VR.Technique.Dash_Storm" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Chain Spark",
+  es = "Chispa en cadena",
+  fr = "Étincelle en chaîne",
+  de = "Kettenfunke",
+  it = "Scintilla a catena",
+  pt = "Faísca em cadeia",
+  ja = "連鎖の火花",
+  zh_hans = "连锁火花",
+  zh_hant = "連鎖火花",
+}
+effects = { move_speed = "+4%", per = "acrobat" }

@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.ItemFilterSection"
 version = 1
-label = "Item filter sections"
-label_es = "Secciones del filtro de objetos"
-doc = "A tab of its own in the filter window of an item list: one checkbox row per fact the mod knows about an item."
-doc_es = "Una pestaña propia en la ventana de filtro de una lista de objetos: una casilla por cada dato que el mod sabe de un objeto."
+label = {
+  en = "Item filter sections",
+  es = "Secciones del filtro de objetos",
+}
+doc = {
+  en = "A tab of its own in the filter window of an item list: one checkbox row per fact the mod knows about an item.",
+  es = "Una pestaña propia en la ventana de filtro de una lista de objetos: una casilla por cada dato que el mod sabe de un objeto.",
+}
 
 [add.entry.ItemFilterSection]
 doc = "a tab after the game's tabs in the filter window of an item list; an item is listed when it passes every section, and it passes a section when no row, every row or one of its ticked rows holds for it"
@@ -24,4 +27,3 @@ rows = { type = "records", required = true, doc = "the rows in order", fields = 
 type = "name"
 required = true
 doc = "the section's name in its mod (a-z 0-9 _)"
-v1_key = "name"

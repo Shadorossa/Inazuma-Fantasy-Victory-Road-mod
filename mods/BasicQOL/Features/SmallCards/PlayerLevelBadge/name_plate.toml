@@ -14,7 +14,6 @@ if_option = "card_level_name"
 # * The plate is the retail level sync plate's quad without its number, stretched by the script to the plate's box; the
 #   name is a text of the save list item on its own layout (a text box wider than any name, centred), measured and
 #   squeezed across by the script, never cut. Replaces BasicQOL's VS «Basic data» name plates (basicqol_card_name).
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "basicqol_player_name_plate"
@@ -28,7 +27,7 @@ set = [
 # the plate's material forms the colour preset basicqol_level_badge_tint, as on the badge
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
-    { block = "CMenuChangeMaterialColor", parameter = "basicqol_level_badge_tint", values = [{ crc = "sync_base01_mat_01" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "basicqol_level_badge_tint", values = ["sync_base01_mat_01"] },
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/20_cmn/cmn01/cmn01_26/cmn01_26.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/20_cmn/cmn01/basicqol_player_name_plate/basicqol_player_name_plate.g4pkm" } } },
 ]
 
@@ -51,7 +50,7 @@ remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/51_save/save01/save01_02/save01_02.g4pkm" }, values = { 1 = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm" } },
     { parameter = "m_drawPriority", match = { 1 = 551 }, values = { 1 = 656 } },
-    { parameter = "_text_list01_on", values = { 1 = { crc = "fs_28_w_cc_2d0_001_nr" } } },
+    { parameter = "_text_list01_on", values = { 1 = "fs_28_w_cc_2d0_001_nr" } },
 ]
 add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/51_save/save01/save01_02/save01_02.g4tx"] }]
 

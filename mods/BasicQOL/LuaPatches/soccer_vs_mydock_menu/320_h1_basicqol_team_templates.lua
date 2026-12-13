@@ -33,7 +33,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     if ok then return r end
     return nil
   end
+  -- A key's level: through VRFW.input_news.down, so a pointer move alone (no key news) asks the game no key again.
   local function In(cmd, ctrl)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or CTRL) == true
+    end
     local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
     return ok and r == true
   end
@@ -401,7 +406,7 @@ do
     if R.want and R.row:show(shown, VRFW.pager.dot_of_page(R.index, R.count, shown), R.ROW_X, R.ROW_Y) then
       R.want = false
     end
-    local l2, r2 = BasicQOL.menu_key.held(R.CMD_L2), BasicQOL.menu_key.held(R.CMD_R2)
+    local l2, r2 = VRFW.input_news.down(R.CMD_L2), VRFW.input_news.down(R.CMD_R2)
     if R.held then
       R.held = l2 or r2
     elseif l2 then
@@ -550,7 +555,7 @@ do
     return nxt(layer, idx, ...)
   end)
 
-  -- frame-calls: while the template rows are on, L2 / R2 (BasicQOL.menu_key) and the pointer (VRFW.pointer) are
+  -- frame-calls: while the template rows are on, L2 / R2 (VRFW.input_news) and the pointer (VRFW.pointer) are
   -- asked of the game only on input news; the page row is drawn only when wanted.
   wrap("Step", function(nxt, ...)
     local r = table.pack(nxt(...))

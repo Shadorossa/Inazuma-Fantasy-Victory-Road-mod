@@ -1,3 +1,5 @@
+-- vrfw: after = "inventory_order.lua"
+-- Goalkeeper second kit: reads uniform and uniform_model_info (about 1900 rows) once.
 -- Goalkeeper second kit (always on): a goalkeeper who did not start the match wears the other keeper kit of his team's
 -- uniform, when the uniform has two different keeper shirts. Hooks: Features/KitPicker/second_keeper_kit.toml and VRFW.MatchLook.
 -- A player the VRFW keeper swap turns (docs/framework/keeper-swap.md) wears his team's own kit variant: the rule follows

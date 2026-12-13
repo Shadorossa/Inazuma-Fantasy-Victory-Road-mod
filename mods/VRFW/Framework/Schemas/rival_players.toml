@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Team.RivalPlayer type, schema 1 (content\rival_players): what each rival player of a match gets.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Team.RivalPlayer"
 version = 1
-label = "Rival players"
-label_es = "Jugadores rivales"
-doc = "Passives, stats and training of the rival players in the matches that fit a rule."
-doc_es = "Pasivas, stats y entrenamiento de los jugadores rivales en los partidos que cumplen una regla."
+label = {
+  en = "Rival players",
+  es = "Jugadores rivales",
+}
+doc = {
+  en = "Passives, stats and training of the rival players in the matches that fit a rule.",
+  es = "Pasivas, stats y entrenamiento de los jugadores rivales en los partidos que cumplen una regla.",
+}
 
 [add.entry.Rule]
 entry_table = "rule"
@@ -18,7 +21,7 @@ difficulties = { type = "strings", doc = "several [MatchDifficulty.<Id>] keys or
 games = { type = "strings", doc = "game keys (soccer_game_config) or ids: only these matches; a rule with games wins over a rule without; left out = every game of the difficulty" }
 play_mode = { type = "int", doc = "the engine's play-mode byte (Game.PlayMode) the match must have; left out = any" }
 side = { type = "string", default = "rival", values = ["rival"], doc = "the side the rule changes" }
-archetypes = { type = "strings", doc = "[[archetype]] names: each player gets the one that suits him (same result every time); it replaces passive_sets and training_stats" }
+archetypes = { type = "strings", doc = "archetypes (`VR.Archetype.Counter`) the file's [[archetype]] records describe: each player gets the one that suits him (same result every time); it replaces passive_sets and training_stats" }
 team_focus = { type = "number", default = 0, doc = "how much a team leans to its most chosen archetype, added x the share of the team that chose it; stat fit is a 0..1 share" }
 keep_special = { type = "bool", default = false, doc = "a player's own special stays in his first slot (a general passive: under slot rules without a general or special slot it is left out)" }
 training_stats = { type = "string", doc = "the [[training_stats]] the training puts the points into where the match's difficulty has the rival key Trained (options.toml [defaults.match_difficulty]; the training mod applies it at the class row's level)" }
@@ -30,7 +33,6 @@ position_passives = { type = "string", doc = "the [[position_passives]] that fil
 type = "name"
 required = true
 doc = "the rule's name (a [[player]] names it)"
-v1_key = "name"
 
 [add.entry.TrainingStats]
 entry_table = "training_stats"
@@ -43,7 +45,6 @@ DF = { type = "strings", doc = "defender stats in order" }
 type = "name"
 required = true
 doc = "the list's name"
-v1_key = "name"
 
 [add.entry.Archetype]
 entry_table = "archetype"
@@ -56,8 +57,7 @@ DF = { type = "table", doc = "the same for a defender" }
 [add.entry.Archetype.id]
 type = "name"
 required = true
-doc = "the archetype's name"
-v1_key = "name"
+doc = "the archetype: `VR.Archetype.Counter`"
 
 [add.entry.PassiveSet]
 entry_table = "passive_set"
@@ -67,7 +67,6 @@ passives = { type = "strings", required = true, ref = "passive", doc = "game pas
 type = "name"
 required = true
 doc = "the set's name"
-v1_key = "name"
 
 [add.entry.PositionPassives]
 entry_table = "position_passives"
@@ -80,7 +79,6 @@ DF = { type = "strings", ref = "passive", doc = "defender passives, best first; 
 type = "name"
 required = true
 doc = "the lists' name"
-v1_key = "name"
 
 [add.entry.Player]
 entry_table = "player"

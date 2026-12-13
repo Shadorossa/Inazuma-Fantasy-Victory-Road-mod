@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Aurelia_Dingle@Ares"
+tags = ["trickster", "rookie"]
+
+[edit.base]
+birthday = { month = 1, day = 21 }
+
+[edit.model]
+colours = { hair = "#886A38", face = "#FDC7A1", iris = "#E5B05A", skin = "#FDC7A1" }
+
+[edit.param]
+stats = { kick = 269, control = 270, technique = 304, pressure = 219, physical = 155, intelligence = 281, agility = 201, freedom = 162 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Sleeping_Dust" = 13,
+  "VR.Technique.Mystifying_Mist" = 20,
+  "VR.Technique.Oglitteration" = 30,
+  "VR.Technique.Chaos_Break" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Beginner's Dribble",
+  es = "Regate de principiante",
+  fr = "Dribble de débutant",
+  de = "Anfänger-Dribbling",
+  it = "Dribbling da principiante",
+  pt = "Drible de principiante",
+  ja = "初心者のドリブル",
+  zh_hans = "新手盘带",
+  zh_hant = "新手盤帶",
+}
+effects = { tension = "+1", on = { event = "VR.Event.Technique_Won", kind = "dribble" }, stack = { max = 3, per = "half" } }

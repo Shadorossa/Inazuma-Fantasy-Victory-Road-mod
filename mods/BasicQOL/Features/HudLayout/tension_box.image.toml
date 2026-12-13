@@ -1,0 +1,25 @@
+type = "VRFW.Image"
+# Match HUD tension box: the translucent black slanted plate behind each team's tension number, left of its kizuna
+# plate (owner 2026-12-10). Cut from the game's kizuna capsule (its plain black 179-alpha middle) and slanted like the
+# kizuna plate (Features/MenuPolish/kizuna_plate: its edges lean 25 px over its 64 plate rows on the 384 x 72 sprite,
+# 12.5 px on the 192 x 36 quad). The box quad is 120 px wide (tension_number.toml), so its 384 px sprite leans
+# 25 * 192 / 120 = 40 px to show the same 12.5 px slant. Set on the number layers' plate quad by tension_number.lua.
+atlas = "#/menu/00_soccer/soccer08/soccer08_04/<LG>/soccer08_04.g4tx"
+
+# The capsule's plain middle (x 160..330, its 64 plate rows 4..67) stretched to the sprite width and slanted, then put
+# back on rows 4..67 of a 384 x 72 sprite (crop past the picture = transparent), as the kizuna plate sits on its sprite.
+[[VRFW.ImageRecipe]]
+id = "tension_box"
+game = "#/menu/00_soccer/soccer08/soccer08_04/soccer08_04.g4tx"
+sprite = "kizuna_base01"
+ops = [
+    { op = "crop", box = [160, 4, 330, 68] },
+    { op = "resize", size = [384, 64] },
+    { op = "slant", lean = 40 },
+    { op = "crop", box = [0, -4, 384, 68] },
+]
+
+[[VRFW.ImageSprite]]
+id = "basicqol_tension_box"
+recipe = "tension_box"
+size = [384, 72]

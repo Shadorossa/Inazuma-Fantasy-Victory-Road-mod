@@ -5,7 +5,6 @@ type = "VRFW.Menu"
 # Every page layer keeps the default flags of its group row: the plate opens and closes it with the rest, and the page
 # script declares it hidden (VRFW.paint.hidden) and shows what it uses. Opened by hand it was outside the plate's close
 # and held the closing plate in State 4 (docs/framework/paint.md §5).
-schema = 2
 
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"
@@ -84,17 +83,17 @@ resources = ["#/menu/102_team/basicqol_career_title/<LG>/basicqol_career_title.g
 object = "soccer11_05_formation_status_base"
 # the career panel, its row bands (timeline line, chip backs) and its milestone icons / today's dot hang from the passive strip
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_atc01" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_panel" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band0" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band1" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band2" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band3" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band4" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_band5" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_band" }, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_icon0" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_icon" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_icon1" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_icon" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_icon2" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_icon" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_icon3" }, { crc = "_atc_passive01" }, { crc = "basicqol_cs_icon" }, 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_atc01", "_atc_passive01", "basicqol_cs_panel", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_band0", "_atc_passive01", "basicqol_cs_band", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_band1", "_atc_passive01", "basicqol_cs_band", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_band2", "_atc_passive01", "basicqol_cs_band", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_band3", "_atc_passive01", "basicqol_cs_band", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_band4", "_atc_passive01", "basicqol_cs_band", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_band5", "_atc_passive01", "basicqol_cs_band", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_icon0", "_atc_passive01", "basicqol_cs_icon", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_icon1", "_atc_passive01", "basicqol_cs_icon", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_icon2", "_atc_passive01", "basicqol_cs_icon", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_icon3", "_atc_passive01", "basicqol_cs_icon", 3] },
 ]
 
 # row bands; the Lua scales / places them
@@ -118,8 +117,8 @@ from = "soccer20_09_team_level_diff_bonus"
 priority = 303
 set = [
     { parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_cell/basicqol_cs_cell.g4pkm" } },
-    { parameter = "_text_bonus01", values = { 1 = { crc = "fs_22_k_cc_2d0_001_nr_sclw" } } },
-    { parameter = "_text_exp01", values = { 1 = { crc = "fs_28_b_cc_2d0_001_sclw" } } },
+    { parameter = "_text_bonus01", values = { 1 = "fs_22_k_cc_2d0_001_nr_sclw" } },
+    { parameter = "_text_exp01", values = { 1 = "fs_28_b_cc_2d0_001_sclw" } },
 ]
 
 [[VRFW.MenuObject]]
@@ -128,8 +127,8 @@ from = "soccer20_09_team_level_diff_bonus"
 priority = 303
 set = [
     { parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_cell/basicqol_cs_cell.g4pkm" } },
-    { parameter = "_text_bonus01", values = { 1 = { crc = "fs_22_k_cc_2d0_001_nr_sclw" } } },
-    { parameter = "_text_exp01", values = { 1 = { crc = "fs_28_b_cc_2d0_001_sclw" } } },
+    { parameter = "_text_bonus01", values = { 1 = "fs_22_k_cc_2d0_001_nr_sclw" } },
+    { parameter = "_text_exp01", values = { 1 = "fs_28_b_cc_2d0_001_sclw" } },
 ]
 
 [[VRFW.MenuObject]]
@@ -138,8 +137,8 @@ from = "soccer20_09_team_level_diff_bonus"
 priority = 303
 set = [
     { parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_text/basicqol_cs_text.g4pkm" } },
-    { parameter = "_text_bonus01", values = { 1 = { crc = "fs_22_k_cc_2d0_001_nr_sclw" } } },
-    { parameter = "_text_exp01", values = { 1 = { crc = "fs_22_b_cc_2d0_001_sclw" } } },
+    { parameter = "_text_bonus01", values = { 1 = "fs_22_k_cc_2d0_001_nr_sclw" } },
+    { parameter = "_text_exp01", values = { 1 = "fs_22_b_cc_2d0_001_sclw" } },
 ]
 
 [[VRFW.MenuObject]]
@@ -148,8 +147,8 @@ from = "soccer20_09_team_level_diff_bonus"
 priority = 303
 set = [
     { parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/soccer11/basicqol_cs_textb/basicqol_cs_textb.g4pkm" } },
-    { parameter = "_text_bonus01", values = { 1 = { crc = "fs_26_k_cc_2d0_001_nr" } } },
-    { parameter = "_text_exp01", values = { 1 = { crc = "fs_26_b_cc_2d0_001_nr" } } },
+    { parameter = "_text_bonus01", values = { 1 = "fs_26_k_cc_2d0_001_nr" } },
+    { parameter = "_text_exp01", values = { 1 = "fs_26_b_cc_2d0_001_nr" } },
 ]
 
 # Layouts: the label and value boxes (x of the left edge, top, width, height) centred on the instance; the level bonus
@@ -233,66 +232,66 @@ set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/00_soccer/socc
 add_block = [{ block = "CMenuAttachLocator", after = "CSetupMeshVisible" }]
 add = [
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/00_soccer/soccer11/soccer11_20/soccer11_20.g4tx"], after = { parameter = "SkeletonAnime" } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c00" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_cellt" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c01" }, { crc = "_atc_cs01" }, { crc = "basicqol_cs_cellt" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c02" }, { crc = "_atc_cs02" }, { crc = "basicqol_cs_cellt" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c03" }, { crc = "_atc_cs03" }, { crc = "basicqol_cs_cellt" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c10" }, { crc = "_atc_cs10" }, { crc = "basicqol_cs_cell" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c11" }, { crc = "_atc_cs11" }, { crc = "basicqol_cs_cell" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c12" }, { crc = "_atc_cs12" }, { crc = "basicqol_cs_cell" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c13" }, { crc = "_atc_cs13" }, { crc = "basicqol_cs_cell" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c20" }, { crc = "_atc_cs20" }, { crc = "basicqol_cs_cell" }, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c21" }, { crc = "_atc_cs21" }, { crc = "basicqol_cs_cell" }, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c22" }, { crc = "_atc_cs22" }, { crc = "basicqol_cs_cell" }, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c23" }, { crc = "_atc_cs23" }, { crc = "basicqol_cs_cell" }, 7] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c30" }, { crc = "_atc_cs30" }, { crc = "basicqol_cs_cell" }, 8] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c31" }, { crc = "_atc_cs31" }, { crc = "basicqol_cs_cell" }, 9] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c32" }, { crc = "_atc_cs32" }, { crc = "basicqol_cs_cell" }, 10] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c33" }, { crc = "_atc_cs33" }, { crc = "basicqol_cs_cell" }, 11] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c40" }, { crc = "_atc_cs40" }, { crc = "basicqol_cs_cell" }, 12] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c41" }, { crc = "_atc_cs41" }, { crc = "basicqol_cs_cell" }, 13] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c42" }, { crc = "_atc_cs42" }, { crc = "basicqol_cs_cell" }, 14] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_c43" }, { crc = "_atc_cs43" }, { crc = "basicqol_cs_cell" }, 15] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t00" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t01" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t02" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t03" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t04" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t05" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t06" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t07" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 7] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t08" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 8] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t09" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 9] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t10" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 10] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t11" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 11] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t12" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 12] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t13" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 13] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t14" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 14] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t15" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 15] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t16" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 16] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t17" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 17] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t18" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 18] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t19" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 19] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t20" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 20] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t21" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 21] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t22" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 22] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t23" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 23] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t24" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 24] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t25" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 25] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t26" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 26] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t27" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 27] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t28" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 28] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t29" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 29] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t30" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 30] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_t31" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_text" }, 31] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb0" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb1" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 1] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb2" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 2] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb3" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 3] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb4" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 4] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb5" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 5] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb6" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 6] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_cs_tb7" }, { crc = "_atc_cs00" }, { crc = "basicqol_cs_textb" }, 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c00", "_atc_cs00", "basicqol_cs_cellt", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c01", "_atc_cs01", "basicqol_cs_cellt", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c02", "_atc_cs02", "basicqol_cs_cellt", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c03", "_atc_cs03", "basicqol_cs_cellt", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c10", "_atc_cs10", "basicqol_cs_cell", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c11", "_atc_cs11", "basicqol_cs_cell", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c12", "_atc_cs12", "basicqol_cs_cell", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c13", "_atc_cs13", "basicqol_cs_cell", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c20", "_atc_cs20", "basicqol_cs_cell", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c21", "_atc_cs21", "basicqol_cs_cell", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c22", "_atc_cs22", "basicqol_cs_cell", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c23", "_atc_cs23", "basicqol_cs_cell", 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c30", "_atc_cs30", "basicqol_cs_cell", 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c31", "_atc_cs31", "basicqol_cs_cell", 9] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c32", "_atc_cs32", "basicqol_cs_cell", 10] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c33", "_atc_cs33", "basicqol_cs_cell", 11] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c40", "_atc_cs40", "basicqol_cs_cell", 12] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c41", "_atc_cs41", "basicqol_cs_cell", 13] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c42", "_atc_cs42", "basicqol_cs_cell", 14] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_c43", "_atc_cs43", "basicqol_cs_cell", 15] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t00", "_atc_cs00", "basicqol_cs_text", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t01", "_atc_cs00", "basicqol_cs_text", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t02", "_atc_cs00", "basicqol_cs_text", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t03", "_atc_cs00", "basicqol_cs_text", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t04", "_atc_cs00", "basicqol_cs_text", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t05", "_atc_cs00", "basicqol_cs_text", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t06", "_atc_cs00", "basicqol_cs_text", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t07", "_atc_cs00", "basicqol_cs_text", 7] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t08", "_atc_cs00", "basicqol_cs_text", 8] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t09", "_atc_cs00", "basicqol_cs_text", 9] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t10", "_atc_cs00", "basicqol_cs_text", 10] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t11", "_atc_cs00", "basicqol_cs_text", 11] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t12", "_atc_cs00", "basicqol_cs_text", 12] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t13", "_atc_cs00", "basicqol_cs_text", 13] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t14", "_atc_cs00", "basicqol_cs_text", 14] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t15", "_atc_cs00", "basicqol_cs_text", 15] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t16", "_atc_cs00", "basicqol_cs_text", 16] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t17", "_atc_cs00", "basicqol_cs_text", 17] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t18", "_atc_cs00", "basicqol_cs_text", 18] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t19", "_atc_cs00", "basicqol_cs_text", 19] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t20", "_atc_cs00", "basicqol_cs_text", 20] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t21", "_atc_cs00", "basicqol_cs_text", 21] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t22", "_atc_cs00", "basicqol_cs_text", 22] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t23", "_atc_cs00", "basicqol_cs_text", 23] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t24", "_atc_cs00", "basicqol_cs_text", 24] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t25", "_atc_cs00", "basicqol_cs_text", 25] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t26", "_atc_cs00", "basicqol_cs_text", 26] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t27", "_atc_cs00", "basicqol_cs_text", 27] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t28", "_atc_cs00", "basicqol_cs_text", 28] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t29", "_atc_cs00", "basicqol_cs_text", 29] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t30", "_atc_cs00", "basicqol_cs_text", 30] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_t31", "_atc_cs00", "basicqol_cs_text", 31] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_tb0", "_atc_cs00", "basicqol_cs_textb", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_tb1", "_atc_cs00", "basicqol_cs_textb", 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_tb2", "_atc_cs00", "basicqol_cs_textb", 2] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_tb3", "_atc_cs00", "basicqol_cs_textb", 3] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_tb4", "_atc_cs00", "basicqol_cs_textb", 4] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_tb5", "_atc_cs00", "basicqol_cs_textb", 5] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_tb6", "_atc_cs00", "basicqol_cs_textb", 6] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cs_tb7", "_atc_cs00", "basicqol_cs_textb", 7] },
 ]
 
 [[VRFW.MenuLayout]]

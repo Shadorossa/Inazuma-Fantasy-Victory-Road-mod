@@ -59,12 +59,6 @@ function Live.in_play(m)
   return st ~= nil and st == Live.states().in_play
 end
 
---- Internal: True when frame `m` is in a duel.
-function Live.is_duel(m)
-  local st = state_of(m)
-  return st ~= nil and Live.states().duel[st] == true
-end
-
 --- Advanced: The seconds of frame `m` while it is live; 0 otherwise.
 function Live.live_time_step(m, set)
   local dt = type(m) == "table" and tonumber(m.dt) or 0

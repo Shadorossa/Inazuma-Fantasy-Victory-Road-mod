@@ -1,16 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.TechniqueLook type, schema 1 (TechniqueLooks/*.toml; docs/framework/technique-look.md):
 # the card look and the level rule of every special move of one move kind, in every menu that draws a move.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.TechniqueLook"
 version = 1
-label = "Technique look"
-label_es = "Aspecto de técnica"
-doc = "The card look of the special moves of one move kind (plate, type icon, power and tension rows) and whether they level up."
-doc_es = "El aspecto de las supertécnicas de un tipo (placa, icono de tipo, poder y tensión) y si suben de nivel."
+label = {
+  en = "Technique look",
+  es = "Aspecto de técnica",
+}
+doc = {
+  en = "The card look of the special moves of one move kind (plate, type icon, power and tension rows) and whether they level up.",
+  es = "El aspecto de las supertécnicas de un tipo (placa, icono de tipo, poder y tensión) y si suben de nivel.",
+}
 
 [add.entry.TechniqueLook]
 doc = "the look of every move of kind `kind`: the move plates (move lists, skill board rows and panel) and the move detail card (team menu, Special Moves shop, skill board) draw it after the game's own fill (Features/Skills/Scripts/technique_look.lua, CMND_VRFW_TECHNIQUE_LOOK)"
@@ -27,4 +30,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<id> (a-z 0-9 _): names the look in the log lines"
-v1_key = "name"

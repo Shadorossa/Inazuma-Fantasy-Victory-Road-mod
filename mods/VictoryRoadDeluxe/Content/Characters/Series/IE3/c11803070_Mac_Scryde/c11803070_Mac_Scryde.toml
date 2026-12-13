@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Mac_Scryde"
+tags = ["trickster", "veteran"]
+
+[edit.model]
+colours = { hair = "#DB9E34", face = "#F1B67C", iris = "", skin = "#F1B67C" }
+
+[edit.param]
+stats = { kick = 242, control = 238, technique = 244, pressure = 200, physical = 189, intelligence = 228, agility = 196, freedom = 140 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Monkey_Turn" = 13,
+  "VR.Technique.Slingshot" = 20,
+  "VR.Technique.Super_Elastico" = 38,
+  "VR.Technique.Butterfly_Trance" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Butterfly Pedigree",
+  es = "Casta de mariposa",
+  fr = "Lignée du papillon",
+  de = "Schmetterlings-Abstammung",
+  it = "Stirpe della farfalla",
+  pt = "Linhagem da borboleta",
+  ja = "蝶の血筋",
+  zh_hans = "蝴蝶血统",
+  zh_hant = "蝴蝶血統",
+}
+effects = { physical = "+2%", if = { score = "losing" }, to = "team" }

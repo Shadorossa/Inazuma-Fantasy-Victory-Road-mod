@@ -1,21 +1,66 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Tormenta oscura: Tormenta de fuego (whs00450) as a wind move with Tornado oscuro's description, own cut-in.
 
 [[add]]
-id = "dark_fire_storm"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs00450"
+id = "Dark_Fire_Storm"
+base = "VR.Technique.Fireball_Storm"
+growth_type = "go"
 manual = true
 element = "wind"
-event = "InazumaFantasy.dark_fire_storm"
+event = "InazumaFantasy.Technique.Dark_Fire_Storm"
 description_text = "0xB29455E7"
-name.es = "Tormenta oscura"
-name.en = "Dark Storm"
-name.fr = "Tempête noire"
-name.de = "Dunkelsturm"
-name.it = "Tempesta Oscura"
-name.pt = "Tempestade Escura"
-name.ja = "ダークストーム"
-name.zh_hans = "暗影风暴"
-name.zh_hant = "暗影風暴"
+name = {
+  en = "Dark Storm",
+  es = "Tormenta oscura",
+  fr = "Tempête noire",
+  de = "Dunkelsturm",
+  it = "Tempesta Oscura",
+  pt = "Tempestade Escura",
+  ja = "ダークストーム",
+  zh_hans = "暗影风暴",
+  zh_hant = "暗影風暴",
+}
+
+# Tormenta oscura: Tormenta de fuego's object, giant and ball aura recoloured to retail Tornado oscuro's colours.
+# the colour of the rings, waves and bars lives in their vertices
+# static colour blocks: retail numbers
+[[add.effect]]
+
+[add.effect.colors]
+Effect_ThresholdGrd_06 = { color = [1.0, 0.913, 0.87] }
+MA_c00_aura_tamaY_02 = { color = [0.007, 0.0, 0.15] }
+_300_kiseki_uzu_center_a1 = { hue = 261.5, saturation = 1.992, value = 1.0 }
+_302_up_body_wave_grd_a1 = { hue = 261.0, saturation = 1.011, value = 1.0 }
+effect = { color = [0.643, 0.565, 0.823], pieces = ["Effect_T1M1Rim_04", "Effect_T1M1Rim_05"] }
+ev60004500_07 = { gradient = [[0.294, 0.0, 0.0, 0.0], [0.358, 0.0, 0.0, 0.0], [0.479, 0.039, 0.043, 0.086], [0.886, 0.416, 0.384, 0.608]] }
+ev60004500_21 = { gradient = [[0.299, 0.231, 0.184, 0.49], [0.34, 0.255, 0.214, 0.498], [0.638, 0.42, 0.42, 0.576], [0.693, 0.451, 0.451, 0.62]] }
+ev60004500_32 = { gradient = [[0.453, 0.071, 0.008, 0.306], [0.608, 0.165, 0.141, 0.58], [0.796, 0.29, 0.298, 0.761], [0.99, 0.424, 0.463, 0.824]] }
+ev60004500_35 = { gradient = [[0.386, 0.0, 0.0, 0.0], [0.395, 0.0, 0.0, 0.0], [0.398, 0.0, 0.0, 0.0], [0.85, 0.333, 0.247, 0.882]] }
+ev60004500_42 = { hue = 240.0, saturation = 0.464, value = 0.941 }
+ev60004500_43 = { hue = 246.9, saturation = 0.877, value = 0.741 }
+ev60004500_44 = { hue = 246.9, saturation = 1.0, value = 0.0 }
+fire = { color = [1.0, 1.0, 1.0], pieces = ["MA_Khand_fire_a1", "MA_up_body_fire_a3", "MA_up_body_fire_a5"] }
+fire_2 = { hue = 236.2, pieces = ["_324_up_body_fire_a2a_01", "_324_up_body_fire_a2a_02", "_324_up_body_fire_a2b_01", "_324_up_body_fire_a2b_02"], saturation = 0.781, value = 0.941 }
+firebar = { hue = 250.1, pieces = ["_325_firebar_a1", "_326_firebar_a2", "_327_firebar_a3", "_328_up_body_wave_t2m1_a3_01", "_328_up_body_wave_t2m1_a3_02"], saturation = 0.806, value = 0.608 }
+firering = { hue = 259.7, pieces = ["_202_body_firering_a3", "_204_body_firering_a4", "_205_body_firering_a5", "_303_kiseki_uzuB_t1m1_b5", "_304_kiseki_uzu_center_a2", "_305_kiseki_uzuA_t1m1_a2"], saturation = 0.627, value = 0.82 }
+inbody = { hue = 261.0, pieces = ["_210_inbody_wave_t2m1_a2", "_210_inbody_wave_t2m1_a3", "_211_inbody_ring_a1", "_212_inbody_ring_a1", "_213_inbody_ring_a1", "_328_up_body_wave_t2m1_a2_01", "_328_up_body_wave_t2m1_a2_02"], saturation = 0.761, value = 1.0 }
+khand = { hue = 261.6, pieces = ["_103_Khand_fire_wave_t2m1_a1", "_103_Khand_fire_wave_t2m1_a2"], saturation = 1.0, value = 1.0 }
+piece = { gradient = [[0.294, 0.0, 0.0, 0.0], [0.299, 0.0, 0.0, 0.0], [0.476, 0.078, 0.078, 0.204], [1.0, 0.91, 0.902, 0.973]], pieces = ["ev60004500_01", "ev60004500_10"] }
+piece_2 = { gradient = [[0.294, 0.0, 0.0, 0.0], [0.299, 0.0, 0.0, 0.0], [0.603, 0.31, 0.133, 0.953], [0.89, 0.827, 0.851, 0.984]], pieces = ["ev60004500_02", "ev60004500_06"] }
+piece_3 = { gradient = [[0.294, 0.027, 0.0, 0.09], [0.312, 0.031, 0.0, 0.114], [0.419, 0.094, 0.004, 0.345], [0.878, 0.443, 0.502, 0.925]], pieces = ["ev60004500_04", "ev60004500_12"] }
+piece_4 = { gradient = [[0.294, 0.0, 0.0, 0.0], [0.299, 0.0, 0.0, 0.0], [0.89, 0.31, 0.204, 0.745]], pieces = ["ev60004500_11", "ev60004500_13", "ev60004500_17", "ev60004500_52"] }
+shoot = { hue = 236.2, pieces = ["_102_Khand_fire_a2", "_306_shoot_obi_a1", "_307_shoot_new_sc_01"], saturation = 0.39, value = 0.941 }
+
+# the giant: no retail part, so the curve of the fire ball; the outline, occlusion and specular maps stay
+[[add.effect]]
+object = "chr/_waza/ev60_01020/ev60_01020.objbin"
+id = "ev60_86101"
+
+[add.effect.colors]
+spm = { gradient = [[0.294, 0.0, 0.0, 0.0], [0.299, 0.0, 0.0, 0.0], [0.603, 0.31, 0.133, 0.953], [0.89, 0.827, 0.851, 0.984]], pieces = ["texture:ev60_01020_10", "ev60_01020_10spm"] }
+
+# the ball aura: the colour of the ball's _540_ball_tamaR_01
+[[add.aura]]
+based_on = "VR.Aura.Ball_Fireball_Storm"
+hue = 257.5
+value = 0.875

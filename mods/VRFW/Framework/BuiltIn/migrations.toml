@@ -1,7 +1,6 @@
 type = "VRFW.Framework.MigrationPolicy"
 # How a migration runner waits for the lock the runners and the save writers share (docs/framework/migrations.md
 # «The runners' lock»). Compiled into the framework: a mod or the player's config.toml cannot change it.
-schema = 1
 
 [migrations]
 # Seconds a runner waits for the lock before it looks at who holds it. A real run of the migrations, a backup set or a

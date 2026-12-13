@@ -1,0 +1,20 @@
+# The combo partner picker's list look (basicqol_cp_core.lua; its rows and scroll bar track: combo_partners.toml).
+# Owner 2026-12-10, approved sketch: a taller list on an opaque plate with a thin scroll bar on the right.
+
+# The opaque plate behind the list (layer basicqol_cp_back): 1080p screen px from the top left (y down), from under the
+# header (its bottom at 67) to over the help line (its text top at 936), as wide as the rows (x 0 to 872) and the
+# scroll bar (x 880 to 890); its colour the VRFW UI palette role `role` (`band`: a strip under white text, as the rows'
+# names are).
+[plate]
+left = 0
+right = 904
+top = 72
+bottom = 924
+role = "band"
+
+# The list frame's scroll bar (_scr_line01 track, _scr_obj01 thumb): `width` px wide, the track `track` px high (the 11
+# rows: 10 x 74 + 48, as combo_partners.toml lays them), the thumb never under `min_thumb` px.
+[scroll]
+width = 10
+track = 788
+min_thumb = 24

@@ -1,0 +1,38 @@
+type = "VRFW.Series"
+# «Community» (section IECommunity, its id). Its tab icons: icon.png and icon_off.png beside this file.
+# Members are the characters whose chara_base team_3 is the series' own belong team (`evt_belong_team_community` names it),
+# never a list of ids; exclusive = true lists them in «All» and their own tab only. A bank tab and a tab on page 2
+# of the player album's «Juego» bar (docs/framework/series.md).
+# InazumaFantasy's again since 2026-12-13 (owner: VictoryRoadDeluxe holds nothing of Inazuma Fantasy or the community).
+# Files name it InazumaFantasy.Series.IECommunity; its row id and type stay pinned (Framework/NumberPins): no save or album change.
+
+# The community players, with the community tab icon (icon.png); one batch of community players is added each month.
+[[add]]
+name = {
+  en = "Community",
+  es = "Comunidad",
+  fr = "Communauté",
+  de = "Gemeinschaft",
+  it = "Comunità",
+  pt = "Comunidade",
+  ja = "コミュニティ",
+  zh_hans = "社区",
+  zh_hant = "社群",
+}
+order = 210
+belong_team = true  # its members come by its own belong team
+exclusive = true
+album_page = 2
+
+# Its free-match tab (tab `community`, page 2): the teams the community sends, each naming it in its own file
+# (`free_match = { tab = "community" }`; a new one is a loose file Content/Teams/IEFantasy/ct_ft_community_<name>_<Team_Name>.toml);
+# classes INAZUMA (6), LETHAL ZONE (7) and LEGENDARY HERO (9).
+[add.free_match]
+template = "VR.Match.Young_Inazuma"
+unlock = "VR.Match.Royal_Academy_Is_Here"
+page = 2
+difficulties = [
+  { difficulty = 6, level = 50 },
+  { difficulty = 7, level = 99 },
+  { difficulty = 9, level = 200 },
+]

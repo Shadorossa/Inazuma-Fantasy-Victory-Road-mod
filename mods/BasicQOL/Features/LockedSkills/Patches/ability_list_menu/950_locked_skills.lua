@@ -1,8 +1,8 @@
--- Locked skills on the VictoryRoadDeluxe skill board's pickers (docs/mods/basicqol.md B10): while the move list
--- (ability_list_menu) picks for the board, it lists every technique of the shown tab, the ones the bag does not hold
--- greyed in the game's order (VRFW.ability_list_locked, docs/framework/ability-list-locked.md). A locked row can be
--- focused and its card read, but not placed: the board's own test (CMND_VICTORYROADDELUXE_BOARD_CAN_PLACE, asked by
--- VictoryRoadDeluxe's pick graft) answers «locked» for it, so the pick greys it and refuses it with the game's sound.
+-- Locked skills on the move list's pickers (docs/mods/basicqol.md B10): while the move list (ability_list_menu) picks a
+-- move for another screen (VRFW.ability_list_pick, docs/framework/ability-list-pick.md: a mod's skill board), it lists
+-- every technique of the shown tab, the ones the bag does not hold greyed in the game's order (VRFW.ability_list_locked,
+-- docs/framework/ability-list-locked.md). A locked row can be focused and its card read, but not placed: this file
+-- refuses it through VRFW.ability_list_pick.refuse, so the picking screen greys it and refuses it with the game's sound.
 -- On while the option row BasicQOL.locked_skills is on and the «Mostrar bloqueadas» row of the filter's «Estado» tab is
 -- ticked (an option row: on by default, VRFW.technique_filter.option). The card of a focused locked row says how to get
 -- it in place of its description («Cómo conseguirla: …»: the picked player's learn level, a shop, Chronicle or Taisen
@@ -16,12 +16,7 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
     OPTION = "BasicQOL.locked_skills",                                 -- the option row (options.toml)
     STATUS_TAB = "BasicQOL.filter_tab_status",                         -- the «Estado» tab of the move filter window
     SHOW_ROW = "show_locked",                                          -- its «Mostrar bloqueadas» option row
-    PICK_SLOT = VRFW.crc32("VictoryRoadDeluxe.board_pick_slot"),       -- the board's pick parameter (board_pick.lua)
-    CAN_PLACE = VRFW.crc32("CMND_VICTORYROADDELUXE_BOARD_CAN_PLACE"),  -- (chara, slot, move) -> ok, reason, limit, explained
-    LIST = VRFW.crc32("team05_03_ability_list"),
     ITEM = VRFW.crc32("team08_02_ability_list_item"),
-    DETAIL = VRFW.crc32("team08_02_ability_list_item"),
-    TAB_BAR = VRFW.crc32("cmn06_20_list_tab_item"),
     ENTER = VRFW.crc32("CMD_ENTER"),
     GUIDE_LOCKED = VRFW.crc32("basicqol_locked_skill"),                -- footer «Bloqueada: no se puede equipar»
     SOURCE = VRFW.commands.BASICQOL_LOCKED_SKILL_SOURCE,               -- (item, move, chara) -> level, shop, chronicle, taisen
@@ -48,10 +43,9 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
 
   local Log = VRFW.logger.new("BasicQOL locked skills")
 
-  -- The list picks for the VictoryRoadDeluxe skill board (its slot parameter, or the pick it started).
-  local function BoardPick()
-    local pick = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe.board_pick or nil
-    return (pick ~= nil and (tonumber(pick.slot) or 0) ~= 0) or VRFW.param.has(K.PICK_SLOT)
+  -- The move list picks for another screen (VRFW.ability_list_pick).
+  local function Picking()
+    return VRFW.ability_list_pick.current() ~= nil
   end
 
   local function Wanted()
@@ -78,8 +72,8 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
     if line ~= nil then
       return line
     end
-    local pick = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe.board_pick or nil
-    local chara = pick ~= nil and tonumber(pick.chara) or 0
+    local pick = VRFW.ability_list_pick.current()
+    local chara = pick ~= nil and pick.chara or 0
     local level, shop, chronicle, taisen = VRFW.host.command(K.SOURCE, item, move, chara)
     local parts = {}
     if (tonumber(level) or 0) > 0 then
@@ -102,29 +96,31 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
     return line
   end
 
-  -- the list rebuilt with the locked rows added or taken out (as the technique search rebuilds it)
+  -- the list rebuilt with the locked rows added or taken out (Features/SkillsMenu/Patches/ability_list_menu/890_ability_list.lua)
   local function Rebuild()
-    funcLuaMenuCommand(VRFW.commands.LIST_REFRESH, K.LIST, true)
-    funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_ROW, K.LIST, 0)
-    funcLuaMenuCommand(VRFW.commands.FOCUS_SET, K.DETAIL, 0, true)
-    local tab = funcLuaMenuCommand(VRFW.commands.FOCUS_INDEX, K.TAB_BAR)
-    funcLuaMenuCommand(VRFW.commands.FOCUS_SET, K.TAB_BAR, tab, true)
-    if type(OnChangeFocus) == "function" then
-      OnChangeFocus(K.TAB_BAR, tab)
-    end
+    BasicQOL.ability_list.rebuild()
   end
 
   local function on(point, fn, create)
     VRFW.host.on(STEM, point, { id = ID .. point, phase = "around", create = create == true, fn = fn })
   end
 
-  -- the flag is set before the game's OnInit builds the list
-  on("OnInit", function(nxt, ...)
-    local want = BoardPick() and Wanted()
-    Set(want)
-    if want then
-      Log("board pick: locked rows on")
+  local Refuse -- the refusal of a locked row (below)
+
+  -- The locked rows follow the pick: set before the game's OnInit builds the list, whichever mod's OnInit wrapper runs
+  -- first (the picking mod starts its pick in its own; a pick already running is heard at once).
+  local function Follow(pick)
+    local want = pick ~= nil and Wanted()
+    if want ~= L.on then
+      Set(want)
+      Log("pick", pick and pick.owner or "ended", ": locked rows", want and "on" or "off")
     end
+  end
+
+  on("OnInit", function(nxt, ...)
+    Set(false)
+    VRFW.ability_list_pick.refuse("BasicQOL.locked_skills", Refuse)
+    VRFW.ability_list_pick.on_change("BasicQOL.locked_skills", Follow)
     return nxt(...)
   end)
 
@@ -132,7 +128,7 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
   -- the list's filter); a change rebuilds the list once.
   on("OnAfterReceiveFilterParam", function(nxt, ...)
     local r = table.pack(nxt(...))
-    if BoardPick() then
+    if Picking() then
       local want = Wanted()
       if want ~= L.on then
         Set(want)
@@ -188,13 +184,14 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
     end
   end, true)
 
-  -- The board's placement test refuses a locked row: the pick greys it and its Accept plays the refusal sound.
-  VRFW.host.hook_command(K.CAN_PLACE, function(nxt, id, chara, slot, move, ...)
+  -- A locked row is refused in the pick (VRFW.ability_list_pick): the picking screen greys it and its Accept plays the
+  -- refusal sound. Registered in a handler (the library is lazy: no read at load).
+  Refuse = function(move)
     if L.on and L.moves[VRFW.ids.unsigned(tonumber(move) or 0)] ~= nil then
-      return false, K.REASON, 0, false
+      return K.REASON
     end
-    return nxt(id, chara, slot, move, ...)
-  end, "BasicQOL.locked_skills")
+    return nil
+  end
 
   -- The card of a focused locked row: its description says how to get it (every page the game's card writes it on;
   -- only the game's cards, K.CARDS: the level row under the card writes its level logos on the same node).

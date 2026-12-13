@@ -38,9 +38,8 @@ if VRFW.key_repeat == nil then
       return twins
     end
     twins = {}
-    local get = VRFW.commands.VRFW_CONFIG_GET
-    local repeating = { VRFW.host.command(get, "VRFW", "key_repeat.repeating_inputs") }
-    local held = { VRFW.host.command(get, "VRFW", "key_repeat.held_inputs") }
+    local repeating = { VRFW.host.config("VRFW", "key_repeat.repeating_inputs", "string") }
+    local held = { VRFW.host.config("VRFW", "key_repeat.held_inputs", "string") }
     for i, name in ipairs(repeating) do
       if type(name) == "string" and type(held[i]) == "string" then
         twins[VRFW.crc32(name)] = VRFW.crc32(held[i])
@@ -112,6 +111,16 @@ if VRFW.key_repeat == nil then
   --- not over until start() and then that time of the framework clock.
   function VRFW.key_repeat.wait(frames)
     return setmetatable({ ms = VRFW.key_repeat.frames_ms(frames), deadline = nil, done = false }, Wait)
+  end
+
+  --- Advanced: A wait of `seconds` real seconds (the most a menu waits for something the game does, such as a menu that
+  --- should open or close), not started; `.seconds` holds its length. An error when `seconds` is not a number from 0 (a
+  --- missing setting).
+  function VRFW.key_repeat.wait_seconds(seconds)
+    if type(seconds) ~= "number" or seconds < 0 then
+      error("VRFW.key_repeat.wait_seconds: seconds must be a number from 0, got " .. tostring(seconds), 2)
+    end
+    return setmetatable({ ms = math.floor(seconds * 1000 + 0.5), seconds = seconds, deadline = nil, done = false }, Wait)
   end
 
   --- Advanced: Starts the wait (a second call keeps the first start).

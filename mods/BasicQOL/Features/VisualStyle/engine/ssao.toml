@@ -6,7 +6,6 @@ if_option = "ssao"
 # radius 0.15, up to 40 m). NOT proven by code: no consumer of either switch was found by static RE, only the cut-in
 # cameras turn SSAO on (changeCameraPostEffectSSAO 1) and the DX11 SSAO programs ship. The option preset's SSAO block
 # is left alone: nothing reads it at run time (docs/mods/basicqol.md «Graphics»).
-schema = 1
 
 [edit."posteffect/posteffect_data".CPostEffectGlobalParam]
 isSSAO = 1

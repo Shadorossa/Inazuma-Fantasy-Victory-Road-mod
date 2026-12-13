@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Emperio_N_Guinn"
+tags = ["wall", "rebel"]
+
+[edit.model]
+colours = { hair = "#303030", face = "#FDC0A1", iris = "#3C3F6C", skin = "#FDC0A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 186, control = 188, technique = 185, pressure = 247, physical = 236, intelligence = 275, agility = 209, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Killer_Slide" = 13,
+  "VR.Technique.Foul_Offence" = 20,
+  "VR.Technique.Cyclone" = 30,
+  "VR.Technique.Ozone_Flayer" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Ozone Curtain",
+  es = "Cortina de ozono",
+  fr = "Rideau d'ozone",
+  de = "Ozonvorhang",
+  it = "Cortina di ozono",
+  pt = "Cortina de ozono",
+  ja = "オゾンのカーテン",
+  zh_hans = "臭氧帷幕",
+  zh_hant = "臭氧帷幕",
+}
+effects = { block_power = "+8%", if = { score = "winning" } }

@@ -1,61 +1,63 @@
 type = "VRFW.Option"
-# Mod options row: the special-goal scene of the Goal Smash moves (each move's Techniques/Hissatsu/<Section>/<move>/goal_smash.toml); off plays the normal goal.
-schema = 2
+# Mod options row: the special-goal scene of the Goal Smash moves (each move's Content/Techniques/Hissatsu/<Section>/<move>/goal_smash.toml); off plays the normal goal.
 
 [[add]]
 id = "goal_scene"
 category_key = "mod_options.category_camera"
 visual = true
-kind = "toggle"
 label = "goal_scene"
-help.en = "On: goals scored with this mod's moves show their special goal scene. Off: they show the normal goal scene."
-help.es = "Activado: los goles con técnicas de este mod muestran su cinemática de gol especial. Desactivado: muestran el gol normal."
-help.fr = "Activé : les buts marqués avec les techniques de ce mod montrent leur scène de but spéciale. Désactivé : ils montrent le but normal."
-help.de = "An: Tore mit Techniken dieses Mods zeigen ihre Spezial-Torszene. Aus: Sie zeigen die normale Torszene."
-help.it = "Attivato: i gol con le tecniche di questa mod mostrano la scena del gol speciale. Disattivato: mostrano il gol normale."
-help.pt = "Ativado: os gols com técnicas deste mod mostram a sua cena de gol especial. Desativado: mostram o gol normal."
-help.ja = "オン：このMODの必殺技でのゴールは特殊ゴール演出になります。オフ：通常のゴール演出になります。"
-help.zh_hans = "开：用本模组必杀技的进球显示特殊进球演出。关：显示普通进球演出。"
-help.zh_hant = "開：用本模組必殺技的進球顯示特殊進球演出。關：顯示普通進球演出。"
+help = {
+  en = "On: goals scored with this mod's moves show their special goal scene. Off: they show the normal goal scene.",
+  es = "Activado: los goles con técnicas de este mod muestran su cinemática de gol especial. Desactivado: muestran el gol normal.",
+  fr = "Activé : les buts marqués avec les techniques de ce mod montrent leur scène de but spéciale. Désactivé : ils montrent le but normal.",
+  de = "An: Tore mit Techniken dieses Mods zeigen ihre Spezial-Torszene. Aus: Sie zeigen die normale Torszene.",
+  it = "Attivato: i gol con le tecniche di questa mod mostrano la scena del gol speciale. Disattivato: mostrano il gol normale.",
+  pt = "Ativado: os gols com técnicas deste mod mostram a sua cena de gol especial. Desativado: mostram o gol normal.",
+  ja = "オン：このMODの必殺技でのゴールは特殊ゴール演出になります。オフ：通常のゴール演出になります。",
+  zh_hans = "开：用本模组必杀技的进球显示特殊进球演出。关：显示普通进球演出。",
+  zh_hant = "開：用本模組必殺技的進球顯示特殊進球演出。關：顯示普通進球演出。",
+}
 default = true
 order = 300
-# Mod options row: every Strikers banner (each move's Techniques/Hissatsu/<Section>/<move>/Telops/ lists, `switch = "strikers_telops"`).
+# Mod options row: every Strikers banner (each move's Content/Techniques/Hissatsu/<Section>/<move>/Telops/ lists, `switch = "strikers_telops"`).
 # They show in the language of «Rótulos personalizados» like every telop; a live switch: a change applies from the next telop, no restart.
 [[add]]
 id = "strikers_telops"
 category_key = "mod_options.category_banners"
 visual = true
-kind = "toggle"
 label = "strikers_telops"
-help.en = "On: special moves and keshin show the Strikers banner in the language of «Custom technique banners». Off: the game's banner."
-help.es = "Activado: las supertécnicas y los espíritus guerreros muestran el rótulo de Strikers en el idioma de «Rótulos personalizados». Desactivado: el rótulo del juego."
-help.fr = "Activé : les techniques spéciales et les keshin montrent la bannière de Strikers dans la langue de « Bannières personnalisées ». Désactivé : la bannière du jeu."
-help.de = "An: Spezialtechniken und Keshin zeigen das Banner aus Strikers in der Sprache von „Eigene Technik-Banner“. Aus: das Banner des Spiels."
-help.it = "Attivato: tecniche speciali e keshin mostrano il banner di Strikers nella lingua di «Titoli tecniche personalizzati». Disattivato: il banner del gioco."
-help.pt = "Ativado: as técnicas especiais e os keshin mostram o letreiro de Strikers na língua de «Letreiros personalizados». Desativado: o letreiro do jogo."
-help.ja = "オン：必殺技と化身にストライカーズのテロップを「カスタム必殺技テロップ」の言語で表示します。オフ：ゲームのテロップ。"
-help.zh_hans = "开：必杀技和化身显示 Strikers 的字幕，语言为「自定义必杀技字幕」所选。关：游戏原有字幕。"
-help.zh_hant = "開：必殺技和化身顯示 Strikers 的字幕，語言為「自訂必殺技字幕」所選。關：遊戲原有字幕。"
+help = {
+  en = "On: special moves and keshin show the Strikers banner in the language of «Custom technique banners». Off: the game's banner.",
+  es = "Activado: las supertécnicas y los espíritus guerreros muestran el rótulo de Strikers en el idioma de «Rótulos personalizados». Desactivado: el rótulo del juego.",
+  fr = "Activé : les techniques spéciales et les keshin montrent la bannière de Strikers dans la langue de « Bannières personnalisées ». Désactivé : la bannière du jeu.",
+  de = "An: Spezialtechniken und Keshin zeigen das Banner aus Strikers in der Sprache von „Eigene Technik-Banner“. Aus: das Banner des Spiels.",
+  it = "Attivato: tecniche speciali e keshin mostrano il banner di Strikers nella lingua di «Titoli tecniche personalizzati». Disattivato: il banner del gioco.",
+  pt = "Ativado: as técnicas especiais e os keshin mostram o letreiro de Strikers na língua de «Letreiros personalizados». Desativado: o letreiro do jogo.",
+  ja = "オン：必殺技と化身にストライカーズのテロップを「カスタム必殺技テロップ」の言語で表示します。オフ：ゲームのテロップ。",
+  zh_hans = "开：必杀技和化身显示 Strikers 的字幕，语言为「自定义必杀技字幕」所选。关：游戏原有字幕。",
+  zh_hant = "開：必殺技和化身顯示 Strikers 的字幕，語言為「自訂必殺技字幕」所選。關：遊戲原有字幕。",
+}
 default = true
 live_switch = true
 order = 301
-# Mod options row: the touchline shot camera (Match/Cameras/shot_view.toml, `switch = "shot_camera"`): a live switch, asked
+# Mod options row: the touchline shot camera (Features/Cameras/shot_view.toml, `switch = "shot_camera"`): a live switch, asked
 # when a shot would start the side view, so a change applies from the next shot. Visual: each PC keeps its own camera online.
 [[add]]
 id = "shot_camera"
 category_key = "mod_options.category_camera"
 visual = true
-kind = "toggle"
 label = "shot_camera"
-help.en = "On: your team's shots at goal switch to the Strikers touchline camera. Off: the camera stays as you set it."
-help.es = "Activado: los tiros a puerta de tu equipo cambian a la cámara de banda de Strikers. Desactivado: la cámara se queda como la tengas."
-help.fr = "Activé : les tirs au but de ton équipe passent à la caméra de bord de terrain de Strikers. Désactivé : la caméra reste comme tu l'as réglée."
-help.de = "An: Torschüsse deines Teams wechseln zur Seitenlinien-Kamera von Strikers. Aus: Die Kamera bleibt, wie du sie eingestellt hast."
-help.it = "Attivato: i tiri in porta della tua squadra passano alla telecamera a bordo campo di Strikers. Disattivato: la telecamera resta come l'hai impostata."
-help.pt = "Ativado: os chutes a gol do seu time mudam para a câmera de linha lateral de Strikers. Desativado: a câmera fica como você a deixou."
-help.ja = "オン：自チームのシュート時にストライカーズのサイドラインカメラに切り替わります。オフ：設定したカメラのままです。"
-help.zh_hans = "开：本队射门时切换到 Strikers 的边线镜头。关：镜头保持你的设置。"
-help.zh_hant = "開：本隊射門時切換到 Strikers 的邊線鏡頭。關：鏡頭保持你的設定。"
+help = {
+  en = "On: your team's shots at goal switch to the Strikers touchline camera. Off: the camera stays as you set it.",
+  es = "Activado: los tiros a puerta de tu equipo cambian a la cámara de banda de Strikers. Desactivado: la cámara se queda como la tengas.",
+  fr = "Activé : les tirs au but de ton équipe passent à la caméra de bord de terrain de Strikers. Désactivé : la caméra reste comme tu l'as réglée.",
+  de = "An: Torschüsse deines Teams wechseln zur Seitenlinien-Kamera von Strikers. Aus: Die Kamera bleibt, wie du sie eingestellt hast.",
+  it = "Attivato: i tiri in porta della tua squadra passano alla telecamera a bordo campo di Strikers. Disattivato: la telecamera resta come l'hai impostata.",
+  pt = "Ativado: os chutes a gol do seu time mudam para a câmera de linha lateral de Strikers. Desativado: a câmera fica como você a deixou.",
+  ja = "オン：自チームのシュート時にストライカーズのサイドラインカメラに切り替わります。オフ：設定したカメラのままです。",
+  zh_hans = "开：本队射门时切换到 Strikers 的边线镜头。关：镜头保持你的设置。",
+  zh_hant = "開：本隊射門時切換到 Strikers 的邊線鏡頭。關：鏡頭保持你的設定。",
+}
 default = true
 live_switch = true
 order = 302
@@ -78,3 +80,16 @@ grade = { distance = 100, scale = 0.8, flat_below = 4, end_band = 0.12, after_en
 animation = "pieces"
 squeeze = false
 grade = { distance = 100, scale = 0.8, flat_below = 4, end_band = 0.12, after_entry = true, side = "after" }
+
+# The banners read by their picture's name in the Telops folders (docs/framework/folder-files.md): the option row of
+# them all, and the layout and pieces file of each language.
+[defaults.telops]
+switch = "strikers_telops"
+
+[defaults.telops.es]
+layout = "strikers_es"
+pieces = ":Content/Techniques/Hissatsu/shared.toml"
+
+[defaults.telops.ja]
+layout = "strikers_ja"
+pieces = "pieces.toml"

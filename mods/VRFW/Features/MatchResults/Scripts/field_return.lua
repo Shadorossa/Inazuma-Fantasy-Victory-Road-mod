@@ -1,3 +1,6 @@
+-- vrfw: order = 250
+-- VRFW's scripts of Match Results: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 
 FieldReturn = FieldReturn or {}
 

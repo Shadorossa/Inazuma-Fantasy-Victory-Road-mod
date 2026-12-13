@@ -1,17 +1,20 @@
 # StrikersXtreme (formerly InazumaStrikers): shot camera, shot auras, Goal Smash and the Strikers 2013 banners; data only.
 id = "StrikersXtreme"
 name = "Strikers Xtreme"
-version = "0.4.4"
-vrfw = "0.4.0"
-description.en = "Strikers ported to Victory Road. Strikers titles by @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
-description.es = "Port de Strikers a Victory Road. Títulos de Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
-description.fr = "Portage de Strikers sur Victory Road. Titres Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
-description.de = "Strikers-Port für Victory Road. Strikers-Titel von @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
-description.it = "Port di Strikers su Victory Road. Titoli Strikers di @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
-description.pt = "Port de Strikers para Victory Road. Títulos Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo."
-description.ja = "ストライカーズを Victory Road に移植。ストライカーズのタイトル：@IEGOStrikersESP、@ShinAngelico、@adridebolsillo。"
-description.zh_hans = "将强袭者移植到 Victory Road。强袭者标题由 @IEGOStrikersESP、@ShinAngelico、@adridebolsillo 制作。"
-description.zh_hant = "將強襲者移植到 Victory Road。強襲者標題由 @IEGOStrikersESP、@ShinAngelico、@adridebolsillo 製作。"
+version = "0.4.6"
+vrfw = "0.4.6"
+format = 1
+description = {
+  en = "Strikers ported to Victory Road. Strikers titles by @IEGOStrikersESP, @ShinAngelico, @adridebolsillo.",
+  es = "Port de Strikers a Victory Road. Títulos de Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo.",
+  fr = "Portage de Strikers sur Victory Road. Titres Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo.",
+  de = "Strikers-Port für Victory Road. Strikers-Titel von @IEGOStrikersESP, @ShinAngelico, @adridebolsillo.",
+  it = "Port di Strikers su Victory Road. Titoli Strikers di @IEGOStrikersESP, @ShinAngelico, @adridebolsillo.",
+  pt = "Port de Strikers para Victory Road. Títulos Strikers de @IEGOStrikersESP, @ShinAngelico, @adridebolsillo.",
+  ja = "ストライカーズを Victory Road に移植。ストライカーズのタイトル：@IEGOStrikersESP、@ShinAngelico、@adridebolsillo。",
+  zh_hans = "将强袭者移植到 Victory Road。强袭者标题由 @IEGOStrikersESP、@ShinAngelico、@adridebolsillo 制作。",
+  zh_hant = "將強襲者移植到 Victory Road。強襲者標題由 @IEGOStrikersESP、@ShinAngelico、@adridebolsillo 製作。",
+}
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_tutorialmovie01"
 author = "Fantasy Team, adridebolsillo, angelico, toniorz01, zlimy__"
 author_steam = "76561199013321372"
@@ -29,68 +32,12 @@ voices = ["en-gb", "it", "es"]
 [dependencies]
 VRFW = ">=0.4.0"
 
-# Techniques/Hissatsu/IEAres/celestial_saw_cuts_Celestial_Saw2.toml (`if_mod = "InazumaFantasy"`) edits a move of Inazuma
+# Content/Techniques/Hissatsu/IEAres/celestial_saw_cuts_Celestial_Saw2.toml (`if_mod = "InazumaFantasy"`) edits a move of Inazuma
 # Fantasy: it loads after that mod when both are enabled.
 [dependencies.InazumaFantasy]
 optional = true
 
-# Its files with `if_mod = "VictoryRoadDeluxe"` (Techniques/Hissatsu/IESD/<move>/Telops, Techniques/Hissatsu/IE/fire_tornado_x_Fire_Tornado_X.toml)
+# Its files with `if_mod = "VictoryRoadDeluxe"` (Content/Techniques/Hissatsu/IESD/<move>/Telops, Content/Techniques/Hissatsu/IE/fire_tornado_x_Fire_Tornado_X.toml)
 # give moves of Victory Road Deluxe their Japanese banners and a shot flight: it loads after that mod when both are enabled.
 [dependencies.VictoryRoadDeluxe]
 optional = true
-
-[text]
-goal_scene.en = "Special goal scene"
-goal_scene.es = "Cinemática de gol especial"
-goal_scene.fr = "Scène de but spéciale"
-goal_scene.de = "Spezial-Torszene"
-goal_scene.it = "Scena del gol speciale"
-goal_scene.pt = "Cena de gol especial"
-goal_scene.ja = "特殊ゴール演出"
-goal_scene.zh_hans = "特殊进球演出"
-goal_scene.zh_hant = "特殊進球演出"
-strikers_telops.en = "Strikers banners"
-strikers_telops.es = "Rótulos de Strikers"
-strikers_telops.fr = "Bannières Strikers"
-strikers_telops.de = "Strikers-Banner"
-strikers_telops.it = "Banner di Strikers"
-strikers_telops.pt = "Letreiros de Strikers"
-strikers_telops.ja = "ストライカーズのテロップ"
-strikers_telops.zh_hans = "Strikers 字幕"
-strikers_telops.zh_hant = "Strikers 字幕"
-shot_camera.en = "Shot camera"
-shot_camera.es = "Cámara de tiro"
-shot_camera.fr = "Caméra de tir"
-shot_camera.de = "Schusskamera"
-shot_camera.it = "Telecamera del tiro"
-shot_camera.pt = "Câmera de chute"
-shot_camera.ja = "シュートカメラ"
-shot_camera.zh_hans = "射门镜头"
-shot_camera.zh_hant = "射門鏡頭"
-voice_strikers_en.en = "English (Inazuma Eleven Strikers)"
-voice_strikers_en.es = "Inglés (Inazuma Eleven Strikers)"
-voice_strikers_en.fr = "Anglais (Inazuma Eleven Strikers)"
-voice_strikers_en.de = "Englisch (Inazuma Eleven Strikers)"
-voice_strikers_en.it = "Inglese (Inazuma Eleven Strikers)"
-voice_strikers_en.pt = "Inglês (Inazuma Eleven Strikers)"
-voice_strikers_en.ja = "英語（イナズマイレブン ストライカーズ）"
-voice_strikers_en.zh_hans = "英语（闪电十一人 强袭者）"
-voice_strikers_en.zh_hant = "英語（閃電十一人 強襲者）"
-voice_strikers_it.en = "Italian (Inazuma Eleven Strikers)"
-voice_strikers_it.es = "Italiano (Inazuma Eleven Strikers)"
-voice_strikers_it.fr = "Italien (Inazuma Eleven Strikers)"
-voice_strikers_it.de = "Italienisch (Inazuma Eleven Strikers)"
-voice_strikers_it.it = "Italiano (Inazuma Eleven Strikers)"
-voice_strikers_it.pt = "Italiano (Inazuma Eleven Strikers)"
-voice_strikers_it.ja = "イタリア語（イナズマイレブン ストライカーズ）"
-voice_strikers_it.zh_hans = "意大利语（闪电十一人 强袭者）"
-voice_strikers_it.zh_hant = "義大利語（閃電十一人 強襲者）"
-voice_strikers_es.en = "Spanish (Inazuma Eleven Strikers)"
-voice_strikers_es.es = "Español (Inazuma Eleven Strikers)"
-voice_strikers_es.fr = "Espagnol (Inazuma Eleven Strikers)"
-voice_strikers_es.de = "Spanisch (Inazuma Eleven Strikers)"
-voice_strikers_es.it = "Spagnolo (Inazuma Eleven Strikers)"
-voice_strikers_es.pt = "Espanhol (Inazuma Eleven Strikers)"
-voice_strikers_es.ja = "スペイン語（イナズマイレブン ストライカーズ）"
-voice_strikers_es.zh_hans = "西班牙语（闪电十一人 强袭者）"
-voice_strikers_es.zh_hant = "西班牙語（閃電十一人 強襲者）"

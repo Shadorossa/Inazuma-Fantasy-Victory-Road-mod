@@ -6,7 +6,6 @@ if VRFW.recruit == nil then
       ADD_PARTY = VRFW.commands.ADD_PARTY,        -- CMND_ADD_PARTY 0x705FC228
       AFTER_ADD = 3007956834,
       AUTO_SAVE = VRFW.commands.SYSTEM_AUTO_SAVE,        -- CMND_SYSTEM_AUTO_SAVE
-      OWNED = 1052152255,            -- (card, 0) -> ok, n / n: copies of the card in the club
       CHARA_INFO = VRFW.commands.GET_CHARA_INFO,
       BANK_FREE = VRFW.commands.CAN_SPIRIT_NUM,        -- CMND_CAN_SPIRIT_NUM -> free bank slots
       ITEM_NUM = VRFW.commands.GET_ITEM_NUM,         -- CMND_GET_ITEM_NUM (id, false) -> count
@@ -68,13 +67,19 @@ if VRFW.recruit == nil then
     logger(...)
   end
 
-  --- Advanced: How many copies of player `param` the club holds.
-  function R.owned(param)
-    local a, b = VRFW.host.command(R.C.OWNED, param, 0)
-    if type(a) == "number" then
-      return num(a)                  -- some builds answer the count first
+  -- The club players of card `param` (Recruit.Holders: the bank of the play mode now and the personal avatars), live.
+  local function holders_of(param)
+    local list = VRFW.host.command(R.C.HOLDERS, param)
+    local out = {}
+    for _, h in ipairs(type(list) == "table" and list or {}) do
+      if h.param == param then out[#out + 1] = h end
     end
-    return num(b)
+    return out
+  end
+
+  --- Advanced: How many copies of player `param` the club holds (only the players the club counts now: saved_columns `listed`, docs/framework/recruit.md §2.3).
+  function R.owned(param)
+    return #holders_of(param)
   end
 
   --- Advanced: How many of the cards in `ids` the club holds.
@@ -399,7 +404,8 @@ if VRFW.recruit == nil then
     return true
   end
 
-  --- Internal: Every player of the club: {param, level, rarity}, nil = the club is not readable.
+  --- Internal: Every player of the club: {handle, param, level, rarity, position (1 GK .. 4 FW, 0 unknown)}, nil = the
+  --- club is not readable.
   function R.roster()
     local list = VRFW.host.command(R.C.ROSTER)
     return type(list) == "table" and list or nil
@@ -407,10 +413,9 @@ if VRFW.recruit == nil then
 
   --- Advanced: How many club players are card `param` saved at `rarity`: a copy of the same card at another rarity is another player.
   function R.copies(param, rarity)
-    local list = VRFW.host.command(R.C.HOLDERS, param)
     local n = 0
-    for _, h in ipairs(type(list) == "table" and list or {}) do
-      if h.param == param and h.rarity == rarity then
+    for _, h in ipairs(holders_of(param)) do
+      if h.rarity == rarity then
         n = n + 1
       end
     end

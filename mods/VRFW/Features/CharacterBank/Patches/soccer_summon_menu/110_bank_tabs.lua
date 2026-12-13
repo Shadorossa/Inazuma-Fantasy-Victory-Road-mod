@@ -9,6 +9,9 @@ if VRFW.bank_tabs ~= nil and VRFW.spirit_list_view ~= nil then
     end,
     loose = true,
     page_retail = true,
+    -- the retail OnChangeFocus of the tabs runs UpdateTabIcon over every tab instance of the bar, which reads the tab
+    -- table at that instance: a page shorter than the bar has no row past its tabs
+    tab_step = "UpdateTabIcon",
     -- the tab bar's series name (retail OnChangeFocus of the tabs writes it from the tab's series)
     title = { layer = VRFW.name_ids.cmn06_01_list_tab_attach, node = VRFW.name_ids._text_list_tab01 },
     -- the retail OnChangeFocus of the tabs rebuilds the list of the focused tab

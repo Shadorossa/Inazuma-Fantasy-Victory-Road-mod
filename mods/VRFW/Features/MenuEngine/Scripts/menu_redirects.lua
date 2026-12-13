@@ -1,3 +1,4 @@
+-- vrfw: order = 550
 -- Menu redirect: the declared VRFW.Menu.Redirect pairs, one winner per redirected menu; with `root = true` also the
 -- game's own root reservations of the menu (docs/framework/menu-redirect.md §4).
 
@@ -16,8 +17,14 @@ local ROOT_TABLE = "VRFW.MenuRedirect.Roots"        -- from crc -> 1: the detour
 local RESERVED_TABLE = "VRFW.MenuRedirect.Reserved" -- from and to crcs -> 1: its post handler runs for them
 local ROOTS = {}      -- from crc -> { to = crc, save = bool, key, from_name, to_name }
 local real_once = {}  -- from crc -> true: its next accepted root reservation is the real menu (a pass-through)
-local rewritten = nil -- { from, to }: the reservation the pre handler rewrote, until its post handler sees it accepted
-local landed = {}     -- to crc -> from crc: an accepted reservation of `from` reserved `to`; taken when `to` opens
+local rewritten = nil -- { from, to, scene }: the reservation the pre handler rewrote, until its post handler sees it accepted
+local landed = {}     -- reserved crc -> { from, scene }: an accepted reservation of `from` reserved it; taken when it opens
+-- a target that is a menu scene's root menu with no scene up (menu_scene.lua's native table, filled only then) is
+-- reached through its scene: the reservation names the scene loader, which loads the scene's map in this rpg scene,
+-- and the title over that map opens the target (docs/framework/menu-redirect.md §4, menu-scene.md «A way back into a
+-- scene's root menu»); the target never opens bare first
+local SCENE_ROOT_TABLE = "VRFW.MenuScene.RootLoad"
+local SCENE_LOADER = "setting_top_menu"
 -- the game's return menu (Features/MenuEngine/Code/menu_redirects.toml): the screen the VS root opens straight at its open
 local RETURN_MENU_GLOBAL = "menu_return_menu"
 
@@ -64,11 +71,14 @@ local function on_root_reserve(ev)
   local r = from and ROOTS[from]
   rewritten = nil
   if r == nil or real_once[from] then return nil end
-  if VRFW.memory.write("u32", request, r.to) ~= true then
+  local ok, loads = pcall(VRFW.native.table_get, SCENE_ROOT_TABLE, r.to)
+  local scene = ok and loads == 1
+  local to = scene and VRFW.crc32(SCENE_LOADER) or r.to
+  if VRFW.memory.write("u32", request, to) ~= true then
     warn(string.format("%s: the root reservation of %s could not be rewritten: %s opens", r.key, r.from_name, r.from_name))
     return nil
   end
-  rewritten = { from = from, to = r.to }
+  rewritten = { from = from, to = to, scene = scene }
   return nil
 end
 
@@ -83,8 +93,13 @@ local function on_root_reserved(ev)
     info(string.format("root reservation of %s: the real menu (a pass-through asked for it)", ROOTS[menu].from_name))
   elseif w ~= nil and menu == w.to then
     local r = ROOTS[w.from]
-    landed[w.to] = w.from
-    info(string.format("root reservation of %s reserves %s instead (%s)", r.from_name, r.to_name, r.key))
+    landed[w.to] = { from = w.from, scene = w.scene and r.to or nil }
+    if w.scene then
+      info(string.format("root reservation of %s reserves %s, which loads the scene of %s first (%s)", r.from_name,
+        SCENE_LOADER, r.to_name, r.key))
+    else
+      info(string.format("root reservation of %s reserves %s instead (%s)", r.from_name, r.to_name, r.key))
+    end
   end
   return nil
 end
@@ -104,6 +119,7 @@ local function start_roots(roots)
     pcall(VRFW.native.table_set, RESERVED_TABLE, from, 1)
     pcall(VRFW.native.table_set, RESERVED_TABLE, r.to, 1)
   end
+  pcall(VRFW.native.table_set, RESERVED_TABLE, VRFW.crc32(SCENE_LOADER), 1)
   VRFW.on("hook:" .. ROOT_HOOK, on_root_reserve)
   VRFW.on("hook:" .. ROOT_HOOK .. ":post", on_root_reserved)
   info("root reservations redirected: " .. table.concat(roots, ", "))
@@ -158,14 +174,14 @@ function VRFW.menu_redirects.real_root(menu, on)
   return true
 end
 
---- Internal: CMND_VRFW_MENU_ROOT_LANDED(menu) -> from, save: the root menu `menu` (crc32) opened in place of `from` by a root redirect (answered once per redirected reservation); 0, 0 when it did not.
+--- Internal: CMND_VRFW_MENU_ROOT_LANDED(menu) -> from, save, scene: the root menu `menu` (crc32) opened in place of `from` by a root redirect (answered once per redirected reservation); scene = the redirect's target (crc32) when `menu` is the scene loader that loads that target's scene first, else 0; 0, 0, 0 when it did not.
 function VRFW.menu_redirects.root_landed(menu)
   menu = tonumber(menu)
-  local from = menu and landed[menu]
-  if from == nil then return 0, 0 end
+  local l = menu and landed[menu]
+  if l == nil then return 0, 0, 0 end
   landed[menu] = nil
-  local r = ROOTS[from]
-  return from, (r and r.save) and 1 or 0
+  local r = ROOTS[l.from]
+  return l.from, (r and r.save) and 1 or 0, l.scene or 0
 end
 
 --- Internal: CMND_VRFW_MENU_RETURN_SET(menu) -> true | false: the game's return menu (game profile Menu.ReturnMenu) is `menu` (crc32; 0 = none): soccer_top_menu opens that screen straight at its open, as after a match (docs/framework/menu-redirect.md §5). False when the variable is not known on this build.

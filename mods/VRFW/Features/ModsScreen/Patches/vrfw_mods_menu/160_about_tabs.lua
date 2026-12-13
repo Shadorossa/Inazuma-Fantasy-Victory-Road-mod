@@ -90,9 +90,7 @@ end
 -- The third-party notices of [config.mods_screen.credits]: {name, owner, licence text}, in the declared order.
 local function Notices()
   local function list(key)
-    local t = table.pack(Call(VRFW.commands.VRFW_CONFIG_GET, BASE, "mods_screen.credits." .. key))
-    if t.n == 1 and type(t[1]) ~= "string" then return {} end
-    return t
+    return { VRFW.host.config_optional(BASE, "mods_screen.credits." .. key, "string") }
   end
   local names, owners, licences = list("notice_names"), list("notice_owners"), list("notice_licences")
   local out = {}
@@ -151,7 +149,7 @@ local function MaxTop(rows, vis)
 end
 
 local function DrawBox()
-  CE.round_box("Q0", "navy", "disc_navy", G.BOX_X, G.BOX_Y, AB.SB_X + 18 - G.BOX_X, G.BOX_BOTTOM - G.BOX_Y, G.BOX_R)
+  CE.round_box("Q0", "navy", G.BOX_X, G.BOX_Y, AB.SB_X + 18 - G.BOX_X, G.BOX_BOTTOM - G.BOX_Y, G.BOX_R)
 end
 
 -- Internal: the «Credits» tab: the rows from ui.ctop down, as many as the box holds, with the scroll bar.

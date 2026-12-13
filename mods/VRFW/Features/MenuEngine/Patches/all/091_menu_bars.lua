@@ -1,4 +1,4 @@
--- lua_patch.scope: every (defines the VRFW_menu_bars_set global other menus call in this one)
+-- lua_patch.scope: menus (defines the VRFW_menu_bars_set global other menus call in this one)
 -- VRFW menu bars: a screen hides the header and guide bars of the menus under it (their named layers that show) once
 -- when it comes up and shows the same layers back once when it goes (docs/framework/card-skins.md «The skin screen»).
 -- Each menu hides and restores its own layers inside its own VM, so only layers that were visible come back.

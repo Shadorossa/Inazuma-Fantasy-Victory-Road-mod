@@ -109,12 +109,12 @@ local function read_rules()
     local source = tostring(f.mod)
     -- the key the file's rules act with: its `switch` row, else its mod
     local live = tostring(f.live or f.mod)
-    local function records(entry) return VRFW.declarations.records(schema, f.data, entry, true) or {} end
+    local function records(entry) return VRFW.declarations.records(schema, f, entry) or {} end
     local stats_by, sets_by, pos_by, arch_by = {}, {}, {}, {}
     for _, row in ipairs(records("Archetype")) do
-      if type(row.name) == "string" then
-        local where = source .. " archetype " .. row.name
-        local a = { name = row.name, stats = {}, passives = {}, element = {} }
+      if type(row.id) == "string" then
+        local where = source .. " archetype " .. row.id
+        local a = { name = row.id, stats = {}, passives = {}, element = {} }
         for code, key in pairs(M.POSITION_KEY) do
           local p = row[key]
           if type(p) == "table" then
@@ -127,31 +127,31 @@ local function read_rules()
           local e = M.ELEMENT[tostring(name):lower()]
           if e and tonumber(v) then a.element[e] = tonumber(v) else warn(where .. ": element " .. tostring(name) .. " unknown (skipped)") end
         end
-        arch_by[row.name] = a
+        arch_by[row.id] = a
       end
     end
     for _, row in ipairs(records("TrainingStats")) do
-      if type(row.name) == "string" then
-        stats_by[row.name] = by_position(row, function(list, w)
+      if type(row.id) == "string" then
+        stats_by[row.id] = by_position(row, function(list, w)
           local l, s = stat_list(list, w)
           return { list = l, set = s }
-        end, source .. " training_stats " .. row.name)
+        end, source .. " training_stats " .. row.id)
       end
     end
     for _, row in ipairs(records("PassiveSet")) do
-      if type(row.name) == "string" then
-        sets_by[row.name] = { name = row.name, ids = passive_ids(row.passives, source .. " passive_set " .. row.name) }
+      if type(row.id) == "string" then
+        sets_by[row.id] = { name = row.id, ids = passive_ids(row.passives, source .. " passive_set " .. row.id) }
       end
     end
     for _, row in ipairs(records("PositionPassives")) do
-      if type(row.name) == "string" then
-        pos_by[row.name] = by_position(row, function(list, where) return passive_ids(list, where, true) end,
-          source .. " position_passives " .. row.name)
+      if type(row.id) == "string" then
+        pos_by[row.id] = by_position(row, function(list, where) return passive_ids(list, where, true) end,
+          source .. " position_passives " .. row.id)
       end
     end
     local by_name = {}
     for _, r in ipairs(records("Rule")) do
-      local where = source .. " rule " .. tostring(r.name)
+      local where = source .. " rule " .. tostring(r.id)
       local diff, diffs = ME.difficulty(r.difficulty), nil
       for _, v in ipairs(type(r.difficulties) == "table" and r.difficulties or {}) do
         local n = ME.difficulty(v)
@@ -165,7 +165,7 @@ local function read_rules()
       if not diff and not diffs then
         warn(where .. ": unknown difficulty " .. tostring(r.difficulty) .. " (rule off)")
       else
-        local rule = { name = tostring(r.name), source = source, live = live, difficulty = diff, difficulties = diffs,
+        local rule = { name = tostring(r.id), source = source, live = live, difficulty = diff, difficulties = diffs,
           play_mode = tonumber(r.play_mode), side = r.side or "rival", games = games_of(r.games), players = {}, sets = {},
           set_count = math.max(0, math.floor(tonumber(r.set_passives) or 0)),
           team_focus = tonumber(r.team_focus) or 0, keep_special = r.keep_special == true }

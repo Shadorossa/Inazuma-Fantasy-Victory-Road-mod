@@ -124,12 +124,7 @@ if VRFW.level_picker == nil then
 
   -- Whether the picker starts on the highest level paid for (VRFW's options.toml [config.level_picker]).
   local function starts_on_highest()
-    local value = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "level_picker.start_on_highest")
-    if type(value) ~= "boolean" then
-      info("options.toml [config.level_picker] has no start_on_highest: starting on the highest level")
-      return true
-    end
-    return value
+    return VRFW.host.config("VRFW", "level_picker.start_on_highest", "boolean")
   end
 
   --- VRFW.level_picker.ask(spec): asks how many levels to raise. spec.steps = {item, count, label} for each next level in order (label = the level it reaches); spec.item_name(item) -> name; spec.message(values) -> the question, values = {target, before, after, cost, items, levels}; spec.stock(item) (default the bag); spec.level_keys = "shoulder" steps the level with L1 / R1 (default "arrows": left / right) and then `target` is the bare level label, `before` / `after` the key glyphs and arrows to print around the levels (empty strings for the arrows keys, or when one level is offered); spec.cost_form = "compact" writes the cost lines as «×cost (left)», "icons" the same with the item's icon in front (see cost_text); spec.overlay = {move, chara, grades} (grades[levels] = the grade the card shows for that many levels) puts the overlay line on every message (general_window/140_pick_overlay.lua draws the technique card with the retail move plate and the item icons from it). Returns the levels chosen (0 for no), or nil when not even one is paid for. Call only from OnInit, Step or another callback.

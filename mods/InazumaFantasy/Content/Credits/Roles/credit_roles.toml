@@ -1,0 +1,62 @@
+type = "VRFW.Menu.CreditRole"
+
+# The roles of the Inazuma Fantasy credits cards (docs/framework/credits-screen.md): each card's `roles` names them, the
+# main one (its tab) first; every role a card holds shows as a badge. Icons: Pictures/inazuma_fantasy_credit_role_<id>.png.
+# Names: credits_texts.toml (a role's name is also its tab's name, Sections/credit_sections.toml).
+# discord_role: the Discord server role each one stands for; its gradient (the role's colour to its second colour) and
+# its icon are the server's own, from the Discord census of 2026-12-11. No discord_role = a role of these credits only.
+
+[[add]]
+id = "team"
+text = "inazuma_fantasy_credits_role_team"
+gradient_start = [255, 154, 255]
+gradient_end = [201, 186, 255]
+icon_atlas = "#/menu/220_img/inazuma_fantasy_credits/inazuma_fantasy_credit_role_team.g4tx"
+discord_role = "Team"
+section = "VRFW.team"
+
+[[add]]
+id = "patreon_supporter"
+text = "inazuma_fantasy_credits_patreon_supporter"
+gradient_start = [150, 95, 127]
+gradient_end = [255, 170, 220]
+icon_atlas = "#/menu/220_img/inazuma_fantasy_credits/inazuma_fantasy_credit_role_patreon_supporter.g4tx"
+discord_role = "Patreon supporter"
+section = "VRFW.supporters"
+
+[[add]]
+id = "modding"
+text = "inazuma_fantasy_credits_role_modding"
+gradient_start = [170, 59, 59]
+gradient_end = [255, 72, 139]
+icon_atlas = "#/menu/220_img/inazuma_fantasy_credits/inazuma_fantasy_credit_role_modding.g4tx"
+discord_role = "Modding"
+section = "InazumaFantasy.modding"
+
+[[add]]
+id = "content_creator"
+text = "inazuma_fantasy_credits_role_content_creator"
+gradient_start = [155, 134, 102]
+gradient_end = [255, 225, 180]
+icon_atlas = "#/menu/220_img/inazuma_fantasy_credits/inazuma_fantasy_credit_role_content_creator.g4tx"
+discord_role = "Content creator"
+section = "InazumaFantasy.content_creator"
+
+[[add]]
+id = "honorary"
+text = "inazuma_fantasy_credits_role_honorary"
+gradient_start = [212, 132, 61]
+gradient_end = [255, 222, 144]
+icon_atlas = "#/menu/220_img/inazuma_fantasy_credits/inazuma_fantasy_credit_role_honorary.g4tx"
+discord_role = "Honorary"
+section = "InazumaFantasy.honorary"
+
+# «Resources»: the people who made the mods' pictures and banners (a role of these credits, no Discord role; tab
+# Recursos).
+[[add]]
+id = "resources"
+text = "inazuma_fantasy_credits_role_resources"
+gradient_start = [38, 198, 170]
+gradient_end = [61, 108, 230]
+icon_atlas = "#/menu/220_img/inazuma_fantasy_credits/inazuma_fantasy_credit_role_resources.g4tx"
+section = "InazumaFantasy.resources"

@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps CHARA_EDIT_MENU.IsCharacterIconType at load)
+-- lua_patch.scope: wraps CHARA_EDIT_MENU.IsCharacterIconType
 
 -- VRFW outfits › avatar dress check: an equip condition the retail per-character table does not name is not a character condition.
 -- CHARA_EDIT_MENU.IsEnableDressIdBodyType (chara_edit_menu_inc) treats every item condition but 1, 3 and 4 that has a first

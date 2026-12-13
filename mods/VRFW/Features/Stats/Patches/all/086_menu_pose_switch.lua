@@ -1,4 +1,4 @@
--- lua_patch.scope: every (hooks CMND_GET_CHARA_MENU_MOTION at load)
+-- lua_patch.scope: menus (hooks CMND_GET_CHARA_MENU_MOTION at load)
 
 -- Menu pose switch (docs/framework/menu-pose.md §5): a menu pose declared with `when_option` shows only while its option
 -- row is not 0. Every answer of the menu motion table goes through CMND_VRFW_MENU_POSE_ANSWER, which gives back the

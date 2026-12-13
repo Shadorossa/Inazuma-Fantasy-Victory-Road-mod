@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps Step at load: the first Step of a [config.recruit] obtained_menus menu hands the cards over; that menu list is data, no menu names it in its own patches)
+-- lua_patch.scope: menus (wraps Step at load: the first Step of a [config.recruit] obtained_menus menu hands the cards over; that menu list is data, no menu names it in its own patches)
 -- menu_engine: the CARD HAND-OVER (docs/framework/card-handover.md): an owned copy of a card a mod's card replaces hands its record to that card, once per card.
 if VRFW.card_handover == nil then
   local H = {

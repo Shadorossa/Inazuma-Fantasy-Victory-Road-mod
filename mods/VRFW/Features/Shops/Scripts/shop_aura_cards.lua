@@ -1,3 +1,4 @@
+-- vrfw: order = 790
 -- Shop aura cards.
 
 ShopAuraCards = ShopAuraCards or {}
@@ -19,6 +20,7 @@ local function start()
   local by_sub, by_type = {}, {}
   for _, d in ipairs(D.load(schema, warn)) do
     local v = d.v
+    v.aura_type = VRFW.aura_type(v.aura_type)
     local layer = D.id_of(v.layer) or 0
     if by_sub[v.item_sub] then
       warn(string.format("%s: item sub-kind %d already declared by %s: left out", d.key, v.item_sub, by_sub[v.item_sub]))

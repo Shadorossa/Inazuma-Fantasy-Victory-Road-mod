@@ -1,3 +1,4 @@
+-- vrfw: order = 1040
 -- Match unit probe (log only, docs/framework/match-unit-probe.md; only with [config.debug] unit_probe on): at the start of a match and at its first ball
 -- possession, every live match unit with its pool index, handle and character, the actor that plays it and that
 -- actor's team, the user's team, and the characters two units play. With the install lines of the plugin

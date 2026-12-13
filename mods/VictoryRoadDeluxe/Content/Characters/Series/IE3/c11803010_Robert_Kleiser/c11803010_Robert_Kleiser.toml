@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Robert_Kleiser"
+tags = ["veteran", "striker"]
+
+[edit.model]
+colours = { hair = "#E2D47B", face = "#FFE0B1", iris = "#579A85", skin = "#FFE0B1" }
+
+[edit.param]
+stats = { kick = 267, control = 246, technique = 215, pressure = 185, physical = 177, intelligence = 194, agility = 193, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Grenade_Shot" = 13,
+  "VR.Technique.Patriot_Shot" = 30,
+  "VR.Technique.Meteor_Blade" = 38,
+  "VR.Technique.The_Ikaros" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Flag of Honor",
+  es = "Honor de bandera",
+  fr = "Honneur du drapeau",
+  de = "Ehre der Flagge",
+  it = "Onore della bandiera",
+  pt = "Honra da bandeira",
+  ja = "旗の名誉",
+  zh_hans = "旗帜荣耀",
+  zh_hant = "旗幟榮耀",
+}
+effects = { shot_power = "+10%", if = { on_pitch = { who = "fire_dragon", side = "rival" } } }

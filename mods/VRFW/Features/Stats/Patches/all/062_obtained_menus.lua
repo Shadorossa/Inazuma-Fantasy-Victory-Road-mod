@@ -8,9 +8,13 @@ if VRFW.obtained_menus == nil then
   --- Advanced: The menus of VRFW's [config.recruit] obtained_menus and their first-step visit.
   VRFW.obtained_menus = M
 
-  --- Advanced: True when `menu` is a menu of VRFW's [config.recruit] obtained_menus: a menu of a loaded save where a signing is safe.
+  --- Advanced: True when `menu` is a menu of VRFW's [config.recruit] obtained_menus: a menu of a loaded save where a signing is safe (false while the loader's commands are not on yet: no save is loaded then).
   function M.has(menu)
-    for _, name in ipairs({ VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "recruit.obtained_menus") }) do
+    -- a menu that steps before the loader's commands answer is a boot menu: no save is loaded yet
+    if not VRFW.host.commands_on() then
+      return false
+    end
+    for _, name in ipairs({ VRFW.host.config("VRFW", "recruit.obtained_menus", "string") }) do
       if name == menu then
         return true
       end

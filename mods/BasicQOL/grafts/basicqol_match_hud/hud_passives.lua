@@ -27,7 +27,9 @@ local HPS_SEPARATOR = @crc:basicqol_hud_side_separator@
 local HPS_ANCHOR = @crc:soccer00_50_team_buff_icon_attach_locator@   -- The row anchor that the added layers hang on.
 -- The added layers, each hung on the anchor by attach rows whose trace is its name (match_passive_strip.toml).
 local HPS_PIECES = { HPS_TILE, HPS_FACE, HPS_FACE_TOP, HPS_SEPARATOR }
-local HPS_CTRL_CHARA = 3714366395                  -- () -> ok, the controlled player's handle (the game's buff row asks it)
+-- The controlled player's handle comes from the framework's menu feed (Rust, crates/vrfw/gameplay/matches/src/events/
+-- controlled_player.rs: the player of [g_ctrlChara] the game's buff row asks for), sent only when he changes.
+local HPS_CTRL_FEED = "VRFW.controlled_player"
 local HPS_CREATE_LAYER_NUM = VRFW.commands.GET_CREATE_LAYER_NUM   -- (layer) -> the instance count of a layer of this menu
 -- The tile's parts (layout soccer00_51): icon, target marker, percent base and numbers, timer, the count number, base.
 local HPS_ICON_ATLAS = 2301895383                 -- #/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx
@@ -409,8 +411,7 @@ local function HPS_Step()
   local top_ready = M.ready[HPS_FACE_TOP] == true
   local tile_ready = M.ready[HPS_TILE] == true
   local bar_ready = M.ready[HPS_SEPARATOR] == true
-  local ok, hdl = VRFW.host.command(HPS_CTRL_CHARA)
-  hdl = (ok and type(hdl) == "number") and hdl or 0
+  local hdl = M.ctrl or 0
   M.frame = M.frame + 1
   local changed = hdl ~= M.hdl
   if changed then
@@ -462,24 +463,48 @@ local function HPS_Step()
   HPS_PlaceCopies()
 end
 
--- The pitch players' face states (VRFW.feed:VRFW.face_state, docs/framework/menu-event.md): a change (an armour starts or
--- ends) draws the face again, so a wearer's face follows his look (VRFW.armour_face) without asking each frame. The
+-- The pitch players' face states (menu feed VRFW.face_state, docs/framework/menu-event.md): a change (an armour starts
+-- or ends) draws the face again, so a wearer's face follows his look (VRFW.armour_face) without asking each frame. The
 -- armour kit busts the face icons were drawn with (VRFW.armour_face.TOP_FEED): a change draws the face's top layer again.
-local HPS_FACE_FEED = "VRFW.feed:VRFW.face_state"
+local HPS_FACE_FEED = "VRFW.face_state"
 
--- Listens to the face states and the armour busts while this menu is open (again at each setup of the face or its top
--- layer: one subscription per owner).
-local function HPS_ListenFaces()
-  if VRFW.menu_event == nil then
-    return
+-- Logs a passive strip face line.
+function M.faces_log(...)
+  M.faces_logger = M.faces_logger or VRFW.logger.new("BasicQOL passive strip faces:")
+  M.faces_logger(...)
+end
+
+-- A pitch player's face state changed: the face is drawn again.
+function M.face_changed()
+  M.face_drawn = false
+end
+
+-- An armour kit bust changed: the face's top layer is drawn again.
+function M.top_changed()
+  M.top_drawn = false
+end
+
+-- The controlled player changed (menu feed HPS_CTRL_FEED: his handle, none outside a match).
+function M.ctrl_changed(hdl)
+  M.ctrl = type(hdl) == "number" and hdl or 0
+end
+
+-- Listens to the controlled player while this menu is open (asked at each setup of a tile; VRFW.menu_event.listen
+-- subscribes once); without the feed the strip shows no player, logged.
+local function HPS_ListenCtrl()
+  if not VRFW.menu_event.listen(HPS_CTRL_FEED, "BasicQOL.match_passives.ctrl", M.ctrl_changed) then
+    M.faces_log("no menu feed reaches this menu: the passive strip does not learn the controlled player")
   end
-  VRFW.menu_event.on(HPS_FACE_FEED, 0, "BasicQOL.match_passives.face", function()
-    M.face_drawn = false
-  end)
-  if VRFW.armour_face ~= nil then
-    VRFW.menu_event.on(VRFW.armour_face.TOP_FEED, 0, "BasicQOL.match_passives.face_top", function()
-      M.top_drawn = false
-    end)
+end
+
+-- Listens to the face states and the armour busts while this menu is open (asked at each setup of the face or its top
+-- layer; VRFW.menu_event.listen subscribes once).
+local function HPS_ListenFaces()
+  if not VRFW.menu_event.listen(HPS_FACE_FEED, "BasicQOL.match_passives.face", M.face_changed) then
+    M.faces_log("no menu feed reaches this menu: the faces do not follow armours")
+  end
+  if VRFW.armour_face == nil or not VRFW.menu_event.listen(VRFW.armour_face.TOP_FEED, "BasicQOL.match_passives.face_top", M.top_changed) then
+    M.faces_log("no menu feed reaches this menu: the faces' top layers do not follow armour busts")
   end
 end
 
@@ -492,6 +517,7 @@ local function HPS_SetupPiece(layer, inst)
   HPS_Menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, layer, sx, s, 1, inst)
   M.placed[layer .. ":" .. inst] = nil
   M.ready[layer] = true
+  HPS_ListenCtrl()
   if layer == HPS_TILE then
     M.shown[inst] = nil
   elseif layer == HPS_FACE then
@@ -522,8 +548,9 @@ WrapAfter("BasicQOL.match_passives", "OnSetupLayer", function(layer, inst)
   end
 end)
 
--- frame-calls: asks the controlled player each frame (it changes with play, no engine event) and his passives every
--- passives_refresh_frames frames; only changed tiles, the bar and moved copies are written.
+-- frame-calls: the controlled player comes from the menu feed VRFW.controlled_player (no ask); his passives are read
+-- every passives_refresh_frames frames (their timers run down) and at once when he changes; only changed tiles, the bar
+-- and moved copies are written.
 WrapAfter("BasicQOL.match_passives", "Step", function()
   HPS_Step()
 end)

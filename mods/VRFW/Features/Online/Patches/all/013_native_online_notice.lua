@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps Step at load to show its notice in any menu)
+-- lua_patch.scope: menus (wraps Step at load to show its notice in any menu)
 
 -- Native online notice (VRFW): after the content handshake of a room of the game's own online, one OK window per notice, in order: the mods differ, the other player's mods are unknown, this guest plays with the room host's settings, or restart rows differ from the other player's.
 do

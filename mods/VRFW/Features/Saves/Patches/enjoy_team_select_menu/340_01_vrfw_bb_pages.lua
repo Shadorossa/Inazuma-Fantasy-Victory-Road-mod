@@ -49,7 +49,7 @@ VRFW.battle_bay_pages_online = {
   PAGES_UI = true,
   -- The handshake outcome feed (online.md §5): a grid opened on the game's own list while the handshake was pending
   -- is built again with every team when the outcome turns «match» (bb-pages.md §7.1).
-  OUTCOME_FEED = "VRFW.feed:VRFW.native_online",
+  OUTCOME_FEED = "VRFW.native_online",
   OUTCOME_MATCH = 2,
   -- true while the grid shows the game's own list
   retail_shown = false,
@@ -134,14 +134,14 @@ do
       VRFW.battle_bay_pages_online.log("online error " .. tostring(err))
     end
     local O = VRFW.battle_bay_pages_online
-    local heard, why = VRFW.menu_event.on(O.OUTCOME_FEED, 0, O.OWNER .. ".outcome", function(outcome)
+    local heard = VRFW.menu_event.listen(O.OUTCOME_FEED, O.OWNER .. ".outcome", function(outcome)
       local rok, rerr = pcall(O.reload, outcome)
       if not rok then
         O.log("online reload error " .. tostring(rerr))
       end
     end)
-    if not heard and why ~= VRFW.menu_event.LATER then
-      O.log("the handshake outcome feed does not reach this grid: it stays on the list it opened with (" .. tostring(why) .. ")")
+    if not heard then
+      O.log("the handshake outcome feed does not reach this grid: it stays on the list it opened with")
     end
     return table.unpack(r, 1, r.n)
   end
@@ -233,7 +233,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     if ok then return r end
     return nil
   end
+  -- A key's level: through VRFW.input_news.down, so a pointer move alone (no key news) asks the game no key again.
   local function In(cmd, ctrl)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or CTRL) == true
+    end
     local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
     return ok and r == true
   end
@@ -557,6 +562,17 @@ local function BBP_Text(key)
   return ""
 end
 
+--- The name of season `series` (a declared series: CMND_GET_CHARA_SERIES_INFO), else of its text key `text`.
+local function BBP_SeasonName(series, text)
+  if type(series) == "number" and series ~= 0 then
+    local okc, name = VRFW.host.menu_command(VRFW.commands.GET_CHARA_SERIES_INFO, 1, series)
+    if okc and type(name) == "string" and name ~= "" then
+      return name
+    end
+  end
+  return BBP_Text(text)
+end
+
 local function BBP_Icon(icon)
   local tex, spr = tostring(icon or ""):match("^(.*):([^:]+)$")
   if tex == nil or type(CRC32) ~= "function" then
@@ -594,9 +610,9 @@ function VRFW.battle_bay_pages.load_info()
   end
   if B.cats > 1 or B.total > 1 or B.seasons >= 2 then want[B.PLATE_TEX] = true end
   for i = 0, B.seasons do
-    local key, text, icon = funcLuaCommand(B.SEASON, i)
+    local key, text, icon, _, series = funcLuaCommand(B.SEASON, i)
     if key ~= nil then
-      B.seasoninfo[i] = {key = key, name = BBP_Text(text), icon = BBP_Icon(icon)}
+      B.seasoninfo[i] = {key = key, name = BBP_SeasonName(series, text), icon = BBP_Icon(icon)}
       if B.seasoninfo[i].icon ~= nil then want[B.seasoninfo[i].icon.tex] = true end
     end
   end

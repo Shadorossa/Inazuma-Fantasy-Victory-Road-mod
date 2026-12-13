@@ -1,83 +1,33 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "bob_daruma"  # Bob Daruma
-
-[edit.moves]
-who00090 = 1  # Rodeo Clown
-whs00250 = 27  # Run Ball Run
-who00340 = 45  # Armadillo Circus
-whs00510 = 59  # Meteor Blade
-
-[[edit.cards]]
-id = "c02024670"  # MF/FW · mountain
-rank = 3
-growth = "normal"
-stats = { kick = 194, control = 227, technique = 211, pressure = 176, physical = 220, intelligence = 189, agility = 162, freedom = 11 }
-cells = { rogue_rarity = 1 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c02024670"
+id = "VR.Character.Bob_Daruma"
 tags = ["brain", "wall"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#BF333A", face = "#ECB990", iris = "#000000", skin = "#ECB990" }
 
-[[edit.embed.add]]
-id = "c02024670_cliff_thread"
-blocks = ["ie2_holder_striker_team", "ie2_recasttime_self_minus10", "ie2_card_c02024670"]
-icon = "VictoryRoadDeluxe.passive_recast_self_ball"
-caps = ["own_total"]
+[edit.param]
+stats = { kick = 194, control = 227, technique = 211, pressure = 176, physical = 220, intelligence = 189, agility = 162, freedom = 11 }
 
-[[edit.embed.VRFW.Character]]
-character = "c02024670"
-passive = "c02024670_cliff_thread"
+[edit.skills]
+techniques = {
+  "VR.Technique.Rodeo_Clown" = 1,
+  "VR.Technique.Run_Ball_Run" = 27,
+  "VR.Technique.Armadillo_Circus" = 45,
+  "VR.Technique.Meteor_Blade" = 59,
+}
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "ie2_card_c02024670"
-passive = "signature_c02024670"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c02024670"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Cliff Thread[C]\\nWhile a «Striker» teammate has the ball:\\nrecast time [CPASSIVE01]-10%[C]"
-description.es = "[CPASSIVE01]Hilo del risco[C]\\nCuando un compañero «Goleador» tiene el balón:\\ntiempo de recarga [CPASSIVE01]-10 %[C]"
-description.fr = "[CPASSIVE01]Fil de la falaise[C]\\nQuand un coéquipier «Buteur» a le ballon :\\ntemps de recharge [CPASSIVE01]-10 %[C]"
-description.de = "[CPASSIVE01]Klippenfaden[C]\\nWenn ein «Torjäger»-Mitspieler den Ball hat:\\nAbklingzeit [CPASSIVE01]-10 %[C]"
-description.it = "[CPASSIVE01]Filo della scogliera[C]\\nQuando un compagno «Bomber» ha palla:\\ntempo di ricarica [CPASSIVE01]-10%[C]"
-description.pt = "[CPASSIVE01]Fio do penhasco[C]\\nQuando um colega «Goleador» tem a bola:\\ntempo de recarga [CPASSIVE01]-10%[C]"
-description.ja = "[CPASSIVE01]崖の糸[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
-description.zh_hans = "[CPASSIVE01]悬崖之丝[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
-description.zh_hant = "[CPASSIVE01]懸崖之絲[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c02024670"
-hair = "#BF333A"
-face = "#ECB990"
-iris = "#000000"
-skin = "#ECB990"
+[edit.passive]
+name = {
+  en = "Cliff Thread",
+  es = "Hilo del risco",
+  fr = "Fil de la falaise",
+  de = "Klippenfaden",
+  it = "Filo della scogliera",
+  pt = "Fio do penhasco",
+  ja = "崖の糸",
+  zh_hans = "悬崖之丝",
+  zh_hant = "懸崖之絲",
+}
+effects = { recast_time = "-10%", if = { ball = "striker" } }

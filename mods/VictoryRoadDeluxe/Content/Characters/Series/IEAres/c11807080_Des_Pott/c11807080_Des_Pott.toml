@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Des_Pott"
+tags = ["brain", "mystic"]
+
+[edit.model]
+colours = { hair = "#7C8946", face = "#B68159", iris = "#000000", skin = "#B68159" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 192, control = 254, technique = 234, pressure = 186, physical = 181, intelligence = 220, agility = 192, freedom = 141 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Patriot_Shot" = 20,
+  "VR.Technique.La_Flamme" = 30,
+  "VR.Technique.Attack_Scan" = 30,
+  "VR.Technique.Mega_Quake" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Twisted Flame",
+  es = "Flama retorcida",
+  fr = "Flamme tordue",
+  de = "Verdrehte Flamme",
+  it = "Fiamma contorta",
+  pt = "Chama retorcida",
+  ja = "ねじれた炎",
+  zh_hans = "扭曲之焰",
+  zh_hant = "扭曲之焰",
+}
+effects = { shot_power = "+5%", on = { event = "VR.Event.Foul_Suffered", by = "team" }, stack = { max = 1, seconds = 20 } }

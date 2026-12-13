@@ -1,0 +1,81 @@
+type = "VRFW.Image"
+# The pass scramble's range dash (graft vrfw_pass_scramble_rings, docs/framework/pass-scramble.md section 5): a piece of
+# art in the style of the game's big number digits (owner 2026-12-11), one per role colour, made on the player's PC from
+# his own game files. Source: the crossbar of digit 4 of the game's num_cover digits (set 02 red = the AT number's, set
+# 01 blue = the DF number's): its right end (11 x 15 texels, with its chamfered corner and light rim), 8 columns of its
+# middle, and the right end mirrored as the left end, 30 x 15 texels drawn at the graft's value_scale like the digits.
+# 220_img is outside the dark theme's folders, so no theme recolours it.
+atlas = "#/menu/220_img/vrfw_pass_scramble/vrfw_pass_scramble.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "vrfw_pass_scramble"
+size = [68, 16]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_dash_red"
+recipe = "dash_red"
+size = [30, 15]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pass_scramble_dash_blue"
+x = 36
+recipe = "dash_blue"
+size = [30, 15]
+
+[[VRFW.ImageRecipe]]
+id = "digit4_red"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover02_4"
+
+[[VRFW.ImageRecipe]]
+id = "dash_red_right"
+from = "digit4_red"
+ops = [{ op = "crop", box = [35, 36, 46, 51] }]
+
+[[VRFW.ImageRecipe]]
+id = "dash_red_middle"
+from = "digit4_red"
+ops = [{ op = "crop", box = [27, 36, 35, 51] }]
+
+[[VRFW.ImageRecipe]]
+id = "dash_red_left"
+from = "dash_red_right"
+ops = [{ op = "flip_h" }]
+
+[[VRFW.ImageRecipe]]
+id = "dash_red"
+canvas = [30, 15]
+ops = [
+    { op = "paste", image = "dash_red_left", at = [0, 0] },
+    { op = "paste", image = "dash_red_middle", at = [11, 0] },
+    { op = "paste", image = "dash_red_right", at = [19, 0] },
+]
+
+[[VRFW.ImageRecipe]]
+id = "digit4_blue"
+game = "#/menu/200_icon/100_num/num_cover.g4tx"
+sprite = "num_cover01_4"
+
+[[VRFW.ImageRecipe]]
+id = "dash_blue_right"
+from = "digit4_blue"
+ops = [{ op = "crop", box = [35, 36, 46, 51] }]
+
+[[VRFW.ImageRecipe]]
+id = "dash_blue_middle"
+from = "digit4_blue"
+ops = [{ op = "crop", box = [27, 36, 35, 51] }]
+
+[[VRFW.ImageRecipe]]
+id = "dash_blue_left"
+from = "dash_blue_right"
+ops = [{ op = "flip_h" }]
+
+[[VRFW.ImageRecipe]]
+id = "dash_blue"
+canvas = [30, 15]
+ops = [
+    { op = "paste", image = "dash_blue_left", at = [0, 0] },
+    { op = "paste", image = "dash_blue_middle", at = [11, 0] },
+    { op = "paste", image = "dash_blue_right", at = [19, 0] },
+]

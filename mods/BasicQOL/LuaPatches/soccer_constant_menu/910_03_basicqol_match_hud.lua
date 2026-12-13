@@ -17,12 +17,7 @@ if getmetatable(hud_config) == nil then
       if type(name) ~= "string" or name:upper() ~= name then
         return nil
       end
-      local value = VRFW.host.command(1517091621, "BasicQOL", "hud_layout." .. name:lower())
-      if type(value) ~= "number" then
-        t.logger = t.logger or VRFW.logger.new("BasicQOL match HUD:")
-        t.logger("options.toml [config.hud_layout]", name:lower(), "missing: 0 is used")
-        value = 0
-      end
+      local value = VRFW.host.config("BasicQOL", "hud_layout." .. name:lower(), "number")
       rawset(t, name, value)
       return value
     end,

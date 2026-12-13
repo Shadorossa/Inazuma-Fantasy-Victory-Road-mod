@@ -1,9 +1,14 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save"]
+-- BasicQOL's scripts of the team planner (docs/mods/basicqol.md).
+-- Team planner: orders every character for the plan bank once and walks the saved characters; keeps team_planner.json.
 -- Team planner: cards planned in the empty slots of a squad («ghosts»), drawn faded in the team dock and the lineup
 -- screen and placed by themselves when an owned copy the rarity rule accepts exists (docs/mods/basicqol.md, B5). The
 -- menus reach it through the CMND_BASICQOL_TP_* commands (Features/TeamPlanner/team_planner.toml); the plans of a save slot are its
 -- file team_planner.json (lib/team_plans.lua).
 local Plans = require "lib/team_plans"
 local Store = require "lib/template_store"
+-- the Lua save migration of version 1 plan files
+local PlansV1 = require "lib/plans_v1"
 
 BasicQOL = BasicQOL or {}
 BasicQOL.TeamPlanner = BasicQOL.TeamPlanner or {}
@@ -15,15 +20,16 @@ local Memory = VRFW.memory
 local read = Memory.read
 
 -- options.toml [config.team_planner]: the rarity rule, the ghosts' alpha, how long the owned copies are kept, and how
--- many rows the plan bank writes at once.
-local CONFIG = VRFW.config("team_planner", {})
+-- many rows the plan bank writes at once, read strictly (VRFW.settings: a missing or out-of-range value is an error
+-- naming it, never a default written again here).
+local CONFIG = VRFW.settings.of_type("team_planner", "table")
 -- Another mod sets values of the rule over the config with a BasicQOL.TeamPlanner declaration (a file or an embed).
 local RULE_KIND = "BasicQOL.TeamPlanner"
 local RULE, NOTES = VRFW.rarity_rule.from(VRFW.rarity_rule.with_declared(CONFIG, RULE_KIND), "options.toml [config.team_planner] and the " .. RULE_KIND .. " files")
 for _, note in ipairs(NOTES) do warn(note) end
-local GHOST_ALPHA = VRFW.config("team_planner.ghost_alpha", 0.45, 0.05, 1)
-local OWNED_TTL_MS = VRFW.config("team_planner.owned_ttl_ms", 2000, 0, 60000)
-local BANK_CHUNK = math.floor(VRFW.config("team_planner.bank_chunk", 2048, 1))
+local GHOST_ALPHA = VRFW.settings.get("team_planner.ghost_alpha", 0.05, 1)
+local OWNED_TTL_MS = VRFW.settings.get("team_planner.owned_ttl_ms", 0, 60000)
+local BANK_CHUNK = math.floor(VRFW.settings.get("team_planner.bank_chunk", 1, math.huge))
 
 -- The character bank's list (Profiles structs.toml [struct.CardBankList]) and its capacity; nil when the profile lacks one.
 local LIST, LIST_MISSING = VRFW.game.fields({ count = "CardBankList.Count", rows = "CardBankList.Rows", store = "CardBankList.Store",
@@ -45,15 +51,15 @@ local function owned_index()
   local now = VRFW.now_ms()
   if owned_cache and owned_at and now - owned_at < OWNED_TTL_MS then return owned_cache end
   local index = {}
-  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level" })
+  -- one columns read (the saved rarity is a column): a VRFW.character.record call per saved character was ~25 ms of
+  -- the plan bank's open (owner log 2026-12-11)
+  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level", "rarity" })
   if ok and type(columns) == "table" then
     for n, handle in ipairs(columns.handle) do
       local h, p = int(handle), u32(columns.param[n])
       if h and h ~= 0 and p ~= 0 then
-        local okr, record = pcall(VRFW.character.record, h)
-        local rarity = (okr and type(record) == "table" and int(record.rarity)) or 0
         index[p] = index[p] or {}
-        table.insert(index[p], { h = h, rarity = rarity, level = int(columns.level[n]) or 0 })
+        table.insert(index[p], { h = h, rarity = int(columns.rarity[n]) or 0, level = int(columns.level[n]) or 0 })
       end
     end
   else
@@ -82,23 +88,18 @@ local function plannable()
   end)
 end
 
-local base_of = nil   -- chara_param id -> chara_base (game data, read once)
-local function param_bases()
-  if base_of then return base_of end
-  base_of = {}
-  for _, row in ipairs(VRFW.table.rows("character/chara_param")) do
-    if type(row[1]) == "number" and type(row[2]) == "number" then base_of[u32(row[1])] = u32(row[2]) end
-  end
-  return base_of
-end
+-- Built (or read from the derived cache) at script load, off the game thread: built on the plan bank's first open it
+-- held one game frame 159 ms (owner log 2026-12-11).
+plannable()
 
 -- The normal card of every plannable character the save has no copy of (any card of him), in the catalogue's order.
+-- A card's character comes from the framework's character index (VRFW.character.base_of): a whole chara_param
+-- table.rows read here was 96 ms of the plan bank's open (owner log 2026-12-11).
 local function not_owned_params()
-  local bases = param_bases()
   local have = {}
   for p in pairs(owned_index()) do
-    local b = bases[p]
-    if b then have[b] = true end
+    local b = VRFW.character.base_of(p)
+    if b then have[u32(b)] = true end
   end
   local out = {}
   for _, entry in ipairs(plannable()) do
@@ -124,26 +125,6 @@ local DOC = VRFW.save.doc.new(Plans.BLOB, {
 
 local store = nil
 
--- Version 1 keyed a dock squad by bank page and team set: page 0 goes to the template its dock holds now, the squads of
--- other pages are dropped (their banks are gone).
-local function rekey_old(f)
-  local plans, moved, dropped = {}, 0, 0
-  for k, squad in pairs(f.plans) do
-    local page, set, ty = Plans.parse_squad_key(k)
-    local template = page == 0 and BasicQOL.TemplateOfDock(set) or nil
-    if template then
-      plans[Plans.squad_key(template, 0, ty)] = squad
-      moved = moved + 1
-    elseif page == 0 then
-      plans[k] = squad
-    else
-      dropped = dropped + 1
-    end
-  end
-  f.plans, f.version, f.dirty = plans, Plans.FILE_VERSION, true
-  info(string.format("slot %d: plans keyed by team template (%d dock squad(s), %d of old bank pages dropped)", f.slot, moved, dropped))
-end
-
 local function current_slot()
   local ok, s = pcall(VRFW.slots.active)
   return ok and s or 0
@@ -156,7 +137,7 @@ local function ensure_store()
   local okr, reserved = pcall(VRFW.slots.reserved, slot)
   if okr and reserved then return nil end
   store = DOC:get(slot)
-  if store and store.version == Plans.OLD_VERSION and BasicQOL.TemplateOfDock(Store.FIRST_DOCK) then rekey_old(store) end
+  if PlansV1.due(store, Store.FIRST_DOCK) then PlansV1.rekey(store, info) end
   return store
 end
 
@@ -335,12 +316,18 @@ VRFW.on("hook:" .. SORT_HOOK .. ":post", function(ev)
   return nil
 end)
 
+-- Publishes whether the plan bank is on (VRFW.state); a refusal is logged with its reason, never swallowed.
+local function publish_bank_plan(on)
+  local ok, e = pcall(VRFW.state.set, STATE_BANK_PLAN, on)
+  if not ok then warn("plan bank: state " .. STATE_BANK_PLAN .. " = " .. on .. " not published: " .. tostring(e)) end
+end
+
 --- CMND_BASICQOL_TP_BANK_PLAN (on) -> on: the number of characters not owned the bank lists; off: 0.
 function TP.BankPlan(on)
   if on ~= true then
     if plan.on then
       plan.on = false
-      pcall(VRFW.state.set, STATE_BANK_PLAN, 0)
+      publish_bank_plan(0)
       info("plan bank: off")
     end
     plan.list, plan.owned, plan.total, plan.params, plan.logged = nil, 0, 0, nil, nil
@@ -354,7 +341,7 @@ function TP.BankPlan(on)
   plan.params = not_owned_params()
   plan.list, plan.owned, plan.total, plan.logged = nil, 0, 0, nil
   plan.on = true
-  pcall(VRFW.state.set, STATE_BANK_PLAN, 1)
+  publish_bank_plan(1)
   if not VRFW.is_on(SORT_HOOK) or not VRFW.is_on(FILTER_FUNCTION) then
     warn("plan bank: hook " .. SORT_HOOK .. " / function " .. FILTER_FUNCTION .. " off: the bank lists only owned cards")
   end

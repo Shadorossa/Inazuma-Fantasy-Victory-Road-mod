@@ -1,3 +1,4 @@
+-- vrfw: order = 800
 -- Shop list refresh.
 
 local band = bit32.band

@@ -1,0 +1,67 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+# owner 2026-12-09: an Ares-era Victoria Vanguard (no retail Ares row of her exists), listed in the album's Ares tab
+# base_row.series: 0x6461BCB4, the retail Ares series row: her album tab
+# base_row.team_1: the retail no-school belong team of the Ares extras of VR rows (c11907050-080)
+# base_row.in_ares: the retail Ares rows' flags: in_ares 1, in_victory_road 0
+[[add]]
+id = "Face_29"
+template = "VR.Character.Stan_Proud"
+
+[add.base]
+gender = "female"
+voice = false
+name_text = 0xA4FD66CF
+short_name_text = 0xA4C9C643
+upper_name_text = 0xA4FD66CF
+model = 0x412A3ECC
+description_text = 0
+series = "VR.Series.IEAres"
+team_1 = 0x2B7F33B4
+in_go2 = 0
+in_ares = 1
+
+[add.model]
+colours = { hair = "#C04E4E", face = "#F2C5A6", iris = "#59727B", skin = "#F2C5A6", zones = { face = "c11902010_face.png", hair = "c11902010_hair.png" } }
+
+[add.param]
+id = "unused_faces_face_29_card"
+from = "VR.Character.Melissa_Hivewood"
+rank = 3
+element = "fire"
+position = "df"
+sub_position = "df"
+
+# Victoria Vanguard: own stats and own passive Vanguard (owner 2026-12-03): in his own half: his block power +6 %
+# owner 2026-12-09 («La de Raimon Ares»): the Ares Raimon field kit, as Sonny Wright's Raimon wears it (retail
+# c07010010-c07010110: clothes u070101_10, shoes s070101_10); her head's own model row had the IE Raimon kit (u010101_10)
+# cards.stats: own stats: the VRD stats of its template card c11110510 with its own shift (+8 pressure, +8 physical, -8 technique, -8 agility)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Face_29"
+tags = ["wall", "captain"]
+
+[edit.model]
+clothes = "u070101_10"
+shoes = "s070101_10"
+
+[edit.param]
+stats = { kick = 209, control = 196, technique = 169, pressure = 209, physical = 273, intelligence = 243, agility = 188, freedom = 140 }
+rank = 0
+
+[edit.passive]
+name = {
+  en = "Vanguard",
+  es = "Vanguardia",
+  fr = "Avant-garde",
+  de = "Vorhut",
+  it = "Avanguardia",
+  pt = "Vanguarda",
+  ja = "ヴァンガード",
+  zh_hans = "先锋",
+  zh_hant = "先鋒",
+}
+effects = { block_power = "+6%", if = { zone = "own_half" } }

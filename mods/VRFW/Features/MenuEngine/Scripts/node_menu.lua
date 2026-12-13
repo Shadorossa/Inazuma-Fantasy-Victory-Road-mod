@@ -1,3 +1,4 @@
+-- vrfw: order = 590
 -- Board node menus, script side (game Lua side: Features/MenuEngine/Patches/all/075_node_menu.lua; docs/framework/node-menu.md).
 
 NodeMenu = NodeMenu or {}

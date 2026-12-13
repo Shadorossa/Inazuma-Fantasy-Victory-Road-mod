@@ -38,7 +38,7 @@ function VRFW.route_nodes.load()
   if VRFW.route_nodes.map ~= nil then
     return VRFW.route_nodes.map
   end
-  VRFW.route_nodes.map = {nodes = {}, bySlot = {}, byIdx = {}, byGate = {}, roads = {}, replacedIdx = {}}
+  VRFW.route_nodes.map = {nodes = {}, bySlot = {}, byIdx = {}, byGate = {}, roads = {}, roadsOn = {}, replacedIdx = {}}
   if VRFW.route_slots ~= nil then
     VRFW.route_slots.install() -- extended slots: normally in already, from the script's OnInit
   end
@@ -101,9 +101,13 @@ function VRFW.route_nodes.load()
   local nr = VRFW.host.command(VRFW.route_nodes.CMD.ROAD_COUNT)
   if type(nr) == "number" then
     for i = 0, nr - 1 do
-      local node, sprite, x, y, w, h = VRFW.host.command(VRFW.route_nodes.CMD.ROAD_GET, i)
+      local node, sprite, x, y, w, h, board = VRFW.host.command(VRFW.route_nodes.CMD.ROAD_GET, i)
       if type(node) == "number" and node >= 0 and type(sprite) == "string" and sprite ~= "" and type(w) == "number" and w > 0 then
-        VRFW.route_nodes.map.roads[#VRFW.route_nodes.map.roads + 1] = {node = node, sprite = sprite, x = x, y = y, w = w, h = h}
+        local road = {node = node, sprite = sprite, x = x, y = y, w = w, h = h, board = board or 0}
+        VRFW.route_nodes.map.roads[#VRFW.route_nodes.map.roads + 1] = road
+        local on = VRFW.route_nodes.map.roadsOn[road.board] or {}
+        on[#on + 1] = road
+        VRFW.route_nodes.map.roadsOn[road.board] = on
       end
     end
   end
@@ -667,8 +671,27 @@ VRFW.route_nodes.ROAD_NODE = 1909474081 --[[icon_new01: the quad's sprite node]]
 VRFW.route_nodes.ROAD_QUAD = 36
 VRFW.route_nodes.ROAD_SHOWN = {}
 
-function VRFW.route_nodes.main_board()
-  return n9 == nil or n9 == 0 or n9 == 364708540 --[[vs_route_town_menu]]
+-- The routeMapType of each board menu that draws node roads (the layer vrfw_route_road of route_roads.toml).
+VRFW.route_nodes.BOARD_TYPE = {
+  [364708540] = 0, --[[vs_route_town_menu]]
+  [476130239] = 2, --[[vs_route_town_menu_victory]]
+}
+
+-- The routeMapType of the open board (the main board before its menu is known); nil on a board without node roads.
+function VRFW.route_nodes.board_type()
+  if n9 == nil or n9 == 0 then
+    return 0
+  end
+  return VRFW.route_nodes.BOARD_TYPE[n9]
+end
+
+-- The roads of the open board, in the order of its layer's instances; nil on a board without node roads.
+function VRFW.route_nodes.board_roads()
+  local t = VRFW.route_nodes.board_type()
+  if t == nil then
+    return nil
+  end
+  return VRFW.route_nodes.load().roadsOn[t] or {}
 end
 
 function VRFW.route_nodes.road_pool()
@@ -704,43 +727,45 @@ function VRFW.route_nodes.road_shown(road, extra)
 end
 
 function VRFW.route_nodes.road_setup(i)
-  if not VRFW.route_nodes.main_board() then
+  local roads = VRFW.route_nodes.board_roads()
+  if roads == nil then
     return
   end
-  local road = VRFW.route_nodes.load().roads[i + 1]
+  local road = roads[i + 1]
   VRFW.route_nodes.road_set(i, road, road ~= nil and VRFW.route_nodes.road_shown(road))
 end
 
 function VRFW.route_nodes.roads(extra)
-  if not VRFW.route_nodes.main_board() then
+  local roads = VRFW.route_nodes.board_roads()
+  if roads == nil then
     return
   end
-  local rn = VRFW.route_nodes.load()
   local pool = VRFW.route_nodes.road_pool()
   if pool == nil then
-    if #rn.roads > 0 then
-      VRFW.route_nodes.log("roads: the layer vrfw_route_road is not on this board (menus route_roads.toml not built?)", #rn.roads, "roads not drawn")
+    if #roads > 0 then
+      VRFW.route_nodes.log("roads: the layer vrfw_route_road is not on this board (menus route_roads.toml not built?)", #roads, "roads not drawn")
     end
     return
   end
-  if #rn.roads > pool then
-    VRFW.route_nodes.log("WARN roads:", #rn.roads, "roads, the layer has", pool, "instances: the last", #rn.roads - pool, "are not drawn")
+  if #roads > pool then
+    VRFW.route_nodes.log("WARN roads:", #roads, "roads, the layer has", pool, "instances: the last", #roads - pool, "are not drawn")
   end
   for i = 0, pool - 1 do
-    local road = rn.roads[i + 1]
+    local road = roads[i + 1]
     VRFW.route_nodes.road_set(i, road, road ~= nil and VRFW.route_nodes.road_shown(road, extra))
   end
 end
 
 -- A node opens while the board is shown (its unlock effect)
 function VRFW.route_nodes.reveal(node)
-  if not VRFW.route_nodes.main_board() or VRFW.route_nodes.group_hidden(node) then
+  local roads = VRFW.route_nodes.board_roads()
+  if roads == nil or VRFW.route_nodes.group_hidden(node) then
     return
   end
   local rn = VRFW.route_nodes.load()
   local pool = VRFW.route_nodes.road_pool() or 0
-  for k = 1, math.min(#rn.roads, pool) do
-    local road = rn.roads[k]
+  for k = 1, math.min(#roads, pool) do
+    local road = roads[k]
     if rn.nodes[road.node + 1] == node then
       VRFW.route_nodes.log("reveal", "node", road.node, road.sprite)
       VRFW.route_nodes.road_set(k - 1, road, true)

@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Meina_Maiden"
+tags = ["wall", "trickster"]
+
+[edit.model]
+colours = { hair = "#533630", face = "#F0CCAA", iris = "#000000", skin = "#F0CCAA" }
+
+[edit.param]
+stats = { kick = 170, control = 204, technique = 190, pressure = 217, physical = 224, intelligence = 262, agility = 190, freedom = 143 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Dual_Strike" = 13,
+  "VR.Technique.Wall_Of_Atlantis" = 20,
+  "VR.Technique.Sleeping_Dust" = 30,
+  "VR.Technique.Sigma_Zone" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Intoxicating Perfume",
+  es = "Perfume embriagador",
+  fr = "Parfum enivrant",
+  de = "Berauschendes Parfüm",
+  it = "Profumo inebriante",
+  pt = "Perfume inebriante",
+  ja = "酔わせる香り",
+  zh_hans = "醉人香气",
+  zh_hant = "醉人香氣",
+}
+effects = { block_power = "+5%", if = { ball = "otaku" } }

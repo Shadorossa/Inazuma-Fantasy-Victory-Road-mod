@@ -1,15 +1,29 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Triple God Hand (whk00380) in red (the colours of the fire God Hand): the base's numbers, texts and banner,
 # element forest (owner 2026-12-05) and its own cut-ins (Animations/triple_god_hand_red.toml, effect copies Effects/triple_god_hand_red.toml), as in 0.3.1.
 
 [[add]]
-id = "triple_god_hand_red"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk00380"
+id = "Triple_God_Hand_Red"
+series = "VR.Series.IE2"
+base = "VR.Technique.Triple_God_Hand"
+growth_type = "go"
 manual = true
 element = "forest"
-event = "InazumaFantasy.triple_god_hand_red"
+event = "InazumaFantasy.Technique.Triple_God_Hand_Red"
 fail_event = "InazumaFantasy.triple_god_hand_red_fail"
 name_text = "base"
 description_text = "base"
+
+# triple_god_hand_red: its base's effect object recoloured, loaded by its own events. triple_god_hand_red (whk00380,
+# red): ev63860140
+[add.effect]
+
+[add.effect.colors]
+ev63003800_ef_05 = { hue = 8.6, saturation = 1.993, value = 1.072 }
+ev63003800_ef_46 = { hue = 0.0, saturation = 0.757, value = 1.004 }
+ev63003800_ef_47 = { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }
+hand = { hue = 0.0, pieces = ["_150_hand_light_orange_A", "_200_hand_light_orange_B", "_200_hand_light_orange_C", "_300_handlight_a", "_300_handlight_b", "_300_handlight_c", "_300_handlight_d", "_300_handlight_e", "_315_handlight1", "_400_hand_light_yellow_A", "_400_hand_light_yellow_B", "_400_hand_light_yellow_C", "_440_charge_ring", "_440_charge_ring1", "_506_hand_around_spark_1_1", "_506_hand_around_spark_1_2", "_506_hand_around_spark_1_3", "_506_hand_around_spark_2_1", "_506_hand_light_spark_A1", "_506_hand_light_spark_A2", "_507_hand_light_spark_B1", "_507_hand_light_spark_B2", "_600_hit_ring_Z1"] }
+hand_01 = { hue = 0.0, saturation = 0.623, value = 1.0 }
+hand_03 = { hue = 0.0, saturation = 1.0, value = 0.996 }
+hand_06 = { hue = 0.0, saturation = 0.696, value = 1.004 }
+materials = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]

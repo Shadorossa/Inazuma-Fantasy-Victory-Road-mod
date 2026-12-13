@@ -45,8 +45,7 @@ if VRFW.host ~= nil then
   end
 
   local function refresh()
-    local host = VRFW.host.hosts and VRFW.host.hosts.item_filter_menu
-    local rows = host and host.L and host.L.t4
+    local rows = VRFW.host.local_value("item_filter_menu", "t4")
     local r = table.pack(VRFW.host.command(TF.CMD_VALUES, TF.TENSION))
     if type(rows) ~= "table" or type(r[1]) ~= "number" or r[1] <= 0 then
       return
@@ -78,8 +77,7 @@ if VRFW.host ~= nil then
   end
 
   local function tab_entries()
-    local host = VRFW.host.hosts and VRFW.host.hosts.item_filter_menu
-    local entries = host and host.L and host.L.t10
+    local entries = VRFW.host.local_value("item_filter_menu", "t10")
     if type(entries) ~= "table" then
       return
     end

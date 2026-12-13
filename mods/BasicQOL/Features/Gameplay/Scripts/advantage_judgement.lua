@@ -1,3 +1,6 @@
+-- vrfw: budget = 200000, memory_kb = 8192, allow = ["effects", "save", "flags"]
+-- BasicQOL's scripts of the match rules of play (docs/mods/basicqol.md).
+-- The tie-break of a level match (Features/Gameplay/advantage_judgement.toml); the defaults of a script folder.
 local Memory = VRFW.memory
 -- The tie-break of a level match: the row «tie_break» (0 = the game's own Advantage Judgement, 1 = penalties), read when
 -- the rule engine asks for its penalty shoot-out (period 5). With the Judgement the shoot-out is replaced by it, or the
@@ -27,11 +30,11 @@ local function set_judgement_bit(on)
   local match = VRFW.game.global("basicqol_match_info")
   if match == nil then return false end
   local ok, done = pcall(function()
-    local rules = VRFW.memory.struct("BasicQOLMatchRules", match)
-    local bits = int(rules.rule_bits)
+    local rules = VRFW.memory.struct("MatchInfo", match)
+    local bits = int(rules.Flags)
     local set = math.floor(bits / JUDGEMENT_BIT) % 2 == 1
-    if on and not set then rules.rule_bits = bits + JUDGEMENT_BIT end
-    if not on and set then rules.rule_bits = bits - JUDGEMENT_BIT end
+    if on and not set then rules.Flags = bits + JUDGEMENT_BIT end
+    if not on and set then rules.Flags = bits - JUDGEMENT_BIT end
     return true
   end)
   return ok and done == true

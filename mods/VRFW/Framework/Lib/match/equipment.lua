@@ -37,10 +37,10 @@ local function read_rules()
   if not schema or not ok or type(files) ~= "table" or #files == 0 then return rules end
   local numbers = difficulty_numbers()
   for _, f in ipairs(files) do
-    local m = (VRFW.declarations.records(schema, f.data, "Match") or {})[1]
+    local m = (VRFW.declarations.records(schema, f, "Match") or {})[1]
     if type(m) == "table" then
       local diff = tonumber(m.difficulty) or numbers[tostring(m.difficulty)]
-      local rule = { play_mode = tonumber(m.play_mode), difficulty = diff, extra = {}, side = m.side or "rival", games = {} }
+      local rule = { play_mode = tonumber(m.play_mode), difficulty = diff, extra = {}, side = m.side, games = {} }
       for _, v in ipairs(type(m.extra_difficulties) == "table" and m.extra_difficulties or {}) do
         local n = tonumber(v) or numbers[tostring(v)]
         if n then
@@ -49,7 +49,7 @@ local function read_rules()
           warn(tostring(f.mod) .. ": unknown extra difficulty " .. tostring(v) .. " (left out)")
         end
       end
-      for _, g in ipairs(VRFW.declarations.records(schema, f.data, "Game") or {}) do
+      for _, g in ipairs(VRFW.declarations.records(schema, f, "Game") or {}) do
         if type(g.players) == "table" and (type(g.game) == "string" or type(g.game) == "number") then
           rule.games[type(g.game) == "number" and Id.unsigned(g.game) or crc(g.game)] = g.players
         end

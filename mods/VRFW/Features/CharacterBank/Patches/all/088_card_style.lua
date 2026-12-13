@@ -172,6 +172,13 @@ if VRFW.card_style == nil then
     end
   end
 
+  --- Advanced: Drops the kept card facts of this VM (saved rarities, positions, abilities, the card a handle holds, staff
+  --- roles) and the skin looks: call it when a handle may hold another card without a menu opening or closing (the
+  --- players-universe plate re-creates its temporary member on the freed handle for each player it shows).
+  function S.forget_facts()
+    Forget()
+  end
+
   -- The kept facts; nil when no menu news reaches this VM (then every fact is asked when needed). Call only from a menu
   -- callback: the first call subscribes to the menu news.
   local function Facts()
@@ -566,6 +573,19 @@ if VRFW.card_style == nil then
     end)
   end
 
+  -- The frame group of a card's own rarity when it is not the frame of its saved value and that rarity applies now
+  -- (CMND_VRFW_CARD_FILTER_CARD_FRAME: the creator's rarity, else the one whose `cells` hold on the card); nil = none.
+  -- Asked on each draw, not kept: the answer follows the mode running.
+  local function OwnFrame(card)
+    local hdl, param = CardFields(card)
+    local id = DrawnCard(hdl, param)
+    if id == nil then
+      return nil
+    end
+    local ok, frame = pcall(VRFW.host.command, Cmd.VRFW_CARD_FILTER_CARD_FRAME, id)
+    return ok and type(frame) == "number" and frame > 0 and frame or nil
+  end
+
   -- The saved player a card drawn by param id on `layer` stands for, or nil. Only a layer the screen declares as the
   -- player's own side (VRFW.own_side_card_layers: a team the player plays drawn by param id, the Chronicle VS screen's
   -- own team) has one: the saved player of that param id wearing a skin, whose skin and board role the card takes. A
@@ -682,12 +702,12 @@ if VRFW.card_style == nil then
   local MEMBER_SLOT_FIELD, PLAYING_TEAM = 1, 0
 
   -- True when saved player `hdl` stands on a starter place (a slot below the starter count) of the team set in use
-  -- (VRFW.team_loadout.playing_set: the team a lineup shows, else the active one). Asked at a plate fill, never kept:
+  -- (VRFW.team_loadout_setup.playing_set: the team a lineup shows, else the active one). Asked at a plate fill, never kept:
   -- a lineup moves players without a menu change.
   local function PlaysAsStarter(hdl)
-    local loadout = rawget(VRFW, "team_loadout")
-    local set = type(loadout) == "table" and loadout.playing_set() or nil
-    local members = set ~= nil and loadout.members(set) or nil
+    local setup = VRFW.team_loadout_setup
+    local set = type(setup) == "table" and setup.playing_set() or nil
+    local members = set ~= nil and setup.members(set) or nil
     if members == nil then
       return false
     end
@@ -739,11 +759,16 @@ if VRFW.card_style == nil then
   end
 
   --- Advanced: The card frame group NN (icon_chr_base01_lNN) a player card is drawn with while it wears the look of
-  --- rarity `look` (a card skin's rarity value); with no look, his own: the layers' frame of his position when some
-  --- layer restyles his rarity, else the frame of his saved rarity. Nil when unknown.
+  --- rarity `look` (a card skin's rarity value); with no look, his own: the frame of his own rarity when it is not the
+  --- one of his saved value (OwnFrame), else the layers' frame of his position when some layer restyles his rarity,
+  --- else the frame of his saved rarity. Nil when unknown.
   function S.look_frame(card, look)
     if look ~= nil then
       return FrameOfRarity(look)
+    end
+    local own = OwnFrame(card)
+    if own ~= nil then
+      return own
     end
     local rarity = S.card_rarity(card)
     if rarity == nil then
@@ -811,6 +836,12 @@ if VRFW.card_style == nil then
     local look = S.drawn_look(hdl)
     if look ~= nil and FrameOfRarity(look) ~= nil and StaffRole(coach, manager, hdl) == nil then
       return look
+    end
+    -- A card whose own rarity draws another frame than its saved value (a rarity told by the card's cells) is sent as
+    -- that frame minus one, as the layers' frames are; a coach or manager keeps the staff frame.
+    local own = StaffRole(coach, manager, hdl) == nil and OwnFrame(card) or nil
+    if own ~= nil then
+      return own - 1
     end
     local rarity = StyledRarity(card)
     if rarity == nil then

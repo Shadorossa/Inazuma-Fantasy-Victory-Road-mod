@@ -23,9 +23,8 @@ local function Names()
     GACHA_TEXTS = VRFW.commands.VRFW_GACHA_TEXTS,          -- (index) -> command, banner, no cost, count, title text ids
   }
   C = {
-    LANG = VRFW.commands.GET_LANGUAGE_CODE, SND = VRFW.commands.SND_PLAY, VISIBLE = VRFW.commands.SET_LAYER_VISIBLE, POS = VRFW.commands.SET_LAYER_LOCAL_POS,
-    SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE, MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE, TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE, SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
-    RESET_FACE = VRFW.commands.MODEL_SLOT_RESET,
+    LANG = VRFW.commands.GET_LANGUAGE_CODE, SND = VRFW.commands.SND_PLAY, VISIBLE = VRFW.commands.SET_LAYER_VISIBLE,
+    SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
     OPEN_MENU = VRFW.commands.OPEN_MENU_OBJECT, CLOSE_MENU = VRFW.commands.CLOSE_MENU_OBJECT, IS_MENU = VRFW.commands.IS_EXIST_MENU_OBJECT, IS_OPEN_MENU = VRFW.commands.IS_OPEN_MENU_OBJECT,
   }
   -- the page's layers (content\menus\album.toml)
@@ -39,7 +38,7 @@ local function Names()
   CASETA = { MENU = VRFW.crc32("play_guide_top_menu"), CROSS_CALL = VRFW.commands.CROSS_CALL,
     BACKGROUND = "BasicQOL.album_visit.caseta_background" }
   GUIDE = { BUTTON = VRFW.crc32("mainmenu01_07_button_guide"), GLYPH = VRFW.crc32("_text_btn01"), GLYPH_W = 50,
-    GAP = 16, TEXT_PX = 26, REFRESH_NAME = "BasicQOL.album_visit.guide" }
+    GAP = 16, TEXT_PX = 26, REFRESH_NAME = "BasicQOL.album_visit.guide", SHOWN_NAME = "BasicQOL.album_visit.footer_shown" }
   LINE_TEXT = VRFW.crc32("_text_guide01")
   -- the anchor's functions (crc32 of the cmd row names)
   FN = {
@@ -47,6 +46,7 @@ local function Names()
     [VRFW.crc32("basicqol_alb_type_next")] = "type_next", [VRFW.crc32("basicqol_alb_group_prev")] = "group_prev", [VRFW.crc32("basicqol_alb_group_next")] = "group_next",
     [VRFW.crc32("basicqol_alb_plate_prev")] = "plate_prev", [VRFW.crc32("basicqol_alb_plate_next")] = "plate_next", [VRFW.crc32("basicqol_alb_accept")] = "accept",
     [VRFW.crc32("basicqol_alb_multi")] = "multi", [VRFW.crc32("basicqol_alb_filter")] = "filter", [VRFW.crc32("basicqol_alb_select_key")] = "select_key",
+    [VRFW.crc32("basicqol_alb_settings")] = "settings",
   }
   -- the player plate the page opens (personal_plate_menu in its players-universe mode)
   PLATE = {
@@ -56,17 +56,12 @@ local function Names()
     FLAG = BasicQOL.page.ALBUM_PLATE.FLAG --[[BasicQOL.album_plate: set while this page shows the plate]],
     SET = VRFW.commands.PLATE_SET --[[(param, level, rarity, false): the plate's player]],
     PAGE_PREV = 567813453, PAGE_NEXT = 2019940505, PAGE_UPDATE = VRFW.commands.UPDATE_PERSONAL_PLATE_PAGE_INFO,
-    RARITY_DEFAULT = 4, WAIT = 180,
-    REST = 8,
+    RARITY_DEFAULT = 4,
     CARD = BasicQOL.page.ALBUM_PLATE.CARD,
     CARD_TEAM = BasicQOL.page.ALBUM_PLATE.CARD_TEAM,            -- VRFW.plate_card_team: the team that dresses that card
     SET_OWNER = BasicQOL.page.ALBUM_PLATE.SET_OWNER,            -- VRFW.plate_set_owner: the plate shows the card's whole move set, learned by this saved copy (0 = none)
   }
   SY_MOVE, SY_PAGE, SY_ERROR, SY_BACK = VRFW.crc32("sy0005"), VRFW.crc32("sy0009"), VRFW.crc32("sy0003"), VRFW.crc32("sy0006")
-  -- a team crest's nodes on basicqol_alb_crest (the emblem list row team06_02, only its emblem quad shown)
-  CREST = { MESH = VRFW.crc32("_icon_emblem_dmy01"), TEX = VRFW.crc32("icon_emblem_dmy01"), PX = 68, CX = 78,
-    HIDE = { "_list_base_xs01_off", "_list_base_xs01_on", "_list_base_xs01_ok", "_list_base_xs01_ol", "_icon_check01" },
-    TEXTS = { VRFW.crc32("_text_list01_on") --[[`_text_list01_on`]], VRFW.crc32("_text_list01_off") }, PAINT = "BasicQOL.album.crest" }
   -- the framework values of the filter button and the windows (FILTER is the table below)
   FILTER.SOUND_OK = VRFW.crc32("sy0000")
 end
@@ -244,16 +239,14 @@ local function FaceOpen(i)
   M(VRFW.commands.OPEN_LAYER, L.FACE, i)
 end
 
--- face instance i shows row r's face centred at (cx, cy); an instance that showed another face drops it at once
+-- face instance i shows row r's face centred at (cx, cy); VRFW.face_icon asks a new face only when the character or
+-- his look changed, and keeps the mesh hidden until that face is in
 local function FacePut(i, r, cx, cy)
   local F, sig, spot = S.faces, FaceSig(r), cx .. ":" .. cy
   FaceOpen(i)
   local new = F.of[i] ~= sig
   if new then
-    if F.of[i] ~= nil then
-      F.at[F.of[i]] = nil
-      M(C.MESH_VISIBLE, L.FACE, VRFW.face_icon.CARD.MESH, false, i)
-    end
+    if F.of[i] ~= nil then F.at[F.of[i]] = nil end
     F.of[i], F.at[sig] = sig, i
   end
   if new or F.spot[i] ~= spot then
@@ -263,16 +256,18 @@ local function FacePut(i, r, cx, cy)
   Kit.set(L.FACE, i, "vis", C.VISIBLE, L.FACE, i, true)
 end
 
--- face instance i out of the page: its face stays loaded off the screen, an empty instance is hidden
+-- face instance i out of the page: its face stays loaded off the screen, an empty instance is hidden. The move goes
+-- through VRFW.face_icon.place so the face's next FacePut on the page moves it back.
 local function FacePark(i)
   local F = S.faces
   if F.of[i] == nil then
     if F.open[i] then Kit.set(L.FACE, i, "vis", C.VISIBLE, L.FACE, i, false) end
     return
   end
-  if F.spot[i] ~= "off" then
-    F.spot[i] = "off"
-    M(C.POS, L.FACE, FACE_OFF, 0, 0, i)
+  local spot = FACE_OFF .. ":" .. 0
+  if F.spot[i] ~= spot then
+    F.spot[i] = spot
+    VRFW.face_icon.place(L.FACE, i, FACE_OFF, 0, P.face)
   end
 end
 
@@ -289,12 +284,7 @@ local function Zone(x, y, w, h, kind, v)
 end
 
 local function EndFrame()
-  Kit.finish(function(layer, i)
-    if S.crests[layer] ~= nil then
-      S.crests[layer][i] = nil
-      VRFW.paint.off(layer, i, CREST.PAINT)
-    end
-  end)
+  Kit.finish()
 end
 
 local function ParamSet(k, v)
@@ -318,6 +308,14 @@ end
 local function PlateUp()
   local up = VRFW.host.command(C.IS_OPEN_MENU, PLATE.MENU, PLATE.PAGE)
   return up == true
+end
+
+-- A real-time wait of options.toml [config.album] `key` seconds, started (an error names a missing key): the plate's
+-- waits never count frames, menus run at any frame rate.
+local function Wait(key)
+  local w = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "album." .. key, "number"))
+  w:start()
+  return w
 end
 
 local function DressTeam(r)
@@ -355,7 +353,7 @@ local function PlateOpen(r)
   -- reads the open params, so it takes the row through PLATE.SET once up (PlateStep -> PlateApply)
   local revived = PlateExists()
   VRFW.host.command(C.OPEN_MENU, PLATE.MENU)
-  S.plate = { state = "opening", at = S.frame, seen = false, param = (not revived) and param or nil,
+  S.plate = { state = "opening", wait = Wait("plate_open_seconds"), seen = false, param = (not revived) and param or nil,
     pending = revived and r or nil }
   Log("plate open asked: param", param, "level", level, "rarity", rar, revived and "(closing plate revived)" or "")
 end
@@ -373,7 +371,8 @@ local function PlateApply()
   P_.param, P_.level, P_.rarity = param, level, rar
 end
 
--- The plate takes the row once the focus settled (PlateStep): 1 frame after a key move from rest, else PLATE.REST.
+-- The plate takes the row once the focus settled (PlateStep): at the next Step after a key move from rest, else once
+-- the focus rested [config.album] plate_rest_seconds (a scroll or the pointer goes over many rows).
 local function PlateShow(by_pointer)
   local r = S.rows[S.sel]
   local P_ = S.plate
@@ -386,9 +385,10 @@ local function PlateShow(by_pointer)
     PlateOpen(r)
     return
   end
-  local rested = P_.moved == nil or S.frame - P_.moved >= PLATE.REST
-  P_.pending, P_.moved = r, S.frame
-  P_.settle = (rested and not by_pointer) and 1 or PLATE.REST
+  local rested = P_.rest == nil or P_.rest:over()
+  P_.pending = r
+  P_.rest = Wait("plate_rest_seconds")
+  P_.now = rested and not by_pointer
 end
 
 -- the page's backdrop on and the Caseta's background off (on = true), or the reverse, in one step
@@ -403,14 +403,19 @@ end
 local function PlateStep()
   local P_ = S.plate
   if P_ == nil or P_.state ~= "opening" then
-    if P_ ~= nil and P_.state == "up" and P_.pending ~= nil and S.frame - P_.moved >= (P_.settle or PLATE.REST) then
+    if P_ ~= nil and P_.state == "up" and P_.pending ~= nil and (P_.now or P_.rest:over()) then
+      P_.now = false
       PlateApply()
     end
     return
   end
   if PlateExists() then
     P_.seen = true
-    if PlateUp() then
+    -- up: the plate's OnOpenEndLayer told it (135_album_pages.lua); a revived plate is asked only on menu news
+    local news = VRFW.menu.presence.version()
+    local asked = news ~= nil and news ~= P_.news
+    P_.news = news
+    if P_.told_up or (asked and PlateUp()) then
       P_.state = "up"
       ParamClear(PLATE.P_PARAM)
       ParamClear(PLATE.P_LEVEL)
@@ -420,12 +425,18 @@ local function PlateStep()
       S.dirty = true                     -- the guide's zones are read again
       if P_.pending ~= nil then PlateApply() end
     end
-  elseif P_.seen or S.frame - P_.at > PLATE.WAIT then
-    Log("the plate did not open: the next row shown opens it again")
+  elseif P_.seen or P_.wait:over() then
+    Log("the plate did not open" .. (P_.seen and "" or (" within " .. P_.wait.seconds .. " s"))
+      .. ": the next row shown opens it again")
     P_.state = "failed"
     Page.album_plate_release()
   end
 end
+
+-- the plate's cross-call from its OnOpenEndLayer: its page ended opening (135_album_pages.lua)
+rawset(_ENV, "BasicQOL.album_plate_up", function()
+  if S.plate ~= nil and S.plate.state == "opening" then S.plate.told_up = true end
+end)
 
 -- the plate's cross-call: whether it shows its first page (the album's footer follows it)
 rawset(_ENV, "BasicQOL.album_plate_first_page", function(first)
@@ -692,28 +703,10 @@ local function DrawTypes()
   end
 end
 
--- The paint of crest `id` on a basicqol_alb_crest instance: only the emblem quad shows, and the crest is asked once.
-local function CrestPaint(id)
-  return function(layer, i)
-    for _, m in ipairs(CREST.HIDE) do M(C.MESH_VISIBLE, layer, VRFW.ids.crc32(m), false, i) end
-    for _, t in ipairs(CREST.TEXTS) do M(C.TEXT_VISIBLE, layer, t, false, i) end
-    VRFW.team.crest(layer, i, id, nil, CREST.MESH, CREST.TEX)   -- the framework's crest request
-  end
-end
-
--- a team crest on crest layer `layer` (basicqol_alb_crest, or the window's basicqol_alb_fw_crest) centred at (cx, cy)
+-- a team crest (emblem id) on crest layer `layer` (basicqol_alb_crest, or the window's basicqol_alb_fw_crest), px
+-- square centred at (cx, cy), from the crest's own large texture (VRFW.screen_kit crest)
 local function CrestOn(layer, id, cx, cy, px)
-  local i = Kit.slot(layer)
-  if i == nil then return end
-  local s = px / CREST.PX
-  local shown = S.crests[layer]
-  Kit.show(layer, i)
-  Kit.set(layer, i, "sc", C.SCALE, layer, s, s, 1, i)
-  Kit.set(layer, i, "pos", C.POS, layer, cx - CREST.CX * s, -cy, 0, i)
-  if shown[i] == id then return end
-  if shown[i] ~= nil then M(C.RESET_FACE, layer, i, CREST.TEX) end
-  shown[i] = id
-  VRFW.paint.on(layer, i, CREST.PAINT, CrestPaint(id))
+  Kit.crest(layer, id, cx - px / 2, cy - px / 2, px, px)
 end
 
 -- a team crest on the page centred at (cx, cy)
@@ -772,12 +765,11 @@ local function DrawStripBar(gl, y, h)
       Quad(L.ICON, F.tex, F.sprite, x - F.mid_l * qw / F.w, by, qw, bh)
     end
     local drawn = false
-    -- the group's own tab icon (its unfocused twin, else the "_off" sprite), else its series type's
+    -- the group's own tab icon (its unfocused twin, else the "_off" sprite): a mod's series' declaration, a game
+    -- series' framework list (album script, VRFW.character.game_series)
     local picture
     if sg.icon then
       picture = on and sg.icon or (sg.icon_off or sg.icon .. "_off")
-    elseif sg.ty and sg.ty >= 1 and sg.ty <= 99 then
-      picture = string.format("icon_list_tab_series%02d", sg.ty) .. (on and "" or "_off")
     end
     if picture then
       local atlas, sprite = TabPicture(picture)
@@ -1003,6 +995,9 @@ FILTER = {
   TEXT = { KEY_ACCEPT = 2088669554, ACTIVE = 3763611344 },
   MENU = "basicqol_album_menu",          -- this screen's menu object: the window sends its filter here
   OWNER = "BasicQOL.album.filter",
+  -- the window's tabs the album leaves out: the team tab (tab icon type 0; owner 2026-12-09 «Quita el filtro de equipo
+  -- en álbum»: the album's own bar already pages by team)
+  HIDE_TABS = { 0 },
 }
 
 local function WindowText(s, x, y, style)
@@ -1031,7 +1026,7 @@ local function FilterOpen()
     return
   end
   local ok, why = VRFW.chara_filter_window.open({ menu = VRFW.crc32(FILTER.MENU), count = CMD.FILTER_COUNT,
-    params = S.filter_params, owner = FILTER.OWNER })
+    params = S.filter_params, owner = FILTER.OWNER, hide_tabs = FILTER.HIDE_TABS })
   if not ok then
     Log("filter window not opened", tostring(why))
     Snd(SY_ERROR)
@@ -1376,7 +1371,7 @@ local function ShoulderTwo(d)
   BarTurn(d)
 end
 
-local Accept, OpenSearch, MultiToggle, RecruitMarked
+local Accept, OpenSearch, MultiToggle, RecruitMarked, OpenSettings
 
 local function PointerStep()
   local ev = S.ptr.poll()
@@ -1414,6 +1409,7 @@ local function PointerStep()
       if z.v == "search" then OpenSearch()
       elseif z.v == "multi" then MultiToggle()
       elseif z.v == "recruit_marked" then RecruitMarked()
+      elseif z.v == "settings" then OpenSettings()
       else Accept(true) end
     end
   end
@@ -1470,9 +1466,12 @@ end
 local ACTION_PAGE = {
   before_presentation = function()
     if PlateExists() then VRFW.host.command(C.CLOSE_MENU, PLATE.MENU) end
-    local frames = 0
-    while PlateExists() and frames < PLATE.WAIT do
-      frames = frames + 1
+    local wait = Wait("plate_close_seconds")
+    while PlateExists() do
+      if wait:over() then
+        Log("the plate did not close within " .. wait.seconds .. " s before the presentation")
+        break
+      end
       coroutine.yield()
     end
     S.plate = nil
@@ -1634,6 +1633,34 @@ MultiToggle = function()
   SetMulti(not S.multi)
 end
 
+-- The game screen whose settings rows the album's quick settings panel lists (rows with screens = ["album"]).
+local SETTINGS_SCREEN = "album"
+
+-- R3 / N: the quick settings panel over the album (VRFW.quick_settings). The album's footer (the Caseta's) is hidden
+-- while the panel shows its own. After a change the footer follows the album action (recruiting on / off changes the
+-- A entry and the multiple selection) and the album is read again (TaskStep).
+local function SettingsTask()
+  VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, GUIDE.SHOWN_NAME, false)
+  local changed = VRFW.quick_settings.show(SETTINGS_SCREEN, VRFW.ids.crc32("basicqol_album_menu"))
+  VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, GUIDE.SHOWN_NAME, true)
+  if changed == nil or #changed == 0 then return false end
+  if S.multi and VRFW.album.action("RunMany", "function") == nil then
+    S.marks, S.marked = {}, 0
+    SetMulti(false)
+  else
+    VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, GUIDE.REFRESH_NAME, S.multi)
+    S.redraw_at = S.frame + 1
+  end
+  Log("settings changed:", table.concat(changed, ", "))
+  return true
+end
+
+OpenSettings = function()
+  if S.task ~= nil or not S.ok then return end
+  Snd(SY_PAGE)
+  S.task = coroutine.create(SettingsTask)
+end
+
 RecruitMarked = function()
   if S.task ~= nil then return end
   local a = VRFW.album.action("RunMany", "function")
@@ -1651,7 +1678,7 @@ RecruitMarked = function()
 end
 
 local ACT = {
-  select_key = OpenSearch, multi = MultiToggle,
+  select_key = OpenSearch, multi = MultiToggle, settings = OpenSettings,
   filter = function()
     if S.multi then RecruitMarked() else FilterOpen() end
   end,
@@ -1665,7 +1692,7 @@ local ACT = {
 
 function OnInit()
   Bind()
-  Page.reports_leave("basicqol_album_menu")   -- the Caseta's visit ends on it (BasicQOL.page.caseta.wait_closed)
+  Page.reports_leave("basicqol_album_menu")   -- the Caseta's visit ends on it (VRFW.page_visit, hub:wait_closed)
   S.ready, S.ok, S.frame, S.dirty, S.plate, S.line, S.task = false, false, 0, true, nil, nil, nil
   S.search, S.before, S.hover = nil, nil, nil
   S.multi, S.marks, S.marked, S.marked_seq, S.balance, S.redraw_at = false, {}, 0, 0, 0, nil
@@ -1674,26 +1701,17 @@ function OnInit()
   S.kind, S.group, S.page, S.sel, S.rows, S.zones = KIND_GAME, 1, 1, 1, {}, {}
   S.faces, S.ahead, S.faces_dirty = { of = {}, at = {}, open = {}, spot = {} }, {}, false
   S.team, S.team_bar, S.team_sel, S.guide_zones = nil, {}, {}, nil
-  -- the «Equipo» rows' crest size (options.toml [config.album.team_rows]); not a number: logged, no crest is drawn
-  S.team_crest = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "BasicQOL", TEAM_ROWS.CREST)
-  if type(S.team_crest) ~= "number" then
-    Log("no team crests: [config.album.team_rows] crest is not a number")
-    S.team_crest = nil
-  end
+  -- the «Equipo» rows' crest size (options.toml [config.album.team_rows])
+  S.team_crest = VRFW.host.config("BasicQOL", TEAM_ROWS.CREST, "number")
   S.ptr = VRFW.pointer.new()
   S.ptr.reset()                    -- a button held from the Caseta's Accept is no click
   Kit = VRFW.screen_kit.new({ tex_ready = TexReady })
   S.texts, S.game_texts = {}, {}
   if VRFW.face_icon ~= nil then VRFW.face_icon.forget(L.FACE) end
-  for layer, shown in pairs(S.crests or {}) do   -- the last opening's crests
-    for i in pairs(shown) do VRFW.paint.off(layer, i, CREST.PAINT) end
-  end
-  S.crests, S.first_page, S.kits = { [L.CREST] = {}, [L.FW_CREST] = {} }, true, {}
+  S.first_page, S.kits = true, {}
   S.sources = nil
   S.wins = { added = 0, done = false, waiting = false }
-  local heard, why = VRFW.menu_event.on("VRFW.feed:BasicQOL.album_team_index", 0, "BasicQOL.album_team_index@" .. tostring(S),
-    OnTeamIndex)
-  if not heard and why ~= VRFW.menu_event.LATER then
+  if not VRFW.menu_event.listen("BasicQOL.album_team_index", "BasicQOL.album_team_index", OnTeamIndex) then
     Log("team index feed not subscribed: a walk that waits for the index stays waiting")
   end
   Load()

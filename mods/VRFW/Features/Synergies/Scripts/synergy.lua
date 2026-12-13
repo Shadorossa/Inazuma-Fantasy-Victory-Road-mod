@@ -1,3 +1,6 @@
+-- vrfw: order = 930
+-- VRFW's scripts of Techniques Synergies: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 
 Synergy = Synergy or {}
 
@@ -40,31 +43,38 @@ local LIST = {}
 local ANY_VERSION = Groups.any_version()  -- the mods whose [[VRFW.SynergyRules]] any_version = true (nil: none)
 
 -- the synergy files, read by their type wherever they sit: each synergy is an [[add]]
-local TYPE, SCHEMA = "VRFW.Synergy", 1
+local TYPE = "VRFW.Synergy"
 
--- The keys an [[add]] may write: the fields of the schema's Synergy entry (Framework/Schemas/synergy.toml), read once.
-local SYN_KEYS
-local function synergy_keys()
-  if SYN_KEYS then return SYN_KEYS end
-  SYN_KEYS = {}
+-- The entry of a requirement record (the records the walk makes of each synergy file, mods/v2/synergy.rs): the one the
+-- schema's model names as its record (Framework/Schemas/synergy.toml `[add.model] record`), read once.
+local NEEDS_ENTRY
+local function needs_entry()
+  if NEEDS_ENTRY then return NEEDS_ENTRY end
   local schema, why = VRFW.declarations.schema(TYPE)
   if not schema then warn(tostring(why) .. ": every [[add]] key is unknown") end
-  for k, spec in pairs(schema and schema.entry and schema.entry.Synergy or {}) do
-    if type(spec) == "table" then SYN_KEYS[k] = true end
-  end
-  return SYN_KEYS
+  local record = schema and schema.model and schema.model.record
+  NEEDS_ENTRY = schema and schema.entry and record and schema.entry[record] or {}
+  return NEEDS_ENTRY
 end
 
+-- `s` with the entry's defaults for the keys it leaves out: the records this script makes itself (any_version), which no
+-- declarations reader fills
+local function with_defaults(s)
+  for k, spec in pairs(needs_entry()) do
+    if type(spec) == "table" and spec.default ~= nil and s[k] == nil then s[k] = spec.default end
+  end
+  return s
+end
 
 local function read_syn(mod, file, s, i)
   local where = string.format("mods/%s/%s: [[add]] #%d", tostring(mod), tostring(file), i)
   for k in pairs(s) do
-    if not synergy_keys()[k] then return nil, where .. ": unknown key `" .. tostring(k) .. "`" end
+    if type(needs_entry()[k]) ~= "table" then return nil, where .. ": unknown key `" .. tostring(k) .. "`" end
   end
   local id = Id.parse(s.key, { hash_names = true })
   if not id then return nil, where .. ": key = \"<the game's synergy key, e.g. sp04003>\" is required" end
   local x = { id = id, key = tostring(s.key), mod = mod, nexus = {}, nexus_list = {}, count = tonumber(s.count) or 0,
-    rule = s.rule or "min", distinct = s.distinct or "person", hint = s.hint and Id.parse(s.hint, { hash_names = true }) or 0 }
+    rule = s.rule, distinct = s.distinct, hint = s.hint and Id.parse(s.hint, { hash_names = true }) or 0 }
   for _, c in ipairs(list_of(s.nexus)) do
     local b = chara_of(c)
     if b and not x.nexus[b] then
@@ -102,9 +112,9 @@ local function read_syn(mod, file, s, i)
     x.pool_key = table.concat(x.slot_keys, " / ")
   elseif s.need ~= nil then
     return nil, where .. " " .. x.key .. ": need works with `slots` only"
-  elseif s.skip_nexus_team ~= nil then
+  elseif s.skip_nexus_team == true then
     return nil, where .. " " .. x.key .. ": skip_nexus_team works with `slots` only"
-  elseif s.slot_members ~= nil then
+  elseif s.slot_members == true then
     return nil, where .. " " .. x.key .. ": slot_members works with `slots` only"
   end
   if x.count ~= math.floor(x.count) or x.count < 1 then return nil, where .. " " .. x.key .. ": count = <whole number ≥ 1> is required" end
@@ -189,7 +199,7 @@ local function game_synergies(syns)
         end
         slots[#slots + 1] = name
       end
-      if slots then syns[#syns + 1] = { f = where, s = { key = string.format("0x%08X", g.id), slots = slots }, i = #syns + 1 } end
+      if slots then syns[#syns + 1] = { f = where, s = with_defaults({ key = string.format("0x%08X", g.id), slots = slots }), i = #syns + 1 } end
     end
   end
 end
@@ -201,11 +211,7 @@ local function load_decls()
   local syns = {}
   for _, f in ipairs(files) do
     local d = f.data or {}
-    if tonumber(d.schema) ~= nil and tonumber(d.schema) ~= SCHEMA then
-      warn(string.format("mods/%s/%s: schema %s of %s is not %d: file left out", tostring(f.mod), tostring(f.file), tostring(d.schema), TYPE, SCHEMA))
-    else
-      for i, s in ipairs(type(d.add) == "table" and d.add or {}) do syns[#syns + 1] = { f = f, s = s, i = i } end
-    end
+    for i, s in ipairs(type(d.add) == "table" and d.add or {}) do syns[#syns + 1] = { f = f, s = s, i = i } end
   end
   game_synergies(syns)
   for _, e in ipairs(syns) do

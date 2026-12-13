@@ -1,15 +1,30 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Triple God Hand (whk00380) in blue (the colours of the forest God Hand): the base's numbers, texts and banner,
 # element wind (owner 2026-12-05) and its own cut-ins (Animations/triple_god_hand_blue.toml, effect copies Effects/triple_god_hand_blue.toml), as in 0.3.1.
 
 [[add]]
-id = "triple_god_hand_blue"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk00380"
+id = "Triple_God_Hand_Blue"
+series = "VR.Series.IE2"
+base = "VR.Technique.Triple_God_Hand"
+growth_type = "go"
 manual = true
 element = "wind"
-event = "InazumaFantasy.triple_god_hand_blue"
+event = "InazumaFantasy.Technique.Triple_God_Hand_Blue"
 fail_event = "InazumaFantasy.triple_god_hand_blue_fail"
 name_text = "base"
 description_text = "base"
+
+# triple_god_hand_blue: its base's effect object recoloured, loaded by its own events. triple_god_hand_blue (whk00380,
+# blue): ev63860120
+[add.effect]
+
+[add.effect.colors]
+ev63003800_ef_05 = { hue = 205.2, saturation = 1.0, value = 1.0 }
+ev63003800_ef_46 = { hue = 192.5, saturation = 0.808, value = 0.984 }
+ev63003800_ef_47 = [{ hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }]
+hand = { hue = 213.4, pieces = ["_150_hand_light_orange_A", "_200_hand_light_orange_B", "_200_hand_light_orange_C", "_300_handlight_a", "_300_handlight_b", "_300_handlight_c", "_300_handlight_d", "_300_handlight_e", "_315_handlight1", "_440_charge_ring", "_440_charge_ring1", "_506_hand_around_spark_1_1", "_506_hand_around_spark_1_2", "_506_hand_around_spark_1_3", "_506_hand_around_spark_2_1", "_506_hand_light_spark_A1", "_506_hand_light_spark_A2", "_507_hand_light_spark_B1", "_507_hand_light_spark_B2"] }
+hand_01 = { hue = 191.6, saturation = 0.973, value = 0.965 }
+hand_03 = { hue = 185.8, saturation = 1.0, value = 1.0 }
+hand_06 = { hue = 187.4, saturation = 1.0, value = 1.0 }
+materials = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+yellow = { hue = 184.7, pieces = ["_400_hand_light_yellow_A", "_400_hand_light_yellow_B", "_400_hand_light_yellow_C", "_600_hit_ring_Z1"] }

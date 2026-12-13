@@ -13,7 +13,6 @@ local HERE = VRFW.host.script()
 if STEMS[HERE] then
   local crc = VRFW.ids.crc32
   local C = {
-    CONFIG = crc("CMND_VRFW_CONFIG_GET"),
     LOG = crc("CMND_VRFW_LOG"), IS_OPEN = crc("CMND_IS_OPEN_LAYER"), VISIBLE = crc("CMND_SET_LAYER_VISIBLE"),
     POS = crc("CMND_SET_LAYER_LOCAL_POS"), SCALE = crc("CMND_SET_LAYER_LOCAL_SCALE"), PRIORITY = crc("CMND_SET_DRAW_PRIORITY"),
     SET_TEXT = crc("CMND_SET_MENU_TEXT_STRING"), TEXT_SIZE = crc("CMND_GET_MENU_TEXT_RECT_SIZE"),
@@ -42,7 +41,7 @@ if STEMS[HERE] then
   for _, layer in pairs(L.text) do OWN[layer] = true end
   for _, layer in pairs(L.cell) do OWN[layer] = true end
 
-  local FEED = "VRFW.feed:VRFW.rule_engine.shootout"
+  local FEED = "VRFW.rule_engine.shootout"
   -- shoot: the shoot-out the feed last brought (nil: no scoreboard)
   local S = { config = nil, drawn = nil, shoot = nil }
 
@@ -50,18 +49,12 @@ if STEMS[HERE] then
     return VRFW.host.menu_command(cmd, ...)
   end
 
-  -- options.toml [config.shootout_scoreboard] (read once); false when a value is missing.
+  -- options.toml [config.shootout_scoreboard] (read once; an error names a missing value).
   local function scoreboard_layout()
     if S.config == nil then
       local c = {}
       for _, key in ipairs(CONFIG_KEYS) do
-        local v = VRFW.host.command(C.CONFIG, "BasicQOL", "shootout_scoreboard." .. key)
-        if type(v) ~= "number" then
-          VRFW.host.command(C.LOG, "BasicQOL shootout_scoreboard", "options.toml [config.shootout_scoreboard] has no number " .. key .. ": no scoreboard")
-          S.config = false
-          return false
-        end
-        c[key] = v
+        c[key] = VRFW.host.config("BasicQOL", "shootout_scoreboard." .. key, "number")
       end
       c.cells = math.max(1, math.min(math.floor(c.cells), CELLS_PER_ROW))
       S.config = c
@@ -69,7 +62,7 @@ if STEMS[HERE] then
     return S.config
   end
 
-  -- The mod.toml [text] row `key` (served as BasicQOL.<key>).
+  -- The text key `key` of this mod (served as BasicQOL.<key>).
   local function text_of(key)
     return VRFW.host.text("BasicQOL." .. key)
   end
@@ -200,13 +193,8 @@ if STEMS[HERE] then
 
   -- Subscribes at the script's OnInit: the engine registers funcLuaCommand only after the menu chunk ran.
   local function listen()
-    local events = VRFW.menu_event
-    local ok, why = false, nil
-    if events ~= nil then
-      ok, why = events.on(FEED, 0, "BasicQOL.shootout_scoreboard@" .. tostring(S):gsub("^table: ", ""), heard)
-    end
-    if not ok and why ~= (events ~= nil and events.LATER or nil) then
-      VRFW.host.command(C.LOG, "BasicQOL shootout_scoreboard", "no menu feed reaches this menu (" .. tostring(why) .. "): no scoreboard")
+    if not VRFW.menu_event.listen(FEED, "BasicQOL.shootout_scoreboard", heard) then
+      VRFW.host.command(C.LOG, "BasicQOL shootout_scoreboard", "no menu feed reaches this menu: no scoreboard")
     end
   end
 

@@ -3,7 +3,6 @@ type = "VRFW.Framework.Migration"
 # `aura_banners` / `technique_banners`. 0.3.1 moved them with migration 0011, which is gone; an option file 0011 never
 # reached (0.3.1 installed over 0.3.0 and not started, or 0.3.0 itself) still holds the old rows. The option files sit
 # in the loader folder, which the save stamp (`min_save_version`) does not guard.
-schema = 1
 number = 15
 id = "VRFW.positive_banner_rows"
 description = "The rows hide_aura and hide_technique become aura_banners and technique_banners with their stored values inverted"

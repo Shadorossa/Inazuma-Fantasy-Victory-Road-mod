@@ -1,7 +1,9 @@
+-- BasicQOL's scripts of the duel readout (docs/mods/basicqol.md).
 
 local SCREEN = "basicqol_power_counter_menu"
--- The screen closes when no closing event came within this time.
-local MAX_OPEN_MS = 15000
+-- The screen is open while a cut-in of a duel with counters plays. It closes at the next frame after a cut-in end that no
+-- other cut-in follows, at the duel result (FocusBattle_ExecResult runs after every clash result this script reads) and at
+-- the match end; no timer.
 
 local KIND_SPECIAL_MOVE = 5
 local KIND_POWER_ACTION = 6
@@ -16,7 +18,6 @@ local counters = nil                 -- the running duel's counters; nil = no du
 local duel_running = false
 local screen_open = false
 local close_next_tick = false
-local opened_at = 0
 
 local function read_struct(name, address)
   local value = VRFW.memory.read_struct(name, address)
@@ -62,7 +63,6 @@ local function on_cutin_start()
   local ok, done, why = pcall(VRFW.ui.open_menu, SCREEN)
   if ok and done then
     screen_open = true
-    opened_at = VRFW.now_ms()
     VRFW.log(string.format("power counter shown: left %d label %d move %08X, right %d label %d move %08X",
       counters.left_power, counters.left_label, counters.left_move, counters.right_power, counters.right_label,
       counters.right_move))
@@ -77,33 +77,43 @@ VRFW.on("hook:BasicQOL.DuelClashResult", function(ev)
   if type(regs) ~= "table" or type(regs.rbp) ~= "number" or type(regs.r13) ~= "number" then
     return nil
   end
-  local result = read_struct("BasicQOL.ClashResultBlock", regs.rbp - RESULT_BLOCK_FROM_RBP)
-  if result == nil or (result.kind ~= KIND_SPECIAL_MOVE and result.kind ~= KIND_POWER_ACTION) then
+  local result = read_struct("ClashResult", regs.rbp - RESULT_BLOCK_FROM_RBP)
+  if result == nil or (result.Kind ~= KIND_SPECIAL_MOVE and result.Kind ~= KIND_POWER_ACTION) then
     return nil
   end
-  if result.winner_side > 1 or result.winner_power <= 0 then
+  if result.WinnerSide > 1 or result.WinnerPower <= 0 then
     return nil
   end
-  local duel = read_struct("BasicQOL.FocusDuel", regs.r13)
-  if duel == nil or duel.offense_side > 1 then
+  local duel = read_struct("DuelManager", regs.r13)
+  if duel == nil or duel.OffenseSide > 1 then
+    return nil
+  end
+  -- the two sides' chosen commands: one DuelChoiceSlot per side from DuelManager.Choices
+  local choices_at = VRFW.memory.field_of("DuelManager", "Choices")
+  local slot_size = VRFW.memory.size_of("DuelChoiceSlot")
+  local slots = choices_at and slot_size and {
+    [0] = read_struct("DuelChoiceSlot", regs.r13 + choices_at),
+    [1] = read_struct("DuelChoiceSlot", regs.r13 + choices_at + slot_size),
+  }
+  if not slots or slots[0] == nil or slots[1] == nil then
     return nil
   end
   duel_running = false
   close_screen()
   local power = {}
-  power[result.winner_side] = result.winner_power
-  power[1 - result.winner_side] = math.max(result.loser_power, 0)
-  local power_action = { [0] = duel.power_action_side0 ~= 0, [1] = duel.power_action_side1 ~= 0 }
-  local move = { [0] = duel.move_side0, [1] = duel.move_side1 }
-  local chara = { [0] = duel.chara_side0, [1] = duel.chara_side1 }
+  power[result.WinnerSide] = result.WinnerPower
+  power[1 - result.WinnerSide] = math.max(result.LoserPower, 0)
+  local power_action = { [0] = slots[0].PowerAction ~= 0, [1] = slots[1].PowerAction ~= 0 }
+  local move = { [0] = slots[0].Move, [1] = slots[1].Move }
+  local chara = { [0] = slots[0].Chara, [1] = slots[1].Chara }
   -- the side this PC shows on the left (its own side in a synced match); none = the offense
-  local left = VRFW.match.viewer_team() or duel.offense_side
+  local left = VRFW.match.viewer_team() or duel.OffenseSide
   local right = 1 - left
   counters = {
     left_power = power[left],
-    left_label = label_of(left == duel.offense_side, power_action[left]),
+    left_label = label_of(left == duel.OffenseSide, power_action[left]),
     right_power = power[right],
-    right_label = label_of(right == duel.offense_side, power_action[right]),
+    right_label = label_of(right == duel.OffenseSide, power_action[right]),
     left_move = power_action[left] and 0 or move[left],
     right_move = power_action[right] and 0 or move[right],
     left_chara = chara[left],
@@ -127,7 +137,7 @@ VRFW.on("match:cutin_end", function()
 end)
 
 VRFW.on("frame:tick", function()
-  if close_next_tick or (screen_open and VRFW.now_ms() - opened_at >= MAX_OPEN_MS) then
+  if close_next_tick then
     close_screen()
   end
   return nil

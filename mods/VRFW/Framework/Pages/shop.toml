@@ -1,0 +1,129 @@
+# The page of a shop: what it sells as a grid of slots (the picked one's price, stock and conditions on its right),
+# then its own keys.
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VRFW.Shop"
+
+[add.field.name]
+label = {
+  en = "Name",
+  es = "Nombre",
+}
+
+[add.field.currencies]
+label = {
+  en = "Currencies",
+  es = "Monedas",
+}
+help = {
+  en = "What the shop is paid with, in the order shown at its top.",
+  es = "Con qué se paga en la tienda, en el orden en que salen arriba.",
+}
+ref = "item"
+
+[add.field.base]
+label = {
+  en = "Copied from",
+  es = "Copiada de",
+}
+
+[add.field.hide]
+label = {
+  en = "Hidden items",
+  es = "Artículos ocultos",
+}
+ref = "any"
+
+[add.field.hide_spirits]
+label = {
+  en = "Hide the spirits",
+  es = "Ocultar los espíritus",
+}
+
+[add.field.hide_unknown_items]
+label = {
+  en = "Hide unknown items",
+  es = "Ocultar lo que no se conoce",
+}
+
+[add.field."sell.items"]
+label = {
+  en = "Items",
+  es = "Artículos",
+}
+ref = "any"
+
+[add.field."sell.price"]
+label = {
+  en = "Price",
+  es = "Precio",
+}
+help = {
+  en = "Every currency is charged together. Without a price, the shop's own rule sets it.",
+  es = "Todas las monedas se cobran a la vez. Sin precio, manda la regla de la tienda.",
+}
+key_ref = "item"
+
+[add.field."sell.stock"]
+label = {
+  en = "Stock",
+  es = "Cantidad",
+}
+help = {
+  en = "How many can be bought. Empty: no limit.",
+  es = "Cuántos se pueden comprar. Vacío: sin límite.",
+}
+min = 0
+max = 999
+
+[add.field."sell.restock"]
+label = {
+  en = "Restock",
+  es = "Se repone",
+}
+help = {
+  en = "How many come back when the shop restocks.",
+  es = "Cuántos vuelven cuando la tienda repone.",
+}
+min = 0
+max = 999
+
+[add.field."sell.unlock"]
+label = {
+  en = "Shows when",
+  es = "Sale cuando",
+}
+piece = "conditions"
+
+[add.field."sell.unlock_mode"]
+label = {
+  en = "Conditions",
+  es = "Condiciones",
+}
+help = {
+  en = "all: every one must hold. any: one is enough.",
+  es = "all: tienen que cumplirse todas. any: basta una.",
+}
+
+[add.field."sell.if_mod"]
+label = {
+  en = "Only with the mod",
+  es = "Solo con el mod",
+}
+
+[[add.section]]
+title = {
+  en = "Items",
+  es = "Artículos",
+}
+piece = "item_grid"
+data = { rows = "sell", items = "sell.items", price = "sell.price", stock = "sell.stock", unlock = "sell.unlock", hidden = "hide" }
+
+[[add.section]]
+title = {
+  en = "Shop",
+  es = "Tienda",
+}
+folded = true
+fields = ["name", "currencies", "base"]

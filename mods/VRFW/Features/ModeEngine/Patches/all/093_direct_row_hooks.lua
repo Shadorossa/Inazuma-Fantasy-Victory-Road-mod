@@ -1,4 +1,4 @@
--- lua_patch.scope: every (hooks menu commands and wraps the menu callbacks and Step at load in the list menus)
+-- lua_patch.scope: menus (hooks menu commands and wraps the menu callbacks and Step at load in the list menus)
 
 -- VRFW › direct row's hooks (every menu VM): the command hooks and callback wraps of the direct row, set while the menu's
 -- patches load so they are in place from its first command. Each one calls its handler in 093_direct_row.lua (the

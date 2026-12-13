@@ -7,8 +7,10 @@ local Order, ClosePopup, RunExtra, PadDecide
 local MENU = Crc("vrfw_mods_menu")
 local INK = "[CB]"
 -- the base mod (vrfw_base::mods::BASE_MOD): kept for dependency labels, hidden from the player's mod lists
-local BASE = "VRFW"
-local DEBOUNCE = 20
+-- the screen's fixed values in one table (the chunk's main function keeps room under Lua's 200-local limit)
+local Fixed = {}
+Fixed.BASE = "VRFW"
+Fixed.DEBOUNCE = 20
 
 local M = {
   COUNT = Crc("CMND_VRFW_LOADER_MODS_COUNT"),
@@ -36,6 +38,9 @@ local M = {
   REPORT_WHO_ROW = Crc("CMND_VRFW_REPORT_WHO_ROW"),
   -- what the audio engine said at boot about a mod (its page): (mod id) -> "<1|0>|<text>" lines
   AU_NOTES = Crc("CMND_VRFW_MM_AU_NOTES"),
+  -- the text widths measured in this session: (set) -> "piece US width RS"...; (set, piece, width) keeps one
+  WIDTHS = Crc("CMND_VRFW_MM_WIDTHS"),
+  WIDTH_KEEP = Crc("CMND_VRFW_MM_WIDTH_KEEP"),
   PROVIDES = Crc("CMND_VRFW_MM_PROVIDES"),
   KEY_ID = Crc("CMND_VRFW_MM_KEY_ID"),
   TAG_DEFS = Crc("CMND_VRFW_MM_TAG_DEFS"),      -- () -> how many mod tags the mods declare ([[VRFW.ModTag]])
@@ -60,16 +65,16 @@ local Screen = {}
 -- the game's keyboard (the same calls as the avatar name screen): open (…), busy, typed text, close
 local KB = {OPEN = 962493425, BUSY = 422535539, RESULT = 1487869455, CLOSE = 3351189333}
 -- the retail keyboard title "Search" when this mod's is not in menu_text
-local RT_SEARCH = 1354833040
+Fixed.RT_SEARCH = 1354833040
 
 -- retail layers of the frame
-local L_BASE = Crc("save01_01_list_attach_base")
-local L_ROW = Crc("save01_02_list_item")          -- the input anchor (1 instance, off screen)
-local L_HEADER = Crc("mainmenu90_01_header")
-local L_CURSOR = Crc("cmn05_01_cursor")
-local L_BTN_GUIDE = Crc("mainmenu01_06_base_button_guide")
-local L_BTN = Crc("mainmenu01_07_button_guide")
-local L_RET = Crc("mainmenu01_10_return_arrow_button_guide")
+Fixed.L_BASE = Crc("save01_01_list_attach_base")
+Fixed.L_ROW = Crc("save01_02_list_item")          -- the input anchor (1 instance, off screen)
+Fixed.L_HEADER = Crc("mainmenu90_01_header")
+Fixed.L_CURSOR = Crc("cmn05_01_cursor")
+Fixed.L_BTN_GUIDE = Crc("mainmenu01_06_base_button_guide")
+Fixed.L_BTN = Crc("mainmenu01_07_button_guide")
+Fixed.L_RET = Crc("mainmenu01_10_return_arrow_button_guide")
 -- free layers (screen.rs FREE): name -> instances
 local FREE = {
   Q0 = {Crc("vrfw_mm_q0"), 80}, CARD = {Crc("vrfw_mm_card"), 16}, Q2 = {Crc("vrfw_mm_q2"), 48}, Q1 = {Crc("vrfw_mm_q1"), 128},
@@ -79,7 +84,7 @@ local FREE = {
   PL = {Crc("vrfw_mm_pl"), 48}, PC = {Crc("vrfw_mm_pc"), 28}, PR = {Crc("vrfw_mm_pr"), 8},
 }
 -- the layers of THIS menu (set up with it, counted by the reveal, hidden by Finish)
-local FREE_ORDER = {"Q0", "CARD", "Q2", "Q1", "Q3", "TL", "TC", "TR", "P0", "P1", "P2", "PL", "PC", "PR"}
+Fixed.FREE_ORDER = {"Q0", "CARD", "Q2", "Q1", "Q3", "TL", "TC", "TR", "P0", "P1", "P2", "PL", "PC", "PR"}
 local N = {
   ROW_ON = Crc("_text_list01_on"), ROW_OFF = Crc("_text_list01_off"),
   ROW_MESHES = {Crc("_list_icon_dmy_s01_on"), Crc("_list_icon_dmy_s01_off"), Crc("_list_icon_dmy_s01_ok"), Crc("_list_base_s01_ok"),
@@ -97,11 +102,11 @@ local N = {
 N.BASE_PRIMS = {1162845628, 3567142029, 3057999962}
 
 -- the screen's atlas (crates/plugins/mods_menu/src/atlas.rs) and its sprites
-local ATLAS = Crc("#/menu/vrfw_mods/vrfw_mm_ui.g4tx")
+Fixed.ATLAS = Crc("#/menu/vrfw_mods/vrfw_mm_ui.g4tx")
 local function SP(name)
   return Crc("vrfw_mm_" .. name)
 end
-local NTILES = 8
+Fixed.NTILES = 8
 
 local C = {
   TEXT = VRFW.commands.SET_MENU_TEXT_STRING,          -- CMND_SET_MENU_TEXT_STRING (layer, node, string, idx)
@@ -141,13 +146,13 @@ local FN = {UP = Crc("vrfw_mm_up"), DOWN = Crc("vrfw_mm_down"), LEFT = Crc("vrfw
             SORT = Crc("vrfw_mm_sort"), FILTER = Crc("vrfw_mm_filter"), SEARCH = Crc("vrfw_mm_search"),
             PROFILE = Crc("vrfw_mm_profile"),
             EXTRA3 = Crc("vrfw_mm_extra3")}
-local SE_OK, SE_BACK, SE_NG, SE_MOVE = 3848881948 --[[sy0000]], 202039849, 2086672038 --[[sy0003]], 2500047763 --[[sy0005]]
+Fixed.SE_OK, Fixed.SE_BACK, Fixed.SE_NG, Fixed.SE_MOVE = 3848881948 --[[sy0000]], 202039849, 2086672038 --[[sy0003]], 2500047763 --[[sy0005]]
 -- button guide icons (retail menu_text ids of the key glyphs) and inputs
-local I_ENTER, I_L1, I_R1, I_F4, I_F1 = 2750714971 --[[<CMD_ENTER>]], 3020352056 --[[<CMD_FUNCL1>]], 1596629152 --[[<CMD_FUNCR1>]],
+Fixed.I_ENTER, Fixed.I_L1, Fixed.I_R1, Fixed.I_F4, Fixed.I_F1 = 2750714971 --[[<CMD_ENTER>]], 3020352056 --[[<CMD_FUNCL1>]], 1596629152 --[[<CMD_FUNCR1>]],
                                         1097287577 --[[<CMD_FUNC4>]], 203473330 --[[<CMD_FUNC1>]]
 -- retail texts used when this mod's guide labels are not in menu_text (no text_engine): "ON" / "OFF", "Move"
-local RT_ON, RT_OFF, RT_MOVE = 2951736153, 3639139279, 875903600
-local G_ACCEPT = 1847312674 --[[Accept]]
+Fixed.RT_ON, Fixed.RT_OFF, Fixed.RT_MOVE = 2951736153, 3639139279, 875903600
+Fixed.G_ACCEPT = 1847312674 --[[Accept]]
 -- key glyphs inside the mod's texts (the game draws them like in its own strings)
 local K = {A = "<CMD_ENTER>", B = "<CMD_BACK>", L1 = "<CMD_FUNCL1>", R1 = "<CMD_FUNCR1>", L2 = "<CMD_FUNCL2>",
            R2 = "<CMD_FUNCR2>", START = "<CMD_FUNC1>", SELECT = "<CMD_FUNC2>", Y = "<CMD_FUNC3>", X = "<CMD_FUNC4>",
@@ -219,11 +224,11 @@ local mouse = {on = false, x = -1, y = -1, logs = 0}
 local dirty = false
 local decided = false
 local hits = {}              -- mouse zones of the last drawing: {x0, y0, x1, y1, id, act}
-local DEBUG_EVENTS = 60
+Fixed.DEBUG_EVENTS = 60
 local dbg = 0
 
-local FILTERS = {"all", "on", "off", "warn", "pending"}
-local SORTS = {"order", "name", "size", "date"}
+Fixed.FILTERS = {"all", "on", "off", "warn", "pending"}
+Fixed.SORTS = {"order", "name", "size", "date"}
 
 -- a state table filled again in place (the screen's other files hold the same table)
 local function Refill(t, values)
@@ -260,7 +265,7 @@ local logger = VRFW.logger.new("mods_menu")
 local Log = logger.debug
 
 local function Trace(...)
-  if dbg < DEBUG_EVENTS then
+  if dbg < Fixed.DEBUG_EVENTS then
     dbg = dbg + 1
     Log("input", ...)
   end
@@ -332,14 +337,14 @@ local function ExtraFor(id)
 end
 
 -- the game's colour tag ([CB] … [C]): it draws nothing
-local COLOUR_MARK = "%[C%u*%]"
+Fixed.COLOUR_MARK = "%[C%u*%]"
 
 -- UTF-8 characters with width units (1 Latin, 2 CJK); an inline icon tag [$gaiji_...] or a button glyph <CMD_...> is one
 -- unit-2 piece and a colour tag [C…] one unit-0 piece (never cut), as Units counts them.
 local function Chars(s)
   local out, i, n = {}, 1, string.len(s)
   while i <= n do
-    local tag = string.match(s, "^" .. COLOUR_MARK, i)
+    local tag = string.match(s, "^" .. Fixed.COLOUR_MARK, i)
     local g = tag or string.match(s, "^%[%$[%w_]+%]", i) or string.match(s, "^<[%u%d_]+>", i)
     if g then
       out[#out + 1] = {ch = g, w = tag ~= nil and 0 or 2}
@@ -366,11 +371,7 @@ local layout_values = {}
 local function LayoutValue(key)
   local v = layout_values[key]
   if v == nil then
-    v = Call(VRFW.commands.VRFW_CONFIG_GET, BASE, key)
-    if type(v) ~= "number" then
-      logger.once("config:" .. key, "[config]", key, "missing")
-      v = false
-    end
+    v = VRFW.host.config_or_warn(Fixed.BASE, key, "number") or false
     layout_values[key] = v
   end
   return v or nil
@@ -379,10 +380,13 @@ end
 -- Measured text. The game measures a text (GET_MENU_TEXT_RECT_SIZE) on the last instance of the MEASURE layer, which
 -- Slot never hands out, so it keeps text scale 1. A text wider than the node's box is answered with the width of the
 -- lines the game breaks it into, so only pieces (a word, a Japanese / Chinese character) are measured and summed,
--- each kept for the visit (OnInit clears them).
-local MEASURE = "TL"
-local ELLIPSIS = "…"
-local measured = {widths = {}, space = nil, scaled = false}
+-- each kept for the session in the mods_menu plugin by measuring set (the language and the node's box: the first
+-- measure of a visit asks them all at once). Until 2026-12-11 each visit measured every word again with the game (964
+-- measures in the three frames of a Settings tab opening, owner log 21:40:44). OnInit forgets the visit's copy.
+Fixed.MEASURE = "TL"
+Fixed.ELLIPSIS = "…"
+Fixed.WIDTH_FIELD, Fixed.WIDTH_RECORD = "\31", "\30"
+local measured = {widths = nil, set = nil, space = nil, scaled = false}
 
 -- The widest text one node draws at text scale 1 without breaking it again: the node's box G.TXT_W less
 -- [config.mods_screen.layout] text_box_margin (summed piece widths come out a little under what the game draws).
@@ -392,7 +396,23 @@ end
 
 local PieceWidth
 
--- The width at text scale 1 of a space between two words (measured once a visit).
+-- The widths measured in this session for the visit's measuring set (the game's language and the node's box).
+local function Widths()
+  if measured.widths == nil then
+    measured.set = string.format("%s|%s", tostring(Call(C.LANG) or 1), tostring(BoxW()))
+    measured.widths = {}
+    local kept = Call(M.WIDTHS, measured.set)
+    if type(kept) == "string" then
+      for piece, w in string.gmatch(kept, "([^" .. Fixed.WIDTH_FIELD .. "]*)" .. Fixed.WIDTH_FIELD .. "([^" ..
+          Fixed.WIDTH_RECORD .. "]*)" .. Fixed.WIDTH_RECORD) do
+        measured.widths[piece] = tonumber(w)
+      end
+    end
+  end
+  return measured.widths
+end
+
+-- The width at text scale 1 of a space between two words (measured once a session).
 local function SpaceWidth()
   if measured.space == nil then
     measured.space = math.max(1, PieceWidth("x x") - PieceWidth("xx"))
@@ -409,17 +429,20 @@ local function CharWidth(c)
 end
 
 -- The width at text scale 1 of a piece of text without spaces (colour tags draw nothing), measured once a visit; a
--- piece as wide as the node's box is measured character by character; its units x G.PX when the game answers nothing.
+-- piece as wide as the node's box is measured character by character; its units x G.PX when the game answers nothing
+-- (an estimate, kept for the visit only).
 function PieceWidth(s)
-  local w = measured.widths[s]
+  local widths = Widths()
+  local w = widths[s]
   if w ~= nil then
     return w
   end
-  local plain = string.gsub(s, COLOUR_MARK, "")
+  local estimated = false
+  local plain = string.gsub(s, Fixed.COLOUR_MARK, "")
   if plain == "" then
     w = 0
   else
-    local L = FREE[MEASURE]
+    local L = FREE[Fixed.MEASURE]
     local idx = L[2] - 1
     if not measured.scaled then
       funcLuaMenuCommand(C.SCALE, L[1], 1, 1, 1, idx)
@@ -429,6 +452,7 @@ function PieceWidth(s)
     if w == nil then
       logger.once("measure", "the game measured no text width: widths estimated from the text's units")
       w = Units(plain) * G.PX
+      estimated = true
     elseif w >= BoxW() then
       local chars = Chars(plain)
       if #chars > 1 then
@@ -439,7 +463,10 @@ function PieceWidth(s)
       end
     end
   end
-  measured.widths[s] = w
+  widths[s] = w
+  if not estimated and not string.find(s, "[" .. Fixed.WIDTH_FIELD .. Fixed.WIDTH_RECORD .. "]") then
+    Call(M.WIDTH_KEEP, measured.set, s, w)
+  end
   return w
 end
 
@@ -484,7 +511,7 @@ local function Cut(s, room, always)
   if not always and Fits(s, room) then
     return s
   end
-  local limit = room.px / room.sc - PieceWidth(ELLIPSIS)
+  local limit = room.px / room.sc - PieceWidth(Fixed.ELLIPSIS)
   local out, w = {}, 0
   for _, c in ipairs(Chars(s)) do
     local cw = CharWidth(c)
@@ -497,7 +524,7 @@ local function Cut(s, room, always)
   while #out > 0 and string.match(out[#out], "^[%s%p]$") do
     out[#out] = nil
   end
-  return table.concat(out) .. ELLIPSIS
+  return table.concat(out) .. Fixed.ELLIPSIS
 end
 
 -- s word-wrapped into lines at most `room` (Fit / Room) wide at their measured widths, a paragraph per "\n", at most
@@ -554,7 +581,7 @@ local function NodeParts(s)
   local open = nil
   for _, p in ipairs(parts) do
     local text = (open or "") .. p.text
-    for tag in string.gmatch(p.text, COLOUR_MARK) do
+    for tag in string.gmatch(p.text, Fixed.COLOUR_MARK) do
       open = tag ~= "[C]" and tag or nil
     end
     p.text = text .. (open ~= nil and "[C]" or "")
@@ -623,7 +650,7 @@ local function ReadAll()
       for o in string.gmatch(Str(internal), "[^\n]+") do
         m.internal[#m.internal + 1] = m.id .. "." .. o
       end
-      if m.id == BASE then
+      if m.id == Fixed.BASE then
         if base_mod == nil then base_mod = m end
       else
         m.order = #mods + 1
@@ -691,7 +718,7 @@ end
 
 local function NameOf(id)
   id = KeyOf(id)
-  if id == BASE and base_mod ~= nil then return base_mod.name end
+  if id == Fixed.BASE and base_mod ~= nil then return base_mod.name end
   for _, m in ipairs(mods) do
     if m.id == id then
       return m.name
@@ -702,7 +729,7 @@ end
 
 local function ModById(id)
   id = KeyOf(id)
-  if id == BASE then return base_mod end
+  if id == Fixed.BASE then return base_mod end
   for _, m in ipairs(mods) do
     if m.id == id then
       return m
@@ -765,7 +792,7 @@ end
 
 local function Shown()
   local q = Fold(ui.query)
-  local f = FILTERS[ui.filter]
+  local f = Fixed.FILTERS[ui.filter]
   local out = {}
   for _, m in ipairs(mods) do
     -- a module mod is a row of its parent's page, not a card
@@ -773,7 +800,7 @@ local function Shown()
       out[#out + 1] = m
     end
   end
-  local s = SORTS[ui.sort]
+  local s = Fixed.SORTS[ui.sort]
   if s == "order" then
     -- the load order: the numbered (switched-on) mods by their number, then the others (greyed, no number)
     table.sort(out, function(a, b)
@@ -859,7 +886,7 @@ local function Thumb(m)
 end
 
 local function TileOf(id)
-  return Crc(id) % NTILES
+  return Crc(id) % Fixed.NTILES
 end
 
 local function Initials(m)
@@ -901,7 +928,7 @@ local function Slot(key)
     return nil
   end
   local i = used[key] or 0
-  if i >= L[2] - (key == MEASURE and 1 or 0) then   -- the MEASURE layer's last instance only measures
+  if i >= L[2] - (key == Fixed.MEASURE and 1 or 0) then   -- the MEASURE layer's last instance only measures
     overflow = overflow + 1
     return nil
   end
@@ -962,7 +989,7 @@ local function Quad(key, sprite, x, y, w, h, alpha, tex)
   local L = FREE[key][1]
   Set(L, i, "vis", C.LAYER_VISIBLE, L, i, not tex_loading[tex])
   Set(L, i, "sc", C.SCALE, L, w / G.Q, h / G.Q, 1, i)
-  Set(L, i, "sp", C.SPRITE, L, tex or ATLAS, sprite, N.QUAD, 0, i)
+  Set(L, i, "sp", C.SPRITE, L, tex or Fixed.ATLAS, sprite, N.QUAD, 0, i)
   Set(L, i, "pos", C.POS, L, x + w / 2, -(y + h / 2), 0, i)
   Set(L, i, "a", C.ALPHA, L, i, 0, alpha or 1)
   return i
@@ -970,7 +997,7 @@ end
 
 -- The retail plate a game picture icon sits on (the list tabs' icon base), its size and the icon's inset and aspect.
 -- OVER: the layer drawn above each base layer, where the picture goes (two quads of one layer have no fixed order).
-local ICON_BASE = {atlas = "#/menu/20_cmn/cmn06/cmn06_20/cmn06_20.g4tx", sprite = Crc("icon_base01"), W = 92, H = 52, INSET = 2,
+Fixed.ICON_BASE = {atlas = "#/menu/20_cmn/cmn06/cmn06_20/cmn06_20.g4tx", sprite = Crc("icon_base01"), W = 92, H = 52, INSET = 2,
                    ICON_ASPECT = 3 / 2, OVER = {Q1 = "Q3", P1 = "P2"}}
 
 -- Mod m's icon in the square slot (x, y, s) of layer q: a game picture on the retail icon base as wide as the slot, a PNG
@@ -984,26 +1011,26 @@ function CE.draw_icon(q, m, x, y, s, alpha)
     Quad(q, ic[2], x, y, s, s, alpha, ic[1])
     return true
   end
-  local over = ICON_BASE.OVER[q]
+  local over = Fixed.ICON_BASE.OVER[q]
   if over == nil then
     logger.once("icon_layer:" .. q, "game picture icons are not drawn on layer", q, "(no layer above it): initials instead")
     return false
   end
-  local bh = s * ICON_BASE.H / ICON_BASE.W
+  local bh = s * Fixed.ICON_BASE.H / Fixed.ICON_BASE.W
   local by = y + (s - bh) / 2
-  local ih = bh - 2 * ICON_BASE.INSET
-  local iw = ih * ICON_BASE.ICON_ASPECT
-  if Quad(over, ic[2], x + (s - iw) / 2, by + ICON_BASE.INSET, iw, ih, alpha, ic[1]) == nil then
+  local ih = bh - 2 * Fixed.ICON_BASE.INSET
+  local iw = ih * Fixed.ICON_BASE.ICON_ASPECT
+  if Quad(over, ic[2], x + (s - iw) / 2, by + Fixed.ICON_BASE.INSET, iw, ih, alpha, ic[1]) == nil then
     logger.once("icon_slot:" .. over, "layer", over, "has no free instance for a game picture icon: initials instead")
     return false
   end
-  Quad(q, ICON_BASE.sprite, x, by, s, bh, alpha, CE.texture(ICON_BASE.atlas))
+  Quad(q, Fixed.ICON_BASE.sprite, x, by, s, bh, alpha, CE.texture(Fixed.ICON_BASE.atlas))
   return true
 end
 
 -- a text anchored at x (left / centre / right edge by the layer: TL / TC / TR, PL / PC / PR), vertical middle y, opacity
 -- alpha (1 when nil), drawn in colour rgb (0xRRGGBB; its own style colours when nil)
-local ALIGN = {TL = 0, TC = 1, TR = 2, PL = 0, PC = 1, PR = 2}
+Fixed.ALIGN = {TL = 0, TC = 1, TR = 2, PL = 0, PC = 1, PR = 2}
 -- One text node of layer `key` drawing s (never wider than its box) anchored at x by the layer's alignment.
 local function TextNode(key, s, x, y, sc, alpha, rgb)
   local i = Slot(key)
@@ -1011,7 +1038,7 @@ local function TextNode(key, s, x, y, sc, alpha, rgb)
     return nil
   end
   local L = FREE[key][1]
-  local a = ALIGN[key]
+  local a = Fixed.ALIGN[key]
   local ox = a == 0 and G.TXT_X or (a == 1 and (G.TXT_X + G.TXT_W / 2) or (G.TXT_X + G.TXT_W))
   Show(key, i)
   Set(L, i, "band", C.MESH_VISIBLE, L, N.BAND, false, i)
@@ -1039,7 +1066,7 @@ local function Txt(key, s, x, y, sc, alpha, rgb)
   local parts = NodeParts(s)
   local last = parts[#parts]
   local total = last.x + last.w
-  local a = ALIGN[key]
+  local a = Fixed.ALIGN[key]
   local left = a == 0 and x or (a == 1 and x - total * sc / 2 or x - total * sc)
   local first = nil
   for _, p in ipairs(parts) do
@@ -1060,7 +1087,7 @@ end
 
 -- hide what the last drawing used and this one did not
 local function Finish()
-  for _, key in ipairs(FREE_ORDER) do
+  for _, key in ipairs(Fixed.FREE_ORDER) do
     local L = FREE[key][1]
     local n = used[key] or 0
     for i = n, (was[key] or FREE[key][2]) - 1 do
@@ -1080,24 +1107,24 @@ end
 
 local function DrawHeader()
   local s = T("header")
-  funcLuaMenuCommand(C.TEXT, L_HEADER, N.SUB_TITLE, s)
+  funcLuaMenuCommand(C.TEXT, Fixed.L_HEADER, N.SUB_TITLE, s)
 end
 
 -- The game's list tab icons (the box of the «Installed» tab), drawn like the retail tab bar draws them: lit / off sprites.
-local TAB_ICON_ATLAS = VRFW.atlases.LIST_TAB_ICONS
+Fixed.TAB_ICON_ATLAS = VRFW.atlases.LIST_TAB_ICONS
 
 -- Each tab declares its icon (lit and off sprites, of the game's tab icon atlas or of the screen's atlas when atlas is
 -- nil), its count badge (alert = the red badge) and whether it can be opened; a tab with enabled = false is drawn dimmed and skipped.
 local TABS = {
-  [TAB.INSTALLED] = {enabled = true, atlas = TAB_ICON_ATLAS, lit = Crc("icon_list_tab_battle01"), off = Crc("icon_list_tab_battle01_off"),
+  [TAB.INSTALLED] = {enabled = true, atlas = Fixed.TAB_ICON_ATLAS, lit = Crc("icon_list_tab_battle01"), off = Crc("icon_list_tab_battle01_off"),
                      count = function() return cnt.mods or #mods end},
   [TAB.SETTINGS] = {enabled = true, lit = SP("tab_gear"), off = SP("tab_gear_off"), count = function() return CE.all_settings_count() end},
   [TAB.PROBLEMS] = {enabled = true, lit = SP("tab_warn"), off = SP("tab_warn_off"), alert = true,
                     count = function() return CE.problem_count() end},
   -- the framework's version and the third-party attribution, then everyone credited (160_about_tabs.lua)
-  [TAB.ABOUT] = {enabled = true, atlas = TAB_ICON_ATLAS, lit = Crc("icon_list_tab_datafile05"), off = Crc("icon_list_tab_datafile05_off"),
+  [TAB.ABOUT] = {enabled = true, atlas = Fixed.TAB_ICON_ATLAS, lit = Crc("icon_list_tab_datafile05"), off = Crc("icon_list_tab_datafile05_off"),
                  count = function() return 0 end},
-  [TAB.CREDITS] = {enabled = true, atlas = TAB_ICON_ATLAS, lit = Crc("icon_list_tab_bookmark01"), off = Crc("icon_list_tab_bookmark01_off"),
+  [TAB.CREDITS] = {enabled = true, atlas = Fixed.TAB_ICON_ATLAS, lit = Crc("icon_list_tab_bookmark01"), off = Crc("icon_list_tab_bookmark01_off"),
                    count = function() return 0 end},
 }
 
@@ -1129,7 +1156,7 @@ local function DrawTabs()
   Quad("Q2", SP("tab_gold_start"), gold_x, y, slant, h)
   Quad("Q2", SP("tab_gold"), gold_x + slant, y, gold_end - gold_x - slant, h)
   Quad("Q2", SP("tab_gold_end"), gold_end, y, slant, h)
-  local plate = CE.texture(ICON_BASE.atlas)
+  local plate = CE.texture(Fixed.ICON_BASE.atlas)
   for k = 1, #TABS do
     local tab = TABS[k]
     local x = gold_x + (k - 1) * step
@@ -1137,11 +1164,11 @@ local function DrawTabs()
     local hot = mouse.on and mouse.hot == "tab" .. k and not sel and tab.enabled
     local icon_tex = tab.atlas ~= nil and CE.texture(tab.atlas) or nil
     local ih = G.TAB_ICON_H
-    local iw = ih * ICON_BASE.ICON_ASPECT
+    local iw = ih * Fixed.ICON_BASE.ICON_ASPECT
     local ix, iy = x + (step + slant - iw) / 2, y + (h - ih) / 2
     if sel then
       -- the retail selected tab: the blue plate (dimmed while a page holds the keys), the lit icon over it
-      Quad("Q1", ICON_BASE.sprite, x, y, step + slant, h, ui.page ~= nil and 0.45 or 1, plate)
+      Quad("Q1", Fixed.ICON_BASE.sprite, x, y, step + slant, h, ui.page ~= nil and 0.45 or 1, plate)
       Quad("Q3", tab.lit, ix, iy, iw, ih, nil, icon_tex)
       DrawTabBadge("Q3", k, x, true)
     else
@@ -1170,11 +1197,11 @@ local function DrawTabs()
 end
 
 local function FilterLabel()
-  return T("filter_" .. FILTERS[ui.filter])
+  return T("filter_" .. Fixed.FILTERS[ui.filter])
 end
 
 local function SortLabel()
-  return T("sort_" .. SORTS[ui.sort])
+  return T("sort_" .. Fixed.SORTS[ui.sort])
 end
 
 -- same places, the count inside the search box -------------------------------------------------------------------------
@@ -1346,27 +1373,27 @@ local function UpdateButtonGuide()
   elseif ui.page == nil and ui.tab == TAB.PROBLEMS then
     -- "Problems": A opens the page of the focused problem's mod
     if CE.problem_mod() ~= nil then
-      add(TextId("g_open_mod") or TextId("g_details"), I_ENTER, Crc("CMD_ENTER"))
+      add(TextId("g_open_mod") or TextId("g_details"), Fixed.I_ENTER, Crc("CMD_ENTER"))
     end
   end
   if ui.page ~= nil or (ui.tab == TAB.INSTALLED and ui.zone == "bar") then
     -- a list page or the top row: A (a text the game lacks: "Accept")
-    add(G_ACCEPT, I_ENTER, Crc("CMD_ENTER"), 0)
+    add(Fixed.G_ACCEPT, Fixed.I_ENTER, Crc("CMD_ENTER"), 0)
   elseif CE.page_focused() then
     -- the page's own buttons show their keys (A, Y, L1 / R1): no second copy at the bottom
   elseif have and m ~= nil then
     if m.enabled and m.family == nil and m.pos > 0 and ui.tab == TAB.INSTALLED and ui.zone == "grid" then
-      texts, icons, offs, cmds = {0, TextId("g_order") or RT_MOVE}, {I_L1, I_R1}, {0, 54}, {Crc("CMD_FUNCL1"), Crc("CMD_FUNCR1")}
+      texts, icons, offs, cmds = {0, TextId("g_order") or Fixed.RT_MOVE}, {Fixed.I_L1, Fixed.I_R1}, {0, 54}, {Crc("CMD_FUNCL1"), Crc("CMD_FUNCR1")}
     end
     if m ~= base_mod then
-      add(TextId("g_toggle") or (m.enabled and RT_OFF or RT_ON), I_ENTER, Crc("CMD_ENTER"))
+      add(TextId("g_toggle") or (m.enabled and Fixed.RT_OFF or Fixed.RT_ON), Fixed.I_ENTER, Crc("CMD_ENTER"))
     end
     if not CE.page_focused() then
-      add(TextId("g_details"), I_F1, Crc("CMD_FUNC1"))
+      add(TextId("g_details"), Fixed.I_F1, Crc("CMD_FUNC1"))
     end
   end
   if have and ui.page == nil and not CE.page_focused() then
-    add(TextId("g_profile"), I_F4, Crc("CMD_FUNC4"))
+    add(TextId("g_profile"), Fixed.I_F4, Crc("CMD_FUNC4"))
   end
   if ui.page == nil and not CE.page_focused() then
     for _, e in ipairs(Extras()) do
@@ -1380,8 +1407,8 @@ local function UpdateButtonGuide()
   local sig = table.concat(texts, ",") .. "|" .. table.concat(icons, ",") .. "|" .. table.concat(cmds, ",")
   if sent.guide ~= sig then
     sent.guide = sig
-    funcLuaMenuCommand(C.GUIDE_SET, MENU, L_BTN_GUIDE, texts, icons, offs, {}, {})
-    funcLuaMenuCommand(C.GUIDE_CMD, MENU, L_BTN_GUIDE, cmds)
+    funcLuaMenuCommand(C.GUIDE_SET, MENU, Fixed.L_BTN_GUIDE, texts, icons, offs, {}, {})
+    funcLuaMenuCommand(C.GUIDE_CMD, MENU, Fixed.L_BTN_GUIDE, cmds)
   end
 end
 
@@ -1442,7 +1469,7 @@ local function DrawScreen()
   UpdateButtonGuide()
 end
 
--- Draws the whole screen. A drawing that fails is a warning (loader.log + issues.log) and stops every later drawing;
+-- Draws the whole screen. A drawing that fails is a warning (an `[issues]` line in loader.log) and stops every later drawing;
 -- Step then tells the player and closes the screen (CE.draw_failed_step), never leaving a half-drawn page.
 function Draw()
   if CE.draw_error ~= nil then
@@ -1552,7 +1579,7 @@ end
 function Toggle()
   local m = Focused()
   if not have or m == nil or m == base_mod then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     if not have then
       Message(T("noloader"))
     end
@@ -1561,17 +1588,17 @@ function Toggle()
   local id = m.id
   local active_modules = RV.active_modules(m)
   if m.enabled and active_modules > 0 and not Ask(T("confirm_family_off", NameOf(id), active_modules)) then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
   local ok, msg = RV.switch_mod(m, not m.enabled)
   if ok ~= true then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     Message(T("fail"))
     Draw()
     return
   end
-  funcLuaCommand(C.SE, SE_OK)
+  funcLuaCommand(C.SE, Fixed.SE_OK)
   changed = true
   SelectMod(id)
   Toast(msg)
@@ -1638,7 +1665,7 @@ end
 -- a "Modules" row of a mod's page: its module mod switched on / off (with the family rules of RV.switch_mod)
 function RV.toggle_module(mm)
   local ok, msg = RV.switch_mod(mm, not mm.enabled)
-  funcLuaCommand(C.SE, ok and SE_OK or SE_NG)
+  funcLuaCommand(C.SE, ok and Fixed.SE_OK or Fixed.SE_NG)
   if ok then
     changed = true
     RV.cache = {}
@@ -1650,39 +1677,39 @@ end
 function Order(delta)
   -- the load order is edited from the mods list (its rows or a mod's page), not from the top row or a list page
   if ui.page ~= nil or ui.tab ~= TAB.INSTALLED or ui.zone ~= "grid" then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
 
   local m = Focused()
   -- a module mod has no place of its own: it moves with its parent
   if not have or m == nil or not m.enabled or m.family ~= nil or m.pos == 0 then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
-  if SORTS[ui.sort] ~= "order" then
+  if Fixed.SORTS[ui.sort] ~= "order" then
     -- another sort shows the list out of load order: it returns to load order first, the move happens on the next press
     ui.sort = 1
     SelectMod(m.id)
-    funcLuaCommand(C.SE, SE_MOVE)
+    funcLuaCommand(C.SE, Fixed.SE_MOVE)
     Toast(T("sort", SortLabel()))
     Draw()
     return
   end
   if delta < 0 and m.pos <= 1 then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
   local ok, moved = Call(M.MOVE, m.idx, delta)
   if ok ~= true or moved ~= true then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     if ok ~= true then
       ReadAll()
       Draw()
     end
     return
   end
-  funcLuaCommand(C.SE, SE_MOVE)
+  funcLuaCommand(C.SE, Fixed.SE_MOVE)
   changed = true
   local id = m.id
   ReadAll()
@@ -1695,10 +1722,10 @@ end
 function OpenDetails()
   local m = Focused()
   if m == nil then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
-  funcLuaCommand(C.SE, SE_OK)
+  funcLuaCommand(C.SE, Fixed.SE_OK)
   RV.cache = {}
   local view, srow = nil, 1
   if ui.tab == TAB.PROBLEMS then
@@ -1724,7 +1751,7 @@ end
 
 -- B on the page: the page it was opened from, else the focus back to the list (the page stays docked)
 function ClosePopup()
-  funcLuaCommand(C.SE, SE_BACK)
+  funcLuaCommand(C.SE, Fixed.SE_BACK)
   local p = ui.popup
   if p ~= nil and p.back ~= nil then
     ui.popup = p.back
@@ -1795,10 +1822,10 @@ end
 function RV.open_child(id, view)
   local o = ModById(id)
   if o == nil or ui.popup == nil or o.id == ui.popup.id then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
-  funcLuaCommand(C.SE, SE_OK)
+  funcLuaCommand(C.SE, Fixed.SE_OK)
   ui.popup = {kind = "mod", id = o.id, btn = 1, view = view or "info", top = 0, srow = 1, stop = 0, szone = "rows", mrow = 1,
               back = ui.popup}
   ui.pane = "page"
@@ -1809,7 +1836,7 @@ end
 function RV.module_toggle(m, n)
   local r = RV.module_rows(m)[n]
   if r == nil then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
   if r.mod == nil then
@@ -1818,7 +1845,7 @@ function RV.module_toggle(m, n)
   end
   local need = RV.module_need(r.mod)
   if need ~= nil and not r.mod.enabled then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     Toast(T("module_needs", need))
     Draw()
     return
@@ -1830,7 +1857,7 @@ function RV.modules_move(m, id)
   local p, n = ui.popup, #RV.module_rows(m)
   local d = (id == FN.UP and -1) or (id == FN.DOWN and 1) or (id == FN.LEFT and -RV.MOD_ROWS) or RV.MOD_ROWS
   local k = math.max(1, math.min(n, (p.mrow or 1) + d))
-  funcLuaCommand(C.SE, k ~= p.mrow and SE_MOVE or SE_NG)
+  funcLuaCommand(C.SE, k ~= p.mrow and Fixed.SE_MOVE or Fixed.SE_NG)
   p.mrow = k
   Draw()
 end
@@ -1838,7 +1865,7 @@ end
 function RV.module_open(m)
   local r = RV.module_rows(m)[ui.popup.mrow or 1]
   if r == nil or r.mod == nil then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
   RV.open_child(r.mod.id)
@@ -1849,7 +1876,7 @@ function RV.decide()
   local m = ModById(p.id)
   local v = RV.view()
   if m == nil or p.full then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
   if v == "info" then
@@ -1892,11 +1919,11 @@ function RV.key(id)
       local d = (id == FN.UP and -1) or (id == FN.DOWN and 1) or (id == FN.LEFT and -RV.FULL_ROWS) or RV.FULL_ROWS
       local n = #RV.full_lines(m)
       local t = math.max(1, math.min((p.ftop or 1) + d, math.max(1, n - RV.FULL_ROWS + 1)))
-      funcLuaCommand(C.SE, t ~= p.ftop and SE_MOVE or SE_NG)
+      funcLuaCommand(C.SE, t ~= p.ftop and Fixed.SE_MOVE or Fixed.SE_NG)
       p.ftop = t
       Draw()
     else
-      funcLuaCommand(C.SE, SE_NG)
+      funcLuaCommand(C.SE, Fixed.SE_NG)
     end
   elseif arrow and v == "info" then
     RV.info_move(m, (id == FN.LEFT or id == FN.UP) and -1 or 1)
@@ -1927,7 +1954,7 @@ function RV.key(id)
       n = #(v == "problems" and r.problems or r.conflicts)
     end
     local t = math.max(0, math.min((p.top or 0) + (id == FN.UP and -1 or 1), n - rows))
-    funcLuaCommand(C.SE, t ~= p.top and SE_MOVE or SE_NG)
+    funcLuaCommand(C.SE, t ~= p.top and Fixed.SE_MOVE or Fixed.SE_NG)
     p.top = t
     Draw()
   elseif id == FN.SEARCH and v == "conflicts" then
@@ -1937,13 +1964,13 @@ function RV.key(id)
   elseif id == FN.EXTRA3 and v ~= "news" and #RV.notes(m).notes > 0 then
     RV.go("news")
   else
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
   end
 end
 
 function SwitchTab(k, d)
   if ui.page ~= nil or CE.page_focused() then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
   -- With a direction d the switch steps past disabled tabs; a direct pick of a disabled tab does nothing.
@@ -1955,7 +1982,7 @@ function SwitchTab(k, d)
   if k == ui.tab or not TABS[k].enabled then
     return
   end
-  funcLuaCommand(C.SE, SE_MOVE)
+  funcLuaCommand(C.SE, Fixed.SE_MOVE)
   ui.tab = k
   if k == TAB.INSTALLED then
     ui.zone = "grid"
@@ -1964,16 +1991,16 @@ function SwitchTab(k, d)
 end
 
 function CycleFilter(d)
-  ui.filter = ((ui.filter - 1 + d) % #FILTERS) + 1
+  ui.filter = ((ui.filter - 1 + d) % #Fixed.FILTERS) + 1
   ui.sel, ui.top = 1, 0
-  funcLuaCommand(C.SE, SE_MOVE)
+  funcLuaCommand(C.SE, Fixed.SE_MOVE)
   Draw()
 end
 
 function CycleSort(d)
-  ui.sort = ((ui.sort - 1 + d) % #SORTS) + 1
+  ui.sort = ((ui.sort - 1 + d) % #Fixed.SORTS) + 1
   ui.sel, ui.top = 1, 0
-  funcLuaCommand(C.SE, SE_MOVE)
+  funcLuaCommand(C.SE, Fixed.SE_MOVE)
   Draw()
 end
 
@@ -1982,7 +2009,7 @@ function SearchFlow()
   if ui.tab ~= TAB.INSTALLED then
     ui.tab = TAB.INSTALLED
   end
-  local q = Keyboard(ui.query, "kb_search", RT_SEARCH, 24)
+  local q = Keyboard(ui.query, "kb_search", Fixed.RT_SEARCH, 24)
   if q ~= nil then
     ui.query = q
     ui.sel, ui.top, ui.zone = 1, 0, "grid"
@@ -1993,12 +2020,12 @@ end
 
 function ProfileFlow()
   if not have then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
   local k = cnt.profile + 1
   if k >= cnt.profiles then
-    funcLuaCommand(C.SE, SE_OK)
+    funcLuaCommand(C.SE, Fixed.SE_OK)
     if Ask(T("profile_ask_new")) then
       local ok, nk = Call(M.PROFILE_NEW, T("profile_prefix"))
       if ok ~= true then
@@ -2017,12 +2044,12 @@ function ProfileFlow()
     k = 0
   end
   if Call(M.PROFILE_SWITCH, k) ~= true then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     ReadAll()
     Draw()
     return
   end
-  funcLuaCommand(C.SE, SE_OK)
+  funcLuaCommand(C.SE, Fixed.SE_OK)
   changed = true
   Log("profile", k)
   ReadAll()
@@ -2031,10 +2058,10 @@ function ProfileFlow()
 end
 
 function RunExtra(e)
-  funcLuaCommand(C.SE, SE_OK)
+  funcLuaCommand(C.SE, Fixed.SE_OK)
   StartCo(function()
     if e.flow(MENU) ~= true then
-      funcLuaCommand(C.SE, SE_NG)
+      funcLuaCommand(C.SE, Fixed.SE_NG)
     end
     funcLuaMenuCommand(C.MENU_ACTIVE, MENU, true)
     CE.bg_dirty = true       -- a window / keyboard closed: the background again
@@ -2045,7 +2072,7 @@ end
 CE.REVEAL_MAX = 30
 function CE.reveal_reset()
   local need = 0
-  for _, key in ipairs(FREE_ORDER) do
+  for _, key in ipairs(Fixed.FREE_ORDER) do
     need = need + FREE[key][2]
   end
   CE.rv = {need = need, got = {}, n = 0, ready = false, opened = nil, done = false, init = frame, per = {}, stuck = false}
@@ -2059,7 +2086,7 @@ function CE.reveal_stuck()
   end
   rv.stuck = true
   local parts = {}
-  for _, key in ipairs(FREE_ORDER) do
+  for _, key in ipairs(Fixed.FREE_ORDER) do
     parts[#parts + 1] = key .. " " .. (rv.per[key] or 0) .. "/" .. FREE[key][2]
   end
   Log("reveal", "STUCK: the input anchor never opened", "frames", frame - (rv.init or 0), "free layers set up",
@@ -2120,16 +2147,16 @@ local function MoveGrid(dx, dy)
     if dy > 0 then
       if n > 0 then
         ui.zone = "grid"
-        funcLuaCommand(C.SE, SE_MOVE)
+        funcLuaCommand(C.SE, Fixed.SE_MOVE)
       else
-        funcLuaCommand(C.SE, SE_NG)
+        funcLuaCommand(C.SE, Fixed.SE_NG)
       end
     elseif dx ~= 0 then
       local b = math.max(1, math.min(4, ui.bar + dx))
-      funcLuaCommand(C.SE, b ~= ui.bar and SE_MOVE or SE_NG)
+      funcLuaCommand(C.SE, b ~= ui.bar and Fixed.SE_MOVE or Fixed.SE_NG)
       ui.bar = b
     else
-      funcLuaCommand(C.SE, SE_NG)
+      funcLuaCommand(C.SE, Fixed.SE_NG)
     end
     Draw()
     return
@@ -2137,10 +2164,10 @@ local function MoveGrid(dx, dy)
   if n == 0 then
     if dy < 0 then
       ui.zone = "bar"
-      funcLuaCommand(C.SE, SE_MOVE)
+      funcLuaCommand(C.SE, Fixed.SE_MOVE)
       Draw()
     else
-      funcLuaCommand(C.SE, SE_NG)
+      funcLuaCommand(C.SE, Fixed.SE_NG)
     end
     return
   end
@@ -2153,7 +2180,7 @@ local function MoveGrid(dx, dy)
   if dy < 0 and s < 1 then
     ui.zone = "bar"
     ui.bar = math.min(3, ((ui.sel - 1) % G.COLS) + 1)
-    funcLuaCommand(C.SE, SE_MOVE)
+    funcLuaCommand(C.SE, Fixed.SE_MOVE)
     Draw()
     return
   end
@@ -2167,10 +2194,10 @@ local function MoveGrid(dx, dy)
   end
   s = math.max(1, math.min(n, s))
   if s == ui.sel then
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
     return
   end
-  funcLuaCommand(C.SE, SE_MOVE)
+  funcLuaCommand(C.SE, Fixed.SE_MOVE)
   ui.sel = s
   Draw()
 end
@@ -2198,7 +2225,7 @@ local function Decide()
       elseif ui.bar == 3 then
         CycleSort(1)
       else
-        funcLuaCommand(C.SE, SE_OK)
+        funcLuaCommand(C.SE, Fixed.SE_OK)
         StartCo(ProfileFlow)
       end
     else
@@ -2209,7 +2236,7 @@ local function Decide()
   elseif ui.tab == TAB.PROBLEMS then
     CE.problem_open()
   else
-    funcLuaCommand(C.SE, SE_NG)
+    funcLuaCommand(C.SE, Fixed.SE_NG)
   end
 end
 
@@ -2385,25 +2412,18 @@ function OnInit()
   BG.on, BG.page = nil, nil  -- the background asserted again at the first drawing
   CE.reveal_reset()
   CE.draw_error, CE.draw_closing = nil, nil
-  measured.widths, measured.space, measured.scaled = {}, nil, false   -- text widths are measured again each visit
+  measured.widths, measured.set, measured.space, measured.scaled = nil, nil, nil, false   -- read again from the session's
+                                                                                      -- widths at the first measure
   Call(Crc("CMND_VRFW_NO_PHOTO"), "mods_menu", 1)
   ReadAll()
   Log("open", "loader", tostring(have), "installed", cnt.installed, "changes", cnt.changes, "profiles", cnt.profiles, "top_dy", G.TOP_DY)
 end
 
 function OnSetupLayer(a1, a2)
-  if a1 == L_HEADER then
-    if SetupSoccerTopCommonHeaderLayerInfo then
-      SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961, 253801632, 3969848060, 1144161661, 3293713115, 253801632, 1152304044, 305955024, 3007971317)
-    end
-    if SwapSoccerTopCommonHeaderMenuModeIconTexture then
-      SwapSoccerTopCommonHeaderMenuModeIconTexture(758233070 --[[mode_base07]])
-    end
-    if UpdateHeader then
-      UpdateHeader(3586861540)
-    end
+  if a1 == Fixed.L_HEADER then
+    VRFW.top_header.setup(a1, "mode_base07", VRFW.top_header.SAVE_SCREEN_TITLE)
     DrawHeader()
-  elseif a1 == L_BASE then
+  elseif a1 == Fixed.L_BASE then
     -- the retail "total play time" line of the save list: not used
     funcLuaMenuCommand(C.TEXT, a1, N.BASE_TIME, "", a2)
     for _, mesh in ipairs(N.BASE_MESHES) do
@@ -2417,7 +2437,7 @@ function OnSetupLayer(a1, a2)
     if BG.on ~= true then
       funcLuaMenuCommand(C.LAYER_VISIBLE, a1, a2, false)
     end
-  elseif a1 == L_ROW then
+  elseif a1 == Fixed.L_ROW then
     -- the input anchor: nothing of it shows
     funcLuaMenuCommand(C.TEXT, a1, N.ROW_ON, "", a2)
     funcLuaMenuCommand(C.TEXT, a1, N.ROW_OFF, "", a2)
@@ -2426,7 +2446,7 @@ function OnSetupLayer(a1, a2)
     end
     funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, N.CURSOR, false)
   else
-    for _, key in ipairs(FREE_ORDER) do
+    for _, key in ipairs(Fixed.FREE_ORDER) do
       if a1 == FREE[key][1] then
         local prefix = a1 .. ":" .. a2 .. ":"
         if CE.rv ~= nil and not CE.rv.got[prefix] then
@@ -2451,15 +2471,15 @@ function OnSetupLayer(a1, a2)
 end
 
 function OnOpenLayer(a1, a2)
-  if a1 == L_ROW and a2 == 0 then
-    funcLuaMenuCommand(C.OPEN_LAYER, L_CURSOR, 0)
-    funcLuaMenuCommand(C.CTRL, L_ROW, true)
-    funcLuaMenuCommand(C.LIST_NUM, L_ROW, 1)
-    funcLuaMenuCommand(C.FOCUS_SET, L_ROW, 0)
-    funcLuaMenuCommand(C.ATTACH_TRACE, L_ROW, 0, N.CURSOR, false)
-    funcLuaMenuCommand(C.POS, L_ROW, -4000, 4000, 0, 0)       -- the anchor: off screen, still holding the focus
+  if a1 == Fixed.L_ROW and a2 == 0 then
+    funcLuaMenuCommand(C.OPEN_LAYER, Fixed.L_CURSOR, 0)
+    funcLuaMenuCommand(C.CTRL, Fixed.L_ROW, true)
+    funcLuaMenuCommand(C.LIST_NUM, Fixed.L_ROW, 1)
+    funcLuaMenuCommand(C.FOCUS_SET, Fixed.L_ROW, 0)
+    funcLuaMenuCommand(C.ATTACH_TRACE, Fixed.L_ROW, 0, N.CURSOR, false)
+    funcLuaMenuCommand(C.POS, Fixed.L_ROW, -4000, 4000, 0, 0)       -- the anchor: off screen, still holding the focus
     -- every free instance starts hidden (a layout may open with its own pose)
-    for _, key in ipairs(FREE_ORDER) do
+    for _, key in ipairs(Fixed.FREE_ORDER) do
       was[key] = FREE[key][2]
     end
     if CE.rv ~= nil and CE.rv.opened == nil then
@@ -2478,7 +2498,7 @@ function OnChangeFocus(a1, a2)
 end
 
 function PadDecide(src)
-  if frame - last_act < DEBOUNCE or decided then
+  if frame - last_act < Fixed.DEBOUNCE or decided then
     return false
   end
   local waiting_page = ui.page ~= nil and ui.page.pick == nil and not ui.page.back and ui.page.act == nil
@@ -2496,7 +2516,7 @@ function PadDecide(src)
   Trace("decide", src)
   if ui.page ~= nil then
     local p = ui.page
-    funcLuaCommand(C.SE, SE_OK)
+    funcLuaCommand(C.SE, Fixed.SE_OK)
     if p.zone == "search" then
       p.act = "search"
     else
@@ -2509,7 +2529,7 @@ function PadDecide(src)
 end
 function OnDecideFocus(a1, a2)
   Trace("decide-event", tostring(a1), tostring(a2))
-  if a1 == L_ROW then
+  if a1 == Fixed.L_ROW then
     PadDecide("decide")
   end
 end
@@ -2529,7 +2549,7 @@ function OnFunction(a1, a2)
   mouse.on = false          -- the keys lead again
   if ui.page ~= nil then
     if not Screen.page_key(id) then
-      funcLuaCommand(C.SE, SE_NG)
+      funcLuaCommand(C.SE, Fixed.SE_NG)
     end
     return 1
   end
@@ -2549,7 +2569,7 @@ function OnFunction(a1, a2)
     elseif ui.tab == TAB.CREDITS then
       CE.credits_move(dy ~= 0 and dy or dx * CE.credits_page())
     else
-      funcLuaCommand(C.SE, SE_NG)
+      funcLuaCommand(C.SE, Fixed.SE_NG)
     end
   elseif id == FN.TAB_PREV or id == FN.TAB_NEXT then
     local d = id == FN.TAB_PREV and -1 or 1
@@ -2576,7 +2596,7 @@ function OnFunction(a1, a2)
       CycleFilter(1)
     end
   elseif id == FN.SEARCH then
-    funcLuaCommand(C.SE, SE_OK)
+    funcLuaCommand(C.SE, Fixed.SE_OK)
     StartCo(SearchFlow)
   elseif id == FN.PROFILE then
     StartCo(ProfileFlow)
@@ -2589,10 +2609,10 @@ function OnFunction(a1, a2)
 end
 
 function OnEnter(a1, a2)
-  if a1 == L_BTN or a1 == L_RET then
+  if a1 == Fixed.L_BTN or a1 == Fixed.L_RET then
     return 1
   end
-  if a1 == L_ROW then
+  if a1 == Fixed.L_ROW then
     PadDecide("enter")
     return 1
   end
@@ -2600,7 +2620,7 @@ end
 
 function OnBack(a1)
   if ui.page ~= nil and co ~= nil then
-    funcLuaCommand(C.SE, SE_BACK)
+    funcLuaCommand(C.SE, Fixed.SE_BACK)
     ui.page.back = true         -- the page's flow goes one step back
     return 1
   end
@@ -2609,7 +2629,7 @@ function OnBack(a1)
   end
   if CE.page_focused() then
     if ui.popup.full then
-      funcLuaCommand(C.SE, SE_BACK)
+      funcLuaCommand(C.SE, Fixed.SE_BACK)
       ui.popup.full = nil
       Draw()
     else
@@ -2619,12 +2639,12 @@ function OnBack(a1)
   end
   if ui.tab == TAB.INSTALLED and (ui.query ~= "" or ui.filter ~= 1) and ui.zone == "grid" then
     -- B first clears the search and the filter
-    funcLuaCommand(C.SE, SE_BACK)
+    funcLuaCommand(C.SE, Fixed.SE_BACK)
     ui.query, ui.filter, ui.sel, ui.top = "", 1, 1, 0
     Draw()
     return 1
   end
-  funcLuaCommand(C.SE, SE_BACK)
+  funcLuaCommand(C.SE, Fixed.SE_BACK)
   StartCo(CloseFlow)
   return 1
 end
@@ -2690,7 +2710,7 @@ VRFW.mods_menu = {
     local ids = {}
     for _, m in ipairs(shown) do ids[#ids + 1] = m.id end
     return {tab = ui.tab, zone = ui.zone, bar = ui.bar, sel = ui.sel, top = ui.top, osel = ui.osel,
-            query = ui.query, filter = FILTERS[ui.filter], sort = SORTS[ui.sort], shown = ids,
+            query = ui.query, filter = Fixed.FILTERS[ui.filter], sort = Fixed.SORTS[ui.sort], shown = ids,
             selected = shown[ui.sel] and shown[ui.sel].id or "", popup = ui.popup and ui.popup.id or "",
             popup_btn = ui.popup and ui.popup.btn or 0,
             popup_view = ui.popup and RV.view_index() or 0, popup_view_key = ui.popup and ui.popup.view or "",
@@ -2702,11 +2722,11 @@ VRFW.mods_menu = {
 }
 
 for name, value in pairs({
-  ask = Ask, BASE = BASE, badge = Badge, C = C, CE = CE, call = Call, close_popup = ClosePopup, crc = Crc, cut = Cut, draw = Draw,
+  ask = Ask, BASE = Fixed.BASE, badge = Badge, C = C, CE = CE, call = Call, close_popup = ClosePopup, crc = Crc, cut = Cut, draw = Draw,
   draw_panel = DrawPanel, draw_scrollbar = DrawScrollbar, FN = FN, fit = Fit, fits = Fits, G = G, hit = Hit, INFO = INFO,
   icon_of = IconOf, initials = Initials, int = Int, K = K, key_of = KeyOf, keyboard = Keyboard, layout_value = LayoutValue, log = Log, M = M,
   mod_by_id = ModById, name_of = NameOf, open_details = OpenDetails, order_rows = OrderRows, quad = Quad,
-  room = Room, RT_SEARCH = RT_SEARCH, RV = RV, SE_MOVE = SE_MOVE, SE_NG = SE_NG, SE_OK = SE_OK, SP = SP, select_mod = SelectMod,
+  room = Room, RT_SEARCH = Fixed.RT_SEARCH, RV = RV, SE_MOVE = Fixed.SE_MOVE, SE_NG = Fixed.SE_NG, SE_OK = Fixed.SE_OK, SP = SP, select_mod = SelectMod,
   size = Size, start_co = StartCo, str = Str, T = T, text = Text, text_id_key = TextIdKey, thumb = Thumb,
   tile_of = TileOf, toggle = Toggle, txt = Txt, warnings = Warnings, width = Width, wrap = Wrap, cnt = cnt,
   mouse = mouse, ui = ui,

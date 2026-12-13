@@ -67,8 +67,7 @@ if VRFW.host ~= nil and VRFW.host.script() ~= nil then
     if index ~= SLOT or VRFW.host.command(K.STATE) ~= true then
       return nxt(layer, index, side, ...)
     end
-    local host = VRFW.host.hosts[STEM]
-    local teams = host ~= nil and host.L.t or nil
+    local teams = VRFW.host.local_value(STEM, "t")
     local table_id = type(GetTeamTableId) == "function" and GetTeamTableId(side) or nil
     local row = type(teams) == "table" and table_id ~= nil and teams[table_id] or nil
     if type(row) ~= "table" or type(row.teamNo) ~= "number" then

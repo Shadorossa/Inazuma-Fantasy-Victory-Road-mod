@@ -417,7 +417,10 @@ if VRFW.mode == nil then
     if not VRFW.mode.unlocked(key) then
       return false, 8
     end
-    local ok, code, action, arg, save, slot, sbegin = VRFW.host.command(VRFW.commands.VRFW_MODE_ENTER, key, host, focus or -1)
+    -- the host's root menu (cb.return_menu) is kept by the engine itself: it outlives the mode's resets (VRFW.mode.leave)
+    local back = cb and type(cb.return_menu) == "string" and cb.return_menu or ""
+    local ok, code, action, arg, save, slot, sbegin = VRFW.host.command(VRFW.commands.VRFW_MODE_ENTER, key, host, focus or -1,
+      back)
     if ok ~= true then
       note("refused", key, tostring(code))
       return false, code
@@ -460,7 +463,7 @@ if VRFW.mode == nil then
 
   --- Advanced: Leaves root_menu mode `key` from its own menu (cleared = it was beaten): back to the host's scene, else the title.
   function VRFW.mode.leave(key, cleared)
-    local ok, ret, _, _, send = VRFW.host.command(VRFW.commands.VRFW_MODE_EXIT, key, cleared and 1 or 0)
+    local ok, ret, _, focus, send, back = VRFW.host.command(VRFW.commands.VRFW_MODE_EXIT, key, cleared and 1 or 0)
     if ok ~= true then
       note("leave refused", tostring(key))
       return false
@@ -468,6 +471,9 @@ if VRFW.mode == nil then
     if type(send) == "string" and send ~= "" then
       VRFW.host.command(VRFW.ids.crc32(send), 0)
     end
+    -- the way back is the engine's (noted at the start, kept over the mode's resets), never a menu parameter the
+    -- mode's own menus may have lost on the way (owner 2026-12-10: Career's Back reached the title, not the hub)
+    NoteReturn(back, focus)
     local menu = VRFW.param.get(RETURN_MENU)
     note("leave", key, tostring(ret), tostring(menu))
     -- a save_slot mode: back to the player's slot it was entered from (its host's menu, or its title)

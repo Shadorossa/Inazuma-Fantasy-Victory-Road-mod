@@ -1,3 +1,4 @@
+-- vrfw: order = 400
 -- Item sprites: the declared VRFW.Item.Sprite rules, one winner per item kind or per item (docs/framework/item-sprites.md).
 
 local D = VRFW.declarations

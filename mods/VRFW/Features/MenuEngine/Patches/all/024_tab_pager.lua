@@ -9,15 +9,37 @@ if VRFW.tab_pager == nil then
     PLAY_ANIME = VRFW.commands.PLAY_ANIME_TYPE,
     ANIME_FOCUS = VRFW.name_ids.Focus,               -- Focus: the tab's selected look
     ANIME_SET_BUTTON = VRFW.name_ids.button,
+    SOUND = VRFW.commands.SND_PLAY_SE,               -- CMND_SND_PLAY_SE (sound)
+    SE_MOVE = VRFW.name_ids.sy0005,                  -- the page turn's move sound (the character bank's)
+    SPRITE = 558735651,                              -- (layer, atlas, sprite, texture slot, 0, instance)
+    MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE,   -- (layer, mesh, on, instance)
+    ICON_ON = VRFW.name_ids.icon_list_tab_dmy01_on,   -- a tab's two icon slots (retail LISTVIEW.SetupTabIcon)
+    ICON_OFF = VRFW.name_ids.icon_list_tab_dmy01_off,
+    TAB_PLATE = VRFW.name_ids._icon_base01,          -- a tab's plate (the selected tab's highlight)
   }
   --- Internal: metatable index of a tab pager object.
   TP.__index = TP
 
-  --- Internal: A tab pager for spec, on page 1.
+  --- Internal: A tab pager for spec, on page 1: this VM's bar for the automatic page keys (VRFW.tab_pages: L2 / R2
+  --- turn its pages while it has more than one). spec: name, layer (the tab layer), per_page (the tabs the bar holds:
+  --- what its layout places), pinned, entries, show(list), icon(slot, entry), bar(n), changed(), sound, caps = {offset,
+  --- width, edge_inset} for the L2 / R2 prompts in the bar's end caps (VRFW.tab_bar_caps).
   function TP.new(spec)
     local p = setmetatable({spec = spec, page = 1, slot = nil, turning = false, rebuilt = false}, TP)
     spec.pinned = math.max(0, math.min(spec.pinned or 0, (spec.per_page or 1) - 1))
+    p.caps = VRFW.tab_bar_caps.new()
+    VRFW.tab_pages.active = p
+    if p:pages() > 1 then
+      VRFW.tab_pages.hook_guide()
+    end
     return p
+  end
+
+  --- Internal: The number of entries page 1 holds.
+  function TP:first_count()
+    local s = self.spec
+    local per = s.per_page or 0
+    return per > 0 and per or #s.entries
   end
 
   local logger
@@ -34,11 +56,11 @@ if VRFW.tab_pager == nil then
   --- Internal: The number of pages.
   function TP:pages()
     local s = self.spec
-    local total, per = #s.entries, s.per_page or 0
-    if per <= 0 or total <= per then
+    local total, per, first = #s.entries, s.per_page or 0, self:first_count()
+    if per <= 0 or total <= first then
       return 1
     end
-    return 1 + math.ceil((total - per) / (per - s.pinned))
+    return 1 + math.ceil((total - first) / (per - s.pinned))
   end
 
   --- Internal: The tabs of page p in slot order.
@@ -46,7 +68,7 @@ if VRFW.tab_pager == nil then
     local s = self.spec
     local out = {}
     if p <= 1 or self:pages() <= 1 then
-      for i = 1, math.min(#s.entries, s.per_page > 0 and s.per_page or #s.entries) do
+      for i = 1, math.min(#s.entries, self:first_count()) do
         out[#out + 1] = s.entries[i]
       end
       return out
@@ -55,17 +77,60 @@ if VRFW.tab_pager == nil then
       out[#out + 1] = s.entries[i]
     end
     local own = s.per_page - s.pinned
-    local first = s.per_page + (p - 2) * own
+    local first = self:first_count() + (p - 2) * own
     for i = first + 1, math.min(#s.entries, first + own) do
       out[#out + 1] = s.entries[i]
     end
     return out
   end
 
-  --- Internal: Page 1 in the screen's table, without drawing (the screen opening).
+  --- Internal: Page 1 in the screen's table, without drawing, and the prompts not placed yet (the screen opening).
   function TP:reset()
     self.page, self.slot = 1, nil
+    self.caps = VRFW.tab_bar_caps.new()
     self.spec.show(self:list(1))
+  end
+
+  --- Internal: The caps spec of the bar's L2 / R2 prompts (the build's prompt layer, VRFW.tab_pages); nil when the
+  --- screen has none.
+  function TP:caps_spec()
+    local f = VRFW.tab_pages.find()
+    if f == nil then
+      return nil
+    end
+    local c = self.spec.caps or {}
+    -- measured on page 1, the one the screen opens on
+    return VRFW.tab_bar_caps.bar_spec({layer = f.layer, tab_layer = self.spec.layer, per_page = #self:list(1),
+      offset = c.offset, width = c.width, edge_inset = c.edge_inset})
+  end
+
+  --- Advanced: The screen's OnSetupLayer(a1, a2): a prompt instance stays hidden until the caps place it (a bar of one
+  --- page: never). Answers true when a1 is the prompt layer.
+  function TP:setup_layer(a1, a2)
+    local spec = self:caps_spec()
+    return spec ~= nil and VRFW.tab_bar_caps.setup_layer(self.caps, spec, a1, a2)
+  end
+
+  --- Advanced: The screen's OnOpenLayer(a1, a2): the tab layer's first instance opens the prompts of a bar with pages.
+  function TP:open_layer(a1, a2)
+    if a1 ~= self.spec.layer or a2 ~= 0 then
+      return
+    end
+    local spec = self:caps_spec()
+    if spec ~= nil then
+      VRFW.tab_bar_caps.open_layer(self.caps, spec, self:pages(), a1, a2)
+    end
+  end
+
+  --- Advanced: One frame of the prompts: places them while they wait for the bar (caps pending); else calls nothing.
+  function TP:caps_step()
+    if not self.caps.pending then
+      return
+    end
+    local spec = self:caps_spec()
+    if spec ~= nil then
+      VRFW.tab_bar_caps.step(self.caps, spec)
+    end
   end
 
   --- Internal: Shows page p and focuses `slot`; `rebuild` asks the screen to rebuild its bar.
@@ -100,6 +165,44 @@ if VRFW.tab_pager == nil then
     end
     if rebuild and not self.rebuilt then
       s.changed()
+    end
+  end
+
+  --- Advanced: Turns the page (d = 1 next, -1 previous, wrapping at the ends) with the move sound and shows the new
+  --- page on its first tab, the screen rebuilding its list for it (L2 / R2 through VRFW.tab_pages); answers false on a
+  --- bar of one page (nothing happens).
+  function TP:turn(d)
+    local pages = self:pages()
+    if pages <= 1 then
+      return false
+    end
+    local p = d > 0 and self.page % pages + 1 or (self.page - 2) % pages + 1
+    VRFW.host.command(TP.SOUND, self.spec.sound or TP.SE_MOVE)
+    self:show(p, 0, true)
+    return true
+  end
+
+  --- Advanced: The screen's tab layer focused `slot` (its OnChangeFocus): during a page turn the pager learns that the
+  --- screen showed the tab (its rebuild done, VRFW.tab_pager focus), else the slot is kept for the next step or wrap.
+  function TP:sync(slot)
+    if type(slot) ~= "number" then
+      return
+    end
+    if self.turning then
+      self:focus(slot)
+    else
+      self.slot = slot
+    end
+  end
+
+  --- Advanced: Paints a mod's tab icon on tab slot (layer, slot): sprites `on` / `off` of atlas `atlas` in the tab's two
+  --- icon slots; `plate` = true / false shows / hides the tab's plate (nil leaves it). Shared by the bank, the equip
+  --- pickers and the skill tabs.
+  function TP.paint_icon(layer, slot, atlas, on, off, plate)
+    funcLuaMenuCommand(TP.SPRITE, layer, atlas, on, TP.ICON_ON, 0, slot)
+    funcLuaMenuCommand(TP.SPRITE, layer, atlas, off, TP.ICON_OFF, 0, slot)
+    if plate ~= nil then
+      funcLuaMenuCommand(TP.MESH_VISIBLE, layer, TP.TAB_PLATE, plate, slot)
     end
   end
 

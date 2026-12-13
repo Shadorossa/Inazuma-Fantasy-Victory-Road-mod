@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the passive configuration service (docs/framework/passive-config.md): the per-player passive choices, their slot rules and where they apply.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Passive.Config"
 version = 1
-label = "Passive configuration"
-label_es = "Configuración de pasivas"
-doc = "Which passives a player may choose for his 5 slots (the slot rules decide which of them a player uses), how the choices apply in a match and the modes without passives."
-doc_es = "Qué pasivas puede elegir un jugador para sus 5 ranuras (las reglas de ranuras deciden cuáles usa), cómo se aplican en un partido y los modos sin pasivas."
+label = {
+  en = "Passive configuration",
+  es = "Configuración de pasivas",
+}
+doc = {
+  en = "Which passives a player may choose for his 5 slots (the slot rules decide which of them a player uses), how the choices apply in a match and the modes without passives.",
+  es = "Qué pasivas puede elegir un jugador para sus 5 ranuras (las reglas de ranuras deciden cuáles usa), cómo se aplican en un partido y los modos sin pasivas.",
+}
 
 [add.entry.Policy]
 entry_table = "policy"
@@ -40,6 +43,7 @@ single = true
 doc = "derive a player's archetype from the archetype passives of his archetype slots"
 derive = { type = "bool", doc = "true: the archetype icon and build come from those passives" }
 without = { type = "string", values = ["game", "none"], doc = "no archetype passive: game = the game's own archetype, none = no archetype" }
+avatars = { type = "string", values = ["game", "none"], doc = "the personal avatars: game = as every player; none = they start with no archetype passive and, without one, have no archetype (their editor type is never read)" }
 
 [add.entry.Offer]
 entry_table = "passive"

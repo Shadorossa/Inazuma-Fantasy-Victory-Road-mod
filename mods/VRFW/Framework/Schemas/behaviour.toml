@@ -1,24 +1,52 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Rule.Behaviour type, schema 1 (Match/Rules/Behaviours): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Rule.Behaviour"
 version = 1
-label = "Behaviour rules"
-label_es = "Reglas de comportamiento"
+label = {
+  en = "Behaviour rules",
+  es = "Reglas de comportamiento",
+}
 
-[add.entry.Rule]
-entry_table = "rule"
+[add.entry.Behaviour]
+doc = "one rule: when something happens (`on`, or `during` while it lasts) and its conditions hold (`when`), its effects act (`do`). What a technique or a talent does to power and tension cost is written with `pieces` instead of the three (docs/framework/rules.md sections 2.3 and 2.4)"
 id = { type = "name", required = true }
-on = { type = "string", required = true }
-do = { type = "table", required = true }
-when = { type = "table" }
-priority = { type = "int" }
-enabled = { type = "bool" }
+pieces = { type = "any", doc = "what the rule says, with the words of the passives: `[{ when = \"losing\" }, { technique_power = \"+12%\" }]`; the pieces a rule takes, with their holes and their names in each language: vrfw_base::mods::v2::piece_words, For::Rule" }
+technique = { type = "any", doc = "with `pieces`: the move or moves the rule is about; a talent's rule leaves it out and acts for the players who carry the talent" }
+on = { type = "string", doc = "the trigger, `<name>` or `<name>:<argument>`: the [[VRFW.RuleTrigger]] records, with the names of their numbers (`match:state_enter:shot_zone`)" }
+during = { type = "string", doc = "instead of `on`: the effects hold while this lasts and are taken back at its end: the [[VRFW.Rule.CatalogSpan]] records (`match`, `shot`, `event:<mod>.<set>.<event>`)" }
+when = { type = "table", doc = "the conditions, all of them: the [[VRFW.RuleCondition]] records; a zone by its name ([zone] of short_passive.toml)" }
+do = { type = "table", doc = "the effects: the [[VRFW.RuleEffect]] and [[VRFW.Rule.CatalogGameValue]] records; a multiplier as a percent with its sign (`speed = \"+8%\"`)" }
+text = { type = "any", doc = "what the player reads: a text key, the text in each language, or false for none; a rule with `pieces` and `technique` has its own when it is left out" }
+priority = { type = "int", doc = "order among the rules of a trigger, the lowest first; none = 0" }
+enabled = { type = "bool", doc = "false = declared but off" }
 cooldown_s = { type = "number", min = 0, doc = "seconds before the rule fires again for the same actor" }
-once_per_match = { type = "bool", default = false, doc = "at most once per match per actor" }
-text = { type = "string" }
+once_per_match = { type = "bool", doc = "at most once per match per actor" }
 scale = { type = "table", doc = "the trigger's own multipliers and added amounts scale with a count of the actor: by = \"goals\" (his goals of the match), max = where the count stops; at 0 the rule does not fire" }
-hold = { type = "bool", default = false, doc = "match:actor_tick only: the rule's set_stat changes on the actor are held while its conditions hold for him and taken back as soon as one stops holding" }
+hold = { type = "bool", doc = "match:actor_tick only: the rule's set_stat changes on the actor are held while its conditions hold for him and taken back as soon as one stops holding" }
+online_policy = { type = "string", doc = "where the rule runs in an online match: same (the default), host, mirror or off (docs/framework/online.md section 3.1)" }
+
+[add.entry.TimedEventSet]
+doc = "a set of events drawn one after another during a match (docs/framework/timed-events.md)"
+name = { type = "name", required = true }
+mode = { type = "string", doc = "the key of the mode it runs in" }
+first_after_s = { type = "number", min = 0, doc = "seconds of play before the first event" }
+gap_s = { type = "any", doc = "seconds between two events: one number, or one per choice of the option row" }
+option = { type = "string", doc = "the option row `gap_s` follows" }
+trailing_weight = { type = "number", min = 0, doc = "how much more often a `sided` event goes to the team that is losing" }
+no_repeat = { type = "int", min = 0, doc = "how many of the last events are not drawn again" }
+banner_s = { type = "number", min = 0, doc = "seconds its banner stays" }
+
+[add.entry.TimedEvent]
+doc = "an event of a set: `during = \"event:<mod>.<set>.<event>\"` is a rule that holds while it runs"
+set = { type = "string", required = true }
+name = { type = "name", required = true }
+weight = { type = "int", min = 0, doc = "how often it is drawn beside the others of its set" }
+duration_s = { type = "number", min = 0 }
+sided = { type = "bool", doc = "it belongs to one of the teams" }
+online = { type = "bool", doc = "it may run in an online match" }
+half = { type = "int", min = 0, max = 2, doc = "the only half it is drawn in" }
+text = { type = "any", doc = "the text of its banner" }
+embed = { type = "any", doc = "declarations written in its place" }

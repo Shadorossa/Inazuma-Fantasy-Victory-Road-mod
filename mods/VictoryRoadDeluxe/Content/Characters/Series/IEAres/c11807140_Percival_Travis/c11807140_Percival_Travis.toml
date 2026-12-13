@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Percival_Travis@Ares"
+tags = ["brain", "mystic"]
+
+[edit.base]
+birthday = { month = 9, day = 1 }
+
+[edit.model]
+colours = { hair = "#69595C", face = "#FDC7A1", iris = "#000000", skin = "#FDC7A1" }
+
+[edit.param]
+stats = { kick = 224, control = 296, technique = 244, pressure = 217, physical = 144, intelligence = 305, agility = 193, freedom = 107 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Illusory_Ball" = 13,
+  "VR.Technique.Shadow_Stitch" = 20,
+  "VR.Technique.Ultra_Moon" = 30,
+  "VR.Technique.Devil_Ball" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Southern Cross",
+  es = "Cruz del sur",
+  fr = "Croix du Sud",
+  de = "Kreuz des Südens",
+  it = "Croce del Sud",
+  pt = "Cruzeiro do Sul",
+  ja = "南十字星",
+  zh_hans = "南十字星",
+  zh_hant = "南十字星",
+}
+effects = { technique_stat = "+5%", if = { ball = "forest" } }

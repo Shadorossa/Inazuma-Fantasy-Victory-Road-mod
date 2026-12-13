@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the skill board locks: a game state in which no player's moves, auras or mix can be changed. While a lock
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.SkillBoardLock"
 version = 1
-label = "Skill board lock"
-label_es = "Bloqueo del tablero de habilidades"
-doc = "While a game state is on, the skill board screens are view only."
-doc_es = "Mientras un estado del juego está activo, las pantallas del tablero de habilidades son solo de lectura."
+label = {
+  en = "Skill board lock",
+  es = "Bloqueo del tablero de habilidades",
+}
+doc = {
+  en = "While a game state is on, the skill board screens are view only.",
+  es = "Mientras un estado del juego está activo, las pantallas del tablero de habilidades son solo de lectura.",
+}
 
 [add.entry.SkillBoardLock]
 doc = "while the game_state key `state` is 1, the skill board screens are view only (CMND_VRFW_SKILL_BOARD_LOCK answers true)"
@@ -22,4 +25,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

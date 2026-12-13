@@ -12,7 +12,7 @@ do
   local ONLINE_ROLES = { host = true, guest = true, observer = true }
   local SHOOTOUT_PHASE = 5
   local UNKNOWN = -1
-  local FEED = "VRFW.feed:VRFW.rule_engine.shootout"
+  local FEED = "VRFW.rule_engine.shootout"
   local setup = SetupScoreBoard
   local set_score = SetScore
   local set_half = SwapLayerGamePhaseHalfIconTex
@@ -96,8 +96,8 @@ do
     -- Subscribes at the script's OnInit: the engine registers funcLuaCommand only after the menu chunk ran.
     VRFW.host.wrap_once("OnInit", "VRFW.discord_presence_shootout", function(game_init, ...)
       local r = table.pack(game_init(...))
-      if VRFW.menu_event ~= nil then
-        VRFW.menu_event.on(FEED, 0, "VRFW.discord_presence", heard)
+      if not VRFW.menu_event.listen(FEED, "VRFW.discord_presence", heard) then
+        VRFW.logger.new("VRFW discord_presence")("the shoot-out feed does not reach this menu: no shoot-out line on Discord")
       end
       return table.unpack(r, 1, r.n)
     end)

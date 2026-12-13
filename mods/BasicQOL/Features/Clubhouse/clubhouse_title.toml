@@ -1,11 +1,10 @@
 type = "VRFW.Menu"
 if_option = "menu_scene"
-if_option_value = 1
-# The main menu over the clubhouse: the scene's hotspot labels and frames, and the retail item name, victory counters
-# and team banner moved off the screen so the room shows.
+if_option_value = [1, 2]
+# The main menu over a room scene (1 the clubhouse, 2 the locker room: the same layers for both): the scene's hotspot
+# labels and frames, and the retail item name, victory counters and team banner moved off the screen so the room shows.
 # The labels and frames open and close with the title (default group flags) and start hidden: the scene shows
 # them (VRFW.paint, 150_menu_scene.lua).
-schema = 2
 
 [[VRFW.MenuPatch]]
 menu = "title_menu_2"

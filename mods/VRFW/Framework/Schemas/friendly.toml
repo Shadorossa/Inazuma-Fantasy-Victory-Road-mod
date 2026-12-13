@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Match.Friendly type, schema 1 (content\friendlies): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Match.Friendly"
 version = 1
-label = "Friendlies"
-label_es = "Amistosos"
-doc = "A friendly match: its team, rival, rules and what follows it."
-doc_es = "Un partido amistoso: su equipo, rival, reglas y lo que ocurre después."
+label = {
+  en = "Friendlies",
+  es = "Amistosos",
+}
+doc = {
+  en = "A friendly match: its team, rival, rules and what follows it.",
+  es = "Un partido amistoso: su equipo, rival, reglas y lo que ocurre después.",
+}
 
 [add.entry.Friendly]
 entry_table = "friendly"

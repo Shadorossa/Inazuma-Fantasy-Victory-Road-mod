@@ -1,91 +1,74 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 3
-language = "en"
 
+# team: his Inazuma Eleven Cross team, Inazuma National Pirates (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+# base_row.team_2: Pirates Cove (his synergy team)
+# base_row.team_3: the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml)
 [[add]]
-id = "xavier_foster"  # Xavier Foster
-template = "c03030040"  # template: Xavier Foster
-order = 44
-celebrations = ["VictoryRoadDeluxe.cross_kiyama"]
-celebration_auto = "VictoryRoadDeluxe.cross_kiyama"
-team = "cross_inazuma_national_pirates_belong_team"  # his Inazuma Eleven Cross team, Inazuma National Pirates (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
-voice = "c03030040"
+id = "Xavier_Foster"
+template = "VR.Character.Xavier_Foster@IE3"
 
-[add.base_row]
+[add.base]
+team = "cross_inazuma_national_pirates_belong_team"
+voice = "c03030040"
 id = "xavier_foster"
-series = "xavier_foster_series"
-team_2 = "pirates_cove"  # Pirates Cove (his synergy team)
-team_3 = "cross_belong_team"  # the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml)
+series = "VR.Series.IEGO"
+team_2 = "pirates_cove"
+team_3 = "cross_belong_team"
 in_ie2 = 1
 in_ie3 = 0
 
-[add.new_model]
+[add.model]
 id = "c90000040_model"
-from = "c03030040"  # model of Xavier Foster (c03030040)
+from = "c03030040"
 order = 4
-[add.new_model.cells]
-clothes = "u90000040_10"
-shoes = "s90000040_10"
-head_mesh_path = "_face/12_CROSS/c90000040/c90000040.g4md"
+clothes = "VictoryRoadDeluxe.Kit.Cross_U90000040"
+shoes = "VictoryRoadDeluxe.Kit.Cross_U90000040"
+head = "_face/12_CROSS/c90000040/c90000040.g4md"
+colours = { id = "0x1776374A", hair = "#DB2C19", face = "#DBC6A9", iris = "#47A98F", skin = "#DBC6A9", zones = { face = "c90000040_face.png" } }
 
-[[add.cards]]
-id = "xavier_foster_card"  # FW/MF · fire
-from = "c03030040"  # template: Xavier Foster (c03030040)
-order = 55
+[add.param]
+id = "xavier_foster_card"
+from = "VR.Character.Xavier_Foster@IE3"
 
-[add.cards.moves]
-whs95010 = 1  # Ocean Birth
-whs00510 = 13  # Meteor Blade
-whs01430 = 20  # Celestial Smash
-whs01100 = 30  # The Dawn
-whs01110 = 38  # Big Bang
-who00430 = 43  # Southern Cross
+[add.skills]
+techniques = {
+  "VictoryRoadDeluxe.Technique.Ocean_Birth" = 1,
+  "VR.Technique.Meteor_Blade" = 13,
+  "VR.Technique.Celestial_Smash" = 20,
+  "VR.Technique.The_Dawn" = 30,
+  "VR.Technique.Big_Bang" = 38,
+  "VR.Technique.Southern_Cross" = 43,
+}
 
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90000040"  # xavier_foster
-id = "0x1776374A"
-hair = "#DB2C19"
-face = "#DBC6A9"
-iris = "#47A98F"
-skin = "#DBC6A9"
-zones = { face = "c90000040_face.png" }
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Stellar_Calm"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Stellar_Calm"
 
 # Xavier Foster (Pirates' Cove): The Dawn — in the first third of each half: the whole team's tension earned +3 %
+# cards.stats: own stats: copy of c03030040 (GX)
+# his archetype tags
 [[edit]]
-id = "VictoryRoadDeluxe.xavier_foster"
+id = "VictoryRoadDeluxe.Character.Xavier_Foster"
+tags = ["captain", "brain"]
 
-[[edit.cards]]
-id = "xavier_foster_card"
-growth = "normal"
-stats = { kick = 273, control = 271, technique = 220, pressure = 221, physical = 162, intelligence = 254, agility = 171, freedom = 139 }  # own stats: copy of c03030040 (GX)
+[edit.param]
+stats = { kick = 273, control = 271, technique = 220, pressure = 221, physical = 162, intelligence = 254, agility = 171, freedom = 139 }
+rank = 0
 
 # Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
-id = "the_dawn"
-name.en = "The Dawn"
-name.es = "Amanecer"
-name.fr = "L'Aube"
-name.de = "Morgendämmerung"
-name.it = "L'alba"
-name.pt = "Amanhecer"
-name.ja = "夜明け"
-name.zh_hans = "黎明"
-name.zh_hant = "黎明"
+name = {
+  en = "The Dawn",
+  es = "Amanecer",
+  fr = "L'Aube",
+  de = "Morgendämmerung",
+  it = "L'alba",
+  pt = "Amanhecer",
+  ja = "夜明け",
+  zh_hans = "黎明",
+  zh_hant = "黎明",
+}
+effects = { tension_gain = "+3%", if = { third = "first" }, to = "team" }
 icon = "VictoryRoadDeluxe.passive_tension_gain_team"
-when = "first_third"
-tension_gain = "+3%"
-target = "team"
-
-# his archetype tags
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.xavier_foster"
-tags = ["captain", "brain"]
+caps = ["own_total"]

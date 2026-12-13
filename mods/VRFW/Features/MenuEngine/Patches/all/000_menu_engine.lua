@@ -1,4 +1,4 @@
--- lua_patch.scope: every (core framework library that the every-VM files use)
+-- lua_patch.scope: menus (core library of the menu files; another VM loads it where a file uses it)
 
 VRFW = VRFW or {}
 

@@ -1,4 +1,4 @@
--- lua_patch.scope: every (installs the layer instance setup, open and close events every menu script paints through)
+-- lua_patch.scope: menus (installs the layer instance setup, open and close events every menu script paints through)
 
 -- VRFW.paint: the one way UI is painted (docs/framework/paint.md). A paint is a function drawn on one layer instance;
 -- it runs once when that instance is ready and again only when the engine resets the instance (its next setup), so a
@@ -21,7 +21,6 @@ if VRFW.paint == nil then
     textures = {},  -- Texture crc -> true once the texture has loaded, or {ids, fns, path} while its wait runs.
     loads = {},     -- Layer -> instance -> {ids, fns} while the wait for the textures asked on that instance runs.
     hidden_layers = {},  -- Layer -> true: its screen opens it (layer group), each instance hidden at setup unless shown.
-    hidden_logged = {},  -- Layer -> true once its first set-up instance is logged (debug).
     shows = {},     -- Layer -> instance -> true while VRFW.paint.show has that instance of a hidden layer shown.
     stale = {},     -- Layer -> instance -> true: paints added or asked again while the instance was closed since its setup.
     overlay_layers = {},  -- The VRFW.paint.overlay layers of the VM, in declaration order (crcs, each once).
@@ -87,7 +86,7 @@ if VRFW.paint == nil then
   -- Paint ids whose failure was reported in this menu.
   local failed = {}
 
-  --- Internal: runs one paint; a failure is a warning (loader.log + issues.log: the player sees a broken screen), once per paint id.
+  --- Internal: runs one paint; a failure is a warning (an `[issues]` line in loader.log: the player sees a broken screen), once per paint id.
   local function run_one(id, fn, ...)
     local ok, err = pcall(fn, ...)
     if not ok and not failed[id] then
@@ -255,15 +254,6 @@ if VRFW.paint == nil then
     take_stale(layer, inst)
     if P.hidden_layers[layer] then
       apply_shown(layer, inst, P.shown(layer, inst))
-      -- debug level only, the first set-up instance of each hidden layer of the VM: which layer got its state at its
-      -- setup (owner run 2026-12-04: instances of hidden layers seen on screen undrawn); a line per instance was up to
-      -- 439 lines a second in a list menu (loader.log 2026-12-06)
-      if not P.hidden_logged[layer] then
-        P.hidden_logged[layer] = true
-        log = log or VRFW.logger.new("VRFW.paint")
-        log.debug("hidden layer set up", tostring(layer), tostring(inst), P.shown(layer, inst) and "shown" or "hidden",
-          "(its other instances are not logged)")
-      end
     end
     for _, provider in ipairs(providers) do
       run_one(provider.id, provider.setup, layer, inst)
@@ -344,8 +334,7 @@ if VRFW.paint == nil then
   end
 
   local function settle_frames()
-    local value = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "paint.texture_settle_frames")
-    return tonumber(value) or 0
+    return VRFW.host.config("VRFW", "paint.texture_settle_frames", "number")
   end
 
   --- VRFW.paint.texture(path, id, fn[, request[, pending]]): loads texture file `path` once and runs fn(path) when it is in: now when it already is, else once from the framework's texture wait (no Lua runs meanwhile); a new fn under the same id replaces the old one. request(path), when given, sends the load instead of VRFW.host.menu_command (the image spill, which wraps that command, sends its own loads to the game's command under its wrapper). pending, when given, is the command the wait asks with the texture's crc (true = not in yet) instead of the game's loading command (the image spill waits on CMND_VRFW_TEXTURE_PENDING, «ready to draw»). Answers true when it ran now. Call only from OnInit, Step or another callback.

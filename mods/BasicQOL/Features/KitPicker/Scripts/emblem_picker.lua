@@ -1,3 +1,5 @@
+-- vrfw: after = "kit_picker.lua"
+-- Emblem picker data: the team and series names of an emblem and the emblems of a series, read on the first use.
 -- Emblem picker data (docs/mods/basicqol.md, B3): the team and series names the picker's info line shows for an
 -- emblem, and the emblems of a series tab, both from the game tables (belong_team, item_config, chara_series).
 BasicQOL = BasicQOL or {}
@@ -45,19 +47,8 @@ end
 -- The text `id` of game text table `tbl` in the game's language (English when the language lacks the table); nil
 -- when there is none.
 local function game_text(tbl, id)
-  if id == nil or id == 0 then
-    return nil
-  end
-  local ok_lang, lang = pcall(VRFW.files.game_language)
-  for _, l in ipairs({ ok_lang and lang or "en", "en" }) do
-    local ok, rows = pcall(VRFW.files.text_rows, T.text_key(l, tbl), { id })
-    local row = ok and type(rows) == "table" and rows[id] or nil
-    local s = row and row[0]
-    if type(s) == "string" and s ~= "" and s:sub(1, 1) ~= "<" then
-      return T.strip_furigana(s)
-    end
-  end
-  return nil
+  local ok, s = pcall(VRFW.names.text, tbl, id)
+  return ok and s or nil
 end
 
 -- The first series type of `emblem` in item_config's series rows; nil when it has none.
@@ -72,21 +63,28 @@ local function series_of(emblem)
   return first
 end
 
---- CMND_BASICQOL_EMBLEM_NAMES (emblem) -> { team, series }: texts in the game's language, "" for one the tables do
---- not give (the picker then shows the emblem item's own name).
-function BasicQOL.EmblemNames(emblem)
+--- CMND_BASICQOL_EMBLEM_NAMES (emblem[, team text, series text]) -> { team, series }: texts in the game's language,
+--- "" for one the tables do not give (the picker then shows the emblem item's own name). A team or series name text
+--- given (not 0: the names a series' emblem tab gives, CMND_VRFW_EMBLEM_TAB_NAMES) is read in place of the one the
+--- tables give.
+function BasicQOL.EmblemNames(emblem, team_text, series_text)
   if type(emblem) ~= "number" then
     return { team = "", series = "" }
   end
   emblem = u32(emblem)
+  team_text = type(team_text) == "number" and u32(team_text) or 0
+  series_text = type(series_text) == "number" and u32(series_text) or 0
   local ok, team = pcall(function()
-    return game_text(T.TEAM, emblem_teams()[emblem])
+    return game_text(T.TEAM, team_text ~= 0 and team_text or emblem_teams()[emblem])
   end)
   if not ok then
     warn("team name of emblem " .. tostring(emblem) .. " not read (" .. tostring(team) .. ")")
     team = nil
   end
   local ok_series, series = pcall(function()
+    if series_text ~= 0 then
+      return game_text(T.SERIES_TEXT, series_text)
+    end
     local ty = series_of(emblem)
     return ty and game_text(T.SERIES_TEXT, series_texts()[ty]) or nil
   end)

@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.MenuLayout]]
 file = "common/menu/51_save/save01/vrfw_pr_rows/vrfw_pr_rows.g4pkm"
@@ -30,11 +29,11 @@ translate = [0.0, 2696.0, 0.0]
 name = "vrfw_pr_rows"
 from = "save01_01_list_attach_base"
 remove = [
-    { parameter = "NullLayerName", match = { 1 = 0x6735D333, 2 = 0x9E0634B0, 3 = 0xCDF9A8B9, 4 = 1 } },
-    { parameter = "NullLayerName", match = { 1 = 0x1032E3A5, 2 = 0xE9010426, 3 = 0xCDF9A8B9, 4 = 2 } },
-    { parameter = "NullLayerName", match = { 1 = 0x8E567606, 2 = 0x77659185, 3 = 0xCDF9A8B9, 4 = 3 } },
-    { parameter = "NullLayerName", match = { 1 = 0xF9514690, 2 = 0x0062A113, 3 = 0xCDF9A8B9, 4 = 4 } },
-    { parameter = "NullLayerName", match = { 1 = 0x6058172A, 2 = 0x996BF0A9, 3 = 0x1FA09B6B, 4 = 0 } },
+    { parameter = "NullLayerName", match = { 1 = "list02", 2 = "_list02", 3 = "save01_02_list_item", 4 = 1 } },
+    { parameter = "NullLayerName", match = { 1 = "list03", 2 = "_list03", 3 = "save01_02_list_item", 4 = 2 } },
+    { parameter = "NullLayerName", match = { 1 = "list04", 2 = "_list04", 3 = "save01_02_list_item", 4 = 3 } },
+    { parameter = "NullLayerName", match = { 1 = "list05", 2 = "_list05", 3 = "save01_02_list_item", 4 = 4 } },
+    { parameter = "NullLayerName", match = { 1 = "list06", 2 = "_list06", 3 = "mainmenu90_12_list_item_small", 4 = 0 } },
 ]
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/51_save/save01/save01_01/save01_01.g4pkm" }, values = { 1 = "common/menu/51_save/save01/vrfw_pr_rows/vrfw_pr_rows.g4pkm" } },
@@ -104,13 +103,13 @@ layer = [
 commands = [
     { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
-    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = 0x5952969B, flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "vrfw_pr_up", flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = 0xFFAB59D4, flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = 0x99332E87, flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = 0x849CDE34, flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
     # L1 / R1 the side panel's pages, Y the declaration's extra action (vrfw_pr_page_prev / _page_next / _extra)
-    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x8401434E, flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "vrfw_pr_page_prev", flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x3CCCDB27, flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0x7D69A645, flag = 1 },
 ]

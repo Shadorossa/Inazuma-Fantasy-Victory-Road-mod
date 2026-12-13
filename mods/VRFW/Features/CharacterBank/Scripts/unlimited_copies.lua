@@ -1,3 +1,4 @@
+-- vrfw: order = 1050
 -- Unlimited copies, script side (game Lua side: Features/CharacterBank/Patches/all/039_unlimited_copies.lua; docs/framework/unlimited-copies.md).
 -- Declarations: every active mod's Framework/UnlimitedCopies/*.toml (`VRFW.Framework.UnlimitedCopy` (schema 1), keys Framework/Schemas/unlimited_copy.toml).
 -- A rule names item sub-categories (item_config ITEM_SPECIAL_SKILL_INFO col 6) and what makes it hold (a key item owned, a
@@ -63,7 +64,7 @@ local function load_rules()
     local v, kinds = d.v, {}
     for _, k in ipairs(v.item_kinds or {}) do kinds[k] = true end
     RULES[#RULES + 1] = { key = d.key, kinds = kinds, kind_list = v.item_kinds or {}, keys = v.key_items or {},
-      pieces = v.cleared_pieces or {}, difficulty = v.cleared_difficulty or 2, chronicles = v.chronicles_complete or 0 }
+      pieces = D.ids_of(v.cleared_pieces), difficulty = v.cleared_difficulty or 2, chronicles = v.chronicles_complete or 0 }
     info(string.format("rule %s: sub-categories %s, %d key item(s), %d piece(s) at difficulty %d, every Chronicle %s",
       d.key, table.concat(v.item_kinds or {}, "/"), #(v.key_items or {}), #(v.cleared_pieces or {}),
       v.cleared_difficulty or 2, (v.chronicles_complete or 0) > 0 and ("at difficulty " .. v.chronicles_complete) or "not needed"))
@@ -215,9 +216,13 @@ function UnlimitedCopies.Holds(item)
   return kind ~= nil and UnlimitedCopies.KindHolds(kind)
 end
 
---- CMND_VRFW_UNLIMITED_COPIES_OWNED(key item): true when a rule names key item `key` and that rule is owned (its key
---- item held or a named piece cleared; the Chronicle completion is not asked).
+--- CMND_VRFW_UNLIMITED_COPIES_OWNED(key item): true when a rule names key item `key` (its id, or its name
+--- `<Mod>.Item.<Name>`) and that rule is owned (its key item held or a named piece cleared; the Chronicle completion is not asked).
 function UnlimitedCopies.Owned(key)
+  if type(key) == "string" then
+    key = Id.resolve(Id.kinds.item, key)
+    if key == nil then return false end
+  end
   key = u32(key)
   for _, r in ipairs(load_rules()) do
     for _, k in ipairs(r.keys) do

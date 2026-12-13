@@ -160,6 +160,9 @@ team_docks = 999
 # the first extra build slot of a card (docs/framework/build-store.md): its saved builds sit below it, its extra builds
 # (miximax, change mode) from it up, unlimited. It is part of the store's format: a save keeps its builds by these slots.
 extra_build_first = 1000
+# the move slots a card equips and a match unit installs (CMND_CHARA_EQUIPPED_SKILL slots 0-5): the engine's, not a
+# setting to change; a VRFW.CardLoadout declaring more moves is left out (docs/framework/card-loadout.md).
+equipped_moves = 6
 
 # ---------------------------------------------------------------- formation pitch
 [config.formation_pitch]
@@ -198,6 +201,10 @@ marks_gap = 20
 # the Mods tab of the Help screen: tab icon type (icon_list_tab atlas) and title text key
 mods_tab_icon = 9
 mods_tab_title = "help_mods_tab"
+# the value of help_menu's tab-set parameter (VRFW.menu_keys.HELP_TABS) that shows the Mods tab alone
+# (docs/framework/help-screen.md): the game's own values are 1..8 and its tab fill leaves the slots of any other value
+# untouched, so help_tabs.lua fills them
+mods_only_tabs = 9
 
 # ---------------------------------------------------------------- dev
 [config.dev]
@@ -238,10 +245,25 @@ bank_open_probe = true
 # on its search field and decide on it, with the keys held, the pointer state and the caller; on until A opening the
 # name search with a pad (owner 2026-12-09) is traced
 bank_search_probe = true
+# the game Lua collector probe (docs/framework/debug-flags.md): log only, Lua.GcStep hooked; one `gc probe: menu` line
+# per script object whose collector lua_patch stopped (the collector's cost after the restart until its pause) and one
+# `gc probe: scene` line per scene (time in lua_close); on until the scene change collector cost (study 1.4,
+# 2026-12-11) is measured; off: nothing hooked
+gc_probe = true
+# the game Lua cost (docs/framework/diagnostics.md «Game Lua cost»): log only, Lua.GetGlobal and Lua.GcStep hooked;
+# one `lua cost:` line each 10 s with the game VMs' time (menu, match, map), their commands, collector and busiest
+# functions, one `lua cost span:` line per menu close and scene built; on until the owner's session measures whether a
+# retail script is worth porting to Rust (2026-12-11); off: one flag read per Lua call and command, nothing hooked
+lua_cost = true
+# the draw hook probe (docs/framework/debug-flags.md): log only, no extra hook; the framework's own draw detours
+# (Render.SetTexture, SetResource, ClearResource, TargetPush, TargetSet, where a theme's tint or the upscaler hooked
+# them) count their calls and time their own work on one call in 64; one `draw hook probe:` line each 10 s; on until
+# their cost (study 1.11, 2026-12-11) is measured; off: one flag read per call
+draw_hook_probe = true
 # the command caller census (docs/framework/debug-flags.md): every menu script counts its commands by command and
-# calling Lua line and logs the most counted in one `command census:` line per window; on while the card menus' lag is
-# measured (owner 2026-11-25), off once they are smooth
-command_callers = true
+# calling Lua line and logs the most counted in one `command census:` line per window; off by default (owner
+# 2026-12-11: its count and stack traces cost every menu command); set it to true to measure a menu's commands
+command_callers = false
 # the census's one line for every menu script together: written each `command_callers_every_s` seconds with the
 # `command_callers_top` most counted command and caller pairs; one call in `command_callers_sample` is traced to its
 # caller (the trace walks the Lua stack) and counted that many times; each trace makes a few Lua tables and strings
@@ -257,9 +279,6 @@ command_callers_frame_budget = 100
 # learned keys, pad; in each menu script the menu presence / input switch / deaf looks), one summed line per 10 s / 600
 # news; on until the cause of news in almost every frame (owner census 2026-12-09) is found
 input_news_probe = true
-# the hyper gauge probe (docs/framework/debug-flags.md): before each per-update re-hide of the hidden hyper gauge, its
-# kept instances are read; a shown one was shown again by the engine (no show request): on until that is settled
-hyper_gauge_probe = true
 free_gacha = false
 # how many of the cost item the free gacha keeps (the bag's room for the item caps it)
 free_gacha_stock = 999
@@ -273,7 +292,7 @@ free_gacha_stock = 999
 budget_ms = 8
 
 [config.diagnostics]
-# the frame and softlock watchdog (docs/framework/diagnostics.md): FRAME, FPS and SOFTLOCK lines in loader.log and issues.log
+# the frame and softlock watchdog (docs/framework/diagnostics.md): FRAME, FPS and SOFTLOCK lines in loader.log, tagged `[issues]`
 enabled = true
 # a frame longer than this (ms) is a slow frame; slow frames closer than burst_gap_ms are one line
 slow_frame_ms = 50
@@ -294,8 +313,8 @@ match_load_slow_s = 20
 max_lines = 300
 
 # the Lua error lines (docs/framework/diagnostics.md «Lua errors»), always on, with or without the loader's [modules]
-# debug: every Lua error of a script, a patch file, a graft or a menu callback is one LUAERR line in loader.log and
-# issues.log (message, owning mod), its traceback under it; read by the loader at start
+# debug: every Lua error of a script, a patch file, a graft or a menu callback is one LUAERR line in loader.log, tagged
+# `[issues]` (message, owning mod), its traceback under it; read by the loader at start
 [config.diagnostics.lua_errors]
 # errors of one site (chunk + line) written in full; after them only one count line at the 2nd, 4th, 8th ... error
 full_lines = 1
@@ -305,6 +324,12 @@ trace_lines = 30
 sites = 4096
 # also errors a script caught itself with pcall / xpcall
 caught = true
+
+# the hang minidump (docs/framework/diagnostics.md «Hang minidump»): once the game window's message queue goes unread
+# for after_s seconds, the session watchdog writes one small minidump (threads and stacks) into logs\crash and names it
+# in loader.log; one per hang; 0 = off; over 5 (Windows calls the window not responding after 5 s)
+[config.diagnostics.hang_dump]
+after_s = 10
 
 # the save block word check (docs/framework/diagnostics.md «Block word check»): the first word (the vtable pointer) of
 # the save blocks of [config.diagnostics.write_watch] blocks is read at each slot read and compared at moments that happen
@@ -597,13 +622,6 @@ text_shade = 0.5
 # multiplies, it cannot take saturation away (the retail gray_out look of a refused item is a multiply too).
 card_tint = [0.34, 0.36, 0.40]
 
-[config.bank_set_grid]
-# A player's own card on his set grid once he has a set (VRFW.bank_set_grid, docs/framework/bank-set-grid.md §2b): only
-# the example of his card, never greyed and with no state mark; its meshes `example_meshes` are multiplied by
-# `example_tint` (r, g, b; the game's prim colour command) so it reads orange, the other cards keep their colours.
-example_tint = [1.0, 0.62, 0.28]
-example_meshes = ["_icon_chr_base_s01", "_icon_chr_dmy_s01"]
-
 [config.window_buttons]
 # The buttons of a VRFW question (VRFW.question opts.window) in one of the game's card windows `card_windows`: those
 # windows have no place for a yes / no or OK button, so the menu patch general_window/125_window_buttons.lua puts them
@@ -616,11 +634,19 @@ apart = 300
 
 [config.pass_scramble_rings]
 # The pass scramble's rows on the game's «Choose!» screen (graft vrfw_pass_scramble_rings, docs/framework/pass-scramble.md
-# section 5), in the screen's layout units. Under each ring its pair «own vs other» in the game's own big DF / AT
-# number (own blue, other red, each with the small DF / AT label of its side's role), centred at (pair_x, pair_y) from
-# the ring's place (negative y = lower), the numbers at value_scale, each digit digit_width wide at scale 1; between
-# them the text vs_text, vs_width wide at scale 1, at label_scale in label_colour (0xRRGGBB), vs_gap from each number.
-# (label_x, label_y) undo the text box's own offset from its layer's place (at scale 1). A defender's second pair on
+# section 5), in the screen's layout units. Under each ring its pair «AT vs DF» on two half pills, «vs» at (pair_x,
+# pair_y) from the ring's place (negative y = lower): left the red AT half (the AT player's face, the AT value), right
+# the blue DF half (the DF value, the DF player's face), both as wide as the wider value so they mirror each other.
+# Each value is the game's own big number (AT red, DF blue, each with its small DF / AT label) at value_scale, each
+# digit digit_width wide at scale 1, next to «vs»; between them the text vs_text, vs_width wide at scale 1, at
+# label_scale in label_colour (0xRRGGBB), vs_gap from each value.
+# value_anchor / vs_anchor = where a number's / the text's place sits on its width (0 = left edge, 0.5 = centre, 1 =
+# right edge). The big number draws its digits to the left of its place, ending there (owner screenshot 2026-12-11:
+# placed by its left edge, the AT number ran under the AT face): value_anchor 1. The text row draws from its place.
+# (label_x, label_y) undo the text box's own offset from its layer's place (at scale 1): measured on the owner's
+# screenshot of 2026-12-11 («vs» and the range text both drew 78 units at label_scale 0.8 left of their places with
+# 278, so the box sits 376 left). The «vs» covering the left number's middle digits of 2026-12-09 was this offset,
+# not the number's anchor. A defender's second pair on
 # the receiver's ring (an extra choice's) sits pair_step lower, the extra ring's glyph glyph_gap left of it.
 # The extra ring sits at the receiver's ring moved by (extra_x, extra_y), its pair likewise from there.
 # ring_band = the width of the band around each ring (and the extra ring) while VRFW plays: the rate the game gives its
@@ -632,8 +658,10 @@ value_scale = 0.5
 digit_width = 54.0
 vs_text = "vs"
 vs_width = 44.0
-vs_gap = 6.0
-label_x = 278.0
+vs_gap = 10.0
+value_anchor = 1.0
+vs_anchor = 0.0
+label_x = 376.0
 label_y = -145.0
 label_scale = 0.8
 label_colour = 0xFF_FFFF
@@ -641,6 +669,52 @@ glyph_gap = 40.0
 extra_x = 0.0
 extra_y = 140.0
 ring_band = 0.02
+# The other side's value is never shown exact (owner 2026-12-11): a range «lo-hi» of ±range_width_pct % of the true
+# value round a centre shifted by up to ±range_shift_pct % of it (one draw per scramble and pair), both percentages;
+# range_round only rounds each end for the display. Keep range_shift_pct below range_width_pct so the true value stays
+# inside. Both ends are the same big number as every value (owner 2026-12-11: same font, size and digits; only the
+# colour is the role's), the high end without its DF / AT label; between them the role's dash (owner 2026-12-11: a
+# piece of art in the digits' style: the crossbar of the game's own num_cover digit 4, red or blue, atlas
+# vrfw_pass_scramble) at value_scale like the digits, dash_gap from each number, dash_y from the numbers' place.
+range_width_pct = 10.0
+range_shift_pct = 5.0
+range_round = 10.0
+dash_gap = 4.0
+dash_y = 0.0
+# The pills: pill_height tall, their centre line pill_y from the values' place, pill_pad round the faces at both ends,
+# the AT half in pill_at_colour, the DF half in pill_df_colour (0xRRGGBB) at pill_alpha (0 to 1). Each half is a box
+# with round outer corners of radius pill_corner (layout units, 1 to pill_height / 2) and a square edge where the halves
+# meet (owner 2026-12-11, preview A: more square, lighter, pill_alpha 0.5 and pill_corner 8; were round ends at 0.75).
+pill_height = 50.0
+pill_pad = 6.0
+pill_y = 0.0
+pill_alpha = 0.5
+pill_corner = 8.0
+pill_at_colour = 0x96_1E24
+pill_df_colour = 0x1E_32A0
+# The faces: each face_size wide in the row, face_gap from its value, drawn at face_scale; (face_x, face_y) move the
+# face's own place onto its spot (its object's origin is not its centre).
+face_size = 40.0
+face_gap = 8.0
+face_scale = 0.5
+face_x = 0.0
+face_y = 0.0
+# The result ring round the local side's chosen bubble's button once the judge decides: result_size across, at
+# (result_x, result_y) from the bubble's ring place; result_won_colour = the local side won, result_lost_colour = it
+# lost on the values, result_read_colour = the defender covered the player the choice plays to (0xRRGGBB). It pulses
+# once over result_pulse_ms (up to result_pulse_scale times its size and back), then stays.
+result_x = 0.0
+result_y = 70.0
+result_size = 76.0
+result_pulse_ms = 300.0
+result_pulse_scale = 1.35
+result_won_colour = 0x28_C846
+result_lost_colour = 0xE1_2328
+result_read_colour = 0xFF_8C00
+# The game asks the screen to close as the choosing ends, before its judge: while VRFW plays, the close waits until the
+# result ring has shown result_hold_s (s; 0 = the game's close), and at most result_wait_s (s) when no result comes
+result_hold_s = 0.5
+result_wait_s = 1.5
 
 [config.hand_over]
 # VRFW.reset.hand_over, one root menu to another with no game reset (docs/framework/modes-hub.md section 46): the most
@@ -805,9 +879,18 @@ label_unit_px = 20
 # panel holds (the pools of Features/MenuEngine/Menus/list_panel/menu.toml hold the shade, the edge, the panel and the focus
 # marker plus a plate and a tick per row, and a label and a note per row). screen_w x screen_h = the design
 # screen the shade covers; text_node_x = how far right of its origin the save list item draws its text; guide_offset =
-# the Accept column of the button guide. sound_* = the sounds of a move, a pick and Back. open_wait = the frames the
-# screen may take to appear. menu = the screen; result = the menu parameter the screen leaves the picked row in
-# (0 = Back).
+# the Accept column of the button guide. sound_* = the sounds of a move, a pick, Back and a refused change. open_wait =
+# the frames the screen may take to appear. menu = the screen; result = the menu parameter the screen leaves the picked
+# row in (0 = Back). A panel with option rows (VRFW.quick_settings, docs/framework/quick-settings.md) shows the focused
+# row's help under the rows: help_gap below the last row, across the rows' width less header_dx on each side, in as
+# many lines as the longest help takes (at most help_lines), help_line_h apart, at help_scale times text_scale; each
+# line is laid out from measured pieces and drawn as runs side by side, none wider than the text node's box
+# (text_box_w at text scale 1, the save list item's `_text_list01_on`: the game breaks a wider run again) less
+# text_box_margin; char_w = one text unit's width at text scale 1 while the game cannot measure; a row that cannot change now
+# is drawn at locked_alpha. A row whose change waits for a restart shows the settings rows' restart mark
+# (VRFW.option_rows.restart_mark) restart_side px wide, restart_gap px left of its value, and the help block takes the
+# Mods screen's «applies» line after its help lines. A [config.list_panel.layouts.<name>] table holds the numbers a panel that names it draws
+# with instead (VRFW.list_panel.show spec.layout).
 centre_x = 960
 centre_y = 556
 pad = 38
@@ -840,38 +923,72 @@ guide_offset = 18
 sound_move = "sy0000"
 sound_pick = "sy0080"
 sound_back = "sy0006"
+sound_refused = "sy0003"
 open_wait = 60
 menu = "vrfw_list_panel_menu"
 result = "VRFW.ListPanel.Pick"
+help_gap = 18
+help_line_h = 30
+help_lines = 4
+help_scale = 0.75
+locked_alpha = 0.55
+restart_side = 24
+restart_gap = 8
+text_box_w = 608
+text_box_margin = 12
+char_w = 15
+
+# The quick settings panel (VRFW.quick_settings, docs/framework/quick-settings.md): wider rows, the value of each
+# settings row in the right column.
+[config.list_panel.layouts.quick_settings]
+row_w = 860
+note_w = 260
+
+# ---------------------------------------------------------------- page dots (Features/MenuEngine/Patches/all/097_page_dots.lua)
+[config.page_dots]
+# The page dots of a paged view (VRFW.page_dots, docs/framework/page-dots.md): one dot per page in a row, pitch px
+# apart; the shown page's dot current_size px in current_colour (on a ring_colour ring ring px wide when ring > 0), the
+# others size px in colour; at most limit dots (and the screen's dot layer instances minus the ring). Colours are RGB
+# 0-1. Owner 2026-12-09 «Los puntos más pequeños y blanco, como el del vanilla»: the look of the game's own page dots
+# under the «Habilidades» info cards, measured on the owner's shot (2000 px wide): both dots 11 px across, 29 px apart,
+# the shown one white (254), the others grey (116 on the plate's 41) = 10.5 / 28 layout px.
+size = 10
+current_size = 10
+ring = 0
+pitch = 28
+limit = 8
+colour = [0.45, 0.45, 0.45]
+current_colour = [1.0, 1.0, 1.0]
+ring_colour = [1.0, 1.0, 1.0]
 
 # ---------------------------------------------------------------- team warning window (Features/MenuEngine/Menus/team_warning)
 [config.team_warning]
 # The team warning window vrfw_team_warning_menu (docs/framework/team-warning.md; Features/MenuEngine/Scripts/team_warning.lua
 # serves this section to it). Design screen px (1920 x 1080, y down); every text's left edge is at its x, its middle at
-# its y. One compact card in the middle of the screen (owner 2026-12-09, approved mockup «Sí, así»): dim = the shade's
+# its y. One flat matte grey card in the middle of the screen (owner 2026-12-09, approved mockup): dim = the shade's
 # opacity over the menu below (light: the menu stays in sight); the card is window_w x window_h round (window_x,
-# window_y) with an edge px red border; its top strip is strip_h px high and holds the route (or the title) from route_x
-# at route_scale and «Equipo N · formation» from team_x at team_scale, both at top_y; a divider edge px wide and
-# divider_h high round (divider_x, divider_y) parts the rule card (left) from the lineup (right). Rule card (texts from
-# text_x): the chip chip_w x chip_h round (chip_x, chip_y), its word chip_pad from its left edge at chip_scale; the rule
-# at rule_y (rule_scale); who it is for at sub_y (sub_scale); up to extra_max other rules from extra_y, extra_dy apart
-# (extra_scale); «Cumplen N / M» at meets_y and its bar bar_w x bar_h round (bar_x, bar_y); «No cumplen» at failing_y,
-# then up to rows_max player rows from rows_y, row_dy apart (row_scale): the miniface centred on face_x at face_scale
-# (face_cx = the face's centre in its object, unscaled), the name from name_x, the value from value_x; then «y N más».
-# Buttons: change_* and eligible_* (centre, size), a button_edge px edge round each (gold on the focused one), their
-# labels button_text_dx from the left edge at button_scale. Help page (Tab): its title at chip_y, the window's title at
-# help_y, the rule lines help_gap under it, help_dy apart. Right: the team dock's pitch round (pitch_x, pitch_y) at
-# pitch_scale (its field is 696 x 664 at scale 1), its cards card_scale times that (VRFW.lineup); the bench cards in a
-# row from (bench_x, bench_y), bench_step px apart, at bench_scale; the coach's card at (coach_x, coach_y) at
-# coach_scale, at the bench row's end; «Banquillo» from bench_label_x and «Entrenador» from coach_label_x at label_y
-# (label_scale). A card that breaks the rule is outlined mark_line px thick just outside the box it is drawn in
-# (VRFW.card_layout.screen_box), with a badge_w x badge_h badge whose right edge is badge_dx px right of the box's and
-# whose middle is badge_dy px under its top, holding his value badge_text_dx from its centre at badge_text_scale; one
-# that meets it gets a check_size check there, its sign check_text_dx from its centre at check_text_scale. priority_* =
-# the draw priorities (frame: strip, divider, button edges, bar; panel: chip, buttons, bar fill; the lineup's cards at
-# priority_pitch + 1); text_scale / text_node_x = the save list item's text size and how far right of its origin it
-# draws; open_wait = the frames the screen may take to appear; sound_* = close, focus move, a button pressed, a button
-# that cannot act; menu = the screen.
+# window_y) with an edge px border; its top strip is strip_h px high, a divider edge px high under it, and holds the
+# route (or the title) from route_x at route_scale and «Equipo N · formation» from team_x at team_scale, both at top_y;
+# a divider edge px wide and divider_h high round (divider_x, divider_y) parts the rule card (left) from the lineup
+# (right). Rule card (texts from text_x): the chip chip_w x chip_h round (chip_x, chip_y), its word chip_pad from its
+# left edge at chip_scale; the rule at rule_y (rule_scale); who it is for at sub_y (sub_scale); up to extra_max other
+# rules from extra_y, extra_dy apart (extra_scale); «Cumplen N / M» at meets_y and its bar bar_w x bar_h round (bar_x,
+# bar_y). The button «Cambiar de equipo» change_* (centre, size), a button_edge px gold edge round it, its label
+# button_text_dx from its left edge at button_scale. Help page (Tab): its title at chip_y, the window's title at
+# help_y, the rule lines help_gap under it, help_dy apart. Right: a flat pitch pitch_w x pitch_h round (pitch_x,
+# pitch_y), own goal at the bottom, lines pitch_line px wide: the halfway line, a circle_size centre circle and a
+# spot_size spot, at each end a box_w x box_h penalty box and a goal_box_w x goal_box_h goal area. A starter's card
+# (the team dock's own pitch card, centred on its place) stands at his formation place (the game's spot, x within
+# +-field_half_width, y within +-field_half_depth) spread over the field inside pitch_side_margin, pitch_top_margin and
+# pitch_bottom_margin (room for half a card). Cards: starters at card_scale, bench and coach at bench_card_scale (of the
+# card's own size), card_batch cards filled per frame; a player who meets the rule a check_size check check_dx px in
+# from the card's top right corner, its sign check_text_dx from its centre at check_text_scale. The bench cards in a
+# row from (bench_x, bench_y), bench_step px apart; the coach's card at (coach_x, coach_y); «Banquillo» from
+# bench_label_x and «Entrenador» from coach_label_x at label_y (label_scale). priority_* = the draw priorities (frame:
+# strip, pitch, button edge, bar; panel: chip, button, bar fill, header divider, centre circle; pitch: the circle's
+# inside; line: the pitch lines; card: the player cards; mark: the checks); text_scale / text_node_x = the
+# save list item's text size and how far right of its origin it draws; open_wait = the frames the screen may take to
+# appear; sound_* = close, help page, the button pressed, a button that cannot act; menu = the screen.
 screen_w = 1920
 screen_h = 1080
 dim = 0.45
@@ -909,52 +1026,45 @@ bar_x = 610
 bar_y = 494
 bar_w = 420
 bar_h = 14
-failing_y = 532
-rows_y = 570
-row_dy = 44
-rows_max = 3
-face_x = 420
-face_scale = 0.55
-face_cx = 63
-name_x = 456
-value_x = 760
-row_scale = 0.75
 help_y = 340
 help_dy = 34
 help_gap = 50
-pitch_x = 1200
-pitch_y = 482
-pitch_scale = 0.56
-card_scale = 0.8
-bench_x = 922
-bench_y = 768
-bench_step = 96
-bench_scale = 0.42
+pitch_x = 1140
+pitch_y = 480
+pitch_w = 440
+pitch_h = 400
+pitch_line = 2
+pitch_top_margin = 30
+pitch_bottom_margin = 30
+pitch_side_margin = 46
+field_half_width = 30
+field_half_depth = 47
+box_w = 220
+box_h = 70
+goal_box_w = 110
+goal_box_h = 28
+circle_size = 90
+spot_size = 6
+card_scale = 0.36
+bench_card_scale = 0.3
+card_batch = 4
+bench_x = 905
+bench_y = 760
+bench_step = 72
 coach_x = 1460
-coach_y = 768
-coach_scale = 0.42
-label_y = 714
+coach_y = 760
+label_y = 712
 label_scale = 0.6
 bench_label_x = 880
-coach_label_x = 1415
-mark_line = 2
-badge_w = 40
-badge_h = 20
-badge_dx = 4
-badge_dy = 0
-badge_text_dx = -14
-badge_text_scale = 0.5
-check_size = 20
+coach_label_x = 1405
+check_size = 18
+check_dx = 4
 check_text_dx = -6
 check_text_scale = 0.5
 change_x = 610
-change_y = 752
+change_y = 780
 change_w = 420
 change_h = 48
-eligible_x = 610
-eligible_y = 812
-eligible_w = 420
-eligible_h = 42
 button_edge = 3
 button_text_dx = 24
 button_scale = 0.8
@@ -963,6 +1073,8 @@ priority_window = 1002
 priority_frame = 1003
 priority_panel = 1004
 priority_pitch = 1005
+priority_line = 1006
+priority_card = 1007
 priority_mark = 1008
 priority_text = 1009
 text_scale = 0.8
@@ -1056,6 +1168,134 @@ sound_back = "sy0006"
 menu = "vrfw_card_skin_menu"
 card_param = "VRFW.CardSkinMenu.Card"
 result = "VRFW.CardSkinMenu.Pick"
+
+# ---------------------------------------------------------------- credits (Features/Credits/Menus)
+[config.credits_menu]
+# A person's picture when their line names none: {mod} = the mod's name in words (inazuma_fantasy), {id} = the person's.
+picture = "#/menu/220_img/{mod}_credits/{mod}_credit_{id}.g4tx"
+# The credits screen vrfw_credits_menu (docs/framework/credits-screen.md; Features/Credits/Scripts/credits.lua serves it
+# with the tabs and cards, Features/Credits/Menus draws it). Design screen px (1920 x 1080, y down); colours [r, g, b]
+# 0 to 255. Every box of the screen is a square with slightly rounded corners of corner_radius px (owner 2026-12-13: no
+# circles; the shared VRFW.screen_art.round_box); the pictures' own corners are rounded by their image set's recipe.
+# Tabs (one per VRFW.Menu.CreditSection that holds cards, L1 / R1): a row centred across on tab_row_centre_x (the
+# grid's middle), the L1 glyph tab_key_gap left of the first tab and the R1 glyph tab_key_gap right of the last (the
+# pad's own buttons, at tab_scale; a click on one changes the tab; each tab_key_w px wide at text scale 1:
+# GET_MENU_TEXT_RECT_SIZE answers a <CMD_*> glyph narrower than it draws), their middle at tab_y, tab_h high, tab_gap
+# between them: each a rounded box in tab_colour (the shown one in tab_lit_colour) holding its role icon tab_icon_size
+# px (the icon of the first role naming the tab: the tab's name is in the header) with tab_h / 2 of box on each side; a
+# tab with no icon shows its name at tab_scale, as wide as the measured text. text_node_x = how far right of its origin
+# the save list item draws its text; char_w = the width of one text unit at text scale 1 when the game does not
+# measure a text.
+# The grid: grid_cols x grid_rows cells a page (at most 28: the pools of Menus/menu.toml), the first cell's top-left
+# corner at (grid_left, grid_top), each tile_w x tile_h with tile_gap between them, no box of its own: the picture
+# tile_pfp_size px centred tile_pfp_dy below the cell's top and the name centred tile_name_dy below it at
+# tile_name_scale (a longer name than the cell is cut with «…», never shrunk over the next picture). The person under
+# the cursor: a frame lit_frame_w px wide in lit_frame_colour round their picture. Under the grid, centred on it at
+# dots_y: one dot per page (dot_size, dot_gap apart; the shown page in dot_lit_colour, the others in dot_colour; at
+# most 8, past that the page line alone) and, page_gap after the dots, the page line at page_scale.
+# The card of the person under the cursor sits over the player at his hip (owner 2026-12-13): a rounded box card_w wide
+# from card_left in card_colour at card_alpha (see-through), its middle at card_hip_y; inside it, card_pad from its
+# edges, the picture card_pfp_size px; right of it, card_text_gap after the picture, the name with its middle
+# card_name_dy below the picture's top (at card_name_scale, shrunk down to fit_min_scale to fit, then cut), and under the
+# name, its middle card_role_dy below the name's, the badge of the shown tab's role (a person with several roles is in
+# each role's tab with that role's badge). A badge: a rounded box badge_h high in the role's
+# gradient (its left side in the start colour, the end colour faded in over its middle, its right side in the end
+# colour), the role icon badge_icon_size px badge_pad inside its left side, the role's name badge_icon_gap after it at
+# badge_text_scale in badge_text_colour (in badge_text_dark_colour on a light gradient: the mean luminance of its two
+# ends, 0 to 1, above badge_dark_above), then badge_pad again: the box as wide as what it holds, so its name is never
+# cut. The description, when the person has one, centred across the card card_description_gap under the picture, a
+# line card_description_h high at card_description_scale (shrunk to fit the card, then cut); the box grows by it. The
+# player as a 3D model (VRFW.model_card) from the waist up, filling the right side from under the header to the bottom
+# (owner 2026-12-13): model_box = [x, y, w, h], his head at its top and model_waist_part of his height from the feet at
+# its bottom, placed across at model_centre, his legs under the screen's bottom edge; he plays
+# model_clips (the game's arms-crossed stand of the event pose pack, as the talk alias arms_crossed_still), his
+# stand when his motion set lacks it.
+# priority_* = the draw priorities of the person's see-through card box (panel), the tab boxes, the lit frame, dots and
+# badge (card), the badge's gradient over it
+# (badge), the pictures and the role icons (pfp), the texts, the background (over the menus below: the title's highest
+# layer is under 1000) and the screen's own header and button guide (chrome). guide_offset = the button guide's gap
+# before each label's entries (an entry of more than two keys is split: vrfw_credits_menu.lua ButtonGuide).
+# cover_layers = the parent menu's layers hidden while the screen is up (only those that were open); cover_event = the
+# menu event the menus below hear while the screen is up (they hide their layers and scene actors, since a 3D player
+# needs the background drawn in the background pass). close_frames = the most frames the screen waits at Back for its
+# model to be freed. header_mode_icon = the header's mode icon; sound_* = the sounds of a move, a tab change and Back;
+# menu = the screen.
+corner_radius = 8
+tab_row_centre_x = 696
+tab_key_gap = 24
+tab_key_w = 48
+tab_y = 134
+tab_h = 56
+tab_gap = 16
+tab_icon_size = 40
+tab_scale = 0.75
+tab_colour = [44, 45, 46]
+tab_lit_colour = [196, 140, 62]
+text_node_x = 226
+char_w = 15
+grid_left = 64
+grid_top = 186
+grid_cols = 7
+grid_rows = 4
+tile_w = 172
+tile_h = 180
+tile_gap = 10
+tile_pfp_dy = 66
+tile_pfp_size = 110
+tile_name_dy = 146
+tile_name_scale = 0.7
+lit_frame_w = 4
+lit_frame_colour = [222, 170, 74]
+dots_y = 970
+dot_size = 16
+dot_gap = 14
+dot_colour = [110, 112, 116]
+dot_lit_colour = [196, 140, 62]
+page_gap = 24
+page_scale = 0.6
+card_left = 1400
+card_w = 480
+card_hip_y = 940
+card_pad = 16
+card_pfp_size = 120
+card_text_gap = 20
+card_name_dy = 36
+card_role_dy = 52
+card_name_scale = 0.9
+card_colour = [16, 18, 24]
+card_alpha = 0.72
+card_description_gap = 10
+card_description_h = 30
+card_description_scale = 0.6
+fit_min_scale = 0.5
+badge_h = 40
+badge_pad = 12
+badge_icon_size = 28
+badge_icon_gap = 8
+badge_text_scale = 0.6
+badge_text_colour = [255, 255, 255]
+badge_text_dark_colour = [40, 32, 48]
+badge_dark_above = 0.62
+model_box = [1360, 120, 540, 960]
+model_waist_part = 0.42
+model_centre = 0.5
+model_clips = "p250:Bイベ腕組み立ち1L"
+priority_panel = 1002
+priority_card = 1003
+priority_badge = 1004
+priority_pfp = 1005
+priority_text = 1006
+priority_background = 1000
+priority_chrome = 1005
+guide_offset = 18
+close_frames = 120
+cover_layers = ["mainmenu90_01_header", "mainmenu90_02_header_tab", "mainmenu90_05_content_guide_line01", "mainmenu01_06_base_button_guide", "mainmenu01_07_button_guide", "mainmenu01_10_return_arrow_button_guide"]
+cover_event = "VRFW.backdrop_cover"
+header_mode_icon = "mode_base07"
+sound_move = "sy0000"
+sound_tab = "sy0000"
+sound_back = "sy0006"
+menu = "vrfw_credits_menu"
 
 # ---------------------------------------------------------------- showroom (Features/MenuEngine/Menus/showroom)
 [config.showroom]
@@ -1289,7 +1529,7 @@ colour_swatch_gap = 10
 [config.mods_screen.sections]
 # the shared sections of the settings rows (docs/framework/mod-layout-v2.md §8 «Sections»), in the order the Settings
 # tab lists them: every mod's rows are grouped by the section their `category_key` names, never by mod; a mod's own
-# page orders its sections the same way. Each entry is a text key of the `[text]` of mods/VRFW/mod.toml.
+# page orders its sections the same way. Each entry is a text key of this mod.
 order = [
   "mod_options.category_match", "mod_options.category_gameplay", "mod_options.category_techniques", "mod_options.category_players",
   "mod_options.category_ai_difficulty", "mod_options.category_camera", "mod_options.category_banners", "mod_options.category_graphics",
@@ -1681,11 +1921,6 @@ cmd_base01 = [20, 20, 168, 72, 188, 92]
 
 [defaults]
 match_rank = {}
-# Defaults of the anim engine, merged across mods in load order (later mod wins).
-
-[defaults.anim.celebration]
-# Event whose event_env_config row a mod's celebration clones when its [[celebration]] has no `template`.
-template = "ev71_10020"
 # Audio defaults (schema-less). A later mod's defaults\audio.toml key wins; arrays are replaced whole.
 
 # Menu music slots: one song each, in the order the audio creator lists them.
@@ -1853,7 +2088,7 @@ formation = 665
 anim = 648
 game_shader = 500
 card_filter = 406
-kit_dirt = 400
+kit_slots = 100
 table = 393
 flag = 286
 font = 284
@@ -2035,7 +2270,6 @@ fallback_launcher = "EACLauncher.exe"
 exe = "VRFWLauncher.exe"
 launch_option = '"{exe}" %command%'
 settings_file = 'launcher\settings.toml'
-log_file = 'launcher\launcher.log'
 # The copies of Steam's localconfig.vdf made before Apply writes the launch option, in the loader data dir.
 steam_backup_dir = 'launcher\steam_backups'
 # Seconds Play watches the started game before the launcher's window closes: a game that ends within them is reported.
@@ -2047,6 +2281,16 @@ min_text_size = 11.0
 background = "Features/Launcher/background.png"
 # The window's title bar and taskbar icon, in the framework's mod folder (the exe keeps its own copy).
 icon = "Features/Launcher/app_icon.png"
+
+# The «Before you start» window VRFWLauncher.exe shows over everything on its first open (texts `welcome_*`): it stays
+# until the accept button is held `hold_s` seconds, and closing the window closes the launcher. The accepted `version`
+# is kept in the launcher's settings file: raise it when the texts change so every player sees them again (0: none).
+[defaults.boot_splash.launcher.welcome]
+version = 1
+hold_s = 5.0
+# The community's Discord invite, the same as InazumaFantasy's community link (Content/CommunityLinks/discord.toml), which the
+# launcher cannot read (it opens with no mod installed); every launcher place that links to the Discord reads it here.
+discord_url = "https://discord.gg/8bdwWXwXpB"
 
 # Windows' per-program compatibility settings (crates/vrfw/apps/src/versions/elevation.rs): the key, under HKCU (this
 # user) and HKLM (every user), whose values are exe paths, and the setting «Run this program as an administrator». Play
@@ -2214,7 +2458,6 @@ progress_height = 3.0
 # Pixels of the icon masks (drawn smaller, so they stay crisp at any DPI).
 icon_pixels = 96
 title_size = 17.0
-subtitle_size = 11.5
 body_size = 12.0
 small_size = 10.5
 button_size = 11.5
@@ -2233,7 +2476,7 @@ telop = "banners"
 sound = "sound"
 team = "teams"
 formation = "teams"
-kit_dirt = "teams"
+kit_slots = "teams"
 kit_twin = "teams"
 character = "characters"
 look = "characters"
@@ -2304,6 +2547,10 @@ rules = "rules"
 data = "data"
 
 [defaults.boot_splash.text.en.launcher]
+welcome_title = "Before you start"
+welcome_body = "Thanks for playing! If something does not work:\n1. Read the installation channel on our Discord.\n2. There, use Celia Hills' bot command /help installation.\n3. Only if the answer is not there, ask other players in the questions channel."
+welcome_discord = "Open our Discord"
+welcome_hold = "Hold to accept"
 download_required = "Download {required}"
 cancel = "Cancel"
 home = "Home"
@@ -2492,16 +2739,20 @@ launcher_update_button = "Update launcher"
 launcher_checking = "Launcher: checking for an update…"
 launcher_current = "Launcher up to date (release {version})"
 launcher_newer = "New launcher in release {version}"
-steam_option_in_steam = "Steam is open: click to copy the option and open the game's Properties in Steam"
-steam_option_paste = "Copied: paste it (Ctrl+V) into Launch Options in the window Steam opened; applied once Steam saves it"
-steam_option_clear = "Delete the text of Launch Options in the window Steam opened; off once Steam saves it"
+steam_option_in_steam = "Steam was open, so the launch option is not set yet"
 steam_option_none = "Steam or the game not found"
-steam_option_malformed = "Steam's launch option is written wrong (its quotes), so Steam's Play finds no file: click to copy the right one and open the game's Properties in Steam, then replace the text of Launch Options"
-steam_option_moved = "Steam's launch option opens this launcher in another folder: click to copy the option of this folder and open the game's Properties in Steam, then replace the text of Launch Options"
-steam_option_copy_failed = "The option could not be copied to the clipboard: select the text shown in this tile, copy it (Ctrl+C) and paste it into Launch Options in the window Steam opened"
-status_steam_option_in_steam = "Steam launch option: click its tile to set it in Steam's Properties window."
-status_steam_option_paste = "Option copied: paste it into Launch Options in Steam's Properties window."
-status_steam_option_clear = "Steam launch option: delete Launch Options in Steam's Properties window."
+steam_option_malformed = "Steam's launch option is written wrong (its quotes), so Steam's Play finds no file"
+steam_option_moved = "Steam's launch option opens this launcher in another folder, not this one"
+help_title = "How to fix it"
+help_play_anyway = "Play anyway"
+help_blocks = "The game cannot start until this is fixed."
+help_copy_option = "Copy option"
+help_steam_properties = "Open Properties in Steam"
+help_write_option = "Set it for me"
+help_open_folder = "Open folder"
+help_open_logs = "Open logs"
+help_open_page = "Open download page"
+status_steam_option_in_steam = "Steam's launch option is not set yet: Steam was open."
 eac_restore_detail = "Puts the game's own file back as it was before the first switch."
 launch_option = "Steam launch option"
 launch_option_steps = "In Steam: right click the game > Properties > Launch options, and paste: {text}"
@@ -2897,6 +3148,10 @@ rules = "reglas"
 data = "datos"
 
 [defaults.boot_splash.text.es.launcher]
+welcome_title = "Antes de empezar"
+welcome_body = "¡Gracias por jugar! Si algo no funciona:\n1. Lee el canal de instalación de nuestro Discord.\n2. Allí, usa el comando /help installation del bot de Celia Hills.\n3. Solo si la respuesta no está ahí, pregunta a otros jugadores en el canal de preguntas."
+welcome_discord = "Abrir nuestro Discord"
+welcome_hold = "Mantén pulsado para aceptar"
 download_required = "Descargar {required}"
 cancel = "Cancelar"
 home = "Inicio"
@@ -3085,16 +3340,20 @@ launcher_update_button = "Actualizar lanzador"
 launcher_checking = "Lanzador: buscando actualización…"
 launcher_current = "Lanzador al día (versión {version})"
 launcher_newer = "Lanzador nuevo en la versión {version}"
-steam_option_in_steam = "Steam está abierto: pulsa para copiar la opción y abrir las Propiedades del juego en Steam"
-steam_option_paste = "Copiada: pégala (Ctrl+V) en Opciones de lanzamiento en la ventana que abrió Steam; se aplica cuando Steam la guarde"
-steam_option_clear = "Borra el texto de Opciones de lanzamiento en la ventana que abrió Steam; se quita cuando Steam lo guarde"
+steam_option_in_steam = "Steam estaba abierto, así que la opción de arranque aún no está puesta"
 steam_option_none = "No se encuentra Steam o el juego"
-steam_option_malformed = "La opción de arranque de Steam está mal escrita (las comillas), así que Jugar en Steam no encuentra el archivo: pulsa para copiar la correcta y abrir las Propiedades del juego en Steam, y sustituye el texto de Opciones de lanzamiento"
-steam_option_moved = "La opción de arranque de Steam abre este launcher en otra carpeta: pulsa para copiar la opción de esta carpeta y abrir las Propiedades del juego en Steam, y sustituye el texto de Opciones de lanzamiento"
-steam_option_copy_failed = "La opción no se pudo copiar al portapapeles: selecciona el texto que muestra esta casilla, cópialo (Ctrl+C) y pégalo en Opciones de lanzamiento en la ventana que abrió Steam"
-status_steam_option_in_steam = "Opción de arranque de Steam: pulsa su recuadro para ponerla en las Propiedades de Steam."
-status_steam_option_paste = "Opción copiada: pégala en Opciones de lanzamiento, en las Propiedades de Steam."
-status_steam_option_clear = "Opción de arranque de Steam: borra Opciones de lanzamiento en las Propiedades de Steam."
+steam_option_malformed = "La opción de arranque de Steam está mal escrita (las comillas), así que Jugar en Steam no encuentra el archivo"
+steam_option_moved = "La opción de arranque de Steam abre este launcher en otra carpeta, no este"
+help_title = "Cómo arreglarlo"
+help_play_anyway = "Jugar igualmente"
+help_blocks = "El juego no puede arrancar hasta que se arregle esto."
+help_copy_option = "Copiar opción"
+help_steam_properties = "Abrir Propiedades en Steam"
+help_write_option = "Ponerla por mí"
+help_open_folder = "Abrir carpeta"
+help_open_logs = "Abrir registros"
+help_open_page = "Abrir página de descarga"
+status_steam_option_in_steam = "La opción de arranque de Steam aún no está puesta: Steam estaba abierto."
 eac_restore_detail = "Vuelve a poner el archivo del propio juego tal como estaba antes del primer cambio."
 launch_option = "Opción de arranque de Steam"
 launch_option_steps = "En Steam: clic derecho en el juego > Propiedades > Opciones de lanzamiento, y pega: {text}"
@@ -3490,6 +3749,10 @@ rules = "règles"
 data = "données"
 
 [defaults.boot_splash.text.fr.launcher]
+welcome_title = "Avant de commencer"
+welcome_body = "Merci de jouer ! Si quelque chose ne marche pas :\n1. Lis le salon d'installation de notre Discord.\n2. Là-bas, utilise la commande /help installation du bot de Celia Hills.\n3. Seulement si la réponse n'y est pas, demande aux autres joueurs dans le salon des questions."
+welcome_discord = "Ouvrir notre Discord"
+welcome_hold = "Maintiens pour accepter"
 download_required = "Télécharger la {required}"
 cancel = "Annuler"
 home = "Accueil"
@@ -3627,16 +3890,20 @@ launcher_update_button = "Mettre à jour le lanceur"
 launcher_checking = "Lanceur : recherche d'une mise à jour…"
 launcher_current = "Lanceur à jour (version {version})"
 launcher_newer = "Nouveau lanceur dans la version {version}"
-steam_option_in_steam = "Steam est ouvert : cliquez pour copier l'option et ouvrir les Propriétés du jeu dans Steam"
-steam_option_paste = "Copiée : collez-la (Ctrl+V) dans Options de lancement de la fenêtre ouverte par Steam ; appliquée quand Steam l'enregistre"
-steam_option_clear = "Effacez le texte des Options de lancement dans la fenêtre ouverte par Steam ; retirée quand Steam l'enregistre"
+steam_option_in_steam = "Steam était ouvert, l'option de lancement n'est donc pas encore définie"
 steam_option_none = "Steam ou le jeu introuvable"
-steam_option_malformed = "L'option de lancement de Steam est mal écrite (ses guillemets), donc Jouer dans Steam ne trouve pas le fichier : cliquez pour copier la bonne et ouvrir les Propriétés du jeu dans Steam, puis remplacez le texte des Options de lancement"
-steam_option_moved = "L'option de lancement de Steam ouvre ce lanceur dans un autre dossier : cliquez pour copier l'option de ce dossier et ouvrir les Propriétés du jeu dans Steam, puis remplacez le texte des Options de lancement"
-steam_option_copy_failed = "L'option n'a pas pu être copiée dans le presse-papiers : sélectionnez le texte affiché dans cette tuile, copiez-le (Ctrl+C) et collez-le dans Options de lancement de la fenêtre ouverte par Steam"
-status_steam_option_in_steam = "Option de lancement Steam : cliquez sa tuile pour la mettre dans les Propriétés de Steam."
-status_steam_option_paste = "Option copiée : collez-la dans Options de lancement, dans les Propriétés de Steam."
-status_steam_option_clear = "Option de lancement Steam : effacez Options de lancement dans les Propriétés de Steam."
+steam_option_malformed = "L'option de lancement de Steam est mal écrite (ses guillemets), donc Jouer dans Steam ne trouve pas le fichier"
+steam_option_moved = "L'option de lancement de Steam ouvre ce lanceur dans un autre dossier, pas celui-ci"
+help_title = "Comment le corriger"
+help_play_anyway = "Jouer quand même"
+help_blocks = "Le jeu ne peut pas démarrer tant que ce n'est pas corrigé."
+help_copy_option = "Copier l'option"
+help_steam_properties = "Ouvrir les Propriétés dans Steam"
+help_write_option = "La définir pour moi"
+help_open_folder = "Ouvrir le dossier"
+help_open_logs = "Ouvrir les journaux"
+help_open_page = "Ouvrir la page de téléchargement"
+status_steam_option_in_steam = "L'option de lancement Steam n'est pas encore définie : Steam était ouvert."
 eac_restore_detail = "Remet le fichier d'origine du jeu tel qu'il était avant le premier changement."
 launch_option = "Option de lancement Steam"
 launch_option_steps = "Dans Steam : clic droit sur le jeu > Propriétés > Options de lancement, puis colle : {text}"
@@ -4083,6 +4350,10 @@ rules = "Regeln"
 data = "Daten"
 
 [defaults.boot_splash.text.de.launcher]
+welcome_title = "Bevor du startest"
+welcome_body = "Danke fürs Spielen! Wenn etwas nicht funktioniert:\n1. Lies den Installationskanal auf unserem Discord.\n2. Nutze dort den Befehl /help installation von Celia Hills' Bot.\n3. Nur wenn die Antwort dort nicht steht, frag andere Spieler im Fragenkanal."
+welcome_discord = "Unseren Discord öffnen"
+welcome_hold = "Zum Akzeptieren gedrückt halten"
 download_required = "{required} herunterladen"
 cancel = "Abbrechen"
 home = "Start"
@@ -4220,16 +4491,20 @@ launcher_update_button = "Launcher aktualisieren"
 launcher_checking = "Launcher: suche nach Update…"
 launcher_current = "Launcher aktuell (Version {version})"
 launcher_newer = "Neuer Launcher in Version {version}"
-steam_option_in_steam = "Steam ist offen: klicken, um die Option zu kopieren und die Eigenschaften des Spiels in Steam zu öffnen"
-steam_option_paste = "Kopiert: in Startoptionen im von Steam geöffneten Fenster einfügen (Strg+V); aktiv, sobald Steam sie speichert"
-steam_option_clear = "Den Text der Startoptionen im von Steam geöffneten Fenster löschen; aus, sobald Steam es speichert"
+steam_option_in_steam = "Steam war offen, daher ist die Startoption noch nicht gesetzt"
 steam_option_none = "Steam oder Spiel nicht gefunden"
-steam_option_malformed = "Die Steam-Startoption ist falsch geschrieben (ihre Anführungszeichen), daher findet Spielen in Steam keine Datei: Klicke, um die richtige zu kopieren und die Eigenschaften des Spiels in Steam zu öffnen, und ersetze dann den Text der Startoptionen"
-steam_option_moved = "Die Steam-Startoption öffnet diesen Launcher in einem anderen Ordner: Klicke, um die Option dieses Ordners zu kopieren und die Eigenschaften des Spiels in Steam zu öffnen, und ersetze dann den Text der Startoptionen"
-steam_option_copy_failed = "Die Option konnte nicht in die Zwischenablage kopiert werden: Markiere den Text in dieser Kachel, kopiere ihn (Strg+C) und füge ihn im von Steam geöffneten Fenster in die Startoptionen ein"
-status_steam_option_in_steam = "Steam-Startoption: Kachel anklicken, um sie in den Steam-Eigenschaften zu setzen."
-status_steam_option_paste = "Option kopiert: in Startoptionen in den Steam-Eigenschaften einfügen."
-status_steam_option_clear = "Steam-Startoption: Startoptionen in den Steam-Eigenschaften löschen."
+steam_option_malformed = "Die Steam-Startoption ist falsch geschrieben (ihre Anführungszeichen), daher findet Spielen in Steam keine Datei"
+steam_option_moved = "Die Steam-Startoption öffnet diesen Launcher in einem anderen Ordner, nicht diesen"
+help_title = "So behebst du es"
+help_play_anyway = "Trotzdem spielen"
+help_blocks = "Das Spiel kann erst starten, wenn das behoben ist."
+help_copy_option = "Option kopieren"
+help_steam_properties = "Eigenschaften in Steam öffnen"
+help_write_option = "Für mich setzen"
+help_open_folder = "Ordner öffnen"
+help_open_logs = "Protokolle öffnen"
+help_open_page = "Downloadseite öffnen"
+status_steam_option_in_steam = "Die Steam-Startoption ist noch nicht gesetzt: Steam war offen."
 eac_restore_detail = "Stellt die Originaldatei des Spiels so wieder her, wie sie vor dem ersten Wechsel war."
 launch_option = "Steam-Startoption"
 launch_option_steps = "In Steam: Rechtsklick auf das Spiel > Eigenschaften > Startoptionen und füge ein: {text}"
@@ -4676,6 +4951,10 @@ rules = "regole"
 data = "dati"
 
 [defaults.boot_splash.text.it.launcher]
+welcome_title = "Prima di iniziare"
+welcome_body = "Grazie per giocare! Se qualcosa non funziona:\n1. Leggi il canale dell'installazione sul nostro Discord.\n2. Lì, usa il comando /help installation del bot di Celia Hills.\n3. Solo se la risposta non c'è, chiedi agli altri giocatori nel canale delle domande."
+welcome_discord = "Apri il nostro Discord"
+welcome_hold = "Tieni premuto per accettare"
 download_required = "Scarica la {required}"
 cancel = "Annulla"
 home = "Home"
@@ -4813,16 +5092,20 @@ launcher_update_button = "Aggiorna launcher"
 launcher_checking = "Launcher: ricerca aggiornamento…"
 launcher_current = "Launcher aggiornato (versione {version})"
 launcher_newer = "Nuovo launcher nella versione {version}"
-steam_option_in_steam = "Steam è aperto: clicca per copiare l'opzione e aprire le Proprietà del gioco in Steam"
-steam_option_paste = "Copiata: incollala (Ctrl+V) in Opzioni di avvio nella finestra aperta da Steam; applicata quando Steam la salva"
-steam_option_clear = "Cancella il testo di Opzioni di avvio nella finestra aperta da Steam; tolta quando Steam la salva"
+steam_option_in_steam = "Steam era aperto, quindi l'opzione di avvio non è ancora impostata"
 steam_option_none = "Steam o il gioco non trovati"
-steam_option_malformed = "L'opzione di avvio di Steam è scritta male (le virgolette), quindi Gioca in Steam non trova il file: fai clic per copiare quella giusta e aprire le Proprietà del gioco in Steam, poi sostituisci il testo delle Opzioni di avvio"
-steam_option_moved = "L'opzione di avvio di Steam apre questo launcher in un'altra cartella: fai clic per copiare l'opzione di questa cartella e aprire le Proprietà del gioco in Steam, poi sostituisci il testo delle Opzioni di avvio"
-steam_option_copy_failed = "L'opzione non è stata copiata negli appunti: seleziona il testo mostrato in questo riquadro, copialo (Ctrl+C) e incollalo nelle Opzioni di avvio della finestra aperta da Steam"
-status_steam_option_in_steam = "Opzione di avvio di Steam: clicca il riquadro per metterla nelle Proprietà di Steam."
-status_steam_option_paste = "Opzione copiata: incollala in Opzioni di avvio, nelle Proprietà di Steam."
-status_steam_option_clear = "Opzione di avvio di Steam: cancella Opzioni di avvio nelle Proprietà di Steam."
+steam_option_malformed = "L'opzione di avvio di Steam è scritta male (le virgolette), quindi Gioca in Steam non trova il file"
+steam_option_moved = "L'opzione di avvio di Steam apre questo launcher in un'altra cartella, non questo"
+help_title = "Come risolvere"
+help_play_anyway = "Gioca comunque"
+help_blocks = "Il gioco non può avviarsi finché non è risolto."
+help_copy_option = "Copia opzione"
+help_steam_properties = "Apri Proprietà in Steam"
+help_write_option = "Impostala per me"
+help_open_folder = "Apri cartella"
+help_open_logs = "Apri log"
+help_open_page = "Apri pagina di download"
+status_steam_option_in_steam = "L'opzione di avvio di Steam non è ancora impostata: Steam era aperto."
 eac_restore_detail = "Rimette il file originale del gioco com'era prima del primo cambio."
 launch_option = "Opzione di avvio di Steam"
 launch_option_steps = "In Steam: clic destro sul gioco > Proprietà > Opzioni di avvio, e incolla: {text}"
@@ -5269,6 +5552,10 @@ rules = "regras"
 data = "dados"
 
 [defaults.boot_splash.text.pt.launcher]
+welcome_title = "Antes de começar"
+welcome_body = "Obrigado por jogar! Se algo não funcionar:\n1. Leia o canal de instalação do nosso Discord.\n2. Lá, use o comando /help installation do bot da Celia Hills.\n3. Só se a resposta não estiver lá, pergunte a outros jogadores no canal de perguntas."
+welcome_discord = "Abrir o nosso Discord"
+welcome_hold = "Segure para aceitar"
 download_required = "Baixar a {required}"
 cancel = "Cancelar"
 home = "Início"
@@ -5406,16 +5693,20 @@ launcher_update_button = "Atualizar iniciador"
 launcher_checking = "Iniciador: a procurar atualização…"
 launcher_current = "Iniciador atualizado (versão {version})"
 launcher_newer = "Iniciador novo na versão {version}"
-steam_option_in_steam = "A Steam está aberta: clique para copiar a opção e abrir as Propriedades do jogo na Steam"
-steam_option_paste = "Copiada: cole-a (Ctrl+V) em Opções de inicialização na janela que a Steam abriu; aplicada quando a Steam a guardar"
-steam_option_clear = "Apague o texto de Opções de inicialização na janela que a Steam abriu; removida quando a Steam a guardar"
+steam_option_in_steam = "A Steam estava aberta, então a opção de inicialização ainda não foi definida"
 steam_option_none = "Steam ou o jogo não encontrados"
-steam_option_malformed = "A opção de inicialização da Steam está mal escrita (as aspas), por isso Jogar na Steam não encontra o ficheiro: clica para copiar a correta e abrir as Propriedades do jogo na Steam, e substitui o texto das Opções de inicialização"
-steam_option_moved = "A opção de inicialização da Steam abre este launcher noutra pasta: clica para copiar a opção desta pasta e abrir as Propriedades do jogo na Steam, e substitui o texto das Opções de inicialização"
-steam_option_copy_failed = "A opção não pôde ser copiada para a área de transferência: seleciona o texto mostrado neste mosaico, copia-o (Ctrl+C) e cola-o nas Opções de inicialização da janela que a Steam abriu"
-status_steam_option_in_steam = "Opção de inicialização da Steam: clique no bloco para pô-la nas Propriedades da Steam."
-status_steam_option_paste = "Opção copiada: cole-a em Opções de inicialização, nas Propriedades da Steam."
-status_steam_option_clear = "Opção de inicialização da Steam: apague Opções de inicialização nas Propriedades da Steam."
+steam_option_malformed = "A opção de inicialização da Steam está escrita errada (as aspas), então Jogar na Steam não encontra o arquivo"
+steam_option_moved = "A opção de inicialização da Steam abre este launcher em outra pasta, não este"
+help_title = "Como resolver"
+help_play_anyway = "Jogar mesmo assim"
+help_blocks = "O jogo não pode iniciar até isto ser resolvido."
+help_copy_option = "Copiar opção"
+help_steam_properties = "Abrir Propriedades na Steam"
+help_write_option = "Definir para mim"
+help_open_folder = "Abrir pasta"
+help_open_logs = "Abrir registros"
+help_open_page = "Abrir página de download"
+status_steam_option_in_steam = "A opção de inicialização da Steam ainda não foi definida: a Steam estava aberta."
 eac_restore_detail = "Coloca de volta o arquivo original do jogo como estava antes da primeira troca."
 launch_option = "Opção de inicialização da Steam"
 launch_option_steps = "Na Steam: clique com o botão direito no jogo > Propriedades > Opções de inicialização, e cole: {text}"
@@ -5862,6 +6153,10 @@ rules = "ルール"
 data = "データ"
 
 [defaults.boot_splash.text.ja.launcher]
+welcome_title = "はじめる前に"
+welcome_body = "遊んでくれてありがとう！うまく動かないときは：\n1. Discordのインストールチャンネルを読んでください。\n2. そこでCelia Hillsのボットのコマンド /help installation を使ってください。\n3. それでも答えが見つからないときだけ、質問チャンネルでほかのプレイヤーに聞いてください。"
+welcome_discord = "Discordを開く"
+welcome_hold = "長押しで同意"
 download_required = "{required} をダウンロード"
 cancel = "キャンセル"
 home = "ホーム"
@@ -5999,16 +6294,20 @@ launcher_update_button = "ランチャーを更新"
 launcher_checking = "ランチャー: 更新を確認中…"
 launcher_current = "ランチャーは最新です (バージョン {version})"
 launcher_newer = "バージョン {version} に新しいランチャー"
-steam_option_in_steam = "Steamが起動中です：クリックでオプションをコピーし、Steamでゲームのプロパティを開きます"
-steam_option_paste = "コピーしました：Steamが開いたウィンドウの起動オプションに貼り付け（Ctrl+V）。Steamが保存すると適用されます"
-steam_option_clear = "Steamが開いたウィンドウで起動オプションの文字を消してください。Steamが保存すると解除されます"
+steam_option_in_steam = "Steamが起動中だったため、起動オプションはまだ設定されていません"
 steam_option_none = "Steamまたはゲームが見つかりません"
-steam_option_malformed = "Steam の起動オプションの書き方（引用符）が正しくないため、Steam のプレイでファイルが見つかりません：クリックすると正しいオプションをコピーして Steam でゲームのプロパティを開きます。起動オプションの文字を置き換えてください"
-steam_option_moved = "Steam の起動オプションは別のフォルダーにあるこのランチャーを開きます：クリックするとこのフォルダーのオプションをコピーして Steam でゲームのプロパティを開きます。起動オプションの文字を置き換えてください"
-steam_option_copy_failed = "オプションをクリップボードにコピーできませんでした：このタイルに表示された文字を選択してコピー（Ctrl+C）し、Steam が開いたウィンドウの起動オプションに貼り付けてください"
-status_steam_option_in_steam = "Steamの起動オプション：タイルをクリックしてSteamのプロパティで設定します。"
-status_steam_option_paste = "コピーしました：Steamのプロパティの起動オプションに貼り付けてください。"
-status_steam_option_clear = "Steamの起動オプション：Steamのプロパティで起動オプションを消してください。"
+steam_option_malformed = "Steam の起動オプションの書き方（引用符）が正しくないため、Steam のプレイでファイルが見つかりません"
+steam_option_moved = "Steam の起動オプションは、このランチャーではなく別のフォルダーのランチャーを開きます"
+help_title = "直し方"
+help_play_anyway = "このままプレイ"
+help_blocks = "これを直すまでゲームは起動できません。"
+help_copy_option = "オプションをコピー"
+help_steam_properties = "Steamでプロパティを開く"
+help_write_option = "自動で設定"
+help_open_folder = "フォルダーを開く"
+help_open_logs = "ログを開く"
+help_open_page = "ダウンロードページを開く"
+status_steam_option_in_steam = "Steamの起動オプションはまだ設定されていません：Steamが起動中でした。"
 eac_restore_detail = "最初の切り替え前の状態に、ゲーム本来のファイルを戻します。"
 launch_option = "Steamの起動オプション"
 launch_option_steps = "Steamで：ゲームを右クリック > プロパティ > 起動オプション に、次を貼り付けてください：{text}"
@@ -6455,6 +6754,10 @@ rules = "规则"
 data = "数据"
 
 [defaults.boot_splash.text.zh_hans.launcher]
+welcome_title = "开始之前"
+welcome_body = "感谢游玩！如果遇到问题：\n1. 阅读我们 Discord 的安装频道。\n2. 在那里使用 Celia Hills 机器人的命令 /help installation。\n3. 只有在那里找不到答案时，才到提问频道询问其他玩家。"
+welcome_discord = "打开我们的 Discord"
+welcome_hold = "按住以同意"
 download_required = "下载 {required}"
 cancel = "取消"
 home = "主页"
@@ -6592,16 +6895,20 @@ launcher_update_button = "更新启动器"
 launcher_checking = "启动器：正在检查更新…"
 launcher_current = "启动器已是最新（版本 {version}）"
 launcher_newer = "版本 {version} 中有新的启动器"
-steam_option_in_steam = "Steam 正在运行：点击复制选项，并在 Steam 中打开游戏属性"
-steam_option_paste = "已复制：在 Steam 打开的窗口中粘贴到启动选项（Ctrl+V）；Steam 保存后生效"
-steam_option_clear = "在 Steam 打开的窗口中删除启动选项的文字；Steam 保存后取消"
+steam_option_in_steam = "Steam 当时正在运行，所以启动选项尚未设置"
 steam_option_none = "未找到 Steam 或游戏"
-steam_option_malformed = "Steam 的启动选项写错了（引号），所以在 Steam 中开始游戏时找不到文件：点击即可复制正确的选项并在 Steam 中打开游戏的属性，然后替换启动选项中的文字"
-steam_option_moved = "Steam 的启动选项打开的是另一个文件夹中的此启动器：点击即可复制此文件夹的选项并在 Steam 中打开游戏的属性，然后替换启动选项中的文字"
-steam_option_copy_failed = "选项未能复制到剪贴板：请选中此磁贴中显示的文字，复制（Ctrl+C）并粘贴到 Steam 打开的窗口的启动选项中"
-status_steam_option_in_steam = "Steam 启动选项：点击其卡片，在 Steam 属性中设置。"
-status_steam_option_paste = "选项已复制：粘贴到 Steam 属性的启动选项中。"
-status_steam_option_clear = "Steam 启动选项：在 Steam 属性中删除启动选项。"
+steam_option_malformed = "Steam 的启动选项写错了（引号），所以在 Steam 中开始游戏时找不到文件"
+steam_option_moved = "Steam 的启动选项打开的是另一个文件夹中的启动器，而不是这个"
+help_title = "解决方法"
+help_play_anyway = "仍然开始游戏"
+help_blocks = "解决此问题之前无法启动游戏。"
+help_copy_option = "复制选项"
+help_steam_properties = "在 Steam 中打开属性"
+help_write_option = "帮我设置"
+help_open_folder = "打开文件夹"
+help_open_logs = "打开日志"
+help_open_page = "打开下载页面"
+status_steam_option_in_steam = "Steam 启动选项尚未设置：Steam 当时正在运行。"
 eac_restore_detail = "把游戏自带的文件恢复到第一次切换之前的样子。"
 launch_option = "Steam 启动选项"
 launch_option_steps = "在 Steam 中：右键点击游戏 > 属性 > 启动选项，然后粘贴：{text}"
@@ -7048,6 +7355,10 @@ rules = "規則"
 data = "資料"
 
 [defaults.boot_splash.text.zh_hant.launcher]
+welcome_title = "開始之前"
+welcome_body = "感謝遊玩！如果遇到問題：\n1. 閱讀我們 Discord 的安裝頻道。\n2. 在那裡使用 Celia Hills 機器人的指令 /help installation。\n3. 只有在那裡找不到答案時，才到提問頻道詢問其他玩家。"
+welcome_discord = "開啟我們的 Discord"
+welcome_hold = "按住以同意"
 download_required = "下載 {required}"
 cancel = "取消"
 home = "主頁"
@@ -7186,16 +7497,20 @@ launcher_update_button = "更新啟動器"
 launcher_checking = "啟動器：正在檢查更新…"
 launcher_current = "啟動器已是最新（版本 {version}）"
 launcher_newer = "版本 {version} 中有新的啟動器"
-steam_option_in_steam = "Steam 正在執行：點擊複製選項，並在 Steam 中開啟遊戲內容"
-steam_option_paste = "已複製：在 Steam 開啟的視窗中貼到啟動選項（Ctrl+V）；Steam 儲存後生效"
-steam_option_clear = "在 Steam 開啟的視窗中刪除啟動選項的文字；Steam 儲存後取消"
+steam_option_in_steam = "Steam 當時正在執行，所以啟動選項尚未設定"
 steam_option_none = "找不到 Steam 或遊戲"
-steam_option_malformed = "Steam 的啟動選項寫錯了（引號），所以在 Steam 中開始遊戲時找不到檔案：點擊即可複製正確的選項並在 Steam 中開啟遊戲的內容，然後取代啟動選項中的文字"
-steam_option_moved = "Steam 的啟動選項開啟的是另一個資料夾中的此啟動器：點擊即可複製此資料夾的選項並在 Steam 中開啟遊戲的內容，然後取代啟動選項中的文字"
-steam_option_copy_failed = "選項未能複製到剪貼簿：請選取此方塊中顯示的文字，複製（Ctrl+C）並貼到 Steam 開啟的視窗的啟動選項中"
-status_steam_option_in_steam = "Steam 啟動選項：點擊其卡片，在 Steam 內容中設定。"
-status_steam_option_paste = "選項已複製：貼到 Steam 內容的啟動選項中。"
-status_steam_option_clear = "Steam 啟動選項：在 Steam 內容中刪除啟動選項。"
+steam_option_malformed = "Steam 的啟動選項寫錯了（引號），所以在 Steam 中開始遊戲時找不到檔案"
+steam_option_moved = "Steam 的啟動選項開啟的是另一個資料夾中的啟動器，而不是這個"
+help_title = "解決方法"
+help_play_anyway = "仍然開始遊戲"
+help_blocks = "解決此問題之前無法啟動遊戲。"
+help_copy_option = "複製選項"
+help_steam_properties = "在 Steam 中開啟內容"
+help_write_option = "幫我設定"
+help_open_folder = "開啟資料夾"
+help_open_logs = "開啟記錄"
+help_open_page = "開啟下載頁面"
+status_steam_option_in_steam = "Steam 啟動選項尚未設定：Steam 當時正在執行。"
 eac_restore_detail = "把遊戲自帶的檔案還原到第一次切換之前的樣子。"
 launch_option = "Steam 啟動選項"
 launch_option_steps = "在 Steam 中：對遊戲按右鍵 > 內容 > 啟動選項，然後貼上：{text}"
@@ -7770,7 +8085,7 @@ name_prefix = "hairF"
 # Trigger name of the plain shot.
 shoot_trigger = "shoot"
 # Ball trigger row copied by a pooled effect without one (a rule's `like` wins).
-default_like = "ega0075e"
+default_like = "VR.Effect.Technique_Shot_Void"
 # Prefix of added ball triggers: <prefix><effect game name>; changing it changes every added trigger id.
 trigger_prefix = "vrfw_shot_aura."
 
@@ -7946,7 +8261,14 @@ counter = "LimitsDiamondCounter"
 getter = "Team.FormationCount"
 max_extra = 248
 
-[defaults.match_difficulty.MatchDifficulty.Cronica]
+# --- match EXP: what the game itself does to a match's EXP, as reverse engineered (docs/framework/match-exp.md §4). A
+# description for scripts that work without a match (VRFW.match.exp.no_win_factor): the game applies its own, this
+# value changes nothing in a match. ---
+[defaults.match_exp]
+# Match.EndPrizes halves the base EXP of soccer_game_difficulty `match_exp` when the user's team did not win
+no_win_factor = 0.5
+
+[defaults.match_difficulty.MatchDifficulty.Normal]
 Difficulty = 1
 Contexts = ["route"]
 Badge = "gtxt_class21"
@@ -7972,46 +8294,46 @@ Contexts = ["route"]
 Badge = "gtxt_class23"
 Order = 3
 
-[defaults.match_difficulty.MatchDifficulty.Heroica]
+[defaults.match_difficulty.MatchDifficulty.Heroic]
 Difficulty = 4
 Contexts = ["route", "chain"]
 Badge = "gtxt_class24"
 Order = 4
 
-[defaults.match_difficulty.MatchDifficulty.HeroicaPlus]
+[defaults.match_difficulty.MatchDifficulty.HeroicPlus]
 Difficulty = 10
 Contexts = ["route", "gate"]
 Badge = "gtxt_class26"
 Order = 5
 
-[defaults.match_difficulty.MatchDifficulty.Legendaria]
+[defaults.match_difficulty.MatchDifficulty.Legendary]
 Difficulty = 11
 Contexts = ["route", "gate"]
 Badge = "gtxt_class28"
 Order = 6
 
-[defaults.match_difficulty.MatchDifficulty.Class1]
+[defaults.match_difficulty.MatchDifficulty.Inazuma]
 Difficulty = 6
 Contexts = ["free_match", "chain"]
 Badge = "gtxt_class01"
 Ball = "lv_base00"
 Order = 7
 
-[defaults.match_difficulty.MatchDifficulty.Class2]
+[defaults.match_difficulty.MatchDifficulty.LethalZone]
 Difficulty = 7
 Contexts = ["free_match", "chain"]
 Badge = "gtxt_class02"
 Ball = "lv_base01"
 Order = 8
 
-[defaults.match_difficulty.MatchDifficulty.Class3]
+[defaults.match_difficulty.MatchDifficulty.DivineRank]
 Difficulty = 8
 Contexts = ["free_match", "chain"]
 Badge = "gtxt_class03"
 Ball = "lv_base02"
 Order = 9
 
-[defaults.match_difficulty.MatchDifficulty.Class4]
+[defaults.match_difficulty.MatchDifficulty.LegendaryHero]
 Difficulty = 9
 Contexts = ["free_match", "chain"]
 Badge = "gtxt_class04"
@@ -8048,6 +8370,8 @@ penalty_tilt_divisor = 20
 penalty_tilt_max = 0.1
 # A shoot-out still level after this many rounds goes to the first side.
 shootout_round_cap = 30
+# Side a's mean goals are multiplied by this when the caller says side a plays at home (1 = no home advantage).
+home_advantage = 1
 
 [defaults.match_states]
 # The match's soccer states (`ev.match.soccer_state`, the game's g_soccerState) that scripts group by name.
@@ -8078,14 +8402,10 @@ hard_margin = 40
 warn_margin = 400
 doc = "docs/game/ui/menu-layer-limits.md §2.3"
 
-# Series icons: the game's grey list-tab series icons (the ones the synergy panel rows show).
+# Series icons (CMND_VRFW_SERIES_ICON, the synergy panel rows): each series' own tab icons, grey (`icon_off`) or white
+# (style "on", `icon`): the game's series from [defaults.game_series], a mod's from its VRFW.Series declaration.
 [defaults.menu_icons.series_icons]
-sheet = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx"
-sprite = "icon_list_tab_series{type}_off"
-# the white look of the same icons (CMND_VRFW_SERIES_ICON style "on"): the filter bar's selected tab
-sprite_on = "icon_list_tab_series{type}"
-
-# One series' own icon (a mod's new series, or a different picture for one): by series name or alias.
+# One series' other picture: `by_series.<series name or alias> = { sheet, sprite }`.
 
 # Staff role icons: the game's list-tab icon of the coaches / managers filter (a megaphone), grey like the series icons.
 [defaults.menu_icons.role_icons]
@@ -8431,12 +8751,24 @@ model_z = -2.35
 budget = 5000000
 memory_kb = 65536
 
-[defaults.series_names.aliases]
-go = "go1"
-cs = "go2"
-chrono_stone = "go2"
-galaxy = "go3"
-vr = "victory_road"
+[defaults.game_series]
+# The game's own series (chara_series_config types 1-9), the one place the framework reads them from: no VRFW.Series
+# record declares them (a mod's own series is its VRFW.Series record, docs/framework/series.md). In the order of the
+# retail free-match tabs (entry i = tab i; the first declared tab follows the last). `key` = the retail tab's key (a
+# free-match class Gate's {tab}, a [[VRFW.FreeMatchMoves]] tab), `icon` / `icon_off` = its tab icons (Estadio BB
+# seasons, the player album's and the career's series tabs).
+list = [
+  { type = 1, key = "ie1", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series01", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series01_off" },
+  { type = 2, key = "ie2", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series02", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series02_off" },
+  { type = 3, key = "ie3", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series03", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series03_off" },
+  { type = 4, key = "go", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series04", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series04_off" },
+  { type = 5, key = "chrono_stone", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series05", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series05_off" },
+  { type = 6, key = "galaxy", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series06", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series06_off" },
+  { type = 7, key = "ares", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series07", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series07_off" },
+  { type = 8, key = "orion", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series08", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series08_off" },
+  { type = 9, key = "victory_road", icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series09", icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series09_off" },
+]
+
 # Talk scene aliases for [[VRFW.Talk]]; merged across mods in load order.
 
 # [motion]: alias = { name = retail motion name, pack = pose pack suffix (empty = always available) }.
@@ -8506,11 +8838,11 @@ ops = [{ op = "saturate", factor = 0.0 }, { op = "dim", opacity = 0.3 }]
 
 [defaults.team.free_match]
 # Game cloned by a `free_match` appearance that names no `template_game`.
-template_game = "fbtl_free_001"
+template_game = "VR.Match.Young_Inazuma"
 
 [defaults.team.chain]
 # Game cloned by every node game of a [[VRFW.Chain]] that names no `template_game`.
-template_game = "fbtl_free_001"
+template_game = "VR.Match.Young_Inazuma"
 direction_tolerance_degrees = 67.5
 # The layout rules of a chain board (VRFW chain-board.md section 1, owner 2026-11-24 / 2026-11-25); a violation fails the
 # content build, except on a chain named in `layout_exempt` (`<mod>.<chain>`; a mod's own defaults add its chains), where
@@ -8610,20 +8942,30 @@ Sort = ["season", "source_order"]
 from_game = true
 id = "series_{type}"
 text = "vrfw_bb_season_{type}"
-icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_series{type}"
+# icon: each game series' own ([defaults.game_series] list); `icon = "<atlas>:<sprite>"` here only for a type that list lacks ({type} filled)
 all_text = "vrfw_bb_season_all"
 # Icon of the carousel's first entry (all seasons).
 all_icon = "#/menu/107_vs/vrfw_bb_pages/vrfw_bb_pages.g4tx:vrfw_bb_season_all"
 
 # --- game-data values read by the team build (scripts/build/team.lua) ---
 
-[defaults.team.team]
-# A team without `based_on` is shaped like the first team_config team with this many member rows.
-template_rows = 18
+[defaults.team.left_out]
+# What a team without `based_on` takes for the keys it leaves out, from teams of the game: the kit, the crest and the
+# level of `outfit`, and the formation of the team with as many starters.
+outfit = "tm_st_scbattle_0106"
+formations = { 5 = "tm_st_scbattle_0106", 11 = "tm_prc_050200" }
 
 [defaults.team.emblem]
 # The retail crest whose item row and texture files a `VRFW.Emblem` copies when it names no `base`: the plain crest.
-base = "em010001"
+base = "VR.Crest.Raimon"
+# The same for a team's own crest (emblem.png in the team's folder), by the first series it is in.
+[defaults.team.emblem.series_bases]
+ie1 = "VR.Crest.Umbrella"
+ie2 = "VR.Crest.Young_Inazuma"
+ie3 = "VR.Crest.Darks_All_Stars"
+go1 = "VR.Crest.Ivy_Selective"
+go2 = "VR.Crest.Owari_Allstars"
+go3 = "VR.Crest.Battle_Band_Brothers"
 
 [defaults.team.bb_copy]
 # Battle Bay copy of a team (`<key>_bb`): member rows up to slot `last_slot` with these cells; metamorphose slice empty.
@@ -8648,8 +8990,10 @@ start_slot = 0
 kept_slots = [18, 20]
 
 [defaults.team.free_match_tabs]
-first_tab = 9
+# the retail tabs before the first extra one are the game's own series ([defaults.game_series] list)
+# the extra tabs the retail bar holds without a declared [[VRFW.FreeMatchTabBar]] layout
 retail_extra = 1
+# the most tabs a bar layout may serve (one page of the bar)
 max_tabs = 12
 hidden_piece_list_tab = 9
 
@@ -8666,42 +9010,50 @@ own_team = true
 
 [defaults.team.bb_unlock.hint]
 # Hint of a locked row, per language; {team} = shown team name, {chain} = chain title.
-chronicle.es = "Gana a este equipo en el modo Crónica para desbloquearlo"
-chronicle.en = "Beat this team in Chronicle Mode to unlock it"
-chronicle.fr = "Battez cette équipe en mode Chronique pour la débloquer"
-chronicle.de = "Besiege dieses Team im Chronik-Modus, um es freizuschalten"
-chronicle.it = "Batti questa squadra in Modalità Cronache per sbloccarla"
-chronicle.pt = "Vença esta equipe no modo Crônica para desbloqueá-la"
-chronicle.ja = "クロニクルモードでこのチームに勝つと解放"
-chronicle.zh_hans = "在编年史模式中击败这支队伍即可解锁"
-chronicle.zh_hant = "在編年史模式中擊敗這支隊伍即可解鎖"
-chronicle_rival.es = "Gana a {team} en el modo Crónica para desbloquearlo"
-chronicle_rival.en = "Beat {team} in Chronicle Mode to unlock it"
-chronicle_rival.fr = "Battez {team} en mode Chronique pour la débloquer"
-chronicle_rival.de = "Besiege {team} im Chronik-Modus, um es freizuschalten"
-chronicle_rival.it = "Batti {team} in Modalità Cronache per sbloccarla"
-chronicle_rival.pt = "Vença {team} no modo Crônica para desbloqueá-la"
-chronicle_rival.ja = "クロニクルモードで{team}に勝つと解放"
-chronicle_rival.zh_hans = "在编年史模式中击败{team}即可解锁"
-chronicle_rival.zh_hant = "在編年史模式中擊敗{team}即可解鎖"
-story.es = "Gana a este equipo en el modo Historia para desbloquearlo"
-story.en = "Beat this team in Story Mode to unlock it"
-story.fr = "Battez cette équipe en mode Histoire pour la débloquer"
-story.de = "Besiege dieses Team im Story-Modus, um es freizuschalten"
-story.it = "Batti questa squadra in modalità Storia per sbloccarla"
-story.pt = "Vença esta equipe no modo História para desbloqueá-la"
-story.ja = "ストーリーモードでこのチームに勝つと解放"
-story.zh_hans = "在故事模式中击败这支队伍即可解锁"
-story.zh_hant = "在故事模式中擊敗這支隊伍即可解鎖"
-chain.es = "Gana a este equipo en \"{chain}\" para desbloquearlo"
-chain.en = "Beat this team in \"{chain}\" to unlock it"
-chain.fr = "Battez cette équipe dans \"{chain}\" pour la débloquer"
-chain.de = "Besiege dieses Team in \"{chain}\", um es freizuschalten"
-chain.it = "Batti questa squadra in \"{chain}\" per sbloccarla"
-chain.pt = "Vença esta equipe em \"{chain}\" para desbloqueá-la"
-chain.ja = "「{chain}」でこのチームに勝つと解放"
-chain.zh_hans = "在「{chain}」中击败这支队伍即可解锁"
-chain.zh_hant = "在「{chain}」中擊敗這支隊伍即可解鎖"
+chronicle = {
+  en = "Beat this team in Chronicle Mode to unlock it",
+  es = "Gana a este equipo en el modo Crónica para desbloquearlo",
+  fr = "Battez cette équipe en mode Chronique pour la débloquer",
+  de = "Besiege dieses Team im Chronik-Modus, um es freizuschalten",
+  it = "Batti questa squadra in Modalità Cronache per sbloccarla",
+  pt = "Vença esta equipe no modo Crônica para desbloqueá-la",
+  ja = "クロニクルモードでこのチームに勝つと解放",
+  zh_hans = "在编年史模式中击败这支队伍即可解锁",
+  zh_hant = "在編年史模式中擊敗這支隊伍即可解鎖",
+}
+chronicle_rival = {
+  en = "Beat {team} in Chronicle Mode to unlock it",
+  es = "Gana a {team} en el modo Crónica para desbloquearlo",
+  fr = "Battez {team} en mode Chronique pour la débloquer",
+  de = "Besiege {team} im Chronik-Modus, um es freizuschalten",
+  it = "Batti {team} in Modalità Cronache per sbloccarla",
+  pt = "Vença {team} no modo Crônica para desbloqueá-la",
+  ja = "クロニクルモードで{team}に勝つと解放",
+  zh_hans = "在编年史模式中击败{team}即可解锁",
+  zh_hant = "在編年史模式中擊敗{team}即可解鎖",
+}
+story = {
+  en = "Beat this team in Story Mode to unlock it",
+  es = "Gana a este equipo en el modo Historia para desbloquearlo",
+  fr = "Battez cette équipe en mode Histoire pour la débloquer",
+  de = "Besiege dieses Team im Story-Modus, um es freizuschalten",
+  it = "Batti questa squadra in modalità Storia per sbloccarla",
+  pt = "Vença esta equipe no modo História para desbloqueá-la",
+  ja = "ストーリーモードでこのチームに勝つと解放",
+  zh_hans = "在故事模式中击败这支队伍即可解锁",
+  zh_hant = "在故事模式中擊敗這支隊伍即可解鎖",
+}
+chain = {
+  en = "Beat this team in \"{chain}\" to unlock it",
+  es = "Gana a este equipo en \"{chain}\" para desbloquearlo",
+  fr = "Battez cette équipe dans \"{chain}\" pour la débloquer",
+  de = "Besiege dieses Team in \"{chain}\", um es freizuschalten",
+  it = "Batti questa squadra in \"{chain}\" per sbloccarla",
+  pt = "Vença esta equipe em \"{chain}\" para desbloqueá-la",
+  ja = "「{chain}」でこのチームに勝つと解放",
+  zh_hans = "在「{chain}」中击败这支队伍即可解锁",
+  zh_hant = "在「{chain}」中擊敗這支隊伍即可解鎖",
+}
 
 [defaults.team.route_map]
 map_a = 194.1
@@ -8718,6 +9070,17 @@ pad_ry = 30.0
 dash = 1.5
 gap = 1.0
 side_default = 5.5
+
+# The other boards a route node may stand on, by `routeMapType` (docs/framework/route-board.md «Roads on the other
+# boards»): the keys given here replace those of [defaults.team.route_map] for that board (the art's tiles and the grid
+# origin; the road and pad measures stay the main board's). A board not listed draws no node road.
+# The Victory Road map (type 2): 4 x 3 tiles route_map_v<row><column>; the origin fitted on the six retail match pads.
+[defaults.team.route_map_boards.2]
+tile_name = "route_map_v"
+tiles = 4
+rows = 3
+map_cx = 4092.5
+map_cy = 3070.0
 
 # The fit rule of route nodes whose Style has `fit = true` (docs/framework/route-board.md §11): a piece must lie on
 # the map art and keep `gap` from every other drawn piece and from the roads painted on the art, else the nearest
@@ -8756,11 +9119,9 @@ chain_list_tab = 9
 first_node_index = 2
 # Technique defaults.
 
-# A new move's `[add.recolor]` (docs/internal/types/technique.md section 2.1a): the folder of its replacement pictures,
-# inside the effect folder beside the move's TOML (one PNG per texture, named like the texture), and the word added
-# to the move's id to name its fail cut-in's copy.
-[defaults.technique.recolor]
-pictures = "textures"
+# A new move with `[add.effect]` and no event of its own plays copies of its base's cut-ins (docs/internal/types/effect.md
+# section 3): the word added to the move's id to name the copy of the fail one.
+[defaults.technique.look]
 fail_suffix = "_fail"
 
 # Retail scenes whose event_env_config row is cloned for a mod's own `[[keeper_scene]]` event.
@@ -8801,17 +9162,18 @@ shooter_fall_gravity = 24.8
 id = "boot_screens"
 category_key = "mod_options.category_interface"
 visual = true
-kind = "toggle"
 label = "boot_screens"
-help.en = "Logos and notices before the opening. Applies at the next start."
-help.es = "Logos y avisos antes del opening. Se aplica en el próximo inicio."
-help.fr = "Logos et avertissements avant l'opening. Au prochain lancement."
-help.de = "Logos und Hinweise vor dem Opening. Ab dem nächsten Start."
-help.it = "Loghi e avvisi prima della sigla. Vale dal prossimo avvio."
-help.pt = "Logotipos e avisos antes da abertura. Aplica-se no próximo início."
-help.ja = "オープニング前のロゴと注意画面。次回の起動から反映されます。"
-help.zh_hans = "开：显示片头动画前的标志和提示画面。关：跳过。下次启动时生效。"
-help.zh_hant = "開：顯示片頭動畫前的標誌和提示畫面。關：跳過。下次啟動時生效。"
+help = {
+  en = "Logos and notices before the opening. Applies at the next start.",
+  es = "Logos y avisos antes del opening. Se aplica en el próximo inicio.",
+  fr = "Logos et avertissements avant l'opening. Au prochain lancement.",
+  de = "Logos und Hinweise vor dem Opening. Ab dem nächsten Start.",
+  it = "Loghi e avvisi prima della sigla. Vale dal prossimo avvio.",
+  pt = "Logotipos e avisos antes da abertura. Aplica-se no próximo início.",
+  ja = "オープニング前のロゴと注意画面。次回の起動から反映されます。",
+  zh_hans = "开：显示片头动画前的标志和提示画面。关：跳过。下次启动时生效。",
+  zh_hant = "開：顯示片頭動畫前的標誌和提示畫面。關：跳過。下次啟動時生效。",
+}
 default = 0
 restart = true
 # child of "Custom style"; when that is off the row reads its off_value and the retail boot sequence plays
@@ -8827,17 +9189,18 @@ owner = "mods_menu"
 [[add]]
 id = "game_settings"
 category_key = "mod_options.category_advanced"
-kind = "toggle"
 label = "game_settings"
-help.en = "Off: camera, match rules, CPU vs CPU, voices and menus as in the game. Choices kept."
-help.es = "Desactivado: cámara, reglas, CPU vs CPU, voces y menús como en el juego. Se guarda todo."
-help.fr = "Désactivé : caméra, règles, CPU contre CPU, voix et menus du jeu. Choix conservés."
-help.de = "Aus: Kamera, Regeln, CPU gegen CPU, Stimmen und Menüs wie im Spiel. Werte bleiben."
-help.it = "Disattivato: telecamera, regole, CPU contro CPU, voci e menu come nel gioco. Scelte salvate."
-help.pt = "Desativado: câmera, regras, CPU contra CPU, vozes e menus como no jogo. Escolhas salvas."
-help.ja = "オフ：カメラ・ルール・CPU対CPU・ボイス・メニューがゲーム本来に。設定は保持。"
-help.zh_hans = "关闭：镜头、规则、电脑对战、语音和菜单恢复原版。设置会保留。"
-help.zh_hant = "關閉：鏡頭、規則、電腦對戰、語音和選單恢復原版。設定會保留。"
+help = {
+  en = "Off: camera, match rules, CPU vs CPU, voices and menus as in the game. Choices kept.",
+  es = "Desactivado: cámara, reglas, CPU vs CPU, voces y menús como en el juego. Se guarda todo.",
+  fr = "Désactivé : caméra, règles, CPU contre CPU, voix et menus du jeu. Choix conservés.",
+  de = "Aus: Kamera, Regeln, CPU gegen CPU, Stimmen und Menüs wie im Spiel. Werte bleiben.",
+  it = "Disattivato: telecamera, regole, CPU contro CPU, voci e menu come nel gioco. Scelte salvate.",
+  pt = "Desativado: câmera, regras, CPU contra CPU, vozes e menus como no jogo. Escolhas salvas.",
+  ja = "オフ：カメラ・ルール・CPU対CPU・ボイス・メニューがゲーム本来に。設定は保持。",
+  zh_hans = "关闭：镜头、规则、电脑对战、语音和菜单恢复原版。设置会保留。",
+  zh_hant = "關閉：鏡頭、規則、電腦對戰、語音和選單恢復原版。設定會保留。",
+}
 default = 1
 group = true
 order = 100
@@ -8848,17 +9211,18 @@ owner = "mod_options"
 id = "pc_pacing"
 category_key = "mod_options.category_interface"
 visual = true
-kind = "list"
 label = "pc_pacing"
-help.en = "Fades and waits: none, shorter or original. Online/LAN: original."
-help.es = "Fundidos de menú: ninguno, cortos u originales. En red: originales."
-help.fr = "Fondus de menu : aucun, courts ou d'origine. En réseau : d'origine."
-help.de = "Blenden und Wartezeiten: keine, kürzer, original. Im Netz: original."
-help.it = "Dissolvenze e attese: nessuna, brevi o originali. In rete: originali."
-help.pt = "Transições: nenhuma, curtas ou originais. Em rede: as originais."
-help.ja = "メニューのフェードと待ち時間：なし・短縮・本来。通信時は常に本来。"
-help.zh_hans = "菜单淡入淡出和等待：无、缩短或原版。联机时始终为原版。"
-help.zh_hant = "選單淡入淡出和等待：無、縮短或原版。連線時始終為原版。"
+help = {
+  en = "Fades and waits: none, shorter or original. Online/LAN: original.",
+  es = "Fundidos de menú: ninguno, cortos u originales. En red: originales.",
+  fr = "Fondus de menu : aucun, courts ou d'origine. En réseau : d'origine.",
+  de = "Blenden und Wartezeiten: keine, kürzer, original. Im Netz: original.",
+  it = "Dissolvenze e attese: nessuna, brevi o originali. In rete: originali.",
+  pt = "Transições: nenhuma, curtas ou originais. Em rede: as originais.",
+  ja = "メニューのフェードと待ち時間：なし・短縮・本来。通信時は常に本来。",
+  zh_hans = "菜单淡入淡出和等待：无、缩短或原版。联机时始终为原版。",
+  zh_hant = "選單淡入淡出和等待：無、縮短或原版。連線時始終為原版。",
+}
 values = [
     { value = 0, name = "pc_pacing_retail", text = "Original" },
     { value = 1, name = "pc_pacing_pc", text = "PC" },
@@ -8891,17 +9255,18 @@ add = [
 id = "upscaler_quality"
 category_key = "mod_options.category_graphics"
 owner = "mod_options"
-kind = "list"
 label = "upscaler_quality"
-help.en = "Lower: the 3D scene renders smaller and runs faster."
-help.es = "Más bajo: la escena 3D se dibuja más pequeña y va más rápida."
-help.fr = "Plus bas : la scène 3D est rendue plus petite et plus vite."
-help.de = "Niedriger: Die 3D-Szene wird kleiner und schneller gerendert."
-help.it = "Più basso: la scena 3D è resa più piccola e più veloce."
-help.pt = "Mais baixo: a cena 3D é desenhada menor e mais rápida."
-help.ja = "低いほど3Dシーンを小さく描画し、動作が速くなります。"
-help.zh_hans = "越低，3D场景渲染越小，运行越快。"
-help.zh_hant = "越低，3D場景渲染越小，執行越快。"
+help = {
+  en = "Lower: the 3D scene renders smaller and runs faster.",
+  es = "Más bajo: la escena 3D se dibuja más pequeña y va más rápida.",
+  fr = "Plus bas : la scène 3D est rendue plus petite et plus vite.",
+  de = "Niedriger: Die 3D-Szene wird kleiner und schneller gerendert.",
+  it = "Più basso: la scena 3D è resa più piccola e più veloce.",
+  pt = "Mais baixo: a cena 3D é desenhada menor e mais rápida.",
+  ja = "低いほど3Dシーンを小さく描画し、動作が速くなります。",
+  zh_hans = "越低，3D场景渲染越小，运行越快。",
+  zh_hant = "越低，3D場景渲染越小，執行越快。",
+}
 values = [
     { value = 1, name = "upscaler_quality_quality", text = "Quality" },
     { value = 2, name = "upscaler_quality_balanced", text = "Balanced" },
@@ -8922,17 +9287,18 @@ enabled_if = ["mod_options.upscaler_fsr3", "mod_options.upscaler_dlss"]
 id = "upscaler_sharpening"
 category_key = "mod_options.category_graphics"
 owner = "mod_options"
-kind = "number"
 label = "upscaler_sharpness"
-help.en = "Sharpening after the upscale or the TAA / FXAA. 0: none."
-help.es = "Nitidez añadida tras el escalado o el TAA / FXAA. 0: ninguna."
-help.fr = "Netteté ajoutée après la mise à l'échelle ou le TAA / FXAA. 0 : aucune."
-help.de = "Nachschärfen nach der Hochskalierung oder dem TAA / FXAA. 0: keines."
-help.it = "Nitidezza aggiunta dopo l'upscaling o il TAA / FXAA. 0: nessuna."
-help.pt = "Nitidez acrescentada após o escalonamento ou o TAA / FXAA. 0: nenhuma."
-help.ja = "アップスケールまたはTAA / FXAA後のシャープ処理。0：なし。"
-help.zh_hans = "放大或TAA / FXAA后的锐化。0：无。"
-help.zh_hant = "放大或TAA / FXAA後的銳化。0：無。"
+help = {
+  en = "Sharpening after the upscale or the TAA / FXAA. 0: none.",
+  es = "Nitidez añadida tras el escalado o el TAA / FXAA. 0: ninguna.",
+  fr = "Netteté ajoutée après la mise à l'échelle ou le TAA / FXAA. 0 : aucune.",
+  de = "Nachschärfen nach der Hochskalierung oder dem TAA / FXAA. 0: keines.",
+  it = "Nitidezza aggiunta dopo l'upscaling o il TAA / FXAA. 0: nessuna.",
+  pt = "Nitidez acrescentada após o escalonamento ou o TAA / FXAA. 0: nenhuma.",
+  ja = "アップスケールまたはTAA / FXAA後のシャープ処理。0：なし。",
+  zh_hans = "放大或TAA / FXAA后的锐化。0：无。",
+  zh_hant = "放大或TAA / FXAA後的銳化。0：無。",
+}
 min = 0.0
 max = 1.0
 step = 0.1
@@ -8948,17 +9314,18 @@ enabled_if = ["mod_options.upscaler_fsr3", "mod_options.upscaler_dlss", "retail.
 id = "custom_style"
 category_key = "mod_options.category_advanced"
 visual = true
-kind = "toggle"
 label = "custom_style"
-help.en = "Off: graphics, opening, music, theme and boot as in the game. Choices kept."
-help.es = "Desactivado: gráficos, opening, música, tema e inicio como en el juego. Se guarda todo."
-help.fr = "Désactivé : graphismes, générique, musique, thème et démarrage du jeu. Gardé."
-help.de = "Aus: Grafik, Opening, Musik, Design und Start wie im Spiel. Werte bleiben."
-help.it = "Disattivato: grafica, sigla, musica, tema e avvio come nel gioco. Scelte salvate."
-help.pt = "Desativado: gráficos, abertura, música, tema e início como no jogo. Salvo."
-help.ja = "オフ：グラフィック・OP・BGM・テーマ・起動がゲーム本来に。設定は保持。"
-help.zh_hans = "关闭：图形、片头、音乐、主题和启动恢复原版。设置会保留。"
-help.zh_hant = "關閉：圖形、片頭、音樂、主題和啟動恢復原版。設定會保留。"
+help = {
+  en = "Off: graphics, opening, music, theme and boot as in the game. Choices kept.",
+  es = "Desactivado: gráficos, opening, música, tema e inicio como en el juego. Se guarda todo.",
+  fr = "Désactivé : graphismes, générique, musique, thème et démarrage du jeu. Gardé.",
+  de = "Aus: Grafik, Opening, Musik, Design und Start wie im Spiel. Werte bleiben.",
+  it = "Disattivato: grafica, sigla, musica, tema e avvio come nel gioco. Scelte salvate.",
+  pt = "Desativado: gráficos, abertura, música, tema e início como no jogo. Salvo.",
+  ja = "オフ：グラフィック・OP・BGM・テーマ・起動がゲーム本来に。設定は保持。",
+  zh_hans = "关闭：图形、片头、音乐、主题和启动恢复原版。设置会保留。",
+  zh_hant = "關閉：圖形、片頭、音樂、主題和啟動恢復原版。設定會保留。",
+}
 default = 1
 group = true
 order = 120
@@ -8968,19 +9335,20 @@ owner = "mod_options"
 id = "opening"
 category_key = "mod_options.category_interface"
 visual = true
-kind = "list"
 hook = "title_opening"
 parent = "mod_options.custom_style"
 label = "opening_custom"  # text key (a one-word string is a literal text)
-help.en = "Choose the title opening. Mods can add more."
-help.es = "Elige el opening del título. Los mods pueden añadir más."
-help.fr = "Choisissez le générique du titre. Les mods peuvent en ajouter."
-help.de = "Wähle das Opening des Titels. Mods können weitere hinzufügen."
-help.it = "Scegli la sigla del titolo. Le mod possono aggiungerne altre."
-help.pt = "Escolha a abertura do título. Os mods podem adicionar mais."
-help.ja = "タイトルのオープニングを選びます。MODで追加できます。"
-help.zh_hans = "选择标题画面的片头。模组可以添加更多。"
-help.zh_hant = "選擇標題畫面的片頭。模組可以新增更多。"
+help = {
+  en = "Choose the title opening. Mods can add more.",
+  es = "Elige el opening del título. Los mods pueden añadir más.",
+  fr = "Choisissez le générique du titre. Les mods peuvent en ajouter.",
+  de = "Wähle das Opening des Titels. Mods können weitere hinzufügen.",
+  it = "Scegli la sigla del titolo. Le mod possono aggiungerne altre.",
+  pt = "Escolha a abertura do título. Os mods podem adicionar mais.",
+  ja = "タイトルのオープニングを選びます。MODで追加できます。",
+  zh_hans = "选择标题画面的片头。模组可以添加更多。",
+  zh_hant = "選擇標題畫面的片頭。模組可以新增更多。",
+}
 values = [
     { value = 0, name = "opening_retail", text = "Original" },
 ]
@@ -8995,17 +9363,18 @@ owner = "mod_options"
 id = "title_background"
 category_key = "mod_options.category_interface"
 visual = true
-kind = "list"
 label = "title_background"
-help.en = "Title and save slot background; mods can add more. Next start."
-help.es = "Fondo del título y las ranuras; los mods añaden más. Al reiniciar."
-help.fr = "Fond du titre et des sauvegardes (+ mods). Au redémarrage."
-help.de = "Titel- und Spielstand-Hintergrund; Mods ergänzen. Ab Neustart."
-help.it = "Sfondo del titolo e degli slot; le mod ne aggiungono. Al riavvio."
-help.pt = "Fundo do título e dos slots; mods adicionam mais. Ao reiniciar."
-help.ja = "タイトルとセーブスロットの背景。MODで追加可。次回起動から反映。"
-help.zh_hans = "标题画面和存档栏位的背景。模组可添加。下次启动生效。"
-help.zh_hant = "標題畫面和存檔欄位的背景。模組可新增。下次啟動生效。"
+help = {
+  en = "Title and save slot background; mods can add more. Next start.",
+  es = "Fondo del título y las ranuras; los mods añaden más. Al reiniciar.",
+  fr = "Fond du titre et des sauvegardes (+ mods). Au redémarrage.",
+  de = "Titel- und Spielstand-Hintergrund; Mods ergänzen. Ab Neustart.",
+  it = "Sfondo del titolo e degli slot; le mod ne aggiungono. Al riavvio.",
+  pt = "Fundo do título e dos slots; mods adicionam mais. Ao reiniciar.",
+  ja = "タイトルとセーブスロットの背景。MODで追加可。次回起動から反映。",
+  zh_hans = "标题画面和存档栏位的背景。模组可添加。下次启动生效。",
+  zh_hant = "標題畫面和存檔欄位的背景。模組可新增。下次啟動生效。",
+}
 values = [
     { value = 0, name = "title_background_default", text = "Original" },
 ]
@@ -9022,20 +9391,21 @@ category_key = "mod_options.category_audio"
 visual = true
 # Values: "None" plus the installed voice packs, published by the sound type (value = 1 + the pack's index); the
 # choice lives in the type's voice.json (a code), read and written by its commands.
-kind = "list"
 storage = "command"
 get = "CMND_VRFW_SOUND_VOICE_GET"
 set = "CMND_VRFW_SOUND_VOICE_SET"
 label = "voice_pack"
-help.en = "Voice pack from your mods; undubbed lines keep the original voice."
-help.es = "Pack de voces de tus mods; lo no doblado conserva la voz original."
-help.fr = "Pack de voix des mods ; le reste garde la voix d'origine."
-help.de = "Sprachpaket aus Mods; der Rest behält die Originalstimme."
-help.it = "Pacchetto voci dalle mod; il resto mantiene la voce originale."
-help.pt = "Pacote de vozes dos mods; o resto mantém a voz original."
-help.ja = "MODのボイスパック。未収録のセリフは元のボイスのままです。"
-help.zh_hans = "模组的语音包。未配音的台词保持原语音。"
-help.zh_hant = "模組的語音包。未配音的台詞保持原語音。"
+help = {
+  en = "Voice pack from your mods; undubbed lines keep the original voice.",
+  es = "Pack de voces de tus mods; lo no doblado conserva la voz original.",
+  fr = "Pack de voix des mods ; le reste garde la voix d'origine.",
+  de = "Sprachpaket aus Mods; der Rest behält die Originalstimme.",
+  it = "Pacchetto voci dalle mod; il resto mantiene la voce originale.",
+  pt = "Pacote de vozes dos mods; o resto mantém a voz original.",
+  ja = "MODのボイスパック。未収録のセリフは元のボイスのままです。",
+  zh_hans = "模组的语音包。未配音的台词保持原语音。",
+  zh_hant = "模組的語音包。未配音的台詞保持原語音。",
+}
 values = [
     { value = 0, name = "voice_pack_none", text = "None" },
 ]
@@ -9055,18 +9425,19 @@ owner = "audio_engine"
 id = "menu_music"
 category_key = "mod_options.category_interface"
 visual = true
-kind = "list"
 hook = "menu_music"
 label = "menu_music"
-help.en = "Music of the menus. Mods can add more themes."
-help.es = "Música de los menús. Los mods pueden añadir más temas."
-help.fr = "Musique des menus. Les mods peuvent ajouter d'autres thèmes."
-help.de = "Musik der Menüs. Mods können weitere Themen hinzufügen."
-help.it = "Musica dei menu. Le mod possono aggiungere altri temi."
-help.pt = "Música dos menus. Os mods podem adicionar mais temas."
-help.ja = "メニューのBGM。MODで曲を追加できます。"
-help.zh_hans = "菜单的音乐。模组可以添加更多曲目。"
-help.zh_hant = "選單的音樂。模組可以新增更多曲目。"
+help = {
+  en = "Music of the menus. Mods can add more themes.",
+  es = "Música de los menús. Los mods pueden añadir más temas.",
+  fr = "Musique des menus. Les mods peuvent ajouter d'autres thèmes.",
+  de = "Musik der Menüs. Mods können weitere Themen hinzufügen.",
+  it = "Musica dei menu. Le mod possono aggiungere altri temi.",
+  pt = "Música dos menus. Os mods podem adicionar mais temas.",
+  ja = "メニューのBGM。MODで曲を追加できます。",
+  zh_hans = "菜单的音乐。模组可以添加更多曲目。",
+  zh_hant = "選單的音樂。模組可以新增更多曲目。",
+}
 values = [
     { value = 0, name = "menu_music_retail", text = "Original" },
 ]
@@ -9081,17 +9452,18 @@ owner = "audio_engine"
 id = "show_banners"  # row key telop_engine.show_banners
 category_key = "mod_options.category_banners"
 visual = true
-kind = "toggle"
 label = "show_banners"  # text key
-help.en = "Move, keshin and aura banners. Level badges always show."
-help.es = "Rótulos de técnicas, keshin y auras. El nivel se muestra siempre."
-help.fr = "Bannières de technique, keshin et aura. Le niveau reste affiché."
-help.de = "Banner für Techniken, Keshin und Auren. Die Stufe bleibt immer."
-help.it = "Titoli di tecniche, keshin e aure. Il livello resta sempre."
-help.pt = "Letreiros de técnicas, Keshin e auras. O nível aparece sempre."
-help.ja = "必殺技・化身・オーラのテロップ。レベル表示は常に残ります。"
-help.zh_hans = "开：显示必杀技、化身和气场字幕。关：全部隐藏。等级标志始终保留。"
-help.zh_hant = "開：顯示必殺技、化身和氣場字幕。關：全部隱藏。等級標誌始終保留。"
+help = {
+  en = "Move, keshin and aura banners. Level badges always show.",
+  es = "Rótulos de técnicas, keshin y auras. El nivel se muestra siempre.",
+  fr = "Bannières de technique, keshin et aura. Le niveau reste affiché.",
+  de = "Banner für Techniken, Keshin und Auren. Die Stufe bleibt immer.",
+  it = "Titoli di tecniche, keshin e aure. Il livello resta sempre.",
+  pt = "Letreiros de técnicas, Keshin e auras. O nível aparece sempre.",
+  ja = "必殺技・化身・オーラのテロップ。レベル表示は常に残ります。",
+  zh_hans = "开：显示必杀技、化身和气场字幕。关：全部隐藏。等级标志始终保留。",
+  zh_hant = "開：顯示必殺技、化身和氣場字幕。關：全部隱藏。等級標誌始終保留。",
+}
 default = 1
 order = 110
 owner = "telop_engine"
@@ -9101,17 +9473,18 @@ owner = "telop_engine"
 id = "aura_banners"  # row key telop_engine.aura_banners
 category_key = "mod_options.category_banners"
 visual = true
-kind = "toggle"
 label = "aura_banners"
-help.en = "Miximax, armour, kizuna and power-up banners."
-help.es = "Rótulos de miximax, armadura, kizuna y potenciación."
-help.fr = "Bannières miximax, armure, kizuna et renforcement."
-help.de = "Banner für Miximax, Rüstung, Kizuna und Power-ups."
-help.it = "Titoli di miximax, armatura, kizuna e potenziamento."
-help.pt = "Letreiros de Miximax, armadura, Vínculo e reforço."
-help.ja = "ミキシマックス・アームド・キズナ・パワーアップのテロップ。"
-help.zh_hans = "开：显示极限合体、化身武装、友情和强化的字幕。关：隐藏。"
-help.zh_hant = "開：顯示極限合體、化身武裝、閃緣和強化的字幕。關：隱藏。"
+help = {
+  en = "Miximax, armour, kizuna and power-up banners.",
+  es = "Rótulos de miximax, armadura, kizuna y potenciación.",
+  fr = "Bannières miximax, armure, kizuna et renforcement.",
+  de = "Banner für Miximax, Rüstung, Kizuna und Power-ups.",
+  it = "Titoli di miximax, armatura, kizuna e potenziamento.",
+  pt = "Letreiros de Miximax, armadura, Vínculo e reforço.",
+  ja = "ミキシマックス・アームド・キズナ・パワーアップのテロップ。",
+  zh_hans = "开：显示极限合体、化身武装、友情和强化的字幕。关：隐藏。",
+  zh_hant = "開：顯示極限合體、化身武裝、閃緣和強化的字幕。關：隱藏。",
+}
 default = 1
 parent = "telop_engine.show_banners"
 order = 111
@@ -9122,17 +9495,18 @@ owner = "telop_engine"
 id = "technique_banners"  # row key telop_engine.technique_banners
 category_key = "mod_options.category_banners"
 visual = true
-kind = "toggle"
 label = "technique_banners"
-help.en = "Move name banners. Off: hidden; the move plays the same."
-help.es = "Nombre de la supertécnica. Si se quita, la técnica no cambia."
-help.fr = "Nom des techniques. Désactivé : masqué, technique inchangée."
-help.de = "Namensbanner der Techniken. Aus: Die Technik läuft gleich ab."
-help.it = "Nome delle tecniche speciali. Disattivato: nascosto, tecnica uguale."
-help.pt = "Nome das Técnicas Especiais. Desativado: oculto; a técnica é igual."
-help.ja = "必殺技名のテロップ。オフでも必殺技はそのままです。"
-help.zh_hans = "开：显示必杀技名称字幕。关：隐藏；必杀技照常演出。"
-help.zh_hant = "開：顯示必殺技名稱字幕。關：隱藏；必殺技照常演出。"
+help = {
+  en = "Move name banners. Off: hidden; the move plays the same.",
+  es = "Nombre de la supertécnica. Si se quita, la técnica no cambia.",
+  fr = "Nom des techniques. Désactivé : masqué, technique inchangée.",
+  de = "Namensbanner der Techniken. Aus: Die Technik läuft gleich ab.",
+  it = "Nome delle tecniche speciali. Disattivato: nascosto, tecnica uguale.",
+  pt = "Nome das Técnicas Especiais. Desativado: oculto; a técnica é igual.",
+  ja = "必殺技名のテロップ。オフでも必殺技はそのままです。",
+  zh_hans = "开：显示必杀技名称字幕。关：隐藏；必杀技照常演出。",
+  zh_hant = "開：顯示必殺技名稱字幕。關：隱藏；必殺技照常演出。",
+}
 default = 1
 parent = "telop_engine.show_banners"
 order = 112
@@ -9142,17 +9516,18 @@ owner = "telop_engine"
 id = "custom_banners"  # row key telop_engine.custom_banners
 category_key = "mod_options.category_banners"
 visual = true
-kind = "list"
 label = "custom_banners"  # text key
-help.en = "Move banners from mods, in the game's or a chosen language."
-help.es = "Rótulos de supertécnica de los mods, en el idioma del juego u otro."
-help.fr = "Bannières des mods, dans la langue du jeu ou celle choisie."
-help.de = "Technik-Banner aus Mods, in Spiel- oder gewählter Sprache."
-help.it = "Banner delle mod, nella lingua del gioco o in quella scelta."
-help.pt = "Faixas dos mods, no idioma do jogo ou no idioma escolhido."
-help.ja = "MODの必殺技テロップを、ゲームの言語か選んだ言語で表示します。"
-help.zh_hans = "以游戏语言或所选语言显示模组的必杀技横幅。"
-help.zh_hant = "以遊戲語言或所選語言顯示模組的必殺技橫幅。"
+help = {
+  en = "Move banners from mods, in the game's or a chosen language.",
+  es = "Rótulos de supertécnica de los mods, en el idioma del juego u otro.",
+  fr = "Bannières des mods, dans la langue du jeu ou celle choisie.",
+  de = "Technik-Banner aus Mods, in Spiel- oder gewählter Sprache.",
+  it = "Banner delle mod, nella lingua del gioco o in quella scelta.",
+  pt = "Faixas dos mods, no idioma do jogo ou no idioma escolhido.",
+  ja = "MODの必殺技テロップを、ゲームの言語か選んだ言語で表示します。",
+  zh_hans = "以游戏语言或所选语言显示模组的必杀技横幅。",
+  zh_hant = "以遊戲語言或所選語言顯示模組的必殺技橫幅。",
+}
 values = [
     { value = 0, name = "custom_banners_off", text = "Off" },
     { value = 1, name = "custom_banners_game", text = "Game language" },
@@ -9170,17 +9545,18 @@ owner = "telop_engine"
 id = "level_badge_lang"  # row key telop_engine.level_badge_lang
 category_key = "mod_options.category_banners"
 visual = true
-kind = "list"
 label = "level_badge_lang"
-help.en = "Level badge language. «Same as banners» follows the banners."
-help.es = "Idioma del rótulo de nivel. «Igual que los rótulos» sigue su idioma."
-help.fr = "Langue du badge de niveau. «Comme les bannières» : la leur."
-help.de = "Sprache des Stufenabzeichens. «Wie die Banner»: deren Sprache."
-help.it = "Lingua del badge di livello. «Come i titoli» segue la loro lingua."
-help.pt = "Idioma do selo de nível. «Igual aos letreiros» segue o idioma deles."
-help.ja = "レベル表示の言語。「テロップと同じ」はテロップに合わせます。"
-help.zh_hans = "必杀技字幕后等级标识的语言。“与字幕相同”跟随字幕语言。"
-help.zh_hant = "必殺技字幕後等級標識的語言。「與字幕相同」跟隨字幕語言。"
+help = {
+  en = "Level badge language. «Same as banners» follows the banners.",
+  es = "Idioma del rótulo de nivel. «Igual que los rótulos» sigue su idioma.",
+  fr = "Langue du badge de niveau. «Comme les bannières» : la leur.",
+  de = "Sprache des Stufenabzeichens. «Wie die Banner»: deren Sprache.",
+  it = "Lingua del badge di livello. «Come i titoli» segue la loro lingua.",
+  pt = "Idioma do selo de nível. «Igual aos letreiros» segue o idioma deles.",
+  ja = "レベル表示の言語。「テロップと同じ」はテロップに合わせます。",
+  zh_hans = "必杀技字幕后等级标识的语言。“与字幕相同”跟随字幕语言。",
+  zh_hant = "必殺技字幕後等級標識的語言。「與字幕相同」跟隨字幕語言。",
+}
 values = [
     { value = 0, name = "level_badge_lang_same", text = "Same as banners" },
 ]
@@ -9196,17 +9572,18 @@ id = "cutin_speed_lines"
 category_key = "mod_options.category_camera"
 visual = true
 restart = true
-kind = "toggle"
 label = "cutin_speed_lines"
-help.en = "White speed lines from the screen edges in cut-ins. Off: none."
-help.es = "Líneas blancas desde los bordes en las escenas especiales. Desactivado: no salen."
-help.fr = "Lignes blanches depuis les bords dans les cinématiques. Désactivé : aucune."
-help.de = "Weiße Linien vom Bildrand in Zwischensequenzen. Aus: keine."
-help.it = "Linee bianche dai bordi nelle scene speciali. Disattivato: nessuna."
-help.pt = "Linhas brancas das bordas nas cenas especiais. Desativado: nenhuma."
-help.ja = "カットインで画面の端から伸びる白い集中線。オフで表示しません。"
-help.zh_hans = "开：特写镜头中显示从画面边缘射出的白色集中线。关：隐藏。"
-help.zh_hant = "開：特寫鏡頭中顯示從畫面邊緣射出的白色集中線。關：隱藏。"
+help = {
+  en = "White speed lines from the screen edges in cut-ins. Off: none.",
+  es = "Líneas blancas desde los bordes en las escenas especiales. Desactivado: no salen.",
+  fr = "Lignes blanches depuis les bords dans les cinématiques. Désactivé : aucune.",
+  de = "Weiße Linien vom Bildrand in Zwischensequenzen. Aus: keine.",
+  it = "Linee bianche dai bordi nelle scene speciali. Disattivato: nessuna.",
+  pt = "Linhas brancas das bordas nas cenas especiais. Desativado: nenhuma.",
+  ja = "カットインで画面の端から伸びる白い集中線。オフで表示しません。",
+  zh_hans = "开：特写镜头中显示从画面边缘射出的白色集中线。关：隐藏。",
+  zh_hant = "開：特寫鏡頭中顯示從畫面邊緣射出的白色集中線。關：隱藏。",
+}
 default = 1
 order = 114
 owner = "mod_options"
@@ -9218,17 +9595,18 @@ owner = "mod_options"
 id = "write_watch"
 category_key = "mod_options.category_advanced"
 restart = false
-kind = "toggle"
 label = "write_watch"
-help.en = "For bug reports: watches save data the game could crash on and writes what it sees to the log. Applies from the next save load."
-help.es = "Para informes de errores: vigila datos del guardado que pueden cerrar el juego y anota lo que ve en el log. Se aplica desde la próxima carga de partida."
-help.fr = "Pour les rapports de bug : surveille des données de sauvegarde qui peuvent fermer le jeu et note ce qu'il voit dans le journal. Dès le prochain chargement."
-help.de = "Für Fehlerberichte: überwacht Speicherdaten, an denen das Spiel abstürzen kann, und schreibt es ins Log. Ab dem nächsten Laden."
-help.it = "Per le segnalazioni di errori: controlla dati del salvataggio che possono chiudere il gioco e annota ciò che vede nel log. Vale dal prossimo caricamento."
-help.pt = "Para relatórios de erros: vigia dados do jogo salvo que podem fechar o jogo e anota o que vê no registro. Aplica-se a partir do próximo carregamento."
-help.ja = "不具合報告用：ゲームが落ちる原因になり得るセーブデータを監視し、ログに記録します。次回のデータ読み込みから反映されます。"
-help.zh_hans = "用于错误报告：监视可能导致游戏崩溃的存档数据，并写入日志。下次读取存档时生效。"
-help.zh_hant = "用於錯誤回報：監視可能導致遊戲當機的存檔資料，並寫入日誌。下次讀取存檔時生效。"
+help = {
+  en = "For bug reports: watches save data the game could crash on and writes what it sees to the log. Applies from the next save load.",
+  es = "Para informes de errores: vigila datos del guardado que pueden cerrar el juego y anota lo que ve en el log. Se aplica desde la próxima carga de partida.",
+  fr = "Pour les rapports de bug : surveille des données de sauvegarde qui peuvent fermer le jeu et note ce qu'il voit dans le journal. Dès le prochain chargement.",
+  de = "Für Fehlerberichte: überwacht Speicherdaten, an denen das Spiel abstürzen kann, und schreibt es ins Log. Ab dem nächsten Laden.",
+  it = "Per le segnalazioni di errori: controlla dati del salvataggio che possono chiudere il gioco e annota ciò che vede nel log. Vale dal prossimo caricamento.",
+  pt = "Para relatórios de erros: vigia dados do jogo salvo que podem fechar o jogo e anota o que vê no registro. Aplica-se a partir do próximo carregamento.",
+  ja = "不具合報告用：ゲームが落ちる原因になり得るセーブデータを監視し、ログに記録します。次回のデータ読み込みから反映されます。",
+  zh_hans = "用于错误报告：监视可能导致游戏崩溃的存档数据，并写入日志。下次读取存档时生效。",
+  zh_hant = "用於錯誤回報：監視可能導致遊戲當機的存檔資料，並寫入日誌。下次讀取存檔時生效。",
+}
 default = 1
 order = 130
 owner = "mod_options"
@@ -9239,17 +9617,18 @@ owner = "mod_options"
 id = "ui_theme"  # row key theme_engine.ui_theme
 category_key = "mod_options.category_interface"
 visual = true
-kind = "list"
 label = "ui_theme"  # text key
-help.en = "Dark: dark menus, the first time ready after a few minutes. Back to Light: at the next start."
-help.es = "Oscuro: menús oscuros; la primera vez tardan unos minutos. Volver a Claro: al reiniciar."
-help.fr = "Sombre : menus sombres, prêts en quelques minutes la 1re fois. Retour à Clair : au redémarrage."
-help.de = "Dunkel: dunkle Menüs, beim ersten Mal nach einigen Minuten. Zurück zu Hell: beim Neustart."
-help.it = "Scuro: menu scuri, la prima volta pronti in pochi minuti. Tornare a Chiaro: al riavvio."
-help.pt = "Escuro: menus escuros; da primeira vez demoram alguns minutos. Voltar a Claro: ao reiniciar."
-help.ja = "ダーク：暗いメニュー。初回は数分で準備完了。ライトに戻すのは次回起動時。"
-help.zh_hans = "深色：深色菜单，首次需几分钟准备。改回浅色：重启后生效。"
-help.zh_hant = "深色：深色選單，首次需幾分鐘準備。改回淺色：重啟後生效。"
+help = {
+  en = "Dark: dark menus, the first time ready after a few minutes. Back to Light: at the next start.",
+  es = "Oscuro: menús oscuros; la primera vez tardan unos minutos. Volver a Claro: al reiniciar.",
+  fr = "Sombre : menus sombres, prêts en quelques minutes la 1re fois. Retour à Clair : au redémarrage.",
+  de = "Dunkel: dunkle Menüs, beim ersten Mal nach einigen Minuten. Zurück zu Hell: beim Neustart.",
+  it = "Scuro: menu scuri, la prima volta pronti in pochi minuti. Tornare a Chiaro: al riavvio.",
+  pt = "Escuro: menus escuros; da primeira vez demoram alguns minutos. Voltar a Claro: ao reiniciar.",
+  ja = "ダーク：暗いメニュー。初回は数分で準備完了。ライトに戻すのは次回起動時。",
+  zh_hans = "深色：深色菜单，首次需几分钟准备。改回浅色：重启后生效。",
+  zh_hant = "深色：深色選單，首次需幾分鐘準備。改回淺色：重啟後生效。",
+}
 values = [
     { value = 0, name = "ui_theme_light", text = "Claro" },
 ]
@@ -9267,15 +9646,17 @@ category_key = "mod_options.category_interface"
 visual = true
 kind = "colour"
 label = "ui_accent"  # text key
-help.en = "Contrast colour of the dark menus (presets, sliders or a #RRGGBB code). Applies when the dark menus are made again."
-help.es = "Color de contraste de los menús oscuros (predefinidos, barras o código #RRGGBB). Se aplica al rehacer los menús oscuros."
-help.fr = "Couleur de contraste des menus sombres (préréglages, curseurs ou code #RRGGBB). S'applique quand ils sont refaits."
-help.de = "Kontrastfarbe der dunklen Menüs (Vorgaben, Regler oder Code #RRGGBB). Gilt, sobald sie neu erstellt sind."
-help.it = "Colore di contrasto dei menu scuri (predefiniti, barre o codice #RRGGBB). Vale quando vengono rifatti."
-help.pt = "Cor de contraste dos menus escuros (predefinidas, barras ou código #RRGGBB). Aplica-se ao refazê-los."
-help.ja = "ダークメニューのコントラストカラー（プリセット、スライダー、#RRGGBB）。ダークメニューの作り直し後に反映。"
-help.zh_hans = "深色菜单的对比色（预设、滑块或 #RRGGBB 代码）。深色菜单重新生成后生效。"
-help.zh_hant = "深色選單的對比色（預設、滑桿或 #RRGGBB 代碼）。深色選單重新生成後生效。"
+help = {
+  en = "Contrast colour of the dark menus (presets, sliders or a #RRGGBB code). Applies when the dark menus are made again.",
+  es = "Color de contraste de los menús oscuros (predefinidos, barras o código #RRGGBB). Se aplica al rehacer los menús oscuros.",
+  fr = "Couleur de contraste des menus sombres (préréglages, curseurs ou code #RRGGBB). S'applique quand ils sont refaits.",
+  de = "Kontrastfarbe der dunklen Menüs (Vorgaben, Regler oder Code #RRGGBB). Gilt, sobald sie neu erstellt sind.",
+  it = "Colore di contrasto dei menu scuri (predefiniti, barre o codice #RRGGBB). Vale quando vengono rifatti.",
+  pt = "Cor de contraste dos menus escuros (predefinidas, barras ou código #RRGGBB). Aplica-se ao refazê-los.",
+  ja = "ダークメニューのコントラストカラー（プリセット、スライダー、#RRGGBB）。ダークメニューの作り直し後に反映。",
+  zh_hans = "深色菜单的对比色（预设、滑块或 #RRGGBB 代码）。深色菜单重新生成后生效。",
+  zh_hant = "深色選單的對比色（預設、滑桿或 #RRGGBB 代碼）。深色選單重新生成後生效。",
+}
 # Presets: blue, teal, amber (the three former accents), crimson, violet, green, orange, slate.
 values = ["#3B6EA8", "#2E8B84", "#B07F35", "#A83B4C", "#6E4FA8", "#3F8A4E", "#C0622E", "#5A6B80"]
 default = "#3B6EA8"

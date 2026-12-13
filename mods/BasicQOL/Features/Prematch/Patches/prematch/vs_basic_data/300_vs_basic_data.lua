@@ -7,7 +7,8 @@ if BasicQOL.vs_basic_data == nil then
   local V = {
     VIEW_PARAM = crc32("BasicQOL.vs_basic_data_view"),
     CARD_NAME = crc32("_text_chr01"),
-    BADGES = {crc32("_icon_base_l01"), 32585899, 1721769611, 4283246729, 378264806, 1910176454},
+    BADGES = {crc32("_icon_base_l01"), crc32("_icon_chr_type_dmy_l01"), crc32("_icon_chr_position_dmy_l01"),
+      crc32("_icon_base_s01"), crc32("_icon_chr_type_dmy_s01"), crc32("_icon_chr_position_dmy_s01")},
     NAME_KEYS = {preview = "BasicQOL.vs_preview", basic = "BasicQOL.vs_basic_data"},
     PILL = {LAYER = crc32("team00_16_nickname"), TEXT = crc32("_text_name01"), SIZE = crc32("size"), SCALE_GROUP = crc32("scl")},
     -- The pill text is fitted between these widths (as the game's UpdateNicknameButtonText fits it).

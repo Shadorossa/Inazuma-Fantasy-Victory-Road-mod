@@ -5,7 +5,6 @@ do
     LIST = 2188689660,         -- CMND_VRFW_FORM_LIST(hdl) -> n, form1..formN
     MODEL = 1264240712,
     CLEAR = 2038320023,
-    DUMP = 2177911233,
     SET_CHARA = VRFW.commands.SET_MODEL_CHARA,
     SET_MODEL = VRFW.commands.MODEL_SET,
     LAYER = 189137238,         -- team02_01_attach_formation_frame
@@ -395,7 +394,6 @@ do
           funcLuaMenuCommand(FV.POSE_UPD, FV.LAYER, 0, FV.POSE_UPD_ARG)
           Log("pose", FV.hdl, FV.current())
         end
-        VRFW.host.command(FV.DUMP, FV.hdl, FV.current())
       elseif FV.wait == 0 then
         Log("notready", FV.hdl, FV.current())
       end

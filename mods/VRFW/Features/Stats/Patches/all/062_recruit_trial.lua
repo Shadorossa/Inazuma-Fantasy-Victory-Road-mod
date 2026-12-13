@@ -1,4 +1,4 @@
--- lua_patch.scope: every (a cross-VM call target: the contact map calls "VRFW.recruit_trial" in its hub menu's VM)
+-- lua_patch.scope: menus (a cross-VM call target: the contact map calls "VRFW.recruit_trial" in its hub menu's VM)
 
 -- VRFW › recruit trial: the global "VRFW.recruit_trial" (one key with the dot in it) the contact map calls through the
 -- cross-menu call to start a recruit trial match (062_recruit.lua is the RECRUIT library, loaded on first use).

@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 # A team number shows a template number (1..999): the number primitives take 3 digits.
 # Digit slots: Tables/menu_graphic_number_config.toml. Drawn by Features/TeamTemplates/Patches/all/500_basicqol_template_numbers.lua.
@@ -8,8 +7,8 @@ schema = 2
 [[VRFW.MenuObjectSet]]
 object = "team01_05_team_dock_no"
 set = [
-    { parameter = "DispMaxValue", match = { 1 = 0x1865A3C1 }, values = { 2 = 999 } },
-    { parameter = "DispMaxValue", match = { 1 = 0x816CF27B }, values = { 2 = 999 } },
+    { parameter = "DispMaxValue", match = { 1 = "num_teamdock01" }, values = { 2 = 999 } },
+    { parameter = "DispMaxValue", match = { 1 = "num_teamdock02" }, values = { 2 = 999 } },
 ]
 
 # lineup screens: the number of the L1 / R1 guide (both formation frames)
@@ -24,8 +23,8 @@ set = [
 [[VRFW.MenuObjectSet]]
 object = "mainmenu90_31_doc_item"
 set = [
-    { parameter = "DispMaxValue", match = { 1 = 0xEE61E814 }, values = { 2 = 999 } },
-    { parameter = "DispMaxValue", match = { 1 = 0x7768B9AE }, values = { 2 = 999 } },
+    { parameter = "DispMaxValue", match = { 1 = "num_sdock01" }, values = { 2 = 999 } },
+    { parameter = "DispMaxValue", match = { 1 = "num_sdock02" }, values = { 2 = 999 } },
 ]
 
 # Three digits are wider than the retail two: each number is drawn smaller inside its retail place.

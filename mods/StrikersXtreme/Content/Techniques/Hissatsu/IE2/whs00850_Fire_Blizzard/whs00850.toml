@@ -1,0 +1,23 @@
+type = "VRFW.Hissatsu"
+# Fire Blizzard and its second copy whs00940: one flight.
+
+[[edit]]
+id = ["VR.Technique.Fire_Blizzard", "VR.Technique.Fire_Blizzard_Fire"]
+trajectory = { straight = false, points = [[0.0, 4.5]], goal_points = [[0.0, 2.0]] }
+
+[[edit]]
+id = "VR.Technique.Fire_Blizzard"
+
+# Fire Blizzard: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "fire_blizzard"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6085fb00/ev6085fb00.objbin"
+
+[[edit]]
+id = "VR.Technique.Fire_Blizzard_Fire"
+
+[edit.shot_aura]
+id = "fire_blizzard_fire"
+aura = "fire_blizzard"
+like = "VR.Effect.Technique_Shot_Fire"

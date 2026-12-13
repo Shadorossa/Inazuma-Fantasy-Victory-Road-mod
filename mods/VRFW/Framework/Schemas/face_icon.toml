@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declares [[VRFW.FaceIcon]] (type VRFW.FaceIcon, schema 1): face icon rules in a mod's content\face_icons\*.toml.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Character.FaceIcon"
 version = 1
-label = "Face icons"
-label_es = "Iconos de cara"
-doc = "Menu face icons drawn another way: the cards of these rarities or characters show the face only, without the kit bust."
-doc_es = "Iconos de cara de los menús dibujados de otra forma: las cartas de estas rarezas o personajes muestran solo la cara, sin el busto con la equipación."
+label = {
+  en = "Face icons",
+  es = "Iconos de cara",
+}
+doc = {
+  en = "Menu face icons drawn another way: the cards of these rarities or characters show the face only, without the kit bust.",
+  es = "Iconos de cara de los menús dibujados de otra forma: las cartas de estas rarezas o personajes muestran solo la cara, sin el busto con la equipación.",
+}
 
 [add.entry.FaceIcon]
 doc = "menu face icons drawn another way: the cards of these rarities / these characters lose the kit bust (face only)"
@@ -22,4 +25,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

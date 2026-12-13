@@ -1,15 +1,14 @@
 type = "VRFW.Passive"
-schema = 1
 # «Ataque duro y bloqueo duro ganados: tiempo en el suelo del rival +30 %», a «Juego sucio» archetype passive (its game
 # passive is the VRFW.Hissatsu embed below): a focus duel his team wins with a hard attack or a hard block leaves the
 # beaten player down the % its game row holds longer (game_value: the row's value is the one source). The game's loser
 # status lasts 3 s (focus_lose_left / right, docs/game/mechanics/group-duels.md of the research repo): +30 % = about
-# 0.9 s more, the mirror of the talent «Recobro» (× 0.7, options.toml [config.talents.recovery]). Once per duel however many carry it
+# 0.9 s more, the mirror of the talent «Recobro» (× 0.7). Once per duel however many carry it
 # (unique_group).
 # Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
-id = "rough_play_down_time"
+id = "Rough_Play_Down_Time"
 blocks = ["rough_play_down_time_hard_won"]
 carried_by = ["victoryroaddeluxe_rough_play_down_time"]
 game_value = true
@@ -17,7 +16,6 @@ unique_group = "rough_play_down_time"
 
 [[add.embed]]
 type = "VRFW.Passive.Block"
-schema = 1
 
 # the down time of the player his team beats in a hard attack or a hard block duel (match:knockdown, duel kinds
 # power_charge / power_block): + 1 % per point of the game passive's value
@@ -30,7 +28,6 @@ duels = ["power_charge", "power_block"]
 # its game passive (the game row: the value, the texts)
 [[add.embed]]
 type = "VRFW.Hissatsu"
-schema = 3
 language = "none"
 
 # Built like the game's ps10092 (category 10 = the «Juego sucio» passives, build icon 4, the hard attack buff icon 17),
@@ -97,7 +94,6 @@ zh_hant = "粗暴攻擊與粗暴阻擋獲勝：對手倒地時間<PASSIVE_COLOR>
 
 [[add.embed]]
 type = "VRFW.Passive.Config"
-schema = 1
 
 # offered in the passive lists next to the game's own archetype passives (docs/framework/passive-config.md)
 [[add.embed.VRFW.Passive.ConfigPassive]]

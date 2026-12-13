@@ -63,6 +63,7 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
     plate = nil,                                       -- { w, h } of the plate quad
     text_box = nil,                                    -- { w, h } of the name layer's text box
     cards = {},                                        -- card layer -> { large = {w, h}, small = {w, h} } (false: unknown)
+    unsized = {},                                      -- card layers logged once for a missing declared size
     sprites = { plain = {}, locked = {} },             -- digit count -> sprite crc
     rides = {},                                        -- card layer crc -> kind -> ride (below)
     ride_of = {},                                      -- ride layer crc -> ride
@@ -99,11 +100,10 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
   local function Shares()
     if B.shares == nil then
       local function read(key)
-        return Game(Cmd.VRFW_CONFIG_GET, B.MOD, B.CONFIG .. key)
+        return VRFW.host.config(B.MOD, B.CONFIG .. key)
       end
       local function number(key)
-        local v = read(key)
-        return type(v) == "number" and v or 0
+        return VRFW.host.config(B.MOD, B.CONFIG .. key, "number")
       end
       B.shares = { width = number("width_share"), past_right = number("past_right_share"),
         over_top = number("over_top_share"), lower = number("lower_share"), colour_key = read("colour_key"),
@@ -159,7 +159,17 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
       local w, h = VRFW.card_layout.card_size(layer, idx)
       local lx, ly = Pose(layer, idx, B.LARGE_TOUCH)
       local sx, sy = Pose(layer, idx, B.SMALL_TOUCH)
-      if type(w) ~= "number" or lx == nil or sx == nil or lx == 0 or ly == 0 then
+      if lx == nil or sx == nil or lx == 0 or ly == 0 then
+        return nil                      -- the card's touch boxes are not posed yet: asked again at the next fill
+      end
+      -- a card layout without a declared size gives no badge at all, logged once, never a badge of size 0
+      if type(w) ~= "number" or type(h) ~= "number" or w <= 0 or h <= 0 or sx == 0 or sy == 0 then
+        if not B.unsized[layer] then
+          B.unsized[layer] = true
+          B.log = B.log or VRFW.logger.new("BasicQOL.player_level_badge")
+          B.log("no badge on card layer " .. tostring(layer) .. ": its declared size is " .. tostring(w) .. " x "
+            .. tostring(h) .. " (VRFW.card_layout.card_size)")
+        end
         return nil
       end
       c = { large = { w = w, h = h }, small = { w = w * sx / lx, h = h * sy / ly } }

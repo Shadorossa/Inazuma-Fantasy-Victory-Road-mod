@@ -24,6 +24,16 @@ if BasicQOL.album_pages == nil and VRFW.player_pages ~= nil and type(VRFW.player
     keep_content = true,
   })
 
+  -- the plate's page ended opening, told to the album page (it shows the row from then on)
+  A.PAGE = VRFW.crc32("team11_01_personal_plate")
+  VRFW.host.wrap_once("OnOpenEndLayer", "BasicQOL.album_pages.up", function(previous, layer, ...)
+    local r = table.pack(previous(layer, ...))
+    if layer == A.PAGE and A.on() then
+      VRFW.host.command(A.CROSS_CALL, A.ALBUM, "BasicQOL.album_plate_up")
+    end
+    return table.unpack(r, 1, r.n)
+  end)
+
   -- whether a step lands on the first page, told to the album page
   VRFW.player_pages.on_step(function(nxt, o)
     if A.on() then

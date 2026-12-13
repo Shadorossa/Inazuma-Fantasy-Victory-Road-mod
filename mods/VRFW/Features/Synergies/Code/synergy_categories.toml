@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Synergy categories (docs/framework/synergy.md §10; logic scripts\synergy_categories.lua, gate in scripts\synergy.lua).
 # Written only when a mod declares [[VRFW.SynergyRules]] equip = "distinct_category" (apply = "script").
@@ -26,7 +25,7 @@ game = "Menu.SynergyIconDraw"
 kind = "function"
 apply = "script"
 arguments = ["ptr", "ptr"]
-post_when = { value = "[args[2] + 4]:u32", in_table = "SynergyCategories.Items" }
+post_when = { value = "[args[2] + SynergyIconRequest.Item]", in_table = "SynergyCategories.Items" }
 
 # SetLayerSprite(layer, sheet, sprite, texture slot, 0, 1): the plates are drawn with it (a mod's sprites reach their
 # atlas through its VRFW.Game.SpriteRedirect).

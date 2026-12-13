@@ -1,6 +1,5 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Character.Archetype type, schema 1 (content\archetypes\**\*.toml; docs/framework/archetype.md): [[VRFW.Archetype]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
@@ -27,4 +26,3 @@ charge = { type = "records", fields = { on = { type = "string", doc = "shot_on_t
 type = "name"
 required = true
 doc = "key <mod>.siege (a-z 0-9 _)"
-v1_key = "name"

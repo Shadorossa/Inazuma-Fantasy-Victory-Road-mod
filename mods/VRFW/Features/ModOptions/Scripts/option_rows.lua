@@ -1,3 +1,4 @@
+-- vrfw: order = 610
 
 OptionRows = OptionRows or {}
 
@@ -57,7 +58,7 @@ local function start()
       if prev then
         warn(string.format("setting %d: %s replaces %s (one declared value per row; later mod wins)", v.setting, d.key, prev.key))
       end
-      ROWS[v.setting] = { key = d.key, mod = d.mod, name = v.name, setting = v.setting, text = v.text, id = crc(v.text),
+      ROWS[v.setting] = { key = d.key, mod = d.mod, name = v.id, setting = v.setting, text = v.text, id = crc(v.text),
         at = v.at, game_values = v.game_values, stores = v.stores, option = v.option, list = 0 }
     end
   end

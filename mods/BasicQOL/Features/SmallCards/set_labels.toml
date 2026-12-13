@@ -1,0 +1,11 @@
+type = "VRFW.Menu"
+# Basic QOL's small bank card carries VRFW's set grid labels (mods/VRFW/Features/CharacterBank/Menus/bank_set_labels.toml:
+# «BASE» on a player's own card, «NEW» on the «+» card): the check mark's attach row copied for each label layer, as on
+# the retail bank card.
+
+[[VRFW.MenuObjectSet]]
+object = "team00_01_chara_card_for_list_bui_fcg"
+copy = [
+    { parameter = "NullLayerIndexName", match = { 3 = "team00_01_p4_check_mark" }, values = { 1 = "vrfw_bank_set_label", 3 = "vrfw_bank_set_label" } },
+    { parameter = "NullLayerIndexName", match = { 3 = "team00_01_p4_check_mark" }, values = { 1 = "vrfw_bank_set_new_label", 3 = "vrfw_bank_set_new_label" } },
+]

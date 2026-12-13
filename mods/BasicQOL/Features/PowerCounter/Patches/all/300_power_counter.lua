@@ -82,26 +82,9 @@ if BasicQOL.power_counter == nil then
     return { critical = critical, layout = layout, ends = ends or {}, log = log, done = false, opened = false }
   end
 
-  -- one step of the tag set; true when nothing is left to do
-  function P.StepTags(t)
-    if t.done then
-      return true
-    end
-    if type(t.layout) ~= "table" then
-      t.done = true
-      return true
-    end
+  -- Places every tag of the set (a critical plate shows its tag, the other plate hides its instance).
+  local function PlaceAll(t)
     local layer = Crc(P.TAG_LAYER)
-    if not t.opened then
-      t.opened = true
-      if command("CMND_IS_OPEN_LAYER", layer) ~= true then
-        command("CMND_OPEN_LAYER_ARRAY", layer)
-        return false
-      end
-    end
-    if command("CMND_IS_OPEN_LAYER", layer) ~= true or command("CMND_IS_LOADING_LAYER", layer) == true then
-      return false
-    end
     for i = 1, #P.PLATES do
       if t.critical[i] then
         PlaceTag(i, t.layout, TagCentre(i, t.layout, t.ends[i]))
@@ -110,7 +93,32 @@ if BasicQOL.power_counter == nil then
       end
     end
     t.done = true
-    return true
+  end
+
+  -- Shows the tag set: placed at once when the tag layer stands open; otherwise the layer is opened and the set is
+  -- placed when it ends opening (P.TagLayerOpened from the screen's OnOpenEndLayer). No frame asks anything meanwhile.
+  function P.ShowTags(t)
+    if t.done then
+      return
+    end
+    if type(t.layout) ~= "table" then
+      t.done = true
+      return
+    end
+    local layer = Crc(P.TAG_LAYER)
+    if command("CMND_IS_OPEN_LAYER", layer) == true and command("CMND_IS_LOADING_LAYER", layer) ~= true then
+      PlaceAll(t)
+    elseif not t.opened then
+      t.opened = true
+      command("CMND_OPEN_LAYER_ARRAY", layer)
+    end
+  end
+
+  -- A layer of the screen ended opening (its OnOpenEndLayer): the tag layer places the waiting set `t` (nil = none).
+  function P.TagLayerOpened(t, layer)
+    if t ~= nil and not t.done and type(t.layout) == "table" and layer == Crc(P.TAG_LAYER) then
+      PlaceAll(t)
+    end
   end
 
   function P.HideTags(t)

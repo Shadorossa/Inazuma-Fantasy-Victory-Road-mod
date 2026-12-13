@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Aquilina_Schiller@IE2"
+tags = ["captain", "brain"]
+
+[edit.model]
+colours = { hair = "#4B6057", face = "#FCC6A1", iris = "#5F8AA0", skin = "#FCC6A1" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 217, control = 250, technique = 275, pressure = 243, physical = 126, intelligence = 274, agility = 230, freedom = 170 }
+rank = 3
+growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Astro_Break" = 1,
+  "VR.Technique.The_Tower" = 21,
+  "VR.Technique.Southern_Cross" = 32,
+  "VR.Technique.The_Earth_Infinity" = 59,
+}
+
+[edit.passive]
+name = {
+  en = "Captain's Constellation",
+  es = "Constelación de la capitana",
+  fr = "Constellation de la capitaine",
+  de = "Sternbild der Kapitänin",
+  it = "Costellazione della capitana",
+  pt = "Constelação da capitã",
+  ja = "キャプテンの星座",
+  zh_hans = "队长的星座",
+  zh_hant = "隊長的星座",
+}
+effects = { tension = "+3", on = { event = "VR.Event.Goal", by = "raimon_rosters" }, stack = { max = 3, per = "half" } }
+
+[edit.cards.fw_forest.param]
+stats = { kick = 265, control = 250, technique = 250, pressure = 243, physical = 126, intelligence = 247, agility = 230, freedom = 170 }
+rank = 3
+growth = "normal"

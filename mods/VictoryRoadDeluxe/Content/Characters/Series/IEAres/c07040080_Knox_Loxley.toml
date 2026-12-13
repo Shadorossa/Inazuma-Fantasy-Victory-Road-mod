@@ -1,86 +1,37 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "knox_loxley"  # Knox Loxley
-birthday = { month = 12, day = 16 }
-
-[edit.moves]
-whk00110 = 13  # Toughness Block
-whk00450 = 20  # Burnout
-whk00020 = 30  # Power Shield
-whk00760 = 38  # Combustion Catch
-
-[[edit.cards]]
-id = "c07040080"  # GK/FW · fire
-growth_pattern = 1
-rank = 3
-growth = "normal"
-stats = { kick = 197, control = 203, technique = 186, pressure = 247, physical = 225, intelligence = 236, agility = 262, freedom = 145 }
-cells = { rogue_rarity = 2 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c07040080"
+id = "VR.Character.Knox_Loxley"
 tags = ["wall", "beast"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.base]
+birthday = { month = 12, day = 16 }
 
-# Knox Loxley: No Breaks
-[[edit.embed.add]]
-id = "c07040080_no_breaks"
-blocks = ["gx_ares_recasttime_team_minus3", "gx_ares_card_c07040080"]
-icon = "VictoryRoadDeluxe.passive_recast_team"
-caps = ["own_total", "own_open"]
+[edit.model]
+colours = { hair = "#C7AC97", face = "#BE8E68", iris = "#8C95CC", skin = "#BE8E68" }
 
-[[edit.embed.VRFW.Character]]
-character = "c07040080"
-passive = "c07040080_no_breaks"
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 197, control = 203, technique = 186, pressure = 247, physical = 225, intelligence = 236, agility = 262, freedom = 145 }
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
+[edit.skills]
+techniques = {
+  "VR.Technique.Toughness_Block" = 13,
+  "VR.Technique.Burnout" = 20,
+  "VR.Technique.Power_Shield" = 30,
+  "VR.Technique.Combustion_Catch" = 38,
+}
 
-[[edit.embed.VRFW.GamePassive]]
-id = "gx_ares_card_c07040080"
-passive = "signature_c07040080"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c07040080"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]No Breaks[C]\\nRecast time [CPASSIVE01]-3%[C] for the whole team"
-description.es = "[CPASSIVE01]Sin pausas[C]\\nTiempo de recarga [CPASSIVE01]-3 %[C] para todo el equipo"
-description.fr = "[CPASSIVE01]Sans répit[C]\\nTemps de recharge [CPASSIVE01]-3 %[C] pour toute l'équipe"
-description.de = "[CPASSIVE01]Ohne Pause[C]\\nAbklingzeit [CPASSIVE01]-3 %[C] für das ganze Team"
-description.it = "[CPASSIVE01]Senza pause[C]\\nTempo di ricarica [CPASSIVE01]-3%[C] per tutta la squadra"
-description.pt = "[CPASSIVE01]Sem pausas[C]\\nTempo de recarga [CPASSIVE01]-3%[C] para todo o time"
-description.ja = "[CPASSIVE01]休みなし[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
-description.zh_hans = "[CPASSIVE01]毫不停歇[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
-description.zh_hant = "[CPASSIVE01]毫不停歇[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c07040080"
-hair = "#C7AC97"
-face = "#BE8E68"
-iris = "#8C95CC"
-skin = "#BE8E68"
+[edit.passive]
+name = {
+  en = "No Breaks",
+  es = "Sin pausas",
+  fr = "Sans répit",
+  de = "Ohne Pause",
+  it = "Senza pause",
+  pt = "Sem pausas",
+  ja = "休みなし",
+  zh_hans = "毫不停歇",
+  zh_hant = "毫不停歇",
+}
+effects = { recast_time = "-3%", to = "team" }

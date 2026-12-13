@@ -14,7 +14,7 @@ function M.bits()
     local d = f.record
     local bit = type(d) == "table" and tonumber(d.bit) or nil
     if bit and bit >= 1 and bit <= 0xFFFFFFFF and bit == math.floor(bit) then
-      BITS[#BITS + 1] = { key = tostring(f.mod) .. "." .. tostring(d.name), bit = bit }
+      BITS[#BITS + 1] = { key = tostring(f.mod) .. "." .. tostring(d.id), bit = bit }
     end
   end
   return BITS

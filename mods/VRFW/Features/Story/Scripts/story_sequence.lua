@@ -1,3 +1,6 @@
+-- vrfw: order = 910
+-- VRFW's scripts of Modes Story: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Story sequences (type VRFW.Story.Sequence, docs/framework/story-sequence.md): every active mod's sequences, read
 -- once per session and checked; the menu part VRFW.story_sequence (Features/Story/Patches/all/088_story_sequence.lua) asks
 -- for one by key (CMND_VRFW_STORY_SEQUENCE_GET) and plays its steps. The progress is not here: it is a per-slot save
@@ -76,7 +79,7 @@ local function load_all()
   local count = 0
   for _, file in ipairs(files) do
     local where = string.format("mods/%s/%s", tostring(file.mod), tostring(file.file))
-    for _, record in ipairs(VRFW.declarations.records(schema, file.data, ENTRY) or {}) do
+    for _, record in ipairs(VRFW.declarations.records(schema, file, ENTRY) or {}) do
       local seq, bad = sequence_of(file, record)
       if seq == nil then
         warn(string.format("%s: sequence %s: %s: left out", where, tostring(record.id), bad))

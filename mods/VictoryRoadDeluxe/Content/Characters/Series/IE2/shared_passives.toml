@@ -1,7 +1,6 @@
 type = "VRFW.Passive.Block"
 read_order = "OwnPassives"
 if_option = "own_passives"
-schema = 1
 # The effect blocks that several own passives of ie2 share; a block of one passive sits in its character's block (Characters/Roster).
 
 [[VRFW.Trait]]
@@ -18,7 +17,7 @@ elements = ["fire"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_ie1"
-series = ["ie1"]
+series = ["VR.Series.IE"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_secret_service"
@@ -35,7 +34,7 @@ tags = ["trickster"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_who00130_whd00140"
-moves = ["who00130", "whd00140"]
+moves = ["VR.Technique.Attack_Scan", "VR.Technique.Defence_Scan"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_raimon_rosters"
@@ -47,7 +46,7 @@ elements = ["wind"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_godhand"
-families = ["VictoryRoadDeluxe.GodHand"]
+families = ["VictoryRoadDeluxe.Family.God_Hand"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_young_inazuma"
@@ -59,7 +58,7 @@ tags = ["acrobat"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_ie2"
-series = ["ie2"]
+series = ["VR.Series.IE2"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_rookie"
@@ -83,7 +82,7 @@ team_groups = ["VictoryRoadDeluxe.cloister_divinity"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_multiple"
-families = ["VictoryRoadDeluxe.Multiple"]
+families = ["VictoryRoadDeluxe.Family.Multiple"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_mystic"
@@ -169,7 +168,7 @@ team_groups = ["VictoryRoadDeluxe.dark_emperors"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_hundredtouch"
-families = ["VictoryRoadDeluxe.HundredTouch"]
+families = ["VictoryRoadDeluxe.Family.Hundred_Touch"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_sea_of_trees"
@@ -205,15 +204,15 @@ same_team_as_holder = true
 
 [[VRFW.Trait]]
 id = "ie2_trait_firetornado"
-families = ["VictoryRoadDeluxe.FireTornado"]
+families = ["VictoryRoadDeluxe.Family.Fire_Tornado"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_dragon"
-families = ["VictoryRoadDeluxe.Dragon"]
+families = ["VictoryRoadDeluxe.EquipmentSet.Dragon"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_penguin"
-families = ["VictoryRoadDeluxe.Penguin"]
+families = ["VictoryRoadDeluxe.Family.Penguin"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_wall_df"
@@ -222,524 +221,387 @@ positions = ["df"]
 
 [[VRFW.Trait]]
 id = "ie2_trait_trianglez"
-families = ["VictoryRoadDeluxe.TriangleZ"]
+families = ["VictoryRoadDeluxe.Family.Triangle_Z"]
 
 [[VRFW.Count]]
 id = "ie2_count_fire_team_max4"
 trait = "ie2_trait_fire"
-side = "team"
 max = 4
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_ie1_opponents_max3"
 trait = "ie2_trait_ie1"
 side = "opponents"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_trickster_team_max3"
 trait = "ie2_trait_trickster"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_who00130_whd00140_team_max3"
 trait = "ie2_trait_who00130_whd00140"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_wind_team_max4"
 trait = "ie2_trait_wind"
-side = "team"
 max = 4
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_godhand_team_max3"
 trait = "ie2_trait_godhand"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_ie2_team_max3"
 trait = "ie2_trait_ie2"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_acrobat_team_max3"
 trait = "ie2_trait_acrobat"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_multiple_team_max3"
 trait = "ie2_trait_multiple"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_royal_academy_team_max3"
 trait = "ie2_trait_royal_academy"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_alius_epsilon_team_max3"
 trait = "ie2_trait_alius_epsilon"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_fire_team_max3"
 trait = "ie2_trait_fire"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_mountain_team_max3"
 trait = "ie2_trait_mountain"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_fauxshore_team_max3"
 trait = "ie2_trait_fauxshore"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_beast_team_max4"
 trait = "ie2_trait_beast"
-side = "team"
 max = 4
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_forest_team_max3"
 trait = "ie2_trait_forest"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_firetornado_team_max3"
 trait = "ie2_trait_firetornado"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_wind_team_max3"
 trait = "ie2_trait_wind"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_mountain_team_max4"
 trait = "ie2_trait_mountain"
-side = "team"
 max = 4
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_forest_team_max4"
 trait = "ie2_trait_forest"
-side = "team"
 max = 4
-others = true
 
 [[VRFW.Count]]
 id = "ie2_count_penguin_team_max3"
 trait = "ie2_trait_penguin"
-side = "team"
-max = 3
-others = true
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_catch_5"
 value = 5
 kinds = ["catch"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_15"
 value = 15
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_block_4"
 value = 4
 kinds = ["block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_shoot_8"
 value = 8
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_long_shoot_8"
 value = 8
 kinds = ["long_shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_dribble_3"
 value = 3
 kinds = ["dribble"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_punch_5"
 value = 5
 kinds = ["punch"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_block_2"
 value = 2
 kinds = ["block"]
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_long_shoot_10"
 value = 10
 kinds = ["long_shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_shoot_4"
 value = 4
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_dribble_4"
 value = 4
 kinds = ["dribble"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_8"
 value = 8
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_block_6"
 value = 6
 kinds = ["block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_shoot_3"
 value = 3
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_chain_shoot_4"
 value = 4
 kinds = ["chain_shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_6"
 value = 6
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_shoot_5"
 value = 5
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_8_alius_epsilon"
 value = 8
 target = "team"
 trait = "ie2_trait_alius_epsilon"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_5"
 value = 5
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_8_fauxshore"
 value = 8
 target = "team"
 trait = "ie2_trait_fauxshore"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_shoot_6"
 value = 6
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_10"
 value = 10
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_shoot_2"
 value = 2
 kinds = ["shoot"]
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_8_dark_emperors"
 value = 8
 target = "team"
 trait = "ie2_trait_dark_emperors"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_8_alius_prominence"
 value = 8
 target = "team"
 trait = "ie2_trait_alius_prominence"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_team_12"
 value = 12
 target = "team"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_shoot_block_4"
 value = 4
 kinds = ["shoot_block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_block_2"
 value = 2
 kinds = ["block"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_catch_3"
 value = 3
 kinds = ["catch"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_shoot_2"
 value = 2
 kinds = ["shoot"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_catch_2"
 value = 2
 kinds = ["catch"]
-target = "self"
-mode = "percent"
 
 [[VRFW.TechniquePower]]
 id = "ie2_techniquepower_self_catch_4"
 value = 4
 kinds = ["catch"]
-target = "self"
-mode = "percent"
 
 [[VRFW.Holder]]
 id = "ie2_holder_beast_opponents"
 trait = "ie2_trait_beast"
 side = "opponents"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_fire_team"
 trait = "ie2_trait_fire"
-side = "team"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_striker_opponents"
 trait = "ie2_trait_striker"
 side = "opponents"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_brain_team"
 trait = "ie2_trait_brain"
-side = "team"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_speedster_opponents"
 trait = "ie2_trait_speedster"
 side = "opponents"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_striker_team"
 trait = "ie2_trait_striker"
-side = "team"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_trickster_opponents"
 trait = "ie2_trait_trickster"
 side = "opponents"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_cannon_opponents"
 trait = "ie2_trait_cannon"
 side = "opponents"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_beast_team"
 trait = "ie2_trait_beast"
-side = "team"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_speedster_team"
 trait = "ie2_trait_speedster"
-side = "team"
-others = false
 
 [[VRFW.Holder]]
 id = "ie2_holder_acrobat_opponents"
 trait = "ie2_trait_acrobat"
 side = "opponents"
-others = false
 
 [[VRFW.HasBall]]
 id = "ie2_holds_ball"
-holds = true
 
 [[VRFW.Zone]]
 id = "ie2_zone_opponent_half"
 z = [0.0, 200.0]
-frame = "team"
 
 [[VRFW.Zone]]
 id = "ie2_zone_own_half"
 z = [-200.0, 0.0]
-frame = "team"
 
 [[VRFW.Move]]
 id = "ie2_move_whd00290"
-moves = ["whd00290"]
+moves = ["VR.Technique.Photon_Crash"]
 
 [[VRFW.Move]]
 id = "ie2_move_who00030"
-moves = ["who00030"]
+moves = ["VR.Technique.Whirlwind_Twister"]
 
 [[VRFW.Move]]
 id = "ie2_move_whs00790"
-moves = ["whs00790"]
+moves = ["VR.Technique.Atomic_Flare"]
 
 [[VRFW.Move]]
 id = "ie2_move_whd00410"
-moves = ["whd00410"]
+moves = ["VR.Technique.Flame_Dance"]
 
 [[VRFW.Trigger]]
 id = "ie2_when_ball_stopped_block_by_self"
-on = "match:ball_stopped"
+on = "VR.Event.Shot_Stopped"
 arg = "block"
-by = "self"
 
 [[VRFW.Trigger]]
 id = "ie2_when_goal_by_team"
-on = "match:goal"
+on = "VR.Event.Goal"
 by = "team"
 
 [[VRFW.Trigger]]
 id = "ie2_when_goal_by_teammate"
-on = "match:goal"
+on = "VR.Event.Goal"
 by = "teammate"
 
 [[VRFW.Trigger]]
 id = "ie2_when_dash_by_self"
-on = "match:dash"
-by = "self"
+on = "VR.Event.Sprint"
 
 [[VRFW.Trigger]]
 id = "ie2_when_duel_won_by_self"
-on = "match:duel_won"
-by = "self"
+on = "VR.Event.Duel_Won"
 
 [[VRFW.Trigger]]
 id = "ie2_when_dash_by_teammate"
-on = "match:dash"
+on = "VR.Event.Sprint"
 by = "teammate"
 
 [[VRFW.Trigger]]
 id = "ie2_when_technique_result_won_by_self"
-on = "match:hissatsu_result"
+on = "VR.Event.Technique_Result"
 arg = "won"
-by = "self"
 
 [[VRFW.Trigger]]
 id = "ie2_when_half_start_by_self"
-on = "half_start"
-by = "self"
+on = "VR.Event.Half_Start"
 
 [[VRFW.Trigger]]
 id = "ie2_when_block_won_by_team"
-on = "match:block_won"
+on = "VR.Event.Block_Won"
 by = "team"
 
 [[VRFW.Trigger]]
 id = "ie2_when_block_won_by_self"
-on = "match:block_won"
-by = "self"
+on = "VR.Event.Block_Won"
 
 [[VRFW.Trigger]]
 id = "ie2_when_possession_keep_by_teammate"
-on = "match:possession"
+on = "VR.Event.Possession"
 arg = "keep"
 by = "teammate"
 
@@ -802,12 +664,10 @@ target = "team"
 id = "ie2_recasttime_self_block_minus10"
 percent = -10
 kinds = ["block"]
-target = "self"
 
 [[VRFW.RecastTime]]
 id = "ie2_recasttime_self_minus10"
 percent = -10
-target = "self"
 
 [[VRFW.RecastTime]]
 id = "ie2_recasttime_team_minus8_acrobat"
@@ -836,7 +696,6 @@ id = "ie2_stat_self_kick_5"
 value = 5
 mode = "percent"
 stats = ["kick"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "ie2_stat_team_intelligence_2"
@@ -864,28 +723,24 @@ id = "ie2_stat_self_physical_8"
 value = 8
 mode = "percent"
 stats = ["physical"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "ie2_stat_self_kick_4"
 value = 4
 mode = "percent"
 stats = ["kick"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "ie2_stat_self_physical_4"
 value = 4
 mode = "percent"
 stats = ["physical"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "ie2_stat_self_intelligence_3"
 value = 3
 mode = "percent"
 stats = ["intelligence"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "ie2_stat_opponents_agility_minus1"
@@ -899,28 +754,24 @@ id = "ie2_stat_self_intelligence_5"
 value = 5
 mode = "percent"
 stats = ["intelligence"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "ie2_stat_self_control_3"
 value = 3
 mode = "percent"
 stats = ["control"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "ie2_stat_self_physical_3"
 value = 3
 mode = "percent"
 stats = ["physical"]
-target = "self"
 
 [[VRFW.Stat]]
 id = "ie2_stat_self_technique_2"
 value = 2
 mode = "percent"
 stats = ["technique"]
-target = "self"
 
 [[VRFW.Score]]
 id = "ie2_score_trailing"
@@ -933,9 +784,6 @@ states = ["leading"]
 [[VRFW.Present]]
 id = "ie2_present_wind_mf_team"
 trait = "ie2_trait_wind_mf"
-side = "team"
-min = 1
-others = true
 
 [[VRFW.TensionCost]]
 id = "ie2_tensioncost_team_minus3"
@@ -954,32 +802,27 @@ half_fraction_to = "1/3"
 id = "ie2_keepershotpower_self_minus6_2"
 side = "keeper"
 percent = -6
-target = "self"
 shooter_trait = "ie2_trait_cannon"
 
 [[VRFW.KeeperShotPower]]
 id = "ie2_keepershotpower_self_minus6_4"
 side = "keeper"
 percent = -6
-target = "self"
 shooter_trait = "ie2_trait_acrobat"
 
 [[VRFW.KeeperShotPower]]
 id = "ie2_keepershotpower_self_minus6_5"
 side = "keeper"
 percent = -6
-target = "self"
 shooter_trait = "ie2_trait_trickster"
 
 [[VRFW.MoveSpeed]]
 id = "ie2_movespeed_self_4"
 percent = 4
-target = "self"
 
 [[VRFW.MoveSpeed]]
 id = "ie2_movespeed_self_3"
 percent = 3
-target = "self"
 
 [[VRFW.MoveSpeed]]
 id = "ie2_movespeed_team_2"
@@ -996,31 +839,31 @@ result = "succeeds"
 
 [[VRFW.MoveFamily]]
 id = "ie2_family_penguin"
-families = ["VictoryRoadDeluxe.Penguin"]
+families = ["VictoryRoadDeluxe.Family.Penguin"]
 
 [[VRFW.MoveFamily]]
 id = "ie2_family_dragon"
-families = ["VictoryRoadDeluxe.Dragon"]
+families = ["VictoryRoadDeluxe.EquipmentSet.Dragon"]
 
 [[VRFW.MoveFamily]]
 id = "ie2_family_multiple"
-families = ["VictoryRoadDeluxe.Multiple"]
+families = ["VictoryRoadDeluxe.Family.Multiple"]
 
 [[VRFW.MoveFamily]]
 id = "ie2_family_godhand"
-families = ["VictoryRoadDeluxe.GodHand"]
+families = ["VictoryRoadDeluxe.Family.God_Hand"]
 
 [[VRFW.MoveFamily]]
 id = "ie2_family_twinboost"
-families = ["VictoryRoadDeluxe.TwinBoost"]
+families = ["VictoryRoadDeluxe.Family.Twin_Boost"]
 
 [[VRFW.MoveFamily]]
 id = "ie2_family_triangle"
-families = ["VictoryRoadDeluxe.Triangle"]
+families = ["VictoryRoadDeluxe.Family.Triangle"]
 
 [[VRFW.MoveFamily]]
 id = "ie2_family_hundredtouch"
-families = ["VictoryRoadDeluxe.HundredTouch"]
+families = ["VictoryRoadDeluxe.Family.Hundred_Touch"]
 
 [[VRFW.Near]]
 id = "ie2_near_6m"
@@ -1030,14 +873,11 @@ metres = 6.0
 id = "ie2_half_2"
 halves = [2]
 
-# The Magnificent Four (George Winters, Verne Spring, Alan Sumner, Ted Autumn): the slot pools of synergy sf11001
+# The Magnificent Four (George Winters, Verne Spring, Alan Sumner, Ted Autumn)
 [[VRFW.Trait]]
 id = "ie2_trait_magnificent_four"
-team_groups = ["VictoryRoadDeluxe.season_autumn", "VictoryRoadDeluxe.season_summer", "VictoryRoadDeluxe.season_spring", "VictoryRoadDeluxe.season_winter"]
+team_groups = ["VictoryRoadDeluxe.four_magnificent"]
 
 [[VRFW.Count]]
 id = "ie2_count_magnificent_four_team_max3"
 trait = "ie2_trait_magnificent_four"
-side = "team"
-max = 3
-others = true

@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the number fits (content\number_fit\*.toml, scripts\number_fit.lua): [[VRFW.NumberFit]] = a menu
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.NumberFit"
 version = 1
-label = "Number fit"
-label_es = "Ajuste de números"
-doc = "A menu layer whose numbers are squeezed to fit a number of digits when they are longer."
-doc_es = "Una capa de menú cuyos números se comprimen para caber en un número de dígitos cuando son más largos."
+label = {
+  en = "Number fit",
+  es = "Ajuste de números",
+}
+doc = {
+  en = "A menu layer whose numbers are squeezed to fit a number of digits when they are longer.",
+  es = "Una capa de menú cuyos números se comprimen para caber en un número de dígitos cuando son más largos.",
+}
 
 [add.entry.NumberFit]
 doc = "A menu layer whose numbers are squeezed to the width of `digits` digits when they have more"
@@ -24,4 +27,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

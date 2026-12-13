@@ -46,7 +46,12 @@ do
   BasicQOL.combo_partners.ITEM = 7278175
   BasicQOL.combo_partners.BG_ALPHA = {COMMAND = VRFW.commands.SET_LAYER_MODEL_ALPHA, ALPHA = 1.0}  -- (layer, instance, 0, alpha): the backdrop is opaque
   BasicQOL.combo_partners.TITLE = 3660005257
-  BasicQOL.combo_partners.VIEW = 9  -- the rows of basicqol_cp_row (combo_partners_list.toml)
+  -- The opaque plate behind the list (layer basicqol_cp_back, combo_partners.toml) and the list frame's scroll bar.
+  BasicQOL.combo_partners.BACK = 2275400182
+  BasicQOL.combo_partners.SCROLL = {BASE = 1839509013, THUMB = 4217713136, THUMB_POS = 1060758565, AXIS_Y = 1}
+  BasicQOL.combo_partners.LOOK = {plate = {left = 0, right = 904, top = 72, bottom = 924, role = "band"}, scroll = {width = 10, track = 788, min_thumb = 24}}
+  -- The rows the list shows: the instances of basicqol_cp_row (combo_partners.toml), read when the picker opens.
+  BasicQOL.combo_partners.VIEW = 0
   BasicQOL.combo_partners.R = {
     ON = 2334302522, OFF = 2022529787, HIDE = {1697431574, 4215821749, 2172872396, 2037408502},
     TEXT_ON = 931545948, TEXT_OFF = 3705682548, CHECK = 2309656400,
@@ -99,18 +104,6 @@ do
 
   function BasicQOL.combo_partners.SE(id)
     VRFW.host.command(1917805374, id)
-  end
-
-  function BasicQOL.combo_partners.input(k)
-    return BasicQOL.menu_key.held(k)
-  end
-
-  -- Back also answers to right click, as the retail CMD_MOUSE_RIGHT_CLICK -> CMD_BACK row of every menu layer.
-  function BasicQOL.combo_partners.key(k)
-    if BasicQOL.combo_partners.input(k) then
-      return true
-    end
-    return k == BasicQOL.combo_partners.K_BACK and BasicQOL.combo_partners.input(BasicQOL.combo_partners.K_RCLICK)
   end
 
   function BasicQOL.combo_partners.message(s)
@@ -186,20 +179,23 @@ do
   end
 
   function BasicQOL.combo_partners.ours(L)
-    return L == BasicQOL.combo_partners.BG or L == BasicQOL.combo_partners.LIST or L == BasicQOL.combo_partners.ITEM
+    return L == BasicQOL.combo_partners.BG or L == BasicQOL.combo_partners.BACK or L == BasicQOL.combo_partners.LIST or L == BasicQOL.combo_partners.ITEM
   end
 
   -- OnSetupLayer of one of the picker's layers (the screen opens and closes them with its layer group; never opened by
   -- hand: an instance outside the screen's close holds it closing for ever, docs/framework/paint.md §5)
   function BasicQOL.combo_partners.setup_layer(L, k, prio)
-    local p = (L == BasicQOL.combo_partners.BG and prio.BG) or (L == BasicQOL.combo_partners.LIST and prio.LIST) or prio.ITEM
+    local p = (L == BasicQOL.combo_partners.BG and prio.BG) or (L == BasicQOL.combo_partners.BACK and prio.BACK) or (L == BasicQOL.combo_partners.LIST and prio.LIST) or prio.ITEM
     VRFW.host.menu_command(1491630496, L, k, p, true)
     if L == BasicQOL.combo_partners.LIST then
-      VRFW.host.menu_command(BasicQOL.combo_partners.R.NODE_VISIBLE, L, 1839509013, false, k)
-      VRFW.host.menu_command(BasicQOL.combo_partners.R.NODE_VISIBLE, L, 1060758565, false, k)
+      VRFW.host.menu_command(BasicQOL.combo_partners.R.NODE_VISIBLE, L, BasicQOL.combo_partners.SCROLL.BASE, false, k)
+      VRFW.host.menu_command(BasicQOL.combo_partners.R.NODE_VISIBLE, L, BasicQOL.combo_partners.SCROLL.THUMB_POS, false, k)
     end
     VRFW.host.menu_command(711242136, L, k, false)
     BasicQOL.combo_partners.face_forget(L, k)
+    if L == BasicQOL.combo_partners.BACK then
+      BasicQOL.combo_partners.plated = false
+    end
     if L == BasicQOL.combo_partners.ITEM then
       BasicQOL.combo_partners.ROWS[k] = nil
     end
@@ -299,7 +295,47 @@ do
     funcLuaMenuCommand(3405944500, L, R.POS, ps ~= nil, k)
   end
 
+  -- Paints the opaque plate behind the list (picker_layout.toml [plate]): VRFW's plain square (texture vrfw_plain, on the
+  -- plain quad object's icon_new01 slot, 36 px a side unscaled), tinted with the UI palette's `role` colour through the
+  -- quad's colour preset vrfw_quad_tint, from `top` px under the screen's top to `bottom`, `left` to `right` (the
+  -- layer's origin is the screen's top left, y up).
+  local function plate()
+    local P, L = BasicQOL.combo_partners.LOOK.plate, BasicQOL.combo_partners.BACK
+    local tex, sprite = VRFW.screen_art.plain("square")
+    local w, h = P.right - P.left, P.bottom - P.top
+    -- the sprite swap command (VRFW.screen_kit's SPRITE): (layer, texture, sprite, material slot, 0, instance)
+    VRFW.host.menu_command(558735651, L, tex, sprite, 1909474081, 0, 0)
+    VRFW.host.menu_command(3778714801, L, w / 36, h / 36, 1, 0)
+    VRFW.host.menu_command(1389957207, L, P.left + w / 2, -(P.top + h / 2), 0, 0)
+    local r, g, b = VRFW.ui_palette.rgb(P.role)
+    if r ~= nil then
+      VRFW.host.menu_command(VRFW.commands.MATERIAL_COLOR, L, 0, VRFW.name_ids.vrfw_quad_tint, r, g, b)
+    end
+  end
+
+  -- The list frame's scroll bar for `count` entries from `first` (picker_layout.toml [scroll]): the thumb as high as
+  -- the shown share of the track (never under min_thumb px) at the shown rows' place; no bar when every entry shows.
+  local function scroll(show, count, first)
+    local S, T = BasicQOL.combo_partners.SCROLL, BasicQOL.combo_partners.LOOK.scroll
+    local L, view = BasicQOL.combo_partners.LIST, BasicQOL.combo_partners.VIEW
+    local on = show and count > view
+    VRFW.host.menu_command(BasicQOL.combo_partners.R.NODE_VISIBLE, L, S.BASE, on, 0)
+    VRFW.host.menu_command(BasicQOL.combo_partners.R.NODE_VISIBLE, L, S.THUMB_POS, on, 0)
+    if not on then
+      return
+    end
+    local thumb = math.max(T.min_thumb, T.track * view / count)
+    VRFW.host.menu_command(VRFW.commands.NODE_SIZE, L, 0, S.THUMB, T.width, thumb)
+    VRFW.host.menu_command(VRFW.commands.NODE_POSITION, L, 0, S.THUMB_POS, S.AXIS_Y, -(T.track - thumb) * first / (count - view))
+  end
+
   function BasicQOL.combo_partners.list_show(screen, show, list, first, sel, cur)
+    -- the plate is painted once per showing (its layer keeps it while the picker moves), again after a setup
+    funcLuaMenuCommand(711242136, BasicQOL.combo_partners.BACK, 0, show)
+    if show and not BasicQOL.combo_partners.plated then
+      plate()
+    end
+    BasicQOL.combo_partners.plated = show
     if screen.backdrop then
       funcLuaMenuCommand(711242136, BasicQOL.combo_partners.BG, 0, show)
       if show then
@@ -309,6 +345,7 @@ do
     end
     funcLuaMenuCommand(711242136, BasicQOL.combo_partners.LIST, 0, show)
     VRFW.host.menu_command(3405944500, BasicQOL.combo_partners.LIST, BasicQOL.combo_partners.TITLE, false, 0)
+    scroll(show, #list, first)
     -- A row is drawn again only when it shows another entry or its pick state changed.
     for k = 0, BasicQOL.combo_partners.VIEW - 1 do
       local e = show and list[first + k + 1] or nil
@@ -597,6 +634,18 @@ do
     BasicQOL.combo_partners.preview(screen, picks, slot, list[sel + 1].outside and cur or list[sel + 1].hdl)
     BasicQOL.combo_partners.help(screen, BasicQOL.combo_partners.TX_HELP_PICK)
     BasicQOL.combo_partners.guide(screen, {{VRFW.menu_keys.TEXT_ACCEPT, VRFW.menu_keys.GLYPH_ENTER, BasicQOL.combo_partners.K_ENTER}, {VRFW.menu_keys.TEXT_BACK, VRFW.menu_keys.GLYPH_BACK, BasicQOL.combo_partners.K_BACK}})
+    -- Keys: Enter / Back / clicks act on their press only (a key still down from the page before is no press); up /
+    -- down on a beat of VRFW.key_repeat (the press, then the game lists' repeat pace in real time, read through the
+    -- held twin of the game-repeated CMD_UP / CMD_DOWN). Owner 2026-12-10: the list raced while held: CMD_DOWN is a
+    -- pulse (true on the game's repeat frames only), and VRFW.input_news keeps a key's answer until the input news
+    -- moves, so a held key read true every frame and the list moved one row per frame.
+    local press = VRFW.input_news.new_press()
+    press.reset()
+    local beat = VRFW.key_repeat.new()
+    local function pressed(k)
+      -- Back also answers to right click, as the retail CMD_MOUSE_RIGHT_CLICK -> CMD_BACK row of every menu layer.
+      return press.pressed(k) or (k == BasicQOL.combo_partners.K_BACK and press.pressed(BasicQOL.combo_partners.K_RCLICK))
+    end
     coroutine.yield()
     while true do
       coroutine.yield()
@@ -604,23 +653,30 @@ do
         pcall(screen.frame)
       end
       local moved = false
-      if BasicQOL.combo_partners.key(BasicQOL.combo_partners.K_BACK) then
+      local dir = nil
+      if VRFW.key_repeat.held(BasicQOL.combo_partners.K_DOWN) then
+        dir = 1
+      elseif VRFW.key_repeat.held(BasicQOL.combo_partners.K_UP) then
+        dir = -1
+      end
+      local step = beat:beat(dir, true) ~= nil and dir or nil
+      if pressed(BasicQOL.combo_partners.K_BACK) then
         BasicQOL.combo_partners.SE(BasicQOL.combo_partners.SE_BACK)
         return nil
-      elseif BasicQOL.combo_partners.key(BasicQOL.combo_partners.K_ENTER) or BasicQOL.combo_partners.key(BasicQOL.combo_partners.K_CLICK) then
+      elseif pressed(BasicQOL.combo_partners.K_ENTER) or pressed(BasicQOL.combo_partners.K_CLICK) then
         if list[sel + 1].taken or list[sel + 1].outside then
           BasicQOL.combo_partners.SE(BasicQOL.combo_partners.SE_NG)
         else
           BasicQOL.combo_partners.SE(BasicQOL.combo_partners.SE_DECIDE)
           return sel
         end
-      elseif BasicQOL.combo_partners.key(BasicQOL.combo_partners.K_DOWN) and sel < #list - 1 then
+      elseif step == 1 and sel < #list - 1 then
         sel = sel + 1
         if sel >= first + BasicQOL.combo_partners.VIEW then
           first = first + 1
         end
         moved = true
-      elseif BasicQOL.combo_partners.key(BasicQOL.combo_partners.K_UP) and sel > 0 then
+      elseif step == -1 and sel > 0 then
         sel = sel - 1
         if sel < first then
           first = first - 1
@@ -653,6 +709,13 @@ do
       -- Handles being opened without a squad (story field, a scout).
       BasicQOL.combo_partners.SE(BasicQOL.combo_partners.SE_NG)
       message(BasicQOL.combo_partners.text(BasicQOL.combo_partners.TX_NOTEAM))
+      return
+    end
+    local rows = funcLuaMenuCommand(VRFW.commands.GET_CREATE_LAYER_NUM, BasicQOL.combo_partners.ITEM)
+    BasicQOL.combo_partners.VIEW = type(rows) == "number" and rows or 0
+    if BasicQOL.combo_partners.VIEW <= 0 then
+      BasicQOL.combo_partners.SE(BasicQOL.combo_partners.SE_NG)
+      BasicQOL.combo_partners.log("open refused: the screen has no basicqol_cp_row instances")
       return
     end
     BasicQOL.combo_partners.SE(BasicQOL.combo_partners.SE_DECIDE)
@@ -724,7 +787,7 @@ do
     HELP_LINE = 3078308064,
     HELP_TEXT = 378156699,
     -- The picker draws over the move panel (657, 658) and the partner row.
-    PRIO = {BG = 700, LIST = 701, ITEM = 702},
+    PRIO = {BG = 700, BACK = 701, LIST = 702, ITEM = 703},
     FACES = {
       LAYER = 4014302118,
       -- Where the row goes under the tag and the object's frame (partner_row_layout.toml).

@@ -1,16 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the shop redirect: a shop a menu opens is opened as another shop, or as a contact set's screen.
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Shop.Redirect"
 version = 1
-label = "Shop redirects"
-label_es = "Redirecciones de tienda"
-doc = "Every menu that opens one of the listed shops opens another shop instead."
-doc_es = "Todo menú que abre una de las tiendas indicadas abre otra tienda en su lugar."
+label = {
+  en = "Shop redirects",
+  es = "Redirecciones de tienda",
+}
+doc = {
+  en = "Every menu that opens one of the listed shops opens another shop instead.",
+  es = "Todo menú que abre una de las tiendas indicadas abre otra tienda en su lugar.",
+}
 
 [add.entry.ShopRedirect]
 doc = "every menu that opens one of the `from` shops opens the `to` shop instead (the shop id a menu hands to shop_menu)"
@@ -24,4 +27,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

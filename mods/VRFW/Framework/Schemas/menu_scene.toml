@@ -1,18 +1,22 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.Scene"
 version = 1
-label = "Menu scenes"
-label_es = "Escenas de menú"
-doc = "A 3D field map kept loaded under a game menu: the map, where its walker stands and the menu layers hidden while it is up."
-doc_es = "Un mapa 3D de campo que se mantiene cargado bajo un menú del juego: el mapa, dónde está el personaje y qué capas del menú se ocultan."
+label = {
+  en = "Menu scenes",
+  es = "Escenas de menú",
+}
+doc = {
+  en = "A 3D field map kept loaded under a game menu: the map, where its walker stands and the menu layers hidden while it is up.",
+  es = "Un mapa 3D de campo que se mantiene cargado bajo un menú del juego: el mapa, dónde está el personaje y qué capas del menú se ocultan.",
+}
 
 [add.entry.MenuScene]
 # Read by scripts\menu_scene.lua (docs/framework/menu-scene.md).
 doc = "a 3D field map kept loaded under a game menu: the map, where its walker stands, the menu layers hidden while it is up"
+like = { type = "string", default = "", doc = "a MenuScene of the same mod (its id) this scene takes every field it does not write itself from (its values and defaults; never id, when or menu_when; one step: that scene's own like is not followed); menu, map and field_mode stay written; empty = none" }
 menu = { type = "string", required = true, doc = "the menu drawn over the map: title_menu_2 (the main menu); a root menu opens over the same map with [[VRFW.Menu.SceneRootMenu]]" }
 menu_when = { type = "when", doc = "conditions on the declaring mod's config for the scene to be its menu's own (the title asks for it): while they fail the scene stays declared for the root menus that open over it ([[VRFW.Menu.SceneRootMenu]]) only; none = always its menu's" }
 selectable = { type = "bool", default = false, doc = "an alternate scene selected explicitly with CMND_VRFW_MENU_SCENE_TRAVEL; does not replace the menu's default scene" }
@@ -46,9 +50,9 @@ npc_spawn_radius = { type = "number", min = 0, max = 100000, default = 0, doc = 
 people_kit = { type = "string", default = "team", doc = "team = the active team's kit on the people, default = each character's default look" }
 people_max = { type = "int", min = 0, max = 65535, default = 0, doc = "with people = \"bank\": at most this many people (the first spots); 0 = one per spot" }
 people_per_map_option = { type = "string", default = "", doc = "with people = \"bank\": \"<mod>.<option id>\" of a list option whose value is the most people each map holds (the sources' people first, then the team, then the bank: the placing order); its stored value, else its declared default; \"\" = no cap but the engine's room (people_limit - people_reserve)" }
-people_block = { type = "string", default = "", doc = "<map>:<NPC_CFG id hex> (e.g. w10:3a25d315): the people are built at run time (VRFW.files.serve_people, docs/formats/cfgbin.md §2.7) as copies of that retail idle block, any number of them and one npc_setting per map that has spots; empty = the people templates ([[VRFW.Menu.ScenePeople]], at most 100)" }
-people_pack = { type = "string", default = "p060", doc = "with people_block: the NPC pack of a skeleton motion set (common/chr/<set>/<set>_<pack>.g4pk), its clips and the people's motion" }
-people_reserve = { type = "int", min = 0, max = 639, default = 0, doc = "with people_block: character objects kept free on each map for the walker, his followers and everything else (a map holds at most VRFW.files.people_limit = 640 character objects): a map gets at most 640 - people_reserve people, its first spots" }
+people_block = { type = "string", default = "w10:w10_npc2039_02", doc = "with the people as map NPCs: the retail NPC, <map>:<name> (a [[VRFW.Menu.SceneSpots]] npc), whom a person on a spot without an npc copies; the people are built at run time (VRFW.files.serve_people, docs/formats/cfgbin.md §2.7), one npc_setting per map that has spots" }
+people_pack = { type = "string", default = "p060", doc = "the NPC pack of a skeleton motion set (common/chr/<set>/<set>_<pack>.g4pk), its clips and the people's motion" }
+people_reserve = { type = "int", min = 0, max = 639, default = 0, doc = "with the people as map NPCs: character objects kept free on each map for the walker, his followers and everything else (a map holds at most VRFW.files.people_limit = 640 character objects): a map gets at most 640 - people_reserve people, its first spots" }
 actor_face = { type = "string", default = "clip", doc = "with actors: clip = the face the actor's clips give (nothing is set), default = the character's default face set again when its pose plays and when it is shown" }
 actor_hold_face = { type = "bool", default = false, doc = "with actors: true = once the pose plays, the clip's face channel is switched off (CMND_VRFW_SCN_CHARA_FACE_HOLD), so the face no longer changes with the clip" }
 actor_fade_seconds = { type = "number", min = 0, max = 5, default = 0.0, doc = "with actors: the people fade in over these seconds when they are shown (all together once each is ready); under a root menu with a photo the room (the map and its people) waits black for the first set and fades in over these seconds with them; 0 = at once" }
@@ -86,7 +90,7 @@ walk_page_rearm_metres = { type = "number", min = 0, max = 20, default = 0, doc 
 walk_talk_facing_degrees = { type = "number", min = 0, max = 180, default = 60, doc = "with walk_page_metres: a source's person whose source talks on the input (talk_on = \"talk\") is talked to only when the direction to him is within this many degrees of the walker's facing (his last step)" }
 walk_relight_seconds = { type = "number", min = 0, max = 600, default = 0, doc = "with walk: the light and sky are applied again for the game clock this often (Light.ApplyGameTime): with the field mode's clock = \"local\" they follow the PC's time; 0 = never (retail: only at map loads and events)" }
 walk_resume_seconds = { type = "number", min = 1, max = 60, default = 5.0, doc = "with walk: Back on the main menu walks on without the reset (the title ends, the field state comes back over the kept map); not back within this many seconds, the game resets and walks again at the kept place (the way back for the rest of the session)" }
-walk_late_people_seconds = { type = "number", min = 0, max = 10, default = 0.5, doc = "with walk and people_block: a map whose people were built while the walker was on his way to it has its npc_setting read again this long after its door (VRFW.map_npcs.reload)" }
+walk_late_people_seconds = { type = "number", min = 0, max = 10, default = 0.5, doc = "with walk: a map whose people were built while the walker was on his way to it has its npc_setting read again this long after its door (VRFW.map_npcs.reload)" }
 walk_npc_reload_frames = { type = "numbers", default = [30, 120, 300], doc = "with walk and people: the field frames after the walker arrives on a walk map (the first one, then every door or travel pick) at which the field HUD asks CMND_RELOAD_NPC, so the people whose models were not in memory at the NPC update come in; empty = never" }
 walk_menu_fade_seconds = { type = "number", min = 0, max = 5, default = 0.3, doc = "with walk: the fade to black when Start asks for the main menu over the map; 0 = none (the menu comes over the live field, no black)" }
 walk_pause_rows = { type = "ints", doc = "with walk: the rows (retail row numbers 0..6 of its list table) of the retail Kizuna town pause menu kizuna_town_mainmenu shown while walking, in this order; its leave row («Abandonar ciudad») hands the walk over to the main menu as Start does (VRFW.menu_scene_hand_over). The scene's field mode routes Start to that menu (menus.main_menu). Empty = the retail rows" }
@@ -113,7 +117,6 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "the scene (key <mod>.<name>)"
-v1_key = "name"
 
 [add.entry.MenuSceneShot]
 doc = "a camera shot of a menu scene: the eye, the point looked at, the field of view, and the menu tiles that call it"
@@ -140,7 +143,6 @@ hotspot_keys = { type = "string", default = "left_right", doc = "the keys that m
 type = "name"
 required = true
 doc = "the shot (the scene's default_shot is the shot without a focused tile of its own)"
-v1_key = "name"
 
 [add.entry.MenuSceneRootMenu]
 doc = "a root menu that opens over the scene's map (docs/framework/menu-scene.md «A root menu over the kept map»): the title opens it as its top menu in place of its main menu, as it opens the Story mode top menu, so the map stays drawn (over the scene up under its menu, or with no scene up after the title loaded the scene for it)"
@@ -190,7 +192,6 @@ captain_prop_bone = { type = "string", default = "", doc = "the captain's bone t
 type = "name"
 required = true
 doc = "the photo (a [[VRFW.Menu.SceneRootMenu]] names it in photo)"
-v1_key = "name"
 
 [add.entry.MenuScenePhotoBank]
 doc = "a body skeleton whose own motion packs lack the photo bank but that plays another motion set's (the avatar editor bodies c000101_edit … on the c000101 … skeletons: owner 2026-11-24): a team photo looks for that set's photo_pack"
@@ -201,7 +202,23 @@ bank = { type = "string", required = true, doc = "the motion set whose packs it 
 type = "name"
 required = true
 doc = "the row"
-v1_key = "name"
+
+[add.entry.MenuSceneDuel]
+doc = "one more person on a menu scene, facing the root menu's team photo, while a screen over that root menu asks for him (docs/framework/menu-scene.md «A rival before the team photo»): the photo stays as it is, he joins it and leaves when the screen ends it"
+scene = { type = "name", required = true, doc = "the scene" }
+of_mod = { type = "string", default = "", doc = "the mod whose scene this face-off joins (its mod id); empty = a scene of this mod" }
+shot = { type = "string", default = "", doc = "the [[VRFW.MenuSceneShot]] the camera moves to when the face-off starts (it goes back to the root menu's shot when it ends); empty = the camera stays" }
+x = { type = "number", required = true, doc = "where the person stands (metres)" }
+y = { type = "number", default = 0.0, doc = "the floor he stands on (metres)" }
+z = { type = "number", required = true, doc = "his depth (metres)" }
+rot = { type = "number", min = -360, max = 360, required = true, doc = "his facing, degrees (0 = +z, the photo's own facing)" }
+clip = { type = "string", required = true, doc = "his clip, in pack (every body must hold it there: p010 VS画面ポーズ1L)" }
+pack = { type = "string", required = true, doc = "the motion pack of clip (p010: every body has it)" }
+
+[add.entry.MenuSceneDuel.id]
+type = "name"
+required = true
+doc = "the face-off (CMND_VRFW_MENU_SCENE_DUEL names it)"
 
 [add.entry.MenuSceneAction]
 doc = "what a tile of the menu does over the scene instead of the game's own: continue_story = straight into the story as «Continuar» (no story submenu), chronicle_map = straight to the Chronicle map (no Chronicle top menu), after a move to a shot"
@@ -213,34 +230,37 @@ seconds = { type = "number", min = 0, max = 5, default = 0.8, doc = "time given 
 leave_fade = { type = "string", default = "black", doc = "the screen's fade when the title leaves for the action: black (the default) or white (the title's own white fade, e.g. after a shot that ends in a white space); a value other than white is black" }
 return = { type = "string", default = "", doc = "where Back goes from the menu the action ends in when that menu opens again: title = straight back to the main menu (chronicle_map: Back from the Chronicle map skips the Chronicle top menu); empty = the game's own" }
 
-[add.entry.MenuSceneSpot]
-doc = "a place for one person of a menu scene: slot 1 = the captain, then the team's starters in position order"
+[add.entry.MenuSceneSpots]
+doc = "the places of the people of a menu scene on one map, one line per person. A place's number is its line counted over the maps of the scene (the scene's own first, then its walk maps as declared): 1 = the captain, then the team's starters in position order"
 scene = { type = "name", required = true, doc = "the scene (a [[VRFW.MenuScene]] name of the same mod)" }
-slot = { type = "int", required = true, min = 1, max = 65535, doc = "the order the spots are filled in (1..N, no gaps; with the people templates at most 100, the builder's skeleton placeholder z0000nn); one numbering for all the maps of a scene" }
-map = { type = "string", default = "", doc = "with people_block: the walk map the spot is on (the scene's map or one of its walk_maps); empty = the scene's map" }
-pose = { type = "string", default = "stand", doc = "a label for the log: stand, sit…" }
-who = { type = "string", default = "team", doc = "team = the next starter of the active team; avatar = the save's avatar (its character on the NPC system: the character's default look); manager / coach = the team's staff; guest = the next guest a menu gives the scene (CMND_VRFW_MENU_SCENE_GUESTS: another team's player in its own kit)" }
-x = { type = "number", required = true, doc = "metres" }
-y = { type = "number", default = 0.0, doc = "metres (the floor the spot stands on)" }
-z = { type = "number", required = true, doc = "metres" }
-rot = { type = "number", min = -360, max = 360, default = 0.0, doc = "facing, degrees (0 = +z, 90 = +x); ignored with a group" }
-group = { type = "string", default = "", doc = "a [[VRFW.MenuSceneGroup]] of the same scene: the person faces the group's centre (people talking in a loose circle)" }
-clips = { type = "strings", required = true, doc = "idle clips of the skeleton's NPC motion pack (common/chr/<set>/<set>_p060.g4pk), the first one the member's set holds" }
-block = { type = "string", default = "", doc = "with people_block: the retail NPC_CFG block this person copies, <map>:<id hex> (its move type, route, sit / talk motions and props: docs/formats/npc-setting.md); empty = the scene's people_block" }
-motions = { type = "strings", doc = "with block: the block's motion rows in row order, <act>:<clip> (the retail clip of that action type); a row whose clip the member's NPC pack lacks plays the first clip it holds of the spot kind's (pose) [[VRFW.MenuScenePeopleKind]] move list (a moving act) or stand list, then of clips; a moving row with none of them leaves the person out of the spot" }
-role = { type = "string", default = "", doc = "with people_block: a label of the place that people sources claim (spot_role), written by the spot generator (e.g. pachanga: a place for a pachanga point, a retail battle challenger's place or another retail NPC place); empty = an ordinary place" }
-marker_block = { type = "string", default = "", doc = "with people_block: a retail NPC_CFG block, <map>:<id hex>, whose NPC_CFG_EFFECT_ATTACH rows (the effect the game shows on that NPC) a people source's person on this spot carries; the team and bank players here do not; empty = none" }
+map = { type = "string", default = "", doc = "the walk map the places are on (one of the scene's walk maps); empty = the scene's map" }
+
+[add.entry.MenuSceneSpots.spots]
+type = "records"
+required = true
+doc = "the places, in the order they are filled in"
+
+[add.entry.MenuSceneSpots.spots.fields]
+who = { type = "string", doc = "team (the default) = the next starter of the active team; avatar = the save's avatar (its character on the NPC system: the character's default look); manager / coach = the team's staff; guest = the next guest a menu gives the scene (CMND_VRFW_MENU_SCENE_GUESTS: another team's player in its own kit)" }
+npc = { type = "string", doc = "with the people as map NPCs: the retail NPC of the map this person stands in for (his place, his facing, his route, his sit / talk motions and his props are read from the game: docs/formats/npc-setting.md): his block's name in the game (w10_c11010160_01), <preset>#<n> for the preset's n-th appearance, or its 0x… id; <map>:<name> for one of another map. A motion the person's NPC pack lacks plays the first clip it holds of the pose's [[VRFW.MenuScenePeopleKind]] move list (a moving action) or stand list; a moving motion with none of them leaves him out of the place" }
+pose = { type = "string", doc = "what he does: stand (the default), sit, talk, walk… The [[VRFW.MenuScenePeopleKind]] of the scene with that name gives his clips" }
+at = { type = "numbers", doc = "[x, y, z], metres (y: the floor he stands on); not written with an npc" }
+rot = { type = "number", min = -360, max = 360, doc = "facing, degrees (0 = +z, the default; 90 = +x); ignored with a group; not written with an npc" }
+group = { type = "string", doc = "a [[VRFW.MenuSceneGroup]] of the same scene: the person faces the group's centre (people talking in a loose circle)" }
+clips = { type = "strings", doc = "idle clips of the skeleton's NPC motion pack (common/chr/<set>/<set>_p060.g4pk), the first one the member's set holds; not written = the stand list of the pose's [[VRFW.MenuScenePeopleKind]]" }
+role = { type = "string", doc = "a label of the place that people sources claim (spot_role, e.g. pachanga: a retail battle challenger's place); not written = an ordinary place" }
+effects = { type = "string", doc = "a retail NPC (written as npc) whose effect (NPC_CFG_EFFECT_ATTACH, e.g. the one over a battle challenger) a people source's person on this place carries; the team and bank players here do not" }
 
 [add.entry.MenuScenePeopleSource]
-doc = "people a mod adds to a scene with people_block (e.g. a player NPC whose talk lists matches to play): who they are comes from a game Lua function of the mod, where they stand from `maps`; walking up to one calls its talk function"
+doc = "people a mod adds to a scene whose people are map NPCs (e.g. a player NPC whose talk lists matches to play): who they are comes from a game Lua function of the mod, where they stand from `maps`; walking up to one calls its talk function"
 scene = { type = "name", required = true, doc = "the scene" }
 of_mod = { type = "string", default = "", doc = "the mod whose scene the people join (its mod id); empty = a scene of this mod" }
 people = { type = "string", required = true, doc = "a game Lua function (Table.name) in setting_top_menu's VM, asked before the map loads: answers the people as text, items joined by \",\": <id>:<kit>:<card>/<card>/… (the kit a uniform_config nameId, 0 = own look; the cards in preference order, a card followed by k wears the keeper kit); each person is the first of his cards whose character shows nowhere else (never one of the team's players); an item may end with @<map>;<x>;<z> or @<map>: he stands on the free spot of that walk map nearest (x, z), or the first free one in slot order (the source's spot_role spots, then its spot_fallback spots), placed before the team, within the source's share of that map" }
-spot_role = { type = "string", default = "", doc = "the source's people stand only on spots of this role (a [[VRFW.MenuSceneSpot]] role, e.g. challenger); a person with no free spot of it does not stand; empty = any spot" }
+spot_role = { type = "string", default = "", doc = "the source's people stand only on spots of this role (a [[VRFW.Menu.SceneSpots]] role, e.g. challenger); a person with no free spot of it does not stand; empty = any spot" }
 talk = { type = "string", default = "", doc = "a game Lua function (Table.name) in the field HUD's VM (rpg_info_window), called in a coroutine with the person's id when the walker reaches him (talk_on); empty = nothing" }
 talk_on = { type = "string", values = ["near", "talk"], default = "near", doc = "when the talk runs: near = the walker walks within walk_page_metres of the person; talk = the walker, within walk_page_metres and facing him (walk_talk_facing_degrees), presses the talk input (VRFW.MenuScene.Talk: pad A, keyboard E), as a retail NPC talk" }
 maps = { type = "strings", doc = "the walk maps the people stand on: each person without a place of his own takes the next free spot of the map whose share of its spots is the lowest (spread over the maps, the team's spots left out); the bank players take the spots left; left out or empty = every walk map with spots" }
-spot_fallback = { type = "string", default = "", doc = "with spot_role: when a map's spots of that role are taken, its people (with a map of their own or not) also stand on the spots of this pose (a [[VRFW.MenuSceneSpot]] pose, e.g. stand) that have no role; empty = the role's spots only" }
+spot_fallback = { type = "string", default = "", doc = "with spot_role: when a map's spots of that role are taken, its people (with a map of their own or not) also stand on the spots of this pose (a [[VRFW.Menu.SceneSpots]] pose, e.g. stand) that have no role; empty = the role's spots only" }
 share = { type = "number", default = 0.0, min = 0.0, max = 1.0, doc = "the most of a map's people (the scene's people cap per map, people_per_map_option) the source's people take, as a share (0.6 = 60 %; the people with a map of their own count, since 2026-12-03); 0 = no limit" }
 area_share = { type = "table", doc = "share for the maps of an area instead of share: area (a walk map row's area, e.g. a school's grounds and its rooms) = share" }
 
@@ -248,7 +268,6 @@ area_share = { type = "table", doc = "share for the maps of an area instead of s
 type = "name"
 required = true
 doc = "the source (its people are named <mod>.<name> in the log)"
-v1_key = "name"
 
 [add.entry.MenuSceneGroup]
 doc = "people standing together: the spots that name it face its centre"
@@ -260,10 +279,9 @@ z = { type = "number", required = true, doc = "metres" }
 type = "name"
 required = true
 doc = "the group, named by its spots' group key"
-v1_key = "name"
 
 [add.entry.MenuScenePeopleKind]
-doc = "a kind of person of a scene with people_block (its spots name it as their pose): the clips a member plays when his NPC pack lacks a retail row's clip, and the rule a spot builder classifies the retail NPCs by (docs/framework/menu-scene.md, «Livelier people»)"
+doc = "a kind of person of a scene (its spots name it as their pose): the clips a member plays when his NPC pack lacks a retail row's clip, and the rule a spot builder classifies the retail NPCs by (docs/framework/menu-scene.md, «Livelier people»)"
 scene = { type = "name", required = true, doc = "the scene" }
 kind = { type = "name", required = true, doc = "the kind (talk, walk, sit, stand…): the pose of its spots" }
 stand = { type = "strings", required = true, doc = "fallback clips of a standing (not moving) motion row, the first the member's pack holds" }
@@ -274,13 +292,6 @@ match = { type = "strings", doc = "spot builder: a retail NPC is of this kind wh
 group_metres = { type = "number", default = 0.0, doc = "spot builder: a standing retail NPC with another one within this many metres (same floor) is of this kind (a talking group); 0 = not by distance" }
 route = { type = "bool", default = false, doc = "spot builder: the retail NPCs that walk a route (more than one point and a moving action) are of this kind" }
 attached = { type = "bool", default = false, doc = "spot builder: true = retail NPCs of this kind that hold a prop (NPC_CFG_CHR_ATTACH: a phone, a book) get a spot, the prop copied" }
-
-[add.entry.MenuScenePeople]
-doc = "GENERATED (by the tool of the mod that owns the scene): the scene's npc_setting template for `count` people, hex, with the sentinels the run time patches"
-scene = { type = "name", required = true, doc = "the scene" }
-count = { type = "int", required = true, min = 0, max = 100, doc = "people in this template (a larger template serves every smaller count: its first rows; 100 = the builder's skeleton placeholder z0000nn)" }
-template = { type = "string", required = true, doc = "the npc_setting bytes, hex" }
-clip_sets = { type = "strings", doc = "<motion set>:<clip hash>,… : the spots' clips each NPC pack holds (on the count 0 template)" }
 
 [add.entry.MenuSceneHotspot]
 doc = "a button in the scene: a rectangle of the map seen by a shot, drawn as a menu text where the camera sees it (title_menu_2 with shots_select_modes); left / right move between a shot's hotspots, A runs the first available of its actions"
@@ -311,7 +322,7 @@ group = { type = "string", default = "", doc = "the shot's hotspots show by grou
 open_group = { type = "string", default = "", doc = "the action open_group: the group A shows (e.g. a choice of two hotspots on the same screen)" }
 open_group_if = { type = "string", default = "", doc = "the action open_group is available only when this holds (else the hotspot's next action runs): bb_campaign_save (a Battle Bay campaign save exists); empty = always" }
 return = { type = "string", default = "", doc = "where Back goes from the menu the action ends in when that menu opens again: title = straight back to the main menu (chronicle_map: Back from the Chronicle map skips the Chronicle top menu); empty = the game's own" }
-edge_actor = { type = "int", min = 0, max = 32, default = 0, doc = "a [[VRFW.MenuSceneSpot]] slot whose scene actor (people_as = \"actors\") is the hotspot's object: while the hotspot is selected that character gets a white edge (its own CCharaEdgeProperty, the game's character outline), instead of the rectangle. 0 = none" }
+edge_actor = { type = "int", min = 0, max = 32, default = 0, doc = "a [[VRFW.Menu.SceneSpots]] place (its number) whose scene actor (people_as = \"actors\") is the hotspot's object: while the hotspot is selected that character gets a white edge (its own CCharaEdgeProperty, the game's character outline), instead of the rectangle. 0 = none" }
 tile = { type = "string", default = "", doc = "the mode tile this hotspot stands for (the title's own item id, 0x… or decimal): the tile's focus selects the hotspot and the hotspot's selection focuses the tile, the tile shows this hotspot's shot (no tiles list needed); with the action tile, A is the tile's press" }
 call = { type = "string", default = "", doc = "with the action call: a function of the title's Lua (a global, dotted path, e.g. MyMod.Avatar.Open) the press runs with the hotspot's name; it does the rest (the title is not left)" }
 outline_tag = { type = "string", default = "", doc = "a map tag (the token of the map's mesh names, e.g. HSDOOR: meshes named …_HSDOOR_; its row in the map's tag_management_config) switched on while this hotspot is selected and off otherwise: a mod's own outline of the object (e.g. a white inverted hull model); the rectangle outline is then not drawn. Empty = the rectangle" }
@@ -322,7 +333,6 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "the hotspot (for the log)"
-v1_key = "name"
 
 [add.entry.MenuScenePaint]
 doc = "team paint: a rectangle of one texture of the scene's paint_atlas and what its pixels of the reference kit's two colours become (docs/framework/menu-scene.md, Team paint)"
@@ -359,7 +369,7 @@ doc = "with walk: one more map the walker may walk (as an item of walk_maps), wi
 scene = { type = "name", required = true, doc = "the scene" }
 map = { type = "string", required = true, doc = "the map folder name" }
 area = { type = "string", default = "", doc = "the area the map belongs to (the town area map of a room, e.g. the school grounds of its building; a generator writes it from map_warp_config belong_area_id); empty = the map itself. A people source's area_share is read by area" }
-doors = { type = "strings", doc = "the walk maps one retail door from this map (a generator writes them from the funcpt doors): with people_block, the people of the walker's map and of these are built at once, the other maps' when the walker heads for them (a door or a travel pick under way); no row with doors = every map built at once" }
+doors = { type = "strings", doc = "the walk maps one retail door from this map (a generator writes them from the funcpt doors): the people of the walker's map and of these are built at once, the other maps' when the walker heads for them (a door or a travel pick under way); no row with doors = every map built at once" }
 place = { type = "bool", default = false, doc = "with walk_travel_requests: a town marker of the travel map (an area of map_warp_config m_AreaMapList) shown for this map (with any place row or walk_travel_places, only the listed places show)" }
 town = { type = "string", default = "", doc = "with walk_travel_requests: the town (map_warp_config m_TownMapInfoList id, 0x…) the travel map's town change shows with this map named, after the scene's walk_travel_towns, in row order; empty = none" }
 warps = { type = "strings", doc = "with walk_travel_requests: the warp spots on this map (map_warp_config m_MapWarpInfoList ids, 0x…) the travel map may pick (with any warp listed, only the listed ones)" }
@@ -414,4 +424,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "the screen (for the log and the mod's Lua: CMND_VRFW_MENU_SCENE_SCREENS)"
-v1_key = "name"

@@ -1,3 +1,5 @@
+-- vrfw: memory_kb = 16384, after = "emblem_picker.lua"
+-- Inventory order: reads the belong and item tables at load; a sort re-orders up to 0x898 rows.
 -- Inventory order (docs/mods/basicqol.md, B3): the kit and emblem tabs of the inventory list their items by series and
 -- by the team's number in that series, and the collectibles and consumables tabs by the groups of
 -- options.toml [config.item_type_order]. The equip pickers keep the game's order; the alphabetical sort stays retail.
@@ -6,10 +8,13 @@ local Catalogue = VRFW.catalogue
 local u32 = VRFW.ids.unsigned
 local log, warn = VRFW.logger("inventory_order")
 
--- The game's item list: its row count, its row pointer array, and the item id inside one row.
-local LIST_COUNT, LIST_ROWS, ROW_ITEM = 0x8, 0x10, 0x8
--- The most rows the inventory list holds.
-local MAX_ROWS = 0x898
+-- The game's item list (game profile [struct.ItemCollection]): its row count, its row pointer array, the item id inside
+-- one record and the most rows it holds; nil and the missing name when the profile lacks one (the game's order stays).
+local LIST, missing = VRFW.game.fields({ count = "ItemCollection.Count", rows = "ItemCollection.Rows",
+  item = "ItemCollectionRecord.Item", capacity = "Item.CollectionCapacity" })
+if LIST == nil then
+  warn("game profile field " .. tostring(missing) .. " missing: the inventory keeps the game's order")
+end
 -- The sort the player picks for alphabetical order: the game's order is kept.
 local SORT_ALPHABETICAL = 5
 -- Sorts after every real key.
@@ -243,20 +248,20 @@ end
 -- After the game sorts an inventory list: its rows are put in the key order (stable on the game's order).
 local function on_sorted(event)
   local list, sort = event.args[1], event.args[2]
-  if sort == SORT_ALPHABETICAL or type(list) ~= "number" or list == 0 then
+  if LIST == nil or sort == SORT_ALPHABETICAL or type(list) ~= "number" or list == 0 then
     return nil
   end
-  local count = Memory.read("u32", list + LIST_COUNT)
-  if count == nil or count < 2 or count > MAX_ROWS then
+  local count = Memory.read("u32", list + LIST.count)
+  if count == nil or count < 2 or count > LIST.capacity then
     return nil
   end
-  local rows = Memory.read_array("ptr", list + LIST_ROWS, count)
+  local rows = Memory.read_array("ptr", list + LIST.rows, count)
   if not rows then
     return nil
   end
   local items = {}
   for i = 1, count do
-    items[i] = Memory.read("u32", rows[i] + ROW_ITEM) or 0
+    items[i] = Memory.read("u32", rows[i] + LIST.item) or 0
   end
   local map = map_of(items)
   if not map then
@@ -272,7 +277,7 @@ local function on_sorted(event)
     sorted[i] = rows[entry.at]
     moved = moved or entry.at ~= i
   end
-  if moved and not Memory.write_array("ptr", list + LIST_ROWS, sorted) then
+  if moved and not Memory.write_array("ptr", list + LIST.rows, sorted) then
     warn(string.format("inventory list 0x%X is not writable", list))
   end
   return nil

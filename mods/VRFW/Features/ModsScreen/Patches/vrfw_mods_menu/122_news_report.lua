@@ -55,7 +55,7 @@ function RV.cat(e)
   return e.sev == "error" and "error" or (e.sev == "warn" and "warning" or "info")
 end
 
--- the schema line(s) an entry's message asks for (the core writes "must start with `schema = ...`"), else nil
+-- the first line(s) an entry's message asks for (the core writes "must start with `type = ...`"), else nil
 function RV.wanted(e)
   local w = string.match(e.msg, "must start with `(.+)`")
   if w == nil then
@@ -73,7 +73,7 @@ function RV.head(e, wanted)
   local k = "rc_" .. e.code
   local s = T(k)
   if s ~= k then
-    local w = wanted or 'schema = "VRFW.<type>/<version>"'
+    local w = wanted or 'type = "VRFW.<type>"'
     return VRFW.text_fold.fill_template(s, w)
   end
   return e.hint ~= "" and (e.code .. ": " .. e.hint) or e.code
@@ -87,7 +87,7 @@ function RV.group(e)
   return e.cat .. "/" .. e.code
 end
 
--- the distinct schema lines the entries of one group (category + code) ask for, joined with " / "; nil when none
+-- the distinct first lines the entries of one group (category + code) ask for, joined with " / "; nil when none
 function RV.group_wanted(items, cat, code)
   local seen, list = {}, {}
   for _, x in ipairs(items) do

@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Match.CameraDrive type, schema 1 (content\camera_drives\**\*.toml; docs/framework/camera-drive.md): [[VRFW.CameraDrive]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Match.CameraDrive"
 version = 1
-label = "Shot camera"
-label_es = "Cámara de tiros"
-doc = "Switches the match camera to a chosen preset while a shot is played."
-doc_es = "Cambia la cámara del partido a un preajuste elegido mientras se ejecuta un tiro."
+label = {
+  en = "Shot camera",
+  es = "Cámara de tiros",
+}
+doc = {
+  en = "Switches the match camera to a chosen preset while a shot is played.",
+  es = "Cambia la cámara del partido a un preajuste elegido mientras se ejecuta un tiro.",
+}
 
 [add.entry.CameraDrive]
 window = { type = "string", doc = "the match window (the only one of /1, §2)" }
@@ -33,4 +36,3 @@ log = { type = "bool", doc = "the first camera writes" }
 type = "name"
 required = true
 doc = "key <mod>.shot_view (a-z 0-9 _)"
-v1_key = "name"

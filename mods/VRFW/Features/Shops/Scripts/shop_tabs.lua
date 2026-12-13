@@ -1,3 +1,4 @@
+-- vrfw: order = 830
 -- Shop tab split.
 
 ShopTabs = ShopTabs or {}
@@ -6,9 +7,14 @@ local D = VRFW.declarations
 
 local info, warn = VRFW.logger("shop_tabs")
 
--- shop list view fields
-local VIEW_SHOP, VIEW_TAB_COUNT, VIEW_TABS = 0x2040, 0x1FE8, 0x1FEC
-local TABS_MAX = 21
+-- shop list view fields (game profile); a missing name stops the script with its name
+local View, missing = VRFW.game.fields({ shop = "Shop.MenuShop", tab_count = "Shop.MenuTabCount", tabs = "Shop.MenuTabs",
+  tabs_max = "Shop.MenuTabsMax" })
+if View == nil then
+  error("game profile field " .. tostring(missing) .. " missing: the shop tab split cannot read the shop menu")
+end
+local VIEW_SHOP, VIEW_TAB_COUNT, VIEW_TABS = View.shop, View.tab_count, View.tabs
+local TABS_MAX = View.tabs_max
 -- the item record of the row being built (on the builder's stack) and its sub-kind
 local ROW_RECORD_AT_RSP, RECORD_SUB = 0x68, 0x3E
 local MARK = 0x56540000

@@ -22,12 +22,6 @@ stem = "title_menu_inc"
   [[files.ops]]
   type = "insert_before"
   point = "title_menu_inc.StartItemSelectMenuCoroutine.SaveSlots"
-  text = '''
-  if not VRFW.save_slots.before_game_start(n6) then -- EVT save slots: slot screen; false = cancelled, stay on EMPEZAR
-    l2 = nil
-    return
-  end
-'''
   crc = "none"
 
   [[files.ops]]

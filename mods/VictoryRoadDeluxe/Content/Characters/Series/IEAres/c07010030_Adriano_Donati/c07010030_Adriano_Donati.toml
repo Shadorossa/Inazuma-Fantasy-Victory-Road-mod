@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Adriano_Donati"
+tags = ["striker", "rebel"]
+
+[edit.base]
+birthday = { month = 9, day = 24 }
+
+[edit.model]
+colours = { hair = "#6C658F", face = "#BE8E68", iris = "#000000", skin = "#BE8E68" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 308, control = 258, technique = 236, pressure = 198, physical = 177, intelligence = 227, agility = 181, freedom = 136 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fire_Lemonade" = 13,
+  "VR.Technique.Grenade_Shot" = 20,
+  "VR.Technique.Utter_Gutsiness_Bat" = 30,
+  "VR.Technique.Gale_Dash" = 30,
+}
+
+[edit.passive]
+name = {
+  en = "Explosive Lemonade",
+  es = "Limonada explosiva",
+  fr = "Limonade explosive",
+  de = "Explosive Limonade",
+  it = "Limonata esplosiva",
+  pt = "Limonada explosiva",
+  ja = "爆発レモネード",
+  zh_hans = "爆炸柠檬水",
+  zh_hant = "爆炸檸檬水",
+}
+effects = { shot_power = "+10%", if = { score = "losing" } }

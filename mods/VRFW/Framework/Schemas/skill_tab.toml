@@ -1,18 +1,22 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the skill tab registry: tabs of the move list, and the compare units appended to the team aura list stub.
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.SkillTab"
 version = 1
-label = "Skill tabs"
-label_es = "Pestañas de habilidades"
-doc = "A tab of the move list: a game tab changed or removed, or a new one."
-doc_es = "Una pestaña de la lista de técnicas: una pestaña del juego cambiada o quitada, o una nueva."
+label = {
+  en = "Skill tabs",
+  es = "Pestañas de habilidades",
+}
+doc = {
+  en = "A tab of the move list: a game tab changed or removed, or a new one.",
+  es = "Una pestaña de la lista de técnicas: una pestaña del juego cambiada o quitada, o una nueva.",
+}
 
 [add.entry.SkillTab]
+layered = true
 doc = "a tab of the «Habilidades» / «Técnicas» move list: a game tab changed or removed, or a new one"
 category = { type = "int", min = 0, max = 255, required = true, names = { shoot = 1, dribble = 2, block = 3, catch = 4, passive = 5, keshin = 100, armour = 101, miximax = 102, totem = 103, bond_transform = 104, awakening_power = 105, mode_change = 106, awakening_change = 107 }, doc = "the skill category: its word (the skill table's move categories 1-5, 100 + the aura command type of an aura tab) or its number (1-5 move categories, 100 + k aura command type k)" }
 order = { type = "int", doc = "its place: the game's tabs have 10 × their place in the game's table (10, 20, …); ties keep the game's / declaration order" }
@@ -34,7 +38,7 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 
 [add.entry.AuraListHide]
 doc = "rows the team aura screen (equip_aura_skill_menu) leaves out"
-aura_types = { type = "ints", min = 0, max = 255, doc = "aura types (the aura record's type byte)" }
+aura_types = { type = "strings", values = ["keshin", "armour", "miximax", "totem", "bond", "awakening_power", "mode_change", "awakening_change"], doc = "aura types, by word" }
 skills = { type = "ids", doc = "skills: names (their crc32) or ids (0x…)" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 

@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the board groups (content\board_groups\*.toml, docs/framework/route-board.md §9):
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.BoardGroup"
 version = 1
-label = "Board node groups"
-label_es = "Grupos de nodos del tablero"
-doc = "Chronicle board nodes that a hide switch hides at once (only not drawn and not focusable; their data stays)."
-doc_es = "Nodos del tablero de la Crónica que un interruptor oculta a la vez (solo dejan de dibujarse y de poder seleccionarse; sus datos se mantienen)."
+label = {
+  en = "Board node groups",
+  es = "Grupos de nodos del tablero",
+}
+doc = {
+  en = "Chronicle board nodes that a hide switch hides at once (only not drawn and not focusable; their data stays).",
+  es = "Nodos del tablero de la Crónica que un interruptor oculta a la vez (solo dejan de dibujarse y de poder seleccionarse; sus datos se mantienen).",
+}
 
 [add.entry.BoardGroup]
 doc = "Chronicle board nodes a hide switch hides at once (visual only: not drawn, not focusable; their data and save state stay)"
@@ -24,4 +27,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

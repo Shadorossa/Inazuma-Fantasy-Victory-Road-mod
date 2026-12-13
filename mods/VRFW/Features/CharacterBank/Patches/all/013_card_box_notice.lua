@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps Step at load: each menu asks once, when it opens, for its notice)
+-- lua_patch.scope: menus (wraps Step at load: each menu asks once, when it opens, for its notice)
 
 -- Hidden card box notice (docs/framework/card-box.md): an OK window when cards that may come back from the box wait
 -- there because the bank is full.

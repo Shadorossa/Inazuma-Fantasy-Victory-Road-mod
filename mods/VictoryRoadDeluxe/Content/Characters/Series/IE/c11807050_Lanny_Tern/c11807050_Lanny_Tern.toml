@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Lanny_Tern"
+tags = ["mystic", "wall"]
+
+[edit.model]
+colours = { hair = "#C13F38", face = "#EFDDD1", iris = "#3E3641", skin = "#EFDDD0" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 180, control = 220, technique = 207, pressure = 190, physical = 225, intelligence = 200, agility = 227, freedom = 148 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Ultra_Moon" = 13,
+  "VR.Technique.Capable_Hands" = 20,
+  "VR.Technique.Warp_Space" = 30,
+  "VR.Technique.Temporal_Wall" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Comeback Moon",
+  es = "Luna de remontada",
+  fr = "Lune de la remontada",
+  de = "Mond der Aufholjagd",
+  it = "Luna della rimonta",
+  pt = "Lua da virada",
+  ja = "逆転の月",
+  zh_hans = "逆转之月",
+  zh_hant = "逆轉之月",
+}
+effects = { technique_stat = "+2%", if = { score = "losing" }, to = "team" }

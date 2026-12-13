@@ -1,3 +1,4 @@
+-- vrfw: order = 100
 
 CharaFilterTab = CharaFilterTab or {}
 
@@ -5,8 +6,6 @@ local info, warn = VRFW.logger("chara_filter_tab")
 
 -- the type of the files that declare the tab (their [[add]] records)
 local TYPE = "VRFW.Menu.CharaFilterTab"
--- the declaration's defaults (Framework/Schemas/chara_filter_tab.toml)
-local TAB_DEFAULTS = { icon = "icon_list_tab_filter08", symbol = "filter_symbol08" }
 -- the tab's name when several declarations share it (each one is a group of its rows)
 local SHARED_TAB_TEXT = "VRFW.chara_filter_tab_shared"
 -- rows the filter's stored mask holds (bits of the u32 the store stub writes)
@@ -90,13 +89,13 @@ local function declared_tab()
   local tab = nil
   for _, f in ipairs(VRFW.declarations.entries(TYPE)) do
     local d = f.record
-    local where = tostring(f.mod) .. ": [[add]] " .. tostring(d.name)
+    local where = tostring(f.mod) .. ": [[add]] " .. tostring(d.id)
     if type(d.text) ~= "string" or d.text == "" then
       warn(where .. " has no text (left out)")
     elseif Facts.known(d.rows) and not TAB_KINDS[d.rows] and not LIST_KINDS[d.rows] then
       VRFW.error(string.format("chara_filter_tab: mods/%s/%s: [[add]] %s: rows \"%s\" is a fact kind a filter tab "
         .. "cannot list (only body_build, passive_tags, club, mods): left out", tostring(f.mod), tostring(f.file),
-        tostring(d.name), tostring(d.rows)))
+        tostring(d.id), tostring(d.rows)))
     elseif not TAB_KINDS[d.rows] and not LIST_KINDS[d.rows] then
       warn(where .. ": rows \"" .. tostring(d.rows) .. "\" is not a rows kind of a filter tab (body_build, passive_tags, "
         .. "club, mods) (left out)")
@@ -120,10 +119,9 @@ local function declared_tab()
     tab.groups = ordered
     -- the first group gives the icon and the symbol, its text names the tab unless several groups share it
     local lead = ordered[1].decl
-    local icon = type(lead.icon) == "string" and lead.icon ~= "" and lead.icon or TAB_DEFAULTS.icon
-    local symbol = type(lead.symbol) == "string" and lead.symbol ~= "" and lead.symbol or TAB_DEFAULTS.symbol
+    local icon = tostring(lead.icon)
     tab.text = #ordered > 1 and SHARED_TAB_TEXT or lead.text
-    tab.icon, tab.icon_off, tab.symbol = VRFW.crc32(icon), VRFW.crc32(icon .. "_off"), VRFW.crc32(symbol)
+    tab.icon, tab.icon_off, tab.symbol = VRFW.crc32(icon), VRFW.crc32(icon .. "_off"), VRFW.crc32(tostring(lead.symbol))
     tab.mod = ordered[1].mod
     for _, group in ipairs(ordered) do group.decl = nil end
   end

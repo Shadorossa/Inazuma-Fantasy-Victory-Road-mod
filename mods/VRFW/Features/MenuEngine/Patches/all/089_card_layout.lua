@@ -64,9 +64,10 @@ if VRFW.card_layout == nil then
     return m
   end
 
-  --- Internal: a card was filled on (layer, idx) (089_card_layout_hooks.lua hooks the fills): a card's first fill on a
-  --- layer settles its marks, «no marks» is kept from then on.
-  function L.filled(layer, idx)
+  --- Internal: a card was filled on (layer, idx) with `card` (the fill's third argument: the card's handle or status;
+  --- 089_card_layout_hooks.lua hooks the fills): a card's first fill on a layer settles its marks, «no marks» is kept
+  --- from then on.
+  function L.filled(layer, idx, card)
     if layer ~= nil and L.by_layer[layer] == nil then
       L.marks(layer, idx or 0, true)
     end
@@ -91,7 +92,6 @@ if VRFW.card_layout == nil then
     SET_POS = VRFW.commands.SET_LAYER_LOCAL_POS,       -- (layer, x, y, z, idx)
     SET_SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE,   -- (layer, x, y, z, idx)
     PANEL_SCALE = 3362798188,         -- (layer, idx, x, y): the 2D scale the Battle Bay team panels give their cards
-    CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,        -- (mod, "table.key") -> value
     -- the tunables of [config.<table>] a spread reads: the gap between cards, the size steps, the pitch margins
     KEYS = { "gap", "smallest_scale", "scale_step", "margin_side", "margin_top", "margin_bottom" },
     SOLVER_ROUNDS = 200,              -- separation rounds per card size
@@ -112,9 +112,8 @@ if VRFW.card_layout == nil then
       S.settings = false
       local t = {}
       for _, k in ipairs(S.KEYS) do
-        t[k] = VRFW.host.command(S.CONFIG_GET, S.source.mod, S.source.config .. "." .. k)
-        if type(t[k]) ~= "number" then
-          log("spread: options.toml [config." .. S.source.config .. "] of " .. S.source.mod .. " has no number " .. k .. ": no spread")
+        t[k] = VRFW.host.config_or_warn(S.source.mod, S.source.config .. "." .. k, "number")
+        if t[k] == nil then
           return false
         end
       end
@@ -131,8 +130,8 @@ if VRFW.card_layout == nil then
   -- nil when the config lacks it
   local function game_card_size()
     if S.game_size == nil then
-      local w, h = VRFW.host.command(S.CONFIG_GET, "VRFW", "formation_pitch.game_card_size")
-      S.game_size = type(w) == "number" and type(h) == "number" and w > 0 and h > 0 and { w, h } or false
+      local w, h = VRFW.host.config_or_warn("VRFW", "formation_pitch.game_card_size", "number")
+      S.game_size = w ~= nil and type(h) == "number" and w > 0 and h > 0 and { w, h } or false
     end
     if S.game_size then
       return S.game_size[1], S.game_size[2]
@@ -144,11 +143,7 @@ if VRFW.card_layout == nil then
   -- set (VRFW options.toml [config.formation_pitch] keeper_lift), read once; nil when the config lacks it
   local function keeper_lift()
     if S.keeper_lift == nil then
-      local v = VRFW.host.command(S.CONFIG_GET, "VRFW", "formation_pitch.keeper_lift")
-      S.keeper_lift = type(v) == "number" and v or false
-      if not S.keeper_lift then
-        log("spread: VRFW options.toml [config.formation_pitch] has no number keeper_lift: the keeper is spread unlifted")
-      end
+      S.keeper_lift = VRFW.host.config_or_warn("VRFW", "formation_pitch.keeper_lift", "number") or false
     end
     return S.keeper_lift or nil
   end
@@ -198,7 +193,7 @@ if VRFW.card_layout == nil then
     if S.pitch == nil then
       S.pitch = false
       local function names(path)
-        local list = table.pack(VRFW.host.command(S.CONFIG_GET, "VRFW", path))
+        local list = table.pack(VRFW.host.config_or_warn("VRFW", path, "string"))
         local out = {}
         for i = 1, list.n do
           if type(list[i]) == "string" then

@@ -1,10 +1,11 @@
--- BasicQOL match HUD, tension number (soccer_menu, soccer_battle_menu): each team's current tension points as a plain
--- orange number under its TENSION bar, left of the kizuna % plate (own team and rival). The number layer of a side is a
--- copy of its kizuna plate layer (mods/BasicQOL/Features/HudLayout/tension_number.toml): it opens and closes with the
--- plate and takes every place, scale and visibility write the plate gets (a mod moving the plate, as Victory Road
--- Deluxe does). The points are the answer of VRFW.commands.TEAM_TENSION that the game's own tension update asks
--- every frame: the number is written only when that answer changes, no command of its own is sent per frame.
--- Names and colour: tension_number.toml.
+-- BasicQOL match HUD, tension number (soccer_menu, soccer_battle_menu): each team's current tension points as a number
+-- in the TENSION bar's colours in a translucent black slanted box left of the kizuna % plate (own team and rival). The number layer
+-- of a side is a copy of its kizuna plate layer hung on the plate's _pos_offset01 (mods/BasicQOL/Features/HudLayout/
+-- tension_number.toml): the engine carries it with the plate (the HUD's slide, a mod moving the plate, as Victory Road
+-- Deluxe does), it opens and closes with the plate and takes every visibility write the plate gets. The points are the answer of VRFW.commands.TEAM_TENSION that the game's own tension
+-- update asks every frame: the number is written only when that answer changes, no command of its own is sent per
+-- frame. The number is centred in its box: its joint moves when its count of digits changes. Names, box:
+-- tension_number.toml (the digits carry their colours: no tint).
 local TensionNumber = @TENSION_NUMBER@
 
 local log = VRFW.logger.new("BasicQOL tension number:")
@@ -35,33 +36,46 @@ local function side_of(layer)
   return nil
 end
 
+-- Centres a number of `count` digits in the box: they end at the joint and grow to its left.
+local function centre(side, count)
+  local d = TensionNumber.digits
+  local x = TensionNumber.box_centre_x + (d.width + d.step * (count - 1)) / 2
+  menu(VRFW.commands.NODE_POSITION, side.number_layer, 0, TensionNumber.number_joint, 0, x)
+  side.digits = count
+end
+
 local function draw(side)
-  if side.open and side.index ~= nil and side.points ~= nil then
-    menu(VRFW.commands.PRIM_VALUE, side.number_layer, 0, side.index, side.points)
+  if side.open and side.index ~= nil then
+    local count = #tostring(math.floor(side.points or 0))
+    if count ~= side.digits then
+      centre(side, count)
+    end
+    if side.points ~= nil then
+      menu(VRFW.commands.PRIM_VALUE, side.number_layer, 0, side.index, side.points)
+    end
   end
 end
 
--- Sets up a number layer the game has just opened: only its number shown, in the bar's orange, on the plate's place.
+-- Sets up a number layer the game has just opened: the box on the plate quad, only its number shown, at the origin of
+-- the plate joint it hangs on (its layout starts at that joint).
 local function set_up(side)
-  local layer, number = side.number_layer, TensionNumber.number
-  side.open = true
+  local layer, number, box = side.number_layer, TensionNumber.number, TensionNumber.box
+  side.open, side.digits = true, nil
+  menu(VRFW.commands.SET_SPRITE, layer, box.atlas, box.sprite, box.slot, 0, 0)
   side.index = menu(VRFW.commands.SEARCH_PRIM_INDEX, layer, 0, number)
   menu(VRFW.commands.PRIM_VISIBLE, layer, 0, TensionNumber.max_number, false)
   menu(VRFW.commands.PRIM_VISIBLE, layer, 0, number, true)
-  local rgb = TensionNumber.colour
-  menu(VRFW.commands.SET_PRIM_COLOR, layer, 0, number, rgb[1], rgb[2], rgb[3])
-  local x, y, z = menu(VRFW.commands.GET_LAYER_LOCAL_POS, side.kizuna, 0)
-  if type(x) == "number" and type(y) == "number" then
-    menu(VRFW.commands.SET_LAYER_LOCAL_POS, layer, x, y, type(z) == "number" and z or 0, 0)
-  end
+  menu(VRFW.commands.SET_LAYER_LOCAL_POS, layer, 0, 0, 0, 0)
   draw(side)
 end
 
--- The plate opened: its number opens too, unless the game blinds that side.
+-- The plate opened: its number opens too, hung on the plate (its attach row, traced by the number layer's name),
+-- unless the game blinds that side.
 local function plate_opened(side)
   if side.blind and IsBlind() == true then
     return
   end
+  menu(VRFW.commands.SET_LAYER_ATTACH_LOCATOR_TRACE, side.kizuna, 0, side.number_layer, true)
   menu(VRFW.commands.OPEN_LAYER, side.number_layer)
 end
 
@@ -111,10 +125,9 @@ VRFW.host.hook_command(VRFW.commands.TEAM_TENSION, function(nxt, id, ...)
   return table.unpack(r, 1, r.n)
 end, "BasicQOL.tension_number")
 
--- A write of the plate's place, scale or visibility (one instance or the whole layer), or its suspend or resume: the
--- number layer gets the same one.
-VRFW.host.hook_command({ VRFW.commands.SET_LAYER_LOCAL_POS, VRFW.commands.SET_LAYER_LOCAL_SCALE,
-  VRFW.commands.SET_LAYER_VISIBLE, VRFW.commands.LAYER_VISIBLE_ALL, VRFW.commands.SUSPEND_LAYER,
+-- A write of the plate's visibility (one instance or the whole layer), or its suspend or resume: the number layer gets
+-- the same one (its place and scale come with the plate's joint).
+VRFW.host.hook_command({ VRFW.commands.SET_LAYER_VISIBLE, VRFW.commands.LAYER_VISIBLE_ALL, VRFW.commands.SUSPEND_LAYER,
   VRFW.commands.RESUME_LAYER }, function(nxt, id, layer, ...)
   local r = table.pack(nxt(id, layer, ...))
   local side, part = side_of(layer)

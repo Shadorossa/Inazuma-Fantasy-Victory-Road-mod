@@ -1,0 +1,14 @@
+type = "VRFW.Hissatsu"
+# Cannonball: shot flight, one straight level line from the cannon's mouth (1.49 m behind the kick point, 1.55 m up) to the goal.
+
+[[edit]]
+id = "VR.Technique.Cannonball"
+trajectory = { points = [[0.0, 1.55]], start = { behind = 1.49 } }
+
+# Cannonball: in-flight shot aura (a 3D fire beam with the ball hidden inside its head) and the cannon that stands where the shot starts; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "cannonball"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6308cb00/ev6308cb00.objbin"
+hide_ball = true
+ground_effect = { effect = "cannonball_stand" , base = "VR.Effect.Normal_Shot", object = "Effects/ev6308cs00/ev6308cs00.objbin", clips = { in = "in", loop = "loop", out = "out" }}

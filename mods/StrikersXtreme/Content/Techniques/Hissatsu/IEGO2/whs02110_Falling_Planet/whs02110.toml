@@ -1,0 +1,15 @@
+type = "VRFW.Hissatsu"
+# Falling Planet: shot flight, falling from 5 m at the kick to 2 m at the goal (the planet comes down from the sky, as
+# the cut-in ball drops 8.1 m -> 3.5 m over cut c0300).
+
+[[edit]]
+id = "VR.Technique.Falling_Planet"
+trajectory = { points = [[0.0, 5.0]], goal_points = [[0.0, 2.0]], start = { height = 5.0 } }
+
+# Falling Planet: in-flight shot aura (the cut-in's planet round the ball: sphere shells, glows, the crescent ring and its
+# fire); its object ev6211fp00 is built from the recipe ShotFxes/falling_planet.toml and served by the game files
+# beside it.
+[edit.shot_aura]
+id = "falling_planet"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "ev6211fp00"

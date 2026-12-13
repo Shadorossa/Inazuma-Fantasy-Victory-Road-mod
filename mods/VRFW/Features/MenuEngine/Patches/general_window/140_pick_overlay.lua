@@ -42,7 +42,7 @@ do
   end
 
   local function config_value(key)
-    return VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "pick_overlay." .. key)
+    return VRFW.host.config_or_warn("VRFW", "pick_overlay." .. key)
   end
 
   local function read_layout()

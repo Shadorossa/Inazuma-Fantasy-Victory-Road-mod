@@ -1,3 +1,4 @@
+-- vrfw: order = 36
 -- Spirit list view (docs/framework/spirit-list-view.md): while a mod's view is open, the spirit list the game has just
 -- built and sorted (Card.SpiritListSort post) holds the view's cards instead of the player's spirit stock, one row each
 -- at rarity 0 and stock 1. The game's rebuild then counts the rows, sends UpdateItemNum and draws the cells from them,

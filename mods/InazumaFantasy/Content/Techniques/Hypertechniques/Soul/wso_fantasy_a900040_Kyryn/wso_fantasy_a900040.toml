@@ -1,0 +1,35 @@
+type = "VRFW.Hissatsu"
+# The Kyryn totem's command; its model, menu row and summon are a900040.toml beside this file, its move
+# Hissatsu/IEGOGalaxy/kyryn_blaze_Kyryn_Blaze/.
+
+# The totem: a copy of the Serow totem's command with its own model, name, element and move. It gets its own
+# manual item (redeem code Content/RedeemCodes.toml).
+[[VRFW.HissatsuAuraCommand]]
+id = "wso_fantasy_a900040"
+from = "VR.Totem.Serow"
+manual = true
+technique = "InazumaFantasy.Technique.Kyryn_Blaze"
+name = {
+  en = "Kyryn Totem",
+  es = "Tótem Kyryn",
+  fr = "Totem Kyryn",
+  de = "Kyryn-Totem",
+  it = "Totem di Kyryn",
+  pt = "Totem: Kyryn",
+  ja = "ソウル・キリン",
+  zh_hans = "魂兽·麒麟",
+  zh_hant = "魂獸·麒麟",
+}
+description = {
+  en = "A celestial beast of fire that guards the centre.\nIts steps never burn the grass.",
+  es = "Una bestia celestial de fuego que guarda el centro.\nSus pasos nunca queman la hierba.",
+  fr = "Une bête céleste de feu qui garde le centre.\nSes pas ne brûlent jamais l'herbe.",
+  de = "Ein himmlisches Feuertier, das die Mitte bewacht.\nSeine Schritte versengen nie das Gras.",
+  it = "Una bestia celeste di fuoco che protegge il centro.\nI suoi passi non bruciano mai l'erba.",
+  pt = "Uma besta celeste de fogo que guarda o centro.\nOs seus passos nunca queimam a grama.",
+  ja = "中央を守る炎の霊獣。\nその歩みは草一本焦がさない。",
+  zh_hans = "守护中央的火焰神兽。\n它的脚步从不灼伤青草。",
+  zh_hant = "守護中央的火焰神獸。\n牠的腳步從不灼傷青草。",
+}
+# aura_chara = its model; element 3 = fire; order after the Serow totem.
+cells = { aura_chara = "a900040", element = 3, order = 2091 }

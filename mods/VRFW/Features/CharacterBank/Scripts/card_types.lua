@@ -1,3 +1,4 @@
+-- vrfw: order = 90
 -- Card-type registry (declarations: Items/Cards/Types/*.toml; native side: Features/CharacterBank/Code/card_types.toml).
 
 CardTypes = CardTypes or {}

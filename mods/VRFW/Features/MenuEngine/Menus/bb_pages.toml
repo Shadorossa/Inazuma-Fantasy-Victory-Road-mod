@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "vrfw_bb_strip_bg"
@@ -52,9 +51,9 @@ count = 28
 [[VRFW.MenuPatch]]
 menu = "enjoy_team_select_menu"
 add_commands = [
-    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0xCAD4F4E6 },   # vrfw_bb_page_prev
-    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x72196C8F },   # vrfw_bb_page_next
-    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = 0xC326548F },    # vrfw_bb_season_prev
-    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = 0x7BEBCCE6 },    # vrfw_bb_season_next
-    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = 0x3F9ECC5C },  # vrfw_bb_cat_next
+    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "vrfw_bb_page_prev" },
+    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "vrfw_bb_page_next" },
+    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "vrfw_bb_season_prev" },
+    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "vrfw_bb_season_next" },
+    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "vrfw_bb_cat_next" },
 ]

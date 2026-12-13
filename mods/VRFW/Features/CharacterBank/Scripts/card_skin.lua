@@ -1,3 +1,4 @@
+-- vrfw: order = 70
 -- Card skins (docs/framework/card-skins.md): the VRFW.Card.Skin declarations of the active mods, the per-slot store
 -- (VRFW.card_skin, Rust) and the commands the menus call. A skin is only a look: no record and no stat changes.
 -- With no declared skin (the declaring files are off) nothing is read or written and every card keeps its look.
@@ -189,10 +190,16 @@ function VRFW.card_skins.looks(seen)
   return looks.version, looks.map
 end
 
+-- The name of `skin`: its `label` text, else the name of the rarity whose look it draws (VRFW.rarity_labels).
+local function name_of(skin)
+  if skin.label ~= nil then return VRFW.text(skin.label) end
+  return VRFW.rarity_labels.of(skin.look)
+end
+
 -- The row of `skin` for card `id` of `store`.
 local function row_of(skin, store, id)
   local unlocked = store:unlocked(id)
-  return { key = skin.key, name = VRFW.text(skin.label), look = RULES and RULES:look(skin.key), token = skin.token,
+  return { key = skin.key, name = name_of(skin), look = RULES and RULES:look(skin.key), token = skin.token,
     unlocked = unlocked[skin.key] ~= nil, source = unlocked[skin.key], worn = store:worn(id) == skin.key }
 end
 

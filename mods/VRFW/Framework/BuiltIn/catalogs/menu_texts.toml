@@ -1,0 +1,22 @@
+type = "VRFW.Framework.Catalog"
+# What VRFW.Menu reads as a text. Any other string in a row of a menu object or a menu setting is a name, which the game
+# keeps as its number (the CRC-32 of the name).
+
+# Menu objects (VRFW.MenuObject, VRFW.MenuObjectSet): a parameter and the place of its text among its values.
+[object]
+SkeletonAnime = 1
+SkeletonAnime_Sub = 1
+Texture = 1
+Texture_Sub = 1
+m_texPath = 1
+m_lightObjDataPathName = 1
+mMatrixLocaterRootBaseName = 1
+
+# Menu settings (the rows of VRFW.MenuPatch and VRFW.MenuScreen written as a list of values): a list and the places of
+# its texts in a row.
+[setting]
+MENU_LAYER_INFO = [2, 3]
+MENU_CMD_INFO = [3]
+MENU_RES = [1]
+MENU_LAYER_GROUP = [2]
+MENU_FOCUS_SHIFT_BASE_INFO = [1]

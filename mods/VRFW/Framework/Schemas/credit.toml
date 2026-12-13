@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Menu.Credit type, version 2 (docs/framework/credits-screen.md): the people (or teams)
+# the credits screen vrfw_credits_menu shows, each a tile of its category tab, and in the detail panel under the cursor:
+# picture, name, role badges, what they worked on and, optionally, a player as a 3D model in a chosen kit. An entry is a
+# group: the people with the same roles, one line each.
+
+[[add]]
+id = "VRFW.Menu.Credit"
+version = 2
+label = {
+  en = "Credits",
+  es = "Créditos",
+}
+doc = {
+  en = "One person or team on the credits screen: a tile in its category tab with their picture and name, and a detail panel with their role badges, what they worked on and, optionally, a player in 3D.",
+  es = "Una persona o equipo en la pantalla de créditos: una casilla en su pestaña con su foto y su nombre, y un panel con sus insignias de rol, lo que hizo y, si se quiere, un jugador en 3D.",
+}
+
+[add.entry.Credit]
+doc = "a group of people of the credits screen: their roles, tab and place, and a line per person"
+id = { type = "name", required = true, doc = "the group's own name in the mod" }
+roles = { type = "strings", default = [], doc = "keys (<mod>.<id>) of the person's VRFW.Menu.CreditRole roles, the main one first (its tab is the card's tab when the card names none): each one shows as a badge (gradient, icon, name) in the detail panel, the main one beside the name, the next two under it; an unknown key is left out (logged); empty = no badge" }
+section = { type = "string", default = "", doc = "key (<mod>.<id>) of the VRFW.Menu.CreditSection tab the card belongs to (VRFW.team, VRFW.modders, VRFW.supporters, VRFW.members); empty = the `section` of its first role that names one; a card with no known tab is left out (logged)" }
+order = { type = "int", default = 1000, doc = "place of the group's people in their tab: lower first; the same order by name" }
+people = { type = "records", required = true, doc = "one line per person", fields = { id = { type = "name", required = true, doc = "the person's name in the mod (a-z 0-9 _): the credits name their picture and their Discord user after it" }, name = { type = "string", required = true, doc = "the name as the person writes it (shown as it is, in every language)" }, description = { type = "string", doc = "text key (menu_text) of the short text on what they worked on, shown under the 3D player while the card is under the cursor; empty = none" }, player = { type = "string", doc = "the character shown as a 3D model in the detail panel: a character key (<mod>.<name>, e.g. VictoryRoadDeluxe.byron_love) or a game character id (c01001900) the character index resolves; empty = no model" }, outfit = { type = "string", doc = "the kit the player wears: a kit item key (uni_u051901) or a uniform id (0x002347BF); empty = his own default kit" }, picture = { type = "string", doc = "the atlas of the profile picture (#/menu/….g4tx: a VRFW.Image of the mod or a game atlas) when it is not `<mod>_credit_<id>` of the folder `<mod>_credits` (VRFW options.toml [config.credits_menu] picture)" }, sprite = { type = "string", doc = "the sprite of the profile picture in the atlas (square; drawn at the picture size); empty = the atlas file's own name, as a [[VRFW.ImageSet]] picture is named" }, discord_id = { type = "string", doc = "the person's key when it is not their `id` in the Discord census of the credits (its `id`: their Discord user name in lower case, a-z 0-9 _), which lists the person's Discord roles to match against VRFW.Menu.CreditRole `discord_role`; empty = not on Discord" } } }

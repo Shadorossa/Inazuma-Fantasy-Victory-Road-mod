@@ -1,3 +1,6 @@
+-- vrfw: order = 255
+-- VRFW's scripts of Match Rules: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Fourth tactic slot (docs/framework/fourth-tactic.md): the match's special tactic slot 3, kept by the game for the
 -- random super tactic, plays a fourth special tactic instead. Features/MatchRules/Code/fourth_tactic.toml holds the native
 -- pieces; this script decides, at each match request, whether the match plays four special tactics: a mod asks for it

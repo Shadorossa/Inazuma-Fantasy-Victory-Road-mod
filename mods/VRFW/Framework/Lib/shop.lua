@@ -1,10 +1,6 @@
 -- Advanced: The shop rows a player can see (VRFW.shop): the framework hides a row by a condition that compares its never-written flag VRFW_ROW_HIDDEN.
 local Shop = {}
 
-local SHOP_TABLE = "data/common/gamedata/shop/shop_config"
-local SHOP_ROWS = "SHOP_INFO_ITEM"
-local SHOP_ITEM, SHOP_CONDITION = 3, 23    -- 1-based columns of a shop row: its item, its condition
-local HIDE_FLAG = "VRFW_ROW_HIDDEN"
 local HASH_LITERAL = 0x34                  -- the token of a hash literal in condition bytecode (big-endian u32 after it)
 local BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
@@ -34,30 +30,6 @@ function Shop.mentions(bytes, hash)
     end
   end
   return false
-end
-
---- Internal: True when a shop row's base64 condition text hides the row (it compares VRFW_ROW_HIDDEN).
-function Shop.hidden(condition)
-  return type(condition) == "string" and condition ~= "" and Shop.mentions(Shop.base64_bytes(condition), VRFW.crc32(HIDE_FLAG))
-end
-
---- Advanced: The items some shop row sells and does not hide: item id -> true.
-function Shop.sold_items()
-  local sold, hidden_by_text = {}, {}
-  for _, row in ipairs(VRFW.table.raw(VRFW.table_files.file_name(SHOP_TABLE), SHOP_ROWS, { SHOP_ITEM, SHOP_CONDITION })) do
-    local text = row[SHOP_CONDITION]
-    local hidden = false
-    if type(text) == "string" then
-      if hidden_by_text[text] == nil then
-        hidden_by_text[text] = Shop.hidden(text)
-      end
-      hidden = hidden_by_text[text]
-    end
-    if not hidden and type(row[SHOP_ITEM]) == "number" then
-      sold[VRFW.ids.unsigned(row[SHOP_ITEM])] = true
-    end
-  end
-  return sold
 end
 
 -- The profile names of a shop row's facts (Framework/Profiles/<build>/structs.toml, globals.toml).
@@ -127,8 +99,10 @@ local function shop_tokens(L, shop)
 end
 
 --- Advanced: VRFW.shop.row_facts(row, shop): the facts of a raw shop row in memory (`row` = its address, as the shop
---- list's tab builder hands it; `shop` = the shop id): { item, stock, bought, remaining, costs = { { item, count } } }.
---- `stock` 0 = no purchase limit (`remaining` is then nil); `costs` = every price slot the row charges (its token
+--- list's tab builder hands it; `shop` = the shop id): { item, stock, bought, limit, remaining, costs = { { item, count } } }.
+--- `stock` 0 = no purchase limit of the row; `limit` = how many the row sells at most (its stock), nil without one,
+--- `remaining` = what is left of it (`limit` - bought), nil without a limit. An item of a kind never used up
+--- (VRFW.Item.Kind) is limited by the bag instead: `limit` = its max_stack, `remaining` = VRFW.shop.room(item); `costs` = every price slot the row charges (its token
 --- item and amount, in slot order: `slot` = its place in the shop's price slots) then its item costs, each count at the
 --- framework's price (VRFW.price: 0 while prices are free, as the shop shows and charges it). nil when the row cannot
 --- be read.
@@ -172,9 +146,90 @@ function Shop.row_facts(row, shop)
       local ok, n = pcall(VRFW.call, "Shop.RowBought", manager, shop_id, row_id)
       facts.bought = ok and type(n) == "number" and n % 256 or 0
     end
-    facts.remaining = math.max(0, facts.stock - facts.bought)
+    facts.limit, facts.remaining = facts.stock, math.max(0, facts.stock - facts.bought)
+  end
+  local room = Shop.room(item)
+  if room ~= nil then
+    facts.limit, facts.remaining = Shop.max_stack(item), room
   end
   return facts
+end
+
+-- The item kinds whose items are never used up (VRFW.Item.Kind, docs/framework/item-kinds.md): a shop row of one sells
+-- what the bag still takes, max_stack − the copies held, instead of its own stock − bought.
+local ITEM_KIND_TYPE = "VRFW.Item.Kind"
+local ITEM_CONFIG = "data/common/gamedata/item/item_config"
+local ITEM_ID, ITEM_MAX_STACK = 1, 8   -- 1-based columns every ITEM_*_INFO list shares: id, max_stack
+local max_stack_of = nil   -- item id -> max_stack of the items of the never-used-up kinds (the tables do not change while the game runs)
+local room_of = {}         -- item id -> its room, since VRFW.shop.forget_rooms
+
+-- the item_config lists declared never used up (a later declaration of a list wins)
+local function never_used_up_lists()
+  local D = VRFW.declarations
+  local schema, why = D.schema(ITEM_KIND_TYPE)
+  if not schema then
+    VRFW.warn("VRFW.shop: " .. why .. ": every shop row keeps its own stock")
+    return {}
+  end
+  local used_up = {}
+  for _, d in ipairs(D.load(schema, VRFW.warn)) do used_up[d.v.list] = d.v.used_up end
+  local lists = {}
+  for list, u in pairs(used_up) do
+    if u == false then lists[#lists + 1] = list end
+  end
+  table.sort(lists)
+  return lists
+end
+
+local function max_stacks()
+  if max_stack_of ~= nil then return max_stack_of end
+  max_stack_of = {}
+  local file = VRFW.table_files.file_name(ITEM_CONFIG)
+  for _, list in ipairs(never_used_up_lists()) do
+    local ok, rows = pcall(VRFW.table.raw, file, list, { ITEM_ID, ITEM_MAX_STACK })
+    if not ok or type(rows) ~= "table" then
+      VRFW.warn(string.format("VRFW.shop: item_config list %s is not readable (%s): its shop rows keep their own stock", list, tostring(rows)))
+    else
+      for _, r in ipairs(rows) do
+        if type(r[ITEM_ID]) == "number" and type(r[ITEM_MAX_STACK]) == "number" then
+          max_stack_of[VRFW.ids.unsigned(r[ITEM_ID])] = r[ITEM_MAX_STACK]
+        end
+      end
+    end
+  end
+  return max_stack_of
+end
+
+--- Advanced: VRFW.shop.max_stack(item): how many copies of `item` the bag holds at most when the item's kind is
+--- declared never used up (VRFW.Item.Kind); nil for any other item.
+function Shop.max_stack(item)
+  local id = VRFW.ids.unsigned_or(item, nil)
+  return id ~= nil and max_stacks()[id] or nil
+end
+
+--- Advanced: VRFW.shop.room(item): how many more copies of `item` the bag takes (its max_stack − the copies the save
+--- holds, 0 at least) when the item's kind is declared never used up (VRFW.Item.Kind); nil for any other item, and when
+--- the held copies cannot be read. Kept until VRFW.shop.forget_rooms.
+function Shop.room(item)
+  local max = Shop.max_stack(item)
+  if max == nil then return nil end
+  local id = VRFW.ids.unsigned(item)
+  local room = room_of[id]
+  if room == nil then
+    local held = VRFW.item.held(id)
+    if held == nil then
+      VRFW.warn(string.format("VRFW.shop: the held copies of item 0x%08X are not readable: its row keeps its own stock", id))
+      return nil
+    end
+    room = math.max(0, max - held)
+    room_of[id] = room
+  end
+  return room
+end
+
+--- Internal: Forgets every VRFW.shop.room answer (a shop list is built, a purchase gave items).
+function Shop.forget_rooms()
+  room_of = {}
 end
 
 return Shop

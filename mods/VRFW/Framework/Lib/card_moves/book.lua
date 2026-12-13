@@ -7,10 +7,8 @@
 
 local M = {}
 
-local J = VRFW.json
 local u32 = VRFW.ids.unsigned
 
-local FILE_VERSION = 1
 -- The entry version of an entry written without one: the version every book starts its entries at.
 local FIRST_ENTRY_VERSION = 1
 local POSITIONS = 6
@@ -69,51 +67,25 @@ local function six(v)
   return out
 end
 
-local function read_entry(e)
-  if type(e) ~= "table" then return nil end
-  local rows = {}
-  for name, move in pairs(type(e.rows) == "table" and e.rows or {}) do
-    if type(name) == "string" then rows[name] = u32(move) end
-  end
-  return { card = u32(e.card), moves = six(e.moves), rows = rows, learned = learned_list(e.learned),
-    version = math.max(math.floor(tonumber(e.version) or FIRST_ENTRY_VERSION), FIRST_ENTRY_VERSION),
-    board = e.board ~= nil and u32(e.board) or nil, set = e.set ~= nil and learned_list(e.set) or nil }
+-- The document of each book is held by the framework (VRFW.card_moves.store): read, kept aside across a load, written with
+-- the game's save and walked at a load outside the script, which holds no decoded entry of its own (until 2026-12-11 the
+-- whole book lived in the script: 41-148 ms single calls after a load and 5-10 MB of script memory on a save of
+-- thousands of players).
+local Store = VRFW.card_moves.store
+
+-- The stored entry of saved player `hdl`, a new table each read (a change is stored with remember), or nil.
+local function stored_entry(book, hdl)
+  return Store.get(book.name, hdl)
 end
 
--- An entry's JSON text, kept per player so writing the book never encodes the players nobody changed: a book of
--- thousands of players written from one handler call would use up the script's CPU budget.
-local function entry_text(e)
-  local version = e.version ~= FIRST_ENTRY_VERSION and e.version or nil
-  return J.raw(J.encode({ card = e.card, moves = e.moves, rows = e.rows, learned = e.learned, version = version, board = e.board, set = e.set }))
+-- Stores entry `e` (new or changed) of saved player `hdl`; the mod's changed rule follows it.
+local function remember(book, hdl, e)
+  Store.put(book.name, hdl, e)
+  if book.changed_rule then book.changed_rule(hdl, e) end
 end
 
--- The entry of key `key`: read from the document's decoded JSON the first time it is asked for, which leaves the
--- decoded JSON then (the document holds each entry once: until 2026-11-25 both stayed, about 3 MB more on a 3600-player
--- book, over the script's memory limit at the save). The write gives every entry without a text its text (Book:flush),
--- so it keeps every entry that was only read. Until 2026-11-24 the write kept only the entries changed since the load:
--- the load walk reads every saved player, so one change (a move set on the board, a new player started) wrote a book of
--- that one player and the next load started every other player again from his start moves (owner bug 2026-11-24: a
--- move set on the board was gone after a quit and a reload).
-local function stored_entry(f, key)
-  local e = f.players[key]
-  if e ~= nil then return e end
-  local decoded = f.decoded[key]
-  if decoded == nil then return nil end
-  e = read_entry(decoded)
-  if e == nil then
-    -- an unreadable entry is left out of the next write
-    f.decoded[key], f.texts[key] = nil, nil
-    return nil
-  end
-  f.players[key], f.decoded[key] = e, nil
-  return e
-end
-
--- Puts entry `e` (new or changed) under `key` and encodes its text now.
-local function remember(f, key, e)
-  f.players[key], f.decoded[key], f.texts[key] = e, nil, entry_text(e)
-  if f.changed then f.changed(u32(tonumber(key, 16) or 0), e) end
-end
+-- The job that walks on over the saved players after a load the budget cut short (Book:walk_on), one per book.
+local WALK_JOB = "card_moves.walk."
 
 -- the slot the book may write to, or nil (slot 1 and the locked slot are never written)
 local function writable_slot()
@@ -136,22 +108,20 @@ function M.open(name, opts)
   local self = setmetatable({ name = name, start = opts.start, upgrade_rule = opts.upgrade, changed_rule = opts.changed,
     read_rule = opts.read,
     version = math.max(math.floor(tonumber(opts.version) or FIRST_ENTRY_VERSION), FIRST_ENTRY_VERSION), tag = opts.log or name,
-    slot = nil, file = nil, print = nil, kept = nil, read_count = 0, pending = true, waiting = {}, menu_since_rebuild = true, load_walked = false, after_reset = false }, Book)
+    read_count = 0, pending = true, waiting = {}, menu_since_rebuild = true, load_walked = false, after_reset = false,
+    walk_job = WALK_JOB .. name }, Book)
   self.info, self.warn = VRFW.logger(self.tag)
   local function loaded()
+    -- a walk of the slot read before belongs to it: the new slot's walk starts at its own load
+    VRFW.job.cancel(self.walk_job)
     -- A document with no change since it was read or written is what the slot holds: it is kept aside, and the next read
     -- of the slot takes it back when the slot's text is still that one (Book:document), instead of decoding thousands
     -- of entries again. A document with changes not saved is dropped: the load gives the slot's saved book back.
     -- With no document read since the last load (a return to the title, then the apply's rebuild) the kept one stays:
     -- until 2026-12-03 that second load dropped it and the rebuild decoded the whole book again (`skill_board.lua on
     -- chara:moves_rebuilt took 82.2 ms … (script memory 8569 -> 15420 KB …)`, issues.log 2026-12-03 13:46:34).
-    if self.file then
-      self.kept = nil
-      if not self.dirty and self.print then
-        self.kept = { file = self.file, slot = self.slot, size = self.print.size, crc = self.print.crc }
-      end
-    end
-    self.slot, self.file, self.print, self.pending, self.pass, self.dirty, self.waiting = nil, nil, nil, true, nil, false, {}
+    Store.forget(self.name)
+    self.pending, self.pass, self.waiting = true, nil, {}
     VRFW.card_moves.release_all()
     return nil
   end
@@ -190,9 +160,7 @@ function M.open(name, opts)
       self.load_walked = true
     end
     if writable_slot() then
-      local before = self.file
-      local f = self:document()
-      if self.reused or (before ~= nil and f == before) then VRFW.card_moves.restore() end
+      if self:document() ~= "read" then VRFW.card_moves.restore() end
     end
     self:hold_at_load("save apply")
     return nil
@@ -219,7 +187,7 @@ function M.open(name, opts)
   VRFW.on("menu:open:post", function()
     self.menu_since_rebuild = true
     if next(self.waiting) ~= nil then self:hold_waiting() end
-    if self.pending and not self.after_reset then self:hold_next() end
+    if self.pending and not self.after_reset and not VRFW.job.running(self.walk_job) then self:hold_next() end
     return nil
   end)
   -- A match is requested before the walk after a load ended: every player of the party's squads (the match's own team
@@ -238,53 +206,25 @@ function M.open(name, opts)
   end)
   -- the changes since the last save go into the slot with the game's own save
   VRFW.on("save:before", function()
-    if self.dirty then self:flush() end
+    if Store.dirty(self.name) then self:flush() end
     return nil
   end)
   return self
 end
 
--- the document of the active slot, read on first use and after a slot change
+-- Opens the document of the active slot (read on first use and after a slot change; a document kept aside at the last
+-- load is taken back while the slot's text is the same, without decoding it again): answers how it was found ("kept",
+-- "reused" or "read"). A fresh decode runs opts.read.
 function Book:document()
-  local slot = VRFW.save.doc.slot()
-  if self.file and self.slot == slot then return self.file end
-  local kept = self.kept
-  -- a read of another slot (slot 1 at the title) leaves the kept document for its own slot's next read
-  if kept and kept.slot == slot then self.kept = nil end
-  -- the kept document is taken back when the slot's text has its fingerprint: the text itself is read only when it
-  -- differs (until 2026-11-30 every take-back read the whole document into the script and hashed it there: part of
-  -- `skill_board.lua on chara:moves_rebuilt took 40.1 ms`, loader.log 2026-11-30 00:57:22)
-  if kept and kept.slot == slot then
-    local now = VRFW.save.doc.print(self.name, slot)
-    if now and now.size == kept.size and now.crc == kept.crc then
-      self.slot, self.file, self.print, self.reused = slot, kept.file, now, true
-      return kept.file
-    end
+  local how, reads, problem = Store.document(self.name)
+  -- a problem is said once: the book is asked for every player, a repeat would be a line per player per frame
+  if problem and problem ~= self.said then self.warn(problem) end
+  self.said = problem
+  if reads ~= self.read_count then
+    self.read_count = reads
+    if self.read_rule then self.read_rule() end
   end
-  local text, why = VRFW.save.doc.read_text(self.name, slot)
-  self.read_count, self.reused = self.read_count + 1, false
-  -- players: the entries read so far; decoded: the decoded JSON of the others; texts: each entry's JSON text
-  local f = { version = FILE_VERSION, players = {}, decoded = {}, texts = {}, stamps = {}, changed = self.changed_rule }
-  if why then
-    self.warn(string.format("slot %d: %s unreadable (%s): the book starts empty", slot, self.name, tostring(why)))
-  elseif text then
-    local j, bad = J.decode(text)
-    if type(j) ~= "table" then
-      self.warn(string.format("slot %d: %s is not JSON (%s): the book starts empty", slot, self.name, tostring(bad)))
-    else
-      for key, e in pairs(type(j.players) == "table" and j.players or {}) do
-        if type(key) == "string" and type(e) == "table" then f.decoded[key] = e end
-      end
-      for name, value in pairs(type(j.stamps) == "table" and j.stamps or {}) do
-        if type(name) == "string" and type(value) == "string" then f.stamps[name] = value end
-      end
-      -- the fingerprint of the slot's text this document holds, until it is changed
-      self.print = { size = #text, crc = VRFW.crc32(text) }
-    end
-  end
-  self.slot, self.file = slot, f
-  if self.read_rule then self.read_rule() end
-  return f
+  return how
 end
 
 -- marks the document changed: it is written with the game's save (save:before), never inside a menu or command handler,
@@ -292,49 +232,21 @@ end
 function Book:save()
   if not writable_slot() then
     -- the document may differ from the slot's text now: it is never taken back at a load
-    self.print = nil
+    Store.mark(self.name)
     return false, "slot"
   end
   self:document()
-  self.dirty = true
-  return true
+  return Store.mark(self.name)
 end
 
 -- writes the changed document into the active slot; true, or false and the reason
 function Book:flush()
-  local slot = writable_slot()
-  if not slot or not self.dirty then return false, "slot" end
-  local f = self:document()
-  for k, decoded in pairs(f.decoded) do
-    if not f.texts[k] then f.texts[k] = J.raw(J.encode(decoded)) end
+  local ok, why, where = Store.flush(self.name)
+  if ok then return true end
+  if why == "write" then
+    self.warn(string.format("slot %d: %s not written (%s)", VRFW.save.doc.slot(), self.name, tostring(where)))
   end
-  for k, e in pairs(f.players) do
-    if not f.texts[k] then f.texts[k] = entry_text(e) end
-  end
-  local keys = {}
-  for k in pairs(f.texts) do keys[#keys + 1] = k end
-  table.sort(keys)
-  local players = {}
-  for _, k in ipairs(keys) do players[#players + 1] = { k, f.texts[k] } end
-  local fields = { { "version", FILE_VERSION } }
-  local names = {}
-  for name in pairs(f.stamps) do names[#names + 1] = name end
-  if #names > 0 then
-    table.sort(names)
-    local stamps = {}
-    for _, name in ipairs(names) do stamps[#stamps + 1] = { name, f.stamps[name] } end
-    fields[#fields + 1] = { "stamps", J.object(stamps) }
-  end
-  fields[#fields + 1] = { "players", J.object(players) }
-  local text, why = J.encode_described(J.object(fields))
-  if not text then return false, tostring(why) end
-  local ok, where = VRFW.save.doc.write_text(self.name, text, slot)
-  if not ok then
-    self.warn(string.format("slot %d: %s not written (%s)", slot, self.name, tostring(where)))
-    return false, "write"
-  end
-  self.dirty, self.print = false, { size = #text, crc = VRFW.crc32(text) }
-  return true
+  return false, why
 end
 
 -- The upgrade of opts.upgrade, run once on entry `e` (player `hdl` of level `level`) written under an older entry
@@ -352,14 +264,16 @@ local function upgrade(book, hdl, e, level)
     changed = result == true
   end
   e.moves, e.learned, e.version = six(e.moves), learned_list(e.learned), book.version
-  remember(book:document(), player_key(hdl), e)
+  book:document()
+  remember(book, hdl, e)
   book:save()
   return changed
 end
 
 --- The stamp `name` of the active slot's document (a text the mod stored with Book:set_stamp), nil when it has none.
 function Book:stamp(name)
-  return self:document().stamps[name]
+  self:document()
+  return Store.stamp(self.name, name)
 end
 
 --- Stores text `value` as the stamp `name` of the active slot's document (what a mod derived from every entry, such as
@@ -367,9 +281,8 @@ end
 --- next save. Answers true when the value is stored (false on a slot the book does not write).
 function Book:set_stamp(name, value)
   if not writable_slot() then return false end
-  local f = self:document()
-  if f.stamps[name] == value then return true end
-  f.stamps[name] = value
+  self:document()
+  if not Store.set_stamp(self.name, name, value) then return true end
   return self:save()
 end
 
@@ -381,7 +294,8 @@ end
 --- The entry of saved player `hdl` ({ card, moves = {6}, rows = { name = move }, learned = { … }, version, board, set }), or nil; `board` and `set` are the mod's: the ability board and its moves the entry follows, for a player whose learn list is his board's (VRFW.learn.learnset_of). An entry written under an older entry version is upgraded first (opts.upgrade) and its moves held again.
 function Book:entry(hdl)
   hdl = saved_handle(hdl)
-  local e = stored_entry(self:document(), player_key(hdl))
+  self:document()
+  local e = stored_entry(self, hdl)
   if not e then return nil end
   local card, level = card_of(hdl)
   if card ~= nil and card ~= e.card then return nil end
@@ -401,11 +315,15 @@ function Book:entries_of(handles)
       present[u32(h)] = { u32(columns.param[i]), tonumber(columns.level[i]) or 0 }
     end
   end
-  local f, out = self:document(), {}
+  self:document()
+  local hdls = {}
   for i, handle in ipairs(handles) do
     local hdl = u32(handle)
-    if not is_saved(hdl) then hdl = saved_handle(hdl) end
-    local e = stored_entry(f, player_key(hdl))
+    hdls[i] = is_saved(hdl) and hdl or saved_handle(hdl)
+  end
+  local entries, out = Store.get_many(self.name, hdls), {}
+  for i, hdl in ipairs(hdls) do
+    local e = entries[i] or nil
     local p = present[hdl]
     if e and p and p[1] ~= e.card then e = nil end
     if e and p and upgrade(self, hdl, e, p[2]) then VRFW.card_moves.hold(hdl, e.moves) end
@@ -482,16 +400,18 @@ function Book:ensure(hdl)
   if not e then return nil, "no_start" end
   local ok, reason = hold_or_wait(self, hdl, e.moves)
   if not ok then return nil, reason end
-  remember(self:document(), player_key(hdl), e)
+  self:document()
+  remember(self, hdl, e)
   local saved, why = self:save()
   if not saved then return nil, why end
   return e
 end
 
---- Sets the six match moves of `hdl` (a list, 0 = empty), adds the moves of `learned` (optional) to his learned moves, holds the six in the game and writes the book: true, or false and the reason (nothing changes when the moves cannot be held). During a match the entry is written at once and the six are held when the match ends.
-function Book:set_moves(hdl, moves, learned)
+--- Sets the six match moves of `hdl` (a list, 0 = empty), adds the moves of `learned` (optional) to his learned moves, holds the six in the game and writes the book: true, or false and the reason (nothing changes when the moves cannot be held). During a match the entry is written at once and the six are held when the match ends. `entry` (optional) is his entry as Book:entry gave it with other fields changed in place (board, set): they are stored with the moves (each read is a new table).
+function Book:set_moves(hdl, moves, learned, entry)
   hdl = saved_handle(hdl)
-  local e, why = self:ensure(hdl)
+  local e, why = entry, nil
+  if e == nil then e, why = self:ensure(hdl) end
   if not e then return false, why end
   local wanted = six(moves)
   local ok, reason = hold_or_wait(self, hdl, wanted)
@@ -504,7 +424,18 @@ function Book:set_moves(hdl, moves, learned)
     end
     if move ~= 0 and not known then e.learned[#e.learned + 1] = move end
   end
-  remember(self:document(), player_key(hdl), e)
+  self:document()
+  remember(self, hdl, e)
+  return self:save()
+end
+
+--- Stores entry `e` of `hdl` as Book:entry gave it, changed in place (each read is a new table, so a change is kept only once stored), and writes the book: true, or false and the reason.
+function Book:put(hdl, e)
+  hdl = saved_handle(hdl)
+  if not writable_slot() then return false, "slot" end
+  self:document()
+  e.moves, e.learned = six(e.moves), learned_list(e.learned)
+  remember(self, hdl, e)
   return self:save()
 end
 
@@ -516,7 +447,8 @@ function Book:set_row(hdl, row, move)
   if not e then return false, why end
   move = u32(move)
   e.rows[row] = move ~= 0 and move or nil
-  remember(self:document(), player_key(hdl), e)
+  self:document()
+  remember(self, hdl, e)
   return self:save()
 end
 
@@ -530,7 +462,8 @@ function Book:learn(hdl, move)
     if m == move then return true end
   end
   e.learned[#e.learned + 1] = move
-  remember(self:document(), player_key(hdl), e)
+  self:document()
+  remember(self, hdl, e)
   return self:save()
 end
 
@@ -543,7 +476,8 @@ function Book:forget(hdl, move)
   for i, m in ipairs(e.learned) do
     if m == move then
       table.remove(e.learned, i)
-      remember(self:document(), player_key(hdl), e)
+      self:document()
+  remember(self, hdl, e)
       return self:save()
     end
   end
@@ -566,10 +500,9 @@ local LOAD_BUDGET_KEPT_SHARE = 0.05
 -- "started" (a new entry, held), "refused" (the hold was refused), or nil (no saved player, no record or no entry).
 -- The entry of saved player `hdl` ready to be held (started first when he has none) and whether it was started; nil
 -- when he has none to hold. Book:hold_next holds a whole stretch of them in one VRFW.card_moves.hold_many call.
-local function entry_to_hold(book, f, hdl, card, level)
+local function entry_to_hold(book, hdl, card, level)
   if not is_saved(hdl) then return nil end
-  local key = player_key(hdl)
-  local e = stored_entry(f, key)
+  local e = stored_entry(book, hdl)
   if card == nil or (e and e.card ~= card) then
     card, level = card_of(hdl)
   end
@@ -579,7 +512,7 @@ local function entry_to_hold(book, f, hdl, card, level)
     local new = start_entry(book, hdl, card, level)
     if new then
       e, started = new, true
-      remember(f, key, e)
+      remember(book, hdl, e)
     end
   end
   if not e or e.card ~= card then return nil end
@@ -587,8 +520,8 @@ local function entry_to_hold(book, f, hdl, card, level)
   return e, started
 end
 
-local function bring_in(book, f, hdl, card, level)
-  local e, started = entry_to_hold(book, f, hdl, card, level)
+local function bring_in(book, hdl, card, level)
+  local e, started = entry_to_hold(book, hdl, card, level)
   if not e then return nil end
   if not VRFW.card_moves.hold(hdl, e.moves) then return "refused" end
   return started and "started" or "held"
@@ -598,7 +531,8 @@ end
 --- The same piece as the walk's, for one player whose list the game rebuilt before the walk reached him.
 function Book:hold(hdl)
   if not writable_slot() then return false end
-  local result = bring_in(self, self:document(), saved_handle(hdl), nil, nil)
+  self:document()
+  local result = bring_in(self, saved_handle(hdl), nil, nil)
   if result == "started" then self:save() end
   return result == "held" or result == "started"
 end
@@ -642,25 +576,19 @@ function Book:walk(visit, opts)
   local present = present_cards()
   if not present then return nil end
   local writable = writable_slot() ~= nil
-  local f = self:document()
-  local keys = {}
-  for key in pairs(f.players) do keys[#keys + 1] = key end
-  for key in pairs(f.decoded) do
-    if f.players[key] == nil then keys[#keys + 1] = key end
-  end
+  self:document()
+  -- every stored entry's handle and card, so an entry of a player who is here is not even read with opts.absent
+  local hdls, cards = Store.handles(self.name)
   local absent_only = opts ~= nil and opts.absent == true
   local changed = 0
-  for _, key in ipairs(keys) do
-    local hdl = u32(tonumber(key, 16) or 0)
-    -- the entry's card without reading the entry: from the entry read already, else from its decoded JSON
-    local known = f.players[key] or f.decoded[key]
-    local skip = absent_only and known ~= nil and present[hdl] ~= nil and present[hdl] == u32(known.card)
-    local e = not skip and stored_entry(f, key) or nil
-    if e and hdl ~= 0 then
+  for i, hdl in ipairs(hdls) do
+    local skip = absent_only and present[hdl] ~= nil and present[hdl] == cards[i]
+    local e = not skip and stored_entry(self, hdl) or nil
+    if e then
       local here = present[hdl] == e.card
       if visit(hdl, e, here) == true and writable then
         e.moves, e.learned = six(e.moves), learned_list(e.learned)
-        remember(f, key, e)
+        remember(self, hdl, e)
         changed = changed + 1
         if here then hold_or_wait(self, hdl, e.moves) end
       end
@@ -674,40 +602,38 @@ end
 --- BUDGET_KEPT_SHARE) their start moves (opts.start) and holds their entries' moves in the game; a player whose list is held
 --- already is passed over. The walk over the saved players started after a load goes on at the next menu opened. Answers
 --- how many are held.
-function Book:hold_next(kept_share)
+function Book:hold_next(kept_share, spent)
   if not writable_slot() then
     self.pending, self.pass = false, nil
     return 0
   end
   local walk = self.pass
   if walk == nil then
-    local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level" })
-    if not ok or type(columns) ~= "table" then
-      self.pending = false
-      return 0
-    end
-    walk = { columns = columns, next = 1, started = 0, saved = 0, held = 0, failed = 0, began = VRFW.now_ms() }
+    -- every saved player whose entry is ready (his card, the book's entry version) is held at once by the framework
+    -- (VRFW.card_moves.store.hold_ready); the walk below gives the book's rules only the players left (no entry,
+    -- another card, an older entry version): until 2026-12-11 the script walked and held every saved player itself
+    local began = VRFW.now_ms()
+    local saved, held, refused, left = Store.hold_ready(self.name, self.version)
+    -- a menu opened while the game is wiped walks nobody: a walk read on a wiped game (no saved player, the title before
+    -- the save is applied) is read again at the next menu
+    if saved == 0 then return 0 end
+    walk = { columns = left, total = saved, next = 1, started = 0, saved = 0, held = held, failed = refused, began = began }
     self.pass = walk
   end
   local columns = walk.columns
-  -- a menu opened while the game is wiped walks nobody: a walk read on a wiped game (no saved player, the title before the
-  -- save is applied) is read again at the next menu, any other goes on once the players are back
-  if #columns.handle == 0 then
-    self.pass = nil
-    return 0
-  end
+  -- any other walk goes on once the players are back
   if walk.next <= #columns.handle and not card_of(u32(columns.handle[walk.next])) and game_wiped() then return 0 end
-  local f = self:document()
+  self:document()
   local kept = VRFW.budget_left() * (kept_share or BUDGET_KEPT_SHARE)
   local held, n, count = 0, walk.next, #columns.handle
   -- the players of this stretch are held in one call (until 2026-12-05 one VRFW.card_moves.hold call each: 3626 at the
   -- first load of a session, `skill_board.lua on chara:moves_rebuilt took 46.8 ms`, loader.log 02:58:28)
   local hdls, lists, started = {}, {}, {}
-  -- One player at least is walked per call, so the walk always goes on.
-  while n <= count and (n == walk.next or VRFW.budget_left() > kept) do
+  -- One player at least is walked per call, so the walk always goes on; a job's walk ends its stretch when `spent` says so.
+  while n <= count and (n == walk.next or (spent ~= nil and not spent()) or (spent == nil and VRFW.budget_left() > kept)) do
     local hdl = u32(columns.handle[n])
     if not VRFW.card_moves.is_held(hdl) then
-      local e, new = entry_to_hold(self, f, hdl, u32(columns.param[n]), tonumber(columns.level[n]) or 0)
+      local e, new = entry_to_hold(self, hdl, u32(columns.param[n]), tonumber(columns.level[n]) or 0)
       if e then
         hdls[#hdls + 1], lists[#lists + 1], started[#hdls + 1] = hdl, e.moves, new
       end
@@ -740,7 +666,7 @@ function Book:hold_next(kept_share)
     self.pending, self.pass = false, nil
     -- a walk that found every list held already (the second call of a load) has nothing to say
     if walk.held + walk.failed == 0 then return held end
-    self.info(string.format("slot %d: %d player(s) started, %d list(s) held, %d refused, in %d ms", self.slot or 0, walk.started,
+    self.info(string.format("slot %d: %d player(s) started, %d list(s) held, %d refused, in %d ms", VRFW.save.doc.slot(), walk.started,
       walk.held, walk.failed, math.floor(VRFW.now_ms() - walk.began)))
   end
   return held
@@ -748,16 +674,34 @@ end
 
 --- Walks every saved player in one call at a load (`when` names it in the log), keeping only LOAD_BUDGET_KEPT_SHARE of the
 --- call's budget: the walk's end line says how many players were started and in how many ms. A walk the budget cuts short
---- says so and goes on at the next menu opened. Answers how many are held.
+--- goes on as a job, a stretch per game frame (Book:walk_on). Answers how many are held.
 function Book:hold_at_load(when)
   self.pending, self.pass = true, nil
   local held = self:hold_next(LOAD_BUDGET_KEPT_SHARE)
   local walk = self.pass
   if self.pending and walk ~= nil and walk.next > 1 then
-    self.warn(string.format("%s: the CPU budget stopped the walk after %d of %d saved player(s) in %d ms: the rest at the next menu",
-      when, walk.next - 1, #walk.columns.handle, math.floor(VRFW.now_ms() - walk.began)))
+    self.info(string.format("%s: %d of %d saved player(s) walked in %d ms; the rest walk on over the next frames",
+      when, walk.total - #walk.columns.handle + walk.next - 1, walk.total, math.floor(VRFW.now_ms() - walk.began)))
+    self:walk_on()
   end
   return held
+end
+
+--- Goes on with the walk over the saved players as a job: each game frame holds a stretch of them until the job's slice
+--- is spent, so a save of thousands of players is never cut to wait for the next menus (until 2026-12-10 the rest waited
+--- for menus to open: `the CPU budget stopped the walk after 1028 of 4121 saved player(s) in 632 ms`, owner log). A
+--- stretch that walks nobody (the game wiped by a return to the title) ends the job; the next menu goes on from there.
+function Book:walk_on()
+  if not self.pending or VRFW.job.running(self.walk_job) then return end
+  VRFW.job.start(self.walk_job, function()
+    while self.pending and not self.after_reset do
+      local walk = self.pass
+      local from = walk and walk.next
+      self:hold_next(nil, VRFW.job.spent)
+      if self.pending and (self.pass == nil or self.pass ~= walk or self.pass.next == from) then return end
+      VRFW.job.step()
+    end
+  end)
 end
 
 --- Walks every saved player at once (Book:hold_next until the walk ends); answers how many are held.

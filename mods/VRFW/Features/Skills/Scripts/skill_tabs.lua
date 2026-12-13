@@ -1,3 +1,4 @@
+-- vrfw: order = 870
 
 SkillTabs = SkillTabs or {}
 
@@ -379,7 +380,7 @@ local function start_aura_list(d)
   end
   local types, skills, seen_t, seen_s = {}, {}, {}, {}
   for _, h in ipairs(d.hides) do
-    for _, t in ipairs(h.v.aura_types or {}) do
+    for _, t in ipairs(VRFW.aura_types(h.v.aura_types or {})) do
       if not seen_t[t] then seen_t[t] = true; types[#types + 1] = t end
     end
     for _, s in ipairs(h.v.skills or {}) do
@@ -550,5 +551,33 @@ local function hide_stages()
   end
 end
 
+-- the move lists' default order goes to the list sort at load (docs/framework/move-list-order.md): "item:rank,..." of
+-- every manual, its move's rank in VRFW.catalogue.move_order
+local function send_move_order()
+  local ok, rows = pcall(VRFW.table.rows, MANUAL_TABLE, { MANUAL_ID, MANUAL_MOVE })
+  if not ok or type(rows) ~= "table" then
+    warn(MANUAL_TABLE .. " not readable (" .. tostring(rows) .. "): the move lists keep the game's default order")
+    return
+  end
+  local okr, rank = pcall(VRFW.catalogue.move_order)
+  if not okr or type(rank) ~= "table" then
+    warn("move order not built (" .. tostring(rank) .. "): the move lists keep the game's default order")
+    return
+  end
+  local pairs_text = {}
+  for _, r in ipairs(rows) do
+    local item, move = tonumber(r[MANUAL_ID]), r[MANUAL_MOVE]
+    local k = move ~= nil and rank[Id.unsigned(move)] or nil
+    if item ~= nil and item ~= 0 and k ~= nil then
+      pairs_text[#pairs_text + 1] = string.format("%.0f:%d", Id.unsigned(item), k)
+    end
+  end
+  local okn, kept = pcall(VRFW.native.ability_list_move_order, table.concat(pairs_text, ","))
+  if not okn or kept == nil then
+    warn("move order not handed to the list sort (" .. tostring(kept) .. "): the move lists keep the game's default order")
+  end
+end
+
 start()
 hide_stages()
+send_move_order()

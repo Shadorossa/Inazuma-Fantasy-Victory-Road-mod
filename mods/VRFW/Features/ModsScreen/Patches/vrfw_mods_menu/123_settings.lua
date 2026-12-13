@@ -3,39 +3,24 @@ if Screen == nil then
   return
 end
 local Ask, C, CE, Call, Crc, Cut, Draw, FN = Screen.ask, Screen.C, Screen.CE, Screen.call, Screen.crc, Screen.cut, Screen.draw, Screen.FN
-local Fit, G, Hit, Initials, Int = Screen.fit, Screen.G, Screen.hit, Screen.initials, Screen.int
+local Fit, G, Hit, Initials = Screen.fit, Screen.G, Screen.hit, Screen.initials
 local Log, ModById, PopupButtons, PopupWindow = Screen.log, Screen.mod_by_id, Screen.popup_buttons, Screen.popup_window
 local Quad, RV, SE_MOVE, SE_NG, SP, Str = Screen.quad, Screen.RV, Screen.SE_MOVE, Screen.SE_NG, Screen.SP, Screen.str
 local StartCo, T, TextIdKey, Txt, Width, Wrap, ui = Screen.start_co, Screen.T, Screen.text_id_key, Screen.txt, Screen.width, Screen.wrap, Screen.ui
 local BASE = Screen.BASE
 
-RV.OPT = {ROWS = Crc("CMND_VRFW_OPTION_ROWS"), ROW = Crc("CMND_VRFW_OPTION_ROW"), GET = Crc("CMND_VRFW_OPTION_GET"),
-          SET = Crc("CMND_VRFW_OPTION_SET"), STEP = Crc("CMND_VRFW_OPTION_STEP"), TEXT = Crc("CMND_VRFW_OPTION_TEXT"),
-          CONFIRM = Crc("CMND_VRFW_OPTION_CONFIRM")}
+-- the value steps and texts the colour picker walks (135_colour_picker.lua)
+RV.OPT = {STEP = Crc("CMND_VRFW_OPTION_STEP"), TEXT = Crc("CMND_VRFW_OPTION_TEXT")}
 
 -- every row of the settings registry the Mods screen lists in the game's language (not a retail-tab row, not a row
--- whose game_languages leave this language out), read once per RV.cache (emptied by OpenDetails)
+-- whose game_languages leave this language out), read once per RV.cache (emptied by OpenDetails) through the one
+-- reader of the rows (VRFW.option_rows, Features/MenuEngine/Patches/all/083_option_rows.lua)
 function RV.option_rows()
   local all = RV.cache.option_rows
-  if all ~= nil then
-    return all
+  if all == nil then
+    all = VRFW.option_rows.list(Screen.lang() or Call(C.LANG) or 1)
+    RV.cache.option_rows = all
   end
-  all = {}
-  local lang = Screen.lang() or Call(C.LANG) or 1
-  for i = 1, Int(Call(RV.OPT.ROWS, lang)) do
-    local k, kind, storage, label, fallback, get, set, _gated, _fixed, parent, help, help_fb, category, default, restart, started_with,
-      declared_by, action, original = Call(RV.OPT.ROW, i, lang)
-    -- a row with an action (a button of the settings menu, e.g. the walk's way back) is no setting of the mod's page
-    if type(k) == "string" and not (type(action) == "string" and action ~= "") then
-      all[#all + 1] = {key = k, kind = Str(kind), storage = Str(storage), label = Int(label), fallback = Str(fallback),
-                       get = Int(get), set = Int(set), help = Int(help), help_fb = Str(help_fb), category = Int(category),
-                       default = type(default) == "number" and default or nil, restart = restart == true,
-                       parent = type(parent) == "string" and parent or nil,
-                       started_with = type(started_with) == "number" and started_with or nil, mod = Str(declared_by),
-                       original = type(original) == "number" and original or nil, seq = i}
-    end
-  end
-  RV.cache.option_rows = all
   return all
 end
 
@@ -52,64 +37,9 @@ function RV.option_row(k)
   return by_key[k]
 end
 
--- The places of the shared sections ([config.mods_screen.sections] order: text keys): section text id -> 1-based
--- place, and how many there are; read once (the framework's config does not change while the game runs).
-function RV.section_places()
-  local places = RV.SECTION_PLACES
-  if places == nil then
-    places = {count = 0, of = {}}
-    local keys = table.pack(Call(VRFW.commands.VRFW_CONFIG_GET, BASE, "mods_screen.sections.order"))
-    for i = 1, keys.n do
-      if type(keys[i]) == "string" then
-        places.count = places.count + 1
-        places.of[VRFW.ids.unsigned(Crc(keys[i]))] = places.count
-      end
-    end
-    if places.count == 0 then
-      Log("settings: [config.mods_screen.sections] order missing: sections in the order their first row is declared")
-    end
-    RV.SECTION_PLACES = places
-  end
-  return places
-end
-
--- Copies of rows `rows` grouped by section: rows with no section first, then the shared sections in their declared
--- order, then any other section in the order its first row is declared; inside a section the registry's order (a parent
--- before its children). A row is `nested` (drawn as its parent's child) only when its parent comes before it in the
--- same section.
+-- Copies of rows `rows` grouped by section (VRFW.option_rows.by_section: the shared sections in their declared order).
 function RV.by_section(rows)
-  local places = RV.section_places()
-  local other = places.count + 1
-  local out, first = {}, {}
-  for _, o in ipairs(rows) do
-    local row = {}
-    for k, v in pairs(o) do
-      row[k] = v
-    end
-    row.place = o.category == 0 and 0 or (places.of[VRFW.ids.unsigned(o.category)] or other)
-    out[#out + 1] = row
-    if first[o.category] == nil or o.seq < first[o.category] then
-      first[o.category] = o.seq
-    end
-  end
-  table.sort(out, function(a, b)
-    if a.place ~= b.place then
-      return a.place < b.place
-    end
-    if a.category ~= b.category then
-      return first[a.category] < first[b.category]
-    end
-    return a.seq < b.seq
-  end)
-  local seen, category = {}, nil
-  for _, r in ipairs(out) do
-    if r.category ~= category then
-      seen, category = {}, r.category
-    end
-    r.nested = r.parent ~= nil and seen[r.parent] == true
-    seen[r.key] = true
-  end
-  return out
+  return VRFW.option_rows.by_section(rows)
 end
 
 -- the settings of mod `id`, read once per RV.cache
@@ -156,13 +86,7 @@ end
 
 -- a menu_text row in the game's language, else the fallback
 function RV.text_of(id, fallback)
-  if id ~= nil and id ~= 0 then
-    local s = Call(C.TEXT_GET, id)
-    if type(s) == "string" and s ~= "" then
-      return s
-    end
-  end
-  return fallback
+  return VRFW.option_rows.text_of(id, fallback)
 end
 
 -- The settings list the keys and the pointer act on: the docked page's, else the Settings tab's.
@@ -178,27 +102,7 @@ function RV.value(r)
   if r.action ~= nil then
     return nil, true                              -- The profile button: no value, always usable.
   end
-  if r.kind == "lua" or r.storage == "lua" then
-    return nil, false
-  end
-  if r.storage == "command" then
-    local v, extra = Call(r.get)
-    if type(v) == "number" then
-      return v, true
-    end
-    if type(v) == "boolean" and (v or extra ~= nil) then
-      return v and 1 or 0, true
-    end
-    return nil, false
-  end
-  local v, dv = Call(RV.OPT.GET, r.key, true)
-  if type(v) == "number" then
-    return v, true
-  end
-  if v == false and type(dv) == "number" then
-    return dv, false          -- enabled_if not met / parent off: shown greyed, no changes
-  end
-  return nil, false
+  return VRFW.option_rows.value(r)                -- enabled_if not met / parent off: shown greyed, no changes
 end
 
 -- The text of value `v`, its 0-based position among the row's values and how many values the row has (nil, nil without a value list).
@@ -207,25 +111,12 @@ function RV.fmt(r, v)
     local k = v == 1 and "module_on" or "module_off"
     return T(r.module.pending and (k .. "_next") or k), v, 2
   end
-  local id, fb, position, count = Call(RV.OPT.TEXT, r.key, v)
-  if type(id) ~= "number" then
-    return tostring(v)
-  end
-  local s = RV.text_of(id, Str(fb))
-  if type(position) ~= "number" or type(count) ~= "number" then
-    position, count = nil, nil
-  end
-  return s ~= "" and s or tostring(v), position, count
+  return VRFW.option_rows.text(r, v)
 end
 
 -- Stores value `n` where row `r` keeps it; true when it was taken.
 function RV.store(r, n)
-  local ok
-  if r.storage == "command" then
-    ok = Call(r.set, n) == true
-  else
-    ok = Call(RV.OPT.SET, r.key, n) == true
-  end
+  local ok = VRFW.option_rows.store(r, n)
   if ok then
     RV.forget_strip_layouts()
   end
@@ -244,8 +135,7 @@ end
 -- What value `v` says about row `r`: it differs from the default, and it waits for a restart.
 function RV.row_state(r, v)
   local changed = r.module == nil and r.default ~= nil and v ~= nil and v ~= r.default
-  local pending = r.restart == true and r.started_with ~= nil and v ~= nil and v ~= r.started_with
-  return changed, pending
+  return changed, VRFW.option_rows.pending(r, v)
 end
 
 -- Y on a setting: the focused row goes back to its default value.
@@ -333,7 +223,7 @@ function RV.profile_sections()
   local of = RV.PROFILE_SECTIONS
   if of == nil then
     of = {}
-    local keys = table.pack(Call(VRFW.commands.VRFW_CONFIG_GET, BASE, "mods_screen.profile.sections"))
+    local keys = table.pack(VRFW.host.config_optional(BASE, "mods_screen.profile.sections", "string"))
     for i = 1, keys.n do
       if type(keys[i]) == "string" then
         of[VRFW.ids.unsigned(Crc(keys[i]))] = true
@@ -383,9 +273,9 @@ function RV.change(m, dir, row)
   end
   local n = nil
   if v ~= nil and live then
-    n = Call(RV.OPT.STEP, r.key, v, dir)
-    if type(n) == "number" and n ~= v then
-      if type((Call(RV.OPT.CONFIRM, r.key))) == "number" then
+    n = VRFW.option_rows.step(r, v, dir)
+    if n ~= nil and n ~= v then
+      if VRFW.option_rows.confirm(r) ~= nil then
         StartCo(function() RV.commit(r, n) end)
       else
         RV.commit(r, n)
@@ -399,12 +289,9 @@ end
 -- Stores value `n` of row `r` (a row with a `confirm` question only on «yes»: call it inside a coroutine), then the
 -- sound and the redraw.
 function RV.commit(r, n)
-  local question, fallback = Call(RV.OPT.CONFIRM, r.key)
-  local ok
-  if type(question) == "number" then
-    ok = Ask(RV.text_of(question, Str(fallback))) and RV.store(r, n)
-  else
-    ok = RV.store(r, n)
+  local ok = VRFW.option_rows.commit(r, n, Ask)
+  if ok then
+    RV.forget_strip_layouts()
   end
   RV.changed(r, n, ok)
 end
@@ -423,11 +310,10 @@ RV.HEAD_H, RV.ROW_H = 28, 38
 RV.PAGE_ROW = {q = "P1", l = "PL", c = "PC", bar_h = RV.HEAD_H}
 -- the Settings tab's first column: the screen's own layers (its backdrop is on Q0, under them)
 RV.TAB_ROW = {q = "Q1", l = "TL", c = "TC", bar_h = RV.HEAD_H}
--- The retail atlases a setting row is drawn from (the Options menu's row pieces, the list window's check box, the alert icons).
+-- The retail atlases a setting row is drawn from (the Options menu's row pieces, the list window's check box, the marks).
 RV.ART = {
   option = "#/menu/108_option/option01/option01_02/option01_02.g4tx",
   window = "#/menu/10_win/win05/win05_02/win05_02.g4tx",
-  alert = "#/menu/20_cmn/cmn01/cmn01_10/cmn01_10.g4tx",
   changed = "#/menu/20_cmn/cmn01/cmn01_12/cmn01_12.g4tx",
 }
 -- A setting row's measures (screen px; the sprites are atlas.rs size::SET_*): child indent, check box side, mark side,
@@ -452,7 +338,7 @@ RV.ROW = {CHILD_INDENT = 22, CHECK_SIDE = 26, MARK_SIDE = 24, GAUGE_MIN_VALUES =
 RV.SWATCH_NODES = 2   -- the text nodes a colour value line of the help draws besides its one: the swatch, the code apart
 function RV.swatch()
   if RV.SWATCH == nil then
-    local glyph = Call(VRFW.commands.VRFW_CONFIG_GET, BASE, "colour_picker.swatch_glyph")
+    local glyph = VRFW.host.config_or_warn(BASE, "colour_picker.swatch_glyph", "string")
     local scale = Screen.layout_value("mods_screen.layout.colour_swatch_scale")
     local gap = Screen.layout_value("mods_screen.layout.colour_swatch_gap")
     if type(glyph) ~= "string" or glyph == "" then
@@ -817,8 +703,10 @@ function RV.draw_row(style, r, x, y, w, h, focused)
   if changed then
     RV.art_quad(style.q, "changed", "icon_new03", mx, math.floor(cy - R.MARK_SIDE / 2), R.MARK_SIDE, R.MARK_SIDE)
   end
-  if pending then
-    RV.art_quad(style.q, "alert", "icon_error01", mx + R.MARK_SIDE + 4, math.floor(cy - R.MARK_SIDE / 2), R.MARK_SIDE, R.MARK_SIDE)
+  local mark = pending and VRFW.option_rows.restart_mark() or nil
+  if mark ~= nil then
+    Quad(style.q, mark.crc, mx + R.MARK_SIDE + 4, math.floor(cy - R.MARK_SIDE / 2), R.MARK_SIDE, R.MARK_SIDE, nil,
+      CE.texture(mark.atlas))
   end
   local label, chip = RV.set_label(r)
   if chip ~= nil then
@@ -842,7 +730,7 @@ function RV.value_texts(r)
   end
   if r.restart then
     local _, pending = RV.row_state(r, v)
-    lines[#lines + 1] = {"set_applies", T("set_on_restart"), pending}
+    lines[#lines + 1] = {VRFW.option_rows.RESTART_TEXT.head, T(VRFW.option_rows.RESTART_TEXT.value), pending}
   end
   return lines
 end

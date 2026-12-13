@@ -1,3 +1,4 @@
+-- vrfw: order = 495
 -- A new match never inherits another match's retry snapshot (Features/match_retry.toml, docs/framework/match-retry.md).
 -- The game copies the team blocks of its retry snapshot (Match.RetryBuffer) into the match it sets up while the snapshot
 -- is saved and kept, subbed-off flags of both teams included, and clears the snapshot only on one exit path of the match

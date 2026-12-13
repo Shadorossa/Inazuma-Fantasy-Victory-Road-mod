@@ -39,6 +39,7 @@ if VRFW.list_screen == nil then
     local kit, L = nil, nil
     local size = {plate = 0, text = 0}
     local used = {plate = 0, text = 0, plate_was = 0, text_was = 0}
+    local widths = {}            -- text -> its width at text scale 1 (B.width)
 
     --- A fresh table of the layer hashes: the preset's layers, plate, text, text_on, text_off and row_meshes.
     function B.names()
@@ -60,16 +61,41 @@ if VRFW.list_screen == nil then
       used.plate, used.text = 0, 0
     end
 
-    --- Draws the next plate of the pool: picture role `role` centred on (x, y), w x h, at draw priority `priority`.
-    function B.plate(role, x, y, w, h, priority, alpha)
+    -- The next plate of the pool at draw priority `priority`, drawn by draw(layer, instance).
+    local function NextPlate(priority, alpha, draw)
       local idx = used.plate
       if idx >= size.plate then
         return
       end
       used.plate = idx + 1
-      kit.art_quad(N.plate, idx, role, x, y, w, h)
+      draw(N.plate, idx)
       kit.set(N.plate, idx, "prio", VRFW.screen_kit.C.SET_PRIO, N.plate, idx, priority, true)
       kit.set(N.plate, idx, "a", VRFW.screen_kit.C.ALPHA, N.plate, idx, 0, alpha or 1)
+    end
+
+    --- Draws the next plate of the pool: picture role `role` centred on (x, y), w x h, at draw priority `priority`.
+    function B.plate(role, x, y, w, h, priority, alpha)
+      NextPlate(priority, alpha, function(layer, idx)
+        kit.art_quad(layer, idx, role, x, y, w, h)
+      end)
+    end
+
+    --- Draws the next plate of the pool as a square of the plain colour `rgb` ({r, g, b}, 0..1).
+    function B.swatch(rgb, x, y, w, h, priority, alpha)
+      NextPlate(priority, alpha, function(layer, idx)
+        kit.tinted_quad(layer, idx, "square", rgb, x, y, w, h)
+      end)
+    end
+
+    --- The width of `text` at the layout's text size times `scale`, as the game measures it on the pool's last line
+    --- (each text once); nil when the game does not answer. Call it before the lines of a drawing.
+    function B.width(text, scale)
+      if widths[text] == nil then
+        local idx = math.max(0, size.text - 1)
+        kit.scale(N.text, idx, 1, 1)
+        widths[text] = VRFW.text_fold.measure(N.text, idx, N.text_on, text)
+      end
+      return widths[text] ~= nil and widths[text] * L.text_scale * (scale or 1) or nil
     end
 
     --- Draws the next text line of the pool, its left edge at x and its middle at y, `scale` times the layout's size.

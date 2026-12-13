@@ -59,12 +59,9 @@ if VRFW.card_filter == nil then
 
   --- Internal: True when the filter plate of `stem` is open.
   function CF.plate_open(stem)
-    local h = VRFW.host ~= nil and VRFW.host.hosts ~= nil and VRFW.host.hosts[stem] or nil
-    if h ~= nil and h.L ~= nil then
-      local ok, v = pcall(function() return h.L.flag end)
-      if ok and type(v) == "boolean" then
-        return v
-      end
+    local v = VRFW.host.local_value(stem, "flag")
+    if type(v) == "boolean" then
+      return v
     end
     return CF.S[stem] ~= nil and CF.S[stem].plate == true
   end
@@ -75,12 +72,8 @@ if VRFW.card_filter == nil then
     if S == nil or S.idle == nil or S.idle == "" then
       return true
     end
-    local h = VRFW.host ~= nil and VRFW.host.hosts ~= nil and VRFW.host.hosts[stem] or nil
-    if h == nil or h.L == nil then
-      return true
-    end
-    local ok, v = pcall(function() return h.L[S.idle] end)
-    return not ok or type(v) ~= "number" or v == 0
+    local v = VRFW.host.local_value(stem, S.idle)
+    return type(v) ~= "number" or v == 0
   end
 
   --- Internal: Draws the filter plate of `stem` with its current value.

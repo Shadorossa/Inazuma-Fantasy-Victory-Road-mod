@@ -46,7 +46,7 @@ if VRFW.logger == nil then
       send("VRFW_LOG_DEBUG", tag, ...)
     end
 
-    --- Logs the arguments as a warning: the line also goes to issues.log, for a failure the player sees.
+    --- Logs the arguments as a warning: the line is also tagged `[issues]`, for a failure the player sees.
     function logger.warn(...)
       send("VRFW_LOG_WARN", tag, ...)
     end

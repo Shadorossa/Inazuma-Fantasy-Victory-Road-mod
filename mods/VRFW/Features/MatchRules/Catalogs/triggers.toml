@@ -1,5 +1,4 @@
 type = "VRFW.Rule.Catalog"
-schema = 1
 # Vocabulary of the behaviour rules: every trigger (`on`), effect (`do`) and condition (`when`) and what each allows.
 
 [[VRFW.RuleTrigger]]
@@ -77,7 +76,8 @@ fired_by = "GetUnitMoveSpeedRate post (0x1573BB0, own trampoline)"
 id = "match:aura_start"
 number = 13
 actor = true
-fired_by = "CanUseAuraSkill post (0x1579B70); arg = the aura attribute bit (1 keshin, 2 armour, 4 miximax, 8 soul, 16 bond, 64 mode change)"
+numbers = { keshin = 1, armour = 2, miximax = 4, totem = 8, bond = 16, awakening_power = 32, mode_change = 64, awakening_change = 128 }
+fired_by = "CanUseAuraSkill post (0x1579B70); arg = the aura attribute bit, by name or number"
 
 [[VRFW.RuleTrigger]]
 id = "match:tension_pay"
@@ -147,8 +147,8 @@ fired_by = "frame poll of the score: the side that scored, the scorer"
 id = "match:possession"
 number = 24
 actor = true
-args = ["change", "keep"]
-fired_by = "frame poll of the ball owner: the new owner"
+args = ["change", "keep", "first"]
+fired_by = "frame poll of the ball owner: the new owner; first = the match's first owner"
 
 [[VRFW.RuleTrigger]]
 id = "match:foul"
@@ -174,12 +174,14 @@ fired_by = "frame poll of the current restart: a new restart, its kicker; arg = 
 [[VRFW.RuleTrigger]]
 id = "match:state_enter"
 number = 28
-fired_by = "frame poll of g_soccerState; arg = the state id (9 InPlay, 10 Restart, 11 HalfTime, 13 Goal, 14 FocusBtl …)"
+numbers = { in_play = 9, restart = 10, half_time = 11, goal = 13, focus_duel = 14, scramble = 15, shot_zone = 16, out_of_play = 17 }
+fired_by = "frame poll of g_soccerState; arg = the state, by name or number"
 
 [[VRFW.RuleTrigger]]
 id = "match:state_leave"
 number = 29
-fired_by = "frame poll of g_soccerState; arg = the state id"
+numbers = { in_play = 9, restart = 10, half_time = 11, goal = 13, focus_duel = 14, scramble = 15, shot_zone = 16, out_of_play = 17 }
+fired_by = "frame poll of g_soccerState; arg = the state, by name or number"
 
 [[VRFW.RuleTrigger]]
 id = "match:cutin_start"
@@ -341,6 +343,7 @@ fired_by = "the player stopped a shot by any means: keeper = a save (KeeperStage
 id = "match:tension_gain"
 number = 53
 actor = true
+numbers = { focus_attack_won = 2, focus_defence_won = 3, focus_lost = 4 }
 fired_by = "Tension.GainRequest pre (0x16FDE20): a team earns tension from play (a duel / scramble won or lost, a keeper battle, set plays…): the player who earned it (req +0; none for a team-wide gain: the actor then has only the team), arg = the gain kind (req +0x10); gain_mult scales the amount before the team's own gain rate (0xEBFA40) and the game's rounding to whole points"
 
 [[VRFW.RuleTrigger]]
@@ -467,6 +470,13 @@ number = 72
 actor = true
 args = ["carrier", "opponent", "both", "dash"]
 fired_by = "contact service (Match.ContactOutcome post 0x169C740, docs/framework/contact-duel.md section 5): every contact between the ball carrier and an opponent the game rules (a sliding tackle, a charge), once per opponent action, with the final ruling (after a contact duel): carrier = he keeps the ball, opponent = the opponent takes it, both = both fall, dash = the opponent takes it as a dash attacker; arg = the ruling; the actor = the carrier, the rival = the opponent"
+
+[[VRFW.RuleTrigger]]
+id = "match:aura_lost"
+number = 73
+actor = true
+args = ["keshin", "armour", "miximax", "totem", "mode_change"]
+fired_by = "aura change service (vrfw_gameplay events/aura_change.rs): a player's unit loses an aura kind (its aura bits, unit + 0x2B4, read every unit tick), however it ended; arg = the kind lost; the actor = the player"
 
 # [[effect]]: a `do` key.
 
@@ -714,6 +724,58 @@ id = "golden_goal"
 sink = true
 summary = "built-in sink: on = true arms the retail V-goal flag (the next goal ends the match) while its source holds it"
 
+# The names a `do` writes for the game's own parameters (a percent, or a table with the keys of `game_param`): a live
+# write the match's end puts back.
+[[VRFW.Rule.CatalogGameValue]]
+name = "ball_gravity"
+class = "SoccerBallGlobalParam"
+member = "ballGravity"
+summary = "the gravity of the ball"
+
+[[VRFW.Rule.CatalogGameValue]]
+name = "shot_chain_range"
+class = "SoccerZoneGlobalParam"
+member = "shootChainExeRange"
+summary = "the distance a shot can be chained from"
+
+[[VRFW.Rule.CatalogGameValue]]
+name = "shot_block_range_squared"
+class = "GameScaleGlobalParam"
+member = "shootBlockRange2"
+summary = "the square of the distance a field player can block a shot from (+44% = 1.2 times the distance)"
+
+# What a rule's `during` names, instead of `on`: its effects are taken back at each `end`. `{}` = what follows the `:`.
+[[VRFW.Rule.CatalogSpan]]
+name = "match"
+start = "match:start"
+end = ["match:end"]
+summary = "the whole match"
+
+[[VRFW.Rule.CatalogSpan]]
+name = "shot"
+start = "match:shot_start"
+end = ["match:shot_end", "match:state_enter:half_time"]
+summary = "the ball is in a shot (actor: the shooter)"
+
+[[VRFW.Rule.CatalogSpan]]
+name = "shot_zone"
+start = "match:state_enter:shot_zone"
+end = ["match:state_leave:shot_zone"]
+summary = "the shoot zone is open"
+
+[[VRFW.Rule.CatalogSpan]]
+name = "event"
+start = "match:timed_event:{}:start"
+end = ["match:timed_event:{}:end"]
+summary = "event:<mod>.<set>.<event>: a timed event runs (a match's end ends the running ones)"
+
+[[VRFW.Rule.CatalogSpan]]
+name = "phase"
+start = "script:signal:{}.phase"
+join = "script:signal:{}.phase_join"
+end = ["script:signal:{}.phase_end"]
+summary = "phase:<momentum>: the phase of a team momentum runs for the actor's team (a player who comes on gets what the team has; the match's end ends it)"
+
 # [[condition]]: a `when` key.
 
 [[VRFW.RuleCondition]]
@@ -789,7 +851,7 @@ summary = "the actor wears one of these equipment items (the user's own players)
 [[VRFW.RuleCondition]]
 id = "wears_set"
 needs = "actor"
-summary = "the actor wears an equipment set ([[VRFW.EquipmentSet]]) with at least that many pieces"
+summary = "the actor wears an equipment set (VRFW.EquipmentSet) with at least that many pieces"
 
 [[VRFW.RuleCondition]]
 id = "technique"
@@ -799,7 +861,7 @@ summary = "the move"
 [[VRFW.RuleCondition]]
 id = "move_family"
 needs = "move"
-summary = "the move belongs to one of these technique families ([[VRFW.TechniqueFamily]])"
+summary = "the move belongs to one of these technique families (`<Mod>.Family.<Name>`, VRFW.Hissatsu.Family)"
 
 [[VRFW.RuleCondition]]
 id = "move_kind"

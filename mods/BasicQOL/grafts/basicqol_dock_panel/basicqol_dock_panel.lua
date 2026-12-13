@@ -85,12 +85,10 @@ Panel.ANIME_ACTIVE, Panel.ANIME_FOCUS, Panel.ANIME_BUTTON = @crc:Active@, @crc:F
 Panel.SOUND_MOVE = @crc:sy0005@
 -- The kit's draw priority in the header bar.
 Panel.KIT_PRIORITY = 460
--- Steps a placed button / icon row must stay still before placing stops, Steps the header waits for its plates, Steps a
--- lost focus mark keeps being cleared, Steps a placer may take to reach its places or keep finding nothing to measure
--- before it stops until its next arming.
-Panel.STILL_STEPS = 8
-Panel.SETTLE_MAX_STEPS = 60
-Panel.PLATE_WAIT_STEPS = 120
+-- Steps a lost focus mark keeps being cleared (the engine redraws it for a few frames: frames, not time). How long a
+-- placed button / icon row must stay still before placing stops, and the most a placer may take to reach its places or
+-- keep finding nothing to measure before it stops until its next arming, are real seconds ([config.dock_panel]
+-- still_seconds, settle_seconds): menus run at any frame rate.
 Panel.GHOST_STEPS = 3
 -- The smallest measured scale that is believed (global units per layer unit).
 Panel.MIN_SCALE = 0.05
@@ -120,8 +118,8 @@ Panel.DIRECTION_FUNCTIONS = {
 
 -- Run-time state of this dock.
 Panel.mode = nil                 -- "header" or "panel", decided once the plates are known
-Panel.plate_wait = 0
-Panel.mode_due = false           -- the mode is looked for only after the bar or the kit opened
+Panel.mode_due = false           -- the mode is looked for only after the bar, the kit or a team plate opened
+Panel.bar_opened = false         -- the team name bar ended opening (OnOpenEndLayer): a plate missing then stays missing
 Panel.kit_locators = {}          -- frame -> {x, y}: the kit's frame locator as placed last
 Panel.kit_box = nil              -- the kit's drawn box (global): {x, y, half width, half height}
 Panel.team_name_right = nil      -- the drawn team name plate's right edge (global)
@@ -153,6 +151,33 @@ Panel.MEASURE_LAG_STEPS = 2
 local function log(...)
   Panel.logger = Panel.logger or VRFW.logger.new("BasicQOL dock panel:")
   Panel.logger(...)
+end
+
+-- options.toml [config.dock_panel] `key`, real seconds (an error names a missing key); read once.
+Panel.seconds_of = {}
+function Panel.seconds(key)
+  local v = Panel.seconds_of[key]
+  if v == nil then
+    v = VRFW.host.config("BasicQOL", "dock_panel." .. key, "number")
+    Panel.seconds_of[key] = v
+  end
+  return v
+end
+
+-- A started real-time wait of [config.dock_panel] `key` seconds.
+local function wait_of(key)
+  local w = VRFW.key_repeat.wait_seconds(Panel.seconds(key))
+  w:start()
+  return w
+end
+
+-- A Step a placer measured no move: true once it has stayed still [config.dock_panel] still_seconds (state.still = 0
+-- after any move or arming starts it again).
+local function still_long_enough(state)
+  if state.still == 0 then
+    state.still = wait_of("still_seconds")
+  end
+  return state.still:over()
 end
 
 -- Engine calls go through the guarded VRFW.host calls: nil when the call failed.
@@ -574,17 +599,21 @@ local function plate_shown(layer)
   return is_open(layer, 0) and menu_query(@crc:CMND_IS_LAYER_VISIBLE@, layer, 0) ~= false
 end
 
--- A Step a live placer found nothing to measure: after SETTLE_MAX_STEPS of them in a row it stops until its next
--- arming (a layer that never draws must not be asked for every Step).
+-- A Step a live placer found nothing to measure: once it found nothing for [config.dock_panel] settle_seconds in a row
+-- it stops until its next arming (a layer that never draws must not be asked for every Step), logged.
 local function missed(state)
-  state.misses = (state.misses or 0) + 1
-  if state.misses >= Panel.SETTLE_MAX_STEPS then
+  if state.misses == nil or state.misses == 0 then
+    state.misses = wait_of("settle_seconds")
+  end
+  if state.misses:over() then
     state.live, state.misses = 0, 0
+    log("a placer found nothing to measure for", Panel.seconds("settle_seconds"), "s: stopped until its next arming")
   end
 end
 
 -- Header mode when the screen shows both team plates; panel mode on the Victory Road screen, when the opener hides the
--- team name bar, or when a plate is still missing after PLATE_WAIT_STEPS.
+-- team name bar, or when a plate is still missing once the bar ended opening. Asked only after an open callback of the
+-- bar, the kit or a plate, or the bar's open end: no game call on the Steps between.
 local function decide_mode()
   if Panel.mode ~= nil or not Panel.mode_due then
     return
@@ -606,10 +635,11 @@ local function decide_mode()
     set_mode("header", "both team plates shown")
     return
   end
-  Panel.plate_wait = Panel.plate_wait + 1
-  if Panel.plate_wait >= Panel.PLATE_WAIT_STEPS then
-    set_mode("panel", "a team plate is missing after " .. Panel.plate_wait .. " Steps")
+  if Panel.bar_opened then
+    set_mode("panel", "a team plate is missing once the team name bar ended opening")
+    return
   end
+  Panel.mode_due = false
 end
 
 -- Header mode: the kit centred between the team name and the player plate as drawn (the plates' sizes vary); also keeps
@@ -655,9 +685,8 @@ local function fix_kit_position()
   local target_y = bar_y + H.kit_y * bar_ky - H.kit_own_y * kit_ky
   local dx, dy = (target_x - kit_x) / kit_kx, (target_y - kit_y) / kit_ky
   if math.abs(dx) < 0.5 and math.abs(dy) < 0.5 then
-    -- centred: after STILL_STEPS such Steps the joints are not read again until an event moves the plates
-    Panel.kit.still = Panel.kit.still + 1
-    if Panel.kit.still >= Panel.STILL_STEPS then
+    -- centred: once still for still_seconds the joints are not read again until an event moves the plates
+    if still_long_enough(Panel.kit) then
       Panel.kit.live = 0
     end
     return
@@ -673,7 +702,7 @@ local function fix_kit_position()
 end
 
 -- The attack / defense block under the goalkeeper, at the field's scale: one correction, then 2 Steps to let the global
--- positions follow. Once in place for STILL_STEPS Steps the joints are not read again until an event moves the field
+-- positions follow. Once in place for still_seconds the joints are not read again until an event moves the field
 -- (until 2026-12-03 six node positions were read every Step of the dock).
 local function place_attack_defense()
   local A, state = L.ATTACK_DEFENSE, Panel.attack_defense
@@ -725,8 +754,7 @@ local function place_attack_defense()
     if Panel.keys_dirty then
       Panel.draw_keys()
     end
-    state.still = state.still + 1
-    if state.still >= Panel.STILL_STEPS then
+    if still_long_enough(state) then
       state.live = 0
     end
     return
@@ -770,7 +798,7 @@ function Panel.arm_tactics(fresh)
   for slot, offset in pairs(state.offsets) do
     send_tactic_offset(slot, offset[1], offset[2])
   end
-  state.live, state.still, state.steps, state.wait = 1, 0, 0, 2
+  state.live, state.still, state.settle, state.wait = 1, 0, wait_of("settle_seconds"), 2
 end
 
 -- The slots' places, slot 1 on top: from the measured retail places relative to the tactics block (screen units, y up).
@@ -786,7 +814,7 @@ local function tactic_targets(retail)
 end
 
 -- Moves the tactic rows to their places: a few Steps after an arming, until every row stays put (or gives up after
--- SETTLE_MAX_STEPS with one log line).
+-- [config.dock_panel] settle_seconds with one log line).
 local function place_tactics()
   local T, state = L.TACTIC_ROWS, Panel.tactics
   if state.live <= 0 then
@@ -830,17 +858,15 @@ local function place_tactics()
       end
     end
   end
-  state.steps = state.steps + 1
   if moved then
     state.still, state.wait = 0, 2
-    if state.steps >= Panel.SETTLE_MAX_STEPS then
+    if state.settle:over() then
       state.live = 0
-      log("tactic rows: not settled after", state.steps, "Steps")
+      log("tactic rows: not settled within", Panel.seconds("settle_seconds"), "s")
     end
     return
   end
-  state.still = state.still + 1
-  if state.still >= Panel.STILL_STEPS then
+  if still_long_enough(state) then
     state.live = 0
   end
 end
@@ -1247,8 +1273,7 @@ local function place_button()
     state.placed = true
     set_layer_visible(layer, 0, true)
   end
-  state.still = state.still + 1
-  if state.still >= Panel.STILL_STEPS then
+  if still_long_enough(state) then
     state.live = 0
   end
 end
@@ -1388,8 +1413,7 @@ local function place_icons()
     icons.still = 0
     return
   end
-  icons.still = icons.still + 1
-  if icons.still >= Panel.STILL_STEPS then
+  if still_long_enough(icons) then
     icons.live = 0
   end
   if not icons.placed then
@@ -1905,15 +1929,8 @@ end
 
 -- The retail locals n4 (team set of the active team) and n5 (the shown one); nil when they cannot be read.
 function Panel.shown_active()
-  local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[Panel.STEM] or nil
-  local locals = host ~= nil and host.L or nil
-  if locals == nil then
-    return nil
-  end
-  local ok, active, shown = pcall(function()
-    return locals.n4, locals.n5
-  end)
-  if ok and type(active) == "number" and type(shown) == "number" then
+  local active, shown = VRFW.host.local_value(Panel.STEM, "n4"), VRFW.host.local_value(Panel.STEM, "n5")
+  if type(active) == "number" and type(shown) == "number" then
     return active, shown
   end
   return nil
@@ -1985,12 +2002,9 @@ local function draw_prompt(index, text, x, y, scale)
 end
 
 -- The width of `text` in `node` of a layer instance at scale 1, measured by the game; nil without an answer.
+-- (VRFW.text_fold is a lazy library: read in the call, never at load.)
 local function text_width(layer, index, node, text)
-  local width = menu_command(VRFW.commands.GET_MENU_TEXT_RECT_SIZE, layer, index, node, text)
-  if type(width) == "number" and width > 0 then
-    return width
-  end
-  return nil
+  return VRFW.text_fold.measure(layer, index, node, text)
 end
 
 -- The defense number's digit count, kept from the game's own team power setup (SetupTeamPower).
@@ -2112,7 +2126,7 @@ local function on_open_layer(layer, index)
       set_zone(layer, index, false)
     end
   end
-  if layer == Panel.BAR or layer == Panel.KIT then
+  if layer == Panel.BAR or layer == Panel.KIT or layer == Panel.TEAM_NAME or layer == Panel.PLAYER_PLATE then
     Panel.mode_due = true
   end
   if button_spec(layer) ~= nil or layer == Panel.ICON or layer == Panel.FRAMES[1] or layer == Panel.FRAMES[2]
@@ -2206,6 +2220,12 @@ end
 
 after("OnSetupLayer", apply_layer)
 after("OnOpenLayer", on_open_layer)
+-- The team name bar ended opening: the mode is decided then, with or without both plates.
+after("OnOpenEndLayer", function(layer)
+  if layer == Panel.BAR then
+    Panel.bar_opened, Panel.mode_due = true, true
+  end
+end)
 -- The team switch and the dock coming back from a child menu move the field.
 after("UpdateTeamDockNo", function(...)
   Panel.arm_placing(...)

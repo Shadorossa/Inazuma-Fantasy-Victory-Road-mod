@@ -1,13 +1,14 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Character.ExtraSlot type, schema 1 (content\extra_slots): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Character.ExtraSlot"
 version = 1
-label = "Extra slots"
-label_es = "Ranuras extra"
+label = {
+  en = "Extra slots",
+  es = "Ranuras extra",
+}
 
 [add.entry.ExtraSlotExtend]
 slot = { type = "string", required = true }
@@ -51,8 +52,7 @@ swap = { type = "table" }
 [add.entry.ExtraSlot.id]
 type = "name"
 required = true
-v1_key = "name"
 
 [add.entry.DuelAura]
 single = true
-types = { type = "ints" }
+types = { type = "strings", values = ["keshin", "armour", "miximax", "totem", "bond", "awakening_power", "mode_change", "awakening_change"] }

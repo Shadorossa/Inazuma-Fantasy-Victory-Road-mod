@@ -137,7 +137,7 @@ if BasicQOL.passive_editor == nil then
 
 
   local function input(key)
-    return BasicQOL.menu_key.held(key)
+    return VRFW.input_news.down(key)
   end
 
   -- Back also answers to the right click, as the retail CMD_MOUSE_RIGHT_CLICK -> CMD_BACK row of every menu layer.
@@ -334,16 +334,12 @@ if BasicQOL.passive_editor == nil then
       return E.visible_rows
     end
     local most = BasicQOL.passive_session.tunable("editor_max_rows")
-    return most ~= nil and math.min(count, most) or count
+    return math.min(count, most)
   end
 
-  -- The width of a text in latin characters (a CJK character counts as 2).
+  -- The width of a text in latin characters (a CJK character counts as 2, markup as drawn).
   local function text_width(s)
-    local width = 0
-    for character in string.gmatch(s, "[\1-\127\194-\244][\128-\191]*") do
-      width = width + ((string.byte(character) >= 224) and 2 or 1)
-    end
-    return width
+    return VRFW.text_fold.units(s)
   end
 
   local function flat_text(s)
@@ -355,7 +351,7 @@ if BasicQOL.passive_editor == nil then
     local flat = string.gsub(flat_text(s), "  +", " ")
     local line = BasicQOL.passive_session.tunable("editor_line_width")
     local width = text_width(flat)
-    if line == nil or width <= line then
+    if width <= line then
       return flat
     end
     local own_break = string.find(s, "\\n", 1, true)
@@ -409,15 +405,9 @@ if BasicQOL.passive_editor == nil then
   local list_first
   local function list_entry(index, current)
     if list_first == nil then
-      list_first = tonumber((command(C.VRFW_CONFIG_GET, "VRFW", E.LIST_HANDLES))) or false
-      if not list_first then
-        log("error: VRFW [config.passive_config] list_handles missing: the passive lists stay empty")
-      end
+      list_first = VRFW.host.config("VRFW", E.LIST_HANDLES, "number")
     end
     local entry = { index = index, current = current, text = "", icon = 0, build = -1 }
-    if not list_first then
-      return entry
-    end
     entry.handle = list_first + index
     local _, passive = command(C.GET_CHARA_TEAM_PASSIVE_INFO, entry.handle, 0, 0, true, false)
     local _, value = command(C.GET_CHARA_TEAM_PASSIVE_INFO, entry.handle, 0, 1, true, false)

@@ -11,8 +11,9 @@ if VRFW.team == nil then
     NAME = 6,                   -- kind: the team's name
     UNIFORM = 7,                -- kind: the kit the team wears (a uniform id)
     IS_CAPTAIN = 8,             -- kind: (handle) -> is the captain
-    MEMBERS = 20,
     MEMBER_SLOTS = 29,          -- the entries a team of the set holds
+    SHIRT_FIELD = 2,            -- CMND_TEAM_SET_MEMBER field: the shirt number (retail GetCharaUniformNo)
+    SHIRT_TEN = 10,             -- the shirt number that stands in for a team without a captain
     TEAM_INFO = 2151743654,     -- (team, 2) -> has, name; (team, 6, 0) -> has, crest icon
     ICON_RESET = VRFW.commands.MODEL_SLOT_RESET,
     EMBLEM_MESH = 3281704751,   -- _icon_emblem_dmy01: the crest quad of the list plates
@@ -28,24 +29,31 @@ if VRFW.team == nil then
     return nil
   end
 
-  --- Advanced: The captain of `team` in the active set; nil when there is none.
-  function T.captain(team)
+  --- Advanced: The captain of `team` (0 = 11-a-side, 1 = 5-a-side) of team set `set` (nil = the active VS set): the
+  --- team's captain, else the member the game marks as captain, else the player with shirt number `SHIRT_TEN`, else
+  --- the first of the line-up (lowest position, never the coach or a manager). Answers card, handle; nil when the team
+  --- has no player.
+  function T.captain(team, set)
     team = math.floor(tonumber(team) or 0)
-    local set = VRFW.host.command(T.VS_SET)
-    if type(set) ~= "number" then return nil end
+    set = set or VRFW.host.command(T.VS_SET)
+    if type(set) ~= "number" or set < 0 then return nil end
     local ok, h = VRFW.host.command(T.TEAM_SET_INFO, set, team, T.CAPTAIN)
     if ok == true and card_of(h) ~= nil then return card_of(h), h end
-    local first = nil
-    for i = 0, T.MEMBERS - 1 do
+    local slots = VRFW.team_slots()
+    local ten, first, first_position = nil, nil, nil
+    for i = 0, T.MEMBER_SLOTS - 1 do
       local okh, hm = VRFW.host.command(T.MEMBER, set, team, i, 0)
       local okp, pos = VRFW.host.command(T.MEMBER, set, team, i, 1)
-      if okh == true and card_of(hm) ~= nil and not (okp == true and pos == VRFW.team_slots().COACH_SLOT) then
+      if okh == true and card_of(hm) ~= nil and okp == true and type(pos) == "number" and pos <= slots.LAST_BENCH_SLOT then
         local okc, is = VRFW.host.command(T.TEAM_SET_INFO, set, team, T.IS_CAPTAIN, hm)
         if okc == true and is == true then return card_of(hm), hm end
-        first = first or hm
+        local okn, shirt = VRFW.host.command(T.MEMBER, set, team, i, T.SHIRT_FIELD)
+        if okn == true and shirt == T.SHIRT_TEN then ten = ten or hm end
+        if first_position == nil or pos < first_position then first, first_position = hm, pos end
       end
     end
-    if first ~= nil then return card_of(first), first end
+    local pick = ten or first
+    if pick ~= nil then return card_of(pick), pick end
     return nil
   end
 

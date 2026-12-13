@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Menu.CreditSection type, schema 1 (docs/framework/credits-screen.md): one category tab
+# of the credits screen vrfw_credits_menu (Team, Modders, Supporters…). A VRFW.Menu.Credit card names its tab by key.
+
+[[add]]
+id = "VRFW.Menu.CreditSection"
+version = 1
+label = {
+  en = "Credits category",
+  es = "Categoría de créditos",
+}
+doc = {
+  en = "One category tab of the credits screen (Team, Modders, Supporters…): its name and its place among the tabs; each credits card names the tab it belongs to.",
+  es = "Una pestaña de categoría de la pantalla de créditos (Equipo, Modders, Supporters…): su nombre y su sitio entre las pestañas; cada tarjeta de créditos dice en qué pestaña va.",
+}
+
+[add.entry.CreditSection]
+doc = "one category tab of the credits screen: the text key of its name and its place among the tabs"
+text = { type = "string", required = true, doc = "text key (menu_text) of the tab's name, in every language" }
+order = { type = "int", default = 1000, doc = "place among the tabs: lower first; the same order by key" }
+
+[add.entry.CreditSection.id]
+type = "name"
+required = true
+doc = "key <mod>.<id> (a-z 0-9 _): what a card's `section` names"

@@ -2,7 +2,6 @@ type = "VRFW.Menu"
 # Chronicle top menu: «Plantilla de equipo», «Objetos», «Tienda» and «Opciones» as four square icon boxes in one row
 # (Features/MenuPolish/Patches/chronicle_mode_top_menu/140_chronicle_boxes.lua; list locator Features/CharaList/better_ui_chr_list, box objects
 # Features/MenuPolish/chronicle_boxes_obj, atlas Features/CharaList/better_ui_chr_box).
-schema = 2
 
 # small list 7 -> 2 instances (the two rows the Lua maps to «Ayuda» / «Guardar»), their "!" too
 [[VRFW.MenuPatch]]
@@ -41,12 +40,12 @@ remove_commands = [
 ]
 # 0xA6F887D4 = crc32("basicqol_chr_box_up"): the Lua leaves the boxes upward on it.
 add_commands = [
-    { layer = "basicqol_chr_box", input = "CMD_BACK", command = "CMD_FUNCTION", arg = 0x6DCEC137, flag = 1, after = "mainmenu90_12_list_item_small" },
+    { layer = "basicqol_chr_box", input = "CMD_BACK", command = "CMD_FUNCTION", arg = "back", flag = 1, after = "mainmenu90_12_list_item_small" },
     { layer = "basicqol_chr_box", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
     { layer = "basicqol_chr_box", input = "CMD_LEFT", command = "CMD_FCS_BACK", flag = 1 },
     { layer = "basicqol_chr_box", input = "CMD_RIGHT", command = "CMD_FCS_NEXT", flag = 1 },
-    { layer = "basicqol_chr_box", input = "CMD_UP", command = "CMD_FUNCTION", arg = 0xA6F887D4, flag = 1 },
-    { layer = "basicqol_chr_box", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_FUNCTION", arg = 0x6DCEC137, flag = 1 },
+    { layer = "basicqol_chr_box", input = "CMD_UP", command = "CMD_FUNCTION", arg = "basicqol_chr_box_up", flag = 1 },
+    { layer = "basicqol_chr_box", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_FUNCTION", arg = "back", flag = 1 },
     { layer = "basicqol_chr_box", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0x61FBFF76, flag = 1 },
 ]
 
@@ -54,7 +53,7 @@ add_commands = [
 menu = "chronicle_mode_top_menu"
 # 0x79472242 = crc32("basicqol_chr_box"): left / right walk the four boxes.
 set_row = [
-    { list = "MENU_FOCUS_SHIFT_BASE_INFO", index = 0, values = ["CMD_FCS_BACK", 0, 0x79472242, 0] },
-    { list = "MENU_FOCUS_SHIFT_BASE_INFO", index = 1, values = ["CMD_FCS_NEXT", 0xFFFFFFFF, 0x79472242, 0] },
-    { list = "MENU_FOCUS_SHIFT_BASE_INFO", index = 2, values = ["CMD_FCS_BACK", 0, 0x79472242, 0] },
+    { list = "MENU_FOCUS_SHIFT_BASE_INFO", index = 0, values = ["CMD_FCS_BACK", 0, "basicqol_chr_box", 0] },
+    { list = "MENU_FOCUS_SHIFT_BASE_INFO", index = 1, values = ["CMD_FCS_NEXT", 0xFFFFFFFF, "basicqol_chr_box", 0] },
+    { list = "MENU_FOCUS_SHIFT_BASE_INFO", index = 2, values = ["CMD_FCS_BACK", 0, "basicqol_chr_box", 0] },
 ]

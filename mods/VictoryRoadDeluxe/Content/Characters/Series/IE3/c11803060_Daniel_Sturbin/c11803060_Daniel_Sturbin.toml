@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Daniel_Sturbin"
+tags = ["captain", "veteran"]
+
+[edit.model]
+colours = { hair = "#764A23", face = "#C9966B", iris = "#000000", skin = "#C9966B" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 269, control = 247, technique = 207, pressure = 182, physical = 178, intelligence = 192, agility = 192, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Meteor_Shower" = 13,
+  "VR.Technique.Fire_Tornado" = 20,
+  "VR.Technique.Celestial_Smash" = 38,
+  "VR.Technique.The_Ikaros" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Banner of the Empire",
+  es = "Estandarte del Imperio",
+  fr = "Étendard de l'Empire",
+  de = "Banner des Imperiums",
+  it = "Stendardo dell'Impero",
+  pt = "Estandarte do Império",
+  ja = "帝国の旗印",
+  zh_hans = "帝国军旗",
+  zh_hant = "帝國軍旗",
+}
+effects = { shot_power = "+8%", if = { third = "last" }, to = "the_empire" }

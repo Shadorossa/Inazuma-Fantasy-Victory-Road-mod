@@ -69,7 +69,7 @@ local S = {
   texts = {},
   widths = {},             -- text piece -> its width at text scale 1 as the game measured it (PieceWidth)
   space = nil,             -- a space's width at text scale 1 (SpaceWidth)
-  ready = false, closing = nil, lost = false, scene = false, task = nil,
+  ready = false, closing = nil, lost = false, scene = false, top = false, task = nil,
 }
 local Kit, Ptr, Log = nil, nil, nil
 
@@ -1414,9 +1414,21 @@ local function PollPointer()
 end
 
 -- One frame of leaving: a screen that is its own scene fades to black and resets to the title (which focuses the
--- button that opened it again); a child screen closes.
+-- button that opened it again); the title's top menu fades to black and closes (the title opens its main menu again,
+-- no reset); a child screen closes.
 local function CloseStep()
   local c = S.closing
+  if S.top and not c.faded then
+    if not c.fading then
+      c.fading = true
+      VRFW.reset.fade(true)
+      return
+    end
+    if not VRFW.reset.fade_done() then
+      return
+    end
+    c.faded = true
+  end
   if S.scene then
     if not c.fading then
       Menu(VRFW.commands.SET_ENABLE_FREE_CURSOR_FOR_VIRTUAL_MOUSE, true, false, true)
@@ -1494,8 +1506,8 @@ end
 function OnInit()
   Log = VRFW.logger.new("showroom")
   S.ready, S.closing, S.task, S.on_way, S.missing, S.texts = false, nil, nil, {}, {}, {}
-  local key, scene = VRFW.showroom.take()
-  S.scene = scene
+  local key, scene, top = VRFW.showroom.take()
+  S.scene, S.top = scene, top
   local ok, why = Load(key)
   if not ok then
     Log("open:", why, ": leaving")
@@ -1527,7 +1539,7 @@ function OnInit()
     return S.D ~= nil and S.D.top_bar == true and S.ready and S.closing == nil
   end
   Log("open", S.D.key, "groups", #S.src.groups, "entries", #S.src.items, "rooms", S.view.rooms,
-    scene and "as its own scene" or "as a child screen")
+    scene and "as its own scene" or (top and "as the title's top menu" or "as a child screen"))
 end
 
 function OnSetupLayer(layer, idx)
@@ -1575,8 +1587,8 @@ function OnOpenLayer(layer, idx)
     Menu(VRFW.commands.SET_ENABLE_FREE_CURSOR_FOR_VIRTUAL_MOUSE, false, false, true)
     Ptr.reset()
     S.ready = true
-    if S.scene then
-      VRFW.reset.fade(false)   -- a root menu fades in once its first drawing is up
+    if S.scene or S.top then
+      VRFW.reset.fade(false)   -- a root or top menu fades in once its first drawing is up
     end
   elseif layer == N.header then
     UpdateTitle()

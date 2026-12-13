@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Match.FieldMode type, schema 1 (content\field_modes\**\*.toml; docs/framework/field-mode.md): [[VRFW.FieldMode]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Match.FieldMode"
 version = 1
-label = "Field modes"
-label_es = "Modos de campo"
-doc = "A field setup a mod switches on: the map kept, the play mode, the walker, the autosaves and the input menus."
-doc_es = "Una configuración de campo que activa un mod: el mapa que se mantiene, el modo de juego, el personaje que camina, los autoguardados y los menús de entrada."
+label = {
+  en = "Field modes",
+  es = "Modos de campo",
+}
+doc = {
+  en = "A field setup a mod switches on: the map kept, the play mode, the walker, the autosaves and the input menus.",
+  es = "Una configuración de campo que activa un mod: el mapa que se mantiene, el modo de juego, el personaje que camina, los autoguardados y los menús de entrada.",
+}
 
 [add.entry.FieldMode]
 doc = "a field setup a mod switches on: the map kept, the play mode, the walker, the autosaves and the input menus while it is on"
@@ -28,4 +31,3 @@ mode = { type = "string", doc = "current-mode context while on: <mod>.<mode>; \"
 type = "name"
 required = true
 doc = "key <mod>.route_field"
-v1_key = "name"

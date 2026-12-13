@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# The side camera no longer retries a rebuild every few frames: the framework rebuilds it once the soccer camera
+# manager exists (2026-12-10). Its tunables camera.retry_frames / camera.retry_limit ([config.camera]) have no reader,
+# so a player's config.toml override of them is removed.
+number = 28
+id = "BasicQOL.camera_retry_removed"
+description = "The config overrides of camera.retry_frames / camera.retry_limit are removed (the framework rebuilds the side camera)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.camera"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.camera"

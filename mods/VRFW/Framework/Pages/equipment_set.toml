@@ -1,0 +1,51 @@
+# The page of an equipment set: its name and what its tiers give. Its pieces are the items that name it.
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VRFW.EquipmentSet"
+
+[add.field.name]
+label = {
+  en = "Name",
+  es = "Nombre",
+}
+
+[add.field.element]
+label = {
+  en = "Element",
+  es = "Elemento",
+}
+help = {
+  en = "Rivals of that element get it more often.",
+  es = "Los rivales de ese elemento lo llevan más a menudo.",
+}
+
+[add.field.tier]
+label = {
+  en = "Bonus by pieces",
+  es = "Bonus por piezas",
+}
+
+[add.field."tier.worn"]
+label = {
+  en = "Pieces worn",
+  es = "Piezas puestas",
+}
+min = 2
+max = 4
+
+[add.field."tier.stats"]
+label = {
+  en = "Stats",
+  es = "Estadísticas",
+}
+help = {
+  en = "The points it adds.",
+  es = "Los puntos que suma.",
+}
+
+[add.field."tier.passive"]
+label = {
+  en = "Passive",
+  es = "Pasiva",
+}

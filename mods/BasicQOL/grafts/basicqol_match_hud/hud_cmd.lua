@@ -309,39 +309,39 @@ for _, hidden in ipairs({
   VRFW.attach_guide.hide(hidden[1], hidden[2], "BasicQOL.hud_layout")
 end
 
-local hl_prevCursor = rawget(_ENV, "SetCursorSpeedUpButtonGuideStatus")
-if type(hl_prevCursor) == "function" then
-  rawset(_ENV, "SetCursorSpeedUpButtonGuideStatus", function(a1, ...)
-    if a1 == true then
-      hl_zone = BasicQOL.hud_layout.ZONE_HOLD
-    end
-    return hl_prevCursor(false, ...)
-  end)
+-- Retail globals of this menu wrapped through VRFW.host.wrap_once (recorded with the other wrappers); a missing one is
+-- logged, never skipped without a word.
+local function HL_WrapGlobal(name, fn)
+  local ok, why = VRFW.host.wrap_once(name, "BasicQOL.hud_layout.command", fn)
+  if not ok then
+    HL_Log(name .. " not wrapped: " .. tostring(why))
+  end
 end
 
-local hl_prevSlotGuide = rawget(_ENV, "SetRunAuraSlotButtonGuideStatus")
-if type(hl_prevSlotGuide) == "function" then
-  rawset(_ENV, "SetRunAuraSlotButtonGuideStatus", function(a1, ...)
-    if hl_zone > 0 then
-      return hl_prevSlotGuide(false, ...)
-    end
-    return hl_prevSlotGuide(a1, ...)
-  end)
-end
+HL_WrapGlobal("SetCursorSpeedUpButtonGuideStatus", function(previous, a1, ...)
+  if a1 == true then
+    hl_zone = BasicQOL.hud_layout.ZONE_HOLD
+  end
+  return previous(false, ...)
+end)
+
+HL_WrapGlobal("SetRunAuraSlotButtonGuideStatus", function(previous, a1, ...)
+  if hl_zone > 0 then
+    return previous(false, ...)
+  end
+  return previous(a1, ...)
+end)
 
 -- the engine calls it by name when the move list opens / closes (and the LB tactics menu): panel scale on / back to 1
-local hl_prevOffset = rawget(_ENV, "UpdateAnimeMoveOffsetCmdBase")
-if type(hl_prevOffset) == "function" then
-  rawset(_ENV, "UpdateAnimeMoveOffsetCmdBase", function(a1, ...)
-    local r = Pack(hl_prevOffset(a1, ...))
-    local open = a1 == true
-    if open ~= hl_list_open then
-      hl_list_open = open
-      HL_PlacePanel()
-    end
-    return table.unpack(r, 1, r.n)
-  end)
-end
+HL_WrapGlobal("UpdateAnimeMoveOffsetCmdBase", function(previous, a1, ...)
+  local r = Pack(previous(a1, ...))
+  local open = a1 == true
+  if open ~= hl_list_open then
+    hl_list_open = open
+    HL_PlacePanel()
+  end
+  return table.unpack(r, 1, r.n)
+end)
 
 -- The page's two slides never move it: every retail request of the move list slide (`offset`, UpdateAnimeMoveOffsetCmdBase)
 -- or of the duel slide (`offset02`: OnStartOpponentSkillSelect, and OnPlayCommandSkillI through

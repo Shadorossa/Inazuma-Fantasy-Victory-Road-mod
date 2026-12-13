@@ -2,22 +2,25 @@ type = "VRFW.Framework.DeclSchema"
 # Schema of the rulebooks (type VRFW.Rule, schema 1, a mod's Match/Rules/**/*.toml, one rulebook per file): the rules of
 # an offline match. The rule type parses them (strict, match_engine::ruleset); this schema describes the same keys for
 # the checker and the editors.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Rule"
 version = 1
-label = "Rulebooks"
-label_es = "Libros de reglas"
-doc = "The rulebook of a match: its time, teams, play rules, end conditions, challenge and pitch."
-doc_es = "El libro de reglas de un partido: su duración, equipos, reglas de juego, condiciones de final, desafío y campo."
+label = {
+  en = "Rulebooks",
+  es = "Libros de reglas",
+}
+doc = {
+  en = "The rulebook of a match: its time, teams, play rules, end conditions, challenge and pitch.",
+  es = "El libro de reglas de un partido: su duración, equipos, reglas de juego, condiciones de final, desafío y campo.",
+}
 
 [add.entry.Rulebook]
 file_root = true
 doc = "the rulebook: its id and name"
 id = { type = "string", doc = "the rulebook's id (default: the file name)" }
-name = { type = "string", doc = "fallback name (the Mods screen shows the text <mod>.ruleset_<id>)" }
+name = { type = "string", doc = "the ruleset's name (one language)" }
 version = { type = "int", min = 0, doc = "the rulebook's version" }
 training = { type = "bool", default = false, doc = "a training match: state key match.training = 1 while it runs" }
 

@@ -1,3 +1,4 @@
+-- vrfw: order = 690
 
 PickCards = PickCards or {}
 

@@ -1,3 +1,6 @@
+-- vrfw: order = 30
+-- VRFW's scripts of Modes Chronicle: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Board groups, script side (board side: graft route_nodes, VRFW_RN_SetHide; docs/framework/route-board.md §9).
 
 BoardGroup = BoardGroup or {}

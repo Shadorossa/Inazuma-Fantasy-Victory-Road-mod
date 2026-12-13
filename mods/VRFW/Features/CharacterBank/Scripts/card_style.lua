@@ -1,3 +1,4 @@
+-- vrfw: order = 80
 -- Card style layers: the VRFW.Card.Style declarations of the active mods, checked and ordered for the menu composer
 -- (Features/CharacterBank/Patches/all/088_card_style.lua; docs/framework/card-style.md).
 --- Internal: The declared card style layers of the script VM, answered by CMND_VRFW_CARD_STYLES.
@@ -25,7 +26,7 @@ local function card_ids(layer, where)
   end
   for _, name in ipairs(layer.cards or {}) do add(VRFW.crc32(name)) end
   for _, series in ipairs(layer.series or {}) do
-    local members = VRFW.character.series_cards(VRFW.ids.unsigned(VRFW.crc32(series)))
+    local members = VRFW.character.series_cards(VRFW.character.series_id(series))
     if #members == 0 then
       warn(string.format("%s: layer %s: series %s has no card in the card filter", where, layer.key, series))
     end

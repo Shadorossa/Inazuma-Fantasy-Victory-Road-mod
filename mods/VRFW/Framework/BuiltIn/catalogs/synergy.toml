@@ -1,0 +1,169 @@
+type = "VRFW.Framework.Catalog"
+# What a synergy file (type VRFW.Synergy, docs/framework/synergy.md) stands for in the game's files. Read by the Rust
+# vrfw_base::mods::v2::synergy.
+
+# The rows of the game a synergy is: its effects and the characters the game itself asks for, and its name.
+[game]
+path = "common/gamedata/skill/synergy_flag_config"
+table = "skill/synergy_flag"
+names = "item_text"         # the table of the items' names
+name_key = "name_"          # a game synergy's name is the crc32 of this and its key
+most_characters = 4         # the characters of a row
+base_attack = "sf10001"     # a new synergy is made from this one: a flag
+base_defence = "sp09003"    # and from this one when its first main effect defends: a tower
+attack_keys = "sf"          # a key kept for the saves says the same by its start
+
+# The lines of the synergy's window: how many effects each list of a file holds and the number its game rows have.
+[lines]
+main = { most = 2, flag = 1 }
+secondary = { most = 1, flag = 0 }
+
+# What an empty place of a team says (`{1}` = the team), and the most teams whose crests of every era it shows.
+[rows]
+team_hint = "VRFW.SynergyPlayerOfTeam"
+era_teams = 3
+
+# The icon a file does not draw itself: 2 or 4 faces, or 1 crest or 2 halves, with a white rim. `ops` = what is done to each
+# picture, `rim` = where the white copies go, round its place.
+[icon]
+atlas = "icon_synergy"
+size = [56, 56]
+rim_ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[icon.face]
+picture = "#/menu/200_icon/10_icon_chr/face/{}_l.g4tx"
+ops = [{ op = "crop", box = [44, 36, 212, 204] }, { op = "resize", size = [27, 27] }]
+rim = [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, -1], [-1, 1], [1, 1]]
+two = [[2, 14], [27, 14]]
+four = [[2, 2], [27, 2], [2, 27], [27, 27]]
+
+[icon.crest]
+picture = "#/menu/200_icon/01_icon_emblem/{}.g4tx"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [48, 48] }]
+centre = [28, 28]
+rim = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1], [-2, -1], [-2, 0], [-2, 1], [-1, -2], [-1, -1], [-1, 1], [-1, 2], [0, -2], [0, 2], [1, -2], [1, -1], [1, 1], [1, 2], [2, -1], [2, 0], [2, 1]]
+
+[icon.halves]
+canvas = [46, 46]
+ops = [{ op = "alpha_crop" }, { op = "resize", size = [46, 46] }]
+left = { op = "crop", box = [0, 0, 23, 46] }
+right = { op = "crop", box = [23, 0, 46, 46] }
+at = [[0, 0], [23, 0]]
+
+# The effects the game has for synergies: the line a file writes, with the sign and the unit of its amount, the id of
+# soccer/synergy_flag_effect_info and the side it helps. A mod that adds one says its line in `[[defaults.synergy.effect]]` of
+# its options.toml, with the text its id is the crc32 of.
+
+[[effect]]
+line = { focus_df = "+%" }
+id = -1352695487
+side = "defence"
+
+[[effect]]
+line = { focus_df = "+%", if = { zone = "own_half" } }
+id = -970046321
+side = "defence"
+
+[[effect]]
+line = { focus_df = "+%", if = { zone = "rival_half" } }
+id = 1596396853
+side = "defence"
+
+[[effect]]
+line = { team_df = "+%" }
+id = -550144562
+side = "defence"
+
+[[effect]]
+line = { wall_df = "+%" }
+id = -665275945
+side = "defence"
+
+[[effect]]
+line = { kp = "+%" }
+id = 825955554
+side = "defence"
+
+[[effect]]
+line = { tension_loss = "-%" }
+id = 2017519104
+side = "defence"
+
+[[effect]]
+line = { tactic_recharge = "-%" }
+id = 1911990827
+side = "defence"
+
+[[effect]]
+line = { focus_at = "+%" }
+id = 911659259
+side = "attack"
+
+[[effect]]
+line = { focus_at = "+%", if = { zone = "own_half" } }
+id = -1322683367
+side = "attack"
+
+[[effect]]
+line = { focus_at = "+%", if = { zone = "rival_half" } }
+id = 1071684816
+side = "attack"
+
+[[effect]]
+line = { shot_at = "+%", if = { zone = "own_half" } }
+id = 673195427
+side = "attack"
+
+[[effect]]
+line = { shot_at = "+%", if = { zone = "rival_half" } }
+id = 1223142470
+side = "attack"
+
+[[effect]]
+line = { team_at = "+%" }
+id = -1473100456
+side = "attack"
+
+[[effect]]
+line = { combination_power = "+%" }
+id = 1870684019
+side = "attack"
+
+[[effect]]
+line = { affinity = "+%" }
+id = -2121384353
+side = "attack"
+
+[[effect]]
+line = { move_speed = "+%" }
+id = 411529189
+side = "attack"
+
+[[effect]]
+line = { dash_stamina = "-%" }
+id = -158789943
+side = "attack"
+
+[[effect]]
+line = { technique_power = "+%", if = { element = "wind" } }
+id = 1989897778
+
+[[effect]]
+line = { technique_power = "+%", if = { element = "fire" } }
+id = -1735061730
+
+[[effect]]
+line = { technique_power = "+%", if = { element = "mountain" } }
+id = 116497085
+
+[[effect]]
+line = { technique_power = "+%", if = { element = "forest" } }
+id = -275628152
+
+[[effect]]
+line = { team_at_df = "+%", if = { half = 1 } }
+id = -385877103
+
+[[effect]]
+line = { team_at_df = "+%", if = { half = 2 } }
+id = -1611085049

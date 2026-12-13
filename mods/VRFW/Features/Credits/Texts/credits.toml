@@ -1,0 +1,169 @@
+type = "VRFW.Game.Text"
+table = "menu_text"
+
+# The credits screen (docs/framework/credits-screen.md, Features/Credits/Menus/vrfw_credits_menu.lua): its title, the
+# header line with the place of the card under the cursor, the page line under the grid, the category names (Sections/)
+# and the button guide.
+
+# The screen's title.
+[[add]]
+id = "vrfw_credits_title"
+text = {
+  en = "Credits",
+  es = "Créditos",
+  fr = "Crédits",
+  de = "Mitwirkende",
+  it = "Riconoscimenti",
+  pt = "Créditos",
+  ja = "クレジット",
+  zh_hans = "制作人员",
+  zh_hant = "製作人員",
+}
+
+# The header line ({1} = the shown tab's name, {2} = the card's place in it, {3} = its cards).
+[[add]]
+id = "vrfw_credits_header_section"
+text = {
+  en = "Credits · {1}  {2} / {3}",
+  es = "Créditos · {1}  {2} / {3}",
+  fr = "Crédits · {1}  {2} / {3}",
+  de = "Mitwirkende · {1}  {2} / {3}",
+  it = "Riconoscimenti · {1}  {2} / {3}",
+  pt = "Créditos · {1}  {2} / {3}",
+  ja = "クレジット・{1}  {2} / {3}",
+  zh_hans = "制作人员・{1}  {2} / {3}",
+  zh_hant = "製作人員・{1}  {2} / {3}",
+}
+
+# The page line under the grid ({1} = the shown page, {2} = the tab's pages).
+[[add]]
+id = "vrfw_credits_page"
+text = {
+  en = "Page {1} / {2}",
+  es = "Página {1} / {2}",
+  fr = "Page {1} / {2}",
+  de = "Seite {1} / {2}",
+  it = "Pagina {1} / {2}",
+  pt = "Página {1} / {2}",
+  ja = "ページ {1} / {2}",
+  zh_hans = "第 {1} / {2} 页",
+  zh_hant = "第 {1} / {2} 頁",
+}
+
+# Category: the team that makes the mods.
+[[add]]
+id = "vrfw_credits_section_team"
+text = {
+  en = "Team",
+  es = "Equipo",
+  fr = "Équipe",
+  de = "Team",
+  it = "Team",
+  pt = "Equipe",
+  ja = "チーム",
+  zh_hans = "团队",
+  zh_hant = "團隊",
+}
+
+# Category: modders who made content for the mods.
+[[add]]
+id = "vrfw_credits_section_modders"
+text = {
+  en = "Modders",
+  es = "Modders",
+  fr = "Moddeurs",
+  de = "Modder",
+  it = "Modder",
+  pt = "Modders",
+  ja = "MOD制作者",
+  zh_hans = "模组作者",
+  zh_hant = "模組作者",
+}
+
+# Category: the people who support the project (Patreon).
+[[add]]
+id = "vrfw_credits_section_supporters"
+text = {
+  en = "Supporters",
+  es = "Supporters",
+  fr = "Soutiens",
+  de = "Unterstützer",
+  it = "Sostenitori",
+  pt = "Apoiadores",
+  ja = "サポーター",
+  zh_hans = "支持者",
+  zh_hant = "支持者",
+}
+
+# Category: community members.
+[[add]]
+id = "vrfw_credits_section_members"
+text = {
+  en = "Members",
+  es = "Miembros",
+  fr = "Membres",
+  de = "Mitglieder",
+  it = "Membri",
+  pt = "Membros",
+  ja = "メンバー",
+  zh_hans = "成员",
+  zh_hant = "成員",
+}
+
+# Button guide: the directions move the cursor in the grid.
+[[add]]
+id = "vrfw_credits_key_move"
+text = {
+  en = "Move",
+  es = "Mover",
+  fr = "Déplacer",
+  de = "Bewegen",
+  it = "Muovi",
+  pt = "Mover",
+  ja = "移動",
+  zh_hans = "移动",
+  zh_hant = "移動",
+}
+
+# Button guide: L1 / R1 change the category.
+[[add]]
+id = "vrfw_credits_key_category"
+text = {
+  en = "Category",
+  es = "Categoría",
+  fr = "Catégorie",
+  de = "Kategorie",
+  it = "Categoria",
+  pt = "Categoria",
+  ja = "カテゴリー",
+  zh_hans = "类别",
+  zh_hant = "類別",
+}
+
+# Button guide: the blank label of a guide entry that only holds keys (the first two of «Move»'s four).
+[[add]]
+id = "vrfw_credits_key_blank"
+text = " "
+
+# Button guide glyphs (the game draws each tag as its button), at most two keys a glyph text: the guide measures a
+# longer one short and lays its label over the last keys (vrfw_credits_menu.lua ButtonGuide).
+[[add]]
+id = "vrfw_credits_glyph_up_down"
+text = "<CMD_UP><CMD_DOWN>"
+
+[[add]]
+id = "vrfw_credits_glyph_left_right"
+text = "<CMD_LEFT><CMD_RIGHT>"
+
+[[add]]
+id = "vrfw_credits_glyph_l1r1"
+text = "<CMD_FUNCL1><CMD_FUNCR1>"
+
+# The tab bar's end keys: the L1 glyph left of the tabs, the R1 glyph right of them (vrfw_credits_menu.lua DrawTabs).
+[[add]]
+id = "vrfw_credits_glyph_l1"
+text = "<CMD_FUNCL1>"
+
+[[add]]
+id = "vrfw_credits_glyph_r1"
+text = "<CMD_FUNCR1>"

@@ -1,3 +1,4 @@
+-- vrfw: order = 700
 
 PoseRow = PoseRow or {}
 

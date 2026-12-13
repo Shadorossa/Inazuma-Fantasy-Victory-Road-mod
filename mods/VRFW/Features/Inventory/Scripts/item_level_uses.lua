@@ -1,3 +1,4 @@
+-- vrfw: order = 390
 -- Level-use items: the declared VRFW.Item.LevelUse items, one winner per item (docs/framework/item-level-use.md).
 
 --- Internal: The declared level-use items of the script VM, answered by CMND_VRFW_ITEM_LEVEL_USE.

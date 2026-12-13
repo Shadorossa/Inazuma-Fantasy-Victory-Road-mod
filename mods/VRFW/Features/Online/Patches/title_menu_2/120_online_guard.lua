@@ -51,8 +51,7 @@ end
 -- the blocked items out of the upper row's position tables, as many as the served row lost
 local function OG_Row()
   local l = OG_Lists()
-  local h = VRFW.host.hosts and VRFW.host.hosts.title_menu_2
-  local L = h and h.L
+  local L = VRFW.host.locals("title_menu_2")
   local t3 = L and L.t3
   if not l or not l.any or type(t3) ~= "table" or og_done[t3] then
     return

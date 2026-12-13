@@ -1,3 +1,6 @@
+-- vrfw: order = 310
+-- VRFW's scripts of Match Presentation: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Skips goal scenes while the active ruleset has `[play] goal_scenes = false` (state key match.goal_scenes = 0).
 
 local Live = VRFW.match.live

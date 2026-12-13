@@ -1,5 +1,4 @@
 type = "VRFW.Character"
-schema = 3
 
 # Own voice bank (docs/mods/basicqol.md «Own voice banks»): the game has a voice bank of its own for this character
 # (sound_asset/ja/<id>.acb, a full set of match lines), but its chara_base row names a generic scout voice in voice_bank
@@ -9,5 +8,7 @@ schema = 3
 
 # His row with no card (another game's appearance): his bank, crc32("c01000940").
 [[edit]]
-id = "c01000945"
-base = { voice_bank = "c01000940" }
+id = "VR.Character.Charles_Oughtry@IE1_2"
+
+[edit.base]
+voice = "c01000940"

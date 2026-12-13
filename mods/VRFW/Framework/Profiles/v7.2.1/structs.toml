@@ -1,6 +1,5 @@
 # VRFW › game profile v7.2.1 › structs (docs/framework/game-build.md).
 type = "VRFW.GameProfile"
-schema = 1
 
 [[field]]
 name = "Ball.Owner"
@@ -157,8 +156,27 @@ size = 0x38
 [struct.GridSlot.fields]
 # the card the slot's team panel shows as its 3D model
 Leader = { at = 0x8, type = "u32" }
+# the padlock icon object the grid attached to a locked slot (layer mainmenu90_30_lock_icon), 0 = none
+LockIcon = { at = 0x28, type = "ptr" }
+# the story check mark of SetupEmblemIcon
+StoryCheck = { at = 0x34, type = "u8" }
 Team = { at = 0x4, type = "u32" }
 Unlocked = { at = 0x33, type = "u8" }
+
+# The network session (global Net.Session, g_session): BattleBayMode (4 only in the online Estadio BB); the network
+# predicate 0x124B480 reads EntryCount entries, the kind of the last one in EntryKinds[n - 1] (< 2), and the flags of
+# the NetSessionEntry of that kind (from the session's start, NetSessionEntry size apart).
+[struct.NetSession]
+[struct.NetSession.fields]
+BattleBayMode = { at = 0x26E2, type = "u8" }
+EntryCount = { at = 0x2410, type = "u32" }
+EntryKinds = { at = 0x2414, type = "u8" }
+
+[struct.NetSessionEntry]
+size = 0x1208
+[struct.NetSessionEntry.fields]
+# bit 4 = the network predicate's answer
+Flags = { at = 0x1200, type = "u8" }
 
 # [[g_gameRoot] + Game.RootKizunaTown]: the avatar editor's store (CGDDCharaEditStatus, save block 0x13; reflection
 # FUN_1401bc470): the CharaEdit.Entries saved editor entries (CharaEditEntry) from Entries, then the save's avatar.
@@ -280,6 +298,9 @@ ViewerSide = { at = 0x2C2B, type = "u8" }
 [struct.MatchStartRequest]
 size = 0xC4
 [struct.MatchStartRequest.fields]
+# the match info's game (the match info starts at 0x68) and its difficulty row (docs/framework/level-sync.md)
+Game = { at = 0x6C, type = "u32" }
+DifficultyRow = { at = 0x7D, type = "u8" }
 # 1 when the request names both teams itself
 ExplicitTeams = { at = 0xA0, type = "u8" }
 PlayerTeam = { at = 0xA4, type = "u32" }
@@ -303,6 +324,8 @@ Bgm = { at = 0x8C, type = "u32" }
 [struct.ReserveManager]
 [struct.ReserveManager.fields]
 SceneState = { at = 0x10, type = "u32" }
+# the map of the scene request (a map jump's target map)
+SceneMap = { at = 0x20, type = "u32" }
 # the request's kind (5 = a match; 0x1461D10 / 0x1463910)
 SceneKind = { at = 0x60, type = "u32" }
 # the event slot's state (1 = pending: MoveMainState queues priority 3)
@@ -427,6 +450,11 @@ size = 0x4A8
 # the formation id (formation_config formId) the team plays
 Formation = { at = 0x28C, type = "u32" }
 Members = { at = 0x80, type = "u8" }
+# the kit the team wears (as TeamInfo.Uniform)
+Uniform = { at = 0x290, type = "u32" }
+# the team's special tactics: four u32 (as TeamInfo.Tactics); the fourth is entry 3
+Tactics = { at = 0x2A8, type = "u32" }
+FourthTactic = { at = 0x2B4, type = "u32" }
 
 [struct.PartyMatchMember]
 size = 0x10
@@ -495,6 +523,8 @@ Partner3 = { at = 0x44, type = "u32" }
 PartnerType = { at = 0x38, type = "u8" }
 Recast = { at = 0x34, type = "f32" }
 Skill = { at = 0x0, type = "u32" }
+# its category (Technique.SkillInfoFind's record; the move list's aura tabs compare it with the tab's aura kind)
+Category = { at = 0x2E, type = "u8" }
 
 # One move slot of a match unit (MatchUnit.S0 + slot * the size of this struct): MatchSkillInstall 0x1606470 copies the
 # skill_list entry here; the in-match power 0x14D7A90 re-reads Rank on every use.
@@ -520,6 +550,35 @@ size = 0x10
 [struct.SkillListView.fields]
 Count = { at = 0x8, type = "u64" }
 Entries = { at = 0x0, type = "ptr" }
+
+# The move list view (CMenuListViewAbility, Transform.AbilityListBuildItems): the rows of the tab shown
+# ([struct.AbilityListRow], from Entries up to Count, so it holds (Count - Entries) / AbilityListRow.Size rows) and their count.
+[struct.AbilityListView]
+[struct.AbilityListView.fields]
+Entries = { at = 0x19F10, type = "u32" }
+Count = { at = 0x26710, type = "u32" }
+# its held items ([struct.ItemCollection], filled by Item.TeamItemListFill for BuildItems 0x100C8C0)
+Collection = { at = 0x1E0, type = "u32" }
+# the tab shown and the tab masks (u64 vector begin / end; BuildItems reads them first, the shown tab capped at the last)
+TabIndex = { at = 0x26714, type = "u8" }
+TabMasks = { at = 0x26738, type = "ptr" }
+TabMasksEnd = { at = 0x26740, type = "ptr" }
+# the aura type per tab (u8 vector begin / end; 0xFF = any), else AuraTypeParam (BuildItems: params +0x1E)
+TabAuraTypes = { at = 0x26760, type = "ptr" }
+TabAuraTypesEnd = { at = 0x26768, type = "ptr" }
+AuraTypeParam = { at = 0x19E9E, type = "u8" }
+# the filter blocks BuildItems hands the builders: params +0x28 (moves, 0xD9691A) and +0x30 (auras, 0xD95C1C)
+MoveFilter = { at = 0x19EA8, type = "u64" }
+AuraFilter = { at = 0x19EB0, type = "u64" }
+
+# A row of the move list view: the item, the copies owned (as the game's «every copy equipped» check reads it) and the
+# copies equipped (the low u16).
+[struct.AbilityListRow]
+size = 0x10
+[struct.AbilityListRow.fields]
+Item = { at = 0x4, type = "u32" }
+Owned = { at = 0x8, type = "u32" }
+Equipped = { at = 0xC, type = "u16" }
 
 # The character object BuildSkillListFromBoard and the chara:moves event take: its saved record (a CharaData).
 [struct.CharaObject]
@@ -715,6 +774,249 @@ Bonus3 = { at = 0x70, type = "i32" }
 # copies 0xD60EA0 / 0xEA6C85, the save load and two handle setters; read from no card data).
 LevelCap = { at = 0x12E, type = "u16" }
 
+# The filter of the player bank / search lists Card.BankFilter takes (its fourth argument, docs/framework/card-types.md
+# section 1.2): the list's series type, whether it tests the rarity, and the rarity set it tests (count, then the values).
+[struct.CharaBankFilter]
+[struct.CharaBankFilter.fields]
+RarityCount = { at = 0xA44, type = "u32" }
+RarityOn = { at = 0x15CB, type = "u8" }
+Rarities = { at = 0xA48, type = "u32" }
+SeriesType = { at = 0x0, type = "u32" }
+
+# The options of the match team build's CreateChara call (Match.CopyCreateCall, its fifth argument): the saved character
+# the match card copies (the club's pool 0, a personal avatar's pool 7; 0 for none).
+[struct.CreateCharaOptions]
+[struct.CreateCharaOptions.fields]
+Source = { at = 0x20, type = "u32" }
+
+# The build arguments Match.BuildChara takes (its third argument): the player's match level.
+[struct.MatchCharaBuildArgs]
+[struct.MatchCharaBuildArgs.fields]
+Level = { at = 0x4, type = "u16" }
+
+# The object Menu.TeamInfoLevelCall reads the shown team level of (CMND_GET_SOCCER_TEAM_INFO): a character handle of the
+# team, whose kind tells a user's team (saved characters 0 / 7, match copies 3) from another.
+[struct.TeamLevelInfo]
+[struct.TeamLevelInfo.fields]
+MemberHandle = { at = 0xD0, type = "u32" }
+
+# An icon request Image.FaceIconSlotDraw takes (its second argument, docs/framework/item-sprites.md): the item id, its
+# category, the sprite (crc32 of its name) and the icon mode (0 = an item).
+[struct.IconRequest]
+[struct.IconRequest.fields]
+Category = { at = 0x38, type = "u32" }
+# hide the slot's meshes until the picture is applied (retail requests set it unless the script says no)
+HideNow = { at = 0x53, type = "u8" }
+Id = { at = 0x34, type = "u32" }
+# the mesh the picture shows on (name hash, copied to IconSlot.Mesh)
+Mesh = { at = 0x2C, type = "u32" }
+Mode = { at = 0x50, type = "u8" }
+# the second mesh shown with the picture (name hash, copied to IconSlot.SecondMesh)
+SecondMesh = { at = 0x4C, type = "u32" }
+# show the slot's meshes when the picture is applied (copied to IconSlot.ShowOnApply)
+ShowOnApply = { at = 0x52, type = "u8" }
+Sprite = { at = 0x3C, type = "u32" }
+
+# An icon slot Image.BuildFaceIconComposite builds (its second argument): the character handle or item id, the sprite or
+# character key (crc32), and the icon mode (0 = an item, 9 = a face). It is one of the picture slots of an
+# IconSwapComponent (IconSwapComponent.Slots, IconSlot size apart): Image.FaceIconSlotDraw fills it from an IconRequest
+# and the component's update (0x1059800) applies it once its texture is ready: the mesh the picture shows on, the
+# texture node it is drawn into (0 = a free slot), a second mesh shown with it, Applied (set once applied) and
+# ShowOnApply (the update shows the meshes when it applies the picture).
+[struct.IconSlot]
+size = 0x80
+[struct.IconSlot.fields]
+Applied = { at = 0x59, type = "u8" }
+Id = { at = 0x28, type = "u32" }
+Key = { at = 0x30, type = "u32" }
+Mesh = { at = 0x20, type = "u32" }
+Mode = { at = 0x5B, type = "u8" }
+Node = { at = 0x24, type = "u32" }
+SecondMesh = { at = 0x44, type = "u32" }
+ShowOnApply = { at = 0x5A, type = "u8" }
+
+# A menu object's CMenuIconSwapComponent (MenuComponent.Name = crc32 of that class name): its picture slots from Slots.
+[struct.IconSwapComponent]
+[struct.IconSwapComponent.fields]
+Slots = { at = 0x70, type = "u8" }
+
+# One entry of a menu object's component list (MenuObject.Components, read by 0xAEA70): the next entry and the crc32 of
+# the component's class name.
+[struct.MenuComponent]
+[struct.MenuComponent.fields]
+Name = { at = 0x20, type = "u32" }
+Next = { at = 0x10, type = "ptr" }
+
+# A character's CHARA_MODEL_INFO runtime record (Image.FaceIconModelBelowRbp): its own clothes model crc (col 5) and
+# ForceKit (col 33, 1 = the own clothes over any kit).
+[struct.CharaModelInfo]
+[struct.CharaModelInfo.fields]
+Clothes = { at = 0x74, type = "u32" }
+ForceKit = { at = 0xA0, type = "u8" }
+
+# The item list window Item.FilterSeriesRows builds the series filter rows of (its argument,
+# docs/framework/technique-filter.md): the row array of the tab shown, its capacity, and the tab's index.
+[struct.ItemFilterWindow]
+size = 0x19F58
+[struct.ItemFilterWindow.fields]
+RowCapacity = { at = 0x19F28, type = "u32" }
+RowCount = { at = 0x19F18, type = "u32" }
+Rows = { at = 0x19F20, type = "ptr" }
+Tab = { at = 0x19F48, type = "u32" }
+
+# A camera Camera.UpdateView updates (its argument, docs/framework/menu-scene.md): its name hash, its position, its
+# look-at point and its field of view (radians); the clip planes and ProjDirty (1 = rebuild the projection); the view
+# the engine built last (eye ViewEye*, a point along the view axis ViewAxis*, the world matrix's up ViewUp*); the world
+# and view versions (bit 0x10000 differing from the parent's version word at [ParentVersion] = stale: the engine rebuilds
+# the matrices from position and look-at).
+[struct.Camera]
+size = 0x330
+[struct.Camera.fields]
+ClipFar = { at = 0x2F0, type = "f32" }
+ClipNear = { at = 0x2EC, type = "f32" }
+Fov = { at = 0x2E4, type = "f32" }
+Name = { at = 0x70, type = "u32" }
+ParentVersion = { at = 0x90, type = "ptr" }
+PosX = { at = 0x30, type = "f32" }
+PosY = { at = 0x34, type = "f32" }
+PosZ = { at = 0x38, type = "f32" }
+ProjDirty = { at = 0x30C, type = "u8" }
+TargetX = { at = 0x2B0, type = "f32" }
+TargetY = { at = 0x2B4, type = "f32" }
+TargetZ = { at = 0x2B8, type = "f32" }
+ViewAxisX = { at = 0x2A0, type = "f32" }
+ViewAxisY = { at = 0x2A4, type = "f32" }
+ViewAxisZ = { at = 0x2A8, type = "f32" }
+ViewEyeX = { at = 0x290, type = "f32" }
+ViewEyeY = { at = 0x294, type = "f32" }
+ViewEyeZ = { at = 0x298, type = "f32" }
+ViewUpX = { at = 0x2C0, type = "f32" }
+ViewUpY = { at = 0x2C4, type = "f32" }
+ViewUpZ = { at = 0x2C8, type = "f32" }
+ViewVersion = { at = 0x308, type = "u32" }
+WorldVersion = { at = 0x304, type = "u32" }
+
+# The request Menu.SynergyIconDraw takes (its second argument): the icon sheet (path crc), the synergy item, the team
+# set and team type, and whether the active overlay is drawn.
+[struct.SynergyIconRequest]
+[struct.SynergyIconRequest.fields]
+ActiveOverlay = { at = 0xA, type = "u8" }
+Item = { at = 0x4, type = "u32" }
+Sheet = { at = 0x0, type = "u32" }
+TeamSet = { at = 0x8, type = "u8" }
+TeamType = { at = 0x9, type = "u8" }
+
+# One layer of the bright-fade object (Render.BrightFadeLayer(object, layer, start, target): object + layer * size): the
+# start and target colours of its fade, four f32 each (red, green, blue, alpha).
+[struct.BrightFadeLayer]
+size = 0x3C
+[struct.BrightFadeLayer.fields]
+StartAlpha = { at = 0xC, type = "f32" }
+StartBlue = { at = 0x8, type = "f32" }
+StartGreen = { at = 0x4, type = "f32" }
+StartRed = { at = 0x0, type = "f32" }
+TargetAlpha = { at = 0x1C, type = "f32" }
+TargetBlue = { at = 0x18, type = "f32" }
+TargetGreen = { at = 0x14, type = "f32" }
+TargetRed = { at = 0x10, type = "f32" }
+
+# A point in the match's world: three f32 (x, height, z).
+[struct.Vec3]
+size = 0xC
+[struct.Vec3.fields]
+X = { at = 0x0, type = "f32" }
+Y = { at = 0x4, type = "f32" }
+Z = { at = 0x8, type = "f32" }
+
+# A point on the pitch without height: two f32 (x, z).
+[struct.PitchPoint]
+size = 0x8
+[struct.PitchPoint.fields]
+X = { at = 0x0, type = "f32" }
+Z = { at = 0x4, type = "f32" }
+
+# A colour of f32 channels as the fade functions take it (Render.BrightFadeLayer's start / target, Render.BrightFadeColor).
+[struct.FloatColour]
+size = 0x10
+[struct.FloatColour.fields]
+Alpha = { at = 0xC, type = "f32" }
+Blue = { at = 0x8, type = "f32" }
+Green = { at = 0x4, type = "f32" }
+Red = { at = 0x0, type = "f32" }
+
+# The argument the game passes to a passive condition callback (docs/framework/archetype.md: ArchIsTeamBuild,
+# ArchRankAtLeast): its first parameter ([struct.PassiveParam]) and the character the condition is tested on.
+[struct.PassiveCallbackArgs]
+[struct.PassiveCallbackArgs.fields]
+Handle = { at = 0x8, type = "u32" }
+Param = { at = 0x0, type = "ptr" }
+
+# A parameter of a passive condition or effect: its value (an integer, a float or a crc) and its kind (1 integer,
+# 3 float).
+[struct.PassiveParam]
+[struct.PassiveParam.fields]
+Kind = { at = 0x4, type = "u8" }
+Value = { at = 0x0, type = "u32" }
+
+# The status options Chara.GetParamStatus takes (its fourth argument): the multiplier of each stat (Chara.Stats f32), the
+# rarity the stats are computed at (docs/framework/effective-rarity.md) and the character's handle.
+[struct.StatusOptions]
+[struct.StatusOptions.fields]
+Handle = { at = 0x24, type = "u32" }
+Mult = { at = 0x0, type = "f32" }
+Rarity = { at = 0x20, type = "u32" }
+
+# An item collection (the inventory lists, the move list view's held items; filled by Item.TeamItemListFill, sorted by
+# 0xD9AE30): its record count, its row pointer array (in the sorted order; at most Item.CollectionCapacity) and its
+# records ([struct.ItemCollectionRecord]).
+[struct.ItemCollection]
+[struct.ItemCollection.fields]
+Count = { at = 0x8, type = "u32" }
+Rows = { at = 0x10, type = "ptr" }
+Records = { at = 0x44DC, type = "u32" }
+
+# A record of an item collection: the item it lists.
+[struct.ItemCollectionRecord]
+size = 0x28
+[struct.ItemCollectionRecord.fields]
+Item = { at = 0x8, type = "u32" }
+# two u32 bag handles (+0 and +4; the script's UpdateListItem and its item commands, 0x100CCAE): a held copy has its bag
+# handle there, a record with no copy has its item in both
+Handles = { at = 0x0, type = "u32" }
+
+# An item's record (Item.RecordOf / Item.SkillItemRecordOf of the item table at [g_gameRoot] + Game.RootItemTable): its
+# kind (the move kinds 0x1E shoot, 0x28 dribble, 0x32 block, 0x3C catch, 0x50, 0x8C; Item.KindAura), its sub kind and
+# the skill it links (an aura item's aura).
+[struct.ItemRecord]
+[struct.ItemRecord.fields]
+Kind = { at = 0x3C, type = "u16" }
+SubKind = { at = 0x3E, type = "u16" }
+Linked = { at = 0x50, type = "u32" }
+
+# The skill kind table ([[g_gameRoot] + Game.RootSkillKindTable]): a sorted table of [struct.SkillKindRow] (nie.exe 0x250D00).
+[struct.SkillKindTable]
+[struct.SkillKindTable.fields]
+Rows = { at = 0x48, type = "ptr" }
+Count = { at = 0x50, type = "i32" }
+
+[struct.SkillKindRow]
+size = 0x38
+[struct.SkillKindRow.fields]
+Id = { at = 0x0, type = "u32" }
+Kind = { at = 0x34, type = "u8" }
+
+# The aura table ([[g_gameRoot] + Game.RootAuraTable]): the Mix-Max rows ([struct.AuraTableRow]) and their count.
+[struct.AuraTable]
+[struct.AuraTable.fields]
+Rows = { at = 0x48, type = "ptr" }
+Count = { at = 0x50, type = "u16" }
+
+[struct.AuraTableRow]
+size = 0x50
+[struct.AuraTableRow.fields]
+Aura = { at = 0x10, type = "u32" }
+AuraType = { at = 0x42, type = "i8" }
+
 # An inventory record (Board.InvRecord(items, inventory handle)): the item, its stock and the copies equipped.
 [struct.InventoryRecord]
 [struct.InventoryRecord.fields]
@@ -792,8 +1094,6 @@ TimeScale = { at = 0x734, type = "f32" }
 [struct.Renderer.fields]
 # the game's ID3D11Device: 0x49C720 makes it with D3D11CreateDevice (Render.CreateDeviceCall) only while it is null
 Device = { at = 0x200, type = "ptr" }
-# the immediate ID3D11DeviceContext (the command lists run on it)
-ImmediateContext = { at = 0x208, type = "ptr" }
 # set by Render.Present after a swap-chain resize, cleared by the next Present: Render.GraphicsApply resizes the surfaces while it is set
 SurfacesResized = { at = 0x734, type = "u8" }
 
@@ -1007,9 +1307,18 @@ Controller = { at = 0x0, type = "ptr" }
 Name = { at = 0x8, type = "u32" }
 
 # An input controller of the menu controller: Enabled = its input switch (the selected one's is the global switch).
+# Also one entry of the controller table Input.ControllerSets (v7.2.1 0x4C8EC0): its name crc, Heard (not blocked by a
+# higher one this frame), Exclusive (consumes its buttons), its priority, its action set and its override set.
 [struct.InputController]
+size = 0x60
 [struct.InputController.fields]
+Actions = { at = 0x50, type = "ptr" }
 Enabled = { at = 0x29, type = "u8" }
+Exclusive = { at = 0x2A, type = "u8" }
+Heard = { at = 0x28, type = "u8" }
+Name = { at = 0x0, type = "u32" }
+Override = { at = 0x58, type = "ptr" }
+Priority = { at = 0x2C, type = "i32" }
 
 # A match player's control (the second argument of Stamina.AuraRelease): Actor = the soccer actor it drives.
 [struct.CharaControl]
@@ -1026,6 +1335,8 @@ Actor = { at = 0x78, type = "ptr" }
 size = 0x220
 [struct.MenuObject.fields]
 Active = { at = 0x17C, type = "u8" }
+# the head of its component list (MenuComponent entries)
+Components = { at = 0xE8, type = "ptr" }
 Layers = { at = 0x30, type = "ptr" }
 LayerHead = { at = 0x38, type = "u16" }
 LayerNodes = { at = 0x44, type = "u32" }
@@ -1126,10 +1437,34 @@ Victim = { at = 0x8, type = "u32" }
 # foul rate), 6 = a power charge or power block (focusFoulBaseRatePowerAction), 3 / 4 = the plain and line duel
 # (focusFoulBaseRate), 0 / 9 = no foul rate.
 [struct.DuelManager]
-size = 0xB09
+size = 0xD08
 [struct.DuelManager.fields]
+# the duel's two sides' chosen commands: two DuelChoiceSlot records from here, side 0 first (the focus result reads
+# them, Rust battle::focus::SLOTS)
+Choices = { at = 0xC44, type = "u32" }
 ContactKind = { at = 0x1F8, type = "u8" }
+# the attacking side (0 / 1)
+OffenseSide = { at = 0x906, type = "u8" }
 ResultKind = { at = 0xB08, type = "u8" }
+
+# One side's chosen duel command (DuelManager.Choices, one per side): its player's handle, the move record (the move
+# id first) and the power action flag (a power charge or block).
+[struct.DuelChoiceSlot]
+size = 0x30
+[struct.DuelChoiceSlot.fields]
+Chara = { at = 0x0, type = "u32" }
+Move = { at = 0x4, type = "u32" }
+PowerAction = { at = 0x1E, type = "u8" }
+
+# A skill clash's result block (Duel.SkillClashResult, on its stack at rbp - 0x30): the winner side, the winner's and
+# the loser's power, the result kind (5 a move, 6 a power action).
+[struct.ClashResult]
+size = 0x70
+[struct.ClashResult.fields]
+Kind = { at = 0x68, type = "u8" }
+LoserPower = { at = 0x48, type = "i32" }
+WinnerPower = { at = 0x28, type = "i32" }
+WinnerSide = { at = 0x0, type = "u8" }
 
 # Character records the game's pool holds: the capacity leaf of `CGDDCharaCollectionBase<CGDDHumanChara,6000>` (vtable +0x30).
 [[field]]
@@ -1177,6 +1512,15 @@ Count1 = { at = 0x48, type = "i32" }
 Cost2 = { at = 0x4C, type = "u32" }
 Count2 = { at = 0x50, type = "i32" }
 
+# The row argument of the shop list item fill (Shop.RowFill 0x119893A, 3rd argument, built on the stack of the list's
+# UpdateItem 0x1198790): the row, the stock the row shows (RowStock 0x1199E50: ShopRow.Stock - bought, 0 at least) and
+# whether the row has a purchase limit (ShopRow.Stock != 0).
+[struct.ShopRowFill]
+[struct.ShopRowFill.fields]
+Row = { at = 0x0, type = "ptr" }
+Stock = { at = 0x10, type = "u8" }
+Limited = { at = 0x12, type = "u8" }
+
 # A shop record of the shop data (Shop.Find): its token group id (the cost cell 0x1199F50 reads +0x60).
 [struct.ShopRecord]
 size = 0x80
@@ -1189,3 +1533,176 @@ size = 0x28
 [struct.ShopTokenGroup.fields]
 Tokens = { at = 0x8, type = "ptr" }
 Count = { at = 0x10, type = "i32" }
+
+# The event manager (Event.Manager): the index of the slot playing now; its EventSlot records follow it from its own
+# address.
+[struct.EventManager]
+size = 0x9158
+[struct.EventManager.fields]
+Current = { at = 0x9154, type = "u32" }
+
+# One event slot: State 1 loading ... 8 playing, 10 finished; its Timeline; the cut table Event.Seek needs (Cuts,
+# CutCount); SkipTo and FreeSeek; its name row (EventNameRow).
+[struct.EventSlot]
+size = 0x7E0
+[struct.EventSlot.fields]
+CutCount = { at = 0x5B8, type = "u32" }
+Cuts = { at = 0x5B0, type = "ptr" }
+FreeSeek = { at = 0x7C0, type = "u8" }
+NameRow = { at = 0x500, type = "ptr" }
+SkipTo = { at = 0x7BC, type = "f32" }
+State = { at = 0x508, type = "u8" }
+Timeline = { at = 0x4E8, type = "ptr" }
+
+# The event_env_config row of an event: its id (crc32 of the name) and its name.
+[struct.EventNameRow]
+size = 0x10
+[struct.EventNameRow.fields]
+Id = { at = 0x0, type = "u32" }
+Name = { at = 0x8, type = "ptr" }
+
+# An event timeline: its commands, the next one to run, its clock (s) and its state (1 loaded, 2 playing, 4 ended).
+[struct.EventTimeline]
+size = 0x4C
+[struct.EventTimeline.fields]
+Clock = { at = 0x40, type = "f32" }
+CommandCount = { at = 0x10, type = "u32" }
+NextCommand = { at = 0x3C, type = "u32" }
+State = { at = 0x4B, type = "u8" }
+
+# The camera manager (Camera.Manager): an array of CameraSlot (slot 0 the camera drawn now) and their count.
+[struct.CameraManager]
+size = 0x12
+[struct.CameraManager.fields]
+Count = { at = 0x10, type = "u16" }
+List = { at = 0x0, type = "ptr" }
+
+[struct.CameraSlot]
+size = 0x8
+[struct.CameraSlot.fields]
+Camera = { at = 0x0, type = "ptr" }
+
+# The input controller table (Input.ControllerSets): its InputController entries, a list of MenuInputLink entries at
+# Entries + Links walked from First while below Count, highest priority first (v7.2.1 0x4C8530).
+[struct.InputControllerTable]
+size = 0x28
+[struct.InputControllerTable.fields]
+Count = { at = 0x24, type = "u16" }
+Entries = { at = 0x8, type = "ptr" }
+First = { at = 0x10, type = "u16" }
+Links = { at = 0x1C, type = "u32" }
+
+# A controller's action set (InputController.Actions): its bindings record.
+[struct.InputActionSet]
+size = 0x28
+[struct.InputActionSet.fields]
+Bindings = { at = 0x20, type = "ptr" }
+
+# A bindings record: the block mask a heard controller lays over the ones below it.
+[struct.InputBindings]
+size = 0x18
+[struct.InputBindings.fields]
+Block = { at = 0x8, type = "u64" }
+
+# A controller's override set (InputController.Override, a key assignment profile): its block mask, used while Enabled.
+[struct.InputOverride]
+size = 0x30
+[struct.InputOverride.fields]
+Block = { at = 0x18, type = "u64" }
+Enabled = { at = 0x2D, type = "u8" }
+
+# CMouseScrollBaseMenu (the base of the route map menu): the free cursor moves by direction x dt x CursorSpeed x 50.
+[struct.RouteMapMenu]
+size = 0x298
+[struct.RouteMapMenu.fields]
+CursorSpeed = { at = 0x290, type = "f32" }
+
+# One line of the item filter list (ItemFilterWindow.Rows): a left and a right checkbox (value 0xFFFFFFFF = none),
+# each with its option and layer.
+[struct.ItemFilterRow]
+size = 0x1C
+[struct.ItemFilterRow.fields]
+Kind = { at = 0x0, type = "u8" }
+Layer = { at = 0x14, type = "u32" }
+LayerRight = { at = 0x18, type = "u32" }
+Option = { at = 0x8, type = "u32" }
+OptionRight = { at = 0x10, type = "u32" }
+Value = { at = 0x4, type = "u32" }
+ValueRight = { at = 0xC, type = "u32" }
+
+# A scene object create's request (Scene.ObjectCreate arg 3): its name, object class, model kind and, per kind, the
+# model id (Model) or name (ModelName, the same word as a pointer); the Unknown* words are logged by the create probe.
+[struct.SceneCreateRequest]
+size = 0x78
+[struct.SceneCreateRequest.fields]
+Class = { at = 0x10, type = "u32" }
+Flags48 = { at = 0x48, type = "u32" }
+Flags4C = { at = 0x4C, type = "u32" }
+Kind = { at = 0x40, type = "u32" }
+Model = { at = 0x58, type = "u32" }
+ModelName = { at = 0x58, type = "ptr" }
+Name = { at = 0x0, type = "ptr" }
+Unknown2C = { at = 0x2C, type = "u32" }
+Unknown44 = { at = 0x44, type = "u32" }
+Unknown6C = { at = 0x6C, type = "u32" }
+
+# The field's visual state (Field.VisualState): SmallMatch = the small-match look.
+[struct.FieldVisualState]
+size = 0x580
+[struct.FieldVisualState.fields]
+SmallMatch = { at = 0x579, type = "u8" }
+
+# The rpg MoveMainState: Entered = 1 once its first frame set the field up.
+[struct.MoveMainState]
+size = 0x10
+[struct.MoveMainState.fields]
+Entered = { at = 0x9, type = "u8" }
+
+# The rpg TitleMenuState: its title scene's slot in the scene manager (0xFF = none) and its step (3 = waits for that
+# scene to end).
+[struct.TitleMenuState]
+size = 0x11
+[struct.TitleMenuState.fields]
+SceneSlot = { at = 0xC, type = "u8" }
+Step = { at = 0x10, type = "u8" }
+
+# The rpg state machine an Update gets: the next state an Update returning true goes to.
+[struct.RpgMachine]
+size = 0x16
+[struct.RpgMachine.fields]
+NextState = { at = 0x15, type = "u8" }
+
+# The game's Lua 5.2 thread (lua_State): its global state (lua_close 0x5EA8C0 reads it: `mov rcx, [rcx+18h]`).
+[struct.LuaState]
+[struct.LuaState.fields]
+Global = { at = 0x18, type = "ptr" }
+
+# The game's Lua 5.2 global state (one per Lua VM): the VM's bytes are TotalBytes + GcDebt (lua_gc 0x5E8120, its
+# count: `mov rdi, [rbx+18h]; add rdi, [rbx+10h]; shr rdi, 0Ah`); MainThread is what lua_close closes (`[g+108h]`).
+# GcState / GcKind are the collector's gcstate (0 propagate .. 5 pause) and gckind (2 generational), read by
+# luaC_step 0x5F1660 (`cmp byte [rbx+56h], 2`) and runtilstate 0x5F13F0.
+[struct.LuaGlobal]
+[struct.LuaGlobal.fields]
+TotalBytes = { at = 0x10, type = "i64" }
+GcDebt = { at = 0x18, type = "i64" }
+GcState = { at = 0x55, type = "u8" }
+GcKind = { at = 0x56, type = "u8" }
+MainThread = { at = 0x108, type = "ptr" }
+
+# The engine's pool table (Memory.Pools): an array of allocator pointers, one per pool index (a child pool shares its
+# parent's pointer; index 44 Reserve stays null).
+[struct.MemoryPools]
+[struct.MemoryPools.fields]
+Slots = { at = 0x0, type = "ptr" }
+Count = { at = 0x8, type = "u32" }
+
+# One managed-heap pool (vtable Memory.ManagedHeapVtable; constructor 0x2F0760, alloc 0x2F0600 -> 0x4D55B0, one
+# _aligned_malloc per block). Its counters only: the pool's config size is a budget, nothing is reserved up front.
+[struct.ManagedHeapPool]
+[struct.ManagedHeapPool.fields]
+# char[64], NUL-ended: the config row's name (init 0xFE95C0 copies it)
+Name = { at = 0x14, type = "u8" }
+UsedBytes = { at = 0x54, type = "u32" }
+Blocks = { at = 0x58, type = "u32" }
+PeakBytes = { at = 0x5C, type = "u32" }
+PeakBlocks = { at = 0x60, type = "u32" }

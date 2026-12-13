@@ -1,3 +1,5 @@
+-- BasicQOL's scripts of the kit and emblem pickers (docs/mods/basicqol.md).
+-- Kit picker data: builds the away twins from the uniform tables (about 1,900 rows) at load.
 -- Kit picker data (docs/mods/basicqol.md, B3): the away twin of each kit, the series tabs of the kit and emblem
 -- pickers, and the save adjust that takes the updates' away kit items out of a save (the away look stays in the picker).
 BasicQOL = BasicQOL or {}
@@ -152,6 +154,20 @@ function BasicQOL.KitAwayTwin(uniform)
     return 0
   end
   return twin_map()[u32(uniform)] or 0
+end
+
+--- CMND_BASICQOL_KIT_CREST (uniform): the emblem key of the crest of the team that wears the kit, else of the team
+--- that wears its home or away twin (VRFW.catalogue.uniform_crest); "" when no team wears either.
+function BasicQOL.KitCrest(uniform)
+  if type(uniform) ~= "number" then
+    return ""
+  end
+  uniform = u32(uniform)
+  local crest = Catalogue.uniform_crest(uniform)
+  if crest == 0 then
+    crest = Catalogue.uniform_crest(twin_map()[uniform] or 0)
+  end
+  return crest ~= 0 and Catalogue.emblem_key(crest) or ""
 end
 
 -- The series of the game with at least one item of `items` (item id -> anything), in the series table's order.

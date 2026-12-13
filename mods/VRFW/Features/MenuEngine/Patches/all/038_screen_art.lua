@@ -62,4 +62,27 @@ if VRFW.screen_art == nil then
   function A.plain(shape)
     return CRC32(A.PLAIN), CRC32("vrfw_plain_" .. shape)
   end
+
+  -- the nine round box pieces of the plain atlas, in drawing order: shape, column, row (0 = the start corner, 1 = the
+  -- stretched middle, 2 = the end corner)
+  local ROUND_PIECES = {{"round_tl", 0, 0}, {"round_t", 1, 0}, {"round_tr", 2, 0}, {"round_l", 0, 1}, {"round_c", 1, 1},
+    {"round_r", 2, 1}, {"round_bl", 0, 2}, {"round_b", 1, 2}, {"round_br", 2, 2}}
+  --- Advanced: Number of quads A.round_box answers (a screen's pool holds this many per box).
+  A.ROUND_BOX_QUADS = #ROUND_PIECES
+
+  --- VRFW.screen_art.round_box(x, y, w, h, r, draw): a box w x h with its top-left corner at (x, y) and corners of
+  --- radius r px, as nine pieces laid side by side (no overlap, so a translucent box shows no seams): draw(piece, i) is
+  --- called for each, piece = { shape, corner, cx, cy, w, h } (its quad's centre and size; `shape` the plain atlas's
+  --- sprite word, `round_tl` …, for A.plain; `corner` true on the four rounded ones, the others are plain rectangles a
+  --- screen may draw with its own flat sprite). r is kept to half the shorter side. Call: where the screen draws.
+  function A.round_box(x, y, w, h, r, draw)
+    r = math.max(0, math.min(r, w / 2, h / 2))
+    local xs, ws = {x, x + r, x + w - r}, {r, w - 2 * r, r}
+    local ys, hs = {y, y + r, y + h - r}, {r, h - 2 * r, r}
+    for i, piece in ipairs(ROUND_PIECES) do
+      local col, row = piece[2] + 1, piece[3] + 1
+      draw({shape = piece[1], corner = col ~= 2 and row ~= 2, cx = xs[col] + ws[col] / 2, cy = ys[row] + hs[row] / 2,
+        w = ws[col], h = hs[row]}, i)
+    end
+  end
 end

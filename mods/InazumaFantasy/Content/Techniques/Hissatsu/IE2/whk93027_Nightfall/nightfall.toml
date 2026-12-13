@@ -1,31 +1,38 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Nightfall: a forest catch built on whk00270 with its own event ev63_93027 (Content/Techniques/Hissatsu/IE2/whk93027_Nightfall/Event/ev63_93027, effect object
 # Content/Techniques/Hissatsu/IE2/whk93027_Nightfall/Models/ev63930270). Built assets: `_frozen_assets.tsv` beside the files (family `release_assets`).
 
 [[add]]
-id = "nightfall"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-key = "whk93027"
-base = "whk00270"
-event = "ev63_93027_1"
+id = "Nightfall"
+base = "VR.Technique.Aurora_Curtain"
+growth_type = "plus_x"
 element = "forest"
-color = 3
-name.es = "El anochecer"
-name.en = "Nightfall"
-name.fr = "La Tombée de la nuit"
-name.de = "Abenddämmerung"
-name.it = "Il crepuscolo"
-name.pt = "O anoitecer"
-name.ja = "ナイトフォール"
-name.zh_hans = "夜幕降临"
-name.zh_hant = "夜幕降臨"
-description.es = "La noche cae sobre la portería\ny el balón se pierde en la oscuridad."
-description.en = "Night falls over the goal\nand the ball is lost in the dark."
-description.fr = "La nuit tombe sur le but\net le ballon se perd dans l'obscurité."
-description.de = "Die Nacht senkt sich über das Tor\nund der Ball verliert sich im Dunkel."
-description.it = "La notte cala sulla porta\ne la palla si perde nell'oscurità."
-description.pt = "A noite cai sobre o gol\ne a bola perde-se na escuridão."
-description.ja = "ゴールに夜が訪れ\nボールは闇に消える！"
-description.zh_hans = "夜幕笼罩球门，\n足球消失在黑暗中。"
-description.zh_hant = "夜幕籠罩球門，\n足球消失在黑暗中。"
+name = {
+  en = "Nightfall",
+  es = "El anochecer",
+  fr = "La Tombée de la nuit",
+  de = "Abenddämmerung",
+  it = "Il crepuscolo",
+  pt = "O anoitecer",
+  ja = "ナイトフォール",
+  zh_hans = "夜幕降临",
+  zh_hant = "夜幕降臨",
+}
+description = {
+  en = "Night falls over the goal\nand the ball is lost in the dark.",
+  es = "La noche cae sobre la portería\ny el balón se pierde en la oscuridad.",
+  fr = "La nuit tombe sur le but\net le ballon se perd dans l'obscurité.",
+  de = "Die Nacht senkt sich über das Tor\nund der Ball verliert sich im Dunkel.",
+  it = "La notte cala sulla porta\ne la palla si perde nell'oscurità.",
+  pt = "A noite cai sobre o gol\ne a bola perde-se na escuridão.",
+  ja = "ゴールに夜が訪れ\nボールは闇に消える！",
+  zh_hans = "夜幕笼罩球门，\n足球消失在黑暗中。",
+  zh_hant = "夜幕籠罩球門，\n足球消失在黑暗中。",
+}
+
+# Nightfall: its event ev63_93027_1 (made from ev63_00270_1, same cuts) loads no banner; it shows its own
+# (nightfall, Telops/nightfall.toml) when ev63_00270_1 shows its.
+[[add.event_banner]]
+event = "ev63_93027_1"
+telop = "nightfall"
+from = "ev63_00270_1"

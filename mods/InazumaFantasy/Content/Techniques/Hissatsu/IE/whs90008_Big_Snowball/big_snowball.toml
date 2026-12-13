@@ -1,37 +1,36 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Big Snowball: a wind shot by LegendaryAd built on Dirt Ball (whs00360) with its own event ev60_90008
 # (Content/Techniques/Hissatsu/IE/whs90008_Big_Snowball/Event/ev60_90008, model
 # Content/Techniques/Hissatsu/IE/whs90008_Big_Snowball/Models/ev60900080) and its banner in Telops/.
 # Its key is fixed: saves keep it. Built assets: `_frozen_assets.tsv` beside the files (family `release_assets`).
 
 [[add]]
-id = "big_snowball"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-key = "whs90008"
-base = "whs00360"
-event = "ev60_90008"
+id = "Big_Snowball"
+base = "VR.Technique.Dirt_Ball"
+growth_type = "infinity_a"
 element = "wind"
-power_min = 60
-power_max = 360
+power = { min = 60, max = 360 }
 tp = 60
-effect_flags = 0
-color = 1
-name.es = "Bola de nieve"
-name.en = "Big Snowball"
-name.fr = "Grosse boule de neige"
-name.de = "Riesenschneeball"
-name.it = "Palla di neve gigante"
-name.pt = "Grande bola de neve"
-name.ja = "ビッグスノーボール"
-name.zh_hans = "巨型雪球"
-name.zh_hant = "巨型雪球"
-description.es = "Envuelve el balón en una enorme\nbola de nieve y la dispara."
-description.en = "Wraps the ball in a huge\nsnowball and fires it."
-description.fr = "Enveloppe le ballon dans une énorme\nboule de neige et la tire."
-description.de = "Hüllt den Ball in einen riesigen\nSchneeball und schießt ihn ab."
-description.it = "Avvolge la palla in un'enorme\npalla di neve e la tira."
-description.pt = "Envolve a bola numa enorme\nbola de neve e a dispara."
-description.ja = "ボールを巨大な雪玉で包み\n撃ち出す！"
-description.zh_hans = "把足球裹进巨大雪球，\n一脚射出。"
-description.zh_hant = "把足球裹進巨大雪球，\n一腳射出。"
+shoot_chain = false
+name = {
+  en = "Big Snowball",
+  es = "Bola de nieve",
+  fr = "Grosse boule de neige",
+  de = "Riesenschneeball",
+  it = "Palla di neve gigante",
+  pt = "Grande bola de neve",
+  ja = "ビッグスノーボール",
+  zh_hans = "巨型雪球",
+  zh_hant = "巨型雪球",
+}
+description = {
+  en = "Wraps the ball in a huge\nsnowball and fires it.",
+  es = "Envuelve el balón en una enorme\nbola de nieve y la dispara.",
+  fr = "Enveloppe le ballon dans une énorme\nboule de neige et la tire.",
+  de = "Hüllt den Ball in einen riesigen\nSchneeball und schießt ihn ab.",
+  it = "Avvolge la palla in un'enorme\npalla di neve e la tira.",
+  pt = "Envolve a bola numa enorme\nbola de neve e a dispara.",
+  ja = "ボールを巨大な雪玉で包み\n撃ち出す！",
+  zh_hans = "把足球裹进巨大雪球，\n一脚射出。",
+  zh_hant = "把足球裹進巨大雪球，\n一腳射出。",
+}

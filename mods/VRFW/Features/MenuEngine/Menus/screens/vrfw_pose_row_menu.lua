@@ -193,7 +193,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     if ok then return r end
     return nil
   end
+  -- A key's level: through VRFW.input_news.down, so a pointer move alone (no key news) asks the game no key again.
   local function In(cmd, ctrl)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or CTRL) == true
+    end
     local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
     return ok and r == true
   end
@@ -922,14 +927,6 @@ function MV.offer(rules)
     end
   end
   return nil
-end
-
--- Asks that menu to open the retail view, which runs its own visual check mode.
-MV.CROSS_CALL = 830228314              -- (menu crc, global function name, ...) in that menu's VM
---- Calls the view function of `rules` in `menu` over a cross-menu call; answers that call's result.
-function MV.open_view(rules, menu)
-  local fn = type(rules) == "table" and rules.view_func or "EVT_FVD_Open"
-  return VRFW.host.command(MV.CROSS_CALL, menu, fn)
 end
 
 --- Moves the view camera to the retail offset; answers has, x, y, z of the camera before the move.
@@ -2934,7 +2931,7 @@ end
 function OnSetupLayer(a1, a2)
   Kit.forget()                  -- a layer that (re)opens has none of the commands sent so far
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961, 253801632, 3969848060, 1144161661, 3293713115, 253801632, 1152304044, 305955024, 3007971317)
+    VRFW.top_header.setup(a1)
     if DECL ~= nil then
       UpdateTitle()
     end

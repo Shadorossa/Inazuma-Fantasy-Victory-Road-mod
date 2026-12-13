@@ -2,7 +2,6 @@ type = "VRFW.Animation"
 # Switched off (owner 2026-12-05): read only while the hidden row supertactics_3ds (options.toml) is on, default 0.
 # The embedded declarations below (effects, effect files, opening sound, event_start table edit) take this gate too.
 if_option = "supertactics_3ds"
-schema = 2
 owner = "match"
 
 # every built 3DS supertactic's event (the clips in tactics_3ds/ are frozen built data,
@@ -367,7 +366,6 @@ contacts = [
 
 [[VRFW.AnimationPose.embed]]
 type = "VRFW.Effect"
-schema = 1
 
 # every built 3DS supertactic's effect meshes as a G4 object: the objects in ev65/ are frozen built data
 # (`_frozen_assets.tsv` beside the files (family `supertactics_3ds`)), served to the game's effect/event/ev65 folder below
@@ -705,7 +703,6 @@ game_path = "effect/event/ev65"
 
 [[VRFW.AnimationPose.embed]]
 type = "VRFW.Sound"
-schema = 2
 # The 3DS tactics replace the first shot of ev65_20060: its sounds up to frame 66; the sound starting at frame 67 opens the next shot.
 
 [[VRFW.AnimationPose.embed.add]]
@@ -717,7 +714,6 @@ segments = [[0, 66]]
 
 [[VRFW.AnimationPose.embed]]
 type = "VRFW.Game.TableEdit"
-schema = 1
 game_path = "common/gamedata/skill/special_tactics_config"
 list = "SPECIAL_TACTICS_INFO"
 

@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_cpu_list_menu"
@@ -12,8 +11,8 @@ count = 12
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_cpu_list_menu"
 add_commands = [
-    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = 0x3D05AF17 },   # vrfw_fm_section_page_prev
-    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = 0x85C8377E },   # vrfw_fm_section_page_next
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "vrfw_fm_section_page_prev" },
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "vrfw_fm_section_page_next" },
 ]
 
 [[VRFW.MenuPatch]]

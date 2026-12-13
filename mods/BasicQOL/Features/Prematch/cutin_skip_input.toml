@@ -1,7 +1,7 @@
 type = "VRFW.Menu.Input"
-schema = 1
 
-# A / Enter in a match event (graft basicqol_cutin_skip): the confirm key in the three event controllers.
+# A / Enter in a match cut-in (graft basicqol_cutin_skip): the confirm key in the three event controllers and the two
+# menu controls.
 
 [[VRFW.Menu.InputCommand]]
 ctrl = "EVENT_CTRL_VISUAL"
@@ -30,5 +30,29 @@ pad = [0, 27]
 
 [[VRFW.Menu.InputCommand]]
 ctrl = "EVENT_CTRL_RPG_FUNC"
+id = "CMD_BASICQOL_CUTIN_SKIP"
+keyboard = [0, 39]
+
+# A match cut-in turns no event controller on: the menu controls are the ones on and heard then (the press check's
+# lines of 2026-12-10: «event controllers off», MENU_CTRL_WITH_ANALOG_MOVE_FOCUS on and heard), so the key is bound on
+# both menu controls too.
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL"
+id = "CMD_BASICQOL_CUTIN_SKIP"
+pad = [0, 27]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL"
+id = "CMD_BASICQOL_CUTIN_SKIP"
+keyboard = [0, 39]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"
+id = "CMD_BASICQOL_CUTIN_SKIP"
+pad = [0, 27]
+
+[[VRFW.Menu.InputCommand]]
+ctrl = "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"
 id = "CMD_BASICQOL_CUTIN_SKIP"
 keyboard = [0, 39]

@@ -1,3 +1,4 @@
+-- vrfw: order = 600
 -- Number fits: every active mod's content/number_fit/*.toml (`VRFW.Menu.NumberFit` (schema 1)).
 
 NumberFit = NumberFit or {}

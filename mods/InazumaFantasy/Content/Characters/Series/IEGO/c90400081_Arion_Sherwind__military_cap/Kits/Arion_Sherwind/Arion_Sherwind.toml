@@ -1,0 +1,51 @@
+type = "VRFW.Kit"
+
+[[add]]
+id = "Arion_Sherwind"
+based_on = "VR.Kit.Raimon"
+
+[add.costume]
+mesh = "u90400080"
+
+[add.outfit]
+Name = "arion_sherwind_uniform"
+IconPng = ":Content/Characters/Series/IEGO/c90400081_Arion_Sherwind__military_cap/outfit_icons/outfit_icons/cos_if_arion_uniform.png"
+Who = ["VR.Character.Arion_Sherwind@GO1"]
+[add.outfit.Text.es]
+Name = "Uniforme militar de Arion"
+Description = "El uniforme militar de Arion Sherwind.\nSolo lo puede llevar Arion Sherwind.\nCreado por @Consistent10_ (X)"
+[add.outfit.Text.en]
+Name = "Arion's military uniform"
+Description = "Arion Sherwind's military uniform.\nOnly Arion Sherwind can wear it.\nMade by @Consistent10_ (X)"
+[add.outfit.Text.fr]
+Name = "Uniforme militaire d'Arion"
+Description = "L'uniforme militaire d'Arion Sherwind.\nSeul Arion Sherwind peut le porter.\nCréé par @Consistent10_ (X)"
+[add.outfit.Text.de]
+Name = "Arions Militäruniform"
+Description = "Die Militäruniform von Arion Sherwind.\nNur Arion Sherwind kann sie tragen.\nErstellt von @Consistent10_ (X)"
+[add.outfit.Text.it]
+Name = "Uniforme militare di Arion"
+Description = "La divisa militare di Arion Sherwind.\nSolo Arion Sherwind può indossarla.\nCreato da @Consistent10_ (X)"
+[add.outfit.Text.pt]
+Name = "Uniforme militar de Arion"
+Description = "O uniforme militar de Arion Sherwind.\nSó Arion Sherwind o pode usar.\nCriado por @Consistent10_ (X)"
+[add.outfit.Text.ja]
+Name = "[天馬/てんま]の[軍服/ぐんぷく]"
+Description = "[松風/まつかぜ][天馬/てんま]の[軍服/ぐんぷく]。\n[松風/まつかぜ][天馬/てんま]だけが着られる。\n制作：@Consistent10_ (X)"
+[add.outfit.Text.zh_hans]
+Name = "天马的军装"
+Description = "松风天马的军装。\n只有松风天马可以穿。\n制作：@Consistent10_ (X)"
+[add.outfit.Text.zh_hant]
+Name = "天馬的軍裝"
+Description = "松風天馬的軍裝。\n只有松風天馬可以穿。\n製作：@Consistent10_ (X)"
+
+# the uniform gives its wearer the look of uniform_transform.toml
+[[add.embed]]
+type = "VRFW.Item"
+
+[[add.embed.edit]]
+id = "InazumaFantasy.Item.Arion_Sherwind_Uniform"
+
+[add.embed.edit.equipment]
+transformation = "arion_military_cap"
+equip_limit = false  # the outfit's Who already lists only Arion

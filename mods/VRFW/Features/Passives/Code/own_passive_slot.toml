@@ -1,8 +1,7 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # The own passive slot (scripts\own_passive_slot.lua): the custom passive slot (board equip slot 9) of a card answers the
-# game passive of its character's own passive ([[VRFW.GamePassive]] block). The mode answers of archetype.toml
+# game passive of its character's own passive (its `game_passive`). The mode answers of archetype.toml
 # (`order = 100`) run outside these, so a signature-only mode keeps its own answer.
 
 # The custom passive slot reader.
@@ -21,7 +20,7 @@ write = "[args[1]]:u32"
 
 [[VRFW.Hook.answer]]
 table = "Passive.OwnSignature"
-key = ["[record(args[2]) + 4]:u32"]
+key = ["[record(args[2]) + CharaData.Card]"]
 write = "[args[1]]:u32"
 
 # The custom passive slot as the passive slot reader answers it (slot index 5).
@@ -39,7 +38,7 @@ write = "[args[1]]:u32"
 
 [[VRFW.Hook.answer]]
 table = "Passive.OwnSignature"
-key = ["[record(args[2]) + 4]:u32"]
+key = ["[record(args[2]) + CharaData.Card]"]
 when = { value = "mask(args[3], 0xFF)", equals = 5 }
 write = "[args[1]]:u32"
 
@@ -57,4 +56,4 @@ when = { state = "VRFW.passive.all_off", equals = 1 }
 
 [[VRFW.Hook.answer]]
 table = "Passive.OwnSignatureOpen"
-key = ["[record([args[1]]:u32) + 4]:u32"]
+key = ["[record([args[1]]:u32) + CharaData.Card]"]

@@ -12,21 +12,13 @@ side.PRESET = side.MOD .. ".side"
 side.PRIORITY = 0
 -- The option value that picks the side camera.
 side.SIDE = 1
--- The rows are written at once; the camera is rebuilt with them once the game's camera manager exists, tried every
--- `camera.retry_frames` frames, `camera.retry_limit` times (options.toml [config.camera]).
-side.pending = false
-side.tries = 0
-side.frames = 0
+-- The rows are written at once; the framework rebuilds the camera with them at once, or at the first match tick that
+-- finds the game's camera manager (docs/framework/camera.md).
 
 -- The logger is made at the first line, when the menu's log library is surely up.
 function side.log(...)
   side.logger = side.logger or VRFW.logger.new("BasicQOL camera:")
   side.logger(...)
-end
-
-function side.applied()
-  side.pending = false
-  side.log("side camera applied after", side.tries, "tries")
 end
 
 -- Gives the camera back to the game when this mod held it (an online match, or the row on Original).
@@ -37,7 +29,6 @@ function side.release(why)
 end
 
 function side.start()
-  side.pending = false
   if VRFW.online_play() then
     side.release("online")
     return
@@ -47,41 +38,8 @@ function side.start()
     return
   end
   local code, rebuilt = VRFW.host.command(2132094060, side.OWNER, side.PRESET, side.PRIORITY)
-  side.log("match start, Side: request", side.PRESET, "code", tostring(code))
-  if code ~= 0 then
-    return
-  end
-  side.tries = 0
-  side.frames = 0
-  side.retry_frames = VRFW.host.command(1517091621, side.MOD, "camera.retry_frames")
-  side.retry_limit = VRFW.host.command(1517091621, side.MOD, "camera.retry_limit")
-  if type(side.retry_frames) ~= "number" or type(side.retry_limit) ~= "number" then
-    side.log("options.toml [config.camera] retry_frames / retry_limit missing: the rows wait for the next camera build")
-    return
-  end
-  if rebuilt == true then
-    side.applied()
-  else
-    side.pending = true
-  end
-end
-
-function side.step()
-  if not side.pending then
-    return
-  end
-  side.frames = side.frames + 1
-  if side.frames < side.retry_frames then
-    return
-  end
-  side.frames = 0
-  side.tries = side.tries + 1
-  if VRFW.host.command(3766293743) == true then
-    side.applied()
-  elseif side.tries >= side.retry_limit then
-    side.pending = false
-    side.log("no soccer camera manager after", side.tries, "tries; the rows stay written for its next build")
-  end
+  side.log("match start, Side: request", side.PRESET, "code", tostring(code),
+    rebuilt == true and "(applied)" or "(applied by the framework once the camera manager exists)")
 end
 
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
@@ -121,7 +79,4 @@ local function WrapAfter(owner, name, after, on_error)
   return Wrap(owner, name, { after = after, on_error = on_error })
 end
 WrapAfter("BasicQOL.camera_side.start", "OnInit", side.start)
--- frame-calls: tries the camera apply only while a side request is pending, once every camera.retry_frames frames and
--- at most camera.retry_limit times; idle frames call nothing
-WrapAfter("BasicQOL.camera_side.step", "Step", side.step)
 -- ===== EVT basicqol_camera_side END =====

@@ -1,0 +1,86 @@
+# The page of a warrior spirit: its points, its effects, its tags, its armour and its menu animation.
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VRFW.Keshin"
+
+[add.field.points]
+label = {
+  en = "Points",
+  es = "Puntos",
+}
+help = {
+  en = "The full bar, what its technique costs and the power the cost of its armour comes from.",
+  es = "La barra llena, lo que cuesta su supertécnica y el poder del que sale el coste de su armadura.",
+}
+
+[add.field."points.max"]
+label = {
+  en = "Maximum points",
+  es = "Puntos máximos",
+}
+min = 1
+
+[add.field."points.technique_cost"]
+label = {
+  en = "Cost of its technique",
+  es = "Coste de su supertécnica",
+}
+min = 0
+
+[add.field."points.atk"]
+label = {
+  en = "Power",
+  es = "Poder",
+}
+min = 0
+
+[add.field.effects]
+label = {
+  en = "Effects",
+  es = "Efectos",
+}
+help = {
+  en = "What it does while it is out. The text and the icon of its skill are made from them.",
+  es = "Lo que hace mientras está activo. El texto y el icono de su habilidad salen solos.",
+}
+
+[add.field.icon]
+label = {
+  en = "Icon",
+  es = "Icono",
+}
+help = {
+  en = "The icon of its skill. Empty, the one of its first effect.",
+  es = "El icono de su habilidad. Vacío, el de su primer efecto.",
+}
+
+[add.field.tags]
+label = {
+  en = "Tags",
+  es = "Etiquetas",
+}
+help = {
+  en = "Other spirits may count how many are out with each tag.",
+  es = "Otros espíritus pueden contar cuántos hay activos con cada etiqueta.",
+}
+
+[add.field.armour]
+label = {
+  en = "Own armour",
+  es = "Armadura propia",
+}
+help = {
+  en = "The model folder of its clothes. The spirits of the game have theirs already.",
+  es = "La carpeta del modelo de su ropa. Los espíritus del juego ya tienen la suya.",
+}
+
+[add.field.menu_animation]
+label = {
+  en = "Menu animation",
+  es = "Animación de los menús",
+}
+help = {
+  en = "The spirit whose animation the menus show. Empty, its own.",
+  es = "El espíritu cuya animación se ve en los menús. Vacío, la suya.",
+}

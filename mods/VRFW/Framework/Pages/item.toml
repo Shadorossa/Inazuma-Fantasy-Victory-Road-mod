@@ -1,0 +1,236 @@
+# The page of an item: what every item has, then what only equipment, a kit or a key item has.
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VRFW.Item"
+
+[add.field.based_on]
+label = {
+  en = "Copy of",
+  es = "Copia de",
+}
+help = {
+  en = "What you leave out is what the game has for that item.",
+  es = "Lo que no escribas aquí es lo que el juego tiene para ese objeto.",
+}
+ref = "item"
+
+[add.field.icon_key]
+label = {
+  en = "Icon key",
+  es = "Clave del icono",
+}
+help = {
+  en = "Its saved number comes from it: never change it once players have the item.",
+  es = "De aquí sale su número guardado: no la cambies cuando ya haya jugadores con el objeto.",
+}
+
+[add.field.hidden]
+label = {
+  en = "Hidden",
+  es = "Oculto",
+}
+help = {
+  en = "It leaves the shops, the rewards and the drops; who has it keeps it.",
+  es = "Sale de las tiendas, los premios y el botín; quien lo tiene lo conserva.",
+}
+
+[add.field.if_mod]
+label = {
+  en = "Only with the mod",
+  es = "Solo con el mod",
+}
+
+[add.field."base.category"]
+label = {
+  en = "Kind",
+  es = "Tipo",
+}
+
+[add.field."base.name"]
+label = {
+  en = "Name",
+  es = "Nombre",
+}
+
+[add.field."base.description"]
+label = {
+  en = "Description",
+  es = "Descripción",
+}
+
+[add.field."base.rarity"]
+label = {
+  en = "Rarity",
+  es = "Rareza",
+}
+min = 1
+max = 2
+
+[add.field."base.max_stack"]
+label = {
+  en = "Most in the bag",
+  es = "Máximo en la bolsa",
+}
+min = 1
+
+[add.field."base.icon"]
+label = {
+  en = "Icon",
+  es = "Icono",
+}
+help = {
+  en = "A picture beside the file. Not needed when the folder has an `icon.png`.",
+  es = "Una imagen junto al fichero. No hace falta si la carpeta tiene `icon.png`.",
+}
+
+[add.field."base.icon_from"]
+label = {
+  en = "Icon of another item",
+  es = "Icono de otro objeto",
+}
+ref = "item"
+
+[add.field."base.crest"]
+label = {
+  en = "Crest picture",
+  es = "Imagen del escudo",
+}
+
+[add.field."base.inventory_place"]
+label = {
+  en = "Place in the inventory",
+  es = "Sitio en el inventario",
+}
+help = {
+  en = "\"last\": after the game's own. Empty: beside the one it copies. Kits and crests only.",
+  es = "«last»: después de las del juego. Vacío: junto a la que copia. Solo equipaciones y escudos.",
+}
+
+[add.field."base.series"]
+label = {
+  en = "Seasons",
+  es = "Temporadas",
+}
+help = {
+  en = "The tabs of the kit and crest pickers that list it.",
+  es = "Las pestañas del selector de equipaciones y escudos donde sale.",
+}
+
+[add.field."base.shop_unlock"]
+label = {
+  en = "The shops show it when",
+  es = "Sale en las tiendas cuando",
+}
+piece = "conditions"
+
+[add.field."equipment.stats"]
+label = {
+  en = "Stats",
+  es = "Estadísticas",
+}
+help = {
+  en = "The points it adds. One that is not there is 0.",
+  es = "Los puntos que suma. La que no está es 0.",
+}
+
+[add.field."equipment.luck"]
+label = {
+  en = "Luck",
+  es = "Suerte",
+}
+
+[add.field."equipment.position"]
+label = {
+  en = "Position",
+  es = "Posición",
+}
+help = {
+  en = "Players of that position get more from it. `none`: no one. Empty: the one of its largest stat.",
+  es = "Los jugadores de esa posición le sacan más. `none`: ninguna. Vacío: la de su mayor estadística.",
+}
+
+[add.field."equipment.element"]
+label = {
+  en = "Element",
+  es = "Elemento",
+}
+
+[add.field."equipment.sets"]
+label = {
+  en = "Sets",
+  es = "Conjuntos",
+}
+help = {
+  en = "The sets it is a piece of. When two tie, it counts for the first.",
+  es = "De qué conjuntos es pieza. Si dos empatan, cuenta para el primero.",
+}
+
+[add.field."equipment.passive"]
+label = {
+  en = "Passive",
+  es = "Pasiva",
+}
+
+[add.field."equipment.model"]
+label = {
+  en = "3D model of",
+  es = "Modelo 3D de",
+}
+ref = "item"
+
+[add.field."equipment.transformation"]
+label = {
+  en = "Transformation",
+  es = "Transformación",
+}
+
+[add.field."equipment.equip_limit"]
+label = {
+  en = "Only who has the transformation",
+  es = "Solo quien tiene la transformación",
+}
+
+[add.field."kit.uniform"]
+label = {
+  en = "Kit",
+  es = "Equipación",
+}
+ref = "kit"
+
+[add.field."key_item.owned_when"]
+label = {
+  en = "Owned when",
+  es = "Se tiene cuando",
+}
+piece = "conditions"
+
+[[add.section]]
+title = {
+  en = "Item",
+  es = "Objeto",
+}
+fields = ["base.name", "base.description", "base.category", "base.rarity", "base.max_stack", "based_on"]
+
+[[add.section]]
+title = {
+  en = "Equipment",
+  es = "Equipamiento",
+}
+fields = ["equipment.stats", "equipment.luck", "equipment.position", "equipment.element", "equipment.sets", "equipment.passive"]
+
+[[add.section]]
+title = {
+  en = "Picture",
+  es = "Imagen",
+}
+folded = true
+fields = ["base.icon", "base.icon_from", "base.crest", "equipment.model", "kit.uniform"]
+
+[[add.section]]
+title = {
+  en = "When it shows",
+  es = "Cuándo sale",
+}
+folded = true
+fields = ["base.shop_unlock", "base.series", "base.inventory_place", "key_item.owned_when", "hidden", "if_mod"]

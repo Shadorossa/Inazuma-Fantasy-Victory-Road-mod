@@ -1,16 +1,23 @@
+-- vrfw: budget = 500000, memory_kb = 8192
+-- BasicQOL's scripts of the combo partners (docs/mods/basicqol.md).
+-- Combo partners: the partner choice of each combo move (save blob skill_partners.json).
 local Memory = VRFW.memory
 local BLOB = "skill_partners.json"
 -- version 3 names the player and his chosen partners by card id (docs/framework/card-id.md)
 local FILE_VERSION = 3
 local Keys = VRFW.save.card_keys
--- The most partners one move takes and how long a held pad key counts as held (options.toml [config.combo_partners]).
+-- The most partners one move takes (options.toml [config.combo_partners]).
 local MAX_PARTNERS = VRFW.config("combo_partners.max")
-local HELD_STALE_MS = VRFW.config("combo_partners.held_stale_ms")
-if type(MAX_PARTNERS) ~= "number" or type(HELD_STALE_MS) ~= "number" then
-  error("options.toml [config.combo_partners] needs the numbers max and held_stale_ms")
+if type(MAX_PARTNERS) ~= "number" then
+  error("options.toml [config.combo_partners] needs the number max")
 end
--- record attribute byte and its staff role bits
-local REC_ROLE, ROLE_COACH, ROLE_MANAGER = 0x20, 0x10, 0x20
+-- The record's attribute and its bits of a player created as coach or manager (game profile); nil when one is missing
+-- (then no partner counts as staff).
+local Role, role_missing = VRFW.game.fields({ attribute = "CharaData.Attribute", coach = "CharaData.AttributeCoach",
+  manager = "CharaData.AttributeManager" })
+if Role == nil then
+  VRFW.warn("combo_partners: game profile field " .. tostring(role_missing) .. " missing: coaches and managers may be picked as partners")
+end
 
 local Id = VRFW.ids
 local Actors = VRFW.players
@@ -29,20 +36,20 @@ local function trim_zeros(v)
 end
 
 local function is_staff(hdl)
-  if hdl == 0 then
+  if hdl == 0 or Role == nil then
     return false
   end
   local r = VRFW.character.record(hdl)
   if not r or not r.addr then
     return false
   end
-  local role = Memory.read("u8", r.addr + REC_ROLE)
-  return type(role) == "number" and bit32.band(role, ROLE_COACH + ROLE_MANAGER) ~= 0
+  local role = Memory.read("u32", r.addr + Role.attribute)
+  return type(role) == "number" and bit32.band(role, Role.coach + Role.manager) ~= 0
 end
 
 local function partners_of(info)
   local ok, p = pcall(function()
-    return { info.partner_type, info.partner1, info.partner2, info.partner3 }
+    return { info.PartnerType, info.Partner1, info.Partner2, info.Partner3 }
   end)
   if not ok then
     return nil
@@ -223,7 +230,7 @@ local function actor_of_handle(hdl)
 end
 
 local function owner_of_actor(a)
-  local ch = a.chara
+  local ch = a.Chara
   if ch == 0 then
     return nil
   end
@@ -248,11 +255,15 @@ local function teammates(team, exec)
   return v
 end
 
-local function apply(cast, slots, wants)
+-- Puts the wanted partners into cast slots 1..`slots`. `keep[k]` marks a slot that holds the player using the move
+-- (slot 0, or the slot the move's cast names him in): it is never filled nor taken from.
+local function apply(cast, slots, wants, keep)
   local out, placed = {}, {}
   for slot = 1, slots do
     local w = wants[slot]
-    if not w then
+    if keep[slot] then
+      out[#out + 1] = string.format("slot %d holds the player using the move (the move's cast names him there)", slot)
+    elseif not w then
       out[#out + 1] = string.format("slot %d random 0x%X", slot, cast[slot])
     elseif not w[2] then
       out[#out + 1] = string.format("slot %d 0x%08X not on the pitch -> engine pick 0x%X", slot, w[1], cast[slot])
@@ -264,7 +275,7 @@ local function apply(cast, slots, wants)
           src = j
         end
       end
-      local bad = a == 0 or placed[a] or src == 0
+      local bad = a == 0 or placed[a] or (src ~= nil and keep[src])
       if bad then
         out[#out + 1] = string.format("slot %d 0x%08X fallback -> engine pick 0x%X", slot, w[1], cast[slot])
       else
@@ -281,9 +292,107 @@ local function apply(cast, slots, wants)
   return table.concat(out, ", ")
 end
 
-local last_none = ""
+-- One use of a move: the game builds its cast when the event is loaded ahead (focus start, shot chain) and again when
+-- it plays, and draws the free partners anew each time. Calls less than USE_GAP_MS real milliseconds apart are one use:
+-- the first call's cast is kept for all of them (owner 2026-12-11: empty slots fixed from the first draw).
+local USE_GAP_MS = VRFW.config("combo_partners.use_gap_ms")
+if type(USE_GAP_MS) ~= "number" then
+  error("options.toml [config.combo_partners] needs the number use_gap_ms")
+end
+-- The match manifest key of a player's chosen partners (sent to the other PC in a native online match).
+local ONLINE_KEY = "BasicQOL.combo_partners"
 
-local function on_cast(cast_at, len, rec_at)
+local PINS = {}         -- "acting:skill:actor" -> { at = ms, self = slot, last = slot, cast = { [0..last] = actor } }
+local BEFORE = {}       -- cast address -> its slot 0 before the game's code (the player using the move on that side)
+local SENT = {}         -- own actor handle -> the text put in the manifest this match
+
+local function now_ms()
+  return VRFW.clock_us() / 1000
+end
+
+local function hex_list(cast, last)
+  local v = {}
+  for k = 0, last do
+    v[#v + 1] = string.format("%X", cast[k] or 0)
+  end
+  return table.concat(v, " ")
+end
+
+-- this PC's side in a native online match (0 / 1) and its role word; nil when it plays no online match
+local function online_side()
+  local state, team = VRFW.native_online.state()
+  if (state == "host" or state == "guest") and team >= 0 then
+    return team, state
+  end
+  return nil
+end
+
+-- The other PC's chosen partners of move `skill` from its manifest text ("SKILL=H,H,H;…", actor handles, 0 = the
+-- engine's pick).
+local function remote_choices(text, skill)
+  local out = {}
+  if type(text) ~= "string" then
+    return out
+  end
+  local want = key(skill)
+  for s, list in string.gmatch(text, "(%x+)=([%x,]*)") do
+    if s == want then
+      for h in string.gmatch(list, "%x+") do
+        out[#out + 1] = tonumber(h, 16)
+      end
+    end
+  end
+  return out
+end
+
+-- Puts each own player's chosen partners into the match manifest, as the actor handles both PCs share; only a text
+-- that changed is sent again.
+local function send_online(team, role)
+  local own, by_owner = {}, {}
+  for _, a in ipairs(Actors.list({ chara = true })) do
+    if a.team == team and a.chara ~= 0 then
+      local o = VRFW.character.owner(a.chara)
+      if o then
+        own[#own + 1] = { a.handle, o }
+        by_owner[o] = a.handle
+      end
+    end
+  end
+  local f = DOC:get()
+  local sent, moves = 0, 0
+  for _, a in ipairs(own) do
+    local id, pid = Keys.of(a[2]), param_of(a[2])
+    local e = id and f.players[id]
+    local parts = {}
+    if e and e.param_id == pid then
+      local skills = {}
+      for s in pairs(e.moves or {}) do
+        skills[#skills + 1] = s
+      end
+      table.sort(skills)
+      for _, s in ipairs(skills) do
+        local hs = {}
+        for i, p in ipairs(e.moves[s]) do
+          local o = type(p) == "string" and Keys.handle(p) or 0
+          hs[i] = string.format("%X", (o ~= 0 and by_owner[o]) or 0)
+        end
+        parts[#parts + 1] = s .. "=" .. table.concat(hs, ",")
+      end
+    end
+    local text = table.concat(parts, ";")
+    if (SENT[a[1]] or "") ~= text then
+      SENT[a[1]] = text
+      VRFW.native_online.set_value(ONLINE_KEY, a[1], text ~= "" and text or nil)
+      sent = sent + 1
+      moves = moves + #parts
+    end
+  end
+  if sent > 0 then
+    VRFW.log(string.format("online %s: the chosen partners of %d player(s) of this PC's team %d (%d move(s)) put in the match manifest", role, sent, team, moves))
+  end
+end
+
+local function on_cast(cast_at, len, rec_at, acting, exec)
   local rec = VRFW.memory.struct("SkillInfo", rec_at)
   local ok = rec ~= nil
   if not ok then
@@ -293,12 +402,13 @@ local function on_cast(cast_at, len, rec_at)
   if not sp or sp.slots == 0 then
     return
   end
-  local skill = rec.skill
+  local skill = rec.Skill
+  local last = math.min(sp.slots, len - 1)
   local cast = {}
   for k = 0, len - 1 do
     cast[k] = VRFW.memory.read("u32", cast_at + 4 * k)
   end
-  local exec = cast[0]
+  exec = exec or cast[0]
   local ea = actor_of_handle(exec)
   if not ea then
     return
@@ -308,54 +418,125 @@ local function on_cast(cast_at, len, rec_at)
   if not pid then
     return
   end
-  local chosen = choices((DOC:get()), owner, pid, skill)
-  if #chosen == 0 then
-    local tag = key(skill) .. key(owner)
-    if tag ~= last_none then
-      last_none = tag
-      VRFW.log(string.format("skill 0x%08X (%d performers) by 0x%08X (actor 0x%X): no choice saved", skill, sp.performers, owner, exec))
+  local team = ea.Team
+  -- The game puts the player using the move in slot 0, or in the slot whose role in the move's cast is his own
+  -- character (BuildEventCast 0x14E4330): that slot stays his.
+  local self_slot
+  for k = 0, len - 1 do
+    if cast[k] == exec and self_slot == nil then
+      self_slot = k
+    end
+  end
+  local side, role = online_side()
+  local remote = side ~= nil and team ~= side
+  local chosen, from
+  if remote then
+    chosen, from = remote_choices(VRFW.native_online.value(ONLINE_KEY, exec), skill), "the other PC (" .. role .. ")"
+  else
+    chosen, from = choices((DOC:get()), owner, pid, skill), "the save"
+  end
+  -- the side that does not act gets the move's partners only when its slot 0 player chose them for this very move
+  if acting == 0 and #chosen == 0 then
+    return
+  end
+  local tag = string.format("skill 0x%08X (%d performers) by 0x%08X (actor 0x%X, team %d, acting %d)", skill,
+    sp.performers, owner, exec, team, acting)
+  if self_slot == nil then
+    VRFW.warn(tag .. ": the player using the move is not in the cast [" .. hex_list(cast, len - 1) .. "]: left as the game built it")
+    return
+  end
+
+  local pin_key = string.format("%d:%08X:%08X", acting, u32(skill), u32(exec))
+  local now = now_ms()
+  local pin = PINS[pin_key]
+  if pin and now - pin.at <= USE_GAP_MS and pin.self == self_slot and pin.last == last then
+    pin.at = now
+    local before = hex_list(cast, last)
+    for k = 0, last do
+      if cast[k] ~= pin.cast[k] then
+        VRFW.memory.write("u32", cast_at + 4 * k, pin.cast[k])
+      end
+    end
+    local after = hex_list(pin.cast, last)
+    if before ~= after then
+      VRFW.log(tag .. ": same use, the game drew [" .. before .. "] -> kept [" .. after .. "]")
     end
     return
   end
-  local slots = math.min(sp.slots, len - 1)
-  local team = ea.team
-  local mates = teammates(team, exec)
-  local wants = {}
-  for i, o in ipairs(chosen) do
-    if o == 0 or is_staff(o) then          -- a staff partner of an older save: the engine's pick
-      wants[i] = false
-    else
-      local actor
-      for _, m in ipairs(mates) do
-        if m[2] == o and actor == nil then
-          actor = m[1]
-        end
-      end
-      wants[i] = { o, actor }
+  for k, p in pairs(PINS) do
+    if now - p.at > USE_GAP_MS then
+      PINS[k] = nil
     end
   end
-  local before = {}
-  for k = 1, slots do
-    before[k] = string.format("%X", cast[k])
+
+  local what = "no choice saved"
+  local before = hex_list(cast, last)
+  if #chosen > 0 then
+    local mates = teammates(team, exec)
+    local wants = {}
+    for i, o in ipairs(chosen) do
+      if o == 0 or (not remote and is_staff(o)) then -- a staff partner of an older save: the engine's pick
+        wants[i] = false
+      else
+        local actor
+        for _, m in ipairs(mates) do
+          if actor == nil and o == (remote and m[1] or m[2]) then
+            actor = m[1]
+          end
+        end
+        wants[i] = { o, actor }
+      end
+    end
+    what = "choices from " .. from .. ": " .. apply(cast, last, wants, { [0] = true, [self_slot] = true })
+    for k = 1, last do
+      VRFW.memory.write("u32", cast_at + 4 * k, cast[k])
+    end
   end
-  local what = apply(cast, slots, wants)
-  local after = {}
-  for k = 1, slots do
-    after[k] = string.format("%X", cast[k])
-    VRFW.memory.write("u32", cast_at + 4 * k, cast[k])
+  local kept = {}
+  for k = 0, last do
+    kept[k] = cast[k]
   end
-  VRFW.log(string.format("skill 0x%08X (%d performers) by 0x%08X (actor 0x%X, team %d, %d on-pitch mates): %s; cast [%s] -> [%s]", skill, sp.performers, owner, exec, team, #mates, what, table.concat(before, " "), table.concat(after, " ")))
+  PINS[pin_key] = { at = now, self = self_slot, last = last, cast = kept }
+  VRFW.log(string.format("%s: %s; cast [%s] -> [%s], kept for this use%s", tag, what, before, hex_list(cast, last),
+    self_slot ~= 0 and string.format(" (the move's cast puts him in slot %d: the game's slot 0 kept)", self_slot) or ""))
 end
+
+-- before the game's code: the cast's slot 0 is the player using the move on that side
+VRFW.on("hook:BuildEventCast", function(ev)
+  local cast = ev.args[2]
+  if cast ~= 0 then
+    BEFORE[cast] = VRFW.memory.read("u32", cast)
+  end
+  return nil
+end)
 
 VRFW.on("hook:BuildEventCast:post", function(ev)
   local a = ev.args
   local cast, n, rec, acting = a[2], a[3], a[4], a[6]
-  if cast == 0 or rec == 0 or acting == 0 or n < 2 or n > 32 then
+  local exec = BEFORE[cast]
+  BEFORE[cast] = nil
+  if cast == 0 or rec == 0 or n < 2 or n > 32 then
     return nil
   end
-  on_cast(cast, n, rec)
+  on_cast(cast, n, rec, (acting == 0 or acting == false) and 0 or 1, exec)
   return nil
 end)
+
+for _, event in ipairs({ "match:start", "match:end" }) do
+  VRFW.on(event, function()
+    PINS, BEFORE, SENT = {}, {}, {}
+  end)
+end
+
+-- the players are on the pitch from the first possession; a substitution changes them
+for _, event in ipairs({ "match:possession", "match:substitution:post" }) do
+  VRFW.on(event, function()
+    local team, role = online_side()
+    if team then
+      send_online(team, role)
+    end
+  end)
+end
 
 -- skill -> performers, free, named1, named2, named3 (performers 0 = unknown move)
 function BasicQOL.ComboInfo(skill)
@@ -396,61 +577,7 @@ function BasicQOL.ComboSet(hdl, skill, p1, p2, p3)
   return write(f, string.format("0x%08X skill 0x%08X partners %s", hdl, skill, table.concat(saved, ",")))
 end
 
--- charaStHdl[, skill] -> ok (no skill = every move of the player)
-function BasicQOL.ComboClear(hdl, skill)
-  hdl, skill = u32(VRFW.value.number(hdl, 0)), u32(VRFW.value.number(skill, 0))
-  local pid = param_of(hdl)
-  if not pid then
-    return false
-  end
-  local f = load_fresh()
-  if skill == 0 then
-    local id = Keys.of(hdl)
-    if not id or not f.players[id] then
-      return true
-    end
-    f.players[id] = nil
-    return write(f, string.format("0x%08X every move cleared", hdl))
-  end
-  if #choices(f, hdl, pid, skill) == 0 then
-    return true
-  end
-  set_choices(f, hdl, pid, skill, {})
-  return write(f, string.format("0x%08X skill 0x%08X cleared", hdl, skill))
-end
-
-local holds = {}
-
-function BasicQOL.PadHeld(mask, ...)
-  mask = u32(VRFW.value.number(mask, 0))
-  local vks = {}
-  for _, k in ipairs({ ... }) do
-    if type(k) == "number" then
-      vks[#vks + 1] = math.floor(k)
-    end
-  end
-  local pad = (mask ~= 0) and VRFW.input.pad() or nil
-  local key_held = (#vks > 0) and VRFW.input.key(table.unpack(vks)) or nil
-  if pad == nil and key_held == nil then
-    return -1
-  end
-  local held = (pad ~= nil and bit32.band(pad, mask) == mask) or key_held == true
-  local id = tostring(mask) .. ":" .. table.concat(vks, ",")
-  local now = VRFW.now_ms()
-  local e = holds[id]
-  if not held then
-    holds[id] = nil
-    return 0
-  end
-  if e and now - e[2] <= HELD_STALE_MS then
-    e[2] = now
-    return (now - e[1]) / 1000
-  end
-  holds[id] = { now, now }
-  return 0.001
-end
-
---- The [exports] function ComboPartners(charaStHdl) ([[VRFW.Share.MemberInfo]] of Features/ComboPartners/share_member_info.toml):
+--- The [exports] function ComboPartners(charaStHdl) ([[VRFW.Share.MemberInfo]] of Features/ComboPartners/combo_partners.toml):
 --- the partners chosen for each combo move of owned card `hdl`, { { move, partners = { card or 0 = the engine's pick } } }
 --- in move order (VRFW.share.id_ref / card_ref); nil when he chose none.
 function BasicQOL.ComboPartners(hdl)

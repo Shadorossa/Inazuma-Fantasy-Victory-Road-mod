@@ -1,3 +1,4 @@
+-- vrfw: order = 120
 -- The Chronicle board's progress, script side (docs/framework/route-board.md §4, chronicle-complete.md): the board's
 -- pieces, the clear and lock bits of every board piece save slot wherever they live, the extended slots of the route
 -- nodes and the Chronicle's completion. The menus ask the commands below (lua\_all\036_route_slots.lua,
@@ -34,7 +35,7 @@ local COMPLETE = {}      -- difficulty -> { done, have, total, missing } until t
 local BOARD = nil        -- the pieces a completed Chronicle needs (Progress.board_pieces) until the next slot load
 local SLOT_OF = nil      -- piece id -> its save slot, from BOARD
 local GAME_PIECES = nil  -- game id -> { piece id, … } of the board's match pieces (static per start)
-local LOGGED = {}        -- "kind:slot:difficulty" -> the last logged bit
+local LOGGED = {}        -- "kind:slot:difficulty" -> the last logged bit (all session: a reload of the same save says nothing)
 
 local function slice(v)
   if type(v) ~= "table" then return nil end
@@ -320,7 +321,9 @@ end
 pcall(load, true)
 VRFW.on("save:slot_load", function()
   say_reads()
-  COMPLETE, BOARD, SLOT_OF, LOGGED = {}, nil, nil, {}
+  -- LOGGED stays: every return to the title reloads the slot, and saying again every bit that did not change was
+  -- ~650 lines per session (owner log 2026-12-11); a bit another save holds differently is still said
+  COMPLETE, BOARD, SLOT_OF = {}, nil, nil
   pcall(load, true)
 end)
 -- A menu that opens may follow a match won: the completion is read again.

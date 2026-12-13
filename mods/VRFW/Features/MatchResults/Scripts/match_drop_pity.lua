@@ -1,3 +1,4 @@
+-- vrfw: order = 460
 -- The [[VRFW.MatchDropPity]] counters (docs/framework/drops.md §6): the match end rolls them in Rust
 -- (VRFW.match_pity); this script gives them the slot's stored values at its load and stores them with its save.
 

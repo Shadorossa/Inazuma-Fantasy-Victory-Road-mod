@@ -10,24 +10,13 @@ if BasicQOL.text_search == nil then
   local T = {}
   BasicQOL.text_search = T
 
-  -- "Infernal Penguin" -> "infernal penguin"
-  local FOLD = {
-    {"Á", "a"}, {"À", "a"}, {"Â", "a"}, {"Ä", "a"}, {"á", "a"}, {"à", "a"}, {"â", "a"}, {"ä", "a"},
-    {"É", "e"}, {"È", "e"}, {"Ê", "e"}, {"Ë", "e"}, {"é", "e"}, {"è", "e"}, {"ê", "e"}, {"ë", "e"},
-    {"Í", "i"}, {"Ì", "i"}, {"Î", "i"}, {"Ï", "i"}, {"í", "i"}, {"ì", "i"}, {"î", "i"}, {"ï", "i"},
-    {"Ó", "o"}, {"Ò", "o"}, {"Ô", "o"}, {"Ö", "o"}, {"ó", "o"}, {"ò", "o"}, {"ô", "o"}, {"ö", "o"},
-    {"Ú", "u"}, {"Ù", "u"}, {"Û", "u"}, {"Ü", "u"}, {"ú", "u"}, {"ù", "u"}, {"û", "u"}, {"ü", "u"},
-    {"Ñ", "n"}, {"ñ", "n"}, {"Ç", "c"}, {"ç", "c"}, {"ß", "ss"},
-  }
+  -- "Infernal Pingüino" -> "infernal pinguino": tags gone, VRFW.text_fold (every UTF-8 letter the framework folds:
+  -- ã, ø and å too, which the old local table lost), spaces squeezed.
   T.fold = function(s)
     if type(s) ~= "string" then
       return ""
     end
-    s = s:gsub("<[^>]*>", "")
-    for _, p in ipairs(FOLD) do
-      s = s:gsub(p[1], p[2])
-    end
-    s = s:lower():gsub("%s+", " ")
+    s = VRFW.text_fold.fold((s:gsub("<[^>]*>", ""))):gsub("%s+", " ")
     return (s:gsub("^ ", ""):gsub(" $", ""))
   end
 

@@ -1,3 +1,4 @@
+-- vrfw: order = 560
 
 MenuScene = MenuScene or {}
 
@@ -15,27 +16,28 @@ local K = {
   MAP_JUMP_PENDING = 1,  -- map jump reservation status: 0 idle, 1 pending, 3 done
   DOOR_PEOPLE_PROBE_MS = 3000,  -- a door's map is counted this long after the door (its load and NPC update done)
   NO_PRESS_START_FIELD = "Route.RpgNoPressStart",
-  PLACE_SENTINEL = 0xB3E1E000,  -- the place markers of serve_people (never in a template)
-  KEEPER_SENTINEL = 0xB3E1D000,
   CAPTAIN_MARK = "captain",  -- the last field of the team captain's member item (072_menu_scene_team.lua writes it)
-  SKELETON_PLACEHOLDER = "z0000%02d",  -- 7 characters, as a motion set name (c000101)
   MODEL_FILES = { ".g4pkm", ".g4mg" },  -- a map model's two files: the package (its meshes' records) and its vertex / index buffers
   TEAM_PAINT_FOLDER = "team_paint",  -- a team-painted atlas is served in this folder, beside the map atlas
-  CAMERA_NAME_AT = 0x70,  -- a camera object's name crc
   POSE_CHANGED_METRES = 0.001,
   POSE_HELD_METRES = 0.0001,  -- a camera field this close to the shot's pose holds it (float32 storage of the pose)
   SHOT_POSE_SECONDS = 0.35,
   PENDING_MS = 30000,  -- a pending action older than this is dropped
+  -- the native table the menu redirect's root side reads (menu_redirects.lua): the crc32 of every declared scene root
+  -- menu while the scenes are on and idle, so a root reservation of one loads its scene first; empty otherwise
+  ROOT_LOAD_TABLE = "VRFW.MenuScene.RootLoad",
 }
+-- the script's vector and blend helpers in one table, as its fixed values in K (the same 200-local limit)
+local Maths = {}
 local Memory = VRFW.memory
 local Id = VRFW.ids
 
 local function info(...) VRFW.log("menu_scene:", ...) end
 local function warn(...) VRFW.warn("menu_scene:", ...) end
 
-local HOOK = "MenuScene.MoveMainUpdate"
-local TITLE_HOOK = "MenuScene.TitleStateUpdate"   -- TitleMenuState::Update: Back walks on without the reset
-local SCENE_SLOTS_AT, SCENE_SLOT_SIZE = 0x10, 8   -- the scene manager's running scenes: a pointer per slot, 0 = ended
+K.HOOK = "MenuScene.MoveMainUpdate"
+K.TITLE_HOOK = "MenuScene.TitleStateUpdate"   -- TitleMenuState::Update: Back walks on without the reset
+K.SCENE_SLOTS_AT, K.SCENE_SLOT_SIZE = 0x10, 8   -- the scene manager's running scenes: a pointer per slot, 0 = ended
 -- The walk map's people checked against the engine's parse: the first map load after the game starts parses no
 -- people (docs/framework/menu-scene.md), so a walk map up with 0 config rows reads its served people again.
 local WALK_PEOPLE = {
@@ -54,8 +56,6 @@ local FIELD_HUD_ID, CAPTION_ID = VRFW.crc32(FIELD_HUD), VRFW.crc32(CAPTION)
 -- the step each reported state must follow
 local PREVIOUS = { requested = "idle", options = "requested", entering = "options", loading = "entering", up = "switching", leaving = "up" }
 -- (resuming follows up and walking follows resuming: set by the framework itself, never reported by the game's Lua)
-
-local CHARA_SENTINEL, UNIFORM_SENTINEL, CLIP_SENTINEL = 0xB3E1A000, 0xB3E1B000, 0xB3E1C000
 
 local scenes, by_key, by_menu = {}, {}, {}
 -- the root menu a scene is loading for (MenuScene.RootEnter): { key, rm }; the title that opens over the loaded map opens
@@ -79,9 +79,13 @@ local run = {
   covered = nil,                    -- the bright-fade object held black while the field settles
   entry_cover = nil,                -- { key, at }: the cover a main menu entry holds through its reset, until requested
   up_at = 0,
+  root_load = nil,                  -- K.ROOT_LOAD_TABLE is filled (publish_root_load)
 }
 
 local function now() return VRFW.now_ms() end
+
+-- Ends a named step of the running command: its slow line (from 16 ms) lists the steps' times.
+local mark_step = VRFW.time.mark_step
 
 local function scene() return run.key and by_key[run.key] or nil end
 
@@ -122,11 +126,27 @@ local function actors_news()
   if not ok then warn("the actors feed failed: " .. tostring(err)) end
 end
 
+-- K.ROOT_LOAD_TABLE filled while the scenes are on and idle (the same test as MenuScene.RootEnter's), emptied as soon
+-- as they are not: written only when that changes.
+local function publish_root_load()
+  local on = live and not run.failed and run.state == "idle"
+  if on == run.root_load then return end
+  run.root_load = on
+  pcall(VRFW.native.table_clear, K.ROOT_LOAD_TABLE)
+  if not on then return end
+  for _, s in ipairs(scenes) do
+    for name in pairs(s.root_menus) do
+      pcall(VRFW.native.table_set, K.ROOT_LOAD_TABLE, Id.unsigned(D.id_of(name) or 0), 1)
+    end
+  end
+end
+
 local function set_state(s, why)
   local was, t = run.state, now()
   info(string.format("%s -> %s%s (%d ms in %s, %d ms since the request)", was, s, why and (": " .. why) or "",
     math.floor(t - run.since), was, run.requested > 0 and math.floor(t - run.requested) or 0))
   run.state, run.since = s, t
+  publish_root_load()
   state_news()
 end
 
@@ -186,7 +206,7 @@ local function team_paint_of(v)
   local folder = dir and dir:match("([^/]+)$")
   local reference = (v.paint_reference_kit or "") ~= "" and D.id_of(v.paint_reference_kit) or nil
   if not folder or not reference then
-    warn(string.format("scene %s: paint_atlas %q needs a game key with a folder and a paint_reference_kit: no team paint", tostring(v.name), atlas))
+    warn(string.format("scene %s: paint_atlas %q needs a game key with a folder and a paint_reference_kit: no team paint", tostring(v.id), atlas))
     return nil
   end
   return { atlas = atlas, filter = folder .. "/" .. file, key = dir .. "/" .. K.TEAM_PAINT_FOLDER .. "/" .. file, reference = reference,
@@ -194,15 +214,57 @@ local function team_paint_of(v)
     rows = {}, kit = nil, on = false }
 end
 
--- a scene's people_block "<map>:<NPC_CFG id>" -> { map, id }, nil when absent or not of that form
-local function people_block_of(text, where)
+-- A retail NPC block as a declaration writes it, "[<map>:]<name>" -> { map, name }; nil when empty. Its id is read from
+-- the game with the spots' (read_npc_blocks).
+local function npc_ref(text, map)
   if type(text) ~= "string" or text == "" then return nil end
-  local map, id = text:match("^(%w+):(%x+)$")
-  if not map then
-    warn(string.format("%s: people_block %q is not <map>:<NPC_CFG id hex>: the people templates are used", where, text))
-    return nil
+  local m, name = text:match("^(%w+):(.+)$")
+  return { map = m or map, name = name or text }
+end
+
+-- The game file key of a map's npc_setting (the version the game reads), nil when the map has none.
+local function npc_setting_file(m)
+  return VRFW.files.game_file(VRFW.table_files.key(string.format("data/common/gamedata/map/%s/%s_npc_setting", m, m)))
+end
+
+-- The retail NPC blocks `refs` (npc_ref) name, read from their maps' people files (VRFW.files.npc_blocks) and kept
+-- between starts: each ref gets `id`, `place` and `motions`; one the game does not have is a warning and gets none.
+local function read_npc_blocks(s, refs)
+  local of_map, wanted = {}, {}
+  for _, r in ipairs(refs) do
+    local w = of_map[r.map]
+    if not w then
+      w = { map = r.map, names = {}, seen = {} }
+      of_map[r.map] = w
+      wanted[#wanted + 1] = w
+    end
+    if not w.seen[r.name] then
+      w.seen[r.name] = true
+      w.names[#w.names + 1] = r.name
+    end
   end
-  return { map = map, id = tonumber(id, 16) }
+  if #wanted == 0 then return end
+  local parts = {}
+  for i, w in ipairs(wanted) do parts[i] = { w.map, w.names } end
+  local found = VRFW.derived("menu_scene.npc_blocks." .. s.key, parts, function()
+    local out = {}
+    for _, w in ipairs(wanted) do
+      local file = npc_setting_file(w.map)
+      local blocks, why
+      if file then blocks, why = VRFW.files.npc_blocks(file, w.names) end
+      if not blocks then warn(string.format("scene %s: the people of map %s not read: %s", s.key, w.map, tostring(why or "it has no npc_setting"))) end
+      out[w.map] = blocks or {}
+    end
+    return out
+  end)
+  for _, r in ipairs(refs) do
+    local b = (found[r.map] or {})[r.name]
+    if b then
+      r.id, r.place, r.motions = b.id, b.place, b.motions
+    else
+      warn(string.format("scene %s: map %s has no NPC %q", s.key, r.map, r.name))
+    end
+  end
 end
 
 -- A scene's walk_menu_tabs, checked: each item a retail tab of the story's Start menu (`tab`) or a scene tab
@@ -251,6 +313,54 @@ local function walk_tabs_of(list, where)
   return tabs
 end
 
+-- the ids of a list of clip names
+local function clip_ids(list)
+  local out = {}
+  for i, c in ipairs(list or {}) do out[i] = D.id_of(c) end
+  return out
+end
+
+-- The spots of a scene from its [[VRFW.Menu.SceneSpots]] lists, numbered in the order of the scene's maps (its own, then
+-- its walk maps as declared) and of the lines. A spot that copies a retail NPC (npc) stands where he does, faces where he
+-- does and has his motion rows; a spot without clips has its pose's (its [[VRFW.Menu.ScenePeopleKind]]).
+local function read_spots(s)
+  local at = {}
+  for i, m in ipairs(s.map_order) do at[m] = at[m] or i end
+  local rows, refs = s.spot_rows, {}
+  for i, row in ipairs(rows) do
+    row.index, row.at = i, at[row.map] or #s.map_order + 1
+    for _, v in ipairs(row.spots) do
+      for _, key in ipairs({ "npc", "effects" }) do
+        local ref = npc_ref(v[key], row.map)
+        row[key] = row[key] or {}
+        row[key][v] = ref
+        refs[#refs + 1] = ref
+      end
+    end
+  end
+  table.sort(rows, function(a, b) if a.at ~= b.at then return a.at < b.at end return a.index < b.index end)
+  refs[#refs + 1] = s.people_block
+  read_npc_blocks(s, refs)
+  for _, row in ipairs(rows) do
+    for i, v in ipairs(row.spots) do
+      local npc, effects = (row.npc or {})[v], (row.effects or {})[v]
+      local place, kind = v.at or (npc and npc.place), s.kinds[v.pose or "stand"] or {}
+      local names = v.clips or kind.names
+      if not place or #place < 3 then
+        warn(string.format("%s: spot %d: no place (at = [x, y, z], or npc = a retail NPC of %s): left out", row.where, i, row.map))
+      elseif not names then
+        warn(string.format("%s: spot %d: no clips, and the scene has no kind %q to take them from: left out", row.where, i, tostring(v.pose or "stand")))
+      else
+        local slot = #s.spots + 1
+        s.spots[slot] = { slot = slot, pose = v.pose or "stand", who = v.who or "team", clips = v.clips and clip_ids(names) or kind.stand,
+          names = names, position = { place[1], place[2], place[3] }, rot = v.rot or (npc and npc.place and npc.place[4]) or 0,
+          group = v.group or "", map = row.map, map_id = D.id_of(row.map), role = v.role or "",
+          block = npc and npc.id and npc or nil, motions = npc and npc.motions or {}, marker = effects and effects.id and effects or nil }
+      end
+    end
+  end
+end
+
 -- the maps whose npc_setting the scene's people are served on: its own, and the maps of its spots
 local function people_maps(s)
   local maps, seen = { s.map }, { [s.map] = true }
@@ -273,6 +383,7 @@ local function add_walk_map(s, v, where)
     return
   end
   s.walk_maps[v.map] = id
+  s.map_order[#s.map_order + 1] = v.map
   -- the area it belongs to (its own name for a town area, the area map for a room): a people source's area_share
   s.walk_areas = s.walk_areas or {}
   s.walk_areas[v.map] = (v.area or "") ~= "" and v.area or v.map
@@ -302,7 +413,7 @@ end
 
 -- Once every walk map of a scene is known (its own walk_maps and its [[VRFW.Menu.SceneWalkMap]] rows): the overhead
 -- view's maps are checked against them, and the overhead view and the travel map are logged.
-local MAP_NAME_COL, MAP_TYPE_COL = 2, 5   -- map_data m_MapInfoList: map_name, mapType (schemas/map/map.toml, 1-based)
+K.MAP_NAME_COL, K.MAP_TYPE_COL = 2, 5   -- map_data m_MapInfoList: map_name, mapType (schemas/map/map.toml, 1-based)
 
 -- The game's maps whose map_data mapType is one of `kinds` (map_type keys of schemas/enums.toml, e.g. "field"):
 -- map name -> true. `where` names the declaration in the warnings.
@@ -314,13 +425,13 @@ local function maps_of_kinds(kinds, where)
   end
   if next(want) == nil then return out end
   local key = VRFW.table_files.file_name(VRFW.table_files.MAP_DATA)
-  local ok, rows = pcall(VRFW.table.raw, key, "m_MapInfoList", { MAP_NAME_COL, MAP_TYPE_COL })
+  local ok, rows = pcall(VRFW.table.raw, key, "m_MapInfoList", { K.MAP_NAME_COL, K.MAP_TYPE_COL })
   if not ok or type(rows) ~= "table" then
     warn(string.format("%s: walk_overhead_kinds: the game's map table %s not read (%s): no map of those kinds", where, key, tostring(rows)))
     return out
   end
   for _, r in ipairs(rows) do
-    local name, kind = r[MAP_NAME_COL], r[MAP_TYPE_COL]
+    local name, kind = r[K.MAP_NAME_COL], r[K.MAP_TYPE_COL]
     if type(name) == "table" then name = name[1] end
     if type(kind) == "table" then kind = kind[1] end
     if type(name) == "string" and want[tonumber(kind)] then out[name] = true end
@@ -416,6 +527,48 @@ local function maps_of_row(s, row)
   return all
 end
 
+-- The fields a scene never takes from the scene it is `like`: its name, the `like` itself and its own conditions.
+local LIKE_KEEPS = { id = true, name = true, like = true, when = true, menu_when = true }
+
+-- `like = "<scene id>"` (docs/framework/menu-scene.md §1.1): a MenuScene takes every field it does not write itself
+-- from that MenuScene of the same mod, as checked (the schema's defaults included), so two scenes share their common
+-- fields and each writes only what differs. The fields a scene writes are the keys of its unchecked record
+-- (VRFW.declarations.entries). One step only: the named scene's own `like` is not followed (logged).
+local function inherit_like(decls)
+  local checked, written = {}, {}
+  for _, d in ipairs(decls) do
+    if d.entry == "MenuScene" then checked[d.key] = d end
+  end
+  for _, e in ipairs(D.entries("VRFW.Menu.Scene", "MenuScene")) do
+    if e.record.id ~= nil then written[e.mod .. "." .. tostring(e.record.id)] = e.record end
+  end
+  for _, d in ipairs(decls) do
+    local like = d.entry == "MenuScene" and d.v.like or ""
+    if like ~= "" then
+      local base, own = checked[d.mod .. "." .. like], written[d.key]
+      if base == nil then
+        warn(string.format("%s: like = %q: no such scene of %s is declared: the scene keeps its own fields and the defaults",
+          d.where, like, d.mod))
+      elseif own == nil then
+        warn(string.format("%s: like = %q: the scene's own record was not found: it keeps its own fields and the defaults",
+          d.where, like))
+      else
+        if (base.v.like or "") ~= "" then
+          warn(string.format("%s: like = %q: that scene is like %q itself, which is not followed", d.where, like, base.v.like))
+        end
+        local taken = 0
+        for k, value in pairs(base.v) do
+          if own[k] == nil and not LIKE_KEEPS[k] then
+            d.v[k] = value
+            taken = taken + 1
+          end
+        end
+        info(string.format("scene %s: like %s.%s: %d field(s) taken from it", d.key, d.mod, like, taken))
+      end
+    end
+  end
+end
+
 local function start()
   local schema, why = D.schema("VRFW.Menu.Scene")
   if not schema then
@@ -423,11 +576,12 @@ local function start()
     return
   end
   local decls, skipped = D.load(schema, warn)
+  inherit_like(decls)
   -- A row that cannot be read is a warning for that row (D.each), never the end of the script.
   D.each(decls, warn, function(d)
     local v = d.v
     if d.entry ~= "MenuScene" then
-      -- spots and people templates: read below, once the scenes are known
+      -- every other entry: read below, once the scenes are known
     elseif not K.SUPPORTED_MENUS[v.menu] then
       warn(string.format("%s: menu = %q is not supported (title_menu_2): left out", d.where, v.menu))
     else
@@ -465,7 +619,7 @@ local function start()
         actor_type = (v.actor_type == 2) and 2 or 1,
         actor_face = v.actor_face == "default" and "default" or "clip", actor_hold_face = v.actor_hold_face == true,
         actor_fade_seconds = tonumber(v.actor_fade_seconds) or 0, actor_stagger_frames = v.actor_stagger_frames,
-        people = v.people, people_kit = v.people_kit, people_seconds = v.people_seconds, people_min_seconds = v.people_min_seconds, people_quiet_seconds = v.people_quiet_seconds, spots = {}, templates = {}, clip_sets = {}, files = {},
+        people = v.people, people_kit = v.people_kit, people_seconds = v.people_seconds, people_min_seconds = v.people_min_seconds, people_quiet_seconds = v.people_quiet_seconds, spots = {}, spot_rows = {}, clip_sets = {}, files = {},
         camera = v.camera, camera_crc = v.camera ~= "" and D.id_of(v.camera) or 0, default_shot = v.default_shot,
         shot_seconds = v.shot_seconds, shot_ease = v.shot_ease, drift_metres = v.drift_metres, drift_seconds = v.drift_seconds,
         cut_metres = v.cut_metres or 0, shot_turn = v.shot_turn or "slerp",
@@ -490,6 +644,7 @@ local function start()
         walk_npc_reload_frames = v.walk_npc_reload_frames or { 30, 120, 300 },
         remember_position = v.walk == true and v.remember_position == true,
         walk_maps = {},                 -- map name -> its id: the maps the walker may walk (the scene's own first)
+        map_order = { v.map },          -- those maps in the order they are declared: the spots are numbered in it
         walk_relight_ms = math.floor((v.walk_relight_seconds or 0) * 1000),
         walk_page_metres = v.walk_page_metres or 0, walk_page_rearm_metres = v.walk_page_rearm_metres or 0,
         walk_talk_facing_degrees = v.walk_talk_facing_degrees or 60,
@@ -522,13 +677,12 @@ local function start()
         map_meshes = {},                -- [[VRFW.MenuSceneMapMeshes]] rows: { models, keep }
         props = {},                     -- [[VRFW.MenuSceneProps]] rows: { filter, base, params }
         settled = {},                   -- [[VRFW.MenuSceneSettled]] rows: { maps, files, rule }
-        -- people built at run time (VRFW.files.serve_people): the retail idle block they copy, nil = the templates
-        people_block = people_block_of(v.people_block, d.where),
+        -- people shown as map NPCs (VRFW.files.serve_people): the retail idle block they copy; nil = no one, or actors
+        people_block = v.people_as ~= "actors" and v.people ~= "none" and v.people ~= "map" and npc_ref(v.people_block, v.map) or nil,
         people_pack = v.people_pack or "p060",
         people_reserve = v.people_reserve or 0,
         sources = {},                   -- [[VRFW.Menu.ScenePeopleSource]] rows, in declaration order
-        clip_names = {},                -- every clip name of the spots (the NPC packs are asked for these)
-        kinds = {},                     -- [[VRFW.Menu.ScenePeopleKind]] rows: kind -> { stand, move, move_acts }
+        kinds = {},                     -- [[VRFW.Menu.ScenePeopleKind]] rows: kind -> { stand, names, move, move_acts }
       }
       for i, l in ipairs(v.walk_hud_layers or {}) do
         local id = D.id_of(l)
@@ -538,7 +692,12 @@ local function start()
         s.walk_maps[v.map] = s.map_id
         for i, m in ipairs(v.walk_maps or {}) do
           local id = D.id_of(m)
-          if id then s.walk_maps[m] = id else warn(string.format("%s: walk_maps item %d: not a map name", d.where, i)) end
+          if id then
+            s.walk_maps[m] = id
+            s.map_order[#s.map_order + 1] = m
+          else
+            warn(string.format("%s: walk_maps item %d: not a map name", d.where, i))
+          end
         end
         -- the retail field menu requests the walk answers (the field mode routes them to nothing): their ids
         for what, list in pairs({ walk_overhead_requests = s.walk_overhead_requests, walk_travel_requests = s.walk_travel_requests }) do
@@ -597,7 +756,7 @@ local function start()
         s.key, d.file, s.menu, s.map, s.map_id, s.field_mode, s.x, s.y, s.z, s.rot, #hide, #close, s.title_play_mode, s.settle_frames, s.timeout_ms))
     end
   end)
-  -- spots and people templates of the declared scenes
+  -- the other entries of the declared scenes
   D.each(decls, warn, function(d)
     local owner = (d.v.of_mod or "") ~= "" and d.v.of_mod or d.mod   -- a shot may join another mod's scene
     local s = by_key[owner .. "." .. tostring(d.v.scene)]
@@ -607,61 +766,21 @@ local function start()
       else
         add_walk_map(s, d.v, d.where)
       end
-    elseif d.entry == "MenuSceneSpot" and s then
-      local hashes = {}
-      for _, c in ipairs(d.v.clips) do
-        hashes[#hashes + 1] = D.id_of(c)
-        s.clip_names[c] = true
-      end
-      -- the spot's map: the scene's own, or (people built at run time) one of its walk maps
-      local map = (d.v.map or "") ~= "" and d.v.map or s.map
-      -- the retail block the person copies and its motion rows (people built at run time; nil = the people_block)
-      local block_map, block_id = tostring(d.v.block or ""):match("^(%w+):(%x+)$")
-      if (d.v.block or "") ~= "" and not block_map then
-        warn(string.format("%s: spot %d: block %q is not <map>:<NPC_CFG id hex>: the scene's people_block", d.where, d.v.slot, d.v.block))
-      end
-      -- the retail block whose effect rows a source's person here carries (marker_block; nil = none)
-      local marker_map, marker_id = tostring(d.v.marker_block or ""):match("^(%w+):(%x+)$")
-      if (d.v.marker_block or "") ~= "" and not marker_map then
-        warn(string.format("%s: spot %d: marker_block %q is not <map>:<NPC_CFG id hex>: no marker", d.where, d.v.slot, d.v.marker_block))
-      end
-      local motions = {}
-      for k, text in ipairs(block_map and d.v.motions or {}) do
-        local act, clip = tostring(text):match("^(%d+):(.+)$")
-        if not act then
-          warn(string.format("%s: spot %d: motion row %d %q is not <act>:<clip>: the scene's people_block", d.where, d.v.slot, k, text))
-          block_map, motions = nil, {}
-          break
-        end
-        motions[k] = { act = tonumber(act), clip = D.id_of(clip) }
-        s.clip_names[clip] = true
-      end
-      s.spots[d.v.slot] = { slot = d.v.slot, pose = d.v.pose, who = d.v.who, clips = hashes, names = d.v.clips,
-        position = { d.v.x, d.v.y or 0, d.v.z }, rot = d.v.rot or 0, group = d.v.group or "", map = map,
-        map_id = D.id_of(map), block = block_map and { map = block_map, id = tonumber(block_id, 16) } or nil,
-        motions = motions, role = d.v.role or "",
-        marker = marker_map and { map = marker_map, id = tonumber(marker_id, 16) } or nil }
+    elseif d.entry == "MenuSceneSpots" and s then
+      s.spot_rows[#s.spot_rows + 1] = { map = (d.v.map or "") ~= "" and d.v.map or s.map, spots = d.v.spots, where = d.where }
     elseif d.entry == "MenuScenePeopleKind" and s then
-      local function hashes_of(list)
-        local out = {}
-        for _, c in ipairs(list or {}) do
-          out[#out + 1] = D.id_of(c)
-          s.clip_names[c] = true
-        end
-        return out
-      end
       local acts = {}
       for _, a in ipairs(d.v.move_acts or {}) do acts[a] = true end
-      s.kinds[d.v.kind] = { stand = hashes_of(d.v.stand), move = hashes_of(d.v.move), move_acts = acts }
+      s.kinds[d.v.kind] = { stand = clip_ids(d.v.stand), names = d.v.stand, move = clip_ids(d.v.move), move_acts = acts }
     elseif d.entry == "MenuScenePeopleSource" and s then
-      s.sources[#s.sources + 1] = { name = d.mod .. "." .. d.v.name, people = d.v.people, talk = d.v.talk or "",
+      s.sources[#s.sources + 1] = { name = d.mod .. "." .. d.v.id, people = d.v.people, talk = d.v.talk or "",
         talk_on = d.v.talk_on or "near",
         spot_role = d.v.spot_role or "", spot_fallback = d.v.spot_fallback or "",
         share = tonumber(d.v.share) or 0, area_share = type(d.v.area_share) == "table" and d.v.area_share or {},
         maps = d.v.maps or {} }
     elseif d.entry == "MenuSceneGroup" and s then
       s.groups = s.groups or {}
-      s.groups[d.v.name] = { x = d.v.x, z = d.v.z }
+      s.groups[d.v.id] = { x = d.v.x, z = d.v.z }
     elseif d.entry == "MenuSceneAction" and s then
       local id = D.id_of(d.v.tile)
       if not TILE_ACTIONS[d.v.action] then
@@ -684,30 +803,35 @@ local function start()
     elseif d.entry == "MenuScenePhoto" and s then
       s.photos = s.photos or {}
       if #d.v.rows ~= #d.v.row_z or #d.v.rows == 0 then
-        warn(string.format("%s: photo %s: rows has %d row(s) and row_z %d z value(s): left out", d.where, d.v.name, #d.v.rows, #d.v.row_z))
+        warn(string.format("%s: photo %s: rows has %d row(s) and row_z %d z value(s): left out", d.where, d.v.id, #d.v.rows, #d.v.row_z))
       else
-        s.photos[d.v.name] = d.v
-        info(string.format("scene %s: photo %s: rows %s, spacing %.2f m, centre (%.2f, %.2f), own poses %s", s.key, d.v.name,
+        s.photos[d.v.id] = d.v
+        info(string.format("scene %s: photo %s: rows %s, spacing %.2f m, centre (%.2f, %.2f), own poses %s", s.key, d.v.id,
           table.concat(d.v.rows, "+"), d.v.spacing, d.v.centre_x, d.v.centre_z,
           (d.v.own_pose_table or "") ~= "" and table.concat(d.v.own_pose_columns or {}, "/") or "off"))
       end
+    elseif d.entry == "MenuSceneDuel" and s then
+      s.duels = s.duels or {}
+      s.duels[d.v.id] = d.v
+      info(string.format("scene %s: face-off %s: (%.2f, %.2f) %s, shot %s", s.key, d.v.id, d.v.x, d.v.z, d.v.clip,
+        d.v.shot ~= "" and d.v.shot or "kept"))
     elseif d.entry == "MenuScenePhotoBank" then
       Photo.banks[d.v.skeleton] = d.v.bank
     elseif d.entry == "MenuSceneShot" and s then
-      local sh = { name = d.v.name, eye = { d.v.eye_x, d.v.eye_y, d.v.eye_z }, target = { d.v.target_x, d.v.target_y, d.v.target_z }, fov = d.v.fov,
+      local sh = { name = d.v.id, eye = { d.v.eye_x, d.v.eye_y, d.v.eye_z }, target = { d.v.target_x, d.v.target_y, d.v.target_z }, fov = d.v.fov,
         move_seconds = d.v.move_seconds, ease = d.v.ease, then_shot = d.v.then_shot or "",
         hotspot_keys = d.v.hotspot_keys or "left_right",
         then_after_seconds = d.v.then_after_seconds or 0, tags_on = {}, tags_off = {} }
       for _, pair in ipairs({ { d.v.map_tags_on, sh.tags_on, "map_tags_on" }, { d.v.map_tags_off, sh.tags_off, "map_tags_off" } }) do
         for i, t in ipairs(pair[1] or {}) do
           local id = D.id_of(t)
-          if id then pair[2][#pair[2] + 1] = id else warn(string.format("%s: shot %s: %s item %d: not a tag or an id", d.where, d.v.name, pair[3], i)) end
+          if id then pair[2][#pair[2] + 1] = id else warn(string.format("%s: shot %s: %s item %d: not a tag or an id", d.where, d.v.id, pair[3], i)) end
         end
       end
       sh.order, sh.decl = d.v.order, #s.shot_list + 1
-      s.shots[d.v.name] = sh
+      s.shots[d.v.id] = sh
       s.shot_list[#s.shot_list + 1] = sh
-      for _, t in ipairs(d.v.tiles or {}) do s.tile_shot[t] = d.v.name end
+      for _, t in ipairs(d.v.tiles or {}) do s.tile_shot[t] = d.v.id end
     elseif d.entry == "MenuSceneHotspot" and s then
       local v = d.v
       local known = true
@@ -715,13 +839,13 @@ local function start()
         if not HOTSPOT_ACTIONS[a] then known = false end
       end
       if not known or #v.actions == 0 then
-        warn(string.format("%s: hotspot %s: actions must be some of story_continue, story_new_game, story_plus, story_extended, chronicle_map, menu_pick, open_group, call, tile: left out", d.where, v.name))
+        warn(string.format("%s: hotspot %s: actions must be some of story_continue, story_new_game, story_plus, story_extended, chronicle_map, menu_pick, open_group, call, tile: left out", d.where, v.id))
       elseif v.surface ~= "wall" and v.surface ~= "floor" then
-        warn(string.format("%s: hotspot %s: surface %q is not wall or floor: left out", d.where, v.name, v.surface))
+        warn(string.format("%s: hotspot %s: surface %q is not wall or floor: left out", d.where, v.id, v.surface))
       else
         local list = s.hotspots[v.shot] or {}
         s.hotspots[v.shot] = list
-        list[#list + 1] = { name = v.name, order = v.order, decl = #list + 1, centre = { v.x, v.y, v.z },
+        list[#list + 1] = { name = v.id, order = v.order, decl = #list + 1, centre = { v.x, v.y, v.z },
           width = v.width, height = v.height, surface = v.surface, rot = v.rot, actions = v.actions, text = v.text,
           push_shot = v.push_shot, seconds = v.seconds, start = v.start, light_flood_seconds = v.light_flood_seconds,
           open_door = v.open_door, open_door_id = v.open_door ~= "" and D.id_of(v.open_door) or 0,
@@ -737,10 +861,10 @@ local function start()
         local tile = list[#list].tile
         if tile ~= 0 then s.tile_shot[tile] = s.tile_shot[tile] or v.shot end
         if (v.tile or "") ~= "" and tile == 0 then
-          warn(string.format("%s: hotspot %s: tile %q is not an id: it stands for no tile", d.where, v.name, v.tile))
+          warn(string.format("%s: hotspot %s: tile %q is not an id: it stands for no tile", d.where, v.id, v.tile))
         end
         if (v.outline_tag or "") ~= "" and list[#list].outline_tag == 0 then
-          warn(string.format("%s: hotspot %s: outline_tag %q is not a tag or an id: the rectangle is drawn", d.where, v.name, v.outline_tag))
+          warn(string.format("%s: hotspot %s: outline_tag %q is not a tag or an id: the rectangle is drawn", d.where, v.id, v.outline_tag))
         end
       end
     elseif d.entry == "MenuSceneScreen" and s then
@@ -748,12 +872,12 @@ local function start()
       local ids = {}
       for i, l in ipairs(v.layers) do
         local id = D.id_of(l)
-        if id then ids[#ids + 1] = id else warn(string.format("%s: screen %s: layers item %d: not a name or an id", d.where, v.name, i)) end
+        if id then ids[#ids + 1] = id else warn(string.format("%s: screen %s: layers item %d: not a name or an id", d.where, v.id, i)) end
       end
       if #ids == 0 then
-        warn(string.format("%s: screen %s: no layers: left out", d.where, v.name))
+        warn(string.format("%s: screen %s: no layers: left out", d.where, v.id))
       else
-        s.screens[#s.screens + 1] = { name = v.name, shot = v.shot, centre = { v.x, v.y, v.z }, width = v.width,
+        s.screens[#s.screens + 1] = { name = v.id, shot = v.shot, centre = { v.x, v.y, v.z }, width = v.width,
           height = v.height, surface = "wall", rot = v.rot, layers = ids, keep = {},
           design = { v.design_x, v.design_y, v.design_width, v.design_height }, fade_ms = math.floor(v.fade_seconds * 1000) }
         for _, k in ipairs(v.keep_shots or {}) do s.screens[#s.screens].keep[k] = true end
@@ -830,16 +954,6 @@ local function start()
         end
         s.edited[#s.edited + 1] = { file = v.file, rows = v.rows, rule = rule }
       end
-    elseif d.entry == "MenuScenePeople" and s then
-      s.templates[d.v.count] = d.v.template
-      for _, line in ipairs(d.v.clip_sets or {}) do
-        local set, list = line:match("^(%w+):(.*)$")
-        if set then
-          local have = {}
-          for h in list:gmatch("[^,]+") do have[D.id_of(h)] = true end
-          s.clip_sets[set] = have
-        end
-      end
     end
   end)
   -- a selectable scene's files restored from an earlier session (kept before its redirects were session-only, or by a
@@ -856,8 +970,8 @@ local function start()
   end
   for _, s in ipairs(scenes) do
     if s.walk_check then check_walk_maps(s) end
-    local n = 0
-    for _ in pairs(s.templates) do n = n + 1 end
+    local read, why = pcall(read_spots, s)
+    if not read then warn(string.format("scene %s: its spots could not be read: %s", s.key, tostring(why))) end
     local nshots, ntiles = 0, 0
     for _ in pairs(s.shots) do nshots = nshots + 1 end
     table.sort(s.shot_list, function(a, b) if a.order ~= b.order then return a.order < b.order end return a.decl < b.decl end)
@@ -909,15 +1023,14 @@ local function start()
       end
     end
     info(string.format("scene %s: people %s (kit %s), %d spot(s) on %d map(s), %s, %d source(s)", s.key, s.people,
-      s.people_kit, #s.spots, #people_maps(s), s.people_block and string.format("built at run time (block %s:%08x, pack %s, %d object(s) kept free per map)",
-        s.people_block.map, s.people_block.id, s.people_pack, s.people_reserve)
-        or string.format("%d template(s), %d motion set(s)", n, (function() local k = 0 for _ in pairs(s.clip_sets) do k = k + 1 end return k end)()),
+      s.people_kit, #s.spots, #people_maps(s), s.people_block and string.format("as map NPCs (block %s:%s, pack %s, %d object(s) kept free per map)",
+        s.people_block.map, s.people_block.name, s.people_pack, s.people_reserve) or "as scene actors",
       #s.sources))
   end
   local okf, files = pcall(VRFW.files.declarations, schema.kind)
   local cleared = {}
   for _, f in ipairs(okf and type(files) == "table" and files or {}) do
-    local list = type(f.data) == "table" and D.records(schema, f.data, "MenuScene") or {}
+    local list = type(f.data) == "table" and D.records(schema, f, "MenuScene") or {}
     for _, e in ipairs(type(list) == "table" and list or {}) do
       local m = type(e) == "table" and e.map
       if type(m) == "string" and m ~= "" and not cleared[m] then
@@ -925,19 +1038,19 @@ local function start()
         pcall(VRFW.files.redirect, m .. "_npc_setting", nil)
       end
     end
-    local served = type(f.data) == "table" and D.records(schema, f.data, "MenuSceneFile") or {}
+    local served = type(f.data) == "table" and D.records(schema, f, "MenuSceneFile") or {}
     for _, e in ipairs(type(served) == "table" and served or {}) do
       if type(e) == "table" and type(e.filter) == "string" and e.filter ~= "" then
         pcall(VRFW.files.redirect, e.filter, nil)
       end
     end
-    local props = type(f.data) == "table" and D.records(schema, f.data, "MenuSceneProps") or {}
+    local props = type(f.data) == "table" and D.records(schema, f, "MenuSceneProps") or {}
     for _, e in ipairs(type(props) == "table" and props or {}) do
       if type(e) == "table" and type(e.filter) == "string" and e.filter ~= "" then
         pcall(VRFW.files.redirect, e.filter, nil)
       end
     end
-    local meshes = type(f.data) == "table" and D.records(schema, f.data, "MenuSceneMapMeshes") or {}
+    local meshes = type(f.data) == "table" and D.records(schema, f, "MenuSceneMapMeshes") or {}
     for _, e in ipairs(type(meshes) == "table" and meshes or {}) do
       for _, m in ipairs(type(e) == "table" and type(e.models) == "table" and scene_models("", e.models) or {}) do
         for _, ext in ipairs(K.MODEL_FILES) do pcall(VRFW.files.redirect, m.filter .. ext, nil) end
@@ -949,15 +1062,16 @@ local function start()
     info(string.format("off: no menu scene declared (%d left out by `when`): the retail menus", skipped or 0))
     return
   end
-  local ok, done, e = pcall(VRFW.hook.apply, HOOK)
+  local ok, done, e = pcall(VRFW.hook.apply, K.HOOK)
   live = ok and done == true
   arm(false)
   if not live then
-    warn(string.format("detour %s not installed (%s): the menu scenes stay off", HOOK, tostring(ok and e or done)))
+    warn(string.format("detour %s not installed (%s): the menu scenes stay off", K.HOOK, tostring(ok and e or done)))
     by_menu = {}
     return
   end
-  info(string.format("on: %d scene(s) (%d left out by `when`), detour %s installed", #scenes, skipped or 0, HOOK))
+  info(string.format("on: %d scene(s) (%d left out by `when`), detour %s installed", #scenes, skipped or 0, K.HOOK))
+  publish_root_load()
 end
 
 local global = VRFW.game.global
@@ -972,10 +1086,10 @@ local function write(s, f, v)
 end
 
 local function write_play_mode(v)
-  local pd = struct("MenuScene.PlayData", global("menu_scene_play_data"))
-  local old = field(pd, "play_mode")
+  local pd = struct("PlayData", global("menu_scene_play_data"))
+  local old = field(pd, "RpgMode")
   if v < 0 or old == nil then return old, false end
-  return old, write(pd, "play_mode", v)
+  return old, write(pd, "RpgMode", v)
 end
 
 local function write_no_press_start()
@@ -1006,19 +1120,19 @@ end
 -- per layer FADE_LAYER_SIZE bytes, the start colour at +0x00, the target at +0x10, the progress (u16, 65535 = done) at
 -- +0x28; FadeInAll (0x1752120) walks FADE_LAYERS layers. "layer alpha 0 a, 1 a, …" (1 = black): logged when a root
 -- menu opens over the scene (docs/framework/menu-scene.md «Black under the root menu: the title's start»).
-local FADE_LAYER_SIZE, FADE_LAYERS, FADE_DONE = 0x3C, 4, 65535
+K.FADE_LAYER_SIZE, K.FADE_LAYERS, K.FADE_DONE = 0x3C, 4, 65535
 
 local function fade_alphas()
   local obj = VRFW.game.flow_bright_fade()
   if not Memory.is_pointer(obj) then return "no bright-fade object" end
   local out = {}
-  for i = 0, FADE_LAYERS - 1 do
-    local at = obj + i * FADE_LAYER_SIZE
+  for i = 0, K.FADE_LAYERS - 1 do
+    local at = obj + i * K.FADE_LAYER_SIZE
     local a0, a1, p = Memory.read("f32", at + 0x0C), Memory.read("f32", at + 0x1C), Memory.read("u16", at + 0x28)
     if type(a0) ~= "number" or type(a1) ~= "number" or type(p) ~= "number" then
       out[#out + 1] = string.format("%d ?", i)
     else
-      out[#out + 1] = string.format("%d %.2f", i, p >= FADE_DONE and a1 or (a0 + (a1 - a0) * p / FADE_DONE))
+      out[#out + 1] = string.format("%d %.2f", i, p >= K.FADE_DONE and a1 or (a0 + (a1 - a0) * p / K.FADE_DONE))
     end
   end
   return "layer alpha " .. table.concat(out, ", ")
@@ -1031,7 +1145,7 @@ function COVER.clear_layer()
   if okm and held ~= nil then return "layer 1 kept black: the match exit holds it" end
   local obj = VRFW.game.flow_bright_fade()
   if not Memory.is_pointer(obj) then return "no bright-fade object" end
-  local at = obj + FADE_LAYER_SIZE
+  local at = obj + K.FADE_LAYER_SIZE
   local ok = Memory.write("f32", at + 0x0C, 0) and Memory.write("f32", at + 0x1C, 0)
   return ok and "layer 1 cleared" or "layer 1 not writable"
 end
@@ -1173,7 +1287,7 @@ function MenuScene.WalkPeopleCheck(s, check)
 end
 
 local function walking_frame(s, mgr, this)
-  local status, map = field(mgr, "map_jump_status"), field(mgr, "map_jump_map")
+  local status, map = field(mgr, "SceneState"), field(mgr, "SceneMap")
   if status == K.MAP_JUMP_PENDING and type(map) == "number" and map ~= 0 and map ~= run.map_id then
     local name = walk_map_name(s, map)
     if name then
@@ -1234,7 +1348,7 @@ local function walking_frame(s, mgr, this)
     if not ok or over then run.people_check = nil end
   end
   if s.walk_relight_ms > 0 and status ~= K.MAP_JUMP_PENDING and now() - (run.lit_at or 0) >= s.walk_relight_ms
-      and field(struct("MenuScene.MoveMainState", this), "entered") == 1 then
+      and field(struct("MoveMainState", this), "Entered") == 1 then
     run.lit_at = now()
     local ok, err = pcall(VRFW.call, "MenuScene.LightApply")
     if not ok and not run.light_warned then
@@ -1289,13 +1403,13 @@ local function on_field_frame(ev)
   run.calls = run.calls + 1
   local this, machine = ev.args[1], ev.args[2]
   local age = now() - run.since
-  local mgr = struct("MenuScene.ReserveManager", global("menu_scene_reserve_manager"))
+  local mgr = struct("ReserveManager", global("menu_scene_reserve_manager"))
   if run.state == "walking" then
     if not walking_frame(s, mgr, this) then return nil end
     return MenuScene.HandOverNow(s, machine, "asked while walking")
   end
-  local status, map = field(mgr, "map_jump_status"), field(mgr, "map_jump_map")
-  local entered = field(struct("MenuScene.MoveMainState", this), "entered")
+  local status, map = field(mgr, "SceneState"), field(mgr, "SceneMap")
+  local entered = field(struct("MoveMainState", this), "Entered")
   local seen = string.format("map jump status %s, map 0x%08X, field entered %s", tostring(status), tonumber(map) or 0, tostring(entered))
   if seen ~= run.last then
     run.last = seen
@@ -1385,11 +1499,11 @@ end
 -- The hand-over: the rpg state machine goes on to the title state over the loaded map (nothing is unloaded); when the
 -- scene was loaded for a root menu (MenuScene.RootEnter) the title opens that menu as its top menu.
 function MenuScene.HandOverNow(s, machine, why)
-  local m = struct("MenuScene.RpgMachine", machine)
-  local before = field(m, "next_state")
+  local m = struct("RpgMachine", machine)
+  local before = field(m, "NextState")
   local rm = root_entry and root_entry.key == s.key and root_entry.rm or nil
   root_entry = nil
-  if not write(m, "next_state", K.RPG_STATE_TITLE) then
+  if not write(m, "NextState", K.RPG_STATE_TITLE) then
     back_to_title("the rpg state machine is not writable")
     return nil
   end
@@ -1418,33 +1532,6 @@ end
 local function u32le(v)
   v = Id.unsigned(v)
   return string.char(v % 256, math.floor(v / 256) % 256, math.floor(v / 65536) % 256, math.floor(v / 16777216) % 256)
-end
-
--- a number as a little-endian IEEE float32 (Lua 5.2: no string.pack); normal numbers and 0
-local function f32le(x)
-  x = tonumber(x) or 0
-  if x == 0 then return "\0\0\0\0" end
-  local sign = x < 0 and 1 or 0
-  local m, e = math.frexp(math.abs(x))          -- |x| = m * 2^e, 0.5 <= m < 1
-  local mant = math.floor((m * 2 - 1) * 8388608 + 0.5)
-  local exp = e - 1 + 127
-  if mant >= 8388608 then mant, exp = 0, exp + 1 end
-  local v = sign * 2147483648 + exp * 8388608 + mant
-  return u32le(v)
-end
-
-local function replace_all(s, from, to)
-  if from == "" then return s, 0 end   -- an empty pattern matches nowhere: no endless loop
-  local parts, i, n = {}, 1, 0
-  while true do
-    local a, b = s:find(from, i, true)
-    if not a then break end
-    parts[#parts + 1] = s:sub(i, a - 1)
-    parts[#parts + 1] = to
-    i, n = b + 1, n + 1
-  end
-  parts[#parts + 1] = s:sub(i)
-  return table.concat(parts), n
 end
 
 local function unhex(h)
@@ -1559,7 +1646,7 @@ local function walk_jobs(s)
     local t = tables[k]
     local m, f = t.map, t.file
     -- a people map's npc_setting is the people's: its emptied copy is only the fallback a map waiting for its people
-    -- shows (MenuScene.HeadFor); the scene's own map without people_block keeps the game's
+    -- shows (MenuScene.HeadFor); the scene's own map with scene actors keeps the game's
     local fallback = f == "npc_setting" and s.people_block and t.people_map and m or nil
     if fallback or not (f == "npc_setting" and m == s.map) then
       -- the version the game reads; the filter is its whole file name (never the trigger's script <…>.lua.bin)
@@ -1737,14 +1824,17 @@ end
 
 -- [[VRFW.MenuSceneEmptied]] of a scene that is not walkable: the tables of the map this load shows (its own map, or the
 -- home stadium of map_from) served emptied from the request to the reset, every load (the map may change between
--- loads). The scene's npc_setting emptied keeps the map's own people out (the story's players on a retail stadium,
--- owner 2026-11-27); with people served as NPCs (people_as = "npc") the npc_setting is the people's and stays out.
+-- loads). The npc_setting of a scene with actors is always one of them: the map's own people (the story's players on a
+-- retail stadium, owner 2026-11-27) stay out. With people as map NPCs the npc_setting is the people's and stays out.
 function MenuScene.OwnMapTablesOn(s)
-  if s.walk or #s.emptied == 0 then return end
+  local actors = s.people_as == "actors"
+  if s.walk or (#s.emptied == 0 and not actors) then return end
   local done, failed = {}, {}
-  for _, row in ipairs(s.emptied) do
+  local rows = { table.unpack(s.emptied) }
+  if actors then rows[#rows + 1] = { files = { "npc_setting" }, keep = {} } end
+  for _, row in ipairs(rows) do
     for _, f in ipairs(row.files) do
-      if f == "npc_setting" and s.people_as ~= "actors" and next(s.spots) ~= nil then
+      if f == "npc_setting" and not actors and next(s.spots) ~= nil then
         failed[#failed + 1] = "npc_setting: the people's (people_as npc)"
       else
         local base = VRFW.files.game_file(VRFW.table_files.key("data/common/gamedata/map/" .. s.map .. "/" .. s.map .. "_" .. f))
@@ -1810,24 +1900,11 @@ function MenuScene.FilesOff(s, why)
   s.files = kept
 end
 
--- a spot's place in a people template: x, y, z, facing as little-endian float32
-local function spot_point(sp)
-  return f32le(sp.position[1]) .. f32le(sp.position[2]) .. f32le(sp.position[3]) .. f32le(sp.rot)
-end
-
--- The clip names of the scene's spots, sorted (the NPC packs are asked for these).
-local function clip_name_list(s)
-  local names = {}
-  for n in pairs(s.clip_names) do names[#names + 1] = n end
-  table.sort(names)
-  return names
-end
-
--- The clip names of the spots that motion set `set`'s NPC pack holds (a list), false when it has no pack: the pack
--- itself read (VRFW.files.contains, the whole file). The no-pack note is written once per set.
-local function pack_clips(s, set, names)
+-- The clip names of motion set `set`'s NPC pack (a list), false when it has no pack: VRFW.files.game_names, the pack's
+-- tables and name tables only, not its animation data. The no-pack note is written once per set.
+local function pack_clips(s, set)
   local path = string.format("data/common/chr/%s/%s_%s.g4pk", set, set, s.people_pack)
-  local ok, found, why = pcall(VRFW.files.contains, path, names)
+  local ok, found, why = pcall(VRFW.files.game_names, path)
   if not ok or type(found) ~= "table" then
     info(string.format("people: %s: motion set %s has no NPC pack %s (%s)", s.key, set, s.people_pack, tostring(ok and why or found)))
     return false
@@ -1835,18 +1912,14 @@ local function pack_clips(s, set, names)
   return found
 end
 
--- The clips of the scene's spots that motion set `set`'s NPC pack holds ({ [clip hash] = true }), nil = no NPC pack.
--- The templates carry them (clip_sets); people built at run time and scene actors (people_as = "actors", which need no
--- template: the actor plays its own pack's clips) read them from the scene's kept pack table (s.pack_table,
--- npc_pack_table), else ask the pack itself once per session (a set the table does not hold yet). An actor scene with
--- no [[VRFW.MenuScenePeople]] of its own (a mod's game modes stadium, 2026-11-26) placed no one before:
--- every member was "skipped (motion set … has no NPC pack)" although the pack was there.
+-- The clips motion set `set`'s NPC pack holds ({ [clip hash] = true }), nil = no NPC pack: from the scene's kept pack
+-- table (s.pack_table, npc_pack_table), else the pack itself, read once per session (a set the table does not hold yet).
 local function clips_of(s, set)
   if not set then return nil end
   local have = s.clip_sets[set]
-  if have ~= nil or not (s.people_block or s.people_as == "actors") then return have or nil end
+  if have ~= nil then return have or nil end
   local found = s.pack_table and s.pack_table[set]
-  if found == nil then found = pack_clips(s, set, clip_name_list(s)) end
+  if found == nil then found = pack_clips(s, set) end
   if found == false then
     s.clip_sets[set] = false
     return nil
@@ -1857,55 +1930,18 @@ local function clips_of(s, set)
   return s.clip_sets[set] or nil
 end
 
--- The NPC pack table of a scene built at run time, kept between starts (VRFW.derived, rebuilt when the game files, the
--- mods or the pack and clip names change): motion set -> the spots' clips its pack holds (false: no pack). A bank scene
--- builds it for every character of the club's bank when it was built (`sets`); a set it does not hold (a player signed
--- later) is read live once per session by clips_of. An actor scene (`by_sets`) keeps one entry per motion set
--- (actor_pack_table). Reading every pack is the one slow step of the people (each pack is read and searched whole).
--- The sets of `sets` whose entries are not kept for this start have their packs searched at once, one thread per pack
--- (VRFW.files.contains_many), before the entries are built from those answers: until 2026-12-05 the first start after
--- an install read them one after the other on the game thread (`NPC pack entries of 4 motion set(s) ready in 74 ms`,
--- loader.log 03:01:37).
-local function packs_ahead(s, sets, names)
-  local jobs, of_job = {}, {}
-  for _, set in ipairs(sets) do
-    if s.pack_table[set] == nil and not of_job[set] then
-      local okk, kept = pcall(VRFW.derived_kept, "menu_scene.actor_packs." .. s.key .. "." .. set, { s.people_pack, names })
-      if not (okk and kept == true) then
-        jobs[#jobs + 1] = { string.format("data/common/chr/%s/%s_%s.g4pk", set, set, s.people_pack), names }
-        of_job[set] = #jobs
-      end
-    end
-  end
-  if #jobs < 2 then return {} end
-  local ok, found, why = pcall(VRFW.files.contains_many, jobs)
-  if not ok or type(found) ~= "table" then
-    info(string.format("people: %s: packs not searched at once (%s): one after the other", s.key, tostring(found)))
-    return {}
-  end
-  local out = {}
-  for set, i in pairs(of_job) do
-    if type(found[i]) == "table" then
-      out[set] = found[i]
-    else
-      info(string.format("people: %s: motion set %s has no NPC pack %s (%s)", s.key, set, s.people_pack,
-        tostring(type(why) == "table" and why[i] or "no answer")))
-      out[set] = false
-    end
-  end
-  return out
-end
-
+-- The NPC pack table of a scene, kept between starts (VRFW.derived, rebuilt when the game files, the mods or the pack
+-- name change): motion set -> the clip names its pack holds (false: no pack). A bank scene builds it for every character
+-- of the club's bank when it was built (`sets`); a set it does not hold (a player signed later) is read live once per
+-- session by clips_of. An actor scene (`by_sets`) keeps one entry per motion set (actor_pack_table).
 local function actor_pack_table(s, sets)
   s.pack_table = s.pack_table or {}
-  local names, t0, read, kept = clip_name_list(s), now(), 0, 0
-  local ahead = packs_ahead(s, sets, names)
+  local t0, read, kept = now(), 0, 0
   for _, set in ipairs(sets) do
     if s.pack_table[set] == nil then
-      local ok, found = pcall(VRFW.derived, "menu_scene.actor_packs." .. s.key .. "." .. set, { s.people_pack, names }, function()
+      local ok, found = pcall(VRFW.derived, "menu_scene.actor_packs." .. s.key .. "." .. set, { s.people_pack }, function()
         read = read + 1
-        if ahead[set] ~= nil then return ahead[set] end
-        return pack_clips(s, set, names)
+        return pack_clips(s, set)
       end)
       -- not kept: clips_of reads the pack live once this session
       if ok and (type(found) == "table" or found == false) then
@@ -1929,13 +1965,11 @@ end
 local function npc_pack_table(s, sets, by_sets)
   if by_sets then return actor_pack_table(s, sets) end
   if s.pack_table then return end
-  local names = clip_name_list(s)
   local t0 = now()
-  local parts = { s.people_pack, names }
-  local ok, t = pcall(VRFW.derived, "menu_scene.npc_packs." .. s.key, parts, function()
+  local ok, t = pcall(VRFW.derived, "menu_scene.npc_packs." .. s.key, { s.people_pack }, function()
     local out = {}
     for _, set in ipairs(sets) do
-      if out[set] == nil then out[set] = pack_clips(s, set, names) end
+      if out[set] == nil then out[set] = pack_clips(s, set) end
     end
     return out
   end)
@@ -2033,7 +2067,7 @@ local function assign_people(s, members, avatar)
       -- a source's person (bank_members): his own spot, kit and keeper flag
       local spot = s.spots[tonumber(src_slot)]
       add_person(src_base .. ":" .. src_set, "guest", spot, tonumber(src_kit), src_keeper == "1")
-      -- the spot's marker (marker_block): a source's person carries its effect rows, the team and bank do not
+      -- the spot's marker (effects): a source's person carries its effect rows, the team and bank do not
       local last = placed[#placed]
       if last and last.spot == spot then last.marker = spot.marker end
     elseif at_slot then
@@ -2068,25 +2102,6 @@ local function assign_people(s, members, avatar)
     end
   end
   return placed, notes
-end
-
--- The per-NPC lists of a people template, in NPC order (research/scripts/menu_scene_people_build.py writes them so):
--- a template of N people shortened to its first k rows of each is the template of k people.
-local PEOPLE_LISTS = { "NPC_BASE", "NPC_CFG", "NPC_APPAER", "NPC_PRESET" }
-
--- The template for `count` people: its own, else the smallest larger one shortened (VRFW.files.keep_rows).
-local function people_template(s, count)
-  if s.templates[count] then return unhex(s.templates[count]) end
-  local best
-  for n in pairs(s.templates) do
-    if n > count and (not best or n < best) then best = n end
-  end
-  if not best then return nil, string.format("no template for %d people (rebuild %s_people.toml)", count, s.key) end
-  local ok, bytes, _, why = pcall(VRFW.files.keep_rows, unhex(s.templates[best]), PEOPLE_LISTS, count)
-  if not ok or not bytes then
-    return nil, string.format("the template of %d people not shortened to %d: %s", best, count, tostring(ok and why or bytes))
-  end
-  return bytes
 end
 
 -- people = "bank": the club's bank players whose skeleton has an NPC pack, in a new order each local day (the date
@@ -2455,12 +2470,7 @@ local function people_signature(list)
   return table.concat(parts, ",")
 end
 
--- The game file key of a map's npc_setting (the version the game reads), nil when the map has none.
-local function npc_setting_file(m)
-  return VRFW.files.game_file(VRFW.table_files.key(string.format("data/common/gamedata/map/%s/%s_npc_setting", m, m)))
-end
-
--- The people built at run time (people_block): one npc_setting per map that has spots, served and redirected; a map
+-- The people as map NPCs: one npc_setting per map that has spots, served and redirected; a map
 -- whose spots got nobody is served with no people (its story NPCs never show). A map whose people are the same as at
 -- its last build this session (Back to walking on the same day with the same team) gets those bytes again, unbuilt.
 -- Answers the bytes of the scene's map.
@@ -2595,82 +2605,29 @@ function MenuScene.HeadFor(s, m)
   return late
 end
 
+-- The people of a scene that shows them as map NPCs, served: how many stand, and a text.
 local function serve_people(s, members, uniform, avatar)
   local placed, notes = assign_people(s, members, avatar)
   local kit = s.people_kit == "team" and (tonumber(uniform) or 0) or 0
-  if s.people_block then
-    local bytes, maps = serve_built(s, placed, kit)
-    s.people_bytes = bytes
-    s.unparsed_checked = false
-    if s.people == "bank" then bank_placed(s, placed) end
-    if s.people_reread and run.state == "up" and run.key == s.key and bytes then
-      s.npc_reread = bytes
-      people_news()
-    end
-    -- how many people of each kind (the spots' pose) copy a retail block, how many play the plain idle block
-    local kinds, kind_names = {}, {}
-    for _, p in ipairs(placed) do
-      local k = p.clips and (p.spot.pose or "?") or "idle"
-      if not kinds[k] then kinds[k] = 0 kind_names[#kind_names + 1] = k end
-      kinds[k] = kinds[k] + 1
-    end
-    table.sort(kind_names)
-    for i, k in ipairs(kind_names) do kind_names[i] = string.format("%s %d", k, kinds[k]) end
-    info(string.format("people: %s: %d placed (kit 0x%08X; %s), built per map: %s; %s", s.key, #placed, kit,
-      table.concat(kind_names, ", "), maps, table.concat(notes, "; ")))
-    run.placed = #placed
-    return #placed, string.format("%d placed", #placed)
-  end
-  local bytes, no_template = people_template(s, #placed)
-  if not bytes then return 0, no_template end
-  local moves = {}
-  local function place_marker(k) return string.rep("\255\255\255\127" .. u32le(K.PLACE_SENTINEL + k), 2) end
-  for i, p in ipairs(placed) do
-    local k = i - 1
-    local n1, n2, n3, n4
-    bytes, n1 = replace_all(bytes, u32le(CHARA_SENTINEL + k), u32le(p.base))
-    bytes, n2 = replace_all(bytes, u32le(UNIFORM_SENTINEL + k), u32le(p.own_kit or (p.kit and kit) or 0))
-    bytes, n3 = replace_all(bytes, u32le(CLIP_SENTINEL + k), u32le(p.clip))
-    bytes, n4 = replace_all(bytes, string.format(K.SKELETON_PLACEHOLDER, k), p.set)
-    -- NPC_BASE column 9 selects the keeper version of the same team uniform.
-    local keeper_count
-    bytes, keeper_count = replace_all(bytes, u32le(K.KEEPER_SENTINEL + k), u32le(p.keeper and 1 or 0))
-    if p.keeper and keeper_count ~= 1 then return 0, "keeper preview requires rebuilt people templates" end
-    local baked = s.spots[i]
-    if baked and baked ~= p.spot then
-      local moved
-      bytes, moved = replace_all(bytes, spot_point(baked), place_marker(k))
-      if moved == 1 then
-        moves[#moves + 1] = { k = k, spot = p.spot }
-      else
-        notes[#notes + 1] = string.format("slot %d: the template place of index %d not found (%d)", p.spot.slot, k, moved)
-      end
-    end
-    if n1 ~= 1 or n2 ~= 1 or n3 < 1 or n4 ~= 2 then
-      return 0, string.format("template of %d people: spot %d sentinels %d/%d/%d/%d (rebuild it)", #placed, i, n1, n2, n3, n4)
-    end
-    notes[#notes + 1] = string.format("slot %d %s %s: 0x%08X set %s clip 0x%08X", p.spot.slot, p.role, p.spot.pose, p.base, p.set, p.clip)
-  end
-  for _, m in ipairs(moves) do
-    bytes = replace_all(bytes, place_marker(m.k), spot_point(m.spot))
-  end
-  people_served = people_served + 1
-  local key = VRFW.table_files.key(string.format("data/common/gamedata/map/%s/vrfw_menu_scene_people_%d", s.map, people_served))
-  local ok, why = VRFW.files.serve(key, bytes)
-  if not ok then return 0, "serve refused: " .. tostring(why) end
-  local f = s.map .. "_npc_setting"
-  local okr, whyr = VRFW.files.redirect(f, key)
-  if not okr then return 0, "redirect refused: " .. tostring(whyr) end
-  redirected[f] = true
+  local bytes, maps = serve_built(s, placed, kit)
   s.people_bytes = bytes
   s.unparsed_checked = false
   if s.people == "bank" then bank_placed(s, placed) end
-  if s.people_reread and run.state == "up" and run.key == s.key then
+  if s.people_reread and run.state == "up" and run.key == s.key and bytes then
     s.npc_reread = bytes
     people_news()
   end
-  info(string.format("people: %s: %d placed (kit 0x%08X), %d bytes served as %s; %s", s.key, #placed, kit, #bytes, key,
-    table.concat(notes, "; ")))
+  -- how many people of each kind (the spots' pose) copy a retail block, how many play the plain idle block
+  local kinds, kind_names = {}, {}
+  for _, p in ipairs(placed) do
+    local k = p.clips and (p.spot.pose or "?") or "idle"
+    if not kinds[k] then kinds[k] = 0 kind_names[#kind_names + 1] = k end
+    kinds[k] = kinds[k] + 1
+  end
+  table.sort(kind_names)
+  for i, k in ipairs(kind_names) do kind_names[i] = string.format("%s %d", k, kinds[k]) end
+  info(string.format("people: %s: %d placed (kit 0x%08X; %s), built per map: %s; %s", s.key, #placed, kit,
+    table.concat(kind_names, ", "), maps, table.concat(notes, "; ")))
   run.placed = #placed
   return #placed, string.format("%d placed", #placed)
 end
@@ -2704,7 +2661,7 @@ end
 
 local actor_lists = {}   -- scene key -> { [i] = person } of its last People call
 local function actor_people(s, all, uniform, avatar)
-  -- The motion sets of a people text's members that no template of scene `s` carries (each item's "<base>:<set>"),
+  -- The motion sets of a people text's members whose clips scene `s` has not read yet (each item's "<base>:<set>"),
   -- sorted, each once.
   local function member_sets(text)
     local seen, out = {}, {}
@@ -2720,15 +2677,17 @@ local function actor_people(s, all, uniform, avatar)
   end
   -- a bank scene keeps the table of its whole bank (bank_members)
   if not s.people_block then npc_pack_table(s, member_sets(tostring(all or "") .. "," .. tostring(avatar or "")), true) end
+  mark_step("people: pack table")
   local placed, notes = assign_people(s, all, avatar)
+  mark_step("people: assign")
   local kit = s.people_kit == "team" and (tonumber(uniform) or 0) or 0
   -- the staff wear the team's kit too, with their role as its kit kind (actor_uniform_kind): the game dresses them
   for _, p in ipairs(placed) do p.kit_id = p.own_kit or ((p.kit or staff_role(p.role)) and kit) or 0 end
   actor_lists[s.key] = placed
   actors_news()
+  mark_step("people: actors news")
   Photo.read_ahead(s, placed)
-  local ok, n, why = pcall(serve_people, s, "", uniform, "")
-  if not ok or n ~= 0 then warn(string.format("people: %s: the empty npc_setting not served (%s)", s.key, tostring(ok and why or n))) end
+  mark_step("people: photo read ahead")
   run.placed = 0
   info(string.format("people: %s: %d as scene actors (kit 0x%08X); %s", s.key, #placed, kit, table.concat(notes, "; ")))
   return #placed, string.format("%d actor(s)", #placed)
@@ -2748,6 +2707,7 @@ function MenuScene.People(key, members, uniform, avatar, sources)
   if not s then return 0, "unknown scene" end
   local t_people = now()
   paint_team(s, tonumber(uniform) or 0)
+  mark_step("people: paint team")
   if s.people == "map" then
     run.placed = 0
     info(string.format("people: %s: the map's own npc_setting (people = \"map\", a control test): nothing served", s.key))
@@ -2762,6 +2722,7 @@ function MenuScene.People(key, members, uniform, avatar, sources)
       if b then taken[Id.unsigned(b)] = true end
     end
     members, text = bank_members(s, members, avatar_base, taken, source_texts(sources))
+    mark_step("people: bank members")
     info(string.format("people: %s: %s", s.key, text))
   elseif s.people ~= "active_team" and s.people ~= "provided" then
     members = ""
@@ -2898,10 +2859,10 @@ function Photo.facts(ph, placed)
     for _, pl in ipairs(players) do out[pl[1]] = Photo.player_facts(ph, pl[1], pl[2], front) end
     return out
   end
-  local ok, facts = pcall(VRFW.derived, "menu_scene.photo." .. ph.name, parts, build)
+  local ok, facts = pcall(VRFW.derived, "menu_scene.photo." .. ph.id, parts, build)
   Photo.read_ahead_done(ph)
   if ok and type(facts) == "table" then return facts end
-  warn(string.format("photo: %s: facts not kept (%s): read now", ph.name, tostring(facts)))
+  warn(string.format("photo: %s: facts not kept (%s): read now", ph.id, tostring(facts)))
   return build()
 end
 
@@ -2915,7 +2876,7 @@ function Photo.read_ahead(s, placed)
   local ph = rm and rm.photo ~= "" and s.photos and s.photos[rm.photo] or nil
   if not ph or s.people_as ~= "actors" then return end
   local players, _, parts = Photo.fact_parts(ph, placed)
-  local okk, kept = pcall(VRFW.derived_kept, "menu_scene.photo." .. ph.name, parts)
+  local okk, kept = pcall(VRFW.derived_kept, "menu_scene.photo." .. ph.id, parts)
   if okk and kept == true then return end
   local files, seen, charas = {}, {}, {}
   for _, pl in ipairs(players) do
@@ -2933,7 +2894,7 @@ function Photo.read_ahead(s, placed)
   local ok, started, why = pcall(VRFW.photo.prefetch, { pose_table = ph.own_pose_table or "",
     scale_table = ph.height_scale_table or "", scale_columns = ph.height_scale_columns or {}, charas = charas, files = files })
   Photo.reading_ahead = ok and started == true
-  info(string.format("photo: %s: %s read ahead on a background thread (%d player(s), %d pack file(s)): %s", s.key, ph.name,
+  info(string.format("photo: %s: %s read ahead on a background thread (%d player(s), %d pack file(s)): %s", s.key, ph.id,
     #charas, #files, Photo.reading_ahead and "started" or tostring(ok and why or started)))
 end
 
@@ -2942,7 +2903,7 @@ function Photo.read_ahead_done(ph)
   if not Photo.reading_ahead then return end
   Photo.reading_ahead = false
   local ok, n = pcall(VRFW.photo.prefetch_done)
-  info(string.format("photo: %s: read-ahead done (%s pack file(s) dropped)", ph.name, ok and tostring(n) or ("? " .. tostring(n))))
+  info(string.format("photo: %s: read-ahead done (%s pack file(s) dropped)", ph.id, ok and tostring(n) or ("? " .. tostring(n))))
 end
 
 -- A staff member's motion bank (his skeleton's [[VRFW.Menu.ScenePhotoBank]] set, else his motion set) and whether its
@@ -3020,7 +2981,7 @@ function Photo.actors(s, ph, placed)
   end
   local ok, laid = pcall(VRFW.photo.layout, ph, people)
   if not ok or type(laid) ~= "table" then
-    warn(string.format("photo: %s: %s not laid out (%s): the scene's own spots", s.key, ph.name, tostring(laid)))
+    warn(string.format("photo: %s: %s not laid out (%s): the scene's own spots", s.key, ph.id, tostring(laid)))
     return nil
   end
   local out, ids = { n = 0 }, {}
@@ -3031,7 +2992,7 @@ function Photo.actors(s, ph, placed)
     if spot.place == "staff" and not person.staff_held then spot.clip, spot.pack = ph.missing_bank_clip, ph.missing_bank_pack end
     local clip = spot.clip == "#own" and person.own_hash or D.id_of(spot.clip)
     local set = spot.place == "missing_bank" and p.set or w.bank
-    local id = string.format("photo:%s:%.0f:%s:%s:%.0f:%.0f%s@%.2f,%.2f", ph.name, p.base, set, spot.pack, p.kit_id, clip,
+    local id = string.format("photo:%s:%.0f:%s:%s:%.0f:%.0f%s@%.2f,%.2f", ph.id, p.base, set, spot.pack, p.kit_id, clip,
       p.captain and (":" .. K.CAPTAIN_MARK) or "", spot.x, spot.z)
     out.n = out.n + 1
     ids[#ids + 1] = id
@@ -3059,7 +3020,7 @@ function Photo.actors(s, ph, placed)
     local model, bone = D.id_of(ph.captain_prop), D.id_of(ph.captain_prop_bone or "")
     if model and bone then
       out.n = out.n + 1
-      local id = string.format("photo:%s:prop:%s@%s", ph.name, ph.captain_prop, captain.id)
+      local id = string.format("photo:%s:prop:%s@%s", ph.id, ph.captain_prop, captain.id)
       ids[#ids + 1] = id
       out[out.n] = { id = id, base = model, prop = true, parent_slot = captain.slot, bone = bone, role = "prop",
         slot = 1000 + out.n, x = captain.x, y = captain.y, z = captain.z, rot = captain.rot, clip = 0, clip_list = {},
@@ -3074,10 +3035,10 @@ function Photo.actors(s, ph, placed)
   out.sig = table.concat(ids, ",")
   Photo.last = { ph = ph, placed = placed, out = out }
   if captain then
-    info(string.format("photo: %s: %s: the captain %s at z %.2f (declared %.2f, captain_clearance %.2f)", s.key, ph.name,
+    info(string.format("photo: %s: %s: the captain %s at z %.2f (declared %.2f, captain_clearance %.2f)", s.key, ph.id,
       Id.hex_text(captain.base), captain.z, ph.centre_z, ph.captain_clearance))
   end
-  info(string.format("photo: %s: %s: %d person(s) placed (%s)", s.key, ph.name, out.n, Photo.summary(out)))
+  info(string.format("photo: %s: %s: %d person(s) placed (%s)", s.key, ph.id, out.n, Photo.summary(out)))
   return out
 end
 
@@ -3091,7 +3052,7 @@ function Photo.prepare(s, rm)
   if not ph or s.people_as ~= "actors" or not placed then return end
   local t = now()
   local out = Photo.actors(s, ph, placed)
-  info(string.format("photo: %s: %s laid out at the hand-over for root menu %s in %d ms (%s)", s.key, ph.name, rm.menu,
+  info(string.format("photo: %s: %s laid out at the hand-over for root menu %s in %d ms (%s)", s.key, ph.id, rm.menu,
     math.floor(now() - t), out and "kept for its first frame" or "not laid out"))
 end
 
@@ -3125,14 +3086,14 @@ end
 function Photo.on_create(ev)
   if not Photo.probe_on then return nil end
   Photo.probe_lines = Photo.probe_lines + 1
-  local r = ev.args and ev.args[3] and Memory.read_struct("MenuScene.CreateRequest", ev.args[3])
+  local r = ev.args and ev.args[3] and Memory.read_struct("SceneCreateRequest", ev.args[3])
   if not r then
     info("create probe: the request is not readable")
   else
     info(string.format("create probe: %s kind %s id %s%s class %s +2C %s +44 %s flags48 %s flags4C %s +6C %s",
-      tostring(Photo.text_at(r.name)), tostring(r.kind), Id.hex_text(r.model),
-      r.kind == 2 and (" (model name " .. tostring(Photo.text_at(r.model_name)) .. ")") or "", Id.hex_text(r.class),
-      Id.hex_text(r.at_2c), Id.hex_text(r.at_44), Id.hex_text(r.flags_48), Id.hex_text(r.flags_4c), Id.hex_text(r.at_6c)))
+      tostring(Photo.text_at(r.Name)), tostring(r.Kind), Id.hex_text(r.Model),
+      r.Kind == 2 and (" (model name " .. tostring(Photo.text_at(r.ModelName)) .. ")") or "", Id.hex_text(r.Class),
+      Id.hex_text(r.Unknown2C), Id.hex_text(r.Unknown44), Id.hex_text(r.Flags48), Id.hex_text(r.Flags4C), Id.hex_text(r.Unknown6C)))
   end
   if Photo.probe_lines >= Photo.PROBE_LINES then Photo.create_probe(false, "its " .. Photo.PROBE_LINES .. " lines logged") end
   return nil
@@ -3148,8 +3109,8 @@ function Photo.lines_probe(s)
     local text = string.format("%s at %s holds %s", g[2], at and string.format("0x%X", at) or "(not resolved)",
       held and string.format("0x%X", held) or "0 (none)")
     if held and g[2] == "Field.VisualState" then
-      local v = Memory.read_struct("MenuScene.FieldVisualState", held)
-      text = text .. string.format(" (small match byte %s)", v and tostring(v.small_match) or "not readable")
+      local v = Memory.read_struct("FieldVisualState", held)
+      text = text .. string.format(" (small match byte %s)", v and tostring(v.SmallMatch) or "not readable")
     end
     parts[#parts + 1] = text
   end
@@ -3168,19 +3129,59 @@ function Photo.summary(out)
   return table.concat(order, ", ")
 end
 
+-- A face-off ([[VRFW.Menu.SceneDuel]], docs/framework/menu-scene.md «A rival before the team photo»): one person a
+-- screen over the root menu names (CMND_VRFW_MENU_SCENE_DUEL), standing before the root menu's team photo, which stays.
+local Duel = {}
+Duel.SLOT = 2001
+
+-- The person of a face-off: "<chara_base>:<motion set>:<uniform>:<field|keeper>[:captain][:away]" -> table, or nil.
+function Duel.person(text)
+  local base, set, uniform, kind, rest = tostring(text or ""):match("^(%d+):(%w+):(%d+):(%a+)(.*)$")
+  if not base or tonumber(base) == 0 or (kind ~= "field" and kind ~= "keeper") then return nil end
+  local marks = {}
+  for m in rest:gmatch(":(%a+)") do marks[m] = true end
+  return { base = tonumber(base), set = set, uniform = tonumber(uniform) or 0, keeper = kind == "keeper",
+    captain = marks.captain == true, away = marks.away == true }
+end
+
+-- Scene `s`'s team photo actor list `photo` with face-off `du`'s person added on a slot of his own (a new person takes the
+-- slot: the old one leaves as he comes); the photo's own list is not touched (it is kept for the next asks).
+function Duel.actors(s, du, photo)
+  local p, d = du.person, du.d
+  if not p then return photo end
+  local out = { n = 0 }
+  for k, v in pairs(photo) do
+    if type(k) ~= "number" then out[k] = v end
+  end
+  for i = 1, photo.n do out[i] = photo[i] end
+  out.n = photo.n
+  local clip = D.id_of(d.clip) or 0
+  local id = string.format("duel:%s:%.0f:%s:%.0f:%s%s%s", du.id, p.base, p.set, p.uniform,
+    p.keeper and "keeper" or "field", p.captain and ":captain" or "", p.away and ":away" or "")
+  out.n = out.n + 1
+  out[out.n] = { id = id, base = p.base, set = p.set, pack = d.pack, kit = p.uniform, keeper = p.keeper,
+    role = p.keeper and "keeper" or "player", uniform = p.uniform, uniform_kind = p.keeper and "keeper" or "field",
+    captain = p.captain, away = p.away, face = s.actor_face, hold_face = s.actor_hold_face,
+    slot = Duel.SLOT, x = d.x, y = d.y or 0, z = d.z, rot = d.rot, clip = clip, clip_list = { clip }, clips = d.clip }
+  out.sig = (photo.sig or "") .. "," .. id
+  return out
+end
+
 function MenuScene.Actors(key)
   local s = by_key[tostring(key or "")]
   if not s or s.guests_as ~= "actors" then return "" end
   if s.people_as == "actors" then
+    local live = run.state == "up" or run.state == "switching"
     -- the root menu handed over to (switching: its OnInit) or up stands the people as its team photo
     local ph = run.photo and run.key == s.key and s.photos and s.photos[run.photo] or nil
-    local live = run.state == "up" or run.state == "switching"
     local photo = ph and live and Photo.actors(s, ph, actor_lists[s.key] or {}) or nil
     if photo then
       photo.people, photo.actor_type, photo.fade_seconds = 1, s.actor_type, s.actor_fade_seconds
       -- the root menu keeps the room black until this first set stands (MenuScene.RootMenu `people`) and its fade-in
       -- shows them: the first set is shown at once
       photo.stagger_frames, photo.room_waits = s.actor_stagger_frames, 1
+      -- a face-off asked by a screen over the root menu (MenuScene.Duel): its person joins the photo
+      if run.duel then return Duel.actors(s, run.duel, photo) end
       return photo
     end
     local out, ids = { n = 0 }, {}
@@ -3417,6 +3418,7 @@ VRFW.on("game:reset", function(ev)
   run.hud_fix, run.people_check = nil, nil
   run.root_menu, run.root_pending = nil, nil   -- a root menu over the scene's map ends with it
   run.photo = nil                    -- and its team photo
+  run.duel = nil                     -- and a face-off
   actors_news()
   Photo.create_probe(false, "the game reset")
   if travel_target then
@@ -3446,15 +3448,15 @@ VRFW.on("game:reset", function(ev)
   end
 end)
 
-local CAMERA_KEY, CAMERA_TABLE = "VRFW.menu_scene.camera", "VRFW.MenuScene.Cameras"
+K.CAMERA_KEY, K.CAMERA_TABLE = "VRFW.menu_scene.camera", "VRFW.MenuScene.Cameras"
 -- the pose a camera holds in this frame (MenuScene.CameraView's pre_when key): the hook skips the script for it
-local HELD_TABLE = "VRFW.MenuScene.HeldPoses"
-local WORD = 4294967296
+K.HELD_TABLE = "VRFW.MenuScene.HeldPoses"
+K.WORD = 4294967296
 local following = {}
 local clip_logged = {}              -- name crc -> true: the clip planes copy logged
 local own_pose = {}
 local written_pose = {}             -- name crc -> the pose the shots wrote into it last
-local CAM_HOOK = "MenuScene.CameraView"
+K.CAM_HOOK = "MenuScene.CameraView"
 local cam = { on = false, scene = nil, from = nil, to = nil, at = 0, name = nil, writes = 0, hook = false, seconds = 0, ease = "smooth",
   home = false }
 
@@ -3462,7 +3464,7 @@ local function pose_of(sh)
   return { eye = { sh.eye[1], sh.eye[2], sh.eye[3] }, target = { sh.target[1], sh.target[2], sh.target[3] }, fov = sh.fov }
 end
 
-local function mix(a, b, t)
+function Maths.mix(a, b, t)
   return a + (b - a) * t
 end
 
@@ -3475,11 +3477,11 @@ end
 
 -- a pose between two poses at k (0..1, eased by the caller).
 local function blend_pose(a, b, k, turn)
-  local eye = { mix(a.eye[1], b.eye[1], k), mix(a.eye[2], b.eye[2], k), mix(a.eye[3], b.eye[3], k) }
-  local fov = mix(a.fov, b.fov, k)
+  local eye = { Maths.mix(a.eye[1], b.eye[1], k), Maths.mix(a.eye[2], b.eye[2], k), Maths.mix(a.eye[3], b.eye[3], k) }
+  local fov = Maths.mix(a.fov, b.fov, k)
   if turn ~= "slerp" then
     return { eye = eye, fov = fov,
-      target = { mix(a.target[1], b.target[1], k), mix(a.target[2], b.target[2], k), mix(a.target[3], b.target[3], k) } }
+      target = { Maths.mix(a.target[1], b.target[1], k), Maths.mix(a.target[2], b.target[2], k), Maths.mix(a.target[3], b.target[3], k) } }
   end
   local fa = { a.target[1] - a.eye[1], a.target[2] - a.eye[2], a.target[3] - a.eye[3] }
   local fb = { b.target[1] - b.eye[1], b.target[2] - b.eye[2], b.target[3] - b.eye[3] }
@@ -3497,7 +3499,7 @@ local function blend_pose(a, b, k, turn)
     local sa, sb = math.sin((1 - k) * w) / math.sin(w), math.sin(k * w) / math.sin(w)
     dir = { ua[1] * sa + ub[1] * sb, ua[2] * sa + ub[2] * sb, ua[3] * sa + ub[3] * sb }
   end
-  local len = mix(la, lb, k)
+  local len = Maths.mix(la, lb, k)
   return { eye = eye, fov = fov, target = { eye[1] + dir[1] * len, eye[2] + dir[2] * len, eye[3] + dir[3] * len } }
 end
 
@@ -3564,12 +3566,20 @@ local function set_shot(s, name, why)
   local t = now()
   cam.from = cam.to and pose_now(s, t) or nil
   cam.left = cam.name
-  pcall(VRFW.native.table_clear, HELD_TABLE)
+  pcall(VRFW.native.table_clear, K.HELD_TABLE)
+  local came = cam.came
   cam.to, cam.at, cam.name = pose_of(sh), t, sh.name
-  -- the move into a shot: its own time and ease, else the scene's
-  cam.seconds = (sh.move_seconds and sh.move_seconds >= 0) and sh.move_seconds
-    or (cam.from and auto_seconds(s, cam.from, cam.to)) or s.shot_seconds
-  cam.ease = (sh.ease and sh.ease ~= "") and sh.ease or s.shot_ease
+  if came and came.to == cam.left and came.from == sh.name then
+    -- the way back to the shot the camera came from: the same move reversed (its time and ease), never a cut into a
+    -- shot whose own move is instant (owner 2026-12-13: the way back as smooth as the way in)
+    cam.seconds, cam.ease = came.seconds, came.ease
+  else
+    -- the move into a shot: its own time and ease, else the scene's
+    cam.seconds = (sh.move_seconds and sh.move_seconds >= 0) and sh.move_seconds
+      or (cam.from and auto_seconds(s, cam.from, cam.to)) or s.shot_seconds
+    cam.ease = (sh.ease and sh.ease ~= "") and sh.ease or s.shot_ease
+  end
+  cam.came = { from = cam.left, to = sh.name, seconds = cam.seconds, ease = cam.ease }
   if is_cut(s, cam.from, cam.to) then
     cam.from = nil
     why = why .. ", a cut"
@@ -3582,20 +3592,21 @@ end
 function MenuScene.CameraStart(s)
   if s.camera_crc == 0 or not cam.hook then return end
   cam.on, cam.scene, cam.name, cam.to, cam.from, cam.writes, cam.object, cam.view_logged = true, s, nil, nil, nil, 0, nil, {}
+  cam.came = nil
   cam.kept = 0
   cam.home = s.home_shot ~= ""
   set_shot(s, cam.home and s.home_shot or s.default_shot, cam.home and "the scene's home entry" or "the scene's default")
-  pcall(VRFW.native.table_set, CAMERA_TABLE, s.camera_crc, 1)
-  pcall(VRFW.state.set, CAMERA_KEY, 1)
+  pcall(VRFW.native.table_set, K.CAMERA_TABLE, s.camera_crc, 1)
+  pcall(VRFW.state.set, K.CAMERA_KEY, 1)
   info(string.format("shots on: camera %s (0x%08X)", s.camera, s.camera_crc))
 end
 
 function MenuScene.CameraStop(why)
   if not cam.on then return end
   cam.on, cam.object, cam.home = false, nil, false
-  pcall(VRFW.state.set, CAMERA_KEY, 0)
-  pcall(VRFW.native.table_clear, CAMERA_TABLE)
-  pcall(VRFW.native.table_clear, HELD_TABLE)
+  pcall(VRFW.state.set, K.CAMERA_KEY, 0)
+  pcall(VRFW.native.table_clear, K.CAMERA_TABLE)
+  pcall(VRFW.native.table_clear, K.HELD_TABLE)
   following, own_pose, written_pose = {}, {}, {}
   info(string.format("shots off (%s) after %d camera write(s), %d call(s) that found the pose held", tostring(why), cam.writes,
     cam.kept or 0))
@@ -3604,11 +3615,11 @@ end
 
 local function remember_own_pose(name, c)
   local v = {}
-  for _, f in ipairs({ "pos_x", "pos_y", "pos_z", "target_x", "target_y", "target_z", "fov" }) do
+  for _, f in ipairs({ "PosX", "PosY", "PosZ", "TargetX", "TargetY", "TargetZ", "Fov" }) do
     v[f] = field(c, f)
     if type(v[f]) ~= "number" or v[f] ~= v[f] then return end
   end
-  local read = { eye = { v.pos_x, v.pos_y, v.pos_z }, target = { v.target_x, v.target_y, v.target_z }, fov = v.fov * 180 / math.pi }
+  local read = { eye = { v.PosX, v.PosY, v.PosZ }, target = { v.TargetX, v.TargetY, v.TargetZ }, fov = v.Fov * 180 / math.pi }
   local last = written_pose[name]
   if last then
     local moved = 0
@@ -3630,40 +3641,41 @@ local function remember_own_pose(name, c)
 end
 
 -- True when camera view `c` holds pose `p` already (eye, target within float precision, fov in radians).
-local POSE_FIELDS = { "pos_x", "pos_y", "pos_z", "target_x", "target_y", "target_z" }
+K.POSE_FIELDS = { "PosX", "PosY", "PosZ", "TargetX", "TargetY", "TargetZ" }
 local function holds_pose(c, p)
   local want = { p.eye[1], p.eye[2], p.eye[3], p.target[1], p.target[2], p.target[3] }
-  for i, f in ipairs(POSE_FIELDS) do
+  for i, f in ipairs(K.POSE_FIELDS) do
     local v = field(c, f)
     if type(v) ~= "number" or math.abs(v - want[i]) > K.POSE_HELD_METRES then return false end
   end
-  local fov = field(c, "fov")
+  local fov = field(c, "Fov")
   return type(fov) == "number" and math.abs(fov - p.fov * math.pi / 180) <= 1e-5
 end
 
 -- Tell the hook that camera `c` holds this frame's pose: its pre_when key (eye x|y, look-at x|y, eye z|look-at z,
 -- frame|fov as raw words) goes into HELD_TABLE as the only entry, so the calls left in this frame that find the camera
 -- unchanged run no script; the next frame's key differs, so its first call comes here and moves the shot on.
-local function mark_held(c)
+K.HELD_FIELDS = { "PosX", "PosY", "PosZ", "TargetX", "TargetY", "TargetZ", "Fov" }
+local function mark_held(at)
   local frame = VRFW.frame_number()
   if frame == 0 then return end   -- no frame clock: every call asks the script
   local w = {}
-  for _, f in ipairs({ "pos_x_bits", "pos_y_bits", "pos_z_bits", "target_x_bits", "target_y_bits", "target_z_bits", "fov_bits" }) do
-    w[f] = field(c, f)
+  for _, f in ipairs(K.HELD_FIELDS) do
+    local off = Memory.field_of("Camera", f)
+    w[f] = off and Memory.read("u32", at + off)
     if type(w[f]) ~= "number" then return end
   end
-  local key = { { w.pos_y_bits, w.pos_x_bits }, { w.target_y_bits, w.target_x_bits }, { w.pos_z_bits, w.target_z_bits },
-    { frame % WORD, w.fov_bits } }
-  pcall(VRFW.native.table_replace, HELD_TABLE, nil, { { key, 1 } })
+  local key = { { w.PosY, w.PosX }, { w.TargetY, w.TargetX }, { w.PosZ, w.TargetZ }, { frame % K.WORD, w.Fov } }
+  pcall(VRFW.native.table_replace, K.HELD_TABLE, nil, { { key, 1 } })
 end
 
 local function on_camera_view(ev)
   if not cam.on or not cam.to then return nil end
   local s = cam.scene
-  local c = struct("MenuScene.Camera", ev.args[1])
+  local c = struct("Camera", ev.args[1])
   if not c then return nil end
   -- the scene's own camera is the one the hotspots are projected with; a following camera only takes the pose
-  local name = Memory.read("u32", ev.args[1] + K.CAMERA_NAME_AT)
+  local name = field(c, "Name")
   if name == nil or name == s.camera_crc then cam.object = c end
   -- one pose per game frame: the many calls of a frame share it, so a drifting shot (drift_metres) also writes at most
   -- once a frame
@@ -3678,19 +3690,19 @@ local function on_camera_view(ev)
   -- that finds another pose (the shot moved on, or the engine wrote its own) writes and marks the matrices stale.
   if holds_pose(c, p) then
     cam.kept = (cam.kept or 0) + 1
-    mark_held(c)
+    mark_held(ev.args[1])
     return nil
   end
-  local ok = write(c, "pos_x", p.eye[1]) and write(c, "pos_y", p.eye[2]) and write(c, "pos_z", p.eye[3])
-    and write(c, "target_x", p.target[1]) and write(c, "target_y", p.target[2]) and write(c, "target_z", p.target[3])
+  local ok = write(c, "PosX", p.eye[1]) and write(c, "PosY", p.eye[2]) and write(c, "PosZ", p.eye[3])
+    and write(c, "TargetX", p.target[1]) and write(c, "TargetY", p.target[2]) and write(c, "TargetZ", p.target[3])
   local fov = p.fov * math.pi / 180
-  local cur = field(c, "fov")
+  local cur = field(c, "Fov")
   if type(cur) == "number" and math.abs(cur - fov) > 1e-5 then
-    ok = write(c, "fov", fov) and write(c, "proj_dirty", 1) and ok
+    ok = write(c, "Fov", fov) and write(c, "ProjDirty", 1) and ok
   end
   -- World and view versions made stale: the engine rebuilds the matrices from position + look-at.
-  local parent = Memory.read("u32", field(c, "parent_ver")) or 0
-  for _, f in ipairs({ "world_ver", "view_ver" }) do
+  local parent = Memory.read("u32", field(c, "ParentVersion")) or 0
+  for _, f in ipairs({ "WorldVersion", "ViewVersion" }) do
     local v = field(c, f)
     if type(v) == "number" then
       local mine = v - bit32.band(v, 0x10000)
@@ -3700,11 +3712,11 @@ local function on_camera_view(ev)
   if name ~= nil and name ~= s.camera_crc then
     written_pose[name] = { eye = { p.eye[1], p.eye[2], p.eye[3] }, target = { p.target[1], p.target[2], p.target[3] }, fov = p.fov }
     local src = cam.object
-    local near, far = src and field(src, "clip_near"), src and field(src, "clip_far")
+    local near, far = src and field(src, "ClipNear"), src and field(src, "ClipFar")
     if type(near) == "number" and type(far) == "number" and near > 0 and far > near then
-      local mine_near, mine_far = field(c, "clip_near"), field(c, "clip_far")
+      local mine_near, mine_far = field(c, "ClipNear"), field(c, "ClipFar")
       if mine_near ~= near or mine_far ~= far then
-        ok = write(c, "clip_near", near) and write(c, "clip_far", far) and write(c, "proj_dirty", 1) and ok
+        ok = write(c, "ClipNear", near) and write(c, "ClipFar", far) and write(c, "ProjDirty", 1) and ok
         if not clip_logged[name] then
           clip_logged[name] = true
           info(string.format("camera 0x%08X: clip planes %s .. %s -> the scene camera's %.3f .. %.1f", name,
@@ -3714,19 +3726,19 @@ local function on_camera_view(ev)
     end
   end
   cam.writes = cam.writes + 1
-  if ok then mark_held(c) end
+  if ok then mark_held(ev.args[1]) end
   if cam.writes == 1 then
-    info(string.format("first camera write (%s); its clip planes %s .. %s", tostring(ok), tostring(field(c, "clip_near")),
-      tostring(field(c, "clip_far"))))
+    info(string.format("first camera write (%s); its clip planes %s .. %s", tostring(ok), tostring(field(c, "ClipNear")),
+      tostring(field(c, "ClipFar"))))
   end
   return nil
 end
 
-local function sub(a, b) return { a[1] - b[1], a[2] - b[2], a[3] - b[3] } end
-local function dot(a, b) return a[1] * b[1] + a[2] * b[2] + a[3] * b[3] end
-local function cross(a, b) return { a[2] * b[3] - a[3] * b[2], a[3] * b[1] - a[1] * b[3], a[1] * b[2] - a[2] * b[1] } end
-local function unit(a)
-  local l = math.sqrt(dot(a, a))
+function Maths.sub(a, b) return { a[1] - b[1], a[2] - b[2], a[3] - b[3] } end
+function Maths.dot(a, b) return a[1] * b[1] + a[2] * b[2] + a[3] * b[3] end
+function Maths.cross(a, b) return { a[2] * b[3] - a[3] * b[2], a[3] * b[1] - a[1] * b[3], a[1] * b[2] - a[2] * b[1] } end
+function Maths.unit(a)
+  local l = math.sqrt(Maths.dot(a, a))
   if l < 1e-9 then return { 0, 0, 1 } end
   return { a[1] / l, a[2] / l, a[3] / l }
 end
@@ -3746,37 +3758,37 @@ end
 
 -- the view the hotspots are projected with: eye, forward, right, up, vertical fov (degrees)
 local function view_of(eye, f, up, fov)
-  local r = unit(cross(f, up))
-  return { eye = eye, f = f, r = r, u = cross(r, f), fov = fov }
+  local r = Maths.unit(Maths.cross(f, up))
+  return { eye = eye, f = f, r = r, u = Maths.cross(r, f), fov = fov }
 end
 
 -- the declared pose's view (eye, target, vertical fov; the world's up)
 local function pose_view(p)
-  return view_of(p.eye, unit(sub(p.target, p.eye)), { 0, 1, 0 }, p.fov)
+  return view_of(p.eye, Maths.unit(Maths.sub(p.target, p.eye)), { 0, 1, 0 }, p.fov)
 end
 
-local function finite(v) return type(v) == "number" and v == v and v > -1e6 and v < 1e6 end
+function Maths.finite(v) return type(v) == "number" and v == v and v > -1e6 and v < 1e6 end
 
 local function engine_view(p)
   local c = cam.object
   if not c then return nil end
   local v = {}
-  for _, f in ipairs({ "view_eye_x", "view_eye_y", "view_eye_z", "view_axis_x", "view_axis_y", "view_axis_z",
-      "view_up_x", "view_up_y", "view_up_z", "fov" }) do
+  for _, f in ipairs({ "ViewEyeX", "ViewEyeY", "ViewEyeZ", "ViewAxisX", "ViewAxisY", "ViewAxisZ",
+      "ViewUpX", "ViewUpY", "ViewUpZ", "Fov" }) do
     v[f] = field(c, f)
-    if not finite(v[f]) then return nil end
+    if not Maths.finite(v[f]) then return nil end
   end
-  local eye = { v.view_eye_x, v.view_eye_y, v.view_eye_z }
-  local axis = sub({ v.view_axis_x, v.view_axis_y, v.view_axis_z }, eye)
-  local up = { v.view_up_x, v.view_up_y, v.view_up_z }
-  if dot(axis, axis) < 1e-6 or dot(up, up) < 1e-6 or v.fov <= 0.01 or v.fov >= 3.0 then return nil end
+  local eye = { v.ViewEyeX, v.ViewEyeY, v.ViewEyeZ }
+  local axis = Maths.sub({ v.ViewAxisX, v.ViewAxisY, v.ViewAxisZ }, eye)
+  local up = { v.ViewUpX, v.ViewUpY, v.ViewUpZ }
+  if Maths.dot(axis, axis) < 1e-6 or Maths.dot(up, up) < 1e-6 or v.Fov <= 0.01 or v.Fov >= 3.0 then return nil end
   local declared = pose_view(p)
-  local f = unit(axis)
+  local f = Maths.unit(axis)
   -- the z axis points along the view or against it, depending on the engine's convention: the one near the pose
-  if dot(f, declared.f) < 0 then f = { -f[1], -f[2], -f[3] } end
-  local d = sub(eye, declared.eye)
-  if dot(d, d) > 1.0 or dot(f, declared.f) < math.cos(math.rad(10)) then return nil end
-  return view_of(eye, f, unit(up), v.fov * 180 / math.pi)
+  if Maths.dot(f, declared.f) < 0 then f = { -f[1], -f[2], -f[3] } end
+  local d = Maths.sub(eye, declared.eye)
+  if Maths.dot(d, d) > 1.0 or Maths.dot(f, declared.f) < math.cos(math.rad(10)) then return nil end
+  return view_of(eye, f, Maths.unit(up), v.Fov * 180 / math.pi)
 end
 
 -- this frame's view: the engine's when it can be read, else the declared pose's
@@ -3786,31 +3798,31 @@ local function view_now(s, t)
 end
 
 -- menu px (1920 x 1080, y down) of a point seen with view `v`, nil behind the eye
-local MENU_W, MENU_H = 1920, 1080
+K.MENU_W, K.MENU_H = 1920, 1080
 local function project(v, pt)
-  local d = sub(pt, v.eye)
-  local z = dot(d, v.f)
+  local d = Maths.sub(pt, v.eye)
+  local z = Maths.dot(d, v.f)
   if z < 0.05 then return nil end
-  local scale = (MENU_H / 2) / math.tan(math.rad(v.fov) / 2)
-  return MENU_W / 2 + scale * dot(d, v.r) / z, MENU_H / 2 - scale * dot(d, v.u) / z
+  local scale = (K.MENU_H / 2) / math.tan(math.rad(v.fov) / 2)
+  return K.MENU_W / 2 + scale * Maths.dot(d, v.r) / z, K.MENU_H / 2 - scale * Maths.dot(d, v.u) / z
 end
 
 -- a scene person's box for the outline (a standing person; a seated one is lower, the box still covers it)
-local PERSON_HEIGHT, PERSON_WIDTH = 1.6, 0.5   -- metres
+K.PERSON_HEIGHT, K.PERSON_WIDTH = 1.6, 0.5   -- metres
 
 -- the people on the spots (the run's placed ones fill spots 1..N): { depth, x0, y0, x1, y1 } on screen for this camera
 local function people_boxes(s, v)
   local out = {}
   if run.key ~= s.key or (run.placed or 0) < 1 then return out end
-  local right = unit(cross(v.f, { 0, 1, 0 }))
+  local right = Maths.unit(Maths.cross(v.f, { 0, 1, 0 }))
   for i = 1, run.placed do
     local spot = s.spots[i]
     local at = spot and spot.position
     if at then
-      local depth = dot(sub(at, v.eye), v.f)
+      local depth = Maths.dot(Maths.sub(at, v.eye), v.f)
       local x0, y0, x1, y1, seen = math.huge, math.huge, -math.huge, -math.huge, true
-      for _, k in ipairs({ { -1, 0 }, { 1, 0 }, { -1, PERSON_HEIGHT }, { 1, PERSON_HEIGHT } }) do
-        local x, y = project(v, { at[1] + right[1] * PERSON_WIDTH / 2 * k[1], at[2] + k[2], at[3] + right[3] * PERSON_WIDTH / 2 * k[1] })
+      for _, k in ipairs({ { -1, 0 }, { 1, 0 }, { -1, K.PERSON_HEIGHT }, { 1, K.PERSON_HEIGHT } }) do
+        local x, y = project(v, { at[1] + right[1] * K.PERSON_WIDTH / 2 * k[1], at[2] + k[2], at[3] + right[3] * K.PERSON_WIDTH / 2 * k[1] })
         if not x then seen = false break end
         x0, y0, x1, y1 = math.min(x0, x), math.min(y0, y), math.max(x1, x), math.max(y1, y)
       end
@@ -3833,7 +3845,7 @@ function MenuScene.Hotspots(key, of_shot)
   local people = people_boxes(s, v)
   for i, h in ipairs(list) do
     local hidden = {}
-    local depth = dot(sub(h.centre, v.eye), v.f)
+    local depth = Maths.dot(Maths.sub(h.centre, v.eye), v.f)
     for _, b in ipairs(people) do
       if b[1] < depth then
         for k = 2, 5 do hidden[#hidden + 1] = b[k] end
@@ -3929,6 +3941,40 @@ function MenuScene.Shot(key, tile)
   return now_name
 end
 
+-- CMND_VRFW_MENU_SCENE_DUEL(duel, person) -> true | false, why: face-off `duel` of the scene under the root menu up
+-- now, with `person` (a Duel.person text; "" or nil = nobody) before the team photo; `duel` = "" ends it (the person
+-- leaves, the root menu's shot comes back). The camera moves to the face-off's shot when it starts, not at each change.
+function MenuScene.Duel(duel, person)
+  local s, rm = scene(), run.root_menu
+  if run.state ~= "up" or not s or not rm then return false, "no root menu is up over a scene" end
+  duel = tostring(duel or "")
+  if duel == "" then
+    if run.duel then
+      local was = run.duel.id
+      run.duel = nil
+      actors_news()
+      if cam.on and cam.scene == s then set_shot(s, rm.shot ~= "" and rm.shot or s.default_shot, "face-off " .. was .. " ended") end
+      info(string.format("face-off %s ended: the root menu %s's photo stands alone again", was, rm.menu))
+    end
+    return true
+  end
+  local d = s.duels and s.duels[duel]
+  if not d then
+    warn(string.format("face-off %s: scene %s declares no such [[VRFW.Menu.SceneDuel]]", duel, s.key))
+    return false, "no such face-off"
+  end
+  local starts = not run.duel or run.duel.id ~= duel
+  local who = tostring(person or "")
+  local changed = starts or run.duel.text ~= who
+  run.duel = { id = duel, d = d, text = who, person = Duel.person(who) }
+  if changed then
+    actors_news()
+    info(string.format("face-off %s: %s", duel, who ~= "" and who or "nobody"))
+  end
+  if starts and (d.shot or "") ~= "" and cam.on and cam.scene == s then set_shot(s, d.shot, "face-off " .. duel) end
+  return true
+end
+
 function MenuScene.Home(key, on)
   local s = by_key[tostring(key or "")]
   if not s or s.home_shot == "" or not cam.on or cam.scene ~= s then return 0 end
@@ -3985,15 +4031,15 @@ function MenuScene.FollowCamera(name, on)
   if not crc or crc == 0 or crc == cam.scene.camera_crc then return 0 end
   local follow = on == true or on == 1
   if (following[crc] ~= nil) == follow then return 1 end
-  local ok = pcall(VRFW.native.table_set, CAMERA_TABLE, crc, follow and 1 or nil)
+  local ok = pcall(VRFW.native.table_set, K.CAMERA_TABLE, crc, follow and 1 or nil)
   following[crc] = follow and tostring(name) or nil
   info(string.format("camera %s %s the shots (%s)", tostring(name), follow and "follows" or "no longer follows", tostring(ok)))
   if not follow then own_pose[crc], written_pose[crc] = nil, nil end
   return ok and 1 or 0
 end
 
-local atan2 = math.atan2 or math.atan   -- Lua 5.2 has math.atan2
-local function heading(f) return math.deg(atan2(f[1], f[3])) end
+Maths.atan2 = math.atan2 or math.atan   -- Lua 5.2 has math.atan2
+function Maths.heading(f) return math.deg(Maths.atan2(f[1], f[3])) end
 function MenuScene.ShotPose(key, name, ex, ey, ez, tx, ty, tz, fov)
   local s = by_key[tostring(key or "")]
   local sh = s and s.shots[tostring(name or "")]
@@ -4019,10 +4065,10 @@ function MenuScene.Reframe(name, x, y, z, near)
   if not own or not x or not y or not z then return "" end
   local from = pose_view(own)
   local to = view_now(cam.scene, now())
-  local d = sub({ x, y, z }, from.eye)
-  local depth = dot(d, from.f)
+  local d = Maths.sub({ x, y, z }, from.eye)
+  local depth = Maths.dot(d, from.f)
   if depth < 0.05 then return "" end
-  local across, up = dot(d, from.r), dot(d, from.u)
+  local across, up = Maths.dot(d, from.r), Maths.dot(d, from.u)
   local scaled = depth * math.tan(math.rad(from.fov) / 2) / math.tan(math.rad(to.fov) / 2)
   local px = to.eye[1] + to.f[1] * scaled + to.r[1] * across + to.u[1] * up
   local py = to.eye[2] + to.f[2] * scaled + to.r[2] * across + to.u[2] * up
@@ -4031,18 +4077,18 @@ function MenuScene.Reframe(name, x, y, z, near)
   if k and k > 0 and k < 1 then
     px, py, pz = to.eye[1] + (px - to.eye[1]) * k, to.eye[2] + (py - to.eye[2]) * k, to.eye[3] + (pz - to.eye[3]) * k
   end
-  local turn = heading(to.f) - heading(from.f)
+  local turn = Maths.heading(to.f) - Maths.heading(from.f)
   if turn > 180 then turn = turn - 360 elseif turn < -180 then turn = turn + 360 end
   local half = depth * math.tan(math.rad(from.fov) / 2)
-  local sx = MENU_W / 2 + across / (half * MENU_W / MENU_H) * (MENU_W / 2)
-  local sy = MENU_H / 2 - up / half * (MENU_H / 2)
+  local sx = K.MENU_W / 2 + across / (half * K.MENU_W / K.MENU_H) * (K.MENU_W / 2)
+  local sy = K.MENU_H / 2 - up / half * (K.MENU_H / 2)
   local dx, dy, dz = px - to.eye[1], py - to.eye[2], pz - to.eye[3]
   return px, py, pz, turn, sx, sy, 2 * half, math.sqrt(dx * dx + dy * dy + dz * dz)
 end
 
 function MenuScene.Avatar()
-  local kz = struct("MenuScene.Kizuna", global("menu_scene_kizuna"))
-  local hdl = field(kz, "avatar")
+  local kz = struct("Kizuna", global("menu_scene_kizuna"))
+  local hdl = field(kz, "Avatar")
   if type(hdl) ~= "number" or hdl == 0 then return 0, 0, 0 end
   local okr, rec = pcall(VRFW.character.record, hdl)
   local card = okr and type(rec) == "table" and tonumber(rec.param) or 0
@@ -4175,7 +4221,7 @@ function MenuScene.Walk(key, faded, on_title)
   end
   if not s.walk or not s.selectable then return refuse("not a selectable walkable scene") end
   if run.failed then return refuse("the menu scenes failed this session: " .. run.failed) end
-  if not live then return refuse(string.format("detour %s not installed: no walkable scene can run", HOOK)) end
+  if not live then return refuse(string.format("detour %s not installed: no walkable scene can run", K.HOOK)) end
   if run.state ~= "idle" and run.state ~= "up" then return refuse(string.format("a scene is at %s", run.state)) end
   local own_title = tonumber(on_title) == 1
   if own_title and run.state == "up" and run.key == key then
@@ -4532,13 +4578,13 @@ local function on_title_frame(ev)
     r.machine_seen = ev.args[2] == run.machine and "the title state's machine is the kept one"
       or string.format("the title state's machine 0x%X, kept 0x%X", tonumber(ev.args[2]) or 0, tonumber(run.machine) or 0)
   end
-  local st = struct("MenuScene.TitleMenuState", ev.args[1])
-  local step, slot = field(st, "step"), field(st, "scene_slot")
+  local st = struct("TitleMenuState", ev.args[1])
+  local step, slot = field(st, "Step"), field(st, "SceneSlot")
   local mgr = global("menu_scene_scene_manager")
   local gone = slot == K.NO_SCENE_SLOT
-    or (slot ~= nil and mgr ~= nil and Memory.read("ptr", mgr + SCENE_SLOTS_AT + slot * SCENE_SLOT_SIZE) == 0)
+    or (slot ~= nil and mgr ~= nil and Memory.read("ptr", mgr + K.SCENE_SLOTS_AT + slot * K.SCENE_SLOT_SIZE) == 0)
   if step ~= K.TITLE_STEP_WAIT_SCENE or not gone then return nil end
-  if not write(struct("MenuScene.RpgMachine", run.machine), "next_state", K.RPG_STATE_FIELD) then
+  if not write(struct("RpgMachine", run.machine), "NextState", K.RPG_STATE_FIELD) then
     resume_failed("the rpg state machine is not writable")
     return nil
   end
@@ -4565,8 +4611,8 @@ function MenuScene.Resume(key)
   if run.resume_failed then return 0, "it failed this session: " .. run.resume_failed end
   if not run.machine then return 0, "no rpg state machine kept at the hand-over" end
   if not run.title_hook then
-    local ok, done, why = pcall(VRFW.hook.apply, TITLE_HOOK)
-    if not ok or done ~= true then return 0, string.format("detour %s not installed: %s", TITLE_HOOK, tostring(ok and why or done)) end
+    local ok, done, why = pcall(VRFW.hook.apply, K.TITLE_HOOK)
+    if not ok or done ~= true then return 0, string.format("detour %s not installed: %s", K.TITLE_HOOK, tostring(ok and why or done)) end
     run.title_hook = true
   end
   run.resume = { at = now(), frames = 0, wrote = false }
@@ -4622,7 +4668,7 @@ end
 function MenuScene.RootClosed(menu)
   local s, rm = scene(), run.root_menu
   if not s or not rm or rm.menu ~= tostring(menu or "") then return 0 end
-  run.root_menu, run.root_pending, run.photo = nil, nil, nil
+  run.root_menu, run.root_pending, run.photo, run.duel = nil, nil, nil, nil
   actors_news()
   Photo.create_probe(false, "root menu " .. rm.menu .. " closed")
   if by_menu[s.menu] ~= s.key and selected[s.menu] ~= s.key then
@@ -4655,10 +4701,10 @@ local function game_map_names()
   if map_names ~= nil then return map_names or nil end
   local key = VRFW.table_files.file_name(VRFW.table_files.MAP_DATA)
   local ok, t = pcall(VRFW.derived, "menu_scene.map_names", { key }, function()
-    local rows = VRFW.table.raw(key, "m_MapInfoList", { MAP_NAME_COL })
+    local rows = VRFW.table.raw(key, "m_MapInfoList", { K.MAP_NAME_COL })
     local out = {}
     for _, r in ipairs(rows) do
-      local name = r[MAP_NAME_COL]
+      local name = r[K.MAP_NAME_COL]
       if type(name) == "table" then name = name[1] end
       if type(name) == "string" then out[string.format("%08X", Id.unsigned(D.id_of(name) or 0))] = name end
     end
@@ -4753,7 +4799,7 @@ function MenuScene.RootMenu(menu)
     set_state("up", string.format("root menu %s up over the kept map", rm.menu))
   end
   -- its team photo: the scene's actors stand as it while the menu is up (MenuScene.Actors)
-  run.photo = nil
+  run.photo, run.duel = nil, nil
   if rm.photo ~= "" then
     if s.photos and s.photos[rm.photo] then
       run.photo = rm.photo
@@ -4902,23 +4948,23 @@ prepare_walk_files()
 
 -- the field's frames are heard only while the detour is installed (a scene is declared)
 if live then
-  VRFW.on("hook:" .. HOOK, on_field_frame)
+  VRFW.on("hook:" .. K.HOOK, on_field_frame)
   -- the photo's create probe (installed at its first use, Photo.create_probe)
   VRFW.on("hook:" .. Photo.PROBE_HOOK, Photo.on_create)
   -- Back walks on (MenuScene.Resume applies the detour at its first use)
-  VRFW.on("hook:" .. TITLE_HOOK, on_title_frame)
+  VRFW.on("hook:" .. K.TITLE_HOOK, on_title_frame)
   -- the camera detour only when a scene declares shots
   local shots = false
   for _, s in ipairs(scenes) do
     if s.camera_crc ~= 0 then shots = true end
   end
   if shots then
-    local ok, done, why = pcall(VRFW.hook.apply, CAM_HOOK)
+    local ok, done, why = pcall(VRFW.hook.apply, K.CAM_HOOK)
     cam.hook = ok and done == true
     if cam.hook then
-      VRFW.on("hook:" .. CAM_HOOK, on_camera_view)
+      VRFW.on("hook:" .. K.CAM_HOOK, on_camera_view)
     else
-      warn(string.format("detour %s not installed (%s): no shots", CAM_HOOK, tostring(ok and why or done)))
+      warn(string.format("detour %s not installed (%s): no shots", K.CAM_HOOK, tostring(ok and why or done)))
     end
   end
 end

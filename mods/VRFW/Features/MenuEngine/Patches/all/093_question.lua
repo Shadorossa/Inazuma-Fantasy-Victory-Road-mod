@@ -442,12 +442,7 @@ if VRFW.question == nil then
     if list_config == nil then
       list_config = {}
       for _, key in ipairs(LIST_CONFIG) do
-        local value = call(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "question_pick.list_" .. key)
-        if value == nil then
-          log("ERROR options.toml [config.question_pick] has no list_" .. key)
-          value = key == "page_rows" and 1 or ""
-        end
-        list_config[key] = value
+        list_config[key] = VRFW.host.config("VRFW", "question_pick.list_" .. key, key == "page_rows" and "number" or "string")
       end
     end
     return list_config

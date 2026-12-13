@@ -27,15 +27,13 @@ if VRFW.host ~= nil and VRFW.spirit_list_view ~= nil then
     BUILD_GUIDE_KEY = 950238781,     -- its node of the L2 key and label (retail OnSetupLayer)
     SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
   }
-  -- OnFunction ids of the list's L2 / R2 (soccer_summon_menu_setting team15_01_summon_list): in a view they turn the
-  -- page of series tabs (the game's L2 opens the build type help, its R2 switches the dock)
-  local PAGE_KEYS = { [2842661784] = -1, [1672656690] = 1 }
   -- The button guide's inputs of the refused actions in the list's normal state (retail UpdateButtonGuide, state 0):
   -- Accept opens the card (upgrade), FUNC3 / FUNC4 select and toggle the list, FUNC5 the bean trade. The dock switch
   -- guide shows only in the selection, which is refused.
   local GUIDE_KEYS = { 1981080283 --[[CMD_ENTER]], 3421673595 --[[CMD_FUNC3]], 1435897304 --[[CMD_FUNC4]], 579943758 --[[CMD_FUNC5]] }
   -- OnFunction ids the view refuses: the upgrade screen, selection, the list toggle, the bean trade, the filter (sort and
-  -- status pages stay; L2 / R2 are PAGE_KEYS)
+  -- status pages stay; L2 / R2 turn the tab pages while the bar has more than one, the game's L2 / R2 actions then run
+  -- from their free key: VRFW.tab_pages)
   local REFUSED_FUNCTIONS = {
     [4048164086] = true, [1708665184] = true,
     [2694762824] = true, [2143575837] = true, [2294853123] = true,
@@ -99,6 +97,29 @@ if VRFW.host ~= nil and VRFW.spirit_list_view ~= nil then
     raw_command = funcLuaCommand
     funcLuaCommand = VRFW.host.record_wrapper(view_command, raw_command)
     log("view", v.id, "open:", #cards, "card(s)")
+  end
+
+  -- A view that opens with no card at all says so in one OK window (spec.empty_text, a text id), once per opening, at
+  -- the menu's first idle step (VRFW.pending_notice): the empty list alone looked broken (owner 2026-12-10).
+  if VRFW.pending_notice ~= nil and VRFW.question ~= nil then
+    local empty_told = false
+    VRFW.pending_notice.on_open("VRFW.spirit_list_view.empty", {
+      pending = function()
+        if empty_told or view == nil or series ~= 0 or #cards > 0 or type(view.empty_text) ~= "string" then
+          return 0
+        end
+        local text = VRFW.host.text(view.empty_text)
+        return text ~= "" and 1 or 0, text
+      end,
+      take = function()
+        empty_told = true
+        return true
+      end,
+      open = function(_, text)
+        return function() VRFW.question.notice(text) end
+      end,
+      log = log,
+    })
   end
 
   -- the refused actions' button guide entries, gone while a view is open (the retail guide comes back without it)
@@ -182,12 +203,6 @@ if VRFW.host ~= nil and VRFW.spirit_list_view ~= nil then
 
   VRFW.host.wrap("OnFunction", function(retail)
     return function(id, ...)
-      if view ~= nil and PAGE_KEYS[id] ~= nil then
-        if not (VRFW.bank_tabs ~= nil and VRFW.bank_tabs.turn(STEM, PAGE_KEYS[id])) then
-          refuse()                -- one page of tabs: nothing to turn
-        end
-        return
-      end
       if view ~= nil and REFUSED_FUNCTIONS[id] then
         refuse()
         return

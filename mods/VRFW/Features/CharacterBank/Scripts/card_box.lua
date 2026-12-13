@@ -1,3 +1,4 @@
+-- vrfw: order = 40
 -- The hidden card box's script side (docs/framework/card-box.md): the commands the menus call. The cards themselves
 -- move in the save engine's read path (Rust, vrfw_base::saves::card_box): a rule names the copies it hides here, and
 -- they leave the save at the slot's next read; this file only relays and checks the arguments.

@@ -2,16 +2,19 @@ type = "VRFW.Framework.DeclSchema"
 # The keys of vrfw_authoring::auras::recipe::Recipe (crates/vrfw/authoring/src/auras/recipe.rs): edit both together.
 # Declares the shot aura recipes (type VRFW.ShotFx, schema 1): `[[add]]` rows named by `id` in a mod's ShotFxes files
 # (layout v2), `[[shot_fx]]` rows named by `name` in the v1 folder content/shot_fx; the recipe tools read them, the game does not.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type and its format version (the kind folder follows the rule).
 id = "VRFW.ShotFx"
 version = 1
-label = "Shot aura recipes"
-label_es = "Recetas de aura de tiro"
-doc = "A new aura object made from a cut-in: the recipe the aura tools build it from."
-doc_es = "Un objeto de aura nuevo hecho a partir de un cut-in: la receta con la que lo construyen las herramientas de auras."
+label = {
+  en = "Shot aura recipes",
+  es = "Recetas de aura de tiro",
+}
+doc = {
+  en = "A new aura object made from a cut-in: the recipe the aura tools build it from.",
+  es = "Un objeto de aura nuevo hecho a partir de un cut-in: la receta con la que lo construyen las herramientas de auras.",
+}
 
 [add.entry.ShotFx]
 entry_table = "shot_fx"
@@ -85,4 +88,3 @@ cross_degrees = { type = "any" }
 [add.entry.ShotFx.id]
 type = "name"
 required = true
-v1_key = "name"

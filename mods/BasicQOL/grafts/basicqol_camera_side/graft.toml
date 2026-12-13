@@ -6,21 +6,21 @@ order = 300
 module = "lua_bridge"
 requires = []
 conflicts = []
-wraps = ["OnInit", "Step"]
+wraps = ["OnInit"]
 description = "BasicQOL: requests the side camera preset at the match start"
 
 [[files]]
 stem = "soccer_constant_menu"
-expect = ['^function OnInit\(\)$', '^function Step\(\)$']
+expect = ['^function OnInit\(\)$']
 
   [[files.ops]]
   type = "append_block"
   source = "basicqol_camera_side.lua"
 
-# A 5 v 5 match runs soccer_battle_constant_menu (the same OnInit and Step).
+# A 5 v 5 match runs soccer_battle_constant_menu (the same OnInit).
 [[files]]
 stem = "soccer_battle_constant_menu"
-expect = ['^function OnInit\(\)$', '^function Step\(\)$']
+expect = ['^function OnInit\(\)$']
 
   [[files.ops]]
   type = "append_block"

@@ -46,7 +46,7 @@ if VRFW.host ~= nil and BasicQOL.team_level == nil then
   end
 
   local function config_value(key)
-    return VRFW.host.command(C.VRFW_CONFIG_GET, K.MOD, "team_level_cheat." .. key)
+    return VRFW.host.config(K.MOD, "team_level_cheat." .. key, "number")
   end
 
   local function on()
@@ -117,7 +117,7 @@ if VRFW.host ~= nil and BasicQOL.team_level == nil then
   local function run()
     local handles = members()
     local cap = handles ~= nil and cap_of(handles) or nil
-    local low = tonumber(config_value("min_level"))
+    local low = config_value("min_level")
     local level = cap ~= nil and team_level() or nil
     if cap == nil or low == nil or low > cap or level == nil then
       log("team set", tostring(T.set), "team", T.type, ": no member, no level cap, no team level or no min_level read: nothing done")

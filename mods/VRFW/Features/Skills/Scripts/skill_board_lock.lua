@@ -1,3 +1,6 @@
+-- vrfw: order = 860
+-- VRFW's scripts of Techniques Skills: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Skill board locks: every active mod's content/skill_board_lock/*.toml (`VRFW.SkillBoardLock` (schema 1)).
 
 SkillBoardLock = SkillBoardLock or {}

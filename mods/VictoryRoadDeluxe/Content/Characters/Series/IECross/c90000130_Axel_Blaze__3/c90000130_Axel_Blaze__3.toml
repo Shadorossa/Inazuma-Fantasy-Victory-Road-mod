@@ -1,100 +1,67 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 3
-language = "en"
 
+# team: his Inazuma Eleven Cross team, Royal Academy (Cross) (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+# base_row.team_2: Royal Academy (the team_1 of c01000310)
+# base_row.team_3: the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml)
 [[add]]
-id = "axel_blaze_3"  # Axel Blaze
-template = "c01000100"  # template: Axel Blaze
-order = 47
-celebrations = ["VictoryRoadDeluxe.cross_goenji_royal"]
-celebration_auto = "VictoryRoadDeluxe.cross_goenji_royal"
-team = "cross_royal_academy_belong_team"  # his Inazuma Eleven Cross team, Royal Academy (Cross) (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
-voice = "c01000100"
+id = "Axel_Blaze_3"
+template = "VR.Character.Axel_Blaze@IE1"
 
-[add.base_row]
+[add.base]
+team = "cross_royal_academy_belong_team"
+voice = "c01000100"
 id = "axel_blaze_3"
-team_2 = "royal_academy"  # Royal Academy (the team_1 of c01000310)
-team_3 = "cross_belong_team"  # the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml)
+team_2 = "royal_academy"
+team_3 = "cross_belong_team"
 in_ie1 = 0
 in_ie2 = 1
 in_ie3 = 0
 
-[[add.cards]]
-id = "axel_blaze_3_card"  # FW/MF · fire
-from = "c01000100_5"  # template: Axel Blaze (c01000100)
-order = 59
-cells = { flag_36 = 0 }
+[add.model]
+colours = { id = "0x49D3E161", hair = "#FAD9AE", face = "#E5A671", iris = "#3C312B", skin = "#E5A671" }
 
-[add.cards.moves]
-whs95000 = 1  # Inferno Penguin
-whs00030 = 13  # Fire Tornado
-who00070 = 20  # Scorching Tackle
-whs00450 = 30  # Fireball Storm
-whs01180 = 38  # Fireball Screw
+[add.param]
+id = "axel_blaze_3_card"
+from = "VR.Character.Axel_Blaze@IE1#5"
+flag_36 = 0
 
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
+[add.skills]
+techniques = {
+  "VictoryRoadDeluxe.Technique.Inferno_Penguin" = 1,
+  "VR.Technique.Fire_Tornado" = 13,
+  "VR.Technique.Scorching_Tackle" = 20,
+  "VR.Technique.Fireball_Storm" = 30,
+  "VR.Technique.Fireball_Screw" = 38,
+}
 
-[[add.embed.add]]
-character = "c90000130"  # axel_blaze_3
-id = "0x49D3E161"
-hair = "#FAD9AE"
-face = "#E5A671"
-iris = "#3C312B"
-skin = "#E5A671"
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Imperial_Flame"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Imperial_Flame"
 
 # Axel Blaze (Royal Academy): Inferno Penguin — Penguin technique power +6 % for every Royal Academy player of his team
+# cards.stats: own stats: copy of c01000100 (GX)
+# his archetype tags
 [[edit]]
-id = "VictoryRoadDeluxe.axel_blaze_3"
+id = "VictoryRoadDeluxe.Character.Axel_Blaze_3"
+tags = ["striker", "captain"]
 
-[[edit.cards]]
-id = "axel_blaze_3_card"
-growth = "normal"
-stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, freedom = 138 }  # own stats: copy of c01000100 (GX)
+[edit.param]
+stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, freedom = 138 }
+rank = 0
 
 # Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
-id = "inferno_penguin"
-name.en = "Inferno Penguin"
-name.es = "Pingüino infernal"
-name.fr = "Manchot infernal"
-name.de = "Höllenpinguin"
-name.it = "Pinguino infernale"
-name.pt = "Pinguim infernal"
-name.ja = "インフェルノペンギン"
-name.zh_hans = "地狱企鹅"
-name.zh_hant = "地獄企鵝"
+name = {
+  en = "Inferno Penguin",
+  es = "Pingüino infernal",
+  fr = "Manchot infernal",
+  de = "Höllenpinguin",
+  it = "Pinguino infernale",
+  pt = "Pinguim infernal",
+  ja = "インフェルノペンギン",
+  zh_hans = "地狱企鹅",
+  zh_hant = "地獄企鵝",
+}
+effects = { technique_power = "+6%", if = { technique = { family = "Penguin" } }, to = "royal_academy" }
 icon = "VictoryRoadDeluxe.passive_shoot_team"
-when = "family:HissatsuReforged.Penguin"
-technique_power = "+6%"
-target = "team"
-target_trait = "VictoryRoadDeluxe.royal_academy"
-names."HissatsuReforged.Penguin".en = "Emperor Penguin"
-names."HissatsuReforged.Penguin".es = "Pingüino emperador"
-names."HissatsuReforged.Penguin".fr = "Manchot empereur"
-names."HissatsuReforged.Penguin".de = "Kaiserpinguin"
-names."HissatsuReforged.Penguin".it = "Pinguino Imperatore"
-names."HissatsuReforged.Penguin".pt = "Pinguins Imperiais"
-names."HissatsuReforged.Penguin".ja = "皇帝ペンギン"
-names."HissatsuReforged.Penguin".zh_hans = "皇帝企鹅"
-names."HissatsuReforged.Penguin".zh_hant = "皇帝企鵝"
-names."VictoryRoadDeluxe.royal_academy".en = "Royal Academy"
-names."VictoryRoadDeluxe.royal_academy".es = "de |Royal Academy"
-names."VictoryRoadDeluxe.royal_academy".fr = "de |Royal Academy"
-names."VictoryRoadDeluxe.royal_academy".de = "Royal Academy"
-names."VictoryRoadDeluxe.royal_academy".it = "della |Royal Academy"
-names."VictoryRoadDeluxe.royal_academy".pt = "do |Instituto Imperial"
-names."VictoryRoadDeluxe.royal_academy".ja = "帝国学園"
-names."VictoryRoadDeluxe.royal_academy".zh_hans = "帝国"
-names."VictoryRoadDeluxe.royal_academy".zh_hant = "帝國"
-
-# his archetype tags
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.axel_blaze_3"
-tags = ["striker", "captain"]

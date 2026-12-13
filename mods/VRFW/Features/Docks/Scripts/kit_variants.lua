@@ -1,4 +1,7 @@
--- Kit variants: the pairs of team kits mods declare (content\kit_variants) and the choice per kit kept in the save.
+-- vrfw: order = 420
+-- Kit variants (docs/framework/kit-variants.md): the pairs of team kits mods declare and the choice per kit kept in the
+-- save. A VRFW.Team.KitVariant record without `group` is a group (the X prompts); the walk makes a record with `group`
+-- of each kit that writes `variant_of`: its pairs (the kit of the game and the variant, and the twins of the two).
 
 KitVariants = KitVariants or {}
 
@@ -27,6 +30,32 @@ local STORE = VRFW.save.doc.new(BLOB, {
   end,
 })
 
+-- The key of group `name` of mod `mod`: "<mod>.<name>" in lower case; a name with its mod (`BasicQOL.No_Sponsors`) is whole.
+local function group_key(mod, name)
+  name = tostring(name)
+  if not string.find(name, ".", 1, true) then name = tostring(mod) .. "." .. name end
+  return string.lower(name)
+end
+
+-- The groups of `list` by key: the records without `group`.
+local function groups_of(list)
+  local out = {}
+  for _, d in ipairs(list) do
+    local v = d.v
+    if v.group == nil then
+      if v.kits ~= nil or v.variants ~= nil then
+        warn(string.format("%s: a group of kit variants lists no kits (each kit says `variant_of` and `group`; vrfw upgrade-files writes them)", d.where))
+      end
+      if v.label == nil or v.variant_label == nil then
+        warn(string.format("%s: a group of kit variants writes `label` and `variant_label`: left out", d.where))
+      else
+        out[group_key(d.mod, v.id)] = v
+      end
+    end
+  end
+  return out
+end
+
 local function read_pairs()
   local out, count = {}, 0
   local schema, why = D.schema("VRFW.Team.KitVariant")
@@ -34,10 +63,17 @@ local function read_pairs()
     warn(tostring(why))
     return out
   end
-  for _, d in ipairs((D.load(schema, warn))) do
+  local list = D.load(schema, warn)
+  local groups = groups_of(list)
+  for _, d in ipairs(list) do
     local v = d.v
-    if #v.kits ~= #v.variants then
-      warn(string.format("%s: %d kits and %d variants: left out", d.where, #v.kits, #v.variants))
+    local g = v.group ~= nil and groups[group_key(d.mod, v.group)] or nil
+    if v.group == nil then
+      -- a group: read by groups_of
+    elseif g == nil then
+      warn(string.format("%s: no group of kit variants `%s` in mod %s: left out", d.where, tostring(v.group), tostring(d.mod)))
+    elseif #(v.kits or {}) ~= #(v.variants or {}) then
+      warn(string.format("%s: %d kits and %d variants: left out", d.where, #(v.kits or {}), #(v.variants or {})))
     else
       for i = 1, #v.kits do
         local base, variant = u32(v.kits[i]), u32(v.variants[i])
@@ -46,7 +82,7 @@ local function read_pairs()
         elseif out[base] or out[variant] then
           warn(string.format("%s: pair %d: %s or %s is already in a pair: left out", d.where, i, hex(base), hex(variant)))
         else
-          local e = { base = base, variant = variant, label = v.label, variant_label = v.variant_label }
+          local e = { base = base, variant = variant, label = g.label, variant_label = g.variant_label }
           out[base], out[variant] = e, e
           count = count + 1
         end

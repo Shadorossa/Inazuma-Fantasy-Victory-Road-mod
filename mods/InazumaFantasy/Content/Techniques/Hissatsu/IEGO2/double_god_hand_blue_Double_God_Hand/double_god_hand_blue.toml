@@ -1,15 +1,30 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Double God Hand (whk01090) in blue (the colours of the forest God Hand): the base's numbers, texts and banner with the element of
 # its colour and its own cut-ins (Animations/double_god_hand_blue.toml, effect copies Effects/double_god_hand_blue.toml), as in 0.3.1.
 
 [[add]]
-id = "double_god_hand_blue"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk01090"
+id = "Double_God_Hand_Blue"
+series = "VR.Series.IEGO2"
+base = "VR.Technique.Double_God_Hand"
+growth_type = "plus_z"
 manual = true
 element = "forest"
-event = "InazumaFantasy.double_god_hand_blue"
+event = "InazumaFantasy.Technique.Double_God_Hand_Blue"
 fail_event = "InazumaFantasy.double_god_hand_blue_fail"
 name_text = "base"
 description_text = "base"
+
+# double_god_hand_blue: its base's effect object recoloured, loaded by its own events. double_god_hand_blue (whk01090,
+# blue): ev63860080
+[add.effect]
+
+[add.effect.colors]
+hand = { hue = 191.6, pieces = ["hand_01", "whk0035_ef_24"], saturation = 0.973, value = 0.965 }
+hand_03 = { hue = 185.8, saturation = 1.0, value = 1.0 }
+hand_06 = { hue = 187.4, saturation = 1.0, value = 1.0 }
+handlight = { hue = 213.4, pieces = ["_200_c4_handlight_A_1", "_200_c4_handlight_A_2", "_201_c4_handlight_A_2", "_201_c4_handlight_A_3", "_250_c52_handlight_L_1_1", "_251_c3_handlight_L_1_2", "_252__05_handlight_R_1_1", "_253__05_handlight_R_1_2_Z", "_350_c4_09_c_hit_4_1", "_500__12_C_handlight1_1", "_503__12_C_handlight2_1_Z", "_506__12_L_hand_spark_1_1_new_Z1", "_506__12_L_hand_spark_1_1_new_Z2", "_507__12_L_hand_spark_1_2_new_Z1", "_507__12_L_hand_spark_1_2_new_Z2", "_550__13_C_hand_spark_1_1_new_Z", "_551__13_C_hand_spark_1_2_new_Z", "_552__13_C_hand_spark_2_1_new", "_553__13_C_hand_spark_2_2_new"] }
+handlight_2 = { hue = 184.7, pieces = ["_400_c52_handlight_L_2_1", "_401_c3_handlight_L_2_2_Z", "_402__10_handlight_R_2_1", "_403__10_handlight_R_2_2_Z", "_501__12_C_handlight1_2", "_504__12_C_handlight2_2_Z", "_558_c4_13_c_hit_3_1", "_559_c4_13_c_hit_3_2", "_607_c4_14_c_hit_5_1", "_750__26_a_hit_1_1_Z", "_751__26_a_hit_2_1_Z"] }
+materials = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+whk0035_ef_05 = { hue = 205.2, saturation = 1.0, value = 1.0 }
+whk0035_ef_46 = { hue = 192.5, saturation = 0.808, value = 0.984 }
+whk0035_ef_47 = [{ hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }]

@@ -1,0 +1,94 @@
+type = "VRFW.Menu"
+# The labels of a player's set grid (VRFW.bank_set_grid, docs/framework/bank-set-grid.md §2b, owner 2026-12-09):
+# * Layer `vrfw_bank_set_label`: on his own card, a dark see-through band across the card's middle with «BASE»
+#   (`VRFW.PlayerSetBaseLabel`) in white, centred on it.
+# * Layer `vrfw_bank_set_new_label`: on the «+» card, «NEW» (`VRFW.PlayerSetNewLabel`) centred in the card's upper half,
+#   over the empty card and clear of the retail mark in its lower right corner (_icon_blank_mark_s01, x 11..55, y 3..-41).
+# Both: the retail kizuna plate (team11_05_kizuna_trans_plate: one plate quad, one text node, no touch area) on a copied
+# layout sized for the bank's small card (inner face 124 x 88 around the card's centre), one instance per bank card
+# (chara_bank_menu, chara_bank_menu_for_search), hidden at open like the retail check mark; card instance i carries label
+# instance i through the card object's attach row of the check mark (`team00_01_p4_check_mark`, the card's centre),
+# copied for each layer. Drawn over the card (priority 654; card 652, check mark 653). 083_bank_set_grid.lua shows them.
+
+# His own card: the band (the plate quad, its sprite swapped for vrfw_bank_set_band, Images/vrfw_bank_set_band) 124 x 30
+# across the middle, the text box 116 x 28 on it.
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/vrfw_bank_set_label/vrfw_bank_set_label.g4pkm"
+from = "common/menu/102_team/team11/team11_05/team11_05.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/vrfw_bank_set_label/vrfw_bank_set_label.g4pkm"
+joint = "_kizuna_base01"
+translate = [-62.0, 15.0, 0.0]
+scale = [124.0, 30.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/vrfw_bank_set_label/vrfw_bank_set_label.g4pkm"
+joint = "_text_plate01"
+translate = [-58.0, 14.0, 0.0]
+scale = [116.0, 28.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "vrfw_bank_set_label"
+from = "team11_05_kizuna_trans_plate"
+priority = 654
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/team11_05/team11_05.g4pkm" }, values = { 1 = "common/menu/102_team/team11/vrfw_bank_set_label/vrfw_bank_set_label.g4pkm" } },
+    { parameter = "_text_plate01", values = { 1 = "fs_22_w_cc_2d2_001_nr_sclw" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team11/team11_05/team11_05.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/vrfw_bank_set_label/vrfw_bank_set_label.g4pkm" } } },
+]
+
+# The «+» card: no band (the plate quad emptied), the text box 116 x 28 in the card's upper half (y 32..4).
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/vrfw_bank_set_new_label/vrfw_bank_set_new_label.g4pkm"
+from = "common/menu/102_team/team11/team11_05/team11_05.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/vrfw_bank_set_new_label/vrfw_bank_set_new_label.g4pkm"
+joint = "_kizuna_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team11/vrfw_bank_set_new_label/vrfw_bank_set_new_label.g4pkm"
+joint = "_text_plate01"
+translate = [-58.0, 32.0, 0.0]
+scale = [116.0, 28.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "vrfw_bank_set_new_label"
+from = "team11_05_kizuna_trans_plate"
+priority = 654
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/team11_05/team11_05.g4pkm" }, values = { 1 = "common/menu/102_team/team11/vrfw_bank_set_new_label/vrfw_bank_set_new_label.g4pkm" } },
+    { parameter = "_text_plate01", values = { 1 = "fs_22_w_cc_2d2_001_nr_sclw" } },
+]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team11/team11_05/team11_05.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team11/vrfw_bank_set_new_label/vrfw_bank_set_new_label.g4pkm" } } },
+]
+
+# Card instance i carries label instance i: the check mark's attach row (attach id, joint, layer) copied for each layer.
+[[VRFW.MenuObjectSet]]
+object = "team00_01_chara_card_for_list"
+copy = [
+    { parameter = "NullLayerIndexName", match = { 3 = "team00_01_p4_check_mark" }, values = { 1 = "vrfw_bank_set_label", 3 = "vrfw_bank_set_label" } },
+    { parameter = "NullLayerIndexName", match = { 3 = "team00_01_p4_check_mark" }, values = { 1 = "vrfw_bank_set_new_label", 3 = "vrfw_bank_set_new_label" } },
+]
+
+# The layers in both banks (72 instances: the widest grid a mod lays out, 8 columns; the retail grid uses 54).
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+add_layer = { name = "vrfw_bank_set_label", object = "vrfw_bank_set_label", count = 72, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu", flags = [0, 0, 0, 0, 1, 0], after = "team00_01_p4_check_mark" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu"
+add_layer = { name = "vrfw_bank_set_new_label", object = "vrfw_bank_set_new_label", count = 72, after = "vrfw_bank_set_label", groups = [{ group = "chara_bank_menu", flags = [0, 0, 0, 0, 1, 0], after = "vrfw_bank_set_label" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu_for_search"
+add_layer = { name = "vrfw_bank_set_label", object = "vrfw_bank_set_label", count = 72, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu_for_search", flags = [0, 0, 0, 0, 1, 0], after = "team00_01_p4_check_mark" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chara_bank_menu_for_search"
+add_layer = { name = "vrfw_bank_set_new_label", object = "vrfw_bank_set_new_label", count = 72, after = "vrfw_bank_set_label", groups = [{ group = "chara_bank_menu_for_search", flags = [0, 0, 0, 0, 1, 0], after = "vrfw_bank_set_label" }] }

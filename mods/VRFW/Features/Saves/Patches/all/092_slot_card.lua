@@ -73,7 +73,7 @@ if VRFW.slot_card == nil then
   local function CardSize(key)
     local size = SIZES[key]
     if size == nil then
-      size = tonumber((VRFW.host.command(C.VRFW_CONFIG_GET, "VRFW", "slot_card." .. key))) or 0
+      size = VRFW.host.config("VRFW", "slot_card." .. key, "number")
       SIZES[key] = size
     end
     return size
@@ -168,11 +168,6 @@ if VRFW.slot_card == nil then
     Menu(C.SET_SPRITE, K.BAND_LAYER, texture, on, K.BAND.icon_on, 0, i)
     Menu(C.SET_SPRITE, K.BAND_LAYER, texture, on, K.BAND.icon_ok, 0, i)
     Menu(C.SET_SPRITE, K.BAND_LAYER, texture, off, K.BAND.icon_off, 0, i)
-  end
-
-  --- Advanced: Draws sprite `sprite` of texture `texture` (hashes) on the unfocused plate of band `i`.
-  function K.band_plate(i, texture, sprite)
-    Menu(C.SET_SPRITE, K.BAND_LAYER, texture, sprite, K.BAND.plate_off, 0, i)
   end
 
   --- Advanced: Makes band `i` a bare plate (a mark, an arrow): no title, no icon, no «current» mark.

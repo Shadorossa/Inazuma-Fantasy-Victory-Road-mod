@@ -1,37 +1,45 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Celestial Emperor Penguin: a wind shot built on Emperor Penguin X (whs01310) with its own event ev60_90021
 # (Content/Techniques/Hissatsu/IE3/whs90021_Celestial_Emperor_Penguin/Event/ev60_90021, effect object Content/Techniques/Hissatsu/IE3/whs90021_Celestial_Emperor_Penguin/Models/ev60900210, penguins Content/Techniques/Hissatsu/IE3/whs90021_Celestial_Emperor_Penguin/Models/ev60_90021 with their row in
 # Content/Characters/move_models.toml, ball aura Effects/own_moves.toml) and its banner in Telops/. Ported from the
 # scratch repository for Syanna Storm. Built assets: `_frozen_assets.tsv` beside the files (family `release_assets`).
 
 [[add]]
-id = "celestial_emperor_penguin"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-key = "whs90021"
-base = "whs01310"
-event = "ev60_90021"
+id = "Celestial_Emperor_Penguin"
+base = "VR.Technique.Emperor_Penguin_X"
+family = "VictoryRoadDeluxe.Family.Penguin"
+growth_type = "infinity_s"
 element = "wind"
-power_min = 100
-power_max = 640
+power = { min = 100, max = 640 }
 tp = 100
-effect_flags = 4
-color = 1
-name.es = "Pingüino emperador celestial"
-name.en = "Celestial Emperor Penguin"
-name.fr = "Pingouin empereur céleste"
-name.de = "Himmlischer Kaiserpinguin"
-name.it = "Pinguino imperatore celeste"
-name.pt = "Pinguim imperador celestial"
-name.ja = "天空の皇帝ペンギン"
-name.zh_hans = "天界皇帝企鹅"
-name.zh_hant = "天界皇帝企鵝"
-description.es = "Pingüinos emperador celestiales\nacompañan un tiro divino."
-description.en = "Celestial emperor penguins\nescort a divine shot."
-description.fr = "Des pingouins empereurs célestes\naccompagnent un tir divin."
-description.de = "Himmlische Kaiserpinguine\nbegleiten einen göttlichen Schuss."
-description.it = "Pinguini imperatori celesti\naccompagnano un tiro divino."
-description.pt = "Pinguins imperadores celestiais\nacompanham um chute divino."
-description.ja = "天空の皇帝ペンギンが\n神のシュートに付き従う！"
-description.zh_hans = "天界的皇帝企鹅\n伴随神圣的射门。"
-description.zh_hant = "天界的皇帝企鵝\n伴隨神聖的射門。"
+long_shot = true
+name = {
+  en = "Celestial Emperor Penguin",
+  es = "Pingüino emperador celestial",
+  fr = "Pingouin empereur céleste",
+  de = "Himmlischer Kaiserpinguin",
+  it = "Pinguino imperatore celeste",
+  pt = "Pinguim imperador celestial",
+  ja = "天空の皇帝ペンギン",
+  zh_hans = "天界皇帝企鹅",
+  zh_hant = "天界皇帝企鵝",
+}
+description = {
+  en = "Celestial emperor penguins\nescort a divine shot.",
+  es = "Pingüinos emperador celestiales\nacompañan un tiro divino.",
+  fr = "Des pingouins empereurs célestes\naccompagnent un tir divin.",
+  de = "Himmlische Kaiserpinguine\nbegleiten einen göttlichen Schuss.",
+  it = "Pinguini imperatori celesti\naccompagnano un tiro divino.",
+  pt = "Pinguins imperadores celestiais\nacompanham um chute divino.",
+  ja = "天空の皇帝ペンギンが\n神のシュートに付き従う！",
+  zh_hans = "天界的皇帝企鹅\n伴随神圣的射门。",
+  zh_hant = "天界的皇帝企鵝\n伴隨神聖的射門。",
+}
+
+# The aura statuses the events of Inazuma Fantasy's own moves attach: each a recoloured copy of a game aura (colour
+# and glow keys: [time, r, g, b, a]).
+[[add.aura]]
+based_on = "VR.Aura.Ball_Emperor_Penguin_X"
+id = "ball_aura_divino_90021"
+events = []
+color = [[0.0, 0.9, 0.84, 0.64, 0.0]]

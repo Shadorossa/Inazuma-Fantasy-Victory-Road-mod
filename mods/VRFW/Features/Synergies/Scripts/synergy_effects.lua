@@ -1,3 +1,4 @@
+-- vrfw: order = 945
 -- Synergy effects the game shows but does not apply ([[VRFW.SynergyEffect]] of the synergy files, docs/framework/synergy.md
 -- section 11): while an equipped synergy with such an effect is active, every player of its team on the pitch is granted
 -- the effect's passive at the level of the effect's value in that synergy. Event-driven: each kick-off and substitution
@@ -10,7 +11,7 @@ local u32 = Id.unsigned
 local Passives = VRFW.passives
 local rd = VRFW.memory.read
 
-local TYPE, SCHEMA = "VRFW.Synergy", 1
+local TYPE = "VRFW.Synergy"
 
 -- effect id (u32, crc32 of the soccer/synergy_flag_effect_info key) -> passive key "<mod>.<name>"
 local EFFECTS = {}
@@ -21,20 +22,18 @@ local function read_declarations()
   local ok, files = pcall(VRFW.files.declarations, TYPE)
   for _, f in ipairs((schema and ok and type(files) == "table") and files or {}) do
     local d = f.data or {}
-    if tonumber(d.schema) == nil or tonumber(d.schema) == SCHEMA then
-      for i, r in ipairs(VRFW.declarations.records(schema, d, "SynergyEffect") or {}) do
-        local where = string.format("mods/%s/%s: [[VRFW.SynergyEffect]] #%d", tostring(f.mod), tostring(f.file), i)
-        local passive = type(r.passive) == "string" and r.passive or ""
-        if passive ~= "" and not passive:find(".", 1, true) then passive = tostring(f.mod) .. "." .. passive end
-        local id = type(r.effect) == "string" and r.effect ~= "" and Id.parse(r.effect, { hash_names = true }) or nil
-        if not id or passive == "" then
-          warn(where .. ": effect = \"<synergy_flag_effect_info key>\" and passive = \"<mod>.<name>\" are required: left out")
-        elseif EFFECTS[u32(id)] then
-          warn(where .. ": effect " .. r.effect .. " declared twice: the second left out")
-        else
-          EFFECTS[u32(id)] = passive
-          N_EFFECTS = N_EFFECTS + 1
-        end
+    for i, r in ipairs(VRFW.declarations.records(schema, f, "SynergyEffect") or {}) do
+      local where = string.format("mods/%s/%s: [[VRFW.SynergyEffect]] #%d", tostring(f.mod), tostring(f.file), i)
+      local passive = type(r.passive) == "string" and r.passive or ""
+      if passive ~= "" and not passive:find(".", 1, true) then passive = tostring(f.mod) .. "." .. passive end
+      local id = type(r.effect) == "string" and r.effect ~= "" and Id.parse(r.effect, { hash_names = true }) or nil
+      if not id or passive == "" then
+        warn(where .. ": effect = \"<synergy_flag_effect_info key>\" and passive = \"<mod>.<name>\" are required: left out")
+      elseif EFFECTS[u32(id)] then
+        warn(where .. ": effect " .. r.effect .. " declared twice: the second left out")
+      else
+        EFFECTS[u32(id)] = passive
+        N_EFFECTS = N_EFFECTS + 1
       end
     end
   end

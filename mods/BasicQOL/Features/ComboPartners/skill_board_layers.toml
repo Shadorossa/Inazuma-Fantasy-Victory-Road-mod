@@ -5,7 +5,6 @@ if_mod = "VictoryRoadDeluxe"
 # because the list frame attaches its rows to the layer basicqol_cp_row) and the move detail's partner row
 # (basicqol_cp_face, 4 instances). Every layer opens and closes with the screen (its layer group, default flags) and is
 # hidden at its setup; the hook file draws it (2026-12-04: the picker opened its list by hand, outside the screen's close).
-schema = 2
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
@@ -17,11 +16,16 @@ add_layer = { name = "basicqol_passive_list_back", object = "basicqol_passive_li
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "basicqol_cp_list", object = "basicqol_cp_list", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_passive_list_back", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "basicqol_passive_list_back" }] }
+add_layer = { name = "basicqol_cp_back", object = "basicqol_cp_back", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_passive_list_back", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "basicqol_passive_list_back" }] }
+resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"]
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "basicqol_cp_row", object = "basicqol_cp_row", count = 9, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_cp_list", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "basicqol_cp_list" }] }
+add_layer = { name = "basicqol_cp_list", object = "basicqol_cp_list", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_cp_back", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "basicqol_cp_back" }] }
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_skill_board_menu"
+add_layer = { name = "basicqol_cp_row", object = "basicqol_cp_row", count = 11, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_cp_list", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "basicqol_cp_list" }] }
 
 # The backdrop's and the list frame's atlases (the face frame's soccer11_20 and the «?» face's icon_common are the board's).
 [[VRFW.MenuPatch]]

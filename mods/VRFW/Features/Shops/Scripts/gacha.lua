@@ -1,3 +1,6 @@
+-- vrfw: order = 300
+-- VRFW's scripts of Items Shop: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Gacha service, script side (game Lua side: Features/Shops/Patches/all/074_gacha.lua; docs/framework/gacha.md).
 
 Gacha = Gacha or {}

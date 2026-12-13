@@ -21,35 +21,11 @@ if VRFW.team_warning == nil then
       or VRFW.host.command(Cmd.IS_OPENING_MENU_OBJECT, menu) == true
   end
 
-  -- The opener's bottom bars under the window: hidden while it is up and shown again once it has closed, so one row of
-  -- prompts shows in one place (docs/framework/footer-prompts.md §6.5). Hiding keeps the opener's own entries as they
-  -- are: they cannot be read back, and some openers (the free match list) never write them from Lua.
-  local function hide_bars(layers)
-    local Cmd, bars = VRFW.commands, {}
-    for _, layer in ipairs(layers) do
-      if VRFW.host.menu_command(Cmd.IS_EXIST_LAYER, layer) == true then
-        for idx = 0, (tonumber(VRFW.host.menu_command(Cmd.GET_CREATE_LAYER_NUM, layer)) or 0) - 1 do
-          if VRFW.host.menu_command(Cmd.IS_LAYER_VISIBLE, layer, idx) == true then
-            VRFW.host.menu_command(Cmd.SET_LAYER_VISIBLE, layer, idx, false)
-            bars[#bars + 1] = {layer, idx}
-          end
-        end
-      end
-    end
-    return bars
-  end
-
-  local function show_bars(bars)
-    for _, b in ipairs(bars) do
-      VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, b[1], b[2], true)
-    end
-  end
-
   -- The bars a window that did not wait hid, shown again by the first menu change after the window has gone.
   local pending = nil              -- {menu = the window, bars = {{layer, instance}}}
   local function restore_pending()
     if pending ~= nil and not shown(pending.menu) then
-      show_bars(pending.bars)
+      VRFW.bottom_bars.show(pending.bars)
       pending = nil
     end
   end
@@ -88,16 +64,6 @@ if VRFW.team_warning == nil then
     put("pass", card.pass or 0)
     put("total", card.total or 0)
     put("extra", table.concat(card.extra or {}, ITEM))
-    local rows = {}
-    for _, r in ipairs(card.rows or {}) do
-      rows[#rows + 1] = table.concat({number_text(r.handle), r.name or "", r.value or ""}, PART)
-    end
-    put("rows", table.concat(rows, ITEM))
-    local badges = {}
-    for h, v in pairs(card.badges or {}) do
-      badges[#badges + 1] = number_text(h) .. PART .. tostring(v)
-    end
-    put("badges", table.concat(badges, ITEM))
     local oks = {}
     for _, h in ipairs(card.oks or {}) do
       oks[#oks + 1] = number_text(h)
@@ -122,8 +88,8 @@ if VRFW.team_warning == nil then
     return out
   end
 
-  --- Advanced: The rule card of M.encode's text as a table: rule, sub, route, pass, total, extra = {line}, rows =
-  --- {{handle, name, value}}, badges = {[handle] = text}, oks = {[handle] = true}, challenge = {game, diff, beaten, tt}
+  --- Advanced: The rule card of M.encode's text as a table: rule, sub, route, pass, total, extra = {line},
+  --- oks = {[handle] = true}, challenge = {game, diff, beaten, tt}
   --- (nil when the window explains no match challenge); nil for an empty text.
   function M.decode(text)
     if type(text) ~= "string" or text == "" then
@@ -137,17 +103,7 @@ if VRFW.team_warning == nil then
       end
     end
     local card = {rule = f.rule or "", sub = f.sub or "", route = f.route or "", pass = tonumber(f.pass) or 0,
-      total = tonumber(f.total) or 0, extra = split(f.extra, ITEM), rows = {}, badges = {}, oks = {}}
-    for _, row in ipairs(split(f.rows, ITEM)) do
-      local p = split(row, PART)
-      card.rows[#card.rows + 1] = {handle = tonumber(p[1]) or 0, name = p[2] or "", value = p[3] or ""}
-    end
-    for _, b in ipairs(split(f.badges, ITEM)) do
-      local p = split(b, PART)
-      if tonumber(p[1]) ~= nil then
-        card.badges[tonumber(p[1])] = p[2] or ""
-      end
-    end
+      total = tonumber(f.total) or 0, extra = split(f.extra, ITEM), oks = {}}
     for _, h in ipairs(split(f.oks, ITEM)) do
       if tonumber(h) ~= nil then
         card.oks[tonumber(h)] = true
@@ -165,9 +121,8 @@ if VRFW.team_warning == nil then
   --- line under the rules ("" = none), hint = the last line, set / team = the team set and team type whose lineup is
   --- drawn, marks = { handle, ... } of the players to mark, wait = true to wait in this menu's coroutine until the
   --- window closes, guides = the opener's bottom bar layers the window hides while it is up (default the base button
-  --- guides, left and right), card = optional rule card: the window's layout with a rule card, docs/framework/team-warning.md:
-  --- { rule, sub, extra = {line}, route, pass, total, rows = {{handle, name, value}}, badges = {[handle] = text},
-  --- oks = {handle}, challenge = {game, diff, beaten, tt} } }. Answers true when the window opened (or, with wait,
+  --- guides, left and right, their prompt entries and the return arrow), card = optional rule card: the window's layout with a rule card, docs/framework/team-warning.md:
+  --- { rule, sub, extra = {line}, route, pass, total, oks = {handle}, challenge = {game, diff, beaten, tt} } }. Answers true when the window opened (or, with wait,
   --- opened and closed); false when it could not.
   function M.show(spec)
     local Cmd = VRFW.commands
@@ -196,8 +151,7 @@ if VRFW.team_warning == nil then
     local bars = {}
     if waits or VRFW.menu.presence.on_change("VRFW.team_warning.bars", restore_pending) then
       restore_pending()
-      bars = hide_bars(spec.guides or {VRFW.name_ids.mainmenu01_06_base_button_guide,
-        VRFW.name_ids.mainmenu01_06_base_button_guide_right})
+      bars = VRFW.bottom_bars.hide(spec.guides or VRFW.bottom_bars.guides())
     end
     VRFW.host.command(Cmd.OPEN_MENU_OBJECT, menu)
     log("show:", #(spec.lines or {}), "rule line(s), marks", #(spec.marks or {}), spec.wait and "waiting" or "",
@@ -216,7 +170,7 @@ if VRFW.team_warning == nil then
     while shown(menu) do
       coroutine.yield()
     end
-    show_bars(bars)
+    VRFW.bottom_bars.show(bars)
     log("show", opened and "closed" or "never shown")
     return opened
   end

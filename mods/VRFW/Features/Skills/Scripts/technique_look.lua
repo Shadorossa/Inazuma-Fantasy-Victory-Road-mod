@@ -1,3 +1,4 @@
+-- vrfw: order = 1020
 -- Technique looks: every active mod's TechniqueLooks/*.toml (`VRFW.TechniqueLook` (schema 1), library
 -- lib/technique_looks.lua) answered to the menus through CMND_VRFW_TECHNIQUE_LOOK.
 

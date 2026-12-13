@@ -146,13 +146,13 @@ do
   end
 
   if stem ~= "?" then
-    VRFW.host.on(stem, "OnInit", {id = "VRFW.friendly_way_back", phase = "after", fn = function()
+    VRFW.host.on(stem, "OnInit", {hosted_only = true, id = "VRFW.friendly_way_back", phase = "after", fn = function()
       check("OnInit")
     end})
     for _, name in ipairs({ "Step", "OnSetupLayer", "OnOpenLayer" }) do
       if type(rawget(_ENV, name)) == "function" then
         has_step = true
-        VRFW.host.on(stem, name, {id = "VRFW.friendly_way_back." .. name, phase = "after", fn = function()
+        VRFW.host.on(stem, name, {hosted_only = true, id = "VRFW.friendly_way_back." .. name, phase = "after", fn = function()
           if not checked then
             check("first " .. name)
           end

@@ -1,0 +1,38 @@
+type = "VRFW.Series"
+# «Inazuma Fantasy» (also the name of its free-match tab and its Estadio BB season), after the game's nine and Cross, before
+# SD. Its tab icons: icon.png and icon_off.png beside this file.
+# Members are the characters whose chara_base team_3 is the series' own belong team (`evt_belong_team_fantasy` names it),
+# never a list of ids; exclusive = true lists them in «All» and their own tab only. A bank tab and a tab on page 2
+# of the player album's «Juego» bar (docs/framework/series.md).
+# InazumaFantasy's again since 2026-12-13 (owner: VictoryRoadDeluxe holds nothing of Inazuma Fantasy or the community).
+# Files name it InazumaFantasy.Series.IEFantasy; its row id and type stay pinned (Framework/NumberPins): no save or album change.
+
+[[add]]
+name = {
+  en = "Inazuma Fantasy",
+  es = "Inazuma Fantasy",
+  fr = "Inazuma Fantasy",
+  de = "Inazuma Fantasy",
+  it = "Inazuma Fantasy",
+  pt = "Inazuma Fantasy",
+  ja = "イナズマイレブン ファンタジー",
+  zh_hans = "闪电十一人 Fantasy",
+  zh_hant = "閃電十一人 Fantasy",
+}
+order = 200
+belong_team = true  # its members come by its own belong team
+exclusive = true
+album_page = 2
+
+# Its free-match tab (tab `fantasy`, page 2): its new teams (`free_match` in each team's file: its place, rank and
+# credit; `free_match = false` = not listed), each a new game copied from the generic free match and opened by the first
+# Chronicle piece; classes INAZUMA (6), LETHAL ZONE (7) and LEGENDARY HERO (9).
+[add.free_match]
+template = "VR.Match.Young_Inazuma"
+unlock = "VR.Match.Royal_Academy_Is_Here"
+page = 2
+difficulties = [
+  { difficulty = 6, level = 50 },
+  { difficulty = 7, level = 99 },
+  { difficulty = 9, level = 200 },
+]

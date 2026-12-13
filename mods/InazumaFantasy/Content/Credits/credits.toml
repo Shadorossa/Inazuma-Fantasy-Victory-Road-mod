@@ -1,0 +1,189 @@
+type = "VRFW.Menu.Credit"
+# A Patreon supporter on the credits screen (docs/framework/credits-screen.md), tab Content creator by its first role (Discord «Content creator»), Patreon as a second badge; picture Pictures/inazuma_fantasy_credit_<id>.png.
+# One card of the credits screen (docs/framework/credits-screen.md): tab Content creator, the Discord role «Content creator»
+# (Discord census 2026-12-11). The picture is Pictures/inazuma_fantasy_credit_<id>.png: the silhouette until
+# fetch_pfps.py puts their Discord picture in.
+# One card of the credits screen (docs/framework/credits-screen.md): tab Modding, the Discord role «Modding»
+# One card of the credits screen (docs/framework/credits-screen.md). Listed in: StrikersXtreme (mod.toml `author`).
+# roles: VRFW.Menu.CreditRole keys (Roles/credit_roles.toml), the badge beside the name; description: text key
+# (menu_text, credits_texts.toml) of what they worked on, under the 3D player; empty = none. player / outfit: the 3D
+# player of the detail panel and his kit. The picture is Pictures/inazuma_fantasy_credit_<id>.png (their Discord picture).
+# A Patreon supporter on the credits screen (docs/framework/credits-screen.md), tab Supporters by the role; picture Pictures/inazuma_fantasy_credit_<id>.png.
+# Tab Team: the Discord role «Team» (Discord census 2026-12-11).
+# One card of the credits screen (docs/framework/credits-screen.md): tab Team, the Discord role «Team»
+
+[[add]]
+id = "content_creator_patreon_supporter"
+roles = ["InazumaFantasy.content_creator", "InazumaFantasy.patreon_supporter"]
+order = 2000
+people = [
+  { id = "galaxydivinity", name = "Starling / GalaxyDivinity" },
+  { id = "mr_lupo", name = "Mr_lupo_" },
+]
+
+[[add]]
+id = "content_creator"
+roles = ["InazumaFantasy.content_creator"]
+people = [
+  { id = "73_blitz", name = "73_Blitz" },
+  { id = "a10rex_49762", name = "A10rex" },
+  { id = "jordanyt2002", name = "jordanyt2002" },
+  { id = "punchodeistar", name = "puncho" },
+  { id = "renzlotv", name = "RENZLO" },
+  { id = "xhiro", name = "XhiroNL" },
+]
+
+[[add]]
+id = "honorary"
+roles = ["InazumaFantasy.honorary"]
+people = [
+  # One card of the credits screen (docs/framework/credits-screen.md): tab Honorary, the Discord role «Honorary»
+  { id = "consistent17", name = "Consistent" },
+]
+
+[[add]]
+id = "modding"
+roles = ["InazumaFantasy.modding"]
+people = [
+  { id = "astraprod", name = "Astra" },
+  { id = "enhanc3_aidy", name = "Enhanc3 // Aiden" },
+  { id = "lolbugs", name = "LILKi" },
+  { id = "lyoz", name = ".Zan Mods." },
+  { id = "shrimperor", name = "Shrimpford" },
+  { id = "sotfrog", name = "SOT Frog" },
+]
+
+[[add]]
+id = "patreon_supporter"
+roles = ["InazumaFantasy.patreon_supporter"]
+people = [
+  # Tab Supporters: the Discord role «Patreon supporter» (Discord census 2026-12-11; no longer Team).
+  { id = "zlimy", name = "zlimy__" },
+]
+
+[[add]]
+id = "patreon_supporter_2"
+roles = ["InazumaFantasy.patreon_supporter"]
+order = 2000
+people = [
+  { id = "02kiza", name = "k." },
+  { id = "alicebloodlilylegend", name = "Alice" },
+  { id = "alvaritopeca", name = "Alvaritopeca" },
+  { id = "bartek_x90", name = "Bartek_X90" },
+  { id = "bbbbbeun", name = "bbeun" },
+  { id = "benji1311", name = "Benji1311" },
+  { id = "blackryumei", name = "blackryumei" },
+  { id = "bladireyes25", name = "Bladireyes25" },
+  { id = "carolk2_17870", name = "carolk2" },
+  { id = "chiiayame", name = "ChiiAyame" },
+  { id = "cocheluis", name = "cocheluis" },
+  { id = "commissarbucket", name = "Drilla Buckoney" },
+  { id = "cylex921", name = "Cylex921" },
+  { id = "darckyy", name = "Darcky" },
+  { id = "darkemperorkiro", name = "Kiro" },
+  { id = "dodigy", name = "DodiGy" },
+  { id = "domenica_hekate", name = "Jiando" },
+  { id = "drama6689", name = "Drama" },
+  { id = "eclypsi0n", name = "Eclypsi0n" },
+  { id = "ewent", name = "Ewent" },
+  { id = "finnderman12", name = "Finn" },
+  { id = "fxbredsinx", name = "Mananinh" },
+  { id = "fxtxlis", name = "Kamin" },
+  { id = "gabigoler", name = "Gabigol" },
+  { id = "general_boi", name = "General_boi" },
+  { id = "ghost_jet00", name = "Ghost_jet00" },
+  { id = "gran_autismo", name = "Some French Baguette" },
+  { id = "haidenax", name = "HaidenaX" },
+  { id = "hiboux3", name = "Hibou" },
+  { id = "hiruki", name = "ひ『Hiruki』き" },
+  { id = "hugoleo212", name = "hugoleo212" },
+  { id = "isaiah_t1", name = "HYPEROYALTITAN" },
+  { id = "kaizur00", name = "Kaizur" },
+  { id = "katzesuesssauer", name = "katzesuesssauer" },
+  { id = "kaz3hi", name = "Zehi" },
+  { id = "kik0lasi", name = "kik0lasi" },
+  { id = "kingaj_2", name = "KingAJ II" },
+  { id = "komaz", name = "Koma (Grengo Flow)" },
+  { id = "korenaka", name = "Korenaka" },
+  { id = "linkling23", name = "Lin" },
+  { id = "lucas_lets", name = "lucas" },
+  { id = "lyd12345", name = "Dranty" },
+  { id = "machasoft4108", name = "抹茶ソフト" },
+  { id = "maybe", name = "Mαγbe" },
+  { id = "meteornovayt", name = "Calvin2501" },
+  { id = "meunandes", name = "Meunandes" },
+  { id = "mikado", name = "Mikado" },
+  { id = "mile_noukin", name = "Mile" },
+  { id = "mquelamif", name = "Mquelamif" },
+  { id = "mukur0_hoshimiya", name = "Mukuro" },
+  { id = "nearii", name = "Koda" },
+  { id = "nepo25", name = "Nepo25" },
+  { id = "neuroforce", name = "Neuro" },
+  { id = "nineb", name = "Nineb" },
+  { id = "oli_c37", name = "oli.c37" },
+  { id = "orioncorvus", name = "OrionCorvus77" },
+  { id = "parkerthehellhoundwaifu", name = "PSF2004" },
+  { id = "platinum995_85753", name = "SiartiTV" },
+  { id = "polorolo20", name = "Polorolo" },
+  { id = "qkrtjdals5841", name = "qkrtjdals" },
+  { id = "riusuma", name = "Riusuma" },
+  { id = "ryuneko", name = "Ryu" },
+  { id = "sebastiaan96", name = "Sebastiaan96" },
+  { id = "seerahtheweeb", name = "Seerah" },
+  { id = "sergiogomezsanchez2025", name = "sergiogomezsanchez2025" },
+  { id = "srh1897", name = "Hime" },
+  { id = "suzuno_fuusuke", name = "Suzuno" },
+  { id = "thur8", name = "thurr" },
+  { id = "tomita9911", name = "Tomita" },
+  { id = "tripleooo", name = "TripleO" },
+  { id = "tsuku", name = "tsuku" },
+  { id = "wasshacendado", name = "Darío" },
+  { id = "whiterabbitwrk", name = "White" },
+  { id = "wiaaatu", name = "libertuskim" },
+  { id = "xdidxo", name = "Savio" },
+  { id = "yoymis", name = "yoymis buscadores de internet" },
+  { id = "yup5627", name = "yup5627" },
+]
+
+[[add]]
+id = "resources_content_creator"
+roles = ["InazumaFantasy.resources", "InazumaFantasy.content_creator"]
+people = [
+  # Tab Recursos: the role «Recursos», first; the Discord role «Content creator» shows as a second badge.
+  { id = "angelico", name = "angelico", description = "inazuma_fantasy_credits_strikers_banners_angelico" },
+]
+
+[[add]]
+id = "resources"
+roles = ["InazumaFantasy.resources"]
+people = [
+  # Tab Recursos: the role «Recursos».
+  { id = "adridebolsillo", name = "adridebolsillo", description = "inazuma_fantasy_credits_strikers_banners_adridebolsillo" },
+]
+
+[[add]]
+id = "team"
+roles = ["InazumaFantasy.team"]
+people = [
+  # One card of the credits screen (docs/framework/credits-screen.md). Listed in: ProfessionalKits (mod.toml `author`).
+  # player: Nathan Swift (Inazuma Eleven) in the Prodigy Grammar kit («Empollones»), owner 2026-12-13
+  { id = "dexter_zsp", name = "Dexter ZSP", player = "VR.Character.Nathan_Swift@IE1", outfit = "VR.Kit.Prodigy_Grammar", discord_id = "dexterzsp" },
+  # player: Escavan Malice in the Stormridge away kit, owner 2026-12-13
+  { id = "legendaryad", name = "LegendaryAd", player = "VR.Character.Escavan_Malice", outfit = "VR.Kit.Stormridge_Away" },
+  # player: Neppten in the White Deer kit («Ciervo Blanco»), owner 2026-12-13
+  { id = "yellowalberto", name = "YellowAlberto", player = "VR.Character.Neppten", outfit = "VR.Kit.White_Deer" },
+]
+
+[[add]]
+id = "team_2"
+roles = ["InazumaFantasy.team"]
+order = 1
+people = [
+  # One card of the credits screen (docs/framework/credits-screen.md): the owner. The picture is
+  # Pictures/inazuma_fantasy_credit_shadorossa.png (his Discord picture, Naczet).
+  # player of the detail panel and his kit.
+  # Byron Love «machina» (Inazuma Eleven Cross, Shin Zeus)
+  # the Children of the Night kit (Criaturas de la Noche, uniform 0x002347BF)
+  # first on the screen
+  { id = "shadorossa", name = "Shadorossa", player = "VictoryRoadDeluxe.Character.Byron_Love", outfit = "VR.Kit.Children_Of_The_Night", discord_id = "naczet" },
+]

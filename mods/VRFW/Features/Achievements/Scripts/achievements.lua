@@ -1,3 +1,6 @@
+-- vrfw: order = 10
+-- VRFW's scripts of Modes Achievements: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Achievements: the declared VRFW.Achievement conditions counted from events, kept per save slot (docs/framework/achievements.md).
 
 --- Internal: The declared achievements of the script VM and their saved progress, answered by CMND_VRFW_ACHIEVEMENT_*.
@@ -46,7 +49,7 @@ local EARNED_SIGNAL = "VRFW.achievement_earned"
 local LIST = {}       -- the achievements in screen order: { key, title, description, figure, pedestal, top, letter, rank, hidden, count, on, side, outcome, goal_difference, conceded_at_most }
 local BY_TRIGGER = {} -- trigger -> { achievement, … }
 local SILHOUETTES = {} -- mod -> { filter, key }: how its figures show while locked ([[silhouette]], {name} = the figure's name)
-local CATEGORIES = {}  -- category text key -> { icon = { atlas, sprite } | nil, order = n | nil } ([[category]])
+local CATEGORIES = {}  -- category id -> { name = text key, icon = { atlas, sprite } | nil, order = n | nil } ([[category]])
 local COLLECTOR = { ranks = {}, colours = {} } -- [[collector_rank]] { letter, min_percent } and grade letter -> colour
 local RANK_ORDERS = nil -- rank Id -> Order of the declared match ranks, read once in a handler
 local DERIVED = {}     -- the achievements whose progress is re-read from the save or a measured state, in LIST order
@@ -97,21 +100,38 @@ local function progress_doc()
   return doc
 end
 
--- The declared difficulty grades by key: { letter, rank, pedestal, top, reward, colour }.
+-- The letter a grade or a collector rank shows: its id in capitals (`ss` shows SS).
+local function letter_of(d)
+  return string.upper(tostring(d.v.id or ""))
+end
+
+-- The declared grades by key `<mod>.<id>`: { letter, rank, pedestal, top, reward, colour }.
 local function grades_of(decls)
   local grades = {}
   for _, d in ipairs(decls) do
-    if d.entry == "Difficulty" and d.key then
-      grades[d.key] = { letter = d.v.letter, rank = d.v.rank, pedestal = d.v.pedestal, top = d.v.top, reward = d.v.reward,
+    if d.entry == "Grade" and d.key then
+      grades[d.key] = { letter = letter_of(d), rank = d.v.rank, pedestal = d.v.pedestal, top = d.v.top, reward = d.v.reward,
         colour = d.v.colour }
     end
   end
   return grades
 end
 
--- A difficulty reference resolved inside the declaring mod first (`b`), then as a full key (`<mod>.b`).
+-- A grade an achievement names: its id in the declaring mod (`SSS`), or `<mod>.<id>` of another mod's (any case).
 local function grade_of(grades, mod, ref)
-  return grades[tostring(mod) .. "." .. tostring(ref)] or grades[ref]
+  local owner, id = tostring(ref or ""):match("^(.+)%.([^.]+)$")
+  if owner == nil then owner, id = tostring(mod), tostring(ref or "") end
+  return grades[owner .. "." .. string.lower(id)]
+end
+
+-- The declared figures by key `<mod>.<id>` (what an achievement's `figure` names): the key of the figure's model,
+-- `<mod>.<model>` (its sprite, menu body and silhouette go by that name).
+local function figures_of(decls)
+  local figures = {}
+  for _, d in ipairs(decls) do
+    if d.entry == "Figure" and d.key and type(d.v.model) == "string" then figures[d.key] = d.mod .. "." .. d.v.model end
+  end
+  return figures
 end
 
 -- What earning an achievement gives: its `reward` table ({ <item name> = amount }, else its grade's) as a list
@@ -164,10 +184,12 @@ local function flags_of(t)
 end
 
 -- The checked achievement of declaration `d`; nil and the reason when it cannot be counted.
-local function achievement_of(d, grades)
+local function achievement_of(d, grades, figures)
   local v = d.v
-  local grade = grade_of(grades, d.mod, v.difficulty)
-  if grade == nil then return nil, "difficulty " .. tostring(v.difficulty) .. " is not declared" end
+  local grade = grade_of(grades, d.mod, v.grade)
+  if grade == nil then return nil, "grade " .. tostring(v.grade) .. " is not declared" end
+  local figure = figures[tostring(v.figure)]
+  if figure == nil then return nil, "figure " .. tostring(v.figure) .. " is not declared" end
   if v.outcome ~= nil and not OUTCOMES[v.outcome] then return nil, "outcome must be win, draw or loss" end
   local result_only = v.outcome ~= nil or v.goal_difference ~= nil or v.conceded_at_most ~= nil or v.out_of_position_at_least ~= nil
     or v.match_difficulties ~= nil
@@ -243,7 +265,7 @@ local function achievement_of(d, grades)
     key = d.key, mod = d.mod, category = v.category, order = math.floor(tonumber(v.order) or 100),
     title = v.title, description = v.description, progress = v.progress, rewards = rewards_of(v.reward or grade.reward),
     cards = cards_of(v.reward_cards), unlock_flags = flags_of(v.unlock_flags),
-    figure = v.figure,
+    figure = figure,
     hidden = v.hidden == true,
     pedestal = grade.pedestal, top = grade.top, letter = grade.letter, rank = grade.rank, colour = grade.colour,
     on = v.on, side = v.side or SIDE_DEFAULT, count = count,
@@ -745,7 +767,7 @@ local function start()
     return
   end
   local decls = D.load(schema, warn)
-  local grades = grades_of(decls)
+  local grades, figures = grades_of(decls), figures_of(decls)
   for _, g in pairs(grades) do
     if g.colour ~= nil and COLLECTOR.colours[g.letter] == nil then COLLECTOR.colours[g.letter] = g.colour end
   end
@@ -753,18 +775,19 @@ local function start()
     if d.entry == "Silhouette" and d.mod and SILHOUETTES[d.mod] == nil then
       SILHOUETTES[d.mod] = { filter = d.v.filter, key = d.v.key }
     end
-    if d.entry == "Category" and type(d.v.text) == "string" and CATEGORIES[d.v.text] == nil then
+    if d.entry == "Category" and type(d.v.id) == "string" and CATEGORIES[d.v.id] == nil then
       local icon = d.v.icon
-      CATEGORIES[d.v.text] = {
+      CATEGORIES[d.v.id] = {
+        name = d.v.name,
         icon = type(icon) == "table" and type(icon[1]) == "string" and type(icon[2]) == "string" and icon or nil,
         order = d.v.order,
       }
     end
     if d.entry == "CollectorRank" then
-      COLLECTOR.ranks[#COLLECTOR.ranks + 1] = { letter = d.v.letter, min_percent = d.v.min_percent }
+      COLLECTOR.ranks[#COLLECTOR.ranks + 1] = { letter = letter_of(d), min_percent = d.v.min_percent }
     end
     if d.entry == "Achievement" then
-      local a, reason = achievement_of(d, grades)
+      local a, reason = achievement_of(d, grades, figures)
       if a == nil then
         warn(string.format("%s: %s: left out", tostring(d.key or d.where), reason))
       else
@@ -840,6 +863,13 @@ local HIDDEN_TITLE = "???"
 local PROGRESS_TEXT = "vrfw_achievement_progress"
 local NO_CATEGORY = ""
 local shelf_rows = nil  -- { { label, first, last } … } over LIST, made once (LIST is fixed after start)
+
+-- The label of category `category` on the screen: the crc of its name's text key ([[category]] `name`); none for the
+-- achievements with no category.
+local function category_label(category)
+  local name = (CATEGORIES[category] or {}).name
+  return type(name) == "string" and VRFW.crc32(name) or ""
+end
 
 -- `pattern` with {name} replaced by `name`.
 local function named(pattern, name)
@@ -924,7 +954,7 @@ function VRFW.achievements.showcase(_, i)
     end
   end
   return {
-    label = row.category ~= NO_CATEGORY and VRFW.crc32(row.category) or "",
+    label = category_label(row.category),
     sub = string.format("%d / %d", earned_here, #row.places),
     locked = true,
     places = places,
@@ -1048,7 +1078,7 @@ function VRFW.achievements.categories(_, i)
   end
   local icon = (CATEGORIES[g.category] or {}).icon
   return {
-    label = g.category ~= NO_CATEGORY and VRFW.crc32(g.category) or "",
+    label = category_label(g.category),
     sub = string.format("%d / %d", earned_here, #g.places),
     earned = earned_here,
     total = #g.places,
@@ -1071,7 +1101,7 @@ function VRFW.achievements.entries()
   local groups, items, wire = {}, {}, {}
   for g, group in ipairs(groups_of_categories()) do
     local icon = (CATEGORIES[group.category] or {}).icon
-    groups[g] = { label = group.category ~= NO_CATEGORY and VRFW.crc32(group.category) or "",
+    groups[g] = { label = category_label(group.category),
       icon_atlas = icon and icon[1] or "", icon_sprite = icon and icon[2] or "" }
     for _, k in ipairs(group.places) do
       local a = LIST[k]

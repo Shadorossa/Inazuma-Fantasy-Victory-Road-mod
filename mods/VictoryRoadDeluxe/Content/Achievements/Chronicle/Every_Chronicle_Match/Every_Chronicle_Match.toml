@@ -1,0 +1,47 @@
+type = "VRFW.Achievement"
+# Every Chronicle board match won once, any difficulty: the board pieces of soccer_game_info (fbtl_croNN_NNN_*, the
+# legend matches left out: legendary_battles counts them), one piece counted once whichever of its games was won. Read
+# from the board's clears in the save (source chronicle_board), so the wins from before this achievement count.
+
+order = 3
+title = {
+  en = "Chronicle Complete",
+  es = "Crónica completa",
+  fr = "Chronique complète",
+  de = "Chronik vollendet",
+  it = "Cronache complete",
+  pt = "Crônica completa",
+  ja = "クロニクル制覇",
+  zh_hans = "编年史全制霸",
+  zh_hant = "編年史全制霸",
+}
+description = {
+  en = "Win every match of the Chronicle board at least once, on any difficulty.",
+  es = "Gana al menos una vez cada partido del tablero de la Crónica, en cualquier dificultad.",
+  fr = "Gagne au moins une fois chaque match du plateau de la Chronique, quelle que soit la difficulté.",
+  de = "Gewinne jedes Spiel des Chronik-Bretts mindestens einmal, auf beliebiger Schwierigkeit.",
+  it = "Vinci almeno una volta ogni partita del tabellone delle Cronache, a qualsiasi difficoltà.",
+  pt = "Vença pelo menos uma vez cada jogo do tabuleiro da Crônica, em qualquer dificuldade.",
+  ja = "クロニクルボードのすべての試合に、難易度を問わず一度は勝利する。",
+  zh_hans = "在任意难度下，赢得编年史棋盘上的每场比赛至少一次。",
+  zh_hant = "在任意難度下，贏得編年史棋盤上的每場比賽至少一次。",
+}
+progress = {
+  en = "Matches won",
+  es = "Partidos ganados",
+  fr = "Matchs gagnés",
+  de = "Gewonnene Spiele",
+  it = "Partite vinte",
+  pt = "Jogos vencidos",
+  ja = "勝利した試合",
+  zh_hans = "已获胜的比赛",
+  zh_hant = "已獲勝的比賽",
+}
+figure = "VictoryRoadDeluxe.Figure.Byron_Love_Zeus"
+grade = "S"
+on = "VR.Event.Match_Result"
+outcome = "win"
+games = ["^fbtl_cro%d+_%d+_%d+$"]
+games_group = "^(fbtl_cro%d+_%d+)_"
+games_exclude = ["^fbtl_cro09_070_", "^fbtl_cro09_080_"]  # retail games no board piece plays
+source = "chronicle_board"

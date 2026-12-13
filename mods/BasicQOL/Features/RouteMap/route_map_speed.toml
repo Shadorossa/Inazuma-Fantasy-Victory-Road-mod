@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 [[VRFW.Function]]
 name = "RouteTownUpdate"
@@ -12,11 +11,11 @@ game = "Route.MapUpdate"
 kind = "vtable"
 expect_fn = "RouteTownUpdate"
 
-# CMouseScrollBaseMenu (base of the route map menu): the free cursor moves by direction x dt x cursor_speed x 50.
+# CMouseScrollBaseMenu (base of the route map menu, the game profile's RouteMapMenu): the free cursor moves by direction
+# x dt x CursorSpeed x 50.
 [[VRFW.Struct]]
 name = "RouteMapMenu"
-size = 0x298
-fields = { cursor_speed = { at = 0x290, type = "f32" } }
+game = "RouteMapMenu"
 
 [[VRFW.Command]]
 name = "CMND_BASICQOL_ROUTE_MAP_SPEED"

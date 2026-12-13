@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps UpdateCrossplayGuideButton and OnFunction at load in the menus that have the crossplay switch)
+-- lua_patch.scope: wraps UpdateCrossplayGuideButton
 
 -- VRFW › crossplay off (online guard, always on; docs/framework/online-guard.md section 5c). While VRFW loads the game's
 -- crossplay switch («Juego multiplataforma», the Tab guide of the multiplayer menus) is off and cannot be switched on:

@@ -15,6 +15,11 @@ M.NO_RANK = 10 * STEP + STEP - 1
 local CREST_TYPE, TAG_TYPE, EMBLEM_COLOUR_TYPE = "VRFW.Team.Crest", "VRFW.Team.Tag", "VRFW.Team.EmblemColour"
 local SERIES_TABLE, BELONG_TABLE, EMBLEM_TABLE, TEAM_TABLE, CHARA_TABLE = "character/chara_series", "character/belong_team",
   "item/item_emblem", "team/team", "character/chara_base"
+-- The team and emblem tables are read on a worker thread from the first script that loads this library, so a screen's
+-- first answer finds them parsed (until 2026-12-11 the first kit crest read the team table in its frame: KitCrest
+-- 34.6 ms, 24.1 of them team/team; BattleBayPersonalDocks 14.7 ms of it, owner log 2026-12-11).
+VRFW.table.read_ahead(TEAM_TABLE)
+VRFW.table.read_ahead(EMBLEM_TABLE)
 --- Advanced: The game's character table (one row per character), as VRFW.table reads it.
 M.CHARA_TABLE = CHARA_TABLE
 
@@ -34,11 +39,8 @@ end
 
 local trim = VRFW.strings.trim
 
---- Advanced: A number, "0x..." text, name (its crc32) or { crc = "name" } cell (its crc32) as an id; nil when unusable.
+--- Advanced: A number, "0x..." text or name (its crc32) as an id; nil when unusable.
 function M.id_value(v)
-  if type(v) == "table" and type(v.crc) == "string" then
-    return Id.unsigned(VRFW.crc32(v.crc))
-  end
   return Id.parse(v, { hash_names = true })
 end
 
@@ -271,9 +273,6 @@ local function named()
   return NAMED
 end
 
---- Internal: The crest a mod declares for team `team`; nil when none does.
-function M.declared_crest(team) return declared()[u32(team)] end
-
 --- Advanced: The crest of team `team` in era `era` (0 = none).
 function M.crest(team, era)
   team = u32(team)
@@ -297,7 +296,7 @@ function M.crest(team, era)
 end
 
 local MATCH_TEAMS = nil
--- id -> { crest, name_text } of the team table's teams (the teams a match is played against), read once
+-- id -> { crest, name_text, formation } of the team table's teams (the teams a match is played against), read once
 local function match_teams()
   if MATCH_TEAMS then return MATCH_TEAMS end
   MATCH_TEAMS = {}
@@ -305,7 +304,8 @@ local function match_teams()
     local id = u32(col(r, "id") or r[1])
     if id ~= 0 and MATCH_TEAMS[id] == nil then
       local e = u32(col(r, "emblem") or r[7])
-      MATCH_TEAMS[id] = { crest = usable(e) and e or 0, name_text = u32(col(r, "name_text") or r[4]) }
+      MATCH_TEAMS[id] = { crest = usable(e) and e or 0, name_text = u32(col(r, "name_text") or r[4]),
+                         formation = u32(col(r, "formation") or r[5]) }
     end
   end
   return MATCH_TEAMS
@@ -317,10 +317,39 @@ function M.match_team_crest(team)
   return t and t.crest or 0
 end
 
+local UNIFORM_CRESTS = nil
+-- kit (uniform id) -> the crest of the first team of the team table that wears it (a mod's declared crest of that team
+-- first, else the team's emblem), read once
+local function uniform_crests()
+  if UNIFORM_CRESTS then return UNIFORM_CRESTS end
+  UNIFORM_CRESTS = {}
+  for _, r in ipairs(rows_of(TEAM_TABLE)) do
+    local uniform = u32(col(r, "uniform") or 0)
+    if uniform ~= 0 and UNIFORM_CRESTS[uniform] == nil then
+      local team = u32(col(r, "id") or r[1])
+      local e = declared()[team] or u32(col(r, "emblem") or r[7])
+      if usable(e) then UNIFORM_CRESTS[uniform] = e end
+    end
+  end
+  return UNIFORM_CRESTS
+end
+
+--- Advanced: The crest of the team that wears kit `uniform` (a uniform id): the first team of the team table (game
+--- and mod teams) with that kit and a crest; 0 = no team wears it.
+function M.uniform_crest(uniform)
+  return uniform_crests()[u32(uniform or 0)] or 0
+end
+
 --- Advanced: The team_text id of the name of team `team` of the team table (0 = none).
 function M.match_team_name_text(team)
   local t = match_teams()[u32(team)]
   return t and t.name_text or 0
+end
+
+--- Advanced: The formation id of team `team` of the team table (0 = none).
+function M.match_team_formation(team)
+  local t = match_teams()[u32(team)]
+  return t and t.formation or 0
 end
 
 local ITEM_SERIES = nil
@@ -354,62 +383,33 @@ function M.item_series()
   return ITEM_SERIES
 end
 
--- the technique files of every active mod, and the cell names of the technique table's series column
-local TECHNIQUE_TYPE = "VRFW.Hissatsu"
-local SERIES_CELLS = { "seriesIdCrc", "series_id_crc", "seriesidcrc" }
-
--- the [saga] of every active mod's mod.toml, in load order: { mod, text, name, game_series = { [move key] = true } }
+-- the [saga] of every active mod's mod.toml, in load order: { mod, text, name }
 local function mod_sagas()
   local out = {}
   local ok, files = pcall(VRFW.files.declarations, "mod.toml")
   for _, f in ipairs(ok and type(files) == "table" and files or {}) do
     local data = type(f.data) == "table" and f.data or {}
     local saga = type(data.saga) == "table" and data.saga or {}
-    local keep = {}
-    for _, k in ipairs(type(saga.game_series_moves) == "table" and saga.game_series_moves or {}) do
-      if type(k) == "string" then keep[k] = true end
-    end
     local id = tostring(f.mod)
     out[#out + 1] = { mod = id, text = type(saga.text) == "string" and saga.text or "",
-      name = type(data.name) == "string" and data.name ~= "" and data.name or id, game_series = keep }
+      name = type(data.name) == "string" and data.name ~= "" and data.name or id }
   end
   return out
 end
 
--- move id -> the game series a mod's move stays in: a move its mod lists in [saga] game_series_moves, with the series
--- its own [[add]] of the move writes in cells
-local function kept_game_series(known, keep_of)
-  local out = {}
-  local ok, files = pcall(VRFW.files.declarations, TECHNIQUE_TYPE)
-  for _, f in ipairs(ok and type(files) == "table" and files or {}) do
-    local keep = keep_of[tostring(f.mod)] or {}
-    local list = type(f.data) == "table" and f.data.add or nil
-    for _, d in ipairs(type(list) == "table" and list or {}) do
-      local key = type(d) == "table" and d.id or nil
-      if type(key) == "string" and keep[key] then
-        local cells = type(d.cells) == "table" and d.cells or {}
-        local v = col(cells, table.unpack(SERIES_CELLS))
-        local series = v ~= nil and M.id_value(v) or nil
-        local id = Id.technique(tostring(f.mod) .. "." .. key) or Id.technique(key)
-        if id and series and known[series] then
-          out[u32(id)] = series
-        else
-          VRFW.warn(string.format("%s: game_series_moves names %s, whose cells set no series of the game's table: it is in the mod's saga",
-            tostring(f.mod), key))
-        end
-      end
-    end
-  end
-  return out
+-- move id -> the id of the mod that adds it (the moves of the game are absent)
+local function technique_owners()
+  local ok, owners = pcall(VRFW.ids.owners, "technique")
+  return ok and type(owners) == "table" and owners or {}
 end
 
 local SAGAS = nil
 --- Advanced: The sagas of every technique, read once: { list = { { key, series, mod, text, name } }, of = { [move id] =
---- saga key } }. The list holds the game's series rows in table order (key = the series id, named by the game's series
---- name), then one saga per active mod in load order (key = the mod id; text = the text key of its mod.toml
---- [saga] text, name = its display name). A game move is in the saga of its own skill table cell series_id_crc; a mod's
---- move is in its mod's saga, unless the mod lists it in [saga] game_series_moves (then the series its cells set). A
---- game move without a series is absent from `of`.
+--- saga key } }. The list holds the series rows in table order (the game's, then the mods' `VRFW.Series`; key = the
+--- series id, named by the series name), then one saga per active mod in load order (key = the mod id; text = the text
+--- key of its mod.toml [saga] text, name = its display name). A move is in the series its skill table cell
+--- series_id_crc names (a mod's move: its `series`); a mod's move with `series = "mod"` (cell 0) is in its mod's saga.
+--- A game move without a series is absent from `of`.
 function M.sagas()
   if SAGAS then return SAGAS end
   SAGAS = { list = {}, of = {} }
@@ -418,27 +418,41 @@ function M.sagas()
     known[s.id] = true
     SAGAS.list[#SAGAS.list + 1] = { key = s.id, series = s.id, name_text = s.name_text }
   end
-  local keep_of = {}
   for _, m in ipairs(mod_sagas()) do
-    keep_of[m.mod] = m.game_series
     SAGAS.list[#SAGAS.list + 1] = { key = m.mod, mod = m.mod, text = m.text, name = m.name }
   end
-  local okw, owners = pcall(VRFW.ids.owners, "technique")
-  owners = okw and type(owners) == "table" and owners or {}
-  local kept = kept_game_series(known, keep_of)
+  local owners = technique_owners()
   for _, r in ipairs(rows_of("skill/skill")) do
     local id = u32(col(r, "skill_id", "skillID"))
     if id ~= 0 then
-      local owner = owners[id]
-      if owner then
-        SAGAS.of[id] = kept[id] or owner
-      else
-        local series = u32(col(r, "series_id_crc", "seriesIdCrc"))
-        if known[series] then SAGAS.of[id] = series end
+      local series = u32(col(r, "series_id_crc", "seriesIdCrc"))
+      if known[series] then
+        SAGAS.of[id] = series
+      elseif owners[id] then
+        SAGAS.of[id] = owners[id]
       end
     end
   end
   return SAGAS
+end
+
+--- Advanced: The rank of every move in the move lists' default order (docs/framework/move-list-order.md), smaller
+--- first: the place of its saga in `M.sagas().list` (a move of no saga after every saga), then a game move before a
+--- mod's move. { [move id] = rank }.
+function M.move_order()
+  local s = M.sagas()
+  local place = {}
+  for i, g in ipairs(s.list) do place[g.key] = i end
+  local owners = technique_owners()
+  local out = {}
+  for _, r in ipairs(rows_of("skill/skill")) do
+    local id = u32(col(r, "skill_id", "skillID"))
+    if id ~= 0 then
+      local p = s.of[id] ~= nil and place[s.of[id]] or #s.list + 1
+      out[id] = p * 2 + (owners[id] and 1 or 0)
+    end
+  end
+  return out
 end
 
 local COLOURS = nil

@@ -1,15 +1,18 @@
 type = "VRFW.Menu"
 # The pass scramble's rows on the game's «Choose!» screen (graft vrfw_pass_scramble_rings, docs/framework/pass-scramble.md
-# section 5): under each ring its value pair «own vs other» drawn with the game's own big DF / AT number (the retail
-# object soccer08_24_focus_cover_line_num, the object of the game's layers soccer08_24_scramble_status_num_left /
-# _right, as layer vrfw_pass_scramble_value, two instances per pair: own in the
-# blue number, the other side's in the red one, each with its small DF / AT label by that side's role), the «vs» between
-# them a text row of vrfw_pass_scramble_ring_label (a copy of the cmn03_01 back button's text box, its plates hidden;
-# its last row = the extra choice's glyph on a defender's receiver ring), and the extra ring itself (a copy of the
-# game's ring, without its touch area). All join the screen's two groups soccer_scramble_menu /
+# section 5): under each ring its pair «AT vs DF» on two half pills (layer vrfw_pass_scramble_pill: the round box
+# pieces of VRFW's plain atlas, red AT half, blue DF half, and a range's dash sprite), each value drawn with the game's
+# own big DF / AT number (the retail object soccer08_24_focus_cover_line_num, the object of the game's layers
+# soccer08_24_scramble_status_num_left / _right, as layer vrfw_pass_scramble_value, three instances per pair: the
+# viewer's own value, the other side's value or its range's low end, its range's high end; the AT number red and the DF
+# number blue, each with its small DF / AT label), the «vs» on a text row of vrfw_pass_scramble_ring_label (a copy of
+# the cmn03_01 back button's text box, its plates hidden: rows 0-3 the «vs», row 4 the extra choice's glyph on a
+# defender's receiver ring), beside each value its player's
+# round face (layer vrfw_pass_scramble_face, a copy of the HUD's aura face soccer00_53_aura_buff_chara_icon), the
+# result ring round the chosen bubble's button (layer vrfw_pass_scramble_result) and the extra ring itself (a copy of
+# the game's ring, without its touch area). All join the screen's two groups soccer_scramble_menu /
 # soccer_scramble_coach_ai_menu (both scripts carry the graft) with the flags of the game's percentage layer. Places and
 # look: options.toml [config.pass_scramble_rings].
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "vrfw_pass_scramble_ring_label"
@@ -18,6 +21,26 @@ remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
 set = [
     { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 310 } },
 ]
+
+# the pills' quads: under everything drawn on them (the values' big number draws at 200, the «vs» row at 310, the faces
+# at 315; at 300 the pills covered the numbers, owner screenshot 2026-12-11)
+[[VRFW.MenuObject]]
+name = "vrfw_pass_scramble_pill"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 190 } }]
+
+# the result ring round the chosen bubble's button: over the ring
+[[VRFW.MenuObject]]
+name = "vrfw_pass_scramble_result"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 320 } }]
+
+# the players' round faces: the HUD's aura face without its attach to the aura recast gauge
+[[VRFW.MenuObject]]
+name = "vrfw_pass_scramble_face"
+from = "soccer00_53_aura_buff_chara_icon"
+drop_index_attach = true
+priority = 315
 
 [[VRFW.MenuObject]]
 name = "vrfw_pass_scramble_extra_ring"
@@ -38,10 +61,37 @@ add_layer = { name = "vrfw_pass_scramble_ring_label", object = "vrfw_pass_scramb
     { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
 ] }
 
-# the value pairs: 4 pairs (the three rings and the extra one) x own / other
+# the values: 4 pairs (the three rings and the extra one) x own / other or a range's low end / a range's high end
 [[VRFW.MenuPatch]]
 menu = "soccer_scramble_menu"
-add_layer = { name = "vrfw_pass_scramble_value", object = "soccer08_24_focus_cover_line_num", count = 8, after = "vrfw_pass_scramble_ring_label", groups = [
+add_layer = { name = "vrfw_pass_scramble_value", object = "soccer08_24_focus_cover_line_num", count = 12, after = "vrfw_pass_scramble_ring_label", groups = [
+    { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
+    { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
+] }
+
+# the pills: 4 pairs x 9 quads (per half two round corners, a side strip and a body, then a range's dash), drawn under
+# the values; the pill sprites are VRFW's plain atlas (its round box pieces), the dash sprites VRFW's vrfw_pass_scramble atlas (cut from the
+# game's own digits), which this menu loads as resources
+[[VRFW.MenuPatch]]
+menu = "soccer_scramble_menu"
+add_layer = { name = "vrfw_pass_scramble_pill", object = "vrfw_pass_scramble_pill", count = 36, after = "vrfw_pass_scramble_extra_ring", groups = [
+    { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
+    { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
+] }
+resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", "#/menu/220_img/vrfw_pass_scramble/vrfw_pass_scramble.g4tx"]
+
+# the faces: 4 pairs x the AT value's owner / the defending contender
+[[VRFW.MenuPatch]]
+menu = "soccer_scramble_menu"
+add_layer = { name = "vrfw_pass_scramble_face", object = "vrfw_pass_scramble_face", count = 8, after = "vrfw_pass_scramble_value", groups = [
+    { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
+    { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
+] }
+
+# the result ring: one, round the local side's chosen bubble's button (VRFW's plain atlas: loaded with the pills)
+[[VRFW.MenuPatch]]
+menu = "soccer_scramble_menu"
+add_layer = { name = "vrfw_pass_scramble_result", object = "vrfw_pass_scramble_result", count = 1, after = "vrfw_pass_scramble_face", groups = [
     { group = "soccer_scramble_menu", flags = [0, 1, 0, 0, 1, 0] },
     { group = "soccer_scramble_coach_ai_menu", flags = [0, 1, 0, 0, 1, 0] },
 ] }

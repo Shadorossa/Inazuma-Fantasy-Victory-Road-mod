@@ -1,0 +1,32 @@
+type = "VRFW.Achievement"
+# Omega The Hand stops a shot on Mark Evans' birthday: the `birthday` of his own [[edit]] block (c01000010) in
+# Content/Characters/Series/IE/, always read (the option row player_birthdays switches only the x2 stats).
+
+order = 80
+title = {
+  en = "A Gift for the Captain",
+  es = "Un regalo para el capitán",
+  fr = "Un cadeau au capitaine",
+  de = "Geschenk für den Kapitän",
+  it = "Un regalo per il capitano",
+  pt = "Presente para o capitão",
+  ja = "キャプテンへの贈り物",
+  zh_hans = "送给队长的礼物",
+  zh_hant = "送給隊長的禮物",
+}
+description = {
+  en = "Stop a shot with Omega The Hand on Mark Evans' birthday.",
+  es = "Para un tiro con la Mano Omega el día del cumpleaños de Mark Evans.",
+  fr = "Arrête un tir avec la Main Oméga le jour de l'anniversaire de Mark Evans.",
+  de = "Halte an Mark Evans' Geburtstag einen Schuss mit der Omega-Hand.",
+  it = "Para un tiro con la Mano Omega il giorno del compleanno di Mark Evans.",
+  pt = "Defenda um chute com a Mão Ómega no dia de anos de Mark Evans.",
+  ja = "円堂守の誕生日に「オメガ・ザ・ハンド」でシュートを止める。",
+  zh_hans = "在圆堂守生日当天用「欧米伽之手」挡下射门。",
+  zh_hant = "在圓堂守生日當天用「歐米伽之手」擋下射門。",
+}
+figure = "VictoryRoadDeluxe.Figure.Mark_Evans_Oden"
+grade = "D"
+on = "VR.Event.Technique_Won"
+technique = "VR.Technique.Omega_Hand"
+day_of = { type = "VRFW.Character", rows = "edit", id = "VR.Character.Mark_Evans@IE1", date = "birthday" }

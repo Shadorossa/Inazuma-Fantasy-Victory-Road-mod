@@ -1,0 +1,16 @@
+type = "VRFW.Hissatsu"
+# Megalodon: shot flight, diving from 4 m at the kick to 1 m at the goal (the cut-in ball dives 9.1 m -> 6.4 m over cut
+# c0030, as the shark comes down; lowered to a shot's height).
+
+[[edit]]
+id = "VR.Technique.Megalodon"
+trajectory = { points = [[0.0, 4.0]], goal_points = [[0.0, 1.0]], start = { height = 4.0 } }
+
+# Megalodon: in-flight shot aura (the cut-in's water head round the ball, shark-snout shaped, and the spray off it);
+# its object ev6113mg00 is built from the recipe ShotFxes/megalodon.toml and served by the game files beside it. The
+# head is centred on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+[edit.shot_aura]
+id = "megalodon"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "ev6113mg00"
+ball_offset = [0.0, -0.14, 0.0]

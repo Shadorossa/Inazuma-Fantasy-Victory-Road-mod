@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Aaron_Adams"
+tags = ["veteran", "noble"]
+
+[edit.model]
+colours = { hair = "#72808B", face = "#F1B67C", iris = "#58795E", skin = "#EFB67C" }
+
+[edit.param]
+stats = { kick = 242, control = 251, technique = 223, pressure = 186, physical = 170, intelligence = 198, agility = 196, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Paladin_Strike" = 13,
+  "VR.Technique.Matador_Feint" = 20,
+  "VR.Technique.Devil_Ball" = 38,
+  "VR.Technique.Doom_Spear" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Squire of the Crown",
+  es = "Escudero de la corona",
+  fr = "Écuyer de la couronne",
+  de = "Knappe der Krone",
+  it = "Scudiero della corona",
+  pt = "Escudeiro da coroa",
+  ja = "王冠の従者",
+  zh_hans = "王冠侍从",
+  zh_hant = "王冠侍從",
+}
+effects = { shot_power = "+8%", if = { third = "last" }, to = "knights_of_queen" }

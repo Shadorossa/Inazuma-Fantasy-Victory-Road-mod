@@ -61,10 +61,10 @@ do
   local function config()
     if L.config == nil then
       local get = function(key)
-        return table.pack(VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "window_buttons." .. key))
+        return table.pack(VRFW.host.config_or_warn("VRFW", "window_buttons." .. key, "number"))
       end
       local windows, centre, below, apart = get("card_windows"), get("centre"), get("below"), get("apart")
-      if windows.n == 0 or centre.n ~= 2 or type(below[1]) ~= "number" or type(apart[1]) ~= "number" then
+      if windows[1] == nil or centre.n ~= 2 or centre[1] == nil or below[1] == nil or apart[1] == nil then
         VRFW.logger("window buttons")("ERROR options.toml [config.window_buttons] missing: card window buttons stay where the game opens them")
         L.config = false
       else

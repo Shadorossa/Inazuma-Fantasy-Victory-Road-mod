@@ -12,7 +12,6 @@ BasicQOL.shop_text_crc = @crc:BasicQOL.shop_switch@
 -- the menu object of this script (shop_menu_buy) and of the Basara shops, which are not the Mercado's
 BasicQOL.shop_menu = @crc:shop_menu@
 BasicQOL.shop_basara_menu = @crc:shop_menu_basara_top@
-BasicQOL.shop_wait = 600
 BasicQOL.shop_leaving = nil
 BasicQOL.shop_buy = {guide = false}
 
@@ -25,10 +24,8 @@ function BasicQOL.shop_exists(m)
   return funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, m) == true
 end
 
+-- A menu parameter, nil when missing (VRFW.param.get).
 function BasicQOL.shop_param(k)
-  if not VRFW.param.has(k) then
-    return nil
-  end
   return VRFW.param.get(k)
 end
 
@@ -57,12 +54,17 @@ function BasicQOL.shop_leave(dir)
   funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, BasicQOL.shop_menu, false)
   BasicQOL.shop_log("leave", dir)
   funcLuaCommand(@crc:CMND_CLOSE_MENU_OBJECT@, BasicQOL.shop_menu)
-  for _ = 1, BasicQOL.shop_wait do
+  -- the shop closes and this coroutine goes with it; still running after [config.shop_shortcuts] leave_seconds, the
+  -- close was not taken
+  local seconds = VRFW.host.config("BasicQOL", "shop_shortcuts.leave_seconds", "number")
+  local wait = VRFW.key_repeat.wait_seconds(seconds)
+  wait:start()
+  while not wait:over() do
     coroutine.yield()
   end
   if VRFW.param.has(BasicQOL.shop_cycle_key) then
     BasicQOL.shop_set_key(nil)
-    BasicQOL.shop_log("watchdog: the shop is still open; key cleared, shop active again")
+    BasicQOL.shop_log("watchdog: the shop is still open after", seconds, "s; key cleared, shop active again")
     funcLuaMenuCommand(@crc:CMND_MAKE_ACHIEVE_MESSAGE@, BasicQOL.shop_menu, true)
   end
 end
@@ -127,7 +129,7 @@ VRFW.host.wrap_once("OnFunction", OWNER, function(prev, a1, a2, ...)
   return prev(a1, a2, ...)
 end)
 
--- frame-calls: resumes only a running shop switch (shop_leaving), which waits shop_wait Steps and checks its
+-- frame-calls: resumes only a running shop switch (shop_leaving), which waits [config.shop_shortcuts] leave_seconds and checks its
 -- key once; idle Steps call nothing.
 VRFW.host.wrap_once("Step", OWNER, function(prev, ...)
   local r = table.pack(prev(...))

@@ -1,0 +1,24 @@
+type = "VRFW.Team"
+
+# ---- Battle Bay copy
+order = 1  # creation order of this mod's new teams (Battle Bay grid, member rows): the order the files had before the series folders
+free_match = false  # Battle Bay only
+based_on = "InazumaFantasy.Team.Ct_Ft_Punishment"
+level = 40
+card_moves = 6  # every player plays the first 6 moves of its card, all at level 1
+same_as = ["InazumaFantasy.Team.Ct_Ft_Punishment"]
+appears = [{ list = "bb_stadium", season = "series_11", open = true, row = { copy = false } }]  # the Fantasy season of the grid
+changes = [
+  { card = "VR.Character.Sylvester_Bullet", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Ough_Cee@GO2_3", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Zetoh@GO2", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Yuh@GO2", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Hugo_Severian@Victory_Road", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Cate_Heckel", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Rodh@GO2", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Mystral_Callous", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Desmodus_Drakul@GO2", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Byron_Love@IE1", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Katya_Felis@GO2", level = "+0", grades = [], rates = 1 },
+  { card = "VR.Character.Alice_Rendell@Victory_Road", level = "+0", grades = [], rates = 1 },
+]

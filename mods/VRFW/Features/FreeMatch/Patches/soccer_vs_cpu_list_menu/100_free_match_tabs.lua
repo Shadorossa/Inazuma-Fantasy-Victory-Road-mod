@@ -1,7 +1,7 @@
 
 --- Advanced: tab state of the free match list (VRFW.free_match_tabs).
 VRFW.free_match_tabs = VRFW.free_match_tabs or {}
---- Internal: the menu_text id of the retail guide line under the free match list (the list tools and the challenge line read it).
+--- Advanced: the menu_text id of the retail guide line under the free match list (the list tools, the challenge line and VictoryRoadDeluxe's pachanga hint read it).
 VRFW.free_match_tabs.RETAIL_GUIDE = 3822200449
 --- Namespace: hooks mods add to the free match list tabs.
 VRFW.free_match_tab_hooks = VRFW.free_match_tab_hooks or {}

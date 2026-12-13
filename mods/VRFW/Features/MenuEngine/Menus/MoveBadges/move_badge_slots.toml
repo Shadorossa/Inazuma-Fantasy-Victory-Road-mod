@@ -16,7 +16,6 @@ type = "VRFW.Menu"
 #   unclaimed instance at its setup), with the count, align and scale of the row layer they hang on. Where the row is in no
 #   group (shop_menu) the slot joins none either and opens and closes with its row instance. A slot the script opened by
 #   hand stayed outside the screen's close and could hold it closing for ever (docs/framework/paint.md §5, 2026-12-04).
-schema = 2
 
 # ---- match command rows (soccer08_10): retail quad 34 x 34, one step 31
 
@@ -102,15 +101,15 @@ set = [
 [[VRFW.MenuObjectSet]]
 object = "soccer08_10_focus_battle_skill_cmd"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_cmd" }] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_cmd" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot2_cmd"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot3_cmd"] },
 ]
 
 [[VRFW.MenuObjectSet]]
 object = "soccer08_10_skill_cmd_override"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_cmd_override" }] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_cmd_override" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot2_cmd_override"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot3_cmd_override"] },
 ]
 
 [[VRFW.MenuPatch]]
@@ -193,8 +192,8 @@ set = [
 [[VRFW.MenuObjectSet]]
 object = "soccer11_09_formation_chara_skill"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_skill" }] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_skill" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot2_skill"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot3_skill"] },
 ]
 
 [[VRFW.MenuPatch]]
@@ -367,9 +366,9 @@ set = [
 [[VRFW.MenuObjectSet]]
 object = "team08_02_ability_list_item"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot1_list" }] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_list" }] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_list" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot1_list"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot2_list"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot3_list"] },
 ]
 
 [[VRFW.MenuPatch]]

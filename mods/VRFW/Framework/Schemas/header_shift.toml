@@ -1,16 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the header shifts (content\header_shift\*.toml, scripts\header_shift.lua): [[VRFW.HeaderShift]]
 # = root layers of one menu script that move up by `dy` (layout units, + = up), e.g.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.HeaderShift"
 version = 1
-label = "Header shift"
-label_es = "Desplazamiento bajo la cabecera"
-doc = "Layers of a menu moved up by a fixed height, e.g. under a shorter header."
-doc_es = "Capas de un menú subidas una altura fija, p. ej. bajo una cabecera más corta."
+label = {
+  en = "Header shift",
+  es = "Desplazamiento bajo la cabecera",
+}
+doc = {
+  en = "Layers of a menu moved up by a fixed height, e.g. under a shorter header.",
+  es = "Capas de un menú subidas una altura fija, p. ej. bajo una cabecera más corta.",
+}
 
 [add.entry.HeaderShift]
 doc = "the root layers of menu script `stem` move up by `dy`; `stretch` layers are scaled so only their top moves"
@@ -25,4 +28,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

@@ -1,36 +1,38 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Last Eclipse: a solo neutral shot, Solar Nexus's sun (whs02130) cut into Dark Star's eclipse and night (whs01690); power 140-800, TP 100, recast 90 s.
 
 [[add]]
-id = "last_eclipse"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs01690"
+id = "Last_Eclipse"
+base = "VR.Technique.Dark_Energy_Star"
+growth_type = "infinity_a"
 manual = true
 users = 1
 element = "void"
-power_min = 140
-power_max = 800
+power = { min = 140, max = 800 }
 tp = 100
 recast = 90
-name.en = "Last Eclipse"
-name.es = "Último eclipse"
-name.fr = "Dernière éclipse"
-name.de = "Letzte Finsternis"
-name.it = "Ultima Eclissi"
-name.pt = "Último Eclipse"
-name.ja = "ラストエクリプス"
-name.zh_hans = "最后的日食"
-name.zh_hant = "最後的日食"
-description.en = "The sun is swallowed by darkness and\nfalls as a black star with a golden corona."
-description.es = "La oscuridad devora el sol y este\ncae como astro negro de corona dorada."
-description.fr = "Les ténèbres dévorent le soleil, qui\nchute en astre noir à couronne dorée."
-description.de = "Die Dunkelheit verschlingt die Sonne: ein\nschwarzer Stern mit goldener Korona fällt."
-description.it = "Le tenebre divorano il sole, che cade\ncome astro nero dalla corona dorata."
-description.pt = "A escuridão devora o sol, que cai\ncomo astro negro de coroa dourada."
-description.ja = "闇が太陽を飲み込み\n黄金の冠を持つ黒き星が落ちる！"
-description.zh_hans = "黑暗吞噬太阳，\n化作金冕黑星坠落。"
-description.zh_hant = "黑暗吞噬太陽，\n化作金冕黑星墜落。"
+name = {
+  en = "Last Eclipse",
+  es = "Último eclipse",
+  fr = "Dernière éclipse",
+  de = "Letzte Finsternis",
+  it = "Ultima Eclissi",
+  pt = "Último Eclipse",
+  ja = "ラストエクリプス",
+  zh_hans = "最后的日食",
+  zh_hant = "最後的日食",
+}
+description = {
+  en = "The sun is swallowed by darkness and\nfalls as a black star with a golden corona.",
+  es = "La oscuridad devora el sol y este\ncae como astro negro de corona dorada.",
+  fr = "Les ténèbres dévorent le soleil, qui\nchute en astre noir à couronne dorée.",
+  de = "Die Dunkelheit verschlingt die Sonne: ein\nschwarzer Stern mit goldener Korona fällt.",
+  it = "Le tenebre divorano il sole, che cade\ncome astro nero dalla corona dorata.",
+  pt = "A escuridão devora o sol, que cai\ncomo astro negro de coroa dourada.",
+  ja = "闇が太陽を飲み込み\n黄金の冠を持つ黒き星が落ちる！",
+  zh_hans = "黑暗吞噬太阳，\n化作金冕黑星坠落。",
+  zh_hant = "黑暗吞噬太陽，\n化作金冕黑星墜落。",
+}
 [add.animation]
 from = "ev60_01690"
 id = "ev60_81690"
@@ -44,3 +46,29 @@ cuts = [
     { from_event = "ev60_01690", cut = "c0030", slot = "c0030", frames = [0, 128], whole = true },
     { from_event = "ev60_01690", cut = "c0040", slot = "c0040", frames = [0, 96], whole = true },
   ]
+
+# Last Eclipse: gold and black copy of Dark Star's object, and Solar Nexus's object without its face, its flames part
+# purple.
+[[add.effect]]
+
+[add.effect.colors]
+_663_fakePar_06 = { colorize = 0.85, fade = 0.0, hue = 45.0, keep_whites = 0.97, saturation = 1.1 }
+auraline = { colorize = 0.85, fade = 0.25, hue = 45.0, keep_whites = 0.97, pieces = ["_294_d09_ball_auraline_a17_sub_new1", "_294_d09_ball_auraline_a18_sub", "_295_d09_ball_auraline_a17_new1", "_296_d09_ball_auraline_a18", "_716_o25_ball_auraline_a14_sub", "_716_o25_ball_auraline_a15_sub", "_716_o25_ball_auraline_a19_sub_new", "_717_o25_ball_auraline_a14", "_718_o25_ball_auraline_a15", "_719_o25_ball_auraline_a19_new", "_721_r25_ball_auraline_a12_sub", "_721_r25_ball_auraline_a13_sub", "_721_r25_ball_auraline_a16_sub", "_721_r25_ball_auraline_a1_sub", "_722_r25_ball_auraline_a12", "_723_r25_ball_auraline_a13", "_724_r25_ball_auraline_a16", "_725_r25_ball_auraline_a20", "_759_r26_ball_auraline_w1", "_760_r26_ball_auraline_w2", "_761_r26_ball_auraline_w3", "_762_r26_ball_auraline_w4", "_763_r26_ball_auraline_w5", "_764_r26_ball_auraline_w6"], saturation = 1.1 }
+effect = { colorize = 0.85, hue = 45.0, keep_whites = 0.97, pieces = ["whs0027_ef_30", "whs0027_ef_33", "whs0027_ef_37", "whs0027_ef_42", "whs0027_ef_90_parColor", "whs0027_ef_90_parPos", "Effect_FakeParticle_01", "Effect_T1_low_01", "Effect_T1_low_02", "Effect_T1_07", "Effect_T1_11", "Effect_T1_low_03", "Effect_T1_low_04", "Effect_T1_low_05", "Effect_T1_low_06", "Effect_T1_low_07", "Effect_T1_low_08", "Effect_T2_01", "Effect_T1_low_09", "Effect_T1_low_10", "Effect_T1_low_11", "Effect_T1_low_12", "Effect_Solid_01", "Effect_T1_low_13", "Effect_T1_low_14", "Effect_T1_low_15", "Effect_T1_24", "Effect_T1_low_18", "Effect_T1_low_19", "Effect_T1_low_20", "Effect_T1_low_21", "Effect_T1_low_22", "Effect_T1_low_23", "Effect_T1_low_24", "Effect_T1_low_25", "Effect_T1_low_26", "Effect_T1_34", "Effect_T1_low_27", "Effect_T1_low_28", "Effect_T1M1Rim_05", "Effect_T1M1Rim_01", "Effect_T1M1Rim_02", "Effect_T1M1Rim_03", "Effect_T1M1Rim_04", "Effect_T3Threshold_03", "Effect_T3Threshold_04", "Effect_T1_low_29", "Effect_Solid_02", "_101_c01_ground_ana_a8_new_solid1", "_148_c02_rock_a4_new", "_149_c02_rock_a5_new", "_150_c02_rock_a6_new", "_151_c02_smoke_big_a4_new2", "_152_c02_smoke_big_b8_new", "_153_c02_smoke_big_c1_new", "_154_c30_rock_a7_new", "_155_c30_rock_b10_new", "_156_c30_rock_b11_new", "_157_c30_rock_b12_new", "_158_c30_rock_b9_new", "_194_c03_doom_a1_new1", "_241_c08_doom_pink_a1_new1", "_289_c09_ball_line_w1_new", "_290_c09_ball_tama_pur1", "_291_c09_ball_tama_pur2", "_291_c09_ball_tama_pur2_new", "_291_c09_shoot_obi_pur1_new", "_292_c09_shoot_obi_aurap1", "_294_c09_zanzou_a1", "_297_z09_moon_ring_a1_new", "_335_c10_ball_line_b1_new", "_336_c10_ball_line_b2_new", "_382_c11_ball_tama_p2", "_383_c11_ball_tama_p3", "_384_d11_ball_wave_a4_new", "_385_d11_ball_wave_a5_new", "_386_d11_ball_wave_a6_new", "_387_d11_ball_wave_a7_new", "_429_c12_ball_tama_w1_c01", "_429_c12_ball_tama_w1_c02", "_430_c12_ball_tama_w2_main", "_431_c12_ball_tama_w4", "_432_c12_ball_tama_w3_main", "_476_c20_ball_line_a1_new", "_477_c20_ball_line_a2_new", "_478_c20_ball_ringaura_a1_new", "_479_c20_doom_pink_a1_new1", "_523_c21_ground_front_a1_new_solid3", "_570_c22_shoot_obi_pink1", "_571_z22_shoot_obi_w1", "_617_c23_shoot_obi_aura6", "_664_c24_shoot_top_pur1", "_711_c25_hikari_line_a1", "_712_c25_hikari_line_a2", "_713_c25_hikari_line_a3", "_714_c25_hikari_line_a4", "_715_c25_smoke_big_a7_new", "_716_c25_smoke_big_b1_new", "_758_q26_kick_hit_a1_new", "_805_c28_shoot_top_wave2", "_852_c29_shoot_top_p1", "_853_z29_shoot_top_w1_new", "_899_z30_shoot_top_aura_a1_new", "_946_c31_purple_out", "particles"], saturation = 1.1 }
+effect_2 = { alpha_times = 0.1, colorize = 0.85, hue = 45.0, keep_whites = 0.97, pieces = ["Effect_T1_low_16", "Effect_T1_03", "Effect_T1_low_17", "Effect_T1_01", "Effect_T1_low_30", "Effect_T3Threshold_05", "Effect_T3Threshold_01", "Effect_T1_low_31", "Effect_T2_02"], saturation = 1.1 }
+new = { colorize = 0.85, fade = 0.05, hue = 45.0, keep_whites = 0.97, pieces = ["_100_c01_back_doom_a1_new", "_100_f01_sky_Pur_back", "_102_c01_sky_black_e1_new", "_103_d01_sky_pink_a3_new", "_104_e01_sky_black_a6_new", "_105_f01_sky_black_a5_new1", "_106_g01_sky_pink_a2_new1", "_107_f01_sky_black_a5_new", "_108_g01_sky_pink_a2_new", "_109_f01_sky_black_a5_new1", "_110_g01_sky_pink_a2_new1", "_147_c02_back_doom_t2_new"], saturation = 1.1 }
+whs = { colorize = 0.7, hue = 240.0, pieces = ["whs0027_ef_01", "whs0027_ef_02", "whs0027_ef_03", "whs0027_ef_04", "whs0027_ef_05", "whs0027_ef_06", "whs0027_ef_07", "whs0027_ef_13", "whs0027_ef_16", "whs0027_ef_17", "whs0027_ef_17dummy", "whs0027_ef_18", "whs0027_ef_19", "whs0027_ef_22", "whs0027_ef_23", "whs0027_ef_24", "whs0027_ef_24dummy", "whs0027_ef_25", "whs0027_ef_26", "whs0027_ef_27", "whs0027_ef_28", "whs0027_ef_29", "whs0027_ef_31", "whs0027_ef_32", "whs0027_ef_34", "whs0027_ef_35", "whs0027_ef_36", "whs0027_ef_38", "whs0027_ef_39", "whs0027_ef_40", "whs0027_ef_41"], saturation = 0.8, value = 0.012 }
+
+[[add.effect]]
+object = "ev60021300"
+id = "ev600213ec"
+events = []
+
+[add.effect.colors]
+ev60021300_ef_12 = { hue = 272.0, keep_whites = 0.97, only_hues = [0.0, 40.0], saturation = 1.0 }
+flash = { fade = 0.0, pieces = ["_220_thunder_01", "_221_thunder_02", "_222_thunder_03", "_280_flash_01a", "_280_flash_01b", "_280_flash_02a", "_280_flash_02b", "_281_flash_01a", "_281_flash_01b", "_281_flash_02a", "_281_flash_02b", "_282_flash_01a", "_282_flash_01b", "_282_flash_02a", "_282_flash_02b"] }
+
+[[add.event_command]]
+command = "CMD_799A1EBA"
+args = ["ev60021300"]
+set = ["ev60021300", "common/effect/event/ev60/ev600213ec/ev600213ec.objbin"]

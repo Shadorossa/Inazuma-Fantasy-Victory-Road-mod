@@ -1,3 +1,4 @@
+-- vrfw: order = 990
 
 TeamMomentum = TeamMomentum or {}
 
@@ -12,6 +13,7 @@ local GAINS = {}           -- trigger text -> { { momentum, to, amount } }
 local HANDLES = {}         -- team -> a soccer actor handle seen this match
 local SCORE = nil          -- { team 0, team 1 } at the last tick
 local USER = nil           -- the user's team
+local STATE = -1           -- the soccer state at the last tick
 
 local EPS = 1e-6
 -- The HUDs' menu feed of each momentum (VRFW.feed:VRFW.team_momentum.<key>): per side (own, rival) its gauge share in
@@ -44,7 +46,7 @@ local function load_declarations()
           gains_in_phase = d.v.gains_in_phase, gain_count = 0, flags = {}, pending = { [0] = 0, [1] = 0 },
           team = { [0] = { cur = 0, max = 0, phase = false, level = 0, full = false }, [1] = { cur = 0, max = 0, phase = false, level = 0, full = false } },
           option_at = -1e18, option_on = true, was_on = nil,
-          start_action = d.v.start_action or "", start_command = nil, button_down = false, button_sync = true, refused = nil,
+          start_action = d.v.start_action or "", refused = nil,
         }
         m.feed_key, m.feed = FEED_PREFIX .. m.key, {}
         LIST[#LIST + 1] = m
@@ -68,23 +70,6 @@ local function load_declarations()
       end
     end
   end
-end
-
--- The start button of `m`: the command of its start_action, resolved on its first read (false = none or not declared).
-local function start_command(m)
-  if m.start_command == nil then
-    m.start_command = false
-    if m.start_action ~= "" then
-      local action = VRFW.input_actions.binding(m.start_action)
-      if action then
-        m.start_command = action.name
-        info(string.format("%s: start button %s (input action %s)", m.key, action.name, m.start_action))
-      else
-        warn(string.format("%s: start_action %s: no active mod declares that input action: the button starts no phase", m.key, m.start_action))
-      end
-    end
-  end
-  return m.start_command
 end
 
 local function option_on(v)
@@ -196,20 +181,14 @@ local function button_press(m, state)
   end
 end
 
--- Reads the user's start button on the controller the game selected for this match state (open play, focus duel, zone).
--- A button held when the momentum switches on or the match resets counts as a press only after its release (button_sync).
-local function button(m, state)
-  local command = start_command(m)
-  if not command or USER == nil then return end
-  local ok, on = pcall(VRFW.ai.input.on, command)
-  if not ok and not m.input_failed then
-    m.input_failed = true
-    warn(string.format("%s: the start button %s cannot be read: %s", m.key, command, tostring(on)))
-  end
-  local down = ok and on == true
-  local pressed = down and not m.button_down and not m.button_sync
-  m.button_down, m.button_sync = down, false
-  if pressed then button_press(m, state) end
+-- The user's start button (the event input:action:<start_action>, read by the framework on the controller of the
+-- soccer state): a press starts the user's phase. (The time before the press fills the gauge it had: the phase starts
+-- on the gauges of now.)
+local flush
+local function button(m, ev)
+  if ev.edge ~= "press" or USER == nil or ev.team ~= USER or not enabled(m) then return end
+  flush(m)
+  button_press(m, STATE)
 end
 
 local function reset_match(why)
@@ -220,7 +199,8 @@ local function reset_match(why)
       local t = m.team[team]
       t.cur, t.max, t.phase, t.level, t.full = 0, 0, false, 0, false
     end
-    m.button_sync, m.refused = true, nil
+    m.refused, m.stepped = nil, true
+    m.live_s, m.drain_s, m.since_s = 0, 0, 0
   end
   HANDLES, SCORE = {}, nil
   if why and #LIST > 0 then info(why) end
@@ -232,21 +212,38 @@ local function behind(team)
   return own ~= nil and other ~= nil and own < other
 end
 
+-- The gauges move in steps of STEP_S of frame time (and at a change of the soccer state, a press of the start button):
+-- the frames in between only add up their live and draining time. One step reads and writes each gauge once.
+local STEP_S = 0.1
+
+-- One frame of momentum `m`: its live time and its draining time add up until the next step.
 local function step(m, match, dt)
   local state = tonumber(match.soccer_state) or -1
   local live = Live.live_time_step(match, m.live) > 0
-  -- drain_only_in_play: the phase stands still outside open play (its gauge and its effects stay)
-  local drains = live and (not m.drain_only_in_play or m.play[state] == true)
+  if live then
+    m.live_s = (m.live_s or 0) + dt
+    -- drain_only_in_play: the phase stands still outside open play (its gauge and its effects stay)
+    if not m.drain_only_in_play or m.play[state] == true then m.drain_s = (m.drain_s or 0) + dt end
+  end
+  m.since_s = (m.since_s or 0) + dt
+  if m.since_s >= STEP_S or state ~= m.step_state then
+    m.step_state = state
+    flush(m)
+  end
+end
+
+-- The step of momentum `m`: the time added up since the last one fills or drains the gauges, then its feed.
+flush = function(m)
+  local live_s, drain_s = m.live_s or 0, m.drain_s or 0
+  m.live_s, m.drain_s, m.since_s, m.stepped = 0, 0, 0, true
   for team = 0, 1 do
     local t = m.team[team]
     local add = m.pending[team] or 0
-    if live then
-      if t.phase then
-        if drains then add = add - (t.max > 0 and t.max or 0) / m.phase_seconds * dt end
-        if m.gains_in_phase then add = add + m.fill * dt end
-      else
-        add = add + m.fill * dt + (behind(team) and m.behind * dt or 0)
-      end
+    if t.phase then
+      add = add - (t.max > 0 and t.max or 0) / m.phase_seconds * drain_s
+      if m.gains_in_phase then add = add + m.fill * live_s end
+    else
+      add = add + m.fill * live_s + (behind(team) and m.behind * live_s or 0)
     end
     if add ~= 0 then
       if gauge_add(m, team, add) then
@@ -277,7 +274,8 @@ local function step(m, match, dt)
   end
 end
 
--- Publishes momentum `m`'s feed (on: it acts this frame); the list is kept per momentum, no table per tick.
+-- Publishes momentum `m`'s feed (on: it acts this frame) after a step, a reset or a switch; the list is kept per
+-- momentum, no table per tick.
 local function publish(m, on)
   local feed, n = m.feed, 0
   local order = USER ~= nil and SIDE_ORDER[USER] or nil
@@ -302,8 +300,10 @@ VRFW.on("frame:tick", function(ev)
     if USER ~= nil then reset_match("user team changed: gauges, flags and phases reset") end
     USER = match.user_team
   end
-  if match.score then SCORE = { match.score[1], match.score[2] } end
+  local score = match.score
+  if score and not (SCORE and SCORE[1] == score[1] and SCORE[2] == score[2]) then SCORE = { score[1], score[2] } end
   local dt = tonumber(match.dt) or 0
+  STATE = tonumber(match.soccer_state) or -1
   for _, m in ipairs(LIST) do
     local on = enabled(m)
     if on ~= m.was_on then
@@ -314,13 +314,15 @@ VRFW.on("frame:tick", function(ev)
         for team = 0, 1 do m.team[team].level, m.team[team].full = 0, false end
       end
       m.was_on = on
-      m.button_sync = true
+      m.stepped = true
     end
     if on then
       step(m, match, dt)
-      button(m, tonumber(match.soccer_state) or -1)
     end
-    publish(m, on)
+    if m.stepped then
+      m.stepped = false
+      publish(m, on)
+    end
   end
   return nil
 end)
@@ -462,6 +464,10 @@ for _, m in ipairs(LIST) do
     return nil
   end)
   if not ok then warn(m.key, "start signal:", tostring(e)) end
+  if m.start_action ~= "" then
+    local ok_button, e_button = pcall(VRFW.on, "input:action:" .. m.start_action, function(ev) button(m, ev) return nil end)
+    if not ok_button then warn(m.key, "start button:", tostring(e_button)) end
+  end
   -- <key>.start_user / <key>.start_rival: the phase of that side, whoever the signal's actor is (a rule with no actor,
   -- or one whose actor plays for the other side)
   for _, side in ipairs({ { "start_user", -1 }, { "start_rival", -2 } }) do

@@ -28,13 +28,12 @@ do
   local function read_tunables()
     local values = {}
     for _, key in ipairs(TUNABLES) do
-      values[key] = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "question_pick." .. key)
-      if type(values[key]) ~= "number" then
-        warn("options.toml [config.question_pick] has no number", key, ": keys and wheel only")
+      values[key] = VRFW.host.config_or_warn("VRFW", "question_pick." .. key, "number")
+      if values[key] == nil then
         return nil
       end
     end
-    values.move_sound = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "question_pick.move_sound")
+    values.move_sound = VRFW.host.config_or_warn("VRFW", "question_pick.move_sound", "string")
     return values
   end
 
@@ -42,9 +41,9 @@ do
   local function read_key_sets()
     local sets = {}
     for _, mode in ipairs(KEY_MODES) do
-      local left = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "question_pick.keys_" .. mode .. "_left")
-      local right = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "question_pick.keys_" .. mode .. "_right")
-      if type(left) == "string" and type(right) == "string" then
+      local left = VRFW.host.config_or_warn("VRFW", "question_pick.keys_" .. mode .. "_left", "string")
+      local right = VRFW.host.config_or_warn("VRFW", "question_pick.keys_" .. mode .. "_right", "string")
+      if left ~= nil and right ~= nil then
         sets[mode] = {VRFW.crc32(left), VRFW.crc32(right)}
       else
         warn("options.toml [config.question_pick] has no keys_" .. mode .. "_left / _right: the mode is left out")

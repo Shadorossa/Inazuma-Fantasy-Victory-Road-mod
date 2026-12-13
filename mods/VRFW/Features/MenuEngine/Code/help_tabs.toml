@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Help screen: the Mods tab.
 
@@ -12,7 +11,7 @@ arguments = ["ptr"]
 returns = "u64"
 apply = "script"
 
-# () -> category (0 = no tab), icon type, title text id: the Mods tab as the help_menu Lua shows it.
+# () -> category (0 = no tab), icon type, title text id, Mods-only tab set value: the Mods tab as the help_menu Lua shows it.
 [[VRFW.Command]]
 name = "CMND_VRFW_HELP_MODS_TAB"
 handler = "HelpTabs.ModsTab"

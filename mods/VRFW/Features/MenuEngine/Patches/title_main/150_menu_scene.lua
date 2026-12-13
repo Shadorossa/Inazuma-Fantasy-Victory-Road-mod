@@ -33,6 +33,8 @@ local MT = {
   -- a root menu over the scene (docs/framework/menu-scene.md «A root menu over the kept map»): the title opens it as its
   -- top menu, as it opens the Story mode top menu (SwitchCaseTitleWaitOpenStoryModeTopMenu)
   ROOT_OPEN = VRFW.name_ids.vrfw_menu_scene_root_open,  -- param: title_menu_2 asked for a root menu over the scene
+  -- a title row `top_menu` button (no scene): the crc32 of the menu the title opens as its top menu (VRFW.param.set_u32)
+  TOP_MENU = "vrfw_title_top_menu",
   ROOT_PENDING = VRFW.commands.VRFW_MENU_SCENE_ROOT_PENDING,  -- CMND_VRFW_MENU_SCENE_ROOT_PENDING () -> menu | ""
   ROOT_CLOSED = VRFW.commands.VRFW_MENU_SCENE_ROOT_CLOSED,    -- CMND_VRFW_MENU_SCENE_ROOT_CLOSED (menu)
   OPEN_MENU = VRFW.commands.OPEN_MENU_OBJECT,       -- CMND_OPEN_MENU_OBJECT (menu)
@@ -120,6 +122,28 @@ local function MT_Leave()
   return false
 end
 
+-- A title row `top_menu` button's menu (docs/framework/title-row.md §3): opened as the title's top menu in place of the
+-- main menu, with no scene, no reset and no carry (the screen is black: title_menu_2 faded it out, the menu fades itself
+-- in). Its way out is closing itself: the title then opens its main menu again (nxt, the retail SwitchCaseTitleOpen),
+-- which focuses the button that opened it.
+local function MT_TopMenu(id, nxt, ...)
+  MT_Clear(MT.TOP_MENU .. "_hi")
+  MT_Clear(MT.TOP_MENU .. "_lo")
+  if VRFW.host.command(MT.IS_OPEN, MT.MAIN_MENU) == true then
+    VRFW.host.command(MT.CLOSE_MENU, MT.MAIN_MENU, true)
+  end
+  VRFW.host.command(MT.OPEN_MENU, id)
+  MT_Log("top menu", VRFW.ids.hex_text(id), "opened in place of the main menu (no reset)")
+  while VRFW.host.command(MT.IS_CLOSED, id) ~= false or VRFW.host.command(MT.MENU_OPENING, id) ~= false do
+    coroutine.yield()
+  end
+  while VRFW.host.command(MT.IS_CLOSED, id) ~= true do
+    coroutine.yield()
+  end
+  MT_Log("top menu", VRFW.ids.hex_text(id), "closed: the title opens its main menu again")
+  return nxt(...)
+end
+
 if VRFW.host ~= nil then
   -- the scene's request read as a press of Options, inside the retail loop (every read of the request this call makes)
   VRFW.host.on("title_main", "SwitchCaseTitleInputWait", {
@@ -166,6 +190,8 @@ if VRFW.host ~= nil then
           end
           local menu = VRFW.host.command(MT.ROOT_PENDING)
           VRFW.host.command(MT.ROOT_CLOSED, menu)
+          MT_Clear(MT.TOP_MENU .. "_hi")
+          MT_Clear(MT.TOP_MENU .. "_lo")
           MT_Log.warn("root menu", tostring(menu), ": title_main's locals not reachable: not opened")
         end
         if not MT_Has(MT.GO) and MT_Has(MT.CHRONICLE_WAIT) then
@@ -225,7 +251,11 @@ if VRFW.host ~= nil then
     fn = function(nxt, ...)
       local menu = VRFW.host.command(MT.ROOT_PENDING)
       if type(menu) ~= "string" or menu == "" then
-        return nxt(...)
+        local top = VRFW.param.get_u32(MT.TOP_MENU)
+        if top == nil then
+          return nxt(...)
+        end
+        return MT_TopMenu(top, nxt, ...)
       end
       local id = VRFW.crc32(menu)
       if VRFW.host.command(MT.IS_OPEN, MT.MAIN_MENU) == true then

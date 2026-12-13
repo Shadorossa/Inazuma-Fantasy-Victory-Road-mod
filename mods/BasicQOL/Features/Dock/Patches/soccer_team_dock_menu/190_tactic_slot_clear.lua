@@ -32,9 +32,8 @@ if VRFW.host ~= nil and BasicQOL.tactic_slot_clear == nil then
 
   -- A local of the dock script (n5 = the team set shown, n10 = its team: 0 the 11-a-side one).
   local function dock_local(name)
-    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[STEM] or nil
-    local ok, value = pcall(function() return host ~= nil and host.L ~= nil and host.L[name] or nil end)
-    return ok and type(value) == "number" and value or nil
+    local value = VRFW.host.local_value(STEM, name)
+    return type(value) == "number" and value or nil
   end
 
   -- The tactic slots the dock edits now (the retail 3, 4 while the fourth tactic slot is on).

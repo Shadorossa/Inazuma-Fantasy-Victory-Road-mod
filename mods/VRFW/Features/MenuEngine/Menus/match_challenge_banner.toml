@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 # The banner's layers sit in the command menu's group with the default flags: the menu opens and closes them, the
 # patch (110_match_challenge.lua) hides each at its setup and shows it once drawn (VRFW.paint.hidden / show). Opened by
 # hand they stayed outside the menu's close and could hold it closing (2026-12-04).
@@ -9,9 +8,9 @@ name = "vrfw_mc_label"
 from = "vsroute01_16_sub_list"
 remove_block = ["MenuCollisionSetting"]
 remove = [
-    { parameter = "NullLayerName", match = { 1 = 0xC57F6A8E } },
+    { parameter = "NullLayerName", match = { 1 = "cursor" } },
     { parameter = "NullLayerName", match = { 1 = 0x42790313 } },
-    { parameter = "NullLayerIndexName", match = { 1 = 0x878F9B0E } },
+    { parameter = "NullLayerIndexName", match = { 1 = "lock" } },
 ]
 
 # the required starters' faces after the label (VRFW.face_icon.card): a copy of the retail VS route character card, shown as its portrait only

@@ -1,4 +1,4 @@
--- lua_patch.scope: every (hooks menu commands and wraps OnInit at load)
+-- lua_patch.scope: menus (hooks menu commands and wraps OnInit at load)
 
 -- VRFW › menu redirect, menu side (every script VM): opening a declared menu opens its replacement, and a root menu
 -- opened in place of a root-redirected one logs it and saves when asked (docs/framework/menu-redirect.md).
@@ -141,13 +141,23 @@ if VRFW.menu_redirect == nil then
   end
 
   -- this VM's menu opened in place of a root-redirected menu: the line, and the game's autosave the declaration asks
-  -- for (the retail menu saves when it opens: after a match among others)
+  -- for (the retail menu saves when it opens: after a match among others). The scene loader opened for a target that is
+  -- a menu scene's root menu selects that scene before its own OnInit handlers ask the scene's state (this wrap runs
+  -- around the menu's OnInit, before every `after` handler), and the autosave runs in the background.
   local HERE = VRFW.host.script()
   local function land()
     local r = table.pack(pcall(VRFW.host.real_command, VRFW.crc32("CMND_VRFW_MENU_ROOT_LANDED"), VRFW.crc32(HERE)))
     local from = r[1] and unsigned(r[2]) or nil
     if from == nil or from == 0 then return end
     local save = r[3] == 1 and VRFW.reset ~= nil
+    local scene = unsigned(r[4])
+    if scene ~= nil and scene ~= 0 then
+      local key, why = VRFW.reset.scene_landing(scene, save)
+      log(string.format("%s opened in place of root menu 0x%08X for root menu 0x%08X: %s", HERE, from, scene,
+        key and ("it loads " .. key .. " first (no title, no save read)" .. (save and ", the autosave in the background" or ""))
+          or ("no scene selected (" .. tostring(why) .. "): Options opens as the game's")))
+      return
+    end
     local saving = save and VRFW.reset.save(false) or false
     log(string.format("%s opened in place of root menu 0x%08X%s", HERE, from,
       save and (saving and ": the game's autosave runs" or ": no save job after the autosave request") or ""))

@@ -1,6 +1,5 @@
 type = "VRFW.Passive.Config"
 # The game's own facts the passive configuration service reads (docs/framework/passive-config.md): no policy, so it stays off until a mod declares one.
-schema = 1
 
 # The two basic effect functions of the «Recompensas» passives (ps10050 / ps10051): their passives get their own list category.
 [[VRFW.Passive.ConfigRewardHandler]]
@@ -19,12 +18,12 @@ effect = 0xC945C027
 # Staff cards: a coach or a manager badge; their passives are the passives of the role's items.
 [[VRFW.Passive.ConfigStaffRole]]
 name = "coach"
-badge = "abl_000002"
+badge = "VR.Item.Manager_Badge"
 item_kind = 122
 
 [[VRFW.Passive.ConfigStaffRole]]
 name = "manager"
-badge = "abl_000003"
+badge = "VR.Item.Coordinator_Badge"
 item_kind = 123
 
 # The general passive a freed general slot falls back to, by main position (categories: 1 shot, 2 focus, 3 duel, 4 wall, 5 team).

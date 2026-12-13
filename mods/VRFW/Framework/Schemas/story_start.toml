@@ -1,13 +1,14 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Framework.StoryStart type, schema 1 (content\story_start\**\*.toml; docs/internal/shared-helpers.md): [[VRFW.StoryStart]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Framework.StoryStart"
 version = 1
-label = "Story start"
-label_es = "Inicio de historia"
+label = {
+  en = "Story start",
+  es = "Inicio de historia",
+}
 
 [add.entry.StoryStart]
 version = { type = "int" }

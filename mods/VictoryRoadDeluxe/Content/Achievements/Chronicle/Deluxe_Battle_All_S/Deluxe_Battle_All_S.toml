@@ -1,0 +1,51 @@
+type = "VRFW.Achievement"
+# Every Chronicle board match won in the Deluxe battle (difficulty row 10, the Chronicle folders (`<kind>/Chronicle/`) options.toml HeroicaPlus)
+# with rank S or better (the route ranks of [defaults.match_rank]); the ranked win signal VRFW.match_rank, and the best
+# rank the save keeps per board row (source chronicle_board) for the wins from before this achievement. Its reward
+# (owner 2026-11-23): Byron Love's «Momento» card (Features/Rarities/MomentCards/byron_love_chaos_break.toml), signed once.
+
+order = 4
+title = {
+  en = "Deluxe Perfection",
+  es = "Perfección deluxe",
+  fr = "Perfection deluxe",
+  de = "Deluxe-Perfektion",
+  it = "Perfezione deluxe",
+  pt = "Perfeição deluxe",
+  ja = "デラックス・パーフェクト",
+  zh_hans = "豪华完美",
+  zh_hant = "豪華完美",
+}
+description = {
+  en = "Win every match of the Chronicle board in the Deluxe Battle with rank S or better.",
+  es = "Gana todos los partidos del tablero de la Crónica en la Batalla deluxe con rango S o superior.",
+  fr = "Gagne tous les matchs du plateau de la Chronique en Bataille deluxe avec le rang S ou mieux.",
+  de = "Gewinne jedes Spiel des Chronik-Bretts im Deluxe-Kampf mit Rang S oder besser.",
+  it = "Vinci ogni partita del tabellone delle Cronache nella Battaglia deluxe con grado S o superiore.",
+  pt = "Vença todos os jogos do tabuleiro da Crônica na Batalha deluxe com nível S ou superior.",
+  ja = "クロニクルボードのすべての試合に、デラックスバトルでSランク以上で勝利する。",
+  zh_hans = "在豪华对战中以S级或更高评级赢得编年史棋盘上的所有比赛。",
+  zh_hant = "在豪華對戰中以S級或更高評級贏得編年史棋盤上的所有比賽。",
+}
+progress = {
+  en = "Matches at rank S",
+  es = "Partidos con rango S",
+  fr = "Matchs au rang S",
+  de = "Spiele mit Rang S",
+  it = "Partite con grado S",
+  pt = "Jogos com nível S",
+  ja = "Sランクの試合",
+  zh_hans = "S级比赛",
+  zh_hant = "S級比賽",
+}
+figure = "VictoryRoadDeluxe.Figure.Byron_Love_Handsome_2"
+grade = "SSS"
+on = "VR.Event.Match_Rank"
+outcome = "win"
+match_difficulties = [10]
+rank_at_least = "S"
+games = ["^fbtl_cro%d+_%d+_%d+$"]
+games_group = "^(fbtl_cro%d+_%d+)_"
+games_exclude = ["^fbtl_cro09_070_", "^fbtl_cro09_080_"]  # retail games no board piece plays
+source = "chronicle_board"
+reward_cards = { c01001900_moment_card = 1 }                   # Byron Love (Momento, Chaos Break), at level 1

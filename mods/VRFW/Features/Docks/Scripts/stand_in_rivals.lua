@@ -1,3 +1,4 @@
+-- vrfw: order = 890
 -- VRFW: stand-in rivals (docs/framework/stand-in-rival.md). A free-match game whose rival is a slot team that plays, at
 -- each match, as a team drawn from a pool of free-match teams: one draw for good, or again every period when the
 -- declaration refreshes (VRFW.daily.cycle over the period id, VRFW.time.period). At every match request of the rule's

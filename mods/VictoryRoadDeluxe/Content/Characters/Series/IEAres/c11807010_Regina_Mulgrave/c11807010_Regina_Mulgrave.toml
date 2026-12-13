@@ -1,0 +1,36 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Regina_Mulgrave"
+tags = ["wall", "noble"]
+
+[edit.base]
+birthday = { month = 3, day = 2 }
+
+[edit.model]
+colours = { hair = "#FCB893", face = "#F9D5BD", iris = "#5597C3", skin = "#F9D5BD" }
+
+[edit.param]
+stats = { kick = 196, control = 213, technique = 201, pressure = 207, physical = 227, intelligence = 212, agility = 243, freedom = 147 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Combustion_Catch" = 13,
+  "VR.Technique.Flower_Power" = 20,
+  "VR.Technique.Double_Rocket" = 30,
+  "VR.Technique.Full_Power_Shield" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Full-Power Shield",
+  es = "Escudo a toda potencia",
+  fr = "Bouclier pleine puissance",
+  de = "Schild auf voller Kraft",
+  it = "Scudo a piena potenza",
+  pt = "Escudo a toda a potência",
+  ja = "全力シールド",
+  zh_hans = "全力护盾",
+  zh_hant = "全力護盾",
+}
+effects = { catch_power = "+8%", if = { on_pitch = { position = "gk", side = "rival", team = "raimon_rosters" } } }

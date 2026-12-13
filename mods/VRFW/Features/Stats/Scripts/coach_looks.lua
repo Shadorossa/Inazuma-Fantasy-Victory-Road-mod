@@ -1,3 +1,4 @@
+-- vrfw: order = 130
 
 CoachLooks = CoachLooks or {}
 

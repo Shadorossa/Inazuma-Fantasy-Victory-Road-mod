@@ -13,7 +13,6 @@
 #                  the main-chunk locals it serves (upvalues of the `global:` functions), `unreachable` = locals no function reaches
 # [[command]]      a retail Lua command (funcLuaCommand / funcLuaMenuCommand id) the grafts call
 type = "VRFW.GameProfile"
-schema = 1
 
 [[point]]
 name = "announce_log.GetItemNoRareText.VrfwAnnounceItemName"
@@ -2538,6 +2537,12 @@ fingerprint = "fnv1a64:52fa97876c5711fe"
 source = ["wraps:vrfw_pass_scramble_rings"]
 
 [[lua_function]]
+name = "soccer_scramble_coach_ai_menu.CloseScrambleMenu"
+stem = "soccer_scramble_coach_ai_menu"
+fingerprint = "fnv1a64:51978d451b4c0dce"
+source = ["wraps:vrfw_pass_scramble_rings"]
+
+[[lua_function]]
 name = "soccer_scramble_coach_ai_menu.GetGaugeMaterialColor"
 stem = "soccer_scramble_coach_ai_menu"
 fingerprint = "fnv1a64:e31e839d66cae96f"
@@ -2568,9 +2573,21 @@ fingerprint = "fnv1a64:a42f0c101dd3ba11"
 source = ["wraps:vrfw_pass_scramble_rings"]
 
 [[lua_function]]
+name = "soccer_scramble_coach_ai_menu.Step"
+stem = "soccer_scramble_coach_ai_menu"
+fingerprint = "fnv1a64:7273615983e5b1dd"
+source = ["wraps:vrfw_pass_scramble_rings"]
+
+[[lua_function]]
 name = "soccer_scramble_menu.CalcNowScrambleRingRank"
 stem = "soccer_scramble_menu"
 fingerprint = "fnv1a64:dd814fb1bdad2651"
+source = ["wraps:vrfw_pass_scramble_rings"]
+
+[[lua_function]]
+name = "soccer_scramble_menu.CloseScrambleMenu"
+stem = "soccer_scramble_menu"
+fingerprint = "fnv1a64:c60529c48e06063f"
 source = ["wraps:vrfw_pass_scramble_rings"]
 
 [[lua_function]]
@@ -2610,10 +2627,160 @@ fingerprint = "fnv1a64:9580960ba36cf9fa"
 source = ["wraps:vrfw_pass_scramble_rings"]
 
 [[lua_function]]
+name = "soccer_scramble_menu.Step"
+stem = "soccer_scramble_menu"
+fingerprint = "fnv1a64:70da9232af514e27"
+source = ["wraps:vrfw_pass_scramble_rings"]
+
+[[lua_function]]
 name = "soccer_scramble_menu.UpdateScrambleGaugeRingVisible"
 stem = "soccer_scramble_menu"
 fingerprint = "fnv1a64:7401c4bae6290e0d"
 source = ["wraps:vrfw_pass_scramble_rings"]
+
+[[lua_function]]
+name = "soccer_summon_menu.CallBackChangeFocusSpirit"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:7a87bfe45f297243"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.ChangeSelectSummonChara"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:1fb271db5e56d25a"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.CheckAndExecPerformance"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:ebbd256b654b23b3"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.ExecSummonPerformance"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:c665377bcdf72cb5"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.ExecSummonResult"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:ff7f28c71a5b1cf1"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OnBack"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:1d5442e5f9181759"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OnChangeFocus"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:d9f8ff95a6df6061"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OnEnter"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:650d4ae0046534b5"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OnFunction"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:82e8908720a5037e"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OnInit"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:07c19b81e9fa2521"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OnOpenEndLayer"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:eda79083722b7100"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OnOpenLayer"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:39455f3d39e99345"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OnSetupLayer"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:a6281bb49fef12d1"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OpenSortSubWindow"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:6ac0204fcac73d64"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.OpenSpiritSubWindow"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:70dc51370cdccdf3"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.ResetSummonPerformanceParamCheck"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:73debdaba4c18f15"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.RunCoroutineWaitMinDisplayTime"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:3329cfa602886d36"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.SelectSpiritItem"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:e60dd84b50e0bbd2"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.Step"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:ac02d5be340d2725"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.SummonChara"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:a74aa69930ad6ae3"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.UpdateCharaPersonalPlate"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:8e76f9079f73906a"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.UpdateFocusItemInfo"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:a6b58ae1b9a94c5a"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.UpdateSpiritItem"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:8161542b35a714f6"
+source = ["host:soccer_summon_menu"]
+
+[[lua_function]]
+name = "soccer_summon_menu.UpdateSummonPerformanceParam"
+stem = "soccer_summon_menu"
+fingerprint = "fnv1a64:7a34b65e30722e10"
+source = ["host:soccer_summon_menu"]
 
 [[lua_function]]
 name = "soccer_team_dock_menu.CallbackCloseCondTeamCommandSubWinSoccerTeamDock"
@@ -4881,6 +5048,74 @@ locals.t2 = { function = "SetupInfoLayerCommon", upvalue = 1, upvalues = 2, type
 locals.t3 = { function = "IsVsRouteTownDifficulty", upvalue = 1, upvalues = 1, type = "table" }
 
 [[host]]
+name = "soccer_summon_menu.Host"
+stem = "soccer_summon_menu"
+source = ["global:CallBackChangeFocusSpirit", "global:ChangeSelectSummonChara", "global:CheckAndExecPerformance", "global:ExecSummonPerformance", "global:ExecSummonResult", "global:OnBack", "global:OnChangeFocus", "global:OnEnter", "global:OnFunction", "global:OnInit", "global:OnOpenEndLayer", "global:OnOpenLayer", "global:OnSetupLayer", "global:OpenSortSubWindow", "global:OpenSpiritSubWindow", "global:ResetSummonPerformanceParamCheck", "global:RunCoroutineWaitMinDisplayTime", "global:SelectSpiritItem", "global:Step", "global:SummonChara", "global:UpdateCharaPersonalPlate", "global:UpdateFocusItemInfo", "global:UpdateSpiritItem", "global:UpdateSummonPerformanceParam"]
+unreachable = ["l2"]
+locals.flag = { function = "SelectSpiritItem", upvalue = 3, upvalues = 3, type = "boolean" }
+locals.flag10 = { function = "ExecSummonPerformance", upvalue = 5, upvalues = 15, type = "boolean" }
+locals.flag11 = { function = "OnFunction", upvalue = 11, upvalues = 15, type = "boolean" }
+locals.flag12 = { function = "OnOpenLayer", upvalue = 2, upvalues = 5, type = "boolean" }
+locals.flag13 = { function = "OnFunction", upvalue = 5, upvalues = 15, type = "boolean" }
+locals.flag2 = { function = "SummonChara", upvalue = 3, upvalues = 11, type = "boolean" }
+locals.flag3 = { function = "SummonChara", upvalue = 2, upvalues = 11, type = "boolean" }
+locals.flag4 = { function = "ExecSummonResult", upvalue = 6, upvalues = 9, type = "boolean" }
+locals.flag5 = { function = "OnEnter", upvalue = 1, upvalues = 4, type = "boolean" }
+locals.flag6 = { function = "OnBack", upvalue = 4, upvalues = 6, type = "boolean" }
+locals.flag7 = { function = "RunCoroutineWaitMinDisplayTime", upvalue = 2, upvalues = 3, type = "boolean" }
+locals.flag8 = { function = "OnFunction", upvalue = 14, upvalues = 15, type = "boolean" }
+locals.flag9 = { function = "OnFunction", upvalue = 13, upvalues = 15, type = "boolean" }
+locals.l1 = { function = "Step", upvalue = 6, upvalues = 6 }
+locals.n = { function = "OnInit", upvalue = 2, upvalues = 6, type = "number" }
+locals.n10 = { function = "OnFunction", upvalue = 7, upvalues = 15, type = "number" }
+locals.n11 = { function = "OnBack", upvalue = 1, upvalues = 6, type = "number" }
+locals.n12 = { function = "ExecSummonPerformance", upvalue = 15, upvalues = 15, type = "number" }
+locals.n13 = { function = "OnFunction", upvalue = 10, upvalues = 15, type = "number" }
+locals.n14 = { function = "OnOpenLayer", upvalue = 3, upvalues = 5, type = "number" }
+locals.n15 = { function = "OnFunction", upvalue = 9, upvalues = 15, type = "number" }
+locals.n16 = { function = "ExecSummonResult", upvalue = 9, upvalues = 9, type = "number" }
+locals.n17 = { function = "OnOpenLayer", upvalue = 5, upvalues = 5, type = "number" }
+locals.n18 = { function = "CheckAndExecPerformance", upvalue = 6, upvalues = 6, type = "number" }
+locals.n19 = { function = "OnOpenEndLayer", upvalue = 2, upvalues = 3, type = "number" }
+locals.n2 = { function = "OnSetupLayer", upvalue = 4, upvalues = 6, type = "number" }
+locals.n20 = { function = "OnChangeFocus", upvalue = 2, upvalues = 4, type = "number" }
+locals.n21 = { function = "OnChangeFocus", upvalue = 4, upvalues = 4, type = "number" }
+locals.n22 = { function = "OnInit", upvalue = 4, upvalues = 6, type = "number" }
+locals.n23 = { function = "OnInit", upvalue = 5, upvalues = 6, type = "number" }
+locals.n24 = { function = "OnBack", upvalue = 5, upvalues = 6, type = "number" }
+locals.n25 = { function = "OnInit", upvalue = 3, upvalues = 6, type = "number" }
+locals.n3 = { function = "OnFunction", upvalue = 2, upvalues = 15, type = "number" }
+locals.n4 = { function = "OpenSpiritSubWindow", upvalue = 4, upvalues = 6, type = "number" }
+locals.n5 = { function = "OpenSpiritSubWindow", upvalue = 3, upvalues = 6, type = "number" }
+locals.n6 = { function = "OnInit", upvalue = 6, upvalues = 6, type = "number" }
+locals.n7 = { function = "OnSetupLayer", upvalue = 2, upvalues = 6, type = "number" }
+locals.n8 = { function = "OpenSpiritSubWindow", upvalue = 2, upvalues = 6, type = "number" }
+locals.n9 = { function = "OnBack", upvalue = 6, upvalues = 6, type = "number" }
+locals.t = { function = "OpenSortSubWindow", upvalue = 1, upvalues = 3, type = "table" }
+locals.t10 = { function = "OnOpenEndLayer", upvalue = 3, upvalues = 3, type = "table" }
+locals.t11 = { function = "UpdateSpiritItem", upvalue = 2, upvalues = 4, type = "table" }
+locals.t12 = { function = "UpdateSpiritItem", upvalue = 3, upvalues = 4, type = "table" }
+locals.t13 = { function = "UpdateSpiritItem", upvalue = 4, upvalues = 4, type = "table" }
+locals.t14 = { function = "OnChangeFocus", upvalue = 3, upvalues = 4, type = "table" }
+locals.t15 = { function = "UpdateFocusItemInfo", upvalue = 3, upvalues = 6, type = "table" }
+locals.t16 = { function = "ChangeSelectSummonChara", upvalue = 2, upvalues = 2, type = "table" }
+locals.t17 = { function = "UpdateSummonPerformanceParam", upvalue = 1, upvalues = 2, type = "table" }
+locals.t18 = { function = "ResetSummonPerformanceParamCheck", upvalue = 1, upvalues = 1, type = "table" }
+locals.t19 = { function = "CheckAndExecPerformance", upvalue = 5, upvalues = 6, type = "table" }
+locals.t2 = { function = "OpenSpiritSubWindow", upvalue = 6, upvalues = 6, type = "table" }
+locals.t20 = { function = "SummonChara", upvalue = 5, upvalues = 11, type = "table" }
+locals.t21 = { function = "SummonChara", upvalue = 6, upvalues = 11, type = "table" }
+locals.t22 = { function = "UpdateFocusItemInfo", upvalue = 6, upvalues = 6, type = "table" }
+locals.t23 = { function = "UpdateCharaPersonalPlate", upvalue = 3, upvalues = 3, type = "table" }
+locals.t3 = { function = "OpenSpiritSubWindow", upvalue = 5, upvalues = 6, type = "table" }
+locals.t4 = { function = "OnSetupLayer", upvalue = 6, upvalues = 6, type = "table" }
+locals.t5 = { function = "CallBackChangeFocusSpirit", upvalue = 1, upvalues = 2, type = "table" }
+locals.t6 = { function = "OnSetupLayer", upvalue = 5, upvalues = 6, type = "table" }
+locals.t7 = { function = "ExecSummonPerformance", upvalue = 10, upvalues = 15, type = "table" }
+locals.t8 = { function = "ExecSummonPerformance", upvalue = 11, upvalues = 15, type = "table" }
+locals.t9 = { function = "OnOpenLayer", upvalue = 4, upvalues = 5, type = "table" }
+
+[[host]]
 name = "soccer_team_dock_menu.Host"
 stem = "soccer_team_dock_menu"
 source = ["global:CallbackCloseCondTeamCommandSubWinSoccerTeamDock", "global:GetButtonGuideTextId", "global:OnChangeFocus", "global:OnDecideFocus", "global:OnEnter", "global:OnFunction", "global:OnInit", "global:OnMouseMove", "global:OnOpenLayer", "global:OnSetupLayer", "global:SetEmblemIcon", "global:SetupLockIconPos", "global:Step", "global:UpdateAbilityIcon"]
@@ -5325,12 +5560,12 @@ name = "CMND_GET_MENU_TEXT_RECT_SIZE"
 source = ["crc:0xd391b271", "grafts:3"]
 
 [[command]]
-name = "CMND_GET_MESH_GLOBAL_POSITION"
-source = ["crc:0x1dc2454a", "grafts:1"]
-
-[[command]]
 name = "CMND_GET_MESH_POSE"
 source = ["crc:0x8d7494c2", "grafts:1"]
+
+[[command]]
+name = "CMND_GET_PLAY_GAME_MODE"
+source = ["crc:0xb314c568", "grafts:1"]
 
 [[command]]
 name = "CMND_GET_SOCCER_FORMATION_INFO"
@@ -5430,7 +5665,7 @@ source = ["crc:0x58e879a0", "grafts:5"]
 
 [[command]]
 name = "CMND_SET_ENABLE_CTRL_FOCUS"
-source = ["crc:0xd1b51df0", "grafts:1"]
+source = ["crc:0xd1b51df0", "grafts:2"]
 
 [[command]]
 name = "CMND_SET_ENABLE_FREE_CURSOR_FOR_VIRTUAL_MOUSE"
@@ -5462,7 +5697,7 @@ source = ["crc:0xfc393cac", "grafts:4"]
 
 [[command]]
 name = "CMND_SET_LAYER_VISIBLE"
-source = ["crc:0x2a64b198", "grafts:19"]
+source = ["crc:0x2a64b198", "grafts:20"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_ALPHA"
@@ -5507,6 +5742,10 @@ source = ["crc:0x2d798133", "grafts:1"]
 [[command]]
 name = "CMND_UPDATE_CHARA_MODEL_POSE"
 source = ["crc:0x38d61023", "grafts:1"]
+
+[[command]]
+name = "CMND_UPDATE_SYNERGY_BUTTON"
+source = ["crc:0x474419a5", "grafts:1"]
 
 [[command]]
 name = "CMND_UPDATE_TEXT_PLATE"

@@ -17,16 +17,7 @@ RG.GAME_END_LAYER = @crc:soccer01_33_gameend_guide@
 function RG.config(key)
   RG.values = RG.values or {}
   if RG.values[key] == nil then
-    local v = VRFW.host.command(@crc:CMND_VRFW_CONFIG_GET@, RG.MOD, "retire_guide." .. key)
-    if type(v) ~= "number" then
-      if not RG.warned then
-        RG.warned = true
-        RG.logger = RG.logger or VRFW.logger.new("BasicQOL retire guide:")
-        RG.logger("options.toml [config.retire_guide]", key, "missing: the retail place")
-      end
-      return nil
-    end
-    RG.values[key] = v
+    RG.values[key] = VRFW.host.config(RG.MOD, "retire_guide." .. key, "number")
   end
   return RG.values[key]
 end
@@ -39,7 +30,7 @@ end
 -- The retire prompt's right end sits right_gap layout units left of the right screen edge.
 local function place_retire()
   local gap, dy = RG.config("right_gap"), RG.config("retire_dy")
-  if gap == nil or dy == nil or not is_open(RG.RETIRE_LAYER) or is_open(RG.AFK_LAYER) then
+  if not is_open(RG.RETIRE_LAYER) or is_open(RG.AFK_LAYER) then
     return
   end
   local width = VRFW.host.menu_command(VRFW.commands.LAYER_WIDTH, RG.RETIRE_LAYER, 0, true, true)
@@ -53,7 +44,7 @@ end
 -- The end-of-match prompt's plate centre sits game_end_centre_y layout units above the screen bottom.
 local function place_game_end()
   local centre = RG.config("game_end_centre_y")
-  if centre == nil or not is_open(RG.GAME_END_LAYER) then
+  if not is_open(RG.GAME_END_LAYER) then
     return
   end
   local dy = math.floor(centre + RG.GUIDE_PLATE_HEIGHT / 2 - RG.GUIDE_NODE_Y + 0.5)

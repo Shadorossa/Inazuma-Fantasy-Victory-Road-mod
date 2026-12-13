@@ -1,3 +1,4 @@
+-- vrfw: order = 60
 -- Player holders ([[VRFW.CardHolder]], docs/framework/card-box.md §2c): the stores of the mods that keep owned players
 -- in teams (templates, docks, team slots) each answer the card ids they hold; CardHolders.Held joins them for a
 -- service that must never take such a copy (the card box's release rule).

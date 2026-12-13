@@ -1,13 +1,14 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Rule.Catalog type, schema 1 (Match/Rules/Catalogs): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Rule.Catalog"
 version = 1
-label = "Rule catalogue"
-label_es = "Catálogo de reglas"
+label = {
+  en = "Rule catalogue",
+  es = "Catálogo de reglas",
+}
 
 [add.entry.Knob]
 entry_table = "knob"
@@ -26,7 +27,6 @@ focus_duel = { type = "bool" }
 [add.entry.Knob.id]
 type = "string"
 required = true
-v1_key = "name"
 
 [add.entry.Position]
 entry_table = "position"
@@ -36,7 +36,6 @@ group = { type = "int", required = true }
 [add.entry.Position.id]
 type = "name"
 required = true
-v1_key = "name"
 
 [add.entry.Team]
 entry_table = "team"
@@ -50,7 +49,6 @@ keys = { type = "strings" }
 [add.entry.Team.id]
 type = "string"
 required = true
-v1_key = "name"
 
 [add.entry.Condition]
 entry_table = "condition"
@@ -63,7 +61,6 @@ needs = { type = "string" }
 [add.entry.Condition.id]
 type = "name"
 required = true
-v1_key = "name"
 
 [add.entry.Passing]
 entry_table = "passing"
@@ -119,7 +116,6 @@ personality = { type = "string" }
 [add.entry.Class.id]
 type = "string"
 required = true
-v1_key = "name"
 
 [add.entry.MatchModes]
 entry_table = "match_modes"
@@ -156,4 +152,3 @@ sink = { type = "bool" }
 [add.entry.Effect.id]
 type = "name"
 required = true
-v1_key = "name"

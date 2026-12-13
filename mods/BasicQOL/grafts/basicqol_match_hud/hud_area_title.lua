@@ -86,10 +86,16 @@ local function HLT_Log(...)
   end
 end
 
+-- Set by the zone title anchor below: the line showing or hiding moves the title's bottom.
+local HLT_AnchorChanged = nil
+
 local function HLT_Show(on)
   if hlt.shown ~= on then
     funcLuaMenuCommand(HLT_CMND_MESH_VIS, HLA_LAYER, HLT_MESH, on, 0)
     hlt.shown = on
+    if HLT_AnchorChanged ~= nil then
+      HLT_AnchorChanged()
+    end
   end
 end
 
@@ -190,24 +196,24 @@ local function HLT_Reset(clearKeys)
 end
 
 local function HLT_Wrap(name, onlyLayer, clearKeys)
-  local prev = rawget(_ENV, name)
-  rawset(_ENV, name, function(...)
-    local r = Pack()
-    if type(prev) == "function" then
-      r = Pack(prev(...))
-    end
+  -- through VRFW.host.wrap_once (recorded with the other wrappers; a menu point the script lacks is made, as before)
+  local ok, why = VRFW.host.wrap_once(name, "BasicQOL.hud_layout.area_title_reset", function(previous, ...)
+    local r = Pack(previous(...))
     local a1 = ...
     if not onlyLayer or a1 == HLA_LAYER then
       HLT_Reset(clearKeys)
     end
     if name == "PostStep" then
-      local ok, err = pcall(HLT_Step)
-      if not ok then
+      local okp, err = pcall(HLT_Step)
+      if not okp then
         HLT_Log("error", tostring(err))
       end
     end
     return table.unpack(r, 1, r.n)
-  end)
+  end, { create = true })
+  if not ok then
+    HLT_Log(name, "not wrapped:", tostring(why))
+  end
 end
 
 if type(rawget(_ENV, "SetupAreaTitle")) == "function" then
@@ -220,11 +226,13 @@ if type(rawget(_ENV, "SetupAreaTitle")) == "function" then
 end
 
 -- Zone title anchor: while the «ZONA DE ÁREA» title shows, the lowest bottom of the title and its time line, menu
--- space (y up), goes to the zone menu as the menu event [anchor].event of
--- zone_activation_layout.toml (hud_zone.lua puts the area activation banner under it). Sent when it moves, and again
--- every hud_layout.zone_title_resend_frames frames for a zone menu that subscribed later.
+-- space (y up), goes to the zone menu as the menu event [anchor].event of zone_activation_layout.toml (hud_zone.lua puts
+-- the area activation banner under it). Measured and sent when it changes: when the title is set up, opened or done
+-- opening (its slide in ends where it stays), when its time line shows or hides, and when the zone menu asks
+-- ([anchor].event .. ":ask", sent once it listens). Until 2026-12-11 it measured every PostStep after a zone title and
+-- resent every zone_title_resend_frames frames.
 local HLA_ANCHOR = @ZONE_ANCHOR@
-local hla_anchor = {bottom = nil, frames = 0, failed = false}
+local hla_anchor = {bottom = nil, failed = false, listening = false}
 
 local function HLA_Joint(name)
   local x, y = VRFW.host.menu_command(VRFW.commands.GET_MESH_GLOBAL_POSITION, HLA_LAYER, 0, name)
@@ -255,32 +263,52 @@ local function HLA_AnchorMeasure()
   return bottom
 end
 
-local function HLA_AnchorStep()
+-- Measures and sends the anchor when it moved (`force`: also when it did not, for a zone menu that asked).
+local function HLA_AnchorSend(force)
   local bottom = HLA_AnchorMeasure()
   if bottom == nil then
     hla_anchor.bottom = nil
     return
   end
-  local snap = BasicQOL.hud_layout.ZONE_EXEC_SNAP
-  hla_anchor.frames = hla_anchor.frames + 1
-  local moved = hla_anchor.bottom == nil or math.abs(bottom - hla_anchor.bottom) > snap
-  if not moved and hla_anchor.frames < BasicQOL.hud_layout.ZONE_TITLE_RESEND_FRAMES then
+  local moved = hla_anchor.bottom == nil or math.abs(bottom - hla_anchor.bottom) > BasicQOL.hud_layout.ZONE_EXEC_SNAP
+  if not moved and not force then
     return
   end
-  hla_anchor.bottom, hla_anchor.frames = bottom, 0
+  hla_anchor.bottom = bottom
   VRFW.menu_event.emit(HLA_ANCHOR.event, bottom)
 end
 
--- frame-calls: loop left: after a zone title, IS_OPEN_LAYER of the title each PostStep and its joints while it shows
--- (it slides in; the zone menu places its banner by it), resent every zone_title_resend_frames frames.
-VRFW.host.wrap_once("PostStep", "BasicQOL.hud_layout.zone_title_anchor", function(previous, ...)
-  local r = Pack(previous(...))
-  if not hla_anchor.failed then
-    local ok, err = pcall(HLA_AnchorStep)
-    if not ok then
-      hla_anchor.failed = true
-      HLT_Log("zone title anchor error", tostring(err))
-    end
+local function HLA_AnchorGuarded(force)
+  if hla_anchor.failed then
+    return
   end
-  return table.unpack(r, 1, r.n)
-end, {create = true})
+  local ok, err = pcall(HLA_AnchorSend, force)
+  if not ok then
+    hla_anchor.failed = true
+    HLT_Log("zone title anchor error", tostring(err))
+  end
+end
+HLT_AnchorChanged = function()
+  HLA_AnchorGuarded(false)
+end
+
+-- The zone menu's ask: subscribed from the first layer callback (never at load).
+local function HLA_Listen()
+  if hla_anchor.listening then
+    return
+  end
+  hla_anchor.listening = true
+  local owner = "BasicQOL.zone_title_anchor@" .. tostring(hla_anchor):gsub("^table: ", "")
+  VRFW.menu_event.on(HLA_ANCHOR.event .. ":ask", 0, owner, function() HLA_AnchorGuarded(true) end)
+end
+
+for _, point in ipairs({"OnSetupLayer", "OnOpenLayer", "OnOpenEndLayer"}) do
+  VRFW.host.wrap_once(point, "BasicQOL.hud_layout.zone_title_anchor", function(previous, layer, ...)
+    local r = Pack(previous(layer, ...))
+    HLA_Listen()
+    if layer == HLA_LAYER then
+      HLA_AnchorGuarded(false)
+    end
+    return table.unpack(r, 1, r.n)
+  end, {create = true})
+end

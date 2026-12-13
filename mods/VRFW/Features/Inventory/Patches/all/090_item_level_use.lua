@@ -61,8 +61,7 @@ if VRFW.item_level_use == nil then
 
   -- the item use menu's retail locals, or nil (no host on this build, or no debug library)
   local function item_menu_locals()
-    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[ITEM_MENU] or nil
-    local L = host ~= nil and host.L or nil
+    local L = VRFW.host.locals(ITEM_MENU)
     if L == nil or type(L.n5) ~= "number" or type(L.n8) ~= "number" then
       return nil
     end

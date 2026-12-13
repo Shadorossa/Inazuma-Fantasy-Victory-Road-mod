@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # bool IsActorOnPitch(actor, 0) 0x15B3210
 [[VRFW.Function]]
@@ -12,17 +11,16 @@ name = "skill_table"
 base = "game_root"
 chain = ["Game.RootSkillTable"]
 
-# SKILL_INFO record (engine copy): skill id, partnerType (2-4 = performers), the three named partners (character ids)
+# SKILL_INFO record (engine copy; game profile struct): Skill, PartnerType (2-4 = performers), Partner1-3 (the three named
+# partners, character ids)
 [[VRFW.Struct]]
 name = "SkillInfo"
-size = 0x48
-fields = { skill = { at = 0x00, type = "u32" }, partner_type = { at = 0x38, type = "u8" }, partner1 = { at = 0x3C, type = "u32" }, partner2 = { at = 0x40, type = "u32" }, partner3 = { at = 0x44, type = "u32" } }
+game = "SkillInfo"
 
-# soccer actor ([g_soccerActors] + (hdl & 0xFF) * 0x570): handle, character handle, team, character id
+# soccer actor (game profile struct): Handle, Chara (character handle), Team, CharaId
 [[VRFW.Struct]]
 name = "Actor"
-size = 0x570
-fields = { handle = { at = 0x94, type = "u32" }, chara = { at = 0x9C, type = "u32" }, team = { at = 0xD0, type = "u8" }, chara_id = { at = 0xD8, type = "u32" } }
+game = "Actor"
 
 [[VRFW.Hook]]
 name = "BuildEventCast"
@@ -45,19 +43,8 @@ handler = "BasicQOL.ComboGet"
 name = "CMND_BASICQOL_COMBO_SET"
 handler = "BasicQOL.ComboSet"
 
-# charaStHdl[, skill] -> ok
-[[VRFW.Command]]
-name = "CMND_BASICQOL_COMBO_CLEAR"
-handler = "BasicQOL.ComboClear"
-
-# mask[, vk …] -> seconds held (0 = not held, -1 = no input source)
-[[VRFW.Command]]
-name = "CMND_BASICQOL_PAD_HELD"
-handler = "BasicQOL.PadHeld"
-
 [[VRFW.Command.embed]]
 type = "VRFW.Game.Table"
-schema = 1
 # The Mix-Max partner portrait (Features/ComboPartners/miximax_partners) of each game character that fuses, in the character menu
 # resource rows the game does not have for him (columns c12 / c13).
 game_path = "gamedata/menu/chara_menu_resource"
@@ -67,235 +54,240 @@ table = "menu/chara_menu_resource_info"
 
 # Tezcat
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xC57866DD  # c04003700
+key = "c04003700"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_tezcat_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_tezcat_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE5274D8F  # c04003700_5000
+key = "c04003700_5000"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_tezcat_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_tezcat_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE4E527B8  # c04003700_5100
+key = "c04003700_5100"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_tezcat_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_tezcat_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x67B06997  # c11908180
+key = "c11908180"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_tezcat_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_tezcat_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 # Arion Sherwind
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x1A5B55BE  # c04000080
+key = "c04000080"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE5803634  # c04000080_5000
+key = "c04000080_5000"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE4425C03  # c04000080_5100
+key = "c04000080_5100"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE7C6886D  # c04000080_5300
+key = "c04000080_5300"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE0ACFC4E  # c05028030
+key = "c05028030"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE16E9679  # c05028130
+key = "c05028130"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xCE3983AC  # c06037460
+key = "c06037460"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xCB05269B  # c11908140
+key = "c11908140"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x7EAB58D6  # c11908190
+key = "c11908190"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_arion_sherwind_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 # Victor Blade
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xD340B581  # c04000100
+key = "c04000100"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x1AC578CD  # c04000100_5000
+key = "c04000100_5000"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x1B0712FA  # c04000100_5100
+key = "c04000100_5100"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xD358F4FB  # c05028110
+key = "c05028110"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x6D2F5175  # c05029410
+key = "c05029410"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x1058A530  # c05029440
+key = "c05029440"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x30F46D02  # c06039070
+key = "c06039070"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_victor_blade_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 # Mark Evans
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x99A1C150  # c01000010
+key = "c01000010"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE8BB04F7  # c01000010_5000
+key = "c01000010_5000"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE76A3F78  # c01000010_5900
+key = "c01000010_5900"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x9CC15DC6  # c05024610
+key = "c05024610"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x226EC7B2  # c05029460
+key = "c05029460"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_mark_evans_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 # Bai Long
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xC6FCB2B3  # c04003500
+key = "c04003500"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xA7024AF2  # c04003500_5000
+key = "c04003500_5000"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xA6C020C5  # c04003500_5100
+key = "c04003500_5100"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xAE2F00BE  # c05028140
+key = "c05028140"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x09439471  # c05029450
+key = "c05029450"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE0287558  # c11908170
+key = "c11908170"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_bai_long_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 # Riccardo Di Rigo
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x034064FF  # c04000090
+key = "c04000090"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x43F73D80  # c04000090_5000
+key = "c04000090_5000"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x423557B7  # c04000090_5100
+key = "c04000090_5100"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xAFED6A89  # c05028040
+key = "c05028040"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xD21E17DA  # c11908150
+key = "c11908150"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_riccardo_di_rigo_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 # Gabriel Garcia
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xF9AF8C75  # c04000030
+key = "c04000030"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xE78762CE  # c04000030_5000
+key = "c04000030_5000"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xB6F65BC8  # c05028050
+key = "c05028050"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x460202B6  # c05029420
+key = "c05029420"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x5F1933F7  # c05029430
+key = "c05029430"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_gabriel_garcia_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 # Axel Blaze
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x81789A26  # c01000100
+key = "c01000100"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x82660FDD  # c01000100_5000
+key = "c01000100_5000"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x8DB73452  # c01000100_5900
+key = "c01000100_5900"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x9D0337F1  # c05024710
+key = "c05024710"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x3B75F6F3  # c05029470
+key = "c05029470"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x4FC5271E  # c06039320
+key = "c06039320"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x56DE165F  # c06039330
+key = "c06039330"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x32917B1A  # c07050010
+key = "c07050010"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x313BF014  # c11500530
+key = "c11500530"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_axel_blaze_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x82FC4E48  # c01000300
+key = "c01000300"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xFD4A74E9  # c01010970
+key = "c01010970"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xCA9BFA40  # c05024670
+key = "c05024670"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xAA5E9EFE  # c07020120
+key = "c07020120"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x2820C155  # c11500520
+key = "c11500520"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x843B0B93  # c11901160
+key = "c11901160"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xB4346C87  # c11908210
+key = "c11908210"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_jude_sharp_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 # Caleb Stonewall
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xDC680087  # c02023700
+key = "c02023700"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x2DF26FAD  # c03030050
+key = "c03030050"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xD380CB01  # c05024660
+key = "c05024660"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xBCEDEA3C  # c05029480
+key = "c05029480"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x571C7C68  # c06039230
+key = "c06039230"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0x4993424D  # c07070110
+key = "c07070110"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 [[VRFW.Command.embed.VRFW.Game.TableKeyed.add]]
-key = 0xAD541BF0  # c11250040
+key = "c11250040"
 cells = { c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0, c6 = 0, c7 = 0, c8 = 0, c9 = 0, c10 = 0, c11 = 0, c12 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c13 = "200_icon/10_icon_chr/aura_mixi/mixi_caleb_stonewall_l.g4tx", c14 = 0, c15 = 0, c16 = 0, c17 = 0 }
 
 [[VRFW.Command.embed]]
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.Command.embed.VRFW.MenuObjectSet]]
 object = "basicqol_cp_card"
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_01/team00_01.g4pkm" }, values = { 1 = "common/menu/102_team/team00/team00_01/team00_01_bui_fc.g4pkm" } },
-    { parameter = "AttachEffect", match = { 1 = 0x151AA0C6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
-    { parameter = "AttachEffect", match = { 1 = 0x8C13F17C, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
-    { parameter = "AttachEffect", match = { 1 = 0xDDFA2FB6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
-    { parameter = "AttachEffect", match = { 1 = 0x33F44E9A, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+    { parameter = "AttachEffect", match = { 1 = "ega1400a_1", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = "ega1400a_2", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+    { parameter = "AttachEffect", match = { 1 = "ega1450a_1", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = "ega1450a_3", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
 ]
 
 [[VRFW.Command.embed]]
 type = "VRFW.Menu"
-schema = 2
-# The combo partner picker's own list (generated by research/scripts/cp_list_layout_build.py; the numbers are at
-# its top): basicqol_cp_list, the technique list frame (team08_01) with 9 compact row anchors, and basicqol_cp_row,
-# the technique list row (team08_02) 64 units tall. The passive editor keeps its own taller rows (passive_editor.toml).
-# The backdrop stays basicqol_passive_list_back (made opaque by the picker).
+# The combo partner picker's own list (first made by the scratch repo's research/scripts/cp_list_layout_build.py, kept
+# here since): basicqol_cp_list, the technique list frame (team08_01), and basicqol_cp_row, the technique list row
+# (team08_02) 64 units tall. Owner 2026-12-10 (approved sketch): 11 rows from under the header down to over the help
+# line. The frame's origin is the screen's top left in px, y up; a row anchor is the row's visible centre (its band
+# shows 48 px high, measured), the row's left edge at x 0. Row k hangs on _list<k>: anchors 74 px apart from the
+# first row's centre 106 px under the screen's top (first top 82, last bottom 870). The frame's own scroll bar
+# (_pos_scr_base01: the track's top-left corner; _scr_line01 track and _scr_obj01 thumb, meshes drawn down from their
+# node) is 10 px wide right of the rows (x 880) and as high as the 11 rows (788 px); the picker moves and sizes the
+# thumb (basicqol_cp_core.lua, picker_layout.toml [scroll]). The passive editor keeps its own taller rows
+# (passive_editor.toml).
+# Behind the list an opaque plate (basicqol_cp_back), over the dimming backdrop basicqol_passive_list_back.
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
@@ -304,57 +296,82 @@ from = "common/menu/102_team/team08/team08_01/team08_01.g4pkm"
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_pos_list_atc01"
-translate = [0.0, -329.0, 0.0]
+translate = [0.0, -106.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list00"
-translate = [0.0, 62.0, 0.0]
+translate = [0.0, 0.0, 0.0]
+
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
+joint = "_list01"
+translate = [0.0, -74.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list02"
-translate = [0.0, -62.0, 0.0]
+translate = [0.0, -148.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list03"
-translate = [0.0, -124.0, 0.0]
+translate = [0.0, -222.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list04"
-translate = [0.0, -186.0, 0.0]
+translate = [0.0, -296.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list05"
-translate = [0.0, -248.0, 0.0]
+translate = [0.0, -370.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list06"
-translate = [0.0, -310.0, 0.0]
+translate = [0.0, -444.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list07"
-translate = [0.0, -372.0, 0.0]
+translate = [0.0, -518.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list08"
-translate = [0.0, -434.0, 0.0]
+translate = [0.0, -592.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list09"
-translate = [0.0, -496.0, 0.0]
+translate = [0.0, -666.0, 0.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
 joint = "_list10"
-translate = [0.0, -558.0, 0.0]
+translate = [0.0, -740.0, 0.0]
+
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
+joint = "_pos_scr_base01"
+translate = [880.0, -82.0, 0.0]
+
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
+joint = "_scr_line01"
+scale = [10.0, 788.0, 1.0]
+
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
+joint = "_pos_scr_obj01"
+translate = [0.0, 0.0, 0.0]
+
+[[VRFW.Command.embed.VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
+joint = "_scr_obj01"
+scale = [10.0, 788.0, 1.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm"
@@ -438,9 +455,16 @@ keep_name = true
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_02/team08_02.g4pkm" }, values = { 1 = "common/menu/102_team/team08/basicqol_cp_row/basicqol_cp_row.g4pkm" } },
     # the text styles, as the passive editor row: focused white, unfocused grey
-    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = 0xF95C4E77 } },
-    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = 0x79D8048A } },
+    { parameter = "_text_list01_on", match = { 1 = 0xCEA5440D }, values = { 1 = "fs_filter_passive01" } },
+    { parameter = "_text_list01_off", match = { 1 = 0x52DBA785 }, values = { 1 = "fs_28_k_lc_2d0_001_nr" } },
 ]
+
+# The picker's opaque plate behind the list (owner 2026-12-10: the screen under the list must not show through): a copy
+# of the plain quad (tinted by its preset vrfw_quad_tint, VRFW Menus/quad_tint.toml), drawn by the picker as VRFW's
+# plain square in the UI palette's panel colour.
+[[VRFW.Command.embed.VRFW.MenuObject]]
+name = "basicqol_cp_back"
+from = "cmn01_10_new_icon"
 
 [[VRFW.Command.embed.VRFW.MenuObject]]
 name = "basicqol_cp_list"
@@ -452,23 +476,24 @@ remove_block = [
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_01/team08_01.g4pkm" }, values = { 1 = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm" } },
     # The frame's own attach row (a tab) becomes the first list row's: [trace, node, layer, instance]
-    { parameter = "NullLayerName", match = { 1 = 0xC58C2211, 2 = 0x61605A5B, 3 = 0xB7B5EDE0, 4 = 0 }, values = { 1 = 0x0F0FFC4A, 2 = 0x070F650A, 3 = 0x006F0E5F } },
+    { parameter = "NullLayerName", match = { 1 = "list_empty_icon", 2 = "_atc_icon_empty01", 3 = "cmn01_40_list_base_empty", 4 = 0 }, values = { 1 = "basicqol_cp_row0", 2 = "_list00", 3 = "basicqol_cp_row" } },
 ]
 add = [
     { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team08/team08_01/team08_01.g4tx"], after = { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/basicqol_cp_list/basicqol_cp_list.g4pkm" } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7808CCDC, 0x9E0634B0, 0x006F0E5F, 1], after = { parameter = "NullLayerName", match = { 1 = 0x0F0FFC4A, 2 = 0x070F650A, 3 = 0x006F0E5F, 4 = 0 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE1019D66, 0xE9010426, 0x006F0E5F, 2], after = { parameter = "NullLayerName", match = { 1 = 0x7808CCDC, 2 = 0x9E0634B0, 3 = 0x006F0E5F, 4 = 1 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x9606ADF0, 0x77659185, 0x006F0E5F, 3], after = { parameter = "NullLayerName", match = { 1 = 0xE1019D66, 2 = 0xE9010426, 3 = 0x006F0E5F, 4 = 2 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x08623853, 0x0062A113, 0x006F0E5F, 4], after = { parameter = "NullLayerName", match = { 1 = 0x9606ADF0, 2 = 0x77659185, 3 = 0x006F0E5F, 4 = 3 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7F6508C5, 0x996BF0A9, 0x006F0E5F, 5], after = { parameter = "NullLayerName", match = { 1 = 0x08623853, 2 = 0x0062A113, 3 = 0x006F0E5F, 4 = 4 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xE66C597F, 0xEE6CC03F, 0x006F0E5F, 6], after = { parameter = "NullLayerName", match = { 1 = 0x7F6508C5, 2 = 0x996BF0A9, 3 = 0x006F0E5F, 4 = 5 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x916B69E9, 0x7ED3DDAE, 0x006F0E5F, 7], after = { parameter = "NullLayerName", match = { 1 = 0xE66C597F, 2 = 0xEE6CC03F, 3 = 0x006F0E5F, 4 = 6 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x01D47478, 0x09D4ED38, 0x006F0E5F, 8], after = { parameter = "NullLayerName", match = { 1 = 0x916B69E9, 2 = 0x7ED3DDAE, 3 = 0x006F0E5F, 4 = 7 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row1", "_list01", "basicqol_cp_row", 1], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row0", 2 = "_list00", 3 = "basicqol_cp_row", 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row2", "_list02", "basicqol_cp_row", 2], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row1", 2 = "_list01", 3 = "basicqol_cp_row", 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row3", "_list03", "basicqol_cp_row", 3], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row2", 2 = "_list02", 3 = "basicqol_cp_row", 4 = 2 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row4", "_list04", "basicqol_cp_row", 4], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row3", 2 = "_list03", 3 = "basicqol_cp_row", 4 = 3 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row5", "_list05", "basicqol_cp_row", 5], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row4", 2 = "_list04", 3 = "basicqol_cp_row", 4 = 4 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row6", "_list06", "basicqol_cp_row", 6], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row5", 2 = "_list05", 3 = "basicqol_cp_row", 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row7", "_list07", "basicqol_cp_row", 7], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row6", 2 = "_list06", 3 = "basicqol_cp_row", 4 = 6 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row8", "_list08", "basicqol_cp_row", 8], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row7", 2 = "_list07", 3 = "basicqol_cp_row", 4 = 7 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row9", "_list09", "basicqol_cp_row", 9], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row8", 2 = "_list08", 3 = "basicqol_cp_row", 4 = 8 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_cp_row10", "_list10", "basicqol_cp_row", 10], after = { parameter = "NullLayerName", match = { 1 = "basicqol_cp_row9", 2 = "_list09", 3 = "basicqol_cp_row", 4 = 9 } } },
 ]
 
 [[VRFW.Command.embed]]
 type = "VRFW.Menu"
-schema = 2
 # Combo partner picker (graft basicqol_combo_partners), declared over the player's own game files. The picker's list is
 # the passive editor's backdrop (Features/PassiveEditor/passive_editor.toml) and the picker's own frame and rows (its VRFW.Menu embedded in this file); its layers keep the objects' names because
 # the frame attaches its rows to the layer basicqol_cp_row. VictoryRoadDeluxe's skill board adds the same layers and
@@ -516,11 +541,16 @@ add_layer = { name = "basicqol_passive_list_back", object = "basicqol_passive_li
 
 [[VRFW.Command.embed.VRFW.MenuPatch]]
 menu = "ability_learning_board_menu"
-add_layer = { name = "basicqol_cp_list", object = "basicqol_cp_list", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_passive_list_back", groups = [{ group = "ability_learning_board_menu", after = "basicqol_passive_list_back" }] }
+add_layer = { name = "basicqol_cp_back", object = "basicqol_cp_back", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_passive_list_back", groups = [{ group = "ability_learning_board_menu", after = "basicqol_passive_list_back" }] }
+resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"]
 
 [[VRFW.Command.embed.VRFW.MenuPatch]]
 menu = "ability_learning_board_menu"
-add_layer = { name = "basicqol_cp_row", object = "basicqol_cp_row", count = 9, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_cp_list", groups = [{ group = "ability_learning_board_menu", after = "basicqol_cp_list" }] }
+add_layer = { name = "basicqol_cp_list", object = "basicqol_cp_list", count = 1, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_cp_back", groups = [{ group = "ability_learning_board_menu", after = "basicqol_cp_back" }] }
+
+[[VRFW.Command.embed.VRFW.MenuPatch]]
+menu = "ability_learning_board_menu"
+add_layer = { name = "basicqol_cp_row", object = "basicqol_cp_row", count = 11, align = ["left", "middle"], scale = 0.20000000298023224, after = "basicqol_cp_list", groups = [{ group = "ability_learning_board_menu", after = "basicqol_cp_list" }] }
 
 [[VRFW.Command.embed.VRFW.MenuPatch]]
 menu = "ability_learning_board_menu"
@@ -548,7 +578,6 @@ resources = [
 
 [[VRFW.Command.embed]]
 type = "VRFW.Share.MemberInfo"
-schema = 1
 # Each member of an exported team file and the player of a player file carry the partners chosen for his combo moves (Features/ComboPartners/Scripts/combo_partners.lua,
 # BasicQOL.ComboPartners): a partner who is a member of the file is named by his place, any other by his character and
 # get order. Information only: an import never writes them (the importer's cards keep their own partners).

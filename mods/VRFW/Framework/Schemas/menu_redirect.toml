@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the menu redirect: a menu any script opens is opened as another menu (docs/framework/menu-redirect.md).
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 id = "VRFW.Menu.Redirect"
 version = 1
-label = "Menu redirects"
-label_es = "Redirecciones de menú"
-doc = "Every script that opens the `from` menu opens the `to` menu instead; with `root`, the game's own root reservations of `from` too."
-doc_es = "Todo script que abre el menú `from` abre el menú `to` en su lugar."
+label = {
+  en = "Menu redirects",
+  es = "Redirecciones de menú",
+}
+doc = {
+  en = "Every script that opens the `from` menu opens the `to` menu instead; with `root`, the game's own root reservations of `from` too.",
+  es = "Todo script que abre el menú `from` abre el menú `to` en su lugar.",
+}
 
 [add.entry.MenuRedirect]
 doc = "every script that opens the `from` menu opens the `to` menu instead; the open and closing checks of `from` answer for `to`"
@@ -24,4 +27,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

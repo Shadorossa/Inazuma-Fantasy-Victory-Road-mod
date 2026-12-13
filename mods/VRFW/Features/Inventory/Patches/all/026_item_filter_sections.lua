@@ -185,8 +185,7 @@ if VRFW.item_filter_sections == nil and VRFW.host ~= nil then
 
   -- The window script's own locals (the host patch of item_filter_menu), or nil.
   local function window_locals()
-    local host = VRFW.host.hosts and VRFW.host.hosts[IFS.WINDOW]
-    return host and host.L or nil
+    return VRFW.host.locals(IFS.WINDOW)
   end
 
   -- Every added tab without a ticked row gets its «all» param, as the game's tabs have by default.

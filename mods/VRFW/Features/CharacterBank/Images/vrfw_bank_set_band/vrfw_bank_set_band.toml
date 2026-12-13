@@ -1,0 +1,31 @@
+type = "VRFW.Game.SpriteRedirect"
+# The band behind «BASE» on a player's own card of his set grid (Menus/bank_set_labels.toml, layer vrfw_bank_set_label):
+# 083_bank_set_grid.lua asks the plate's retail atlas for it by name, served from VRFW's own atlas.
+
+[[add]]
+id = "bank_set_band"
+atlas = "#/menu/102_team/team11/team11_05/team11_05.g4tx"
+own_atlas = "#/menu/102_team/vrfw_own/vrfw_bank_set_band.g4tx"
+sprites = ["vrfw_bank_set_band"]
+
+# A dark see-through rounded band, twice the size the label quad draws it (124 x 30).
+[[add.embed]]
+type = "VRFW.Image"
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/102_team/vrfw_own/vrfw_bank_set_band.g4tx"
+id = "vrfw_bank_set_band"
+size = [248, 60]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/102_team/vrfw_own/vrfw_bank_set_band.g4tx"
+id = "vrfw_bank_set_band"
+texture = "vrfw_bank_set_band"
+x = 0
+y = 0
+recipe = "vrfw_bank_set_band"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "vrfw_bank_set_band"
+canvas = [248, 60]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [10, 12, 20] }, { op = "round_corners", radius = 8 }, { op = "alpha_scale", mul = 165, div = 255 }]

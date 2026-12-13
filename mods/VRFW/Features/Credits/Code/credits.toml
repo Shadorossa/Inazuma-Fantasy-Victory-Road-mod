@@ -1,0 +1,8 @@
+type = "VRFW.Game.Code"
+
+# Credits screen: the cards and the layout vrfw_credits_menu draws (Features/Credits/Scripts/credits.lua;
+# docs/framework/credits-screen.md).
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CREDITS_MENU"  # () -> { layout = [config.credits_menu], cards = { { name, description, section, section_place, section_count, pfp_atlas, pfp_sprite } } } in screen order
+handler = "VRFW.credits.menu"

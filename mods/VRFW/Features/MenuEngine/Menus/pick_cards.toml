@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "vrfw_pc_plate"
@@ -41,7 +40,7 @@ layer = [
 commands = [
     { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
-    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = 0x51B9FFB9, flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "vrfw_pc_left", flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = 0x4535494E, flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = 0xB1F7A661, flag = 1 },
     { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = 0x372188EA, flag = 1 },

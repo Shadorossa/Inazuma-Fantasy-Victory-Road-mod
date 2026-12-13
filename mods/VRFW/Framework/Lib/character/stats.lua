@@ -1,18 +1,19 @@
 -- The own stats of the cards and the stat curve (docs/framework/character-stats.md). Call: at load or in a handler.
---- Library: the own stats of the cards (the `stats` of a VRFW.Character) at any level, by the [[add]] of VRFW.Character.StatCurve.
+--- Library: the own stats of the cards (the `stats` of a VRFW.Character) at any level, by the `[stats]` of VRFW.Progression.
 local M = {}
 
-local D = VRFW.declarations
 local round = VRFW.value.round
 local _, warn = VRFW.logger("chara_stats")
 
-local CURVE_TYPE = "VRFW.Character.StatCurve"
+local PROGRESSION_TYPE = "VRFW.Progression"
+-- the growth types in the order of a card's growth_type value (0 slow, 1 normal, 2 fast)
+local GROWTH_ORDER = { "slow", "normal", "fast" }
 
 --- The engine order of the stats: the index of each stat name (the chara_param column of a stat is `stat_<name>`).
 M.INDEX = { kick = 0, control = 1, technique = 2, pressure = 3, physical = 4, intelligence = 5, agility = 6, speed = 7, luck = 8 }
 
 --- The native tables the framework's chara_stats script publishes the own stats in (Features/Stats/Code/chara_stats.toml):
---- card (card: growth, multiplier, agility_rank), value (card, stat index: reference-level value), factor (level: one
+--- card (card: growth, agility_rank), value (card, stat index: reference-level value), factor (level: one
 --- field per growth type), plain (level), curve (1: top, highest, run_speed_band, plain and the growth fields at the top).
 M.TABLES = {
   card = "VRFW.CharaStats.Card", value = "VRFW.CharaStats.Value", factor = "VRFW.CharaStats.Factor",
@@ -26,7 +27,7 @@ local LUCK_SOURCES = M.INDEX.agility
 
 local CURVE = nil   -- the curve in effect, false when no mod declares one
 local CARDS = nil   -- [card id] = the card's own stats, read once
-local GROUPS = nil  -- the cards with own stats by growth type and multiplier: { growth, multiplier, order }, where order
+local GROUPS = nil  -- the cards with own stats by growth type: { growth, order }, where order
                     -- holds each card as one number (reference total * TOTAL_SHIFT + card id), ascending
 local TOTAL_MAX = {} -- [level] = the highest stat total of any card
 
@@ -49,61 +50,47 @@ local function clamp(v, lo, hi)
   return v
 end
 
--- the growth type values in the order the schema lists the growth names (the order is the growth_type value)
-local function growth_values(schema)
-  local spec = schema.entry[schema.main] or {}
-  local names = spec.growth and spec.growth.fields and spec.growth.fields.type and spec.growth.fields.type.values or {}
-  local out = {}
-  for i, name in ipairs(names) do out[name] = i - 1 end
-  return out
-end
-
--- the curve of one declaration: nil and why when it does not name every growth type once
-local function curve_of(schema, v)
-  local values = growth_values(schema)
+-- the curve of the `[stats]` and `[level]` of a progression file: nil and why when it can not be used
+local function curve_of(data)
+  local stats, level = data.stats, data.level or {}
   local growth = {}
-  for _, g in ipairs(v.growth) do
-    local value = values[g.type]
-    if value == nil or g.exponent == nil or g.reference_factor == nil then return nil, "a growth record needs type, exponent and reference_factor" end
-    if growth[value] then return nil, "growth type " .. g.type .. " is declared twice" end
-    growth[value] = { name = g.type, exponent = g.exponent, factor = g.reference_factor }
-  end
-  for name, value in pairs(values) do
-    if not growth[value] then return nil, "growth type " .. name .. " is missing" end
-  end
-  local multipliers = {}
-  for _, r in ipairs(v.rarity_multipliers or {}) do
-    if r.rarity ~= nil and r.multiplier ~= nil then multipliers[r.rarity] = r.multiplier end
+  for value, name in ipairs(GROWTH_ORDER) do
+    local g = stats.growth and stats.growth[name]
+    if type(g) ~= "table" or g.exponent == nil or g.factor == nil then return nil, "growth." .. name .. " needs exponent and factor" end
+    growth[value - 1] = { name = name, exponent = g.exponent, factor = g.factor }
   end
   local retail = state_number("VRFW.level.retail")
   if not retail then return nil, "the game's level cap (state VRFW.level.retail) is not known" end
+  local highest = state_number("VRFW.limits.stat_max")
+  if not highest then return nil, "the highest stat value (state VRFW.limits.stat_max) is not known" end
+  local reference = tonumber(level.max)
+  if not reference or reference <= retail then return nil, "[level] max must be above the game's level cap " .. retail end
   local cap = state_number("VRFW.level.raised") == 1 and state_number("VRFW.level.max") or retail
-  if v.reference_level <= retail then return nil, "reference_level must be above the game's level cap " .. retail end
-  local scale = cap > retail and ((cap - retail) / (v.reference_level - retail)) ^ v.cap_scale or 1
+  local scale = cap > retail and ((cap - retail) / (reference - retail)) ^ stats.cap_scale or 1
+  local plain, run_speed = stats.plain_card or {}, stats.run_speed or {}
   return {
-    key = v.name, retail = retail, cap = cap, reference = v.reference_level, top = math.max(cap, v.reference_level),
-    highest = v.highest_value, start_ratio = v.start_ratio, growth = growth,
-    past_cap_exponent = v.past_cap_exponent, scale = scale, plain_gain = v.plain_card_gain, plain_shape = v.plain_card_shape,
-    multipliers = multipliers, run_speed_band = v.run_speed_band, run_speed_npc = v.run_speed_npc,
+    retail = retail, cap = cap, reference = reference, top = math.max(cap, reference),
+    highest = highest, start_ratio = stats.start_ratio, growth = growth,
+    past_cap_exponent = stats.past_cap_exponent, scale = scale, plain_gain = plain.gain, plain_shape = plain.shape,
+    run_speed_band = run_speed.band or 0, run_speed_npc = run_speed.npc ~= false,
   }
 end
 
--- the last declaration of the active mods (a warning names the ones it replaces)
+-- the `[stats]` of the last progression file of the active mods (a warning names the ones it replaces)
 local function load_curve()
-  local schema, why = D.schema(CURVE_TYPE)
-  if not schema then
-    warn(why .. ": no own stats")
-    return false
+  local files = {}
+  for _, d in ipairs(VRFW.files.declarations(PROGRESSION_TYPE)) do
+    if type(d.data) == "table" and type(d.data.stats) == "table" then files[#files + 1] = d end
   end
-  local decls = D.load(schema, warn)
-  local last = decls[#decls]
+  local last = files[#files]
   if not last then return false end
-  for i = 1, #decls - 1 do
-    warn(string.format("%s: replaced by %s (one stat curve is used)", decls[i].where, last.where))
+  local where = function(d) return d.mod .. "/" .. d.file end
+  for i = 1, #files - 1 do
+    warn(string.format("%s: [stats] replaced by %s (one stat curve is used)", where(files[i]), where(last)))
   end
-  local c, err = curve_of(schema, last.v)
+  local c, err = curve_of(last.data)
   if not c then
-    warn(last.where .. ": " .. err .. ": no own stats")
+    warn(where(last) .. ": " .. err .. ": no own stats")
     return false
   end
   return c
@@ -124,7 +111,7 @@ function M.derived_luck(values)
 end
 
 -- the own stats of every card whose row holds the stats layout, and their order by total within each group of one
--- growth type and multiplier (cards of one group scale by the same factor at a level): { cards, groups }. An unreadable
+-- growth type (cards of one group scale by the same factor at a level): { cards, groups }. An unreadable
 -- character index is an error, so VRFW.derived never keeps an empty table for the other scripts.
 local function load_cards()
   local c = M.curve_data()
@@ -152,16 +139,14 @@ local function load_cards()
       for i, v in pairs(values) do
         if i ~= M.INDEX.speed then total = total + v end
       end
-      local multiplier = c.multipliers[card.rarity] or 1
       cards[key] = {
         id = card.id, growth = growth, position = card.position, rarity = card.rarity, build = cols.build_type,
-        values = values, freedom = clamp(tonumber(cols.stat_freedom) or 0, 0, c.highest), multiplier = multiplier,
+        values = values, freedom = clamp(tonumber(cols.stat_freedom) or 0, 0, c.highest),
       }
-      local group_key = growth .. "/" .. multiplier
-      local group = group_of[group_key]
+      local group = group_of[growth]
       if not group then
-        group = { growth = growth, multiplier = multiplier, order = {} }
-        group_of[group_key] = group
+        group = { growth = growth, order = {} }
+        group_of[growth] = group
         groups[#groups + 1] = group
       end
       group.order[#group.order + 1] = total * TOTAL_SHIFT + key
@@ -177,7 +162,7 @@ end
 -- fails (the index not readable, e.g. the script's memory used up) is said once and leaves this script without own stats
 local function read_cards()
   local c = M.curve_data()
-  local ok, built = pcall(VRFW.derived, DERIVED_NAME, { curve = c and c.key or false }, load_cards)
+  local ok, built = pcall(VRFW.derived, DERIVED_NAME, { curve = c ~= nil }, load_cards)
   if not ok or type(built) ~= "table" then
     warn("own stats not readable in this script, every card keeps the game's stats: " .. tostring(built))
     built = {}
@@ -250,19 +235,19 @@ function M.has(card)
   return own(card) ~= nil
 end
 
---- The own stats of card `card`: { growth, position, rarity, build, multiplier, freedom, values = { [index] = value } }, or nil.
+--- The own stats of card `card`: { growth, position, rarity, build, freedom, values = { [index] = value } }, or nil.
 function M.card(card)
   local p = own(card)
   if not p then return nil end
   local values = {}
   for i, v in pairs(p.values) do values[i] = v end
-  return { growth = p.growth, position = p.position, rarity = p.rarity, build = p.build, multiplier = p.multiplier, freedom = p.freedom, values = values }
+  return { growth = p.growth, position = p.position, rarity = p.rarity, build = p.build, freedom = p.freedom, values = values }
 end
 
 -- a reference-level value of a card at `level`
 local function value_at(p, value, level)
   local c = CURVE
-  return clamp(round(value * M.level_factor(level, p.growth) * p.multiplier), 0, c.highest)
+  return clamp(round(value * M.level_factor(level, p.growth)), 0, c.highest)
 end
 
 --- Stat `index` (M.INDEX) of card `card` at `level`, or nil for a card without own stats.
@@ -288,7 +273,7 @@ function M.published_at(card, index, level)
   local key = VRFW.ids.unsigned(id)
   local value = published(M.TABLES.value, { key, i })
   local p = type(value) == "number" and published(M.TABLES.card, key) or nil
-  if type(p) ~= "table" or p.growth == nil or p.multiplier == nil then return nil end
+  if type(p) ~= "table" or p.growth == nil then return nil end
   return value_at(p, value, l)
 end
 
@@ -311,7 +296,7 @@ local function total_at(p, l)
 end
 
 --- The highest total of the stats (speed left out: the game has no such stat) of any card with own stats at `level`.
---- Each group of one growth type and multiplier is visited from its highest reference total down: a card's total at
+--- Each group of one growth type is visited from its highest reference total down: a card's total at
 --- `level` is at most its reference total times its group's factor of the level plus the rounding of each stat, so the
 --- walk of a group stops at the first card that can not beat the best one (exact, a few cards per group and level
 --- instead of every card). One bound for every group (the largest factor) walked most cards at a low level, where a
@@ -325,7 +310,7 @@ function M.total_max(level)
   local best = 0
   for _, group in ipairs(GROUPS) do
     -- the group's own factor: the bound of one card is its reference total times it, plus the rounding of each stat
-    local scale = M.level_factor(l, group.growth) * group.multiplier
+    local scale = M.level_factor(l, group.growth)
     local order = group.order
     for n = #order, 1, -1 do
       local key = order[n] % TOTAL_SHIFT
@@ -338,7 +323,7 @@ function M.total_max(level)
   return best
 end
 
---- Internal: Every card with own stats: [card id] = { growth, position, rarity, multiplier, values, ... } (read only).
+--- Internal: Every card with own stats: [card id] = { growth, position, rarity, values, ... } (read only).
 function M.cards()
   return cards()
 end

@@ -1,3 +1,6 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save"]
+-- BasicQOL's scripts of the team templates (docs/mods/basicqol.md).
+-- Templates of the team dock and the team files; staging re-encodes the template file (up to 999 templates of ~3 KB).
 -- Team templates: one list 1..count per save slot; the game's 11 docks hold 11 of them, the others are stored with the
 -- slot (team_templates.json, staged with the game's save; made once from the team_templates.bin of 0.3.x / 0.4.x). A
 -- stored member place keeps its card id, so a fold of cards follows it (Features/TeamTemplates/card_stores.toml). The menus
@@ -17,15 +20,9 @@ local int = VRFW.value.integer
 local BLOB, BEST = "team_templates.json", "team_templates.best.json"
 -- The team set a one-match rival replaced and the card ids of its members, kept until the set is put back.
 local RIVAL_DOC = "team_templates.rival.json"
--- The older files the documents above are made from, once (the framework reads them: VRFW.save.older_store, formats as
--- in Features/TeamTemplates/card_stores.toml `older`): the older file is kept (<stem>.v1.<ext> beside it) and then set aside,
--- never deleted. A fold of cards that runs first makes the document itself.
-local OLDER = {
-  [BLOB] = { file = "team_templates.bin", format = "team_templates_v1" },
-  [BEST] = { file = "team_templates.best.bin", format = "team_templates_v1" },
-  [RIVAL_DOC] = { file = "team_templates.rival", format = "team_templates_rival_v1" },
-}
-local OLDER_VERSION = 1
+-- The Lua save migration of the older template files (the documents above, made once from them).
+local Older = require "lib/older_templates"
+local OLDER = { [BLOB] = Older.TEMPLATES, [BEST] = Older.BEST, [RIVAL_DOC] = Older.RIVAL }
 local RIVAL_SET = S.LAST_DOCK + 1
 -- The states this script answers, and the framework party service's count of every Party.Load.
 local STATE_COUNT, STATE_ACTIVE, STATE_LOADS = "BasicQOL.team_templates.count", "BasicQOL.team_templates.active",
@@ -103,10 +100,12 @@ local function party_ptr()
   return game_global("BasicQOL.TemplateParty")
 end
 
+-- The active save slot. A failed read is an error with its reason: before 2026-12-11 it answered slot 1 (the online
+-- slot), so a template command could act on the wrong slot without a word.
 local function active_slot()
-  local ok, s = pcall(VRFW.slots.active)
-  if ok and type(s) == "number" then return s end
-  return 1
+  local s = VRFW.slots.active()
+  if type(s) ~= "number" then error("team_templates: VRFW.slots.active answered " .. tostring(s)) end
+  return s
 end
 
 -- True in a blocked mode, false outside them, nil while no mode answers.
@@ -397,32 +396,9 @@ local function poll()
   end
 end
 
--- Makes document `name` of `slot` once from its older file. Answers the document text; nil when there is no older
--- file; nil, why and true when the older file is damaged; nil and why when the document could not be made from it (the
--- older file then stays where it is).
+-- Makes document `name` of `slot` once from its older file (lib/older_templates.lua).
 local function from_older(name, slot)
-  local old, format = OLDER[name].file, OLDER[name].format
-  local bytes, why = VRFW.save.doc.read_text(old, slot)
-  if bytes == nil then
-    if why then return nil, "the older " .. old .. " cannot be read (" .. tostring(why) .. ")" end
-    return nil
-  end
-  -- a member place becomes its card id against the cards of this load only
-  if not VRFW.save.card_keys.ready() then return nil, "the older " .. old .. " waits for the slot's cards" end
-  local ok, text, bad = pcall(VRFW.save.older_store, format, bytes, older_card)
-  if not ok then return nil, "the older " .. old .. " was not read: " .. tostring(text) end
-  if not text then return nil, "the older " .. old .. " is unusable: " .. tostring(bad), true end
-  local written, where = VRFW.save.doc.write_text(name, text, slot)
-  if not written then return nil, name .. " not written: " .. tostring(where) end
-  local kept, copy = VRFW.save.doc.keep_old(old, OLDER_VERSION, slot)
-  if not kept then
-    warn("slot " .. slot .. ": no copy of the older " .. old .. " kept (" .. tostring(copy) .. "): it stays where it is")
-  else
-    local aside, at = VRFW.save.doc.set_aside(old, slot)
-    if not aside then warn("slot " .. slot .. ": the older " .. old .. " stays where it is: " .. tostring(at)) end
-  end
-  info(string.format("slot %d: %s made from the older %s (the older file kept)", slot, name, old))
-  return text
+  return Older.convert(name, OLDER[name], slot, older_card, info, warn)
 end
 
 -- The text of document `name` of `slot` (nil when none; nil and why when unreadable), made once from its older file
@@ -609,8 +585,14 @@ local function resolve(slot, party)
   return SS.state
 end
 
+-- Publishes state `k` = `v` for the menus (VRFW.state); a refusal is logged with its reason, never swallowed.
+local function state_set(k, v)
+  local ok, e = pcall(VRFW.state.set, k, v)
+  if not ok then warn("state " .. tostring(k) .. " = " .. tostring(v) .. " not published: " .. tostring(e)) end
+end
+
 local function publish()
-  local function set(k, v) pcall(VRFW.state.set, k, v) end
+  local set = state_set
   if not party_ptr() then
     set(STATE_COUNT, 0)
     set(STATE_ACTIVE, 0)
@@ -631,7 +613,7 @@ local function rival_kept(slot)
   local text, why, damaged = read_doc(RIVAL_DOC, slot)
   if damaged then
     -- an empty or cut older record never held a set to put back: set aside (kept), never deleted
-    local aside, where = VRFW.save.doc.set_aside(OLDER[RIVAL_DOC].file, slot)
+    local aside, where = Older.set_aside(OLDER[RIVAL_DOC], slot)
     warn("slot " .. slot .. ": " .. tostring(why) .. ": no rival set to put back (" .. (aside and "set aside" or tostring(where)) .. ")")
     return nil
   end
@@ -1318,8 +1300,8 @@ for _, trigger in ipairs({ "mode:enter", "mode:leave" }) do
   end)
 end
 
-pcall(VRFW.state.set, STATE_COUNT, COUNT)
-pcall(VRFW.state.set, STATE_ACTIVE, 0)
+state_set(STATE_COUNT, COUNT)
+state_set(STATE_ACTIVE, 0)
 info(string.format("%d templates (docks = team sets %d..%d), blocked modes {%s}", COUNT, S.FIRST_DOCK, S.LAST_DOCK, table.concat(BLOCKED_MODES, ", ")))
 
 -- The team file commands run in this script: they read and write the docks through the functions above.

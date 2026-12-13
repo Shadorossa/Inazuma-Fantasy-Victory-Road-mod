@@ -1,3 +1,6 @@
+-- vrfw: memory_kb = 65536
+-- BasicQOL's scripts of the technique preview (docs/mods/basicqol.md).
+-- Technique preview: reads skill, chara_base and chara_model / chara_body at load; a query reads the active squad.
 
 BasicQOL = BasicQOL or {}
 BasicQOL.TechPreview = BasicQOL.TechPreview or {}
@@ -14,7 +17,7 @@ local u32, hex = Id.unsigned, Id.hex_text
 local cfg = VRFW.config("tech_preview")
 local REQUIRED = { "lineup", "positions", "opponent_positions", "prefer_learners", "need_any_menu", "off_with_menus", "hide_menus", "bar_menus",
   "bar_layers", "list_layers", "carrier_menu", "carrier_layer", "backdrop", "fade_s", "bgm_fade_s",
-  "cast_layer", "model_wait_frames", "max_seconds", "back_skips" }
+  "cast_layer", "model_wait_seconds", "max_seconds", "back_skips" }
 do
   local missing = {}
   for _, k in ipairs(REQUIRED) do
@@ -286,7 +289,7 @@ function TP.Config()
     cast_layer = VRFW.crc32(cfg.cast_layer),
     backdrop = cfg.backdrop ~= "" and VRFW.crc32(cfg.backdrop) or 0,
     fade_s = cfg.fade_s, bgm_fade_s = cfg.bgm_fade_s,
-    model_wait = cfg.model_wait_frames, max_frames = math.floor(cfg.max_seconds * 60),
+    model_wait_s = cfg.model_wait_seconds, max_s = cfg.max_seconds,
     back_skips = cfg.back_skips and 1 or 0,
   }
 end

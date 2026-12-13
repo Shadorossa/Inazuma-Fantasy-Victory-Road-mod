@@ -1601,9 +1601,7 @@ end
 
 function OnSetupLayer(a1, a2)
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961, 253801632, 3969848060, 1144161661, 3293713115, 253801632, 1152304044, 305955024, 3007971317)
-    SwapSoccerTopCommonHeaderMenuModeIconTexture(758233070 --[[mode_base07]])
-    UpdateHeader(3586861540)
+    VRFW.top_header.setup(a1, "mode_base07", VRFW.top_header.SAVE_SCREEN_TITLE)
     funcLuaMenuCommand(C.TEXT, a1, 1220590795 --[[_text_sub_title02]], TXT.HEADER)
   elseif a1 == L_ROW then
     if a2 >= RING then

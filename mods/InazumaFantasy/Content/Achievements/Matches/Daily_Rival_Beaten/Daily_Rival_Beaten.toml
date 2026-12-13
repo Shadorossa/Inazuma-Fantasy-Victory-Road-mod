@@ -1,0 +1,32 @@
+type = "VRFW.Achievement"
+# The Daily Legendary Rival of the free matches beaten once: counted on the signal the daily rival sends at the first win
+# of each day (the row's game won at its class; Features/DailyRival/daily_rival.toml `signal`).
+# Reward: the grade's (A) and the player card Fubuki Himekawa (Content/Characters/Series/IEYokaiWatch/c90710000_Fubuki_Himekawa, card c90710000_card) at level 1.
+
+order = 20
+title = {
+  en = "Rival of the Day",
+  es = "Rival del día",
+  fr = "Rival du jour",
+  de = "Rivale des Tages",
+  it = "Rivale del giorno",
+  pt = "Rival do dia",
+  ja = "今日のライバル",
+  zh_hans = "今日对手",
+  zh_hant = "今日對手",
+}
+description = {
+  en = "Beat the Daily Legendary Rival of the Inazuma Fantasy free matches.",
+  es = "Vence al Rival legendario del día de los partidos libres de Inazuma Fantasy.",
+  fr = "Bats le Rival légendaire du jour des matchs libres d'Inazuma Fantasy.",
+  de = "Besiege den legendären Tagesrivalen der freien Spiele von Inazuma Fantasy.",
+  it = "Sconfiggi il Rivale leggendario del giorno delle partite libere di Inazuma Fantasy.",
+  pt = "Vença o Rival lendário do dia dos jogos livres de Inazuma Fantasy.",
+  ja = "イナズマファンタジーのフリーマッチで「今日の伝説のライバル」に勝利する。",
+  zh_hans = "在闪电幻想的自由比赛中击败今日传说对手。",
+  zh_hant = "在閃電幻想的自由比賽中擊敗今日傳說對手。",
+}
+figure = "VictoryRoadDeluxe.Figure.Fubuki_Himekawa_Exchange_Student"
+grade = "VictoryRoadDeluxe.A"
+on = "InazumaFantasy.Event.Daily_Rival_Beaten"
+reward_cards = { c90710000_card = 1 }

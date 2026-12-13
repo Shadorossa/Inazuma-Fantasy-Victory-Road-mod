@@ -132,7 +132,7 @@ do
     if R.want and R.row:show(shown, VRFW.pager.dot_of_page(R.index, R.count, shown), R.ROW_X, R.ROW_Y) then
       R.want = false
     end
-    local l2, r2 = BasicQOL.menu_key.held(R.CMD_L2), BasicQOL.menu_key.held(R.CMD_R2)
+    local l2, r2 = VRFW.input_news.down(R.CMD_L2), VRFW.input_news.down(R.CMD_R2)
     if R.held then
       R.held = l2 or r2
     elseif l2 then
@@ -281,7 +281,7 @@ do
     return nxt(layer, idx, ...)
   end)
 
-  -- frame-calls: while the template rows are on, L2 / R2 (BasicQOL.menu_key) and the pointer (VRFW.pointer) are
+  -- frame-calls: while the template rows are on, L2 / R2 (VRFW.input_news) and the pointer (VRFW.pointer) are
   -- asked of the game only on input news; the page row is drawn only when wanted.
   wrap("Step", function(nxt, ...)
     local r = table.pack(nxt(...))

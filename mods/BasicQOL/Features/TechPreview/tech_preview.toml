@@ -1,6 +1,5 @@
 type = "VRFW.Game.Code"
 # Technique cut-in preview: the active squad read for the performers (logic scripts\tech_preview.lua).
-schema = 2
 
 # The party block [[g_gameRoot]+ROOT_PARTY]: the squads and the active one.
 [[VRFW.Global]]
@@ -24,7 +23,6 @@ needs = ["Party.LogicalToPhysical", "basicqol_party"]
 
 [[VRFW.Command.embed]]
 type = "VRFW.Menu.Input"
-schema = 1
 
 [[VRFW.Command.embed.VRFW.Menu.InputAction]]
 id = "BasicQOL.TechPreview.Play"
@@ -41,7 +39,6 @@ focus = "row"
 
 [[VRFW.Command.embed]]
 type = "VRFW.Menu"
-schema = 2
 
 # The key reaches «Habilidades» as an input row of the list's input layers (the layers of the retail FUNC4 rows, both
 # scripts of ability_list_menu): CMD_BASICQOL_TECH_PREVIEW -> CMD_FUNCTION BasicQOL.TechPreview.Play, taken in the
@@ -73,19 +70,20 @@ add_layer = { name = "basicqol_tp_cast", object = "rpg99_99_chara_model_only_vie
 [[VRFW.Command.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 [[VRFW.Command.embed.add]]
 id = "basicqol_tech_preview_action"
-text.en = "Preview special move"
-text.es = "Previsualizar supertécnica"
-text.fr = "Aperçu de la technique spéciale"
-text.de = "Spezialtechnik-Vorschau"
-text.it = "Anteprima tecnica speciale"
-text.pt = "Pré-visualizar técnica especial"
-text.ja = "必殺技をプレビュー"
-text.zh_hans = "预览必杀技"
-text.zh_hant = "預覽必殺技"
+text = {
+  en = "Preview special move",
+  es = "Previsualizar supertécnica",
+  fr = "Aperçu de la technique spéciale",
+  de = "Spezialtechnik-Vorschau",
+  it = "Anteprima tecnica speciale",
+  pt = "Pré-visualizar técnica especial",
+  ja = "必殺技をプレビュー",
+  zh_hans = "预览必杀技",
+  zh_hant = "預覽必殺技",
+}
 
 # the guide entry's glyph (its text id is the footer prompt's icon): the key tag of CMD_BASICQOL_TECH_PREVIEW.
 [[VRFW.Command.embed.add]]
@@ -95,12 +93,14 @@ text = "<CMD_BASICQOL_TECH_PREVIEW>"
 # the guide entry's label, right of the glyph, in the «Habilidades» button guide.
 [[VRFW.Command.embed.add]]
 id = "basicqol_tech_preview"
-text.en = "Preview"
-text.es = "Previsualizar"
-text.fr = "Aperçu"
-text.de = "Vorschau"
-text.it = "Anteprima"
-text.pt = "Pré-visualizar"
-text.ja = "プレビュー"
-text.zh_hans = "预览"
-text.zh_hant = "預覽"
+text = {
+  en = "Preview",
+  es = "Previsualizar",
+  fr = "Aperçu",
+  de = "Vorschau",
+  it = "Anteprima",
+  pt = "Pré-visualizar",
+  ja = "プレビュー",
+  zh_hans = "预览",
+  zh_hant = "預覽",
+}

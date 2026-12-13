@@ -6,7 +6,7 @@ if VRFW.flag_watch == nil then
     SET_FLAG = VRFW.commands.SET_GLOBAL_BIT_FLAG,  -- CMND_SET_GLOBAL_BIT_FLAG (flag, on): sets the flag.
     GET_FLAG = VRFW.commands.GET_GLOBAL_BIT_FLAG,  -- CMND_GET_GLOBAL_BIT_FLAG (flag): answers whether the flag is on.
     OWNER = "VRFW.flag_watch",                     -- The owner of the first-frame task and of the day handler.
-    GAME_FEED = "VRFW.feed:VRFW.game_loaded",      -- The games put in memory (Rust menu_feed GAME_LOADED): a count.
+    GAME_FEED = "VRFW.game_loaded",                -- The games put in memory (Rust menu_feed GAME_LOADED): a count.
   }
   --- Advanced: Namespace: the watched global bit flags of this menu VM.
   VRFW.flag_watch = W
@@ -54,15 +54,9 @@ if VRFW.flag_watch == nil then
   end
 
   local function start()
-    local owner = "VRFW.flag_watch@" .. tostring(VRFW.host.script()) .. "@" .. (tostring(W):gsub("^table: ", ""))
-    local events = VRFW.menu_event
-    local ok, why = false, "no menu events in this script"
-    if events ~= nil then
-      ok, why = events.on(W.GAME_FEED, 0, owner, synced)
-    end
-    if not ok and (events == nil or why ~= events.LATER) then
+    if not VRFW.menu_event.listen(W.GAME_FEED, W.OWNER, synced) then
       synced()
-      log("error", "the flags follow no game load in this script: " .. tostring(why))
+      log("error", "the flags follow no game load in this script")
     end
     local heard, deaf = VRFW.daily.on("day", synced, W.OWNER, false)
     if not heard then

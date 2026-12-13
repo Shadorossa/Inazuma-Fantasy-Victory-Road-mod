@@ -14,6 +14,7 @@ description = "BasicQOL: X «Compañeros» combo partner picker on the ability b
 stem = "ability_learning_board_menu"
 source = "basicqol_cp_board.lua"
 include = { "@CORE@" = "basicqol_cp_core.lua" }
+tables = { "@PICKER@" = "picker_layout.toml" }
 
 # VictoryRoadDeluxe's skill board: its X action and the move detail's partner row (under the «IA activada» tag, layout
 # partner_row_layout.toml). The screen is a new script of
@@ -25,7 +26,7 @@ stem = "victoryroaddeluxe_skill_board_menu"
 source = "basicqol_cp_skill_board.lua"
 require = ["VictoryRoadDeluxe_skill_board_menu_screen"]
 include = { "@CORE@" = "basicqol_cp_core.lua" }
-tables = { "@PARTNER_ROW@" = "partner_row_layout.toml" }
+tables = { "@PARTNER_ROW@" = "partner_row_layout.toml", "@PICKER@" = "picker_layout.toml" }
 
 [[hooks]]
 stem = "general_window"

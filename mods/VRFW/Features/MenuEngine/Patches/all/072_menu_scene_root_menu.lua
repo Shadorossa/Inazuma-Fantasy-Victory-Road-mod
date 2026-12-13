@@ -1,13 +1,13 @@
--- lua_patch.scope: every (registers its host.on handlers at load, in every menu)
+-- lua_patch.scope: menus (registers its host.on handlers at load, in every menu)
 -- menu_scene (VRFW, docs/framework/menu-scene.md «A root menu over the kept map»): a root menu that the title opens as its
 -- top menu over a menu scene's map ([[VRFW.Menu.SceneRootMenu]]) takes the scene up once its layers exist:
 -- CMND_VRFW_MENU_SCENE_ROOT_MENU moves the camera to its shot and answers the layers it hides (its full-screen background: the map shows behind it, down to
 -- the bottom edge) and the field menus the scene closes (the field HUD); this service hides them (again when the menu
 -- opens one later, OnOpenLayer) and closes them. The scene's actors are kept by 072_menu_scene_actors.lua in the same menu.
--- A declared root menu the game opens itself with no scene up (the game's own way back to it after a match) leaves at
--- its OnInit, before its first frame, under a black cover: the game kept in memory resets straight into its scene once
--- the game's autosave is written, else the title loads it (VRFW.reset.scene_root, the way every framework way back into
--- it takes before the menu opens); the leaving menu's own Steps and input do nothing meanwhile.
+-- A declared root menu the game opens itself with no scene up (the game's own way back to it after a match: a root menu
+-- of the rpg MenuState) leaves at its OnInit, before its first frame, under a black cover: once the game's autosave of
+-- its open is written it hands over to the scene loader in the same rpg scene (VRFW.reset.scene_hand_over: no reset, no
+-- carry, no reload of the game); the leaving menu's own Steps and input do nothing meanwhile.
 do
   local R = {
     ROOT_MENU = VRFW.commands.VRFW_MENU_SCENE_ROOT_MENU,   -- CMND_VRFW_MENU_SCENE_ROOT_MENU (menu) -> { key, hide_layers, close_menus } | ""
@@ -114,7 +114,7 @@ do
     if not st.input_hooked then
       st.input_hooked = true
       for _, point in ipairs(R.LEAVE_INPUT) do
-        VRFW.host.on(HERE, point, { id = "VRFW.menu_scene.root_menu.held", phase = "around", fn = function(nxt, ...)
+        VRFW.host.on(HERE, point, { hosted_only = true, id = "VRFW.menu_scene.root_menu.held", phase = "around", fn = function(nxt, ...)
           if not st.screen_held then return nxt(...) end
         end })
       end
@@ -128,32 +128,36 @@ do
   function VRFW.menu_scene.root_menu_up()
     return st.scene ~= nil
   end
-  --- VRFW.menu_scene.on_state(owner, fn): runs fn() before the next frame entry of this menu after the menu scene's state (CMND_VRFW_MENU_SCENE_STATE: state and key) changed (also once at the first frame entry after it starts listening, when the state changed before in this session); `owner` is unique to this script. Answers false when the news cannot reach this script. Call only from OnInit, Step or another callback.
+  --- VRFW.menu_scene.on_state(owner, fn): runs fn() before the next frame entry of this menu after the menu scene's state (CMND_VRFW_MENU_SCENE_STATE: state and key) changed (also once at the first frame entry after it starts listening, when the state changed before in this session); `owner` names the listener within this script (VRFW.menu_event.listen). Answers false when the news cannot reach this script. Call only from OnInit, Step or another callback.
   function VRFW.menu_scene.on_state(owner, fn)
-    return VRFW.menu_event ~= nil and VRFW.menu_event.on("VRFW.feed:VRFW.menu_scene.state", 0, owner, function() fn() end)
+    return VRFW.menu_event.listen("VRFW.menu_scene.state", owner, function() fn() end)
   end
   --- VRFW.menu_scene.on_actors(owner, fn): runs fn() before the next frame entry of this menu after what CMND_VRFW_MENU_SCENE_ACTORS answers is made of changed besides the state (a scene's people list, its guests, the root menu's team photo); like on_state. Call only from OnInit, Step or another callback.
   function VRFW.menu_scene.on_actors(owner, fn)
-    return VRFW.menu_event ~= nil and VRFW.menu_event.on("VRFW.feed:VRFW.menu_scene.actors", 0, owner, function() fn() end)
+    return VRFW.menu_event.listen("VRFW.menu_scene.actors", owner, function() fn() end)
   end
 
-  -- The menu leaves for its scene (VRFW.reset.scene_root took the way): its own Step and input callbacks do nothing
-  -- from now until the reset ends it (no open, no fade-in, no press under the black); its Steps resume the way while
-  -- it waits for the game's save job. Hooked only on this open, so no other menu pays for it.
+  -- The menu leaves for its scene (VRFW.reset.scene_hand_over took the way): its own Step and input callbacks do
+  -- nothing from now until its close (no open, no fade-in, no press under the black); its Steps resume the way while it
+  -- waits for the game's save job and the fade. A refused hand-over gives the menu back its Steps and input.
+  -- Hooked only on this open, so no other menu pays for it.
   local function Leave(co)
     st.leaving, st.leave = true, co
-    VRFW.host.on(HERE, "Step", { id = "VRFW.menu_scene.root_menu.leave", phase = "around", fn = function(nxt, ...)
+    VRFW.host.on(HERE, "Step", { hosted_only = true, id = "VRFW.menu_scene.root_menu.leave", phase = "around", fn = function(nxt, ...)
       if not st.leaving then return nxt(...) end
       local way = st.leave
       if way == nil or coroutine.status(way) ~= "suspended" then return end
-      local ok, err = coroutine.resume(way)
+      local ok, took = coroutine.resume(way)
       if not ok then
         st.leave = nil
-        warn(HERE, "the way into its scene failed while it waited:", tostring(err))
+        warn(HERE, "the way into its scene failed while it waited:", tostring(took))
+      elseif coroutine.status(way) == "dead" and took ~= true then
+        st.leaving, st.leave = false, nil
+        log(HERE, "the hand-over into its scene was refused: the menu stays, with no scene under it")
       end
     end })
     for _, point in ipairs(R.LEAVE_INPUT) do
-      VRFW.host.on(HERE, point, { id = "VRFW.menu_scene.root_menu.leave", phase = "around", fn = function(nxt, ...)
+      VRFW.host.on(HERE, point, { hosted_only = true, id = "VRFW.menu_scene.root_menu.leave", phase = "around", fn = function(nxt, ...)
         if not st.leaving then return nxt(...) end
       end })
     end
@@ -163,15 +167,16 @@ do
   -- chunk itself only defines.
   if HERE ~= nil then
     VRFW.host_queue = type(VRFW.host_queue) == "table" and VRFW.host_queue or {}
-    table.insert(VRFW.host_queue, { "on", HERE, "OnInit", { id = "VRFW.menu_scene.root_menu.init", phase = "after", fn = function()
+    table.insert(VRFW.host_queue, { "on", HERE, "OnInit", { hosted_only = true, id = "VRFW.menu_scene.root_menu.init", phase = "after", fn = function()
       st.hosting = VRFW.host.command(R.HOSTS, HERE) == true
       st.scene, st.frames, st.hidden, st.reopened, st.closed, st.shown = nil, 0, {}, {}, {}, false
       st.room_in, st.room_frame, st.up_ms, st.screen_held = false, 0, nil, false
       st.leaving, st.leave = false, nil
       -- opened by the game with no scene up: into its scene before anything is drawn, the game's autosave (the menu's
-      -- own, started at this open) waited for under the black in the menu's Steps (VRFW.reset.scene_root, `wait`)
+      -- own, started at this open) waited for under the black in the menu's Steps, then handed over to the scene loader
+      -- in this rpg scene (VRFW.reset.scene_hand_over; the reset way reloaded the whole game: owner log 2026-12-09)
       if st.hosting and VRFW.host.command(R.STATE) == "idle" then
-        local co = coroutine.create(function() return VRFW.reset.scene_root(HERE, log, true) end)
+        local co = coroutine.create(function() return VRFW.reset.scene_hand_over(HERE, log) end)
         local ok, took = coroutine.resume(co)
         if not ok then
           warn(HERE, "the way into its scene failed:", tostring(took))
@@ -184,7 +189,7 @@ do
     -- A hidden layer the menu opens after the first frame (its group's own open, which shows the layer again: the
     -- «Game modes» hub's full-screen background covered the clubroom and its team photo, owner 2026-11-25) is hidden
     -- again as it opens, as the title's own scene does (title_menu_2 150_menu_scene.lua, OnOpenLayer).
-    table.insert(VRFW.host_queue, { "on", HERE, "OnOpenLayer", { id = "VRFW.menu_scene.root_menu.layers", phase = "after", fn = function(_, a1, a2)
+    table.insert(VRFW.host_queue, { "on", HERE, "OnOpenLayer", { hosted_only = true, id = "VRFW.menu_scene.root_menu.layers", phase = "after", fn = function(_, a1, a2)
       if st.scene == nil or not st.hidden[a1] then return end
       VRFW.host.menu_command(R.VISIBLE, a1, a2 or 0, false)
       if not st.reopened[a1] then
@@ -196,7 +201,7 @@ do
     -- would turn black again (the menu then stayed black after the cover's timeout).
     -- frame-calls: works only while st.hosting: the first CLOSE_FRAMES frames over a menu scene, then until the screen
     -- fade that RoomIn starts is over (at most CLOSE_FRAMES frames after it); then calls nothing
-    table.insert(VRFW.host_queue, { "on", HERE, "Step", { id = "VRFW.menu_scene.root_menu", phase = "before", fn = function()
+    table.insert(VRFW.host_queue, { "on", HERE, "Step", { hosted_only = true, id = "VRFW.menu_scene.root_menu", phase = "before", fn = function()
       if not st.hosting then return end
       st.frames = st.frames + 1
       if st.scene == nil then

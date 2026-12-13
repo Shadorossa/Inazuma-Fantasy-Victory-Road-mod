@@ -60,7 +60,7 @@ local function load_all()
     return cache
   end
   for _, f in ipairs(list) do
-    local acts = VRFW.declarations.records(schema, f.data, ACTION_ENTRY)
+    local acts = VRFW.declarations.records(schema, f, ACTION_ENTRY)
     for _, a in ipairs(type(acts) == "table" and acts or {}) do
       if type(a.id) == "string" and type(a.command) == "string" then
         local e = entry_of(a, f.mod)

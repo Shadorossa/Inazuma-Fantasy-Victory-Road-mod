@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Nerina_Hartland"
+tags = ["wall"]
+
+[edit.model]
+colours = { hair = "#4D8B96", face = "#F2BD95", iris = "#987DA6", skin = "#F2BD95" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 198, control = 211, technique = 205, pressure = 194, physical = 254, intelligence = 203, agility = 239, freedom = 147 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Bewildered" = 13,
+  "VR.Technique.Hammer_Of_Fury" = 20,
+  "VR.Technique.Toughness_Block" = 30,
+  "VR.Technique.Infinite_Wall" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Defence's Big Sister",
+  es = "Hermana mayor de la defensa",
+  fr = "Grande sœur de la défense",
+  de = "Große Schwester der Abwehr",
+  it = "Sorella maggiore della difesa",
+  pt = "Irmã mais velha da defesa",
+  ja = "守備の姉貴分",
+  zh_hans = "防线大姐",
+  zh_hant = "防線大姐",
+}
+effects = { tension = "+1", on = { event = "VR.Event.Block_Won", by = "team" }, stack = { max = 4, per = "half" } }
+caps = ["own_total", "own_open"]

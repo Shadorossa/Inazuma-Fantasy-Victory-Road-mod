@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Mister_Yi@Ares"
+tags = ["striker", "divine"]
+
+[edit.base]
+birthday = { month = 7, day = 20 }
+
+[edit.model]
+colours = { hair = "#484349", face = "#E0C3A1", iris = "#C68437", skin = "#E0C3A1" }
+
+[edit.param]
+stats = { kick = 227, control = 255, technique = 216, pressure = 200, physical = 176, intelligence = 211, agility = 193, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Spinning_Shot" = 13,
+  "VR.Technique.Rodeo_Clown" = 20,
+  "VR.Technique.Inazuma_Drop" = 30,
+  "VR.Technique.Divine_Arrows" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Yi's Divine Arrow",
+  es = "Flecha divina de Yi",
+  fr = "Flèche divine de Yi",
+  de = "Yis göttlicher Pfeil",
+  it = "Freccia divina di Yi",
+  pt = "Flecha divina de Yi",
+  ja = "金雲の神矢",
+  zh_hans = "金云的神箭",
+  zh_hant = "金雲的神箭",
+}
+element = "wind"
+effects = { technique_power = "+5%", if = { technique = "VR.Technique.Divine_Arrows" }, per = "raimon_rosters" }

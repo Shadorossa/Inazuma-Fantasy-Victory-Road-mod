@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the plate include's status base colour write at load, in the VMs that define it)
+-- lua_patch.scope: wraps UpdateFormationStatusBaseMatColor
 
 -- The player plate include (personal_plate_inc) writes the same colour to the 5 meshes of its status base every frame:
 -- the plate's PostStep calls UpdateFormationStatusBaseMatColor, which asks IS_OPEN_LAYER (0x9D688EB3) and then sets

@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of what a mod takes out of the game (type VRFW.Removed, docs/framework/mod-layout-v2.md section 9m). The walk
+# turns the file into its spirit rule, its item removals, its spirit drop tables and its map rows
+# (crates/vrfw/base/src/mods/v2/removed.rs); this schema describes the same keys for the checker and the editors.
+
+[[add]]
+id = "VRFW.Removed"
+version = 1
+label = {
+  en = "Removed from the game",
+  es = "Quitado del juego",
+}
+doc = {
+  en = "What the mod takes out of the game, one short line for each thing.",
+  es = "Lo que el mod quita del juego, una línea corta por cosa.",
+}
+
+[add.entry.Removed]
+file_root = true
+doc = "the file's own keys"
+spirits = { type = "bool", default = false, doc = "no player spirit from any source, no spirit screens, no spirit items; a mode's reserved slot keeps the game's spirits" }
+one_card_per_player = { type = "bool", default = false, doc = "the save keeps one card per player: the loose duplicate copies pay their points" }
+spirit_rarities = { type = "table", doc = "the spirit rarities the drops of these rows leave out: { chronicle = [5, 6, 7] } (rows: game_drops, all, chronicle, chronicle_board)" }
+drops = { type = "records", doc = "the items no source gives, one line each", fields = { items = { type = "strings", required = true, doc = "items by name, item categories and sub-categories by their key (schemas/enums.toml: stat_beans, custom_passives), or shop_currencies (every item a game shop charges)" }, keep = { type = "strings", doc = "items the line never takes out" }, instead = { type = "any", doc = "what a table that gave only these items gives instead: one name, or a list of names" }, all_sources = { type = "bool", default = true, doc = "also every other grant than a match" }, hidden = { type = "bool", default = true, doc = "no shop sells them and no item list shows the copies a save holds" }, if_option = { type = "any", doc = "the line is read only while this option row of the mod is on" } } }
+map_points = { type = "strings", doc = "the points of the game's maps that are gone, by name (VR.MapPoint.<Name>)" }

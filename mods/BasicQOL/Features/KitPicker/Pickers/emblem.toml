@@ -1,10 +1,11 @@
 type = "VRFW.Menu"
-schema = 2
 
 # The emblem picker (equip_emblem_menu): the retail list stays, its layers get the shared tile (shared.toml), a
 # full-width grid of 18 columns under the header, and under the grid the series tab row and the info line (the
 # focused emblem, the worn one, «Desbloqueado: X / Y»; places in options.toml [config.emblem_picker]). LB / RB
-# (keyboard Z / C) step through every tab, the game's series and then the mods' emblem tabs; there are no page keys.
+# (keyboard Z / C) step through every tab, the game's series and then the mods' emblem tabs; L2 / R2 (Q / E) turn the
+# bar's page as in the character bank (page 1 the game's series, the next pages the mods' tabs), their prompts outside
+# the LB / RB end caps.
 # Screen rows (1080 p, y down): header to y 67, grid y 80-781 (6 whole rows, scissor 71-790), tab row centred on
 # y 840, info line centred on y 948, the game's button guide at the bottom.
 
@@ -42,7 +43,8 @@ menu = "equip_emblem_menu"
 layer = "team06_01_emblem_list"
 object = "basicqol_emblem_grid"
 resources = ["#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"]
-# LB / RB step the tab row over every tab: the graft's OnFunction takes them (VRFW.equip_grid tab_keys).
+# LB / RB step the tab row over every tab: the graft's OnFunction takes them (VRFW.equip_grid tab_keys). L2 / R2 turn the
+# bar's pages when it has more tabs than it holds: VRFW's automatic tab pages.
 add_commands = [
     { layer = "team06_01_emblem_list", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "BasicQOL.emblem_tab_previous" },
     { layer = "team06_01_emblem_list", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "BasicQOL.emblem_tab_next" },
@@ -73,8 +75,9 @@ layer = "team06_03_emblem_info"
 object = "basicqol_emblem_info"
 count = 3
 
-# The tab row under the grid: the retail tab bar of cmn06_01 centred on y 840, LB / RB in its end caps, the sort icon
-# right of it (its sort window opens above the row).
+# The tab row under the grid: the retail tab bar of cmn06_01 centred on y 840, LB / RB in its end caps, the L2 / R2
+# page prompts just outside them (505 px from the bar's centre), the sort icon right of those (its sort window opens
+# above the row).
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
 from = "common/menu/20_cmn/cmn06/cmn06_01/cmn06_01.g4pkm"
@@ -97,22 +100,22 @@ translate = [423.0, 19.0]
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
 joint = "_icon_sort01"
-translate = [534.0, 16.0]
+translate = [594.0, 16.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
 joint = "_touch_sort01"
-translate = [534.0, 24.0]
+translate = [594.0, 24.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
 joint = "_text_btn01"
-translate = [586.0, 19.0]
+translate = [646.0, 19.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
 joint = "_atc_sort01"
-translate = [644.0, 330.0]
+translate = [704.0, 330.0]
 
 [[VRFW.MenuObject]]
 name = "basicqol_emblem_tabs"

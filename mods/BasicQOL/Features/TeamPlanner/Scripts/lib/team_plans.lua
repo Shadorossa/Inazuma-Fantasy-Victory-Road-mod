@@ -9,7 +9,7 @@ local M = {}
 M.BLOB = "team_planner.json"
 --- Version 2 keys a dock squad by its team template; version 1 keyed it by bank page and team set.
 M.FILE_VERSION = 2
---- Version 1 of the file: its dock squads are keyed again when it is read (Features/TeamPlanner/Scripts/team_planner.lua).
+--- Version 1 of the file: its dock squads are keyed again when it is read (Features/TeamPlanner/Scripts/lib/plans_v1.lua).
 M.OLD_VERSION = 1
 
 local u32 = VRFW.ids.unsigned

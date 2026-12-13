@@ -1,15 +1,104 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Super God Hand (whk01720) in blue (the colours of the forest God Hand): the base's numbers, texts and banner with the element of
 # its colour and its own cut-ins (Animations/super_god_hand_blue.toml, effect copies Effects/super_god_hand_blue.toml), as in 0.3.1.
 
 [[add]]
-id = "super_god_hand_blue"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk01720"
+id = "Super_God_Hand_Blue"
+series = "VR.Series.IEOrion"
+base = "VR.Technique.Super_God_Hand"
+growth_type = "go"
 manual = true
 element = "forest"
-event = "InazumaFantasy.super_god_hand_blue"
+event = "InazumaFantasy.Technique.Super_God_Hand_Blue"
 fail_event = "InazumaFantasy.super_god_hand_blue_fail"
 name_text = "base"
 description_text = "base"
+
+# super_god_hand_blue: its base's effect object recoloured, loaded by its own events. super_god_hand_blue (whk01720,
+# blue): ev63860160
+[add.effect]
+
+[add.effect.colors]
+Effect_BallAura1_01 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_BallAura1_02 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_BallAura1_03 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_BallAura1_04 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_BallAura1_05 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_BallAura1_07 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_DistortionBlur_01 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_DistortionBlur_03 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_DistortionBlur_04 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_SolidToon1_01 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }, { hue = 184.7 }]
+Effect_SolidToon1_03 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_SolidToon1_04 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_02 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_19 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_20 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }, { hue = 213.4 }]
+Effect_T1_21 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }, { hue = 213.4 }]
+Effect_T1_22 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }, { hue = 184.7 }]
+Effect_T1_low_07 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_08 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }, { hue = 213.4 }]
+Effect_T1_low_10 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_12 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_16 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }, { hue = 184.7 }]
+Effect_T1_low_20 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_21 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_22 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_23 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_24 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_30 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_31 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_32 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_33 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_34 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_35 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_36 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_37 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }, { hue = 184.7 }]
+Effect_T1_low_38 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_39 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_40 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_41 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_44 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_45 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_53 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_T1_low_54 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_01 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_02 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_03 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_04 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_05 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_10 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_11 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_12 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_13 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_15 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_01 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_02 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_03 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_04 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_05 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_07 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_08 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_09 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_10 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_11 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_13 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_14 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_15 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_16 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_17 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_18 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_20 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_22 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_23 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_26 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_27 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+Effect_ThresholdGrd_low_28 = [{ hue = 191.6 }, { hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }, { hue = 213.4 }, { hue = 184.7 }]
+_325_handlight_1_2 = { hue = 184.7 }
+ev63017200_ef_05 = { hue = 205.2, saturation = 1.0, value = 1.0 }
+ev63017200_ef_46 = { hue = 192.5, saturation = 0.808, value = 0.984 }
+ev63017200_ef_47 = [{ hue = 211.1, only_hues = [0.0, 45.0], saturation = 1.0, value = 0.718 }, { hue = 178.3, only_hues = [45.0, 90.0], saturation = 0.978, value = 0.995 }]
+hand = { hue = 187.4, pieces = ["ev63017200_ef_53", "hand_06"], saturation = 1.0, value = 1.0 }
+hand_01 = { hue = 191.6, saturation = 0.973, value = 0.965 }
+hand_03 = { hue = 185.8, saturation = 1.0, value = 1.0 }
+light = { hue = 213.4, pieces = ["_100_handlight_1_1", "_300_God_hand_light1", "_300_God_hand_light2", "_300_God_hand_light3", "_300_God_hand_light4", "_300_God_hand_light5", "_300_God_hand_light6", "_800_Godhand_spark_1_1", "_800_Godhand_spark_1_2", "_800_Godhand_spark_2_1", "_800_Godhand_spark_2_2", "_979_inazuma_sub_1_3", "_979_inazuma_sub_1_4"] }

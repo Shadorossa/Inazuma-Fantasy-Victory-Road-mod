@@ -100,9 +100,8 @@ local function read_pool(mod, file, p, i)
   for _, s in ipairs(list_of(p.series)) do
     local ok, n = pcall(VRFW.character.series_of, s)
     if ok and n == nil then
-      local okn, names = pcall(VRFW.character.series_names)
-      return nil, string.format("%s %s: series %q (%s, or an alias of [defaults.series_names])", where, p.id,
-        tostring(s), okn and type(names) == "table" and table.concat(names, " ") or "?")
+      return nil, string.format("%s %s: series %q names no series (VR.Series.<Section>, <Mod>.Series.<Section>)", where,
+        p.id, tostring(s))
     end
     x.series[#x.series + 1] = ok and n or s
     x.any_series = true
@@ -364,7 +363,7 @@ local function extend(x)
 end
 
 -- the type of the synergy files: their [[add]] synergies, [[VRFW.SynergyPool]] pools and [[VRFW.SynergyRules]]
-local SYNERGY_TYPE, SYNERGY_SCHEMA = "VRFW.Synergy", 1
+local SYNERGY_TYPE = "VRFW.Synergy"
 
 -- the pools and the any_version rule of every mod's synergy files, read once
 local function read()
@@ -375,36 +374,34 @@ local function read()
   local ok, files = pcall(VRFW.files.declarations, SYNERGY_TYPE)
   for _, f in ipairs((schema and ok and type(files) == "table") and files or {}) do
     local d = f.data or {}
-    if tonumber(d.schema) == nil or tonumber(d.schema) == SYNERGY_SCHEMA then
-      for i, p in ipairs(VRFW.declarations.records(schema, d, "SynergyPool") or {}) do
-        local x, why = read_pool(f.mod, f.file, p, i)
-        if not x then warn(why .. ": left out")
-        elseif x.extends then extensions[#extensions + 1] = x
-        elseif POOLS[x.key] then warn(x.key .. ": declared twice: the second left out")
-        else POOLS[x.key] = x end
+    for i, p in ipairs(VRFW.declarations.records(schema, f, "SynergyPool") or {}) do
+      local x, why = read_pool(f.mod, f.file, p, i)
+      if not x then warn(why .. ": left out")
+      elseif x.extends then extensions[#extensions + 1] = x
+      elseif POOLS[x.key] then warn(x.key .. ": declared twice: the second left out")
+      else POOLS[x.key] = x end
+    end
+    for i, r in ipairs(VRFW.declarations.records(schema, f, "SynergyRules") or {}) do
+      local where = string.format("mods/%s/%s: [[VRFW.SynergyRules]] #%d", tostring(f.mod), tostring(f.file), i)
+      local bad = nil
+      for k in pairs(r) do
+        if not RULE_KEYS[k] then bad = k end
       end
-      for i, r in ipairs(VRFW.declarations.records(schema, d, "SynergyRules") or {}) do
-        local where = string.format("mods/%s/%s: [[VRFW.SynergyRules]] #%d", tostring(f.mod), tostring(f.file), i)
-        local bad = nil
-        for k in pairs(r) do
-          if not RULE_KEYS[k] then bad = k end
+      local own, own_bad = own_person_of(r.own_person, where)
+      local same, same_bad = same_person_of(r.same_person, where)
+      if bad ~= nil then
+        warn(where .. ": unknown key `" .. tostring(bad) .. "`: left out")
+      elseif r.any_version ~= nil and type(r.any_version) ~= "boolean" then
+        warn(where .. ": any_version = true / false: left out")
+      elseif not own or not same then
+        warn((own_bad or same_bad) .. ": left out")
+      else
+        if r.any_version then
+          ANY_VERSION = ANY_VERSION or {}
+          ANY_VERSION[#ANY_VERSION + 1] = tostring(f.mod)
         end
-        local own, own_bad = own_person_of(r.own_person, where)
-        local same, same_bad = same_person_of(r.same_person, where)
-        if bad ~= nil then
-          warn(where .. ": unknown key `" .. tostring(bad) .. "`: left out")
-        elseif r.any_version ~= nil and type(r.any_version) ~= "boolean" then
-          warn(where .. ": any_version = true / false: left out")
-        elseif not own or not same then
-          warn((own_bad or same_bad) .. ": left out")
-        else
-          if r.any_version then
-            ANY_VERSION = ANY_VERSION or {}
-            ANY_VERSION[#ANY_VERSION + 1] = tostring(f.mod)
-          end
-          for _, b in ipairs(own) do own_persons[#own_persons + 1] = b end
-          for _, g in ipairs(same) do same_persons[#same_persons + 1] = g end
-        end
+        for _, b in ipairs(own) do own_persons[#own_persons + 1] = b end
+        for _, g in ipairs(same) do same_persons[#same_persons + 1] = g end
       end
     end
   end
@@ -424,11 +421,6 @@ end
 --- Internal: The record of pool `key`, or nil.
 function M.pool(key)
   return read()[key]
-end
-
---- Internal: True when pool `key` exists.
-function M.has_pool(key)
-  return read()[key] ~= nil
 end
 
 --- Internal: Adds a pool declared outside the synergy files (mod, file, the declaration table, its index); answers the record, or nil, why.

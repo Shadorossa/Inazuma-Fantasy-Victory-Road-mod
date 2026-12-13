@@ -20,8 +20,7 @@ if VRFW.host ~= nil and VRFW.archetype ~= nil then
   local first_added = nil                              -- the first page this VM added (nil: none)
 
   local function locals()
-    local h = VRFW.host.hosts[STEM]
-    return h and h.L or nil
+    return VRFW.host.locals(STEM)
   end
 
   local function index_of(t, build)

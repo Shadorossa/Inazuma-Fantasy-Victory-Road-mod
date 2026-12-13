@@ -1,3 +1,6 @@
+-- vrfw: order = 445
+-- VRFW's scripts of Teams Docks: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Team dock tactic rows: how many rows the «TÁCTICAS» panel of the team dock shows (docs/framework/limits.md
 -- «Team dock tactic rows»). The value is data: `dock_tactic_rows` of `[defaults.limits.limits]`, the maximum over the
 -- framework (retail 3) and every active mod. The engine keeps 4 tactic slots per team (TeamInfo +0x2A8, the match

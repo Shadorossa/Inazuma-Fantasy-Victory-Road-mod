@@ -1,83 +1,57 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 3
-language = "en"
 
+# team: owner 2026-12-08: his only team, Raimon (Cross) (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+# base_row.team_2: the Cross team of the player bank
+# base_row.team_3: no template team (Raimon) left
 [[add]]
-id = "axel_blaze_cross"  # Axel Blaze (Cross)
-template = "c01000100"
-order = 76
-team = "cross_raimon_belong_team"  # owner 2026-12-08: his only team, Raimon (Cross) (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+id = "Axel_Blaze_Cross"
+template = "VR.Character.Axel_Blaze@IE1"
 
-[add.base_row]
-team_2 = "cross_belong_team"  # crc32("cross_belong_team"): the Cross team of the player bank
-team_3 = 0  # no template team (Raimon) left
+[add.base]
+team = "cross_raimon_belong_team"
+team_2 = "cross_belong_team"
+team_3 = 0
 
-[add.new_model]
+[add.model]
 id = "c90000170_model"
-from = "c01000100"  # model of c01000100
+from = "c01000100"
 order = 84
-[add.new_model.cells]
 clothes = "u010101_10"
 shoes = "s010101_10"
-head_mesh_path = "_face/90_CROSS/c90000250/c90000250.g4md"
+head = "_face/90_CROSS/c90000250/c90000250.g4md"
+colours = { id = "0x77011C7E", hair = "#A60C0C", face = "#E5A671", iris = "#3C312B", skin = "#E5A671", zones = { face = "c90000250_face.png" } }
 
-[[add.cards]]
+[add.param]
 id = "axel_blaze_cross_card"
-from = "c01000100"  # Axel Blaze's first card (c01000100)
-order = 81
+from = "VR.Character.Axel_Blaze@IE1"
 element = "fire"
 position = "fw"
 sub_position = "mf"
-growth_pattern = 1
-
-[add.recruit]
-beside = "c01000100"
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90000170"  # axel_blaze_cross
-id = "0x77011C7E"
-hair = "#A60C0C"
-face = "#E5A671"
-iris = "#3C312B"
-skin = "#E5A671"
-zones = { face = "c90000250_face.png" }
+growth_pattern = "specialist"
 
 # Axel Blaze (Cross): Crossed Flame — his shot power +4 % per Fire-element teammate on the pitch (max 3)
+# cards.stats: own stats: Axel Blaze's VRD stats (c01000100, total 1859) with the look's flavour: +8 kick, +8 technique, -8 intelligence, -8 pressure (the fire striker)
+# archetype tags: Axel Blaze's (the same person)
 [[edit]]
-id = "VictoryRoadDeluxe.axel_blaze_cross"
+id = "VictoryRoadDeluxe.Character.Axel_Blaze_Cross"
+tags = ["striker", "acrobat"]
 
-[[edit.cards]]
-id = "axel_blaze_cross_card"
-growth = "normal"
-stats = { kick = 336, control = 244, technique = 266, pressure = 176, physical = 208, intelligence = 197, agility = 185, freedom = 138 }  # own stats: Axel Blaze's VRD stats (c01000100, total 1859) with the look's flavour: +8 kick, +8 technique, -8 intelligence, -8 pressure (the fire striker)
+[edit.param]
+stats = { kick = 336, control = 244, technique = 266, pressure = 176, physical = 208, intelligence = 197, agility = 185, freedom = 138 }
+rank = 0
 
 # Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
-id = "crossed_flame"
-name.en = "Crossed Flame"
-name.es = "Llama cruzada"
-name.fr = "Flamme croisée"
-name.de = "Gekreuzte Flamme"
-name.it = "Fiamma incrociata"
-name.pt = "Chama cruzada"
-name.ja = "クロスフレイム"
-name.zh_hans = "交错之焰"
-name.zh_hant = "交錯之焰"
-icon = "VictoryRoadDeluxe.passive_shoot_self_count"
-when = "per:fire"
-max = 3
-shot_power = "+4%"
-
-# archetype tags: Axel Blaze's (the same person)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.axel_blaze_cross"
-tags = ["striker", "acrobat"]
+name = {
+  en = "Crossed Flame",
+  es = "Llama cruzada",
+  fr = "Flamme croisée",
+  de = "Gekreuzte Flamme",
+  it = "Fiamma incrociata",
+  pt = "Chama cruzada",
+  ja = "クロスフレイム",
+  zh_hans = "交错之焰",
+  zh_hant = "交錯之焰",
+}
+effects = { shot_power = "+4%", per = "fire" }

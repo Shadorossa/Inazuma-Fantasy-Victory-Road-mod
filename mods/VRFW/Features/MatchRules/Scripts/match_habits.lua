@@ -1,3 +1,4 @@
+-- vrfw: order = 480
 -- The human's habits kept across matches (team key HumanHabits with keep, docs/framework/match-ai.md section 4): the
 -- match AI keeps them in Rust (VRFW.ai.habits_*); this script gives it the slot's stored profiles at the slot's load
 -- and stores them with the slot's save when a match added to them. The document's version and its migration steps are

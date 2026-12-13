@@ -1,3 +1,6 @@
+-- vrfw: order = 200
+-- VRFW's scripts of Items Equipment: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 
 EquipList = EquipList or {}
 
@@ -20,9 +23,9 @@ local function declared()
   local by_menu, count = {}, 0
   for _, f in ipairs(VRFW.declarations.entries(TYPE)) do
     local d = f.record
-    local where = tostring(f.mod) .. ": [[add]] " .. tostring(d.name)
-    if type(d.name) ~= "string" or d.name == "" then
-      warn(where .. " has no name (left out)")
+    local where = tostring(f.mod) .. ": [[add]] " .. tostring(d.id)
+    if type(d.id) ~= "string" or d.id == "" then
+      warn(where .. " has no id (left out)")
     elseif type(d.menu) ~= "string" or d.menu == "" then
       warn(where .. " names no menu (left out)")
     elseif type(d.reason) ~= "string" or d.reason == "" then

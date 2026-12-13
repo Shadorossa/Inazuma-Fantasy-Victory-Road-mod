@@ -1,565 +1,670 @@
 type = "VRFW.Game.Text"
 # Team templates, team files and the team level row (menu_text rows, read with VRFW.host.text(id)).
-schema = 2
 table = "menu_text"
 
 [[add]]
 id = "basicqol_template_refused_busy"
-text.en = "The game is being saved. Try again in a moment."
-text.es = "Se está guardando la partida. Inténtalo de nuevo en un momento."
-text.fr = "La partie est en cours de sauvegarde. Réessaie dans un instant."
-text.de = "Das Spiel wird gerade gespeichert. Versuche es gleich noch einmal."
-text.it = "Salvataggio in corso. Riprova tra un momento."
-text.pt = "O jogo está sendo salvo. Tente novamente em instantes."
-text.ja = "セーブ中です。しばらくしてからもう一度お試しください。"
-text.zh_hans = "正在保存游戏，请稍后再试。"
-text.zh_hant = "正在儲存遊戲，請稍後再試。"
+text = {
+  en = "The game is being saved. Try again in a moment.",
+  es = "Se está guardando la partida. Inténtalo de nuevo en un momento.",
+  fr = "La partie est en cours de sauvegarde. Réessaie dans un instant.",
+  de = "Das Spiel wird gerade gespeichert. Versuche es gleich noch einmal.",
+  it = "Salvataggio in corso. Riprova tra un momento.",
+  pt = "O jogo está sendo salvo. Tente novamente em instantes.",
+  ja = "セーブ中です。しばらくしてからもう一度お試しください。",
+  zh_hans = "正在保存游戏，请稍后再试。",
+  zh_hant = "正在儲存遊戲，請稍後再試。",
+}
 
 [[add]]
 id = "basicqol_template_refused_error"
-text.en = "The template could not be opened. Your teams did not change (details in loader.log)."
-text.es = "No se pudo abrir la plantilla. Los equipos no han cambiado (detalles en loader.log)."
-text.fr = "Impossible d'ouvrir ce modèle d'équipe. Tes équipes n'ont pas changé (détails dans loader.log)."
-text.de = "Die Teamvorlage konnte nicht geöffnet werden. Deine Teams sind unverändert (Details in loader.log)."
-text.it = "Impossibile aprire il modello di squadra. Le squadre non sono cambiate (dettagli in loader.log)."
-text.pt = "Não foi possível abrir o modelo de equipe. Suas equipes não mudaram (detalhes em loader.log)."
-text.ja = "チームテンプレートを開けませんでした。チームは変更されていません（詳細は loader.log）。"
-text.zh_hans = "无法打开队伍模板。队伍未改变（详见 loader.log）。"
-text.zh_hant = "無法開啟隊伍範本。隊伍未改變（詳見 loader.log）。"
+text = {
+  en = "The template could not be opened. Your teams did not change (details in loader.log).",
+  es = "No se pudo abrir la plantilla. Los equipos no han cambiado (detalles en loader.log).",
+  fr = "Impossible d'ouvrir ce modèle d'équipe. Tes équipes n'ont pas changé (détails dans loader.log).",
+  de = "Die Teamvorlage konnte nicht geöffnet werden. Deine Teams sind unverändert (Details in loader.log).",
+  it = "Impossibile aprire il modello di squadra. Le squadre non sono cambiate (dettagli in loader.log).",
+  pt = "Não foi possível abrir o modelo de equipe. Suas equipes não mudaram (detalhes em loader.log).",
+  ja = "チームテンプレートを開けませんでした。チームは変更されていません（詳細は loader.log）。",
+  zh_hans = "无法打开队伍模板。队伍未改变（详见 loader.log）。",
+  zh_hant = "無法開啟隊伍範本。隊伍未改變（詳見 loader.log）。",
+}
 
 # ---- away_kit: the Y label of the kit picker's guide.
 
 [[add]]
 id = "basicqol_team_file_export_row"
-text.en = "Export"
-text.es = "Exportar"
-text.fr = "Exporter"
-text.de = "Exportieren"
-text.it = "Esporta"
-text.pt = "Exportar"
-text.ja = "エクスポート"
-text.zh_hans = "导出"
-text.zh_hant = "匯出"
+text = {
+  en = "Export",
+  es = "Exportar",
+  fr = "Exporter",
+  de = "Exportieren",
+  it = "Esporta",
+  pt = "Exportar",
+  ja = "エクスポート",
+  zh_hans = "导出",
+  zh_hant = "匯出",
+}
 
 [[add]]
 id = "basicqol_team_file_import_row"
-text.en = "Import"
-text.es = "Importar"
-text.fr = "Importer"
-text.de = "Importieren"
-text.it = "Importa"
-text.pt = "Importar"
-text.ja = "インポート"
-text.zh_hans = "导入"
-text.zh_hant = "匯入"
+text = {
+  en = "Import",
+  es = "Importar",
+  fr = "Importer",
+  de = "Importieren",
+  it = "Importa",
+  pt = "Importar",
+  ja = "インポート",
+  zh_hans = "导入",
+  zh_hant = "匯入",
+}
 
 [[add]]
 id = "basicqol_team_file_export_help"
-text.en = "Saves this team to a .vrtm file you can share."
-text.es = "Guarda este equipo en un archivo .vrtm para compartirlo."
-text.fr = "Enregistre cette équipe dans un fichier .vrtm à partager."
-text.de = "Speichert dieses Team in einer .vrtm-Datei zum Teilen."
-text.it = "Salva questa squadra in un file .vrtm da condividere."
-text.pt = "Salva este time em um arquivo .vrtm para compartilhar."
-text.ja = "このチームを共有用の.vrtmファイルに保存します。"
-text.zh_hans = "将此队伍保存为可分享的 .vrtm 文件。"
-text.zh_hant = "將此隊伍儲存為可分享的 .vrtm 檔案。"
+text = {
+  en = "Saves this team to a .vrtm file you can share.",
+  es = "Guarda este equipo en un archivo .vrtm para compartirlo.",
+  fr = "Enregistre cette équipe dans un fichier .vrtm à partager.",
+  de = "Speichert dieses Team in einer .vrtm-Datei zum Teilen.",
+  it = "Salva questa squadra in un file .vrtm da condividere.",
+  pt = "Salva este time em um arquivo .vrtm para compartilhar.",
+  ja = "このチームを共有用の.vrtmファイルに保存します。",
+  zh_hans = "将此队伍保存为可分享的 .vrtm 文件。",
+  zh_hant = "將此隊伍儲存為可分享的 .vrtm 檔案。",
+}
 
 [[add]]
 id = "basicqol_team_file_import_help"
-text.en = "Loads a team from a .vrtm file into this template."
-text.es = "Carga en esta plantilla un equipo de un archivo .vrtm."
-text.fr = "Charge dans ce modèle une équipe d’un fichier .vrtm."
-text.de = "Lädt ein Team aus einer .vrtm-Datei in diese Vorlage."
-text.it = "Carica in questo modello una squadra da un file .vrtm."
-text.pt = "Carrega neste modelo um time de um arquivo .vrtm."
-text.ja = "この編成に.vrtmファイルのチームを読み込みます。"
-text.zh_hans = "将 .vrtm 文件中的队伍载入此编成。"
-text.zh_hant = "將 .vrtm 檔案中的隊伍載入此編成。"
+text = {
+  en = "Loads a team from a .vrtm file into this template.",
+  es = "Carga en esta plantilla un equipo de un archivo .vrtm.",
+  fr = "Charge dans ce modèle une équipe d’un fichier .vrtm.",
+  de = "Lädt ein Team aus einer .vrtm-Datei in diese Vorlage.",
+  it = "Carica in questo modello una squadra da un file .vrtm.",
+  pt = "Carrega neste modelo um time de um arquivo .vrtm.",
+  ja = "この編成に.vrtmファイルのチームを読み込みます。",
+  zh_hans = "将 .vrtm 文件中的队伍载入此编成。",
+  zh_hant = "將 .vrtm 檔案中的隊伍載入此編成。",
+}
 
 [[add]]
 id = "basicqol_team_file_export_done"
-text.en = "Team exported:\n{1}"
-text.es = "Equipo exportado:\n{1}"
-text.fr = "Équipe exportée :\n{1}"
-text.de = "Team exportiert:\n{1}"
-text.it = "Squadra esportata:\n{1}"
-text.pt = "Time exportado:\n{1}"
-text.ja = "チームをエクスポートしました：\n{1}"
-text.zh_hans = "队伍已导出：\n{1}"
-text.zh_hant = "隊伍已匯出：\n{1}"
+text = {
+  en = "Team exported:\n{1}",
+  es = "Equipo exportado:\n{1}",
+  fr = "Équipe exportée :\n{1}",
+  de = "Team exportiert:\n{1}",
+  it = "Squadra esportata:\n{1}",
+  pt = "Time exportado:\n{1}",
+  ja = "チームをエクスポートしました：\n{1}",
+  zh_hans = "队伍已导出：\n{1}",
+  zh_hant = "隊伍已匯出：\n{1}",
+}
 
 [[add]]
 id = "basicqol_team_file_export_empty"
-text.en = "This template is empty: there is nothing to export."
-text.es = "Esta plantilla está vacía: no hay nada que exportar."
-text.fr = "Ce modèle est vide : rien à exporter."
-text.de = "Diese Vorlage ist leer: nichts zu exportieren."
-text.it = "Questo modello è vuoto: niente da esportare."
-text.pt = "Este modelo está vazio: não há nada para exportar."
-text.ja = "この編成は空です。エクスポートするものがありません。"
-text.zh_hans = "此编成为空，没有可导出的内容。"
-text.zh_hant = "此編成為空，沒有可匯出的內容。"
+text = {
+  en = "This template is empty: there is nothing to export.",
+  es = "Esta plantilla está vacía: no hay nada que exportar.",
+  fr = "Ce modèle est vide : rien à exporter.",
+  de = "Diese Vorlage ist leer: nichts zu exportieren.",
+  it = "Questo modello è vuoto: niente da esportare.",
+  pt = "Este modelo está vazio: não há nada para exportar.",
+  ja = "この編成は空です。エクスポートするものがありません。",
+  zh_hans = "此编成为空，没有可导出的内容。",
+  zh_hant = "此編成為空，沒有可匯出的內容。",
+}
 
 [[add]]
 id = "basicqol_team_file_export_fail"
-text.en = "The team could not be exported."
-text.es = "No se ha podido exportar el equipo."
-text.fr = "L’équipe n’a pas pu être exportée."
-text.de = "Das Team konnte nicht exportiert werden."
-text.it = "Impossibile esportare la squadra."
-text.pt = "Não foi possível exportar o time."
-text.ja = "チームをエクスポートできませんでした。"
-text.zh_hans = "无法导出队伍。"
-text.zh_hant = "無法匯出隊伍。"
+text = {
+  en = "The team could not be exported.",
+  es = "No se ha podido exportar el equipo.",
+  fr = "L’équipe n’a pas pu être exportée.",
+  de = "Das Team konnte nicht exportiert werden.",
+  it = "Impossibile esportare la squadra.",
+  pt = "Não foi possível exportar o time.",
+  ja = "チームをエクスポートできませんでした。",
+  zh_hans = "无法导出队伍。",
+  zh_hant = "無法匯出隊伍。",
+}
 
 [[add]]
 id = "basicqol_team_file_import_none"
-text.en = "There are no team files in:\n{1}"
-text.es = "No hay archivos de equipo en:\n{1}"
-text.fr = "Aucun fichier d’équipe dans :\n{1}"
-text.de = "Keine Teamdateien in:\n{1}"
-text.it = "Nessun file squadra in:\n{1}"
-text.pt = "Não há arquivos de time em:\n{1}"
-text.ja = "チームファイルがありません：\n{1}"
-text.zh_hans = "此处没有队伍文件：\n{1}"
-text.zh_hant = "此處沒有隊伍檔案：\n{1}"
+text = {
+  en = "There are no team files in:\n{1}",
+  es = "No hay archivos de equipo en:\n{1}",
+  fr = "Aucun fichier d’équipe dans :\n{1}",
+  de = "Keine Teamdateien in:\n{1}",
+  it = "Nessun file squadra in:\n{1}",
+  pt = "Não há arquivos de time em:\n{1}",
+  ja = "チームファイルがありません：\n{1}",
+  zh_hans = "此处没有队伍文件：\n{1}",
+  zh_hant = "此處沒有隊伍檔案：\n{1}",
+}
 
 [[add]]
 id = "basicqol_team_file_import_ask"
-text.en = "Import this team? ({1} of {2})\n{3}"
-text.es = "¿Importar este equipo? ({1} de {2})\n{3}"
-text.fr = "Importer cette équipe ? ({1} sur {2})\n{3}"
-text.de = "Dieses Team importieren? ({1} von {2})\n{3}"
-text.it = "Importare questa squadra? ({1} di {2})\n{3}"
-text.pt = "Importar este time? ({1} de {2})\n{3}"
-text.ja = "このチームをインポートしますか？（{1}／{2}）\n{3}"
-text.zh_hans = "要导入此队伍吗？（{1}/{2}）\n{3}"
-text.zh_hant = "要匯入此隊伍嗎？（{1}/{2}）\n{3}"
+text = {
+  en = "Import this team? ({1} of {2})\n{3}",
+  es = "¿Importar este equipo? ({1} de {2})\n{3}",
+  fr = "Importer cette équipe ? ({1} sur {2})\n{3}",
+  de = "Dieses Team importieren? ({1} von {2})\n{3}",
+  it = "Importare questa squadra? ({1} di {2})\n{3}",
+  pt = "Importar este time? ({1} de {2})\n{3}",
+  ja = "このチームをインポートしますか？（{1}／{2}）\n{3}",
+  zh_hans = "要导入此队伍吗？（{1}/{2}）\n{3}",
+  zh_hant = "要匯入此隊伍嗎？（{1}/{2}）\n{3}",
+}
 
 [[add]]
 id = "basicqol_team_file_import_overwrite"
-text.en = "This template already has a team. Replace it with «{1}» from the file?"
-text.es = "Esta plantilla ya tiene un equipo. ¿Sustituirlo por «{1}», el del archivo?"
-text.fr = "Ce modèle contient déjà une équipe. La remplacer par « {1} », celle du fichier ?"
-text.de = "Diese Vorlage enthält bereits ein Team. Durch „{1}“ aus der Datei ersetzen?"
-text.it = "Questo modello ha già una squadra. Sostituirla con «{1}», quella del file?"
-text.pt = "Este modelo já tem um time. Substituí-lo por «{1}», o do arquivo?"
-text.ja = "この編成にはすでにチームがあります。ファイルの「{1}」に置き換えますか？"
-text.zh_hans = "此编成已有队伍。要用文件中的「{1}」替换吗？"
-text.zh_hant = "此編成已有隊伍。要用檔案中的「{1}」取代嗎？"
+text = {
+  en = "This template already has a team. Replace it with «{1}» from the file?",
+  es = "Esta plantilla ya tiene un equipo. ¿Sustituirlo por «{1}», el del archivo?",
+  fr = "Ce modèle contient déjà une équipe. La remplacer par « {1} », celle du fichier ?",
+  de = "Diese Vorlage enthält bereits ein Team. Durch „{1}“ aus der Datei ersetzen?",
+  it = "Questo modello ha già una squadra. Sostituirla con «{1}», quella del file?",
+  pt = "Este modelo já tem um time. Substituí-lo por «{1}», o do arquivo?",
+  ja = "この編成にはすでにチームがあります。ファイルの「{1}」に置き換えますか？",
+  zh_hans = "此编成已有队伍。要用文件中的「{1}」替换吗？",
+  zh_hant = "此編成已有隊伍。要用檔案中的「{1}」取代嗎？",
+}
 
 [[add]]
 id = "basicqol_team_file_export_title"
-text.en = "Export team"
-text.es = "Exportar equipo"
-text.fr = "Exporter l’équipe"
-text.de = "Team exportieren"
-text.it = "Esporta squadra"
-text.pt = "Exportar time"
-text.ja = "チームをエクスポート"
-text.zh_hans = "导出队伍"
-text.zh_hant = "匯出隊伍"
+text = {
+  en = "Export team",
+  es = "Exportar equipo",
+  fr = "Exporter l’équipe",
+  de = "Team exportieren",
+  it = "Esporta squadra",
+  pt = "Exportar time",
+  ja = "チームをエクスポート",
+  zh_hans = "导出队伍",
+  zh_hant = "匯出隊伍",
+}
 
 [[add]]
 id = "basicqol_team_file_import_title"
-text.en = "Import team"
-text.es = "Importar equipo"
-text.fr = "Importer une équipe"
-text.de = "Team importieren"
-text.it = "Importa squadra"
-text.pt = "Importar time"
-text.ja = "チームをインポート"
-text.zh_hans = "导入队伍"
-text.zh_hant = "匯入隊伍"
+text = {
+  en = "Import team",
+  es = "Importar equipo",
+  fr = "Importer une équipe",
+  de = "Team importieren",
+  it = "Importa squadra",
+  pt = "Importar time",
+  ja = "チームをインポート",
+  zh_hans = "导入队伍",
+  zh_hant = "匯入隊伍",
+}
 
 [[add]]
 id = "basicqol_team_file_import_checksum"
-text.en = "The file was modified or is damaged. Import it anyway?"
-text.es = "El archivo se ha modificado o está dañado. ¿Importarlo de todos modos?"
-text.fr = "Le fichier a été modifié ou est endommagé. L’importer quand même ?"
-text.de = "Die Datei wurde verändert oder ist beschädigt. Trotzdem importieren?"
-text.it = "Il file è stato modificato o è danneggiato. Importarlo comunque?"
-text.pt = "O arquivo foi modificado ou está danificado. Importar mesmo assim?"
-text.ja = "ファイルが変更されているか破損しています。それでもインポートしますか？"
-text.zh_hans = "文件已被修改或损坏。仍要导入吗？"
-text.zh_hant = "檔案已被修改或損壞。仍要匯入嗎？"
+text = {
+  en = "The file was modified or is damaged. Import it anyway?",
+  es = "El archivo se ha modificado o está dañado. ¿Importarlo de todos modos?",
+  fr = "Le fichier a été modifié ou est endommagé. L’importer quand même ?",
+  de = "Die Datei wurde verändert oder ist beschädigt. Trotzdem importieren?",
+  it = "Il file è stato modificato o è danneggiato. Importarlo comunque?",
+  pt = "O arquivo foi modificado ou está danificado. Importar mesmo assim?",
+  ja = "ファイルが変更されているか破損しています。それでもインポートしますか？",
+  zh_hans = "文件已被修改或损坏。仍要导入吗？",
+  zh_hant = "檔案已被修改或損壞。仍要匯入嗎？",
+}
 
 [[add]]
 id = "basicqol_team_file_import_migrated"
-text.en = "This file was converted from an older version. It will be imported as it is."
-text.es = "Este archivo se convirtió desde una versión anterior. Se importará tal cual."
-text.fr = "Ce fichier a été converti depuis une version antérieure. Il sera importé tel quel."
-text.de = "Diese Datei wurde aus einer älteren Version umgewandelt. Sie wird unverändert importiert."
-text.it = "Questo file è stato convertito da una versione precedente. Verrà importato così com’è."
-text.pt = "Este arquivo foi convertido de uma versão anterior. Ele será importado como está."
-text.ja = "このファイルは以前のバージョンから変換されました。そのままインポートします。"
-text.zh_hans = "此文件由旧版本转换而来。将按原样导入。"
-text.zh_hant = "此檔案由舊版本轉換而來。將按原樣匯入。"
+text = {
+  en = "This file was converted from an older version. It will be imported as it is.",
+  es = "Este archivo se convirtió desde una versión anterior. Se importará tal cual.",
+  fr = "Ce fichier a été converti depuis une version antérieure. Il sera importé tel quel.",
+  de = "Diese Datei wurde aus einer älteren Version umgewandelt. Sie wird unverändert importiert.",
+  it = "Questo file è stato convertito da una versione precedente. Verrà importato così com’è.",
+  pt = "Este arquivo foi convertido de uma versão anterior. Ele será importado como está.",
+  ja = "このファイルは以前のバージョンから変換されました。そのままインポートします。",
+  zh_hans = "此文件由旧版本转换而来。将按原样导入。",
+  zh_hant = "此檔案由舊版本轉換而來。將按原樣匯入。",
+}
 
 [[add]]
 id = "basicqol_team_file_import_missing_mods"
-text.en = "Mods the file uses are missing (their content is left out):\n{1}"
-text.es = "Faltan mods que el archivo usa (su contenido se omite):\n{1}"
-text.fr = "Des mods utilisés par le fichier manquent (leur contenu est ignoré) :\n{1}"
-text.de = "Von der Datei genutzte Mods fehlen (ihr Inhalt wird ausgelassen):\n{1}"
-text.it = "Mancano mod usati dal file (il loro contenuto viene omesso):\n{1}"
-text.pt = "Faltam mods que o arquivo usa (o conteúdo deles é omitido):\n{1}"
-text.ja = "ファイルが使うMODがありません（その内容は省かれます）：\n{1}"
-text.zh_hans = "缺少文件使用的模组（其内容将被略过）：\n{1}"
-text.zh_hant = "缺少檔案使用的模組（其內容將被略過）：\n{1}"
+text = {
+  en = "Mods the file uses are missing (their content is left out):\n{1}",
+  es = "Faltan mods que el archivo usa (su contenido se omite):\n{1}",
+  fr = "Des mods utilisés par le fichier manquent (leur contenu est ignoré) :\n{1}",
+  de = "Von der Datei genutzte Mods fehlen (ihr Inhalt wird ausgelassen):\n{1}",
+  it = "Mancano mod usati dal file (il loro contenuto viene omesso):\n{1}",
+  pt = "Faltam mods que o arquivo usa (o conteúdo deles é omitido):\n{1}",
+  ja = "ファイルが使うMODがありません（その内容は省かれます）：\n{1}",
+  zh_hans = "缺少文件使用的模组（其内容将被略过）：\n{1}",
+  zh_hant = "缺少檔案使用的模組（其內容將被略過）：\n{1}",
+}
 
 [[add]]
 id = "basicqol_team_file_import_fail"
-text.en = "The team could not be imported."
-text.es = "No se ha podido importar el equipo."
-text.fr = "L’équipe n’a pas pu être importée."
-text.de = "Das Team konnte nicht importiert werden."
-text.it = "Impossibile importare la squadra."
-text.pt = "Não foi possível importar o time."
-text.ja = "チームをインポートできませんでした。"
-text.zh_hans = "无法导入队伍。"
-text.zh_hant = "無法匯入隊伍。"
+text = {
+  en = "The team could not be imported.",
+  es = "No se ha podido importar el equipo.",
+  fr = "L’équipe n’a pas pu être importée.",
+  de = "Das Team konnte nicht importiert werden.",
+  it = "Impossibile importare la squadra.",
+  pt = "Não foi possível importar o time.",
+  ja = "チームをインポートできませんでした。",
+  zh_hans = "无法导入队伍。",
+  zh_hant = "無法匯入隊伍。",
+}
 
 [[add]]
 id = "basicqol_team_file_import_done"
-text.en = "Team imported: {1} players placed."
-text.es = "Equipo importado: {1} jugadores colocados."
-text.fr = "Équipe importée : {1} joueurs placés."
-text.de = "Team importiert: {1} Spieler eingesetzt."
-text.it = "Squadra importata: {1} giocatori inseriti."
-text.pt = "Time importado: {1} jogadores colocados."
-text.ja = "チームをインポートしました：{1}人を配置。"
-text.zh_hans = "队伍已导入：已放入 {1} 名球员。"
-text.zh_hant = "隊伍已匯入：已放入 {1} 名球員。"
+text = {
+  en = "Team imported: {1} players placed.",
+  es = "Equipo importado: {1} jugadores colocados.",
+  fr = "Équipe importée : {1} joueurs placés.",
+  de = "Team importiert: {1} Spieler eingesetzt.",
+  it = "Squadra importata: {1} giocatori inseriti.",
+  pt = "Time importado: {1} jogadores colocados.",
+  ja = "チームをインポートしました：{1}人を配置。",
+  zh_hans = "队伍已导入：已放入 {1} 名球员。",
+  zh_hant = "隊伍已匯入：已放入 {1} 名球員。",
+}
 
 [[add]]
 id = "basicqol_team_file_import_skipped"
-text.en = "You do not own these players; their slots stay empty:\n{1}"
-text.es = "No tienes estos jugadores; sus huecos quedan vacíos:\n{1}"
-text.fr = "Tu ne possèdes pas ces joueurs ; leurs places restent vides :\n{1}"
-text.de = "Diese Spieler besitzt du nicht; ihre Plätze bleiben leer:\n{1}"
-text.it = "Non possiedi questi giocatori; i loro posti restano vuoti:\n{1}"
-text.pt = "Você não tem estes jogadores; as vagas deles ficam vazias:\n{1}"
-text.ja = "これらの選手を持っていないため、枠は空のままです：\n{1}"
-text.zh_hans = "你没有这些球员，其位置保持为空：\n{1}"
-text.zh_hant = "你沒有這些球員，其位置保持為空：\n{1}"
+text = {
+  en = "You do not own these players; their slots stay empty:\n{1}",
+  es = "No tienes estos jugadores; sus huecos quedan vacíos:\n{1}",
+  fr = "Tu ne possèdes pas ces joueurs ; leurs places restent vides :\n{1}",
+  de = "Diese Spieler besitzt du nicht; ihre Plätze bleiben leer:\n{1}",
+  it = "Non possiedi questi giocatori; i loro posti restano vuoti:\n{1}",
+  pt = "Você não tem estes jogadores; as vagas deles ficam vazias:\n{1}",
+  ja = "これらの選手を持っていないため、枠は空のままです：\n{1}",
+  zh_hans = "你没有这些球员，其位置保持为空：\n{1}",
+  zh_hant = "你沒有這些球員，其位置保持為空：\n{1}",
+}
 
 [[add]]
 id = "basicqol_team_file_import_kept"
-text.en = "{1} items (formation, kit, emblem, special tactics or coach) are not used by any of your teams and were not changed."
-text.es = "{1} elementos (formación, equipación, emblema, supertácticas o entrenador) no se usan en ninguno de tus equipos y no se han cambiado."
-text.fr = "{1} éléments (formation, tenue, emblème, tactiques spéciales ou entraîneur) ne sont utilisés par aucune de tes équipes et n’ont pas été changés."
-text.de = "{1} Elemente (Formation, Trikot, Emblem, Spezialtaktiken oder Trainer) werden von keinem deiner Teams genutzt und wurden nicht geändert."
-text.it = "{1} elementi (formazione, divisa, emblema, tattiche speciali o allenatore) non sono usati da nessuna tua squadra e non sono stati cambiati."
-text.pt = "{1} itens (formação, uniforme, emblema, táticas especiais ou treinador) não são usados por nenhum dos seus times e não foram alterados."
-text.ja = "{1}項目（フォーメーション、ユニフォーム、エンブレム、必殺タクティクス、監督）は自分のどのチームでも使われていないため、変更していません。"
-text.zh_hans = "{1} 项（阵型、队服、队徽、必杀战术或教练）未被你的任何队伍使用，因此未更改。"
-text.zh_hant = "{1} 項（陣型、隊服、隊徽、必殺戰術或教練）未被你的任何隊伍使用，因此未變更。"
+text = {
+  en = "{1} items (formation, kit, emblem, special tactics or coach) are not used by any of your teams and were not changed.",
+  es = "{1} elementos (formación, equipación, emblema, supertácticas o entrenador) no se usan en ninguno de tus equipos y no se han cambiado.",
+  fr = "{1} éléments (formation, tenue, emblème, tactiques spéciales ou entraîneur) ne sont utilisés par aucune de tes équipes et n’ont pas été changés.",
+  de = "{1} Elemente (Formation, Trikot, Emblem, Spezialtaktiken oder Trainer) werden von keinem deiner Teams genutzt und wurden nicht geändert.",
+  it = "{1} elementi (formazione, divisa, emblema, tattiche speciali o allenatore) non sono usati da nessuna tua squadra e non sono stati cambiati.",
+  pt = "{1} itens (formação, uniforme, emblema, táticas especiais ou treinador) não são usados por nenhum dos seus times e não foram alterados.",
+  ja = "{1}項目（フォーメーション、ユニフォーム、エンブレム、必殺タクティクス、監督）は自分のどのチームでも使われていないため、変更していません。",
+  zh_hans = "{1} 项（阵型、队服、队徽、必杀战术或教练）未被你的任何队伍使用，因此未更改。",
+  zh_hant = "{1} 項（陣型、隊服、隊徽、必殺戰術或教練）未被你的任何隊伍使用，因此未變更。",
+}
 
 [[add]]
 id = "basicqol_team_level_cmd"
-text.en = "Set team level"
-text.es = "Ajustar nivel del equipo"
-text.fr = "Régler le niveau de l'équipe"
-text.de = "Teamstufe festlegen"
-text.it = "Imposta livello squadra"
-text.pt = "Ajustar nível do time"
-text.ja = "チームのレベルを調整"
-text.zh_hans = "调整队伍等级"
-text.zh_hant = "調整隊伍等級"
+text = {
+  en = "Set team level",
+  es = "Ajustar nivel del equipo",
+  fr = "Régler le niveau de l'équipe",
+  de = "Teamstufe festlegen",
+  it = "Imposta livello squadra",
+  pt = "Ajustar nível do time",
+  ja = "チームのレベルを調整",
+  zh_hans = "调整队伍等级",
+  zh_hant = "調整隊伍等級",
+}
 
 [[add]]
 id = "basicqol_team_level_pick"
-text.en = "Level for the whole team"
-text.es = "Nivel para todo el equipo"
-text.fr = "Niveau de toute l'équipe"
-text.de = "Stufe für das ganze Team"
-text.it = "Livello per tutta la squadra"
-text.pt = "Nível para todo o time"
-text.ja = "チーム全員のレベル"
-text.zh_hans = "全队等级"
-text.zh_hant = "全隊等級"
+text = {
+  en = "Level for the whole team",
+  es = "Nivel para todo el equipo",
+  fr = "Niveau de toute l'équipe",
+  de = "Stufe für das ganze Team",
+  it = "Livello per tutta la squadra",
+  pt = "Nível para todo o time",
+  ja = "チーム全員のレベル",
+  zh_hans = "全队等级",
+  zh_hant = "全隊等級",
+}
 
 # The template bank (Features/TeamTemplates/Menus/template_bank)
 
 [[add]]
 id = "basicqol_template_bank_title"
-text.en = "Team templates"
-text.es = "Plantillas de equipo"
-text.fr = "Modèles d'équipe"
-text.de = "Teamvorlagen"
-text.it = "Modelli di squadra"
-text.pt = "Modelos de equipe"
-text.ja = "チームテンプレート"
-text.zh_hans = "队伍模板"
-text.zh_hant = "隊伍範本"
+text = {
+  en = "Team templates",
+  es = "Plantillas de equipo",
+  fr = "Modèles d'équipe",
+  de = "Teamvorlagen",
+  it = "Modelli di squadra",
+  pt = "Modelos de equipe",
+  ja = "チームテンプレート",
+  zh_hans = "队伍模板",
+  zh_hant = "隊伍範本",
+}
 
 [[add]]
 id = "basicqol_template_bank_page"
-text.en = "Page {1} / {2}"
-text.es = "Página {1} / {2}"
-text.fr = "Page {1} / {2}"
-text.de = "Seite {1} / {2}"
-text.it = "Pagina {1} / {2}"
-text.pt = "Página {1} / {2}"
-text.ja = "ページ {1} / {2}"
-text.zh_hans = "第 {1} / {2} 页"
-text.zh_hant = "第 {1} / {2} 頁"
+text = {
+  en = "Page {1} / {2}",
+  es = "Página {1} / {2}",
+  fr = "Page {1} / {2}",
+  de = "Seite {1} / {2}",
+  it = "Pagina {1} / {2}",
+  pt = "Página {1} / {2}",
+  ja = "ページ {1} / {2}",
+  zh_hans = "第 {1} / {2} 页",
+  zh_hant = "第 {1} / {2} 頁",
+}
 
 [[add]]
 id = "basicqol_template_bank_empty"
-text.en = "Empty"
-text.es = "Vacía"
-text.fr = "Vide"
-text.de = "Leer"
-text.it = "Vuoto"
-text.pt = "Vazio"
-text.ja = "空き"
-text.zh_hans = "空"
-text.zh_hant = "空"
+text = {
+  en = "Empty",
+  es = "Vacía",
+  fr = "Vide",
+  de = "Leer",
+  it = "Vuoto",
+  pt = "Vazio",
+  ja = "空き",
+  zh_hans = "空",
+  zh_hant = "空",
+}
 
 [[add]]
 id = "basicqol_template_bank_unnamed"
-text.en = "Template {1}"
-text.es = "Plantilla {1}"
-text.fr = "Modèle {1}"
-text.de = "Vorlage {1}"
-text.it = "Modello {1}"
-text.pt = "Modelo {1}"
-text.ja = "テンプレート{1}"
-text.zh_hans = "模板 {1}"
-text.zh_hant = "範本 {1}"
+text = {
+  en = "Template {1}",
+  es = "Plantilla {1}",
+  fr = "Modèle {1}",
+  de = "Vorlage {1}",
+  it = "Modello {1}",
+  pt = "Modelo {1}",
+  ja = "テンプレート{1}",
+  zh_hans = "模板 {1}",
+  zh_hant = "範本 {1}",
+}
 
 [[add]]
 id = "basicqol_template_bank_formation"
-text.en = "{1} · Lv. {2} · {3} players"
-text.es = "{1} · Nv. {2} · {3} jugadores"
-text.fr = "{1} · Niv. {2} · {3} joueurs"
-text.de = "{1} · St. {2} · {3} Spieler"
-text.it = "{1} · Liv. {2} · {3} giocatori"
-text.pt = "{1} · Nv. {2} · {3} jogadores"
-text.ja = "{1}・Lv.{2}・{3}人"
-text.zh_hans = "{1}・Lv.{2}・{3} 名球员"
-text.zh_hant = "{1}・Lv.{2}・{3} 名球員"
+text = {
+  en = "{1} · Lv. {2} · {3} players",
+  es = "{1} · Nv. {2} · {3} jugadores",
+  fr = "{1} · Niv. {2} · {3} joueurs",
+  de = "{1} · St. {2} · {3} Spieler",
+  it = "{1} · Liv. {2} · {3} giocatori",
+  pt = "{1} · Nv. {2} · {3} jogadores",
+  ja = "{1}・Lv.{2}・{3}人",
+  zh_hans = "{1}・Lv.{2}・{3} 名球员",
+  zh_hant = "{1}・Lv.{2}・{3} 名球員",
+}
 
 [[add]]
 id = "basicqol_template_bank_key_load"
-text.en = "Load"
-text.es = "Cargar"
-text.fr = "Charger"
-text.de = "Laden"
-text.it = "Carica"
-text.pt = "Carregar"
-text.ja = "読み込む"
-text.zh_hans = "读取"
-text.zh_hant = "讀取"
+text = {
+  en = "Load",
+  es = "Cargar",
+  fr = "Charger",
+  de = "Laden",
+  it = "Carica",
+  pt = "Carregar",
+  ja = "読み込む",
+  zh_hans = "读取",
+  zh_hant = "讀取",
+}
+
+[[add]]
+id = "basicqol_template_bank_key_pick"
+text = {
+  en = "Choose",
+  es = "Elegir",
+  fr = "Choisir",
+  de = "Wählen",
+  it = "Scegli",
+  pt = "Escolher",
+  ja = "選ぶ",
+  zh_hans = "选择",
+  zh_hant = "選擇",
+}
 
 [[add]]
 id = "basicqol_template_bank_key_page"
-text.en = "Page"
-text.es = "Página"
-text.fr = "Page"
-text.de = "Seite"
-text.it = "Pagina"
-text.pt = "Página"
-text.ja = "ページ"
-text.zh_hans = "翻页"
-text.zh_hant = "翻頁"
+text = {
+  en = "Page",
+  es = "Página",
+  fr = "Page",
+  de = "Seite",
+  it = "Pagina",
+  pt = "Página",
+  ja = "ページ",
+  zh_hans = "翻页",
+  zh_hant = "翻頁",
+}
 
 [[add]]
 id = "basicqol_template_bank_key_copy"
-text.en = "Copy"
-text.es = "Copiar"
-text.fr = "Copier"
-text.de = "Kopieren"
-text.it = "Copia"
-text.pt = "Copiar"
-text.ja = "コピー"
-text.zh_hans = "复制"
-text.zh_hant = "複製"
+text = {
+  en = "Copy",
+  es = "Copiar",
+  fr = "Copier",
+  de = "Kopieren",
+  it = "Copia",
+  pt = "Copiar",
+  ja = "コピー",
+  zh_hans = "复制",
+  zh_hant = "複製",
+}
 
 [[add]]
 id = "basicqol_template_bank_key_paste"
-text.en = "Paste"
-text.es = "Pegar"
-text.fr = "Coller"
-text.de = "Einfügen"
-text.it = "Incolla"
-text.pt = "Colar"
-text.ja = "貼り付け"
-text.zh_hans = "粘贴"
-text.zh_hant = "貼上"
+text = {
+  en = "Paste",
+  es = "Pegar",
+  fr = "Coller",
+  de = "Einfügen",
+  it = "Incolla",
+  pt = "Colar",
+  ja = "貼り付け",
+  zh_hans = "粘贴",
+  zh_hant = "貼上",
+}
 
 [[add]]
 id = "basicqol_template_bank_key_file"
-text.en = "File"
-text.es = "Archivo"
-text.fr = "Fichier"
-text.de = "Datei"
-text.it = "File"
-text.pt = "Arquivo"
-text.ja = "ファイル"
-text.zh_hans = "文件"
-text.zh_hant = "檔案"
+text = {
+  en = "File",
+  es = "Archivo",
+  fr = "Fichier",
+  de = "Datei",
+  it = "File",
+  pt = "Arquivo",
+  ja = "ファイル",
+  zh_hans = "文件",
+  zh_hant = "檔案",
+}
 
 [[add]]
 id = "basicqol_template_bank_paste_overwrite"
-text.en = "Template {1} already has a team («{2}»). Replace it with a copy of template {3}?"
-text.es = "La plantilla {1} ya tiene un equipo («{2}»). ¿Sustituirlo por una copia de la plantilla {3}?"
-text.fr = "Le modèle {1} contient déjà une équipe (« {2} »). La remplacer par une copie du modèle {3} ?"
-text.de = "Vorlage {1} enthält bereits ein Team („{2}“). Durch eine Kopie von Vorlage {3} ersetzen?"
-text.it = "Il modello {1} ha già una squadra («{2}»). Sostituirla con una copia del modello {3}?"
-text.pt = "O modelo {1} já tem um time («{2}»). Substituí-lo por uma cópia do modelo {3}?"
-text.ja = "テンプレート{1}にはすでにチーム（「{2}」）があります。テンプレート{3}のコピーに置き換えますか？"
-text.zh_hans = "模板 {1} 已有队伍（「{2}」）。要用模板 {3} 的副本替换吗？"
-text.zh_hant = "範本 {1} 已有隊伍（「{2}」）。要用範本 {3} 的副本取代嗎？"
+text = {
+  en = "Template {1} already has a team («{2}»). Replace it with a copy of template {3}?",
+  es = "La plantilla {1} ya tiene un equipo («{2}»). ¿Sustituirlo por una copia de la plantilla {3}?",
+  fr = "Le modèle {1} contient déjà une équipe (« {2} »). La remplacer par une copie du modèle {3} ?",
+  de = "Vorlage {1} enthält bereits ein Team („{2}“). Durch eine Kopie von Vorlage {3} ersetzen?",
+  it = "Il modello {1} ha già una squadra («{2}»). Sostituirla con una copia del modello {3}?",
+  pt = "O modelo {1} já tem um time («{2}»). Substituí-lo por uma cópia do modelo {3}?",
+  ja = "テンプレート{1}にはすでにチーム（「{2}」）があります。テンプレート{3}のコピーに置き換えますか？",
+  zh_hans = "模板 {1} 已有队伍（「{2}」）。要用模板 {3} 的副本替换吗？",
+  zh_hant = "範本 {1} 已有隊伍（「{2}」）。要用範本 {3} 的副本取代嗎？",
+}
 
 [[add]]
 id = "basicqol_template_bank_paste_fail"
-text.en = "The template could not be pasted. Your teams did not change (details in loader.log)."
-text.es = "No se pudo pegar la plantilla. Los equipos no han cambiado (detalles en loader.log)."
-text.fr = "Impossible de coller le modèle. Tes équipes n'ont pas changé (détails dans loader.log)."
-text.de = "Die Vorlage konnte nicht eingefügt werden. Deine Teams sind unverändert (Details in loader.log)."
-text.it = "Impossibile incollare il modello. Le squadre non sono cambiate (dettagli in loader.log)."
-text.pt = "Não foi possível colar o modelo. Suas equipes não mudaram (detalhes em loader.log)."
-text.ja = "テンプレートを貼り付けられませんでした。チームは変更されていません（詳細は loader.log）。"
-text.zh_hans = "无法粘贴模板。队伍未改变（详见 loader.log）。"
-text.zh_hant = "無法貼上範本。隊伍未改變（詳見 loader.log）。"
+text = {
+  en = "The template could not be pasted. Your teams did not change (details in loader.log).",
+  es = "No se pudo pegar la plantilla. Los equipos no han cambiado (detalles en loader.log).",
+  fr = "Impossible de coller le modèle. Tes équipes n'ont pas changé (détails dans loader.log).",
+  de = "Die Vorlage konnte nicht eingefügt werden. Deine Teams sind unverändert (Details in loader.log).",
+  it = "Impossibile incollare il modello. Le squadre non sono cambiate (dettagli in loader.log).",
+  pt = "Não foi possível colar o modelo. Suas equipes não mudaram (detalhes em loader.log).",
+  ja = "テンプレートを貼り付けられませんでした。チームは変更されていません（詳細は loader.log）。",
+  zh_hans = "无法粘贴模板。队伍未改变（详见 loader.log）。",
+  zh_hant = "無法貼上範本。隊伍未改變（詳見 loader.log）。",
+}
 
 [[add]]
 id = "basicqol_template_bank_paste_repeated"
-text.en = "Players repeated in the team are not copied: {1} place(s) stay empty."
-text.es = "Los jugadores repetidos en el equipo no se copian: {1} puesto(s) quedan vacíos."
-text.fr = "Les joueurs en double dans l'équipe ne sont pas copiés : {1} place(s) restent vides."
-text.de = "Doppelte Spieler im Team werden nicht kopiert: {1} Platz/Plätze bleiben leer."
-text.it = "I giocatori ripetuti nella squadra non vengono copiati: {1} posto/i restano vuoti."
-text.pt = "Os jogadores repetidos no time não são copiados: {1} posição(ões) ficam vazias."
-text.ja = "チーム内で重複している選手はコピーされません。{1}枠が空きになります。"
-text.zh_hans = "队伍中重复的球员不会被复制：{1} 个位置保持空缺。"
-text.zh_hant = "隊伍中重複的球員不會被複製：{1} 個位置保持空缺。"
+text = {
+  en = "Players repeated in the team are not copied: {1} place(s) stay empty.",
+  es = "Los jugadores repetidos en el equipo no se copian: {1} puesto(s) quedan vacíos.",
+  fr = "Les joueurs en double dans l'équipe ne sont pas copiés : {1} place(s) restent vides.",
+  de = "Doppelte Spieler im Team werden nicht kopiert: {1} Platz/Plätze bleiben leer.",
+  it = "I giocatori ripetuti nella squadra non vengono copiati: {1} posto/i restano vuoti.",
+  pt = "Os jogadores repetidos no time não são copiados: {1} posição(ões) ficam vazias.",
+  ja = "チーム内で重複している選手はコピーされません。{1}枠が空きになります。",
+  zh_hans = "队伍中重复的球员不会被复制：{1} 个位置保持空缺。",
+  zh_hant = "隊伍中重複的球員不會被複製：{1} 個位置保持空缺。",
+}
 
 [[add]]
 id = "basicqol_template_bank_file_question"
-text.en = "Template {1}: export it to a team file, or import a team file into it?"
-text.es = "Plantilla {1}: ¿exportarla a un archivo de equipo o importar uno en ella?"
-text.fr = "Modèle {1} : l'exporter dans un fichier d'équipe, ou y importer un fichier d'équipe ?"
-text.de = "Vorlage {1}: in eine Teamdatei exportieren oder eine Teamdatei hineinimportieren?"
-text.it = "Modello {1}: esportarlo in un file squadra o importarvi un file squadra?"
-text.pt = "Modelo {1}: exportá-lo para um arquivo de time ou importar um arquivo de time nele?"
-text.ja = "テンプレート{1}：チームファイルにエクスポートしますか？チームファイルをインポートしますか？"
-text.zh_hans = "模板 {1}：导出为队伍文件，还是导入队伍文件？"
-text.zh_hant = "範本 {1}：匯出為隊伍檔案，還是匯入隊伍檔案？"
+text = {
+  en = "Template {1}: export it to a team file, or import a team file into it?",
+  es = "Plantilla {1}: ¿exportarla a un archivo de equipo o importar uno en ella?",
+  fr = "Modèle {1} : l'exporter dans un fichier d'équipe, ou y importer un fichier d'équipe ?",
+  de = "Vorlage {1}: in eine Teamdatei exportieren oder eine Teamdatei hineinimportieren?",
+  it = "Modello {1}: esportarlo in un file squadra o importarvi un file squadra?",
+  pt = "Modelo {1}: exportá-lo para um arquivo de time ou importar um arquivo de time nele?",
+  ja = "テンプレート{1}：チームファイルにエクスポートしますか？チームファイルをインポートしますか？",
+  zh_hans = "模板 {1}：导出为队伍文件，还是导入队伍文件？",
+  zh_hant = "範本 {1}：匯出為隊伍檔案，還是匯入隊伍檔案？",
+}
 
 [[add]]
 id = "basicqol_template_bank_import_pick"
-text.en = "Pick the team file to import into template {1}."
-text.es = "Elige el archivo de equipo que importar en la plantilla {1}."
-text.fr = "Choisis le fichier d'équipe à importer dans le modèle {1}."
-text.de = "Wähle die Teamdatei, die in Vorlage {1} importiert wird."
-text.it = "Scegli il file squadra da importare nel modello {1}."
-text.pt = "Escolha o arquivo de time para importar no modelo {1}."
-text.ja = "テンプレート{1}にインポートするチームファイルを選んでください。"
-text.zh_hans = "选择要导入模板 {1} 的队伍文件。"
-text.zh_hant = "選擇要匯入範本 {1} 的隊伍檔案。"
+text = {
+  en = "Pick the team file to import into template {1}.",
+  es = "Elige el archivo de equipo que importar en la plantilla {1}.",
+  fr = "Choisis le fichier d'équipe à importer dans le modèle {1}.",
+  de = "Wähle die Teamdatei, die in Vorlage {1} importiert wird.",
+  it = "Scegli il file squadra da importare nel modello {1}.",
+  pt = "Escolha o arquivo de time para importar no modelo {1}.",
+  ja = "テンプレート{1}にインポートするチームファイルを選んでください。",
+  zh_hans = "选择要导入模板 {1} 的队伍文件。",
+  zh_hant = "選擇要匯入範本 {1} 的隊伍檔案。",
+}
 
 # The template bank's delete (Alt) and move (R3): footer entries, the yes / no question and its notices.
 
 [[add]]
 id = "basicqol_template_bank_key_delete"
-text.en = "Delete"
-text.es = "Eliminar"
-text.fr = "Supprimer"
-text.de = "Löschen"
-text.it = "Elimina"
-text.pt = "Excluir"
-text.ja = "削除"
-text.zh_hans = "删除"
-text.zh_hant = "刪除"
+text = {
+  en = "Delete",
+  es = "Eliminar",
+  fr = "Supprimer",
+  de = "Löschen",
+  it = "Elimina",
+  pt = "Excluir",
+  ja = "削除",
+  zh_hans = "删除",
+  zh_hant = "刪除",
+}
 
 [[add]]
 id = "basicqol_template_bank_key_move"
-text.en = "Move"
-text.es = "Mover"
-text.fr = "Déplacer"
-text.de = "Verschieben"
-text.it = "Sposta"
-text.pt = "Mover"
-text.ja = "移動"
-text.zh_hans = "移动"
-text.zh_hant = "移動"
+text = {
+  en = "Move",
+  es = "Mover",
+  fr = "Déplacer",
+  de = "Verschieben",
+  it = "Sposta",
+  pt = "Mover",
+  ja = "移動",
+  zh_hans = "移动",
+  zh_hant = "移動",
+}
 
 [[add]]
 id = "basicqol_template_bank_key_move_here"
-text.en = "Move here"
-text.es = "Mover aquí"
-text.fr = "Déplacer ici"
-text.de = "Hierher verschieben"
-text.it = "Sposta qui"
-text.pt = "Mover para cá"
-text.ja = "ここに移動"
-text.zh_hans = "移到这里"
-text.zh_hant = "移到這裡"
+text = {
+  en = "Move here",
+  es = "Mover aquí",
+  fr = "Déplacer ici",
+  de = "Hierher verschieben",
+  it = "Sposta qui",
+  pt = "Mover para cá",
+  ja = "ここに移動",
+  zh_hans = "移到这里",
+  zh_hant = "移到這裡",
+}
 
 [[add]]
 id = "basicqol_template_bank_key_cancel"
-text.en = "Cancel"
-text.es = "Cancelar"
-text.fr = "Annuler"
-text.de = "Abbrechen"
-text.it = "Annulla"
-text.pt = "Cancelar"
-text.ja = "キャンセル"
-text.zh_hans = "取消"
-text.zh_hant = "取消"
+text = {
+  en = "Cancel",
+  es = "Cancelar",
+  fr = "Annuler",
+  de = "Abbrechen",
+  it = "Annulla",
+  pt = "Cancelar",
+  ja = "キャンセル",
+  zh_hans = "取消",
+  zh_hant = "取消",
+}
 
 [[add]]
 id = "basicqol_template_bank_delete_question"
-text.en = "Delete the team of template {1} («{2}»)? This cannot be undone."
-text.es = "¿Eliminar el equipo de la plantilla {1} («{2}»)? No se puede deshacer."
-text.fr = "Supprimer l'équipe du modèle {1} (« {2} ») ? Cette action est irréversible."
-text.de = "Das Team von Vorlage {1} („{2}“) löschen? Das kann nicht rückgängig gemacht werden."
-text.it = "Eliminare la squadra del modello {1} («{2}»)? L'operazione non si può annullare."
-text.pt = "Excluir o time do modelo {1} («{2}»)? Não é possível desfazer."
-text.ja = "テンプレート{1}のチーム（「{2}」）を削除しますか？元に戻せません。"
-text.zh_hans = "要删除模板 {1} 的队伍（「{2}」）吗？此操作无法撤销。"
-text.zh_hant = "要刪除範本 {1} 的隊伍（「{2}」）嗎？此操作無法復原。"
+text = {
+  en = "Delete the team of template {1} («{2}»)? This cannot be undone.",
+  es = "¿Eliminar el equipo de la plantilla {1} («{2}»)? No se puede deshacer.",
+  fr = "Supprimer l'équipe du modèle {1} (« {2} ») ? Cette action est irréversible.",
+  de = "Das Team von Vorlage {1} („{2}“) löschen? Das kann nicht rückgängig gemacht werden.",
+  it = "Eliminare la squadra del modello {1} («{2}»)? L'operazione non si può annullare.",
+  pt = "Excluir o time do modelo {1} («{2}»)? Não é possível desfazer.",
+  ja = "テンプレート{1}のチーム（「{2}」）を削除しますか？元に戻せません。",
+  zh_hans = "要删除模板 {1} 的队伍（「{2}」）吗？此操作无法撤销。",
+  zh_hant = "要刪除範本 {1} 的隊伍（「{2}」）嗎？此操作無法復原。",
+}
 
 [[add]]
 id = "basicqol_template_bank_delete_in_use"
-text.en = "Template {1} is the team in use and cannot be deleted. Load another template first."
-text.es = "La plantilla {1} es el equipo en uso y no se puede eliminar. Carga antes otra plantilla."
-text.fr = "Le modèle {1} est l'équipe utilisée et ne peut pas être supprimé. Charge d'abord un autre modèle."
-text.de = "Vorlage {1} ist das aktive Team und kann nicht gelöscht werden. Lade zuerst eine andere Vorlage."
-text.it = "Il modello {1} è la squadra in uso e non si può eliminare. Carica prima un altro modello."
-text.pt = "O modelo {1} é o time em uso e não pode ser excluído. Carregue outro modelo antes."
-text.ja = "テンプレート{1}は使用中のチームのため削除できません。先に別のテンプレートを読み込んでください。"
-text.zh_hans = "模板 {1} 是正在使用的队伍，无法删除。请先载入其他模板。"
-text.zh_hant = "範本 {1} 是正在使用的隊伍，無法刪除。請先載入其他範本。"
+text = {
+  en = "Template {1} is the team in use and cannot be deleted. Load another template first.",
+  es = "La plantilla {1} es el equipo en uso y no se puede eliminar. Carga antes otra plantilla.",
+  fr = "Le modèle {1} est l'équipe utilisée et ne peut pas être supprimé. Charge d'abord un autre modèle.",
+  de = "Vorlage {1} ist das aktive Team und kann nicht gelöscht werden. Lade zuerst eine andere Vorlage.",
+  it = "Il modello {1} è la squadra in uso e non si può eliminare. Carica prima un altro modello.",
+  pt = "O modelo {1} é o time em uso e não pode ser excluído. Carregue outro modelo antes.",
+  ja = "テンプレート{1}は使用中のチームのため削除できません。先に別のテンプレートを読み込んでください。",
+  zh_hans = "模板 {1} 是正在使用的队伍，无法删除。请先载入其他模板。",
+  zh_hant = "範本 {1} 是正在使用的隊伍，無法刪除。請先載入其他範本。",
+}
 
 [[add]]
 id = "basicqol_template_bank_delete_fail"
-text.en = "The team could not be deleted. Your teams did not change (details in loader.log)."
-text.es = "No se pudo eliminar el equipo. Los equipos no han cambiado (detalles en loader.log)."
-text.fr = "Impossible de supprimer l'équipe. Tes équipes n'ont pas changé (détails dans loader.log)."
-text.de = "Das Team konnte nicht gelöscht werden. Deine Teams sind unverändert (Details in loader.log)."
-text.it = "Impossibile eliminare la squadra. Le squadre non sono cambiate (dettagli in loader.log)."
-text.pt = "Não foi possível excluir o time. Suas equipes não mudaram (detalhes em loader.log)."
-text.ja = "チームを削除できませんでした。チームは変更されていません（詳細は loader.log）。"
-text.zh_hans = "无法删除队伍。队伍未改变（详见 loader.log）。"
-text.zh_hant = "無法刪除隊伍。隊伍未改變（詳見 loader.log）。"
+text = {
+  en = "The team could not be deleted. Your teams did not change (details in loader.log).",
+  es = "No se pudo eliminar el equipo. Los equipos no han cambiado (detalles en loader.log).",
+  fr = "Impossible de supprimer l'équipe. Tes équipes n'ont pas changé (détails dans loader.log).",
+  de = "Das Team konnte nicht gelöscht werden. Deine Teams sind unverändert (Details in loader.log).",
+  it = "Impossibile eliminare la squadra. Le squadre non sono cambiate (dettagli in loader.log).",
+  pt = "Não foi possível excluir o time. Suas equipes não mudaram (detalhes em loader.log).",
+  ja = "チームを削除できませんでした。チームは変更されていません（詳細は loader.log）。",
+  zh_hans = "无法删除队伍。队伍未改变（详见 loader.log）。",
+  zh_hant = "無法刪除隊伍。隊伍未改變（詳見 loader.log）。",
+}
 
 [[add]]
 id = "basicqol_template_bank_move_fail"
-text.en = "The team could not be moved. Your teams did not change (details in loader.log)."
-text.es = "No se pudo mover el equipo. Los equipos no han cambiado (detalles en loader.log)."
-text.fr = "Impossible de déplacer l'équipe. Tes équipes n'ont pas changé (détails dans loader.log)."
-text.de = "Das Team konnte nicht verschoben werden. Deine Teams sind unverändert (Details in loader.log)."
-text.it = "Impossibile spostare la squadra. Le squadre non sono cambiate (dettagli in loader.log)."
-text.pt = "Não foi possível mover o time. Suas equipes não mudaram (detalhes em loader.log)."
-text.ja = "チームを移動できませんでした。チームは変更されていません（詳細は loader.log）。"
-text.zh_hans = "无法移动队伍。队伍未改变（详见 loader.log）。"
-text.zh_hant = "無法移動隊伍。隊伍未改變（詳見 loader.log）。"
+text = {
+  en = "The team could not be moved. Your teams did not change (details in loader.log).",
+  es = "No se pudo mover el equipo. Los equipos no han cambiado (detalles en loader.log).",
+  fr = "Impossible de déplacer l'équipe. Tes équipes n'ont pas changé (détails dans loader.log).",
+  de = "Das Team konnte nicht verschoben werden. Deine Teams sind unverändert (Details in loader.log).",
+  it = "Impossibile spostare la squadra. Le squadre non sono cambiate (dettagli in loader.log).",
+  pt = "Não foi possível mover o time. Suas equipes não mudaram (detalhes em loader.log).",
+  ja = "チームを移動できませんでした。チームは変更されていません（詳細は loader.log）。",
+  zh_hans = "无法移动队伍。队伍未改变（详见 loader.log）。",
+  zh_hant = "無法移動隊伍。隊伍未改變（詳見 loader.log）。",
+}
 
 # The footer glyph of the move key (CMD_FUNC6, R3 / N): the game draws the bound pad button or keyboard key.
 [[add]]

@@ -1,44 +1,71 @@
 type = "VRFW.Framework.DeclSchema"
-# Schema of the formation declarations (type VRFW.Formation, schema 1, a mod's content\formations\**\*.toml): new formations
-# cloned from a game formation, edits of existing ones and removals.
-# this schema describes the same keys for the checker and the editors.
-schema = 1
+# Schema of the formation declarations (type VRFW.Formation, schema 2, a mod's Formations/**/*.toml): new formations, changes
+# of existing ones and removals. `keeper` and `symmetric` have no `default`: they go with a written `shape`, and a default
+# is written into every record that leaves it out. This schema describes the same keys for the checker and the editors.
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Formation"
-version = 1
-label = "Formations"
-label_es = "Formaciones"
-doc = "A new formation: a clone of a game formation with its own places, cells and texts."
-doc_es = "Una formación nueva: un clon de una formación del juego con sus propias posiciones, celdas y textos."
+version = 2
+label = {
+  en = "Formations",
+  es = "Formaciones",
+}
+doc = {
+  en = "A new formation: its shape (\"4-3-3\") places everyone, and only the players that stand elsewhere are written.",
+  es = "Una formación nueva: su dibujo (\"4-3-3\") coloca a todos, y solo se escriben los jugadores que están en otro sitio.",
+}
 
 [add.entry.Formation]
 entry_table = "formation"
 provides = "formation"
-doc = "a new formation: a clone of a game formation (based_on) with its own places, cells and texts"
-name = { type = "name", required = true, doc = "key <mod>.<name> (a-z 0-9 _)" }
-id = { type = "any", doc = "the game id: a number, 0x… or a name hashed with crc32 (default crc32 of <mod>.<name>)" }
-based_on = { type = "any", doc = "the formation it clones (powers, name, description, the places not replaced): a number, 0x…, a name or <mod>.<name>" }
+doc = "a new formation: a shape of its own, or a copy of another one (based_on) with changes"
+game_id = { type = "any", doc = "the game id: a number, 0x… or a name hashed with crc32 (default crc32 of <mod>.<id>)" }
+based_on = { type = "any", doc = "the formation it copies: what is not written (players without `shape`, power, name, description) is that one's" }
 after = { type = "any", doc = "row position: the formation this one follows" }
-places = { type = "records", doc = "the placement rows", fields = { position_no = { type = "int" }, position_id = { type = "int" }, pass_no = { type = "int" }, b_kickoff = { type = "bool" }, b_follow = { type = "bool" }, defense_pos = { type = "numbers" }, offense_pos = { type = "numbers" }, start_pos = { type = "numbers" }, ck_defense_left_pos = { type = "numbers" }, ck_defense_right_pos = { type = "numbers" }, ck_offense_left_pos = { type = "numbers" }, ck_offense_right_pos = { type = "numbers" }, pk_defense_pos = { type = "numbers" }, pk_offense_pos = { type = "numbers" }, bustup_pos = { type = "numbers" } } }
-cells = { type = "table", doc = "other cells by column name (power_offense, power_defense, …)" }
-title = { type = "table", doc = "the name per language ({ es = \"…\", en = \"…\" })" }
-description = { type = "table", doc = "the description per language ({ es = \"…\", en = \"…\" })" }
+name = { type = "table", doc = "the name per language, one per line ({ es = \"…\", en = \"…\" })" }
+description = { type = "table", doc = "the description per language" }
+shape = { type = "string", doc = "the players of each line from the defence to the attack, the keeper left out: \"4-4-2\", \"4-2-3-1\", \"1-2-1\"; needed without `based_on`" }
+keeper = { type = "bool", doc = "false: nobody is in goal (with `shape`)" }
+players = { type = "records", by_name = true, doc = "only the players that stand elsewhere than the shape puts them (without `shape`: than in the formation it changes), by name (GK, DF1, MF2, FW1: line by line from the own goal, left to right), and only what changes of each: { FW2 = { at = [0.3, -0.2] } }", fields = { at = { type = "numbers", doc = "where he stands when the rival has the ball: [x, y], x from -1 (left) to 1 (right), y from 1 (own goal) to -1 (the rival's)" }, attack = { type = "numbers", doc = "where he stands when his team has the ball" }, kick_off = { type = "numbers", doc = "where he stands at the kick-off" }, corner_defence_left = { type = "numbers", doc = "his place when the rival takes a corner from the left" }, corner_defence_right = { type = "numbers", doc = "the same from the right" }, corner_attack_left = { type = "numbers", doc = "his place when his team takes a corner from the left" }, corner_attack_right = { type = "numbers", doc = "the same from the right" }, penalty_defence = { type = "numbers", doc = "his place when the rival takes a penalty" }, penalty_attack = { type = "numbers", doc = "his place when his team takes a penalty" }, role = { type = "string", values = ["keeper", "centre_back", "full_back", "attacking_midfielder", "defensive_midfielder", "midfielder", "wide_midfielder", "forward", "winger", "second_striker"], doc = "what he plays as (default: by his line and how wide he stands)" }, passes_to = { type = "string", doc = "the player he looks for with the ball, \"\" nobody (default: the nearest of the next line)" }, portrait = { type = "numbers", doc = "how far his picture is moved in the menus" } } }
+symmetric = { type = "bool", doc = "true: the right side is the left one reflected, so only the left and the middle are written (with `shape`)" }
+kickers = { type = "strings", doc = "who kicks off and who stands beside him (default: the most central forward and the one to his left)" }
+order = { type = "strings", doc = "every player by name in the order the team's members fill the places (with `shape`; default: the keeper, then line by line, each from the middle outwards)" }
+power = { type = "table", doc = "its stars: { attack = 4, defence = 2 } (default: the base's, 3 and 3 without one)", fields = { attack = { type = "int", min = 0 }, defence = { type = "int", min = 0 } } }
+cells = { type = "table", doc = "other cells by column name" }
+
+[add.entry.Formation.id]
+type = "name"
+required = true
+doc = "key <mod>.<id> (a-z 0-9 _)"
 
 [add.entry.Edit]
 entry_table = "edit"
-doc = "a change to an existing formation"
-target = { type = "any", required = true, doc = "the formation: a game id, a name or <mod>.<name>" }
-places = { type = "records", doc = "the placement rows", fields = { position_no = { type = "int" }, position_id = { type = "int" }, pass_no = { type = "int" }, b_kickoff = { type = "bool" }, b_follow = { type = "bool" }, defense_pos = { type = "numbers" }, offense_pos = { type = "numbers" }, start_pos = { type = "numbers" }, ck_defense_left_pos = { type = "numbers" }, ck_defense_right_pos = { type = "numbers" }, ck_offense_left_pos = { type = "numbers" }, ck_offense_right_pos = { type = "numbers" }, pk_defense_pos = { type = "numbers" }, pk_offense_pos = { type = "numbers" }, bustup_pos = { type = "numbers" } } }
-cells = { type = "table", doc = "other cells by column name" }
-title = { type = "table", doc = "the name per language" }
+doc = "a change to an existing formation: what is not written stays as it is"
+name = { type = "table", doc = "the name per language" }
 description = { type = "table", doc = "the description per language" }
+shape = { type = "string", doc = "the players of each line from the defence to the attack, the keeper left out: \"4-4-2\", \"4-2-3-1\", \"1-2-1\"; written, the whole formation is drawn again" }
+keeper = { type = "bool", doc = "false: nobody is in goal (with `shape`)" }
+players = { type = "records", by_name = true, doc = "only the players that stand elsewhere than the shape puts them (without `shape`: than in the formation it changes), by name (GK, DF1, MF2, FW1: line by line from the own goal, left to right), and only what changes of each: { FW2 = { at = [0.3, -0.2] } }", fields = { at = { type = "numbers", doc = "where he stands when the rival has the ball: [x, y], x from -1 (left) to 1 (right), y from 1 (own goal) to -1 (the rival's)" }, attack = { type = "numbers", doc = "where he stands when his team has the ball" }, kick_off = { type = "numbers", doc = "where he stands at the kick-off" }, corner_defence_left = { type = "numbers", doc = "his place when the rival takes a corner from the left" }, corner_defence_right = { type = "numbers", doc = "the same from the right" }, corner_attack_left = { type = "numbers", doc = "his place when his team takes a corner from the left" }, corner_attack_right = { type = "numbers", doc = "the same from the right" }, penalty_defence = { type = "numbers", doc = "his place when the rival takes a penalty" }, penalty_attack = { type = "numbers", doc = "his place when his team takes a penalty" }, role = { type = "string", values = ["keeper", "centre_back", "full_back", "attacking_midfielder", "defensive_midfielder", "midfielder", "wide_midfielder", "forward", "winger", "second_striker"], doc = "what he plays as (default: by his line and how wide he stands)" }, passes_to = { type = "string", doc = "the player he looks for with the ball, \"\" nobody (default: the nearest of the next line)" }, portrait = { type = "numbers", doc = "how far his picture is moved in the menus" } } }
+symmetric = { type = "bool", doc = "true: the right side is the left one reflected, so only the left and the middle are written (with `shape`)" }
+kickers = { type = "strings", doc = "who kicks off and who stands beside him (default: the most central forward and the one to his left)" }
+order = { type = "strings", doc = "every player by name in the order the team's members fill the places (with `shape`; default: the keeper, then line by line, each from the middle outwards)" }
+power = { type = "table", doc = "its stars: { attack = 4, defence = 2 } (default: the base's, 3 and 3 without one)", fields = { attack = { type = "int", min = 0 }, defence = { type = "int", min = 0 } } }
+cells = { type = "table", doc = "other cells by column name" }
+
+[add.entry.Edit.id]
+type = "any"
+required = true
+doc = "the formation: a game id, a game formation's English name or <mod>.<id>"
 
 [add.entry.Remove]
 entry_table = "remove"
 doc = "a formation removed"
-target = { type = "any", required = true, doc = "the formation: a game id, a name or <mod>.<name>" }
+
+[add.entry.Remove.id]
+type = "any"
+required = true
+doc = "the formation: a game id, a game formation's English name or <mod>.<id>"
 
 [add.entry.Alias]
 entry_table = "alias"

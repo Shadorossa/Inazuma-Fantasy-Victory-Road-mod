@@ -149,7 +149,7 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.D
 
   -- Shows squad `set` on the dock: true when it moved there.
   local function take_squad(set)
-    if not TP.set_local(D.screen, "n5", set) then return false end
+    if not VRFW.host.set_local(D.screen, "n5", set) then return false end
     ask("SetShowTeamDockNo", set)
     pcall(function() SetFormationId(GetTeamDockFormationId()) end)
     return true
@@ -157,10 +157,10 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.D
 
   -- Redraws squad `set` through the dock's own L1 (its guards can refuse a direct redraw).
   local function redraw_squad(set)
-    if TP.retail("OnFunction") == nil or not TP.set_local(D.screen, "n5", set + 1) then return end
+    if TP.retail("OnFunction") == nil or not VRFW.host.set_local(D.screen, "n5", set + 1) then return end
     local ok, err = pcall(OnFunction, TP.NEXT_DOCK, D.LEFT)
     if not ok then TP.log("squad redraw failed:", tostring(err)) end
-    if squad() ~= set then TP.set_local(D.screen, "n5", set) end
+    if squad() ~= set then VRFW.host.set_local(D.screen, "n5", set) end
   end
 
   -- Runs a bank request of the lineup screen once the dock takes input again (inside a coroutine).
@@ -191,7 +191,7 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.D
       local ok, err = pcall(redraw)
       if not ok then TP.log("redraw after the bank failed:", tostring(err)) end
     end
-    local active = TP.local_value(D.screen, "n4")
+    local active = VRFW.host.local_value(D.screen, "n4")
     ask("SetActiveDockBackground", active ~= nil and active == set)
   end
 
@@ -204,4 +204,11 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.D
       end
     end)
   end
+  -- The screen closes: the plans whose slot the player filled by hand are dropped now, once (TP.drop_filled), never
+  -- while cards are drawn.
+  VRFW.host.wrap_once("FinalizeMenu", "BasicQOL.team_planner.dock_close", function(previous, ...)
+    local ok, err = pcall(TP.drop_filled)
+    if not ok then TP.log("dropping the filled plans failed:", tostring(err)) end
+    return previous(...)
+  end, { create = true })
 end

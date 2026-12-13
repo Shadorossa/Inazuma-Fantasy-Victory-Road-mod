@@ -709,6 +709,77 @@ if VRFW.host.hook_command == nil then
     return results_of(pcall(_ENV.funcLuaCommand, id, ...))
   end
 
+  -- True once the ModLoader's Lua commands answer; checked until then, never again after.
+  local commands_on = false
+
+  --- VRFW.host.commands_on(): true once the ModLoader's Lua commands (CMND_VRFW_*) answer. The loader's init runs beside the game's boot, so the first title menus can step before it: a CMND_VRFW_* command then gets the game's own `false`, not the loader's answer. Call only from OnInit, Step or another callback.
+  function H.commands_on()
+    if not commands_on then
+      commands_on = type(H.command(VRFW.commands.VRFW_LOADER_VERSION)) == "number"
+    end
+    return commands_on
+  end
+
+  -- Why a config value of the wrong type came: read before the loader's commands answer (the game's `false`), or a
+  -- value of another type in options.toml / config.toml.
+  local function wrong_type(kind, first)
+    if first == false and not H.commands_on() then
+      return "was read before VRFW's Lua commands are on (the loader's init is still running)"
+    end
+    return "must be a " .. kind .. ", got " .. type(first)
+  end
+
+  -- Raises the error of a config value `key` of `mod` that is missing or not of `kind`, naming both.
+  local function config_value(mod, key, kind, first, ...)
+    if first == nil then
+      error("options.toml of " .. tostring(mod) .. " lacks [config] value " .. tostring(key), 3)
+    end
+    if kind ~= nil and type(first) ~= kind then
+      error("options.toml of " .. tostring(mod) .. ": " .. tostring(key) .. " " .. wrong_type(kind, first), 3)
+    end
+    return first, ...
+  end
+
+  --- VRFW.host.config(mod, key[, kind]): the value of `key` (`<section>.<name>`, options.toml [config.<section>] with the player's config.toml override) of mod `mod`; an array answers its items. No default (a key that is missing or an empty array answers nil): a missing value, or one that is not of type `kind` ("number", "string", "boolean") when given, raises an error naming the mod and the key. Call only from OnInit, Step or another callback.
+  function H.config(mod, key, kind)
+    return config_value(mod, key, kind, H.command(VRFW.commands.VRFW_CONFIG_GET, mod, key))
+  end
+
+  -- The logger of the config values that are missing or of the wrong type, made at the first one.
+  local config_log = nil
+
+  -- Logs once per mod and key why config value `key` of `mod` cannot be used.
+  local function config_problem(mod, key, why)
+    config_log = config_log or VRFW.logger.new("config")
+    config_log.once(tostring(mod) .. ":" .. tostring(key), "ERROR options.toml of", tostring(mod), "[config]",
+      tostring(key), why)
+  end
+
+  -- The values of config `key` of `mod`, or nil (logged once) when the first is missing and `required`, or is not of `kind`.
+  local function config_checked(mod, key, kind, required, first, ...)
+    if first == nil then
+      if required then
+        config_problem(mod, key, "is missing: the feature that reads it is off")
+      end
+      return nil
+    end
+    if kind ~= nil and type(first) ~= kind then
+      config_problem(mod, key, wrong_type(kind, first) .. ": not used")
+      return nil
+    end
+    return first, ...
+  end
+
+  --- VRFW.host.config_or_warn(mod, key[, kind]): VRFW.host.config without the error, for code that runs inside a retail callback: a missing value, or one not of type `kind`, is logged once (mod and key) and answers nil, so the feature that reads it switches itself off. Call only from OnInit, Step or another callback.
+  function H.config_or_warn(mod, key, kind)
+    return config_checked(mod, key, kind, true, H.command(VRFW.commands.VRFW_CONFIG_GET, mod, key))
+  end
+
+  --- VRFW.host.config_optional(mod, key[, kind]): a config value that may be absent by design (one entry of a per-item table, a list that may be empty): nil when missing or an empty array, nil and one logged error when it is not of type `kind`; an array answers its items. Call only from OnInit, Step or another callback.
+  function H.config_optional(mod, key, kind)
+    return config_checked(mod, key, kind, false, H.command(VRFW.commands.VRFW_CONFIG_GET, mod, key))
+  end
+
   -- The logger of the missing text rows, made at the first one.
   local text_log = nil
   -- The ids found missing in this VM (logged once; later calls answer "" without asking the game), the text ids of
@@ -817,6 +888,7 @@ if VRFW.host.hook_command == nil then
   local stamp = 0                    -- bumped whenever every kept answer is dropped
   local shown_stamp = 0              -- bumped whenever the kept shown answers are dropped (a show or hide)
   local version = 0                  -- bumped at either drop (VRFW.host.layers.version)
+  local open_version = 0             -- bumped when open answers go, not at a show or hide (VRFW.host.layers.open_version)
   local post_layers_pending = false  -- a post-slot open, close, regroup or animation runs later in this frame
   local post_shown_pending = false   -- a post-slot show or hide runs later in this frame
   local layers_state = nil           -- nil = not started, false = cannot keep answers here, true = up
@@ -827,6 +899,7 @@ if VRFW.host.hook_command == nil then
   local function forget_all()
     stamp = stamp + 1
     version = version + 1
+    open_version = open_version + 1
   end
 
   local function forget_shown()
@@ -869,6 +942,7 @@ if VRFW.host.hook_command == nil then
       r.count = nil
     end
     layers_missing[layer] = nil
+    open_version = open_version + 1
     forget_shown()
   end
 
@@ -1082,6 +1156,14 @@ if VRFW.host.hook_command == nil then
       return nil
     end
     return version
+  end
+
+  --- VRFW.host.layers.open_version(): like VRFW.host.layers.version, but unchanged by a show or hide (SET_LAYER_VISIBLE, a list view's own row shows): it changes only when a layer may have opened, closed, loaded or changed group, so a script can keep what it derives from open and loading states (CMND_IS_LOADING_LAYER) across a menu that shows or hides layers every frame. nil while answers are not kept. Call only from OnInit, Step or another callback.
+  function layers.open_version()
+    if not keeps() then
+      return nil
+    end
+    return open_version
   end
 
   -- Layers this menu has (CMND_IS_EXIST_LAYER 0xD14B60: instance 0 is in the menu's layer table). A layer found is

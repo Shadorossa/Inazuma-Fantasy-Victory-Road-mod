@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "vrfw_pp_dots"
@@ -14,8 +13,8 @@ remove = [
 [[VRFW.MenuObjectSet]]
 object = "soccer11_05_formation_status_base"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x1F2FA1D9, 0x5A709C12, 0xFA48C7C5, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x6828914F, 0x5A709C12, 0xFA48C7C5, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_pp_dots0", "_pos_base01", "vrfw_pp_dots", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_pp_dots1", "_pos_base01", "vrfw_pp_dots", 1] },
 ]
 
 [[VRFW.MenuPatch]]

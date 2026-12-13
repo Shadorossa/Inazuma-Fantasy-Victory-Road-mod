@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 # The X guide of the pre-match skip in event_menu (graft basicqol_prematch_skip): a locator joint, an attach row and the
 # guide layer.
@@ -15,7 +14,7 @@ translate = [-464.0, -44.0, 0.0]
 name = "basicqol_xskip_locator"
 from = "soccer01_31_replay_button_guide_locator"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x1FC3E30B, 0x497FF0A5, 0x9D0C4B52, 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_xskip_atc", "_basicqol_xskip01", "basicqol_xskip_guide", 0] },
 ]
 
 [[VRFW.MenuRedirect]]

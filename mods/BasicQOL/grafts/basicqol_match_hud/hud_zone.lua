@@ -100,8 +100,12 @@ end
 
 local function HLZ_Follow()
   if not hlz.subscribed then
-    -- Subscribed from a callback (never at load); asked again each PostStep until the framework takes it.
+    -- Subscribed from a callback (never at load); asked again each PostStep until the framework takes it, then the
+    -- area title menu is asked once for the anchor it holds (it sends it again only when it moves).
     hlz.subscribed = VRFW.menu_event.on(HLZ_ANCHOR.event, HLZ_ANCHOR.zone_menu, HLZ_OWNER, HLZ_OnAnchor)
+    if hlz.subscribed then
+      VRFW.menu_event.emit(HLZ_ANCHOR.event .. ":ask")
+    end
   end
   local L, a = BasicQOL.hud_layout, hlz.anchor
   if a == nil or not hlz.due or hlz.moves >= L.ZONE_EXEC_MOVES_MAX then
@@ -163,18 +167,18 @@ end)
 
 local HLZ_TL_KEY = @crc:basicqol_hud_timeline_zone@
 local hlz_logged = false             -- one log line per zone menu
-local hlz_prevLimit = rawget(_ENV, "UpdateZoneLimitTimer")
-if type(hlz_prevLimit) == "function" then
-  rawset(_ENV, "UpdateZoneLimitTimer", function(...)
-    local r = Pack(hlz_prevLimit(...))
-    local rate = ...
-    if type(rate) == "number" and rate == rate and type(funcLuaCommand) == "function" then
-      if not hlz_logged then
-        hlz_logged = true
-        VRFW.host.command(@crc:CMND_VRFW_LOG_DEBUG@, "BasicQOL match HUD timeline", "zone rate", rate)
-      end
-      SetParamPerMille(HLZ_TL_KEY, rate)
+local hlz_wrapped, hlz_why = VRFW.host.wrap_once("UpdateZoneLimitTimer", "BasicQOL.hud_layout.zone_timeline", function(previous, ...)
+  local r = Pack(previous(...))
+  local rate = ...
+  if type(rate) == "number" and rate == rate and type(funcLuaCommand) == "function" then
+    if not hlz_logged then
+      hlz_logged = true
+      VRFW.host.command(@crc:CMND_VRFW_LOG_DEBUG@, "BasicQOL match HUD timeline", "zone rate", rate)
     end
-    return table.unpack(r, 1, r.n)
-  end)
+    SetParamPerMille(HLZ_TL_KEY, rate)
+  end
+  return table.unpack(r, 1, r.n)
+end)
+if not hlz_wrapped then
+  VRFW.host.command(@crc:CMND_VRFW_LOG_DEBUG@, "BasicQOL match HUD timeline", "UpdateZoneLimitTimer not wrapped: " .. tostring(hlz_why))
 end

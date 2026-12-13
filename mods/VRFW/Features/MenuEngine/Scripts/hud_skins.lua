@@ -1,3 +1,4 @@
+-- vrfw: order = 350
 -- The HUD skins: the retail look each declared part of the match HUD takes (content\hud_skins, the VRFW.Menu.HudSkin type, schema 1).
 VRFW.hud_skins = VRFW.hud_skins or {}
 

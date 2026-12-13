@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# The once-per-save flag of a redeem code is the framework's, named by the code (Content/RedeemCodes.toml:
+# InazumaFantasy.redeemed_<code>); the two flags a save may hold keep their pinned bits under the new names, so a code
+# already redeemed stays redeemed.
+number = 4
+id = "InazumaFantasy.redeem_code_flags"
+description = "The redeem code flags are named by their code"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.RedeemedFantasy26"
+new = "InazumaFantasy.redeemed_fantasy26"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.RedeemedVictoriaFtsy"
+new = "InazumaFantasy.redeemed_victoriaftsy"

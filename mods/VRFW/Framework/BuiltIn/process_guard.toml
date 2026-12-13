@@ -3,7 +3,6 @@ type = "VRFW.Framework.ProcessGuardPolicy"
 # framework: a mod or the player's config.toml cannot change it. The loader writes this list as the game process's own
 # access list (DACL) when it starts. A right that no grant names is denied to every program that opens the game, so an
 # outside memory editor of the player's account can no longer read or write the game's memory.
-schema = 1
 
 # The trustee "system" is the LocalSystem account, which Windows services and antivirus programs use.
 # The trustee "user" is the player's account, so it covers every program the player runs: Steam, Discord, Task Manager,

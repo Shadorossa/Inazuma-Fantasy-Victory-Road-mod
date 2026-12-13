@@ -13,9 +13,10 @@
 -- export the focused template to a team file (.vrtm) or import one into it (BasicQOL.team_file_flow). Alt (CMD_FUNC1)
 -- deletes the focused template's team after a yes / no window (never the team in use); R3 (CMD_FUNC6) picks the focused
 -- team up to move it: the cursor goes to any cell of any page, Accept puts it there (an empty cell) or swaps the two
--- teams, Back leaves it where it was. The footer draws over the window's veil while it is open. The team dock
--- leaves the shown and the active template in menu parameters and reads the pick (and whether a template changed)
--- back from others; layout, sounds and parameter names:
+-- teams, Back leaves it where it was. The footer draws over the window's veil while it is open. Opened to pick only
+-- (the free match's team list), it has Accept and the pages alone: X, Y, Select, Alt and R3 do nothing. The opener
+-- (BasicQOL.template_bank.open) leaves the shown and the active template and the pick-only mark in menu parameters
+-- and reads the pick (and whether a template changed) back from others; layout, sounds and parameter names:
 -- BasicQOL's options.toml [config.template_bank]; pictures: the screen art roles of screen `template_bank`.
 INCLUDE("LUA_PROG_BASE")
 INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")
@@ -36,7 +37,7 @@ local LAYOUT_NUMBERS = {"screen_w", "screen_h", "dim", "window_x", "window_y", "
   "priority_tile", "priority_text", "plate_pool", "text_pool",
   "text_scale", "text_node_x", "guide_offset", "open_wait"}
 local LAYOUT_TEXTS = {"menu", "art", "page_glyph_prev", "page_glyph_next", "shown_param", "active_param", "result_param",
-  "changed_param", "sound_pick",
+  "changed_param", "pick_only_param", "sound_pick",
   "sound_back", "sound_page", "sound_refused"}
 
 -- The text rows the screen reads (Features/TeamTemplates/team_templates_texts.toml).
@@ -44,7 +45,7 @@ local T = {
   TITLE = "basicqol_template_bank_title", PAGE = "basicqol_template_bank_page",
   EMPTY = "basicqol_template_bank_empty", UNNAMED = "basicqol_template_bank_unnamed",
   FORMATION = "basicqol_template_bank_formation",
-  KEY_LOAD = "basicqol_template_bank_key_load", KEY_PAGE = "basicqol_template_bank_key_page",
+  KEY_LOAD = "basicqol_template_bank_key_load", KEY_PICK = "basicqol_template_bank_key_pick", KEY_PAGE = "basicqol_template_bank_key_page",
   KEY_COPY = "basicqol_template_bank_key_copy", KEY_PASTE = "basicqol_template_bank_key_paste",
   KEY_FILE = "basicqol_template_bank_key_file", PASTE_OVERWRITE = "basicqol_template_bank_paste_overwrite",
   PASTE_FAIL = "basicqol_template_bank_paste_fail", PASTE_REPEATED = "basicqol_template_bank_paste_repeated",
@@ -69,6 +70,7 @@ local S = {
   count = 0,               -- the templates of the save
   listed = 0,              -- the templates the grid lists: whole pages up to the last saved one and a free cell
   shown = 1, active = 0,   -- the template on the team dock and the active team's template (0 = none)
+  pick_only = false,       -- opened to pick a template only: Accept and the pages, no copy, file, delete or move
   cards = {},              -- template -> its card (BasicQOL.template_cards), false when empty
   texts = {},
   grid = nil, crest = nil, -- the cells (VRFW.emblem_grid) and the preview's crest (a grid of one tile)
@@ -77,7 +79,7 @@ local S = {
   moving = nil,            -- the template R3 picked up to move, while its new place is picked
   changed = false,         -- a template was written (a paste, an import, a delete or a move): the dock draws its team again
   job = nil,               -- the running paste or «File» window (a coroutine: its windows wait), resumed each frame
-  press = nil,             -- the X / Select / Alt / R3 key presses (BasicQOL.menu_key, asked on input news only)
+  press = nil,             -- the X / Select / Alt / R3 key presses (VRFW.input_news, asked on input news only)
   owner = nil,             -- the menu whose button guide this screen writes (the game's GUIDE_OWNER parameter); nil = its own
   guide = nil,             -- the footer layers raised over the veil and the draw priority each one had: {layer, priority}
   used = {plate = 0, text = 0, plate_was = 0, text_was = 0},
@@ -114,24 +116,16 @@ local function Text(id, ...)
   return VRFW.text_fold.fill_template(s, ...)
 end
 
--- The layout of [config.template_bank]; nil and the keys it lacks.
+-- The layout of [config.template_bank] (an error names a missing value).
 local function ReadLayout()
-  local L, missing = {}, {}
+  local L = {}
   local function read(keys, kind)
     for _, key in ipairs(keys) do
-      local value = Command(VRFW.commands.VRFW_CONFIG_GET, MOD, CONFIG .. key)
-      if type(value) == kind then
-        L[key] = value
-      else
-        missing[#missing + 1] = key
-      end
+      L[key] = VRFW.host.config(MOD, CONFIG .. key, kind)
     end
   end
   read(LAYOUT_NUMBERS, "number")
   read(LAYOUT_TEXTS, "string")
-  if #missing > 0 then
-    return nil, table.concat(missing, ", ")
-  end
   return L
 end
 
@@ -144,7 +138,7 @@ local function Names()
   end
   return {
     menu = crc(L.menu), shown = crc(L.shown_param), active = crc(L.active_param), result = crc(L.result_param),
-    changed = crc(L.changed_param), copy_key = crc("CMD_FUNC4"), paste_key = crc("CMD_FUNC3"), file_key = crc("CMD_FUNC2"),
+    changed = crc(L.changed_param), pick_only = crc(L.pick_only_param), copy_key = crc("CMD_FUNC4"), paste_key = crc("CMD_FUNC3"), file_key = crc("CMD_FUNC2"),
     delete_key = crc("CMD_FUNC1"), move_key = crc("CMD_FUNC6"), back_key = crc("CMD_BACK"),
     anchor = crc("save01_02_list_item"), header = crc("mainmenu90_01_header"),
     guide_line = crc("mainmenu90_05_content_guide_line01"), cursor = crc("cmn05_01_cursor"),
@@ -464,7 +458,7 @@ end
 
 -- The footer: the game's button guide with Load (Accept), Page (L1 / R1, Z / C), Copy (X), Paste (Y, while a template
 -- is copied), File (Select), Delete (Alt) and Move (R3); while a team is being moved only «Move here» (Accept), Page
--- and Cancel (Back). Written into the top menu's guide when the team dock handed it over (as «Banco» writes it: one
+-- and Cancel (Back); opened to pick only, Choose (Accept) and Page. Written into the top menu's guide when the team dock handed it over (as «Banco» writes it: one
 -- footer on screen), else into this screen's own; Back is the game's return arrow guide. Written again when the copy
 -- or the move changes.
 local function UpdateButtonGuide()
@@ -475,7 +469,10 @@ local function UpdateButtonGuide()
     ids[#ids + 1], glyphs[#glyphs + 1], keys[#keys + 1], offsets[#offsets + 1] = VRFW.crc32(text), glyph, key,
       L.guide_offset
   end
-  if S.moving ~= nil then
+  if S.pick_only then
+    add(T.KEY_PICK, K.GLYPH_ENTER, N.enter)
+    add(T.KEY_PAGE, K.GLYPH_FUNCL1, N.page_key)
+  elseif S.moving ~= nil then
     add(T.KEY_MOVE_HERE, K.GLYPH_ENTER, N.enter)
     add(T.KEY_PAGE, K.GLYPH_FUNCL1, N.page_key)
     add(T.KEY_CANCEL, K.GLYPH_BACK, N.back_key)
@@ -789,14 +786,20 @@ local function StepMoving(act, move)
 end
 
 -- One frame of the grid's keys and pointer: a move or a page turn redraws the preview; X copies, Y pastes, Select opens
--- the «File» window, Alt deletes, R3 moves.
+-- the «File» window, Alt deletes, R3 moves (none of them when the screen only picks).
 local function StepGrid()
   local before = S.grid.sel
   local act = S.grid:step()
+  if S.pick_only and act ~= nil and act.act == "all" then
+    act = nil
+  end
   -- every key is read every frame, so no press is seen late
   local P, N = S.press, S.N
   local copy, file, delete, move = P.pressed(N.copy_key), P.pressed(N.file_key), P.pressed(N.delete_key),
     P.pressed(N.move_key)
+  if S.pick_only then
+    copy, file, delete, move = false, false, false, false
+  end
   if S.moving ~= nil then
     if StepMoving(act, move) then
       return
@@ -897,10 +900,7 @@ end
 -- A screen opened with no layout or no templates closes itself at once (its name from the same config row).
 local function CloseLost()
   S.lost = false
-  local name = Command(VRFW.commands.VRFW_CONFIG_GET, MOD, CONFIG .. "menu")
-  if type(name) == "string" then
-    Command(VRFW.commands.CLOSE_MENU_OBJECT, VRFW.crc32(name))
-  end
+  Command(VRFW.commands.CLOSE_MENU_OBJECT, VRFW.crc32(VRFW.host.config(MOD, CONFIG .. "menu", "string")))
 end
 
 -- Draws again once the textures a drawing waited for are in (the screen kit's redraw), while the screen is open.
@@ -952,13 +952,12 @@ function OnInit()
   S.ready, S.closing, S.lost, S.cards, S.texts, S.grid, S.crest, S.owner = false, nil, false, {}, {}, nil, nil, nil
   S.copied, S.moving, S.changed, S.job, S.guide, S.setup = nil, nil, false, nil, nil, {}
   S.lineup_open = false
-  S.press = BasicQOL.menu_key.new_press()
+  S.press = VRFW.input_news.new_press()
   S.press.reset()
-  local layout, missing = ReadLayout()
+  local layout = ReadLayout()
   local usable, count = Command(BasicQOL.template_numbers.INFO)
-  if layout == nil or usable ~= true or type(count) ~= "number" or count < 1 then
-    Log("open: [config.template_bank] lacks", tostring(missing), "or no templates (", tostring(usable), tostring(count),
-      "): closing")
+  if usable ~= true or type(count) ~= "number" or count < 1 then
+    Log("open: no templates (", tostring(usable), tostring(count), "): closing")
     S.N, S.lost = nil, true
     return
   end
@@ -969,6 +968,7 @@ function OnInit()
   VRFW.paint.hidden({S.N.tile, S.N.label, S.N.crest, VRFW.lineup.FRAME, VRFW.lineup.CARD})
   S.shown = math.max(1, math.min(count, TakeParam(S.N.shown, 1)))
   S.active = TakeParam(S.N.active, 0)
+  S.pick_only = TakeParam(S.N.pick_only, 0) == 1
   S.owner = TakeParam(VRFW.menu_keys.GUIDE_OWNER, nil)
   S.listed = ListedCount(count, layout.grid_cols * layout.grid_rows)
   VRFW.param.clear(S.N.result)
@@ -981,6 +981,7 @@ function OnInit()
   end
   S.used = {plate = 0, text = 0, plate_was = S.L.plate_pool, text_was = S.L.text_pool}
   Log("open", count, "template(s),", S.listed, "listed, shown", S.shown, "active", S.active,
+    S.pick_only and "to pick only," or "",
     S.owner ~= nil and "in the top menu's footer" or "with its own footer")
 end
 

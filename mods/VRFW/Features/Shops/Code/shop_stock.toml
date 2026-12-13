@@ -1,0 +1,8 @@
+type = "VRFW.Game.Code"
+
+# Shop stock of items never used up (docs/framework/item-kinds.md).
+
+# (item) -> the stock a row of the item sells (max_stack - held, at most the game's u8 stock cell); -1 = the row's own stock.
+[[VRFW.Command]]
+name = "CMND_VRFW_SHOP_ROOM"
+handler = "ShopStock.Room"

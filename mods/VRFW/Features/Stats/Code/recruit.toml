@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 1
 
 # Recruit service: club counts the game Lua cannot read itself (element / position requirements).
 
@@ -12,7 +11,7 @@ name = "CMND_VRFW_RECRUIT_HOLDERS"
 handler = "Recruit.Holders"
 
 [[VRFW.Command]]
-name = "CMND_VRFW_RECRUIT_ROSTER"  # () -> { {param, level, rarity}... }: the whole club (can it field a challenge)
+name = "CMND_VRFW_RECRUIT_ROSTER"  # () -> { {handle, param, level, rarity, position}... }: the whole club (can it field a challenge; a screen's bank pick)
 handler = "Recruit.Roster"
 
 [[VRFW.Command]]

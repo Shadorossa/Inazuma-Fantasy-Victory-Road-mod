@@ -1,7 +1,9 @@
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save"]
+-- BasicQOL's scripts of the player album (docs/mods/basicqol.md).
+-- Player album: builds the roster from chara_base / chara_param at the first opening; keeps album_unlocks.json.
 
 local Cat = require "lib/original_names_catalogue"
 local Catalogue = VRFW.catalogue
-local RealPlayers = VRFW.real_players
 local T = require "lib/original_names_tables"
 local GameText = VRFW.names
 local Fold = VRFW.text_fold
@@ -10,11 +12,8 @@ local Unlocks = require "lib/album_unlocks"
 BasicQOL = BasicQOL or {}
 BasicQOL.Album = BasicQOL.Album or {}
 
-local PLAYER_KIND = 10
 local SEARCH_KIND = 4
-local NO_RANK = math.huge
 local GAME_PAGE = 1   -- the bar page of the game's series and of «Specials»
-local GAME_ORDER = 0   -- a game series (never declared) keeps the series table's order on the first page
 local SPECIAL_ORDER = math.huge   -- «Specials» closes the first page
 local NO_DRESS_TEAM = 0   -- a row's plate keeps the card's own kit
 local LAST_RARITY_VALUE = 15   -- chara_param column 41 holds the rarity values 0 to 15
@@ -59,7 +58,7 @@ end
 -- options.toml [config.album]: every key the album reads, with its Lua type
 local CONFIG_KEYS = { display_rarity = "number", game_level_cap = "number", special_icon = "string",
                       team_page_min_players = "number", tie_break = "string",
-                      source_lines = "number" }
+                      source_lines = "number", player_kinds = "table" }
 local config = nil
 
 -- the [config.album] table; an error names the first key it lacks
@@ -76,15 +75,6 @@ local function album_config()
   return config
 end
 
-local function first_team(teams)
-  for _, t in ipairs(teams) do
-    if t ~= 0 then
-      return t
-    end
-  end
-  return nil
-end
-
 local function count(list, have)
   local n = 0
   for _, e in ipairs(list) do
@@ -95,107 +85,6 @@ local function count(list, have)
   return n
 end
 
--- a chara_base row the album may list: a player with a serial number (0 = the avatars) and a name
-local function is_album_player(r)
-  return int(r.kind) == PLAYER_KIND and (int(r.serial_no) or 0) > 0 and u32(r.name_text) ~= 0
-end
-
-local GENDER_OTHER = 3
--- sets e.filter = { position, element, gender, facts = { [kind] = rows } } on every row from the served tables and the
--- player facts of every kind with rows per character (VRFW.chara_facts; mods' characters included): a set of rows each
-local function set_filter_fields(lists)
-  -- only the columns read below: whole rows of these four tables do not fit the script's memory together
-  local function by_id(table_id, columns)
-    local out = {}
-    local ok, rows = pcall(VRFW.table.rows, table_id, columns)
-    if ok and type(rows) == "table" then
-      for _, r in ipairs(rows) do out[u32(r.id)] = r end
-    else
-      warn("table not read for the filter: " .. table_id .. ": " .. tostring(rows))
-    end
-    return out
-  end
-  local params, chara_bases = by_id("character/chara_param", { "id", "main_position", "element" }),
-    by_id("character/chara_base", { "id", "gender" })
-  local facts = {}
-  for _, kind in ipairs(VRFW.chara_facts.kinds()) do
-    local ok, bases = pcall(VRFW.chara_facts.bases, kind)
-    if not ok then warn("player facts " .. kind .. " not read: " .. tostring(bases)) end
-    if ok and bases ~= nil then facts[kind] = bases end
-  end
-  -- the archetype tag data was read only for these facts, so the collector frees it
-  pcall(VRFW.passives.release_data)
-  for _, list in ipairs(lists) do
-    for _, e in ipairs(list) do
-      local param, base = params[u32(e.param or 0)], chara_bases[u32(e.base or 0)]
-      local gender = base and int(base.gender) or 0
-      e.filter = { position = param and int(param.main_position) or 0, element = param and int(param.element) or 0,
-                   gender = (gender == 1 or gender == 2) and gender or GENDER_OTHER, facts = {} }
-      for kind, bases in pairs(facts) do e.filter.facts[kind] = bases[u32(e.base or 0)] end
-    end
-  end
-end
-
--- [base] = the first card of each character whose rarity is at most `shown_rarity`
-local function card_of_base(params, shown_rarity)
-  local out = {}
-  for _, pc in ipairs(params) do
-    if pc[3] <= shown_rarity and out[pc[2]] == nil then
-      out[pc[2]] = pc[1]
-    end
-  end
-  return out
-end
-
--- { [series id] = { page, order, icon, icon_off } } of the series the mods declare (VRFW.Series, docs/framework/series.md):
--- the bar page and the order of each one's tab, its bank tab icons ("" = none)
-local function declared_tabs(declared_series)
-  local out = {}
-  for _, d in ipairs(declared_series) do
-    out[u32(d.series)] = { page = int(d.page) or GAME_PAGE, order = int(d.order) or GAME_ORDER,
-                           icon = d.icon ~= "" and d.icon or nil, icon_off = d.icon_off ~= "" and d.icon_off or nil }
-  end
-  return out
-end
-
-local ALBUM_TEAMS_TYPE = "BasicQOL.AlbumTeams"
-
--- [series id] = { { team, belong, name_text, emblem }, ... }: the «Equipo» teams of the series a BasicQOL.AlbumTeams
--- record names (docs/mods/basicqol.md, album team pages): `team` a new team (`<mod>.<id>`, VRFW.teams.records),
--- `belong` the belong team whose series members join its page (0 = none). The first record of a series wins; a series
--- no mod declares, or a team the build did not make, is left out with a warning.
-local function series_album_teams(declared_series)
-  local id_of_key = {}
-  for _, d in ipairs(declared_series) do id_of_key[tostring(d.key)] = u32(d.series) end
-  local out = {}
-  local ok, files = pcall(VRFW.files.declarations, ALBUM_TEAMS_TYPE)
-  for _, f in ipairs(ok and type(files) == "table" and files or {}) do
-    local own = type(f.data) == "table" and type(f.data.BasicQOL) == "table" and f.data.BasicQOL.AlbumTeams or nil
-    for _, s in ipairs(type(own) == "table" and own or {}) do
-      local sid = type(s) == "table" and id_of_key[tostring(s.series)] or nil
-      if sid == nil then
-        warn(string.format("%s/%s: album teams of series %s, which no mod declares: left out", tostring(f.mod),
-                           tostring(f.file), tostring(type(s) == "table" and s.series)))
-      elseif out[sid] == nil and type(s.teams) == "table" then
-        local teams = {}
-        for _, t in ipairs(s.teams) do
-          local ref = type(t) == "table" and t.team or nil
-          local okr, records = pcall(VRFW.teams.records, tostring(ref))
-          local rec = okr and type(records) == "table" and records[1] or nil
-          if rec and u32(rec.id or 0) ~= 0 then
-            local tid = u32(rec.id)
-            teams[#teams + 1] = { team = tid, belong = t.belong and Catalogue.id_value(t.belong) or 0,
-                                  name_text = u32(rec.name_text or 0), emblem = Catalogue.match_team_crest(tid) }
-          else
-            warn(string.format("series %s: album team %s was not built: left out", tostring(s.series), tostring(ref)))
-          end
-        end
-        out[sid] = teams
-      end
-    end
-  end
-  return out
-end
 
 -- The staff role of card `param`, from the game's chara_param staff flags (VRFW.character.card): "coach", "manager",
 -- or "" for a player: the role filter, the page's face key (the face itself takes VRFW.face_icon's fixed role) and the
@@ -206,479 +95,6 @@ local function row_staff(param)
     return ""
   end
   return (card.coach and "coach") or (card.manager and "manager") or ""
-end
-
--- The order of a row inside a team (owner 2026-12-08): the players by the shirt number each has in that team, then the
--- players with no number there, then the staff. A key per row: class * TEAM_KEY_CLASS + shirt number.
-local TEAM_KEY_CLASS = 100000
-local NUMBERED, UNNUMBERED, STAFF = 1, 2, 3
-
--- [entry] = the shirt number of each row of `list` in the team table's teams `teams` (VRFW.catalogue.members): the team
--- holding the most rows of `list` first (then table order), each row his number in the first team that gives him one;
--- `entry_of(card)` = the row of a member card (nil = none). Two versions of a character are two rows, each his own number.
-local function shirt_numbers(teams, list, entry_of)
-  local wanted = {}
-  for _, e in ipairs(list) do wanted[e] = true end
-  local ranked = {}
-  for i, t in ipairs(teams) do
-    local members, held = Catalogue.members(t), 0
-    for _, m in ipairs(members) do
-      if wanted[entry_of(m.card)] then held = held + 1 end
-    end
-    if held > 0 then ranked[#ranked + 1] = { members = members, held = held, index = i } end
-  end
-  table.sort(ranked, function(a, b)
-    if a.held ~= b.held then return a.held > b.held end
-    return a.index < b.index
-  end)
-  local out = {}
-  for _, r in ipairs(ranked) do
-    for _, m in ipairs(r.members) do
-      local e = entry_of(m.card)
-      if e and wanted[e] and out[e] == nil and (m.number or 0) > 0 then out[e] = m.number end
-    end
-  end
-  return out
-end
-
--- The order key inside a team of row `e` (TEAM_KEY_CLASS): `numbers` from shirt_numbers, `is_staff(e)` true for staff.
-local function team_key(e, numbers, is_staff)
-  if is_staff(e) then return STAFF * TEAM_KEY_CLASS end
-  local n = numbers[e]
-  if n then return NUMBERED * TEAM_KEY_CLASS + n end
-  return UNNUMBERED * TEAM_KEY_CLASS
-end
-
--- Sorts the rows `list` of one team by team_key, rows of one key in the order they had; answers the keys, by position.
-local function sort_in_team(list, numbers, is_staff)
-  local key, place = {}, {}
-  for i, e in ipairs(list) do
-    key[e], place[e] = team_key(e, numbers, is_staff), i
-  end
-  table.sort(list, function(a, b)
-    if key[a] ~= key[b] then return key[a] < key[b] end
-    return place[a] < place[b]
-  end)
-  local keys = {}
-  for i, e in ipairs(list) do keys[i] = key[e] end
-  return keys
-end
-
--- The «Equipo» groups of series `s` (index `si`) from its album teams: each team's rows of its cards and the series' rows
--- of its belong team, in team order (sort_in_team: shirt numbers in that team, then players with none, then staff), then
--- one group of the series' rows no team holds, under the series' own team, in the series' order (`keys` = [entry] = key;
--- `entry_of(card)` = the row of a card).
-local function album_team_groups(si, s, list, teams, own_team, entry_of, keys, is_staff)
-  local groups, placed = {}, {}
-  for _, t in ipairs(teams) do
-    local g = { team = t.team, ty = s.ty, si = si, list = {}, emblem = t.emblem, own = true }
-    local in_team = {}
-    local function add(e)
-      if e and not in_team[e] then
-        in_team[e] = true
-        placed[e] = true
-        g.list[#g.list + 1] = e
-      end
-    end
-    for _, m in ipairs(Catalogue.members(t.team)) do add(entry_of(m.card)) end
-    if t.belong ~= 0 then
-      for _, e in ipairs(list) do
-        for _, b in ipairs(e.teams) do
-          if b == t.belong then add(e) break end
-        end
-      end
-    end
-    if #g.list > 0 then
-      g.keys = sort_in_team(g.list, shirt_numbers({ t.team }, g.list, entry_of), is_staff)
-      groups[#groups + 1] = g
-    end
-  end
-  local rest = { team = own_team, ty = s.ty, si = si, list = {}, keys = {} }
-  for _, e in ipairs(list) do
-    if not placed[e] then
-      rest.list[#rest.list + 1] = e
-      rest.keys[#rest.keys + 1] = keys[e]
-    end
-  end
-  if #rest.list > 0 then groups[#groups + 1] = rest end
-  return groups
-end
-
--- The roster: every player of chara_base with a card, in the series chara_series_config gives his chara_base row, or
--- in the exclusive series his belong team gives him (an exclusive VRFW.Series). A mod's player joins
--- his series with no file of the album; cards above the shown rarity go to "Specials".
-local function build()
-  local params, base_of, card_base = {}, {}, {}
-  local shown_rarity = int(album_config().display_rarity)
-  local special_cards = {}        -- { param, base, rarity } of the cards above the shown rarity
-  local is_special = {}
-  for _, c in ipairs(VRFW.character.cards()) do
-    local p, b = u32(c.id), u32(c.base)
-    card_base[p] = b
-    local rar = int(c.rarity) or 0
-    -- a card a mod hides (its rarity removed by the rarity engine, the card hidden by the card filter, or left out of
-    -- the album alone: character `album_hidden`) is in no row, «Specials» or count; nor is a card above the shown
-    -- rarity that the game uses at or below it (effective rarity): the player's row is his card
-    local played_as_shown = rar > shown_rarity and VRFW.character.rarity_used(rar) <= shown_rarity
-    local shown = VRFW.character.rarity_kept(rar) and not VRFW.character.hidden(p) and not VRFW.character.album_hidden(p)
-    if p ~= 0 and b ~= 0 and shown and not played_as_shown then
-      base_of[p] = b
-      params[#params + 1] = { p, b, rar }
-      if rar > shown_rarity then
-        special_cards[#special_cards + 1] = { p, b, rar }
-        is_special[p] = true
-      end
-    end
-  end
-  local card = card_of_base(params, shown_rarity)
-  -- a declared series with a belong team keeps its series and its team in the catalogue, players or not
-  local declared_series = VRFW.character.declared_series()
-  -- a team series (VRFW.Series `teams`) keeps its series and its new teams in the catalogue too
-  local tabs, declared, team_series = declared_tabs(declared_series), {}, {}
-  for _, d in ipairs(declared_series) do
-    if u32(d.team) ~= 0 then
-      declared[#declared + 1] = { u32(d.series), u32(d.team) }
-    end
-    if type(d.teams) == "table" and #d.teams > 0 then
-      team_series[u32(d.series)] = d.teams
-      for _, t in ipairs(d.teams) do
-        declared[#declared + 1] = { u32(d.series), u32(t.team) }
-      end
-    end
-  end
-  local cat = Cat.build(Cat.series_rows(), Cat.belong_rows(), Cat.charas(), declared)
-  for _, teams in pairs(team_series) do
-    for _, t in ipairs(teams) do
-      cat.team_names[u32(t.team)] = cat.team_names[u32(t.team)] or u32(t.name_text)
-    end
-  end
-  -- a series' «Equipo» teams (BasicQOL.AlbumTeams): their names join the catalogue's team names
-  local album_teams, own_team_of = series_album_teams(declared_series), {}
-  for _, d in ipairs(declared_series) do own_team_of[u32(d.series)] = u32(d.team) end
-  for _, teams in pairs(album_teams) do
-    for _, t in ipairs(teams) do
-      cat.team_names[t.team] = cat.team_names[t.team] or t.name_text
-    end
-  end
-  local series_of = {}
-  for si, s in ipairs(cat.series) do
-    series_of[s.id] = si
-  end
-  -- the roster position of a chara_base row's series: his exclusive series when the catalogue has it, else his own
-  local function series_index(r)
-    local exclusive = VRFW.character.exclusive_series(u32(r.id))
-    return (exclusive ~= 0 and series_of[exclusive]) or series_of[u32(r.series)]
-  end
-  -- a player of the album: a member of a mod's exclusive series is one by that declaration (a mod's community player
-  -- made from an avatar code has no face icon of his own yet), any other character by the one real-player rule
-  local function album_real(b)
-    return VRFW.character.exclusive_series(b) ~= 0 or RealPlayers.of_character(b) ~= false
-  end
-  -- only the columns read below (the whole table as Lua rows cost most of the build); the tie_break column when the
-  -- table has it (tie_key names a missing one)
-  local columns = { "id", "name", "name_text", "kind", "serial_no", "series", "team_1", "team_2", "team_3",
-                    "sort_order", "voice_bank" }
-  for _, c in ipairs(VRFW.table.columns("character/chara_base")) do
-    if c == album_config().tie_break then columns[#columns + 1] = c break end
-  end
-  local rows = VRFW.table.rows("character/chara_base", columns)
-  local listed, not_real = {}, 0
-  for _, r in ipairs(rows) do
-    local b = u32(r.id)
-    if card[b] and is_album_player(r) and series_index(r) then
-      if not album_real(b) then
-        not_real = not_real + 1
-      else
-        listed[b] = true
-      end
-    end
-  end
-  -- the album's rows in the tie-break order of [config.album] tie_break (a chara_base column): the last key of every
-  -- page's sort and the row that keeps a folded face, never the table position (the files of the mods can move)
-  local tie_column = album_config().tie_break
-  local function tie_key(r)
-    local v = r[tie_column]
-    if v == nil then error("options.toml [config.album] tie_break: chara_base has no column " .. tie_column) end
-    return type(v) == "number" and u32(v) or tostring(v)
-  end
-  local album_rows = {}
-  for _, r in ipairs(rows) do
-    if listed[u32(r.id)] then album_rows[#album_rows + 1] = r end
-  end
-  table.sort(album_rows, function(a, b) return tie_key(a) < tie_key(b) end)
-  -- one row per face (internal name + name text)
-  local entries, by_base, by_face, fold_into = {}, {}, {}, {}
-  local order_of = {}
-  local folded = 0
-  for _, r in ipairs(album_rows) do
-    local b = u32(r.id)
-    if listed[b] then
-      local face = tostring(r.name) .. "\0" .. u32(r.name_text)
-      local into = by_face[face]
-      if into then
-        fold_into[b] = into
-        folded = folded + 1
-      else
-        local e = { base = b, param = card[b], name_text = u32(r.name_text), si = series_index(r),
-                    teams = { u32(r.team_1), u32(r.team_2), u32(r.team_3) }, bases = { b } }
-        entries[#entries + 1] = e
-        by_base[b] = e
-        order_of[e] = { sort = int(r.sort_order) or 0, serial = int(r.serial_no) or 0, index = #entries }
-        by_face[face] = b
-      end
-    end
-  end
-  for b, into in pairs(fold_into) do
-    local e = by_base[into]
-    local hops = 0
-    while e == nil and fold_into[into] and hops < 8 do
-      into = fold_into[into]
-      e = by_base[into]
-      hops = hops + 1
-    end
-    if e then
-      e.bases[#e.bases + 1] = b
-      by_base[b] = e
-    end
-  end
-  -- a character with only special cards has no row: his cards go to "Specials" under his own face and name
-  local has_card = {}
-  for _, b in pairs(base_of) do
-    has_card[b] = true
-  end
-  local special_only, special_players = {}, {}
-  for _, r in ipairs(rows) do
-    local b = u32(r.id)
-    local si = series_index(r)
-    if has_card[b] and not card[b] and not special_only[b] and si and is_album_player(r) and album_real(b) then
-      local e = { base = b, name_text = u32(r.name_text), si = si, voice = u32(r.voice_bank),
-                  teams = { u32(r.team_1), u32(r.team_2), u32(r.team_3) } }
-      e.team = first_team(e.teams)
-      special_only[b] = e
-      special_players[#special_players + 1] = e
-    end
-  end
-  -- [card] = the chara_base id the save's unlocks keep for that card's character (lib/album_unlocks): every card of the
-  -- game, a card no row shows included (a hidden rarity, a card the card filter hides, one played as the shown
-  -- rarity), so a team holding any card of a character can reveal him (VRFW.catalogue.members gives cards)
-  local unlock_base = {}
-  for p, b in pairs(card_base) do
-    local e = by_base[b] or special_only[b]
-    if e then unlock_base[p] = e.base end
-  end
-  local of_param = {}
-  for p, b in pairs(base_of) do
-    local e = by_base[b]
-    if e == nil and special_only[b] then
-      local player = by_base[special_only[b].voice]
-      if player then
-        e = player
-      end
-    end
-    -- a special card ticks its own "Specials" row only
-    if e and (not is_special[p] or e.param == p) then
-      of_param[p] = e
-    end
-  end
-  -- the order inside a team: staff from the row's card, shirt numbers from the team table (team_key)
-  local staff_of = {}
-  local function is_staff(e)
-    local s = staff_of[e]
-    if s == nil then
-      s = row_staff(e.param) ~= ""
-      staff_of[e] = s
-    end
-    return s
-  end
-  local function entry_of(card) return by_base[card_base[u32(card)] or 0] end
-  -- [crest] = the team table's teams with that crest, in table order: the teams a belong team's crest stands for
-  local teams_of_crest = nil
-  local function crest_teams(crest)
-    if teams_of_crest == nil then
-      teams_of_crest = {}
-      for _, t in ipairs(Catalogue.team_ids() or {}) do
-        local c = Catalogue.match_team_crest(t)
-        if c ~= 0 then
-          teams_of_crest[c] = teams_of_crest[c] or {}
-          table.insert(teams_of_crest[c], t)
-        end
-      end
-    end
-    return teams_of_crest[crest] or {}
-  end
-  -- "Game": each series' players by the series' team order, inside a team by team_key (shirt number in the team table's
-  -- teams of the belong team's crest in the series' era, then no number, then staff), then sort_order (0 last),
-  -- serial_no, the tie_break column; its tab on the bar page and at the order its VRFW.Series gives, with its tab icons
-  -- a team series' tab: the rows of its teams' cards, team by team in team order (a row once), besides their own
-  -- series' tab; its «Equipo» pages are its teams, each with every row of its cards
-  local function team_series_tab(si, s, teams)
-    local list, seen, groups = {}, {}, {}
-    for _, t in ipairs(teams) do
-      local g = { team = u32(t.team), ty = s.ty, si = si, list = {}, emblem = u32(t.emblem), own = true }
-      local in_team = {}
-      for _, c in ipairs(t.cards or {}) do
-        local e = entry_of(c)
-        if e and not in_team[e] then
-          in_team[e] = true
-          g.list[#g.list + 1] = e
-        end
-      end
-      if #g.list > 0 then
-        g.keys = sort_in_team(g.list, shirt_numbers({ g.team }, g.list, entry_of), is_staff)
-        groups[#groups + 1] = g
-        for _, e in ipairs(g.list) do
-          if not seen[e] then
-            seen[e] = true
-            list[#list + 1] = e
-          end
-        end
-      end
-    end
-    return list, groups
-  end
-  local series = {}
-  for si, s in ipairs(cat.series) do
-    if team_series[s.id] then
-      local list, groups = team_series_tab(si, s, team_series[s.id])
-      if #list > 0 then
-        local tab = tabs[s.id] or {}
-        series[#series + 1] = { si = si, ty = s.ty or 0, name_text = s.name_text, list = list, groups = groups,
-                                page = tab.page or GAME_PAGE, order = tab.order or GAME_ORDER,
-                                icon = tab.icon, icon_off = tab.icon_off }
-      end
-    else
-      local team_rank = {}
-      for i, t in ipairs(s.teams) do
-        team_rank[t] = i
-      end
-      local list, rank = {}, {}
-      for _, e in ipairs(entries) do
-        if e.si == si then
-          local first, numbered = 0, 0
-          for _, t in ipairs(e.teams) do
-            if t ~= 0 then
-              if first == 0 then first = t end
-              local row = numbered == 0 and Catalogue.team(t) or nil
-              if row and (row.numbers[s.ty] or 0) > 0 then numbered = t end
-            end
-          end
-          e.team = numbered ~= 0 and numbered or (first ~= 0 and first or nil)
-          rank[e] = e.team and team_rank[e.team] or NO_RANK
-          list[#list + 1] = e
-        end
-      end
-      -- each belong team's rows keyed by team_key, numbers from the team table's teams of its crest in this era
-      local of_team, key = {}, {}
-      for _, e in ipairs(list) do
-        local t = e.team or 0
-        of_team[t] = of_team[t] or {}
-        table.insert(of_team[t], e)
-      end
-      local era = Catalogue.era_of_type(s.ty)
-      for t, rows_of_team in pairs(of_team) do
-        local row = t ~= 0 and Catalogue.team(t) or nil
-        local crest = (row and era and u32(row.emblems[era] or 0)) or 0
-        local numbers = crest ~= 0 and shirt_numbers(crest_teams(crest), rows_of_team, entry_of) or {}
-        for _, e in ipairs(rows_of_team) do key[e] = team_key(e, numbers, is_staff) end
-      end
-      table.sort(list, function(a, b)
-        if rank[a] ~= rank[b] then return rank[a] < rank[b] end
-        local ta, tb = a.team or 0, b.team or 0
-        if ta ~= tb then return ta < tb end
-        if key[a] ~= key[b] then return key[a] < key[b] end
-        local oa, ob = order_of[a], order_of[b]
-        local sa, sb = oa.sort > 0 and oa.sort or NO_RANK, ob.sort > 0 and ob.sort or NO_RANK
-        if sa ~= sb then return sa < sb end
-        if oa.serial ~= ob.serial then return oa.serial < ob.serial end
-        return oa.index < ob.index
-      end)
-      if #list > 0 then
-        local tab = tabs[s.id] or {}
-        local keys = {}
-        for i, e in ipairs(list) do keys[i] = key[e] end
-        series[#series + 1] = { si = si, ty = s.ty or 0, name_text = s.name_text, list = list, keys = keys,
-                                page = tab.page or GAME_PAGE, order = tab.order or GAME_ORDER,
-                                icon = tab.icon, icon_off = tab.icon_off }
-        if album_teams[s.id] then
-          series[#series].groups = album_team_groups(si, s, list, album_teams[s.id], own_team_of[s.id] or 0, entry_of,
-                                                     key, is_staff)
-        end
-      end
-    end
-  end
-  for _, e in ipairs(entries) do
-    e.team = e.team or first_team(e.teams)
-  end
-  -- "Team": one group per team of each series, in the series' team order; `keys` = each row's team_key, by position
-  local teams = {}
-  for _, s in ipairs(series) do
-    if s.groups then
-      for _, g in ipairs(s.groups) do teams[#teams + 1] = g end
-    else
-      local of_team = {}
-      for i, e in ipairs(s.list) do
-        local t = e.team or 0
-        local g = of_team[t]
-        if g == nil then
-          g = { team = t, ty = s.ty, si = s.si, list = {}, keys = {} }
-          of_team[t] = g
-          teams[#teams + 1] = g
-        end
-        g.list[#g.list + 1] = e
-        g.keys[#g.keys + 1] = s.keys[i]
-      end
-    end
-  end
-  -- the crest that merges a team's pages and the emblem its page shows, kept with the roster
-  for _, g in ipairs(teams) do
-    if g.own then
-      g.crest = 0   -- a team series' team: its own crest, a page of its own
-    else
-      local era = Catalogue.era_of_type(g.ty)
-      local row = g.team ~= 0 and Catalogue.team(g.team) or nil
-      g.crest = (row and era and u32(row.emblems[era] or 0)) or 0
-      g.emblem = g.team ~= 0 and Cat.team_emblem(cat, g.team, g.ty) or 0
-    end
-  end
-  local specials, special_of_param, base_of_special = {}, {}, {}
-  for _, c in ipairs(special_cards) do
-    base_of_special[c[1]] = c[2]
-    local e = by_base[c[2]] or special_only[c[2]]
-    if e then
-      local sp = { base = e.base, param = c[1], rarity = c[3], name_text = e.name_text, si = e.si, team = e.team,
-                   teams = e.teams, of = e, special = true }
-      specials[#specials + 1] = sp
-      special_of_param[c[1]] = sp
-    end
-  end
-  -- "Specials" in season order (the card's own character's series), then chara_base name, then card id
-  local season_of, chara_id_of = {}, {}
-  for _, r in ipairs(rows) do
-    local b = u32(r.id)
-    if season_of[b] == nil then
-      season_of[b] = series_index(r) or NO_RANK
-      chara_id_of[b] = tostring(r.name or "")
-    end
-  end
-  table.sort(specials, function(a, b)
-    local ba, bb = base_of_special[a.param], base_of_special[b.param]
-    local sa, sb = season_of[ba] or NO_RANK, season_of[bb] or NO_RANK
-    if sa ~= sb then
-      return sa < sb
-    end
-    local ia, ib = chara_id_of[ba] or "", chara_id_of[bb] or ""
-    if ia ~= ib then
-      return ia < ib
-    end
-    return a.param < b.param
-  end)
-  rows = nil
-  set_filter_fields({ entries, specials })
-  roster = { entries = entries, by_base = by_base, of_param = of_param, series = series, teams = teams, cat = cat,
-             specials = specials, special_of_param = special_of_param, special_players = special_players,
-             unlock_base = unlock_base }
-  info(string.format("roster: %d players (%d bases folded into them, %d characters left out as no real player), %d games",
-    #entries, folded, not_real, #series))
 end
 
 -- the rarity values the rarity engine keeps and the rarity the game uses for each, as a text (a part of the roster's
@@ -695,10 +111,8 @@ local function ensure_roster()
   if roster == nil then
     local ok, err = pcall(function()
       local key = { album_config().display_rarity, kept_rarities() }
-      roster = VRFW.derived("album_roster", key, function()
-        build()
-        return roster
-      end)
+      -- module form: built in a VM of its own, kept while its recorded inputs hold (lib/album_roster_build.lua)
+      roster = VRFW.derived("album_roster", key, "lib/album_roster_build")
     end)
     if not ok then
       roster = nil
@@ -708,11 +122,12 @@ local function ensure_roster()
   return roster
 end
 
--- [entry] = the handle of the club's highest-level copy of each row. No table per copy: the walk over every saved
--- character is most of an opening (club cards 41-51 ms with a table per copy, 2026-12-06).
+-- [entry] = the handle of the club's highest-level copy of each row, among the copies the play mode's bank lists
+-- (saved_columns `listed`, docs/framework/recruit.md §2.3). No table per copy: the walk over every saved character is most of an opening (club cards 41-51 ms
+-- with a table per copy, 2026-12-06).
 local function owned()
   local out, best = {}, {}
-  local ok, columns = pcall(VRFW.character.saved_columns, { "param", "level", "handle" })
+  local ok, columns = pcall(VRFW.character.saved_columns, { "param", "level", "handle" }, { listed = 1 })
   if not ok or type(columns) ~= "table" then
     warn("saved characters not read (" .. tostring(columns) .. ")")
     return out
@@ -735,7 +150,7 @@ local function owned()
   return out
 end
 
--- every row shows the base card at the level cap in force ([VRFW.Level] raised cap, else [album] game_level_cap)
+-- every row shows the base card at the level cap in force ([level] of VRFW.Progression raised cap, else [album] game_level_cap)
 local function shown_card()
   local cfg = album_config()
   local level = int(cfg.game_level_cap) or 1
@@ -747,16 +162,10 @@ local function shown_card()
   return math.max(1, level), int(cfg.display_rarity) or 0
 end
 
--- only the rows `ids` of a text table (chara_text has ~21k rows)
-local function text_rows(lang, tbl, ids)
-  local ok, rows = pcall(VRFW.files.text_rows, T.text_key(lang, tbl), ids)
-  if ok and type(rows) == "table" then
-    return rows
-  end
-  if lang ~= "en" then
-    return text_rows("en", tbl, ids)
-  end
-  return {}
+-- only the texts `ids` of a text table (chara_text has ~21k rows): id -> text, English when the language lacks the table
+local function table_texts(lang, tbl, ids, key)
+  local ok, texts = pcall(GameText.texts, tbl, lang, ids, key)
+  return ok and type(texts) == "table" and texts or {}
 end
 
 local function roster_text_ids()
@@ -789,48 +198,45 @@ local function roster_text_ids()
   return roster.text_ids
 end
 
-local function raw_text_of(rows, id)
-  local r = rows and rows[id]
-  local s = r and r[0]
-  if type(s) == "string" and s ~= "" and s:sub(1, 1) ~= "<" then
-    return s
+-- text `id` of `texts` (id -> text) as written, nil for a placeholder
+local function raw_text_of(texts, id)
+  local s = texts and texts[id]
+  if GameText.is_placeholder(s) then
+    return nil
   end
-  return nil
+  return s
 end
 
-local function text_of(rows, id)
-  local s = raw_text_of(rows, id)
-  return s and T.strip_furigana(s)
+local function text_of(texts, id)
+  local s = raw_text_of(texts, id)
+  return s and GameText.without_furigana(s)
 end
 
 -- the character names the game shows; ids that table lacks (mod names) from the language's own chara table
-local function shown_chara_rows(lang, ids)
+local function shown_chara_texts(lang, ids)
   local key = T.shown_chara_key(lang)
-  local ok, rows = false, nil
-  if key ~= T.text_key(lang, T.CHARA) then
-    ok, rows = pcall(VRFW.files.text_rows, key, ids)
+  if key == T.text_key(lang, T.CHARA) then
+    return table_texts(lang, T.CHARA, ids)
   end
-  if not ok or type(rows) ~= "table" then
-    return text_rows(lang, T.CHARA, ids)
-  end
+  local texts = table_texts(lang, T.CHARA, ids, key)
   local missing = {}
   for _, id in ipairs(ids) do
-    if text_of(rows, id) == nil then missing[#missing + 1] = id end
+    if text_of(texts, id) == nil then missing[#missing + 1] = id end
   end
   if #missing > 0 then
-    for id, r in pairs(text_rows(lang, T.CHARA, missing)) do
-      rows[id] = r
+    for id, s in pairs(table_texts(lang, T.CHARA, missing)) do
+      texts[id] = s
     end
   end
-  return rows
+  return texts
 end
 
 -- The roster's texts in one language by roster position (no roster tables inside, so the derived store can keep them).
 local function language_texts(lang)
   local ids = roster_text_ids()
-  local crows = shown_chara_rows(lang, ids.chara)
+  local crows = shown_chara_texts(lang, ids.chara)
   local D = { base = {}, name_text = {}, name = {}, key = {}, reading = {}, reading_order = {}, special_name = {}, sorted = {},
-              team_rows = text_rows(lang, T.TEAM, ids.other), series_rows = text_rows(lang, T.SERIES_TEXT, ids.other) }
+              team_rows = table_texts(lang, T.TEAM, ids.other), series_rows = table_texts(lang, T.SERIES_TEXT, ids.other) }
   local team_text_ids = {}
   for _, text_id in pairs(roster.cat.team_names or {}) do
     if u32(text_id) ~= 0 then team_text_ids[#team_text_ids + 1] = u32(text_id) end
@@ -844,7 +250,7 @@ local function language_texts(lang)
     D.name[i], D.key[i] = n, key
     local raw = raw_text_of(crows, e.name_text)
     -- A name without furigana is its own reading, so its folded key is reused.
-    D.reading[i] = raw and (raw == n and key or fold(T.furigana_reading(raw))) or key
+    D.reading[i] = raw and (raw == n and key or fold(GameText.furigana_reading(raw))) or key
   end
   -- a row whose name text no table of the language holds (a mod character's name text that nothing writes) has no
   -- place in the name pages, the search or the sorted lists: say which ones, so the mod gives them names
@@ -879,8 +285,9 @@ end
 
 -- The roster's texts in one language kept between starts for these shown text tables and this roster.
 local function language_texts_kept(lang, tables)
+  -- "texts": team_rows / series_rows hold id -> text (until 2026-12-11 the file rows): an older kept copy is rebuilt
   local ok, D = pcall(VRFW.derived, "album_names_" .. lang, { lang, tables, album_config().display_rarity,
-    #roster.entries, #roster.special_players }, function() return language_texts(lang) end)
+    #roster.entries, #roster.special_players, "texts" }, function() return language_texts(lang) end)
   if ok and type(D) == "table" then return D end
   warn("names of " .. lang .. " not read from the start cache (" .. tostring(D) .. ")")
   return nil
@@ -1215,12 +622,14 @@ local function revealed(doc, e)
   return Unlocks.player(doc, base) or (lockable ~= nil and not lockable[base])
 end
 
--- The album recruit cheat (option row album_recruit, section Cheats): while it is on, every row of the album shows
--- unlocked, as if the save had revealed them all; the save's unlocks are kept as they are.
-local RECRUIT_OPTION = "album_recruit"
+-- The option row album_beaten_only («Álbum: solo equipos derrotados», on by default): while it is off, every row of
+-- the album shows unlocked, as if the save had revealed them all; the save's unlocks are kept as they are and count
+-- again when the row is back on. The album recruit cheat (row album_recruit) only signs: it reveals nothing, and a
+-- locked row still cannot be signed (owner 2026-12-11, «Dos filas limpias»; from 2026-11-20 the recruit row did both).
+local BEATEN_ONLY_OPTION = "album_beaten_only"
 
 local function every_row_revealed()
-  return (tonumber(VRFW.option(RECRUIT_OPTION)) or 0) ~= 0
+  return (tonumber(VRFW.option(BEATEN_ONLY_OPTION)) or 1) == 0
 end
 
 local team_bases_cache = {}
@@ -1292,7 +701,7 @@ local function record_unlocks(bases)
 end
 
 -- What the save's unlocks reveal of language state `L`, kept while its inputs stay the same: the unlocks doc and its
--- revision, the team index (`lockable`), the recruit cheat and `L` with the locked rows' label. { hidden = [entry] =
+-- revision, the team index (`lockable`), the row album_beaten_only and `L` with the locked rows' label. { hidden = [entry] =
 -- true, hidden_n, revealed_total (named rows not locked), shown = shown_groups }. Walking every row (~5700) and its
 -- groups at each opening allocated a string per row and a list per group on the game thread: the first opening of
 -- 2026-11-28 21:37 took 168.8 ms, most of it the collector (script memory 47487 -> 31110 KB). The team index job
@@ -1703,8 +1112,8 @@ end
 -- "type,value,option" tokens, the declared tab's rows as "fact,<kind>,<row>"; the album tests every row itself.
 
 local ALL_TYPE = 9            -- an «all of a category» param: value = the category's list item type
-local TEAM_TYPE = 2           -- a team row: value = team id, option = the series slot
-local SERIES_SLOTS = 9        -- the team tab's series slots (option of a team row and of its «all»)
+-- The window shows no team tab here (VRFW.chara_filter_window hide_tabs, owner 2026-12-09): team params (type 2, and
+-- their «all» 9,2,slot) are not tested, so a team chosen before is no filter either.
 local FACTS_TYPE = 12         -- the declared tab's «all» is (9, 12, 0)
 -- the list item types the album tests: the row's value of each
 local ROLE_OF_STAFF = { [""] = 1, coach = 2, manager = 3 }
@@ -1712,26 +1121,22 @@ local FIELD_TYPES = { [3] = "position", [4] = "element", [6] = "gender", [7] = "
 local BUILD_KIND = "body_build"   -- the album build rows (type 7) are the body build facts' rows, in order
 local CLUB_KIND, CLUB_IN, CLUB_OUT = "club", 1, 2
 
--- the spec as { fields = { [field] = set }, teams = set | nil, slots = { [slot] = true }, facts = { [kind] = set } |
--- nil }; nil when nothing is left out ("" or every category whole)
+-- the spec as { fields = { [field] = set }, facts = { [kind] = set } | nil }; nil when nothing is left out ("" or every
+-- category whole)
 local function parse_filter(spec)
-  local whole, ticked, teams, slots, facts, facts_whole = {}, {}, {}, {}, {}, false
+  local whole, ticked, facts, facts_whole = {}, {}, {}, false
   for token in tostring(spec or ""):gmatch("%S+") do
     local kind, row = token:match("^fact,([%w_]+),(%d+)$")
     if kind ~= nil then
       facts[kind] = facts[kind] or {}
       facts[kind][tonumber(row)] = true
     else
-      local t, v, o = token:match("^(%d+),(%-?%d+),(%-?%d+)$")
-      t, v, o = tonumber(t), tonumber(v), tonumber(o)
-      if t == ALL_TYPE and v == TEAM_TYPE then
-        slots[o] = true
-      elseif t == ALL_TYPE and v == FACTS_TYPE then
+      local t, v = token:match("^(%d+),(%-?%d+),%-?%d+$")
+      t, v = tonumber(t), tonumber(v)
+      if t == ALL_TYPE and v == FACTS_TYPE then
         facts_whole = true
       elseif t == ALL_TYPE and FIELD_TYPES[v] then
         whole[FIELD_TYPES[v]] = true
-      elseif t == TEAM_TYPE then
-        teams[u32(v)] = true
       elseif t ~= nil and FIELD_TYPES[t] then
         local field = FIELD_TYPES[t]
         ticked[field] = ticked[field] or {}
@@ -1740,18 +1145,11 @@ local function parse_filter(spec)
     end
   end
   if spec == nil or spec == "" then return nil end
-  local filter, any = { fields = {}, slots = slots }, false
+  local filter, any = { fields = {} }, false
   for _, field in pairs(FIELD_TYPES) do
     if not whole[field] then
       filter.fields[field] = ticked[field] or {}
       any = true
-    end
-  end
-  for slot = 1, SERIES_SLOTS do
-    if not slots[slot] then
-      filter.teams = teams
-      any = true
-      break
     end
   end
   if not facts_whole and next(facts) ~= nil then
@@ -1777,12 +1175,6 @@ local function holds(value, set)
   return false
 end
 
--- a row's series slot in the team tab, 0 when its series has none
-local function series_slot(e)
-  local s = e.si and roster.cat.series[e.si]
-  return s and s.ty or 0
-end
-
 -- a locked row passes no filter (his position, element or team would tell who he is)
 local function passes_filter(e, filter)
   if view_hidden[e] then return false end
@@ -1794,12 +1186,6 @@ local function passes_filter(e, filter)
       local value = kind == CLUB_KIND and ((view_owned or {})[e] and CLUB_IN or CLUB_OUT) or e.filter.facts[kind] or {}
       if not holds(value, set) then return false end
     end
-  end
-  if filter.teams and not filter.slots[series_slot(e)] then
-    for _, t in ipairs(e.teams or {}) do
-      if filter.teams[t] then return true end
-    end
-    return false
   end
   return true
 end
@@ -1902,24 +1288,39 @@ if ok_lang then build_language_names(load_lang, "the script load") end
 -- whether every saved club player is in the unlocks: a player joins the club only through Party.AddChara (recruitment,
 -- drops, gacha, rewards, the office: hook `chara:joined`), so the save adds the club only after a join, never by walking
 -- every saved player at each save (50-190 ms on a slot of thousands, 2026-11-24 log)
+-- (club_joins counts the joins: a join between the club read and its record leaves the club to be added again)
+local club_joins = 0
 VRFW.on("chara:joined:post", function()
   club_recorded = false
+  club_joins = club_joins + 1
   return nil
 end)
 
-local function record_club(when, timer)
+local function no_pause() end
+
+-- Adds the saved club to the unlocks in three parts, the club read, the unlocks document and the adding;
+-- `between` (optional) runs between two parts, outside their pcall: the save load job yields there, so no one frame
+-- holds more than one part (one frame held all three, 41-63 ms, owner log 2026-12-10 00:23 / 00:25).
+local function record_club(when, timer, between)
   timer = timer or NO_TIMER
+  between = between or no_pause
   if roster == nil or not Unlocks.sources().club then return end
-  local ok, e = pcall(function()
-    local club = saved_club_bases()
-    timer.mark("club read")
-    Unlocks.doc()
+  local joins = club_joins
+  local ok, club = pcall(saved_club_bases)
+  timer.mark("club read")
+  local e = club
+  if ok then
+    between()
+    ok, e = pcall(Unlocks.doc)
     timer.mark("unlocks doc")
-    record_unlocks(club)
+  end
+  if ok then
+    between()
+    ok, e = pcall(record_unlocks, club)
     timer.mark("unlocks added")
-  end)
+  end
   if not ok then warn("club not added to the unlocks at " .. when .. " (" .. tostring(e) .. ")") end
-  club_recorded = ok
+  club_recorded = ok and joins == club_joins
 end
 
 -- a save load builds the game language's names when the script load saw another one, so the first opening only groups them,
@@ -1934,9 +1335,12 @@ VRFW.on("save:slot_load", function()
     local timer = step_timer()
     local ok, lang = pcall(VRFW.files.game_language)
     if ok then build_language_names(lang, "the save load", timer) end
-    VRFW.job.step()
-    timer.resume()
-    if not club_recorded then record_club("the save load", timer) end
+    local function between()
+      VRFW.job.step()
+      timer.resume()
+    end
+    between()
+    if not club_recorded then record_club("the save load", timer, between) end
     info("save load steps: " .. timer.text())
   end)
 end)

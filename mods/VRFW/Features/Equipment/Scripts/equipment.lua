@@ -1,3 +1,4 @@
+-- vrfw: order = 210
 -- Equipment of a player, for the game's Lua (docs/internal/types/item.md §15).
 
 -- PlayerEquipment: the framework's command handlers (Features/Equipment/Code/equipment.toml)

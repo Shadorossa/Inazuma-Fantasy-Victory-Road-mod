@@ -12,13 +12,13 @@ VRFW.host.wrap_once("InitializeRestartButton_Callback", "BasicQOL.prematch_skip"
 end)
 -- Called by the engine when the button shows.
 VRFW.host.wrap_once("DecideRestartButton", "BasicQOL.prematch_skip", function(prev_decide, ...)
-  S.uncover(S.config("cover_in_seconds") or 0, "kick-off button")
+  S.uncover(S.config("cover_in_seconds"), "kick-off button")
   return prev_decide(...)
 end)
 VRFW.host.wrap_once("Step", "BasicQOL.prematch_skip", function(prev_step, ...)
   if S.get(S.GO) ~= 1 then
     if S.get(S.COVER) == 1 then
-      S.uncover(S.config("cover_in_seconds") or 0, "kick-off (retry)")
+      S.uncover(S.config("cover_in_seconds"), "kick-off (retry)")
     end
     S.trail_end("kick-off guide Step")
   end

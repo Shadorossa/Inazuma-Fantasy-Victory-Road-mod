@@ -1,0 +1,29 @@
+type = "VRFW.Character"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit]]
+id = "VR.Character.Xavier_Foster@IE2"
+tags = ["striker", "captain"]
+
+[edit.model]
+colours = { hair = "#DC2B39", face = "#DBC6A9", iris = "#419A81", skin = "#DBC6A9" }
+
+# own passive Galactic Gaze (owner 2026-12-03): first third of each half: his shot power +6 %
+[edit.passive]
+name = {
+  en = "Galactic Gaze",
+  es = "Mirada galáctica",
+  fr = "Regard galactique",
+  de = "Galaktischer Blick",
+  it = "Sguardo galattico",
+  pt = "Olhar galáctico",
+  ja = "銀河のまなざし",
+  zh_hans = "银河凝视",
+  zh_hant = "銀河凝視",
+}
+effects = { shot_power = "+6%", if = { third = "first" } }
+
+[edit.cards.market_ie2_c11902340_card.param]
+id = "market_ie2_c11902340_card"
+stats = { kick = 273, control = 271, technique = 220, pressure = 221, physical = 162, intelligence = 254, agility = 171, freedom = 154 }
+rank = 0

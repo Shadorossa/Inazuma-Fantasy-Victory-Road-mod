@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Random team (type VRFW.Team.RandomTeam, schema 1, content\random_teams\*.toml; run time scripts\random_team.lua).
 
@@ -151,10 +150,10 @@ returns = "u64"
 
 [[VRFW.Hook.answer]]
 phase = "pre"
-value = "[args[2] + 0xA4]:u32"
+value = "[args[2] + MatchStartRequest.PlayerTeam]"
 write = "[state(VRFW.team_lineup.match_teams)]:u32"
 
 [[VRFW.Hook.answer]]
 phase = "pre"
-value = "[args[2] + 0xA8]:u32"
+value = "[args[2] + MatchStartRequest.RivalTeam]"
 write = "[state(VRFW.team_lineup.match_teams) + 4]:u32"

@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Flow toggles (type VRFW.Game.Code, schema 2). Nothing is installed unless a mod declares a toggle away from the game's rule (`apply = "script"`).
 
@@ -26,8 +25,8 @@ apply = "script"
 [[VRFW.Hook.answer]]
 phase = "post"
 each = { count = "8", max = 8 }
-value = "if(lookup_or(VRFW.Flow.ExitCover, 0, 1) + lookup_or(VRFW.Flow.ExitCover, 0, 2) > 0, if(i == 3, 1, if(i == 7, 1, 0)), [args[1] + 0x3C + i * 4]:f32)"
-write = "[args[1] + 0x3C + i * 4]:f32"
+value = "if(lookup_or(VRFW.Flow.ExitCover, 0, 1) + lookup_or(VRFW.Flow.ExitCover, 0, 2) > 0, if(i == 3, 1, if(i == 7, 1, 0)), [args[1] + size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32)"
+write = "[args[1] + size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32"
 
 # bool IsNetworkSession(): a network session (online or local) is up.
 [[VRFW.Function]]

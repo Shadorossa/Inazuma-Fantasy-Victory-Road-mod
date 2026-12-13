@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Fortnum_Pile"
+tags = ["wall", "captain"]
+
+[edit.model]
+colours = { hair = "#3F5622", face = "#BA835A", iris = "#000000", skin = "#BA835A" }
+
+[edit.param]
+stats = { kick = 205, control = 216, technique = 211, pressure = 190, physical = 224, intelligence = 203, agility = 234, freedom = 147 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Infinite_Wall" = 13,
+  "VR.Technique.Gigant_Wall" = 20,
+  "VR.Technique.Double_Rocket" = 30,
+  "VR.Technique.Full_Power_Shield" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Clean Strike",
+  es = "Golpeo seco",
+  fr = "Frappe sèche",
+  de = "Trockener Schuss",
+  it = "Colpo secco",
+  pt = "Chute seco",
+  ja = "鋭いキック",
+  zh_hans = "干脆射门",
+  zh_hant = "乾脆射門",
+}
+effects = { kick = "+2%", to = "team" }

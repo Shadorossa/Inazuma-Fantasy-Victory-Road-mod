@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Kit picker and inventory order (docs/mods/basicqol.md, B3): the commands the picker grafts ask (handlers in
 # Features/KitPicker/Scripts/kit_picker.lua) and the inventory sort hook (Features/KitPicker/Scripts/inventory_order.lua).
@@ -8,6 +7,11 @@ schema = 2
 [[VRFW.Command]]
 name = "CMND_BASICQOL_KIT_AWAY_TWIN"
 handler = "BasicQOL.KitAwayTwin"
+
+# (uniform) -> the emblem key of the crest of the team that wears the kit or its twin; "" = no team wears it
+[[VRFW.Command]]
+name = "CMND_BASICQOL_KIT_CREST"
+handler = "BasicQOL.KitCrest"
 
 # -> array of { id = charaSeriesId, ty = series type } of the series with at least one kit
 [[VRFW.Command]]

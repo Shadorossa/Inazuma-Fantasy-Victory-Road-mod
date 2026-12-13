@@ -8,7 +8,7 @@ local floor, exp, min, max = math.floor, math.exp, math.min, math.max
 local MODEL_DEFAULTS = "competition_model"
 local MODEL_KEYS = {
   "goals", "strength_weight", "goal_mean_min", "goal_mean_max", "goal_draw_cap", "extra_time_divisor",
-  "penalty_score", "penalty_kicks", "penalty_tilt_divisor", "penalty_tilt_max", "shootout_round_cap",
+  "penalty_score", "penalty_kicks", "penalty_tilt_divisor", "penalty_tilt_max", "shootout_round_cap", "home_advantage",
 }
 
 --- Advanced: The fixtures of a league between `teams`.
@@ -302,10 +302,18 @@ function Competition.model(overrides)
   return model
 end
 
---- Advanced: An unplayed match between two team strengths with `model` (Competition.model) and the caller's uniform numbers: Poisson goals from the strength gap; `knockout` adds extra time and a shoot-out while level. Answers goals a, goals b, penalties a, penalties b, extra time played, winner (1, 2, 0 = drawn).
-function Competition.simulate(model, uniform, strength_a, strength_b, knockout)
+--- Advanced: A penalty shoot-out between two team strengths with `model` (Competition.model) and the caller's uniform numbers: the stronger side's chance grows with the gap. Answers penalties a, penalties b (never level).
+function Competition.penalties(model, uniform, strength_a, strength_b)
   local gap = (strength_a - strength_b) * model.strength_weight
-  local mean_a = min(model.goal_mean_max, max(model.goal_mean_min, model.goals * exp(gap / 2)))
+  local tilt = min(model.penalty_tilt_max, max(-model.penalty_tilt_max, gap / model.penalty_tilt_divisor))
+  return Competition.shootout(uniform, model.penalty_score + tilt, model.penalty_score - tilt, model.penalty_kicks, model.shootout_round_cap)
+end
+
+--- Advanced: An unplayed match between two team strengths with `model` (Competition.model) and the caller's uniform numbers: Poisson goals from the strength gap; `knockout` adds extra time and a shoot-out while level; `a_at_home` multiplies side a's mean goals by `model.home_advantage` (nil = a neutral ground). Answers goals a, goals b, penalties a, penalties b, extra time played, winner (1, 2, 0 = drawn).
+function Competition.simulate(model, uniform, strength_a, strength_b, knockout, a_at_home)
+  local gap = (strength_a - strength_b) * model.strength_weight
+  local home = a_at_home and model.home_advantage or 1
+  local mean_a = min(model.goal_mean_max, max(model.goal_mean_min, model.goals * exp(gap / 2) * home))
   local mean_b = min(model.goal_mean_max, max(model.goal_mean_min, model.goals * exp(-gap / 2)))
   local goals_a = Competition.poisson(uniform, mean_a, model.goal_draw_cap)
   local goals_b = Competition.poisson(uniform, mean_b, model.goal_draw_cap)
@@ -315,8 +323,7 @@ function Competition.simulate(model, uniform, strength_a, strength_b, knockout)
     goals_a = goals_a + Competition.poisson(uniform, mean_a / model.extra_time_divisor, model.goal_draw_cap)
     goals_b = goals_b + Competition.poisson(uniform, mean_b / model.extra_time_divisor, model.goal_draw_cap)
     if goals_a == goals_b then
-      local tilt = min(model.penalty_tilt_max, max(-model.penalty_tilt_max, gap / model.penalty_tilt_divisor))
-      penalties_a, penalties_b = Competition.shootout(uniform, model.penalty_score + tilt, model.penalty_score - tilt, model.penalty_kicks, model.shootout_round_cap)
+      penalties_a, penalties_b = Competition.penalties(model, uniform, strength_a, strength_b)
     end
   end
   local winner = 0

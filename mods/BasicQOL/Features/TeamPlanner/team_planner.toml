@@ -1,7 +1,6 @@
 type = "VRFW.Game.Code"
 # Team planner: ghost cards in the dock's squads, the plan bank and the automatic assignment. The menu side is the
 # Features/TeamPlanner/Patches module and graft basicqol_team_planner; the logic is Features/TeamPlanner/Scripts/team_planner.lua.
-schema = 2
 
 # () -> usable (the planner works in this save slot), ghost alpha, display rarity
 [[VRFW.Command]]
@@ -69,79 +68,90 @@ post_when = [{ state = "BasicQOL.tp_bank_plan", equals = 1 }]
 [[VRFW.Hook.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 [[VRFW.Hook.embed.add]]
 id = "basicqol_tp_add_bank"
-text.en = "Add from the bank"
-text.es = "Añadir del banco"
-text.fr = "Ajouter depuis la banque"
-text.de = "Aus der Bank hinzufügen"
-text.it = "Aggiungi dalla banca"
-text.pt = "Adicionar do banco"
-text.ja = "バンクから追加"
-text.zh_hans = "从仓库添加"
-text.zh_hant = "從倉庫新增"
+text = {
+  en = "Add from the bank",
+  es = "Añadir del banco",
+  fr = "Ajouter depuis la banque",
+  de = "Aus der Bank hinzufügen",
+  it = "Aggiungi dalla banca",
+  pt = "Adicionar do banco",
+  ja = "バンクから追加",
+  zh_hans = "从仓库添加",
+  zh_hant = "從倉庫新增",
+}
 
 [[VRFW.Hook.embed.add]]
 id = "basicqol_tp_plan"
-text.en = "Plan team"
-text.es = "Planificar equipo"
-text.fr = "Planifier l'équipe"
-text.de = "Team planen"
-text.it = "Pianifica squadra"
-text.pt = "Planejar time"
-text.ja = "チームを計画"
-text.zh_hans = "规划队伍"
-text.zh_hant = "規劃隊伍"
+text = {
+  en = "Plan team",
+  es = "Planificar equipo",
+  fr = "Planifier l'équipe",
+  de = "Team planen",
+  it = "Pianifica squadra",
+  pt = "Planejar time",
+  ja = "チームを計画",
+  zh_hans = "规划队伍",
+  zh_hant = "規劃隊伍",
+}
 
 [[VRFW.Hook.embed.add]]
 id = "basicqol_tp_unplan"
-text.en = "Remove planned player"
-text.es = "Quitar planificación"
-text.fr = "Retirer le joueur prévu"
-text.de = "Geplanten Spieler entfernen"
-text.it = "Rimuovi giocatore pianificato"
-text.pt = "Retirar jogador planejado"
-text.ja = "計画した選手を外す"
-text.zh_hans = "移除规划的球员"
-text.zh_hant = "移除規劃的球員"
+text = {
+  en = "Remove planned player",
+  es = "Quitar planificación",
+  fr = "Retirer le joueur prévu",
+  de = "Geplanten Spieler entfernen",
+  it = "Rimuovi giocatore pianificato",
+  pt = "Retirar jogador planejado",
+  ja = "計画した選手を外す",
+  zh_hans = "移除规划的球员",
+  zh_hant = "移除規劃的球員",
+}
 
 [[VRFW.Hook.embed.add]]
 id = "basicqol_tp_assigned"
-text.en = "Team planner: {1} planned player(s) joined their squad."
-text.es = "Planificador: {1} jugador(es) planificado(s) ya están en su plantilla."
-text.fr = "Planificateur : {1} joueur(s) prévu(s) ont rejoint leur équipe."
-text.de = "Teamplaner: {1} geplante(r) Spieler jetzt im Team."
-text.it = "Pianificatore: {1} giocatore/i pianificato/i ora in squadra."
-text.pt = "Planejador: {1} jogador(es) planejado(s) já estão no time."
-text.ja = "チームプランナー：計画した選手{1}人がチームに加わりました。"
-text.zh_hans = "队伍规划：{1}名规划球员已加入队伍。"
-text.zh_hant = "隊伍規劃：{1}名規劃球員已加入隊伍。"
+text = {
+  en = "Team planner: {1} planned player(s) joined their squad.",
+  es = "Planificador: {1} jugador(es) planificado(s) ya están en su plantilla.",
+  fr = "Planificateur : {1} joueur(s) prévu(s) ont rejoint leur équipe.",
+  de = "Teamplaner: {1} geplante(r) Spieler jetzt im Team.",
+  it = "Pianificatore: {1} giocatore/i pianificato/i ora in squadra.",
+  pt = "Planejador: {1} jogador(es) planejado(s) já estão no time.",
+  ja = "チームプランナー：計画した選手{1}人がチームに加わりました。",
+  zh_hans = "队伍规划：{1}名规划球员已加入队伍。",
+  zh_hant = "隊伍規劃：{1}名規劃球員已加入隊伍。",
+}
 
 [[VRFW.Hook.embed.add]]
 id = "basicqol_tp_refuse_active"
-text.en = "Missing players: this squad has planned players you don't have yet."
-text.es = "Faltan jugadores: esta plantilla tiene jugadores planificados que aún no tienes."
-text.fr = "Joueurs manquants : cette équipe contient des joueurs prévus que vous n'avez pas encore."
-text.de = "Fehlende Spieler: Dieses Team enthält geplante Spieler, die du noch nicht hast."
-text.it = "Mancano giocatori: questa squadra ha giocatori pianificati che non hai ancora."
-text.pt = "Faltam jogadores: este time tem jogadores planejados que você ainda não tem."
-text.ja = "選手が足りません：このチームには、まだ持っていない計画中の選手がいます。"
-text.zh_hans = "缺少球员：这支队伍有你尚未拥有的规划球员。"
-text.zh_hant = "缺少球員：這支隊伍有你尚未擁有的規劃球員。"
+text = {
+  en = "Missing players: this squad has planned players you don't have yet.",
+  es = "Faltan jugadores: esta plantilla tiene jugadores planificados que aún no tienes.",
+  fr = "Joueurs manquants : cette équipe contient des joueurs prévus que vous n'avez pas encore.",
+  de = "Fehlende Spieler: Dieses Team enthält geplante Spieler, die du noch nicht hast.",
+  it = "Mancano giocatori: questa squadra ha giocatori pianificati che non hai ancora.",
+  pt = "Faltam jogadores: este time tem jogadores planejados que você ainda não tem.",
+  ja = "選手が足りません：このチームには、まだ持っていない計画中の選手がいます。",
+  zh_hans = "缺少球员：这支队伍有你尚未拥有的规划球员。",
+  zh_hant = "缺少球員：這支隊伍有你尚未擁有的規劃球員。",
+}
 
 [[VRFW.Hook.embed.add]]
 id = "basicqol_tp_refuse_leave"
-text.en = "The active squad has planned players you don't have yet. Remove them or choose another active squad."
-text.es = "El equipo activo tiene jugadores planificados que aún no tienes. Quítalos o elige otro equipo activo."
-text.fr = "L'équipe active contient des joueurs prévus que vous n'avez pas encore. Retirez-les ou choisissez une autre équipe active."
-text.de = "Das aktive Team enthält geplante Spieler, die du noch nicht hast. Entferne sie oder wähle ein anderes aktives Team."
-text.it = "La squadra attiva ha giocatori pianificati che non hai ancora. Rimuovili o scegli un'altra squadra attiva."
-text.pt = "O time ativo tem jogadores planejados que você ainda não tem. Retire-os ou escolha outro time ativo."
-text.ja = "アクティブなチームに、まだ持っていない計画中の選手がいます。外すか、別のチームをアクティブにしてください。"
-text.zh_hans = "当前出战队伍有你尚未拥有的规划球员。请移除他们或选择其他出战队伍。"
-text.zh_hant = "目前出戰隊伍有你尚未擁有的規劃球員。請移除他們或選擇其他出戰隊伍。"
+text = {
+  en = "The active squad has planned players you don't have yet. Remove them or choose another active squad.",
+  es = "El equipo activo tiene jugadores planificados que aún no tienes. Quítalos o elige otro equipo activo.",
+  fr = "L'équipe active contient des joueurs prévus que vous n'avez pas encore. Retirez-les ou choisissez une autre équipe active.",
+  de = "Das aktive Team enthält geplante Spieler, die du noch nicht hast. Entferne sie oder wähle ein anderes aktives Team.",
+  it = "La squadra attiva ha giocatori pianificati che non hai ancora. Rimuovili o scegli un'altra squadra attiva.",
+  pt = "O time ativo tem jogadores planejados que você ainda não tem. Retire-os ou escolha outro time ativo.",
+  ja = "アクティブなチームに、まだ持っていない計画中の選手がいます。外すか、別のチームをアクティブにしてください。",
+  zh_hans = "当前出战队伍有你尚未拥有的规划球员。请移除他们或选择其他出战队伍。",
+  zh_hant = "目前出戰隊伍有你尚未擁有的規劃球員。請移除他們或選擇其他出戰隊伍。",
+}
 
 # Team planner: the shared module (every menu that shows squads), the lineup screen, the team dock and the plan bank
 # (docs/mods/basicqol.md, B5). Logic and plans: Features/TeamPlanner/Scripts/team_planner.lua.

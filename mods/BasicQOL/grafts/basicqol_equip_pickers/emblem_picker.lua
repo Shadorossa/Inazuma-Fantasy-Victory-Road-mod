@@ -1,7 +1,8 @@
 -- BasicQOL emblem picker (docs/mods/basicqol.md, B3), the retail emblem screen equip_emblem_menu_list: the emblem
 -- list as a full-width honeycomb of whole rows; under it the series tab row (the game's series, then the mods' emblem
--- tabs, VRFW emblem_tab), stepped with LB / RB over every tab, and the info line: the focused emblem (its team and
--- series), the emblem the team wears and «Desbloqueado: X / Y» of the open tab.
+-- tabs, VRFW emblem_tab, on the next pages), stepped with LB / RB over every tab, its pages turned with L2 / R2 as in the
+-- character bank, and the info line: the focused emblem (its team and series; in a mod's tab the names the tab gives),
+-- the emblem the team wears and «Desbloqueado: X / Y» of the open tab.
 BasicQOL = BasicQOL or {}
 BasicQOL.emblem_picker = BasicQOL.emblem_picker or {}
 local Emblem = BasicQOL.emblem_picker
@@ -19,10 +20,11 @@ Emblem.ICON_SLOT = @crc:icon_emblem_dmy01@
 Emblem.C = {
   POS = @crc:CMND_SET_LAYER_LOCAL_POS@, VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@, SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
   TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE, MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,
-  CONFIG_GET = @crc:CMND_VRFW_CONFIG_GET@, NAMES = @crc:CMND_BASICQOL_EMBLEM_NAMES@,
+  NAMES = @crc:CMND_BASICQOL_EMBLEM_NAMES@,
   TOTAL = @crc:CMND_BASICQOL_EMBLEM_TOTAL@, ITEM_NAME = @crc:CMND_GET_ITEM_PARAM@, EMBLEM = VRFW.commands.SET_ICON_TEXTURE,
+  TAB_NAMES = @crc:CMND_VRFW_EMBLEM_TAB_NAMES@,
 }
--- The texts of the info line (Framework/Texts/equip_pickers.toml).
+-- The texts of the info line (Features/KitPicker/Pickers/equip_pickers_texts.toml).
 Emblem.TEXT_WORN = "BasicQOL.emblem_worn"
 Emblem.TEXT_UNLOCKED = "BasicQOL.emblem_unlocked"
 Emblem.dock = 0
@@ -42,6 +44,9 @@ Emblem.RULES = BasicQOL.equip_pickers.rules({
   mod_tabs = { list_command = @crc:CMND_VRFW_EMBLEM_TABS@, select_command = @crc:CMND_VRFW_EMBLEM_TAB_SELECT@ },
   -- LB / RB (keyboard Z / C) step through every tab (Interface/Menus/equip_pickers/emblem.toml binds them on the list layer).
   tab_keys = { previous = @crc:BasicQOL.emblem_tab_previous@, next = @crc:BasicQOL.emblem_tab_next@ },
+  -- L2 / R2 (keyboard Q / E) turn the bar's page when it has more tabs than it holds, the game's series first and the
+  -- mods' tabs after (VRFW's automatic tab pages); their prompts sit outside the LB / RB end caps.
+  page_caps = { offset = 505 },
   -- A tile's emblem is asked for again only when its emblem changes: the engine applies it once its texture is in, and
   -- every tile asked again every frame (owner log 2026-12-05: ~27,000 traced emblem requests).
   keep_icons = true,
@@ -70,10 +75,9 @@ end
 function Emblem.places()
   local places = {}
   for instance, key in pairs({ [Emblem.FOCUSED] = "focused", [Emblem.WORN] = "worn", [Emblem.UNLOCKED] = "unlocked" }) do
-    local x, y = VRFW.host.command(Emblem.C.CONFIG_GET, Emblem.MOD, "emblem_picker." .. key)
-    if type(x) ~= "number" or type(y) ~= "number" then
-      VRFW.logger.new("BasicQOL emblem info:")("options.toml [config.emblem_picker] " .. key .. " missing: no info line")
-      return nil
+    local x, y = VRFW.host.config(Emblem.MOD, "emblem_picker." .. key, "number")
+    if type(y) ~= "number" then
+      error("options.toml [config.emblem_picker] " .. key .. " must be [x, y]")
     end
     places[instance] = { x = x, y = y }
   end
@@ -85,9 +89,14 @@ local function filled(text_name, ...)
   return VRFW.text_fold.fill_template(VRFW.host.text(text_name), ...)
 end
 
---- The team (else the emblem item's own name) and the series of `emblem`.
-local function names_of(emblem)
-  local names = VRFW.host.command(Emblem.C.NAMES, emblem)
+--- The team (else the emblem item's own name) and the series of `emblem`; in a series' tab the team of the series
+--- that wears it and the series.
+local function names_of(emblem, tab)
+  local team_text, series_text = 0, 0
+  if tab ~= nil and tab.key ~= nil then
+    team_text, series_text = VRFW.host.command(Emblem.C.TAB_NAMES, tab.key, emblem)
+  end
+  local names = VRFW.host.command(Emblem.C.NAMES, emblem, team_text or 0, series_text or 0)
   local team = type(names) == "table" and names.team or nil
   local series = type(names) == "table" and names.series or nil
   if type(team) ~= "string" or team == "" then
@@ -107,13 +116,20 @@ local function tab_total(tab)
   return VRFW.host.command(Emblem.C.TOTAL, tab.series_type or 0) or 0
 end
 
+--- The emblem the team of this screen wears. The retail emblem script names its reader GetTeamDockUniformId, but there
+--- it reads the team set's emblem field (GET_TEAM_SET_INFO field 5; the kit screen's function of the same name reads
+--- field 7, the kit): this is the emblem, never the kit (checked against the decompiled equip_emblem_menu_list).
+local function worn_emblem()
+  return GetTeamDockUniformId(Emblem.dock)
+end
+
 --- The info line state of this screen, made on its first update: the three instances placed and dressed.
 function Emblem.open_line()
   local places = Emblem.places()
   if places == nil then
     return nil
   end
-  local line = { focused = -1, worn = -1, shown = -1, tab = nil }
+  local line = { focused = -1, named_tab = nil, worn = -1, shown = -1, tab = nil, news = nil }
   for instance, at in pairs(places) do
     menu_command(Emblem.C.POS, Emblem.INFO, at.x, -at.y, 0, instance)
     menu_command(Emblem.C.VISIBLE, Emblem.INFO, instance, true)
@@ -140,16 +156,25 @@ function Emblem.update_line(handle)
   if not line then
     return
   end
-  if handle ~= line.focused then
-    line.focused = handle
+  -- the same emblem is named again in another tab: a mod's tab may give it other names
+  if handle ~= line.focused or picker.current ~= line.named_tab then
+    line.focused, line.named_tab = handle, picker.current
     local emblem = handle ~= 0 and VRFW.host.command(VRFW.equip_grid.C.ITEM_ID, handle, 0) or 0
     if emblem ~= 0 then
-      local team, series = names_of(emblem)
+      local team, series = names_of(emblem, picker.current)
       menu_command(Emblem.C.SET_TEXT, Emblem.INFO, Emblem.NAME_TEXT, team, Emblem.FOCUSED)
       menu_command(Emblem.C.SET_TEXT, Emblem.INFO, Emblem.LINE_TEXT, series, Emblem.FOCUSED)
     end
   end
-  local worn = GetTeamDockUniformId(Emblem.dock)
+  -- The worn emblem and the list's count change only with the player's input (an equip, a tab, a filter) or a menu
+  -- opening or closing (the sort / filter window): read again only when VRFW.input_news moved, never in a quiet frame
+  -- (the engine calls this on every frame the focus rests).
+  local news = VRFW.input_news.version()
+  if news == line.news then
+    return
+  end
+  line.news = news
+  local worn = worn_emblem()
   if worn ~= line.worn then
     line.worn = worn
     menu_command(Emblem.C.EMBLEM, Emblem.INFO, Emblem.WORN, Emblem.ICON_MESH, Emblem.ICON_SLOT, worn, 1)

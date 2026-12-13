@@ -1,3 +1,4 @@
+-- vrfw: order = 980
 -- Team loadouts: the store of what each player carries in each team (docs/framework/team-loadout.md) and of each card's
 -- builds (docs/framework/build-store.md). The menu side (Features/Docks/Patches/all/018_team_loadout.lua) reads the
 -- players and writes them; this script keeps, per save slot: each team slot's record (card, appearance) and each card's

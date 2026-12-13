@@ -1,3 +1,5 @@
+-- vrfw: order = 655
+-- the other PC's players' passive slots in a native online match (online.md §3.2)
 -- Passive data in a native online match (docs/framework/online.md §3.2): each PC answers its own players' passive slots
 -- and equipment from its own save (the passive configuration, a card build, the inventory), which the other PC does not
 -- hold. So each PC sends them in the match manifest (VRFW.passive_config.online), and the other PC answers those players'

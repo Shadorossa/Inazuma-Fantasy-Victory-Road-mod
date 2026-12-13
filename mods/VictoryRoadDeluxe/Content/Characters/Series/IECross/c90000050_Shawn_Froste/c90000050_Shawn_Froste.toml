@@ -1,93 +1,74 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 3
-language = "en"
 
+# team: his Inazuma Eleven Cross team, Inazuma National Pirates (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+# base_row.team_2: Pirates Cove (his synergy team)
+# base_row.team_3: the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml)
 [[add]]
-id = "shawn_froste"  # Shawn Froste
-template = "c02023380"  # template: Shawn Froste
-order = 43
-celebrations = ["VictoryRoadDeluxe.cross_fubuki"]
-celebration_auto = "VictoryRoadDeluxe.cross_fubuki"
-team = "cross_inazuma_national_pirates_belong_team"  # his Inazuma Eleven Cross team, Inazuma National Pirates (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
-voice = "c02023380"
+id = "Shawn_Froste"
+template = "VR.Character.Shawn_Froste@IE2_3"
 
-[add.base_row]
+[add.base]
+team = "cross_inazuma_national_pirates_belong_team"
+voice = "c02023380"
 id = "shawn_froste"
-series = "xavier_foster_series"
-team_2 = "pirates_cove"  # Pirates Cove (his synergy team)
-team_3 = "cross_belong_team"  # the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml)
+series = "VR.Series.IEGO"
+team_2 = "pirates_cove"
+team_3 = "cross_belong_team"
 in_ie3 = 0
 
-[add.new_model]
+[add.model]
 id = "c90000050_model"
-from = "c02023380"  # model of Shawn Froste (c02023380)
+from = "c02023380"
 order = 3
-[add.new_model.cells]
-clothes = "u90000050_10"
-shoes = 0x0ABEC25E
-head_mesh_path = "_face/12_CROSS/c90000050/c90000050.g4md"
+clothes = "VictoryRoadDeluxe.Kit.Cross_U90000050"
+shoes = "VictoryRoadDeluxe.Kit.Cross_U90000050"
+head = "_face/12_CROSS/c90000050/c90000050.g4md"
+colours = { id = "0x4566FC4C", hair = "#C7C1CD", face = "#FFE0B1", iris = "#5C7572", skin = "#FFE0B1", zones = { face = "c90000050_face.png", hair = "c90000050_hair.png" } }
 
-[[add.cards]]
-id = "shawn_froste_card"  # FW/MF · wind
-from = "c02023380"  # template: Shawn Froste (c02023380)
-order = 54
-growth_pattern = 1
-moves = [
-    { move = "whs00950", level = 1 },                     # Cross Fire
-    { move = "whs00440", level = 13 },                    # Eternal Blizzard
-    { move = "whd00240", level = 20 },                    # Land of Ice
-    { move = "whs00600", level = 30 },                    # Legendary Wolf
-    { move = "whs03400", level = 38 },                    # Cross Fire
-    { move = "who00290", level = 43 },                    # Aurora Dribble
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-    { move = "whs95010", level = 1 },                     # Ocean Birth
-  ]
+[add.param]
+id = "shawn_froste_card"
+from = "VR.Character.Shawn_Froste@IE2_3"
+growth_pattern = "specialist"
 
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
+# Ocean Birth sat in the old aura slot 9, where no technique plays: a card has room for six techniques.
+[add.skills]
+techniques = {
+  "VR.Technique.Cross_Fire" = 1,
+  "VR.Technique.Eternal_Blizzard" = 13,
+  "VR.Technique.Land_Of_Ice" = 20,
+  "VR.Technique.Legendary_Wolf" = 30,
+  "VR.Technique.Cross_Fire_Wind" = 38,
+  "VR.Technique.Aurora_Dribble" = 43,
+}
 
-[[add.embed.add]]
-character = "c90000050"  # shawn_froste
-id = "0x4566FC4C"
-hair = "#C7C1CD"
-face = "#FFE0B1"
-iris = "#5C7572"
-skin = "#FFE0B1"
-zones = { face = "c90000050_face.png", hair = "c90000050_hair.png" }
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Rising_Blizzard"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Rising_Blizzard"
 
 # Shawn Froste (Pirates' Cove): Attacking Aurora — in the opponent's half: his dribble power +6 %
+# cards.stats: own stats: copy of c02023380 (GX)
+# his archetype tags
 [[edit]]
-id = "VictoryRoadDeluxe.shawn_froste"
+id = "VictoryRoadDeluxe.Character.Shawn_Froste"
+tags = ["brain", "speedster"]
 
-[[edit.cards]]
-id = "shawn_froste_card"
-growth = "normal"
-stats = { kick = 315, control = 242, technique = 259, pressure = 247, physical = 161, intelligence = 252, agility = 153, freedom = 138 }  # own stats: copy of c02023380 (GX)
+[edit.param]
+stats = { kick = 315, control = 242, technique = 259, pressure = 247, physical = 161, intelligence = 252, agility = 153, freedom = 138 }
+rank = 0
 
 # Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
-id = "attacking_aurora"
-name.en = "Attacking Aurora"
-name.es = "Aurora ofensiva"
-name.fr = "Aurore offensive"
-name.de = "Angriffs-Aurora"
-name.it = "Aurora offensiva"
-name.pt = "Aurora ofensiva"
-name.ja = "攻めのオーロラ"
-name.zh_hans = "进攻极光"
-name.zh_hant = "進攻極光"
+name = {
+  en = "Attacking Aurora",
+  es = "Aurora ofensiva",
+  fr = "Aurore offensive",
+  de = "Angriffs-Aurora",
+  it = "Aurora offensiva",
+  pt = "Aurora ofensiva",
+  ja = "攻めのオーロラ",
+  zh_hans = "进攻极光",
+  zh_hant = "進攻極光",
+}
+effects = { dribble_power = "+6%", if = { zone = "rival_half" } }
 icon = "VictoryRoadDeluxe.passive_dribble_self_ball"
-when = "opponent_half"
-dribble_power = "+6%"
-
-# his archetype tags
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.shawn_froste"
-tags = ["brain", "speedster"]

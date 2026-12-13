@@ -9,7 +9,7 @@ local HCG_COMMANDER_ON = 3152556728 --[[() -> true while Commander mode runs]]
 local HCG_SPECTATOR_ON = 1347206123 --[[() -> true while the spectator mode runs]]
 local HCG_MATCH_GAME = 2183839596 --[[() -> valid, the running match's game id]]
 local HCG_MATCH_DIFFICULTY = 402364773 --[[() -> valid, the running match's difficulty]]
--- BasicQOL's CPU vs CPU opens the game's gate with 0 at key 0 (Framework/Features/cpu_vs_cpu.toml).
+-- BasicQOL's CPU vs CPU opens the game's gate with 0 at key 0 (Features/CpuVsCpu/cpu_vs_cpu.toml).
 local HCG_GATE_TABLE = "BasicQOL/BasicQOL.AutoCommander"
 
 --@lib vrfw_block_helpers.lua#Wrap,WrapAfter,HiddenLayer
@@ -53,6 +53,8 @@ end)()
 local hcg_apply = KeepLayerHidden("BasicQOL.hud_layout.coach_guide", HCG_LAYER, {instances = {HCG_INSTANCE}, when = HCG_Refused})
 
 -- The game re-shows the guide natively after its own set-up functions and on later frames.
+-- frame-calls: kept on Step / PostStep (audit 2026-12-10 #2, main's word 2026-12-11): no sure hook marks the frames the
+-- game shows the guide again, so an event-only version would be a guess; KeepLayerHidden writes only when it shows.
 for _, name in ipairs({"SetupChangeCoachAIModeButton", "UpdateViewChangeCoachAIModeButton", "SetVisibleChangeCoachAIModeButton",
     "PostStep", "Step"}) do
   WrapAfter("BasicQOL.hud_layout.coach_guide", name, hcg_apply)

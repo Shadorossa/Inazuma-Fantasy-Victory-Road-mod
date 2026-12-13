@@ -1,4 +1,4 @@
--- lua_patch.scope: every (hooks menu commands at load)
+-- lua_patch.scope: menus (hooks menu commands at load)
 
 -- menu_engine: number fit, VRFW.number_fit (VRFW base feature).
 if VRFW.number_fit == nil then

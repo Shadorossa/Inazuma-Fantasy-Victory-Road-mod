@@ -4,7 +4,6 @@ type = "VRFW.Menu"
 # its mask sprites and two effect locators), team00_01_p1_bui_fc (the empty slot) and soccer11_02_bui_fc (the pitch frame
 # with the bench and support locators moved for the small cards). The build hides the name and the level on them and
 # marks the card size the formation card spread uses (options.toml [config.formation_card_spread]).
-schema = 2
 
 [[VRFW.MenuCardLayout]]
 name = "small_cards"
@@ -18,10 +17,10 @@ name = "team00_01_chara_card_basicqol_small"
 from = "team00_01_chara_card_for_soccer"
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_01/team00_01.g4pkm" }, values = { 1 = "common/menu/102_team/team00/team00_01/team00_01_bui_fc.g4pkm" } },
-    { parameter = "AttachEffect", match = { 1 = 0x151AA0C6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
-    { parameter = "AttachEffect", match = { 1 = 0x8C13F17C, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
-    { parameter = "AttachEffect", match = { 1 = 0xDDFA2FB6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
-    { parameter = "AttachEffect", match = { 1 = 0x33F44E9A, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+    { parameter = "AttachEffect", match = { 1 = "ega1400a_1", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = "ega1400a_2", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+    { parameter = "AttachEffect", match = { 1 = "ega1450a_1", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = "ega1450a_3", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
 ]
 
 # The rival squad screen's cards (pitch, bench, coach and managers, the 5 v 5 row): the same layout and effects.
@@ -30,13 +29,13 @@ name = "team00_01_chara_card_for_vsroute_basicqol_small"
 from = "team00_01_chara_card_for_vsroute"
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_01/team00_01.g4pkm" }, values = { 1 = "common/menu/102_team/team00/team00_01/team00_01_bui_fc.g4pkm" } },
-    { parameter = "AttachEffect", match = { 1 = 0x151AA0C6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
-    { parameter = "AttachEffect", match = { 1 = 0x8C13F17C, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
-    { parameter = "AttachEffect", match = { 1 = 0xDDFA2FB6, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
-    { parameter = "AttachEffect", match = { 1 = 0x33F44E9A, 2 = 0x5A709C12, 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+    { parameter = "AttachEffect", match = { 1 = "ega1400a_1", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = "ega1400a_2", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
+    { parameter = "AttachEffect", match = { 1 = "ega1450a_1", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0x45893ACA } },
+    { parameter = "AttachEffect", match = { 1 = "ega1450a_3", 2 = "_pos_base01", 3 = 1, 4 = 0.996999979019165 }, values = { 2 = 0xDC806B70 } },
 ]
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [1346942742, 0x5A709C12, 98463589] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [1346942742, "_pos_base01", 98463589] },
     { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [2087089339, -1015427672, 98463589] },
 ]
 
@@ -71,9 +70,9 @@ translate = [-6.2, -292.6]
 [[VRFW.MenuObjectSet]]
 object = "soccer11_02_formation_frame_bui_fc"
 copy = [
-    { parameter = "NullLayerName", match = { 3 = 1179455358, 4 = 0 }, values = { 1 = 3112134118, 2 = 3112134118, 3 = 330027688, 4 = 0 } },   # vrfw_team_icon 0 on _atc_vrfw_icon01
-    { parameter = "NullLayerName", match = { 3 = 1179455358, 4 = 0 }, values = { 1 = 544617564, 2 = 544617564, 3 = 330027688, 4 = 1 } },     # vrfw_team_icon 1 on _atc_vrfw_icon02
-    { parameter = "NullLayerName", match = { 3 = 1179455358, 4 = 0 }, values = { 1 = 1467024586, 2 = 1467024586, 3 = 330027688, 4 = 2 } },   # vrfw_team_icon 2 on _atc_vrfw_icon03
+    { parameter = "NullLayerName", match = { 3 = "team00_17_synergy_attachment_button_pillar", 4 = 0 }, values = { 1 = "_atc_vrfw_icon01", 2 = "_atc_vrfw_icon01", 3 = "vrfw_team_icon", 4 = 0 } },   # vrfw_team_icon 0 on _atc_vrfw_icon01
+    { parameter = "NullLayerName", match = { 3 = "team00_17_synergy_attachment_button_pillar", 4 = 0 }, values = { 1 = "_atc_vrfw_icon02", 2 = "_atc_vrfw_icon02", 3 = "vrfw_team_icon", 4 = 1 } },     # vrfw_team_icon 1 on _atc_vrfw_icon02
+    { parameter = "NullLayerName", match = { 3 = "team00_17_synergy_attachment_button_pillar", 4 = 0 }, values = { 1 = "_atc_vrfw_icon03", 2 = "_atc_vrfw_icon03", 3 = "vrfw_team_icon", 4 = 2 } },   # vrfw_team_icon 2 on _atc_vrfw_icon03
 ]
 
 [[VRFW.Game.File]]

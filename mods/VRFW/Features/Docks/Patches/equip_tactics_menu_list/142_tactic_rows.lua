@@ -10,8 +10,7 @@ if VRFW.host ~= nil and VRFW.host.script() ~= nil then
 
   VRFW.host.on(STEM, "SetStartMenu", { id = "VRFW.dock_tactic_rows", phase = "before", fn = function()
     local _, editable = VRFW.host.command(ROWS)
-    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[STEM] or nil
-    local slots = host ~= nil and host.L ~= nil and host.L[SLOTS_LOCAL] or nil
+    local slots = VRFW.host.local_value(STEM, SLOTS_LOCAL)
     if type(editable) ~= "number" or type(slots) ~= "table" then
       return
     end

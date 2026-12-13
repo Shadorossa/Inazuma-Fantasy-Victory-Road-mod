@@ -1,4 +1,4 @@
--- lua_patch.scope: every (replaces funcLuaMenuCommand at load)
+-- lua_patch.scope: menus (replaces funcLuaMenuCommand at load)
 
 -- VRFW › image spill, menu side (every script VM).
 if VRFW.image_spill == nil then

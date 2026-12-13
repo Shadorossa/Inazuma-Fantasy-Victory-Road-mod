@@ -61,7 +61,7 @@ if VRFW.direct_row == nil then
     logger = logger or VRFW.logger.new("VRFW direct_row")
     logger(...)
   end
-  -- a warning line (issues.log): a card that does not reach its row's menu
+  -- a warning line (`[issues]`): a card that does not reach its row's menu
   local function warn(...)
     logger = logger or VRFW.logger.new("VRFW direct_row")
     logger.warn(...)
@@ -91,11 +91,7 @@ if VRFW.direct_row == nil then
 
   -- a [config.direct_row] tunable of VRFW's options.toml
   local function Tunable(key)
-    local value = VRFW.host.command(C.VRFW_CONFIG_GET, "VRFW", "direct_row." .. key)
-    if type(value) ~= "number" then
-      log("options.toml [config.direct_row] has no number", key, ": the row is not pressed")
-    end
-    return value
+    return VRFW.host.config_or_warn("VRFW", "direct_row." .. key, "number")
   end
 
   -- the game resets since boot (CMND_VRFW_GAME_RESETS), nil when the loader does not answer
@@ -344,7 +340,7 @@ if VRFW.direct_row == nil then
   -- the layers of this menu that `[config.direct_row.<section>.<menu>]` names, as a set of crc32
   local function LayerSet(section)
     local set = {}
-    local names = table.pack(VRFW.host.command(C.VRFW_CONFIG_GET, "VRFW", "direct_row." .. section .. "." .. tostring(HERE)))
+    local names = table.pack(VRFW.host.config_optional("VRFW", "direct_row." .. section .. "." .. tostring(HERE), "string"))
     for i = 1, names.n do
       if type(names[i]) == "string" then
         set[VRFW.ids.unsigned(VRFW.crc32(names[i]))] = true

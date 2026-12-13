@@ -1,3 +1,6 @@
+-- vrfw: order = 260
+-- VRFW's scripts of Interface MenuEngine: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- File picks: the system's save and open dialogs that the menu helper VRFW.file_pick asks for (docs/framework/file-pick.md).
 FilePick = FilePick or {}
 

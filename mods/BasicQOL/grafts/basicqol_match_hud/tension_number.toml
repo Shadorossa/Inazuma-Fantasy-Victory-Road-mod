@@ -2,24 +2,35 @@
 # written into the Lua by graft.toml (op key `tables`; `{ crc = "<name>" }` is the CRC-32 of the name,
 # docs/internal/graft-compiler.md). The number layers are declared in mods/BasicQOL/Features/HudLayout/tension_number.toml.
 
-# The number primitive of the plate layout (soccer08_04.g4pkm) and its second number, the «MAX» value the game shows
-# when the kizuna plate is full (hidden in the copies).
-number = { crc = "num_kizuna01" }
-max_number = { crc = "num_kizuna02" }
+names = ["number", "max_number", "box", "number_joint", "kizuna", "number_layer"]
 
-# The orange of the TENSION bar fill (soccer08_03 tension_bar01, mean of its opaque pixels 254, 167, 0), rgb 0..1.
-colour = [1.0, 0.655, 0.0]
+# The number primitive of the copies (the plate's num_kizuna01 renamed in mods/BasicQOL/Features/HudLayout/
+# tension_number.toml: its own number row draws the digits in the TENSION bar's colours, no tint) and the plate's
+# second number, the «MAX» value the game shows when the kizuna plate is full (hidden in the copies).
+number = "basicqol_num_tension01"
+max_number = "num_kizuna02"
+
+# The box behind the number: the copy's plate quad (texture slot kizuna_base01) shows the sprite basicqol_tension_box
+# of the plate atlas (mods/BasicQOL/Features/HudLayout/tension_box.image.toml).
+box = { atlas = "#/menu/00_soccer/soccer08/soccer08_04/<LG>/soccer08_04.g4tx", sprite = "basicqol_tension_box", slot = "kizuna_base01" }
+
+# The number's joint and the x of the box centre it is centred on (the box of tension_number.toml: x -108.5, 120 wide).
+# The digits end at the joint and grow to its left: the last one `width` wide (the _num_kizuna01 box, 28), each other
+# one `step` further (28 + the number's spacing -4 of menu_graphic_number_config).
+number_joint = "_pos_num_kizuna01"
+box_centre_x = -48.5
+digits = { width = 28, step = 24 }
 
 # Each side: the retail tension update that asks its team's points, the kizuna plate the number follows and the
 # number layer; `blind`: the side the game blinds (IsBlind: the rival's gauges online, rival_gauges.lua), where the
 # number shows only while the game shows the gauges.
 [[sides]]
 update = "UpdateTeamTpRate"
-kizuna = { crc = "soccer08_04_kizuna_power" }
-number_layer = { crc = "basicqol_tension_number" }
+kizuna = "soccer08_04_kizuna_power"
+number_layer = "basicqol_tension_number"
 
 [[sides]]
 update = "UpdateEnemyTeamTpRate"
-kizuna = { crc = "soccer08_04_kizuna_power_enemy" }
-number_layer = { crc = "basicqol_tension_number_enemy" }
+kizuna = "soccer08_04_kizuna_power_enemy"
+number_layer = "basicqol_tension_number_enemy"
 blind = true

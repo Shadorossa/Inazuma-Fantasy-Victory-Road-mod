@@ -1,10 +1,12 @@
+-- vrfw: allow = ["effects"]
+-- BasicQOL's scripts of CPU vs CPU (docs/mods/basicqol.md).
 -- CPU vs CPU (option row `cpu_vs_cpu`): Battle Bay matches, and matches against a beaten rival at the difficulties
 -- options.toml [config.cpu_vs_cpu] names, start in Commander mode; your team then plays the rival's AI profiles, so both
 -- teams play the difficulty the rival's difficulty list row holds ([[VRFW.Match.AiLevels]] builds the rival's profiles
 -- at that level). While it runs, each team's strength swings in «moments» (lib/cpu_vs_cpu_momentum.lua,
 -- [config.cpu_vs_cpu.momentum]), and each team has a manager (lib/cpu_vs_cpu_manager.lua, [config.cpu_vs_cpu.manager]):
 -- attitude, playing styles, substitutions, supertactics, the Furor phase and formation changes. The row
--- `cpu_vs_cpu_speed` sets the game speed. Native side: Features/cpu_vs_cpu.toml.
+-- `cpu_vs_cpu_speed` sets the game speed. Native side: Features/CpuVsCpu/cpu_vs_cpu.toml.
 local log, warn = VRFW.logger("cpu vs cpu")
 local Momentum = require "lib/cpu_vs_cpu_momentum"
 local Manager = require "lib/cpu_vs_cpu_manager"
@@ -20,8 +22,10 @@ local PATCH_SPEED_GATE = "BasicQOL.CommanderSpeedGate"
 local PATCH_SPEED_FACTOR = "BasicQOL.CommanderSpeedFactor"
 -- Match info flag: the game itself starts the match in Commander mode.
 local FORCED_FLAG = 0x200000
--- Match info: the match row's id (the soccer_game_config key hash).
-local MATCH_GAME = 0x4
+-- Match info: its flags word and the match row's id (the soccer_game_config key hash), by their profile fields (the
+-- same fields Career reads).
+local MATCH_FLAGS = VRFW.game.field("MatchInfo.Flags")
+local MATCH_GAME = VRFW.game.field("MatchInfo.Game")
 local MATCH_DIFFICULTY = VRFW.game.field("MatchInfo.Difficulty")
 local MATCH_USER_TEAM = VRFW.game.field("MatchInfo.UserTeam")
 -- The coach AI object (TeamAI + 0x12440): its team at +0.
@@ -88,11 +92,23 @@ local function read_manager_settings()
 end
 local manager_settings = read_manager_settings()
 
--- The stamina resources and the Furor gauge of the manager, from [config.cpu_vs_cpu.manager.victory_road_deluxe] (read
--- only while Victory Road Deluxe is loaded): empty without it.
+-- The AI profiles both teams play for the whole CPU vs CPU match, under the manager's (options.toml [config.cpu_vs_cpu]
+-- finishing_profiles, Features/CpuVsCpu/cpu_vs_cpu_finishing.toml); empty when the key is missing.
+local function read_finishing_profiles()
+  local names = VRFW.config("cpu_vs_cpu.finishing_profiles")
+  if type(names) ~= "table" then
+    warn("options.toml [config.cpu_vs_cpu] finishing_profiles missing: both teams shoot as their own AI decides")
+    return {}
+  end
+  return names
+end
+local finishing_profiles = read_finishing_profiles()
+
+-- The stamina resources of the manager ([config.cpu_vs_cpu.manager] stamina_resources) and its Furor gauge (from
+-- [config.cpu_vs_cpu.manager.victory_road_deluxe], read only while Victory Road Deluxe is loaded: empty without it).
 local function gauges()
   local own = manager_settings.victory_road_deluxe or {}
-  return { stamina_resources = own.stamina_resources, furor = own.furor or {} }
+  return { stamina_resources = manager_settings.stamina_resources, furor = own.furor or {} }
 end
 
 -- Your team plays the rival's AI profiles this match.
@@ -175,18 +191,8 @@ local function beaten_set()
   for _, n in ipairs(config.beaten_only_difficulties) do
     names[n] = true
   end
-  local merged = {}
-  for _, entry in ipairs(VRFW.declarations.defaults("match_difficulty")) do
-    for name, row in pairs(type(entry.data.MatchDifficulty) == "table" and entry.data.MatchDifficulty or {}) do
-      local m = merged[name] or {}
-      for k, v in pairs(row) do
-        m[k] = v
-      end
-      merged[name] = m
-    end
-  end
   beaten = {}
-  for name, row in pairs(merged) do
+  for name, row in pairs(VRFW.match.difficulty.rows()) do
     local hit = names[name] == true
     for _, c in ipairs(type(row.Contexts) == "table" and row.Contexts or {}) do
       hit = hit or contexts[c] == true
@@ -211,7 +217,7 @@ local function match_info()
   if info == nil then
     return nil
   end
-  local flags, game, difficulty = VRFW.memory.read("u32", info), VRFW.memory.read("u32", info + MATCH_GAME), VRFW.memory.read("u8", info + MATCH_DIFFICULTY)
+  local flags, game, difficulty = VRFW.memory.read("u32", info + MATCH_FLAGS), VRFW.memory.read("u32", info + MATCH_GAME), VRFW.memory.read("u8", info + MATCH_DIFFICULTY)
   if flags == nil or game == nil or difficulty == nil then
     return nil
   end
@@ -448,14 +454,20 @@ local function start_managers()
   log("managers on: both teams decide every " .. manager_settings.decide_seconds .. " live s")
 end
 
-local function stop_managers()
-  if managers == nil then
-    return
-  end
+-- Takes the overlay (finishing, band and style) off both teams.
+local function clear_overlays()
   for _, team in ipairs(TEAMS) do
     if overlay_laid[team] and overlay_laid[team] ~= "" then
       VRFW.ai.overlay_profiles(team, nil)
     end
+  end
+  overlay_laid = {}
+end
+
+local function stop_managers()
+  clear_overlays()
+  if managers == nil then
+    return
   end
   set_furor_flags(false)
   managers = nil
@@ -520,9 +532,12 @@ local function stamina_of(handle)
   return nil
 end
 
--- The overlay of the team's attitude band and playing style, laid when it changes.
+-- The overlay of the finishing profiles, the team's attitude band and its playing style, laid when it changes.
 local function lay_overlay(team, band_profile, style)
   local names = {}
+  for _, name in ipairs(finishing_profiles) do
+    names[#names + 1] = name
+  end
   for _, name in ipairs({ band_profile, style and style.profile or "" }) do
     if name ~= "" then
       names[#names + 1] = name
@@ -727,6 +742,38 @@ local function on_init(ev)
   return { args = { [1] = MODE_COMMANDER } }
 end
 
+-- ------------------------------------------------------------------------------------------------ the shot tally
+
+-- Each team's shots and shots with a move while CPU vs CPU runs (nil otherwise); logged with the score at the end.
+local tally = nil
+
+local function start_tally()
+  tally = { [0] = { shots = 0, moves = 0 }, [1] = { shots = 0, moves = 0 } }
+end
+
+VRFW.on("match:shot_start", function(ev)
+  local team = tally and ev.actor and ev.actor.team
+  local count = team and tally[team]
+  if count then
+    count.shots = count.shots + 1
+    if (tonumber(ev.skill) or 0) ~= 0 then
+      count.moves = count.moves + 1
+    end
+  end
+  return nil
+end)
+
+VRFW.on("match:end", function(ev)
+  if tally == nil then
+    return nil
+  end
+  local score = ev.match and ev.match.score or {}
+  log(string.format("CPU vs CPU result %s-%s: team 0 %d shots (%d with a move), team 1 %d shots (%d with a move)",
+    tostring(score[1] or "?"), tostring(score[2] or "?"), tally[0].shots, tally[0].moves, tally[1].shots, tally[1].moves))
+  tally = nil
+  return nil
+end)
+
 VRFW.on("hook:BasicQOL.CoachModeInit", on_init)
 VRFW.on("hook:BasicQOL.CoachModeInit2", on_init)
 
@@ -748,9 +795,14 @@ VRFW.on("hook:" .. HOOK_COACH_AI, function(ev)
     log(names and ("CPU vs CPU: your team plays the rival's AI at its difficulty [" .. names .. "]") or ("CPU vs CPU: the game's Commander AI (" .. tostring(why) .. ")"))
     start_moments()
     start_managers()
+    for _, t in ipairs(TEAMS) do
+      lay_overlay(t, "", nil)
+    end
+    start_tally()
   else
     stop_moments(true)
     stop_managers()
+    tally = nil
     if mirrored then
       mirrored = false
       VRFW.ai.reset_profiles("user")

@@ -1,3 +1,6 @@
+-- vrfw: order = 780
+-- VRFW's scripts of Teams ShareFiles: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- The card part of a shared file's member ([[VRFW.Share.MemberInfo]] of Features/ShareFiles/MemberInfo/card.toml, docs/framework/share-files.md):
 -- what one owned card has reached, read from his save record. Information only: an import never writes it back.
 

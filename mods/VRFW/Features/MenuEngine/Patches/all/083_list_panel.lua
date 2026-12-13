@@ -25,13 +25,13 @@ if VRFW.list_panel == nil then
   -- Sends the panel to the script side; answers its header (with the layout), or nil when it was refused.
   local function send(spec)
     local Cmd = VRFW.commands
-    if VRFW.host.command(Cmd.VRFW_LIST_PANEL_BEGIN, spec.focus or 1, spec.marked or 0) ~= true then
+    if VRFW.host.command(Cmd.VRFW_LIST_PANEL_BEGIN, spec.focus or 1, spec.marked or 0, spec.layout or "") ~= true then
       log("show: the script side does not answer")
       return nil
     end
     for _, row in ipairs(spec.rows or {}) do
       VRFW.host.command(Cmd.VRFW_LIST_PANEL_ADD, tostring(row.label or ""), row.header == true, row.ticked == true,
-        row.note ~= nil and tostring(row.note) or "")
+        row.note ~= nil and tostring(row.note) or "", row.option ~= nil and tostring(row.option) or "")
     end
     local head = VRFW.host.command(Cmd.VRFW_LIST_PANEL, 0)
     if type(head) ~= "table" or type(head.layout) ~= "table" or (tonumber(head.count) or 0) <= 0 then
@@ -45,13 +45,8 @@ if VRFW.list_panel == nil then
   -- headers, a note after its label, a ticked or marked row in the tick colour; answers the picked row's index in
   -- spec.rows.
   local function show_in_message(spec)
-    local Cmd = VRFW.commands
-    local tick_open = VRFW.host.command(Cmd.VRFW_CONFIG_GET, "VRFW", "question_pick.list_tick_open")
-    local tick_close = VRFW.host.command(Cmd.VRFW_CONFIG_GET, "VRFW", "question_pick.list_tick_close")
-    if type(tick_open) ~= "string" or type(tick_close) ~= "string" then
-      log("ERROR options.toml [config.question_pick] has no list_tick_open / list_tick_close: ticked rows are not marked")
-      tick_open, tick_close = "", ""
-    end
+    local tick_open = VRFW.host.config("VRFW", "question_pick.list_tick_open", "string")
+    local tick_close = VRFW.host.config("VRFW", "question_pick.list_tick_close", "string")
     local labels, index = {}, {}
     local focus = 1
     for i, row in ipairs(spec.rows or {}) do
@@ -73,11 +68,14 @@ if VRFW.list_panel == nil then
   end
 
   --- Advanced: Opens the list panel over this menu and waits until it closes: `spec` = { rows = { { label, header,
-  --- ticked, note } }, focus = the row focused at open, marked = the ticked row (0 = none) }. Groups: a `header` row is a
-  --- group's title (never focused nor picked), `ticked` ticks a row of its own (one per group) and `note` is a text at
-  --- the row's right (a count). spec.frame = "message" shows the rows in the game's message window instead
+  --- ticked, note, option } }, focus = the row focused at open, marked = the ticked row (0 = none), layout = the name of
+  --- a table of [config.list_panel.layouts] }. Groups: a `header` row is a group's title (never focused nor picked),
+  --- `ticked` ticks a row of its own (one per group) and `note` is a text at the row's right (a count). An `option` row
+  --- (a settings row key) shows that row's value and changes it in place with Accept / Left / Right, the panel staying
+  --- up; the focused one's help shows under the rows (VRFW.quick_settings). spec.frame = "message" shows the rows in the game's message window instead
   --- (VRFW.question.choose: spec.title above them, pages, group headers left out, a ticked row in the tick colour of
-  --- [config.question_pick], spec.buttons as the window's buttons). Answers the picked row, or nil on Back or when the
+  --- [config.question_pick], spec.buttons as the window's buttons). While the panel is up this menu's bottom bars are
+  --- hidden (spec.guides, default VRFW.bottom_bars.guides()): the panel's footer is the only one. Answers the picked row, or nil on Back or when the
   --- panel could not open. Call only from a menu coroutine.
   function M.show(spec)
     if not VRFW.host.in_coroutine() then
@@ -99,6 +97,8 @@ if VRFW.list_panel == nil then
     end
     VRFW.param.clear(result)
     open_screen = menu
+    -- the panel's own footer replaces this menu's while it is up (docs/framework/footer-prompts.md §6.5)
+    local bars = VRFW.bottom_bars.hide(spec.guides or VRFW.bottom_bars.guides())
     VRFW.host.command(VRFW.commands.OPEN_MENU_OBJECT, menu)
     local waited = 0
     while not shown(menu) and waited < (tonumber(L.open_wait) or 0) do
@@ -109,8 +109,9 @@ if VRFW.list_panel == nil then
     while shown(menu) do
       coroutine.yield()
     end
+    VRFW.bottom_bars.show(bars)
     local pick = math.floor(tonumber(VRFW.param.take(result)) or 0)
-    log("show", opened and "shown" or "never shown", "rows", tostring(head.count), "pick", pick)
+    log("show", opened and "shown" or "never shown", "rows", tostring(head.count), "pick", pick, "bars hidden", #bars)
     if not opened or pick < 1 or pick > head.count then
       return nil
     end

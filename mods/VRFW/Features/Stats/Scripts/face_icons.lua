@@ -1,3 +1,4 @@
+-- vrfw: order = 240
 
 FaceIcons = FaceIcons or {}
 

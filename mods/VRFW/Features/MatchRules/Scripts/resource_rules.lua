@@ -1,3 +1,4 @@
+-- vrfw: order = 740
 -- Match resource rules.
 
 local D = VRFW.declarations
@@ -84,7 +85,7 @@ end
 local function off_pitch(decls)
   local mods = {}
   for _, d in ipairs(decls) do
-    if d.entry == "OffPitch" then mods[#mods + 1] = d.mod .. "." .. d.v.name end
+    if d.entry == "OffPitch" then mods[#mods + 1] = d.mod .. "." .. d.v.id end
   end
   if #mods == 0 then
     info("off pitch: no mod declares it: IsSentOff / ApplyTeamLayout stay the game's")

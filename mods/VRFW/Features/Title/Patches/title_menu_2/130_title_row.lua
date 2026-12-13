@@ -28,6 +28,11 @@ local TR = {
   MSG = 2289627655, MSG_BUSY = 898725220, MSG_DONE = 682363669,   -- the system message window
   FADE = VRFW.commands.FADE, FADE_DONE = 2259183189,   -- (on, seconds) the screen fade to black; it is done
   FOCUS_KEY = VRFW.ids.crc32("vrfw_title_row_focus"),
+  -- a `top_menu` button: title_main opens the menu as its top menu (title_main/150_menu_scene.lua MT_TopMenu)
+  TOP_MENU = "vrfw_title_top_menu",                       -- param (set_u32): the menu's crc32
+  TOP_OPEN = VRFW.name_ids.vrfw_menu_scene_root_open,     -- param: title_main leaves its input loop and opens it
+  TOP_REQUEST = "VRFW.menu_scene.title_request",          -- menu event: title_main reads its requests again
+  TOP_WAIT = 300,           -- frames this menu waits for title_main to close it before it takes the button back
   -- the players mark after a label (retail gaiji texts: "1", "1-2", "1-3" players)
   GAIJI = {[1] = 3337686268, [2] = 3561086357, [3] = 433723010},
   LIST_NUM = VRFW.commands.FOCUS_COUNT,-- (layer, n): the focusable instances of a layer
@@ -178,12 +183,7 @@ local function TR_Build()
   if #entries == 0 and not any_hidden then
     return
   end
-  local h = VRFW.host.hosts and VRFW.host.hosts[TR.T]
-  local L = h and h.L
-  local rt3, rt8 = nil, nil
-  if L ~= nil then
-    pcall(function() rt3, rt8 = L.t3, L.t8 end)
-  end
+  local rt3, rt8 = VRFW.host.local_value(TR.T, "t3"), VRFW.host.local_value(TR.T, "t8")
   local place = {}
   if type(rt3) == "table" then
     for p, idx in ipairs(rt3) do
@@ -477,6 +477,34 @@ local function TR_RootCo(e, menu)
   TR_Restore()
 end
 
+-- A `top_menu` button: the main menu fades out and title_main opens the menu in its place (no reset, no carry); when
+-- it closes, the title opens this main menu again on this button.
+local function TR_TopCo(e, menu)
+  funcLuaMenuCommand(TR.INPUT, TR.MENU, false)
+  funcLuaMenuCommand(TR.VISIBLE, TR.CURSOR, 0, false)
+  funcLuaCommand(TR.FADE, 1, 0.3)
+  coroutine.yield()
+  while not funcLuaCommand(TR.FADE_DONE) do
+    coroutine.yield()
+  end
+  VRFW.param.replace(TR.FOCUS_KEY, e.item)
+  VRFW.param.set_u32(TR.TOP_MENU, menu)
+  VRFW.param.replace(TR.TOP_OPEN, 1)
+  VRFW.menu_event.emit(TR.TOP_REQUEST)
+  TR_Log("button " .. e.key .. ": top_menu " .. e.value .. ": the title opens it in place of the main menu (no reset)")
+  for _ = 1, TR.TOP_WAIT do
+    coroutine.yield()
+  end
+  TR_Log.warn("button " .. e.key .. ": top_menu " .. e.value .. ": the title did not open it in " .. TR.TOP_WAIT .. " frames")
+  VRFW.param.clear(TR.TOP_OPEN)
+  VRFW.param.clear(TR.TOP_MENU .. "_hi")
+  VRFW.param.clear(TR.TOP_MENU .. "_lo")
+  VRFW.param.clear(TR.FOCUS_KEY)
+  funcLuaCommand(TR.SOUND, TR.BUZZER)
+  funcLuaCommand(TR.FADE, 0, 0.3)
+  TR_Restore()
+end
+
 local function TR_ModeCo(e)
   while type(VRFW.mode) == "table" and VRFW.mode.busy() do
     VRFW.mode.step()
@@ -611,6 +639,11 @@ local function TR_Press(e, nxt, a1, a2)
     funcLuaCommand(TR.SOUND, TR.DECIDE)
     local m = VRFW.ids.crc32(e.value)
     tr.co = coroutine.create(function() TR_RootCo(e, m) end)
+    return
+  elseif e.kind == "top_menu" then
+    funcLuaCommand(TR.SOUND, TR.DECIDE)
+    local m = VRFW.ids.crc32(e.value)
+    tr.co = coroutine.create(function() TR_TopCo(e, m) end)
     return
   elseif e.kind == "lua" then
     local f = _G[e.value]

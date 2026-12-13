@@ -43,6 +43,10 @@ if VRFW.card_prims == nil then
     PAGE1_NUMBER = 2223127589,
     --- The tension cost number of a move row and of the move detail card.
     TENSION_NUMBER = 3424269865,
+    --- The power number of a move row and of a match command plate.
+    POWER_NUMBER = 2467766246,
+    --- The second power number of a match command plate (retail SetSkillCmdPowerNumPrim).
+    POWER_NUMBER_ALT = 875648615,
   }
 end
 
@@ -222,6 +226,7 @@ if VRFW.menu_keys == nil then
   rawset(VRFW.menu_keys, "GLYPH_DOCK_FUNCL1", 3843051068) -- the team dock's L1 guide glyph (no label: the R1 entry after it holds the pair's text)
   rawset(VRFW.menu_keys, "GLYPH_FUNCL2", 619948187)      -- menu_text «<CMD_FUNCL2>»: the L2 guide glyph
   rawset(VRFW.menu_keys, "GLYPH_FUNCR2", 3487556099)     -- menu_text «<CMD_FUNCR2>»: the R2 guide glyph
+  rawset(VRFW.menu_keys, "GLYPH_FUNCL3", 3899507785)     -- menu_text «<CMD_FUNCL3>»: the L3 guide glyph
   rawset(VRFW.menu_keys, "NAME_FORM_KEY", 3702644710)    -- OnFunction of the team screens: X on a card, the game's name form key
   rawset(VRFW.menu_keys, "FREE_MATCH_TAB_BYTE", 3683890655) -- the temp byte flag that holds the open tab of the free match list
   rawset(VRFW.menu_keys, "BOARD_PLAYER", 4161869490)     -- Parameter: the player the ability learning board opens on.
@@ -229,6 +234,8 @@ if VRFW.menu_keys == nil then
   rawset(VRFW.menu_keys, "LIST_TAB_ITEM", 4044286600)    -- layer cmn06_20_list_tab_item: one plate instance per list tab
   rawset(VRFW.menu_keys, "SYNERGY_LIST", 1986515389)     -- layer team05_03_synergy_list: the synergy picker's rows
   rawset(VRFW.menu_keys, "SHOP_ITEM_Y", 3757123912)      -- OnFunction of shop_menu_buy: Y on the item list (synergy page, description balloon)
+  rawset(VRFW.menu_keys, "TOP_MENU_MATCH", 570346750)    -- Parameter: tells soccer_top_menu.OpenList that a match starts (the class select sets it)
+  rawset(VRFW.menu_keys, "MAIN_MENU_BALLOON", 3839740869) -- OnFunction of title_menu_2: V (CMD_FUNC3) shows or hides the focused tile's balloon
 end
 
 -- Menu keys whose names are not known that several menu files used as numbers.
@@ -329,4 +336,55 @@ end
 if rawget(VRFW.menu_keys, "TEXT_BACK") == nil then
   rawset(VRFW.menu_keys, "TEXT_BACK", 430212020)          -- menu_text «Back»
   rawset(VRFW.menu_keys, "GLYPH_BACK", 1582778933)        -- menu_text «<CMD_BACK>»: the Back guide glyph
+end
+
+-- Retail commands of the match HUD whose CMND_ names are unknown (soccer_command_action_menu_inc, soccer_inplay_menu_inc).
+if rawget(VRFW.commands, "COMMAND_BUTTON_ACTIVE") == nil then
+  rawset(VRFW.commands, "COMMAND_BUTTON_ACTIVE", 1284929827) -- menu (layer, instance, on): whether a command plate's button is live (retail SetVisibleCmdButton)
+  rawset(VRFW.commands, "ANIME_INDEX", 1352645570)       -- menu (layer, anime, instance) -> the index of a layer's anime (retail SetupCommandActionBaseGrayout)
+  rawset(VRFW.commands, "PLAY_ANIME_ON_TRACK", 1380315136) -- menu (layer, instance, anime, mode, track): plays an anime on a named anime track (retail OnOpenLayerCommon)
+  rawset(VRFW.commands, "TEXT_RGB", 2771105252)          -- menu (layer, instance, text node, r, g, b): a text's colour, 0..1 per channel (retail SetSkillCmdGrayout)
+  rawset(VRFW.commands, "MESH_RGB", 3676296427)          -- menu (layer, instance, mesh, r, g, b): a mesh's colour, 0..1 per channel (retail SetupTacticsScreenGuide)
+  rawset(VRFW.commands, "LAYOUT_TO_LAYER_OFFSET", 1192474820) -- menu (dx, dy) -> ok, x, y: a layout offset as a layer position offset (retail CalcCharaScreenPos)
+  rawset(VRFW.commands, "LAYER_SUSPENDED", 15180)        -- menu (layer) -> whether the layer is suspended (retail soccer_inplay_menu_inc)
+  rawset(VRFW.commands, "SKILL_IS_COMMON", 800895612)    -- (skill) -> ok, whether the move is a common move
+end
+
+-- Anime names of the retail match command plates whose names are not known (soccer_command_action_menu_inc SetSkillCmdGrayout).
+if rawget(VRFW.menu_keys, "COMMAND_GREY_ANIME") == nil then
+  rawset(VRFW.menu_keys, "COMMAND_GREY_ANIME", 1633223871)     -- the grey-out anime of a command plate
+  rawset(VRFW.menu_keys, "COMMAND_GREY_ANIME_ALT", 846750395)  -- the grey-out anime SetSkillCmdGrayout plays instead when its flag is set
+end
+
+-- Hashes of the game's menus whose game names are not known, as the team dock, bank and formation screens use them.
+-- These names are DERIVED FROM USE, NOT THE GAME'S NAMES: crc32(name) is not the id, so never build them with
+-- @crc: or VRFW.crc32. Replace an entry's id source by its real name when it is found.
+if rawget(VRFW.commands, "TEAM_DIRECTOR") == nil then
+  rawset(VRFW.commands, "TEAM_DIRECTOR", 1108596907)        -- (set, team[, director id]): the coach id of a team set's team
+  rawset(VRFW.commands, "TEAM_AI_ROLE", 748531447)          -- (team, type, index, role): a member's AI role
+  rawset(VRFW.commands, "TEAM_BUILD_TYPE", 2595549521)      -- the team build type of a team set's team (engine TeamBuildType)
+  rawset(VRFW.commands, "SET_HEADER_TEXT", 2865764598)      -- menu (slot, text): a text of the top header
+  rawset(VRFW.commands, "HEADER_DOCK_VISIBLE", 4108281619)  -- menu (menu, dock, slot, on): the header's team dock plate (retail SetVisibleHeaderTeamDoc)
+  rawset(VRFW.commands, "SYNERGY_BUTTON_REFRESH", 3964547760) -- menu (layer, ...): redraws a synergy attachment button, beside CMND_UPDATE_SYNERGY_BUTTON
+  rawset(VRFW.commands, "QUESTION_OPEN_CUE", 2529383714)    -- (0, 1, 0): sent when a yes / no question opens over the free match list
+end
+if rawget(VRFW.menu_keys, "ACTIVE_DOCK") == nil then
+  rawset(VRFW.menu_keys, "ACTIVE_DOCK", 700666421)           -- Parameter: the team dock's active squad
+  rawset(VRFW.menu_keys, "PLATE_TEAM_KIND", 2419482555)      -- Parameter of personal_plate_menu: 1 = the 5v5 formation state
+  rawset(VRFW.menu_keys, "DOCK_CHILD_TEAM_SET", 2371475758)  -- Parameter: the team set the dock hands its kit and team settings pickers (second pair)
+  rawset(VRFW.menu_keys, "DOCK_CHILD_TEAM_TYPE", 2898803562) -- Parameter: the team of that set (0 or 1)
+  rawset(VRFW.menu_keys, "FORMATION_SELECT", 2438617231)     -- Parameter: the formation screen opens to pick a formation
+  rawset(VRFW.menu_keys, "TEXT_TEAM_ROSTER", 1923260944)     -- menu_text «Plantilla de equipo»: the team dock's header
+  rawset(VRFW.menu_keys, "TEXT_KIND_MATCH", 2223863259)      -- menu_text: the name of the 11v11 team kind on the team dock
+  rawset(VRFW.menu_keys, "PRIM_DOCK_NUMBER", 2160862211)     -- prim of team14_03_formation_frame: the squad number
+  rawset(VRFW.menu_keys, "PRIM_TEAM_ATTACK", 3699456408)     -- prim of mainmenu04_06_team_atdf: the team's attack
+  rawset(VRFW.menu_keys, "PRIM_TEAM_DEFENCE", 4110270132)    -- prim of mainmenu04_06_team_atdf: the team's defence
+  -- the attach locator labels of team14_03_formation_frame whose trace the 5v5 bank turns off (one per pitch place)
+  rawset(VRFW.menu_keys, "FORMATION_FRAME_LABELS", {
+    721783728, 2987186698, 3305892508, 1534033727, 745033641, 3043040787, 3261476485, 1389966100,
+    635306882, 1159301735, 840874737, 3782874155, 2020820369, 259290375, 2433802404, 3860320306,
+    736745326, 3001059028, 3320297026, 1271038294, 3536572652, 2781667450, 1000895961, 1286554959,
+    3584431349, 2728469603, 840841714, 1159268708, 635338881, 1389998103, 3419464109, 3168260411,
+    582173848, 1437889550, 3434948020, 3149534498, 721750195, 1543649317, 1105693035, 2223394934,
+  })
 end

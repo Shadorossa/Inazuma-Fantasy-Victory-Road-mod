@@ -54,7 +54,7 @@ if BasicQOL.team_planner == nil then
   TP.KEY_AUTO_MOVE = Crc("basicqol_tp_auto_move")
   -- A plan code packs the squad and slot of the plan bank into one parameter: set * 256 + type * 32 + slot.
   TP.CODE_SET, TP.CODE_TYPE = 256, 32
-  -- The retail locals of the squad on each screen (VRFW.host.hosts[stem].L).
+  -- The retail locals of the squad on each screen (VRFW.host.local_value).
   TP.VIEWED = {
     soccer_team_dock_menu = { set = "n5", ty = "n10" },
     team_dock_formation_menu = { set = "n", ty = "n10" },
@@ -62,7 +62,6 @@ if BasicQOL.team_planner == nil then
   }
   TP.ghost = {}      -- slot -> param drawn as a ghost on this screen
   TP.hold = nil      -- the ghost the player carries on the lineup screen: { set, ty, slot, param }
-  TP.keep_plans = false
 
   --- The plan code of squad (set, ty) slot `slot`.
   function TP.plan_code(set, ty, slot)
@@ -138,22 +137,34 @@ if BasicQOL.team_planner == nil then
     return h
   end
 
-  --- The slots of squad (set, ty) that hold a ghost (planned and still empty), and their count. A plan whose slot the
-  --- player filled by hand is dropped (unless TP.keep_plans).
+  --- The slots of squad (set, ty) that hold a ghost (planned and still empty), and their count. A read: it changes no
+  --- plan and writes nothing (cards are drawn often); a plan whose slot the player filled by hand is dropped when the
+  --- screen closes (TP.drop_filled).
   function TP.ghost_slots(set, ty)
     local out, n = {}, 0
     for slot, param in pairs(TP.plans(set, ty)) do
-      if TP.occupant(set, ty, slot) ~= 0 then
-        if not TP.keep_plans then
-          TP.set_plan(set, ty, slot, 0)
-          TP.log("squad", set, ty, "slot", slot, "filled by hand: plan dropped")
-        end
-      else
+      if TP.occupant(set, ty, slot) == 0 then
         out[slot] = param
         n = n + 1
       end
     end
     return out, n
+  end
+
+  --- Drops the plans whose slot the player filled by hand, in every squad that holds plans: called once when a squad
+  --- screen closes, so the plan file is written only for a real change and never while cards are drawn.
+  function TP.drop_filled()
+    if not TP.info() then return end
+    local squads = VRFW.host.command(TP.C.PENDING)
+    if type(squads) ~= "string" then return end
+    for s, t in squads:gmatch("(%d+):(%d+)") do
+      local set, ty = tonumber(s), tonumber(t)
+      for slot in pairs(TP.plans(set, ty)) do
+        if TP.occupant(set, ty, slot) ~= 0 and TP.set_plan(set, ty, slot, 0) then
+          TP.log("squad", set, ty, "slot", slot, "filled by hand: plan dropped")
+        end
+      end
+    end
   end
 
   function TP.has_ghosts(set, ty)
@@ -390,27 +401,10 @@ if BasicQOL.team_planner == nil then
     end)
   end
 
-  --- Retail local `k` of screen `stem`; nil when it cannot be read.
-  function TP.local_value(stem, k)
-    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[stem] or nil
-    local L = host ~= nil and host.L or nil
-    if L == nil then return nil end
-    local ok, v = pcall(function() return L[k] end)
-    return ok and v or nil
-  end
-
-  --- Sets retail local `k` of screen `stem`: true when set.
-  function TP.set_local(stem, k, v)
-    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[stem] or nil
-    local L = host ~= nil and host.L or nil
-    if L == nil then return false end
-    return (pcall(function() L[k] = v end))
-  end
-
   --- The squad the player looks at on `stem`: team set, type.
   function TP.viewed_squad(stem)
     local v = TP.VIEWED[stem]
     if v == nil then return nil, 0 end
-    return TP.local_value(stem, v.set), (v.ty ~= nil and TP.local_value(stem, v.ty)) or 0
+    return VRFW.host.local_value(stem, v.set), (v.ty ~= nil and VRFW.host.local_value(stem, v.ty)) or 0
   end
 end

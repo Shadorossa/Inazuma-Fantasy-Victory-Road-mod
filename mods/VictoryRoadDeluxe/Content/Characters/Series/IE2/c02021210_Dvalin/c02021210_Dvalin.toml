@@ -1,0 +1,45 @@
+type = "VRFW.Character"
+
+# slot 9, the aura slot: his mode change into the Advanced Epsilon (Epsilon Plus) card, learnt at 20 like the game's own
+# mode change owners (mode_change_victoryroaddeluxe_c02021210_Advanced_Epsilon_Mode_Dvalin/ beside this file)
+[[edit]]
+id = "VR.Character.Dvalin@IE2"
+tags = ["captain", "cosmic"]
+
+[edit.model]
+colours = { hair = "#3E4750", face = "#FFE1B2", iris = "#2B2B2B", skin = "#FFE1B1" }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Wormhole" = 1,
+  "VR.Technique.Drill_Smasher" = 1,
+  "VR.Technique.Shot_Stopper" = 55,
+  "VR.Technique.Gravity_Point" = 62,
+}
+
+[edit.passive]
+name = {
+  en = "Guard of the Grand Plan",
+  es = "Guardia del gran plan",
+  fr = "Garde du grand dessein",
+  de = "Wache des großen Plans",
+  it = "Guardia del grande piano",
+  pt = "Guarda do grande plano",
+  ja = "大計画の守り",
+  zh_hans = "宏图守卫",
+  zh_hant = "宏圖守衛",
+}
+element = "fire"
+effects = { technique_power = "+8%", if = { technique = { family = "TriangleZ" } }, to = "alius_epsilon" }
+
+[edit.cards.main.param]
+stats = { kick = 243, control = 209, technique = 215, pressure = 235, physical = 232, intelligence = 239, agility = 246, freedom = 101 }
+
+[edit.cards.main.skills]
+techniques = {
+  "VR.Technique.Wormhole" = { level = 1, grade = 1 },
+  "VR.Technique.Drill_Smasher" = { level = 1, grade = 1 },
+  "VR.Technique.Shot_Stopper" = 55,
+  "VR.Technique.Gravity_Point" = 62,
+}
+mode_change = { "VictoryRoadDeluxe.ModeChange.Advanced_Epsilon_Mode_Dvalin" = 20 }

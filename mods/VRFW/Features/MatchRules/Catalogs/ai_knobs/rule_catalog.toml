@@ -1,5 +1,4 @@
 type = "VRFW.Rule.Catalog"
-schema = 1
 # [[knob]]: a game value.
 # [[class]]: the game's property classes a profile may load (`Level` / `Personality` / `Class.Inherit`).
 
@@ -1851,14 +1850,23 @@ hook = "tackle_dodge"
 summary = "the side's carrier against a human side: a dodge the game rolls (`Match.CarrierDodgeRoll 0x1492490`, a draw below the carrier's `allCourtJustAvoidRate`, set it to 1 so the draw always passes) of a slide by the player the human controls is kept only when the side's `PadRead` released a tackle press of his within `window_s` (default 1) before; every other slide (an AI player's) is dodged. No dice: the read decides. Novice (no `PadRead`) dodges no slide of yours. Log `match ai: team T tackle dodge: carrier 0x… dodges | does not dodge the slide of 0x… (why)`, at most once a second per slide"
 
 [[VRFW.Rule.CatalogTeam]]
-id = "SlideDodge"
+id = "ChargeAnswer"
 kind = "table"
-keys = ["chance", "near_m"]
+keys = ["near_m"]
 min = 0.0
 max = 20.0
-key_ranges = { chance = [0.0, 1.0] }
+hook = "charge_answer"
+summary = "the side's CPU ball carrier against a human side, offline (code `rt/match_ai_charge_answer.rs`): when a player of the human side charges him (a dash attack, the team dash record) within `near_m` (default 4), he opens the game's focus field (`CMD_CATCH_BOMB`, battle type 0x18, the field that grows to `catchBombRangeMax`) with the game's own request `Match.AiFocusFieldStart 0x1492AC0` once `Match.CanStartFocusField` lets him (the team's recast, his dash, a gate), so the charge becomes a focus duel. Once per charge; a refused start is tried again while the charge runs. Runs in `Match.CarrierDodgeRoll 0x1492490` post (per AI frame for the side with the ball); the roll's answer is left as it is. Log `match ai: team T charge answer: carrier 0x… opens the focus field against your charge with 0x… (D m)` or `… cannot answer your charge with 0x… yet: <why>`"
+
+[[VRFW.Rule.CatalogTeam]]
+id = "SlideDodge"
+kind = "table"
+keys = ["chance", "near_m", "lead_s", "hit_m", "force", "force_m"]
+min = 0.0
+max = 20.0
+key_ranges = { chance = [0.0, 1.0], lead_s = [0.0, 2.0], force = [0.0, 1.0] }
 hook = "slide_dodge"
-summary = "the side's CPU carrier against a human side, offline (code `rt/match_ai_slide_dodge.rs`): each plain sliding tackle of a player of the human side (the game's slide actions; a special move is no plain slide) is dodged with the chance `chance` (default 1), drawn once per slide (no dice). The dodge is the game's own (`Match.CarrierDodgeRoll 0x1492490` post, then the AI's dodge action): a dodge the game rolled for a refused slide is taken back; a taken slide the game did not roll is forced once when the slider is within `near_m` (default 3.5) of the carrier in open play. Installed after `ChargeCarrier` and `TackleDodge`: its answer is final. Log `match ai: team T slide dodge: carrier 0x… dodges (the game's roll | forced: …) | does not dodge (draw D >= chance C) the slide of 0x…`, once per slide"
+summary = "the side's CPU carrier against a human side, offline (code `rt/match_ai_slide_dodge.rs`): each plain sliding tackle of a player of the human side (the game's slide actions; a special move is no plain slide and keeps the game's rule) is dodged with the chance `chance` (default 1), drawn once per slide (no dice). The dodge is the human's B press (`Match.CanDodge` then `Match.DodgeRequest`: the game's dodge action, aimed along his run), pressed once per slide when the slider is within `near_m` (default 5) of the carrier in open play and tried again while the game refuses it; the game's own roll of a plain slide (`Match.CarrierDodgeRoll 0x1492490` post) is taken back. Installed after `ChargeCarrier` and `TackleDodge`: its answer is final. `lead_s` (default 0 = off) presses earlier: when the slide's path (both players' runs, sampled at each roll; a dash or a dash attack included) passes within `hit_m` (default 1.5) of the carrier in `lead_s` or less. `force` (default 0) makes a dodged slide always show and never take the ball: a press the game still refuses when the slider is within `force_m` (default 2), or at the contact, starts the jump directly (`Match.ActionRequestRun`, without the press's checks), and `Match.ContactOutcome` post rules its contact the carrier's (1) whatever the game or another lever ruled. `ChargeCarrier` never steals the ball with a dodged slide. Log `match ai: team T slide dodge: carrier 0x… dodges | does not dodge (draw D >= chance C) the slide of 0x… (…)`, `… presses the dodge (the B press) on the slide of 0x…, along his run | at the slider (…)`, `… cannot dodge the slide of 0x… yet: <why>`, `… forced dodge of the slide of 0x…: the B press was refused (<why>), the jump starts directly, …`, `… jumps the slide of 0x… (forced)` or `… did not jump the slide of 0x… within 400 ms: the action he plays (handle 0x…) refused it`, `… the contact of 0x…'s slide on 0x… is the carrier's (forced; the game ruled R)`"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "SkillMoves"
@@ -2021,12 +2029,12 @@ summary = "in play, while the other side holds the ball, the side's players of t
 [[VRFW.Rule.CatalogTeam]]
 id = "ChargeCarrier"
 kind = "table"
-keys = ["block_after_contact_s", "opponent_ahead_m", "chance_per_opponent", "duration_s", "slide_steal_chance", "dodge_slides"]
+keys = ["block_after_contact_s", "opponent_ahead_m", "chance_per_opponent", "duration_s", "slide_steal_chance", "dodge_slides", "mult"]
 min = 0.0
 max = 100.0
-key_ranges = { dodge_slides = [0.0, 1.0] }
+key_ranges = { dodge_slides = [0.0, 1.0], mult = [0.0, 1.0] }
 hook = "charge_carrier"
-summary = "dash attacks only with the ball. The side's carrier decides once per possession for each opponent who comes within `opponent_ahead_m` (default 8) between him and the goal, at `chance_per_opponent` (default 0.5) x his `attackDashEnableRate`; a charge lasts `duration_s` (default 1). Without the ball the side's dash attack roll is cleared and a dash attack is refused. A dash attack that touches an opponent (`CarrierContact`) blocks that player's next one for `block_after_contact_s` (default 1.5) of play time, the game's own included. A slide of either side that reaches a charging carrier takes the ball at `slide_steal_chance` (default 0, at most 1), and the game's dodge of a charging carrier is taken back, unless `dodge_slides` is 1 (default 0): then the side's charging carrier dodges a slide as any carrier"
+summary = "dash attacks only with the ball. The side's carrier decides once per possession for each opponent who comes within `opponent_ahead_m` (default 8) between him and the goal, at `chance_per_opponent` (default 0.5) x his `attackDashEnableRate`; a charge lasts `duration_s` (default 1). Without the ball the side's dash attack roll is cleared and a dash attack is refused. A dash attack that touches an opponent (`CarrierContact`) blocks that player's next one for `block_after_contact_s` (default 1.5) of play time, the game's own included. A slide of either side that reaches a charging carrier takes the ball at `slide_steal_chance` (default 0, at most 1), and the game's dodge of a charging carrier is taken back, unless `dodge_slides` is 1 (default 0): then the side's charging carrier dodges a slide as any carrier. `mult` (default 1, 0..1) is the share of the side's charges that go ahead: each dash attack the game's own draw gives its carrier (`Match.CarrierDashLottery`, after his sprint draw) and each roll above that succeeds is kept at that chance; one taken back leaves the run the game drew (a plain dash, his sprint rate and stamina as drawn). Debug log `charge: team T game draw | roll: let through | taken back (mult M); this match A asked, L let through` and at the match's prizes `charge: team T this match: A charges asked, L let through (mult M)`"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "PassBeforeShot"
@@ -2094,12 +2102,22 @@ summary = "in play while the other side holds the ball (code `rt/match_ai_slide.
 [[VRFW.Rule.CatalogTeam]]
 id = "PressEscape"
 kind = "table"
-keys = ["any", "look_m", "contact_m", "release_s", "react_s", "lane_m", "min_m", "max_m", "back"]
+keys = ["any", "press", "chance", "look_m", "contact_m", "release_s", "react_s", "lane_m", "room_m", "min_m", "max_m", "back"]
 min = 0.0
 max = 60.0
-key_ranges = { any = [0.0, 1.0], back = [0.0, 1.0], release_s = [0.0, 3.0], react_s = [0.0, 3.0] }
+key_ranges = { any = [0.0, 1.0], press = [0.0, 1.0], chance = [0.0, 1.0], back = [0.0, 1.0], release_s = [0.0, 3.0], react_s = [0.0, 3.0] }
 hook = "pass_play"
-summary = "in play, the side's AI carrier (never the player the human controls; code `rt/match_ai_pass_play.rs`): the other side's pressers within `look_m` (default 12): the player the human controls and the players running an AI move order (a press script's), every outfield player with `any` 1 (default 0). Each one's time to contact is (distance - `contact_m`, default 1.5) / his closing speed (distance samples, smoothed). Once the soonest has been seen for `react_s` (default 0) and his time to contact is at most `release_s` (default 0.3), the carrier's pass rate in play is 1 (the game passes on its next pass draw) and the kick goes to his freest teammate (the most room to the nearest opponent, nobody of the other side within `lane_m`, default 2, of the lane, `min_m`..`max_m` away, default 4..35; backwards too with `back` 1, default), the game's launch for the new distance (`KickDispatch`). The side's misread (`LevelError`) misses the presser, its bad decision takes the second freest. A duel `DuelAvoid` judged won on the game's own powers keeps the ball. Log `match ai decision: team T pass release: carrier 0x… pressed by 0x… (D m, closing V m/s, contact in T s, release at R s, seen N ms): passes to 0x… (M m of room, ahead | back A m)` through `DecisionLog`"
+summary = "in play, the side's AI carrier (never the player the human controls; code `rt/match_ai_pass_play.rs`): the other side's pressers within `look_m` (default 12): the player the human controls and the players running an AI move order (a press script's), every outfield player with `any` 1 (default 0). Each one's time to contact is (distance - `contact_m`, default 1.5) / his closing speed (distance samples, smoothed). Once the soonest has been seen for `react_s` (default 0) and his time to contact is at most `release_s` (default 0.3), the carrier's pass rate in play is 1 (the game passes on its next pass draw) and the kick goes to his freest teammate (the most room to the nearest opponent, nobody of the other side within `lane_m`, default 2, of the lane, `min_m`..`max_m` away, default 4..35; backwards too with `back` 1, default), the game's launch for the new distance (`KickDispatch`). The side's misread (`LevelError`) misses the presser, its bad decision takes the second freest. A duel `DuelAvoid` judged won on the game's own powers keeps the ball. Log `match ai decision: team T pass release: carrier 0x… pressed by 0x… (D m, closing V m/s, contact in T s, release at R s, seen N ms): passes to 0x… (M m of room, ahead | back A m)` through `DecisionLog` `press` 1 (default 0): only the players the other side's press script declares (`VRFW.ai.pressing`), none while no press runs. `chance` (default 1): each presser is read at this chance, drawn once per carrier and presser. `room_m` (default 0): a receiver needs this much room to the nearest opponent."
+
+[[VRFW.Rule.CatalogTeam]]
+id = "FirstTimePass"
+kind = "table"
+keys = ["chance", "touch_s", "room_m", "lane_m", "min_m", "max_m", "run_m", "shot", "shot_m"]
+min = 0.0
+max = 60.0
+key_ranges = { chance = [0.0, 1.0], shot = [0.0, 1.0], touch_s = [0.0, 3.0] }
+hook = "pass_play"
+summary = "the side against a human side only (code `rt/match_ai_pass_play.rs`): at the kick of its plain pass (`KickDispatch`, the read the pass levers already make; no per-frame read), drawn at `chance` per pass (default 1), the receiver plans his next pass while the ball flies: the free teammate furthest toward the attacked goal from the landing point (his run spot `run_m` ahead, default 6; `min_m`..`max_m` away, 6..45; an open lane `lane_m`, 2; `room_m` to the nearest opponent, 3; long balls and switches included), who starts his run into space at once (`ai_move` order, sprint). On arrival, after `touch_s` (default 0) on the ball, his pass rate is 1 and the kick goes to that run spot (`human_play::retarget_pass`); if that teammate got covered during the flight he picks again from where he stands. Each pass plans the next: no limit. A landing within `shot_m` (default 22) of the attacked goal plans a first-time shot (`shot` 1): no pass is released for him, the shot is the game's and `ZoneAct`'s. A one-two (`QuickPass`) takes its place. Decision log kind `first-time pass`"
 
 [[VRFW.Rule.CatalogTeam]]
 id = "QuickPass"
@@ -2272,36 +2290,36 @@ commander = true
 [[VRFW.Rule.CatalogClass]]
 id = "SoccerAIProperty_Tutorial"
 
-# `build`: the team build (0 Brecha, 1 Contraataque, 2 Vínculo, 3 Tensión, 4 Juego sucio, 5 Justicia) whose AI personality the class is [untested]
+# `archetype`: the team's archetype whose AI personality the class is [untested]
 [[VRFW.Rule.CatalogClass]]
 id = "SoccerAIProperty_ForceWin"
 personality = "ForceWin"
-build = 0
+archetype = "VR.Archetype.Critical"
 
 [[VRFW.Rule.CatalogClass]]
 id = "SoccerAIProperty_Counter"
 personality = "Counter"
-build = 1
+archetype = "VR.Archetype.Counter"
 
 [[VRFW.Rule.CatalogClass]]
 id = "SoccerAIProperty_Kizuna"
 personality = "Kizuna"
-build = 2
+archetype = "VR.Archetype.Bond"
 
 [[VRFW.Rule.CatalogClass]]
 id = "SoccerAIProperty_Tension"
 personality = "Tension"
-build = 3
+archetype = "VR.Archetype.Tension"
 
 [[VRFW.Rule.CatalogClass]]
 id = "SoccerAIProperty_RoughPlay"
 personality = "RoughPlay"
-build = 4
+archetype = "VR.Archetype.Rough_Play"
 
 [[VRFW.Rule.CatalogClass]]
 id = "SoccerAIProperty_FairPlay"
 personality = "FairPlay"
-build = 5
+archetype = "VR.Archetype.Justice"
 
 # ------------------------------------------------------------------------------------------------ situations
 

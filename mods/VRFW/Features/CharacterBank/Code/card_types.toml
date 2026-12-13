@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Card-type registry sites (scripts/card_types.lua); written only when a mod declares card types (apply = "script").
 
@@ -171,8 +170,8 @@ arguments = ["ptr", "u32", "ptr", "ptr"]
 returns = "bool"
 pre_when = [
   { state = "VRFW.card_types.every_filter", equals = 1 },
-  { value = "[args[4] + 0x15CB]:u8", not = 0 },
-  { value = "[args[4] + 0xA44]:u32", in = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+  { value = "[args[4] + CharaBankFilter.RarityOn]", not = 0 },
+  { value = "[args[4] + CharaBankFilter.RarityCount]", in = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
 ]
 
 # ---- commands

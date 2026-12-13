@@ -1,8 +1,9 @@
 type = "VRFW.Menu"
-schema = 2
 
 # The pause prompts: the restart button and its glyph, text and guide sit lower and slimmer; the retire prompt moves right (graft basicqol_retire_guide).
 
+# The button's x -220 and width 388 are read by Patches/soccer_restart_guide_menu/120_kickoff_button.lua too
+# (BUTTON_TOUCH_DX, BUTTON_WIDTH): change both together.
 # retail translate (-206.0, 35.0), scale (412.0, 70.0)
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
@@ -17,18 +18,19 @@ joint = "_restart_btn_base01"
 translate = [-220.0, 36.0, 0.0]
 scale = [388.0, 72.0, 1.0]
 
-# the additive glow / blink layers (hidden by the graft) follow the plate
+# The button has no glow: the additive glow / blink joints have no size, so the retail «Active» blink animation, which
+# shows their meshes again on every loop, draws nothing (before 2026-12-11 the kick-off script hid them every frame).
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
 joint = "_restart_btn_base_add01"
 translate = [-220.0, 36.0, 0.0]
-scale = [388.0, 72.0, 1.0]
+scale = [0.0, 0.0, 1.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
 joint = "_restart_btn_base_add02"
 translate = [-220.0, 36.0, 0.0]
-scale = [388.0, 72.0, 1.0]
+scale = [0.0, 0.0, 1.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"

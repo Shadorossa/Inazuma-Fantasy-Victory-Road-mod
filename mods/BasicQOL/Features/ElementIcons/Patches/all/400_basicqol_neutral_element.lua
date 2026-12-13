@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the retail element icon functions at load)
+-- lua_patch.scope: wraps GetCharaElementIconNameByCharaStHdl GetCharaElementIconNameByCharaParamId GetSoccerCharaElementIcon GetElementIcon GetSkillElementGaijiTexture SetupSpecialSkillInfoElementIcon GetElementIconTexture SetupElementIcon SetCommandIconTexture
 
 -- BasicQOL neutral element: element 0 / 5 characters and element 5 moves show the neutral icon. The include grafts
 -- (basicqol_neutral_element) mark which retail includes this script holds; their icon functions are wrapped here.

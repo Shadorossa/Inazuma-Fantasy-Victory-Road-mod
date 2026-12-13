@@ -1,4 +1,4 @@
--- lua_patch.scope: every (publishes its carrier as globals at load)
+-- lua_patch.scope: menus (publishes its carrier as globals at load)
 
 BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}
 BasicQOL.tp_carrier = type(BasicQOL.tp_carrier) == "table" and BasicQOL.tp_carrier or {}
@@ -49,7 +49,10 @@ function BasicQOL.tp_carrier.carrier(op, layer, x, inst, open, key, kit)
     T.polls[slot] = (T.polls[slot] or 0) + 1
     local n = T.polls[slot]
     local ready = VRFW.host.menu_command(T.CARRIER.READY, layer, inst, 0)
-    local v = (ready == true and n > 3) and 1 or (n > 600 and 2 or 0)
+    -- ready from the 4th ask on: the first frames after CHARA_MODEL_CHANGE still answer for the model before (an engine
+    -- lag in frames, not time). No give-up here: the card's wait ([config.tech_preview] model_wait_seconds) gives up,
+    -- logged.
+    local v = (ready == true and n > 3) and 1 or 0
     if v ~= 0 and type(x) == "number" then
       VRFW.param.set(x, v)
     end
@@ -77,11 +80,9 @@ function BasicQOL.tp_carrier.bars(hide, list)
   if hide == 1 or hide == true then
     T.hidden_bars = T.hidden_bars or {}
     T.guarded = T.guarded or {}
-    local seen = {}
     for s in tostring(list or ""):gmatch("[^,]+") do
       local l = tonumber(s)
       local n = l ~= nil and VRFW.host.menu_command(VRFW.commands.GET_CREATE_LAYER_NUM, l) or 0
-      local before = #T.hidden_bars
       for idx = 0, (type(n) == "number" and n or 0) - 1 do
         if VRFW.host.menu_command(VRFW.commands.IS_LAYER_VISIBLE, l, idx) == true then
           VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, l, idx, false)
@@ -90,17 +91,10 @@ function BasicQOL.tp_carrier.bars(hide, list)
       end
       if l ~= nil then
         T.guarded[l] = true
-        seen[#seen + 1] = VRFW.ids.hex_text(l) .. ":" .. tostring(n) .. "/" .. (#T.hidden_bars - before)
       end
     end
-    -- TEMP (techpreview7): per listed layer, instances / shown ones hidden
-    T.temp_log("TEMP bars hide in", tostring(VRFW.host.stem()), table.concat(seen, ","))
   else
     T.guarded = nil
-    if #(T.blocked or {}) > 0 then
-      T.temp_log("TEMP bars: shows held back while the preview played", tostring(VRFW.host.stem()), #T.blocked)
-    end
-    T.blocked = nil
     local b = T.hidden_bars or {}
     T.hidden_bars = nil
     for i = #b, 1, -1 do
@@ -110,19 +104,9 @@ function BasicQOL.tp_carrier.bars(hide, list)
   return true
 end
 
-function BasicQOL.tp_carrier.temp_log(...)
-  local T = BasicQOL.tp_carrier
-  T.logger = T.logger or VRFW.logger.new("basicqol_tech_preview")
-  local t = {}
-  for i = 1, select("#", ...) do t[#t + 1] = tostring((select(i, ...))) end
-  T.logger(table.concat(t, " "))
-end
-
 -- an instance of a guarded layer the screen wants seen while the preview plays: kept hidden, shown at the end
 local function HoldBack(layer, idx)
   local T = BasicQOL.tp_carrier
-  T.blocked = T.blocked or {}
-  T.blocked[#T.blocked + 1] = {layer, idx}
   for _, e in ipairs(T.hidden_bars or {}) do
     if e[1] == layer and e[2] == idx then return end
   end

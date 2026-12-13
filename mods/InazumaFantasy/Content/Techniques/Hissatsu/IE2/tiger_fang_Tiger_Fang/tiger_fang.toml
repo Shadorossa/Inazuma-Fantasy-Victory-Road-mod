@@ -1,24 +1,32 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Tiger Fang: Beast Fang (whk00300) as a mountain catch with its own cut-ins (Animations/tiger_fang.toml): Tiger Drive's
 # tiger refitted to Beast Fang's skeleton (Models/tiger_fang, built at install from its .glb), swapped in by Effects/tiger_fang.toml.
 # The .glb and its textures are frozen from the installed 0.3.1 copy (`_frozen_assets.tsv` beside the files (family `release_assets`)).
 
 [[add]]
-id = "tiger_fang"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk00300"
+id = "Tiger_Fang"
+base = "VR.Technique.Beast_Fang"
+growth_type = "go"
 manual = true
 element = "mountain"
-event = "InazumaFantasy.tiger_fang"
+event = "InazumaFantasy.Technique.Tiger_Fang"
 fail_event = "InazumaFantasy.tiger_fang_fail"
 description_text = "base"
-name.es = "Colmillo del Tigre"
-name.en = "Tiger Fang"
-name.fr = "Morsure du tigre"
-name.de = "Tigerzahn-Fänger"
-name.it = "Morso della Tigre"
-name.pt = "Presas do Tigre"
-name.ja = "タイガーファング"
-name.zh_hans = "猛虎獠牙"
-name.zh_hant = "猛虎魔牙"
+name = {
+  en = "Tiger Fang",
+  es = "Colmillo del Tigre",
+  fr = "Morsure du tigre",
+  de = "Tigerzahn-Fänger",
+  it = "Morso della Tigre",
+  pt = "Presas do Tigre",
+  ja = "タイガーファング",
+  zh_hans = "猛虎獠牙",
+  zh_hant = "猛虎魔牙",
+}
+# Tiger Fang: its events load the tiger model ev63_86020 (Models/tiger_fang) in place of the panther.
+
+[[add.event_command]]
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_00300_s00_p<VARIATION>"]
+set = ["ev63_00300_s00_p<VARIATION>", "ev63_86020"]

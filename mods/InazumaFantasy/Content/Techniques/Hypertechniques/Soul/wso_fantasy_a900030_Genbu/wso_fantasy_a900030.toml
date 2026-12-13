@@ -1,0 +1,35 @@
+type = "VRFW.Hissatsu"
+# The Genbu totem's command; its model, menu row and summon are a900030.toml beside this file, its move
+# Hissatsu/IEGOGalaxy/genbu_bulwark_Genbu_Bulwark/.
+
+# The totem: a copy of the Grizzly totem's command with its own model, name, element and move. It gets its own
+# manual item (redeem code Content/RedeemCodes.toml).
+[[VRFW.HissatsuAuraCommand]]
+id = "wso_fantasy_a900030"
+from = "VR.Totem.Grizzly"
+manual = true
+technique = "InazumaFantasy.Technique.Genbu_Bulwark"
+name = {
+  en = "Genbu Totem",
+  es = "Tótem Genbu",
+  fr = "Totem Genbu",
+  de = "Genbu-Totem",
+  it = "Totem di Genbu",
+  pt = "Totem: Genbu",
+  ja = "ソウル・ゲンブ",
+  zh_hans = "魂兽·玄武",
+  zh_hant = "魂獸·玄武",
+}
+description = {
+  en = "A celestial tortoise that guards the north.\nA whole forest grows on its shell.",
+  es = "Una tortuga celestial que guarda el norte.\nSobre su caparazón crece un bosque entero.",
+  fr = "Une tortue céleste qui garde le nord.\nUne forêt entière pousse sur sa carapace.",
+  de = "Eine Himmelsschildkröte, die den Norden bewacht.\nAuf ihrem Panzer wächst ein ganzer Wald.",
+  it = "Una tartaruga celeste che protegge il nord.\nSul suo guscio cresce un'intera foresta.",
+  pt = "Uma tartaruga celeste que guarda o norte.\nNa sua carapaça cresce uma floresta inteira.",
+  ja = "北を守る霊亀。\nその甲羅には森がまるごと茂っている。",
+  zh_hans = "守护北方的神龟。\n龟甲上生长着一整片森林。",
+  zh_hant = "守護北方的神龜。\n龜甲上生長著一整片森林。",
+}
+# aura_chara = its model; element 4 = mountain; order after the Grizzly totem.
+cells = { aura_chara = "a900030", element = 4, order = 2101 }

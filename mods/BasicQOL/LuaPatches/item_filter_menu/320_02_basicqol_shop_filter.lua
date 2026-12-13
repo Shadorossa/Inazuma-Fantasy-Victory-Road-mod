@@ -5,7 +5,7 @@ BasicQOL = BasicQOL or {}
 BasicQOL.shop_filter = BasicQOL.shop_filter or {}
 BasicQOL.shop_filter.FROM_SHOP = false
 BasicQOL.shop_filter.SHOWN = -1
-BasicQOL.shop_filter.REDRAW = {}
+BasicQOL.shop_filter.REDRAW = false
 
 local FILTER_LIST = 758265787
 -- the menu parameter that names the menu which opened this window (the shop graft writes it)
@@ -55,28 +55,32 @@ VRFW.host.wrap_once("UpdateItemCount", OWNER, function(prev, ...)
   SetCounter(TOTAL_COUNTER, total)
 end)
 
+-- the list ended opening: the shop that opened the window sends its saved filter then (basicqol_sf_shop.lua)
+VRFW.host.wrap_once("OnOpenEndLayer", OWNER, function(prev, layer, idx, ...)
+  local r = table.pack(prev(layer, idx, ...))
+  if BasicQOL.shop_filter.FROM_SHOP and layer == FILTER_LIST and (idx == nil or idx == 0) then
+    VRFW.menu_event.emit(BasicQOL.shop_filter.UP_EVENT)
+  end
+  return table.unpack(r, 1, r.n)
+end, {create = true})
+
 VRFW.host.wrap_once("OnAfterReceiveFilterParam", OWNER, function(prev, ...)
   local r = table.pack(prev(...))
   if BasicQOL.shop_filter.FROM_SHOP then
     BasicQOL.shop_filter.redraw()
-    BasicQOL.shop_filter.REDRAW = {2, 6, 15}
+    BasicQOL.shop_filter.REDRAW = true
   end
   return table.unpack(r, 1, r.n)
 end)
 
 -- item_filter_menu has no Step of its own
--- frame-calls: redraws only on the 2nd, 6th and 15th Step after a filter change (REDRAW set by
--- OnAfterReceiveFilterParam); idle Steps call nothing.
+-- frame-calls: one redraw at the Step after a filter change (REDRAW set by OnAfterReceiveFilterParam or a row
+-- toggle), once the game's own handling of that change ran; idle Steps call nothing.
 VRFW.host.wrap_once("Step", OWNER, function(prev, ...)
   local r = table.pack(prev(...))
-  if #BasicQOL.shop_filter.REDRAW > 0 then
-    for i = 1, #BasicQOL.shop_filter.REDRAW do
-      BasicQOL.shop_filter.REDRAW[i] = BasicQOL.shop_filter.REDRAW[i] - 1
-    end
-    if BasicQOL.shop_filter.REDRAW[1] <= 0 then
-      table.remove(BasicQOL.shop_filter.REDRAW, 1)
-      BasicQOL.shop_filter.redraw()
-    end
+  if BasicQOL.shop_filter.REDRAW then
+    BasicQOL.shop_filter.REDRAW = false
+    BasicQOL.shop_filter.redraw()
   end
   return table.unpack(r, 1, r.n)
 end, {create = true})
@@ -88,7 +92,7 @@ VRFW.host.wrap_once("OnFunction", OWNER, function(prev, a1, a2, ...)
   end
   local r = table.pack(prev(a1, a2, ...))
   if BasicQOL.shop_filter.FROM_SHOP and (a1 == ROW_TOGGLE or a1 == ROWS_CLEAR) then
-    BasicQOL.shop_filter.REDRAW = {1}
+    BasicQOL.shop_filter.REDRAW = true
   end
   return table.unpack(r, 1, r.n)
 end)

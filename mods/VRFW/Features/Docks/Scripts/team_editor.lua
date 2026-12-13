@@ -1,3 +1,4 @@
+-- vrfw: order = 960
 -- Team editor: the kit of a team set's team (docs/framework/team-editor.md; Features/Docks/Code/team_editor.toml).
 
 TeamEditor = TeamEditor or {}

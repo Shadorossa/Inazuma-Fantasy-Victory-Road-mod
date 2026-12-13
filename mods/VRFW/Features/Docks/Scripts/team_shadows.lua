@@ -1,3 +1,5 @@
+-- vrfw: order = 985
+-- no allow: every permission (effects for VRFW.extra_slot.member_sets, flags for the roster signal, save)
 -- Team shadows (docs/framework/shadow-records.md): a card's second and later appearances in a team play as shadow
 -- records (VRFW.shadows). No save holds one: the save serializer's hook takes them out of every written image and keeps
 -- their places in the slot blob team_shadows.json. After a load this script puts them back (member, captain and aura

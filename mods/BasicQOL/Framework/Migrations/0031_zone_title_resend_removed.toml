@@ -1,0 +1,18 @@
+type = "VRFW.Framework.Migration"
+# The «ZONA DE ÁREA» title anchor is sent when it moves and when the zone menu asks (2026-12-11), never again every few
+# frames: hud_layout.zone_title_resend_frames ([config.hud_layout]) has no reader, so a player's config.toml override of
+# it is removed.
+number = 31
+id = "BasicQOL.zone_title_resend_removed"
+description = "The config override of hud_layout.zone_title_resend_frames is removed (the zone title anchor is sent on events)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "mods.BasicQOL.hud_layout.zone_title_resend_frames"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_key"
+file = "{data}/config.toml"
+key = "BasicQOL.hud_layout.zone_title_resend_frames"

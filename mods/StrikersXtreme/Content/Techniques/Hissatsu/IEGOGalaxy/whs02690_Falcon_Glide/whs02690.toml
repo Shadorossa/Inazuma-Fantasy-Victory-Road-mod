@@ -1,0 +1,25 @@
+type = "VRFW.Hissatsu"
+# Falcon Glide and its mountain version Bald Eagle Glide: one flight.
+
+[[edit]]
+id = ["VR.Technique.Falcon_Glide", "VR.Technique.Bald_Eagle_Glide"]
+trajectory = { points = [[0.0, 0.30]] }
+
+[[edit]]
+id = "VR.Technique.Falcon_Glide"
+
+# Falcon Glide: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "falcon_glide"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6269fg00/ev6269fg00.objbin"
+drift = 0.21
+
+[[edit]]
+id = "VR.Technique.Bald_Eagle_Glide"
+
+[edit.shot_aura]
+id = "falcon_glide_mountain"
+aura = "falcon_glide"
+like = "VR.Effect.Technique_Shot_Mountain"
+drift = 0.21

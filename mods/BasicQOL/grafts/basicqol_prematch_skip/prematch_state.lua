@@ -28,16 +28,11 @@ function S.log(...)
   S.logger(...)
 end
 
--- A tunable of options.toml [config.prematch_skip]; nil (logged once) when missing.
+-- A tunable of options.toml [config.prematch_skip], read once; an error names a missing one.
 function S.config(key)
   S.values = S.values or {}
   if S.values[key] == nil then
-    local v = VRFW.host.command(@crc:CMND_VRFW_CONFIG_GET@, S.MOD, "prematch_skip." .. key)
-    if type(v) ~= "number" then
-      S.log("options.toml [config.prematch_skip]", key, "missing: the skip is not armed")
-      return nil
-    end
-    S.values[key] = v
+    S.values[key] = VRFW.host.config(S.MOD, "prematch_skip." .. key, "number")
   end
   return S.values[key]
 end
@@ -124,7 +119,7 @@ local function hold_command(on)
   return VRFW.host.command(S.HOLD_CMD, on) == 1
 end
 
--- Keeps layer 1 black through the game's own fades (the hook of Framework/Features/prematch.toml), once.
+-- Keeps layer 1 black through the game's own fades (the hook of Features/Prematch/prematch.toml), once.
 function S.hold()
   if S.get(S.HOLD) == 1 then
     return
@@ -217,9 +212,6 @@ function S.arm(src)
     S.disarm(src .. " (online)")
     return
   end
-  if S.config("cover_in_seconds") == nil then
-    return
-  end
   S.uncover(0, src .. " (stale)")
   S.delete(S.TRAIL)
   S.jump_end()
@@ -230,7 +222,7 @@ end
 
 -- The lineups, kick-off or half time: nothing pre-match is left.
 function S.disarm(src)
-  S.uncover(S.config("cover_in_seconds") or 0, src)
+  S.uncover(S.config("cover_in_seconds"), src)
   if S.get(S.ARMED) ~= 0 or S.get(S.GO) ~= 0 then
     S.log("disarmed", src)
   end

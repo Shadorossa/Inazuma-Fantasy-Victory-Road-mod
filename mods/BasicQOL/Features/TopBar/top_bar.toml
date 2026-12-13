@@ -1,7 +1,6 @@
 type = "VRFW.Menu"
 # Top bar shortcuts (docs/framework/top-bar.md): the bar's layers on every hub, the hub rules, the title hand-off, the
 # state plates' atlas (Features/TopBar/betterqol_topbar) and the mode icons. Built once by the old generator; edited by hand now.
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "vrfw_topbar_back"
@@ -479,15 +478,17 @@ PlatesAtlas = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.
 [[add]]
 host = "top_bar"
 id = "competition"
-text.es = "Modo Competición"
-text.en = "Competition Mode"
-text.fr = "Mode Compétition"
-text.de = "Wettbewerbsmodus"
-text.it = "Modalità Competizione"
-text.pt = "Modo Competição"
-text.ja = "対戦モード"
-text.zh_hans = "对战模式"
-text.zh_hant = "對戰模式"
+text = {
+  en = "Competition Mode",
+  es = "Modo Competición",
+  fr = "Mode Compétition",
+  de = "Wettbewerbsmodus",
+  it = "Modalità Competizione",
+  pt = "Modo Competição",
+  ja = "対戦モード",
+  zh_hans = "对战模式",
+  zh_hant = "對戰模式",
+}
 icon = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx:betterqol_tb_comp"
 order = 10
 action = { title = "2477753773", direct = { vs = true, title_mode = 1 } }
@@ -496,15 +497,17 @@ menus = ["soccer_top_menu"]
 [[add]]
 host = "top_bar"
 id = "battle_bay"
-text.es = "Estadio BB"
-text.en = "BB Stadium"
-text.fr = "Stade BB"
-text.de = "BB-Stadion"
-text.it = "Stadio BB"
-text.pt = "Estádio BB"
-text.ja = "ＢＢスタジアム"
-text.zh_hans = "BB竞技馆"
-text.zh_hant = "BB競技館"
+text = {
+  en = "BB Stadium",
+  es = "Estadio BB",
+  fr = "Stade BB",
+  de = "BB-Stadion",
+  it = "Stadio BB",
+  pt = "Estádio BB",
+  ja = "ＢＢスタジアム",
+  zh_hans = "BB竞技馆",
+  zh_hant = "BB競技館",
+}
 icon = "#/menu/107_vs/vs01/vs01_47/<LG>/vs01_47.g4tx:header_logo_bb01"
 icon_aspect = 2.3125
 order = 20
@@ -515,15 +518,17 @@ menus = ["bb_stadium_top_menu", "enjoy_team_select_menu"]
 host = "top_bar"
 id = "bb_campaign"
 group = "battle_bay"
-text.es = "Campaña"
-text.en = "Campaign"
-text.fr = "Campagne"
-text.de = "Kampagne"
-text.it = "Campagna"
-text.pt = "Campanha"
-text.ja = "キャンペーン"
-text.zh_hans = "战役"
-text.zh_hant = "戰役"
+text = {
+  en = "Campaign",
+  es = "Campaña",
+  fr = "Campagne",
+  de = "Kampagne",
+  it = "Campagna",
+  pt = "Campanha",
+  ja = "キャンペーン",
+  zh_hans = "战役",
+  zh_hant = "戰役",
+}
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
 icon_aspect = 2.0455
 order = 10
@@ -545,15 +550,17 @@ menus = []
 host = "top_bar"
 id = "bb_online"
 group = "battle_bay"
-text.es = "Online"
-text.en = "Online"
-text.fr = "En ligne"
-text.de = "Online"
-text.it = "Online"
-text.pt = "Online"
-text.ja = "オンライン"
-text.zh_hans = "在线"
-text.zh_hant = "線上"
+text = {
+  en = "Online",
+  es = "Online",
+  fr = "En ligne",
+  de = "Online",
+  it = "Online",
+  pt = "Online",
+  ja = "オンライン",
+  zh_hans = "在线",
+  zh_hant = "線上",
+}
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m27_on"
 icon_aspect = 2.0455
 order = 30
@@ -563,15 +570,17 @@ menus = []
 [[add]]
 host = "top_bar"
 id = "chronicle"
-text.es = "Modo Crónica"
-text.en = "Chronicle Mode"
-text.fr = "Mode Chronique"
-text.de = "Chronik-Modus"
-text.it = "Modalità Cronache"
-text.pt = "Modo Crônica"
-text.ja = "クロニクルモード"
-text.zh_hans = "编年史模式"
-text.zh_hant = "編年史模式"
+text = {
+  en = "Chronicle Mode",
+  es = "Modo Crónica",
+  fr = "Mode Chronique",
+  de = "Chronik-Modus",
+  it = "Modalità Cronache",
+  pt = "Modo Crônica",
+  ja = "クロニクルモード",
+  zh_hans = "编年史模式",
+  zh_hant = "編年史模式",
+}
 icon = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx:betterqol_tb_chronicle"
 order = 5
 action = { title = "130186018", direct = { menu = "chronicle_mode_top_menu" } }
@@ -580,15 +589,17 @@ menus = ["chronicle_mode_top_menu", "vs_route_town_menu", "vs_route_town_menu_fu
 [[add]]
 host = "top_bar"
 id = "my_team"
-text.es = "Mi equipo"
-text.en = "My Team"
-text.fr = "Mon équipe"
-text.de = "Mein Team"
-text.it = "La mia squadra"
-text.pt = "Meu time"
-text.ja = "マイチーム"
-text.zh_hans = "我的队伍"
-text.zh_hant = "我的隊伍"
+text = {
+  en = "My Team",
+  es = "Mi equipo",
+  fr = "Mon équipe",
+  de = "Mein Team",
+  it = "La mia squadra",
+  pt = "Meu time",
+  ja = "マイチーム",
+  zh_hans = "我的队伍",
+  zh_hant = "我的隊伍",
+}
 icon = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx:betterqol_tb_team"
 order = 60
 action = { title = "1438851263", direct = { menu = "soccer_team_dock_menu" } }
@@ -597,15 +608,17 @@ menus = ["soccer_team_dock_menu"]
 [[add]]
 host = "top_bar"
 id = "market"
-text.es = "Mercado"
-text.en = "Market"
-text.fr = "Marché"
-text.de = "Markt"
-text.it = "Mercato"
-text.pt = "Mercado"
-text.ja = "マーケット"
-text.zh_hans = "市场"
-text.zh_hant = "市場"
+text = {
+  en = "Market",
+  es = "Mercado",
+  fr = "Marché",
+  de = "Markt",
+  it = "Mercato",
+  pt = "Mercado",
+  ja = "マーケット",
+  zh_hans = "市场",
+  zh_hant = "市場",
+}
 icon = "#/menu/100_mainmenu/mainmenu90/betterqol_topbar/betterqol_topbar.g4tx:betterqol_tb_market"
 order = 70
 action = { title = "market", direct = { menu = "market_menu" } }

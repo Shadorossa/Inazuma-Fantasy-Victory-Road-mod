@@ -1,3 +1,4 @@
+-- vrfw: order = 570
 
 ModelCard = ModelCard or {}
 
@@ -25,32 +26,23 @@ local function clips_config()
   }
 end
 
+-- the packs the game does not have (false), logged once
 local HELD = {}
 
 local function pack_path(set, pack)
   return string.format("common/chr/%s/%s_%s.g4pk", set, set, pack)
 end
 
+-- does the pack hold clip `name` (one name of its name tables, looked up natively: the pack's bytes never enter the VM)
 local function held(path, name)
-  local entry = HELD[path]
-  if entry == false then return false end
-  if entry == nil then
-    entry = { bytes = nil, names = {} }
-    local ok, bytes, why = pcall(VRFW.files.game_read, path)
-    if not ok or type(bytes) ~= "string" then
-      HELD[path] = false
-      info(string.format("%s: not in the game (%s)", path, tostring(ok and why or bytes)))
-      return false
-    end
-    entry.bytes = bytes
-    HELD[path] = entry
+  if HELD[path] == false then return false end
+  local has, why = VRFW.files.game_has_name(path, name)
+  if has == nil then
+    HELD[path] = false
+    info(string.format("%s: not in the game (%s)", path, tostring(why)))
+    return false
   end
-  local v = entry.names[name]
-  if v == nil then
-    v = string.find(entry.bytes, "\0" .. name .. "\0", 1, true) ~= nil   -- the pack's name table: one name between zeros
-    entry.names[name] = v
-  end
-  return v
+  return has
 end
 
 local function split(text)

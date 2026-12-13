@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the item sprites: the icon sprite of the items of one category and sub-kind, or of single items (docs/framework/item-sprites.md).
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 id = "VRFW.Item.Sprite"
 version = 1
-label = "Item sprites"
-label_es = "Sprites de objetos"
-doc = "The items of one category and sub-kind, or the items listed, are drawn with a sprite of the declaring mod as their icon."
-doc_es = "Los objetos de una categoría y un subtipo se dibujan con un sprite del mod que lo declara como icono."
+label = {
+  en = "Item sprites",
+  es = "Sprites de objetos",
+}
+doc = {
+  en = "The items of one category and sub-kind, or the items listed, are drawn with a sprite of the declaring mod as their icon.",
+  es = "Los objetos de una categoría y un subtipo se dibujan con un sprite del mod que lo declara como icono.",
+}
 
 [add.entry.ItemSprite]
 doc = "the icon of every item of one item category and sub-kind, or of the items listed: the game draws the declared sprite instead of its own"
@@ -24,4 +27,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

@@ -1,0 +1,44 @@
+type = "VRFW.Achievement"
+# Isabelle Trick: win 250 matches of any mode.
+
+order = 21
+title = {
+  en = "Café Regular",
+  es = "Cliente habitual del café",
+  fr = "Habitué du café",
+  de = "Stammgast im Café",
+  it = "Cliente fisso del caffè",
+  pt = "Cliente habitual do café",
+  ja = "カフェの常連",
+  zh_hans = "咖啡店常客",
+  zh_hant = "咖啡店常客",
+}
+description = {
+  en = "Win 250 matches in any mode.",
+  es = "Gana 250 partidos en cualquier modo.",
+  fr = "Remporte 250 matchs dans n'importe quel mode.",
+  de = "Gewinne 250 Spiele in einem beliebigen Modus.",
+  it = "Vinci 250 partite in qualsiasi modalità.",
+  pt = "Vença 250 jogos em qualquer modo.",
+  ja = "どのモードでもいいので試合に250回勝つ。",
+  zh_hans = "在任意模式中赢得250场比赛。",
+  zh_hant = "在任意模式中贏得250場比賽。",
+}
+progress = {
+  en = "Matches won",
+  es = "Partidos ganados",
+  fr = "Matchs gagnés",
+  de = "Gewonnene Spiele",
+  it = "Partite vinte",
+  pt = "Jogos ganhos",
+  ja = "勝利した試合",
+  zh_hans = "已赢得的比赛",
+  zh_hant = "已贏得的比賽",
+}
+figure = "VictoryRoadDeluxe.Figure.Isabelle_Trick_Valentine"
+grade = "A"
+on = "VR.Event.Match_Result"
+outcome = "win"
+count = 250
+reward = { "VictoryRoadDeluxe.cafe_waitress_bellatrix" = 1 }   # the blue café outfit
+reward_cards = { c90021500_card = 1 }                          # Isabelle Trick, at level 1

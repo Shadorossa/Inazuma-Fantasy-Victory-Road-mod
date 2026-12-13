@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.EquipList"
 version = 1
-label = "Equipment list rows"
-label_es = "Filas de las listas de equipamiento"
-doc = "An equipment list keeps the items of a kind although the player fails their equip test, and shows them disabled."
-doc_es = "Una lista de equipamiento conserva los objetos de un tipo aunque el jugador no pase su prueba de equipar, y los muestra deshabilitados."
+label = {
+  en = "Equipment list rows",
+  es = "Filas de las listas de equipamiento",
+}
+doc = {
+  en = "An equipment list keeps the items of a kind although the player fails their equip test, and shows them disabled.",
+  es = "Una lista de equipamiento conserva los objetos de un tipo aunque el jugador no pase su prueba de equipar, y los muestra deshabilitados.",
+}
 
 [add.entry.EquipListDisabledRows]
 doc = "the items of these kinds that the shown player may not equip stay in the menu's lists: their rows are grey, choosing one plays the refusal sound and opens a window with the reason, nothing is equipped"
@@ -20,4 +23,3 @@ reason = { type = "string", required = true, doc = "id of the menu_text row the 
 type = "name"
 required = true
 doc = "the declaration's name in its mod (a-z 0-9 _)"
-v1_key = "name"

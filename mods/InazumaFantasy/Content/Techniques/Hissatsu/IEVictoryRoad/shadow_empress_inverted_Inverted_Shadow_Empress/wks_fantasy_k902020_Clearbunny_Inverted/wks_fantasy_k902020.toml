@@ -1,0 +1,15 @@
+type = "VRFW.Hissatsu"
+# The inverted Crystal Rabbit (Clearbunny), the warrior spirit of Inverted Shadow Empress: its command; its armour
+# is was_fantasy_k902020/ beside this file, its keshin shot, summon and texts ../shadow_empress_inverted.toml and ../Tables/.
+
+# ---- The warrior spirit: a copy of the keshin Crystal Rabbit's command (wks02020) with its own model, names and summon.
+[[VRFW.HissatsuAuraCommand]]
+id = "wks_fantasy_k902020"
+# its shop rows unlock as in the old shop: the Chronicle match against Destructores (difficulty 2)
+shop_unlock = [{ chronicle = "VR.Chronicle.Destroyers", difficulty = 2 }]
+from = "VR.Keshin.Clearbunny"
+manual = true
+# name_text = crc32("InazumaFantasy.keshin_k902020_name"), desc_text = crc32("InazumaFantasy.keshin_k902020_desc"),
+# aura_chara = crc32("k902020"), event = crc32("ev80_90040").
+cells = { name_text = 0x6DFE703E, desc_text = 0x3868A26C, aura_chara = 0x236998E5, event = 0xB1EC4E38, order = 118 }
+charas = []

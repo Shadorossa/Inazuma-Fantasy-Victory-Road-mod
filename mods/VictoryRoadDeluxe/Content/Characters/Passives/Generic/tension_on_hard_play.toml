@@ -1,5 +1,4 @@
 type = "VRFW.Passive"
-schema = 1
 # «Ataque duro y bloqueo duro: tensión», a Tension archetype passive (its game passive is the VRFW.Hissatsu embed below): a player
 # carrying its game passive in a passive slot makes the tension he earns for his team when he wins a focus duel with a
 # hard attack or a hard block grow by the % its game row holds (game_value: the row's value, the number its text shows,
@@ -7,14 +6,13 @@ schema = 1
 # Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
-id = "tension_on_hard_play"
+id = "Tension_On_Hard_Play"
 blocks = ["self_tension_gain_hard_play_won"]
 carried_by = ["victoryroaddeluxe_tension_on_hard_play"]
 game_value = true
 
 [[add.embed]]
 type = "VRFW.Passive.Block"
-schema = 1
 
 # the tension he earns for his team from a focus duel he wins with a hard attack or a hard block (the winner gain
 # Features/FocusTension/focus_tension_rules.toml sends; the plays hard_attack_won / hard_block_won of VRFW's passive_block schema
@@ -24,13 +22,11 @@ schema = 1
 [[add.embed.VRFW.TensionGain]]
 id = "self_tension_gain_hard_play_won"
 percent = 1
-target = "self"
 plays = ["hard_attack_won", "hard_block_won"]
 
 # its game passive (the game row: the value, the texts)
 [[add.embed]]
 type = "VRFW.Hissatsu"
-schema = 3
 language = "none"
 
 # «Ataque duro y bloqueo duro: tensión», a Tension archetype passive (an archetype slot, offered by
@@ -100,7 +96,6 @@ zh_hant = "粗暴攻擊與粗暴阻擋：士氣<PASSIVE_COLOR>+<VALUE>%[C]<OVER_
 
 [[add.embed]]
 type = "VRFW.Passive.Config"
-schema = 1
 
 # «Ataque duro y bloqueo duro: tensión» in the passive lists (docs/framework/passive-config.md): a Tension archetype passive offered next to
 # the game's own archetype passives (category 9: the archetype slots).

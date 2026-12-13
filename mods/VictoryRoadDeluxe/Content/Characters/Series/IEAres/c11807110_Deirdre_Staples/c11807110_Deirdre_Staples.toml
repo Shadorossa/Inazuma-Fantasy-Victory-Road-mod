@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Deirdre_Staples"
+tags = ["striker", "mystic"]
+
+[edit.model]
+colours = { hair = "#BBBAC0", face = "#F8D3C3", iris = "#000000", skin = "#F8D3C3" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 217, control = 255, technique = 223, pressure = 185, physical = 178, intelligence = 198, agility = 188, freedom = 138 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Deceptor_Dribble" = 13,
+  "VR.Technique.Dark_Tornado" = 20,
+  "VR.Technique.Freeze_Shot" = 30,
+  "VR.Technique.Mega_Quake" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Chains of Discord",
+  es = "Cadenas de la discordia",
+  fr = "Chaînes de la discorde",
+  de = "Ketten der Zwietracht",
+  it = "Catene della discordia",
+  pt = "Correntes da discórdia",
+  ja = "不和の鎖",
+  zh_hans = "纷争之链",
+  zh_hant = "紛爭之鏈",
+}
+effects = { shot_power = "+4%", on = { event = "VR.Event.Goal", by = "teammate" }, stack = { max = 3, per = "half" } }

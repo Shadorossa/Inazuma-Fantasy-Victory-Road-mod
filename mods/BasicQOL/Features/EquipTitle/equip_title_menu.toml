@@ -6,7 +6,6 @@ type = "VRFW.Menu"
 # cursor by row instance (CMD_FCS_BACK / NEXT), so the title row is instance 0: the copy basicqol_equip_title_base
 # attaches instance 0 on a new locator above the card and the retail rows of _list01.._list05 one instance later. The
 # story keeps its own rows (_list01_rpg.._list06_rpg) and shows no title row (the graft switches its attach row off).
-schema = 2
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team05/basicqol_equip_title_base/basicqol_equip_title_base.g4pkm"
@@ -29,14 +28,14 @@ from = "team05_01_equip_base"
 keep_name = true
 set = [
     { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team05/team05_01/team05_01.g4pkm" }, values = { 1 = "common/menu/102_team/team05/basicqol_equip_title_base/basicqol_equip_title_base.g4pkm" } },
-    { parameter = "NullLayerName", match = { 2 = { crc = "_list01" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 0 }, values = { 4 = 1 } },
-    { parameter = "NullLayerName", match = { 2 = { crc = "_list02" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 1 }, values = { 4 = 2 } },
-    { parameter = "NullLayerName", match = { 2 = { crc = "_list03" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 2 }, values = { 4 = 3 } },
-    { parameter = "NullLayerName", match = { 2 = { crc = "_list04" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 3 }, values = { 4 = 4 } },
-    { parameter = "NullLayerName", match = { 2 = { crc = "_list05" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 4 }, values = { 4 = 5 } },
+    { parameter = "NullLayerName", match = { 2 = "_list01", 3 = "soccer11_08_equip_list_item", 4 = 0 }, values = { 4 = 1 } },
+    { parameter = "NullLayerName", match = { 2 = "_list02", 3 = "soccer11_08_equip_list_item", 4 = 1 }, values = { 4 = 2 } },
+    { parameter = "NullLayerName", match = { 2 = "_list03", 3 = "soccer11_08_equip_list_item", 4 = 2 }, values = { 4 = 3 } },
+    { parameter = "NullLayerName", match = { 2 = "_list04", 3 = "soccer11_08_equip_list_item", 4 = 3 }, values = { 4 = 4 } },
+    { parameter = "NullLayerName", match = { 2 = "_list05", 3 = "soccer11_08_equip_list_item", 4 = 4 }, values = { 4 = 5 } },
 ]
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [{ crc = "basicqol_equip_title_row" }, { crc = "_list06" }, { crc = "soccer11_08_equip_list_item" }, 0], after = { parameter = "NullLayerName", match = { 2 = { crc = "_list05" }, 3 = { crc = "soccer11_08_equip_list_item" }, 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_equip_title_row", "_list06", "soccer11_08_equip_list_item", 0], after = { parameter = "NullLayerName", match = { 2 = "_list05", 3 = "soccer11_08_equip_list_item", 4 = 5 } } },
 ]
 
 [[VRFW.MenuPatch]]
@@ -53,17 +52,18 @@ count = 6
 [[VRFW.MenuPatch.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 # Label of the empty title row in the equipment menu (graft basicqol_equip_title).
 [[VRFW.MenuPatch.embed.add]]
 id = "basicqol_equip_title_slot"
-text.en = "Choose title"
-text.es = "Elegir título"
-text.fr = "Choisir un titre"
-text.de = "Titel wählen"
-text.it = "Scegli titolo"
-text.pt = "Escolher título"
-text.ja = "称号を選ぶ"
-text.zh_hans = "选择称号"
-text.zh_hant = "選擇稱號"
+text = {
+  en = "Choose title",
+  es = "Elegir título",
+  fr = "Choisir un titre",
+  de = "Titel wählen",
+  it = "Scegli titolo",
+  pt = "Escolher título",
+  ja = "称号を選ぶ",
+  zh_hans = "选择称号",
+  zh_hant = "選擇稱號",
+}

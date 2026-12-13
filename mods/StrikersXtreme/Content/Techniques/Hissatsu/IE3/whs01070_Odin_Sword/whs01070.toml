@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+# Odin Sword: shot flight.
+
+[[edit]]
+id = "VR.Technique.Odin_Sword"
+trajectory = { straight = false, points = [[0.0, 0.3]], goal_points = [[0.0, 2.6]], start = { height = 0.3 } }
+
+# Odin Sword: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "odins_sword"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6107os00/ev6107os00.objbin"
+ground_effect = { effect = "odins_sword_mark" , base = "VR.Effect.Normal_Shot", object = "Effects/ev6107om00/ev6107om00.objbin", clips = { in = "in", loop = "loop", out = "out" }}

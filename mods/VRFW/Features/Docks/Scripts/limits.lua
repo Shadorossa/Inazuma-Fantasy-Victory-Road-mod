@@ -1,3 +1,4 @@
+-- vrfw: order = 440
 
 local info, warn = VRFW.logger("limits")
 

@@ -20,8 +20,6 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows ~= nil and VRFW.card_box_m
   local PILL = VRFW.crc32("team14_05_chara_bank_count")
   local PILL_OWN_INSTANCE = 1
   local PILL_NUMBER_NODE = 4027423568      -- The node of the number primitive the retail dock writes the pill's count into.
-  local PROBE_STEP = 100                   -- the local offset that tells how a layer's local position moves its screen position
-  local GLOBAL_POSITION_LAG_FRAMES = 2     -- frames between setting a local position and reading the screen position it gives
   local OPAQUE = 1                         -- the model alpha of a pill shown as the retail one
   local STILL_FRAMES = 8                   -- frames the placed pill must stay put before it is no longer followed
   local declared = false
@@ -73,8 +71,7 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows ~= nil and VRFW.card_box_m
 
   -- The dock list instance (0-based) that shows the row of retail or mod kind `kind`; nil when the list has none.
   local function instance_of_kind(kind)
-    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[STEM] or nil
-    local kinds = host ~= nil and host.L ~= nil and host.L.t or nil
+    local kinds = VRFW.host.local_value(STEM, "t")
     for index, row_kind in ipairs(type(kinds) == "table" and kinds or {}) do
       if row_kind == kind then
         return index - 1
@@ -139,55 +136,37 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows ~= nil and VRFW.card_box_m
     menu(VRFW.commands.SET_LAYER_LOCAL_POS, PILL, x, y, 0, PILL_OWN_INSTANCE)
   end
 
-  -- How the pill's local position maps to the screen, measured over frames: the engine computes a layer's screen
-  -- position when it draws it, so a local position set now shows in LAYER_GLOBAL_POSITION only frames later (the modes
-  -- hub reads it two frames apart, docs/framework/modes-hub.md). Measured once per dock opening; no sign or unit assumed.
+  -- How the pill's local position maps to the screen (VRFW.unit_probe): measured once per dock opening; no sign or unit
+  -- assumed. { probe, result }: result nil while measuring, false when it failed, else the probe's result.
   local calibration = nil
 
   local function reset_calibration()
-    calibration = { stage = "origin", wait = 0 }
+    calibration = {}
   end
   reset_calibration()
 
-  -- One frame of the measure: true once origin (screen position at local 0, 0) and scale (screen px per local unit)
+  -- One frame of the measure: true once origin (screen position at local 0, 0) and units (screen px per local unit)
   -- are known; a failed measure keeps the pill hidden until the dock opens again.
   local function calibrated()
     local c = calibration
-    if c.stage == "done" then
-      return true
+    if c.result ~= nil then
+      return c.result ~= false
     end
-    if c.stage == "failed" then
+    c.probe = c.probe or VRFW.unit_probe.new({
+      place = set_pill_local,
+      read = function() return screen_position(PILL, PILL_OWN_INSTANCE) end,
+    })
+    local result, why = c.probe:step()
+    if result == nil then
       return false
     end
-    if c.wait > 0 then
-      c.wait = c.wait - 1
+    c.result = result
+    if result == false then
+      log_once("no_scale", "the count pill cannot be measured on screen (instance", PILL_OWN_INSTANCE, "):", why,
+        ": it stays hidden")
       return false
     end
-    if c.stage == "origin" then
-      set_pill_local(0, 0)
-      c.stage, c.wait = "read_origin", GLOBAL_POSITION_LAG_FRAMES
-    elseif c.stage == "read_origin" then
-      c.x0, c.y0 = screen_position(PILL, PILL_OWN_INSTANCE)
-      if c.x0 == nil then
-        c.stage = "failed"
-        log_once("no_origin", "the count pill has no screen position (instance", PILL_OWN_INSTANCE, "): it stays hidden")
-        return false
-      end
-      set_pill_local(PROBE_STEP, PROBE_STEP)
-      c.stage, c.wait = "read_step", GLOBAL_POSITION_LAG_FRAMES
-    elseif c.stage == "read_step" then
-      local x1, y1 = screen_position(PILL, PILL_OWN_INSTANCE)
-      if x1 == nil or x1 == c.x0 or y1 == c.y0 then
-        c.stage = "failed"
-        log_once("no_scale", "the count pill's screen position does not follow its local position (origin", c.x0, c.y0,
-          "after a step", x1, y1, "): it stays hidden")
-        return false
-      end
-      c.scale_x, c.scale_y = (x1 - c.x0) / PROBE_STEP, (y1 - c.y0) / PROBE_STEP
-      c.stage = "done"
-      return true
-    end
-    return false
+    return true
   end
 
   -- Where the pill sits now, as the pill of «Banco» is placed on its row: the row's screen position plus the retail
@@ -223,14 +202,14 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows ~= nil and VRFW.card_box_m
   -- Logs once where the placed pill is drawn, against its target.
   local function check_placement(target_x, target_y)
     if check_in == nil then
-      check_in = GLOBAL_POSITION_LAG_FRAMES
+      check_in = VRFW.unit_probe.WAIT
     elseif check_in > 0 then
       check_in = check_in - 1
     elseif not logged.placed then
       local x, y = screen_position(PILL, PILL_OWN_INSTANCE)
       local off = x ~= nil and math.max(math.abs(x - target_x), math.abs(y - target_y)) or nil
       log_once("placed", "count pill placed at", x, y, "target", target_x, target_y, "off by", off, "px (origin",
-        calibration.x0, calibration.y0, "scale", calibration.scale_x, calibration.scale_y, ")")
+        calibration.result.x0, calibration.result.y0, "scale", calibration.result.unit_x, calibration.result.unit_y, ")")
     end
   end
 
@@ -252,12 +231,12 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows ~= nil and VRFW.card_box_m
           drawn.count = count
         end
       end
-      measuring = not calibrated() and calibration.stage ~= "failed"
-      if not measuring and calibration.stage == "done" then
+      measuring = not calibrated() and calibration.result ~= false
+      if not measuring and calibration.result then
         local x, y = pill_target(row_instance)
         if x ~= nil then
-          local c = calibration
-          local local_x, local_y = (x - c.x0) / c.scale_x, (y - c.y0) / c.scale_y
+          local c = calibration.result
+          local local_x, local_y = (x - c.x0) / c.unit_x, (y - c.y0) / c.unit_y
           if drawn.x == nil or math.abs(drawn.x - local_x) > 0.01 or math.abs(drawn.y - local_y) > 0.01 then
             dx, dy = drawn.x ~= nil and local_x - drawn.x or nil, drawn.y ~= nil and local_y - drawn.y or nil
             set_pill_local(local_x, local_y)

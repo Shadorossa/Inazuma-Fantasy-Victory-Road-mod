@@ -58,7 +58,7 @@ BasicQOL.original_names = {
   HINT_TEXT = @crc:BasicQOL.names_grid_hint@,
   SY_MOVE = @crc:sy0005@,        -- sy0005
   SY_ERROR = @crc:sy0003@,       -- sy0003
-  -- the inputs read while the grid shows (BasicQOL.menu_key, on the menu controls)
+  -- the inputs read while the grid shows (VRFW.input_news, on the menu controls)
   KEYS = {up = @crc:CMD_UP@, down = @crc:CMD_DOWN@, left = @crc:CMD_LEFT@, right = @crc:CMD_RIGHT@, enter = @crc:CMD_ENTER@,
           back = @crc:CMD_BACK@, all = @crc:CMD_FUNC3@, l1 = @crc:CMD_FUNCL1@,
           r1 = @crc:CMD_FUNCR1@, rclick = @crc:CMD_MOUSE_RIGHT_CLICK@,
@@ -95,7 +95,6 @@ BasicQOL.original_names = {
   FACE_OX = 59,
   FACE_OY = 11,
   FOCUS_SCALE = 1.12,
-  BUILD_WAIT = 30,
   HIDE_MESHES = {"_icon_chr_base_l01", "_icon_chr_gradation_l01", "_seasonal_frame_l01", "_avatar_frame_l01",
     "_icon_chr_position_dmy_l01", "_icon_base_l01", "_icon_chr_type_dmy_l01", "_icon_lock01", "_icon_captain01",
     "_icon_ai_role_dmy01", "_gtxt_lv_l01", "_icon_card01", "_icon_chr_def01_l", "_icon_chr_grayout01",
@@ -107,7 +106,7 @@ BasicQOL.original_names = {
   state = nil,
   grid = nil,
   built = {},                  -- face instance -> frame of its OnOpenLayer (this menu session)
-  shown_at = {},               -- face instance -> the frame it was first shown this menu session
+  shown_at = {},               -- face instance -> its build wait, started when first shown this menu session
   frame = 0,
 }
 
@@ -332,7 +331,7 @@ function BasicQOL.original_names.list_open(kind, strs, ticks, focus)
   for i, s in ipairs(strs) do
     funcLuaCommand(N.C.SET_STR, i - 1, s)
   end
-  N.state = "list_opening"
+  N.state, N.window_wait = "list_opening", N.wait("window_seconds")
 end
 
 -- Closes the window.
@@ -341,7 +340,7 @@ function BasicQOL.original_names.list_close(after)
   N.sub("SetDisableCheckMeshUpdate", false)
   funcLuaCommand(N.C.CLOSE_OBJ, N.SUB_WINDOW)
   N.after = after
-  N.state = "list_closing"
+  N.state, N.window_wait = "list_closing", N.wait("window_seconds")
 end
 
 function BasicQOL.original_names.list_restore()
@@ -692,7 +691,7 @@ function BasicQOL.original_names.tile(k, d)
     return
   end
   local p = G.players[d]
-  N.shown_at[k] = N.shown_at[k] or N.frame
+  N.shown_at[k] = N.shown_at[k] or N.wait("build_wait_seconds")
   local focus = (d - 1) == G.sel
   local size = G.tile * (focus and N.FOCUS_SCALE or 1)
   local s = size / N.FACE_RH
@@ -729,13 +728,15 @@ function BasicQOL.original_names.face_ask(k)
   if key == nil or key == 0 or G.asked[k] then
     return
   end
-  if N.built[k] == nil and N.frame - (N.shown_at[k] or N.frame) < N.BUILD_WAIT then
+  -- an instance not built (OnOpenLayer) is asked anyway once its build wait ran out ([config.original_names]
+  -- build_wait_seconds, real time), logged below as «timeout»
+  if N.built[k] == nil and (N.shown_at[k] == nil or not N.shown_at[k]:over()) then
     return
   end
   local L = N.FACE_LAYER
   VRFW.face_icon.forget(L, k)
   local fr = VRFW.face_icon.face(L, k, key, N.FACE_MESH, N.FACE_TEX, {kit = 0, keeper = false, use_args = true})
-  G.asked[k] = N.frame
+  G.asked[k] = true
   if (N.face_logs or 0) < 20 then
     N.face_logs = (N.face_logs or 0) + 1
     N.log("face", k, key, tostring(fr), N.built[k] ~= nil and "built" or "timeout")
@@ -920,17 +921,26 @@ function BasicQOL.original_names.grid_step()
   end
 end
 
+-- A started real-time wait of options.toml [config.original_names] `key` seconds (an error names a missing key).
+function BasicQOL.original_names.wait(key)
+  local w = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "original_names." .. key, "number"))
+  w:start()
+  return w
+end
+
 -- Steps once per frame.
 function BasicQOL.original_names.step()
   local N = BasicQOL.original_names
-  N.frame = N.frame + 1
   if N.state == "teams" and N.eg ~= nil then
     N.teams_step()
   elseif N.state == "grid" and N.grid ~= nil then
     N.grid_step()
   elseif N.state == "list_opening" then
     local open = VRFW.host.command(N.C.IS_OPEN, N.SUB_WINDOW, N.CURSOR)
-    if open == true then
+    if open ~= true and N.window_wait:over() then
+      N.log("the list window did not open within", N.window_wait.seconds, "s: list left")
+      N.state = "idle"
+    elseif open == true then
       N.sub("SetDisableCheckMeshUpdate", true)
       if (N.list.focus or 0) > 0 then
         N.sub("SetFocusListItem", N.list.focus)
@@ -940,7 +950,10 @@ function BasicQOL.original_names.step()
     end
   elseif N.state == "list_closing" then
     local closed = VRFW.host.command(N.C.IS_CLOSE, N.SUB_WINDOW)
-    if closed == true then
+    if closed ~= true and N.window_wait:over() then
+      N.log("the list window did not close within", N.window_wait.seconds, "s: its follow-up dropped")
+      N.after, N.state = nil, "idle"
+    elseif closed == true then
       local after = N.after
       N.after, N.state = nil, "idle"
       if after ~= nil then
@@ -951,8 +964,7 @@ function BasicQOL.original_names.step()
 end
 
 function BasicQOL.original_names.locals()
-  local h = type(VRFW.host) == "table" and type(VRFW.host.hosts) == "table" and VRFW.host.hosts.setting_menu or nil
-  return h ~= nil and h.L or nil
+  return VRFW.host.locals("setting_menu")
 end
 
 function BasicQOL.original_names.close()
@@ -1010,7 +1022,7 @@ do
                        BasicQOL.original_names.EMBLEM_LAYER, BasicQOL.original_names.LABEL_LAYER})
     H.on("setting_menu", "OnInit", {id = id, phase = "before", fn = function()
       local N = BasicQOL.original_names
-      N.labels, N.row_text, N.state, N.grid, N.built, N.shown_at, N.frame = {}, nil, nil, nil, {}, {}, 0
+      N.labels, N.row_text, N.state, N.grid, N.built, N.shown_at = {}, nil, nil, nil, {}, {}
       N.eg = nil                        -- a new menu: new layer instances
       N.chrome, N.footer = nil, nil
     end})
@@ -1026,7 +1038,7 @@ do
         N.eg:on_tile_built(a1, a2)
       end
       if a1 == N.FACE_LAYER and type(a2) == "number" then
-        N.built[a2] = N.frame
+        N.built[a2] = true
         if N.grid ~= nil then
           N.grid.asked[a2] = nil
         end
@@ -1046,7 +1058,7 @@ do
       end
       return nxt(a1, a2)
     end})
-    -- frame-calls: runs only while the names grid is open (state set); the grid asks its keys (BasicQOL.menu_key)
+    -- frame-calls: runs only while the names grid is open (state set); the grid asks its keys (VRFW.input_news)
     -- and the pointer of the game only on input news (VRFW.input_news).
     H.on("setting_menu", "Step", {id = id, phase = "after", fn = function()
       if BasicQOL.original_names.state ~= nil then

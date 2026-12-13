@@ -187,7 +187,7 @@ layout.SQUAD_KEYS = {
   -- The key glyph layer the prompts and captions are drawn on (Features/Dock/Menus/squad_keys.toml: copies of the game's
   -- guide plate, team00_40_change_page_guide, as the tab bar caps use it; the plate is hidden on every key).
   prompt = {
-    layer = @crc:basicqol_dock_keys@, plate = 3491851413, button_node = @crc:_text_btn01@,
+    layer = @crc:basicqol_dock_keys@, plate = @crc:_win_guide_base01@, button_node = @crc:_text_btn01@,
     text_node = @crc:_text_guide01@, text_cx = 102.0, glyph_w = 48.0, priority = 700, instances = 3,
     -- The plate's text is right-anchored: text_cx (scale 1) runs from the layer origin back to a lone glyph's centre,
     -- so the text's right end is text_cx - glyph_w / 2 left of the origin, whatever the text.

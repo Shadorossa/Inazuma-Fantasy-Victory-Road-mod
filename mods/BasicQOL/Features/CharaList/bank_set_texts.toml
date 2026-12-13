@@ -1,122 +1,138 @@
 type = "VRFW.Game.Text"
 # The player bank's sets (Patches/chara_bank_menu/160_bank_player_popup.lua, docs/plans/bank-sets.md §4): the popup
 # rows of a set card and of a miximax / change card, the delete questions and the name keyboard.
-schema = 2
-table = "menu_text"
 
 # popup row of a set card: the team in use plays this set for the player
 [[add]]
 id = "BasicQOL.Bank.UseInTeam"
-text.en = "Use in this team"
-text.es = "Usar en este equipo"
-text.fr = "Utiliser dans cette équipe"
-text.de = "In diesem Team nutzen"
-text.it = "Usa in questa squadra"
-text.pt = "Usar nesta equipe"
-text.ja = "このチームで使う"
-text.zh_hans = "在此队伍中使用"
-text.zh_hant = "在此隊伍中使用"
+text = {
+  en = "Use in this team",
+  es = "Usar en este equipo",
+  fr = "Utiliser dans cette équipe",
+  de = "In diesem Team nutzen",
+  it = "Usa in questa squadra",
+  pt = "Usar nesta equipe",
+  ja = "このチームで使う",
+  zh_hans = "在此队伍中使用",
+  zh_hant = "在此隊伍中使用",
+}
 
 # popup row of a set card: the game keyboard names the set
 [[add]]
 id = "BasicQOL.Bank.RenameSet"
-text.en = "Rename set"
-text.es = "Renombrar set"
-text.fr = "Renommer le set"
-text.de = "Set umbenennen"
-text.it = "Rinomina set"
-text.pt = "Renomear set"
-text.ja = "セットの名前を変更"
-text.zh_hans = "重命名配置"
-text.zh_hant = "重新命名配置"
+text = {
+  en = "Rename set",
+  es = "Renombrar set",
+  fr = "Renommer le set",
+  de = "Set umbenennen",
+  it = "Rinomina set",
+  pt = "Renomear set",
+  ja = "セットの名前を変更",
+  zh_hans = "重命名配置",
+  zh_hant = "重新命名配置",
+}
 
 # popup row of a set card: deletes the set
 [[add]]
 id = "BasicQOL.Bank.DeleteSet"
-text.en = "Delete set"
-text.es = "Borrar set"
-text.fr = "Supprimer le set"
-text.de = "Set löschen"
-text.it = "Elimina set"
-text.pt = "Apagar set"
-text.ja = "セットを削除"
-text.zh_hans = "删除配置"
-text.zh_hant = "刪除配置"
+text = {
+  en = "Delete set",
+  es = "Borrar set",
+  fr = "Supprimer le set",
+  de = "Set löschen",
+  it = "Elimina set",
+  pt = "Apagar set",
+  ja = "セットを削除",
+  zh_hans = "删除配置",
+  zh_hant = "刪除配置",
+}
 
 # popup row of a miximax / change card: names the build
 [[add]]
 id = "BasicQOL.Bank.RenameBuild"
-text.en = "Rename"
-text.es = "Renombrar"
-text.fr = "Renommer"
-text.de = "Umbenennen"
-text.it = "Rinomina"
-text.pt = "Renomear"
-text.ja = "名前を変更"
-text.zh_hans = "重命名"
-text.zh_hant = "重新命名"
+text = {
+  en = "Rename",
+  es = "Renombrar",
+  fr = "Renommer",
+  de = "Umbenennen",
+  it = "Rinomina",
+  pt = "Renomear",
+  ja = "名前を変更",
+  zh_hans = "重命名",
+  zh_hant = "重新命名",
+}
 
 # popup row of a miximax / change card: deletes the build
 [[add]]
 id = "BasicQOL.Bank.DeleteBuild"
-text.en = "Delete"
-text.es = "Borrar"
-text.fr = "Supprimer"
-text.de = "Löschen"
-text.it = "Elimina"
-text.pt = "Apagar"
-text.ja = "削除"
-text.zh_hans = "删除"
-text.zh_hant = "刪除"
+text = {
+  en = "Delete",
+  es = "Borrar",
+  fr = "Supprimer",
+  de = "Löschen",
+  it = "Elimina",
+  pt = "Apagar",
+  ja = "削除",
+  zh_hans = "删除",
+  zh_hant = "刪除",
+}
 
 # the question before deleting a set or build no team plays ({1} = its name)
 [[add]]
 id = "BasicQOL.Bank.DeleteAsk"
-text.en = "Delete {1}?"
-text.es = "¿Borrar {1}?"
-text.fr = "Supprimer {1} ?"
-text.de = "{1} löschen?"
-text.it = "Eliminare {1}?"
-text.pt = "Apagar {1}?"
-text.ja = "{1}を削除しますか？"
-text.zh_hans = "要删除{1}吗？"
-text.zh_hant = "要刪除{1}嗎？"
+text = {
+  en = "Delete {1}?",
+  es = "¿Borrar {1}?",
+  fr = "Supprimer {1} ?",
+  de = "{1} löschen?",
+  it = "Eliminare {1}?",
+  pt = "Apagar {1}?",
+  ja = "{1}を削除しますか？",
+  zh_hans = "要删除{1}吗？",
+  zh_hant = "要刪除{1}嗎？",
+}
 
 # the question before deleting a set or build teams play ({1} = its name, {2} = their dock numbers)
 [[add]]
 id = "BasicQOL.Bank.DeleteAskTeams"
-text.en = "{1} is in teams {2}.\nDelete it? In those teams the player stays\nwith a new empty set."
-text.es = "{1} está en los equipos {2}.\n¿Borrarlo? En esos equipos sigue el jugador\ncon un set nuevo vacío."
-text.fr = "{1} est dans les équipes {2}.\nLe supprimer ? Dans ces équipes, le joueur reste\navec un nouveau set vide."
-text.de = "{1} ist in den Teams {2}.\nLöschen? In diesen Teams bleibt der Spieler\nmit einem neuen leeren Set."
-text.it = "{1} è nelle squadre {2}.\nEliminarlo? In quelle squadre il giocatore resta\ncon un nuovo set vuoto."
-text.pt = "{1} está nos times {2}.\nApagar? Nesses times o jogador continua\ncom um novo set vazio."
-text.ja = "{1}はチーム{2}で使われています。\n削除しますか？ そのチームでは選手は\n新しい空のセットになります。"
-text.zh_hans = "{1}正在队伍{2}中使用。\n要删除吗？在这些队伍中，该球员会\n使用一个新的空配置。"
-text.zh_hant = "{1}正在隊伍{2}中使用。\n要刪除嗎？在這些隊伍中，該球員會\n使用一個新的空配置。"
+text = {
+  en = "{1} is in teams {2}.\nDelete it? In those teams the player stays\nwith a new empty set.",
+  es = "{1} está en los equipos {2}.\n¿Borrarlo? En esos equipos sigue el jugador\ncon un set nuevo vacío.",
+  fr = "{1} est dans les équipes {2}.\nLe supprimer ? Dans ces équipes, le joueur reste\navec un nouveau set vide.",
+  de = "{1} ist in den Teams {2}.\nLöschen? In diesen Teams bleibt der Spieler\nmit einem neuen leeren Set.",
+  it = "{1} è nelle squadre {2}.\nEliminarlo? In quelle squadre il giocatore resta\ncon un nuovo set vuoto.",
+  pt = "{1} está nos times {2}.\nApagar? Nesses times o jogador continua\ncom um novo set vazio.",
+  ja = "{1}はチーム{2}で使われています。\n削除しますか？ そのチームでは選手は\n新しい空のセットになります。",
+  zh_hans = "{1}正在队伍{2}中使用。\n要删除吗？在这些队伍中，该球员会\n使用一个新的空配置。",
+  zh_hant = "{1}正在隊伍{2}中使用。\n要刪除嗎？在這些隊伍中，該球員會\n使用一個新的空配置。",
+}
 
 # the name keyboard's title
 [[add]]
 id = "BasicQOL.Bank.SetNameTitle"
-text.en = "Set name"
-text.es = "Nombre del set"
-text.fr = "Nom du set"
-text.de = "Name des Sets"
-text.it = "Nome del set"
-text.pt = "Nome do set"
-text.ja = "セットの名前"
-text.zh_hans = "配置名称"
-text.zh_hant = "配置名稱"
+text = {
+  en = "Set name",
+  es = "Nombre del set",
+  fr = "Nom du set",
+  de = "Name des Sets",
+  it = "Nome del set",
+  pt = "Nome do set",
+  ja = "セットの名前",
+  zh_hans = "配置名称",
+  zh_hant = "配置名稱",
+}
 
 # asked when the keyboard closed without its final text but showed a name ({1})
 [[add]]
 id = "BasicQOL.Bank.SetNameKeep"
-text.en = "Use the name «{1}»?"
-text.es = "¿Usar el nombre «{1}»?"
-text.fr = "Utiliser le nom « {1} » ?"
-text.de = "Den Namen „{1}“ verwenden?"
-text.it = "Usare il nome «{1}»?"
-text.pt = "Usar o nome «{1}»?"
-text.ja = "「{1}」という名前にしますか？"
-text.zh_hans = "使用名称“{1}”吗？"
-text.zh_hant = "使用名稱「{1}」嗎？"
+text = {
+  en = "Use the name «{1}»?",
+  es = "¿Usar el nombre «{1}»?",
+  fr = "Utiliser le nom « {1} » ?",
+  de = "Den Namen „{1}“ verwenden?",
+  it = "Usare il nome «{1}»?",
+  pt = "Usar o nome «{1}»?",
+  ja = "「{1}」という名前にしますか？",
+  zh_hans = "使用名称“{1}”吗？",
+  zh_hant = "使用名稱「{1}」嗎？",
+}

@@ -1,3 +1,4 @@
+-- vrfw: order = 840
 -- Shot / zone rules (Match/ShotRules/*.toml, type VRFW.Match.ShotRule, schema 1); native side: Features/MatchRules/Code/shot_rules.toml.
 
 local D = VRFW.declarations
@@ -351,17 +352,10 @@ local function set_long(on, why)
   info("long shots: every shot move " .. (on and "ON" or "off") .. " (" .. why .. ")")
 end
 
-local REFRESH_SECONDS, REFRESH_FRAMES = 0.1, 10
-local since_refresh, frames_since_refresh = REFRESH_SECONDS, REFRESH_FRAMES
-
-local function refresh_due(ev)
-  local m = ev and ev.match
-  local dt = m and tonumber(m.dt) or 0
-  if dt ~= dt or dt < 0 then dt = 0 end
-  since_refresh, frames_since_refresh = since_refresh + dt, frames_since_refresh + 1
-  if since_refresh < REFRESH_SECONDS and frames_since_refresh < REFRESH_FRAMES then return false end
-  since_refresh, frames_since_refresh = 0, 0
-  return true
+-- Reads the long-shot flags again after one of them may have changed (`why` names the event in the log).
+local function long_check(why)
+  local want, flag = long_wanted()
+  if want ~= long_on then set_long(want, want and ("flag " .. flag .. ", " .. why) or ("flags off, " .. why)) end
 end
 
 -- which zone mods are on: a change (a live-toggle mod switched) picks the zone again at the next match start
@@ -372,25 +366,64 @@ local function zone_mods_on()
 end
 local zone_mods_seen = zone_mods_on()
 
-if #ZONE_DECLS > 0 or #LONG_FLAGS > 0 then
-  VRFW.on("frame:tick", function(ev)
-    if not refresh_due(ev) then return nil end
-    if ZONE then refresh(ev) end
-    if #LONG_FLAGS > 0 then
-      local want, flag = long_wanted()
-      if want ~= long_on then set_long(want, want and ("flag " .. flag) or "flags off") end
+-- the extra metres' state key prefixes the zone declarations name (state keys other scripts may change at any time)
+local function extra_prefixes()
+  local out, seen = {}, {}
+  for _, d in ipairs(ZONE_DECLS) do
+    local x = d.v.extra_state
+    if type(x) == "string" and x ~= "" and not seen[x] then
+      seen[x] = true
+      out[#out + 1] = x
     end
+  end
+  return out
+end
+
+-- whether the extra metres changed since the box table was last built (no table yet counts as a change)
+local function extras_changed()
+  if not ZONE or not ZONE.extra then return false end
+  if last_sig == nil then return true end
+  local ex = extras()
+  return ex[0] ~= last_sig[13] or ex[1] ~= last_sig[14]
+end
+
+-- The pitch, the attack signs, the zone line and the game objects change only with the soccer state (a match start, a
+-- kick-off, a half, a goal): the zone is built again at every state change, not on a timer.
+if #ZONE_DECLS > 0 then
+  VRFW.on("match:state_enter", function(ev)
+    if ZONE then refresh(ev) end
     return nil
   end)
+end
+
+-- The extra metres change only through VRFW.state.set: the zone is built again on their state:changed event, when the
+-- running zone's extras differ from the box table's.
+for _, prefix in ipairs(extra_prefixes()) do
+  for t = 0, 1 do
+    VRFW.on("state:changed:" .. prefix .. "." .. t, function()
+      if ZONE and extras_changed() then refresh({ match = VRFW.match() }) end
+      return nil
+    end)
+  end
+end
+
+-- A long-shot flag changed, however it was written (a script, a rule effect, a timed event: flag:changed fires for
+-- every write that changes it): the flags are read again.
+for _, f in ipairs(LONG_FLAGS) do
+  VRFW.on("flag:changed:" .. f.flag, function()
+    long_check("flag:changed")
+    return nil
+  end)
+end
+
+if #ZONE_DECLS > 0 or #LONG_FLAGS > 0 then
   VRFW.on("match:end", function()
-    since_refresh, frames_since_refresh = REFRESH_SECONDS, REFRESH_FRAMES
     PUBLISHED = {}
     if ZONE then clear() end
     if #LONG_FLAGS > 0 then set_long(false, "match end") end
     return nil
   end)
-  VRFW.on("match:start", function()
-    since_refresh, frames_since_refresh = REFRESH_SECONDS, REFRESH_FRAMES
+  VRFW.on("match:start", function(ev)
     PUBLISHED = {}
     local seen = zone_mods_on()
     if seen ~= zone_mods_seen then
@@ -399,6 +432,8 @@ if #ZONE_DECLS > 0 or #LONG_FLAGS > 0 then
       chain_published = false
       pick_zone()
     end
+    if ZONE then refresh(ev) end
+    if #LONG_FLAGS > 0 then long_check("match start") end
     return nil
   end)
   VRFW.on("game:reset", function()

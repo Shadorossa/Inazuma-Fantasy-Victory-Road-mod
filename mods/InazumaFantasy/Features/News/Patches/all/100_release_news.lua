@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps Step at load to show its notices in any menu)
+-- lua_patch.scope: menus (wraps Step at load to show its notices in any menu)
 
 -- Inazuma Fantasy: its banners of the «Información» screen are kept in step with the mod. The release banner (Features/News/NewsEntries/release.toml) is on while the mod is active; the Song of Remembrance banner (Features/News/NewsEntries/song_of_remembrance.toml) is on from its UTC start date (options.toml [config.update_news]).
 InazumaFantasy = type(InazumaFantasy) == "table" and InazumaFantasy or {}
@@ -9,7 +9,7 @@ if InazumaFantasy.release_news == nil then
 
   -- True once the UTC day has reached the configured start date (false when the date is missing or the day unknown).
   local function song_started()
-    local year, month, day = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "InazumaFantasy", "update_news.song_of_remembrance_start")
+    local year, month, day = VRFW.host.config_or_warn("InazumaFantasy", "update_news.song_of_remembrance_start", "number")
     local _, _, today = VRFW.daily.period("day")
     if type(year) ~= "number" or type(month) ~= "number" or type(day) ~= "number" or type(today) ~= "string" then
       return false

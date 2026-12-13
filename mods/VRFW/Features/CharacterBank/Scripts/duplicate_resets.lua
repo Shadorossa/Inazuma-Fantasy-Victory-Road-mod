@@ -1,3 +1,4 @@
+-- vrfw: order = 180
 -- Duplicate resets: a copy of the locked retail save keeps at most `keep` of the items mods declare.
 
 local D = VRFW.declarations

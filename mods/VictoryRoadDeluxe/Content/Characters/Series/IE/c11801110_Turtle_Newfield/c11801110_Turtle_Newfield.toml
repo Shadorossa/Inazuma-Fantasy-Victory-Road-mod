@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Turtle_Newfield"
+tags = ["wall", "brain"]
+
+[edit.model]
+colours = { hair = "#705127", face = "#E6A464", iris = "", skin = "#E6A464" }
+
+[edit.param]
+stats = { kick = 185, control = 257, technique = 239, pressure = 185, physical = 178, intelligence = 217, agility = 184, freedom = 141 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Water_Veil" = 13,
+  "VR.Technique.Dash_Storm" = 30,
+  "VR.Technique.Double_Cyclone" = 30,
+  "VR.Technique.Wind_Gods_Dance" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Turtle's Patience",
+  es = "Paciencia de tortuga",
+  fr = "Patience de tortue",
+  de = "Schildkrötengeduld",
+  it = "Pazienza di tartaruga",
+  pt = "Paciência de tartaruga",
+  ja = "亀の忍耐",
+  zh_hans = "乌龟的耐心",
+  zh_hant = "烏龜的耐心",
+}
+effects = { tension_cost = "-2%", to = "team" }

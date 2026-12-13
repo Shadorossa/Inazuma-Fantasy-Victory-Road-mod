@@ -60,38 +60,11 @@ end
 
 local trim = VRFW.strings.trim
 
--- Text `s` with each `[kanji/kana]` replaced by its kana.
-function M.furigana_reading(s)
-  return (s:gsub("%[[^/%]]*/([^%]]*)%]", "%1"))
-end
-
-function M.strip_furigana(s)
-  local out, rest = {}, s
-  while true do
-    local i = rest:find("[", 1, true)
-    if not i then
-      break
-    end
-    out[#out + 1] = rest:sub(1, i - 1)
-    local tail = rest:sub(i + 1)
-    local sl, en = tail:find("/", 1, true), tail:find("]", 1, true)
-    if sl and en and sl < en then
-      out[#out + 1] = tail:sub(1, sl - 1)
-      rest = tail:sub(en + 1)
-    else
-      out[#out + 1] = "["
-      rest = tail
-    end
-  end
-  out[#out + 1] = rest
-  return trim(table.concat(out))
-end
-
 function M.team_names(doc)
   local out, n = {}, 0
   for _, t in ipairs(type(doc) == "table" and type(doc.team) == "table" and doc.team or {}) do
     if type(t) == "table" and type(t.ja) == "string" and type(t.name) == "string" and trim(t.name) ~= "" then
-      out[M.strip_furigana(t.ja)] = trim(t.name)
+      out[VRFW.names.without_furigana(t.ja)] = trim(t.name)
       n = n + 1
     end
   end

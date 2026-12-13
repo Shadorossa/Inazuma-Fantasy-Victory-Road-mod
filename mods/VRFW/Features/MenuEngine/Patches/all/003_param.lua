@@ -137,24 +137,27 @@ if VRFW.param == nil then
     return (hi % 65536) * 65536 + lo % 65536
   end
 
-  --- VRFW.param.screen_gates(scene_key, arm, log): the two menu entry gates of a screen (title row `gate =
+  --- VRFW.param.screen_gates(scene_key, arm, log): the three menu entry gates of a screen (title row `gate =
   --- "<namespace>.gate"` with `action = { open_menu = ... }`, `"<namespace>.scene_gate"` with `action = { root_menu = ...
-  --- }`). Each calls arm(key) with the entry's key (`<mod>.<id>`), sets parameter scene_key to 1 only for the scene gate
-  --- (the screen is the root of its own menu scene and Back goes to the title), logs the arming and answers true.
-  --- Safe at load.
+  --- }`, `"<namespace>.top_gate"` with `action = { top_menu = ... }`). Each calls arm(key) with the entry's key
+  --- (`<mod>.<id>`), sets parameter scene_key to 1 for the scene gate (the screen is the root of its own menu scene and
+  --- Back goes to the title) or 2 for the top gate (the screen is the title's top menu: Back closes it and the title opens
+  --- its main menu again, no reset), logs the arming and answers true. Safe at load.
   function P.screen_gates(scene_key, arm, log)
-    local function gate_of(scene)
+    local HOW = { child = { log = "as a child screen" }, scene = { value = 1, log = "as its own scene" },
+      top = { value = 2, log = "as the title's top menu" } }
+    local function gate_of(how)
       return function(key)
         arm(key)
         P.clear(scene_key)
-        if scene then
-          P.set(scene_key, 1)
+        if how.value ~= nil then
+          P.set(scene_key, how.value)
         end
-        log("gate", tostring(key), "armed", scene and "as its own scene" or "as a child screen")
+        log("gate", tostring(key), "armed", how.log)
         return true
       end
     end
-    return gate_of(false), gate_of(true)
+    return gate_of(HOW.child), gate_of(HOW.scene), gate_of(HOW.top)
   end
 
   --- The menu parameter store (values shared between menus by key): get, set, has, take. Safe at load.

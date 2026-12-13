@@ -1,4 +1,4 @@
--- lua_patch.scope: every (the header's main icon is shown or hidden by retail and mod scripts of any menu that hosts the header)
+-- lua_patch.scope: menus (the header's main icon is shown or hidden by retail and mod scripts of any menu that hosts the header)
 
 -- BasicQOL header title place: the header's title texts start right of the main icon while it shows, at the layout's
 -- own x while it is hidden ([config.header_title], docs/mods/basicqol.md «Compact header»). One rule for every header:
@@ -18,17 +18,11 @@ if BasicQOL.header_title == nil then
   }
   BasicQOL.header_title = HT
 
-  --- Internal: the two title x values (layout units) of [config.header_title], or nil when they are missing.
+  --- Internal: the two title x values (layout units) of [config.header_title] (an error names a missing one).
   function HT.places()
     if HT.place == nil then
-      local icon = VRFW.host.command(C.VRFW_CONFIG_GET, "BasicQOL", "header_title.icon_x")
-      local plain = VRFW.host.command(C.VRFW_CONFIG_GET, "BasicQOL", "header_title.plain_x")
-      if type(icon) ~= "number" or type(plain) ~= "number" then
-        VRFW.host.command(C.VRFW_LOG, HT.OWNER, "[config.header_title] icon_x / plain_x missing: titles stay put")
-        HT.place = false
-      else
-        HT.place = { icon = icon, plain = plain }
-      end
+      HT.place = { icon = VRFW.host.config("BasicQOL", "header_title.icon_x", "number"),
+        plain = VRFW.host.config("BasicQOL", "header_title.plain_x", "number") }
     end
     return HT.place or nil
   end

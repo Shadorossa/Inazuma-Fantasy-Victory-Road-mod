@@ -151,8 +151,8 @@ if BasicQOL.template_source == nil then
   if VRFW.team_templates ~= nil then
     register_templates(VRFW.team_templates)
   end
-  if VRFW.team_loadout ~= nil then
-    register_loadouts(VRFW.team_loadout)
+  if VRFW.team_loadout_setup ~= nil then
+    register_loadouts(VRFW.team_loadout_setup)
   else
     VRFW.team_loadout_queue = VRFW.team_loadout_queue or {}
     table.insert(VRFW.team_loadout_queue, register_loadouts)

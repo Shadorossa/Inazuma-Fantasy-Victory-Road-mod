@@ -1,5 +1,4 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Demon Penguin: a solo fire shot built on Penguin Reckoning (whs03250) with its own event ev60_90022 (Content/Techniques/Hissatsu/IEOrion/whs90022_Demon_Penguin/Event/ev60_90022, effect
 # object Content/Techniques/Hissatsu/IEOrion/whs90022_Demon_Penguin/Models/ev60900220, penguins Content/Techniques/Hissatsu/IEOrion/whs90022_Demon_Penguin/Models/ev60_90022 and ev60_91022 with their rows in Content/Characters/move_models.toml, body
 # aura Effects/own_moves.toml) and its banner in Telops/. Its own ball aura: colour row 12
@@ -7,29 +6,41 @@ schema = 3
 # Built assets: `_frozen_assets.tsv` beside the files (family `release_assets`).
 
 [[add]]
-id = "demon_penguin"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-key = "whs90022"
-base = "whs03250"
-event = "ev60_90022"
+id = "Demon_Penguin"
+series = "VR.Series.IEAres"
+base = "VR.Technique.Penguin_Reckoning"
+family = "VictoryRoadDeluxe.Family.Penguin"
+growth_type = "plus_y"
 element = "fire"
 users = 1
 cells = { colorIdx = 12 }
-name.es = "Pingüino demoniaco"
-name.en = "Demon Penguin"
-name.fr = "Pingouin démoniaque"
-name.de = "Dämonenpinguin"
-name.it = "Pinguino demoniaco"
-name.pt = "Pinguim demoníaco"
-name.ja = "デーモンペンギン"
-name.zh_hans = "恶魔企鹅"
-name.zh_hant = "惡魔企鵝"
-description.es = "Un disparo en solitario con los pingüinos de la oscuridad."
-description.en = "A solo shot with the\npenguins of darkness."
-description.fr = "Un tir en solo avec les\npingouins des ténèbres."
-description.de = "Ein Soloschuss mit den\nPinguinen der Dunkelheit."
-description.it = "Un tiro in solitaria con i\npinguini dell'oscurità."
-description.pt = "Um chute solo com os\npinguins da escuridão."
-description.ja = "闇のペンギンを従えた\nひとりでのシュート！"
-description.zh_hans = "率领黑暗企鹅的\n单人射门。"
-description.zh_hant = "率領黑暗企鵝的\n單人射門。"
+name = {
+  en = "Demon Penguin",
+  es = "Pingüino demoniaco",
+  fr = "Pingouin démoniaque",
+  de = "Dämonenpinguin",
+  it = "Pinguino demoniaco",
+  pt = "Pinguim demoníaco",
+  ja = "デーモンペンギン",
+  zh_hans = "恶魔企鹅",
+  zh_hant = "惡魔企鵝",
+}
+description = {
+  en = "A solo shot with the\npenguins of darkness.",
+  es = "Un disparo en solitario con los pingüinos de la oscuridad.",
+  fr = "Un tir en solo avec les\npingouins des ténèbres.",
+  de = "Ein Soloschuss mit den\nPinguinen der Dunkelheit.",
+  it = "Un tiro in solitaria con i\npinguini dell'oscurità.",
+  pt = "Um chute solo com os\npinguins da escuridão.",
+  ja = "闇のペンギンを従えた\nひとりでのシュート！",
+  zh_hans = "率领黑暗企鹅的\n单人射门。",
+  zh_hant = "率領黑暗企鵝的\n單人射門。",
+}
+
+# The aura statuses the events of Inazuma Fantasy's own moves attach: each a recoloured copy of a game aura (colour
+# and glow keys: [time, r, g, b, a]).
+[[add.aura]]
+based_on = "VR.Aura.Body_Penguin_Reckoning"
+id = "body_aura_demoniaco_90022"
+events = []
+color = [[0.0, 0.7, 0.0105, 0.0056, 0.0]]

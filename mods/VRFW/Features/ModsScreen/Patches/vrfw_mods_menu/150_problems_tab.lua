@@ -366,7 +366,7 @@ end
 function CE.draw_problems()
   local d = Read()
   local rows = Rows()
-  CE.round_box("Q0", "navy", "disc_navy", G.BOX_X, G.BOX_Y, PR.SB_X + 18 - G.BOX_X, G.BOX_BOTTOM - G.BOX_Y, G.BOX_R)
+  CE.round_box("Q0", "navy", G.BOX_X, G.BOX_Y, PR.SB_X + 18 - G.BOX_X, G.BOX_BOTTOM - G.BOX_Y, G.BOX_R)
   if #rows == 0 then
     DrawEmpty(d)
     return

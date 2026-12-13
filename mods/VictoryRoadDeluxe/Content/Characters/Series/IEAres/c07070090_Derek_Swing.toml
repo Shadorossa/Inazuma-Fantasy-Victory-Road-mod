@@ -1,85 +1,36 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "c07070090"  # Derek Swing
-birthday = { month = 8, day = 12 }
-
-[edit.moves]
-who00010 = 13  # Clone Faker
-whd00020 = 20  # Killer Slide
-whs00080 = 38  # Death Zone
-whs00560 = 38  # Revolution V
-
-[[edit.cards]]
-id = "c07070090"  # MF/FW · wind
-rank = 3
-growth = "normal"
-stats = { kick = 115, control = 286, technique = 325, pressure = 200, physical = 180, intelligence = 279, agility = 180, freedom = 18 }
-cells = { rogue_rarity = 2 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c07070090"
+id = "VR.Character.Derek_Swing@Ares"
 tags = ["brain", "acrobat"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.base]
+birthday = { month = 8, day = 12 }
 
-# Derek Swing: Team Breath
-[[edit.embed.add]]
-id = "c07070090_team_breath"
-blocks = ["gx_ares_staminarecovery_team_5", "gx_ares_card_c07070090"]
-icon = "VictoryRoadDeluxe.passive_stamina_team"
-caps = ["own_total", "own_open"]
+[edit.model]
+colours = { hair = "#6F6242", face = "#F4CFA2", iris = "#D98B3E", skin = "#F4CFA2" }
 
-[[edit.embed.VRFW.Character]]
-character = "c07070090"
-passive = "c07070090_team_breath"
+[edit.param]
+stats = { kick = 115, control = 286, technique = 325, pressure = 200, physical = 180, intelligence = 279, agility = 180, freedom = 18 }
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
+[edit.skills]
+techniques = {
+  "VR.Technique.Clone_Faker" = 13,
+  "VR.Technique.Killer_Slide" = 20,
+  "VR.Technique.Death_Zone" = 38,
+  "VR.Technique.Revolution_V" = 38,
+}
 
-[[edit.embed.VRFW.GamePassive]]
-id = "gx_ares_card_c07070090"
-passive = "signature_c07070090"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c07070090"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Team Breath[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
-description.es = "[CPASSIVE01]Aliento de equipo[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
-description.fr = "[CPASSIVE01]Souffle d'équipe[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
-description.de = "[CPASSIVE01]Teamatem[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
-description.it = "[CPASSIVE01]Respiro di squadra[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
-description.pt = "[CPASSIVE01]Fôlego de time[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para todo o time"
-description.ja = "[CPASSIVE01]チームの息吹[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
-description.zh_hans = "[CPASSIVE01]团队之息[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
-description.zh_hant = "[CPASSIVE01]團隊之息[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c07070090"
-hair = "#6F6242"
-face = "#F4CFA2"
-iris = "#D98B3E"
-skin = "#F4CFA2"
+[edit.passive]
+name = {
+  en = "Team Breath",
+  es = "Aliento de equipo",
+  fr = "Souffle d'équipe",
+  de = "Teamatem",
+  it = "Respiro di squadra",
+  pt = "Fôlego de time",
+  ja = "チームの息吹",
+  zh_hans = "团队之息",
+  zh_hant = "團隊之息",
+}
+effects = { stamina = "+5%", to = "team" }

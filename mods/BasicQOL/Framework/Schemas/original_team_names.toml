@@ -1,12 +1,15 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of BasicQOL.original_team_names (content\original_names).
-schema = 1
 
 [[add]]
-label = "Original team names"
-label_es = "Nombres originales de equipos"
-doc = "The original (Japanese) and display name of a team."
-doc_es = "El nombre original (japonés) y el nombre mostrado de un equipo."
+label = {
+  en = "Original team names",
+  es = "Nombres originales de equipos",
+}
+doc = {
+  en = "The original (Japanese) and display name of a team.",
+  es = "El nombre original (japonés) y el nombre mostrado de un equipo.",
+}
 id = "BasicQOL.OriginalTeamNames"
 version = 1
 
@@ -17,4 +20,3 @@ ja = { type = "string", required = true }
 [add.entry.Team.id]
 type = "string"
 required = true
-v1_key = "name"

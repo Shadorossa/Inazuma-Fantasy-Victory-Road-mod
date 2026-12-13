@@ -1,7 +1,6 @@
 # VRFW › game profiles › the format of a profile folder (docs/framework/game-build.md).
-# Every file starts with `type = "VRFW.GameProfile"` and `schema = 1`. Every entry is keyed by NAME (`System.Thing[.Part]`).
+# Every file starts with `type = "VRFW.GameProfile"`. Every entry is keyed by NAME (`System.Thing[.Part]`).
 type = "VRFW.GameProfile"
-schema = 1
 
 [file."build.toml"]
 keys = { label = "build name", sha1 = "SHA-1 of nie.exe (lower-case hex)", file_size = "size of nie.exe in bytes", time_date_stamp = "PE TimeDateStamp", size_of_image = "PE SizeOfImage", fit_signatures_percent = "percent of the function / site patterns a running image must hold at their recorded RVA to start", steam_build = "Steam build id (optional)", status = "supported", store_family = "SHA-1 keying the per-build save sidecars (default: sha1)", cpk_scheme = "aes | xor_crc32", lua = "the Lua build", note = "free text" }
@@ -44,7 +43,7 @@ keys = { name = "<stem>.<function>[.<What>] ([[command]]: CMND_*)", stem = "the 
 
 [file."addresses.toml"]
 entry = "[code], [global], [copies]"
-keys = { type = "VRFW.Addresses", schema = "1 (the format version)", build = "v7.2.1", code = "name = match RVA of a code signature", global = "name = RVA of a global variable", copies = "name = [the match RVA of every identical copy]" }
+keys = { type = "VRFW.Addresses", build = "v7.2.1", code = "name = match RVA of a code signature", global = "name = RVA of a global variable", copies = "name = [the match RVA of every identical copy]" }
 
 [file."assets.toml"]
 entry = "[[asset]]"

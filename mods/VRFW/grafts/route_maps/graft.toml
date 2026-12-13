@@ -26,30 +26,18 @@ stem = "vs_route_town_menu"
   [[files.ops]]
   type = "insert_before"
   point = "vs_route_town_menu.OnInit.RouteNodes"
-  text = '''
-  VRFW.route_maps.sync() -- VRFW route_maps
-'''
   crc = "none"
 
   # the map layer on a mod's map: its own tiles (the retail branch below sets the main map's)
   [[files.ops]]
   type = "insert_before"
   point = "vs_route_town_menu.OnSetupLayer.RouteNodes"
-  text = '''
-  elseif a1 == 283637042 --[[vsroute00_01_01_route_map]] and VRFW.route_maps.active() ~= nil then -- VRFW route_maps
-    VRFW.route_maps.setup_tiles(a1, a2)
-'''
   crc = "none"
 
   # the board has the character's piece once the map layer opens: the map's tiles again (OnSetupLayer may run before)
   [[files.ops]]
   type = "insert_after"
   point = "vs_route_town_menu.SetupTownMap.RouteNodes"
-  text = '''
-  if a1 == 283637042 --[[vsroute00_01_01_route_map]] then -- VRFW route_maps
-    VRFW.route_maps.setup_tiles(a1, a2)
-  end
-'''
   crc = "none"
 
   # a chain's route node that is a route map's entry: selecting it is the map change to the map's arrival (the retail
@@ -58,21 +46,4 @@ stem = "vs_route_town_menu"
   [[files.ops]]
   type = "insert_before"
   point = "vs_route_town_menu.OpenCommandSelect.RouteMaps"
-  text = '''
-  local vrfw_rm_to, vrfw_rm_from_type, vrfw_rm_to_type = VRFW.route_maps.portal(a1) -- VRFW route_maps
-  if vrfw_rm_to ~= nil then
-    DisableMapControl()
-    local vrfw_rm_from = n14
-    n14 = vrfw_rm_to
-    funcLuaCommand(3363400568, 2864399934)
-    funcLuaCommand(3860611758, 2864399934, 0, vrfw_rm_to_type, 1)
-    funcLuaCommand(3363400568, 3043789489)
-    funcLuaCommand(3860611758, 3043789489, 0, vrfw_rm_from_type, 1)
-    StartWarpPiece(vrfw_rm_from, false)
-    WaitFrame(GetWarpFadeOutDelayTime())
-    StartMapChange(false)
-    n11 = vrfw_rm_to
-    return
-  end
-'''
   crc = "none"

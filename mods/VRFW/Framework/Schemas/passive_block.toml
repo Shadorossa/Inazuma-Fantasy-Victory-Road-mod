@@ -1,6 +1,5 @@
 type = "VRFW.Framework.DeclSchema"
 # VRFW › the block types of the passive engine (type VRFW.Passive.Block, schema 1).
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
@@ -29,7 +28,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Stack]
 provides = "block"
@@ -47,7 +45,6 @@ effect_text = { type = "string", default = "", doc = "a levels passive: the text
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Reset]
 provides = "block"
@@ -66,7 +63,6 @@ label = { type = "string", default = "", doc = "a levels passive: the text key \
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 # ------------------------------------------------------------------------------------------------ conditions
 
@@ -83,7 +79,6 @@ same_as_carrier = { type = "bool", default = false, doc = "the move's element is
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.CarrierElement]
 provides = "block"
@@ -97,7 +92,6 @@ elements = { type = "strings", required = true, values = ["wind", "forest", "fir
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Move]
 provides = "block"
@@ -111,7 +105,6 @@ moves = { type = "strings", required = true, ref = "move", doc = "moves: an inte
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.MoveKind]
 provides = "block"
@@ -125,21 +118,19 @@ kinds = { type = "strings", required = true, values = ["shoot", "long_shoot", "c
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.MoveFamily]
 provides = "block"
 role = "condition"
 text = "block_move_family"
 needs = "move"
-doc = "the move used belongs to one of these technique families ([[VRFW.TechniqueFamily]], the moves' `families`)"
+doc = "the move used belongs to one of these technique families (`<Mod>.Family.<Name>` of a VRFW.Hissatsu.Family file; a move is in one by its `family`)"
 families = { type = "strings", required = true, ref = "technique_family", doc = "family ids <mod>.<Name> (MyMod.Dragon)" }
 
 [add.entry.MoveFamily.id]
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Wears]
 provides = "block"
@@ -154,7 +145,6 @@ items = { type = "strings", required = true, ref = "item", doc = "items: an inte
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.WearsSet]
 provides = "block"
@@ -162,15 +152,14 @@ role = "condition"
 text = "block_wears_set"
 needs = "actor"
 carrier = "equipment"
-doc = "the carrier wears at least `pieces` pieces of an equipment set ([[VRFW.EquipmentSet]]: one piece per equip slot)"
-set = { type = "string", required = true, ref = "equipment_set", doc = "the set: <mod>.<Name>" }
+doc = "the carrier wears at least `pieces` pieces of an equipment set (VRFW.EquipmentSet: one piece per equip slot)"
+set = { type = "string", required = true, ref = "equipment_set", doc = "the set: <mod>.<id>" }
 pieces = { type = "int", default = 2, min = 1, max = 4, doc = "the least pieces worn" }
 
 [add.entry.WearsSet.id]
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Outcome]
 provides = "block"
@@ -183,7 +172,6 @@ result = { type = "string", required = true, values = ["succeeds", "fails"], wor
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.CarriesPassive]
 provides = "block"
@@ -197,7 +185,6 @@ passives = { type = "strings", required = true, ref = "passive", doc = "passive 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Side]
 provides = "block"
@@ -211,7 +198,6 @@ side = { type = "string", required = true, values = ["user", "rival"], words = "
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.HasBall]
 provides = "block"
@@ -225,7 +211,6 @@ holds = { type = "bool", default = true, doc = "true: he holds the ball; false: 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Score]
 provides = "block"
@@ -238,7 +223,6 @@ states = { type = "strings", required = true, values = ["leading", "level", "tra
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Half]
 provides = "block"
@@ -251,7 +235,6 @@ halves = { type = "ints", required = true, min = 1, max = 5, doc = "any of these
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Entered]
 provides = "block"
@@ -264,7 +247,6 @@ halves = { type = "ints", required = true, min = 1, max = 5, doc = "any of these
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Clock]
 provides = "block"
@@ -282,7 +264,6 @@ added_time = { type = "bool", default = false, doc = "only in the added time (th
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Chance]
 provides = "block"
@@ -295,7 +276,6 @@ percent = { type = "int", required = true, min = 1, max = 100, doc = "the chance
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Zone]
 provides = "block"
@@ -312,7 +292,6 @@ area = { type = "string", default = "", values = ["own_penalty_box", "own_goal_a
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.SpiritsOut]
 provides = "block"
@@ -322,7 +301,7 @@ text = "block_spirits_out"
 needs = "actor"
 doc = "counts the players with one of these spirits out (summoned without armour: a [[VRFW.Spirit]] aura); the passive's effects × that count, off at 0"
 auras = { type = "strings", default = [], ref = "aura", doc = "these auras (internal key wko00010 or a mod aura <mod>.<name>)" }
-family = { type = "string", default = "", ref = "spirit_family", doc = "or every aura of this family ([[VRFW.SpiritFamily]], <name> or <mod>.<name>)" }
+tag = { type = "string", default = "", ref = "passive_tag", doc = "or every spirit with this tag (`tags` of its VRFW.Keshin or totem file)" }
 who = { type = "string", default = "teammates", values = ["teammates", "team", "opponents"], words = "target", doc = "whose spirits count, seen from the carrier" }
 max = { type = "int", default = 3, min = 1, max = 10, doc = "the count stops here" }
 
@@ -330,7 +309,6 @@ max = { type = "int", default = 3, min = 1, max = 10, doc = "the count stops her
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Near]
 provides = "block"
@@ -345,7 +323,6 @@ metres = { type = "number", required = true, min = 1, max = 60, doc = "the dista
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.TargetZone]
 provides = "block"
@@ -363,7 +340,6 @@ area = { type = "string", default = "", values = ["own_penalty_box", "own_goal_a
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 # ------------------------------------------------------------------------------------------------ traits (who)
 
@@ -378,7 +354,7 @@ elements = { type = "strings", default = [], values = ["wind", "forest", "fire",
 positions = { type = "strings", default = [], values = ["gk", "fw", "mf", "df"], words = "position", doc = "any of these positions (the card's main position)" }
 gender = { type = "string", default = "", values = ["male", "female"], words = "gender", doc = "the character's gender (empty = any)" }
 adult = { type = "string", default = "", values = ["yes", "no"], words = "yes_no", doc = "the character is an adult (yes: his chara_base age_group is one of [age_groups] adult) or not (no); empty = not asked" }
-series = { type = "strings", default = [], ref = "series", doc = "any of these source series: names of the series registry (the chara_base in_<name> columns) or aliases of [defaults.series_names]" }
+series = { type = "strings", default = [], ref = "series", doc = "any of these source series: series by name (VR.Series.IEGO2, <Mod>.Series.<Section>)" }
 team_groups = { type = "strings", default = [], ref = "synergy_pool", doc = "the character is in one of these team groups: [[VRFW.SynergyPool]] keys <mod>.<name> (their teams / series / gender / characters)" }
 families = { type = "strings", default = [], ref = "technique_family", doc = "he carries a move of one of these technique families in his move slots" }
 moves = { type = "strings", default = [], ref = "move", doc = "he carries one of these moves in his move slots (internal key or <mod>.<name>)" }
@@ -393,7 +369,6 @@ same_element_as_holder = { type = "bool", default = false, doc = "his element is
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Present]
 provides = "block"
@@ -411,7 +386,6 @@ metres = { type = "number", default = 0, min = 0, max = 60, doc = "only players 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Count]
 provides = "block"
@@ -431,7 +405,6 @@ distinct = { type = "string", default = "", values = ["element"], doc = "count e
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.By]
 provides = "block"
@@ -445,7 +418,6 @@ trait = { type = "string", required = true, ref = "block", doc = "the Trait bloc
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Holder]
 provides = "block"
@@ -461,7 +433,6 @@ others = { type = "bool", default = false, doc = "the carrier himself does not c
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Absent]
 provides = "block"
@@ -478,7 +449,6 @@ metres = { type = "number", default = 0, min = 0, max = 60, doc = "only players 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.SetPiece]
 provides = "block"
@@ -492,7 +462,6 @@ kinds = { type = "strings", default = ["free_kick", "corner", "penalty"], values
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Carrier]
 provides = "block"
@@ -509,7 +478,6 @@ trait = { type = "string", required = true, ref = "block", doc = "the Trait bloc
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.PlayerLevel]
 provides = "block"
@@ -527,7 +495,6 @@ to = { type = "int", default = 999, min = 1, max = 999, doc = "at most this leve
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.AuraActive]
 provides = "block"
@@ -546,7 +513,6 @@ min = { type = "int", default = 1, min = 1, max = 11, doc = "at least this many 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Resource]
 provides = "block"
@@ -565,39 +531,22 @@ to_percent = { type = "int", default = 100, min = 0, max = 100, doc = "at most t
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
-[add.entry.ArchetypeRank]
+[add.entry.Archetype]
 provides = "block"
 role = "condition"
-text = "block_archetype_rank"
+text = "block_archetype"
 needs = "actor"
-doc = "a team's declared archetype ([[VRFW.Archetype]], archetype.md) and its rank, seen from the carrier: the archetype's rank effects as passive rows (read with the rank state VRFW.archetype.rank<side>; summed effects follow each rank change)"
-archetype = { type = "string", required = true, doc = "the archetype key <mod>.<name>" }
-min = { type = "int", default = 1, min = 0, max = 63, doc = "at least this rank" }
+doc = "a team's archetype, seen from the carrier: one of the game's six (`VR.Archetype.Rough_Play`) or a declared one ([[VRFW.Archetype]], archetype.md); read with the states VRFW.archetype.team<side> and VRFW.archetype.rank<side>, so a summed effect follows each change"
+archetype = { type = "string", required = true, doc = "the archetype: `VR.Archetype.<Name>` or `<Mod>.Archetype.<Name>`" }
+min = { type = "int", default = 0, min = 0, max = 63, doc = "at least this rank of a declared archetype" }
 max = { type = "int", default = 0, min = 0, max = 63, doc = "at most this rank (0 = no upper bound)" }
 side = { type = "string", default = "team", values = ["team", "opponents"], words = "side_of", doc = "whose archetype: the carrier's team or the other" }
 
-[add.entry.ArchetypeRank.id]
+[add.entry.Archetype.id]
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
-
-[add.entry.Build]
-provides = "block"
-role = "condition"
-text = "block_build"
-needs = "actor"
-doc = "a team's build by its number, seen from the carrier: the game's own builds (0-5) and the declared archetypes alike (read with the build state VRFW.archetype.team<side>, archetype.md)"
-build = { type = "int", required = true, min = 0, max = 63, doc = "the build number (the game's: 0 Critical, 1 Counter, 2 Bond, 3 Tension, 4 Rough Play, 5 Justice; a declared archetype's `number`)" }
-side = { type = "string", default = "team", values = ["team", "opponents"], words = "side_of", doc = "whose build: the carrier's team or the other" }
-
-[add.entry.Build.id]
-type = "name"
-required = true
-doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.ResourceSteps]
 provides = "block"
@@ -614,7 +563,6 @@ max = { type = "int", default = 100, min = 1, max = 100000, doc = "the count sto
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.TensionLevel]
 provides = "block"
@@ -636,7 +584,6 @@ versus = { type = "string", default = "", values = ["ahead", "level", "behind"],
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.ScoreMargin]
 provides = "block"
@@ -659,7 +606,6 @@ total_to = { type = "int", default = 99, min = 0, max = 99, doc = "goals of both
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Headcount]
 provides = "block"
@@ -679,7 +625,6 @@ versus = { type = "string", default = "", values = ["fewer", "same", "more"], wo
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Mode]
 provides = "block"
@@ -696,7 +641,6 @@ tags = { type = "strings", default = [], doc = "the running match has one of the
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Flag]
 provides = "block"
@@ -713,7 +657,6 @@ not_set = { type = "strings", default = [], doc = "none of these flags is set" }
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.MomentumPhase]
 provides = "block"
@@ -728,7 +671,6 @@ side = { type = "string", default = "team", values = ["team", "opponents"], word
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.MoveTraits]
 provides = "block"
@@ -747,7 +689,6 @@ foul = { type = "string", default = "", values = ["yes", "no"], words = "yes_no"
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.MoveTension]
 provides = "block"
@@ -762,7 +703,6 @@ to = { type = "int", default = 255, min = 0, max = 255, doc = "at most this tens
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Rival]
 provides = "block"
@@ -783,7 +723,6 @@ area = { type = "string", default = "", values = ["own_penalty_box", "own_goal_a
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Critical]
 provides = "block"
@@ -800,7 +739,6 @@ who = { type = "string", default = "actor", values = ["actor", "rival"], doc = "
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.EventCount]
 provides = "block"
@@ -825,7 +763,6 @@ per_half = { type = "bool", default = false, doc = "the count goes back to 0 at 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Limit]
 provides = "block"
@@ -843,7 +780,6 @@ per_half = { type = "int", default = 0, min = 0, max = 999, doc = "at most this 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.AnyOf]
 provides = "block"
@@ -859,7 +795,6 @@ conditions = { type = "strings", required = true, ref = "block", doc = "the cond
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.NoneOf]
 provides = "block"
@@ -875,7 +810,6 @@ conditions = { type = "strings", required = true, ref = "block", doc = "the cond
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 # ------------------------------------------------------------------------------------------------ effects
 
@@ -901,7 +835,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.DuelPower]
 provides = "block"
@@ -925,7 +858,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Stat]
 provides = "block"
@@ -950,7 +882,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.TensionCost]
 provides = "block"
@@ -974,7 +905,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.MoveSpeed]
 provides = "block"
@@ -997,7 +927,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.RecastTime]
 provides = "block"
@@ -1021,7 +950,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.CriticalChance]
 provides = "block"
@@ -1045,7 +973,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.KizunaGain]
 provides = "block"
@@ -1068,7 +995,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.CriticalRate]
 provides = "block"
@@ -1092,7 +1018,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.CatchRate]
 provides = "block"
@@ -1115,7 +1040,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.CriticalPower]
 provides = "block"
@@ -1139,7 +1063,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.CriticalMissPower]
 provides = "block"
@@ -1163,7 +1086,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.ShotThroughPower]
 provides = "block"
@@ -1186,7 +1108,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.DownTime]
 provides = "block"
@@ -1210,7 +1131,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.TensionGain]
 provides = "block"
@@ -1234,7 +1154,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.GeoglyphEffect]
 provides = "block"
@@ -1254,7 +1173,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.TacticRecharge]
 provides = "block"
@@ -1275,7 +1193,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 # the match result: what a finished match gives the user's team
 
@@ -1300,7 +1217,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.MatchDropRate]
 provides = "block"
@@ -1319,7 +1235,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.StaminaRecovery]
 provides = "block"
@@ -1340,7 +1255,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.ResourceSpend]
 provides = "block"
@@ -1362,7 +1276,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.ResourceMax]
 provides = "block"
@@ -1384,7 +1297,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Tension]
 provides = "block"
@@ -1403,7 +1315,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.TensionMax]
 provides = "block"
@@ -1422,7 +1333,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.TensionMaxPercent]
 provides = "block"
@@ -1442,7 +1352,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.Refuse]
 provides = "block"
@@ -1458,7 +1367,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.KeeperShotPower]
 provides = "block"
@@ -1481,7 +1389,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.PoolCost]
 provides = "block"
@@ -1502,7 +1409,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.PoolRestore]
 provides = "block"
@@ -1521,7 +1427,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.SummonTime]
 provides = "block"
@@ -1538,7 +1443,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.PlayerFlag]
 provides = "block"
@@ -1560,7 +1464,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.AuraDuelDamage]
 provides = "block"
@@ -1581,7 +1484,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.TensionRefund]
 provides = "block"
@@ -1599,7 +1501,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.BallWalls]
 provides = "block"
@@ -1614,23 +1515,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
-
-[add.entry.GamePassive]
-provides = "block"
-role = "effect"
-text = "block_game_passive"
-apply = "own_slot"
-doc = "the game passive in the carrier's own passive slot (board equip slot 9): shown on the board, used by the match like any passive"
-passive = { type = "string", required = true, ref = "passive", doc = "the passive's key (ps10001, a mod passive's key from a content\\techniques\\*.toml [[passive]] row)" }
-unlock = { type = "string", default = "board", values = ["board", "always"], words = "unlock", doc = "board: once the custom passive piece of his board is open; always: from level 1" }
-when = { type = "strings", default = [], ref = "block", doc = "condition blocks that hold for this effect only, beside the passive's own (AND; not listed in the passive's `blocks`): no Count / SpiritsOut / ResourceSteps and no target filter; AnyOf / NoneOf allowed. Read for the carrier at the moment the effect applies" }
-
-[add.entry.GamePassive.id]
-type = "name"
-required = true
-doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 [add.entry.GameEffect]
 provides = "block"
@@ -1652,7 +1536,6 @@ when = { type = "strings", default = [], ref = "block", doc = "condition blocks 
 type = "name"
 required = true
 doc = "the block's name (a-z 0-9 _), unique in its mod"
-v1_key = "name"
 
 # ------------------------------------------------------------------------------------------------ shared data
 
@@ -1758,8 +1641,7 @@ resend_ms = 1000
 
 # The match HUD side of a passive (CMND_VRFW_PASSIVE_SCOPE, read by a mod's passive strip): "player" when its effects reach
 # only its carrier, "team" when one reaches more players (his team, the rival's, both). `targets`: per `target` word of
-# an effect block; a block without a `target` key names its own `scope` above; a GamePassive block takes its game
-# passive's. `game_targets`: per target code of the game's passive definitions (passive_skill_effect_config
+# an effect block; a block without a `target` key names its own `scope` above. `game_targets`: per target code of the game's passive definitions (passive_skill_effect_config
 # TARGET_DATA: 1 the event's player, 2 the carrier, 3 own players on the pitch, 4 own team block, 5 rival players,
 # 6 rival team block, 7 / 8 own / rival list). A passive whose effects name both sides is "team".
 [add.scopes]

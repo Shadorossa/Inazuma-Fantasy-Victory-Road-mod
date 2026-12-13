@@ -100,7 +100,7 @@ BasicQOL.career_page.visible = true
 BasicQOL.career_page.quadReady = BasicQOL.career_page.quadReady or {}
 BasicQOL.career_page.plan = nil
 BasicQOL.career_page.MODES = {[0] = "mode_story", "mode_chronicle", "mode_free", "mode_vroad", "mode_kizuna", "mode_battle_bay"}
--- menu_text rows (Framework/Texts/career.toml)
+-- menu_text rows (Features/Career/career_texts.toml)
 BasicQOL.career_page.TX = {
   date = "BasicQOL.cs_date",
   date_short = "BasicQOL.cs_date_short",
@@ -203,8 +203,7 @@ end
 
 -- rough drawn width of a 22 px text (the timeline only keeps its dates apart with it)
 function BasicQOL.career_page.width(s)
-  local n = #(string.gsub(s, "[\128-\191]", ""))
-  return n * BasicQOL.career_page.L.char_px
+  return VRFW.text_fold.width(s, BasicQOL.career_page.L.char_px)
 end
 
 function BasicQOL.career_page.known(day)
@@ -806,6 +805,8 @@ function BasicQOL.career_page.decor_all(ptype)
 end
 
 function BasicQOL.career_page.page_change(fname, orig, a1, a2, ...)
+  -- another page may be current now: the guard hides the page's layers if it showed them
+  BasicQOL.career_page.guard_due = true
   if BasicQOL.career_page.mine(a2) then
     local r = orig(a1, 2, ...)
     BasicQOL.career_page.decor_all(a2)
@@ -870,17 +871,10 @@ VRFW.host.wrap_once("PostStep", "BasicQOL.career_page", function(orig, ...)
   return r
 end)
 
--- The page changes the page itself only while no plate owns the chain of declared pages.
--- The owner is read at each page change because the BasicQOL patch files run before the plate that sets it.
-for _, fname in ipairs({"ChangePersonalPlatePageByCharaHdl", "ChangePersonalPlatePageByCharaParamId"}) do
-  VRFW.host.wrap_once(fname, "BasicQOL.career_page", function(orig, a1, a2, ...)
-    -- another page may be current now: the guard hides the page's layers if it showed them
-    BasicQOL.career_page.guard_due = true
-    if VRFW.player_pages ~= nil and VRFW.player_pages.page_change_owner ~= nil then
-      return orig(a1, a2, ...)
-    end
-    return BasicQOL.career_page.page_change(fname, orig, a1, a2, ...)
-  end)
+-- The page's page_change (its declaration, basicqol_cs_common.lua) runs in the framework's chain of the declared pages;
+-- the banks are screens the framework's plate patches do not attach to, so the chain is asked for here too (once per menu).
+if VRFW.player_pages ~= nil then
+  VRFW.player_pages.chain_page_changes()
 end
 
 -- A page index set directly (a mod's plate opening on its own page) is a page change too. Not every plate script has

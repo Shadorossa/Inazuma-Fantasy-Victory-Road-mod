@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Passive.Pool"
 version = 1
-label = "Passive pools"
-label_es = "Reservas de pasivas"
-doc = "A match resource the special passives use as a spirit pool."
-doc_es = "Un recurso de partido que las pasivas especiales usan como reserva de espíritu."
+label = {
+  en = "Passive pools",
+  es = "Reservas de pasivas",
+}
+doc = {
+  en = "A match resource the special passives use as a spirit pool.",
+  es = "Un recurso de partido que las pasivas especiales usan como reserva de espíritu.",
+}
 
 [add.entry.PassivePool]
 doc = "a match resource the special passives use as a spirit pool"
@@ -20,4 +23,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

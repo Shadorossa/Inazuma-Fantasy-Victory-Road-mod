@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the retail match face drawers of soccer_common, which every match HUD menu includes, at load)
+-- lua_patch.scope: wraps SwapLayerFaceIconTexBySoccerCharaHdl UpdateCharaFaceIcon SwapLayerFaceIconTex
 
 -- The match HUD face of a player in an armour that is not his own (docs/framework/armour-face.md). The game draws a
 -- transformed player's face icon from his armour record: for a synthetic armour (a non-native wearer) that record
@@ -11,7 +11,7 @@ if VRFW.armour_face == nil then
     ICON = VRFW.commands.VRFW_ARMOUR_ICON,   -- (soccer handle) -> the character key to draw his face by, 0 = as the game does
     FACE = VRFW.commands.FACE_ICON,
     TOP = VRFW.commands.VRFW_ARMOUR_TOP,     -- (character key) -> texture path, sprite name of his armour bust's top layer
-    TOP_FEED = "VRFW.feed:VRFW.armour_bust", -- menu feed: a face icon drew another armour kit bust (pairs: card key, part)
+    TOP_FEED = "VRFW.armour_bust",           -- menu feed: a face icon drew another armour kit bust (pairs: card key, part)
     ART_ARMOUR = 10,                           -- SwapLayerFaceIconTex art type of an armour (aura_armed)
     balloon = nil,                             -- the player UpdateCharaFaceIcon draws, while it runs
   }

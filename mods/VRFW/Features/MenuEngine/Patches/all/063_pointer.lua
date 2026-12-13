@@ -25,7 +25,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   local function Ask(cmd, ...)
     return VRFW.host.command(cmd, ...)
   end
+  -- A key's level: through VRFW.input_news.down, so a pointer move alone (no key news) asks the game no key again.
   local function In(cmd, ctrl)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or CTRL) == true
+    end
     return VRFW.host.command(CHECK, ctrl or CTRL, cmd) == true
   end
   local function Edge(cmd, ctrl)
@@ -106,6 +111,10 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   --- True when this press belongs to the pointer: a left click, or a click over a zone while the pointer is on.
   function P.owns()
     return In(LEFT) or (P.on and In(CLICK) and P.at() ~= nil)
+  end
+  --- True when this press is the mouse's left button (not Enter / A taken as a click while the pointer is on).
+  function P.mouse_left()
+    return In(LEFT)
   end
   --- Clears the hovered zone.
   function P.forget()

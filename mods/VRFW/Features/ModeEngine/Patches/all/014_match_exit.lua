@@ -181,7 +181,7 @@ do
     wrap("Step", step)
     local VH = VRFW.host
     if X.stem ~= "?" and type(VH) == "table" and type(VH.on) == "function" then
-      pcall(VH.on, X.stem, "OnInit", { id = "VRFW.match_exit", phase = "after", fn = function(r, ...)
+      pcall(VH.on, X.stem, "OnInit", { hosted_only = true, id = "VRFW.match_exit", phase = "after", fn = function(r, ...)
         init_check()
       end })
     end

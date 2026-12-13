@@ -1,4 +1,4 @@
--- lua_patch.scope: every (hooks the card fill commands at load in every menu VM; the card layout library loads at a card's first fill)
+-- lua_patch.scope: menus (hooks the card fill commands at load in every menu VM; the card layout library loads at a card's first fill)
 
 -- VRFW.card_layout's fill hook (089_card_layout.lua is the library, loaded on first use): every command that fills a
 -- card tells the library which layer it filled (VRFW.card_layout.filled), so a card's first fill settles its size marks.
@@ -12,13 +12,13 @@ do
 
   VRFW.host.hook_command(FILLS, function(nxt, id, ...)
     local r = table.pack(nxt(id, ...))
-    local layer, idx = ...
+    local layer, idx, card = ...
     if id == FILL_TABLE then
       local t = layer
-      layer, idx = type(t) == "table" and t.layerName or nil, type(t) == "table" and t.layerIdx or nil
+      layer, idx, card = type(t) == "table" and t.layerName or nil, type(t) == "table" and t.layerIdx or nil, nil
     end
     if layer ~= nil then
-      VRFW.card_layout.filled(layer, idx)
+      VRFW.card_layout.filled(layer, idx, card)
     end
     return table.unpack(r, 1, r.n)
   end, "VRFW.card_layout.fills", { menu = true })

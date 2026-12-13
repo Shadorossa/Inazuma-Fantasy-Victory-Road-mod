@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Shot / zone rules (type VRFW.Game.Code, schema 2). Nothing is installed unless a mod declares a rule (`apply = "script"`, script patches).
 
@@ -15,12 +14,12 @@ name = "shot_zone_match_info"
 base = "game_root"
 chain = ["ROOT_MATCH"]
 
-# The ball (position at +0x15F0, second position at +0x1520).
+# The ball (its Ball.Position and Ball.SecondPosition).
 [[VRFW.Global]]
 name = "shot_zone_ball"
 game = "Ball.Global.ViaGlobalRead"
 
-# Restart info (set-piece spot at +0x50).
+# Restart info (its SetPiece.Spot).
 [[VRFW.Global]]
 name = "shot_zone_setpiece"
 game = "Match.SetPiece"
@@ -77,33 +76,33 @@ value = "if(int(mask([state(VRFW.shot_zone.play_flags)]:u32, 0xA04)) > 0, ShotZo
 [[VRFW.Hook.answer]]  # x from the caller's stack
 phase = "pre"
 when = { value = "[[regs.rsp]]:u64", equals = -7636544449577435004 }
-value = "if(([regs.rsp + 0x40]:f32 == args[1]) * (abs([regs.rsp + 0x38]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([regs.rsp + 0x38]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([regs.rsp + 0x38]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
+value = "if(([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.Z]:f32 == args[1]) * (abs([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.X]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
 
 [[VRFW.Hook.answer]]  # x from a chara position read by the caller
 phase = "pre"
 when = [{ value = "[[regs.rsp] - 10]:u32", equals = 1074794483 }, { value = "[[regs.rsp] - 6]:u8", equals = 8 }]
-value = "if(([regs.rax + 8]:f32 == args[1]) * (abs([regs.rax]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([regs.rax]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([regs.rax]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
+value = "if(([regs.rax + Vec3.Z]:f32 == args[1]) * (abs([regs.rax + Vec3.X]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([regs.rax + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([regs.rax + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
 
-[[VRFW.Hook.answer]]  # x from the ball (+0x15F0)
+[[VRFW.Hook.answer]]  # x from the ball (Ball.Position)
 phase = "pre"
-value = "if(([state(VRFW.shot_zone.ball) + 0x15F8]:f32 == args[1]) * (abs([state(VRFW.shot_zone.ball) + 0x15F0]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([state(VRFW.shot_zone.ball) + 0x15F0]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([state(VRFW.shot_zone.ball) + 0x15F0]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
+value = "if(([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.Z]:f32 == args[1]) * (abs([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.X]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
 
-[[VRFW.Hook.answer]]  # x from the ball's second position (+0x1520)
+[[VRFW.Hook.answer]]  # x from the ball's second position (Ball.SecondPosition)
 phase = "pre"
-value = "if(([state(VRFW.shot_zone.ball) + 0x1528]:f32 == args[1]) * (abs([state(VRFW.shot_zone.ball) + 0x1520]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([state(VRFW.shot_zone.ball) + 0x1520]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([state(VRFW.shot_zone.ball) + 0x1520]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
+value = "if(([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.Z]:f32 == args[1]) * (abs([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.X]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
 
 [[VRFW.Hook.answer]]  # x from the set-piece spot
 phase = "pre"
-value = "if(([state(VRFW.shot_zone.setpiece) + 0x58]:f32 == args[1]) * (abs([state(VRFW.shot_zone.setpiece) + 0x50]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([state(VRFW.shot_zone.setpiece) + 0x50]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([state(VRFW.shot_zone.setpiece) + 0x50]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
+value = "if(([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.Z]:f32 == args[1]) * (abs([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.X]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
 
-[[VRFW.Hook.answer]]  # x from [rbx + 0x50]
+[[VRFW.Hook.answer]]  # x from the caller's spot at rbx (Shot.ZoneAreaCallerSpot)
 phase = "pre"
 when = [{ value = "[[regs.rsp] - 10]:u32", equals = 1125126131 }, { value = "[[regs.rsp] - 6]:u8", equals = 88 }]
-value = "if(([regs.rbx + 0x58]:f32 == args[1]) * (abs([regs.rbx + 0x50]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([regs.rbx + 0x50]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([regs.rbx + 0x50]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
+value = "if(([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.Z]:f32 == args[1]) * (abs([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.X]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
 
 [[VRFW.Hook.answer]]  # x from an (x, z) pair at [r9]
 phase = "pre"
-value = "if(([regs.r9 + 4]:f32 == args[1]) * (abs([regs.r9]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([regs.r9]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([regs.r9]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
+value = "if(([regs.r9 + PitchPoint.Z]:f32 == args[1]) * (abs([regs.r9 + PitchPoint.X]:f32) < 1000000000), (args[1] >= lookup(ShotZone.Box:z0, args[2])) * (args[1] <= lookup(ShotZone.Box:z1, args[2])) * ([regs.r9 + PitchPoint.X]:f32 >= lookup(ShotZone.Box:x0, args[2])) * ([regs.r9 + PitchPoint.X]:f32 <= lookup(ShotZone.Box:x1, args[2])), 1 / 0)"
 
 [[VRFW.Hook.answer]]  # x unknown: depth inside the box only
 phase = "pre"
@@ -125,33 +124,33 @@ value = "if(int(mask([state(VRFW.shot_zone.play_flags)]:u32, 0xA04)) > 0, max(Sh
 [[VRFW.Hook.answer]]  # x from the caller's stack
 phase = "pre"
 when = { value = "[[regs.rsp]]:u64", equals = -7636544449577435004 }
-value = "if(([regs.rsp + 0x40]:f32 == args[1]) * (abs([regs.rsp + 0x38]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([regs.rsp + 0x38]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([regs.rsp + 0x38]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([regs.rsp + 0x38]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([regs.rsp + 0x38]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
+value = "if(([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.Z]:f32 == args[1]) * (abs([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.X]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([regs.rsp + Shot.ZoneAreaCallerStackPos + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
 
 [[VRFW.Hook.answer]]  # x from a chara position read by the caller
 phase = "pre"
 when = [{ value = "[[regs.rsp] - 10]:u32", equals = 1074794483 }, { value = "[[regs.rsp] - 6]:u8", equals = 8 }]
-value = "if(([regs.rax + 8]:f32 == args[1]) * (abs([regs.rax]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([regs.rax]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([regs.rax]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([regs.rax]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([regs.rax]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
+value = "if(([regs.rax + Vec3.Z]:f32 == args[1]) * (abs([regs.rax + Vec3.X]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([regs.rax + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([regs.rax + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([regs.rax + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([regs.rax + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
 
-[[VRFW.Hook.answer]]  # x from the ball (+0x15F0)
+[[VRFW.Hook.answer]]  # x from the ball (Ball.Position)
 phase = "pre"
-value = "if(([state(VRFW.shot_zone.ball) + 0x15F8]:f32 == args[1]) * (abs([state(VRFW.shot_zone.ball) + 0x15F0]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([state(VRFW.shot_zone.ball) + 0x15F0]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([state(VRFW.shot_zone.ball) + 0x15F0]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([state(VRFW.shot_zone.ball) + 0x15F0]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([state(VRFW.shot_zone.ball) + 0x15F0]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
+value = "if(([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.Z]:f32 == args[1]) * (abs([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.X]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([state(VRFW.shot_zone.ball) + Ball.Position + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
 
-[[VRFW.Hook.answer]]  # x from the ball's second position (+0x1520)
+[[VRFW.Hook.answer]]  # x from the ball's second position (Ball.SecondPosition)
 phase = "pre"
-value = "if(([state(VRFW.shot_zone.ball) + 0x1528]:f32 == args[1]) * (abs([state(VRFW.shot_zone.ball) + 0x1520]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([state(VRFW.shot_zone.ball) + 0x1520]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([state(VRFW.shot_zone.ball) + 0x1520]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([state(VRFW.shot_zone.ball) + 0x1520]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([state(VRFW.shot_zone.ball) + 0x1520]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
+value = "if(([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.Z]:f32 == args[1]) * (abs([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.X]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([state(VRFW.shot_zone.ball) + Ball.SecondPosition + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
 
 [[VRFW.Hook.answer]]  # x from the set-piece spot
 phase = "pre"
-value = "if(([state(VRFW.shot_zone.setpiece) + 0x58]:f32 == args[1]) * (abs([state(VRFW.shot_zone.setpiece) + 0x50]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([state(VRFW.shot_zone.setpiece) + 0x50]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([state(VRFW.shot_zone.setpiece) + 0x50]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([state(VRFW.shot_zone.setpiece) + 0x50]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([state(VRFW.shot_zone.setpiece) + 0x50]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
+value = "if(([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.Z]:f32 == args[1]) * (abs([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.X]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([state(VRFW.shot_zone.setpiece) + SetPiece.Spot + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
 
-[[VRFW.Hook.answer]]  # x from [rbx + 0x50]
+[[VRFW.Hook.answer]]  # x from the caller's spot at rbx (Shot.ZoneAreaCallerSpot)
 phase = "pre"
 when = [{ value = "[[regs.rsp] - 10]:u32", equals = 1125126131 }, { value = "[[regs.rsp] - 6]:u8", equals = 88 }]
-value = "if(([regs.rbx + 0x58]:f32 == args[1]) * (abs([regs.rbx + 0x50]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([regs.rbx + 0x50]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([regs.rbx + 0x50]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([regs.rbx + 0x50]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([regs.rbx + 0x50]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
+value = "if(([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.Z]:f32 == args[1]) * (abs([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.X]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.X]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([regs.rbx + Shot.ZoneAreaCallerSpot + Vec3.X]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
 
 [[VRFW.Hook.answer]]  # x from an (x, z) pair at [r9]
 phase = "pre"
-value = "if(([regs.r9 + 4]:f32 == args[1]) * (abs([regs.r9]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([regs.r9]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([regs.r9]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([regs.r9]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([regs.r9]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
+value = "if(([regs.r9 + PitchPoint.Z]:f32 == args[1]) * (abs([regs.r9 + PitchPoint.X]:f32) < 1000000000), max((args[1] >= lookup(ShotZone.Box:z0, 10)) * (args[1] <= lookup(ShotZone.Box:z1, 10)) * ([regs.r9 + PitchPoint.X]:f32 >= lookup(ShotZone.Box:x0, 10)) * ([regs.r9 + PitchPoint.X]:f32 <= lookup(ShotZone.Box:x1, 10)), (args[1] >= lookup(ShotZone.Box:z0, 11)) * (args[1] <= lookup(ShotZone.Box:z1, 11)) * ([regs.r9 + PitchPoint.X]:f32 >= lookup(ShotZone.Box:x0, 11)) * ([regs.r9 + PitchPoint.X]:f32 <= lookup(ShotZone.Box:x1, 11))), 1 / 0)"
 
 [[VRFW.Hook.answer]]  # x unknown: depth inside the box only
 phase = "pre"

@@ -18,19 +18,14 @@ if BasicQOL.window_size == nil and type(SetupWindowParams) == "function" and typ
   BasicQOL.window_size = W
   local log = VRFW.logger.new("BasicQOL window_size")
 
-  -- The panel's quad size from options.toml [config.sub_window] (read once), or nil when a value is missing.
+  -- The panel's quad size from options.toml [config.sub_window] (read once; an error names a missing value).
   local function size()
     if W.size == nil then
-      local get = function(key) return VRFW.host.command(C.VRFW_CONFIG_GET, "BasicQOL", "sub_window." .. key) end
-      local width, height, mask, rows = get("panel_width"), get("panel_height"), get("mask_height"), get("max_rows")
-      if type(width) ~= "number" or type(height) ~= "number" or type(mask) ~= "number" or type(rows) ~= "number" then
-        log("options.toml [config.sub_window] panel_width / panel_height / mask_height / max_rows missing: the window keeps its size")
-        W.size = false
-      else
-        W.size = { width = width, height = height, mask = mask, max_rows = rows }
-      end
+      local get = function(key) return VRFW.host.config("BasicQOL", "sub_window." .. key, "number") end
+      W.size = { width = get("panel_width"), height = get("panel_height"), mask = get("mask_height"),
+        max_rows = get("max_rows") }
     end
-    return W.size or nil
+    return W.size
   end
 
   -- The quads' height that shows a panel of `rows` rows, and that panel's visible height.

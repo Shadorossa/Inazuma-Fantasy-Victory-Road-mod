@@ -2,20 +2,23 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Character.StatUse type, schema 1 (docs/framework/stat-uses.md): a match action that depends on
 # a stat, with its line (text and icon) and how much one point of the stat adds to it. The menus that show a stat (the
 # skill board's training mode) list every use of it, so any mod's mechanic that reads a stat shows there by itself.
-schema = 1
 
 [[add]]
 id = "VRFW.Character.StatUse"
 version = 1
-label = "Stat uses"
-label_es = "Usos de las estadísticas"
-doc = "A match action that depends on a stat: its box in the menus that show the stat (name, icon, colour, rule and amount texts) and how much one point of the stat adds to the action."
-doc_es = "Una acción del partido que depende de una estadística: su recuadro en los menús que muestran la estadística (nombre, icono, color, textos de regla y cantidad) y cuánto suma a la acción un punto de la estadística."
+label = {
+  en = "Stat uses",
+  es = "Usos de las estadísticas",
+}
+doc = {
+  en = "A match action that depends on a stat: its box in the menus that show the stat (name, icon, colour, rule and amount texts) and how much one point of the stat adds to the action.",
+  es = "Una acción del partido que depende de una estadística: su recuadro en los menús que muestran la estadística (nombre, icono, color, textos de regla y cantidad) y cuánto suma a la acción un punto de la estadística.",
+}
 
 [add.entry.StatUse]
 doc = "one box under a stat: «this match action depends on stat X, one point adds this much»"
 stat = { type = "string", required = true, doc = "the stat: a word of VRFW.character.stats.INDEX (kick ... agility, speed, luck); another word leaves the declaration out" }
-name = { type = "string", required = true, doc = "the menu_text row id of the action's short name (the box title: «Regate»)" }
+name = { type = "text", required = true, doc = "the menu_text row id of the action's short name (the box title: «Regate»)" }
 rule = { type = "string", default = "vrfw_stat_use_rule", doc = "the menu_text row id of the box's rule line; {1} is the figure of one point (default «×{1}»)" }
 amount = { type = "string", default = "vrfw_stat_use_amount", doc = "the menu_text row id of the box's amount; {1} is the figure times the stat's total (default «+{1}»)" }
 colour = { type = "string", required = true, doc = "the action's colour #RRGGBB: the box's amount is written in it (the move category's: shot red, dribble green, block blue, keeper orange)" }
@@ -32,4 +35,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

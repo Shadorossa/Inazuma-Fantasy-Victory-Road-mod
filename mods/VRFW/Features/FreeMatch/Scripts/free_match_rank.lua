@@ -1,3 +1,4 @@
+-- vrfw: order = 295
 -- The rank of a won free match, recorded when its result arrives (docs/framework/free-match-tabs.md section 8,
 -- «Record»): the free-match list or class menu arms the match (VRFW.free_match_rank.arm: fm_rank.pending and its context
 -- and cascade targets); the VRFW.match_result signal of that game and class ranks a win by the declared match ranks,

@@ -1,0 +1,105 @@
+type = "VRFW.Character"
+
+# Cait: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
+# character editor and sent as her avatar code (owner, 2026-12-13). The code is decoded at build time
+# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
+# written. Position, element, stats, moves, spirit and passive as the supporter sent them; her stats came with no level
+# and are the card's level-200 values like every community player's. No description came: the community line.
+# Her spirit «Fiery Hellhound Dire Wolf» is one spirit in Victory Road (wko00810, Wolfram's Igni, as Mr_Lupo's).
+# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
+# code, a head model with the face texture baked from the code and the hair as extra meshes
+# (Content/Characters/Series/IECommunity/c90800400_Cait/Model, Models/h90800400N, Content/Characters/Series/IECommunity/c90800400_Cait/c90800400_Cait.looks.toml;
+# vrfw character from-player, docs/tools/character.md).
+# base_row.team_3: the bank's Community tab
+# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 89)
+[[add]]
+id = "Cait"
+template = "VR.Character.Daniel_Hatch@IE1"
+
+[add.base]
+name = {
+  en = "Cait",
+  es = "Cait",
+  fr = "Cait",
+  de = "Cait",
+  it = "Cait",
+  pt = "Cait",
+  ja = "Cait",
+  zh_hans = "Cait",
+  zh_hant = "Cait",
+}
+upper = "CAIT"
+description = {
+  en = """
+A player of the
+Inazuma Fantasy community.""",
+  es = """
+Una jugadora de la comunidad
+de Inazuma Fantasy.""",
+  fr = """
+Une joueuse de la communauté
+d'Inazuma Fantasy.""",
+  de = """
+Eine Spielerin der
+Inazuma-Fantasy-Community.""",
+  it = """
+Una giocatrice della comunità
+di Inazuma Fantasy.""",
+  pt = """
+Uma jogadora da comunidade
+de Inazuma Fantasy.""",
+  ja = """
+Inazuma Fantasyの
+コミュニティの選手。""",
+  zh_hans = """
+Inazuma Fantasy
+社区的球员。""",
+  zh_hant = """
+Inazuma Fantasy
+社群的球員。""",
+}
+gender = "female"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutFAU02"
+
+[add.model]
+avatar_code = "D&ke FV!7 u&XD GPrd $epD eqD? hht5 8uRW -Gwi rn#n B4yQ F<Pp WGr? +Dp6 8jwD SNpD wi33 kec? rpEi &"
+body = "female"
+head_texture_path = "_face/20_EDIT/c90800400/c90800400.g4tx"
+skin = "#FBD6C8"
+exmesh_1 = "h908004001"
+exmesh_2 = "h908004002"
+exmesh_3 = 0
+facial_motion = 0
+
+[add.param]
+position = "fw"
+element = "fire"
+stats = { kick = 317, control = 287, technique = 293, pressure = 178, physical = 160, intelligence = 275, agility = 194 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Cheat_Blaster" = 1,
+  "VR.Technique.Atomic_Flare" = 20,
+  "VR.Technique.Triple_Boost" = 38,
+  "VR.Technique.Planet_Shield" = 60,
+}
+spirit = { "VR.Keshin.Dire_Wolf" = 20 }
+
+# Cait: Incandescent Fury — the power of her Cheat Blaster +15 %
+[add.passive]
+name = {
+  en = "Incandescent Fury",
+  es = "Furia incandescente",
+  fr = "Fureur incandescente",
+  de = "Glühende Wut",
+  it = "Furia incandescente",
+  pt = "Fúria Incandescente",
+  ja = "灼熱の怒り",
+  zh_hans = "炽热之怒",
+  zh_hant = "熾熱之怒",
+}
+effects = { technique_power = "+15%", if = { technique = "VR.Technique.Cheat_Blaster" } }
+icon = ""

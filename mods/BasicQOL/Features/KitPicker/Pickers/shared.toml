@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 # What the kit picker (kit.toml) and the emblem picker (emblem.toml) share: the tile, the series tab bar and the
 # pickers' atlas (Features/KitPicker/Pickers/images/image.toml). The graft basicqol_equip_pickers drives them (VRFW.equip_grid).
@@ -43,26 +42,27 @@ file = "common/menu/102_team/team06/basicqol_picker_tabs/basicqol_picker_tabs.g4
 joint = "_text_btn_r01"
 translate = [423.0, 19.0]
 
-# The sort icon and its prompt leave the right end cap to the RB prompt: they sit right of the bar.
+# The sort icon and its prompt leave the right end cap to the RB prompt and the R2 page prompt (505 px from the bar's
+# centre, the kit picker's page_caps): they sit right of those, as in the emblem picker.
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_picker_tabs/basicqol_picker_tabs.g4pkm"
 joint = "_icon_sort01"
-translate = [534.0, 16.0]
+translate = [594.0, 16.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_picker_tabs/basicqol_picker_tabs.g4pkm"
 joint = "_touch_sort01"
-translate = [534.0, 24.0]
+translate = [594.0, 24.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_picker_tabs/basicqol_picker_tabs.g4pkm"
 joint = "_text_btn01"
-translate = [586.0, 19.0]
+translate = [646.0, 19.0]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_picker_tabs/basicqol_picker_tabs.g4pkm"
 joint = "_atc_sort01"
-translate = [644.0, -30.0]
+translate = [704.0, -30.0]
 
 [[VRFW.MenuObject]]
 name = "basicqol_picker_tile"

@@ -1,3 +1,5 @@
+-- BasicQOL's scripts of the route map speed (docs/mods/basicqol.md).
+-- Route map speed: R2 speeds up the Chronicle route map cursor.
 local Memory = VRFW.memory
 local PAD_RT = 0x200
 local FACTOR_MIN, FACTOR_MAX = 1.0, 5.0
@@ -100,7 +102,7 @@ VRFW.on("hook:RouteMapUpdate", function(ev)
     return nil
   end
   local menu = Memory.struct("RouteMapMenu", this)
-  local game = menu and menu.cursor_speed
+  local game = menu and menu.CursorSpeed
   if game == nil or game ~= game or game <= 0 then
     return nil
   end
@@ -108,14 +110,14 @@ VRFW.on("hook:RouteMapUpdate", function(ev)
     VRFW.debug(string.format("route_map_speed: R2 held on the route map: cursor speed %s x %s = %s", tostring(game), tostring(factor), tostring(game * factor)))
   end
   held = true
-  menu.cursor_speed = game * factor
+  menu.CursorSpeed = game * factor
   saved = { menu, game }
   return nil
 end)
 
 VRFW.on("hook:RouteMapUpdate:post", function()
   if saved then
-    saved[1].cursor_speed = saved[2]
+    saved[1].CursorSpeed = saved[2]
     saved = nil
   end
   return nil

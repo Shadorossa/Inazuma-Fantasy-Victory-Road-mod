@@ -1083,7 +1083,7 @@ function OnInit()
   S.ready, S.art_ok, S.sel, S.top, S.sort, S.dirty = false, false, 1, 1, 1, true
   S.tab, S.hsel, S.htop, S.mode_at, S.maps = TAB_PLAYERS, 1, 1, 1, {}
   Bind()
-  Page.reports_leave("basicqol_club_stats_menu")   -- the Caseta's visit ends on it (BasicQOL.page.caseta.wait_closed)
+  Page.reports_leave("basicqol_club_stats_menu")   -- the Caseta's visit ends on it (VRFW.page_visit, hub:wait_closed)
   Kit = VRFW.screen_kit.new({ redraw = function() S.dirty = true end })
   S.faces, S.texts = {}, {}
   if VRFW.face_icon ~= nil then VRFW.face_icon.forget(L.FACE) end

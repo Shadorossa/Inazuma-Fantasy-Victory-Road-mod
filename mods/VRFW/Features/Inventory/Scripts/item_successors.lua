@@ -1,3 +1,4 @@
+-- vrfw: order = 415
 -- Item successors: what an item id the save migrations changed is now (docs/framework/item-successors.md). A
 -- `game_save_crc` step of number space `item` turns every owned copy of one item into another in the game save, and a
 -- `game_save_remove_items` step takes one away; the save is all they rewrite. The stores that keep item ids of their

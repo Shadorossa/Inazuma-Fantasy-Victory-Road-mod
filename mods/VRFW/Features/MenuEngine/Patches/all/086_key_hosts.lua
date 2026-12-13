@@ -53,12 +53,21 @@ if VRFW.key_hosts == nil then
     end
   end
 
+  -- The game frame a press arrives in (CMND_VRFW_FRAME_NUMBER); nil when the loader answers none.
+  local function frame_number()
+    local ok, n = pcall(VRFW.host.real_command, VRFW.commands.VRFW_FRAME_NUMBER)
+    return ok and type(n) == "number" and n > 0 and n or nil
+  end
+
   -- A press of host `h`'s key sent to this VM's OnFunction: this VM's entries run and the other VMs hear it. One press
-  -- runs once even when two of the screen's rows send it (same input news).
+  -- runs once even when two of the screen's rows send it: both arrive in the same game frame. Not by input news: the
+  -- loader sends no news for a mod key's command, so every press after the first waited for news from another key
+  -- (owner 2026-12-10, «Cambiar forma» G on the team dock only after R3). The key's rows are press rows (type 0): a
+  -- held key sends one press.
   local function press(h)
-    local news = VRFW.input_news ~= nil and VRFW.input_news.version() or nil
-    if news ~= nil and news == h.pressed then return end
-    h.pressed = news
+    local frame = frame_number()
+    if frame ~= nil and frame == h.pressed then return end
+    h.pressed = frame
     run(h)
     local heard = VRFW.menu_event.emit(K.EVENT, h.host)
     Log(h.host, "press", tostring(this_stem()), "entries here " .. #entries(h), "heard by " .. tostring(heard))

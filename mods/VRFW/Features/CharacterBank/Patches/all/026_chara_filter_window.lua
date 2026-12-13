@@ -13,6 +13,7 @@ if VRFW.chara_filter_window == nil then
     UNIVERSE_A = 362476005,        -- props the game's own album opener writes as 0
     UNIVERSE_B = 4015164829,
     COUNT_KEY = "VRFW.chara_filter_window.count",   -- param: the opener's count command (the window takes it)
+    HIDE_KEY = "VRFW.chara_filter_window.hide_tabs", -- param: bit mask of the tab icon types the window leaves out
     READY = "VRFW.chara_filter_window.ready",       -- menu event: the window's list is open
     CLOSED = "VRFW.chara_filter_window.closed",     -- menu event: the window closed
     ROWS_TYPE = 12,                -- list item type of the declared tab's rows
@@ -35,7 +36,7 @@ if VRFW.chara_filter_window == nil then
     return out
   end
 
-  --- VRFW.chara_filter_window.open(spec): opens the filter window over script menu `spec.menu` (its CRC-32); `spec.count` = the command (CRC-32) that answers how many players pass a filter spec (VRFW.chara_filter_window.spec), `spec.params` = the filter to show (nil: every row ticked), `spec.owner` = a unique name for the menu events. The window's filter arrives in the menu's OnReceiveFilterParam (VRFW.chara_filter_window.receive). Returns true, or false and why. Call: in a callback (never every frame).
+  --- VRFW.chara_filter_window.open(spec): opens the filter window over script menu `spec.menu` (its CRC-32); `spec.count` = the command (CRC-32) that answers how many players pass a filter spec (VRFW.chara_filter_window.spec), `spec.params` = the filter to show (nil: every row ticked), `spec.owner` = a unique name for the menu events, `spec.hide_tabs` = tab icon types (0 = team, 1 = position, 2 = element, 4 = look, 6 = gender) the window leaves out (nil: none). The window's filter arrives in the menu's OnReceiveFilterParam (VRFW.chara_filter_window.receive). Returns true, or false and why. Call: in a callback (never every frame).
   function W.open(spec)
     if type(spec) ~= "table" or type(spec.menu) ~= "number" or type(spec.count) ~= "number" or type(spec.owner) ~= "string" then
       return false, "open needs { menu, count, owner }"
@@ -54,6 +55,14 @@ if VRFW.chara_filter_window == nil then
     VRFW.param.replace(W.UNIVERSE_B, 0)
     VRFW.param.replace(W.UNIVERSE, 1)
     VRFW.param.replace(W.COUNT_KEY, spec.count)
+    local mask, seen = 0, {}
+    for _, t in ipairs(type(spec.hide_tabs) == "table" and spec.hide_tabs or {}) do
+      if type(t) == "number" and t >= 0 and t < 31 and math.floor(t) == t and not seen[t] then
+        seen[t] = true
+        mask = mask + 2 ^ t
+      end
+    end
+    VRFW.param.replace(W.HIDE_KEY, mask)
     W.open_state, W.got, W.received = state, nil, nil
     VRFW.host.command(VRFW.commands.OPEN_MENU_OBJECT, W.MENU)
     return true
@@ -75,6 +84,7 @@ if VRFW.chara_filter_window == nil then
     VRFW.param.clear(W.UNIVERSE_B)
     VRFW.param.clear(W.UNIVERSE)
     VRFW.param.clear(W.COUNT_KEY)
+    VRFW.param.clear(W.HIDE_KEY)
     local received = W.received
     W.received = nil
     return "closed", received

@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the retail move row fills at load where the menu has them)
+-- lua_patch.scope: wraps SetupCharaSkillItem SetupPersonalPlateCharaSkillItem SetSkillItemLayerName
 
 -- VRFW.ui_plates' retail fill wraps (066_ui_plates.lua is the library, loaded on first use): the retail fills of a move
 -- row, wrapped while the menu's patches load where this menu has them (personal_plate_inc); after each fill the kept

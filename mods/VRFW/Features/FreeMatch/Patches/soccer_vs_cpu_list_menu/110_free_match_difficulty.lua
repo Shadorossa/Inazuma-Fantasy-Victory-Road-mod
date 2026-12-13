@@ -310,17 +310,17 @@ function FM.decide(game, story)
     end
   end
   funcLuaMenuCommand(1558704558, K.MENU, false)
-  if not VRFW.question.ask(text, {on_open = function() funcLuaCommand(2529383714, 0, 1, 0) end}) then
+  if not VRFW.question.ask(text, {on_open = function() funcLuaCommand(VRFW.commands.QUESTION_OPEN_CUE, 0, 1, 0) end}) then
     funcLuaMenuCommand(1558704558, K.MENU, true)
     return true
   end
   -- the steps of soccer_vs_cpu_class_select_menu OnDecideFocus, at the opponent's only class
   local diff = diffs[1]
   if funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, 811496143 --[[soccer_top_menu]]) then
-    if VRFW.param.has(570346750) then
-      VRFW.param.clear(570346750)
+    if VRFW.param.has(VRFW.menu_keys.TOP_MENU_MATCH) then
+      VRFW.param.clear(VRFW.menu_keys.TOP_MENU_MATCH)
     end
-    VRFW.param.set(570346750, 1)          -- tells soccer_top_menu.OpenList a match starts
+    VRFW.param.set(VRFW.menu_keys.TOP_MENU_MATCH, 1)
   end
   BrightFadeAllMenu(2721617045 --[[fade_menu_encount]], true)
   local ret, ret2 = funcLuaCommand(VRFW.commands.GAME_INFO, game, 4)
@@ -356,8 +356,7 @@ end
 
 -- the retail chunk's locals (the host's map; nil without VRFW.debug)
 local function HostL()
-  local h = VRFW.host ~= nil and VRFW.host.hosts ~= nil and VRFW.host.hosts.soccer_vs_cpu_list_menu or nil
-  return h ~= nil and h.L or nil
+  return VRFW.host ~= nil and VRFW.host.locals("soccer_vs_cpu_list_menu") or nil
 end
 
 -- the preview's team name and emblem for `team` (the retail OnChangeFocus steps)

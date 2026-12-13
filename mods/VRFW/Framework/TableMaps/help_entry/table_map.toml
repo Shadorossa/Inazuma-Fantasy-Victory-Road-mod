@@ -1,6 +1,5 @@
 type = "VRFW.Framework.TableMap"
 # Maps [[help_entry]] (content\help_entries\**\*.toml) to HELP_LIST_INFO rows of the game's help list (docs/wiki/Help-Entries.md).
-schema = 1
 
 [[VRFW.Framework.TableMapMap]]
 entry = "help_entry"
@@ -15,7 +14,7 @@ count = "help entries"
 [VRFW.Framework.TableMapMap.fields]
 key = { type = "string", check = "key", required = true, max_len = 64 }
 title = { column = "c4", type = "id", check = "text_id", required = true }  # text key of the list label and page title
-body = { column = "c5", type = "id", check = "text_id", required = true }  # text key of the page text
+body = { column = "c5", type = "id", check = "text_id", required = true }  # text key of the page text; its variants 0, 1, ... are the pages (docs/framework/help-screen.md)
 icon = { type = "string", default = "question" }  # question | mouse
 order = { type = "int", default = 100 }  # sort inside the Mods tab (default 100)
 

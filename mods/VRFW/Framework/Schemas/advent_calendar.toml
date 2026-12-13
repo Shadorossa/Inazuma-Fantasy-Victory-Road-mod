@@ -1,0 +1,27 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the advent calendar (type VRFW.AdventCalendar, docs/framework/mod-layout-v2.md section 9k). The walk turns it
+# into its reward tables, its card rows, their pictures and the menu's atlases (crates/vrfw/base/src/mods/v2/advent_calendar.rs);
+# this schema describes the same keys for the checker and the editors.
+
+[[add]]
+id = "VRFW.AdventCalendar"
+version = 1
+label = {
+  en = "Advent calendar",
+  es = "Calendario de adviento",
+}
+doc = {
+  en = "What the advent calendar gives each kind of day and the big cards of its dates.",
+  es = "Lo que da el calendario de adviento cada tipo de día y las tarjetas grandes de sus fechas.",
+}
+
+[add.entry.AdventCalendar]
+doc = "the calendar: the game rolls the prize of a claimed day in the list of its kind of day. A save keeps the place of the prize of every claimed day in its list: new prizes go at the end, none is taken out or moved"
+normal_days = { type = "records", doc = "the prizes of the days that are neither a Sunday nor the week's special weekday", fields = { give = { type = "string", required = true, doc = "an item, a technique or a currency, by its name; one that is not installed keeps its place and is never drawn" }, count = { type = "int", min = 1, default = 1, doc = "how many" }, weight = { type = "int", min = 0, default = 1, doc = "its weight in the roll of the list" } } }
+special_weekday = { type = "records", doc = "the prizes of the week's special weekday (the game takes one weekday a week)", fields = { give = { type = "string", required = true, doc = "as in normal_days" }, count = { type = "int", min = 1, default = 1, doc = "how many" }, weight = { type = "int", min = 0, default = 1, doc = "its weight in the roll of the list" } } }
+sundays = { type = "records", doc = "the prizes of the Sundays", fields = { give = { type = "string", required = true, doc = "as in normal_days" }, count = { type = "int", min = 1, default = 1, doc = "how many" }, weight = { type = "int", min = 0, default = 1, doc = "its weight in the roll of the list" } } }
+card = { type = "records", doc = "the big cards; the pictures of each are card.png and detail.png in the folder of its name beside the file", fields = { id = { type = "string", required = true, doc = "its name" }, date = { type = "any", doc = "its day: date = 2026-11-25" }, read_mark = { type = "int", min = 0, required = true, doc = "the number a save keeps its read mark under: never changed, another for each card" } } }
+
+[add.entry.AdventCalendar.id]
+type = "name"
+doc = "left out: the calendar's file names it"

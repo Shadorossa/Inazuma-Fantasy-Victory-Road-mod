@@ -1,3 +1,6 @@
+-- vrfw: order = 150
+-- VRFW's scripts of Interface ContactMap: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 
 ContactMap = ContactMap or {}
 
@@ -136,7 +139,7 @@ local function exclude_rule(r)
     return { aura_variant = { aura_type = t } }, "aura variants of type " .. shown
   end
   if r.IdealMiximaxPartners == true or type(r.IdealMiximaxPartners) == "table" then
-    local t = type(r.IdealMiximaxPartners) == "table" and tonumber(r.IdealMiximaxPartners.AuraType) or nil
+    local t = type(r.IdealMiximaxPartners) == "table" and r.IdealMiximaxPartners.AuraType or nil
     return { ideal_miximax_partner = t and { aura_type = t } or true },
       "ideal miximax partners of " .. (t and ("type " .. t) or "any type")
   end

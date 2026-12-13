@@ -117,7 +117,7 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.B
 
   TP.wrap(B.screen, "OnEnter", function(orig)
     return function(layer, a2, ...)
-      local mode = TP.local_value(B.screen, B.LIST_MODE)
+      local mode = VRFW.host.local_value(B.screen, B.LIST_MODE)
       if B.on and layer == B.LIST and (mode == nil or mode == 0) then
         pick()
         return

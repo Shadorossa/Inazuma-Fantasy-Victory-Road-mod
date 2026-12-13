@@ -50,6 +50,11 @@ if VRFW.summon_presentation == nil then
     VRFW.param.replace(KEY_COUNT, #players)
   end
 
+  --- Internal: Whether a request waits for the next summon menu opening (not consumed).
+  function Presentation.requested()
+    return (tonumber(VRFW.param.get(KEY_COUNT)) or 0) > 0
+  end
+
   --- Internal: The request of this opening for the summon menu's Lua, consumed: {count, takes_input, cards, rarities}; nil = none.
   function Presentation.take_request()
     local count = tonumber(VRFW.param.get(KEY_COUNT)) or 0

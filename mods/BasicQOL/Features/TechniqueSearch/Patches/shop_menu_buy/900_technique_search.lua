@@ -5,7 +5,6 @@ if BasicQOL.technique_search == nil and VRFW.host ~= nil then
   local STEM = VRFW.host.stem()
   local ID = "BasicQOL.TechniqueSearch."
   local SEARCHABLE_TABS = { [16] = true, [17] = true } -- special moves, auras
-  local BUSY_MENUS = { "sub_window", "general_window", "item_filter_menu", "personal_plate_menu" }
 
   local S = { query = "", co = nil, held = true, ids = nil }
   BasicQOL.technique_search = S
@@ -33,15 +32,9 @@ if BasicQOL.technique_search == nil and VRFW.host ~= nil then
     return -1
   end
 
-  -- the shop filter's tab rebuild (graft basicqol_shop_filter), else the same three calls
+  -- the buy list's tab rebuild (ShopFilters/Features/ShopFilters/Patches/shop_menu_buy/890_shop_list.lua)
   local function RebuildTab()
-    if type(BasicQOL.shop_filter) == "table" and type(BasicQOL.shop_filter.refresh) == "function" then
-      BasicQOL.shop_filter.refresh()
-      return
-    end
-    funcLuaMenuCommand(VRFW.commands.LIST_BIND_TABS, hash("cmn06_20_list_tab_item"), hash("shop01_01_list_base"))
-    funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_ROW, hash("shop01_01_list_base"), 0)
-    funcLuaMenuCommand(VRFW.commands.FOCUS_SET, hash("shop01_02_list_item"), 0, true)
+    BasicQOL.shop_list.rebuild()
   end
 
 
@@ -82,17 +75,15 @@ if BasicQOL.technique_search == nil and VRFW.host ~= nil then
   end
 
 
+  -- a searchable tab and the buy list not busy (890_shop_list.lua)
   local function CanOpen()
-    if not SEARCHABLE_TABS[CurrentTab()] or (type(BasicQOL.shop_filter) == "table" and BasicQOL.shop_filter.CO ~= nil) then
+    if not SEARCHABLE_TABS[CurrentTab()] then
       return false
     end
-    if funcLuaCommand(VRFW.commands.BRIGHT_IS_FADE) == true then
+    local busy, why = VRFW.menu.busy()
+    if busy then
+      Log("search key ignored:", why)
       return false
-    end
-    for _, m in ipairs(BUSY_MENUS) do
-      if funcLuaMenuCommand(VRFW.commands.IS_EXIST_MENU_OBJECT, hash(m)) == true then
-        return false
-      end
     end
     return true
   end
@@ -106,7 +97,7 @@ if BasicQOL.technique_search == nil and VRFW.host ~= nil then
       Resume()
       return
     end
-    local down = BasicQOL.menu_key.held(hash("CMD_BASICQOL_TECHNIQUE_SEARCH"))
+    local down = VRFW.input_news.down(hash("CMD_BASICQOL_TECHNIQUE_SEARCH"))
     local press = down and not S.held
     S.held = down
     if press and CanOpen() then
@@ -132,7 +123,7 @@ if BasicQOL.technique_search == nil and VRFW.host ~= nil then
     end
   end, true)
 
-  -- frame-calls: the search key is asked of the game only on input news (BasicQOL.menu_key); the search itself runs
+  -- frame-calls: the search key is asked of the game only on input news (VRFW.input_news); the search itself runs
   -- only after a press
   on("Step", function(nxt, ...)
     local r = table.pack(nxt(...))

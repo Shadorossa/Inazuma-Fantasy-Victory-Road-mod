@@ -1,0 +1,45 @@
+type = "VRFW.Match.Ai"
+# CPU vs CPU › the attackers' finishing (Features/CpuVsCpu/Scripts/cpu_vs_cpu.lua; options.toml [config.cpu_vs_cpu]
+# finishing_profiles names it). Manual: only the CPU vs CPU script lays it, on both teams for the whole match, under the
+# manager's attitude band and playing style (VRFW.ai.overlay_profiles). Only the attacker's decisions change: it opens
+# its shoot zone sooner and more often, shoots sooner in it, passes less there, chains more and uses its shooting
+# moves; keepers, blocks and the defence keep their own AI. Forms (`add`, `mult`) work on the value under them, so each
+# team keeps its difficulty and the manager's bands still lean from here. Knobs:
+# mods/VRFW/Features/MatchRules/Catalogs/ai_knobs/rule_catalog.toml.
+
+[[add]]
+id = "BasicQOL.CpuVsCpu.Finishing"
+Side = "both"
+Manual = true
+
+[add.Rates]
+# a shot move whenever the game's zone shot can take one (the game's roll; PowerAware still picks which)
+zoneShootSkillRate = 1.0
+# chains a teammate's shot more often (two shots' power at the keeper)
+zoneShootChainUseRate = { add = 0.3 }
+# shoots sooner after its zone starts
+zoneShootDisableTime = { mult = 0.5 }
+# passes less inside its own zone
+zonePassEnableRate = { mult = 0.5 }
+# a shot move on a direct free kick
+directFreeKickSkillRate = 1.0
+
+[add.Global]
+# the shoot zone: a start roll every half the time, after half the wait, a start forced at half the time, and a higher
+# chance per roll (the forced roll always starts it)
+autoRunZoneProbabilityMin = 100
+autoRunZoneProbabilityMax = { add = 30 }
+autoRunZoneIntervalMin = { mult = 0.5 }
+autoRunZoneIntervalMax = { mult = 0.5 }
+autoRunZoneLotIntervalTime = { mult = 0.5 }
+# the shot decision: every roll and the forced one shoot, forced after half the time
+autoRunShootProbabilityMin = 100
+autoRunShootProbabilityMax = 100
+autoRunShootIntervalMax = { mult = 0.5 }
+
+[add.Team]
+# tension points per second of play, both teams of this mode only (the game: none; VictoryRoadDeluxe's rival AI: none
+# since 2026-12-10): more shots with a move
+TensionPerSecond = 2.0
+# no held shot to look for a better-placed teammate: it shoots at once
+PassBeforeShot = false

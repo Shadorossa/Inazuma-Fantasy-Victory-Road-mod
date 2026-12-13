@@ -1,16 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the sprite redirect: sprites a game atlas is asked for are taken from an atlas of the declaring mod.
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Game.SpriteRedirect"
 version = 1
-label = "Sprite redirects"
-label_es = "Redirecciones de sprites"
-doc = "Requests of given sprites in a game atlas are served from a mod's own atlas."
-doc_es = "Las peticiones de ciertos sprites de un atlas del juego se sirven desde un atlas propio del mod."
+label = {
+  en = "Sprite redirects",
+  es = "Redirecciones de sprites",
+}
+doc = {
+  en = "Requests of given sprites in a game atlas are served from a mod's own atlas.",
+  es = "Las peticiones de ciertos sprites de un atlas del juego se sirven desde un atlas propio del mod.",
+}
 
 [add.entry.SpriteRedirect]
 doc = "every request of one of `sprites` in the game atlas `atlas` is served from `own_atlas` (an atlas the mod builds with its image declarations); the game atlas gets no entry"
@@ -24,4 +27,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

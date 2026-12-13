@@ -1,0 +1,788 @@
+# The page of a character: who he is, how he looks, his numbers, his techniques and power, his passive, his poses and
+# what some of his cards have different. The help of each field is the comment of its reader (character/record.rs).
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VRFW.Character"
+
+[add.field.tags]
+label = {
+  en = "Tags",
+  es = "Etiquetas",
+}
+
+[add.field.template]
+label = {
+  en = "Copy of",
+  es = "Copia de",
+}
+ref = "character"
+
+[add.field.hidden]
+label = {
+  en = "Hidden",
+  es = "Oculto",
+}
+value_labels = {
+  true = {
+    en = "Shown nowhere",
+    es = "En ningún sitio se ve",
+  },
+  album = {
+    en = "Not shown in the album alone",
+    es = "Solo en el álbum no se ve",
+  },
+}
+
+[add.field.base]
+label = {
+  en = "Who he is",
+  es = "Quién es",
+}
+
+[add.field."base.name"]
+label = {
+  en = "Name",
+  es = "Nombre",
+}
+
+[add.field."base.surname"]
+label = {
+  en = "Surname",
+  es = "Apellido",
+}
+
+[add.field."base.given"]
+label = {
+  en = "Given name",
+  es = "Nombre de pila",
+}
+
+[add.field."base.short"]
+label = {
+  en = "Short name",
+  es = "Nombre corto",
+}
+
+[add.field."base.upper"]
+label = {
+  en = "Shirt name",
+  es = "Nombre de la camiseta",
+}
+
+[add.field."base.description"]
+label = {
+  en = "Description",
+  es = "Descripción",
+}
+
+[add.field."base.roma_name"]
+label = {
+  en = "Name in Latin letters",
+  es = "Nombre en letras latinas",
+}
+
+[add.field."base.roma_surname"]
+label = {
+  en = "Surname in Latin letters",
+  es = "Apellido en letras latinas",
+}
+
+[add.field."base.roma_given"]
+label = {
+  en = "Given name in Latin letters",
+  es = "Nombre de pila en letras latinas",
+}
+
+[add.field."base.roma_short"]
+label = {
+  en = "Short name in Latin letters",
+  es = "Nombre corto en letras latinas",
+}
+
+[add.field."base.roma_upper"]
+label = {
+  en = "Shirt name in Latin letters",
+  es = "Nombre de la camiseta en letras latinas",
+}
+
+[add.field."base.gender"]
+label = {
+  en = "Gender",
+  es = "Sexo",
+}
+enum = "chara_gender"
+
+[add.field."base.team"]
+label = {
+  en = "Team",
+  es = "Equipo",
+}
+
+[add.field."base.voice"]
+label = {
+  en = "Voice",
+  es = "Voz",
+}
+
+[add.field."base.birthday"]
+label = {
+  en = "Birthday",
+  es = "Cumpleaños",
+}
+
+[add.field."base.birthday.month"]
+label = {
+  en = "Month",
+  es = "Mes",
+}
+min = 1
+max = 12
+
+[add.field."base.birthday.day"]
+label = {
+  en = "Day",
+  es = "Día",
+}
+min = 1
+max = 31
+
+[add.field."base.age"]
+label = {
+  en = "Age",
+  es = "Edad",
+}
+
+[add.field."base.row"]
+label = {
+  en = "Game row",
+  es = "Fila del juego",
+}
+
+[add.field."base.playable"]
+label = {
+  en = "Can play",
+  es = "Puede jugar",
+}
+
+[add.field.model]
+label = {
+  en = "Looks",
+  es = "Aspecto",
+}
+
+[add.field."model.body"]
+label = {
+  en = "Body",
+  es = "Cuerpo",
+}
+
+[add.field."model.head"]
+label = {
+  en = "Head",
+  es = "Cabeza",
+}
+
+[add.field."model.from"]
+label = {
+  en = "Model copied from",
+  es = "Modelo copiado de",
+}
+ref = "character"
+
+[add.field."model.skin"]
+label = {
+  en = "Skin",
+  es = "Piel",
+}
+
+[add.field."model.colours"]
+label = {
+  en = "Miximax colours",
+  es = "Colores del miximax",
+}
+
+[add.field."model.colours.hair"]
+label = {
+  en = "Hair",
+  es = "Pelo",
+}
+
+[add.field."model.colours.face"]
+label = {
+  en = "Face",
+  es = "Cara",
+}
+
+[add.field."model.colours.iris"]
+label = {
+  en = "Eyes",
+  es = "Ojos",
+}
+
+[add.field."model.colours.skin"]
+label = {
+  en = "Skin",
+  es = "Piel",
+}
+
+[add.field."model.icon"]
+label = {
+  en = "Icon of",
+  es = "Icono de",
+}
+ref = "character"
+
+[add.field."model.card_style"]
+label = {
+  en = "Card style",
+  es = "Estilo de carta",
+}
+
+[add.field."model.look"]
+label = {
+  en = "Parts of others",
+  es = "Piezas de otros",
+}
+
+[add.field."model.look.head"]
+label = {
+  en = "Head",
+  es = "Cabeza",
+}
+ref = "character"
+
+[add.field."model.look.clothes"]
+label = {
+  en = "Clothes",
+  es = "Ropa",
+}
+
+[add.field."model.look.shoes"]
+label = {
+  en = "Shoes",
+  es = "Botas",
+}
+
+[add.field."model.look.gloves"]
+label = {
+  en = "Gloves",
+  es = "Guantes",
+}
+
+[add.field."model.own"]
+label = {
+  en = "Model of his own",
+  es = "Modelo propio",
+}
+
+[add.field."model.order"]
+label = {
+  en = "Order",
+  es = "Orden",
+}
+
+[add.field."model.avatar_code"]
+label = {
+  en = "Avatar code",
+  es = "Código de avatar",
+}
+
+[add.field."model.id"]
+label = {
+  en = "Model number",
+  es = "Número del modelo",
+}
+
+[add.field.param]
+label = {
+  en = "Match data",
+  es = "Datos de juego",
+}
+
+[add.field."param.element"]
+label = {
+  en = "Element",
+  es = "Elemento",
+}
+enum = "chara_element"
+
+[add.field."param.position"]
+label = {
+  en = "Position",
+  es = "Posición",
+}
+enum = "chara_position"
+
+[add.field."param.sub_position"]
+label = {
+  en = "Second position",
+  es = "Segunda posición",
+}
+enum = "chara_position"
+
+[add.field."param.stats"]
+label = {
+  en = "Stats",
+  es = "Estadísticas",
+}
+
+[add.field."param.stat_mods"]
+label = {
+  en = "Stat changes",
+  es = "Ajuste de estadísticas",
+}
+
+[add.field."param.growth_pattern"]
+label = {
+  en = "Growth pattern",
+  es = "Reparto del crecimiento",
+}
+value_labels = {
+  balanced = {
+    en = "All alike",
+    es = "Todas por igual",
+  },
+  specialist = {
+    en = "More those of his position",
+    es = "Más las de su posición",
+  },
+}
+
+[add.field."param.growth"]
+label = {
+  en = "Growth",
+  es = "Crecimiento",
+}
+
+[add.field."param.rank"]
+label = {
+  en = "Rank",
+  es = "Rango",
+}
+
+[add.field."param.rarity"]
+label = {
+  en = "Rarity",
+  es = "Rareza",
+}
+
+[add.field.skills]
+label = {
+  en = "Techniques and power",
+  es = "Técnicas y poder",
+}
+
+[add.field."skills.techniques"]
+label = {
+  en = "Techniques",
+  es = "Técnicas",
+}
+key_ref = "technique"
+
+[add.field."skills.techniques.level"]
+label = {
+  en = "Level",
+  es = "Nivel",
+}
+min = 1
+max = 200
+
+[add.field."skills.techniques.grade"]
+label = {
+  en = "Starting growth",
+  es = "Crecimiento inicial",
+}
+min = 1
+max = 5
+
+[add.field."skills.spirit"]
+label = {
+  en = "Fighting Spirit",
+  es = "Espíritu Guerrero",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."skills.armour"]
+label = {
+  en = "Armour",
+  es = "Armadura",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."skills.miximax"]
+label = {
+  en = "Miximax",
+  es = "Miximax",
+}
+key_ref = "aura"
+min = 1
+record_label = {
+  en = "Miximax of his own",
+  es = "Miximax propio",
+}
+
+[add.field."skills.miximax.partner"]
+label = {
+  en = "Partner",
+  es = "Compañero",
+}
+ref = "character"
+
+[add.field."skills.miximax.look"]
+label = {
+  en = "Look of",
+  es = "Aspecto de",
+}
+ref = "character"
+
+[add.field."skills.miximax.technique"]
+label = {
+  en = "Technique",
+  es = "Técnica",
+}
+ref = "technique"
+
+[add.field."skills.miximax.stats"]
+label = {
+  en = "Stats it adds",
+  es = "Estadísticas que suma",
+}
+
+[add.field."skills.miximax.name"]
+label = {
+  en = "Name",
+  es = "Nombre",
+}
+
+[add.field."skills.totem"]
+label = {
+  en = "Totem",
+  es = "Tótem",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."skills.bond"]
+label = {
+  en = "Bond",
+  es = "Vínculo",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."skills.awakening"]
+label = {
+  en = "Awakening",
+  es = "Despertar",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."skills.mode_change"]
+label = {
+  en = "Mode change",
+  es = "Cambio de modo",
+}
+key_ref = "aura"
+min = 1
+
+[add.field.passive]
+label = {
+  en = "His own passive",
+  es = "Pasiva propia",
+}
+
+[add.field.motion]
+label = {
+  en = "Celebrations and poses",
+  es = "Celebraciones y poses",
+}
+
+[add.field."motion.celebrations"]
+label = {
+  en = "Celebrations",
+  es = "Celebraciones",
+}
+
+[add.field."motion.celebration_auto"]
+label = {
+  en = "Automatic celebration",
+  es = "Celebración automática",
+}
+
+[add.field."motion.menu_pose"]
+label = {
+  en = "Menu pose",
+  es = "Pose del menú",
+}
+
+[add.field."motion.pose_remap"]
+label = {
+  en = "Animation fit",
+  es = "Ajuste de animaciones",
+}
+
+[add.field.cards]
+label = {
+  en = "His cards",
+  es = "Sus cartas",
+}
+
+[add.field."cards.param"]
+label = {
+  en = "Match data",
+  es = "Datos de juego",
+}
+
+[add.field."cards.param.element"]
+label = {
+  en = "Element",
+  es = "Elemento",
+}
+enum = "chara_element"
+
+[add.field."cards.param.position"]
+label = {
+  en = "Position",
+  es = "Posición",
+}
+enum = "chara_position"
+
+[add.field."cards.param.sub_position"]
+label = {
+  en = "Second position",
+  es = "Segunda posición",
+}
+enum = "chara_position"
+
+[add.field."cards.param.stats"]
+label = {
+  en = "Stats",
+  es = "Estadísticas",
+}
+
+[add.field."cards.param.stat_mods"]
+label = {
+  en = "Stat changes",
+  es = "Ajuste de estadísticas",
+}
+
+[add.field."cards.param.growth_pattern"]
+label = {
+  en = "Growth pattern",
+  es = "Reparto del crecimiento",
+}
+value_labels = {
+  balanced = {
+    en = "All alike",
+    es = "Todas por igual",
+  },
+  specialist = {
+    en = "More those of his position",
+    es = "Más las de su posición",
+  },
+}
+
+[add.field."cards.param.growth"]
+label = {
+  en = "Growth",
+  es = "Crecimiento",
+}
+
+[add.field."cards.param.rank"]
+label = {
+  en = "Rank",
+  es = "Rango",
+}
+
+[add.field."cards.param.rarity"]
+label = {
+  en = "Rarity",
+  es = "Rareza",
+}
+
+[add.field."cards.skills"]
+label = {
+  en = "Techniques and power",
+  es = "Técnicas y poder",
+}
+
+[add.field."cards.skills.techniques"]
+label = {
+  en = "Techniques",
+  es = "Técnicas",
+}
+key_ref = "technique"
+
+[add.field."cards.skills.techniques.level"]
+label = {
+  en = "Level",
+  es = "Nivel",
+}
+min = 1
+max = 200
+
+[add.field."cards.skills.techniques.grade"]
+label = {
+  en = "Starting growth",
+  es = "Crecimiento inicial",
+}
+min = 1
+max = 5
+
+[add.field."cards.skills.spirit"]
+label = {
+  en = "Fighting Spirit",
+  es = "Espíritu Guerrero",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."cards.skills.armour"]
+label = {
+  en = "Armour",
+  es = "Armadura",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."cards.skills.miximax"]
+label = {
+  en = "Miximax",
+  es = "Miximax",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."cards.skills.totem"]
+label = {
+  en = "Totem",
+  es = "Tótem",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."cards.skills.bond"]
+label = {
+  en = "Bond",
+  es = "Vínculo",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."cards.skills.awakening"]
+label = {
+  en = "Awakening",
+  es = "Despertar",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."cards.skills.mode_change"]
+label = {
+  en = "Mode change",
+  es = "Cambio de modo",
+}
+key_ref = "aura"
+min = 1
+
+[add.field."cards.motion"]
+label = {
+  en = "Celebrations and poses",
+  es = "Celebraciones y poses",
+}
+
+[add.field."cards.motion.celebrations"]
+label = {
+  en = "Celebrations",
+  es = "Celebraciones",
+}
+
+[add.field."cards.motion.celebration_auto"]
+label = {
+  en = "Automatic celebration",
+  es = "Celebración automática",
+}
+
+[add.field."cards.motion.menu_pose"]
+label = {
+  en = "Menu pose",
+  es = "Pose del menú",
+}
+
+# A card has one power: writing one takes the place of the others. The Miximax of his own is apart.
+[add.choice."skills.power"]
+label = {
+  en = "Power",
+  es = "Poder",
+}
+fields = ["spirit", "armour", "miximax", "totem", "bond", "awakening", "mode_change"]
+
+[add.choice."cards.skills.power"]
+label = {
+  en = "Power",
+  es = "Poder",
+}
+fields = ["spirit", "armour", "miximax", "totem", "bond", "awakening", "mode_change"]
+
+[[add.section]]
+title = {
+  en = "Who he is",
+  es = "Quién es",
+}
+fields = ["base"]
+
+[[add.section]]
+title = {
+  en = "Looks",
+  es = "Aspecto",
+}
+fields = ["model"]
+
+[[add.section]]
+title = {
+  en = "Match data",
+  es = "Datos de juego",
+}
+fields = ["param"]
+
+[[add.section]]
+title = {
+  en = "Techniques and power",
+  es = "Técnicas y poder",
+}
+fields = ["skills"]
+
+[[add.section]]
+title = {
+  en = "His own passive",
+  es = "Pasiva propia",
+}
+fields = ["passive"]
+
+[[add.section]]
+title = {
+  en = "Celebrations and poses",
+  es = "Celebraciones y poses",
+}
+folded = true
+fields = ["motion"]
+
+[[add.section]]
+title = {
+  en = "His cards",
+  es = "Sus cartas",
+}
+folded = true
+fields = ["cards"]
+
+[[add.section]]
+title = {
+  en = "Record",
+  es = "Ficha",
+}
+folded = true
+fields = ["template", "tags", "hidden"]

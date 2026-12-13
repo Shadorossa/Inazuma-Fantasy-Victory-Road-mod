@@ -39,7 +39,12 @@ local xs = {
 local function hold_seconds()
   if xs.hold_seconds == nil then
     local v = VRFW.host.command(xs.HOLD_SECONDS)
-    xs.hold_seconds = type(v) == "number" and v or 0
+    if type(v) ~= "number" then
+      -- the script names the missing or wrong setting in loader.log; the skip stays off, never instant
+      S.log("no hold time from CMND_BASICQOL_XSKIP_HOLD (" .. tostring(v) .. "): the pre-match skip is off")
+      v = 0
+    end
+    xs.hold_seconds = v
   end
   return xs.hold_seconds
 end
@@ -69,7 +74,7 @@ local function guide_open()
     funcLuaMenuCommand(@crc:CMND_PLAY_ANIME@, xs.GUIDE, open_anime(), xs.DEFAULT)
   end
   xs.open = true
-  xs.shown = S.config("guide_seconds") or 0
+  xs.shown = S.config("guide_seconds")
 end
 
 local function guide_close()
@@ -113,7 +118,7 @@ local function hold_cover(dt, skippable)
   if S.get(S.COVER) ~= 1 then
     return
   end
-  local cover_out = S.config("cover_out_seconds") or 0
+  local cover_out = S.config("cover_out_seconds")
   if xs.cover_for == nil then
     xs.cover_for = cover_out
   end
@@ -128,8 +133,8 @@ local function hold_cover(dt, skippable)
     return
   end
   xs.stuck_for = xs.stuck_for + dt
-  if xs.stuck_for >= (S.config("stuck_seconds") or 0) then
-    S.uncover(S.config("cover_in_seconds") or 0, "event not skippable")
+  if xs.stuck_for >= S.config("stuck_seconds") then
+    S.uncover(S.config("cover_in_seconds"), "event not skippable")
   end
 end
 
@@ -143,7 +148,7 @@ end
 -- The fade to black first, then the direct jump (else the game's skip under the cover).
 local function jump_under_cover(dt, skippable)
   hold_cover(dt, skippable)
-  if S.get(S.COVER) == 1 and xs.cover_for < (S.config("cover_out_seconds") or 0) then
+  if S.get(S.COVER) == 1 and xs.cover_for < S.config("cover_out_seconds") then
     return
   end
   if not skippable then
@@ -155,7 +160,7 @@ local function jump_under_cover(dt, skippable)
     return
   end
   xs.jump_tries = (xs.jump_tries or 0) + 1
-  if xs.jump_tries >= (S.config("jump_tries") or 0) then
+  if xs.jump_tries >= S.config("jump_tries") then
     xs.cover_path = true
     S.log("direct jump not answered: cover path")
     retail_skip("X held (no direct jump)")
@@ -185,7 +190,7 @@ local function step_after_go(dt, skippable)
   hold_cover(dt, skippable)
   if xs.busy then
     xs.busy_for = xs.busy_for + dt
-    if not skippable or xs.busy_for >= (S.config("busy_seconds") or 0) then
+    if not skippable or xs.busy_for >= S.config("busy_seconds") then
       xs.busy = false
     end
   elseif skippable then
@@ -218,7 +223,7 @@ local function step()
     guide_close()
     return
   end
-  if BasicQOL.menu_key.held(xs.KEY, xs.CONTROLLERS) then
+  if VRFW.input_news.down(xs.KEY, xs.CONTROLLERS) then
     -- The game's own guide too (through the wrapper below, the X guide).
     OpenButtonGuideUI()
     guide_open()
@@ -227,7 +232,7 @@ local function step()
     if xs.hold >= seconds then
       S.set(S.GO, 1)
       S.set(S.COVER, 1)
-      S.cover(S.config("cover_out_seconds") or 0)
+      S.cover(S.config("cover_out_seconds"))
       xs.cover_for = 0
       xs.stuck_for = 0
       xs.jump_tries = nil
@@ -283,7 +288,7 @@ end)
 
 -- frame-calls: unarmed (every event that is no pre-match one) it reads the kept armed flag and calls nothing, the
 -- flag coming with the menu event BasicQOL.prematch_skip.state; armed (a pre-match event plays) it asks the event's
--- frame time and skippable state each frame for the hold ring, and the skip key only on input news (BasicQOL.menu_key).
+-- frame time and skippable state each frame for the hold ring, and the skip key only on input news (VRFW.input_news).
 VRFW.host.wrap_once("Step", "BasicQOL.prematch_skip", function(prev_step)
   local r = prev_step()
   local ok, err = pcall(step)

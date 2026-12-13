@@ -1,7 +1,6 @@
 type = "VRFW.Menu"
 # Player plate page keys (Features/MenuPolish/Patches/personal_plate_menu/120_page_keys.lua): two copies of the status base, stripped to their
 # Q / E glyphs, attached to it; the Lua places them beside the page dots.
-schema = 2
 
 [[VRFW.MenuObject]]
 name = "basicqol_page_keys"
@@ -17,8 +16,8 @@ remove = [
 [[VRFW.MenuObjectSet]]
 object = "soccer11_05_formation_status_base"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x0DDB2F82, 0x5A709C12, 0xB92FCC9C, 0] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x7ADC1F14, 0x5A709C12, 0xB92FCC9C, 1] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_page_keys0", "_pos_base01", "basicqol_page_keys", 0] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["basicqol_page_keys1", "_pos_base01", "basicqol_page_keys", 1] },
 ]
 
 [[VRFW.MenuPatch]]

@@ -1,50 +1,56 @@
 type = "VRFW.Option"
 # BasicQOL's settings: the rows the player sees on BasicQOL's page of the «Mods» screen and, under [config.*], the values only the author
 # tunes (docs/mods/basicqol.md lists each one).
-schema = 2
 
 # Side camera: Original or Side, the preset BasicQOL.side of Features/Cameras/side.toml (graft basicqol_camera_side).
 [[add]]
 id = "camera"
 visual = true
-kind = "toggle"
-label.en = "Match camera"
-label.es = "Cámara del partido"
-label.fr = "Caméra du match"
-label.de = "Spielkamera"
-label.it = "Telecamera della partita"
-label.pt = "Câmera da partida"
-label.ja = "試合のカメラ"
-label.zh_hans = "比赛镜头"
-label.zh_hant = "比賽鏡頭"
-help.en = "Original or Side: from the touchline, following the ball, like FIFA."
-help.es = "Original o Lateral: desde la banda siguiendo el balón, como en FIFA."
-help.fr = "Originale ou Latérale : depuis la touche, en suivant le ballon, comme FIFA."
-help.de = "Original oder Seitlich: von der Seitenlinie, dem Ball folgend, wie FIFA."
-help.it = "Originale o Laterale: dalla linea laterale seguendo la palla, come FIFA."
-help.pt = "Original ou Lateral: da linha lateral, seguindo a bola, como no FIFA."
-help.ja = "オリジナルかサイド：FIFAのようにタッチラインからボールを追います。"
-help.zh_hans = "原版或侧面：像FIFA一样从边线跟随足球。"
-help.zh_hant = "原版或側面：像FIFA一樣從邊線跟隨足球。"
+label = {
+  en = "Match camera",
+  es = "Cámara del partido",
+  fr = "Caméra du match",
+  de = "Spielkamera",
+  it = "Telecamera della partita",
+  pt = "Câmera da partida",
+  ja = "試合のカメラ",
+  zh_hans = "比赛镜头",
+  zh_hant = "比賽鏡頭",
+}
+help = {
+  en = "Original or Side: from the touchline, following the ball, like FIFA.",
+  es = "Original o Lateral: desde la banda siguiendo el balón, como en FIFA.",
+  fr = "Originale ou Latérale : depuis la touche, en suivant le ballon, comme FIFA.",
+  de = "Original oder Seitlich: von der Seitenlinie, dem Ball folgend, wie FIFA.",
+  it = "Originale o Laterale: dalla linea laterale seguendo la palla, come FIFA.",
+  pt = "Original ou Lateral: da linha lateral, seguindo a bola, como no FIFA.",
+  ja = "オリジナルかサイド：FIFAのようにタッチラインからボールを追います。",
+  zh_hans = "原版或侧面：像FIFA一样从边线跟随足球。",
+  zh_hant = "原版或側面：像FIFA一樣從邊線跟隨足球。",
+}
 parent = "mod_options.game_settings"
-off.en = "Original"
-off.es = "Original"
-off.fr = "Originale"
-off.de = "Original"
-off.it = "Originale"
-off.pt = "Original"
-off.ja = "オリジナル"
-off.zh_hans = "原版"
-off.zh_hant = "原版"
-on.en = "Side"
-on.es = "Lateral"
-on.fr = "Latérale"
-on.de = "Seitlich"
-on.it = "Laterale"
-on.pt = "Lateral"
-on.ja = "サイド"
-on.zh_hans = "侧面"
-on.zh_hant = "側面"
+off = {
+  en = "Original",
+  es = "Original",
+  fr = "Originale",
+  de = "Original",
+  it = "Originale",
+  pt = "Original",
+  ja = "オリジナル",
+  zh_hans = "原版",
+  zh_hant = "原版",
+}
+on = {
+  en = "Side",
+  es = "Lateral",
+  fr = "Latérale",
+  de = "Seitlich",
+  it = "Laterale",
+  pt = "Lateral",
+  ja = "サイド",
+  zh_hans = "侧面",
+  zh_hant = "側面",
+}
 default = 0
 order = 105
 category_key = "mod_options.category_camera"
@@ -55,17 +61,18 @@ category_key = "mod_options.category_camera"
 [[add]]
 id = "minimap_orientation"
 visual = true
-kind = "list"
 label = "minimap_orientation"
-help.en = "Vertical: the own team attacks upward. Horizontal: goals left and right. Applies from the next match."
-help.es = "Vertical: tu equipo ataca hacia arriba. Horizontal: porterías a izquierda y derecha. Se aplica desde el próximo partido."
-help.fr = "Verticale : ton équipe attaque vers le haut. Horizontale : buts à gauche et à droite. S'applique au prochain match."
-help.de = "Vertikal: dein Team greift nach oben an. Horizontal: Tore links und rechts. Gilt ab dem nächsten Spiel."
-help.it = "Verticale: la tua squadra attacca verso l'alto. Orizzontale: porte a sinistra e a destra. Vale dalla prossima partita."
-help.pt = "Vertical: o seu time ataca para cima. Horizontal: gols à esquerda e à direita. Aplica-se a partir da próxima partida."
-help.ja = "縦：自チームが上へ攻めます。横：ゴールが左右。次の試合から反映されます。"
-help.zh_hans = "竖向：己方向上进攻。横向：球门在左右两侧。从下一场比赛起生效。"
-help.zh_hant = "直向：己方向上進攻。橫向：球門在左右兩側。從下一場比賽起生效。"
+help = {
+  en = "Vertical: the own team attacks upward. Horizontal: goals left and right. Applies from the next match.",
+  es = "Vertical: tu equipo ataca hacia arriba. Horizontal: porterías a izquierda y derecha. Se aplica desde el próximo partido.",
+  fr = "Verticale : ton équipe attaque vers le haut. Horizontale : buts à gauche et à droite. S'applique au prochain match.",
+  de = "Vertikal: dein Team greift nach oben an. Horizontal: Tore links und rechts. Gilt ab dem nächsten Spiel.",
+  it = "Verticale: la tua squadra attacca verso l'alto. Orizzontale: porte a sinistra e a destra. Vale dalla prossima partita.",
+  pt = "Vertical: o seu time ataca para cima. Horizontal: gols à esquerda e à direita. Aplica-se a partir da próxima partida.",
+  ja = "縦：自チームが上へ攻めます。横：ゴールが左右。次の試合から反映されます。",
+  zh_hans = "竖向：己方向上进攻。横向：球门在左右两侧。从下一场比赛起生效。",
+  zh_hant = "直向：己方向上進攻。橫向：球門在左右兩側。從下一場比賽起生效。",
+}
 parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "mo_horizontal" },
@@ -80,17 +87,18 @@ category_key = "mod_options.category_match"
 [[add]]
 id = "visual_style"
 visual = true
-kind = "list"
 label = "visual_style"
-help.en = "Look of the 3D image (not the menus). Applies at once."
-help.es = "Aspecto de la imagen 3D (no los menús). Se aplica al momento."
-help.fr = "Rendu de l'image 3D (pas les menus). S'applique aussitôt."
-help.de = "Aussehen des 3D-Bilds (nicht der Menüs). Gilt sofort."
-help.it = "Aspetto dell'immagine 3D (non i menu). Si applica subito."
-help.pt = "Aspecto da imagem 3D (não os menus). Aplica-se de imediato."
-help.ja = "3D映像の見た目（メニューは除く）。すぐに反映されます。"
-help.zh_hans = "3D画面的外观（不含菜单）。立即生效。"
-help.zh_hant = "3D畫面的外觀（不含選單）。立即生效。"
+help = {
+  en = "Look of the 3D image (not the menus). Applies at once.",
+  es = "Aspecto de la imagen 3D (no los menús). Se aplica al momento.",
+  fr = "Rendu de l'image 3D (pas les menus). S'applique aussitôt.",
+  de = "Aussehen des 3D-Bilds (nicht der Menüs). Gilt sofort.",
+  it = "Aspetto dell'immagine 3D (non i menu). Si applica subito.",
+  pt = "Aspecto da imagem 3D (não os menus). Aplica-se de imediato.",
+  ja = "3D映像の見た目（メニューは除く）。すぐに反映されます。",
+  zh_hans = "3D画面的外观（不含菜单）。立即生效。",
+  zh_hant = "3D畫面的外觀（不含選單）。立即生效。",
+}
 parent = "mod_options.custom_style"
 values = [
     { value = 0, text = "original_value" },
@@ -108,17 +116,18 @@ category_key = "mod_options.category_graphics"
 [[add]]
 id = "outline"
 visual = true
-kind = "list"
 label = "outline_lines"
-help.en = "All: every line, as in the game. No character contour: removes the outline of characters, keshin and the ball. None: removes every line."
-help.es = "Todos: todas las líneas, como en el juego. Sin contorno de personajes: quita el de personajes, keshin y balón. Ninguno: quita todas."
-help.fr = "Tous : toutes les lignes, comme dans le jeu. Sans contour des personnages : retire celui des personnages, keshin et ballon. Aucun : tout."
-help.de = "Alle: alle Linien wie im Spiel. Ohne Figurenkontur: entfernt die Kontur von Figuren, Keshin und Ball. Keine: entfernt alle Linien."
-help.it = "Tutti: tutte le linee, come nel gioco. Senza contorno dei personaggi: toglie quello di personaggi, keshin e pallone. Nessuno: tutte."
-help.pt = "Todos: todas as linhas, como no jogo. Sem contorno nos personagens: tira o dos personagens, keshin e bola. Nenhum: tira todas."
-help.ja = "すべて：ゲーム通りすべての線。キャラの輪郭線なし：キャラ・化身・ボールの輪郭線を消す。なし：すべての線を消す。"
-help.zh_hans = "全部：与原版相同，显示所有线条。无角色轮廓线：去掉角色、化身和球的轮廓线。无：去掉所有线条。"
-help.zh_hant = "全部：與原版相同，顯示所有線條。無角色輪廓線：去掉角色、化身和球的輪廓線。無：去掉所有線條。"
+help = {
+  en = "All: every line, as in the game. No character contour: removes the outline of characters, keshin and the ball. None: removes every line.",
+  es = "Todos: todas las líneas, como en el juego. Sin contorno de personajes: quita el de personajes, keshin y balón. Ninguno: quita todas.",
+  fr = "Tous : toutes les lignes, comme dans le jeu. Sans contour des personnages : retire celui des personnages, keshin et ballon. Aucun : tout.",
+  de = "Alle: alle Linien wie im Spiel. Ohne Figurenkontur: entfernt die Kontur von Figuren, Keshin und Ball. Keine: entfernt alle Linien.",
+  it = "Tutti: tutte le linee, come nel gioco. Senza contorno dei personaggi: toglie quello di personaggi, keshin e pallone. Nessuno: tutte.",
+  pt = "Todos: todas as linhas, como no jogo. Sem contorno nos personagens: tira o dos personagens, keshin e bola. Nenhum: tira todas.",
+  ja = "すべて：ゲーム通りすべての線。キャラの輪郭線なし：キャラ・化身・ボールの輪郭線を消す。なし：すべての線を消す。",
+  zh_hans = "全部：与原版相同，显示所有线条。无角色轮廓线：去掉角色、化身和球的轮廓线。无：去掉所有线条。",
+  zh_hant = "全部：與原版相同，顯示所有線條。無角色輪廓線：去掉角色、化身和球的輪廓線。無：去掉所有線條。",
+}
 parent = "mod_options.custom_style"
 values = [
     { value = 0, text = "ol_all" },
@@ -133,17 +142,18 @@ category_key = "mod_options.category_graphics"
 [[add]]
 id = "shadows"
 visual = true
-kind = "list"
 label = "world_shadows"
-help.en = "Edges of the shadows of stadiums, goals and players on the pitch. Original: the game's hard, stepped edges. Applies at once."
-help.es = "Bordes de las sombras de estadios, porterías y jugadores en el campo. Original: los bordes duros del juego. Se aplica al momento."
-help.fr = "Bords des ombres des stades, buts et joueurs sur le terrain. Original : les bords durs du jeu. S'applique aussitôt."
-help.de = "Ränder der Schatten von Stadien, Toren und Spielern auf dem Platz. Original: die harten Kanten des Spiels. Gilt sofort."
-help.it = "Bordi delle ombre di stadi, porte e giocatori sul campo. Originale: i bordi netti del gioco. Si applica subito."
-help.pt = "Bordas das sombras de estádios, gols e jogadores no campo. Original: as bordas duras do jogo. Aplica-se de imediato."
-help.ja = "スタジアム・ゴール・選手がフィールドに落とす影のふち。オリジナル：ゲーム本来の硬いふち。すぐに反映されます。"
-help.zh_hans = "球场、球门和球员在场上投下的阴影边缘。原版：游戏原本的硬边。立即生效。"
-help.zh_hant = "球場、球門和球員在場上投下的陰影邊緣。原版：遊戲原本的硬邊。立即生效。"
+help = {
+  en = "Edges of the shadows of stadiums, goals and players on the pitch. Original: the game's hard, stepped edges. Applies at once.",
+  es = "Bordes de las sombras de estadios, porterías y jugadores en el campo. Original: los bordes duros del juego. Se aplica al momento.",
+  fr = "Bords des ombres des stades, buts et joueurs sur le terrain. Original : les bords durs du jeu. S'applique aussitôt.",
+  de = "Ränder der Schatten von Stadien, Toren und Spielern auf dem Platz. Original: die harten Kanten des Spiels. Gilt sofort.",
+  it = "Bordi delle ombre di stadi, porte e giocatori sul campo. Originale: i bordi netti del gioco. Si applica subito.",
+  pt = "Bordas das sombras de estádios, gols e jogadores no campo. Original: as bordas duras do jogo. Aplica-se de imediato.",
+  ja = "スタジアム・ゴール・選手がフィールドに落とす影のふち。オリジナル：ゲーム本来の硬いふち。すぐに反映されます。",
+  zh_hans = "球场、球门和球员在场上投下的阴影边缘。原版：游戏原本的硬边。立即生效。",
+  zh_hant = "球場、球門和球員在場上投下的陰影邊緣。原版：遊戲原本的硬邊。立即生效。",
+}
 parent = "mod_options.custom_style"
 values = [
     { value = 0, text = "original_value" },
@@ -159,17 +169,18 @@ category_key = "mod_options.category_graphics"
 [[add]]
 id = "character_light"
 visual = true
-kind = "list"
 label = "character_light"
-help.en = "Light on the players: Vivid = stronger rim and highlights, Soft = lighter shadow side, Warm / Cool = shadow and rim tint. Applies at once."
-help.es = "Luz en los jugadores: Viva = borde y brillos más fuertes, Suave = lado en sombra más claro, Cálida / Fría = tono. Se aplica al momento."
-help.fr = "Lumière sur les joueurs : Vive = contour et reflets plus forts, Douce = côté ombre plus clair, Chaude / Froide = teinte. S'applique aussitôt."
-help.de = "Licht auf den Spielern: Lebhaft = stärkerer Rand und Glanz, Sanft = hellere Schattenseite, Warm / Kühl = Farbton. Gilt sofort."
-help.it = "Luce sui giocatori: Viva = bordo e riflessi più forti, Morbida = lato in ombra più chiaro, Calda / Fredda = tono. Si applica subito."
-help.pt = "Luz nos jogadores: Viva = borda e brilhos mais fortes, Suave = lado na sombra mais claro, Quente / Fria = tom. Aplica-se de imediato."
-help.ja = "選手の光：ビビッド＝縁と光沢が強い、ソフト＝影側が明るい、暖色／寒色＝影と縁の色味。すぐに反映されます。"
-help.zh_hans = "球员身上的光：鲜明＝边缘和高光更强，柔和＝阴影面更亮，暖色／冷色＝阴影和边缘色调。立即生效。"
-help.zh_hant = "球員身上的光：鮮明＝邊緣和高光更強，柔和＝陰影面更亮，暖色／冷色＝陰影和邊緣色調。立即生效。"
+help = {
+  en = "Light on the players: Vivid = stronger rim and highlights, Soft = lighter shadow side, Warm / Cool = shadow and rim tint. Applies at once.",
+  es = "Luz en los jugadores: Viva = borde y brillos más fuertes, Suave = lado en sombra más claro, Cálida / Fría = tono. Se aplica al momento.",
+  fr = "Lumière sur les joueurs : Vive = contour et reflets plus forts, Douce = côté ombre plus clair, Chaude / Froide = teinte. S'applique aussitôt.",
+  de = "Licht auf den Spielern: Lebhaft = stärkerer Rand und Glanz, Sanft = hellere Schattenseite, Warm / Kühl = Farbton. Gilt sofort.",
+  it = "Luce sui giocatori: Viva = bordo e riflessi più forti, Morbida = lato in ombra più chiaro, Calda / Fredda = tono. Si applica subito.",
+  pt = "Luz nos jogadores: Viva = borda e brilhos mais fortes, Suave = lado na sombra mais claro, Quente / Fria = tom. Aplica-se de imediato.",
+  ja = "選手の光：ビビッド＝縁と光沢が強い、ソフト＝影側が明るい、暖色／寒色＝影と縁の色味。すぐに反映されます。",
+  zh_hans = "球员身上的光：鲜明＝边缘和高光更强，柔和＝阴影面更亮，暖色／冷色＝阴影和边缘色调。立即生效。",
+  zh_hant = "球員身上的光：鮮明＝邊緣和高光更強，柔和＝陰影面更亮，暖色／冷色＝陰影和邊緣色調。立即生效。",
+}
 parent = "mod_options.custom_style"
 values = [
     { value = 0, text = "original_value" },
@@ -186,38 +197,74 @@ category_key = "mod_options.category_graphics"
 [[add]]
 id = "ssao"
 visual = true
-kind = "toggle"
 label = "ambient_occlusion"
-help.en = "Trial: the game's own ambient occlusion (soft shade in corners and under objects), which it leaves off. It may change nothing."
-help.es = "Prueba: la oclusión ambiental del propio juego (sombra suave en rincones y bajo objetos), que deja apagada. Puede no cambiar nada."
-help.fr = "Essai : l'occlusion ambiante du jeu (ombre douce dans les coins et sous les objets), qu'il laisse éteinte. Peut ne rien changer."
-help.de = "Test: die eigene Umgebungsverdeckung des Spiels (weicher Schatten in Ecken und unter Objekten), die es aus lässt. Ändert evtl. nichts."
-help.it = "Prova: l'occlusione ambientale del gioco (ombra morbida negli angoli e sotto gli oggetti), che lascia spenta. Può non cambiare nulla."
-help.pt = "Teste: a oclusão ambiente do próprio jogo (sombra suave em cantos e sob objetos), que ele deixa desligada. Pode não mudar nada."
-help.ja = "試験：ゲーム本来のアンビエントオクルージョン（隅や物の下のやわらかい陰）。ゲームではオフです。変化しない場合があります。"
-help.zh_hans = "试验：游戏自带的环境光遮蔽（角落和物体下方的柔和阴影），游戏默认关闭。可能没有变化。"
-help.zh_hant = "試驗：遊戲內建的環境光遮蔽（角落和物體下方的柔和陰影），遊戲預設關閉。可能沒有變化。"
+help = {
+  en = "Trial: the game's own ambient occlusion (soft shade in corners and under objects), which it leaves off. It may change nothing.",
+  es = "Prueba: la oclusión ambiental del propio juego (sombra suave en rincones y bajo objetos), que deja apagada. Puede no cambiar nada.",
+  fr = "Essai : l'occlusion ambiante du jeu (ombre douce dans les coins et sous les objets), qu'il laisse éteinte. Peut ne rien changer.",
+  de = "Test: die eigene Umgebungsverdeckung des Spiels (weicher Schatten in Ecken und unter Objekten), die es aus lässt. Ändert evtl. nichts.",
+  it = "Prova: l'occlusione ambientale del gioco (ombra morbida negli angoli e sotto gli oggetti), che lascia spenta. Può non cambiare nulla.",
+  pt = "Teste: a oclusão ambiente do próprio jogo (sombra suave em cantos e sob objetos), que ele deixa desligada. Pode não mudar nada.",
+  ja = "試験：ゲーム本来のアンビエントオクルージョン（隅や物の下のやわらかい陰）。ゲームではオフです。変化しない場合があります。",
+  zh_hans = "试验：游戏自带的环境光遮蔽（角落和物体下方的柔和阴影），游戏默认关闭。可能没有变化。",
+  zh_hant = "試驗：遊戲內建的環境光遮蔽（角落和物體下方的柔和陰影），遊戲預設關閉。可能沒有變化。",
+}
 parent = "mod_options.custom_style"
 default = 0
 order = 129
 restart = true  # posteffect_data and light_data are read at the start
 category_key = "mod_options.category_advanced"
 
+# Game optimizations: faster ways to get the same answers some slow game functions give, read at the start
+# (docs/framework/inventory-find.md: Inventory.FindStack reads the inventory records directly and compares its first answers with
+# the game's). Off = every one of them is the game's own.
+[[add]]
+id = "game_optimizations"
+visual = true  # the answers are the game's own: nothing a synced match could compare differs
+label = {
+  en = "Game optimizations",
+  es = "Optimizaciones del juego",
+  fr = "Optimisations du jeu",
+  de = "Spieloptimierungen",
+  it = "Ottimizzazioni del gioco",
+  pt = "Otimizações do jogo",
+  ja = "ゲームの最適化",
+  zh_hans = "游戏优化",
+  zh_hant = "遊戲最佳化",
+}
+help = {
+  en = "Faster ways to get the same results the game gives (for example, finding items in the inventory). Applies after a restart.",
+  es = "Formas más rápidas de obtener los mismos resultados que da el juego (por ejemplo, buscar objetos en el inventario). Se aplica tras reiniciar.",
+  fr = "Des façons plus rapides d'obtenir les mêmes résultats que le jeu (par exemple, chercher des objets dans l'inventaire). S'applique après un redémarrage.",
+  de = "Schnellere Wege zu denselben Ergebnissen wie im Spiel (zum Beispiel Gegenstände im Inventar finden). Gilt nach einem Neustart.",
+  it = "Modi più rapidi per ottenere gli stessi risultati del gioco (per esempio, cercare oggetti nell'inventario). Vale dopo un riavvio.",
+  pt = "Formas mais rápidas de obter os mesmos resultados do jogo (por exemplo, procurar itens no inventário). Aplica-se após reiniciar.",
+  ja = "ゲームと同じ結果をより速く得ます（例：インベントリのアイテム検索）。再起動後に反映されます。",
+  zh_hans = "用更快的方式得到与游戏相同的结果（例如在库存中查找物品）。重启后生效。",
+  zh_hant = "用更快的方式得到與遊戲相同的結果（例如在庫存中查找物品）。重新啟動後生效。",
+}
+parent = "mod_options.game_settings"
+default = 1
+order = 131
+restart = true  # Inventory.FindStack's detour is placed at the start
+category_key = "mod_options.category_advanced"
+
 # Match clock: real seconds per match minute at normal speed, 2.0 to 15.0; 0 = the game's rate (Features/Gameplay/Scripts/match_clock.lua).
 [[add]]
 id = "match_clock"
 visual = true  # local only: a synced match keeps the game's clock, so two players never compare it
-kind = "list"
 label = "match_clock"
-help.en = "Real seconds one minute of the match clock lasts. Original: the game's own speed. Both teams, from the next match."
-help.es = "Segundos reales que dura un minuto del reloj del partido. Original: la velocidad del juego. Ambos equipos, desde el próximo partido."
-help.fr = "Secondes réelles d'une minute de l'horloge du match. Original : la vitesse du jeu. Les deux équipes, dès le prochain match."
-help.de = "Echte Sekunden pro Minute der Spieluhr. Original: das Tempo des Spiels. Beide Teams, ab dem nächsten Spiel."
-help.it = "Secondi reali di un minuto dell'orologio di partita. Originale: la velocità del gioco. Entrambe le squadre, dalla prossima partita."
-help.pt = "Segundos reais de um minuto do relógio da partida. Original: a velocidade do jogo. Ambos os times, a partir da próxima partida."
-help.ja = "試合時計の1分が実際に何秒かかるか。オリジナル：ゲーム本来の速さ。両チーム、次の試合から。"
-help.zh_hans = "比赛时钟1分钟对应的现实秒数。原版：游戏本来的速度。双方队伍，从下一场比赛起生效。"
-help.zh_hant = "比賽時鐘1分鐘對應的現實秒數。原版：遊戲本來的速度。雙方隊伍，從下一場比賽起生效。"
+help = {
+  en = "Real seconds one minute of the match clock lasts. Original: the game's own speed. Both teams, from the next match.",
+  es = "Segundos reales que dura un minuto del reloj del partido. Original: la velocidad del juego. Ambos equipos, desde el próximo partido.",
+  fr = "Secondes réelles d'une minute de l'horloge du match. Original : la vitesse du jeu. Les deux équipes, dès le prochain match.",
+  de = "Echte Sekunden pro Minute der Spieluhr. Original: das Tempo des Spiels. Beide Teams, ab dem nächsten Spiel.",
+  it = "Secondi reali di un minuto dell'orologio di partita. Originale: la velocità del gioco. Entrambe le squadre, dalla prossima partita.",
+  pt = "Segundos reais de um minuto do relógio da partida. Original: a velocidade do jogo. Ambos os times, a partir da próxima partida.",
+  ja = "試合時計の1分が実際に何秒かかるか。オリジナル：ゲーム本来の速さ。両チーム、次の試合から。",
+  zh_hans = "比赛时钟1分钟对应的现实秒数。原版：游戏本来的速度。双方队伍，从下一场比赛起生效。",
+  zh_hant = "比賽時鐘1分鐘對應的現實秒數。原版：遊戲本來的速度。雙方隊伍，從下一場比賽起生效。",
+}
 parent = "mod_options.game_settings"
 values = [
     2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5,
@@ -238,23 +285,56 @@ order = 104
 category_key = "mod_options.category_match"
 
 
-# Technique cut-in skip: A / Enter in a match ends the running technique cut-in (Features/Prematch/Scripts/cutin_skip.lua, graft basicqol_cutin_skip).
+# Technique cut-in skip: A / Enter in a match ends the running technique or Special Tactics cut-in (Features/Prematch/Scripts/cutin_skip.lua, graft basicqol_cutin_skip).
 [[add]]
 id = "cutin_skip"
-kind = "toggle"
 label = "cutin_skip"
-help.en = "A / Enter skips the cut-in of a special move, keshin, Armed, Miximax or transformation; the result stays the same. Never online."
-help.es = "A / Intro salta la escena de una supertécnica, keshin, armadura, Miximax o transformación; el resultado no cambia. Nunca en línea."
-help.fr = "A / Entrée passe la scène d'une technique spéciale, d'un keshin, d'une armure, d'un Miximax ou d'une transformation. Jamais en ligne."
-help.de = "A / Enter überspringt die Szene einer Spezialtechnik, eines Keshin, einer Rüstung, eines Miximax oder einer Verwandlung. Nie online."
-help.it = "A / Invio salta la scena di una tecnica speciale, keshin, armatura, Miximax o trasformazione; il risultato non cambia. Mai online."
-help.pt = "A / Enter pula a cena de uma técnica especial, keshin, armadura, Miximax ou transformação; o resultado não muda. Nunca online."
-help.ja = "A / Enterで必殺技・化身・アームド・ミキシマックス・変身のカットインを飛ばす。結果は変わらない。オンラインでは無効。"
-help.zh_hans = "按A / Enter跳过必杀技、化身、化身武装、极限合体和变身的过场，结果不变。联机时无效。"
-help.zh_hant = "按A / Enter跳過必殺技、化身、化身武裝、極限合體和變身的過場，結果不變。連線時無效。"
+help = {
+  en = "A / Enter skips the cut-in of a special move, Special Tactics, keshin, Armed, Miximax or transformation; the result stays the same. Never online.",
+  es = "A / Intro salta la escena de una supertécnica, táctica especial, keshin, armadura, Miximax o transformación; el resultado no cambia. Nunca en línea.",
+  fr = "A / Entrée passe la scène d'une technique spéciale, d'une tactique spéciale, d'un keshin, d'une armure, d'un Miximax ou d'une transformation. Jamais en ligne.",
+  de = "A / Enter überspringt die Szene einer Spezialtechnik, einer Spezialtaktik, eines Keshin, einer Rüstung, eines Miximax oder einer Verwandlung. Nie online.",
+  it = "A / Invio salta la scena di una tecnica speciale, tattica speciale, keshin, armatura, Miximax o trasformazione; il risultato non cambia. Mai online.",
+  pt = "A / Enter pula a cena de uma técnica especial, tática especial, keshin, armadura, Miximax ou transformação; o resultado não muda. Nunca online.",
+  ja = "A / Enterで必殺技・必殺タクティクス・化身・アームド・ミキシマックス・変身のカットインを飛ばす。結果は変わらない。オンラインでは無効。",
+  zh_hans = "按A / Enter跳过必杀技、必杀战术、化身、化身武装、极限合体和变身的过场，结果不变。联机时无效。",
+  zh_hant = "按A / Enter跳過必殺技、必殺戰術、化身、化身武裝、極限合體和變身的過場，結果不變。連線時無效。",
+}
 parent = "mod_options.game_settings"
 default = 1
 order = 106
+category_key = "mod_options.category_camera"
+
+# Smooth shot chains: a shot that follows another shot in flight starts its scene at the move's `chain_start` frame
+# (VRFW `[VRFW.ChainStart]` in Content/Techniques/chain_start.toml names this row). Read at each such scene start, so a
+# change acts at once; not `visual`: an online room plays the host's value on both PCs.
+[[add]]
+id = "smooth_chains"
+label = {
+  en = "Smooth shot chains",
+  es = "Cadenas de tiro fluidas",
+  fr = "Enchaînements de tirs fluides",
+  de = "Flüssige Schussketten",
+  it = "Catene di tiri fluide",
+  pt = "Cadeias de chute fluidas",
+  ja = "なめらかなシュートチェイン",
+  zh_hans = "流畅的射门连携",
+  zh_hant = "流暢的射門連攜",
+}
+help = {
+  en = "When a player shoots a ball that another shot sent, his special move skips its run-up and starts right at the kick.",
+  es = "Cuando un jugador remata un balón que viene de otro tiro, su supertécnica se salta la preparación y empieza en la patada.",
+  fr = "Quand un joueur reprend un ballon venu d'un autre tir, sa technique spéciale saute la préparation et commence à la frappe.",
+  de = "Schießt ein Spieler einen Ball, der von einem anderen Schuss kommt, überspringt seine Spezialtechnik den Anlauf und beginnt beim Schuss.",
+  it = "Quando un giocatore calcia una palla arrivata da un altro tiro, la sua tecnica speciale salta la rincorsa e parte dal calcio.",
+  pt = "Quando um jogador chuta uma bola que veio de outro chute, sua Técnica Especial pula a preparação e começa no chute.",
+  ja = "他のシュートのボールを打ち返すとき、必殺技は助走を飛ばしてキックの場面から始まる。",
+  zh_hans = "球员接另一次射门的球再射门时，必杀技跳过助跑，从踢球开始。",
+  zh_hant = "球員接另一次射門的球再射門時，必殺技跳過助跑，從踢球開始。",
+}
+parent = "mod_options.game_settings"
+default = 1
+order = 120
 category_key = "mod_options.category_camera"
 
 # 3DS special tactics (Content/Techniques/supertactics_3ds): 17 retail special tactics open with their 3DS scene.
@@ -264,43 +344,47 @@ category_key = "mod_options.category_camera"
 # (or drop `hidden` to offer the row again); then restart (the files are read at the start).
 [[add]]
 id = "supertactics_3ds"
-kind = "toggle"
 hidden = true
 default = 0
-label.en = "3DS Special Tactics"
-label.es = "Tácticas especiales de 3DS"
-label.fr = "Tactiques spéciales de la 3DS"
-label.de = "3DS-Spezialtaktiken"
-label.it = "Tattiche speciali del 3DS"
-label.pt = "Táticas Especiais do 3DS"
-label.ja = "3DSの必殺タクティクス"
-label.zh_hans = "3DS必杀战术"
-label.zh_hant = "3DS必殺戰術"
+label = {
+  en = "3DS Special Tactics",
+  es = "Tácticas especiales de 3DS",
+  fr = "Tactiques spéciales de la 3DS",
+  de = "3DS-Spezialtaktiken",
+  it = "Tattiche speciali del 3DS",
+  pt = "Táticas Especiais do 3DS",
+  ja = "3DSの必殺タクティクス",
+  zh_hans = "3DS必杀战术",
+  zh_hant = "3DS必殺戰術",
+}
 category_key = "mod_options.category_match"
 
 # Stoppage time: the live switch of the files of Features/StoppageTime (`switch = "stoppage_time"`: added time per half
 # and play-on while attacking; its values in the part's options.toml), read again at every match setup.
 [[add]]
 id = "stoppage_time"
-kind = "toggle"
-label.en = "Stoppage Time"
-label.es = "Tiempo añadido"
-label.fr = "Temps additionnel"
-label.de = "Nachspielzeit"
-label.it = "Recupero"
-label.pt = "Tempo de acréscimo"
-label.ja = "アディショナルタイム"
-label.zh_hans = "补时"
-label.zh_hant = "補時"
-help.en = "Fouls, special moves, keeper scenes, goals and substitutions add 1 to 5 minutes to each half, shown as «+N». Off: no added time."
-help.es = "Faltas, supertécnicas, paradas, goles y cambios añaden de 1 a 5 minutos a cada parte, con un aviso «+N». Desactivado: sin añadido."
-help.fr = "Fautes, techniques spéciales, arrêts, buts et changements ajoutent 1 à 5 minutes à chaque mi-temps, avec «+N». Désactivé : aucun ajout."
-help.de = "Fouls, Spezialtechniken, Paraden, Tore und Wechsel geben jeder Halbzeit 1 bis 5 Minuten, angezeigt als «+N». Aus: keine."
-help.it = "Falli, tecniche speciali, parate, gol e cambi aggiungono da 1 a 5 minuti a ogni tempo, con l'avviso «+N». Disattivato: niente recupero."
-help.pt = "Faltas, técnicas especiais, defesas, gols e substituições somam 1 a 5 minutos a cada tempo, com «+N». Desativado: sem acréscimos."
-help.ja = "反則・必殺技・キーパーの場面・ゴール・交代で前後半に1〜5分を追加し、「+N」を表示。オフ：追加なし。"
-help.zh_hans = "犯规、必杀技、门将场面、进球和换人会为每个半场增加1至5分钟，并显示“+N”。关闭：没有补时。"
-help.zh_hant = "犯規、必殺技、門將場面、進球和換人會為每個半場增加1至5分鐘，並顯示「+N」。關閉：沒有補時。"
+label = {
+  en = "Stoppage Time",
+  es = "Tiempo añadido",
+  fr = "Temps additionnel",
+  de = "Nachspielzeit",
+  it = "Recupero",
+  pt = "Tempo de acréscimo",
+  ja = "アディショナルタイム",
+  zh_hans = "补时",
+  zh_hant = "補時",
+}
+help = {
+  en = "Fouls, special moves, keeper scenes, goals and substitutions add 1 to 5 minutes to each half, shown as «+N». Off: no added time.",
+  es = "Faltas, supertécnicas, paradas, goles y cambios añaden de 1 a 5 minutos a cada parte, con un aviso «+N». Desactivado: sin añadido.",
+  fr = "Fautes, techniques spéciales, arrêts, buts et changements ajoutent 1 à 5 minutes à chaque mi-temps, avec «+N». Désactivé : aucun ajout.",
+  de = "Fouls, Spezialtechniken, Paraden, Tore und Wechsel geben jeder Halbzeit 1 bis 5 Minuten, angezeigt als «+N». Aus: keine.",
+  it = "Falli, tecniche speciali, parate, gol e cambi aggiungono da 1 a 5 minuti a ogni tempo, con l'avviso «+N». Disattivato: niente recupero.",
+  pt = "Faltas, técnicas especiais, defesas, gols e substituições somam 1 a 5 minutos a cada tempo, com «+N». Desativado: sem acréscimos.",
+  ja = "反則・必殺技・キーパーの場面・ゴール・交代で前後半に1〜5分を追加し、「+N」を表示。オフ：追加なし。",
+  zh_hans = "犯规、必杀技、门将场面、进球和换人会为每个半场增加1至5分钟，并显示“+N”。关闭：没有补时。",
+  zh_hant = "犯規、必殺技、門將場面、進球和換人會為每個半場增加1至5分鐘，並顯示「+N」。關閉：沒有補時。",
+}
 parent = "mod_options.game_settings"
 default = 1
 original = 0
@@ -311,25 +395,28 @@ category_key = "mod_options.category_match"
 # Extra time: the gate (if_option = "extra_time") of the Features/ExtraTime/Rules files (free matches and friendlies level at full time play extra time; minutes in [config.extra_time]).
 [[add]]
 id = "extra_time"
-kind = "toggle"
-label.en = "Extra time when level"
-label.es = "Prórroga en caso de empate"
-label.fr = "Prolongations en cas d'égalité"
-label.de = "Verlängerung bei Gleichstand"
-label.it = "Tempi supplementari in caso di parità"
-label.pt = "Prorrogação em caso de empate"
-label.ja = "同点時の延長戦"
-label.zh_hans = "平局时进行加时赛"
-label.zh_hant = "平局時進行加時賽"
-help.en = "Free matches and friendlies level at full time play two short extra halves, then «Tie-break» decides. Off: the draw stays."
-help.es = "Partidos libres y amistosos empatados juegan dos partes cortas de prórroga y luego decide «Desempate». Desactivado: queda empate."
-help.fr = "Matchs libres et amicaux à égalité jouent deux courtes prolongations, puis «Départage» décide. Désactivé : le nul reste."
-help.de = "Freie und Freundschaftsspiele mit Gleichstand: zwei kurze Verlängerungen, dann «Entscheidung bei Gleichstand». Aus: Remis."
-help.it = "Partite libere e amichevoli in parità giocano due brevi supplementari, poi decide «Spareggio». Disattivato: resta il pareggio."
-help.pt = "Partidas livres e amigáveis empatadas jogam duas prorrogações curtas e depois decide «Desempate». Desativado: fica empate."
-help.ja = "フリーマッチと練習試合が同点なら短い延長戦を行い、その後は「同点時の決着」で決める。オフ：引き分けのまま。"
-help.zh_hans = "自由比赛和友谊赛打平时进行两个短加时半场，之后由“平局决胜”决定。关闭：保持平局。"
-help.zh_hant = "自由比賽和友誼賽打平時進行兩個短加時半場，之後由「平局決勝」決定。關閉：保持平局。"
+label = {
+  en = "Extra time when level",
+  es = "Prórroga en caso de empate",
+  fr = "Prolongations en cas d'égalité",
+  de = "Verlängerung bei Gleichstand",
+  it = "Tempi supplementari in caso di parità",
+  pt = "Prorrogação em caso de empate",
+  ja = "同点時の延長戦",
+  zh_hans = "平局时进行加时赛",
+  zh_hant = "平局時進行加時賽",
+}
+help = {
+  en = "Free matches and friendlies level at full time play two short extra halves, then «Tie-break» decides. Off: the draw stays.",
+  es = "Partidos libres y amistosos empatados juegan dos partes cortas de prórroga y luego decide «Desempate». Desactivado: queda empate.",
+  fr = "Matchs libres et amicaux à égalité jouent deux courtes prolongations, puis «Départage» décide. Désactivé : le nul reste.",
+  de = "Freie und Freundschaftsspiele mit Gleichstand: zwei kurze Verlängerungen, dann «Entscheidung bei Gleichstand». Aus: Remis.",
+  it = "Partite libere e amichevoli in parità giocano due brevi supplementari, poi decide «Spareggio». Disattivato: resta il pareggio.",
+  pt = "Partidas livres e amigáveis empatadas jogam duas prorrogações curtas e depois decide «Desempate». Desativado: fica empate.",
+  ja = "フリーマッチと練習試合が同点なら短い延長戦を行い、その後は「同点時の決着」で決める。オフ：引き分けのまま。",
+  zh_hans = "自由比赛和友谊赛打平时进行两个短加时半场，之后由“平局决胜”决定。关闭：保持平局。",
+  zh_hant = "自由比賽和友誼賽打平時進行兩個短加時半場，之後由「平局決勝」決定。關閉：保持平局。",
+}
 parent = "mod_options.game_settings"
 default = 1
 original = 0
@@ -340,17 +427,18 @@ category_key = "mod_options.category_match"
 # Tie-break: how a match level at its end is decided (Features/Gameplay/Scripts/advantage_judgement.lua reads it at that moment; the PenaltyShootout folders (`<kind>/PenaltyShootout/`)).
 [[add]]
 id = "tie_break"
-kind = "list"
 label = "tie_break"
-help.en = "How a level match ends in free matches, friendlies, BB Stadium and the Chronicle: the game's Advantage Judgement or penalties. Online, the host picks."
-help.es = "Cómo acaba un empate en partidos libres, amistosos, Estadio BB y Crónica: Juicio de ventaja del juego o penaltis. En línea elige el anfitrión."
-help.fr = "Fin d'une égalité en matchs libres, amicaux, Stade BB et Chronique : Jugement d'avantage ou tirs au but. En ligne, l'hôte choisit."
-help.de = "Wie ein Remis in freien Spielen, Freundschaftsspielen, BB-Stadion und Chronik endet: Vorteilsentscheidung oder Elfmeter. Online wählt der Host."
-help.it = "Come finisce un pareggio in partite libere, amichevoli, Stadio BB e Cronache: Giudizio di vantaggio o rigori. Online sceglie l'host."
-help.pt = "Como acaba um empate em partidas livres, amigáveis, Estádio BB e Crônica: Juízo de Vantagem ou pênaltis. Online escolhe o anfitrião."
-help.ja = "フリーマッチ・練習試合・ＢＢスタジアム・クロニクルの同点の決着：ゲームの優勢判定かPK戦。オンラインではホストの設定。"
-help.zh_hans = "自由比赛、友谊赛、BB竞技馆和编年史打平时的决胜方式：游戏的优势判定或点球大战。联机时由房主决定。"
-help.zh_hant = "自由比賽、友誼賽、BB競技館和編年史打平時的決勝方式：遊戲的優勢判定或點球大戰。連線時由房主決定。"
+help = {
+  en = "How a level match ends in free matches, friendlies, BB Stadium and the Chronicle: the game's Advantage Judgement or penalties. Online, the host picks.",
+  es = "Cómo acaba un empate en partidos libres, amistosos, Estadio BB y Crónica: Juicio de ventaja del juego o penaltis. En línea elige el anfitrión.",
+  fr = "Fin d'une égalité en matchs libres, amicaux, Stade BB et Chronique : Jugement d'avantage ou tirs au but. En ligne, l'hôte choisit.",
+  de = "Wie ein Remis in freien Spielen, Freundschaftsspielen, BB-Stadion und Chronik endet: Vorteilsentscheidung oder Elfmeter. Online wählt der Host.",
+  it = "Come finisce un pareggio in partite libere, amichevoli, Stadio BB e Cronache: Giudizio di vantaggio o rigori. Online sceglie l'host.",
+  pt = "Como acaba um empate em partidas livres, amigáveis, Estádio BB e Crônica: Juízo de Vantagem ou pênaltis. Online escolhe o anfitrião.",
+  ja = "フリーマッチ・練習試合・ＢＢスタジアム・クロニクルの同点の決着：ゲームの優勢判定かPK戦。オンラインではホストの設定。",
+  zh_hans = "自由比赛、友谊赛、BB竞技馆和编年史打平时的决胜方式：游戏的优势判定或点球大战。联机时由房主决定。",
+  zh_hant = "自由比賽、友誼賽、BB競技館和編年史打平時的決勝方式：遊戲的優勢判定或點球大戰。連線時由房主決定。",
+}
 parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "tie_break_judgement" },
@@ -365,17 +453,18 @@ category_key = "mod_options.category_match"
 # chosen difficulty, each team going through its own moments (Features/CpuVsCpu/Scripts/cpu_vs_cpu.lua, options.toml [config.cpu_vs_cpu]).
 [[add]]
 id = "cpu_vs_cpu"
-kind = "toggle"
 label = "cpu_vs_cpu"
-help.en = "BB Stadium matches, and others vs beaten rivals, are played CPU vs CPU at the chosen difficulty, with good and bad moments for each team."
-help.es = "El Estadio BB y los partidos contra rivales ya vencidos se juegan CPU vs CPU con la dificultad elegida, con buenos y malos momentos para cada equipo."
-help.fr = "Le Stade BB et les matchs contre les rivaux déjà battus se jouent CPU vs CPU à la difficulté choisie, avec des temps forts et faibles pour chaque équipe."
-help.de = "BB-Stadion und Spiele gegen bereits besiegte Gegner laufen CPU vs CPU auf der gewählten Schwierigkeit, mit starken und schwachen Phasen für jedes Team."
-help.it = "Lo Stadio BB e le partite contro i rivali già battuti si giocano CPU vs CPU alla difficoltà scelta, con momenti buoni e cattivi per ogni squadra."
-help.pt = "O Estádio BB e os jogos contra rivais já vencidos são jogados CPU vs CPU na dificuldade escolhida, com bons e maus momentos para cada time."
-help.ja = "ＢＢスタジアムと勝利済みの相手との試合を、選んだ難易度のCPU対CPUで行います。各チームに好調と不調の波があります。"
-help.zh_hans = "BB竞技馆比赛及对已击败对手的比赛以所选难度进行CPU对CPU，每支球队都有起伏。"
-help.zh_hant = "BB競技館比賽及對已擊敗對手的比賽以所選難度進行CPU對CPU，每支球隊都有起伏。"
+help = {
+  en = "BB Stadium matches, and others vs beaten rivals, are played CPU vs CPU at the chosen difficulty, with good and bad moments for each team.",
+  es = "El Estadio BB y los partidos contra rivales ya vencidos se juegan CPU vs CPU con la dificultad elegida, con buenos y malos momentos para cada equipo.",
+  fr = "Le Stade BB et les matchs contre les rivaux déjà battus se jouent CPU vs CPU à la difficulté choisie, avec des temps forts et faibles pour chaque équipe.",
+  de = "BB-Stadion und Spiele gegen bereits besiegte Gegner laufen CPU vs CPU auf der gewählten Schwierigkeit, mit starken und schwachen Phasen für jedes Team.",
+  it = "Lo Stadio BB e le partite contro i rivali già battuti si giocano CPU vs CPU alla difficoltà scelta, con momenti buoni e cattivi per ogni squadra.",
+  pt = "O Estádio BB e os jogos contra rivais já vencidos são jogados CPU vs CPU na dificuldade escolhida, com bons e maus momentos para cada time.",
+  ja = "ＢＢスタジアムと勝利済みの相手との試合を、選んだ難易度のCPU対CPUで行います。各チームに好調と不調の波があります。",
+  zh_hans = "BB竞技馆比赛及对已击败对手的比赛以所选难度进行CPU对CPU，每支球队都有起伏。",
+  zh_hant = "BB競技館比賽及對已擊敗對手的比賽以所選難度進行CPU對CPU，每支球隊都有起伏。",
+}
 default = 0
 original = 0
 parent = "mod_options.game_settings"
@@ -385,17 +474,18 @@ category_key = "mod_options.category_match"
 # Game speed of a CPU vs CPU match; x1 = normal speed.
 [[add]]
 id = "cpu_vs_cpu_speed"
-kind = "list"
 label = "cpu_vs_cpu_speed"
-help.en = "Game speed of CPU vs CPU matches (x1 = normal)."
-help.es = "Velocidad del juego en los partidos CPU vs CPU (x1 = normal)."
-help.fr = "Vitesse du jeu des matchs CPU vs CPU (x1 = normale)."
-help.de = "Spieltempo der Spiele CPU vs CPU (x1 = normal)."
-help.it = "Velocità del gioco nelle partite CPU vs CPU (x1 = normale)."
-help.pt = "Velocidade do jogo nos jogos CPU vs CPU (x1 = normal)."
-help.ja = "CPU対CPUの試合速度（x1 = 通常）。"
-help.zh_hans = "CPU对CPU比赛的速度（x1 = 正常）。"
-help.zh_hant = "CPU對CPU比賽的速度（x1 = 正常）。"
+help = {
+  en = "Game speed of CPU vs CPU matches (x1 = normal).",
+  es = "Velocidad del juego en los partidos CPU vs CPU (x1 = normal).",
+  fr = "Vitesse du jeu des matchs CPU vs CPU (x1 = normale).",
+  de = "Spieltempo der Spiele CPU vs CPU (x1 = normal).",
+  it = "Velocità del gioco nelle partite CPU vs CPU (x1 = normale).",
+  pt = "Velocidade do jogo nos jogos CPU vs CPU (x1 = normal).",
+  ja = "CPU対CPUの試合速度（x1 = 通常）。",
+  zh_hans = "CPU对CPU比赛的速度（x1 = 正常）。",
+  zh_hant = "CPU對CPU比賽的速度（x1 = 正常）。",
+}
 parent = "mod_options.game_settings"
 values = [
     { value = 1.0, text = "x1" },
@@ -413,17 +503,18 @@ category_key = "mod_options.category_match"
 [[add]]
 id = "warrior_spirit_name"
 visual = true
-kind = "toggle"
 label = "warrior_spirit_name"
-help.en = "Spanish, French, German, Italian and Portuguese texts of the game and the mods use the GO name (Fighting Spirit) instead of the Japanese name. Applies after a restart."
-help.es = "El juego y los mods dicen «Espíritu guerrero» en lugar del nombre japonés. Se aplica al reiniciar."
-help.fr = "Le jeu et les mods disent « Esprit Guerrier » au lieu du nom japonais. Appliqué au prochain démarrage."
-help.de = "Spiel und Mods sagen „Kampfgeist“ statt des japanischen Namens. Gilt nach einem Neustart."
-help.it = "Il gioco e le mod dicono «Spirito guerriero» al posto del nome giapponese. Si applica al riavvio."
-help.pt = "O jogo e os mods dizem «Espírito Guerreiro» em vez do nome japonês. Aplica-se ao reiniciar."
-help.ja = "スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語のテキストで、ゲームとMODの化身をGO版の名前で表示します。再起動後に反映されます。"
-help.zh_hans = "西班牙语、法语、德语、意大利语和葡萄牙语文本中，游戏和模组的化身显示为GO版名称。重启后生效。"
-help.zh_hant = "西班牙語、法語、德語、義大利語與葡萄牙語文字中，遊戲與模組的化身顯示為GO版名稱。重新啟動後生效。"
+help = {
+  en = "Spanish, French, German, Italian and Portuguese texts of the game and the mods use the GO name (Fighting Spirit) instead of the Japanese name. Applies after a restart.",
+  es = "El juego y los mods dicen «Espíritu guerrero» en lugar del nombre japonés. Se aplica al reiniciar.",
+  fr = "Le jeu et les mods disent « Esprit Guerrier » au lieu du nom japonais. Appliqué au prochain démarrage.",
+  de = "Spiel und Mods sagen „Kampfgeist“ statt des japanischen Namens. Gilt nach einem Neustart.",
+  it = "Il gioco e le mod dicono «Spirito guerriero» al posto del nome giapponese. Si applica al riavvio.",
+  pt = "O jogo e os mods dizem «Espírito Guerreiro» em vez do nome japonês. Aplica-se ao reiniciar.",
+  ja = "スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語のテキストで、ゲームとMODの化身をGO版の名前で表示します。再起動後に反映されます。",
+  zh_hans = "西班牙语、法语、德语、意大利语和葡萄牙语文本中，游戏和模组的化身显示为GO版名称。重启后生效。",
+  zh_hant = "西班牙語、法語、德語、義大利語與葡萄牙語文字中，遊戲與模組的化身顯示為GO版名稱。重新啟動後生效。",
+}
 parent = "mod_options.game_settings"
 default = 0
 game_languages = ["es", "fr", "de", "it", "pt"]
@@ -435,17 +526,18 @@ category_key = "mod_options.category_interface"
 # (Features/LockedSkills, docs/mods/basicqol.md B10). Read when a picker opens.
 [[add]]
 id = "locked_skills"
-kind = "toggle"
 label = "locked_skills"
-help.en = "The Skill Board pickers also list the techniques you do not have, greyed. The filter row «Show locked» hides them."
-help.es = "Los selectores de la Tabla de habilidades también muestran en gris las técnicas que no tienes. La fila «Mostrar bloqueadas» del filtro las oculta."
-help.fr = "Les sélecteurs du Tableau des compétences montrent aussi en gris les techniques que tu n'as pas. La ligne « Afficher verrouillées » du filtre les masque."
-help.de = "Die Auswahllisten der Fähigkeitentafel zeigen auch die Techniken, die du nicht hast, ausgegraut. Die Filterzeile „Gesperrte zeigen“ blendet sie aus."
-help.it = "I selettori della Tabella delle abilità mostrano anche in grigio le tecniche che non hai. La riga «Mostra bloccate» del filtro le nasconde."
-help.pt = "Os seletores da Tabela de habilidades também mostram em cinza as técnicas que você não tem. A linha «Mostrar bloqueadas» do filtro as oculta."
-help.ja = "スキルボードの選択リストに、持っていない技もグレーで表示します。フィルターの「未取得も表示」で隠せます。"
-help.zh_hans = "技能板的选择列表也以灰色显示你没有的招式。筛选中的“显示未解锁”可将其隐藏。"
-help.zh_hant = "技能板的選擇列表也以灰色顯示你沒有的招式。篩選中的「顯示未解鎖」可將其隱藏。"
+help = {
+  en = "The Skill Board pickers also list the techniques you do not have, greyed. The filter row «Show locked» hides them.",
+  es = "Los selectores de la Tabla de habilidades también muestran en gris las técnicas que no tienes. La fila «Mostrar bloqueadas» del filtro las oculta.",
+  fr = "Les sélecteurs du Tableau des compétences montrent aussi en gris les techniques que tu n'as pas. La ligne « Afficher verrouillées » du filtre les masque.",
+  de = "Die Auswahllisten der Fähigkeitentafel zeigen auch die Techniken, die du nicht hast, ausgegraut. Die Filterzeile „Gesperrte zeigen“ blendet sie aus.",
+  it = "I selettori della Tabella delle abilità mostrano anche in grigio le tecniche che non hai. La riga «Mostra bloccate» del filtro le nasconde.",
+  pt = "Os seletores da Tabela de habilidades também mostram em cinza as técnicas que você não tem. A linha «Mostrar bloqueadas» do filtro as oculta.",
+  ja = "スキルボードの選択リストに、持っていない技もグレーで表示します。フィルターの「未取得も表示」で隠せます。",
+  zh_hans = "技能板的选择列表也以灰色显示你没有的招式。筛选中的“显示未解锁”可将其隐藏。",
+  zh_hant = "技能板的選擇列表也以灰色顯示你沒有的招式。篩選中的「顯示未解鎖」可將其隱藏。",
+}
 parent = "mod_options.game_settings"
 default = 1
 order = 117
@@ -515,11 +607,6 @@ priority_text = 570
 # Real seconds one match minute lasts at the game's own clock rate and normal speed (the row's Original).
 retail_minute_seconds = 4.26
 
-[config.camera]
-# The side camera's rows wait for the game's camera manager: a rebuild is tried every retry_frames frames, retry_limit times.
-retry_frames = 30
-retry_limit = 60
-
 [config.prematch_skip]
 # Seconds X must be held in a pre-match event to go straight to the kick-off (0 = no prompt), and the most a value may ask.
 hold = 1.0
@@ -544,20 +631,29 @@ editor_open_seconds = 8.0
 shot_seconds = 7.0
 
 [config.cutin_skip]
-# Event name prefixes the skip applies to: techniques (ev60_ to ev63_) and Keshin, Armed, Miximax and transformation cut-ins (ev80_ to ev85_).
-events = ["ev60_", "ev61_", "ev62_", "ev63_", "ev80_", "ev81_", "ev82_", "ev83_", "ev84_", "ev85_"]
+# Event name prefixes the skip applies to: techniques (ev60_ to ev63_), Special Tactics (ev65_) and Keshin, Armed, Miximax
+# and transformation cut-ins (ev80_ to ev85_).
+events = ["ev60_", "ev61_", "ev62_", "ev63_", "ev65_", "ev80_", "ev81_", "ev82_", "ev83_", "ev84_", "ev85_"]
 # Prefixes it never applies to: the menus' technique preview slot.
 not_events = ["ev60_9999"]
 # Seconds a cut-in plays before a press can end it.
 min_seconds = 0.25
 # Times a cut-in stopped at a blocking command is asked again before it plays on.
 ask_limit = 30
+# The short black around a skip (owner 2026-12-10: «un minifundido negro para que no sea brusco»): the game's own screen
+# fade goes to black in fade_out_seconds, the cut-in ends under the black, and the fade back in (fade_in_seconds) starts
+# once the match camera is drawn again (the drawn camera is not event_camera, the name crc of the event system's camera),
+# or after black_max_seconds at the latest (logged).
+fade_out_seconds = 0.15
+fade_in_seconds = 0.2
+black_max_seconds = 2.0
+event_camera = 0x710F3954
 # Press check (docs/mods/basicqol.md B14): the pad's A in the held-button mask and the Enter virtual key, read when
 # event_menu's input changes during a cut-in.
 press_pad = 0x4000
 press_keys = [0x0D]
-# The event controllers whose blocked state the press check reports (the ones cutin_skip_input.toml binds).
-event_controllers = ["EVENT_CTRL_VISUAL", "EVENT_CTRL_TALK", "EVENT_CTRL_RPG_FUNC"]
+# The controllers whose blocked state the press check reports (the ones cutin_skip_input.toml binds).
+skip_controllers = ["EVENT_CTRL_VISUAL", "EVENT_CTRL_TALK", "EVENT_CTRL_RPG_FUNC", "MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"]
 # Controller names the press check's line spells out; any other controller shows as its crc.
 controllers = ["EVENT_CTRL_VISUAL", "EVENT_CTRL_TALK", "EVENT_CTRL_RPG_FUNC", "MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS",
   "MENU_CTRL_SEPARATE_CROSS_KEY", "MENU_CTRL_SETPLAY", "PLAYER_SOCCER_CTRL", "PLAYER_SOCCER_ZONE_CTRL", "RPG_CTRL",
@@ -568,12 +664,16 @@ controllers = ["EVENT_CTRL_VISUAL", "EVENT_CTRL_TALK", "EVENT_CTRL_RPG_FUNC", "M
 always_games = ["fbtl_bb_stadium_00"]
 # Match difficulty contexts and names (the framework's match difficulty table) that start CPU vs CPU only against a beaten rival.
 beaten_only_contexts = ["free_match"]
-beaten_only_difficulties = ["Heroica", "HeroicaPlus"]
+beaten_only_difficulties = ["Heroic", "HeroicPlus"]
 # Game modes where the beaten-only rule never applies.
 never_modes = ["story"]
 # The bounds of the row cpu_vs_cpu_speed (x1 = normal speed).
 speed_min = 1.0
 speed_max = 4.0
+# The AI profiles both teams play for the whole match, under the manager's band and style (Features/CpuVsCpu/cpu_vs_cpu_finishing.toml):
+# the attackers open their shoot zone and shoot sooner and more often, chain more and use more shooting moves; keepers
+# and defence keep their own AI. Empty = each team shoots as its own AI decides.
+finishing_profiles = ["BasicQOL.CpuVsCpu.Finishing"]
 
 # The moments of a CPU vs CPU match (Features/CpuVsCpu/Scripts/lib/cpu_vs_cpu_momentum.lua): each team's stats are multiplied by
 # 1 + its swing; the swing walks towards a target drawn for each phase and is drawn again when the phase ends.
@@ -605,6 +705,8 @@ seed = 0
 decide_seconds = 2.0
 # 0 = the gameplay random stream; any other number = the same decisions every match.
 seed = 0
+# The match resources read as stamina (the framework's role keys), first one known wins; none known = no stamina rule.
+stamina_resources = ["VRFW.stamina"]
 
 # Attitude: from -1 (all back) to 1 (all forward). It grows with the goal difference (trailing = forward) times the share
 # of the match played, plus the team's moment (its momentum swing) and the playing style's lean.
@@ -701,11 +803,9 @@ late_level_chance = 0.6
 # The ball must be past this zone (0 = halfway, 1 = the other goal) with the team holding it.
 attack_zone = 0.0
 
-# Victory Road Deluxe's stamina and Furor gauge, read only while it is loaded (if_mod).
+# Victory Road Deluxe's Furor gauge, read only while it is loaded (if_mod).
 [config.cpu_vs_cpu.manager.victory_road_deluxe]
 if_mod = "VictoryRoadDeluxe"
-# The match resources read as stamina, first one known wins.
-stamina_resources = ["VictoryRoadDeluxe.stamina"]
 
 # The Furor gauge: its rule flag `<gauge>.<side>.full` and its signal `<gauge>.start`.
 [config.cpu_vs_cpu.manager.victory_road_deluxe.furor]
@@ -794,11 +894,10 @@ zone_exec_gap = 0
 zone_exec_face_left = 0.2
 zone_exec_edge_dx = 0
 zone_exec_dy = -100
-# Settled when within this many global units; at most this many corrections per title anchor; the title's place is sent
-# again every this many frames (for a zone menu that subscribed later).
+# Settled when within this many global units; at most this many corrections per title anchor (the title's place is
+# sent when it moves and when the zone menu asks).
 zone_exec_snap = 0.5
 zone_exec_moves_max = 20
-zone_title_resend_frames = 30
 # The shot chain prompt (graft file chain_prompt.lua): the game's «shot chain chance / alert» telop as a small line
 # under the move name banner of the shot chain strip, left-aligned with it, on a soft dark backing. Its scale (the
 # retail picture is 560 x 120 layout units), its text's left edge from the banner's left edge (+ = right) and the gap
@@ -953,7 +1052,7 @@ retire_dy = 0
 game_end_centre_y = 150
 
 [config.header_shift]
-# Layout units the content of the hub menus moves up under the compact header (Features/TopBar/Patches/header_shift.toml).
+# Layout units the content of the hub menus moves up under the compact header (Features/TopBar/header_shift.toml).
 dy = 54.9
 # Layout units the name plates screen (user_name_plate_menu) moves up: its list layout starts at y 153, the compact
 # header ends at y 67 (1080 p).
@@ -978,9 +1077,55 @@ panel_height = 804
 mask_height = 268
 max_rows = 9
 
+[config.bank_player_popup]
+# The player bank popup's real-time waits (never frames: menus run at any frame rate). screen_open_seconds: the most a
+# screen it opens (formation, equipment...) takes to appear before the popup gives up (logged, refuse sound);
+# plate_slide_seconds: the player page's slide-in animation the passive editor waits for after opening it.
+screen_open_seconds = 2
+plate_slide_seconds = 0.33
+
+[config.dock_panel]
+# The team dock panel's placers, in real seconds (never Steps: menus run at any frame rate). still_seconds: how long a
+# placed kit, button, icon or tactic row must stay put before its placer stops reading positions; settle_seconds: the
+# most a placer keeps moving or keeps finding nothing to measure before it stops until the next event moves the dock
+# (logged).
+still_seconds = 0.13
+settle_seconds = 1
+
+[config.shop_shortcuts]
+# L2 / R2 between the Mercado's shops, in real seconds. leave_seconds: a shop asked to close that is still there then
+# gives its input back (logged); switch_seconds: the most the Mercado waits for the closing shop to be gone (and its
+# fade done) before it opens the next one, else the switch is cancelled (logged).
+leave_seconds = 10
+switch_seconds = 15
+
+[config.top_bar]
+# A top bar shortcut's hand-offs, in real seconds (never frames: menus run at any frame rate); every give-up is logged.
+# Title: row_settle_seconds before it looks at the mode row, row_wait_seconds the most it waits for that row,
+# ready_wait_seconds for title_main to read requests before it presses anyway, alive_seconds after the press (the title
+# still there means the press was lost). Battle Bay hub: hub_wait_seconds the most it waits for its list to hold the
+# asked row once opened.
+row_settle_seconds = 0.5
+row_wait_seconds = 15
+ready_wait_seconds = 40
+alive_seconds = 60
+hub_wait_seconds = 10
+
 [config.plate_page]
 # Width of the text box the plate pages and the top bar labels write in (the back button's label box).
 box_width = 384
+# Real seconds the Caseta waits (never frames: menus run at any frame rate). step_wait_seconds: the most a top bar step
+# waits for the Caseta's list to take input once its layers ended opening; step_here_seconds: the same for a step
+# pressed inside the Caseta (the bar gives the input back at once); page_up_seconds: the most a page opened over the
+# Caseta (album, club stats) takes to say it is up before the Caseta closes it as failed. Each give-up is logged.
+step_wait_seconds = 10
+step_here_seconds = 1.5
+page_up_seconds = 3
+
+[config.avatar_file]
+# Real seconds the avatar file export waits for the editor to write its parts into the saved entry before it gives up
+# (logged, the refusal sound and notice); before 2026-12-11 it waited forever.
+parts_write_seconds = 3
 
 [config.kickoff_button]
 # The kick-off / restart button's size (the game's is 1.0), the gap above it to «(Y) Formación», and that plate's size.
@@ -995,9 +1140,88 @@ focused = [150, 948]
 worn = [760, 948]
 unlocked = [1300, 948]
 
+[config.kit_picker]
+# The crest under the kit picker's four models (layer basicqol_kit_crest, Features/KitPicker/Pickers/kit.toml): its
+# centre, screen px of a 1920 x 1080 screen, y down, and its side in px.
+crest_centre = [1465, 885]
+crest_size = 190
+
+[config.kit_designs]
+# The kit designs screen (docs/mods/basicqol.md B3; Features/KitPicker/Menus/kit_designs), over the kit picker: its panels
+# cover the picker's grid on the left and the picker's four models stay in sight on the right. Screen px of a 1920 x 1080
+# screen, y down; a box is [left, top, width, height], an `_at` the left edge and middle of a text (and the width it may
+# take) or the top left corner of a row of colours. text_scale = the text lines' size; text_node_x = how far right of
+# its origin the save list item draws its text. priority_* = the draw priorities, over the picker and under the game's
+# message window (its dim 875).
+text_scale = 0.8
+text_node_x = 226
+priority_panel = 862
+priority_row = 864
+priority_part = 866
+priority_mark = 868
+priority_text = 871
+# The saved designs: a row per design (design_step apart, design_rows in sight), and what can be done with the one in
+# focus (a row per action, action_step apart).
+designs_panel = [24, 168, 964, 830]
+design = [74, 250, 520, 92]
+design_step = 102
+design_rows = 7
+action = [630, 300, 300, 48]
+action_step = 56
+# The colours of a design: its name, the two tabs, a row per colour or section (row_step apart, rows_shown in sight) with
+# its squares of colour (swatch px, as in the list of designs), and right of them the picker: the focused row's name, the
+# colour the kit has and the new one, the sliders (slider_step apart, each drawn in slider_pieces squares), then the ready
+# colours, the kit's and those of the player's designs (squares of ready_side px, ready_step apart, ready_columns a row),
+# and what the row changes.
+colours_panel = [24, 168, 964, 830]
+name_at = [46, 204, 430]
+tab = [46, 262, 200, 42]
+row = [46, 318, 430, 66]
+row_step = 74
+rows_shown = 9
+swatch = 44
+picker_at = [512, 206, 440]
+code_old = [512, 258, 206, 56]
+code_new = [732, 258, 216, 56]
+slider = [512, 386, 436, 24]
+slider_step = 72
+slider_pieces = 16
+ready_at = [512, 604]
+kit_at = [512, 738]
+mine_at = [512, 826]
+ready_side = 36
+ready_step = 44
+ready_columns = 10
+note_at = [512, 910, 440]
+# The four models: the frame of the first one, and how far apart they stand.
+doll = [1037, 240, 206, 716]
+doll_step = 214
+# What an arrow press moves a slider by (degrees of hue, percent of the others).
+hue_step = 5
+percent_step = 2
+# Two colours of a kit no further apart than this in any channel (0 to 255) are one row of the colours tab.
+same_colour = 12
+# The frames a colour or a design rests before its textures are made and the models wear it.
+rest_frames = 12
+# The longest name of a design the keyboard takes (VRFW keeps 24 characters).
+name_max = 24
+sound_move = "sy0000"
+sound_pick = "sy0080"
+sound_back = "sy0006"
+sound_refused = "sy0003"
+sound_wear = "sy0010"
+# The ready colours, "RRGGBB=name": the name's text is BasicQOL.kit_designs_colour_<name>; a kit's colours are named after
+# the nearest one.
+ready = [
+    "FFFFFF=white", "C9CED2=silver", "7B8288=grey", "2B2E33=dark_grey", "0C0D10=black",
+    "C8202E=red", "F26A21=orange", "F2B01E=amber", "FFE14D=yellow", "7BC043=lime",
+    "1F8A5B=green", "14532D=dark_green", "35C3C1=turquoise", "1E6FD9=blue", "12305E=navy",
+    "6A1B9A=purple", "E85A9B=pink", "7A1420=maroon", "5A3418=brown", "E8D9BE=cream",
+]
+
 [config.away_kit]
 # Kit items the away kit save adjust keeps although they are away twins (a club's own kit won as a match prize).
-keep = ["uni_u041401_20"]
+keep = ["VR.Kit.Revolutionaries"]
 
 [config.item_type_order]
 # The inventory tabs of these item tables are ordered by the groups below, then by catalog number.
@@ -1021,17 +1245,18 @@ groups = [
 # Team level cheat: «Set team level» in the team COMMANDS window (Features/TeamTemplates/Patches/team_dock_formation_menu).
 [[add]]
 id = "team_level_cheat"
-kind = "toggle"
 label = "team_level_cheat"
-help.en = "Adds «Set team level» to the team COMMANDS window: every player of the team goes to the level you pick, up to your mods' cap."
-help.es = "Añade «Fijar nivel del equipo» a COMANDOS del equipo: todos sus jugadores pasan al nivel que elijas, hasta el tope de tus mods."
-help.fr = "Ajoute «Régler le niveau» aux COMMANDES de l'équipe : tous ses joueurs passent au niveau choisi, jusqu'au plafond de tes mods."
-help.de = "Fügt «Teamstufe setzen» zu den Team-BEFEHLEN hinzu: jeder Spieler des Teams erhält die gewählte Stufe, bis zur Grenze deiner Mods."
-help.it = "Aggiunge «Imposta livello» ai COMANDI della squadra: tutti i giocatori vanno al livello scelto, fino al limite delle tue mod."
-help.pt = "Adiciona «Definir nível» aos COMANDOS do time: todos os jogadores passam ao nível escolhido, até o limite dos seus mods."
-help.ja = "チームのコマンドに「チームレベル設定」を追加。チームの全選手を、MODの上限までの好きなレベルにする。"
-help.zh_hans = "在队伍的指令窗口中加入“设定队伍等级”：该队所有球员变为所选等级，最高为模组的等级上限。"
-help.zh_hant = "在隊伍的指令視窗中加入「設定隊伍等級」：該隊所有球員變為所選等級，最高為模組的等級上限。"
+help = {
+  en = "Adds «Set team level» to the team COMMANDS window: every player of the team goes to the level you pick, up to your mods' cap.",
+  es = "Añade «Fijar nivel del equipo» a COMANDOS del equipo: todos sus jugadores pasan al nivel que elijas, hasta el tope de tus mods.",
+  fr = "Ajoute «Régler le niveau» aux COMMANDES de l'équipe : tous ses joueurs passent au niveau choisi, jusqu'au plafond de tes mods.",
+  de = "Fügt «Teamstufe setzen» zu den Team-BEFEHLEN hinzu: jeder Spieler des Teams erhält die gewählte Stufe, bis zur Grenze deiner Mods.",
+  it = "Aggiunge «Imposta livello» ai COMANDI della squadra: tutti i giocatori vanno al livello scelto, fino al limite delle tue mod.",
+  pt = "Adiciona «Definir nível» aos COMANDOS do time: todos os jogadores passam ao nível escolhido, até o limite dos seus mods.",
+  ja = "チームのコマンドに「チームレベル設定」を追加。チームの全選手を、MODの上限までの好きなレベルにする。",
+  zh_hans = "在队伍的指令窗口中加入“设定队伍等级”：该队所有球员变为所选等级，最高为模组的等级上限。",
+  zh_hant = "在隊伍的指令視窗中加入「設定隊伍等級」：該隊所有球員變為所選等級，最高為模組的等級上限。",
+}
 default = 0
 order = 190
 category_key = "mod_options.category_cheats"
@@ -1039,19 +1264,45 @@ category_key = "mod_options.category_cheats"
 # Album recruiting: a missing player of the player album signed for Friendship Points (Features/Album/Patches/all/105_album_recruit.lua).
 [[add]]
 id = "album_recruit"
-kind = "toggle"
 label = "album_recruit"
-help.en = "In the player album, A recruits a player your club lacks for Friendship Points; X marks, Start recruits the marked. Not online."
-help.es = "En el álbum, A ficha por Puntos de amistad a un jugador que tu club no tiene; X marca y Start ficha a los marcados. No en línea."
-help.fr = "Dans l'album, A recrute contre des Points d'amitié un joueur absent du club ; X marque, Start recrute les marqués. Pas en ligne."
-help.de = "Im Album verpflichtet A einen fehlenden Spieler für Freundschaftspunkte; X markiert, Start verpflichtet die markierten. Nicht online."
-help.it = "Nell'album, A ingaggia per Punti Carisma un giocatore che il club non ha; X segna, Start ingaggia i segnati. Non online."
-help.pt = "No álbum, A contrata por Pontos de amizade um jogador que o clube não tem; X marca, Start contrata os marcados. Não online."
-help.ja = "アルバムで、クラブにいない選手をAで友情ポイントでスカウト。Xで選び、Startで選んだ選手をまとめてスカウト。オンライン不可。"
-help.zh_hans = "在图鉴中按A用友情点数招募俱乐部没有的球员；X标记，Start招募已标记的球员。联机时无效。"
-help.zh_hant = "在圖鑑中按A用友情點數招募俱樂部沒有的球員；X標記，Start招募已標記的球員。連線時無效。"
+help = {
+  en = "In the player album, A recruits a player your club lacks for Friendship Points; X marks, Start recruits the marked. Not online.",
+  es = "En el álbum, A ficha por Puntos de amistad a un jugador que tu club no tiene; X marca y Start ficha a los marcados. No en línea.",
+  fr = "Dans l'album, A recrute contre des Points d'amitié un joueur absent du club ; X marque, Start recrute les marqués. Pas en ligne.",
+  de = "Im Album verpflichtet A einen fehlenden Spieler für Freundschaftspunkte; X markiert, Start verpflichtet die markierten. Nicht online.",
+  it = "Nell'album, A ingaggia per Punti Carisma un giocatore che il club non ha; X segna, Start ingaggia i segnati. Non online.",
+  pt = "No álbum, A contrata por Pontos de amizade um jogador que o clube não tem; X marca, Start contrata os marcados. Não online.",
+  ja = "アルバムで、クラブにいない選手をAで友情ポイントでスカウト。Xで選び、Startで選んだ選手をまとめてスカウト。オンライン不可。",
+  zh_hans = "在图鉴中按A用友情点数招募俱乐部没有的球员；X标记，Start招募已标记的球员。联机时无效。",
+  zh_hant = "在圖鑑中按A用友情點數招募俱樂部沒有的球員；X標記，Start招募已標記的球員。連線時無效。",
+}
 default = 0
+# listed in the player album's quick settings panel (R3 / N; docs/framework/quick-settings.md)
+screens = ["album"]
 order = 191
+category_key = "mod_options.category_cheats"
+
+# Album filter: while on (default), a player of a team not beaten yet shows «???» (Features/Album/Scripts/album.lua,
+# [config.album_unlock] sources); off = every row revealed, the save's unlocks kept. Its own row since 2026-12-11 (owner
+# «Dos filas limpias»): album_recruit only signs and reveals nothing.
+[[add]]
+id = "album_beaten_only"
+label = "album_beaten_only"
+help = {
+  en = "On: in the player album, players of teams you have not beaten show as «???». Off: you see every player.",
+  es = "Activada: en el álbum, los jugadores de equipos que aún no has vencido salen como «???». Desactivada: ves a todos.",
+  fr = "Activé : dans l'album, les joueurs des équipes pas encore battues s'affichent «???». Désactivé : tu vois tout le monde.",
+  de = "An: Im Album erscheinen Spieler von Teams, die du noch nicht besiegt hast, als «???». Aus: Du siehst alle.",
+  it = "Attivo: nell'album i giocatori delle squadre non ancora battute appaiono come «???». Disattivo: li vedi tutti.",
+  pt = "Ligado: no álbum, os jogadores de equipas que ainda não venceste aparecem como «???». Desligado: vês todos.",
+  ja = "オン：アルバムで、まだ倒していないチームの選手は「？？？」と表示。オフ：全員を表示。",
+  zh_hans = "开启：图鉴中尚未击败的队伍的球员显示为「？？？」。关闭：显示全部球员。",
+  zh_hant = "開啟：圖鑑中尚未擊敗的隊伍的球員顯示為「？？？」。關閉：顯示全部球員。",
+}
+default = 1
+# listed in the player album's quick settings panel (R3 / N; docs/framework/quick-settings.md)
+screens = ["album"]
+order = 192
 category_key = "mod_options.category_cheats"
 
 [config.team_templates]
@@ -1066,7 +1317,8 @@ blocked_modes = ["story"]
 # and 21:9. menu = the screen; art = its screen art (the game's look: Features/TeamTemplates/Menus/template_bank/screen_art.toml).
 # shown_param / active_param / result_param = the menu parameters the team dock leaves the shown and the active template
 # in and the screen leaves the pick in (0 = Back); changed_param = the one it leaves 1 in when a paste or an import wrote
-# a template (the dock then draws its shown team again). window_*: the window (centre, size), edge = its gold border's width,
+# a template (the dock then draws its shown team again); pick_only_param = the one the opener leaves 1 in to pick a
+# template only (the free match's team list: Accept and the pages, no copy, file, delete or move). window_*: the window (centre, size), edge = its gold border's width,
 # dim = the veil's opacity over the team dock (screen_w x screen_h). bar_h = the title bar's height at the window's top,
 # rule = the gold rule under it. title_* / page_*: the bar's title and «<L1> Página N / M <R1>» line (left edge, middle);
 # page_glyph_prev / page_glyph_next = the input markup of the keys that turn the page (the game draws the glyph of the
@@ -1113,6 +1365,7 @@ shown_param = "BasicQOL.TemplateBank.Shown"
 active_param = "BasicQOL.TemplateBank.Active"
 result_param = "BasicQOL.TemplateBank.Pick"
 changed_param = "BasicQOL.TemplateBank.Changed"
+pick_only_param = "BasicQOL.TemplateBank.PickOnly"
 screen_w = 1920
 screen_h = 1080
 dim = 0.6
@@ -1207,7 +1460,7 @@ join_level = 1
 # The price of a player when no mod gives the office's price for him: rarity_price of his card's rarity, or
 # default_price for a rarity not listed, + per_level x the join level, in the item `currency` (Friendship Points);
 # the rows show the item's sprite of icon_atlas.
-currency = "tk_hr000008"
+currency = "VR.Currency.Victory_Star"
 icon_atlas = "#/menu/200_icon/02_icon_item/icon_item10.g4tx"
 default_price = 60
 per_level = 0.5
@@ -1217,6 +1470,8 @@ per_level = 0.5
 7 = 150
 
 [config.team_planner]
+# Real seconds the lineup screen opened from the dock's X gets to end opening and take that X (logged when it does not).
+auto_move_seconds = 10
 # The rarity a planned card the player does not own is drawn at (0..15; 4 = Legendary).
 display_rarity = 4
 # The rarities of an owned copy that fill a planned slot by itself: a list, or "any".
@@ -1235,28 +1490,33 @@ bank_chunk = 2048
 [config.shop_filter]
 # The most filter rows the game's technique filter fill takes at once; a larger filter keeps the shop's own rows.
 max_params = 128
+# Real seconds the shop waits for the filter window's list to end opening before it gives up sending the tab's saved
+# filter (logged); never frames: menus run at any frame rate.
+window_open_seconds = 5
 
 # Technique level badges: Stars shows stars instead of +1 / +2 / +3 (Features/CardBadges/LevelBadges, each file gated by this row since 2026-11-26).
 [[add]]
 id = "level_badges"
 visual = true
-kind = "list"
 label = "level_badges"
-help.en = "Stars instead of +1 / +2 / +3."
-help.es = "Estrellas en lugar de +1 / +2 / +3."
-help.fr = "Étoiles au lieu de +1 / +2 / +3."
-help.de = "Sterne statt +1 / +2 / +3."
-help.it = "Stelle invece di +1 / +2 / +3."
-help.pt = "Estrelas em vez de +1 / +2 / +3."
-help.ja = "+1 / +2 / +3 を星で表示します。"
-help.zh_hans = "以星星代替 +1 / +2 / +3。"
-help.zh_hant = "以星星取代 +1 / +2 / +3。"
+help = {
+  en = "Stars instead of +1 / +2 / +3.",
+  es = "Estrellas en lugar de +1 / +2 / +3.",
+  fr = "Étoiles au lieu de +1 / +2 / +3.",
+  de = "Sterne statt +1 / +2 / +3.",
+  it = "Stelle invece di +1 / +2 / +3.",
+  pt = "Estrelas em vez de +1 / +2 / +3.",
+  ja = "+1 / +2 / +3 を星で表示します。",
+  zh_hans = "以星星代替 +1 / +2 / +3。",
+  zh_hant = "以星星取代 +1 / +2 / +3。",
+}
 parent = "VRFW.telop.show_banners"
 values = [
     { value = 0, text = "lb_retail" },
     { value = 1, text = "lb_stars" },
 ]
 default = 0
+# listed in the player album's quick settings panel (R3 / N; docs/framework/quick-settings.md)
 restart = true  # the part's files are read at the start
 order = 114
 category_key = "mod_options.category_banners"
@@ -1270,18 +1530,19 @@ category_key = "mod_options.category_banners"
 [[add]]
 id = "card_level_name"
 visual = true
-kind = "list"
 hidden = true
 label = "card_level_name"
-help.en = "What the player cards show: the level badge, the name plate under the card, or neither."
-help.es = "Lo que muestran las cartas de jugador: la placa de nivel, la placa con el nombre bajo la carta o nada."
-help.fr = "Ce qu'affichent les cartes de joueur : le badge de niveau, la plaque du nom sous la carte, ou rien."
-help.de = "Was die Spielerkarten zeigen: das Stufenabzeichen, das Namensschild unter der Karte oder nichts."
-help.it = "Cosa mostrano le carte dei giocatori: il badge del livello, la targhetta del nome sotto la carta o niente."
-help.pt = "O que as cartas de jogador mostram: o selo de nível, a placa com o nome sob a carta ou nada."
-help.ja = "選手カードの表示：レベルのバッジ、カード下の名前プレート、またはなし。"
-help.zh_hans = "球员卡牌显示的内容：等级徽章、卡牌下方的名字牌，或都不显示。"
-help.zh_hant = "球員卡牌顯示的內容：等級徽章、卡牌下方的名字牌，或都不顯示。"
+help = {
+  en = "What the player cards show: the level badge, the name plate under the card, or neither.",
+  es = "Lo que muestran las cartas de jugador: la placa de nivel, la placa con el nombre bajo la carta o nada.",
+  fr = "Ce qu'affichent les cartes de joueur : le badge de niveau, la plaque du nom sous la carte, ou rien.",
+  de = "Was die Spielerkarten zeigen: das Stufenabzeichen, das Namensschild unter der Karte oder nichts.",
+  it = "Cosa mostrano le carte dei giocatori: il badge del livello, la targhetta del nome sotto la carta o niente.",
+  pt = "O que as cartas de jogador mostram: o selo de nível, a placa com o nome sob a carta ou nada.",
+  ja = "選手カードの表示：レベルのバッジ、カード下の名前プレート、またはなし。",
+  zh_hans = "球员卡牌显示的内容：等级徽章、卡牌下方的名字牌，或都不显示。",
+  zh_hant = "球員卡牌顯示的內容：等級徽章、卡牌下方的名字牌，或都不顯示。",
+}
 parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "cln_none" },
@@ -1300,25 +1561,28 @@ category_key = "mod_options.category_interface"
 [[add]]
 id = "menu_scene"
 visual = true
-kind = "list"
-label.en = "Main menu scene"
-label.es = "Escena del menú principal"
-label.fr = "Scène du menu principal"
-label.de = "Szene des Hauptmenüs"
-label.it = "Scena del menu principale"
-label.pt = "Cena do menu principal"
-label.ja = "メインメニューの舞台"
-label.zh_hans = "主菜单场景"
-label.zh_hant = "主選單場景"
-help.en = "The main menu over a 3D room with your team. Clubhouse: each mode is a camera shot. Locker room: one wide view in your kit. In testing."
-help.es = "El menú principal sobre una sala 3D con tu equipo. Caseta del club: cada modo es un plano. Vestuario: una vista amplia con tu equipación. En pruebas."
-help.fr = "Le menu principal sur une salle 3D avec ton équipe. Club-house : un plan par mode. Vestiaire : une vue large à tes couleurs. En test."
-help.de = "Das Hauptmenü vor einem 3D-Raum mit deinem Team. Clubhaus: jeder Modus eine Einstellung. Umkleidekabine: eine weite Sicht. Im Test."
-help.it = "Il menu principale su una sala 3D con la tua squadra. Sede del club: un'inquadratura per modo. Spogliatoio: una vista ampia. In prova."
-help.pt = "O menu principal em uma sala 3D com o seu time. Sede do clube: um plano por modo. Vestiário: uma vista ampla com o seu uniforme. Em teste."
-help.ja = "メインメニューを自分のチームがいる3Dの部屋で表示。クラブハウス：モードごとのカメラ。ロッカールーム：広い一画面。テスト中。"
-help.zh_hans = "主菜单以你的队伍所在的3D房间为背景。俱乐部会所：每个模式一个镜头。更衣室：一个宽视角画面。测试中。"
-help.zh_hant = "主選單以你的隊伍所在的3D房間為背景。俱樂部會所：每個模式一個鏡頭。更衣室：一個寬視角畫面。測試中。"
+label = {
+  en = "Main menu scene",
+  es = "Escena del menú principal",
+  fr = "Scène du menu principal",
+  de = "Szene des Hauptmenüs",
+  it = "Scena del menu principale",
+  pt = "Cena do menu principal",
+  ja = "メインメニューの舞台",
+  zh_hans = "主菜单场景",
+  zh_hant = "主選單場景",
+}
+help = {
+  en = "The main menu over a 3D room with your team. Clubhouse: each mode is a camera shot. Locker room: one wide view in your kit. In testing.",
+  es = "El menú principal sobre una sala 3D con tu equipo. Caseta del club: cada modo es un plano. Vestuario: una vista amplia con tu equipación. En pruebas.",
+  fr = "Le menu principal sur une salle 3D avec ton équipe. Club-house : un plan par mode. Vestiaire : une vue large à tes couleurs. En test.",
+  de = "Das Hauptmenü vor einem 3D-Raum mit deinem Team. Clubhaus: jeder Modus eine Einstellung. Umkleidekabine: eine weite Sicht. Im Test.",
+  it = "Il menu principale su una sala 3D con la tua squadra. Sede del club: un'inquadratura per modo. Spogliatoio: una vista ampia. In prova.",
+  pt = "O menu principal em uma sala 3D com o seu time. Sede do clube: um plano por modo. Vestiário: uma vista ampla com o seu uniforme. Em teste.",
+  ja = "メインメニューを自分のチームがいる3Dの部屋で表示。クラブハウス：モードごとのカメラ。ロッカールーム：広い一画面。テスト中。",
+  zh_hans = "主菜单以你的队伍所在的3D房间为背景。俱乐部会所：每个模式一个镜头。更衣室：一个宽视角画面。测试中。",
+  zh_hant = "主選單以你的隊伍所在的3D房間為背景。俱樂部會所：每個模式一個鏡頭。更衣室：一個寬視角畫面。測試中。",
+}
 parent = "mod_options.game_settings"
 values = [
     { value = 0, text = "original_value" },
@@ -1339,25 +1603,28 @@ category_key = "mod_options.category_interface"
 # (docs/internal/types/sound.md «Voice family»). The voice banks are built at the start.
 [[add]]
 id = "shared_seiyu_voices"
-kind = "toggle"
-label.en = "Voices shared by seiyu"
-label.es = "Voces compartidas por seiyu"
-label.fr = "Voix partagées par seiyû"
-label.de = "Geteilte Stimmen je Seiyu"
-label.it = "Voci condivise per seiyu"
-label.pt = "Vozes compartilhadas por seiyu"
-label.ja = "声優ごとの共通ボイス"
-label.zh_hans = "同声优共享语音"
-label.zh_hant = "同聲優共享語音"
-help.en = "Characters with the same Japanese voice actor share the special move shouts one of them lacks."
-help.es = "Personajes con el mismo seiyu japonés comparten los gritos de supertécnica que le faltan a uno de ellos."
-help.fr = "Les personnages au même doubleur japonais partagent les cris de technique spéciale qui manquent à l'un d'eux."
-help.de = "Figuren mit demselben japanischen Sprecher teilen die Spezialtechnik-Rufe, die einer von ihnen nicht hat."
-help.it = "I personaggi con lo stesso doppiatore giapponese condividono le urla di tecnica speciale che mancano a uno di loro."
-help.pt = "Personagens com o mesmo dublador japonês compartilham os gritos de técnica especial que faltam a um deles."
-help.ja = "同じ声優の別キャラクター同士で、片方にない必殺技の叫びを共有します。"
-help.zh_hans = "由同一位日语声优配音的不同角色，共享其中一方缺少的必杀技喊声。"
-help.zh_hant = "由同一位日語聲優配音的不同角色，共享其中一方缺少的必殺技喊聲。"
+label = {
+  en = "Voices shared by seiyu",
+  es = "Voces compartidas por seiyu",
+  fr = "Voix partagées par seiyû",
+  de = "Geteilte Stimmen je Seiyu",
+  it = "Voci condivise per seiyu",
+  pt = "Vozes compartilhadas por seiyu",
+  ja = "声優ごとの共通ボイス",
+  zh_hans = "同声优共享语音",
+  zh_hant = "同聲優共享語音",
+}
+help = {
+  en = "Characters with the same Japanese voice actor share the special move shouts one of them lacks.",
+  es = "Personajes con el mismo seiyu japonés comparten los gritos de supertécnica que le faltan a uno de ellos.",
+  fr = "Les personnages au même doubleur japonais partagent les cris de technique spéciale qui manquent à l'un d'eux.",
+  de = "Figuren mit demselben japanischen Sprecher teilen die Spezialtechnik-Rufe, die einer von ihnen nicht hat.",
+  it = "I personaggi con lo stesso doppiatore giapponese condividono le urla di tecnica speciale che mancano a uno di loro.",
+  pt = "Personagens com o mesmo dublador japonês compartilham os gritos de técnica especial que faltam a um deles.",
+  ja = "同じ声優の別キャラクター同士で、片方にない必殺技の叫びを共有します。",
+  zh_hans = "由同一位日语声优配音的不同角色，共享其中一方缺少的必杀技喊声。",
+  zh_hant = "由同一位日語聲優配音的不同角色，共享其中一方缺少的必殺技喊聲。",
+}
 parent = "mod_options.game_settings"
 default = 1
 restart = true  # the voice banks are built at the start
@@ -1399,17 +1666,17 @@ carrier_layer = "rpg99_99_chara_model_only_view"
 cast_layer = "basicqol_tp_cast"
 # Backdrop craft object behind the cut-in; "" = none.
 backdrop = "bg10000"
-# Fades (s), longest wait for the model (frames) and for the cut-in (s).
+# Fades, longest wait for the cast's models and for the cut-in: real seconds.
 fade_s = 0.3
 bgm_fade_s = 0.5
-model_wait_frames = 300
+model_wait_seconds = 5
 max_seconds = 120
 # true = back (pad B / Back, keyboard Esc / Backspace) ends the cut-in at once; the list returns once the key is up.
 back_skips = true
 
 [config.shop_preview]
 # The shop's move card with the move's banner on top (Features/TechPreview/shop_preview.toml, its patch
-# Patches/shop_menu_buy/410_shop_preview.lua; owner 2026-12-08). Card px on the cards' anchor, the card's centre.
+# Features/TechPreview/Patches/shop_menu_buy/410_shop_preview.lua; owner 2026-12-08). Card px on the cards' anchor, the card's centre.
 # The retail card (team02_02): its size, and its red name band's top `band_top` px under the card's top.
 card_width = 880
 card_height = 338
@@ -1455,10 +1722,16 @@ key_dy = 0
 [config.combo_partners]
 # The most partners one combo move takes (the game's combos have up to 3 partners).
 max = 3
-# A pad key reported as held longer ago than this (ms) counts as released.
-held_stale_ms = 250
+# One use of a combo move: the game builds its cast when the event is loaded ahead and again when it plays, and draws
+# the free partners anew each time; calls less than use_gap_ms real milliseconds apart are one use and keep the first
+# cast (empty slots fixed from the first draw).
+use_gap_ms = 3000
 
 [config.original_names]
+# Real seconds (never frames): build_wait_seconds a face tile waits for its instance to be built before it is asked
+# anyway; window_seconds the most the names list window takes to open or close before the picker gives up (logged).
+build_wait_seconds = 0.5
+window_seconds = 5
 # Languages whose team names are never replaced (the Japanese texts are the original names).
 team_skip_langs = ["ja"]
 # true = the team window reopens after each change.
@@ -1507,6 +1780,16 @@ team_page_min_players = 11
 tie_break = "id"
 # The «where to get him» window of a locked player: at most this many places, then «and N more» (owner 2026-11-30).
 source_lines = 5
+# The player plate's real-time waits (never frames: menus run at any frame rate; each give-up is logged).
+# plate_close_seconds: the most the Caseta (after the page closed) or the page (before a presentation) waits for the
+# plate to close; plate_open_seconds: the most an asked plate takes to appear before the next row opens it again;
+# plate_rest_seconds: how long the focus rests on a row before the plate shows it, after a scroll or a pointer move.
+plate_close_seconds = 10
+plate_open_seconds = 3
+plate_rest_seconds = 0.13
+# The chara_base kinds (col 10, enum chara_kind) the album lists: 10 = player, 20 = creature / robot (owner 2026-12-09
+# «Todos los robots»: El Segundo); 0 = the npcs stays out.
+player_kinds = [10, 20]
 # The «Equipo» tab's team rows (the players' row list, one team a row): the crest's size in screen pixels, in the
 # row's face place.
 [config.album.team_rows]
@@ -1524,7 +1807,7 @@ sources = ["chronicle", "story", "match", "club"]
 teams_per_frame = 40
 
 [config.clubroom_rows]
-# The rows of «Caseta del club» from the top (graft basicqol_clubroom_rows): the retail rows by their
+# The rows of «Caseta del club» from the top (Features/MenuPolish/Patches/play_guide_top_menu/140_clubroom_rows.lua): the retail rows by their
 # VRFW.list_rows.PLAY_GUIDE_ROW name in lower case (help, victory_gallery, scene_archive, achievements) and BasicQOL's
 # own (club_stats, album). A row not named here follows the named ones in the order it had.
 order = ["victory_gallery", "scene_archive", "achievements", "club_stats", "album", "help"]
@@ -1534,8 +1817,8 @@ order = ["victory_gallery", "scene_archive", "achievements", "club_stats", "albu
 history_max = 200
 
 [config.career_stats]
-# Match HUD ticks between two samples of each player's pitch position (10 to 120).
-pitch_every = 30
+# Real milliseconds between two samples of each player's pitch position (150 to 2000).
+pitch_every_ms = 500
 # Milliseconds between two scans of the slot's career store for new players (10000 to 300000).
 scan_every_ms = 60000
 
@@ -1559,7 +1842,8 @@ sp_list_focus04 = ["basicqol_sp_list_focus04_badges0", "basicqol_sp_list_focus04
 
 # Configurable passives: the tunables of the VRFW passive configuration service (docs/framework/passive-config.md) BasicQOL turns on.
 [config.passives]
-# Passive slots a card may configure, 1 to 5 (a player has 3 archetype slots, a coach or manager 5); more configured
+# Passive slots a card may configure, 1 to 5 (the slot rules of the active mods decide how many a player has, a coach
+# or manager has 5); more configured
 # slots stay stored but do not apply.
 max_slots = 5
 # "all": every non-empty slot of a configurable player works in a match; "configured": only the configured slots.
@@ -1569,10 +1853,12 @@ always_unlocked = true
 # The same passive may be chosen in several slots of a player.
 allow_duplicates = true
 # The passive editor (Features/PassiveEditor/Patches/passives): the most list rows on screen, the characters of a description that fit one
-# line of a list row (a CJK character counts as 2), and the frames the player plate has to take an editor request.
+# line of a list row (a CJK character counts as 2), and the real seconds the player plate has to take an editor request.
 editor_max_rows = 9
 editor_line_width = 58
-editor_take_frames = 90
+editor_take_seconds = 1.5
+# Real seconds the passives page's rows may take to load before it is left empty (logged).
+page_load_seconds = 5
 
 [config.formation_card_spread]
 # The formation card spread (VRFW.card_layout.spread, Features/SmallCards/Patches/all), on every screen that draws a formation:

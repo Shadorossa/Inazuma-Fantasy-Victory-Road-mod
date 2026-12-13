@@ -51,6 +51,11 @@ if VRFW.menu_over == nil then
   --- its OnInit, inside the open), the menu opened (`spec.script`: the script variant, ability_list_menu_on_bluebg for
   --- ability_list_menu), `spec.after` set after it. Once the menu is gone the screen is drawn and resumed
   --- (MENU_SHOW_RESUME) and its input comes back a frame later. Answers true when the menu came up.
+  --- `spec.keep_running = true`: the screen is only hidden (MENU_HIDE / MENU_SHOW) and keeps running under the menu,
+  --- as the game's main menu leaves itself when it opens its own child menus. For a screen whose layers must not open
+  --- again: MENU_SHOW_RESUME runs the screen's OnOpenLayer once more for every layer the suspend closed (nie.exe
+  --- v7.2.1: the resume event, RVA 0x10E9920 -> 0x10D4AB0 -> 0x10D4E30 -> open layer 0x10D34D0), and the main menu
+  --- names its information banner there a second time (docs/framework/help-screen.md §4).
   function M.run(spec)
     if not VRFW.host.in_coroutine() or type(spec) ~= "table" or type(spec.menu) ~= "string" then
       log("run: not in a coroutine, or no menu")
@@ -58,7 +63,11 @@ if VRFW.menu_over == nil then
     end
     local menu = VRFW.crc32(spec.menu)
     VRFW.menu_input.set(spec.screen, false)
-    VRFW.host.menu_command(VRFW.commands.MENU_HIDE_SUSPEND, spec.screen)
+    if spec.keep_running == true then
+      VRFW.host.menu_command(VRFW.commands.MENU_HIDE, 1, spec.screen)
+    else
+      VRFW.host.menu_command(VRFW.commands.MENU_HIDE_SUSPEND, spec.screen)
+    end
     SetParams(spec.params)
     if type(spec.script) == "string" then
       VRFW.host.command(VRFW.commands.OPEN_MENU_OBJECT, menu, VRFW.crc32(spec.script))
@@ -67,7 +76,11 @@ if VRFW.menu_over == nil then
     end
     SetParams(spec.after)
     local opened, frames, up = M.wait(menu)
-    VRFW.host.menu_command(VRFW.commands.MENU_SHOW_RESUME, spec.screen)
+    if spec.keep_running == true then
+      VRFW.host.menu_command(VRFW.commands.MENU_SHOW, spec.screen)
+    else
+      VRFW.host.menu_command(VRFW.commands.MENU_SHOW_RESUME, spec.screen)
+    end
     coroutine.yield()
     VRFW.menu_input.set(spec.screen, true)
     log(spec.menu, opened and "closed" or "never came up", "after", up, "frames up (", frames, "frames to come up )")

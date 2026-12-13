@@ -273,14 +273,175 @@ function Pickers.dock()
 end
 -- ===== EVT basicqol_equip_pickers_common END =====
 
+-- ===== EVT basicqol_equip_pickers_kit_designs BEGIN =====
+-- BasicQOL kit designs in the kit picker (docs/mods/basicqol.md, B3; docs/framework/kit-colours.md): the tile after the
+-- «C», four kits in the player's own colours. Accept opens the screen basicqol_kit_designs_menu over the picker: the
+-- saved designs, or without one the same four steps as the «C» and then the colours of the four kits picked. The screen
+-- tells its page and its kits by a menu event, VRFW the kits whose textures it made by a feed, and the four models
+-- behind the screen show them. The rest of the picker is kit_picker.lua.
+BasicQOL = BasicQOL or {}
+BasicQOL.kit_picker = BasicQOL.kit_picker or {}
+local Kit = BasicQOL.kit_picker
+
+-- ([team set]) -> the slot's designs and the id of the one the team set wears; (team set, four pairs of kit and colours)
+-- -> their textures are made and nothing is saved.
+Kit.DESIGNS = 1012945118
+Kit.DESIGN_PREVIEW = 97682654
+Kit.DESIGNS_MENU = 1563701095
+-- What the screen reads when it opens: the team set, and the four kits just picked (0 = the saved designs).
+Kit.DESIGNS_SET_PARAM, Kit.DESIGNS_KIT_PARAM = "BasicQOL.KitDesigns.Set", "BasicQOL.KitDesigns.Kit"
+-- What the screen tells (page, whether another four kits are to be picked, its four kits), and VRFW's made textures (a
+-- count, then the kit each look wears; the count alone when nothing is coloured).
+Kit.DESIGNS_EVENT, Kit.DRESSED_FEED = "BasicQOL.kit_designs", "VRFW.kit_colours"
+Kit.DESIGNS_START = 3057861523
+Kit.DESIGNS_SPRITE = 3701839856
+
+-- The tile's handle (0 = no tile), the screen's page (0 = closed), whether the steps that run are a design's, how many
+-- designs the slot has and the one the team set wears ({ id, kits, colours }, nil = none; read at the screen's start and
+-- after each change, never per frame), and the design the models show: its kits, and the same ones in the player's
+-- colours once their textures are made.
+Kit.designs, Kit.designs_page, Kit.designing = 0, 0, false
+Kit.design_count, Kit.design_worn, Kit.design_shown = 0, nil, nil
+-- The footer hidden while the screen shows its own (VRFW.bottom_bars).
+Kit.hidden_bars = nil
+
+function Kit.on_designs()
+  return Kit.designs ~= 0 and Kit.focused == Kit.designs
+end
+
+-- The slot's designs and the one the team set wears.
+function Kit.read_designs()
+  Kit.design_count, Kit.design_worn = 0, nil
+  if Kit.designs == 0 then
+    return
+  end
+  local list, worn = VRFW.host.command(Kit.DESIGNS, n4)
+  for _, design in ipairs(type(list) == "table" and list or {}) do
+    Kit.design_count = Kit.design_count + 1
+    if design.id == worn then
+      Kit.design_worn = design
+    end
+  end
+end
+
+-- The models show no design: no texture is made for them.
+function Kit.hide_design()
+  if Kit.design_shown ~= nil then
+    Kit.design_shown = nil
+    VRFW.host.command(Kit.COMBINATION_PREVIEW, n4, false)
+  end
+end
+
+-- The design the models show for the preview of row `handle`: with the screen closed, the team's on its tile.
+function Kit.follow_design(handle)
+  if Kit.designs_page ~= 0 then
+    return
+  end
+  local design = Kit.step == 0 and Kit.designs ~= 0 and handle == Kit.designs and Kit.design_worn or nil
+  if design == nil then
+    Kit.hide_design()
+  elseif Kit.design_shown == nil or Kit.design_shown.id ~= design.id then
+    Kit.design_shown = { id = design.id, kits = design.kits }
+    local pairs_of = {}
+    for look = 1, 4 do
+      pairs_of[2 * look - 1], pairs_of[2 * look] = design.kits[look], design.colours[look]
+    end
+    VRFW.host.command(Kit.DESIGN_PREVIEW, n4, table.unpack(pairs_of, 1, 8))
+  end
+end
+
+-- VRFW made the textures of the shown design (`kits`, one per look), or it has no colours (none): the models follow.
+function Kit.on_dressed(_, ...)
+  if Kit.design_shown == nil then
+    return
+  end
+  local kits = { ... }
+  Kit.design_shown.dressed = #kits == 4 and kits or nil
+  Kit.refresh_preview()
+end
+
+-- The screen is up, or on its way.
+function Kit.designs_up()
+  return Kit.designs ~= 0 and (VRFW.host.menu_command(VRFW.commands.IS_EXIST_MENU_OBJECT, Kit.DESIGNS_MENU) == true
+    or VRFW.host.command(VRFW.commands.IS_OPENING_MENU_OBJECT, Kit.DESIGNS_MENU) == true)
+end
+
+-- Opens the screen over the picker: on the colours of `kits` (the four just picked), or on the saved designs (nil).
+function Kit.open_designs(kits)
+  VRFW.param.replace(Kit.DESIGNS_SET_PARAM, n4)
+  for look = 1, 4 do
+    VRFW.param.set_u32(Kit.DESIGNS_KIT_PARAM .. look, kits ~= nil and kits[look] or 0)
+  end
+  Kit.log("set", n4, "opens the kit designs", kits ~= nil and "with four kits" or "saved")
+  VRFW.host.command(VRFW.commands.OPEN_MENU_OBJECT, Kit.DESIGNS_MENU)
+end
+
+-- The screen's page changed: open, the models show its kits and the picker's footer and crest go; closed, the picker is
+-- as it was, with what was saved, or starts the steps of another four kits (`again`).
+function Kit.on_designs_page(page, again, ...)
+  local was = Kit.designs_page
+  Kit.designs_page = page
+  if page ~= 0 then
+    Kit.hidden_bars = Kit.hidden_bars or VRFW.bottom_bars.hide(VRFW.bottom_bars.guides())
+    Kit.design_shown = { kits = { ... } }
+    Kit.show_crest(Kit.focused)
+    Kit.refresh_preview()
+    return
+  end
+  if Kit.hidden_bars ~= nil then
+    VRFW.bottom_bars.show(Kit.hidden_bars)
+    Kit.hidden_bars = nil
+  end
+  if was ~= 0 then
+    Kit.hide_design()
+  end
+  Kit.read_combination()
+  Kit.show_crest(Kit.focused)
+  if again == true then
+    Kit.start_steps(true)
+  else
+    Kit.set_step(0)
+  end
+end
+
+-- Accept on the tile: the saved designs, or the steps when there is none yet.
+function Kit.enter_designs()
+  Kit.play(Kit.SOUND_DECIDE)
+  if Kit.design_count > 0 then
+    Kit.open_designs(nil)
+  else
+    Kit.start_steps(true)
+  end
+end
+
+-- Step 4 of a design picked: the steps end, nothing is worn yet and the screen opens on the colours of the four kits.
+function Kit.finish_design()
+  local kits = { table.unpack(Kit.picks, 1, 4) }
+  Kit.play(Kit.SOUND_DECIDE)
+  Kit.set_step(0)
+  Kit.open_designs(kits)
+end
+
+-- The events of the screen and of VRFW's textures, for as long as the picker is open.
+function Kit.listen_designs()
+  Kit.designs_page, Kit.designing, Kit.design_shown, Kit.hidden_bars = 0, false, nil, nil
+  if Kit.designs == 0 then
+    return
+  end
+  VRFW.menu_event.on(Kit.DESIGNS_EVENT, Kit.RULES.menu, Kit.OWNER .. ".designs", Kit.on_designs_page)
+  VRFW.menu_event.listen(Kit.DRESSED_FEED, Kit.OWNER .. ".dressed", Kit.on_dressed)
+end
+-- ===== EVT basicqol_equip_pickers_kit_designs END =====
+
 -- ===== EVT basicqol_equip_pickers_kit BEGIN =====
 -- BasicQOL kit picker (docs/mods/basicqol.md, B3), the retail «Cambiar equipación» screen equip_uniform_menu_list:
--- the kit list as a honeycomb of kit icons under a series tab bar (the game's series, then the mods' kit tabs; VRFW.equip_grid), the kit's name under the four
--- models, the models moved right of the grid, Y = Home / Away (the kit's away twin, CMND_BASICQOL_KIT_AWAY_TWIN; on the
+-- the kit list as a honeycomb of kit icons under a series tab bar (the game's series, then the mods' kit tabs; VRFW.equip_grid), the crest
+-- of the team that wears the focused kit under the four models (CMND_BASICQOL_KIT_CREST), the models moved right of the grid, Y = Home / Away (the kit's away twin, CMND_BASICQOL_KIT_AWAY_TWIN; on the
 -- «C» tile the combination's two sides exchanged),
 -- X = the kit's declared variant (CMND_VRFW_KIT_VARIANT), and the «C» tile before the kits: the kit combination
 -- (CMND_VRFW_KIT_COMBINATION, docs/framework/kit-combination.md), four kits picked in four steps in the same grid
--- (home player, home keeper, away player, away keeper), Back one step back.
+-- (home player, home keeper, away player, away keeper), Back one step back. The tile after it, the kit designs, is
+-- kit_designs.lua.
 BasicQOL = BasicQOL or {}
 BasicQOL.kit_picker = BasicQOL.kit_picker or {}
 local Kit = BasicQOL.kit_picker
@@ -328,14 +489,6 @@ function MV.offer(rules)
   return nil
 end
 
--- Asks that menu to open the retail view, which runs its own visual check mode.
-MV.CROSS_CALL = 830228314              -- (menu crc, global function name, ...) in that menu's VM
---- Calls the view function of `rules` in `menu` over a cross-menu call; answers that call's result.
-function MV.open_view(rules, menu)
-  local fn = type(rules) == "table" and rules.view_func or "EVT_FVD_Open"
-  return VRFW.host.command(MV.CROSS_CALL, menu, fn)
-end
-
 --- Moves the view camera to the retail offset; answers has, x, y, z of the camera before the move.
 function MV.camera()
   local has, x, y, z = VRFW.host.command(MV.CAM_GET, MV.CAM)
@@ -359,7 +512,7 @@ Kit.AWAY_KEY = 2376921679
 Kit.VARIANT_KEY = 3213991113
 Kit.COMBINATION = 1362003585
 Kit.COMBINATION_PREVIEW = 3188386022
-Kit.LEAD_TILE = 3874575315
+Kit.LEAD_TILES = 1063034366
 -- (team set, 0, 2, kit item handle): equips the kit item, the call of the retail OnEnter.
 Kit.EQUIP = 1506470613
 Kit.AWAY_TWIN = 1022305785
@@ -372,12 +525,12 @@ Kit.TEAM_SET_INFO = 1033065575
 Kit.WORN_UNIFORM, Kit.EQUIPPED_ITEM = 7, 12
 Kit.SOUND = 1917805374
 Kit.SOUND_DECIDE, Kit.SOUND_REFUSED, Kit.SOUND_EQUIP = 3848881948, 2086672038, 4235359837
--- The texts of the Y prompt (Framework/Texts/equip_pickers.toml).
+-- The texts of the Y prompt (Features/KitPicker/Pickers/equip_pickers_texts.toml).
 Kit.HOME_TEXT, Kit.AWAY_TEXT = 2486786619, 1135670330
 -- The kit combination: the «C» tile's name and Accept prompt, each step's Accept prompt (home player, home keeper, away
 -- player, away keeper) and the Back prompt of the steps after the first. The Accept prompt replaces the retail entry
 -- with the retail Accept glyph.
-Kit.COMBINATION_NAME, Kit.COMBINATION_START = 1314710188, 3528781033
+Kit.COMBINATION_START = 3528781033
 Kit.STEP_TEXTS = { 1632633452, 164467155,
   3067718765, 3729014738 }
 Kit.STEP_BACK_TEXT = 4061593431
@@ -388,16 +541,22 @@ Kit.COMBINATION_SPRITE = 2771513998
 Kit.CAMERA = 3927086919
 -- The models move this far right (metres; about 30 px at 1080p), so the leftmost one clears the grid.
 Kit.MODELS_SHIFT = 0.12
--- The name plate under the four models: the retail kit detail card with its text only.
+Kit.MOD = "BasicQOL"
+-- The retail kit detail card under the models: hidden while the picker is on, the crest takes its place.
 Kit.NAME_PLATE = 3567520831
-Kit.NAME_TEXT = 1283814264
-Kit.NAME_ICONS = { 177988645, 2475865503 }
+-- The crest under the models: layer basicqol_kit_crest (Features/KitPicker/Pickers/kit.toml), one quad showing the
+-- crest's own large texture (VRFW.screen_kit crest), placed by options.toml [config.kit_picker]; drawn by a screen kit
+-- of its own (the texture loads once, the quad is redrawn when it is in).
+Kit.CREST = 2596510118
+Kit.CREST_OF = 3405469877
 
 -- Per screen: kit -> its variant entry (false = none), base kit -> variant chosen, the shown preview of a row.
 Kit.variants, Kit.choices = {}, {}
 Kit.preview_handle, Kit.preview_away = 0, false
 Kit.swap_from, Kit.swap_to = nil, nil
 Kit.on, Kit.dock, Kit.named, Kit.models_shifted = false, 0, 0, false
+-- The crest the layer shows (its emblem key, "" = none), where it stands (read once from the config) and its kit.
+Kit.crest, Kit.crest_place, Kit.crest_kit, Kit.crest_drawing = "", nil, nil, false
 -- The kit combination: the «C» tile's handle (0 = no tile), the focused row's handle, the step (0 = no steps, 1-4 the
 -- look being picked), the kits picked so far (step -> uniform) and the step 1 row, and whether the team set has a saved
 -- combination and whether it is worn the other way round (Y on the «C» tile: its home player not in the team's kit);
@@ -579,7 +738,7 @@ Kit.prompts_shown = nil
 
 function Kit.prompts_state()
   return tostring(Kit.step) .. "|" .. tostring(Kit.on_lead()) .. "|" .. tostring(Kit.combined) .. "|"
-    .. tostring(Kit.shows_away(n3)) .. "|"
+    .. tostring(Kit.shows_away(n3)) .. "|" .. tostring(Kit.on_designs()) .. "|"
     .. tostring(Kit.variant_label(n3))
 end
 
@@ -609,7 +768,7 @@ end
 
 -- True while Y and X act on the focused row: a kit row outside the combination's steps.
 function Kit.keys_on()
-  return Kit.on and Kit.step == 0 and not Kit.on_lead()
+  return Kit.on and Kit.step == 0 and not Kit.on_lead() and not Kit.on_designs()
 end
 
 -- True while Y acts on the focused row: a kit row (Kit.keys_on) or the «C» tile of a saved combination.
@@ -684,11 +843,13 @@ function Kit.swap_sides(kits, team)
   return swapped
 end
 
--- The saved combination's state (Kit.combined, Kit.combined_away), read at the screen's start and after each change.
+-- What the team set wears in place of a whole kit: the saved combination's state (Kit.combined, Kit.combined_away) or its
+-- design (Kit.read_designs), read at the screen's start and after each change.
 function Kit.read_combination()
   local kits = Kit.lead ~= 0 and Kit.saved_combination() or nil
   Kit.combined = kits ~= nil
   Kit.combined_away = kits ~= nil and kits[1] ~= 0
+  Kit.read_designs()
 end
 
 -- Y on the «C» tile: the saved combination is saved with its sides exchanged (home wears the away pair, away the home
@@ -716,11 +877,13 @@ function Kit.swap_combination()
 end
 
 -- The kits the four models show for the preview of row `handle` (model slot -> uniform; nil = the retail kits): on the
--- «C» tile the saved combination, during the steps the kits picked so far.
+-- «C» tile the saved combination, during the steps the kits picked so far, else the design shown (kit_designs.lua).
 function Kit.combination_slots(handle)
   local kits = nil
   if Kit.step > 0 then
     kits = Kit.picks
+  elseif Kit.design_shown ~= nil then
+    kits = Kit.design_shown.dressed or Kit.design_shown.kits
   elseif Kit.lead ~= 0 and handle == Kit.lead and Kit.combined then
     kits = Kit.saved_combination()
   end
@@ -746,14 +909,18 @@ function Kit.set_step(step)
   if step <= 1 then
     Kit.home_row = 0
   end
+  if step == 0 then
+    Kit.designing = false
+  end
   Kit.refresh_ticks()
   Kit.refresh_preview()
   Kit.refresh_prompts()
 end
 
 -- The grid's ticks follow the combination: during the steps each kit picked so far, after them (and at the screen's
--- start) every kit of the saved combination, its 0 looks being the team's kit item; a combination worn the other way
--- round ticks the kits as picked (its sides exchanged back). The grid asks its tiles again.
+-- start) every kit of the saved combination, its 0 looks being the team's kit item, or of the design the team wears; a
+-- combination worn the other way round ticks the kits as picked (its sides exchanged back). The grid asks its tiles
+-- again.
 function Kit.refresh_ticks()
   local kits = nil
   if Kit.step > 0 then
@@ -763,6 +930,8 @@ function Kit.refresh_ticks()
     if kits ~= nil and Kit.combined_away then
       kits = Kit.swap_sides(kits, Kit.worn_uniform())
     end
+  elseif Kit.design_worn ~= nil then
+    kits = Kit.design_worn.kits
   end
   Kit.ticked = nil
   if kits ~= nil then
@@ -782,15 +951,14 @@ function Kit.refresh_ticks()
   end
 end
 
--- Accept on the «C» tile: the steps start.
-function Kit.start_combination()
+-- Accept on the «C» tile, or on the designs tile for the kits of a design (`designing`): the steps start.
+function Kit.start_steps(designing)
   if n4 == nil then
     Kit.play(Kit.SOUND_REFUSED)
     return
   end
-  Kit.log("set", n4, "starts a kit combination")
-  Kit.play(Kit.SOUND_DECIDE)
-  Kit.picks = {}
+  Kit.log("set", n4, designing and "starts a kit design" or "starts a kit combination")
+  Kit.picks, Kit.designing = {}, designing
   Kit.set_step(1)
 end
 
@@ -820,10 +988,10 @@ function Kit.finish_combination()
   Kit.set_step(0)
 end
 
--- Accept during the steps: the focused kit is the step's pick; the «C» tile is not a kit.
+-- Accept during the steps: the focused kit is the step's pick; the tiles before the kits are not one.
 function Kit.pick_step(handle)
   local uniform = Kit.uniform_of(handle)
-  if Kit.on_lead() or uniform == 0 then
+  if Kit.on_lead() or Kit.on_designs() or uniform == 0 then
     Kit.play(Kit.SOUND_REFUSED)
     return
   end
@@ -832,6 +1000,9 @@ function Kit.pick_step(handle)
     Kit.home_row = handle
   end
   Kit.log("set", n4, "combination step", Kit.step, "picks", uniform)
+  if Kit.step == 4 and Kit.designing then
+    return Kit.finish_design()
+  end
   if Kit.step == 4 then
     return Kit.finish_combination()
   end
@@ -847,18 +1018,18 @@ function Kit.step_back()
   Kit.set_step(Kit.step - 1)
 end
 
--- A whole kit is worn: the team set's combination is erased.
+-- A whole kit is worn: the team set's combination is erased, and a design it wears is taken off (it stays in the list).
 function Kit.erase_combination()
-  if not Kit.combined then
+  if not Kit.combined and Kit.design_worn == nil then
     return
   end
   if VRFW.host.command(Kit.COMBINATION, n4, false) ~= false then
     Kit.log("kit combination of set", n4, "not erased")
     return
   end
-  Kit.combined, Kit.combined_away = false, false
+  Kit.read_combination()
   Kit.refresh_ticks()
-  Kit.log("set", n4, "wears a whole kit: kit combination erased")
+  Kit.log("set", n4, "wears a whole kit: kit combination or design taken off")
 end
 
 -- Accept: the retail screen equips the kit item; the team then wears the look the row shows.
@@ -881,20 +1052,52 @@ function Kit.shift_models(meters)
   VRFW.host.command(MV.CAM_OFS, Kit.CAMERA, -meters, 0, 0)
 end
 
--- The name plate shows the name of the kit of `handle` (the combination's on the «C» tile); an empty list has no plate.
-function Kit.show_name(handle)
+-- Where the crest stands (options.toml [config.kit_picker], screen px of a 1920 x 1080 screen, y down): its centre
+-- and its side.
+function Kit.crest_layout()
+  if Kit.crest_place == nil then
+    local x, y = VRFW.host.config(Kit.MOD, "kit_picker.crest_centre", "number")
+    local size = VRFW.host.config(Kit.MOD, "kit_picker.crest_size", "number")
+    if type(y) ~= "number" or type(size) ~= "number" then
+      error("options.toml [config.kit_picker] needs crest_centre = [x, y] and crest_size")
+    end
+    Kit.crest_place = { x = x, y = y, size = size }
+  end
+  return Kit.crest_place
+end
+
+-- Draws the crest layer: the large texture of Kit.crest at its place (nothing for none). A texture still loading draws
+-- it again once it is in (the kit's redraw). The open the kit sends for the quad does not draw it a second time.
+function Kit.draw_crest()
+  local kit = Kit.crest_kit
+  if kit == nil or Kit.crest_drawing then
+    return
+  end
+  Kit.crest_drawing = true
+  kit.begin()
+  if Kit.crest ~= "" then
+    local at = Kit.crest_layout()
+    kit.crest(Kit.CREST, Kit.crest, at.x - at.size / 2, at.y - at.size / 2, at.size, at.size)
+  end
+  kit.finish()
+  Kit.crest_drawing = false
+end
+
+-- The crest under the models shows the team that wears the kit of `handle` (none on the tiles before the kits, under the
+-- designs screen, for a kit no team wears and for an empty list); the retail kit detail card stays hidden.
+function Kit.show_crest(handle)
   Kit.named = handle
-  local name = nil
-  if Kit.lead ~= 0 and handle == Kit.lead then
-    name = VRFW.host.command(VRFW.commands.TEXT_GET, Kit.COMBINATION_NAME)
-  else
-    local item = handle ~= 0 and VRFW.host.command(VRFW.equip_grid.C.ITEM_ID, handle, 0) or nil
-    name = item and VRFW.host.command(1883585771, item, 0) or nil
+  local crest = ""
+  if handle ~= 0 and handle ~= Kit.lead and handle ~= Kit.designs and Kit.designs_page == 0 then
+    local key = VRFW.host.command(Kit.CREST_OF, Kit.uniform_of(handle))
+    crest = type(key) == "string" and key or ""
   end
-  VRFW.host.menu_command(711242136, Kit.NAME_PLATE, 0, name ~= nil)
-  if name ~= nil then
-    VRFW.host.menu_command(1083631230, Kit.NAME_PLATE, Kit.NAME_TEXT, name, 0)
+  VRFW.host.menu_command(711242136, Kit.NAME_PLATE, 0, false)
+  if crest == Kit.crest then
+    return
   end
+  Kit.crest = crest
+  Kit.draw_crest()
 end
 
 -- The rules of the shared picker grid (VRFW.equip_grid): this screen's layers, art and what a tile shows.
@@ -913,6 +1116,9 @@ Kit.RULES = BasicQOL.equip_pickers.rules({
   mod_tabs = { list_command = 2078246825, select_command = 1743537640 },
   -- LB / RB (keyboard Z / C) step through every tab (Features/KitPicker/Pickers/kit.toml binds them on the list layer).
   tab_keys = { previous = 1263413505, next = 3659813846 },
+  -- L2 / R2 (keyboard Q / E) turn the bar's page when it has more tabs than it holds, the game's series first and the
+  -- mods' tabs after (VRFW's automatic tab pages); their prompts sit outside the LB / RB end caps.
+  page_caps = { offset = 505 },
   -- A tile's kit icon is drawn again only when its kit changes, as the retail row does.
   keep_icons = true,
   -- The four models load when the cursor has stayed this many frames on a kit: a moving cursor loads none on its way.
@@ -930,18 +1136,41 @@ function Kit.RULES.draw_icon(layer, instance, item)
     tiles.ICON_MESH, tiles.ICON_TEX, item)
 end
 
--- The «C» tile (VRFW.equip_grid rules.lead; its handle is set at the screen's start): the C picture, worn while the team
--- set has a combination or its steps run.
-Kit.RULES.lead = {
-  draw = function(layer, instance)
-    local tiles = VRFW.emblem_grid
-    VRFW.host.menu_command(tiles.C.SPRITE, layer, Kit.RULES.art, Kit.COMBINATION_SPRITE, tiles.ICON_TEX, 0, instance)
-    VRFW.host.menu_command(tiles.C.MESH_VISIBLE, layer, tiles.ICON_MESH, true, instance)
-  end,
-  worn = function()
-    return Kit.combined or Kit.step > 0
-  end,
+-- A tile before the kits (VRFW.equip_grid rules.leads; its handle is set at the screen's start): `sprite` of the pickers'
+-- atlas, its plate worn while `worn()`.
+function Kit.lead_tile(sprite, worn)
+  return {
+    draw = function(layer, instance)
+      local tiles = VRFW.emblem_grid
+      VRFW.host.menu_command(tiles.C.SPRITE, layer, Kit.RULES.art, sprite, tiles.ICON_TEX, 0, instance)
+      VRFW.host.menu_command(tiles.C.MESH_VISIBLE, layer, tiles.ICON_MESH, true, instance)
+    end,
+    worn = worn,
+  }
+end
+
+-- The «C» tile, then the kit designs: worn while the team set has a combination / wears a design, or its steps run.
+Kit.RULES.leads = {
+  Kit.lead_tile(Kit.COMBINATION_SPRITE, function()
+    return Kit.combined or (Kit.step > 0 and not Kit.designing)
+  end),
+  Kit.lead_tile(Kit.DESIGNS_SPRITE, function()
+    return Kit.design_worn ~= nil or (Kit.step > 0 and Kit.designing)
+  end),
 }
+
+-- Asks for the `count` tiles before the kits (0 = none): their handles.
+function Kit.ask_lead_tiles(count)
+  Kit.lead, Kit.designs = 0, 0
+  if count > 0 then
+    local lead, designs = VRFW.host.command(Kit.LEAD_TILES, count)
+    Kit.lead, Kit.designs = lead or 0, designs or 0
+  else
+    VRFW.host.command(Kit.LEAD_TILES, 0)
+  end
+  Kit.RULES.leads[1].handle = Kit.lead ~= 0 and Kit.lead or nil
+  Kit.RULES.leads[2].handle = Kit.designs ~= 0 and Kit.designs or nil
+end
 
 -- A kit tile is ticked when the team wears its kit; with a combination (or during its steps) when it is one of
 -- Kit.ticked, the steps ticking only the kits picked so far.
@@ -982,7 +1211,7 @@ function Kit.declare_prompts()
     variant.text = Kit.text_id(key)
     return true
   end
-  -- Accept names the combination's step, or starts the combination on the «C» tile.
+  -- Accept names the step, or what the tile before the kits does.
   local accept = { name = "BasicQOL.kit_combination_prompt", menu = "equip_uniform_menu_list", icon = Kit.ACCEPT_GLYPH,
     command = 1981080283, order = 0, text = Kit.COMBINATION_START, replaces = Kit.ACCEPT_GLYPH }
   function accept.when()
@@ -990,8 +1219,8 @@ function Kit.declare_prompts()
       accept.text = Kit.STEP_TEXTS[Kit.step]
       return true
     end
-    accept.text = Kit.COMBINATION_START
-    return Kit.on_lead()
+    accept.text = Kit.on_designs() and Kit.DESIGNS_START or Kit.COMBINATION_START
+    return Kit.on_lead() or Kit.on_designs()
   end
   local back = { name = "BasicQOL.kit_combination_back_prompt", menu = "equip_uniform_menu_list",
     icon = VRFW.menu_keys.GLYPH_BACK, command = VRFW.name_ids.CMD_CANCEL, order = 3, text = Kit.STEP_BACK_TEXT }
@@ -1014,8 +1243,8 @@ function Kit.wrap_looks()
     Kit.preview_handle, Kit.preview_away, Kit.prompts_shown = 0, false, nil
     Kit.on = VRFW.host.command(Kit.AWAY_TWIN, 0) ~= nil
     Kit.focused, Kit.step, Kit.picks, Kit.home_row, Kit.slot_kits = 0, 0, {}, 0, nil
-    Kit.lead = VRFW.host.command(Kit.LEAD_TILE, true) or 0
-    Kit.RULES.lead.handle = Kit.lead ~= 0 and Kit.lead or nil
+    Kit.ask_lead_tiles(#Kit.RULES.leads)
+    Kit.listen_designs()
     local results = table.pack(retail(...))
     -- The models show what the screen previews: the team set's saved combination is set aside while it runs.
     Kit.read_combination()
@@ -1027,11 +1256,18 @@ function Kit.wrap_looks()
   end)
   wrap("OnEnter", owner, function(retail, ...)
     local handle = Kit.focused
+    if Kit.designs_up() then
+      return
+    end
     if Kit.step > 0 then
       return Kit.pick_step(handle)
     end
     if Kit.on_lead() then
-      return Kit.start_combination()
+      Kit.play(Kit.SOUND_DECIDE)
+      return Kit.start_steps(false)
+    end
+    if Kit.on_designs() then
+      return Kit.enter_designs()
     end
     local away, variant = Kit.shows_away(handle), Kit.shows_variant(handle)
     local results = table.pack(retail(...))
@@ -1046,6 +1282,9 @@ function Kit.wrap_looks()
   end)
   -- Back during the combination's steps goes one step back and keeps the screen open (a true answer).
   wrap("OnBack", owner, function(retail, ...)
+    if Kit.designs_up() then
+      return 1
+    end
     if Kit.step > 0 then
       Kit.step_back()
       return 1
@@ -1079,7 +1318,7 @@ function Kit.wrap_looks()
     end
     return Kit.twin(uniform) ~= nil and Kit.twin(plain) == uniform and Kit.uniform_of(Kit.equipped_item()) == uniform
   end)
-  -- The «C» tile has no kit item: its preview loads the team's kit item with the combination's kits on the models.
+  -- The tiles before the kits have no kit item: their preview loads the team's kit item with their kits on the models.
   wrap("UpdateItemEquipMenu", owner, function(retail, handle)
     Kit.retail_preview = retail
     Kit.focused = handle
@@ -1088,9 +1327,10 @@ function Kit.wrap_looks()
       Kit.preview_handle, Kit.preview_away = 0, false
     end
     local shown = Kit.slot_kits
+    Kit.follow_design(handle)
     Kit.slot_kits = Kit.combination_slots(handle)
     local load = handle
-    if Kit.lead ~= 0 and handle == Kit.lead then
+    if Kit.lead ~= 0 and (handle == Kit.lead or handle == Kit.designs) then
       load = Kit.equipped_item()
     end
     local uniform = Kit.uniform_of(load)
@@ -1125,8 +1365,8 @@ function Kit.wrap_looks()
   wrap("FinalizeMenu", owner, function(retail, ...)
     Kit.step, Kit.picks, Kit.slot_kits, Kit.ticked = 0, {}, nil, nil
     if Kit.lead ~= 0 then
-      Kit.lead, Kit.RULES.lead.handle = 0, nil
-      VRFW.host.command(Kit.LEAD_TILE, false)
+      Kit.ask_lead_tiles(0)
+      Kit.design_shown = nil
       VRFW.host.command(Kit.COMBINATION_PREVIEW, n4)
     end
     if Kit.models_shifted then
@@ -1140,22 +1380,24 @@ end
 -- The grid (outer wrappers): the shared picker, the name plate, and the preview that waits for the cursor to rest.
 function Kit.wrap_grid()
   Kit.screen = VRFW.equip_grid.attach(Kit.OWNER, Kit.RULES, function()
-    Kit.dock, Kit.named = BasicQOL.equip_pickers.dock(), 0
+    Kit.dock, Kit.named, Kit.crest = BasicQOL.equip_pickers.dock(), 0, ""
+    Kit.crest_kit = VRFW.screen_kit.new({ caps = { [Kit.CREST] = 1 }, redraw = Kit.draw_crest })
   end)
   local wrap = VRFW.host.wrap_once
   local owner = Kit.OWNER .. ".name"
   wrap("OnOpenLayer", owner, function(retail, layer, instance)
     retail(layer, instance)
     if Kit.screen.picker ~= nil and layer == Kit.NAME_PLATE then
-      for _, icon in ipairs(Kit.NAME_ICONS) do
-        VRFW.host.menu_command(3405944500, layer, icon, false, instance)
-      end
-      -- The retail screen hides the card when it opens: the focused kit's name is shown again.
-      Kit.show_name(Kit.named)
+      -- the retail card opens with the screen: hidden again, the crest stands in its place
+      VRFW.host.menu_command(711242136, layer, instance, false)
+    elseif layer == Kit.CREST and Kit.crest_kit ~= nil then
+      -- an open undoes what was sent to the quad: sent again
+      Kit.crest_kit.forget()
+      Kit.draw_crest()
     end
   end)
-  -- The engine calls this on every frame with the focused kit: the name follows the cursor at once, the models load
-  -- through the picker when the cursor rests.
+  -- The engine calls this on every frame with the focused kit: the crest follows the cursor at once (asked only when the
+  -- focused kit changes), the models load through the picker when the cursor rests.
   wrap("UpdateItemEquipMenu", owner, function(retail, handle)
     local picker = Kit.screen.picker
     if picker == nil then
@@ -1163,7 +1405,7 @@ function Kit.wrap_grid()
     end
     Kit.screen.load = retail
     if handle ~= Kit.named then
-      Kit.show_name(handle)
+      Kit.show_crest(handle)
     end
     picker:preview(handle, retail, "UpdateItemEquipMenu")
   end)

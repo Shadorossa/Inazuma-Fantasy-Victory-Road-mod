@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the retail formation card functions at load)
+-- lua_patch.scope: wraps CalcFormationIconPosition
 
 -- BasicQOL's formation card spread (docs/mods/basicqol.md, B6): on every screen that draws a formation, overlapping
 -- pitch cards spread apart with the tunables of options.toml [config.formation_card_spread]. VRFW.card_layout.spread only

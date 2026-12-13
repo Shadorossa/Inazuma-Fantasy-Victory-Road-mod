@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.MenuPatch]]
 menu = "setting_top_menu"
@@ -10,7 +9,7 @@ count = 3
 object = "option03_01_list_locator_key_config"
 add = [
     # NullLayerName = [trace name list04, joint _list04, layer mainmenu90_12_list_item_small, item 2]
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x8E567606, 0x77659185, 0x1FA09B6B, 2], after = { parameter = "NullLayerName", match = { 3 = 0x1FA09B6B, 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["list04", "_list04", "mainmenu90_12_list_item_small", 2], after = { parameter = "NullLayerName", match = { 3 = "mainmenu90_12_list_item_small", 4 = 1 } } },
 ]
 
 [[VRFW.MenuLayout]]

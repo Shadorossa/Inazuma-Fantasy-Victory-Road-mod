@@ -1,16 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema for [[VRFW.Share.MemberInfo]]: a mod's function that adds information to each member of a shared
 # file (docs/framework/share-files.md); an unknown key, wrong type or out-of-range value drops that declaration with a warning.
-schema = 1
 
 [[add]]
 id = "VRFW.Share.MemberInfo"
 version = 1
 kind_folder = "Features/ShareFiles/MemberInfo"
-label = "Shared file member information"
-label_es = "Información de los miembros en archivos compartidos"
-doc = "A mod's function that adds information about each member to a shared file it does not write (a team file); an import writes it back only through the declaration's `apply`."
-doc_es = "Función de un mod que añade información de cada miembro a un archivo compartido que no escribe (un archivo de equipo); una importación solo la aplica mediante su `apply`."
+label = {
+  en = "Shared file member information",
+  es = "Información de los miembros en archivos compartidos",
+}
+doc = {
+  en = "A mod's function that adds information about each member to a shared file it does not write (a team file); an import writes it back only through the declaration's `apply`.",
+  es = "Función de un mod que añade información de cada miembro a un archivo compartido que no escribe (un archivo de equipo); una importación solo la aplica mediante su `apply`.",
+}
 
 [add.entry.MemberInfo]
 doc = "at each export of a file of one of `kinds` the framework calls the mod's exported function `provide` with each member's charaStHdl (VRFW.call_export); its answer is written under `info.<field>` of that member"
@@ -26,4 +29,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

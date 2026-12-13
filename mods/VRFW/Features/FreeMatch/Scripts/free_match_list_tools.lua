@@ -1,3 +1,6 @@
+-- vrfw: order = 280
+-- VRFW's scripts of Modes FreeMatch: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- The free-match list tools, script side (docs/framework/free-match-tabs.md §15): the rows the menu asks to hide are
 -- taken out of the list the game has just built, through the list builder's hook (ContactHub.ListBuild, after).
 -- The menu (soccer_vs_cpu_list_menu/130_free_match_list_tools.lua) decides which games of a tab are hidden (saga

@@ -18,7 +18,6 @@ if VRFW.chain == nil then
     OWNER = "VRFW",
     PENDING = "chain.pending",  -- save key, written at once (set and cleared): a friendly that returns to the title loads the slot from its file
     -- the rival level floor (chain-board.md §2e)
-    CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,                          -- (mod, path) -> a value of the mod's [config]
     TEAM_LEVEL = VRFW.commands.VRFW_TEAM_LEVEL,                          -- (team, game, difficulty, level) -> ok, why
     TEAM_LEVEL_RESTORE = VRFW.commands.VRFW_TEAM_LEVEL_RESTORE,          -- (team) -> ok, rows
     GAME_RIVAL = VRFW.commands.GAME_RIVAL_TEAM,   -- (game, difficulty) -> has, the match row's rival team
@@ -1160,11 +1159,12 @@ if VRFW.chain == nil then
     if p ~= nil then
       return p
     end
-    local function get(k)
-      return VRFW.host.command(CH.CONFIG_GET, mod, CH.LEVEL_CONFIG .. "." .. k)
+    -- a board's mod without the section keeps its rivals' own levels
+    local function get(k, kind)
+      return mod ~= "" and VRFW.host.config_optional(mod, CH.LEVEL_CONFIG .. "." .. k, kind) or nil
     end
-    local raise, player = mod ~= "" and get("raise_to_player") or false, mod ~= "" and get("player_level") or false
-    p = {raise = raise == true, player = type(player) == "string" and player or "team"}
+    local raise, player = get("raise_to_player", "boolean"), get("player_level", "string")
+    p = {raise = raise == true, player = player or "team"}
     if p.raise and CH.PLAYER_LEVELS[p.player] == nil then
       CH.log("rival level policy of", mod, "player_level", p.player, "is not a known meaning: no floor")
       p.raise = false

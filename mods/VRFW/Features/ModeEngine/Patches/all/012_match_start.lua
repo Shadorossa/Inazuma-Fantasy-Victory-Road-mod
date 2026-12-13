@@ -360,7 +360,7 @@ do
   end
   local VH = VRFW.host
   if M.stem ~= "?" and type(VH) == "table" and type(VH.on) == "function" then
-    pcall(VH.on, M.stem, "OnInit", {id = "VRFW.match_start_scene_root", phase = "around", fn = function(nxt, ...)
+    pcall(VH.on, M.stem, "OnInit", {hosted_only = true, id = "VRFW.match_start_scene_root", phase = "around", fn = function(nxt, ...)
       local r = table.pack(nxt(...))
       pcall(record_root)
       return table.unpack(r, 1, r.n)

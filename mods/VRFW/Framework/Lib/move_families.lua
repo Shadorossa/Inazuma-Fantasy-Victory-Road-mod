@@ -1,54 +1,23 @@
--- Advanced: The technique families every active mod declares (`[[VRFW.HissatsuFamily]]` of the VRFW.Hissatsu type, in load order) and the families of a move.
-
-local _, warn = VRFW.logger("move_families")
+-- Advanced: The technique families of the active mods (`VRFW.Hissatsu.Family` files, load order) and the families of a move.
 
 local u32 = VRFW.ids.unsigned
 
--- the move files, read by their type, and their record that declares families (named by `id`)
-local HISSATSU_TYPE, FAMILY_RECORD = "VRFW.Hissatsu", "VRFW.HissatsuFamily"
-
 local M = {}
 
-local FAMILIES = nil   -- the declared families, load order
+local FAMILIES = nil   -- the families, load order
 local OF_MOVE = nil    -- [move id] = the 1-based indices of its families in FAMILIES
 
--- `<mod>.<Name>` of a family id a mod writes (`<Name>` alone is the declaring mod's own)
-local function full_key(id, mod)
-  if string.find(id, ".", 1, true) then return id end
-  return tostring(mod) .. "." .. id
-end
-
--- one family: its key, its last name segment, its text key, its icon and its move ids (the technique type's index)
-local function family(key, d)
-  local moves = {}
-  for i, id in ipairs(VRFW.technique_family(key) or {}) do moves[i] = u32(id) end
-  return { key = key, name = string.match(key, "([^%.]+)$") or key, text = type(d.text) == "string" and d.text or "",
-    icon = type(d.icon) == "string" and d.icon or "", moves = moves }
-end
-
 local function read()
-  local list, at = {}, {}
-  for _, f in ipairs(VRFW.files.declarations(HISSATSU_TYPE, FAMILY_RECORD)) do
-    local records = type(f.data) == "table" and type(f.data.VRFW) == "table" and f.data.VRFW.HissatsuFamily or nil
-    for i, d in ipairs(type(records) == "table" and records or {}) do
-      if type(d) ~= "table" or type(d.id) ~= "string" or d.id == "" then
-        warn(string.format("mods/%s/%s: [[%s]] #%d has no id: left out", tostring(f.mod), tostring(f.file), FAMILY_RECORD, i))
-      else
-        local key = full_key(d.id, f.mod)
-        -- a later mod that declares the same family replaces it in place
-        if at[key] then
-          list[at[key]] = family(key, d)
-        else
-          list[#list + 1] = family(key, d)
-          at[key] = #list
-        end
-      end
-    end
+  local list = {}
+  for i, f in ipairs(VRFW.technique_families()) do
+    local moves = {}
+    for j, id in ipairs(f.moves) do moves[j] = u32(id) end
+    list[i] = { key = f.key, name = string.match(f.key, "([^%.]+)$") or f.key, text = f.text, icon = f.icon, moves = moves }
   end
   return list
 end
 
---- Advanced: The declared families, load order: { key, name, text, icon, moves = { move id, ... } } each; read once.
+--- Advanced: The families, load order: { key, name, text, icon, moves = { move id, ... } } each; read once.
 function M.list()
   if not FAMILIES then FAMILIES = read() end
   return FAMILIES

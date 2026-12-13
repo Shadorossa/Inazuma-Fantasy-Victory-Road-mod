@@ -1,0 +1,5 @@
+-- The match's per-player AI (soccer_chara_ai): the game opens one VM for each player on the pitch, 22 in the frame of
+-- the kick-off. No framework or mod code acts there: the `_all` files are menu, host and mode glue, and loading them
+-- in each of those VMs cost about 5 ms (some 120 ms in one frame, owner log 2026-12-13). Its VMs run only the `_all`
+-- files their own code uses (docs/plans/lua-patch-lazy-load.md §9); a file the AI needs declares it there.
+-- lua_patch.all_files: used

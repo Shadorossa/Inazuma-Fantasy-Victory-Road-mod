@@ -38,12 +38,25 @@ if VRFW.host ~= nil and BasicQOL.avatar_file == nil then
     return handle, mode
   end
 
-  -- The avatar code of the saved editor entry of `mode`, after the editor's parts are written to it; nil when refused.
+  -- The avatar code of the saved editor entry of `mode`, after the editor's parts are written to it; nil and the reason
+  -- when refused. The write gets options.toml [config.avatar_file] parts_write_seconds of real time (asked once a frame
+  -- while it runs, as the retail code window does).
   local function avatar_code(mode)
+    local seconds = VRFW.host.config("BasicQOL", "avatar_file.parts_write_seconds", "number")
+    local wait = VRFW.key_repeat.wait_seconds(seconds)
     VRFW.host.menu_command(K.UPDATE_PARTS, mode)
-    while VRFW.host.menu_command(K.PARTS_DONE) ~= true do coroutine.yield() end
+    wait:start()
+    while VRFW.host.menu_command(K.PARTS_DONE) ~= true do
+      if wait:over() then
+        return nil, "the editor did not write its parts within " .. tostring(seconds) .. " s"
+      end
+      coroutine.yield()
+    end
     local ok, code = VRFW.host.menu_command(K.MAKE_CODE, mode)
-    return ok == true and type(code) == "string" and code or nil
+    if ok ~= true or type(code) ~= "string" then
+      return nil, "the game made no avatar code"
+    end
+    return code
   end
 
   -- Logs why the export did not happen, plays the refusal sound and shows the failure notice; answers false.
@@ -57,9 +70,12 @@ if VRFW.host ~= nil and BasicQOL.avatar_file == nil then
   --- Writes the avatar being edited to a player file and tells the player where it went; true when written.
   function F.export()
     local handle, mode = edited()
-    local code = handle and avatar_code(mode) or nil
+    if handle == nil then
+      return refuse("no avatar in the editor")
+    end
+    local code, why = avatar_code(mode)
     if code == nil then
-      return refuse("no avatar in the editor or no avatar code", tostring(handle), tostring(mode))
+      return refuse(why, tostring(handle), tostring(mode))
     end
     VRFW.host.command(K.SOUND, K.SE_DECIDE)
     local ok, file, _, folder = VRFW.host.command(K.EXPORT, handle, mode, code)

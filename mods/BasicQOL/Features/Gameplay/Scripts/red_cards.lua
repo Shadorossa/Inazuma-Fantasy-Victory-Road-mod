@@ -1,3 +1,4 @@
+-- The red cards of each side in the running match, for the scoreboard's red card icons (graft basicqol_red_cards).
 -- Red cards on the match scoreboard: counts the players each side has had sent off in the running match and publishes
 -- the counts as the menu feed BasicQOL.red_cards (the user's side, then the rival's), which the scoreboard's red card
 -- icons hear (graft basicqol_red_cards; sent only when a count changed). Counted when the game shows the card (match:card_shown, red = a

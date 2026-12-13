@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Silasar_Noirmont"
+tags = ["striker", "beast"]
+
+[edit.model]
+colours = { hair = "#EFEDEE", face = "#E4A77B", iris = "#7C5653", skin = "#E4A77B" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 263, control = 250, technique = 230, pressure = 190, physical = 200, intelligence = 208, agility = 194, freedom = 137 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Jumbo_Sandwich" = 13,
+  "VR.Technique.Shine_Drive" = 20,
+  "VR.Technique.Bamboo_Pattern" = 30,
+  "VR.Technique.Megaton_Head" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Bamboo Gleam",
+  es = "Brillo de bambú",
+  fr = "Éclat de bambou",
+  de = "Bambusschimmer",
+  it = "Bagliore di bambù",
+  pt = "Brilho de bambu",
+  ja = "竹の輝き",
+  zh_hans = "竹之光辉",
+  zh_hant = "竹之光輝",
+}
+effects = { shot_power = "+5%", per = { who = "mountain", max = 2 } }

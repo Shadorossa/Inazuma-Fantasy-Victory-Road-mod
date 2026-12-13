@@ -1,5 +1,4 @@
 type = "VRFW.Game.Table"
-schema = 1
 game_path = "effect/eff_chr_trigger"
 # The statuses that start this mod's ball auras (effect_define.toml): the colour rows of skill_config.toml name them.
 
@@ -11,15 +10,15 @@ within = { list = "EFFECT_CHR_TRIGGER_DEFINE_DEF", column = "#0", key = 0x6439C5
 # Abyss Strike: shot, chain shot and long shot.
 [[VRFW.Game.TableKeyed.add]]
 key = "rw90208a"
-from = "ega0075e"
+from = "VR.Effect.Technique_Shot_Void"
 cells = { "#8" = 0x1C3B48D5 }
 
 [[VRFW.Game.TableKeyed.add]]
 key = "rw90208b"
-from = "ega0080e"
+from = "VR.Effect.Chain_Shot_Void"
 cells = { "#8" = 0x6C4651B6 }
 
 [[VRFW.Game.TableKeyed.add]]
 key = "rw90208c"
-from = "ega0085e"
+from = "VR.Effect.Long_Shot_Void"
 cells = { "#8" = 0x03F85230 }

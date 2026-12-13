@@ -6,7 +6,6 @@ type = "VRFW.Menu"
 # its plate as the grown card's rounded box (VRFW UI palette), one quad over it (the move's banner, or the element icon
 # on a move without a preview.png) and one text node (the full-screen preview key and its label). Box and banner are
 # ONE layer: two copies of one object tie in draw priority, so a box on its own layer drew over the banner's quad.
-schema = 2
 
 # The copies' object: the aura card without its anchor and armed list, with colour presets on its plate material
 # (`fs_win_base01_mat_01`, team00_30.g4pkm), so CMND_MATERIAL_COLOR tints the palette's white shape.
@@ -16,7 +15,7 @@ from = "team00_30_aura_keshin_detail_info"
 remove_block = ["CMenuAttachLocator", "MenuListViewArmedChara"]
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
-    { block = "CMenuChangeMaterialColor", parameter = "basicqol_shop_card_plate_tint", values = [{ crc = "fs_win_base01_mat_01" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "basicqol_shop_card_plate_tint", values = ["fs_win_base01_mat_01"] },
 ]
 
 # The grown card (its box under the banner): after team00_21_item_detail, the layer before team02_02 in shop_menu
@@ -37,17 +36,18 @@ attach = [{ layer = "basicqol_shop_card_banner", joint = "_atc_spwin02" }]
 [[VRFW.MenuPatch.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 # The label after the preview key in the banner's corner.
 [[VRFW.MenuPatch.embed.add]]
 id = "basicqol_shop_preview_fullscreen"
-text.en = "View full screen"
-text.es = "Ver a pantalla completa"
-text.fr = "Voir en plein écran"
-text.de = "Im Vollbild ansehen"
-text.it = "Guarda a schermo intero"
-text.pt = "Ver em tela cheia"
-text.ja = "全画面で見る"
-text.zh_hans = "全屏查看"
-text.zh_hant = "全螢幕檢視"
+text = {
+  en = "View full screen",
+  es = "Ver a pantalla completa",
+  fr = "Voir en plein écran",
+  de = "Im Vollbild ansehen",
+  it = "Guarda a schermo intero",
+  pt = "Ver em tela cheia",
+  ja = "全画面で見る",
+  zh_hans = "全屏查看",
+  zh_hant = "全螢幕檢視",
+}

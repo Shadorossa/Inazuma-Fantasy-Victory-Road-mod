@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # «Cambiar forma» form indicator (graft basicqol_view_forms): its place from config.toml [view_forms].
 
@@ -9,7 +8,6 @@ handler = "BasicQOL.ViewForms.Config"
 
 [[VRFW.Command.embed]]
 type = "VRFW.Menu.Input"
-schema = 1
 # «Cambiar forma» key: a rebindable [[action]] (default pad RS / keyboard G) that cycles the shown character's forms.
 
 [[VRFW.Command.embed.VRFW.Menu.InputAction]]
@@ -24,19 +22,20 @@ screens = ["personal_plate_menu", "team_dock_formation_menu"]
 
 [[VRFW.Command.embed]]
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.Command.embed.VRFW.ExtensionPoint]]
 id = "BasicQOL.view_forms"
-label.es = "Cambiar forma"
-label.en = "Change form"
-label.fr = "Changer de forme"
-label.de = "Form wechseln"
-label.it = "Cambia forma"
-label.pt = "Mudar forma"
-label.ja = "フォーム切り替え"
-label.zh_hans = "切换形态"
-label.zh_hant = "切換形態"
+label = {
+  en = "Change form",
+  es = "Cambiar forma",
+  fr = "Changer de forme",
+  de = "Form wechseln",
+  it = "Cambia forma",
+  pt = "Mudar forma",
+  ja = "フォーム切り替え",
+  zh_hans = "切换形态",
+  zh_hant = "切換形態",
+}
 
 [[VRFW.Command.embed.VRFW.MenuObject]]
 name = "basicqol_vf_tile"
@@ -75,19 +74,20 @@ action = { lua = "BasicQOL.view_forms.appearance" }
 [[VRFW.Command.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 [[VRFW.Command.embed.add]]
 id = "basicqol_view_forms_action"
-text.en = "Change form (character view)"
-text.es = "Cambiar forma (ver personaje)"
-text.fr = "Changer de forme (vue du personnage)"
-text.de = "Form wechseln (Charakteransicht)"
-text.it = "Cambia forma (vista personaggio)"
-text.pt = "Mudar forma (ver personagem)"
-text.ja = "フォーム切り替え（キャラクター表示）"
-text.zh_hans = "切换形态（查看角色）"
-text.zh_hant = "切換形態（查看角色）"
+text = {
+  en = "Change form (character view)",
+  es = "Cambiar forma (ver personaje)",
+  fr = "Changer de forme (vue du personnage)",
+  de = "Form wechseln (Charakteransicht)",
+  it = "Cambia forma (vista personaggio)",
+  pt = "Mudar forma (ver personagem)",
+  ja = "フォーム切り替え（キャラクター表示）",
+  zh_hans = "切换形态（查看角色）",
+  zh_hant = "切換形態（查看角色）",
+}
 
 # the action's glyph (the bound button).
 [[VRFW.Command.embed.add]]
@@ -97,75 +97,87 @@ text = "<CMD_BASICQOL_VIEW_FORMS>"
 # the button guide's label (after the glyph)
 [[VRFW.Command.embed.add]]
 id = "basicqol_view_forms_prompt"
-text.en = "Change form"
-text.es = "Cambiar forma"
-text.fr = "Changer de forme"
-text.de = "Form wechseln"
-text.it = "Cambia forma"
-text.pt = "Mudar forma"
-text.ja = "フォーム切り替え"
-text.zh_hans = "切换形态"
-text.zh_hant = "切換形態"
+text = {
+  en = "Change form",
+  es = "Cambiar forma",
+  fr = "Changer de forme",
+  de = "Form wechseln",
+  it = "Cambia forma",
+  pt = "Mudar forma",
+  ja = "フォーム切り替え",
+  zh_hans = "切换形态",
+  zh_hant = "切換形態",
+}
 
 # form 0
 [[VRFW.Command.embed.add]]
 id = "basicqol_view_forms_form0"
-text.en = "Normal"
-text.fr = "Normale"
-text.it = "Normale"
-text.ja = "通常"
-text.zh_hans = "通常"
-text.zh_hant = "通常"
-text.es = "Normal"
-text.de = "Normal"
-text.pt = "Normal"
+text = {
+  en = "Normal",
+  es = "Normal",
+  fr = "Normale",
+  de = "Normal",
+  it = "Normale",
+  pt = "Normal",
+  ja = "通常",
+  zh_hans = "通常",
+  zh_hant = "通常",
+}
 
 # form 1 (a fusion, or a retail miximax / mode change)
 [[VRFW.Command.embed.add]]
 id = "basicqol_view_forms_form1"
-text.en = "Miximax"
-text.de = "Miximorph"
-text.pt = "Fusão Miximax"
-text.ja = "ミキシトランス"
-text.zh_hans = "合体变身"
-text.zh_hant = "合體變身"
-text.es = "Miximax"
-text.fr = "Miximax"
-text.it = "Miximax"
+text = {
+  en = "Miximax",
+  es = "Miximax",
+  fr = "Miximax",
+  de = "Miximorph",
+  it = "Miximax",
+  pt = "Fusão Miximax",
+  ja = "ミキシトランス",
+  zh_hans = "合体变身",
+  zh_hant = "合體變身",
+}
 
 # form 2
 [[VRFW.Command.embed.add]]
 id = "basicqol_view_forms_form2"
-text.en = "Armour"
-text.es = "Armadura"
-text.fr = "Armure"
-text.de = "Rüstung"
-text.it = "Armatura"
-text.pt = "Armadura"
-text.ja = "アームド"
-text.zh_hans = "化身武装"
-text.zh_hant = "化身武裝"
+text = {
+  en = "Armour",
+  es = "Armadura",
+  fr = "Armure",
+  de = "Rüstung",
+  it = "Armatura",
+  pt = "Armadura",
+  ja = "アームド",
+  zh_hans = "化身武装",
+  zh_hant = "化身武裝",
+}
 
 [[VRFW.Command.embed.add]]
 id = "basicqol_view_forms_form3"
-text.en = "Miximax Armour"
-text.es = "Armadura Miximax"
-text.fr = "Mixi-Armure"
-text.de = "Miximorph-Rüstung"
-text.it = "Mixi-Armatura"
-text.pt = "Mixi-Armadura"
-text.ja = "ミキシトランス・アームド"
-text.zh_hans = "合体变身·武装"
-text.zh_hant = "合體變身·武裝"
+text = {
+  en = "Miximax Armour",
+  es = "Armadura Miximax",
+  fr = "Mixi-Armure",
+  de = "Miximorph-Rüstung",
+  it = "Mixi-Armatura",
+  pt = "Mixi-Armadura",
+  ja = "ミキシトランス・アームド",
+  zh_hans = "合体变身·武装",
+  zh_hant = "合體變身·武裝",
+}
 
 [[VRFW.Command.embed.add]]
 id = "basicqol_view_forms_form4"
-text.en = "Armour + Miximax"
-text.es = "Armadura + Miximax"
-text.fr = "Armure + Miximax"
-text.de = "Rüstung + Miximorph"
-text.it = "Armatura + Miximax"
-text.pt = "Armadura + Miximax"
-text.ja = "アームド＋ミキシトランス"
-text.zh_hans = "化身武装＋合体变身"
-text.zh_hant = "化身武裝＋合體變身"
+text = {
+  en = "Armour + Miximax",
+  es = "Armadura + Miximax",
+  fr = "Armure + Miximax",
+  de = "Rüstung + Miximorph",
+  it = "Armatura + Miximax",
+  pt = "Armadura + Miximax",
+  ja = "アームド＋ミキシトランス",
+  zh_hans = "化身武装＋合体变身",
+  zh_hant = "化身武裝＋合體變身",
+}

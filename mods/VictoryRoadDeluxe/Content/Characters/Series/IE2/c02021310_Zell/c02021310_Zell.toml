@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+
+# his normal card learns his mode change into the Advanced Epsilon (Epsilon Plus) card in slot 9, the aura slot, at 20
+# like the game's own mode change owners (mode_change_victoryroaddeluxe_c02021310_Advanced_Epsilon_Mode_Zell/ beside this file)
+# FW/GK · wind
+[[edit]]
+id = "VR.Character.Zell@IE2"
+tags = ["striker", "cannon"]
+
+[edit.model]
+colours = { hair = "#E3DAD3", face = "#B17F5E", iris = "#DD5B21", skin = "#B17F5D" }
+
+[edit.param]
+stats = { kick = 282, control = 240, technique = 234, pressure = 221, physical = 185, intelligence = 228, agility = 188, freedom = 170 }
+rank = 3
+growth = "normal"
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Gaia_Break" = 1,
+  "VR.Technique.Ganymede_Ray" = 1,
+  "VR.Technique.Reflect_Buster" = 1,
+  "VR.Technique.Triangle_Z" = 10,
+}
+
+[edit.passive]
+name = {
+  en = "Zone Zeta",
+  es = "Zeta de la zona",
+  fr = "Zêta de la zone",
+  de = "Zeta der Zone",
+  it = "Zeta della zona",
+  pt = "Zeta da zona",
+  ja = "ゾーンのゼータ",
+  zh_hans = "区域之泽塔",
+  zh_hant = "區域之澤塔",
+}
+effects = { long_shot_power = "+10%", if = { ball = { position = "mf", team = "alius_epsilon" } } }
+
+[edit.cards.main.skills]
+mode_change = { "VictoryRoadDeluxe.ModeChange.Advanced_Epsilon_Mode_Zell" = 20 }

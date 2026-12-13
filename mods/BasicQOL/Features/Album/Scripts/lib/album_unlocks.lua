@@ -54,20 +54,21 @@ function Unlocks.teams_per_frame()
   return teams_per_frame
 end
 
--- a list of ids -> a set keyed by the id's text
+-- a list of ids -> a set keyed by the unsigned id (a number: a text key per id allocated a string for each of the
+-- thousands of ids at every slot load's decode)
 local function set_of(list)
   local out = {}
   for _, v in ipairs(type(list) == "table" and list or {}) do
-    local id = tonumber(v)
-    if id ~= nil and id ~= 0 then out[tostring(u32(id))] = true end
+    local id = u32(v)
+    if id ~= 0 then out[id] = true end
   end
   return out
 end
 
--- a set keyed by the id's text -> a sorted list of ids
+-- a set keyed by the unsigned id -> a sorted list of ids
 local function list_of(set)
   local out = {}
-  for k in pairs(set) do out[#out + 1] = tonumber(k) end
+  for k in pairs(set) do out[#out + 1] = k end
   table.sort(out)
   return out
 end
@@ -82,19 +83,19 @@ local DOC = VRFW.save.doc.new(DOC_NAME, {
   encode = function(d) return { version = DOC_VERSION, teams = list_of(d.teams), players = list_of(d.players) } end,
 })
 
---- The active save's unlocks: { teams = set, players = set } (keys: the id as text).
+--- The active save's unlocks: { teams = set, players = set } (keys: the unsigned id, a number).
 function Unlocks.doc()
   return (DOC:get())
 end
 
 --- True when team `team` is revealed in `doc`.
 function Unlocks.team(doc, team)
-  return doc.teams[tostring(u32(team))] == true
+  return doc.teams[u32(team)] == true
 end
 
 --- True when the player whose row is chara_base `base` is revealed in `doc`.
 function Unlocks.player(doc, base)
-  return doc.players[tostring(u32(base))] == true
+  return doc.players[u32(base)] == true
 end
 
 -- the number of ids added to any doc this session: what the album keeps from an opening is read again when it grows
@@ -108,8 +109,8 @@ end
 
 -- adds `id` to `set`; true when it was not there
 local function add(set, id)
-  local k = tostring(u32(id))
-  if id == 0 or set[k] then return false end
+  local k = u32(id)
+  if k == 0 or set[k] then return false end
   set[k] = true
   revision = revision + 1
   return true

@@ -1,5 +1,4 @@
 type = "VRFW.Passive"
-schema = 1
 # «Tensión al perder en foco», a Tension archetype passive (its game passive is the VRFW.Hissatsu embed below): a player carrying its
 # game passive in a passive slot makes the tension his team earns for each focus duel it loses grow by the % its game
 # row holds (game_value: the row's value, the number its text shows, is the one source). Each carrier on the team
@@ -7,14 +6,13 @@ schema = 1
 # Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
-id = "tension_on_focus_loss"
+id = "Tension_On_Focus_Loss"
 blocks = ["team_tension_gain_focus_lost"]
 carried_by = ["victoryroaddeluxe_tension_on_focus_loss"]
 game_value = true
 
 [[add.embed]]
 type = "VRFW.Passive.Block"
-schema = 1
 
 # the tension his team earns from a focus duel it lost (the game's gain kind of the losing side, [tension_plays]
 # focus_lost of VRFW's passive_block schema): + 1 % per point of the game passive's value (the passive is game_value:
@@ -28,7 +26,6 @@ plays = ["focus_lost"]
 # its game passive (the game row: the value, the texts)
 [[add.embed]]
 type = "VRFW.Hissatsu"
-schema = 3
 language = "none"
 
 # «Tensión al perder en foco», a Tension archetype passive (an archetype slot, offered by the Passive.Config below):
@@ -97,7 +94,6 @@ zh_hant = "隊伍處於集中模式失敗時，士氣<PASSIVE_COLOR>+<VALUE>%[C]
 
 [[add.embed]]
 type = "VRFW.Passive.Config"
-schema = 1
 
 # «Tensión al perder en foco» in the passive lists (docs/framework/passive-config.md): a Tension archetype passive offered next to the
 # game's own archetype passives (category 9: the archetype slots).

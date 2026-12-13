@@ -1,3 +1,6 @@
+-- vrfw: memory_kb = 16384
+-- BasicQOL's scripts of the skills menu (docs/mods/basicqol.md).
+-- «Habilidades» list data: the moves the active squad learns (the «Estado» filter tab).
 -- «Habilidades» list data (docs/mods/basicqol.md B8, the «Estado» tab of the move filter window): which moves a member
 -- of the active squad learns. The list asks through CMND_BASICQOL_SKILLS_MENU_FACTS (Features/SkillsMenu/skills_menu.toml).
 local ActiveSquad = require "lib/active_squad"

@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.BattleBay.Layout type, schema 1 (docs/framework/bb-pages.md): the sections and pages of the Estadio BB grid any mod declares. `vrfw check` validates the files with it and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 id = "VRFW.BattleBay.Layout"
 version = 1
-label = "BB Stadium grid layout"
-label_es = "Distribución de la cuadrícula del Estadio BB"
-doc = "The sections and pages of the Estadio BB grid: which team sits on which page and slot."
-doc_es = "Las secciones y páginas de la cuadrícula del Estadio BB: qué equipo va en qué página y casilla."
+label = {
+  en = "BB Stadium grid layout",
+  es = "Distribución de la cuadrícula del Estadio BB",
+}
+doc = {
+  en = "The sections and pages of the Estadio BB grid: which team sits on which page and slot.",
+  es = "Las secciones y páginas de la cuadrícula del Estadio BB: qué equipo va en qué página y casilla.",
+}
 
 [add.entry.Section]
 entry_table = "VRFW.BattleBay.Section"

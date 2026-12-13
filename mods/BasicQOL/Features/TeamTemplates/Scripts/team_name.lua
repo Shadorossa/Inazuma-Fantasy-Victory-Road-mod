@@ -1,3 +1,4 @@
+-- vrfw: after = "team_templates.lua"
 -- Team dock names: how long a name the keyboard takes and how wide names are fitted (options.toml [config.team_name]),
 -- answered to the graft basicqol_team_name.
 BasicQOL = BasicQOL or {}

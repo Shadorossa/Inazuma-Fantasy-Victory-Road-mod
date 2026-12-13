@@ -327,18 +327,7 @@ end
 
 -- The game's header: its look, no main or sub icon, the screen's title in the sub title line (retail UpdateHeader).
 local function SetupHeader()
-  local crc = VRFW.crc32
-  if SetupSoccerTopCommonHeaderLayerInfo ~= nil then
-    SetupSoccerTopCommonHeaderLayerInfo(S.N.header, crc("#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx"),
-      crc("_header_gtxt_title02_01"), crc("icon_header_main_dmy01"), crc("icon_header_sub_dmy01"), crc("mode_base01"),
-      crc("_header_gtxt_title02_01"), crc("_icon_header_main_dmy01"), crc("_icon_header_sub_dmy01"), crc("_mode_base_dmy01"))
-  end
-  if SwapSoccerTopCommonHeaderMenuModeIconTexture ~= nil then
-    SwapSoccerTopCommonHeaderMenuModeIconTexture(crc(L.header_mode_icon))
-  end
-  if UpdateHeader ~= nil then
-    UpdateHeader(crc("vrfw_card_skin_title"))
-  end
+  VRFW.top_header.setup(S.N.header, L.header_mode_icon, VRFW.crc32("vrfw_card_skin_title"))
   Header()
 end
 
@@ -403,10 +392,7 @@ end
 local function CloseLost()
   S.lost = false
   Uncover()
-  local name = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "card_skin_menu.menu")
-  if type(name) == "string" then
-    VRFW.host.command(VRFW.commands.CLOSE_MENU_OBJECT, VRFW.crc32(name))
-  end
+  VRFW.host.command(VRFW.commands.CLOSE_MENU_OBJECT, VRFW.crc32(VRFW.host.config("VRFW", "card_skin_menu.menu", "string")))
 end
 
 -- A row of the row or text layer: no text, no row look; only the row layer keeps its plates (Row turns them on). The

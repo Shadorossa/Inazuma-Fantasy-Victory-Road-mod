@@ -1,16 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of the shop tab split: a tab of a shop's list shown as several tabs, one per group of item sub-kinds.
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Shop.Tab"
 version = 1
-label = "Shop tabs"
-label_es = "Pestañas de tienda"
-doc = "One of the tabs a shop's game tab is split into, listing the rows of the given item sub-kinds."
-doc_es = "Una de las pestañas en que se divide la pestaña de juego de una tienda, con las filas de los subtipos de objeto indicados."
+label = {
+  en = "Shop tabs",
+  es = "Pestañas de tienda",
+}
+doc = {
+  en = "One of the tabs a shop's game tab is split into, listing the rows of the given item sub-kinds.",
+  es = "Una de las pestañas en que se divide la pestaña de juego de una tienda, con las filas de los subtipos de objeto indicados.",
+}
 
 [add.entry.ShopTab]
 doc = "one of the tabs a shop's game tab is split into: the rows of that game tab whose item sub-kind is listed here"
@@ -26,4 +29,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

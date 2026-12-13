@@ -1,18 +1,21 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.HissatsuFilterTab"
 version = 1
-label = "Technique filter tabs"
-label_es = "Pestañas de filtro de técnicas"
-doc = "A tab of its own in the move filter window, after the game's tabs."
-doc_es = "Una pestaña propia en la ventana de filtro de técnicas, después de las del juego."
+label = {
+  en = "Technique filter tabs",
+  es = "Pestañas de filtro de técnicas",
+}
+doc = {
+  en = "A tab of its own in the move filter window, after the game's tabs.",
+  es = "Una pestaña propia en la ventana de filtro de técnicas, después de las del juego.",
+}
 
 [add.entry.TechniqueFilterTab]
 doc = "a tab of its own in the move filter window, after the game's tabs; one tab per kind of rows, in load order (a later mod's declaration of the same rows wins)"
-rows = { type = "string", required = true, doc = "\"families\": one row per technique family ([[VRFW.TechniqueFamily]] of any active mod); \"mods\": one row for the game's techniques and one per mod that holds a technique id, named as in its mod.toml; \"series\": one row per saga that holds a technique: the game's series in table order (a game move: its skill table series cell), then one saga per mod in load order (every move a mod adds; the name: mod.toml [saga] text, else the mod's name); \"listed\": the rows of `list`, a filter the list menu applies itself (every move passes the game's test; the menu reads the ticked rows by name)" }
+rows = { type = "string", required = true, doc = "\"families\": one row per technique family (VRFW.Hissatsu.Family of any active mod); \"mods\": one row for the game's techniques and one per mod that holds a technique id, named as in its mod.toml; \"series\": one row per saga that holds a technique: the game's series in table order (a game move: its skill table series cell), then one saga per mod in load order (every move a mod adds; the name: mod.toml [saga] text, else the mod's name); \"listed\": the rows of `list`, a filter the list menu applies itself (every move passes the game's test; the menu reads the ticked rows by name)" }
 text = { type = "string", required = true, doc = "text key of the tab's name (shown under the tab icons)" }
 base_text = { type = "string", default = "", doc = "rows = \"mods\": text key of the row of the game's own techniques" }
 none_text = { type = "string", default = "", doc = "rows = \"series\": text key of the row of the game moves no series holds (no text key: no such row)" }
@@ -24,4 +27,3 @@ symbol = { type = "string", default = "filter_symbol09", doc = "the window's bac
 type = "name"
 required = true
 doc = "the tab's name in its mod (a-z 0-9 _)"
-v1_key = "name"

@@ -1,3 +1,4 @@
+-- vrfw: order = 530
 -- Menu diagnostics: menu object states, the menu controller's event lists and a list row's decide.
 
 MenuInput = MenuInput or {}

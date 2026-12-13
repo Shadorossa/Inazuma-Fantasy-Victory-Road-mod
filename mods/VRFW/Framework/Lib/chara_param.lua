@@ -2,13 +2,12 @@
 
 local M = {}
 
-local rd, wr = VRFW.memory.read, VRFW.memory.write
+local rd = VRFW.memory.read
 
 local GAME_ROOT = "game_root"   -- the built-in game root global
 
 local layout = nil     -- the profile offsets, read once
 local index = nil      -- { base = row array pointer, rows = { [card id] = row address } }
-local originals = {}   -- [card id] = the element the row had before this library first wrote it
 
 local function u32(v)
   return math.floor(tonumber(v) or 0) % 0x100000000
@@ -55,30 +54,6 @@ function M.element(card)
   local map = rows()
   local at = map and map[u32(card)]
   return at and rd("u8", at + layout.element) or nil
-end
-
---- Advanced: Writes `element` (0..255) as the element of card `card` in the game's memory: true when written.
-function M.set_element(card, element)
-  local id, v = u32(card), math.floor(tonumber(element) or -1)
-  if v < 0 or v > 255 then return false end
-  local map = rows()
-  local at = map and map[id]
-  if not at then return false end
-  if originals[id] == nil then originals[id] = rd("u8", at + layout.element) end
-  return wr("u8", at + layout.element, v) and true or false
-end
-
---- Advanced: Gives every card this library wrote its element back; answers how many were restored and { [card id] = element }.
-function M.restore_elements()
-  local n, back = 0, {}
-  for id, v in pairs(originals) do
-    if M.set_element(id, v) then
-      n = n + 1
-      back[id] = v
-    end
-  end
-  originals = {}
-  return n, back
 end
 
 return M

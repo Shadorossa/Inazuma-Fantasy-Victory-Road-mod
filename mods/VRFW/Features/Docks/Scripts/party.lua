@@ -1,3 +1,4 @@
+-- vrfw: order = 630
 -- Party / team sets (native side: Features/Docks/Code/party.toml).
 
 local E = VRFW.entries

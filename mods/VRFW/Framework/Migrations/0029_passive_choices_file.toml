@@ -1,0 +1,20 @@
+type = "VRFW.Framework.Migration"
+# The passive choices of 0.3.1 (BetterQoL, BasicQOL since its migration 1 renamed that folder) belong to the VRFW passive
+# configuration service (docs/framework/passive-config.md): the framework moves its own file, so the move runs whether
+# BasicQOL is installed or not. The document keeps its format (version, slot, watermark, players).
+number = 29
+id = "VRFW.passive_choices_file"
+description = "Each slot's passive choices move to the VRFW passive configuration service unchanged"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/BasicQOL/passive_config.json"
+to = "{saves}/*/VRFW/passive_config.json"
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/*/BetterQoL/passive_config.json"
+to = "{saves}/*/VRFW/passive_config.json"
+if_target = "keep_target"

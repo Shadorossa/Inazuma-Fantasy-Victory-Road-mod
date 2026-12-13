@@ -194,7 +194,7 @@ if VRFW.host ~= nil then
     id = "VRFW.save_check.order",
     phase = "after",
     fn = function()
-      local L = VRFW.host.hosts.setting_top_menu and VRFW.host.hosts.setting_top_menu.L
+      local L = VRFW.host.locals("setting_top_menu")
       local t, t2 = L and L.t, L and L.t2
       if type(t) ~= "table" or type(t2) ~= "table" or t2[S.ROW_TYPE] == nil or L.flag4 ~= true then
         return

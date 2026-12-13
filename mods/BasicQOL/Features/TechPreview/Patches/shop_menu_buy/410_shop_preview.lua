@@ -60,7 +60,7 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
     return VRFW.host.menu_command(cmd, ...)
   end
 
-  -- [config.shop_preview], read once per opening (nil and logged once when a key is missing)
+  -- [config.shop_preview], read once per opening (an error names a missing key)
   local function config()
     if S.cfg ~= nil then
       return S.cfg or nil
@@ -70,12 +70,7 @@ if BasicQOL.shop_preview == nil and VRFW.host ~= nil then
       "text_box_height" }
     local cfg = {}
     for _, key in ipairs(keys) do
-      cfg[key] = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, MOD, SECTION .. key)
-      if cfg[key] == nil then
-        Log.once("config " .. key, "no", SECTION .. key, "in BasicQOL options.toml [config.shop_preview]")
-        S.cfg = false
-        return nil
-      end
+      cfg[key] = VRFW.host.config(MOD, SECTION .. key)
     end
     -- the place of every part (card px on the anchor, y up): the band and the banner, the box from the banner's top to
     -- the moved card's bottom

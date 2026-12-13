@@ -1,89 +1,35 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "drago_hill"  # Drago Hill
-
-[edit.moves]
-whs01270 = 10  # Double Jaw
-who00590 = 25  # Air Ride
-whs00670 = 30  # Land Dragon
-whs00060 = 50  # Dragon Crash
-
-[[edit.cards]]
-id = "c03032310"  # FW/MF · forest
-growth_pattern = 1
-rank = 3
-growth = "normal"
-stats = { kick = 370, control = 252, technique = 247, pressure = 144, physical = 201, intelligence = 188, agility = 151, freedom = 57 }
-cells = { rogue_rarity = 1 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c03032310"
+id = "VR.Character.Drago_Hill"
 tags = ["striker"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#51A479", face = "#B47641", iris = "#000000", skin = "#B47641" }
 
-[[edit.embed.add]]
-id = "c03032310_dragon_hill"
-blocks = ["ie3_family_dragon", "ie3_techniquepower_self_10", "ie3_card_c03032310"]
-icon = "VictoryRoadDeluxe.passive_forest_self"
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 370, control = 252, technique = 247, pressure = 144, physical = 201, intelligence = 188, agility = 151, freedom = 57 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Double_Jaw" = 10,
+  "VR.Technique.Air_Ride" = 25,
+  "VR.Technique.Land_Dragon" = 30,
+  "VR.Technique.Dragon_Crash" = 50,
+}
+
+[edit.passive]
+name = {
+  en = "Dragon Hill",
+  es = "Colina del dragón",
+  fr = "Colline du dragon",
+  de = "Drachenhügel",
+  it = "Collina del drago",
+  pt = "Colina do dragão",
+  ja = "ドラゴンヒル",
+  zh_hans = "龙之丘",
+  zh_hant = "龍之丘",
+}
 element = "forest"
-caps = ["own_total"]
-
-[[edit.embed.VRFW.Character]]
-character = "c03032310"
-passive = "c03032310_dragon_hill"
-
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.MoveFamily]]
-id = "ie3_family_dragon"
-families = ["VictoryRoadDeluxe.Dragon"]
-
-[[edit.embed.VRFW.GamePassive]]
-id = "ie3_card_c03032310"
-passive = "signature_c03032310"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c03032310"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Dragon Hill[C]\\n[CPASSIVE01]Dragon Crash[C] technique power [CPASSIVE01]+10%[C]"
-description.es = "[CPASSIVE01]Colina del dragón[C]\\nPoder de supertécnica [CPASSIVE01]Remate dragón[C] [CPASSIVE01]+10 %[C]"
-description.fr = "[CPASSIVE01]Colline du dragon[C]\\nPuissance des techniques spéciales [CPASSIVE01]Choc du dragon[C] [CPASSIVE01]+10 %[C]"
-description.de = "[CPASSIVE01]Drachenhügel[C]\\nStärke der [CPASSIVE01]Dragonball[C]-Spezialtechniken [CPASSIVE01]+10 %[C]"
-description.it = "[CPASSIVE01]Collina del drago[C]\\nPotenza delle tecniche speciali [CPASSIVE01]Dragon Crash[C] [CPASSIVE01]+10%[C]"
-description.pt = "[CPASSIVE01]Colina do dragão[C]\\nPoder das técnicas especiais [CPASSIVE01]Impacto Dragão[C] [CPASSIVE01]+10%[C]"
-description.ja = "[CPASSIVE01]ドラゴンヒル[C]\\n[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
-description.zh_hans = "[CPASSIVE01]龙之丘[C]\\n[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+10%[C]"
-description.zh_hant = "[CPASSIVE01]龍之丘[C]\\n[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+10%[C]"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c03032310"
-hair = "#51A479"
-face = "#B47641"
-iris = "#000000"
-skin = "#B47641"
+effects = { technique_power = "+10%", if = { technique = { family = "Dragon" } } }

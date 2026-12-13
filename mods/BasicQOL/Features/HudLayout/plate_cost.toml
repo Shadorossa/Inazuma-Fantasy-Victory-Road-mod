@@ -11,7 +11,6 @@ type = "VRFW.Menu"
 #   from it: at half size its joint sits 10 above their centre line; its x here is only the start, the graft puts it
 #   `gap` left of the squares the game shows at each draw (Graft/basicqol_match_hud/plate_cost.toml). The name text
 #   box (retail 310 x 52 from its top-left) is drawn at half size, its left end left of a 3-digit number, centred on the same line.
-schema = 2
 
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
@@ -65,7 +64,7 @@ set = [
 [[VRFW.MenuObjectSet]]
 object = "soccer08_10_focus_battle_skill_cmd"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "basicqol_plate_cost" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "basicqol_plate_cost"] },
 ]
 
 # In the row's layer group with the default flags (the screen opens and closes it with the rows); the graft shows an

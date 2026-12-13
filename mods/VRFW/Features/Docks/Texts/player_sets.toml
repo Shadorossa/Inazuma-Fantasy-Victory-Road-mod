@@ -1,111 +1,155 @@
 type = "VRFW.Game.Text"
 
-schema = 2
-table = "menu_text"
 
 # The texts of a set card, shared by every screen that draws one (VRFW.team_loadout.set_label, docs/plans/bank-sets.md).
 
 # The automatic name of a set: {1} its number.
 [[add]]
 id = "VRFW.PlayerSetName"
-text.en = "Set {1}"
-text.es = "Set {1}"
-text.fr = "Set {1}"
-text.de = "Set {1}"
-text.it = "Set {1}"
-text.pt = "Set {1}"
-text.ja = "セット{1}"
-text.zh_hans = "配置{1}"
-text.zh_hant = "配置{1}"
+text = {
+  en = "Set {1}",
+  es = "Set {1}",
+  fr = "Set {1}",
+  de = "Set {1}",
+  it = "Set {1}",
+  pt = "Set {1}",
+  ja = "セット{1}",
+  zh_hans = "配置{1}",
+  zh_hant = "配置{1}",
+}
 
 # A set some teams play: {1} their dock numbers («2 · 35»).
 [[add]]
 id = "VRFW.PlayerSetTeams"
-text.en = "In teams: {1}"
-text.es = "En los equipos: {1}"
-text.fr = "Dans les équipes : {1}"
-text.de = "In Teams: {1}"
-text.it = "Nelle squadre: {1}"
-text.pt = "Nas equipes: {1}"
-text.ja = "使用チーム：{1}"
-text.zh_hans = "所在队伍：{1}"
-text.zh_hant = "所在隊伍：{1}"
+text = {
+  en = "In teams: {1}",
+  es = "En los equipos: {1}",
+  fr = "Dans les équipes : {1}",
+  de = "In Teams: {1}",
+  it = "Nelle squadre: {1}",
+  pt = "Nas equipes: {1}",
+  ja = "使用チーム：{1}",
+  zh_hans = "所在队伍：{1}",
+  zh_hant = "所在隊伍：{1}",
+}
 
 # A set no team plays.
 [[add]]
 id = "VRFW.PlayerSetNoTeam"
-text.en = "In no team"
-text.es = "En ningún equipo"
-text.fr = "Dans aucune équipe"
-text.de = "In keinem Team"
-text.it = "In nessuna squadra"
-text.pt = "Em nenhuma equipe"
-text.ja = "どのチームでも未使用"
-text.zh_hans = "未用于任何队伍"
-text.zh_hant = "未用於任何隊伍"
+text = {
+  en = "In no team",
+  es = "En ningún equipo",
+  fr = "Dans aucune équipe",
+  de = "In keinem Team",
+  it = "In nessuna squadra",
+  pt = "Em nenhuma equipe",
+  ja = "どのチームでも未使用",
+  zh_hans = "未用于任何队伍",
+  zh_hant = "未用於任何隊伍",
+}
 
 # The title of a bank grid filtered on a player's sets (VRFW.bank_set_grid, every bank): {1} his name.
 [[add]]
 id = "VRFW.PlayerSetScreen"
-text.en = "Sets of {1}"
-text.es = "Sets de {1}"
-text.fr = "Sets de {1}"
-text.de = "Sets von {1}"
-text.it = "Set di {1}"
-text.pt = "Sets de {1}"
-text.ja = "{1}のセット"
-text.zh_hans = "{1}的配置"
-text.zh_hant = "{1}的配置"
+text = {
+  en = "Sets of {1}",
+  es = "Sets de {1}",
+  fr = "Sets de {1}",
+  de = "Sets von {1}",
+  it = "Set di {1}",
+  pt = "Sets de {1}",
+  ja = "{1}のセット",
+  zh_hans = "{1}的配置",
+  zh_hant = "{1}的配置",
+}
 
 # A press on a player's own card on his set grid (the base version, never picked: owner 2026-12-02).
 [[add]]
 id = "VRFW.PlayerSetBaseNotice"
-text.en = "This is the base version of {1}."
-text.es = "Esta es la versión base de {1}."
-text.fr = "Ceci est la version de base de {1}."
-text.de = "Das ist die Basisversion von {1}."
-text.it = "Questa è la versione base di {1}."
-text.pt = "Esta é a versão base de {1}."
-text.ja = "これは{1}の基本バージョンです。"
-text.zh_hans = "这是{1}的基础版本。"
-text.zh_hant = "這是{1}的基礎版本。"
+text = {
+  en = "This is the base version of {1}.",
+  es = "Esta es la versión base de {1}.",
+  fr = "Ceci est la version de base de {1}.",
+  de = "Das ist die Basisversion von {1}.",
+  it = "Questa è la versione base di {1}.",
+  pt = "Esta é a versão base de {1}.",
+  ja = "これは{1}の基本バージョンです。",
+  zh_hans = "这是{1}的基础版本。",
+  zh_hant = "這是{1}的基礎版本。",
+}
+
+# The label on a player's own card on his set grid (VRFW.bank_set_grid, over a dark band; owner 2026-12-09).
+[[add]]
+id = "VRFW.PlayerSetBaseLabel"
+text = {
+  en = "BASE",
+  es = "BASE",
+  fr = "BASE",
+  de = "BASIS",
+  it = "BASE",
+  pt = "BASE",
+  ja = "ベース",
+  zh_hans = "基础",
+  zh_hant = "基礎",
+}
+
+# The label on the «+» card of a player's set grid: a press makes a new set (owner 2026-12-09).
+[[add]]
+id = "VRFW.PlayerSetNewLabel"
+text = {
+  en = "NEW",
+  es = "NUEVO",
+  fr = "NOUVEAU",
+  de = "NEU",
+  it = "NUOVO",
+  pt = "NOVO",
+  ja = "新規",
+  zh_hans = "新建",
+  zh_hant = "新建",
+}
 
 # The question after an edit of a set several teams play (VRFW.team_loadout.shared_change): {1} how many teams,
 # {2} the player's name.
 [[add]]
 id = "VRFW.PlayerSetSharedAsk"
-text.en = "This set of {2} is used by {1} teams.\nChange it in all of them or make a copy?"
-text.es = "Este set de {2} lo usan {1} equipos.\n¿Cambiar en todos o crear copia?"
-text.fr = "Ce set de {2} est utilisé par {1} équipes.\nLe modifier partout ou en faire une copie ?"
-text.de = "Dieses Set von {2} nutzen {1} Teams.\nIn allen ändern oder eine Kopie erstellen?"
-text.it = "Questo set di {2} è usato da {1} squadre.\nModificarlo in tutte o crearne una copia?"
-text.pt = "Este set de {2} é usado por {1} equipes.\nMudar em todas ou criar uma cópia?"
-text.ja = "{2}のこのセットは{1}チームで使われています。\nすべてで変更しますか？コピーを作りますか？"
-text.zh_hans = "{2}的此配置被{1}支队伍使用。\n全部修改还是创建副本？"
-text.zh_hant = "{2}的此配置被{1}支隊伍使用。\n全部修改還是建立副本？"
+text = {
+  en = "This set of {2} is used by {1} teams.\nChange it in all of them or make a copy?",
+  es = "Este set de {2} lo usan {1} equipos.\n¿Cambiar en todos o crear copia?",
+  fr = "Ce set de {2} est utilisé par {1} équipes.\nLe modifier partout ou en faire une copie ?",
+  de = "Dieses Set von {2} nutzen {1} Teams.\nIn allen ändern oder eine Kopie erstellen?",
+  it = "Questo set di {2} è usato da {1} squadre.\nModificarlo in tutte o crearne una copia?",
+  pt = "Este set de {2} é usado por {1} equipes.\nMudar em todas ou criar uma cópia?",
+  ja = "{2}のこのセットは{1}チームで使われています。\nすべてで変更しますか？コピーを作りますか？",
+  zh_hans = "{2}的此配置被{1}支队伍使用。\n全部修改还是创建副本？",
+  zh_hant = "{2}的此配置被{1}支隊伍使用。\n全部修改還是建立副本？",
+}
 
 # Its first button: the edit changes the set in every team that plays it.
 [[add]]
 id = "VRFW.PlayerSetSharedAll"
-text.en = "Change in all"
-text.es = "Cambiar en todos"
-text.fr = "Modifier partout"
-text.de = "In allen ändern"
-text.it = "Modifica in tutte"
-text.pt = "Mudar em todas"
-text.ja = "すべて変更"
-text.zh_hans = "全部修改"
-text.zh_hant = "全部修改"
+text = {
+  en = "Change in all",
+  es = "Cambiar en todos",
+  fr = "Modifier partout",
+  de = "In allen ändern",
+  it = "Modifica in tutte",
+  pt = "Mudar em todas",
+  ja = "すべて変更",
+  zh_hans = "全部修改",
+  zh_hant = "全部修改",
+}
 
 # Its second button: the edit goes to a copy of the set.
 [[add]]
 id = "VRFW.PlayerSetSharedCopy"
-text.en = "Make a copy"
-text.es = "Crear copia"
-text.fr = "Faire une copie"
-text.de = "Kopie erstellen"
-text.it = "Crea una copia"
-text.pt = "Criar cópia"
-text.ja = "コピーを作る"
-text.zh_hans = "创建副本"
-text.zh_hant = "建立副本"
+text = {
+  en = "Make a copy",
+  es = "Crear copia",
+  fr = "Faire une copie",
+  de = "Kopie erstellen",
+  it = "Crea una copia",
+  pt = "Criar cópia",
+  ja = "コピーを作る",
+  zh_hans = "创建副本",
+  zh_hant = "建立副本",
+}

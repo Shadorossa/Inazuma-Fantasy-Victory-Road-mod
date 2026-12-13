@@ -1,3 +1,4 @@
+-- vrfw: order = 1010
 
 TechniqueFilter = TechniqueFilter or {}
 TechniqueFilter.kept = TechniqueFilter.kept or {}
@@ -18,8 +19,6 @@ local MAX_ROWS = 64
 local NO_ROW = 0xFF
 -- the type of the files that declare added filter tabs (their [[add]] records)
 local TAB_TYPE = "VRFW.Menu.HissatsuFilterTab"
--- the tab defaults (the DeclSchema of the filter tab type)
-local TAB_DEFAULTS = { icon = "icon_list_tab_filter09", symbol = "filter_symbol09" }
 -- the id kind of a technique in the framework's id registry
 local TECHNIQUE_KIND = "technique"
 -- the callback the match stub calls for the rows of the added tabs
@@ -196,8 +195,8 @@ local function declared_tabs()
     if not ROW_KINDS[d.rows] then
       warn(tostring(f.mod) .. ": filter tab rows \"" .. tostring(d.rows) .. "\" is not a row kind: tab left out")
     elseif type(d.text) == "string" and d.text ~= "" then
-      local icon = type(d.icon) == "string" and d.icon ~= "" and d.icon or TAB_DEFAULTS.icon
-      local symbol = type(d.symbol) == "string" and d.symbol ~= "" and d.symbol or TAB_DEFAULTS.symbol
+      local icon = tostring(d.icon)
+      local symbol = tostring(d.symbol)
       local tab = { rows = d.rows, text = d.text, base_text = type(d.base_text) == "string" and d.base_text or nil,
         none_text = type(d.none_text) == "string" and d.none_text or nil, list = type(d.list) == "table" and d.list or nil,
         icon = VRFW.crc32(icon), icon_off = VRFW.crc32(icon .. "_off"), symbol = VRFW.crc32(symbol), mod = tostring(f.mod) }
@@ -210,14 +209,6 @@ local function declared_tabs()
     end
   end
   return list
-end
-
--- 4 little-endian bytes of a non-negative integer below 2^32, appended to `out`
-local function push_u32(out, v)
-  for _ = 1, 4 do
-    out[#out + 1] = v % 256
-    v = math.floor(v / 256)
-  end
 end
 
 -- 8 little-endian bytes of a non-negative integer below 2^53, appended to `out`

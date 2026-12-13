@@ -1,27 +1,28 @@
-type = "VRFW.Shop.Merge"
+type = "VRFW.Shop"
 if_mod = "VictoryRoadDeluxe"
-schema = 1
-# This mod's rows in Victory Road Deluxe's General Store, added to its unified shops (VictoryRoadDeluxe.shops).
+# What this mod sells in Victory Road Deluxe's General Store.
 
-# The crests of the community emblem pack in Victory Road Deluxe's General Store, at the median price of the
-# game's crests (owner 2026-12-06: shop rows live in the shop files, never in the item they sell).
-[[add]]
-id = "community_crests"
-merge = "VictoryRoadDeluxe.shops"
-extra_items = [
-  { item = "InazumaFantasy.crest_murasaki_bara_gakuen", price = 17 },
-  { item = "InazumaFantasy.crest_uzumaki_gakuen", price = 17 },
-  { item = "InazumaFantasy.crest_onigawara_gakuen", price = 17 },
-  { item = "InazumaFantasy.crest_snow_star_academy", price = 17 },
-  { item = "InazumaFantasy.crest_the_revolutionaries_academy", price = 17 },
-  { item = "InazumaFantasy.crest_black_lotus_academy", price = 17 },
-  { item = "InazumaFantasy.crest_teikoku", price = 17 },
-  { item = "InazumaFantasy.crest_zeus", price = 17 },
+[[edit]]
+id = "VictoryRoadDeluxe.Shop.General_Store"
+
+# the crests of the community emblem pack, at the median price of the game's crests
+[[edit.sell]]
+price = { "VR.Currency.Passion_Points" = 17 }
+stock = 1
+items = [
+    "InazumaFantasy.Crest.Murasaki_Bara_Gakuen", "InazumaFantasy.Crest.Uzumaki_Gakuen",
+    "InazumaFantasy.Crest.Onigawara_Gakuen", "InazumaFantasy.Crest.Snow_Star_Academy",
+    "InazumaFantasy.Crest.The_Revolutionaries_Academy", "InazumaFantasy.Crest.Black_Lotus_Academy",
+    "InazumaFantasy.Crest.Teikoku", "InazumaFantasy.Crest.Zeus",
 ]
 
-# Every outfit of this mod with a price (Items/*.toml: [[VRFW.Outfit]] and [[VRFW.OutfitFamily]]) in the outfits
-# category of VictoryRoadDeluxe's General Store, each at its own Price and Currency (28 Passion Points, as in 0.3.1).
-[[add]]
-id = "outfits"
-merge = "VictoryRoadDeluxe.shops"
-mod_outfits = true
+# the outfits of this mod's own characters
+[[edit.sell]]
+price = { "VR.Currency.Passion_Points" = 28 }
+stock = 1
+items = [
+    "InazumaFantasy.Item.Arion_Sherwind_Uniform", "InazumaFantasy.Item.Yami_Enma_Outfit", "InazumaFantasy.Item.Yasha_Enma_Outfit",
+    "InazumaFantasy.Item.Enma_Outfit", "InazumaFantasy.Item.Enma_Awoken_Outfit", "InazumaFantasy.Item.Ranto_Outfit",
+    "InazumaFantasy.Item.Fubuki_Outfit", "InazumaFantasy.Item.Ryusuke_Outfit", "InazumaFantasy.Item.Suzaku_Outfit",
+    "InazumaFantasy.Item.Lord_Ananta_Outfit",
+]

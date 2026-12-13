@@ -13,7 +13,6 @@
 #                  the main-chunk locals it serves (upvalues of the `global:` functions), `unreachable` = locals no function reaches
 # [[command]]      a retail Lua command (funcLuaCommand / funcLuaMenuCommand id) the grafts call
 type = "VRFW.GameProfile"
-schema = 1
 
 [[point]]
 name = "equip_uniform_menu_list.OnSetupLayer.KitPickerFocus"
@@ -641,18 +640,6 @@ fingerprint = "fnv1a64:1b4065c41c804eaa"
 source = ["wraps:basicqol_move_type_pill"]
 
 [[lua_function]]
-name = "play_guide_top_menu.OnDecideFocus"
-stem = "play_guide_top_menu"
-fingerprint = "fnv1a64:876cd5694ce12b79"
-source = ["wraps:basicqol_clubroom_rows"]
-
-[[lua_function]]
-name = "play_guide_top_menu.OnSetupLayer"
-stem = "play_guide_top_menu"
-fingerprint = "fnv1a64:2f274316f69e2478"
-source = ["wraps:basicqol_clubroom_rows"]
-
-[[lua_function]]
 name = "players_universe_menu.GetElementIconTextureName"
 stem = "players_universe_menu"
 fingerprint = "fnv1a64:b1682c6b97728f04"
@@ -758,7 +745,7 @@ source = ["wraps:basicqol_match_hud"]
 name = "soccer_battle_constant_menu.Step"
 stem = "soccer_battle_constant_menu"
 fingerprint = "fnv1a64:49c48bc8e9f17c84"
-source = ["wraps:basicqol_camera_side", "wraps:basicqol_match_hud"]
+source = ["wraps:basicqol_match_hud"]
 
 [[lua_function]]
 name = "soccer_battle_inplay_menu.OnCloseLayer"
@@ -1040,7 +1027,7 @@ source = ["wraps:basicqol_match_hud"]
 name = "soccer_constant_menu.Step"
 stem = "soccer_constant_menu"
 fingerprint = "fnv1a64:1b40f40a3615c1aa"
-source = ["wraps:basicqol_camera_side", "wraps:basicqol_match_hud"]
+source = ["wraps:basicqol_match_hud"]
 
 [[lua_function]]
 name = "soccer_focus_battle_menu.OnInit"
@@ -1349,15 +1336,15 @@ fingerprint = "fnv1a64:8edb26852a13ef96"
 source = ["wraps:basicqol_shot_readout"]
 
 [[lua_function]]
-name = "soccer_shoot_catch_info_menu.PostStep"
-stem = "soccer_shoot_catch_info_menu"
-fingerprint = "fnv1a64:d00aa674c93a8684"
-source = ["wraps:basicqol_shot_readout"]
-
-[[lua_function]]
 name = "soccer_team_buff_icon_list_menu.OnInit"
 stem = "soccer_team_buff_icon_list_menu"
 fingerprint = "fnv1a64:082667935b2c5561"
+source = ["wraps:basicqol_match_hud"]
+
+[[lua_function]]
+name = "soccer_team_buff_icon_list_menu.OnOpenEndLayer"
+stem = "soccer_team_buff_icon_list_menu"
+fingerprint = "fnv1a64:0dbfaefe7af549d9"
 source = ["wraps:basicqol_match_hud"]
 
 [[lua_function]]
@@ -1514,7 +1501,7 @@ source = ["crc:0x526dfdbc", "grafts:1"]
 
 [[command]]
 name = "CMND_BRIGHT_IS_FADE"
-source = ["crc:0x486f571b", "grafts:3"]
+source = ["crc:0x486f571b", "grafts:2"]
 
 [[command]]
 name = "CMND_CLOSE_LAYER"
@@ -1618,7 +1605,7 @@ source = ["crc:0x0fc9e076", "grafts:1"]
 
 [[command]]
 name = "CMND_IS_EXIST_MENU_OBJECT"
-source = ["crc:0x84fcef86", "grafts:5"]
+source = ["crc:0x84fcef86", "grafts:4"]
 
 [[command]]
 name = "CMND_IS_LAYER_VISIBLE"
@@ -1634,7 +1621,7 @@ source = ["crc:0x9d688eb3", "grafts:7"]
 
 [[command]]
 name = "CMND_IS_OPEN_MENU_OBJECT"
-source = ["crc:0xdc2cf7e4", "grafts:3"]
+source = ["crc:0xdc2cf7e4", "grafts:2"]
 
 [[command]]
 name = "CMND_OPEN_LAYER"

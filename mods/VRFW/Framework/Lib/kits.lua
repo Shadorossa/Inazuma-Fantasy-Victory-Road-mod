@@ -120,6 +120,12 @@ function M.prepare()
   read_all()
 end
 
+--- Advanced: True when the game has kit `uniform` now (a mod's kit is gone while the mod is off).
+function M.exists(uniform)
+  read_all()
+  return D.uniform[u32(uniform)] == true
+end
+
 --- Advanced: The kit of card `card` (in team `team` when given); nil when it has none.
 function M.of(card, team)
   card, team = u32(card), u32(team)

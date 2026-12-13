@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps BackToTitle at load)
+-- lua_patch.scope: wraps BackToTitle
 
 -- Advanced: the save of a menu's return to the title under PC pacing (docs/framework/pc-pacing.md «The save before the
 -- title»). A retail BackToTitle (market, information) asks for the autosave first, fades to black and then waits while

@@ -13,23 +13,12 @@ if VRFW.story_sequence == nil then
     TALK_ID = VRFW.commands.VRFW_TEAM_TALK_ID,         -- CMND_VRFW_TEAM_TALK_ID (team type)
     SAVE_GET = VRFW.commands.VRFW_SAVE_GET,
     SAVE_SET = VRFW.commands.VRFW_SAVE_SET,
-    -- the retail bust-up talk event (talk-cast.md §2): reserve it, name its talk, a plain talk, then wait while it runs
-    RESERVE = VRFW.commands.RESERVE_EVENT,
+    -- the retail bust-up talk event (talk-cast.md §2), played over the menus by VRFW.event_scene as a plain talk
     EVENT = 3555468931,       -- crc32("bustup_talk_vs_route")
-    EVENT_TALK = 734285930,   -- (reservation, talk name)
-    EVENT_PLAIN = 759236289,  -- (reservation, 1 = a plain talk)
     -- the game's own talk lookup (prog_common RunBustupTalkEvent, the talk window's OnOpenLayer): (crc32(talk), what)
     TALK_DATA = 2036223555,
     TALK_DATA_INDEXED = 2,     -- what: true when the talk is in the game's boot index
     TALK_DATA_BACKGROUND = 0,  -- what: true and the talk's still from the loaded chapter, nothing when it has no such talk
-    -- a reserved event does not start by itself under a menu: the live viewer pushes it as the SceneEvent over the
-    -- menus (crates/vrfw/gameplay/animation/src/types/techniques/animation/live_rt.rs, kind "talk") and ticks it to its end
-    LIVE_RUN = VRFW.commands.VRFW_ANIM_LIVE_RUN,       -- (reservation, event, note, "talk") -> true, slot | false, why
-    LIVE_TICK = VRFW.commands.VRFW_ANIM_LIVE_TICK,     -- () -> phase: starting, running, done (idle: none)
-    LIVE_CTL = VRFW.commands.VRFW_ANIM_LIVE_CTL,       -- ("end", 0): the playing event ends; ("hold", 0): never held
-                                                       -- on its last frame; ("release", 0): the pause given back
-    LIVE_WINDOW = VRFW.commands.VRFW_ANIM_LIVE_WINDOW, -- (0, 0, 0, 0, muted 0): the whole screen, with its sounds
-    LIVE_VIEW = VRFW.commands.VRFW_ANIM_LIVE_VIEW,     -- (1, 0, 0): the talk camera unzoomed, not panned
     LIVE_TALK = VRFW.commands.VRFW_ANIM_LIVE_TALK,     -- ("index"): one build step of the game's talk index -> complete;
                                                        -- ("prep", 0, name): the loaded chapter forgotten -> ok, why
     TALK_INDEX_WAIT = 1800,     -- frames (one build step each) the game's talk index may take to complete
@@ -39,9 +28,6 @@ if VRFW.story_sequence == nil then
     OWNER = VRFW.chain.OWNER,   -- the framework's save values (the chain player's owner: a match step plays a chain tile)
     PENDING = "story.pending",  -- "<sequence key>|<step>|<replay 0/1>" of the match being played; written at once
     -- (set and cleared): a friendly that returns to the title loads the slot from its file, which drops unsaved mod data
-    TALK_START_WAIT = 600,      -- frames the pushed talk may take to start (its scene loads)
-    TALK_END_WAIT = 600,        -- frames an ended talk may take to close before the player continues
-    TALK_GUARD = 54000,         -- frames (15 min) after which a talk that never ends is skipped, once
     sequences = {},             -- key -> sequence (per VM)
     moved_on = nil,             -- The sequence key whose match `returned` just said was won (per VM), so `play` goes on.
   }
@@ -64,7 +50,7 @@ if VRFW.story_sequence == nil then
     logger(text_of(...))
   end
 
-  -- a failure the player sees (a talk, reward or match that does not play): a warning, also in issues.log
+  -- a failure the player sees (a talk, reward or match that does not play): a warning, tagged `[issues]`
   local function warn(...)
     logger = logger or VRFW.logger.new("story_sequence")
     logger.warn(text_of(...))
@@ -168,68 +154,22 @@ if VRFW.story_sequence == nil then
       return false
     end
     log("talk", talk, id, "prepared:", tostring(unprepared))
-    local h, nowait = call(S.RESERVE, S.EVENT)
-    local note = ""
-    if type(h) ~= "number" or h <= 0 then
-      note = "CMND_RESERVE_EVENT answered " .. tostring(h) .. " " .. tostring(nowait)
-      h = 0
-    else
-      call(S.EVENT_TALK, h, id)
-      call(S.EVENT_PLAIN, h, 1)
-    end
-    log("talk", talk, id, "reserved:", note == "" and string.format("0x%08X", h) or note)
-    if on_cover ~= nil then on_cover(true) end
-    call(S.FADE, 1, 0)   -- black at once while the talk's scene loads: it fades in when it runs
-    -- a preview played before may have left a window or a lens on the viewer
-    call(S.LIVE_WINDOW, 0, 0, 0, 0, 0)
-    call(S.LIVE_VIEW, 1, 0, 0)
-    local ok, slot = call(S.LIVE_RUN, h, id, note, "talk")
-    if ok ~= true then
-      -- the live viewer frees the reservation and logs why
-      warn("talk", talk, id, "not played over the menus:", tostring(slot))
-      call(S.FADE, 0, 0)
-      if on_cover ~= nil then on_cover(false) end
-      return false
-    end
-    -- a talk ends when its lines are done (the game's own way), never held on its last frame (the event editor's way)
-    call(S.LIVE_CTL, "hold", 0)
-    log("talk", talk, id, "pushed over the menus in scene slot", tostring(slot))
-    local phase, t, faded, ended_at, has_lines, ran_at = "starting", 0, false, nil, nil, nil
-    while phase == "starting" or phase == "running" do
-      coroutine.yield()
-      t = t + 1
-      local got = call(S.LIVE_TICK)
-      phase = type(got) == "string" and got or "error"
-      if phase == "running" and not faded then
-        faded = true
-        ran_at = t
-        call(S.FADE, 0, S.FADE_SECONDS)
+    local has_lines
+    local ran, phase, _, running = VRFW.event_scene.play(S.EVENT, {
+      name = id, text = id, plain = true, kind = "talk", label = "talk " .. talk .. " " .. id, on_cover = on_cover,
+      on_running = function()
         local seen
         seen, has_lines = game_view(id)
-        log("talk", talk, id, "running after", t, "frames:", seen)
-      end
-      local late = (phase == "starting" and t > S.TALK_START_WAIT) or t > S.TALK_GUARD
-      if late and ended_at == nil then
-        ended_at = t
-        warn("talk", talk, id, "still", phase, "after", t, "frames: ended")
-        call(S.LIVE_CTL, "end", 0)
-      elseif ended_at ~= nil and t > ended_at + S.TALK_END_WAIT then
-        warn("talk", talk, id, "did not close", S.TALK_END_WAIT, "frames after its end: the story goes on")
-        break
-      end
-    end
-    call(S.LIVE_CTL, "release", 0)
-    if not faded then call(S.FADE, 0, 0) end
-    if on_cover ~= nil then on_cover(false) end
-    if not faded then
-      warn("talk", talk, id, "did not start:", phase, "after", t, "frames")
-    elseif has_lines == false then
-      warn("talk", talk, id, "closed after", t - ran_at, "running frames with no lines: the loaded chapter has no", id,
+        log("talk", talk, id, "running:", seen)
+      end,
+    })
+    if ran and has_lines == false then
+      warn("talk", talk, id, "closed after", running, "running frames with no lines: the loaded chapter has no", id,
         "(" .. game_view(id) .. ")")
-    else
-      log("talk", talk, id, "played:", phase, "after", t - ran_at, "running frames")
+    elseif ran then
+      log("talk", talk, id, "played:", phase)
     end
-    return faded
+    return ran
   end
 
   -- pays reward step `step` of `seq` once (a chest already paid gives nothing again); true when it is settled. With

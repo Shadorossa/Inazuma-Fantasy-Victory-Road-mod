@@ -1,6 +1,8 @@
+-- BasicQOL's scripts of the extra formations (docs/mods/basicqol.md).
+-- Reads formation_config, item_formation and item_text once (cached between starts) for the extra formations.
 -- Extra formations: the formations the game has (its own unoffered ones and the ones the mods declare in Formations/) but
 -- never puts in the formation picker. The picker's graft (mods/BasicQOL/Features/Formations/Graft/basicqol_formations) appends these lists and
--- orders the rows by the numbers of their names, through the commands of Features/formations.toml.
+-- orders the rows by the numbers of their names, through the commands of Features/Formations/formations.toml.
 BasicQOL = BasicQOL or {}
 BasicQOL.formations = BasicQOL.formations or {}
 local formations = BasicQOL.formations

@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Massimo_Donati"
+tags = ["striker", "rebel"]
+
+[edit.model]
+colours = { hair = "#494949", face = "#B37A5D", iris = "#000000", skin = "#B3795D" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 251, control = 251, technique = 228, pressure = 182, physical = 193, intelligence = 201, agility = 196, freedom = 137 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Fire_Lemonade" = 13,
+  "VR.Technique.Fizzy_Fire_Lemonade" = 20,
+  "VR.Technique.Utter_Gutsiness_Bat" = 30,
+  "VR.Technique.Fake_Bomber" = 30,
+}
+
+[edit.passive]
+name = {
+  en = "Fizzy Lemonade",
+  es = "Limonada efervescente",
+  fr = "Limonade pétillante",
+  de = "Sprudelnde Limonade",
+  it = "Limonata frizzante",
+  pt = "Limonada efervescente",
+  ja = "シュワシュワレモネード",
+  zh_hans = "气泡柠檬水",
+  zh_hant = "氣泡檸檬水",
+}
+effects = { shot_power = "+8%", if = { ball = "same_team" } }

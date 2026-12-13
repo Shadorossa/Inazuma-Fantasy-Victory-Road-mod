@@ -1,3 +1,6 @@
+-- vrfw: order = 850
+-- VRFW's scripts of Interface Showroom: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Showrooms, script side (docs/framework/showroom.md §4): the declaration a showroom screen (vrfw_showroom_menu) draws
 -- with, its layout (VRFW's options.toml [config.showroom.layout] with the declaration's `layout` laid on it) and its
 -- places packed for CMND_VRFW_SHOWROOM_LOAD, plus the filter and sort the player left it on in this session.

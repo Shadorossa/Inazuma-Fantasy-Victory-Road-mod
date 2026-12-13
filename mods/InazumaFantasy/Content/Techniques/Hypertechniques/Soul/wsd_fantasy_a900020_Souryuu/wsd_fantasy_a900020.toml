@@ -1,0 +1,35 @@
+type = "VRFW.Hissatsu"
+# The Souryuu totem's command; its model, menu row and summon are a900020.toml beside this file, its move
+# Hissatsu/IEGOGalaxy/souryuu_spiral_Souryuu_Spiral/.
+
+# The totem: a copy of the Garius totem's command with its own model, name, element and move. It gets its own
+# manual item (redeem code Content/RedeemCodes.toml).
+[[VRFW.HissatsuAuraCommand]]
+id = "wsd_fantasy_a900020"
+from = "VR.Totem.Garius"
+manual = true
+technique = "InazumaFantasy.Technique.Souryuu_Spiral"
+name = {
+  en = "Souryuu Totem",
+  es = "Tótem Souryuu",
+  fr = "Totem Souryuu",
+  de = "Souryuu-Totem",
+  it = "Totem di Souryuu",
+  pt = "Totem: Souryuu",
+  ja = "ソウル・ソウリュウ",
+  zh_hans = "魂兽·苍龙",
+  zh_hant = "魂獸·蒼龍",
+}
+description = {
+  en = "A blue celestial dragon that guards the east.\nIts endless body coils among the clouds.",
+  es = "Un dragón celestial azul que guarda el este.\nSu cuerpo sin fin se enrosca entre las nubes.",
+  fr = "Un dragon céleste bleu qui garde l'est.\nSon corps sans fin s'enroule dans les nuages.",
+  de = "Ein blauer Himmelsdrache, der den Osten bewacht.\nSein endloser Leib windet sich durch die Wolken.",
+  it = "Un drago celeste azzurro che protegge l'est.\nIl suo corpo infinito si avvolge tra le nuvole.",
+  pt = "Um dragão celeste azul que guarda o leste.\nO seu corpo sem fim se enrola entre as nuvens.",
+  ja = "東を守る青き霊龍。\n果てしない体が雲の間をうねる。",
+  zh_hans = "守护东方的苍青神龙。\n无尽的身躯在云间盘旋。",
+  zh_hant = "守護東方的蒼青神龍。\n無盡的身軀在雲間盤旋。",
+}
+# aura_chara = its model; element 2 = forest; order after the Garius totem.
+cells = { aura_chara = "a900020", element = 2, order = 2206 }

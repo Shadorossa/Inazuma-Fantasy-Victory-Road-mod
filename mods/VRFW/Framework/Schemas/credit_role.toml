@@ -1,0 +1,32 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Menu.CreditRole type, schema 1 (docs/framework/credits-screen.md): one role a credits
+# card may carry (VRFW.Menu.Credit `roles`): its name, its badge (a gradient pill with an icon) and the tab its people go
+# in. A role stands either for a Discord role (`discord_role`, matched by the Discord census of the credits) or for a
+# role of the mod's own credits data (no `discord_role`); both work alike on the screen.
+
+[[add]]
+id = "VRFW.Menu.CreditRole"
+version = 1
+label = {
+  en = "Credits role",
+  es = "Rol de créditos",
+}
+doc = {
+  en = "One role of the credits screen (Team, Supporter, Resources…): its name, the colours and icon of its badge, the Discord role it stands for and the tab its people go in.",
+  es = "Un rol de la pantalla de créditos (Equipo, Supporter, Recursos…): su nombre, los colores y el icono de su insignia, el rol de Discord al que corresponde y la pestaña donde van sus personas.",
+}
+
+[add.entry.CreditRole]
+doc = "one role of the credits screen: the text key of its name, its badge's gradient and icon, its Discord role and its tab"
+text = { type = "string", required = true, doc = "text key (menu_text) of the role's name, in every language (written on its badge)" }
+gradient_start = { type = "ints", required = true, doc = "the badge's colour at its left end: [r, g, b], 0 to 255 (a Discord role's colour)" }
+gradient_end = { type = "ints", default = [], doc = "the badge's colour at its right end: [r, g, b], 0 to 255 (a Discord role's second colour); empty = gradient_start (a plain badge)" }
+icon_atlas = { type = "string", default = "", doc = "the atlas of the role's icon (#/menu/….g4tx: a VRFW.Image of the declaring mod, e.g. one PNG of a [[VRFW.ImageSet]] folder; a Discord role icon); drawn at the badge's left end and after the name; empty = no icon" }
+icon_sprite = { type = "string", default = "", doc = "the sprite of the icon in icon_atlas (square); empty = the atlas file's own name, as a [[VRFW.ImageSet]] picture is named" }
+discord_role = { type = "string", default = "", doc = "the Discord role this role stands for (its name as the server writes it; the Discord census of the credits matches people by it); empty = a role of the mod's own credits data" }
+section = { type = "string", default = "", doc = "key (<mod>.<id>) of the VRFW.Menu.CreditSection tab a card goes in when this is its first role naming a tab and the card names none; empty = no tab" }
+
+[add.entry.CreditRole.id]
+type = "name"
+required = true
+doc = "key <mod>.<id> (a-z 0-9 _): what a card's `roles` names"

@@ -1,3 +1,4 @@
+-- vrfw: order = 320
 -- Header shifts: every active mod's content/header_shift/*.toml (`VRFW.Menu.HeaderShift` (schema 1)).
 
 HeaderShift = HeaderShift or {}

@@ -1,0 +1,57 @@
+type = "VRFW.Framework.Migration"
+# Three BasicQOL tunables counted frames, which ran faster or slower with the frame rate; they are real time now
+# (2026-12-11): tech_preview.model_wait_frames -> model_wait_seconds (frames / 60), career_stats.pitch_every (match HUD
+# ticks) -> pitch_every_ms (ticks x 1000 / 60), passives.editor_take_frames -> editor_take_seconds (frames / 60). A
+# player's config.toml override keeps its meaning: the value is converted at the game's 60 frames a second and moved.
+number = 29
+id = "BasicQOL.frames_to_real_time"
+description = "Config overrides counted in frames become seconds / milliseconds (model wait, pitch sampling, editor take)"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "scale_save_value"
+file = "{data}/config.toml"
+from = "mods.BasicQOL.tech_preview.model_wait_frames"
+to = "mods.BasicQOL.tech_preview.model_wait_seconds"
+factor = 0.016666666666666666
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "scale_save_value"
+file = "{data}/config.toml"
+from = "mods.BasicQOL.career_stats.pitch_every"
+to = "mods.BasicQOL.career_stats.pitch_every_ms"
+factor = 16.666666666666668
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "scale_save_value"
+file = "{data}/config.toml"
+from = "mods.BasicQOL.passives.editor_take_frames"
+to = "mods.BasicQOL.passives.editor_take_seconds"
+factor = 0.016666666666666666
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "scale_save_value"
+file = "{data}/config.toml"
+from = "BasicQOL.tech_preview.model_wait_frames"
+to = "BasicQOL.tech_preview.model_wait_seconds"
+factor = 0.016666666666666666
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "scale_save_value"
+file = "{data}/config.toml"
+from = "BasicQOL.career_stats.pitch_every"
+to = "BasicQOL.career_stats.pitch_every_ms"
+factor = 16.666666666666668
+if_target = "keep_target"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "scale_save_value"
+file = "{data}/config.toml"
+from = "BasicQOL.passives.editor_take_frames"
+to = "BasicQOL.passives.editor_take_seconds"
+factor = 0.016666666666666666
+if_target = "keep_target"

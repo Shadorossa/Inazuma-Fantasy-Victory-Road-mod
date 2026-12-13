@@ -20,7 +20,6 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.F
     MOVE_CARD = Crc("team00_01_chara_card_for_move"),
     SKILL_GUIDE = Crc("soccer11_15_skill_detail_check_button_guide"),
     SY_PICK = Crc("sy0007"),
-    AUTO_MOVE_FRAMES = 600,                     -- the opening screen gets this long to take the dock's X
     HOLD_TOKEN = -1,                            -- the «handle» of a carried ghost
     CALLBACK = "BasicQOL_TeamPlannerMenu",      -- the global below: the sub window calls it by name
     -- the game's sub window size code by row count (the settings script's GetSubWinSizeAnimeType)
@@ -46,7 +45,7 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.F
   end
 
   local function busy()
-    return ask("IsChangeMemberMode") == true or ask("IsSubMenuBusy") == true or TP.local_value(F.screen, "flag2") == true
+    return ask("IsChangeMemberMode") == true or ask("IsSubMenuBusy") == true or VRFW.host.local_value(F.screen, "flag2") == true
   end
 
   -- Opens the planner window on empty slot `slot`: true when it opened.
@@ -203,9 +202,7 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.F
       TP.log("squad", set, ty, "slot", target, "holds a plan with nowhere to go: the drop is refused")
       return 1
     end
-    TP.keep_plans = true
     local r = table.pack(orig(a1, a2))
-    TP.keep_plans = false
     if r[1] == 0 and TP.occupant(set, ty, target) == a1 and TP.occupant(set, ty, from_slot) == 0 then
       VRFW.host.command(TP.C.MOVE, set, ty, target, set, ty, from_slot)
     end
@@ -217,10 +214,10 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.F
   local function step()
     local state = F.state
     if state == "auto_move" then
-      F.auto_frames = F.auto_frames - 1
       local layer = ask("IsSelectLeaderCard") == true and TP.LEADER or TP.CARD
-      if F.auto_frames <= 0 then
+      if F.auto_wait:over() then
         F.state = nil
+        TP.log("the dock's X was not taken: the screen did not end opening within", F.auto_wait.seconds, "s")
       elseif ask("IsEndOpenAnimeAllDelayInLayers") == true and VRFW.host.menu_command(TP.C.HAS_FOCUS, layer) == true then
         F.state = nil
         OnFunction(F.MOVE_KEY, F.ROW_ARG)
@@ -238,11 +235,14 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.F
   TP.wrap(F.screen, "OnInit", function(orig)
     return function(...)
       TP.ghost, F.state = {}, nil
-      TP.hold, TP.keep_plans = nil, false
+      TP.hold = nil
       F.set, F.type = nil, 0
       if VRFW.param.has(TP.KEY_AUTO_MOVE) then
         VRFW.param.clear(TP.KEY_AUTO_MOVE)
-        F.state, F.auto_frames = "auto_move", F.AUTO_MOVE_FRAMES
+        -- the opening screen gets options.toml [config.team_planner] auto_move_seconds (real seconds) to take the X
+        F.state = "auto_move"
+        F.auto_wait = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "team_planner.auto_move_seconds", "number"))
+        F.auto_wait:start()
       end
       if VRFW.param.has(F.PARAM_DOCK) then F.set = VRFW.param.get(F.PARAM_DOCK) end
       if VRFW.param.has(F.PARAM_TYPE) then F.type = VRFW.param.get(F.PARAM_TYPE) or 0 end
@@ -346,4 +346,11 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.F
   end)
 
   TP.wrap_card_refresh(F.screen, F.squad)
+  -- The screen closes: the plans whose slot the player filled by hand are dropped now, once (TP.drop_filled), never
+  -- while cards are drawn.
+  VRFW.host.wrap_once("FinalizeMenu", "BasicQOL.team_planner.lineup_close", function(previous, ...)
+    local ok, err = pcall(TP.drop_filled)
+    if not ok then TP.log("dropping the filled plans failed:", tostring(err)) end
+    return previous(...)
+  end, { create = true })
 end

@@ -1,3 +1,6 @@
+-- vrfw: order = 170
+-- VRFW's scripts of Interface ModOptions: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Disabled menu rows: the VRFW.Menu.DisabledRow declarations of the active mods, checked and grouped by menu for the
 -- menu side (Features/ModOptions/Patches/all/086_disabled_rows.lua; docs/framework/disabled-rows.md).
 --- Internal: The declared disabled rows of the script VM, answered by CMND_VRFW_DISABLED_ROWS.

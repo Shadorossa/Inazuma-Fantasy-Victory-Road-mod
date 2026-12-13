@@ -1,6 +1,7 @@
 --- Advanced: Library: a player's default, effective and settable passive slots (docs/framework/passive-config.md).
---- A subject `s` is { card, role, rarity, base, rolled, old, main_position, special, who }: base = the 5 slots without
---- configuration, rolled = the archetype the game rolled (nil = none), old = obtained before the archetype watermark.
+--- A subject `s` is { card, role, rarity, base, rolled, old, bare, main_position, special, who }: base = the 5 slots without
+--- configuration, rolled = the archetype the game rolled (nil = none), old = obtained before the archetype watermark,
+--- bare = starts with no archetype passive (a personal avatar under the rule's avatars = "none").
 local M = {}
 
 local R = VRFW.passive_config.rules
@@ -47,6 +48,7 @@ end
 -- list of his archetype (the first of them, else the one the game rolled). Archetype mode: a card obtained after the
 -- watermark starts with none, an old card keeps those of the archetype the game rolled for him.
 local function default_archetypes(c, s, r, n, used)
+  if s.bare then return {} end
   local mode = R.archetype_mode(r)
   if mode and not s.old and s.card ~= R.DIAMOND and s.card ~= R.PRIME then return {} end
   local seed = {}

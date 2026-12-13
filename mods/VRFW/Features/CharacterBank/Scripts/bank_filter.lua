@@ -1,3 +1,6 @@
+-- vrfw: order = 35
+-- VRFW's scripts of Characters Bank: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Bank player filter (docs/framework/bank-set-grid.md §2): while a bank grid is filtered on one player, the bank list
 -- the game has just built and sorted holds only that player's row, repeated once per card the grid draws (his set
 -- cards and the «+» card). The rows are written after the list's sort (Card.BankListSort post), where the game's list

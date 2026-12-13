@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Newton_Thomas"
+tags = ["brain", "trickster"]
+
+[edit.model]
+colours = { hair = "#A48C66", face = "#E0AC70", iris = "", skin = "#E0AD70" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 170, control = 258, technique = 242, pressure = 184, physical = 181, intelligence = 215, agility = 185, freedom = 141 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Asteroid_Belt" = 13,
+  "VR.Technique.Matador_Feint" = 20,
+  "VR.Technique.Shadow_Stitch" = 30,
+  "VR.Technique.Devil_Ball" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Dribble Calculation",
+  es = "Cálculo de regate",
+  fr = "Calcul de dribble",
+  de = "Dribbling-Kalkül",
+  it = "Calcolo del dribbling",
+  pt = "Cálculo de drible",
+  ja = "ドリブル計算",
+  zh_hans = "盘带计算",
+  zh_hant = "盤帶計算",
+}
+effects = { recast_time = { value = "-4%", kind = "dribble" }, per = "VR.Series.IE" }

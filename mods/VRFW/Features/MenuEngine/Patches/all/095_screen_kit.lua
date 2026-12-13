@@ -40,6 +40,7 @@ if VRFW.screen_kit == nil then
   end
 
   local kits = 0   -- the kits made in this script: each one waits for its textures under its own paint id
+  local crest_keys = {}   -- emblem id -> its key name ("" unknown), asked once (CMND_VRFW_EMBLEM_KEY)
 
   local function New(opts)
     opts = opts or {}
@@ -271,6 +272,25 @@ if VRFW.screen_kit == nil then
       return i
     end
 
+    --- Draws crest `emblem` (an emblem id, or its key name) w x h with its left top at (x, y), from the crest's own large
+    --- texture (VRFW.atlases.EMBLEM_FOLDER <key>.g4tx, sprite <key>: never a small icon scaled up) on a cmn01_10 quad
+    --- layer; answers its instance, or nil (no crest, an unknown id, a texture still loading).
+    function K.crest(layer, emblem, x, y, w, h, o)
+      local key = emblem
+      if type(emblem) == "number" then
+        key = crest_keys[emblem]
+        if key == nil then
+          local got = VRFW.host.command(VRFW.commands.VRFW_EMBLEM_KEY, emblem)
+          key = type(got) == "string" and got or ""
+          crest_keys[emblem] = key
+        end
+      end
+      if type(key) ~= "string" or key == "" then
+        return nil
+      end
+      return K.quad(layer, VRFW.atlases.EMBLEM_FOLDER .. key .. ".g4tx", key, x, y, w, h, o)
+    end
+
     --- Scales (layer, idx).
     function K.scale(layer, idx, sx, sy)
       K.set(layer, idx, "sc", C.SCALE, layer, sx, sy, 1, idx)
@@ -354,6 +374,16 @@ if VRFW.screen_kit == nil then
       return false
     end
 
+    --- Shows plain shape `shape` (VRFW.screen_art.plain) on quad (layer, idx), coloured `rgb` ({r, g, b}, 0..1).
+    function K.tinted_quad(layer, idx, shape, rgb, x, y, w, h)
+      local tex_crc, sprite_crc = VRFW.screen_art.plain(shape)
+      local k = Key(layer, idx)
+      tinted[k] = nil
+      K.textured_quad(layer, idx, tex_crc, sprite_crc, x, y, w, h)
+      tinted[k] = rgb
+      K.colour(layer, idx, rgb)
+    end
+
     --- Draws the art of `role`; answers true, or false when it has none.
     function K.art_quad(layer, idx, role, x, y, w, h)
       local a = opts.art ~= nil and opts.art[role] or nil
@@ -374,10 +404,7 @@ if VRFW.screen_kit == nil then
         end
       end
       local f = opts.fallback ~= nil and opts.fallback[role] or opts.fallback_any or {"square", WHITE}
-      local tex_crc, sprite_crc = VRFW.screen_art.plain(f[1])
-      K.textured_quad(layer, idx, tex_crc, sprite_crc, x, y, w, h)
-      tinted[Key(layer, idx)] = f[2]
-      K.colour(layer, idx, f[2])
+      K.tinted_quad(layer, idx, f[1], f[2], x, y, w, h)
       return true
     end
 

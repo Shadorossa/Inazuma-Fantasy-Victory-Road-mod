@@ -1,3 +1,6 @@
+-- vrfw: order = 370
+-- VRFW's scripts of Items Inventory: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- Full inventory lists (native side: Features/Inventory/Code/inventory_full.toml).
 -- The game's check before a grant only looks at the item's stack: an item that needs a new record in a full list
 -- passed it, was paid for and was then dropped by the add. The check now also asks the list for a free record.

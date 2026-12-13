@@ -25,11 +25,11 @@ if VRFW.list_rows ~= nil and VRFW.list_rows.attach_player_commands == nil then
     -- The rows: hidden ones out, added ones in.
     VRFW.host.on(STEM, "GetSelectSettingTypeOrderList", {id = ID .. "rows", phase = "after", fn = function(results)
       local list = results[1]
-      local rules = R.rules[MENU]
+      local rules = VRFW.list_rows_engine.menu_rules(MENU)
       if type(list) ~= "table" or rules == nil or (#rules.hide == 0 and #rules.add == 0 and #rules.order == 0) then
         return
       end
-      results[1] = R.apply(MENU, list, {menu = MENU, handle = player()})
+      results[1] = VRFW.list_rows_engine.apply(MENU, list, {menu = MENU, handle = player()})
     end})
 
     -- the text of each added row: t5[row + 1] (the retail table of the setting types' texts)
@@ -63,7 +63,7 @@ if VRFW.list_rows ~= nil and VRFW.list_rows.attach_player_commands == nil then
           return next_handler(position, ...)
         end
         local context = {menu = MENU, row = row, handle = player()}
-        local taker = R.taker(MENU, row, context)
+        local taker = VRFW.list_rows_engine.taker(MENU, row, context)
         if taker == nil then
           return next_handler(position, ...)
         end

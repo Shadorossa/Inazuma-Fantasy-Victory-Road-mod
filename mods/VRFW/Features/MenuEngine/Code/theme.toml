@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # UI theme: the colour of the game's full-screen white fades (type VRFW.Game.Code, schema 2). The `theme` type fills the table Theme.FadeWhite; the fade detour that reads it is BrightFade.Layer (bright_fade.toml).
 
@@ -29,5 +28,5 @@ kind = "function"
 [[VRFW.Hook.answer]]
 phase = "post"
 each = { count = "3", max = 3 }
-value = "if(Theme.IsFadeColourRead([args[2]]:f32, [args[2] + 4]:f32, [args[2] + 8]:f32, i), 1, [args[2] + i * 4]:f32)"
-write = "[args[2] + i * 4]:f32"
+value = "if(Theme.IsFadeColourRead([args[2] + FloatColour.Red]:f32, [args[2] + FloatColour.Green]:f32, [args[2] + FloatColour.Blue]:f32, i), 1, [args[2] + FloatColour.Red + i * 4]:f32)"
+write = "[args[2] + FloatColour.Red + i * 4]:f32"

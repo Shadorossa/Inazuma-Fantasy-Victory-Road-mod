@@ -17,12 +17,7 @@ if getmetatable(hud_config) == nil then
       if type(name) ~= "string" or name:upper() ~= name then
         return nil
       end
-      local value = VRFW.host.command(1517091621, "BasicQOL", "hud_layout." .. name:lower())
-      if type(value) ~= "number" then
-        t.logger = t.logger or VRFW.logger.new("BasicQOL match HUD:")
-        t.logger("options.toml [config.hud_layout]", name:lower(), "missing: 0 is used")
-        value = 0
-      end
+      local value = VRFW.host.config("BasicQOL", "hud_layout." .. name:lower(), "number")
       rawset(t, name, value)
       return value
     end,
@@ -219,7 +214,7 @@ local HCG_COMMANDER_ON = 3152556728 --[[() -> true while Commander mode runs]]
 local HCG_SPECTATOR_ON = 1347206123 --[[() -> true while the spectator mode runs]]
 local HCG_MATCH_GAME = 2183839596 --[[() -> valid, the running match's game id]]
 local HCG_MATCH_DIFFICULTY = 402364773 --[[() -> valid, the running match's difficulty]]
--- BasicQOL's CPU vs CPU opens the game's gate with 0 at key 0 (Framework/Features/cpu_vs_cpu.toml).
+-- BasicQOL's CPU vs CPU opens the game's gate with 0 at key 0 (Features/CpuVsCpu/cpu_vs_cpu.toml).
 local HCG_GATE_TABLE = "BasicQOL/BasicQOL.AutoCommander"
 
 --- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
@@ -354,6 +349,8 @@ end)()
 local hcg_apply = KeepLayerHidden("BasicQOL.hud_layout.coach_guide", HCG_LAYER, {instances = {HCG_INSTANCE}, when = HCG_Refused})
 
 -- The game re-shows the guide natively after its own set-up functions and on later frames.
+-- frame-calls: kept on Step / PostStep (audit 2026-12-10 #2, main's word 2026-12-11): no sure hook marks the frames the
+-- game shows the guide again, so an event-only version would be a guess; KeepLayerHidden writes only when it shows.
 for _, name in ipairs({"SetupChangeCoachAIModeButton", "UpdateViewChangeCoachAIModeButton", "SetVisibleChangeCoachAIModeButton",
     "PostStep", "Step"}) do
   WrapAfter("BasicQOL.hud_layout.coach_guide", name, hcg_apply)

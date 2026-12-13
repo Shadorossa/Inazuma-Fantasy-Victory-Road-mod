@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the item kinds: facts of one item_config list (docs/framework/item-kinds.md).
+# Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
+
+[[add]]
+id = "VRFW.Item.Kind"
+version = 1
+label = {
+  en = "Item kinds",
+  es = "Tipos de objeto",
+}
+doc = {
+  en = "Facts of one item kind (an item_config list): whether its items are used up. A shop row of an item never used up sells max_stack minus the copies held.",
+  es = "Datos de un tipo de objeto (una lista de item_config): si sus objetos se gastan. Una fila de tienda de un objeto que nunca se gasta vende el máximo menos las copias que tienes.",
+}
+
+[add.entry.ItemKind]
+doc = "one item kind: its item_config list and whether its items are used up"
+list = { type = "string", required = true, doc = "the item_config list, e.g. ITEM_COSTUME_INFO" }
+used_up = { type = "bool", required = true, doc = "false: an item of the list is never used up, so a shop row of it sells max_stack minus the copies the save holds (computed when the shop list is built and after a purchase) instead of its own stock; a later declaration of the same list wins" }
+
+[add.entry.ItemKind.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"

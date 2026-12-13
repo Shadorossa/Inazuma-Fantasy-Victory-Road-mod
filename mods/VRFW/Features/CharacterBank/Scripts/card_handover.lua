@@ -1,3 +1,4 @@
+-- vrfw: order = 50
 -- The card hand-over's script side (docs/framework/card-handover.md): the per-save list of the cards already handed
 -- over and the record copy. The menu side (Features/CharacterBank/Patches/all/063_card_handover.lua) signs the successor.
 VRFW.card_handover = VRFW.card_handover or {}

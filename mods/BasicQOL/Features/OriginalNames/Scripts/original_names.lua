@@ -1,3 +1,6 @@
+-- vrfw: budget = 5000000, memory_kb = 65536
+-- BasicQOL's scripts of the original names (docs/mods/basicqol.md).
+-- Original names: reads chara_base (~7200 rows) at start, then chara_text / chara_text_roma / team_text per language.
 
 local Cat = require "lib/original_names_catalogue"
 local T = require "lib/original_names_tables"
@@ -219,28 +222,9 @@ local function build_one(lang, kind, sig, ids)
   if kind ~= "chara" and (cfg == nil or cfg.team_skip[lang] or ja_names == nil or next(team_names) == nil) then
     return ""
   end
-  local built = VRFW.derived("original_names." .. kind .. "." .. lang, sig, function()
-    local over, n
-    if kind == "chara" then
-      -- only the chosen characters' rows: the whole tables (~21k rows each) cost ~100 ms a language for a few names
-      local dub, e1 = VRFW.files.text_rows(T.text_key(lang, T.CHARA), ids)
-      if not dub then
-        error(e1, 0)
-      end
-      local roma, e2 = VRFW.files.text_rows(T.text_key(lang, T.ROMA), ids)
-      if not roma then
-        error(e2, 0)
-      end
-      over, n = T.chara_overrides(dub, roma, ids)
-    else
-      local rows, e = VRFW.files.text_rows(T.text_key(lang, T.TEAM), ja_ids)
-      if not rows then
-        error(e, 0)
-      end
-      over, n = T.team_overrides(ja_names, rows, ids, team_names)
-    end
-    return { over = over, n = n }
-  end)
+  -- module form (lib/original_names_rows_build.lua): kept while the text files it reads and these parts hold
+  local built = VRFW.derived("original_names." .. kind .. "." .. lang, { kind = kind, lang = lang, sig = sig, ids = ids,
+    ja_ids = ja_ids, ja_names = ja_names, team_names = team_names }, "lib/original_names_rows_build")
   local over, n = built.over, built.n
   if n == 0 then
     return ""
@@ -426,19 +410,12 @@ local function lang_of(code)
 end
 
 local function texts_for(lang)
+  local ids = {}
+  for id in pairs(text_ids) do ids[#ids + 1] = id end
   local out = {}
   for _, tbl in ipairs({ T.TEAM, T.SERIES_TEXT }) do
-    local rows = VRFW.files.text_rows(T.text_key(lang, tbl))
-    if rows then
-      for id in pairs(text_ids) do
-        if out[id] == nil then
-          local r = rows[id]
-          local s = r and r[0]
-          if type(s) == "string" then
-            out[id] = T.strip_furigana(s)
-          end
-        end
-      end
+    for id, s in pairs(VRFW.names.texts(tbl, lang, ids)) do
+      if out[id] == nil then out[id] = VRFW.names.without_furigana(s) end
     end
   end
   return out
@@ -462,7 +439,7 @@ local function chara_name(rows, c)
   local r = rows and rows[c[1]]
   local s = r and r[0]
   if type(s) == "string" and s ~= "" then
-    return T.strip_furigana(s)
+    return VRFW.names.without_furigana(s)
   end
   return ""
 end
@@ -694,24 +671,13 @@ local function start()
   load_cfg()
   local ok, err = pcall(function()
     -- kept between starts
-    local built = VRFW.derived("original_names.catalogue", nil, function()
-      local series = Cat.series_rows()
-      local belong = Cat.belong_rows()
-      local charas = Cat.charas(VRFW.files.text_rows(T.text_key("ja", T.CHARA)), T.strip_furigana)
-      local decls = Cat.declarations()
-      local c = Cat.build(series, belong, charas, decls)
-      local listed = 0
-      for _ in pairs(Cat.assign(c)) do
-        listed = listed + 1
-      end
-      return { cat = c, listed = listed, decls = #decls }
-    end)
+    local built = VRFW.derived("original_names.catalogue", nil, "lib/original_names_catalogue_build")
     cat = built.cat
     local nt = 0
     for _, s in ipairs(cat.series) do
       nt = nt + #s.teams
     end
-    info(string.format("%d series tab(s), %d team(s), %d character(s) of %d person(s), %d listed once each; %d series / team pair(s) declared by mods' card filters", #cat.series, nt, #cat.charas, #cat.persons, built.listed, built.decls))
+    info(string.format("%d series tab(s), %d team(s), %d character(s) of %d person(s), %d listed once each", #cat.series, nt, #cat.charas, #cat.persons, built.listed))
   end)
   if not ok then
     cat = nil
@@ -744,7 +710,7 @@ local function start()
     ja_names = {}
     for id, r in pairs(ja or {}) do
       for var, s in pairs(r) do
-        local nm = T.strip_furigana(s)
+        local nm = VRFW.names.without_furigana(s)
         if team_names[nm] then
           if not ja_names[id] then
             ja_ids[#ja_ids + 1] = id

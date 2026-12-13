@@ -1,6 +1,5 @@
 # VRFW › game profile v7.2.1 › capacity tables (docs/framework/game-build.md, docs/plans/capacity-implementation-plan.md).
 type = "VRFW.GameProfile"
-schema = 1
 
 # The character handle slot mask: the encoder `0xD83F90` (`mov eax, 0x1FFF`) and every wide-slot decode `shr r, 0x10` … `and r, 0x1FFF`.
 # Built by a control-flow data-flow scan of `.text` (docs/plans/capacity-implementation-plan.md §3.1): 292 decodes in 193 functions plus the encoder.

@@ -1,3 +1,4 @@
+-- vrfw: order = 510
 
 -- The score of the match under way, read after it ends (VRFW.match_rank.last): written at once, since a friendly that
 -- returns to the title loads the slot from its file, which drops the mod data the game has not saved.

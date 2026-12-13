@@ -35,7 +35,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     if ok then return r end
     return nil
   end
+  -- A key's level: through VRFW.input_news.down, so a pointer move alone (no key news) asks the game no key again.
   local function In(cmd, ctrl)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or CTRL) == true
+    end
     local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
     return ok and r == true
   end
@@ -359,6 +364,17 @@ local function BBP_Text(key)
   return ""
 end
 
+--- The name of season `series` (a declared series: CMND_GET_CHARA_SERIES_INFO), else of its text key `text`.
+local function BBP_SeasonName(series, text)
+  if type(series) == "number" and series ~= 0 then
+    local okc, name = VRFW.host.menu_command(VRFW.commands.GET_CHARA_SERIES_INFO, 1, series)
+    if okc and type(name) == "string" and name ~= "" then
+      return name
+    end
+  end
+  return BBP_Text(text)
+end
+
 local function BBP_Icon(icon)
   local tex, spr = tostring(icon or ""):match("^(.*):([^:]+)$")
   if tex == nil or type(CRC32) ~= "function" then
@@ -396,9 +412,9 @@ function VRFW.battle_bay_pages.load_info()
   end
   if B.cats > 1 or B.total > 1 or B.seasons >= 2 then want[B.PLATE_TEX] = true end
   for i = 0, B.seasons do
-    local key, text, icon = funcLuaCommand(B.SEASON, i)
+    local key, text, icon, _, series = funcLuaCommand(B.SEASON, i)
     if key ~= nil then
-      B.seasoninfo[i] = {key = key, name = BBP_Text(text), icon = BBP_Icon(icon)}
+      B.seasoninfo[i] = {key = key, name = BBP_SeasonName(series, text), icon = BBP_Icon(icon)}
       if B.seasoninfo[i].icon ~= nil then want[B.seasoninfo[i].icon.tex] = true end
     end
   end

@@ -31,14 +31,13 @@ do
     news.state, news.key, news.watch, news.state_stale = state, key, watch == 1, false
     return state, key
   end
-  local PEOPLE_FEED = "VRFW.feed:VRFW.menu_scene.people_read"
+  local PEOPLE_FEED = "VRFW.menu_scene.people_read"
 
   local function Listen()
-    local scene, events = VRFW.menu_scene, VRFW.menu_event
+    local scene = VRFW.menu_scene
     local on_state = scene ~= nil and scene.on_state ~= nil
       and scene.on_state(NpcReload.ID .. ".state", function() news.state_stale, news.read_due = true, true end) == true
-    local on_people = events ~= nil
-      and events.on(PEOPLE_FEED, 0, NpcReload.ID .. ".people", function() news.read_due = true end) == true
+    local on_people = VRFW.menu_event.listen(PEOPLE_FEED, NpcReload.ID .. ".people", function() news.read_due = true end)
     news.heard = on_state and on_people
     news.state_stale, news.read_due = true, true
     if not news.heard then
@@ -117,8 +116,6 @@ do
       asks, reason, frames = NpcReload.ASK_AGAIN_AT_FRAMES, "the team changed", 0
     end
   end
-  --- Advanced: Asks the title scene to place its people again (why: reason text); answers nothing.
-  VRFW.menu_scene_people_again = function(why) pcall(AskAgain, why) end
 
   if VRFW.host ~= nil then
     VRFW.host.on("title_menu_2", "OnInit", {

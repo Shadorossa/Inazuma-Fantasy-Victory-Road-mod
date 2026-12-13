@@ -1,14 +1,14 @@
 type = "VRFW.Framework.TableMap"
 # Maps the `formation` type (formations/**/*.toml) to rows of the game's formation_config.
-schema = 1
 
 # [[formation]]: a new formation row.
 [[VRFW.Framework.TableMapMap]]
 entry = "formation"
 table = "formation/formation"
 mode = "append"
-key = "name"
+key = "key"
 id_space = "formation"
+names = "name"                  # a formation reference may write a game formation's English name (`based_on = "f_raimon"`)
 pin = "id"
 from = "based_on"
 after = "after"
@@ -16,7 +16,7 @@ cells = "cells"
 count = "new"
 [VRFW.Framework.TableMapMap.fields]
 places = { column = "placement_info", type = "list", slice = true }
-title = { column = "noun_id", text = "item_text", text_id = "{mod}.{key}", text_field = "noun" }
+name = { column = "noun_id", text = "item_text", text_id = "{mod}.{key}", text_field = "noun" }
 description = { column = "desc_id", text = "item_text", text_id = "{mod}.{key}.description", text_field = "text" }
 [VRFW.Framework.TableMapMap.refs]
 based_on = "formation"
@@ -31,7 +31,7 @@ cells = "cells"
 count = "edited"
 [VRFW.Framework.TableMapMap.fields]
 places = { column = "placement_info", type = "list", slice = true }
-title = { column = "noun_id", text = "item_text", text_id = "{mod}.{key}", text_field = "noun" }
+name = { column = "noun_id", text = "item_text", text_id = "{mod}.{key}", text_field = "noun" }
 description = { column = "desc_id", text = "item_text", text_id = "{mod}.{key}.description", text_field = "text" }
 [VRFW.Framework.TableMapMap.refs]
 target = "formation"

@@ -240,8 +240,7 @@ function OnSetupLayer(a1, a2)
     return
   end
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961, 253801632, 3969848060, 1144161661, 3293713115, 253801632, 1152304044, 305955024, 3007971317)
-    UpdateHeader(3586861540)
+    VRFW.top_header.setup(a1, nil, VRFW.top_header.SAVE_SCREEN_TITLE)
     UpdateTitle()
     OpenOwnLayers()
   elseif a1 == L_ROW or a1 == L_TITLE or a1 == L_CARDTXT then

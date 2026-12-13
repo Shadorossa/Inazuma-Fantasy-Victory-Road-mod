@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps OnOpenLayer, OnChangeFocus and OnEnter at load in every menu)
+-- lua_patch.scope: menus (wraps OnOpenLayer, OnChangeFocus and OnEnter at load in every menu)
 
 -- VRFW › disabled rows (every menu VM; script side Features/ModOptions/Scripts/disabled_rows.lua; docs/framework/disabled-rows.md).
 -- A row a mod declares ([[VRFW.Menu.DisabledRow]]) stays on screen and focusable, is painted with the retail disabled
@@ -28,7 +28,7 @@ if VRFW.disabled_rows == nil then
   end
 
   local function config(key)
-    return table.pack(VRFW.host.command(K.VRFW_CONFIG_GET, "VRFW", CONFIG .. key))
+    return table.pack(VRFW.host.config_optional("VRFW", CONFIG .. key, "string"))
   end
 
   -- A list of node names of the config as their crc32 ids; a missing list is empty.

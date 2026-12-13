@@ -1,5 +1,7 @@
--- Own passive slot: the [[VRFW.GamePassive]] block of each character's own passive ([[VRFW.Character]] of `VRFW.Passive`)
--- puts its game passive in the custom passive slot of every card of that character (Features/Passives/Code/own_passive_slot.toml).
+-- vrfw: order = 620
+-- VRFW's scripts of Characters Passives: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
+-- Own passive slot: each character's own passive ([[VRFW.Character]] of `VRFW.Passive`) puts its `game_passive` in the custom passive slot of every card of that character (Features/Passives/Code/own_passive_slot.toml).
 
 local Passives = VRFW.passives
 
@@ -10,10 +12,10 @@ local OPEN_TABLE = "Passive.OwnSignatureOpen"
 local UNLOCK_ALWAYS = "always"
 local OPEN = 1
 
--- The GamePassive block of an entry's own passive, or nil when its passive has none.
-local function game_passive_block(entry)
+-- An entry's own passive with a game passive, or nil when its passive has none.
+local function slot_passive(entry)
   for _, p in ipairs(entry.passives) do
-    if p.slot then return p.slot end
+    if p.game_passive then return p end
   end
   return nil
 end
@@ -22,8 +24,8 @@ end
 local function own_slots()
   local by_card, declared = {}, 0
   for _, entry in ipairs(Passives.data().characters) do
-    local block = game_passive_block(entry)
-    local passive = block and Passives.id_of(block.v.passive)
+    local own = slot_passive(entry)
+    local passive = own and Passives.id_of(own.game_passive)
     if passive and passive ~= 0 then
       declared = declared + 1
       local cards = Passives.cards_of(entry)
@@ -33,7 +35,7 @@ local function own_slots()
         if before and before.mod ~= entry.mod then
           info(string.format("card %s: the own passive of %s replaces the one of %s", Passives.hex(card), entry.mod, before.mod))
         end
-        by_card[card] = { passive = passive, always = block.v.unlock == UNLOCK_ALWAYS, mod = entry.mod }
+        by_card[card] = { passive = passive, always = own.unlock == UNLOCK_ALWAYS, mod = entry.mod }
       end
     end
   end

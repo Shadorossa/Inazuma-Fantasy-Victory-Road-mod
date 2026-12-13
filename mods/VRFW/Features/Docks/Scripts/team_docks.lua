@@ -1,3 +1,4 @@
+-- vrfw: order = 950
 -- Team docks: the player's docks of each save slot, up to [config.limits] team_docks, with the game's user docks as
 -- their transport (docs/framework/team-docks.md, plan docs/plans/vrfw-team-docks-999.md). The store's rules live in
 -- Rust (VRFW.dock_store); this script reads and writes the game's sets and answers the CMND_VRFW_TEAM_DOCK_* commands.

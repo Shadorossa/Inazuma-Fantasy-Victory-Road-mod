@@ -3,12 +3,13 @@
 -- every bank grid (chara_bank_menu, chara_bank_menu_for_search). The unfiltered bank lists each player once. A press on
 -- a player filters the SAME grid to his set cards (plain bank cards of him, told apart by the stats his page shows on
 -- focus) and a last «+» card (the retail blank card); the title reads «Sets of <name>». Only the «+» card makes a set.
--- His own card comes first: his card to pick while he has no set; once he has one it is an example, tinted orange
--- ([config.bank_set_grid]), with no state mark, focused like any card (his page shows his base build's stats) but never
--- picked (owner 2026-12-02). A bank attached with `base_never_picked` (the team dock's bank; the search bank while a
--- pick asks a set, the miximax partner pick; owner 2026-12-02) makes his own card an example always, even while he has
--- no set. The example wears the base badge (an orange «B» in the
--- card's corner, VRFW.player_badges) and a press on it names him in a notice («This is the base version of <NAME>.»).
+-- His own card comes first and wears «BASE» on a dark band across its middle; the «+» card reads «NEW» (owner
+-- 2026-12-09; layers of Menus/bank_set_labels.toml). His own card is his card to pick while he has no set; once he has
+-- one it is an example, greyed like a refused card (owner 2026-12-09) with no state mark, focused like any card (his
+-- page shows his base build's stats) but never picked (owner 2026-12-02). A bank attached with `base_never_picked` (the
+-- team dock's bank; the search bank while a pick asks a set, the miximax partner pick; owner 2026-12-02) makes his own
+-- card an example always, even while he has no set. A press on the example names him in a notice («This is the base
+-- version of <NAME>.»).
 -- Each set card answers the game's team questions by its own set: the team mark only on a set a team plays, greyed
 -- only when the bank's team already plays that set; the sets' teams are read again whenever the game redraws the list
 -- (a placement, a swap, a removal), never per frame.
@@ -30,8 +31,14 @@ if VRFW.bank_set_grid == nil then
     BACK = crc32("back"),                               -- OnFunction key of Back
     TITLE = crc32("VRFW.PlayerSetScreen"),              -- «Sets of {1}»
     BASE_NOTICE = crc32("VRFW.PlayerSetBaseNotice"),    -- «This is the base version of <NAME>.»
-    BASE_BADGE = "vrfw_bank_base_badge",                -- the example card's corner badge (Features/MenuEngine/Images/vrfw_bank_base_badge)
-    BASE_BADGE_ORDER = 10,                              -- before the mods' player badges: the grid's own card mark
+    BASE_LABEL = crc32("vrfw_bank_set_label"),         -- «BASE» on a dark band, one per card (Menus/bank_set_labels.toml)
+    NEW_LABEL = crc32("vrfw_bank_set_new_label"),       -- «NEW» on the «+» card, one per card
+    LABEL_TEXT = crc32("_text_plate01"),                -- the labels' text node
+    BASE_TEXT = crc32("VRFW.PlayerSetBaseLabel"),       -- «BASE»
+    NEW_TEXT = crc32("VRFW.PlayerSetNewLabel"),         -- «NEW»
+    BAND_SHEET = crc32("#/menu/102_team/team11/team11_05/team11_05.g4tx"),  -- the label plate's atlas
+    BAND_SLOT = crc32("kizuna_base01"),                 -- the label plate's sprite slot
+    BAND = crc32("vrfw_bank_set_band"),                 -- the dark band (Images/vrfw_bank_set_band)
     CHARA_FIELD = 1,                                    -- CHARA_STATUS field: the card's character (his name)
     SE = { DECIDE = crc32("sy0000"), REFUSE = crc32("sy0003"), BACK = crc32("sy0006") },
     PRESS_MODES = { [0] = true, [3] = true },           -- select modes whose list press picks a player (retail n18)
@@ -42,8 +49,7 @@ if VRFW.bank_set_grid == nil then
     rows = {},          -- card instance -> the filtered grid's row it draws (UpdateItem)
     drawing = nil,      -- the entry of the card UpdateCharaCard is drawing now
     asking = nil,       -- the entry whose grey the game asks now (outside a draw: the focused card)
-    tinted = {},        -- card instances drawn with the example tint
-    tint = nil,         -- { colour = { r, g, b }, meshes } of [config.bank_set_grid], false when it is missing
+    labels = nil,       -- { base, new }: the label texts, read at the first filter of this menu VM
     worn = nil,         -- { handle, slot }: the set the focused card wears while the filter is on
     own_build = false,  -- true while this library rebuilds the list
     tab_text = nil,     -- the strip's text as the game wrote it last
@@ -141,19 +147,51 @@ if VRFW.bank_set_grid == nil then
     end
   end
 
-  local function hide_blanks()
-    local count = tonumber(VRFW.host.menu_command(C.GET_CREATE_LAYER_NUM, G.BLANK)) or 0
-    for i = 0, count - 1 do
-      VRFW.host.menu_command(C.SET_LAYER_VISIBLE, G.BLANK, i, false)
+  -- Every instance of the grid's own card layers (the blank card, the labels) hidden.
+  local function hide_overlays()
+    for _, layer in ipairs({ G.BLANK, G.BASE_LABEL, G.NEW_LABEL }) do
+      local count = tonumber(VRFW.host.menu_command(C.GET_CREATE_LAYER_NUM, layer)) or 0
+      for i = 0, count - 1 do
+        VRFW.host.menu_command(C.SET_LAYER_VISIBLE, layer, i, false)
+      end
     end
   end
 
-  -- The filter is off: nothing worn, no blank card, the game's title (the caller rebuilds the list or the game does).
+  -- The filter is off: nothing worn, no blank card, no label, the game's title (the caller rebuilds the list or the game
+  -- does).
   local function forget()
     wear(nil, nil)
     G.on, G.chosen, G.rows, G.drawing = nil, nil, {}, nil
-    hide_blanks()
+    hide_overlays()
     write_title(G.tab_text)
+  end
+
+  -- The label texts in the game's language, read once per menu VM.
+  local function label_texts()
+    if G.labels == nil then
+      G.labels = { base = VRFW.host.text(G.BASE_TEXT), new = VRFW.host.text(G.NEW_TEXT) }
+    end
+    return G.labels
+  end
+
+  -- Label layer `layer` on card instance `instance` showing `text` (nil hides it).
+  local function show_label(layer, instance, text)
+    if text ~= nil then
+      VRFW.host.menu_command(C.SET_MENU_TEXT_STRING, layer, G.LABEL_TEXT, text, instance)
+    end
+    VRFW.host.menu_command(C.SET_LAYER_VISIBLE, layer, instance, text ~= nil)
+  end
+
+  -- The labels of card instance `instance` drawing grid entry `entry` (nil: a card of the full bank, no label): «BASE»
+  -- on its dark band on his own card, «NEW» on the «+» card.
+  local function paint_labels(instance, entry)
+    local texts = entry ~= nil and (entry.base or entry.new) and label_texts() or nil
+    local base = entry ~= nil and entry.base == true
+    if base then
+      VRFW.host.menu_command(C.SET_SPRITE, G.BASE_LABEL, G.BAND_SHEET, G.BAND, G.BAND_SLOT, 0, instance)
+    end
+    show_label(G.BASE_LABEL, instance, base and texts.base or nil)
+    show_label(G.NEW_LABEL, instance, entry ~= nil and entry.new == true and texts.new or nil)
   end
 
   -- Rebuilds the list the way the bank's filter screen does (ApplyCharaBankFilter: the list built again, the grid laid
@@ -311,39 +349,6 @@ if VRFW.bank_set_grid == nil then
   --- own card and «+».
   G.set_in_team = set_in_team
 
-  -- [config.bank_set_grid]: the example card's tint and the meshes it colours; false (logged once) when missing.
-  local function example_tint()
-    if G.tint == nil then
-      local colour = table.pack(VRFW.host.command(C.VRFW_CONFIG_GET, "VRFW", "bank_set_grid.example_tint"))
-      local names = table.pack(VRFW.host.command(C.VRFW_CONFIG_GET, "VRFW", "bank_set_grid.example_meshes"))
-      local meshes = {}
-      for i = 1, names.n do
-        if type(names[i]) == "string" then meshes[#meshes + 1] = VRFW.name_ids[names[i]] end
-      end
-      if colour.n == 3 and type(colour[1]) == "number" and type(colour[2]) == "number" and type(colour[3]) == "number"
-        and #meshes > 0 then
-        G.tint = { colour = { colour[1], colour[2], colour[3] }, meshes = meshes }
-      else
-        log("ERROR options.toml [config.bank_set_grid] example_tint / example_meshes missing: the example card keeps its colours")
-        G.tint = false
-      end
-    end
-    return G.tint or nil
-  end
-
-  -- Card instance `instance` drawn with the example tint (`on`) or with its own colours.
-  local function paint_example(instance, on)
-    local t = example_tint()
-    if t == nil then
-      return
-    end
-    local c = on and t.colour or { 1, 1, 1 }
-    for _, mesh in ipairs(t.meshes) do
-      VRFW.host.menu_command(C.SET_PRIM_COLOR, G.CARD, instance, mesh, c[1], c[2], c[3])
-    end
-    G.tinted[instance] = on or nil
-  end
-
   --- Advanced: Adds (or replaces) rule `id` that refuses cards of the filtered grid: `rule.refused(entry)` answers true
   --- for a card (an entry as `card_at` gives it) that is drawn greyed and whose press is refused (the refused sound, then
   --- `rule.pressed(entry)` when given, e.g. a notice). The rest of his cards stay free. nil `rule` removes it.
@@ -465,7 +470,7 @@ if VRFW.bank_set_grid == nil then
     VRFW.host.on(stem, "OnInit", { id = ID .. ".open", phase = "before", fn = function()
       VRFW.host.command(C.VRFW_BANK_FILTER_OFF)
       G.on, G.chosen, G.worn, G.mode, G.tab_text, G.swallowed = nil, nil, nil, 0, nil, false
-      G.rows, G.drawing, G.asking, G.tinted, G.window_co = {}, nil, nil, {}, nil
+      G.rows, G.drawing, G.asking, G.window_co = {}, nil, nil, nil
     end })
 
     -- A window a press opened (G.window) runs from Step until it closes.
@@ -525,8 +530,8 @@ if VRFW.bank_set_grid == nil then
       return nxt(...)
     end })
 
-    -- Each card instance remembers the row it draws (VRFW.bank_set_grid.card_at). The last card of the filtered grid is
-    -- the «+» card: the retail blank card on an empty card.
+    -- Each card instance remembers the row it draws (VRFW.bank_set_grid.card_at) and wears that row's labels. The last
+    -- card of the filtered grid is the «+» card: the retail blank card on an empty card.
     VRFW.host.on(stem, "UpdateItem", { id = ID .. ".card", phase = "around",
       fn = function(nxt, layer, instance, index, ...)
       local draw = select(3, ...)
@@ -534,7 +539,11 @@ if VRFW.bank_set_grid == nil then
         G.rows[instance] = (G.on ~= nil and draw) and tonumber(index) or nil
       end
       local r = table.pack(nxt(layer, instance, index, ...))
-      if layer ~= G.CARD or type(instance) ~= "number" or G.on == nil or not draw then
+      if layer ~= G.CARD or type(instance) ~= "number" then
+        return table.unpack(r, 1, r.n)
+      end
+      paint_labels(instance, G.card_at(instance))
+      if G.on == nil or not draw then
         return table.unpack(r, 1, r.n)
       end
       local plus = index == #G.on.entries - 1
@@ -547,25 +556,17 @@ if VRFW.bank_set_grid == nil then
       return table.unpack(r, 1, r.n)
     end })
 
-    -- The card being drawn (its row, not its player: every row is the same player); his example card gets the
-    -- example tint, any other card drawn by an instance that wore it gets its own colours back.
+    -- The card being drawn (its row, not its player: every row is the same player).
     VRFW.host.on(stem, "UpdateCharaCard", { id = ID .. ".drawing", phase = "around", fn = function(nxt, layer, instance, ...)
       G.drawing = layer == G.CARD and G.card_at(instance) or nil
-      local entry = G.drawing
       local r = table.pack(nxt(layer, instance, ...))
       G.drawing = nil
-      if layer == G.CARD and type(instance) == "number" then
-        local example = entry ~= nil and entry.example == true
-        if example or G.tinted[instance] then
-          paint_example(instance, example)
-        end
-      end
       return table.unpack(r, 1, r.n)
     end })
 
-    -- A grid card is greyed when a mod's rule refuses it or the bank's team already plays its set (the game asks
-    -- IsCharaInTeam, answered by the row below); his example card is tinted instead, never greyed. The card being
-    -- drawn, else the focused one, answers for the filtered grid.
+    -- A grid card is greyed when it is his example card (owner 2026-12-09), a mod's rule refuses it or the bank's team
+    -- already plays its set (the game asks IsCharaInTeam, answered by the row below). The card being drawn, else the
+    -- focused one, answers for the filtered grid.
     VRFW.host.on(stem, "IsGrayOutBankChara", { id = ID .. ".grey", phase = "around", fn = function(nxt, ...)
       local entry = G.drawing
       if entry == nil and G.on ~= nil then
@@ -575,7 +576,7 @@ if VRFW.bank_set_grid == nil then
         return nxt(...)
       end
       if entry.example then
-        return false
+        return true
       end
       if not entry.new and refusal_of(entry) ~= nil then
         return true
@@ -668,27 +669,11 @@ if VRFW.bank_set_grid == nil then
     end, ID .. ".title", { menu = true })
   end
 
-  -- The example card wears the base badge in its corner (the card being drawn is a row of the filtered grid).
-  local function register_base_badge()
-    VRFW.player_badge_providers = VRFW.player_badge_providers or {}
-    table.insert(VRFW.player_badge_providers, {
-      id = "VRFW.bank_set_grid.base",
-      badge = {
-        order = G.BASE_BADGE_ORDER,
-        sprite = G.BASE_BADGE,
-        has = function()
-          return G.drawing ~= nil and G.drawing.example == true
-        end,
-      },
-    })
-  end
-
   --- Advanced: Puts the set grid on bank menu `stem` (a chara_bank_menu-like screen). `opts.refuse_greyed`: a greyed
   --- card is no press (the search bank's rule); `opts.base_never_picked` (true, or a function asked at each filter):
   --- the player's own card is an example even while he has no set.
   function G.attach(stem, opts)
     G.opts = opts or {}
     attach_hooks(stem)
-    register_base_badge()
   end
 end

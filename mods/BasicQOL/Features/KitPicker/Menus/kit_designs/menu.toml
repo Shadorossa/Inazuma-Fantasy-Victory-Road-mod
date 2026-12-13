@@ -1,0 +1,39 @@
+type = "VRFW.Menu"
+
+# The kit designs screen basicqol_kit_designs_menu (its script beside this file; docs/mods/basicqol.md B3), opened by the
+# kit picker's palette tile over the picker, whose four models stay behind it. Two pages: the saved designs with what can
+# be done with each, and the colours of one design. A list screen (preset VRFW.list_screen): every box and colour is a
+# plate, every text a text line. The pools hold the fullest page, the colours: nine rows of four plates, three sliders
+# of 16 pieces, the colours to choose from, the marks of the four dolls and the panel (170), and their texts (60).
+[[VRFW.MenuScreen]]
+name = "basicqol_kit_designs_menu"
+preset = "VRFW.list_screen"
+script = "basicqol_kit_designs_menu.lua"
+
+[VRFW.MenuScreen.rows]
+pools = [
+    { layer = "basicqol_kit_designs_plate", object = "vrfw_pc_plate", count = 170 },
+    { layer = "basicqol_kit_designs_text", object = "save01_02_list_item", count = 60 },
+]
+# The arrows move, Accept picks, Back / right click go back; LB / RB change the tab, L2 / R2 the doll, X (FUNC4) puts the
+# kit's own colour back, Y (FUNC3) saves the colours, or exchanges home and away in the list of designs.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_right", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_tab", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_tab", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_doll_previous", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_doll_next", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_y", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = "BasicQOL.kit_designs_x", flag = 1 },
+]
+# the plain shapes and the header
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+]

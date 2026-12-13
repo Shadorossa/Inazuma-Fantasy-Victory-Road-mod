@@ -1,4 +1,4 @@
--- BasicQOL skill board header (Features/SkillsMenu/skill_board_header.toml): over the team hub's header, the «change player» guide
+-- BasicQOL skill board header (Features/SkillsMenu/skills_menu.toml): over the team hub's header, the «change player» guide
 -- and the stock counter of the skill board sit inside the compact header bar.
 BasicQOL = BasicQOL or {}
 if BasicQOL.skill_board_header == nil then

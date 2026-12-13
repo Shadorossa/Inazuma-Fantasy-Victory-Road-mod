@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps Step at load)
+-- lua_patch.scope: menus (wraps Step at load)
 
 -- menu_scene (VRFW): MENU PICK.
 if VRFW.menu_pick == nil then

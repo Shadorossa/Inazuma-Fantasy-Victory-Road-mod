@@ -8,8 +8,7 @@ if VRFW.host ~= nil and BasicQOL.team_file == nil then
 
   -- The shown team as a team file target (the game script's own local team set).
   local function shown_team()
-    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[F.screen] or nil
-    return { set = host ~= nil and host.L ~= nil and host.L.n5 or nil }
+    return { set = VRFW.host.local_value(F.screen, "n5") }
   end
 
   --- Writes the shown team to a file (where the player picks it in the save dialog) and tells the player where it went.

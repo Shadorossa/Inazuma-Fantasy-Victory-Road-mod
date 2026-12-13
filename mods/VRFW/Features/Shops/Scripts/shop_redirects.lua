@@ -1,3 +1,4 @@
+-- vrfw: order = 810
 -- Shop redirect.
 
 ShopRedirects = ShopRedirects or {}

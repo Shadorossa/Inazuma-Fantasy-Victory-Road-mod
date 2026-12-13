@@ -23,7 +23,7 @@ do
     -- soccer_vs_cpu_list_menu is gone, then closes this hub when the match param is set (the class select sets it), and
     -- only then does the rpg scene's MenuState leave the VS root and the reserved match load begin. While OpenList runs,
     -- each menu change (an open, a close request, a menu finalized) logs what it waits on; when it returns, one line.
-    local LIST, MATCH_PARAM = 1970579282 --[[soccer_vs_cpu_list_menu]], 570346750
+    local LIST, MATCH_PARAM = 1970579282 --[[soccer_vs_cpu_list_menu]], VRFW.menu_keys.TOP_MENU_MATCH
     local trail = { log = nil, last = nil, running = false }
     local function trail_log(...)
       if trail.log == nil then trail.log = VRFW.logger.new("VRFW.match_load") end

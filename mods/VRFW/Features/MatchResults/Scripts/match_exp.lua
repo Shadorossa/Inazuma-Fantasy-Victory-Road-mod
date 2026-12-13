@@ -1,19 +1,17 @@
+-- vrfw: order = 470
 -- Match EXP, script side (docs/framework/match-exp.md).
 
 MatchExp = MatchExp or {}
 -- The finished match's result (signal VRFW.match_result) is scripts\match_result.lua's, on the same hook.
 
-local D = VRFW.declarations
 local Memory = VRFW.memory
-local Curve = VRFW.curve
-local Difficulty = VRFW.match.difficulty
+local Exp = VRFW.match.exp
 local ExpTable = VRFW.experience
 
 local function info(text) VRFW.log("match_exp: " .. text) end
 local function warn(text) VRFW.warn("match_exp: " .. text) end
 
 local HOOK = "MatchExp.Result"
-local EXP_MAX_TO_CAP = 0x7FFFFFFF
 
 -- result block (MatchExpResultBlock): the players' EXP entries (+0 match handle), the total EXP and its cap, the result flags
 local ENTRIES, ENTRY_SIZE = VRFW.game.field("Match.ResultExpEntries"), VRFW.game.field("MatchResultExpEntry")
@@ -36,10 +34,8 @@ local RECORD_EXP = 8
 -- board difficulties (VRFW.achievement_sources, shared with the achievements)
 local Board = VRFW.achievement_sources
 
-local RULES = nil         -- the declarations in load order, compiled
 local GAME_NAME = nil     -- game id -> name
 local PIECE_SLOT = nil    -- pieceId -> statusFlagIndex
-local RANKS = nil         -- the match ranks, best first
 local LIVE = false
 local LAST = nil
 
@@ -55,59 +51,6 @@ local hex = Id.hex_text
 local rd = Memory.read
 
 local global = VRFW.game.global
-
--- a name glob (`*` any run, `?` one character) as an anchored Lua pattern
-local function glob_pattern(g)
-  local out = g:gsub("[%^%$%(%)%%%.%[%]%+%-]", "%%%0"):gsub("%*", ".*"):gsub("%?", ".")
-  return "^" .. out .. "$"
-end
-
-local function points(xs, ys)
-  local out = {}
-  for i = 1, math.min(#xs, #ys) do out[#out + 1] = { xs[i], ys[i] } end
-  table.sort(out, function(a, b) return a[1] < b[1] end)
-  return out
-end
-
-local function load_rules()
-  if RULES ~= nil then return RULES end
-  RULES = {}
-  local schema, why = D.schema("VRFW.Match.Exp")
-  if not schema then
-    warn(why .. ": the game's match EXP")
-    return RULES
-  end
-  local decls, skipped = D.load(schema, warn)
-  for _, d in ipairs(decls) do
-    local v = d.v
-    if #(v.gap or {}) ~= #(v.gap_rates or {}) then
-      warn(string.format("%s: gap has %d value(s), gap_rates %d: left out", d.where, #(v.gap or {}), #(v.gap_rates or {})))
-    elseif #(v.rank_ids or {}) ~= #(v.rank_rates or {}) then
-      warn(string.format("%s: rank_ids has %d value(s), rank_rates %d: left out", d.where, #(v.rank_ids or {}), #(v.rank_rates or {})))
-    else
-      local r = { key = d.key, games = {}, globs = v.games, difficulties = {}, any_difficulty = #(v.difficulties or {}) == 0 and #(v.difficulty_levels or {}) == 0, level_rows = {},
-        until_pieces = v.until_cleared_pieces or {}, until_difficulty = v.until_cleared_difficulty or 2,
-        levels = v.levels, gap = points(v.gap or {}, v.gap_rates or {}), ranks = {}, no_rank_rate = v.no_rank_rate,
-        min_levels = v.min_levels, max_levels = v.max_levels, cap_at_rival = v.cap_at_rival, retail_share = v.retail_share,
-        to_level_cap = v.to_level_cap == true, win_only = v.win_only == true }
-      for _, g in ipairs(v.games) do r.games[#r.games + 1] = glob_pattern(g) end
-      for _, x in ipairs(v.difficulties or {}) do r.difficulties[x] = true end
-      for _, x in ipairs(v.difficulty_levels or {}) do r.level_rows[x] = true end
-      for i, id in ipairs(v.rank_ids or {}) do r.ranks[id] = v.rank_rates[i] end
-      RULES[#RULES + 1] = r
-      info(string.format("rule %s: games %s, difficulties %s, %s, %d gap point(s), %d rank rate(s)%s%s",
-        d.key, table.concat(v.games, " "), r.any_difficulty and "any" or (table.concat(v.difficulties or {}, "/") .. (#(v.difficulty_levels or {}) > 0
-          and " Lv " .. table.concat(v.difficulty_levels, "/") or "")),
-        r.to_level_cap and "up to the level cap" or string.format("%d level(s) at rate 1", v.levels),
-        #r.gap, #(v.rank_ids or {}), #r.until_pieces > 0 and string.format(", until %d piece(s) cleared at difficulty %d", #r.until_pieces, r.until_difficulty) or "",
-        r.win_only and ", wins only" or ""))
-    end
-  end
-  if #RULES == 0 then
-    info(string.format("off: no rule (%d declaration(s) left out by `when`): the game's match EXP", skipped or 0))
-  end
-  return RULES
-end
 
 -- level -> needExp and rarity -> rate (the served chara_exp_table_config: the mods' levels included)
 local function exp_tables()
@@ -162,64 +105,6 @@ local function piece_cleared(piece, difficulty)
   return math.floor(b / 2 ^ bit) % 2 == 1
 end
 
--- the declared match ranks (every active mod's defaults\match_rank.toml, merged by Id), best first
-local function ranks()
-  if RANKS ~= nil then return RANKS end
-  RANKS = {}
-  local by = {}
-  for _, f in ipairs(VRFW.declarations.defaults(VRFW.match.rank.DEFAULTS)) do
-    local mr = f.data.MatchRank
-    if type(mr) == "table" then
-      for id, t in pairs(mr) do
-        if type(t) == "table" then
-          by[id] = by[id] or { id = id }
-          for k, x in pairs(t) do by[id][k] = x end
-        end
-      end
-    end
-  end
-  for _, r in pairs(by) do RANKS[#RANKS + 1] = r end
-  table.sort(RANKS, function(a, b) return (tonumber(a.Order) or 0) > (tonumber(b.Order) or 0) end)
-  return RANKS
-end
-
--- the rank Id of the match (the best rank whose conditions hold), nil = none
-local function rank_of(won, f, a)
-  for _, r in ipairs(ranks()) do
-    local ok = true
-    if r.Won ~= false and not won then ok = false end
-    if ok and r.GoalsFor and f < r.GoalsFor then ok = false end
-    if ok and r.MaxConceded and a > r.MaxConceded then ok = false end
-    if ok and r.GoalDiff and f - a < r.GoalDiff then ok = false end
-    if ok then return r.id end
-  end
-  return nil
-end
-
--- the first rule for this game / difficulty whose piece condition holds
-local function rule_for(name, difficulty)
-  for _, r in ipairs(load_rules()) do
-    local hit = false
-    for _, p in ipairs(r.games) do
-      if name:match(p) then hit = true break end
-    end
-    if hit and (r.any_difficulty or r.difficulties[difficulty] or r.level_rows[Difficulty.level_of(difficulty) or -1]) then
-      local done = false
-      for _, piece in ipairs(r.until_pieces) do
-        local c = piece_cleared(piece, r.until_difficulty)
-        if c == nil then
-          warn(string.format("rule %s: the clear of piece %s is not readable: counted as not cleared", r.key, hex(piece)))
-        elseif c then
-          done = true
-          break
-        end
-      end
-      if not done then return r end
-    end
-  end
-  return nil
-end
-
 -- the members of a match team: { { match = handle, saved = handle }, … }
 local function members(party, team)
   local teams = rd("u64", party + TEAMS)
@@ -246,43 +131,12 @@ local function team_level(list)
   return math.ceil(sum / n)
 end
 
--- the level cap in effect: game_state level.max (the framework's [VRFW.Level] or the game's), else the table's last row
-local function level_cap(need)
-  local ok, v = pcall(VRFW.state.get, "level.max")
-  if ok and tonumber(v) and tonumber(v) > 0 then return int(v) end
-  local top = 0
-  for lv in pairs(need) do
-    if lv > top then top = lv end
-  end
-  return top
-end
-
-local function exp_to_rise(need, rate, level, now_exp, levels, stop_level)
-  local total, lv, have, left = 0, level, now_exp, levels
-  while left > 1e-9 do
-    if stop_level and lv >= stop_level then break end
-    local n = need[lv]
-    if not n or n <= 0 then break end
-    n = n * rate
-    local room = math.max(0, n - have)
-    local want = left * n
-    if want <= room then
-      total = total + want
-      break
-    end
-    total = total + room
-    left = left - room / n
-    lv, have = lv + 1, 0
-  end
-  return math.floor(total + 0.5)
-end
-
 local function rewrite()
   local minfo, block, party = global("MatchExpInfo"), global("MatchExpResultBlock"), global("MatchExpParty")
   if not minfo or not block or not party then return end
   local game, difficulty = u32(rd("u32", minfo + INFO_GAME)), int(rd("u8", minfo + INFO_DIFFICULTY) or -1)
   local name = game_name(game) or hex(game)
-  local rule = rule_for(name, difficulty)
+  local rule = Exp.rule_for(name, difficulty, piece_cleared)
   if not rule then
     info(string.format("match %s (difficulty %d): no rule, the game's EXP", name, difficulty))
     return
@@ -311,8 +165,8 @@ local function rewrite()
     info(string.format("match %s (difficulty %d), rule %s: not won %d-%d, the game's EXP (wins only)", name, difficulty, rule.key, f, a))
     return
   end
-  local rank = rank_of(won, f, a)
-  local rank_rate = (rank and rule.ranks[rank]) or rule.no_rank_rate
+  local rank = Exp.rank_of(won, f, a)
+  local rank_rate = Exp.rank_rate(rule, rank)
   local rival = team_level(members(party, 1 - user))
   if not rival then
     warn(string.format("match %s: the rival team's level is not readable: the game's EXP", name))
@@ -334,32 +188,18 @@ local function rewrite()
     end
   end
   local written, lines, total, old_total = {}, {}, 0, 0
-  local cap = rule.to_level_cap and level_cap(need) or nil
+  local cap = rule.to_level_cap and Exp.level_cap(need) or nil
   for _, p in ipairs(list) do
     local ok, rec = pcall(VRFW.character.record, p.m.saved)
     local exp = p.e.exp
     old_total = old_total + p.e.exp
     if ok and type(rec) == "table" and tonumber(rec.level) and rec.addr then
-      local lv = int(rec.level)
-      local now = u32(rd("u32", rec.addr + RECORD_EXP) or 0)
-      local gap = lv - rival
-      if cap then
-        -- every row from his level up to the cap's own row (the game drops what passes the cap)
-        local rate = (rates and rates[int(rec.rarity or -1)]) or 1
-        exp = lv >= cap and 0 or math.min(EXP_MAX_TO_CAP, int(exp_to_rise(need, rate, lv, now, cap + 1, cap + 1)))
-        lines[#lines + 1] = string.format("%s Lv %d (+%d EXP): up to the level cap Lv %d -> %d EXP (game %d)", hex(p.m.saved), lv,
-          now, cap, exp, p.e.exp)
-      else
-        local levels = rule.levels * Curve.value_at(rule.gap, gap, 1) * rank_rate
-        levels = math.max(rule.min_levels, math.min(rule.max_levels, levels))
-        local share = 1
-        if rule.retail_share then share = top > 0 and p.e.exp / top or 0 end
-        local stop = (rule.cap_at_rival and lv < rival) and rival or nil
-        local rate = (rates and rates[int(rec.rarity or -1)]) or 1
-        exp = math.min(EXP_MAX, int(exp_to_rise(need, rate, lv, now, levels * share, stop)))
-        lines[#lines + 1] = string.format("%s Lv %d (+%d EXP, gap %+d): %.2f level(s)%s -> %d EXP (game %d)", hex(p.m.saved), lv,
-          now, gap, levels * share, stop and string.format(" up to Lv %d", stop) or "", exp, p.e.exp)
-      end
+      local line
+      exp, line = Exp.player_exp(rule, need, { level = int(rec.level), exp = u32(rd("u32", rec.addr + RECORD_EXP) or 0),
+        rate = (rates and rates[int(rec.rarity or -1)]) or 1, game_exp = p.e.exp, top = top, rival = rival,
+        rank_rate = rank_rate, cap = cap }, EXP_MAX)
+      exp = int(exp)
+      lines[#lines + 1] = hex(p.m.saved) .. " " .. line
     else
       lines[#lines + 1] = string.format("%s: record not readable, the game's %d EXP", hex(p.m.saved), exp)
     end
@@ -370,7 +210,7 @@ local function rewrite()
     written[p.e.at] = exp
     total = total + exp
   end
-  VRFW.memory.write("u32", block + TOTAL_EXP, math.min(cap and EXP_MAX_TO_CAP or EXP_MAX, total))
+  VRFW.memory.write("u32", block + TOTAL_EXP, math.min(cap and Exp.EXP_MAX_TO_CAP or EXP_MAX, total))
   LAST = { block = block, game = game, written = written }
   info(string.format("match %s (difficulty %d), rule %s: rival Lv %d, %s %d-%d, rank %s (rate %.2f): %d player(s), EXP %d -> %d",
     name, difficulty, rule.key, rival, won and "won" or "not won", f, a, rank or "none", rank_rate, #list, old_total, total))
@@ -396,7 +236,7 @@ local function start()
   if not LIVE then
     warn(string.format("detour %s not installed (%s): the game's match EXP", HOOK, tostring(ok and e or done)))
   else
-    info(string.format("on: %d rule(s), the result builder hooked for the match results", #load_rules()))
+    info(string.format("on: %d rule(s), the result builder hooked for the match results", #Exp.rules()))
   end
 end
 

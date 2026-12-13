@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Framework.Flow"
 version = 1
-label = "Flow toggles"
-label_es = "Interruptores de flujo"
-doc = "A screen or flow toggle of the game: which way one of its fixed decisions goes."
-doc_es = "Un interruptor de pantalla o flujo del juego: hacia dónde va una de sus decisiones fijas."
+label = {
+  en = "Flow toggles",
+  es = "Interruptores de flujo",
+}
+doc = {
+  en = "A screen or flow toggle of the game: which way one of its fixed decisions goes.",
+  es = "Un interruptor de pantalla o flujo del juego: hacia dónde va una de sus decisiones fijas.",
+}
 
 [add.entry.Flow]
 # Toggles and values are defined by scripts\flow.lua; with several mods the later one in load order wins.
@@ -21,4 +24,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "the toggle: prematch_editor, match_exit"
-v1_key = "name"

@@ -1,3 +1,6 @@
+-- vrfw: order = 760
+-- VRFW's scripts of Interface Saves: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 -- A mode slot (a reserved save slot with a root menu) never runs the retail first run (Features/Saves/root_menu_slots.toml).
 VRFW.root_menu_slots = VRFW.root_menu_slots or {}
 local RootMenuSlots = VRFW.root_menu_slots

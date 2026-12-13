@@ -2,13 +2,16 @@ type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Story.Sequence type, schema 1 (docs/framework/story-sequence.md): a story played as a
 # plain list of steps (talks, matches, rewards) in file order; its progress is the next step per save slot. Read by
 # mods/VRFW/Features/Story/Scripts/story_sequence.lua; played by the menu part VRFW.story_sequence (Features/Story/Patches/all/088_story_sequence.lua).
-schema = 1
 
 [[add]]
-label = "Story sequence"
-label_es = "Secuencia de historia"
-doc = "A story told as an ordered list of steps: talks ([[VRFW.Talk]]), matches (tiles of a [[VRFW.Chain]] board) and rewards (its chest tiles). The player resumes at the next step of each save slot."
-doc_es = "Una historia contada como una lista ordenada de pasos: diálogos ([[VRFW.Talk]]), partidos (casillas de un tablero [[VRFW.Chain]]) y recompensas (sus cofres). Cada ranura de guardado retoma en su siguiente paso."
+label = {
+  en = "Story sequence",
+  es = "Secuencia de historia",
+}
+doc = {
+  en = "A story told as an ordered list of steps: talks ([[VRFW.Talk]]), matches (tiles of a [[VRFW.Chain]] board) and rewards (its chest tiles). The player resumes at the next step of each save slot.",
+  es = "Una historia contada como una lista ordenada de pasos: diálogos ([[VRFW.Talk]]), partidos (casillas de un tablero [[VRFW.Chain]]) y recompensas (sus cofres). Cada ranura de guardado retoma en su siguiente paso.",
+}
 id = "VRFW.Story.Sequence"
 version = 1
 

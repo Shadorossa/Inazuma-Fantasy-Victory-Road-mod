@@ -1,0 +1,37 @@
+type = "VRFW.Character"
+
+# FW/DF · fire
+[[edit]]
+id = "VR.Character.Hunter_Foster@Ares_2"
+tags = ["captain", "striker"]
+
+[edit.base]
+birthday = { month = 9, day = 16 }
+
+[edit.model]
+colours = { hair = "#B8493E", face = "#FEDAB8", iris = "#49AB92", skin = "#FDDAB8" }
+
+[edit.param]
+stats = { kick = 320, control = 255, technique = 262, pressure = 205, physical = 171, intelligence = 231, agility = 174, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Meteor_Blade" = { level = 13, grade = 1 },
+  "VR.Technique.Southern_Cross" = 20,
+  "VR.Technique.Supernova" = 38,
+  "VR.Technique.Sigma_Zone" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Breathing Down Their Neck",
+  es = "Aliento en la nuca",
+  fr = "Souffle dans la nuque",
+  de = "Im Nacken",
+  it = "Fiato sul collo",
+  pt = "Bafo na nuca",
+  ja = "背後に迫る息",
+  zh_hans = "紧追不舍",
+  zh_hant = "緊追不捨",
+}
+effects = { pressure = "+2%", to = "team" }

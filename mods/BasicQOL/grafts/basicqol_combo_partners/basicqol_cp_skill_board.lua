@@ -19,7 +19,7 @@ do
     HELP_LINE = @crc:mainmenu90_05_content_guide_line01@,
     HELP_TEXT = @crc:_text_guide01@,
     -- The picker draws over the move panel (657, 658) and the partner row.
-    PRIO = {BG = 700, LIST = 701, ITEM = 702},
+    PRIO = {BG = 700, BACK = 701, LIST = 702, ITEM = 703},
     FACES = {
       LAYER = @crc:basicqol_cp_face@,
       -- Where the row goes under the tag and the object's frame (partner_row_layout.toml).

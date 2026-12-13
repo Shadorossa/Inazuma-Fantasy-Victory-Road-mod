@@ -1,3 +1,4 @@
+-- vrfw: order = 580
 -- Starting move grades: a saved player's move is never below the grade his card declares (`VRFW.MoveGrades`, docs/internal/types/character.md).
 
 local Memory = VRFW.memory
@@ -11,7 +12,6 @@ local REC_WORDS = math.floor((REC_LIST + LIST_SLOTS * LIST_ENTRY) / 4)
 local SAVED_KINDS = { [0] = true, [7] = true }
 local LOG_MAX = 24
 
-local grades_by_card = {}
 local sweep_pending = false
 -- the sweep over the saved players under way: { columns, next, players, moves }
 local sweep_walk = nil
@@ -20,21 +20,7 @@ local sweep_walk = nil
 local BUDGET_KEPT_SHARE = VRFW.card_moves.book.BUDGET_KEPT_SHARE
 local logged = 0
 
--- move id -> the card's declared grade (the framework's answer, cached per card until the mods' data changes)
-local function grades_of(card)
-  local c = grades_by_card[card]
-  if c then return c end
-  c = {}
-  local ok, list = pcall(VRFW.traits.move_grades, card)
-  if ok and type(list) == "table" then
-    for _, e in ipairs(list) do
-      local m, g = u32(e[1]), tonumber(e[2]) or 0
-      if m ~= 0 and g > 0 and c[m] == nil then c[m] = g end
-    end
-  end
-  grades_by_card[card] = c
-  return c
-end
+local grades_of = VRFW.move_grades.starting
 
 local function is_saved(hdl)
   return hdl ~= 0 and SAVED_KINDS[math.floor(hdl / 4096) % 16] == true
@@ -93,24 +79,23 @@ local function sweep()
   end
 end
 
--- the mod whose VRFW.Hissatsu.StartingGrades declaration turns the starting grades off, nil when none does
-local function switched_off_by()
-  local schema = VRFW.declarations.schema("VRFW.Hissatsu.StartingGrades")
-  if not schema then return nil end
-  for _, d in ipairs(VRFW.declarations.load(schema, info)) do
-    if d.v.apply == false then return tostring(d.key) end
+-- The mod that keeps the grades itself (VRFW.move_grades.take_over, called while the mods load, in any order with
+-- this script): the first handler call reads it once, and with an owner every handler does nothing.
+local owned = nil
+local function taken_over()
+  if owned == nil then
+    local owner = VRFW.move_grades.owner()
+    owned = owner ~= nil
+    if owned then info("starting move grades kept by " .. tostring(owner) .. " (VRFW.move_grades.take_over): the framework raises none") end
   end
-  return nil
+  return owned
 end
-
-local off_by = switched_off_by()
 
 -- The game rebuilds every saved player's move list at a slot load (VRFW hands those to chara:moves_rebuilt in one call): the handlers
 -- exist only when some card declares move grades (nil = the character build is not handed over yet: keep them).
-if off_by then
-  info("starting move grades off (VRFW.Hissatsu.StartingGrades of " .. off_by .. "): no move list handler")
-elseif VRFW.traits.declares_move_grades() ~= false then
+if VRFW.traits.declares_move_grades() ~= false then
   VRFW.on("chara:moves:post", function(ev)
+    if taken_over() then return end
     local obj = ev.args and ev.args[1] or 0
     if Memory.is_pointer(obj) then raise_record(Memory.read("ptr", obj + 8)) end
     if sweep_pending then sweep() end
@@ -118,6 +103,7 @@ elseif VRFW.traits.declares_move_grades() ~= false then
   -- the lists a save apply rebuilt (the title's load, the carry), in one call: as many as the CPU budget allows, the
   -- sweep takes the rest
   local function raise_objects(ev, what)
+    if taken_over() then return end
     local objects = ev.objects or {}
     local kept = VRFW.budget_left() * BUDGET_KEPT_SHARE
     for i, obj in ipairs(objects) do
@@ -138,9 +124,8 @@ elseif VRFW.traits.declares_move_grades() ~= false then
   VRFW.on("menu:open:post", function()
     if sweep_pending then sweep() end
   end)
-  VRFW.on("save:slot_load", function() sweep_pending, sweep_walk = true, nil end)
+  VRFW.on("save:slot_load", function() sweep_pending, sweep_walk = not taken_over(), nil end)
   VRFW.on("game:reset", function()
-    grades_by_card = {}
     sweep_pending, sweep_walk = false, nil
   end)
 else

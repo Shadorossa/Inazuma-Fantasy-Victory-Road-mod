@@ -1,0 +1,52 @@
+type = "VRFW.Menu"
+# The main menu button «Créditos» (docs/framework/title-row.md, docs/framework/credits-screen.md): it opens VRFW's
+# credits screen over the title, one card per person the active mods declare (Content/Credits/<id>.toml here); Back
+# closes it and the title takes input back on this button. Its own plate and icon (owner 2026-12-11: the cinema
+# seats and the person with a star): Content/Credits/Images/inazuma_fantasy_credits_tile.
+
+[[add]]
+host = "title_menu_2.upper"
+id = "credits"
+text = "inazuma_fantasy_credits_button"
+icon = "title00_07:inazuma_fantasy_credits_icon_btn"
+order = 780                          # after Logros (750), before the game's Guardar button (800)
+action = { open_menu = "vrfw_credits_menu" }
+
+[add.title]
+plate = ["inazuma_fantasy_credits_btn_base_on", "inazuma_fantasy_credits_btn_base_off"]
+flavor = "inazuma_fantasy_credits_button_flavor"
+players = 1
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+
+[[add.embed.add]]
+id = "inazuma_fantasy_credits_button"
+kind = "text"
+text = {
+  en = "Credits",
+  es = "Créditos",
+  fr = "Crédits",
+  de = "Mitwirkende",
+  it = "Riconoscimenti",
+  pt = "Créditos",
+  ja = "クレジット",
+  zh_hans = "制作人员",
+  zh_hant = "製作人員",
+}
+
+[[add.embed.add]]
+id = "inazuma_fantasy_credits_button_flavor"
+kind = "text"
+text = {
+  en = "The people who made these mods.",
+  es = "Las personas que han hecho estos mods.",
+  fr = "Les personnes qui ont créé ces mods.",
+  de = "Die Menschen, die diese Mods gemacht haben.",
+  it = "Le persone che hanno creato queste mod.",
+  pt = "As pessoas que fizeram estes mods.",
+  ja = "これらのMODを作った人たち。",
+  zh_hans = "制作这些模组的人们。",
+  zh_hant = "製作這些模組的人們。",
+}

@@ -1,0 +1,16 @@
+type = "VRFW.Hissatsu"
+# Hawk Shot: shot flight, diving from 3 m at the kick to 1 m at the goal (the cut-in ball dives from the hawk's height
+# over cut c0500; lowered to a shot's height).
+
+[[edit]]
+id = "VR.Technique.Hawk_Shot"
+trajectory = { points = [[0.0, 3.0]], goal_points = [[0.0, 1.0]], start = { height = 3.0 } }
+
+# Hawk Shot: in-flight shot aura (the cut-in's white glowing orb round the ball and its yellow streaks); its object
+# ev6010hs00 is built from the recipe ShotFxes/hawk_shot.toml and served by the game files beside it. Centred on the
+# ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+[edit.shot_aura]
+id = "hawk_shot"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "ev6010hs00"
+ball_offset = [0.0, -0.14, 0.0]

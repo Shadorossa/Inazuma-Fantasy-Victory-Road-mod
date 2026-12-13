@@ -27,6 +27,7 @@ if VRFW.player_pages == nil then
     list = nil,                 -- resolved order (declarations), nil = resolve at the next use
     by_index = nil,
     wrapped = {},
+    chained = {},                -- retail page change function name -> true once its chain is set in this menu
     card_answers = {},           -- "<page name>:<card>" -> the page's for_card answer, until the plate shows a card again
     contents = {},               -- page name -> {owner -> fn(card)}: mods that draw their own content on the page
   }
@@ -398,10 +399,33 @@ if VRFW.player_pages == nil then
     P.dots_owner = owner
   end
 
-  --- Advanced: Marks the page_change of every declaration as chained by the plate of the mod `owner`, so a page does not wrap the page change itself.
-  function P.set_page_change_owner(owner)
-    --- Advanced: Owner id that handles page changes.
-    P.page_change_owner = owner
+  -- The retail plate page changes a declaration's `page_change` runs around.
+  local PAGE_CHANGES = { "ChangePersonalPlatePageByCharaHdl", "ChangePersonalPlatePageByCharaParamId" }
+
+  --- Advanced: Chains the `page_change(fname, orig, a1, a2, ...)` of every declared page (resolve order, the last one
+  --- outermost) around the retail plate page changes of this menu, once per menu: the first call sets it (a mod's plate
+  --- or page graft, which runs before the framework's plate patches; else the patches' attach). It is a host wrap of
+  --- the caller's screen (`level`: whose screen, 1 = the caller's, as VRFW.host.wrap), so a wrap of the same functions
+  --- set after it (VictoryRoadDeluxe's plate: G.filled, the page type it maps) runs outside it, before the hooks.
+  function P.chain_page_changes(level)
+    for _, fname in ipairs(PAGE_CHANGES) do
+      if not P.chained[fname] and VRFW.host.wrap(fname, function(orig)
+        return function(a1, a2, ...)
+          local call = orig
+          for _, d in ipairs(P.resolve()) do
+            if type(d.page_change) == "function" then
+              local under, change = call, d.page_change
+              call = function(b1, b2, ...)
+                return change(fname, under, b1, b2, ...)
+              end
+            end
+          end
+          return call(a1, a2, ...)
+        end
+      end, { id = "VRFW.player_pages.page_change." .. fname, level = (level or 1) + 1 }) then
+        P.chained[fname] = true
+      end
+    end
   end
 
   --- Advanced: A mod whose plate draws the status base's page titles itself calls it with its `fn(ptype)`; nil gives the plate back to the retail titles.
@@ -487,6 +511,7 @@ if VRFW.player_pages == nil then
 
   --- Internal: Wraps the retail plate page functions so the added pages work.
   function P.attach()
+    P.chain_page_changes(2)
     Wrap("GetPersonalPlatePageType", function(orig)
       return function(a1, ...)
         local t = type(a1) == "number" and a1 > 3 and P.type(a1) or nil

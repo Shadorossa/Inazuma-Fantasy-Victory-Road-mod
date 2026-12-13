@@ -1,0 +1,14 @@
+type = "VRFW.Game.Code"
+
+# Menu naming settings (MENU_DEF.NameSettingBegin / AddName / NameSettingEnd): a second naming of the same layer
+# instance must start its name list at slot 0 (docs/framework/help-screen.md §4).
+
+# CMenuNamingSetting init (object, allocator, names, values), post hook: resets the append slot (+0x48) and the value
+# base (+0x4E) the game leaves at the previous naming's end.
+[[VRFW.Hook]]
+name = "MenuNaming.Init"
+game = "Menu.NamingInit"
+kind = "function"
+arguments = ["ptr", "u8", "u16", "u16"]
+returns = "u64"
+apply = "script"

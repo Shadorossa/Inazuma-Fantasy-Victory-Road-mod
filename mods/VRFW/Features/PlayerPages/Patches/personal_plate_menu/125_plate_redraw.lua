@@ -1,5 +1,6 @@
 -- The plate redraws its card as a new player when the build he wears changes under it: a screen that wears a set on him
--- (VRFW.team_loadout.set_wear) sends VRFW.team_loadout.WORN_EVENT with his handle. Every set card of a bank is the same
+-- (VRFW.team_loadout.set_wear) sends VRFW.team_loadout_setup.WORN_EVENT with his handle (the setup holds the name, so
+-- the plate does not load the team loadout library). Every set card of a bank is the same
 -- handle, so the hand-over of that handle drew nothing new (owner 2026-12-09: the moves and the outfit of the last set
 -- seen). The redraw is the plate's own player path with its redraw flag (retail UpdateCharaStHdlPersonalPlate(handle,
 -- page, page type, true)); a part that keeps per-player state reads VRFW.plate_redraw.handle while it runs and counts
@@ -53,6 +54,6 @@ if VRFW.plate_redraw == nil and VRFW.host.stem() ~= nil then
   end
 
   VRFW.host.on(STEM, "OnInit", { id = "VRFW.plate_redraw.listen", phase = "after", create = true, fn = function()
-    VRFW.menu_event.on(VRFW.team_loadout.WORN_EVENT, VRFW.crc32(STEM), "VRFW.plate_redraw@" .. STEM, redraw)
+    VRFW.menu_event.on(VRFW.team_loadout_setup.WORN_EVENT, VRFW.crc32(STEM), "VRFW.plate_redraw@" .. STEM, redraw)
   end })
 end

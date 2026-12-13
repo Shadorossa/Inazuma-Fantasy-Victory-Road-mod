@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the game wait functions at load)
+-- lua_patch.scope: wraps WaitForSeconds RunCoroutineWaitMinDisplayTime
 
 -- Advanced: the menu side of PC pacing (Features/Transitions/Scripts/pc_pacing.lua, docs/framework/pc-pacing.md).
 -- Where a menu script defines them, the retail globals WaitForSeconds(seconds, ...) (result, reward and game-over

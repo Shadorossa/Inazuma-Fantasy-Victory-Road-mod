@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Dean_Rush"
+tags = ["rebel", "striker"]
+
+[edit.model]
+colours = { hair = "#414D5D", face = "#E4A77B", iris = "#000000", skin = "#E4A77B" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 196, control = 250, technique = 239, pressure = 185, physical = 177, intelligence = 213, agility = 193, freedom = 141 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Runaway_Train" = 13,
+  "VR.Technique.Plasma_Cut" = 20,
+  "VR.Technique.Scorching_Tackle" = 30,
+  "VR.Technique.The_Ikaros" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Scorching Tackle",
+  es = "Placaje abrasador",
+  fr = "Placage brûlant",
+  de = "Sengendes Tackling",
+  it = "Placcaggio ustionante",
+  pt = "Placagem abrasadora",
+  ja = "灼熱のタックル",
+  zh_hans = "灼热擒抱",
+  zh_hant = "灼熱擒抱",
+}
+effects = { shot_power = "+6%", on = "VR.Event.Foul_Suffered", stack = { max = 1, seconds = 20 } }

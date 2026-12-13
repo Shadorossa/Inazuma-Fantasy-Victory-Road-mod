@@ -1,3 +1,4 @@
+-- vrfw: order = 1025
 -- Character effect triggers as data for menus: the effects an `eff_chr_trigger` trigger plays on a character and the
 -- bone each hangs on (its row's position kind, `cmd_effect_config` CMD_EFF_POS_KIND_DEF), as the served tables give
 -- them (a mod's [[VRFW.EffectCharacterTrigger]] rows included). Answered through CMND_VRFW_CHARA_TRIGGER_EFFECTS; a menu

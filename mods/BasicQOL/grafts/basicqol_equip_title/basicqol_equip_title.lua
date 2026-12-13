@@ -63,7 +63,7 @@ do
   -- the text box's left edge that centres the title on the plate (options.toml [config.equip_title])
   function T.centre_x()
     if T.text_x == nil then
-      T.text_x = VRFW.host.command(@crc:CMND_VRFW_CONFIG_GET@, T.MOD, "equip_title.text_x")
+      T.text_x = VRFW.host.config(T.MOD, "equip_title.text_x", "number")
     end
     return T.text_x
   end

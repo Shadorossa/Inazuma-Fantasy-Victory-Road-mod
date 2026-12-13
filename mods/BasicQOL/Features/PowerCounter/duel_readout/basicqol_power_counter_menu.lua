@@ -19,11 +19,13 @@ local ANIME_FORWARD = 0
 local ANIME_REVERSE = 2
 local BRECHA_BLOCK = "_pos_telop02"
 local PRIM_TOTAL = "num_br_total_at01"
--- every other number of the plates' objects (brecha / save percentages, the second total)
+-- every other number of the plates' objects (brecha / save percentages, the second total); named ones: 1883395192
+-- num_br_tech_at01, 676188912 num_br_bond_at01, 2392932880 num_br_kp01 (numbers here: a screen script reads no
+-- framework function at chunk load)
 local PRIMS_HIDDEN = { 1219286211, 3517285753, 2795681263, 952508492, 1338052826, 3603448160, 1536362464,
   1502288020, 1883395192, 676188912, 2571853099, 2392932880, 3862398564 }
 
--- commands the retail plates use, without a known name
+-- commands the retail plates use (734148104 = CMND_SET_LAYER_SUSPEND_ENABLE; the other two have no known name)
 local CMD_SUSPEND = 734148104
 local CMD_BUST_LOOK = 156084207
 local CMD_BUST_SWAP = 3747175963
@@ -31,13 +33,12 @@ local CMD_BUST_SWAP = 3747175963
 -- The framework command names are read in Names() from OnInit: VRFW exists only once the patch files ran, after this
 -- chunk loaded (docs/framework/recipes.md, menu screen scripts).
 local CMD_NODE_VISIBLE, CMD_PRIM_VISIBLE, CMD_PRIM_VALUE, CMD_NODE_POSITION
-local CMD_FRAME_SECONDS, CMD_BUST_SET_KEY, CMD_BUST_COMPLETE
+local CMD_BUST_SET_KEY, CMD_BUST_COMPLETE
 local function Names()
   CMD_NODE_VISIBLE = VRFW.commands.NODE_VISIBLE
   CMD_PRIM_VISIBLE = VRFW.commands.PRIM_VISIBLE
   CMD_PRIM_VALUE = VRFW.commands.PRIM_VALUE
   CMD_NODE_POSITION = VRFW.commands.NODE_POSITION
-  CMD_FRAME_SECONDS = VRFW.commands.FRAME_SECONDS
   CMD_BUST_SET_KEY = VRFW.commands.MODEL_SLOT_RESET
   CMD_BUST_COMPLETE = VRFW.commands.MODEL_COMPLETE
 end
@@ -48,8 +49,6 @@ local BUST_POSE = 3193384671
 local BUST_MOTION = 3410957774
 local BUST_CHANGE_ARG = 9
 
-local LOG_WAIT_SECONDS = 1
-
 local PC = nil                    -- BasicQOL.power_counter (assets/lua/_all/power_counter.lua)
 local counters = nil              -- per plate: { value, chara, attacks, critical }
 local layout = nil                -- options.toml [config.duel_counter]; nil = the retail number place
@@ -58,7 +57,6 @@ local bust_states = {}            -- per plate: what its bust setup did, for the
 local plates_opened = 0
 local open_logged = false
 local tags = nil                  -- the «critical» tags of this opening
-local elapsed = 0
 
 local logger
 local function Log(...)
@@ -139,6 +137,7 @@ local function ReadCounters()
   if critical[1] or critical[2] then
     local ends = layout ~= nil and { DigitsEnd(1) + PlateShift(1), DigitsEnd(2) + PlateShift(2) } or nil
     tags = PC.NewTags(critical, layout, Log, ends)
+    PC.ShowTags(tags)
   end
 end
 
@@ -243,7 +242,6 @@ function OnInit()
   PC = BasicQOL.power_counter
   counters, tags = nil, nil
   layout, busts, bust_states, plates_opened, open_logged = nil, {}, {}, 0, false
-  elapsed = 0
 end
 
 function OnSetupLayer(layer, index)
@@ -280,17 +278,19 @@ function OnCloseLayer(layer, index)
   end
 end
 
+-- the tag layer ended opening: the waiting tags are placed (no frame asks the layer meanwhile)
+function OnOpenEndLayer(layer, index)
+  PC.TagLayerOpened(tags, layer)
+end
+
+-- frame-calls: asks a bust's model only while one is still loading (busts empty once each is shown)
 function Step()
-  if tags ~= nil then
-    PC.StepTags(tags)
-  end
-  UpdateBusts()
-  local seconds = VRFW.host.command(CMD_FRAME_SECONDS)
-  elapsed = elapsed + (type(seconds) == "number" and seconds or 0)
-  if elapsed >= LOG_WAIT_SECONDS then
-    LogOpen()
+  if next(busts) ~= nil then
+    UpdateBusts()
   end
 end
 
+-- a screen where only one plate opened logs its opening when it closes
 function FinalizeMenu()
+  LogOpen()
 end

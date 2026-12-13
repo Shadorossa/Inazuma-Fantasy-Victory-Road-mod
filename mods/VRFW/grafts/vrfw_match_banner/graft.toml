@@ -19,7 +19,7 @@ stem = "soccer_constant_menu"
   [[files.ops]]
   type = "append_block"
   source = "match_banner.lua"
-  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua" }
   marker = "VRFW match banner"
 
 # 5v5 / pachanga / battle matches: their HUD is soccer_battle_constant_menu (own script, same include)
@@ -29,5 +29,5 @@ stem = "soccer_battle_constant_menu"
   [[files.ops]]
   type = "append_block"
   source = "match_banner.lua"
-  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua" }
+  include = { "@HUD_FRAME@" = "../library/vrfw_hud_frame.lua", "@HUD_QUAD@" = "../library/vrfw_hud_quad.lua" }
   marker = "VRFW match banner"

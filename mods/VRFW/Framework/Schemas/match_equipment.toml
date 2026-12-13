@@ -1,16 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.Match.Equipment type, schema 1 (Match/Equipments): the equipment the rival players of a match
 # wear for that match only (Framework/Lib/match/equipment.lua; docs/game/mods/rival-equipment.md).
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Match.Equipment"
 version = 1
-label = "Match equipment"
-label_es = "Equipamiento en partido"
-doc = "The equipment items a side wears in the matches that fit the rule."
-doc_es = "Los objetos de equipamiento que lleva un bando en los partidos que cumplen la regla."
+label = {
+  en = "Match equipment",
+  es = "Equipamiento en partido",
+}
+doc = {
+  en = "The equipment items a side wears in the matches that fit the rule.",
+  es = "Los objetos de equipamiento que lleva un bando en los partidos que cumplen la regla.",
+}
 
 [add.entry.Match]
 entry_table = "match"

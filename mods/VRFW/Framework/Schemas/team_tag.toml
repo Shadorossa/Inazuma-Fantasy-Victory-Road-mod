@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Team.Tag"
 version = 1
-label = "Team tags"
-label_es = "Etiquetas de equipo"
-doc = "A tag on teams that other mods read as team data (for example national side)."
-doc_es = "Una etiqueta de equipos que otros mods leen como dato del equipo (por ejemplo, selección nacional)."
+label = {
+  en = "Team tags",
+  es = "Etiquetas de equipo",
+}
+doc = {
+  en = "A tag on teams that other mods read as team data (for example national side).",
+  es = "Una etiqueta de equipos que otros mods leen como dato del equipo (por ejemplo, selección nacional).",
+}
 
 [add.entry.TeamTag]
 doc = "a tag on teams that other mods read as team data (e.g. national = the team is a national side)"

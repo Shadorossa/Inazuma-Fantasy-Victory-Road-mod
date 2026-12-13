@@ -1,15 +1,103 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Super God Hand (whk01720) in red (the colours of the fire God Hand): the base's numbers, texts and banner with the element of
 # its colour and its own cut-ins (Animations/super_god_hand_red.toml, effect copies Effects/super_god_hand_red.toml), as in 0.3.1.
 
 [[add]]
-id = "super_god_hand_red"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whk01720"
+id = "Super_God_Hand_Red"
+series = "VR.Series.IEOrion"
+base = "VR.Technique.Super_God_Hand"
+growth_type = "go"
 manual = true
 element = "fire"
-event = "InazumaFantasy.super_god_hand_red"
+event = "InazumaFantasy.Technique.Super_God_Hand_Red"
 fail_event = "InazumaFantasy.super_god_hand_red_fail"
 name_text = "base"
 description_text = "base"
+
+# super_god_hand_red: its base's effect object recoloured, loaded by its own events. super_god_hand_red (whk01720,
+# red): ev63860180
+[add.effect]
+
+[add.effect.colors]
+Effect_BallAura1_01 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_BallAura1_02 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_BallAura1_03 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_BallAura1_04 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_BallAura1_05 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_BallAura1_07 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_DistortionBlur_01 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_DistortionBlur_03 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_DistortionBlur_04 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_SolidToon1_01 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_SolidToon1_03 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_SolidToon1_04 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_02 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_19 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_20 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_21 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_22 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_07 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_08 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_10 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_12 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_16 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_20 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_21 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_22 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_23 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_24 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_30 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_31 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_32 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_33 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_34 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_35 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_36 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_37 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_38 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_39 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_40 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_41 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_44 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_45 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_53 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_T1_low_54 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_01 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_02 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_03 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_04 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_05 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_10 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_11 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_12 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_13 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_15 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_01 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_02 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_03 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_04 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_05 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_07 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_08 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_09 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_10 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_11 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_13 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_14 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_15 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_16 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_17 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_18 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_20 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_22 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_23 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_26 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_27 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+Effect_ThresholdGrd_low_28 = [{ hue = 0.0 }, { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }, { hue = 0.0 }, { hue = 0.0 }]
+ev63017200_ef_05 = { hue = 8.6, saturation = 1.993, value = 1.072 }
+ev63017200_ef_46 = { hue = 0.0, saturation = 0.757, value = 1.004 }
+ev63017200_ef_47 = { colorize = 0.229, hue = 358.9, saturation = 1.0, value = 1.533 }
+hand = { hue = 0.0, pieces = ["ev63017200_ef_53", "hand_06"], saturation = 0.696, value = 1.004 }
+hand_01 = { hue = 0.0, saturation = 0.623, value = 1.0 }
+hand_03 = { hue = 0.0, saturation = 1.0, value = 0.996 }
+light = { hue = 0.0, pieces = ["_100_handlight_1_1", "_300_God_hand_light1", "_300_God_hand_light2", "_300_God_hand_light3", "_300_God_hand_light4", "_300_God_hand_light5", "_300_God_hand_light6", "_325_handlight_1_2", "_800_Godhand_spark_1_1", "_800_Godhand_spark_1_2", "_800_Godhand_spark_2_1", "_800_Godhand_spark_2_2", "_979_inazuma_sub_1_3", "_979_inazuma_sub_1_4"] }

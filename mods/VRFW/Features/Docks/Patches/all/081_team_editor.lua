@@ -1259,25 +1259,12 @@ if VRFW.team_editor == nil then
     end
   end
 
-  local function TakeNumber(key)
-    local v = VRFW.param.has(key) and VRFW.param.get(key) or nil
-    if v ~= nil then VRFW.param.clear(key) end
-    return type(v) == "number" and v or nil
-  end
-
   local function SceneClear()
     ClearU32(E.SCENE.OWNER_KEY)
     ClearU32(E.SCENE.BACK_KEY)
     ClearU32(E.SCENE.RETURN_KEY)
     for _, key in ipairs({ E.SCENE.RESUME_KEY, E.SCENE.PAGE_KEY, E.SCENE.DIRECTION_KEY }) do
       if VRFW.param.has(key) then VRFW.param.clear(key) end
-    end
-  end
-
-  --- Advanced: Sets `provider` as the scene provider of `owner`.
-  function E.scene_provider(owner, provider)
-    if type(owner) == "string" and type(provider) == "table" and type(provider.spec) == "function" then
-      E.providers[owner] = provider
     end
   end
 
@@ -1476,20 +1463,6 @@ if VRFW.team_editor == nil then
     if not ok then
       Note("scene: way back error", tostring(err))
     end
-  end
-
-  --- Advanced: The host's menu after the way back: what it gave E.scene, once.
-  function E.scene_return(menu)
-    local back = VRFW.param.get_u32(E.SCENE.RETURN_KEY)
-    if back == nil or type(menu) ~= "string" or back % 4294967296 ~= VRFW.crc32(menu) % 4294967296 then
-      return nil
-    end
-    ClearU32(E.SCENE.RETURN_KEY)
-    local out = { resume = TakeNumber(E.SCENE.RESUME_KEY), page = TakeNumber(E.SCENE.PAGE_KEY),
-      direction = (TakeNumber(E.SCENE.DIRECTION_KEY) or 1) - 1 }
-    Log("scene return to", menu, ": resume", tostring(out.resume), "page", tostring(out.page), "direction",
-      out.direction)
-    return out
   end
 
   --- Advanced: Namespace of the team editor: the squad editing scene, its pages and providers.

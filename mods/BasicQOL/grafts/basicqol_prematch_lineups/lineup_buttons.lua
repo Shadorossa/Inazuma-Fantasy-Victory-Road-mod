@@ -14,7 +14,7 @@ P.TEXT_DATA = "BasicQOL.prematch_data"
 -- The CMD_FUNCTION row of the Next button (Interface/Menus/prematch_lineups.toml).
 P.FUNCTION_ROW = 4187903235
 P.CMD_FUNC3 = @crc:CMD_FUNC3@
--- The controls the key is asked on (BasicQOL.menu_key.held).
+-- The controls the key is asked on (VRFW.input_news.down).
 P.CONTROLS = {@crc:MENU_CTRL@}
 -- The parameter that tells the team editor how it was opened: 1 edit own team, 2 rival data (rival_view.lua).
 P.SUB_KEY = @crc:BasicQOL.prematch_sub_mode@
@@ -80,7 +80,7 @@ function P.tick(own)
   if not P.guide then
     P.guide_open(own)
   end
-  local held = BasicQOL.menu_key.held(P.CMD_FUNC3, P.CONTROLS)
+  local held = VRFW.input_news.down(P.CMD_FUNC3, P.CONTROLS)
   if held and not P.was_held then
     P.press("key")
   end
@@ -111,12 +111,10 @@ function P.editor(own)
   WaitSyncCloseFormationLayers(own)
   VRFW.param.set(P.SUB_KEY, own and P.EDIT_OWN or P.RIVAL_DATA, "plain")
   funcLuaMenuCommand(@crc:CMND_OPEN_FORMATION_MENU@)
-  local wait = VRFW.host.command(@crc:CMND_VRFW_CONFIG_GET@, P.MOD, "prematch_lineups.editor_open_seconds")
-  wait = type(wait) == "number" and wait or 0
-  local waited = 0
+  local wait = VRFW.key_repeat.wait_seconds(VRFW.host.config(P.MOD, "prematch_lineups.editor_open_seconds", "number"))
+  wait:start()
   while not funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, P.FORMATION_MENU) do
-    waited = waited + (funcLuaCommand(VRFW.commands.FRAME_SECONDS) or 0)
-    if waited > wait then
+    if wait:over() then
       P.log("team editor did not open: the lineup is shown again")
       break
     end

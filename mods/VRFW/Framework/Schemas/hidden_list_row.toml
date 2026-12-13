@@ -1,0 +1,26 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema for VRFW.Menu.HiddenListRow (docs/framework/hidden-list-rows.md): a retail row of a game list the
+# framework's list rows know (VRFW.list_rows, Features/MenuEngine/Patches/all/067_list_rows.lua) that no menu shows.
+# Read by Features/MenuEngine/Scripts/hidden_list_rows.lua, applied by the list rows when a list is filled.
+
+[[add]]
+id = "VRFW.Menu.HiddenListRow"
+version = 1
+label = {
+  en = "Hidden list rows",
+  es = "Filas de lista ocultas",
+}
+doc = {
+  en = "A row of a game list (a player's commands on the team dock, the team commands, the club house) that no menu shows.",
+  es = "Una fila de una lista del juego (las órdenes de un jugador en el equipo, las del equipo, la caseta del club) que ningún menú muestra.",
+}
+
+[add.entry.HiddenListRow]
+doc = "the row leaves the list each time the list is filled (VRFW.list_rows.hide)"
+list = { type = "string", required = true, values = ["team_dock.player_commands", "formation.team_commands", "play_guide.rows"], doc = "the list: a player's command window on the team dock, the formation's team commands, the rows of «Caseta del club»" }
+row = { type = "string", required = true, doc = "the retail row of that list in lower case, as VRFW.list_rows names it (PLAYER_COMMAND, TEAM_COMMAND, PLAY_GUIDE_ROW): \"rarity_up\", \"avatar_rarity\", \"auto_equip\"…" }
+
+[add.entry.HiddenListRow.id]
+type = "name"
+required = true
+doc = "key <mod>.<id> (a-z 0-9 _): names the rule in the log lines"

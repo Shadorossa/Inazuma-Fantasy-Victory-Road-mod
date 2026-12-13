@@ -1,3 +1,4 @@
+-- vrfw: order = 750
 
 RivalPlayers = RivalPlayers or {}
 
@@ -14,6 +15,7 @@ local REQUEST_RIVAL_TEAM = 0xA8
 local MEMBER_CARD, MEMBER_SLOT = 0x20, 0x47   -- team_config member row (scripts\team_lineup.lua)
 -- the flags and the signal the rule shares with the training mods (library VRFW.rival_players)
 local FLAG = VRFW.rival_players.FLAG
+local STAT_INDEX = VRFW.character.stats.INDEX
 local TRAINED_SIGNAL = VRFW.rival_players.TRAINED_SIGNAL
 
 local u32 = Id.unsigned
@@ -265,7 +267,8 @@ local function write_slots()
 end
 
 -- What the members of new team `team` carry as rivals (VRFW.rival_members: the team declaration's member keys `points`,
--- `passives`): { [card] = { points = { [stat index] = n }, passives = { ids } } }, nil when the team has none.
+-- `passives`, `training`): { [card] = { points = { [stat index] = n }, passives = { ids }, training = { stat index, ... } } },
+-- nil when the team has none (a training word the game has no stat for is left out with a warning).
 local function team_members(team)
   local ok, rows = pcall(VRFW.rival_members, u32(team or 0))
   if not ok then
@@ -278,9 +281,19 @@ local function team_members(team)
     for i, n in pairs(type(row.points) == "table" and row.points or {}) do
       if RP.STAT_NAME[i] then points[i] = n end
     end
+    local training = {}
+    for _, word in ipairs(type(row.training) == "table" and row.training or {}) do
+      local i = STAT_INDEX[tostring(word):lower()]
+      if i then
+        training[#training + 1] = i
+      else
+        warn(string.format("team 0x%08X card 0x%08X: training stat %s unknown: left out", u32(team), u32(card), tostring(word)))
+      end
+    end
     out = out or {}
     out[u32(card)] = { points = next(points) and points or nil,
-      passives = (type(row.passives) == "table" and #row.passives > 0) and row.passives or nil }
+      passives = (type(row.passives) == "table" and #row.passives > 0) and row.passives or nil,
+      training = #training > 0 and training or nil }
   end
   return out
 end
@@ -299,6 +312,7 @@ local function with_members(rule, team, members)
     for k, v in pairs(out.players[card] or {}) do p[k] = v end
     p.points = m.points or p.points
     p.passives = m.passives or p.passives
+    p.training = m.training or p.training
     out.players[card] = p
   end
   out.training_only = nil
@@ -316,6 +330,9 @@ local function name_mix_pairs(team)
     info(string.format("team 0x%08X: %d miximax pair(s) of its members", u32(team), n))
   end
 end
+
+-- reads the passive tables over the next frames (defined with the tables below)
+local read_passives_ahead
 
 local function apply(request)
   local off = select(2, pcall(VRFW.game.field, "Match.StartRequestInfo"))
@@ -352,6 +369,7 @@ local function apply(request)
   local set = (#rule.sets > 0) and rule.sets[gen:below(#rule.sets) + 1] or nil
   CUR = { rule = rule, cards = cards, set = set, add = {}, stat_set = {}, slots = {}, picks = {}, gen = gen,
     field = field_positions(slot_of, formation) }
+  read_passives_ahead()
   for _, card in ipairs(cards) do
     local p = rule.players[card]
     if p and p.stats then CUR.stat_set[card] = p.stats end
@@ -370,6 +388,12 @@ local function apply(request)
     for k, card in ipairs(cards) do
       pcall(VRFW.set_flag, FLAG .. ".card." .. k, card)
       pcall(VRFW.set_flag, FLAG .. ".place." .. k, CUR.field[card] or 0)
+      -- his own training list (team member key `training`), first to last; 0 = his position's
+      local wish = rule.players[card] and rule.players[card].training or {}
+      pcall(VRFW.set_flag, FLAG .. ".wish." .. k .. ".count", #wish)
+      for n, i in ipairs(wish) do
+        pcall(VRFW.set_flag, FLAG .. ".wish." .. k .. "." .. n, i)
+      end
     end
     pcall(VRFW.set_flag, FLAG .. ".count", #cards)
     pcall(VRFW.set_flag, FLAG .. ".game", game)
@@ -446,12 +470,16 @@ function RivalPlayers.PageStat(hdl, idx)
   return c[idx + 1]
 end
 
--- [passive id] = { value, def }, [def] = its archetype (build type), read once at the first view
+-- [passive id] = { value, def }, [def] = its archetype (build type), read once: by a job when a rule applies to a
+-- match (PASSIVES_JOB: the two files are parsed on a worker thread and walked a stretch per frame), else at the first
+-- view. Until 2026-12-11 the first view of a rival player read them in its frame (RivalPlayers.Status 65.9 ms, 49.4 of
+-- them the skill/passive file, owner log 21:45:14).
 local PASSIVES = nil
+local PASSIVES_JOB = "rival players passives"
 
-local function passives_table()
-  if PASSIVES then return PASSIVES end
-  PASSIVES = {}
+-- Reads the passive tables into a new table; VRFW.job.step between entries (a job's slice ends there; elsewhere nothing).
+local function read_passives()
+  local out = {}
   local ok, err = pcall(function()
     local key = Rows.file_name("data/common/gamedata/skill/passive_skill_config")
     local ids, effects, n = {}, {}, 0
@@ -460,12 +488,13 @@ local function passives_table()
         n = n + 1
         ids[n] = u32(e[1])
       elseif e.name == "PASSIVE_SKILL_INFO_REF_EFFECT" then
-        PASSIVES[ids[n]] = { first = tonumber(e[1]) or 0 }
+        out[ids[n]] = { first = tonumber(e[1]) or 0 }
       elseif e.name == "PASSIVE_SKILL_EFFECT" then
         effects[#effects + 1] = { u32(e[1]), tonumber(e[2]) or 0 }
       end
+      VRFW.job.step()
     end
-    for _, p in pairs(PASSIVES) do
+    for _, p in pairs(out) do
       local x = effects[p.first + 1]
       if x then p.def, p.value = x[1], x[2] end
     end
@@ -478,10 +507,25 @@ local function passives_table()
         defs[cur] = tonumber(e[1])
       end
     end
-    for _, p in pairs(PASSIVES) do p.build = p.def and defs[p.def] or nil end
+    for _, p in pairs(out) do p.build = p.def and defs[p.def] or nil end
   end)
   if not ok then warn("passive tables not readable: " .. tostring(err)) end
+  return out
+end
+
+local function passives_table()
+  if not PASSIVES and VRFW.job.running(PASSIVES_JOB) then VRFW.job.finish(PASSIVES_JOB) end
+  if not PASSIVES then PASSIVES = read_passives() end
   return PASSIVES
+end
+
+-- the tables the rule's players will show are read over the next frames (a static read: kept for the session)
+function read_passives_ahead()
+  if PASSIVES or VRFW.job.running(PASSIVES_JOB) then return end
+  VRFW.job.start(PASSIVES_JOB, function()
+    local t = read_passives()
+    if not PASSIVES then PASSIVES = t end
+  end)
 end
 
 -- the slots of a rival player of the running rule, nil for any other character (cached per handle, this match)

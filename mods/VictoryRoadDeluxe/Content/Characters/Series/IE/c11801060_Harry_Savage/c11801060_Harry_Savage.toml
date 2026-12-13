@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Harry_Savage"
+tags = ["beast", "speedster"]
+
+[edit.model]
+colours = { hair = "#3B3B24", face = "#AD6F48", iris = "", skin = "#AD6F48" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 188, control = 258, technique = 239, pressure = 178, physical = 184, intelligence = 211, agility = 180, freedom = 141 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Blade_Attack" = 13,
+  "VR.Technique.Aikido" = 20,
+  "VR.Technique.Heavens_Time" = 30,
+  "VR.Technique.Perfect_Tower" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Wild Instinct",
+  es = "Instinto salvaje",
+  fr = "Instinct sauvage",
+  de = "Wilder Instinkt",
+  it = "Istinto selvaggio",
+  pt = "Instinto selvagem",
+  ja = "野生の本能",
+  zh_hans = "野性本能",
+  zh_hant = "野性本能",
+}
+effects = { move_speed = "+5%", on = "VR.Event.Duel_Won", stack = { max = 3, per = "half" } }

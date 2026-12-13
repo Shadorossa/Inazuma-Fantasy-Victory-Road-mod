@@ -12,25 +12,29 @@ if BasicQOL.top_bar_title == nil then
     UPPER_ROW = crc32("title00_07_item_button_upper"),
     -- The title list index of the mode row the item is pressed on.
     MODE_ROW = 2,
-    -- Frames the title waits before it looks at the mode row, and the most it waits for the row to be ready.
-    ROW_SETTLE = 30,
-    ROW_WAIT = 900,
-    -- Frames the title waits for title_main to read requests before it presses anyway.
-    READY_WAIT = 2400,
-    -- Frames after the press: the title still here means the press was lost.
-    ALIVE = 3600,
     -- Seconds of the fade back in when the hand-off gives up.
     FADE_IN = 0.3,
-    pending = nil, frames = 0, fired = 0, force = nil, row_ok = false, unready = false,
+    -- The hand-off's waits, real seconds of options.toml [config.top_bar] (never frames: menus run at any frame rate):
+    -- row_settle_seconds before the title looks at the mode row, row_wait_seconds the most it waits for the row,
+    -- ready_wait_seconds for title_main to read requests before it presses anyway, alive_seconds after the press (the
+    -- title still here means the press was lost). Started at the hand-off (OnInit) and at the press.
+    pending = nil, waits = nil, alive = nil, fired = false, force = nil, row_ok = false, unready = false,
   }
   BasicQOL.top_bar_title = T
   local log = VRFW.logger.new("BasicQOL top_bar title")
 
+  -- A started real-time wait of [config.top_bar] `key` seconds (an error names a missing key).
+  local function wait_of(key)
+    local w = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "top_bar." .. key, "number"))
+    w:start()
+    return w
+  end
+
   -- Clears the hand-off and shows the title again.
   local function give_up(why)
     log("give up", tostring(T.pending), why)
-    local fired = T.fired > 0
-    T.pending, T.fired, T.force = nil, 0, nil
+    local fired = T.fired
+    T.pending, T.fired, T.force, T.waits, T.alive = nil, false, nil, nil, nil
     VRFW.host.command(C.FADE, 0, T.FADE_IN)
     if fired then
       VRFW.host.menu_command(C.SET_LAYER_VISIBLE, T.CURSOR, 0, true)
@@ -43,45 +47,48 @@ if BasicQOL.top_bar_title == nil then
     if T.pending == nil then
       return
     end
-    T.frames = T.frames + 1
-    if T.fired > 0 then
-      T.fired = T.fired + 1
-      if T.fired > T.ALIVE then
-        give_up("the title did not leave after OnEnter")
+    if T.fired then
+      if T.alive:over() then
+        give_up("the title did not leave within " .. T.alive.seconds .. " s after OnEnter")
       end
       return
     end
     VRFW.host.command(C.FADE, 1, 0)
-    local pos = GetLayerIndexFromItemListIdx(T.MODE_ROW)
     if not T.row_ok then
-      if T.frames > T.ROW_WAIT then
-        give_up("the mode row never got ready")
+      if T.waits.row:over() then
+        give_up("the mode row was not ready within " .. T.waits.row.seconds .. " s")
         return
       end
-      if T.frames < T.ROW_SETTLE or IsEnableMenuItemButton(pos, true) ~= true then
+      if not T.waits.settle:over() then
+        return
+      end
+    end
+    local pos = GetLayerIndexFromItemListIdx(T.MODE_ROW)
+    if not T.row_ok then
+      if IsEnableMenuItemButton(pos, true) ~= true then
         return
       end
       T.row_ok = true
     end
     if not VRFW.param.has(T.READY_PARAM) then
-      if T.frames < T.READY_WAIT then
+      if not T.waits.ready:over() then
         return
       end
       if not T.unready then
         T.unready = true
-        log("title_main never reported reading requests: press anyway", T.frames)
+        log("title_main did not report reading requests within", T.waits.ready.seconds, "s: press anyway")
       end
     end
-    T.fired = 1
-    log("press", tostring(T.pending), pos, T.frames)
+    T.fired, T.alive = true, wait_of("alive_seconds")
+    log("press", tostring(T.pending), pos)
     T.force = T.pending
     local ok, r = pcall(OnEnter, T.UPPER_ROW, pos)
     T.force = nil
     if not ok then
-      T.fired = 0
+      T.fired = false
       give_up("OnEnter error " .. tostring(r))
     elseif r == 1 then
-      T.fired = 0
+      T.fired = false
       give_up("OnEnter refused")
     end
   end
@@ -92,7 +99,9 @@ if BasicQOL.top_bar_title == nil then
       VRFW.param.clear(T.GO_PARAM)
       VRFW.param.clear(T.READY_PARAM)
       if type(go) == "number" and go ~= 0 then
-        T.pending, T.frames, T.fired, T.force, T.row_ok, T.unready = VRFW.ids.unsigned(go), 0, 0, nil, false, false
+        T.pending, T.fired, T.force, T.row_ok, T.unready, T.alive = VRFW.ids.unsigned(go), false, nil, false, false, nil
+        T.waits = {settle = wait_of("row_settle_seconds"), row = wait_of("row_wait_seconds"),
+          ready = wait_of("ready_wait_seconds")}
         log("hand-off", tostring(T.pending))
         VRFW.host.command(C.FADE, 1, 0)
       end
@@ -118,8 +127,8 @@ if BasicQOL.top_bar_title == nil then
     end
   end, { id = "BasicQOL.top_bar_title.IsEnableMenuItemButton" })
 
-  -- frame-calls: works only while a top bar hand-off is pending (T.pending), bounded by its wait frames; idle frames
-  -- call nothing
+  -- frame-calls: works only while a top bar hand-off is pending (T.pending), bounded by its waits in real seconds;
+  -- idle frames call nothing
   VRFW.host.wrap("Step", function(original)
     return function(...)
       local r = table.pack(original(...))

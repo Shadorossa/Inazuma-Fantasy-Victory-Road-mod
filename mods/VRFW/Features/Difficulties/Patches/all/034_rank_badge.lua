@@ -3,7 +3,6 @@
 -- best rank, for a win with no rank recorded and for no win; the last two suffixes are VRFW [config.rank_badge].
 if VRFW.rank_badge == nil then
   local B = {
-    CONFIG_GET = VRFW.commands.VRFW_CONFIG_GET,   -- CMND_VRFW_CONFIG_GET (mod, path) -> a value of the mod's [config]
     suffix = nil,
   }
   --- Advanced: Namespace: the sprite names of the rank hexagons.
@@ -18,9 +17,9 @@ if VRFW.rank_badge == nil then
   -- The suffixes of the empty hexagon and of the hexagon with a tick, read once; nil when VRFW's config lacks one.
   local function suffixes()
     if B.suffix == nil then
-      local none = VRFW.host.command(B.CONFIG_GET, VRFW.save.FRAMEWORK, "rank_badge.none")
-      local won = VRFW.host.command(B.CONFIG_GET, VRFW.save.FRAMEWORK, "rank_badge.won")
-      if type(none) ~= "string" or none == "" or type(won) ~= "string" or won == "" then
+      local none = VRFW.host.config_or_warn(VRFW.save.FRAMEWORK, "rank_badge.none", "string")
+      local won = VRFW.host.config_or_warn(VRFW.save.FRAMEWORK, "rank_badge.won", "string")
+      if none == nil or none == "" or won == nil or won == "" then
         log("[config.rank_badge] none / won missing: no rank hexagon is drawn")
         B.suffix = false
       else

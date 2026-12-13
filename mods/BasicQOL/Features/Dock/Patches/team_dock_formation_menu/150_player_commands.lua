@@ -11,8 +11,6 @@ if BasicQOL.player_commands == nil then
     -- The retail sub window types: the two-column grid the game opens, and the one-column list.
     GRID_KIND = 26,
     LIST_KIND = 0,
-    -- The retail size code of a one-column list by its row count (sub_window_group getMaxParamNum).
-    SIZE_BY_ROWS = { [1] = 0, [2] = 0, [3] = 1, [4] = 2, [5] = 6, [6] = 3, [7] = 7, [8] = 8, [9] = 4 },
     -- The place the retail opener gives a tall grid, and the row count it calls tall.
     TALL_POSITION = { 500, -190 },
     TALL_ROWS = 6,
@@ -34,9 +32,9 @@ if BasicQOL.player_commands == nil then
     end
     P.open_sub_window = MENU_DEF.OpenSubWindow
     MENU_DEF.OpenSubWindow = function(callback, focus_callback, count, texts, size, title, grey, focus, b1, b2, kind, ...)
-      if callback == P.CALLBACK and kind == P.GRID_KIND and P.SIZE_BY_ROWS[count] ~= nil then
-        P.rows = count
-        size, kind = P.SIZE_BY_ROWS[count], P.LIST_KIND
+      if callback == P.CALLBACK and kind == P.GRID_KIND and type(count) == "number" and count > 0 then
+        size, P.rows = Rows.size_code(count)
+        kind = P.LIST_KIND
       end
       return P.open_sub_window(callback, focus_callback, count, texts, size, title, grey, focus, b1, b2, kind, ...)
     end

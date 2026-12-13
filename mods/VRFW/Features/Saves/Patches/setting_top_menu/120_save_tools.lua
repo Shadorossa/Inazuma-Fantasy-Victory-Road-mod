@@ -230,7 +230,7 @@ if VRFW.host ~= nil then
     id = "VRFW.save_adjust.order",
     phase = "after",
     fn = function()
-      local L = VRFW.host.hosts.setting_top_menu and VRFW.host.hosts.setting_top_menu.L
+      local L = VRFW.host.locals("setting_top_menu")
       local t, t2 = L and L.t, L and L.t2
       if type(t) ~= "table" or type(t2) ~= "table" or t2[S.ROW_TYPE] == nil or L.flag4 ~= true then
         return
@@ -269,8 +269,7 @@ if VRFW.host ~= nil then
   S.diag_seen, S.diag_input = {}, false
 
   local function diag_locals()
-    local host = VRFW.host.hosts.setting_top_menu
-    return host and host.L or {}
+    return VRFW.host.locals("setting_top_menu") or {}
   end
 
   local function diag_rows(t)

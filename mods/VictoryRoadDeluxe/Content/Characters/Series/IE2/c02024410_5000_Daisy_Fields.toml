@@ -1,34 +1,20 @@
 type = "VRFW.Character"
-schema = 3
 
+# GK/MF · fire
 [[edit]]
-id = "c02024410_5000"  # Daisy Fields
+id = "VR.Character.Daisy_Fields@IE2_2"
 
-moves = [
-  { move = "whk00360", level = 1 },                         # Flower Power
-  { move = "whk00330", level = 1 },                         # Claw Slash
-  { move = "whk00280", level = 37 },                        # Table-Turner
-  { move = "whk00580", level = 37 },                        # Nitro Slap
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = 0, level = 0 },                                  # (empty)
-  { move = "wkk00950", level = 1 },                         # Daji
-]
+[edit.model]
+colours = { hair = "#6B3E02", face = "#F1B67C", iris = "#000000", skin = "#F1B67C" }
 
-[[edit.cards]]
-id = "c02024410_5000"  # GK/MF · fire
-rank = 3
-growth = "normal"
+[edit.param]
 stats = { kick = 286, control = 173, technique = 177, pressure = 188, physical = 248, intelligence = 165, agility = 251, freedom = 170 }
 
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c02024410_5000"
-hair = "#6B3E02"
-face = "#F1B67C"
-iris = "#000000"
-skin = "#F1B67C"
+[edit.skills]
+techniques = {
+  "VR.Technique.Flower_Power" = 1,
+  "VR.Technique.Claw_Slash" = 1,
+  "VR.Technique.Table_Turner" = 37,
+  "VR.Technique.Nitro_Slap" = 37,
+}
+spirit = { "VR.Keshin.Daji" = 1 }

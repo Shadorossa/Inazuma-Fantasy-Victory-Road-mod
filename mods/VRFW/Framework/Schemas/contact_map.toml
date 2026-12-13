@@ -1,15 +1,18 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the VRFW.ContactMap type, schema 1 (content\contact_maps\**\*.toml; docs/framework/contact-map.md): [[VRFW.ContactSet]], [[VRFW.ContactMap]], [[VRFW.ContactTerms]], [[VRFW.ContactTrials]], [[VRFW.ContactBypass]]. It lists the keys the framework reads, so `vrfw check` validates the files and the ModManager draws their forms from it.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.ContactMap"
 version = 1
-label = "Contact map"
-label_es = "Mapa de contactos"
-doc = "The sets and entries of the contact map, and what each entry opens."
-doc_es = "Los conjuntos y entradas del mapa de contactos, y lo que abre cada entrada."
+label = {
+  en = "Contact map",
+  es = "Mapa de contactos",
+}
+doc = {
+  en = "The sets and entries of the contact map, and what each entry opens.",
+  es = "Los conjuntos y entradas del mapa de contactos, y lo que abre cada entrada.",
+}
 
 [add.entry.ContactSet]
 doc = "what an entry opens: <mod>.<Name>"

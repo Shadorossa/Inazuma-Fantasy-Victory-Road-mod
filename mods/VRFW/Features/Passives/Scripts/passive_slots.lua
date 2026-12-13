@@ -1,3 +1,4 @@
+-- vrfw: order = 650
 -- Passive slot modes: every active mod's content/passive_slots/*.toml (`VRFW.Passive.Slot` (schema 1)).
 
 PassiveSlots = PassiveSlots or {}

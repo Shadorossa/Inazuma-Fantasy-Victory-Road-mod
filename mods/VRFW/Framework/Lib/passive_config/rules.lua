@@ -325,21 +325,24 @@ function M.archetype_slots(r)
   return v
 end
 
---- Advanced: The player archetype rule { slots, without, origin } (nil = the game's own archetype): archetype mode
---- derives it with no fallback; else a [VRFW.Passive.ConfigPlayerArchetype] with derive = true.
+--- Advanced: The player archetype rule { slots, without, avatars, origin } (nil = the game's own archetype): archetype mode
+--- derives it with no fallback; else a [VRFW.Passive.ConfigPlayerArchetype] with derive = true. avatars = "none": the
+--- personal avatars start with no archetype passive and, without one, have no archetype.
 function M.player_rule(r, p)
   local slots = M.archetype_slots(r)
   if #slots == 0 then return nil end
-  if M.archetype_mode(r) then return { slots = slots, without = "none", origin = r.origin } end
-  if p and p.derive then return { slots = slots, without = p.without or "game", origin = p.origin } end
+  local avatars = p and p.avatars or "game"
+  if M.archetype_mode(r) then return { slots = slots, without = "none", avatars = avatars, origin = r.origin } end
+  if p and p.derive then return { slots = slots, without = p.without or "game", avatars = avatars, origin = p.origin } end
   return nil
 end
 
 --- Advanced: One log line describing the player archetype rule.
 function M.describe_player_rule(pr)
   if not pr then return "the game's own (untouched)" end
-  return string.format("from the archetype passives of slot(s) %s, none = %s (declared by %s)", table.concat(pr.slots, " "),
-    pr.without == "game" and "the game's own archetype" or "no archetype", pr.origin)
+  return string.format("from the archetype passives of slot(s) %s, none = %s, avatars = %s (declared by %s)", table.concat(pr.slots, " "),
+    pr.without == "game" and "the game's own archetype" or "no archetype",
+    pr.avatars == "none" and "no archetype passive to start, none without one" or "as every player", pr.origin)
 end
 
 return M

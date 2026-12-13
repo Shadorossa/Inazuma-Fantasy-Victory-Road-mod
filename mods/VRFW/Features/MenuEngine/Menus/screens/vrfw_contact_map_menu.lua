@@ -324,7 +324,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     if ok then return r end
     return nil
   end
+  -- A key's level: through VRFW.input_news.down, so a pointer move alone (no key news) asks the game no key again.
   local function In(cmd, ctrl)
+    local news = VRFW.input_news
+    if news ~= nil then
+      return news.down(cmd, ctrl or CTRL) == true
+    end
     local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
     return ok and r == true
   end
@@ -4049,8 +4054,7 @@ function OnSetupLayer(a1, a2)
     return
   end
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961, 253801632, 3969848060, 1144161661, 3293713115, 253801632, 1152304044, 305955024, 3007971317)
-    UpdateHeader(3586861540)
+    VRFW.top_header.setup(a1, nil, VRFW.top_header.SAVE_SCREEN_TITLE)
     UpdateTitle()
     OpenOwnLayers()
   elseif a1 == L_ROW or a1 == L_TITLE or a1 == L_CARDTXT then

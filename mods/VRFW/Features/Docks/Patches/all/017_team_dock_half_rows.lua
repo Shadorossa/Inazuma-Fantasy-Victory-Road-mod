@@ -663,9 +663,22 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows == nil then
     end)
   end
 
+  -- True while the pair the zones were measured from is where it was (the list moves its cells together: a scroll or a
+  -- page moves that pair too). Two position reads instead of two per shown pair.
+  local function zones_still()
+    local anchor = S.zones_anchor
+    if anchor == nil then
+      return false
+    end
+    local x, y = menu(K.LAYER_GLOBAL_POSITION, K.LIST, anchor.instance)
+    return x == anchor.x and y == anchor.y
+  end
+
   -- Steps the cells' pointer zones: a hover moves the focus, a click accepts the cell. The zones are laid (two screen
   -- positions per pair) and the pointer read only in a frame with input news (VRFW.input_news) or after a layout: a
   -- hover or a click is always news, so a quiet frame has nothing to answer (until 2026-12-03 every frame of the dock).
+  -- A pointer move alone (no key news) keeps the laid zones while their first pair has not moved (owner log
+  -- 2026-12-11: every mouse move measured every shown pair again, about 270 position reads a second).
   local function pointer_step()
     if not any_laid() or S.child or S.suspended or HR.blocked() then
       return
@@ -674,18 +687,37 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows == nil then
     if mouse == nil then
       return
     end
-    local news = VRFW.input_news ~= nil and VRFW.input_news.version() or nil
+    local lib = VRFW.input_news
+    local news = lib ~= nil and lib.version() or nil
     if news ~= nil and news == S.zones_news and not S.zones_due then
       return
     end
-    S.zones_news, S.zones_due = news, false
+    local keys = lib ~= nil and lib.keys_version() or nil
+    local relay = S.zones_due or keys == nil or keys ~= S.zones_keys or not zones_still()
+    S.zones_news, S.zones_due, S.zones_keys = news, false, keys
+    if not relay then
+      if S.zones_count == 0 then
+        return
+      end
+      local event = mouse.poll()
+      if event.click ~= nil then
+        pointer_decide(event.click)
+      elseif event.hover ~= nil and (event.hover ~= list_index() or not list_active()) then
+        HR.step_to(event.hover, true)
+      end
+      return
+    end
     local height = K.PITCH - K.ROW_GAP
     local strip = height / K.ZONE_STRIPS
     local zones = 0
+    S.zones_anchor = nil
     mouse.begin()
     for instance, laid in pairs(S.laid) do
       local place = laid.side == 1 and laid_cell(instance) ~= nil and pair_on_screen(instance) or nil
       if place ~= nil then
+        if S.zones_anchor == nil then
+          S.zones_anchor = { instance = instance, x = place.x[1], y = place.y[1] }
+        end
         for side = 1, 2 do
           local cell_instance = instance + side - 1
           local shown = K.CELL_SHOWN[side]
@@ -700,6 +732,7 @@ if VRFW.team_dock ~= nil and VRFW.team_dock.half_rows == nil then
         end
       end
     end
+    S.zones_count = zones
     if zones == 0 then
       return
     end

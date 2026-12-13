@@ -10,6 +10,7 @@ local trim = VRFW.strings.trim
 local NO_ERA = 0
 
 local u32 = Id.unsigned
+local info = VRFW.logger("original_names_catalogue")
 
 M.series_rows = Catalogue.series
 M.belong_rows = Catalogue.teams
@@ -22,7 +23,8 @@ end
 local CHARA_COLUMNS = { "id", "name", "name_text", "short_name_text", "upper_name_text", "series", "team_1", "team_2",
                         "team_3", "serial_no", "flag_31" }
 
-function M.charas(ja_rows, strip)
+-- the old Lua builder of the catalogue's characters, kept to compare it with VRFW.character.series_catalogue until both match
+local function lua_charas(ja_rows, strip)
   local games = {}
   local columns = {}
   for _, n in ipairs(CHARA_COLUMNS) do columns[#columns + 1] = n end
@@ -67,33 +69,8 @@ function M.charas(ja_rows, strip)
   return out
 end
 
--- the distinct (series, team) pairs active mods declare in card_filters\ (`[[bank_tab]]` / `[[series]]`, not hidden)
-function M.declarations()
-  local out, seen = {}, {}
-  for _, d in ipairs(VRFW.files.declarations("card_filters")) do
-    local data = type(d.data) == "table" and d.data or {}
-    for _, list in ipairs({ "bank_tab", "series" }) do
-      local arr = data[list]
-      if type(arr) == "table" then
-        for _, e in ipairs(arr) do
-          if type(e) == "table" and e.hide ~= true then
-            local s, t = Catalogue.id_value(e.series), Catalogue.id_value(e.team)
-            if s and t and s ~= 0 and t ~= 0 then
-              local k = s .. ":" .. t
-              if not seen[k] then
-                seen[k] = true
-                out[#out + 1] = { s, t }
-              end
-            end
-          end
-        end
-      end
-    end
-  end
-  return out
-end
-
-function M.build(series, belong, charas, decls)
+-- the old Lua builder of the catalogue, kept to compare it with VRFW.character.series_catalogue until both match
+local function lua_build(series, belong, charas, decls)
   local team_names, order, emblems, numbers = {}, {}, {}, {}
   for i, b in ipairs(belong) do
     team_names[b.id] = b.name_text
@@ -216,6 +193,46 @@ function M.build(series, belong, charas, decls)
   end
   return { series = out, team_names = team_names, charas = charas, emblems = emblems,
            person_of = person_of, persons = persons }
+end
+
+-- most differences one compare logs by path
+local DIFFERENCES_SHOWN = 20
+
+-- the paths where tables `a` and `b` differ (up to DIFFERENCES_SHOWN of them in `shown`): the count
+local function differences(a, b, path, shown)
+  if type(a) ~= "table" or type(b) ~= "table" then
+    if a == b then return 0 end
+    if #shown < DIFFERENCES_SHOWN then
+      shown[#shown + 1] = string.format("%s: Lua %s, Rust %s", path, tostring(a), tostring(b))
+    end
+    return 1
+  end
+  local n = 0
+  for k, v in pairs(a) do
+    n = n + differences(v, b[k], path .. "." .. tostring(k), shown)
+  end
+  for k, v in pairs(b) do
+    if a[k] == nil then n = n + differences(nil, v, path .. "." .. tostring(k), shown) end
+  end
+  return n
+end
+
+-- the compare mode of the move to Rust: the old Lua builder over the same inputs against the Rust catalogue `cat`
+local function compare(cat, pairs, names_key)
+  local ja_rows = names_key and VRFW.files.text_rows(names_key) or nil
+  local old = lua_build(M.series_rows(), M.belong_rows(), lua_charas(ja_rows, VRFW.names.without_furigana), pairs)
+  local shown = {}
+  local n = differences(old, cat, "catalogue", shown)
+  info(string.format("compare with VRFW.character.series_catalogue: %d series, %d characters, %d difference(s)%s",
+    #cat.series, #cat.charas, n, #shown > 0 and (" (" .. table.concat(shown, "; ") .. ")") or ""))
+end
+
+--- The catalogue of every series (VRFW.character.series_catalogue): `pairs` = { { series, team } } the mods declare;
+--- `names_key` = the character name text file that tells persons apart (nil: each name text is a person).
+function M.catalogue(pairs, names_key)
+  local cat = VRFW.character.series_catalogue(pairs, names_key)
+  if VRFW.prebuilt_compare("series_catalogue") then compare(cat, pairs, names_key) end
+  return cat
 end
 
 local function better(cat, s, a, b)

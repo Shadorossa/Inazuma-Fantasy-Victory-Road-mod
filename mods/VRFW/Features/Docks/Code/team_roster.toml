@@ -2,7 +2,6 @@ type = "VRFW.Game.Code"
 # Team roster writes (Features/Docks/Scripts/team_roster.lua; docs/framework/passive-config.md section 2c): the game's placement
 # commands of the team editor signal VRFW.team_roster after they ran (phase after: the command is the game's), as
 # VRFW's own squad writes do (team_docks.lua). A listener reads the rosters again when it next needs them.
-schema = 2
 
 # (handle, to set, place, from set, team) -> accepted, code: the team editor's place check and move of one swap kind
 [[VRFW.CommandFilter]]

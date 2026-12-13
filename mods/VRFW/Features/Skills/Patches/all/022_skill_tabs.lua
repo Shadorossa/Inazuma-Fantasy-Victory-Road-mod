@@ -22,8 +22,6 @@ if VRFW.skill_tabs == nil then
     TAB_NEW = 2834115499,
     TAB_BAR = VRFW.name_ids.cmn06_01_list_tab_attach,      -- the tab bar layer (its title text)
     TAB_TEXT = VRFW.name_ids._text_list_tab01,
-    DMY_ON = VRFW.name_ids.icon_list_tab_dmy01_on,
-    DMY_OFF = VRFW.name_ids.icon_list_tab_dmy01_off,
     MARK = 1448280064,
     ROW_LAYER = VRFW.name_ids.team08_02_ability_list_item,   -- a move list row
     ROW_ICON_SLOT = VRFW.name_ids.icon_sp_area_dmy01,        -- the row's category icon slot
@@ -156,9 +154,7 @@ if VRFW.skill_tabs == nil then
         end
         local r = table.pack(setup_icon(layer, instance, look.icon, ...))
         if look.atlas ~= 0 and look.sprite ~= 0 then
-          local target = layer or ST.TAB_ITEM
-          VRFW.host.try_menu_command(ST.SET_SPRITE, target, look.atlas, look.sprite, ST.DMY_ON, 0, instance)
-          VRFW.host.try_menu_command(ST.SET_SPRITE, target, look.atlas, look.sprite_off, ST.DMY_OFF, 0, instance)
+          pcall(VRFW.tab_pager.paint_icon, layer or ST.TAB_ITEM, instance, look.atlas, look.sprite, look.sprite_off)
         end
         return table.unpack(r, 1, r.n)
       end

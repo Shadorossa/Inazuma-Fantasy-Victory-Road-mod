@@ -1,3 +1,4 @@
+-- vrfw: order = 380
 
 ItemFilter = ItemFilter or {}
 
@@ -5,8 +6,6 @@ local info, warn = VRFW.logger("item_filter")
 
 -- The type of the files that declare the sections (their [[add]] records).
 local TYPE = "VRFW.Menu.ItemFilterSection"
--- The declaration's defaults (types\item_filter_section.toml).
-local SECTION_DEFAULTS = { icon = "icon_list_tab_filter08", symbol = "filter_symbol08" }
 -- The windows a section may name.
 local WINDOWS = { equipment = true }
 -- The window's tab strip has room for 9 tabs: the game's own one and the added ones.
@@ -18,7 +17,7 @@ local SERIES_GROUP, STAT_GROUP = 0, 1
 -- List item types of a row: a checkbox of the series group, and the «all» row of a tab.
 local ROW_KIND, ALL_KIND = 1, 8
 local NO_VALUE = 0xFFFFFFFF
-local ROW_SIZE = 0x1C
+local ROW_SIZE = VRFW.memory.size_of("ItemFilter.Row")
 -- The layer the game's series rows are drawn with.
 local ROW_LAYER = "win07_14_chara_filter_list_item_series"
 -- [item] = 1: the items the mods take out of the game, left out of every item list.
@@ -38,9 +37,9 @@ local function declared_sections()
   local list = {}
   for _, f in ipairs(VRFW.declarations.entries(TYPE)) do
     local d = f.record
-    local where = tostring(f.mod) .. ": [[add]] " .. tostring(d.name)
-    if type(d.name) ~= "string" or d.name == "" then
-      warn(where .. " has no name (left out)")
+    local where = tostring(f.mod) .. ": [[add]] " .. tostring(d.id)
+    if type(d.id) ~= "string" or d.id == "" then
+      warn(where .. " has no id (left out)")
     elseif not WINDOWS[d.window] then
       warn(where .. ": window \"" .. tostring(d.window) .. "\" is not a window (equipment) (left out)")
     elseif type(d.text) ~= "string" or d.text == "" then
@@ -52,13 +51,13 @@ local function declared_sections()
     elseif #list >= MAX_TABS then
       warn(where .. string.format(": the window has room for %d sections (left out)", MAX_TABS))
     else
-      local icon = type(d.icon) == "string" and d.icon ~= "" and d.icon or SECTION_DEFAULTS.icon
-      local symbol = type(d.symbol) == "string" and d.symbol ~= "" and d.symbol or SECTION_DEFAULTS.symbol
+      local icon = tostring(d.icon)
+      local symbol = tostring(d.symbol)
       local menus = {}
       for _, name in ipairs(d.menus) do
         if type(name) == "string" then menus[VRFW.crc32(name)] = true end
       end
-      list[#list + 1] = { name = d.name, mod = tostring(f.mod), text = d.text, icon = VRFW.crc32(icon),
+      list[#list + 1] = { name = d.id, mod = tostring(f.mod), text = d.text, icon = VRFW.crc32(icon),
         icon_off = VRFW.crc32(icon .. "_off"), symbol = VRFW.crc32(symbol), serve = d.serve, menus = menus }
     end
   end
@@ -163,30 +162,31 @@ end
 -- The rows of the tab shown, written over the series rows the game built: the «all» row, then one row per value.
 local function write_rows(window)
   local w = VRFW.memory.struct("ItemFilter.Window", window)
-  local tab = w.tab
+  local tab = w.Tab
   local values = ItemFilter.rows[tab]
   if not values then return end
-  local rows, capacity = w.rows, w.row_capacity
-  if type(rows) ~= "number" or rows == 0 or w.row_count < 1 or capacity < 1 then
+  local rows, capacity = w.Rows, w.RowCapacity
+  if type(rows) ~= "number" or rows == 0 or w.RowCount < 1 or capacity < 1 then
     error("the game built no row for tab " .. tostring(tab))
   end
+  if not ROW_SIZE then error("the game profile has no ItemFilterRow size") end
   local all = VRFW.memory.struct("ItemFilter.Row", rows)
-  if all.kind ~= ALL_KIND then error("the first row of tab " .. tostring(tab) .. " is not the «all» row") end
-  all.option = tab
-  all.option_right = tab
+  if all.Kind ~= ALL_KIND then error("the first row of tab " .. tostring(tab) .. " is not the «all» row") end
+  all.Option = tab
+  all.OptionRight = tab
   local n = math.min(#values, capacity - 1)
   local layer = VRFW.crc32(ROW_LAYER)
   for i = 1, n do
     local row = VRFW.memory.struct("ItemFilter.Row", rows + i * ROW_SIZE)
-    row.kind = ROW_KIND
-    row.value = values[i]
-    row.option = tab
-    row.value_right = NO_VALUE
-    row.option_right = tab
-    row.layer = layer
-    row.layer_right = layer
+    row.Kind = ROW_KIND
+    row.Value = values[i]
+    row.Option = tab
+    row.ValueRight = NO_VALUE
+    row.OptionRight = tab
+    row.Layer = layer
+    row.LayerRight = layer
   end
-  w.row_count = n + 1
+  w.RowCount = n + 1
   if not ItemFilter.rows_logged then
     ItemFilter.rows_logged = true
     info(string.format("rows written: tab %d, %d row(s) (first time this session)", tab, n))

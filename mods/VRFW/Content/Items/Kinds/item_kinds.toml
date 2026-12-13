@@ -1,0 +1,14 @@
+type = "VRFW.Item.Kind"
+# The game's item kinds whose items are never used up: a shop row of one sells max_stack minus the copies held, never
+# a fixed stock (owner 2026-12-10: «stock = máximo que puedes tener − lo que tienes», outfits first).
+
+[[add]]
+id = "costume"
+list = "ITEM_COSTUME_INFO"
+used_up = false
+
+# Crests are never used up either (owner 2026-12-11: «Sí, como la ropa»): an owned crest's row sells none.
+[[add]]
+id = "emblem"
+list = "ITEM_EMBLEM_INFO"
+used_up = false

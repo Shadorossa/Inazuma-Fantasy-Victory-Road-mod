@@ -1,0 +1,17 @@
+type = "VRFW.Game.Table"
+game_path = "menu/config/menu_graphic_number_config"
+
+# The match HUD tension number's own number row (tension_number.toml renames the number of its plate copies to
+# basicqol_num_tension01): the kizuna plate number's row num_kizuna01 (3 digits, right-aligned, spacing -4, atlas
+# num_at.g4tx), with the digits basicqol_num_tension_0..9 that carry the TENSION bar's colours
+# (tension_digits.image.toml) and no tint (1, 1, 1; retail 0.31, 1, 0.58: the kizuna green). The kizuna plate keeps its
+# own row.
+[[VRFW.Game.TableKeyed]]
+list = "MENU_GRAPHIC_NUMBER"
+key_columns = ["#0"]
+
+[[VRFW.Game.TableKeyed.add]]
+key = 0x01312AB8  # basicqol_num_tension01
+from = 0xA8616582  # num_kizuna01
+# Each cell keeps num_kizuna01's own type: #2 and #4 are decimals there, #3 a whole number (its 1).
+cells = { "#2" = 1.0, "#3" = 1, "#4" = 1.0, "#11" = "basicqol_num_tension_" }

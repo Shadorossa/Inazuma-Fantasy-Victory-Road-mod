@@ -1,0 +1,35 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Zoolan_Rice"
+tags = ["wall", "veteran"]
+
+[edit.model]
+colours = { hair = "#473C66", face = "#B08467", iris = "#000000", skin = "#B08467" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 209, control = 213, technique = 213, pressure = 201, physical = 215, intelligence = 211, agility = 247, freedom = 147 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Astro_Break" = 13,
+  "VR.Technique.Giant_Spider" = 20,
+  "VR.Technique.Majin_The_Hand_Forest" = 30,
+  "VR.Technique.Mugen_The_Hand" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "The All-Seeing Hand",
+  es = "Mano que todo lo ve",
+  fr = "La main qui voit tout",
+  de = "Die allsehende Hand",
+  it = "La mano che tutto vede",
+  pt = "A mão que tudo vê",
+  ja = "全てを見通す手",
+  zh_hans = "洞悉一切之手",
+  zh_hant = "洞悉一切之手",
+}
+effects = { technique_power = "+10%", if = { technique = "VR.Technique.Majin_The_Hand_Forest" } }
+icon = "VictoryRoadDeluxe.passive_catch_self"

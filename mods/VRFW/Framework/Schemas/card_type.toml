@@ -1,7 +1,6 @@
 type = "VRFW.Framework.DeclSchema"
 # Schema of `[[VRFW.CardType]]`: a card type (card rarity) as the filter windows and player bank treat it.
 # Unknown keys, wrong types or out-of-range values leave the declaration out with a warning.
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
@@ -9,6 +8,7 @@ id = "VRFW.Card.Type"
 version = 1
 
 [add.entry.CardType]
+layered = true
 # Key of the declaration: `<mod>.<name>`; for one rarity declared twice the later mod's keys win, key by key.
 doc = "a card type (a card rarity): how the filter windows' «Rareza» tab and the player bank treat it"
 rarity = { type = "int", min = 0, max = 15, required = true, doc = "the card rarity (character record +0x10, chara_param rarity column)" }
@@ -22,4 +22,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "a-z 0-9 _"
-v1_key = "name"

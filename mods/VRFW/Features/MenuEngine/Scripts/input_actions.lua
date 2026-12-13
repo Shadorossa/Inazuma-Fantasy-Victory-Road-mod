@@ -1,3 +1,4 @@
+-- vrfw: order = 360
 -- CMND_VRFW_INPUT_ACTION: the input actions the mods declare, answered from the library VRFW.input_actions.
 
 InputActions = InputActions or {}

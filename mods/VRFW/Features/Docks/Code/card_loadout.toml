@@ -1,0 +1,9 @@
+type = "VRFW.Game.Code"
+# The card loadout (Scripts/card_loadout.lua, library Framework/Lib/card_loadout.lua; declarations VRFW.CardLoadout,
+# docs/framework/card-loadout.md): the slots of a card build for the Lua patches, which cannot read declarations.
+
+# () -> declared, moves, Spirit board slot, Mix board slot, equipment, passives (false, 0, 0, 0, 0, 0 when no active mod
+# declares a loadout)
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_LOADOUT"
+handler = "VRFW.card_loadout_command.answer"

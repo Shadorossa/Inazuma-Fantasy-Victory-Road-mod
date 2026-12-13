@@ -1,3 +1,4 @@
+-- vrfw: order = 230
 -- The equipment facts a filter tab can ask for (docs/framework/equipment-bonus.md, «Filter tabs»): the serve command
 -- CMND_VRFW_EQUIPMENT_ITEM_FILTER of the sections of type VRFW.Menu.ItemFilterSection. Glue only: every fact is a read
 -- of VRFW.item or of the passive library.

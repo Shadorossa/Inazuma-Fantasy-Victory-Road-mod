@@ -57,8 +57,7 @@ if VRFW.host ~= nil and VRFW.team_bonus_pages == nil then
   local DOT_OFF, DOT_ON = crc("_page02_01_off"), crc("_page02_01_on")
 
   local function locals()
-    local h = VRFW.host.hosts[STEM]
-    return h and h.L or nil
+    return VRFW.host.locals(STEM)
   end
 
   --- Advanced: Adds page `d` (see the header); answers true, or false, why.

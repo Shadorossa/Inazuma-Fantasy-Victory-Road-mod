@@ -123,7 +123,7 @@ local function caller_mod()
   return type(patch_file) == "string" and patch_file:match("^mods/([^/]+)/") or nil
 end
 
---- VRFW.host.on(stem, point, spec): runs spec.fn at a point ("OnInit", "Step"...) of menu `stem`; the same stem, point and id replace it. Returns the entry, or false and why. Safe at load.
+--- VRFW.host.on(stem, point, spec): runs spec.fn at a point ("OnInit", "Step"...) of menu `stem`; the same stem, point and id replace it. spec.hosted_only = true: a handler an every-menu patch puts on the script it runs in, dropped without a note where that script has no framework host. Returns the entry, or false and why. Safe at load.
 function host.on(stem, point, spec)
   if type(stem) ~= "string" or type(point) ~= "string" or type(spec) ~= "table" then
     return refuse(stem, "VRFW.host.on(stem, point, spec): strings and a table expected")
@@ -168,6 +168,7 @@ function host.on(stem, point, spec)
   entry.from = caller_mod()
   entry.script = host.script()
   entry.create = spec.create == true
+  entry.hosted_only = spec.hosted_only == true
   host.ids[id], host.ids[entry.mod] = true, true
   host.gen = host.gen + 1
   local menu_host = host.hosts[stem]
@@ -701,6 +702,25 @@ function host.locals(stem)
   return menu_host ~= nil and menu_host.L or nil
 end
 
+--- VRFW.host.local_value(stem, name): the retail script local `name` of menu `stem` (host locals map), nil when the menu has no host or the local cannot be read (logged by the host). Call: in a handler.
+function host.local_value(stem, name)
+  local locals = host.locals(stem)
+  if locals == nil then
+    return nil
+  end
+  return locals[name]
+end
+
+--- VRFW.host.set_local(stem, name, value): writes the retail script local `name` of menu `stem`; false when the menu has no host (a local the map lacks is logged by the host and left alone). Call: in a handler.
+function host.set_local(stem, name, value)
+  local locals = host.locals(stem)
+  if locals == nil then
+    return false
+  end
+  locals[name] = value
+  return true
+end
+
 --- VRFW.host.call_global(name, ...): calls the script's global function `name` with the arguments and answers its results; nil when there is no such function. Call: in a handler.
 function host.call_global(name, ...)
   local f = rawget(_ENV, name)
@@ -725,17 +745,24 @@ end
 
 -- Logs every hook handler a patch file of this script registered on its own stem when that stem has no host: no
 -- dispatcher ever calls it (a host comes only from a [[host]] record of the game profile, docs/internal/lua-hosts.md).
+-- A `hosted_only` handler (an every-menu patch's, on whatever script it runs in) is dropped there without a note: the
+-- note was 1,600 lines a session for the trigger scripts and the unnamed VMs (owner log 2026-12-11).
 local function note_unhosted()
   for stem, points_of_stem in pairs(host.reg) do
     local menu_host = host.hosts[stem]
     if not (menu_host ~= nil and menu_host.active) then
       for point, list in pairs(points_of_stem) do
+        local kept = {}
         for _, entry in ipairs(list) do
-          if CALLS[entry.phase] and entry.script == stem then
-            host.note(stem, entry.id .. " (" .. point .. ", " .. entry.phase .. ") never runs: " .. stem
-              .. " has no framework host (add its [[host]] record to the game profile's lua.toml)")
+          if not (entry.hosted_only and entry.script == stem) then
+            kept[#kept + 1] = entry
+            if CALLS[entry.phase] and entry.script == stem then
+              host.note(stem, entry.id .. " (" .. point .. ", " .. entry.phase .. ") never runs: " .. stem
+                .. " has no framework host (add its [[host]] record to the game profile's lua.toml)")
+            end
           end
         end
+        points_of_stem[point] = kept
       end
     end
   end

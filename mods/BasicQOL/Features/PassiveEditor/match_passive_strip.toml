@@ -6,7 +6,6 @@ type = "VRFW.Menu"
 # graft reads it from the layer. Like the game's own buff tiles, every added layer is in the menu's layer group with the
 # game's default flags (opened and closed with the menu, with its animations) and hangs on the row anchor's joint
 # _atc_teambuff01 (the last patch below), so the engine carries it with the anchor as it carries the game's tiles.
-schema = 2
 
 # The added tiles and the bar: the game's team buff tile with a colour preset on its base. CMND_MATERIAL_COLOR names a
 # colour preset of the object (a CMenuChangeMaterialColor row), and the game's tile has none: until 2026-12-05 the
@@ -16,7 +15,7 @@ name = "basicqol_hud_passive_tile"
 from = "soccer00_51_team_buff_icon"
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
-    { block = "CMenuChangeMaterialColor", parameter = "basicqol_hud_tile_tint", values = [{ crc = "teambuff_base01_mat_01" }] },
+    { block = "CMenuChangeMaterialColor", parameter = "basicqol_hud_tile_tint", values = ["teambuff_base01_mat_01"] },
 ]
 
 [[VRFW.MenuPatch]]

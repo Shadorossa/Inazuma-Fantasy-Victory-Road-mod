@@ -1,84 +1,33 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "ainsley_burns"  # Ainsley Burns
-
-[edit.moves]
-whs00540 = 9  # Double Grenade
-whs00430 = 22  # Dark Tornado
-who00450 = 33  # Big Fan
-whd00090 = 50  # Shadow Stitch
-
-[[edit.cards]]
-id = "c01004050"  # FW/MF · mountain
-rank = 3
-growth = "normal"
-stats = { kick = 178, control = 279, technique = 270, pressure = 165, physical = 188, intelligence = 208, agility = 166, freedom = 49 }
-cells = { rogue_rarity = 1 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c01004050"
+id = "VR.Character.Ainsley_Burns"
 tags = ["trickster", "brain"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#E09F8D", face = "#EFCD9D", iris = "#000000", skin = "#EFCD9D" }
 
-# Ainsley Burns: Deadly Feint
-[[edit.embed.add]]
-id = "c01004050_deadly_feint"
-blocks = ["ie1_count_own_saga_team_max3", "ie1_techniquepower_self_dribble_2", "ie1_card_c01004050"]
-icon = "VictoryRoadDeluxe.passive_dribble_self_count"
-caps = ["own_total"]
+[edit.param]
+stats = { kick = 178, control = 279, technique = 270, pressure = 165, physical = 188, intelligence = 208, agility = 166, freedom = 49 }
 
-[[edit.embed.VRFW.Character]]
-character = "c01004050"
-passive = "c01004050_deadly_feint"
+[edit.skills]
+techniques = {
+  "VR.Technique.Double_Grenade" = 9,
+  "VR.Technique.Dark_Tornado" = 22,
+  "VR.Technique.Big_Fan" = 33,
+  "VR.Technique.Shadow_Stitch" = 50,
+}
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "ie1_card_c01004050"
-passive = "signature_c01004050"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c01004050"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Deadly Feint[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+2%[C] (max 3)"
-description.es = "[CPASSIVE01]Amago certero[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+2 %[C] (máx. 3)"
-description.fr = "[CPASSIVE01]Feinte juste[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+2 %[C] (max 3)"
-description.de = "[CPASSIVE01]Treffsichere Finte[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
-description.it = "[CPASSIVE01]Finta centrata[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+2%[C] (max 3)"
-description.pt = "[CPASSIVE01]Finta certeira[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+2%[C] (máx. 3)"
-description.ja = "[CPASSIVE01]的確なフェイント[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]（最大3人）"
-description.zh_hans = "[CPASSIVE01]精准假动作[C]\\n场上每有1名同系列的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
-description.zh_hant = "[CPASSIVE01]精準假動作[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c01004050"
-hair = "#E09F8D"
-face = "#EFCD9D"
-iris = "#000000"
-skin = "#EFCD9D"
+[edit.passive]
+name = {
+  en = "Deadly Feint",
+  es = "Amago certero",
+  fr = "Feinte juste",
+  de = "Treffsichere Finte",
+  it = "Finta centrata",
+  pt = "Finta certeira",
+  ja = "的確なフェイント",
+  zh_hans = "精准假动作",
+  zh_hant = "精準假動作",
+}
+effects = { dribble_power = "+2%", per = "same_saga" }

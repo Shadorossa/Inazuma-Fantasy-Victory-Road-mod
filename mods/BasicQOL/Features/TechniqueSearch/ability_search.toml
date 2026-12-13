@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Technique name search of the ability list (Habilidades), run by scripts\ability_search.lua for
 # assets\lua\ability_list_menu\900_technique_search.lua: rows the search does not match leave each build of the list.
@@ -32,7 +31,6 @@ handler = "BasicQOL.AbilitySearchDecide"
 
 [[VRFW.Command.embed]]
 type = "VRFW.Menu.Input"
-schema = 1
 # Shop technique name search key (Features/TechniqueSearch/Patches/shop_menu_buy/900_technique_search.lua): keyboard F, pad START, polled
 # only in the shop. Pad R3 is the technique preview there and in «Habilidades» (owner 2026-12-08); START is the shop's free
 # button (the shop's own rows take A, B, X, Y, L2 / R2, the cross keys and the right stick; L3 opens the top bar, SELECT
@@ -51,33 +49,36 @@ screens = ["shop_menu_buy"]
 [[VRFW.Command.embed]]
 type = "VRFW.Game.Text"
 table = "menu_text"
-schema = 2
 
 # its row in the controls screen
 [[VRFW.Command.embed.add]]
 id = "basicqol_technique_search_action"
-text.en = "Search special moves (shop)"
-text.es = "Buscar supertécnicas (tienda)"
-text.fr = "Rechercher des techniques spéciales (boutique)"
-text.de = "Spezialtechniken suchen (Shop)"
-text.it = "Cerca tecniche speciali (negozio)"
-text.pt = "Procurar técnicas especiais (loja)"
-text.ja = "必殺技を検索（ショップ）"
-text.zh_hans = "搜索必杀技（商店）"
-text.zh_hant = "搜尋必殺技（商店）"
+text = {
+  en = "Search special moves (shop)",
+  es = "Buscar supertécnicas (tienda)",
+  fr = "Rechercher des techniques spéciales (boutique)",
+  de = "Spezialtechniken suchen (Shop)",
+  it = "Cerca tecniche speciali (negozio)",
+  pt = "Procurar técnicas especiais (loja)",
+  ja = "必殺技を検索（ショップ）",
+  zh_hans = "搜索必杀技（商店）",
+  zh_hant = "搜尋必殺技（商店）",
+}
 
 # the title of the game's text entry
 [[VRFW.Command.embed.add]]
 id = "basicqol_technique_search_title"
-text.en = "Search special move"
-text.es = "Buscar supertécnica"
-text.fr = "Rechercher une technique spéciale"
-text.de = "Spezialtechnik suchen"
-text.it = "Cerca tecnica speciale"
-text.pt = "Procurar técnica especial"
-text.ja = "必殺技を検索"
-text.zh_hans = "搜索必杀技"
-text.zh_hant = "搜尋必殺技"
+text = {
+  en = "Search special move",
+  es = "Buscar supertécnica",
+  fr = "Rechercher une technique spéciale",
+  de = "Spezialtechnik suchen",
+  it = "Cerca tecnica speciale",
+  pt = "Procurar técnica especial",
+  ja = "必殺技を検索",
+  zh_hans = "搜索必杀技",
+  zh_hant = "搜尋必殺技",
+}
 
 # the button guide's key glyph: the markup of the search command (F on a keyboard, START on a pad)
 [[VRFW.Command.embed.add]]

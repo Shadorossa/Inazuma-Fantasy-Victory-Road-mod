@@ -1,0 +1,82 @@
+type = "VRFW.Hissatsu"
+# Fire Tornado, Back Tornado and Dark Tornado (its aura recoloured, Effects/ball.toml): one flight.
+
+[[edit]]
+id = ["VR.Technique.Fire_Tornado", "VR.Technique.Back_Tornado", "VR.Technique.Dark_Tornado"]
+trajectory = { points = [[0.0, 2.0]] }
+
+[[edit]]
+id = "VR.Technique.Fire_Tornado"
+
+# Fire Tornado: in-flight shot aura; its object is a frozen built file beside this file. Dark Tornado and Back Tornado
+# wear the same aura recoloured: each copy's values were measured from that move's own cut-in object (ev60004300,
+# ev60003200), part by part against the parts of the same role (fire_tornado_ball_fx.py colour_plan, scratch repository).
+[edit.shot_aura]
+id = "fire_tornado"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6003ft00/ev6003ft00.objbin"
+
+[[edit]]
+id = "VR.Technique.Dark_Tornado"
+
+# Dark Tornado: indigo / violet fire with dark streaks (cut-in object ev60004300)
+# the flame waves and the fire particles take the waves' hue
+# the red glow
+# the yellow glow
+[edit.shot_aura]
+id = "dark_tornado"
+base = "VR.Effect.Technique_Shot_Forest"
+object = "Effects/ev6003ft00/ev6003ft00.objbin"
+
+[edit.shot_aura.colors]
+_325_aura_tamaR_01 = { hue = 250.1, saturation = 0.806, value = 0.608 }
+_640_aura_tamaY_01 = { hue = 241.9, saturation = 0.476, value = 0.836 }
+wave = { hue = 247.1, pieces = ["_461_ball_wave_02", "_505_ball_wave_01", "particles"] }
+whs0001_ef_02 = { saturation = 0.708, turn = -142.2, value = 0.319 }
+whs0001_ef_04 = { saturation = 0.826, turn = -149.0, value = 0.318 }
+whs0001_ef_12 = { saturation = 0.856, turn = -139.9, value = 0.68 }
+whs0001_ef_17 = { saturation = 0.478, turn = -153.5, value = 0.943 }
+
+[[edit]]
+id = "VR.Technique.Back_Tornado"
+
+# Back Tornado: blue wind (cut-in object ev60003200)
+# the flame waves and the fire particles take the waves' hue
+# the red glow
+# the yellow glow
+[edit.shot_aura]
+id = "back_tornado"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6003ft00/ev6003ft00.objbin"
+
+[edit.shot_aura.colors]
+_325_aura_tamaR_01 = { hue = 220.2 }
+_640_aura_tamaY_01 = { hue = 190.1, saturation = 1.038 }
+wave = { hue = 214.1, pieces = ["_461_ball_wave_02", "_505_ball_wave_01", "particles"] }
+whs0001_ef_02 = { saturation = 0.969, turn = -177.3, value = 0.943 }
+whs0001_ef_04 = { saturation = 1.129, turn = 176.0, value = 0.94 }
+whs0001_ef_12 = { saturation = 1.001, turn = -172.9, value = 1.001 }
+whs0001_ef_17 = { saturation = 0.758, turn = 168.8, value = 1.003 }
+
+[[edit]]
+id = "VictoryRoadDeluxe.Technique.Fire_Tornado_X"
+
+# Fire Tornado X (Victory Road Deluxe's VictoryRoadDeluxe.fire_tornado_x): the red and white of Mano Celestial X
+# (cut-in object ev63005300), each part from the God Hand X part of the same job (Victory Road Deluxe's
+# Effects/fire_tornado_x.toml): the fire core -> the hand balls' white core, the waves and the red glow -> their red
+# layers, the yellow glow -> the white hit light, the streaks -> the red slashes of the X.
+# the flame waves, the red glow and the fire particles take the red of the hand's balls
+# the yellow glow takes the white of the hit light
+[edit.shot_aura]
+id = "fire_tornado_x"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6003ft00/ev6003ft00.objbin"
+
+[edit.shot_aura.colors]
+_640_aura_tamaY_01 = { hue = 0.0, saturation = 0.0 }
+wave = { hue = 0.0, pieces = ["_325_aura_tamaR_01", "_461_ball_wave_02", "_505_ball_wave_01", "particles"] }
+whs0001_ef_02 = { hue = 0.0, saturation = 1.095, value = 1.003 }
+whs0001_ef_04 = { hue = 0.0, saturation = 1.277, value = 1.0 }
+whs0001_ef_10 = { image = "Effects/fire_tornado_x_glow.png" }
+whs0001_ef_12 = { hue = 0.0, saturation = 1.003, value = 1.006 }
+whs0001_ef_17 = { hue = 0.0, saturation = 0.0, value = 1.006 }

@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the retail team dock functions at load)
+-- lua_patch.scope: wraps __SetupTeamDockItemLayerCore UpdateTeamDockChangeGuideNo
 
 -- Team plates and the dock change guide show the number of the template a dock holds (1..999).
 BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}

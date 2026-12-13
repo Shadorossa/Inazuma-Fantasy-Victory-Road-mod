@@ -12,10 +12,9 @@ if BasicQOL.bb_rows == nil then
     MOVE_SOUND = crc32("sy0000"),
     -- () -> true while the hub must not take a press (the retail busy check CMND_REGIST_FINISH_PEAV).
     GAME_BUSY = VRFW.commands.REGIST_FINISH_PEAV,
-    -- Frames the hub settles before the row is opened, and the most it waits for its list.
-    HUB_SETTLE_FRAMES = 20,
-    WAIT = 600,
-    row = nil, frames = 0, co = nil,
+    -- The row is looked for once the hub ended opening (OnOpenEndLayer); the most it waits for its list is
+    -- options.toml [config.top_bar] hub_wait_seconds, real seconds from OnInit (logged on give-up).
+    row = nil, opened = false, wait = nil, co = nil,
   }
   BasicQOL.bb_rows = B
   local log = VRFW.logger.new("BasicQOL bb_rows")
@@ -66,10 +65,12 @@ if BasicQOL.bb_rows == nil then
     if B.row == nil then
       return
     end
-    B.frames = B.frames + 1
-    if B.frames > B.WAIT then
-      log("give up: the list never got ready for row", B.row)
+    if B.wait:over() then
+      log("give up: the list was not ready within", B.wait.seconds, "s for row", B.row)
       B.row = nil
+      return
+    end
+    if not B.opened then
       return
     end
     local target = nil
@@ -83,7 +84,7 @@ if BasicQOL.bb_rows == nil then
       B.row = nil
       return
     end
-    if B.frames < B.HUB_SETTLE_FRAMES or VRFW.host.menu_command(C.IS_CTRL_FOCUS_ACTIVE, target.layer) ~= true or busy() then
+    if VRFW.host.menu_command(C.IS_CTRL_FOCUS_ACTIVE, target.layer) ~= true or busy() then
       return
     end
     B.row = nil
@@ -102,15 +103,27 @@ if BasicQOL.bb_rows == nil then
   VRFW.host.wrap("OnInit", function(init)
     return function(...)
       local r = table.pack(init(...))
-      B.row, B.frames, B.co = wanted(), 0, nil
+      B.row, B.opened, B.wait, B.co = wanted(), false, nil, nil
       if B.row ~= nil then
+        B.wait = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "top_bar.hub_wait_seconds", "number"))
+        B.wait:start()
         log("top bar step: row", B.row)
       end
       return table.unpack(r, 1, r.n)
     end
   end, { id = "BasicQOL.bb_rows.OnInit" })
 
-  -- frame-calls: works only while a top bar step waits for a row (B.row, at most B.WAIT frames) or opens it (B.co)
+  -- The hub ended opening: the asked row may be looked for from the next Step.
+  VRFW.host.wrap("OnOpenEndLayer", function(open_end)
+    return function(...)
+      local r = table.pack(open_end(...))
+      B.opened = true
+      return table.unpack(r, 1, r.n)
+    end
+  end, { id = "BasicQOL.bb_rows.OnOpenEndLayer" })
+
+  -- frame-calls: works only while a top bar step waits for a row (B.row, at most hub_wait_seconds; no game call before
+  -- the hub ended opening) or opens it (B.co)
   VRFW.host.wrap("Step", function(original)
     return function(...)
       local r = table.pack(original(...))

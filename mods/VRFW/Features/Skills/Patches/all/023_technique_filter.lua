@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps the retail filter functions at load)
+-- lua_patch.scope: wraps SaveFilterData LoadFilterData OpenFilter OnAfterReceiveFilterParamCommon
 
 --- Internal: Namespace of the technique filter extension.
 VRFW.technique_filter = VRFW.technique_filter or {}

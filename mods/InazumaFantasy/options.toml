@@ -1,5 +1,4 @@
 type = "VRFW.Option"
-schema = 2
 
 # The mod serves its own title logo (Content/Title/title_art), so the framework's logo stays off.
 [config.VRFW.TitleArt]
@@ -7,6 +6,28 @@ own = true
 
 # The Song of Remembrance update notice of «Información» (Features/News/NewsEntries/song_of_remembrance.toml) appears from this UTC
 # date (year, month, day), read by Features/News/Patches/all/100_release_news.lua. The advent card of the same day is dated in
-# Tables/advent_calendar_config.toml.
+# Features/AdventCalendar/.
 [config.update_news]
 song_of_remembrance_start = [2026, 11, 25]
+
+# Every short passive of the mod's characters ([add.passive], docs/framework/mod-layout-v2.md section 9g) is read only with
+# VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01; the archetype tags are always read, owner 2026-12-03)
+# and counts in the own passives' cap (`caps = []` in a passive: in none).
+[defaults.short_passive]
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+caps = ["VictoryRoadDeluxe.own_total"]
+# of a passive that raises or lowers a whole team, his or the rival one
+caps_open = ["VictoryRoadDeluxe.own_total", "VictoryRoadDeluxe.own_open"]
+# the start of every icon: the pieces give the rest (`VictoryRoadDeluxe.passive_shoot_self_present`)
+icons = "VictoryRoadDeluxe.passive"
+# the characters whose passive had the game passive `own_<row>`, which the saves hold (the others: `signature_<row>`)
+former_game_passives = [
+    "c90370081", "c90620000", "c90640000", "c90650000", "c90660000", "c90670000", "c90680000", "c90690000",
+    "c90700000", "c90710000", "c90720000", "c90730000", "c90740000", "c90800010", "c90800020", "c90800030",
+    "c90800040", "c90800050", "c90800060", "c90800070", "c90800080", "c90800090", "c90800100", "c90800110",
+    "c90800120", "c90800130", "c90800140", "c90800150", "c90800160", "c90800180", "c90800190", "c90800200",
+    "c90800210", "c90800260", "c90800270", "c90800280", "c90800290", "c90800300", "c90800310", "c90800320",
+    "c90800330", "c90800340", "c90800350", "c90800360", "c90800370", "c90800380", "c90800390", "c90810000",
+    "c90820000", "c90840000",
+]

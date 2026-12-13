@@ -1,3 +1,6 @@
+-- vrfw: memory_kb = 8192
+-- The avatar file: CMND_BASICQOL_AVATAR_FILE_EXPORT writes the avatar being edited to a player file (avatar_file.lua).
+-- One export reads two records and a few lists: the built-in memory (8 MB) is plenty.
 -- Avatar files: an avatar written to a shared player file (VRFW.share kind "player") with everything the game keeps for
 -- him, so the owner can turn him into a mod character (docs/framework/share-files.md «Player files»,
 -- docs/guides/community-character.md). The game's records travel byte for byte beside their decoded fields; nothing is

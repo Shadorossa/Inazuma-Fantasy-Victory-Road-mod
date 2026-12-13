@@ -1,3 +1,4 @@
+-- vrfw: order = 640
 -- Passive configuration service (docs/framework/passive-config.md): each player's chosen passives per save slot, applied
 -- natively by the slot reader detours (Features/Archetypes/archetype.toml) from the tables this script fills; the editor commands
 -- and the retail command filters of Features/Passives/Code/passive_config.toml. Off until a mod declares a [VRFW.Passive.ConfigPolicy];
@@ -18,45 +19,47 @@ local Id = VRFW.ids
 
 local info, warn, err, debug = VRFW.logger("passive_config")
 
-local TYPE = "VRFW.Passive.Config"
+-- the script's fixed values in one table (the chunk's main function keeps room under Lua's 200-local limit)
+local K = {}
+K.TYPE = "VRFW.Passive.Config"
 local N = R.N_SLOTS
 
 -- the native service tables the detours read (docs/internal/native.md section 2.7)
-local T_SLOTS, T_UNLOCK, T_ALL = "Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen"
-local T_OWN, T_OWN_OPEN = "Passive.OwnSlot", "Passive.OwnOpen"
-local T_MODE_OFF = "Passive.ModeOff"
+K.T_SLOTS, K.T_UNLOCK, K.T_ALL = "Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen"
+K.T_OWN, K.T_OWN_OPEN = "Passive.OwnSlot", "Passive.OwnOpen"
+K.T_MODE_OFF = "Passive.ModeOff"
 -- the match members that are no saved player whose place gives them the other layout: their slot answers and unlocks
 -- (read by the order = 100 detours)
-local T_PLACE_SLOT, T_PLACE_OPEN = "Passive.PlaceSlot", "Passive.PlaceOpen"
+K.T_PLACE_SLOT, K.T_PLACE_OPEN = "Passive.PlaceSlot", "Passive.PlaceOpen"
 -- the signal of a roster write (VRFW.team_roster: the game's placement commands and VRFW's squad writes)
-local ROSTER_SIGNAL = "script:signal:VRFW.team_roster"
+K.ROSTER_SIGNAL = "script:signal:VRFW.team_roster"
 -- the slot reader hook whose original gives a slot without any configuration
-local SLOT_READER = "VRFW.PassiveSlotId"
-local RARITY_VERSION = "ArchPassiveRarity"
-local RECORD_STRUCT = "PassiveConfig.CharaRecord"
+K.SLOT_READER = "VRFW.PassiveSlotId"
+K.RARITY_VERSION = "ArchPassiveRarity"
+K.RECORD_STRUCT = "PassiveConfig.CharaRecord"
 -- the off states (Features/Passives/Code/passive_slots.toml, Features/Passives/Code/passive_config.toml)
-local OFF_STATES = { "VRFW.passive.mode_off", "VRFW.passive.all_off", "VRFW.passive.slots_off" }
-local MODE_ID_STATE = "VRFW.mode.id."
+K.OFF_STATES = { "VRFW.passive.mode_off", "VRFW.passive.all_off", "VRFW.passive.slots_off" }
+K.MODE_ID_STATE = "VRFW.mode.id."
 
 -- retail command fields: CMND_GET_CHARA_TEAM_PASSIVE_INFO (0 id, 1 value, 2 unlocked), 0x4375DC93's archetype icon,
 -- CMND_GET_CHARA_INFO's archetype of a param, CMND_GET_PASSIVE_EFFECT_INFO's build icon count and build icon
-local PLATE_ID, PLATE_VALUE, PLATE_UNLOCKED = 0, 1, 2
-local FIELD_EFFECT_BUILD_COUNT, FIELD_EFFECT_BUILD = 3, 4
+K.PLATE_ID, K.PLATE_VALUE, K.PLATE_UNLOCKED = 0, 1, 2
+K.FIELD_EFFECT_BUILD_COUNT, K.FIELD_EFFECT_BUILD = 3, 4
 -- character handle classes (bits 12-15): a saved character, a team copy, none
-local HANDLE_SAVED = { [0] = true, [7] = true }
-local HANDLE_NONE_FIRST, HANDLE_NONE_CLUB = 0xD, 6
+K.HANDLE_SAVED = { [0] = true, [7] = true }
+K.HANDLE_NONE_FIRST, K.HANDLE_NONE_CLUB = 0xD, 6
 -- the inventory record of an item: its item id at +4
-local INV_ITEM_AT = 4
-local POINTER_MIN = 0x10000
+K.INV_ITEM_AT = 4
+K.POINTER_MIN = 0x10000
 
 -- the writes between two steps of the refresh job, the writes of a command's pump; the pump and retry periods
-local PUMP_STEP_MS, SLICE_COMMAND_MS, PUMP_EVERY_MS, RETRY_EVERY_MS = 1, 3, 100, 1000
+K.PUMP_STEP_MS, K.SLICE_COMMAND_MS, K.PUMP_EVERY_MS, K.RETRY_EVERY_MS = 1, 3, 100, 1000
 -- the job that scans a slot and writes the players it queued (VRFW.job)
-local REFRESH_JOB = "native tables"
+K.REFRESH_JOB = "native tables"
 -- the saved players the job's scan reads between two steps
-local STEP_PLAYERS = 128
+K.STEP_PLAYERS = 128
 -- unreadable records logged at most this many times
-local UNREADABLE_LOG_LIMIT = 12
+K.UNREADABLE_LOG_LIMIT = 12
 
 local POLICY, LAYOUT, RULES, UNLOCK, PLAYER = nil, nil, nil, R.UNLOCK_CONFIGURED, nil
 local CAT, POSITIONS, CARDS, VALUES = nil, {}, {}, {}
@@ -121,7 +124,7 @@ local function state_on(key)
 end
 
 local function passives_off()
-  for _, key in ipairs(OFF_STATES) do
+  for _, key in ipairs(K.OFF_STATES) do
     if state_on(key) then return true end
   end
   return false
@@ -137,7 +140,7 @@ end
 
 -- the declarations of every active mod, sorted by entry: { [entry] = { d } }
 local function declarations()
-  local schema, why = D.schema(TYPE)
+  local schema, why = D.schema(K.TYPE)
   if not schema then error(tostring(why)) end
   local by = {}
   for _, d in ipairs(D.load(schema, function(line) warn(line) end)) do
@@ -151,7 +154,7 @@ end
 local function fill_off_modes()
   local entries, names = {}, {}
   for key, mod in pairs(OFF_MODES) do
-    local id = tonumber((VRFW.state.get(MODE_ID_STATE .. key)))
+    local id = tonumber((VRFW.state.get(K.MODE_ID_STATE .. key)))
     if id and id ~= 0 then
       entries[#entries + 1] = { { id }, 0 }
       names[#names + 1] = string.format("%s (%s, id %d)", key, mod, id)
@@ -161,7 +164,7 @@ local function fill_off_modes()
   local signature = table.concat(names, ",")
   if signature == OFF_SIGNATURE then return end
   OFF_SIGNATURE = signature
-  VRFW.native.table_replace(T_MODE_OFF, nil, entries)
+  VRFW.native.table_replace(K.T_MODE_OFF, nil, entries)
   local total = 0
   for _ in pairs(OFF_MODES) do total = total + 1 end
   info(string.format("passives off in %d of %d declared mode(s): %s", #entries, total, #names > 0 and signature or "none known yet"))
@@ -316,19 +319,19 @@ end
 local function read_player_archetype(by)
   local d = last_of(by.PlayerArchetype, "the player archetype rule")
   if not d then return nil end
-  return { derive = d.v.derive == true, without = d.v.without, origin = d.mod }
+  return { derive = d.v.derive == true, without = d.v.without, avatars = d.v.avatars, origin = d.mod }
 end
 
 -- ------------------------------------------------------------------------------------------------ the catalog
 
 local function resolve_version(id, rarity)
-  if id == 0 or not VRFW.is_on(RARITY_VERSION) then return id end
+  if id == 0 or not VRFW.is_on(K.RARITY_VERSION) then return id end
   local out, idb = VRFW.memory.buffer("passive_config_version", 8), VRFW.memory.buffer("passive_config_id", 4)
   VRFW.memory.write("ptr", out, 0)
   VRFW.memory.write("u32", idb, id)
-  if not pcall(VRFW.call, RARITY_VERSION, out, idb, rarity) then return id end
+  if not pcall(VRFW.call, K.RARITY_VERSION, out, idb, rarity) then return id end
   local p = VRFW.memory.read("ptr", out)
-  if p and p >= POINTER_MIN then
+  if p and p >= K.POINTER_MIN then
     local v = VRFW.memory.read("u32", p)
     if v and v ~= 0 then return v end
   end
@@ -462,8 +465,8 @@ end
 local function owner_of(hdl)
   if hdl == nil or hdl == 0 or R.list_index(hdl) then return nil end
   local class = bit32.band(bit32.rshift(hdl, 12), 0xF)
-  if HANDLE_SAVED[class] then return hdl end
-  if class >= HANDLE_NONE_FIRST or class == HANDLE_NONE_CLUB then return nil end
+  if K.HANDLE_SAVED[class] then return hdl end
+  if class >= K.HANDLE_NONE_FIRST or class == K.HANDLE_NONE_CLUB then return nil end
   local ok, owner = pcall(VRFW.character.owner, hdl)
   return ok and owner or nil
 end
@@ -476,7 +479,7 @@ end
 
 -- (badge, rolled build, rolled Diamond build) of a character record
 local function extra(rec)
-  local x = VRFW.memory.read_struct(RECORD_STRUCT, rec.addr)
+  local x = VRFW.memory.read_struct(K.RECORD_STRUCT, rec.addr)
   if not x then return 0, R.NO_ARCHETYPE, R.NO_ARCHETYPE end
   return x.Badge or 0, x.Build or R.NO_ARCHETYPE, x.DiamondBuild or R.NO_ARCHETYPE
 end
@@ -488,11 +491,11 @@ local function role_of_badge(badge)
   if known ~= nil then return known or nil end
   local ok, p = pcall(function()
     local items = VRFW.game.board_items()
-    if not items or items < POINTER_MIN then return nil end
+    if not items or items < K.POINTER_MIN then return nil end
     return VRFW.call("Board.InvRecord", items, badge)
   end)
-  if not ok or not p or p < POINTER_MIN then return nil end
-  local item = VRFW.memory.read("u32", p + INV_ITEM_AT)
+  if not ok or not p or p < K.POINTER_MIN then return nil end
+  local item = VRFW.memory.read("u32", p + K.INV_ITEM_AT)
   if not item then return nil end
   local role = ROLE_OF_ITEM[item] or false
   ROLE_OF_BADGE[badge] = role
@@ -524,7 +527,7 @@ end
 -- slot k as the game answers it without this service
 local function engine_slot(hdl, k, copy)
   VRFW.memory.write("u32", BUF, 0)
-  if not pcall(VRFW.hook.original, SLOT_READER, BUF, hdl, k - 1, copy or 0) then return 0 end
+  if not pcall(VRFW.hook.original, K.SLOT_READER, BUF, hdl, k - 1, copy or 0) then return 0 end
   return VRFW.memory.read("u32", BUF) or 0
 end
 
@@ -610,15 +613,18 @@ local function probe(hdl)
   -- the place decides the layout: a card in a place of the other layout takes it, with its own stored choices
   local at = PLACES[owner]
   local card, role = R.card_in_place(RULES, CARDS, natural, rarity, natural_role, at and at.place, at and at.role)
+  -- a personal avatar under the player archetype rule's avatars = "none": his editor type is never his archetype
+  local bare = PLAYER ~= nil and PLAYER.avatars == "none" and VRFW.character.kind(owner) == VRFW.character.avatar_kind
   -- hidden: his place gives no passive at all (the none layout): every slot reads empty, no plate offers his passive page
-  return { owner = owner, param = rec.param, rarity = rarity, card = card, role = role, rolled = rolled, get_order = rec.get_order or 0,
+  return { owner = owner, param = rec.param, rarity = rarity, card = card, role = role, rolled = not bare and rolled or nil, bare = bare,
+    get_order = rec.get_order or 0,
     main_position = POSITION[rec.param] or 0, special = own_of(rec, badge, 1) or 0, who = { rec.param, BASES[rec.param] or 0 },
     cross = card ~= natural, layout = Store.layout_of(card), hidden = R.place_hides(RULES, at and at.place), rec = rec,
     badge = badge, natural = natural }
 end
 
 local function subject(pr, base, old)
-  return { card = pr.card, role = pr.role, rarity = pr.rarity, base = base, rolled = pr.rolled, old = old,
+  return { card = pr.card, role = pr.role, rarity = pr.rarity, base = base, rolled = pr.rolled, old = old, bare = pr.bare,
     main_position = pr.main_position, special = pr.special, who = pr.who }
 end
 
@@ -701,8 +707,8 @@ local function fill_static()
       if slots[k] ~= 0 and POLICY.always_unlocked then open[#open + 1] = { { param, k - 1 }, 1 } end
     end
   end
-  VRFW.native.table_replace(T_OWN, nil, own)
-  VRFW.native.table_replace(T_OWN_OPEN, nil, open)
+  VRFW.native.table_replace(K.T_OWN, nil, own)
+  VRFW.native.table_replace(K.T_OWN_OPEN, nil, open)
   info(string.format("native tables: %d chara_param passive slot(s)%s%s", #own,
     reshaped and " (the slot rules' defaults)" or "", POLICY.always_unlocked and ", always unlocked" or ""))
 end
@@ -735,7 +741,7 @@ end
 -- the refresh queue per save slot: { sig = { [hdl] = signature }, todo, head, tail, queued, done, why, doc }
 local CACHE = {}
 local RETRY, LAST_RETRY, UNREADABLE_LOGGED = false, 0, 0
-local LAST_PUMP, PUMPING = -PUMP_EVERY_MS, false
+local LAST_PUMP, PUMPING = -K.PUMP_EVERY_MS, false
 local ARCH, INFO = {}, {}
 -- the refresh job's own code is on the stack now (false while it waits at a step); a refresh asked from inside it
 -- (an event a native read of the job published: a mode query that saw a change, mode/current.rs `snapshot`) is the
@@ -752,14 +758,14 @@ end
 
 local function clear_player(slot, hdl)
   for k = 0, N - 1 do
-    VRFW.native.table_set(T_SLOTS, { slot, hdl, k }, nil)
-    VRFW.native.table_set(T_UNLOCK, { slot, hdl, k }, nil)
+    VRFW.native.table_set(K.T_SLOTS, { slot, hdl, k }, nil)
+    VRFW.native.table_set(K.T_UNLOCK, { slot, hdl, k }, nil)
   end
 end
 
 local function clear_slot_tables(slot)
-  VRFW.native.table_clear(T_SLOTS, slot)
-  VRFW.native.table_clear(T_UNLOCK, slot)
+  VRFW.native.table_clear(K.T_SLOTS, slot)
+  VRFW.native.table_clear(K.T_UNLOCK, slot)
 end
 
 -- what a player's entries depend on besides the store and the static tables: his record (its chara_param and get order
@@ -768,7 +774,7 @@ end
 -- one buffer for every signature: a sweep reads thousands of players, and a table each was garbage enough to run a
 -- collection cycle inside the handler (issues.log 2026-11-26: mode:leave 220 ms, script memory 18.5 -> 10.3 MB)
 local SIG_PARTS = {}
-local SIG_FIXED = 9   -- the parts before the game slots
+K.SIG_FIXED = 9   -- the parts before the game slots
 
 -- the fixed parts of a signature into SIG_PARTS
 local function sig_parts(hdl, param, rarity, level, get_order, badge, build, diamond_build)
@@ -783,35 +789,35 @@ local function signature(hdl)
   if not rec then return nil end
   local badge, build, diamond_build = extra(rec)
   sig_parts(hdl, rec.param, rec.rarity, rec.level, rec.get_order, badge, build, diamond_build)
-  for k = 1, N do SIG_PARTS[SIG_FIXED + k] = engine_slot(hdl, k, 0) end
-  return table.concat(SIG_PARTS, ":", 1, SIG_FIXED + N)
+  for k = 1, N do SIG_PARTS[K.SIG_FIXED + k] = engine_slot(hdl, k, 0) end
+  return table.concat(SIG_PARTS, ":", 1, K.SIG_FIXED + N)
 end
 
 -- The signatures of every saved player as signature() writes them, read in 2 + N calls (the saved columns, the record
 -- fields, one slot reader batch per slot): { [handle] = signature } and the handles in the game's order. Until
 -- 2026-11-29 each player cost about 20 Lua-Rust crossings (record, read_struct, N x the slot reader), about 45 ms for
 -- 3500 players at every slot load, mode:enter and match:end.
-local SAVED_FIELDS = { "handle", "param", "rarity", "level", "get_order", "addr" }
+K.SAVED_FIELDS = { "handle", "param", "rarity", "level", "get_order", "addr" }
 -- the game's own slot values the last sweep read: [k][position] and the position of each handle (the refresh's count of
 -- written entries equal to them, the measure of how many writes the game's answer would make needless)
 local SWEEP_SLOTS, SWEEP_AT = {}, {}
-local RECORD_FIELDS = { "Badge", "Build", "DiamondBuild" }
+K.RECORD_FIELDS = { "Badge", "Build", "DiamondBuild" }
 local function saved_signatures()
-  local cols = VRFW.character.saved_columns(SAVED_FIELDS)
+  local cols = VRFW.character.saved_columns(K.SAVED_FIELDS)
   local handles = cols.handle
   if #handles == 0 then return {}, handles end
-  local x = VRFW.memory.read_struct_columns(RECORD_STRUCT, cols.addr, RECORD_FIELDS) or {}
+  local x = VRFW.memory.read_struct_columns(K.RECORD_STRUCT, cols.addr, K.RECORD_FIELDS) or {}
   local badge, build, diamond = x.Badge or {}, x.Build or {}, x.DiamondBuild or {}
   local slots = {}
-  for k = 1, N do slots[k] = VRFW.hook.original_out(SLOT_READER, "u32", handles, k - 1, 0) or {} end
+  for k = 1, N do slots[k] = VRFW.hook.original_out(K.SLOT_READER, "u32", handles, k - 1, 0) or {} end
   local out, s = {}, SIG_PARTS
   SWEEP_SLOTS, SWEEP_AT = slots, {}
   for i, hdl in ipairs(handles) do
     SWEEP_AT[hdl] = i
     sig_parts(hdl, cols.param[i], cols.rarity[i], cols.level[i], cols.get_order[i], badge[i], build[i], diamond[i])
-    for k = 1, N do s[SIG_FIXED + k] = slots[k][i] or 0 end
-    out[hdl] = table.concat(s, ":", 1, SIG_FIXED + N)
-    if i % STEP_PLAYERS == 0 then refresh_step() end
+    for k = 1, N do s[K.SIG_FIXED + k] = slots[k][i] or 0 end
+    out[hdl] = table.concat(s, ":", 1, K.SIG_FIXED + N)
+    if i % K.STEP_PLAYERS == 0 then refresh_step() end
   end
   return out, handles
 end
@@ -876,14 +882,14 @@ local function write_player(slot, hdl, c, why, sweep)
     end
     RETRY = true
     UNREADABLE_LOGGED = UNREADABLE_LOGGED + 1
-    if UNREADABLE_LOGGED <= UNREADABLE_LOG_LIMIT then
+    if UNREADABLE_LOGGED <= K.UNREADABLE_LOG_LIMIT then
       info(string.format("chara 0x%08X: record not readable (%s): his native entries are kept, written again at the next scan", hdl, tostring(why)))
     end
     return false
   end
   for k = 1, N do
-    VRFW.native.table_set(T_SLOTS, { slot, hdl, k - 1 }, slots[k])
-    VRFW.native.table_set(T_UNLOCK, { slot, hdl, k - 1 }, unlock[k])
+    VRFW.native.table_set(K.T_SLOTS, { slot, hdl, k - 1 }, slots[k])
+    VRFW.native.table_set(K.T_UNLOCK, { slot, hdl, k - 1 }, unlock[k])
   end
   if c then
     c.sig[hdl] = (sweep and sweep[hdl]) or signature(hdl)
@@ -961,7 +967,7 @@ local function scan(slot, why)
     if #saved == 0 then saved_read, RETRY = false, true end
     for i, handle in ipairs(saved) do
       consider(handle)
-      if i % STEP_PLAYERS == 0 then refresh_step() end
+      if i % K.STEP_PLAYERS == 0 then refresh_step() end
     end
   end
   if saved_read then
@@ -973,7 +979,7 @@ local function scan(slot, why)
       end
     end
   end
-  VRFW.native.table_set(T_ALL, slot, UNLOCK == R.UNLOCK_ALL and 1 or nil)
+  VRFW.native.table_set(K.T_ALL, slot, UNLOCK == R.UNLOCK_ALL and 1 or nil)
   if queued > 0 or gone > 0 then
     c.why = why
     info(string.format("native tables of slot %d (%s): %d player(s) to update, %d gone", slot, why, queued, gone))
@@ -1044,8 +1050,8 @@ follow_roster = function(why)
   local changed = Roster.changed(PLACES, places)
   PLACES = places
   if #slots > 0 or PLACE_WRITTEN then
-    VRFW.native.table_replace(T_PLACE_SLOT, nil, slots)
-    VRFW.native.table_replace(T_PLACE_OPEN, nil, open)
+    VRFW.native.table_replace(K.T_PLACE_SLOT, nil, slots)
+    VRFW.native.table_replace(K.T_PLACE_OPEN, nil, open)
     PLACE_WRITTEN = #slots > 0
   end
   if #changed > 0 then ARCH, INFO = {}, {} end
@@ -1061,7 +1067,7 @@ follow_roster = function(why)
       end
     end
     c.why = "roster changed"
-    pump(slot, SLICE_COMMAND_MS)
+    pump(slot, K.SLICE_COMMAND_MS)
   end
   if #changed > 0 or #slots > 0 then
     debug(string.format("roster places (%s): %d card(s) changed place, %d slot answer(s) of other match members", why, #changed, #slots))
@@ -1080,7 +1086,7 @@ local function refresh_slot()
   local slot = VRFW.slots.active()
   if not mode_slot() then return slot end
   clear_slot_tables(slot)
-  VRFW.native.table_set(T_ALL, slot, nil)
+  VRFW.native.table_set(K.T_ALL, slot, nil)
   CACHE[slot] = nil
   return nil
 end
@@ -1093,7 +1099,7 @@ local function refresh_job(slot, why)
       REFRESH_AGAIN = nil
       -- the signatures the scan read: the pump takes each written player's from them
       local sweep = scan(slot, why)
-      while REFRESH_AGAIN == nil and pump(slot, PUMP_STEP_MS, sweep) do refresh_step() end
+      while REFRESH_AGAIN == nil and pump(slot, K.PUMP_STEP_MS, sweep) do refresh_step() end
       if REFRESH_AGAIN == nil then break end
       why = REFRESH_AGAIN
       slot = refresh_slot()
@@ -1105,19 +1111,19 @@ end
 local function refresh(why)
   if not ACTIVE then return end
   -- a failed job is dropped with its flag still up: only a job still listed is on the stack
-  if IN_REFRESH_JOB and VRFW.job.running(REFRESH_JOB) then
+  if IN_REFRESH_JOB and VRFW.job.running(K.REFRESH_JOB) then
     REFRESH_AGAIN = why
-    info(string.format("refresh (%s) asked inside the job «%s»: it scans again when its running step ends", why, REFRESH_JOB))
+    info(string.format("refresh (%s) asked inside the job «%s»: it scans again when its running step ends", why, K.REFRESH_JOB))
     return
   end
   IN_REFRESH_JOB, REFRESH_AGAIN = false, nil
   local ok, e = pcall(function()
     local slot = refresh_slot()
     if slot == nil then
-      VRFW.job.cancel(REFRESH_JOB)
+      VRFW.job.cancel(K.REFRESH_JOB)
       return
     end
-    VRFW.job.start(REFRESH_JOB, refresh_job(slot, why))
+    VRFW.job.start(K.REFRESH_JOB, refresh_job(slot, why))
   end)
   if not ok then err("refresh (" .. why .. "): " .. tostring(e)) end
 end
@@ -1128,13 +1134,13 @@ local function follow_slots()
   if seq ~= LAST_SEQ then
     LAST_SEQ, WATERMARK_DUE = seq, true
     refresh("save slot event")
-  elseif RETRY and VRFW.now_ms() - LAST_RETRY >= RETRY_EVERY_MS then
+  elseif RETRY and VRFW.now_ms() - LAST_RETRY >= K.RETRY_EVERY_MS then
     refresh("retry")
   else
     local now = VRFW.now_ms()
-    if now - LAST_PUMP >= PUMP_EVERY_MS then
+    if now - LAST_PUMP >= K.PUMP_EVERY_MS then
       LAST_PUMP = now
-      pump(VRFW.slots.active(), SLICE_COMMAND_MS)
+      pump(VRFW.slots.active(), K.SLICE_COMMAND_MS)
     end
   end
 end
@@ -1147,7 +1153,7 @@ local function default_for(hdl, k)
   return def[k]
 end
 
-local OUTSIDE_PLACE = { place = R.PLACE_OUTSIDE }
+K.OUTSIDE_PLACE = { place = R.PLACE_OUTSIDE }
 
 -- the roster place of a character that is no saved player: in a match the match teams' place; else nil for a team copy
 -- (he sits in a place of his card's own kind) and outside every team for any other handle (a chara_param card of the
@@ -1156,7 +1162,7 @@ local function unsaved_place(h)
   local at = IN_MATCH and COPY_PLACES[h] or nil
   if at ~= nil then return at end
   local class = bit32.band(bit32.rshift(h, 12), 0xF)
-  if class >= HANDLE_NONE_FIRST or class == HANDLE_NONE_CLUB then return OUTSIDE_PLACE end
+  if class >= K.HANDLE_NONE_FIRST or class == K.HANDLE_NONE_CLUB then return K.OUTSIDE_PLACE end
   return nil
 end
 
@@ -1177,8 +1183,8 @@ local function log_on_change(key, value, fmt, ...)
 end
 
 local function plate_value(field, id, ver, unlocked)
-  if field == PLATE_ID then return ver end
-  if field == PLATE_VALUE then
+  if field == K.PLATE_ID then return ver end
+  if field == K.PLATE_VALUE then
     local v = VALUES[ver] or 0
     if v == 0 then v = VALUES[id] or 0 end
     return v
@@ -1198,10 +1204,10 @@ end
 --- Internal: CMND_GET_CHARA_TEAM_PASSIVE_INFO filter: a plate row's configured passive, value and unlock; the editor list rows.
 function PC.plate_info(h, slot, field, _copy, preview)
   h, slot, field = arg_u32(h), arg_u32(slot), arg_u32(field)
-  if not (h and slot and field) or field > PLATE_UNLOCKED or rival_player(h) then return false end
+  if not (h and slot and field) or field > K.PLATE_UNLOCKED or rival_player(h) then return false end
   local li = R.list_index(h)
   if not li and slot < N and passives_off() then
-    if field == PLATE_UNLOCKED then return true, true, false end
+    if field == K.PLATE_UNLOCKED then return true, true, false end
     return true, true, 0
   end
   if not ACTIVE then return false end
@@ -1214,7 +1220,7 @@ function PC.plate_info(h, slot, field, _copy, preview)
   local k = slot + 1
   -- a card in a place of the none layout: every row empty and locked, as in a mode without passives
   if hidden(h) then
-    if field == PLATE_UNLOCKED then return true, true, false end
+    if field == K.PLATE_UNLOCKED then return true, true, false end
     return true, true, 0
   end
   if preview == true then
@@ -1222,7 +1228,7 @@ function PC.plate_info(h, slot, field, _copy, preview)
     if id == nil then return false end
     return true, true, plate_value(field, id, resolve_version(id, rarity_of(h)), true)
   end
-  if slot == 0 and field == PLATE_ID then PLATE_ROW = h end
+  if slot == 0 and field == K.PLATE_ID then PLATE_ROW = h end
   local own = own_for(h, k)
   local pr, eff, cfgd = view(h, 0)
   local conf = (pr and pr.card ~= R.BLOCKED) and eff[k] or nil
@@ -1237,7 +1243,7 @@ function PC.plate_info(h, slot, field, _copy, preview)
   if conf and not own and not forced and engine_slot(h, k, 0) == applied_version(id, rarity_of(h)) then return false end
   local ver = resolve_version(id, rarity_of(h))
   local unlocked = true
-  if field == PLATE_UNLOCKED then
+  if field == K.PLATE_UNLOCKED then
     local locked = pr ~= nil and pr.card ~= R.BLOCKED and R.kind(RULES, k) == R.SPECIAL and not R.slot_open(RULES, pr.card, pr.rarity, k) and eff[k] == 0
     unlocked = not locked and (forced or (own ~= nil and conf == nil and POLICY.always_unlocked) or unlocked_retail(h, k))
   end
@@ -1292,7 +1298,7 @@ local function archetype_of(h)
     local first, _, any = S.derive(CAT, eff, PLAYER.slots)
     a, found = first, any
   end
-  if not pr or (not found and PLAYER.without == "game") then
+  if not pr or (not found and PLAYER.without == "game" and not pr.bare) then
     ARCH[h] = false
     return nil
   end
@@ -1326,8 +1332,8 @@ function PC.effect_build(def, field)
   local a = CAT and CAT.custom_defs[arg_u32(def) or 0]
   if not a then return false end
   field = arg_u32(field)
-  if field == FIELD_EFFECT_BUILD_COUNT then return true, true, 1 end
-  if field == FIELD_EFFECT_BUILD then return true, true, a end
+  if field == K.FIELD_EFFECT_BUILD_COUNT then return true, true, 1 end
+  if field == K.FIELD_EFFECT_BUILD then return true, true, a end
   return false
 end
 
@@ -1639,7 +1645,7 @@ local function start(by)
     info("no mod declares a [VRFW.Passive.ConfigPolicy]: the game's own passives")
     return
   end
-  if not (VRFW.is_on(SLOT_READER) and VRFW.is_on("VRFW.PassiveSlotUnlocked")) then
+  if not (VRFW.is_on(K.SLOT_READER) and VRFW.is_on("VRFW.PassiveSlotUnlocked")) then
     err("the slot reader hooks are off: the game's own passives")
     return
   end
@@ -1693,7 +1699,7 @@ end
 -- passive shown: one sweep at the enter sees every change of the mode left (issues.log 2026-11-26: leave, reset and
 -- enter swept in turn, 300-400 ms per change). A match start changes no saved player (the menus before it were seen by
 -- their own events): only the roster places.
-local SWEEPS = { ["mode:enter"] = true, ["match:end"] = true, ["save:slot_load"] = true }
+K.SWEEPS = { ["mode:enter"] = true, ["match:end"] = true, ["save:slot_load"] = true }
 
 for _, event in ipairs({ "mode:enter", "mode:leave", "match:start", "match:end", "save:slot_load", "game:reset" }) do
   VRFW.on(event, function()
@@ -1714,7 +1720,7 @@ for _, event in ipairs({ "mode:enter", "mode:leave", "match:start", "match:end",
     end
     follow_roster(event)
     -- a mode declared without a sweep on enter: the save load or the next mode change that follows sweeps
-    if SWEEPS[event] and not (event == "mode:enter" and in_no_sweep_mode()) then refresh(event) end
+    if K.SWEEPS[event] and not (event == "mode:enter" and in_no_sweep_mode()) then refresh(event) end
   end)
 end
 
@@ -1724,7 +1730,7 @@ VRFW.on("match:possession", function()
 end)
 
 -- a roster write (VRFW.team_roster): the places are read again when a character is next looked at (out of a match)
-VRFW.on(ROSTER_SIGNAL, function()
+VRFW.on(K.ROSTER_SIGNAL, function()
   ROSTER_DIRTY = true
 end)
 

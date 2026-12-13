@@ -1,11 +1,10 @@
 type = "VRFW.Animation"
-schema = 2
 owner = "match"
 
 # Dragon Tornado: kept c0300-c0600.
 [[add]]
 id = "dragon_tornado_handoff"
-base = "whs00350"
+base = "VR.Technique.Dragon_Tornado"
 game_id = "ev60_80350"
 sound_trim = true  # the base's SE track, from where the first kept cut starts
 cuts = ["c0300", "c0400", "c0500", "c0600"]
@@ -13,7 +12,7 @@ cuts = ["c0300", "c0400", "c0500", "c0600"]
 # Cosmic Blaster: kept c0300-c0600, from the cut where s01 faces the camera.
 [[add]]
 id = "cosmic_blaster_handoff"
-base = "whs02980"
+base = "VR.Technique.Cosmic_Blaster"
 game_id = "ev60_82980"
 sound_trim = true  # the base's SE track, from where the first kept cut starts
 cuts = ["c0300", "c0400", "c0500", "c0600"]
@@ -21,7 +20,7 @@ cuts = ["c0300", "c0400", "c0500", "c0600"]
 # Wyvern Blizzard: kept c0300-c0500.
 [[add]]
 id = "wyvern_blizzard_handoff"
-base = "whs00840"
+base = "VR.Technique.Wyvern_Blizzard"
 game_id = "ev60_80840"
 sound_trim = true  # the base's SE track, from where the first kept cut starts
 cuts = ["c0300", "c0400", "c0500"]
@@ -29,7 +28,7 @@ cuts = ["c0300", "c0400", "c0500"]
 # Tiger Storm: kept c0300-c0500.
 [[add]]
 id = "tiger_storm_handoff"
-base = "whs01020"
+base = "VR.Technique.Tiger_Storm"
 game_id = "ev60_81020"
 # s00's name call is in the dropped c0200: said again at frame 0
 voices = [{ cue = "whs01020", seat = "s00", frame = 0 }]
@@ -39,7 +38,7 @@ cuts = ["c0300", "c0400", "c0500"]
 # Icebreaker: kept c0300-c0500.
 [[add]]
 id = "icebreaker_handoff"
-base = "whs03360"
+base = "VR.Technique.Icebreaker"
 game_id = "ev60_83360"
 sound_trim = true  # the base's SE track, from where the first kept cut starts
 cuts = ["c0300", "c0400", "c0500"]
@@ -47,7 +46,7 @@ cuts = ["c0300", "c0400", "c0500"]
 # Emperor Penguin No.
 [[add]]
 id = "ep2_shark_handoff"
-base = "whs03330"
+base = "VR.Technique.Emperor_Penguin_No_2_Feat_Shark"
 game_id = "ev60_83330"
 sound_trim = true  # the base's SE track, from where the first kept cut starts
 cuts = ["c0400", "c0500", "c0600"]
@@ -55,7 +54,7 @@ cuts = ["c0400", "c0500", "c0600"]
 # Beyond the Death Zone: kept c0300 from frame 4 on (the kick's contact), then c0400-c0600.
 [[add]]
 id = "beyond_death_zone_handoff"
-base = "whs03180"
+base = "VR.Technique.Beyond_The_Death_Zone"
 game_id = "ev60_83185"
 sound_trim = true  # the base's SE track, from where the first kept cut starts
 cuts = [
@@ -69,7 +68,7 @@ cuts = [
 # background of c0500). The name call is at frame 251, in a kept cut.
 [[add]]
 id = "triple_threat_handoff"
-base = "whs01700"
+base = "VR.Technique.Triple_Threat"
 game_id = "ev60_81700"
 sound_trim = true  # the base's SE track, from where the first kept cut starts
 cuts = ["c0300", "c0400", "c0500"]
@@ -78,7 +77,7 @@ cuts = ["c0300", "c0400", "c0500"]
 # frame 286, the first kept frame.
 [[add]]
 id = "triple_blizzard_handoff"
-base = "whs02950"
+base = "VR.Technique.Triple_Blizzard"
 game_id = "ev60_82950"
 sound_trim = true  # the base's SE track, from where the first kept cut starts
 cuts = ["c0300", "c0400", "c0500"]
@@ -89,7 +88,7 @@ cuts = ["c0300", "c0400", "c0500"]
 # kept; the SE track is spliced the same way (Sounds/chain_handoffs.toml).
 [[add]]
 id = "twin_boost_f_handoff"
-base = "whs00770"
+base = "VR.Technique.Twin_Boost_F"
 game_id = "ev60_80770"
 sound_cue = "BasicQOL_twin_boost_f_handoff_me"
 cuts = [{ cut = "c0100", trim = [0, 60], hide = ["s00", "ball"] }, "c0300", "c0400", "c0500"]
@@ -100,7 +99,7 @@ cuts = [{ cut = "c0100", trim = [0, 60], hide = ["s00", "ball"] }, "c0300", "c04
 # contact (c0200 frame 63 = frame 148).
 [[add]]
 id = "twin_boost_chain_handoff"
-base = "whs00020"
+base = "VR.Technique.Twin_Boost"
 game_id = "ev60_80020"
 voices = [{ cue = "whs00020", seat = "s00", frame = 148 }]
 sound_cue = "BasicQOL_twin_boost_chain_handoff_me"
@@ -111,70 +110,68 @@ cuts = [
 
 [[add.embed]]
 type = "VRFW.Hissatsu"
-schema = 3
 # Retail chain combos play their hand-off scene when the first shooter has just played his own move.
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs00350_or"
-after = ["whs00060"]
+technique = "VR.Technique.Dragon_Tornado_Override"
+after = ["VR.Technique.Dragon_Crash"]
 event = "dragon_tornado_handoff"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs02980_or"
-after = ["whs00510", "whs03410"]
+technique = "VR.Technique.Cosmic_Blaster_Override"
+after = ["VR.Technique.Meteor_Blade", "VR.Technique.Meteor_Blade_A"]
 event = "cosmic_blaster_handoff"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs00840_or"  # Wyvern Blizzard: Wyvern Crash -> Eternal Blizzard
-after = ["whs00830"]
+technique = "VR.Technique.Wyvern_Blizzard_Override"  # Wyvern Blizzard: Wyvern Crash -> Eternal Blizzard
+after = ["VR.Technique.Wyvern_Crash"]
 event = "wyvern_blizzard_handoff"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs01020_or"  # Tiger Storm: Tiger Drive -> Fireball Storm
-after = ["whs00960"]
+technique = "VR.Technique.Tiger_Storm_Override"  # Tiger Storm: Tiger Drive -> Fireball Storm
+after = ["VR.Technique.Tiger_Drive"]
 event = "tiger_storm_handoff"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs03360_or"  # Icebreaker: Eternal Blizzard -> Ursa Rager
-after = ["whs00440"]
+technique = "VR.Technique.Icebreaker_Override"  # Icebreaker: Eternal Blizzard -> Ursa Rager
+after = ["VR.Technique.Eternal_Blizzard"]
 event = "icebreaker_handoff"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs03330_or"
-after = ["whs00400"]
+technique = "VR.Technique.Emperor_Penguin_No_2_Feat_Shark_Override"
+after = ["VR.Technique.Emperor_Penguin_No_2"]
 event = "ep2_shark_handoff"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs03180_or"  # Beyond the Death Zone: Polar Pike -> Death Zone
-after = ["whs02810"]
+technique = "VR.Technique.Beyond_The_Death_Zone_Override"  # Beyond the Death Zone: Polar Pike -> Death Zone
+after = ["VR.Technique.Polar_Pike"]
 event = "beyond_death_zone_handoff"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs01700_or"  # Triple Threat: Brimstone Rain (s01 + s02) -> Zephyr Shot (s00)
-after = ["whs01630"]
+technique = "VR.Technique.Triple_Threat_Override"  # Triple Threat: Brimstone Rain (s01 + s02) -> Zephyr Shot (s00)
+after = ["VR.Technique.Brimstone_Rain"]
 event = "triple_threat_handoff"
 seat = "s01"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs02950_or"  # Triple Blizzard: Cold Front (s01 + s02) -> s00's finish
-after = ["whs02930"]
+technique = "VR.Technique.Triple_Blizzard_Override"  # Triple Blizzard: Cold Front (s01 + s02) -> s00's finish
+after = ["VR.Technique.Cold_Front"]
 event = "triple_blizzard_handoff"
 seat = "s01"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs00770_or"  # Twin Boost F: Twin Boost -> Fire Tornado (s01), s00 finishes
-after = ["whs00020"]
+technique = "VR.Technique.Twin_Boost_F_Override"  # Twin Boost F: Twin Boost -> Fire Tornado (s01), s00 finishes
+after = ["VR.Technique.Twin_Boost"]
 event = "twin_boost_f_handoff"
 
 [[add.embed.VRFW.HissatsuHandoff]]
-technique = "whs00020"  # Twin Boost chained into a teammate's Twin Boost (no retail override names this chain)
-after = ["whs00020"]
+technique = "VR.Technique.Twin_Boost"  # Twin Boost chained into a teammate's Twin Boost (no retail override names this chain)
+after = ["VR.Technique.Twin_Boost"]
 event = "twin_boost_chain_handoff"
 from_teammate = true
 
 [[add.embed]]
 type = "VRFW.Sound"
-schema = 2
 # The SE tracks of the hand-off scenes that skip a middle part of their base event: the base's track spliced like the
 # cuts (60 fps frames of the base's timeline), so every sound stays on its frame.
 

@@ -1,3 +1,4 @@
+-- vrfw: order = 970
 -- Team lineup: who of a team's players play its next match (docs/framework/team-lineup.md).
 
 TeamLineup = TeamLineup or {}
@@ -78,13 +79,17 @@ function TeamLineup.Level(team, game, difficulty, level)
   local slice, why = VRFW.catalogue.member_rows(team)
   if not slice then return false, why end
   local n = 0
+  -- a player with a level of his own keeps it: his offset already gives it at the row's level
+  local fixed = VRFW.fixed_level_places(team)
   for _, a in ipairs(slice.rows) do
-    if DATA_OFFSET[a] == nil then
-      DATA_OFFSET[a] = rd("i16", a + 0x44) or 0
+    if not fixed[rd("u8", a + MEMBER_SLOT)] then
+      if DATA_OFFSET[a] == nil then
+        DATA_OFFSET[a] = rd("i16", a + 0x44) or 0
+      end
+      local ms = VRFW.memory.struct("RandomTeamMember", a)
+      local v = math.max(-998, math.min(998, DATA_OFFSET[a] + want - base))
+      if pcall(function() ms.LevelOffset = v end) then n = n + 1; LEVEL_TEAM[a] = team end
     end
-    local ms = VRFW.memory.struct("RandomTeamMember", a)
-    local v = math.max(-998, math.min(998, DATA_OFFSET[a] + want - base))
-    if pcall(function() ms.LevelOffset = v end) then n = n + 1; LEVEL_TEAM[a] = team end
   end
   debug(string.format("team 0x%08X: level %d (game 0x%08X difficulty %d row level %d): %d row(s)", team, want, game,
     difficulty, base, n))

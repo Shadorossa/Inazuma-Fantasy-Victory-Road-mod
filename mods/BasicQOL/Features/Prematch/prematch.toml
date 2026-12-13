@@ -1,38 +1,50 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Pre-match X skip and the technique cut-in skip (Features/Prematch/Scripts/prematch_skip.lua, Features/Prematch/Scripts/cutin_skip.lua, Features/Prematch/Scripts/lib/running_event.lua;
 # grafts basicqol_prematch_skip and basicqol_cutin_skip). docs/mods/basicqol.md, piece B14.
 
 # ------------------------------------------------------------------------------------------------ the running event
 
-# The game's event manager: the index of the slot playing now (its slots follow it, Features/Prematch/Scripts/lib/running_event.lua).
+# The game's event manager, its slots, an event's name row and its timeline (the game profile's structs EventManager,
+# EventSlot, EventNameRow, EventTimeline; the slots follow the manager, Features/Prematch/Scripts/lib/running_event.lua).
 [[VRFW.Struct]]
-name = "BasicQOL.EventManager"
-size = 0x9158
-fields = { current = { at = 0x9154, type = "u32" } }
+name = "EventManager"
+game = "EventManager"
 
-# One event slot: state 1 loading ... 8 playing, 10 finished; the timeline; the cut table Event.Seek needs; the name row.
 [[VRFW.Struct]]
-name = "BasicQOL.EventSlot"
-size = 0x7E0
-fields = { timeline = { at = 0x4E8, type = "ptr" }, name_row = { at = 0x500, type = "ptr" }, state = { at = 0x508, type = "u8" }, cuts = { at = 0x5B0, type = "ptr" }, cut_count = { at = 0x5B8, type = "u32" }, skip_to = { at = 0x7BC, type = "f32" }, free_seek = { at = 0x7C0, type = "u8" } }
+name = "EventSlot"
+game = "EventSlot"
 
-# The event_env_config row of an event: its id (crc32 of the name) and its name.
 [[VRFW.Struct]]
-name = "BasicQOL.EventNameRow"
-size = 0x10
-fields = { id = { at = 0x00, type = "u32" }, name = { at = 0x08, type = "ptr" } }
+name = "EventNameRow"
+game = "EventNameRow"
 
-# An event timeline: its commands, the next one to run, its clock (s) and its state (1 loaded, 2 playing, 4 ended).
 [[VRFW.Struct]]
-name = "BasicQOL.EventTimeline"
-size = 0x4C
-fields = { command_count = { at = 0x10, type = "u32" }, next_command = { at = 0x3C, type = "u32" }, clock = { at = 0x40, type = "f32" }, state = { at = 0x4B, type = "u8" } }
+name = "EventTimeline"
+game = "EventTimeline"
+
+# The camera drawn now (the cut-in skip fades back in once it is the match's again, Features/Prematch/Scripts/cutin_skip.lua):
+# the camera manager (an array of camera slots, slot 0 the drawn one, and their count), one slot, and the camera (the
+# game profile's structs CameraManager, CameraSlot and Camera: its name crc Name).
+[[VRFW.Global]]
+name = "Camera.Manager"
+game = "Camera.Manager"
+
+[[VRFW.Struct]]
+name = "CameraManager"
+game = "CameraManager"
+
+[[VRFW.Struct]]
+name = "CameraSlot"
+game = "CameraSlot"
+
+[[VRFW.Struct]]
+name = "Camera"
+game = "Camera"
 
 # ------------------------------------------------------------------------------------------------ pre-match X skip
 
-# Held: layer 1's start and target colours (8 floats from obj + 0x3C) = (0, 0, 0, 1), (0, 0, 0, 1).
+# Held: layer 1's start and target colours (8 floats of BrightFadeLayer 1) = (0, 0, 0, 1), (0, 0, 0, 1).
 [[VRFW.Hook]]
 name = "BasicQOL.CoverLayer"
 game = "Render.BrightFadeLayer"
@@ -46,7 +58,7 @@ when = [
 ]
 each = { count = "8", max = 8 }
 value = "if(i == 3, 1, if(i == 7, 1, 0))"
-write = "[args[1] + 0x3C + i * 4]:f32"
+write = "[args[1] + size(BrightFadeLayer) + BrightFadeLayer.StartRed + i * 4]:f32"
 
 # The flow's second entrance event; skipped once the direct jump ended the first one.
 [[VRFW.Hook]]
@@ -64,7 +76,7 @@ needs = ["Render.BrightFade"]
 [[VRFW.Command]]
 name = "CMND_BASICQOL_XSKIP_JUMP"
 handler = "BasicQOL.XSkipJump"
-needs = ["Event.Manager", "BasicQOL.EventManager", "Event.Seek", "Audio.StopEventSounds", "Event.TimelineSeek"]
+needs = ["Event.Manager", "EventManager", "Event.Seek", "Audio.StopEventSounds", "Event.TimelineSeek"]
 
 # () -> the seconds X must be held (options.toml [config.prematch_skip]; 0 = no prompt).
 [[VRFW.Command]]
@@ -73,55 +85,51 @@ handler = "BasicQOL.XSkipHold"
 
 # ------------------------------------------------------------------------------------------------ technique cut-in skip
 
-# () -> 1 ended, 2 ask again next Step, 0 nothing done (a fresh press in event_menu).
+# (question) -> 0 CHECK (a fresh press in event_menu): the fade-out seconds, or 0 when the cut-in cannot end now;
+# 1 END (the screen black): 1 ended, 2 ask again next Step, 0 nothing done; 2 BACK: the fade-in seconds once the match
+# camera is drawn again, 0 not yet.
 [[VRFW.Command]]
 name = "CMND_BASICQOL_CUTIN_SKIP"
 handler = "BasicQOL.CutinSkip"
-needs = ["Event.Manager", "BasicQOL.EventManager", "Event.Seek", "Audio.StopEventSounds", "Event.TimelineSeek"]
+needs = ["Event.Manager", "EventManager", "Event.Seek", "Audio.StopEventSounds", "Event.TimelineSeek", "Camera.Manager"]
 
 # (controller) -> 0: event_menu's input note in a frame the input changed (0 = no event controller answered the skip
 # key, else its index); the press check of the running cut-in.
 [[VRFW.Command]]
 name = "CMND_BASICQOL_CUTIN_SKIP_NOTE"
 handler = "BasicQOL.CutinSkipNote"
-needs = ["Event.Manager", "BasicQOL.EventManager", "Input.ControllerSets", "BasicQOL.InputControllers"]
+needs = ["Event.Manager", "EventManager", "Input.ControllerSets", "InputControllerTable"]
 
 # ------------------------------------------------------------------------------------------------ the input controllers
 
-# The game's controller table (Input.ControllerSets): entries of 0x60 bytes, a link list of 6-byte entries at `links`
-# (`next` at +2) walked from `first` while below `count`, highest priority first (v7.2.1 0x4C8530).
+# The game's controller table (Input.ControllerSets, the profile's InputControllerTable): its entries (InputController),
+# a link list of MenuInputLink entries at Links walked from First while below Count, highest priority first (v7.2.1 0x4C8530).
 [[VRFW.Struct]]
-name = "BasicQOL.InputControllers"
-size = 0x28
-fields = { entries = { at = 0x8, type = "ptr" }, first = { at = 0x10, type = "u16" }, links = { at = 0x1C, type = "u32" }, count = { at = 0x24, type = "u16" } }
+name = "InputControllerTable"
+game = "InputControllerTable"
 
 [[VRFW.Struct]]
-name = "BasicQOL.InputLink"
-size = 0x6
-fields = { next = { at = 0x2, type = "u16" } }
+name = "MenuInputLink"
+game = "MenuInputLink"
 
-# One controller: its name crc, heard (not blocked by a higher one this frame), on, exclusive (consumes its buttons),
-# priority, its action set and override set (v7.2.1 0x4C8EC0).
+# One controller (the game profile's struct InputController): Name, Heard (not blocked by a higher one this frame),
+# Enabled, Exclusive (consumes its buttons), Priority, its action set Actions and override set Override (v7.2.1 0x4C8EC0).
 [[VRFW.Struct]]
-name = "BasicQOL.InputController"
-size = 0x60
-fields = { name = { at = 0x0, type = "u32" }, heard = { at = 0x28, type = "u8" }, on = { at = 0x29, type = "u8" }, exclusive = { at = 0x2A, type = "u8" }, priority = { at = 0x2C, type = "i32" }, actions = { at = 0x50, type = "ptr" }, override = { at = 0x58, type = "ptr" } }
+name = "InputController"
+game = "InputController"
 
-# A controller's action set: its bindings record.
+# A controller's action set and its bindings record (the block mask a heard controller lays over the ones below it), and
+# its override set (a key assignment profile: its block mask, used while Enabled): the profile's InputActionSet,
+# InputBindings and InputOverride.
 [[VRFW.Struct]]
-name = "BasicQOL.InputActions"
-size = 0x28
-fields = { bindings = { at = 0x20, type = "ptr" } }
+name = "InputActionSet"
+game = "InputActionSet"
 
-# A bindings record: the block mask a heard controller lays over the ones below it.
 [[VRFW.Struct]]
-name = "BasicQOL.InputBindings"
-size = 0x18
-fields = { block = { at = 0x8, type = "u64" } }
+name = "InputBindings"
+game = "InputBindings"
 
-# A controller's override set (a key assignment profile): its block mask, used while `on`.
 [[VRFW.Struct]]
-name = "BasicQOL.InputOverride"
-size = 0x30
-fields = { block = { at = 0x18, type = "u64" }, on = { at = 0x2D, type = "u8" } }
+name = "InputOverride"
+game = "InputOverride"
 

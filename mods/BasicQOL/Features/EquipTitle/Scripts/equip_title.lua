@@ -1,3 +1,6 @@
+-- vrfw: budget = 50000, memory_kb = 1024
+-- BasicQOL's script of the «Equipamiento» title row (docs/mods/basicqol.md «Title row»).
+-- The card's worn title through the game's setter (CMND_BASICQOL_SET_EQUIP_TITLE, Features/EquipTitle/equip_title_code.toml).
 -- The worn title of a card for «Equipamiento»'s title row (Features/EquipTitle/equip_title_code.toml): the game's own
 -- setter, the call the title list's decide makes beside the learning board. The pick's rules (the same title takes it
 -- off, the title taken off back to the bag) stay in the screen's graft (basicqol_equip_title.lua T.wear).

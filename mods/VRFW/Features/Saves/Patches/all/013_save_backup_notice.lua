@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps Step at load to show its notice in any menu)
+-- lua_patch.scope: menus (wraps Step at load to show its notice in any menu)
 
 -- Save backup notice (VRFW save backups): an OK window when a slot was restored, could not be restored, is damaged,
 -- came back older or was not stored; after a restore the player can take it back.

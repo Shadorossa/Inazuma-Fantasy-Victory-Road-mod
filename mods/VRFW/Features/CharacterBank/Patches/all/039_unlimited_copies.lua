@@ -64,9 +64,9 @@ if VRFW.copies == nil then
     return s
   end
 
-  --- Advanced: True when an unlimited rule covers `key` and it is owned (the script's rules).
+  --- Advanced: True when an unlimited rule covers `key` (an item id, or its name `<Mod>.Item.<Name>`) and it is owned (the script's rules).
   function M.owned(key)
-    return VRFW.host.command(M.OWNED, u32(key)) == true
+    return VRFW.host.command(M.OWNED, type(key) == "string" and key or u32(key)) == true
   end
 
   --- Internal: mesh ids of a list row's bag box (the focus animation shows them again). Never the number's

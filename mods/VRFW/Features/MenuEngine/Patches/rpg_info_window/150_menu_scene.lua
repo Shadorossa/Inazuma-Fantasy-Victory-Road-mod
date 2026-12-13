@@ -29,7 +29,7 @@ do
     -- request off its maps) plays the retail refused sound, never silence.
     -- the field menus routed to nothing: count so far, the last one's id, held (asked once), then their feed's news
     IGNORED = VRFW.commands.VRFW_FIELD_MENU_IGNORED,
-    IGNORED_FEED = "VRFW.feed:VRFW.field_mode.ignored",
+    IGNORED_FEED = "VRFW.field_mode.ignored",
     PLAY_SE = VRFW.commands.SND_PLAY_SE,
     SE_REFUSED = VRFW.crc32("sy0003"),
     REFUSE_WAIT = 4,           -- frames a routed-to-nothing press waits: the same press may ask for an answered menu too
@@ -52,7 +52,6 @@ do
     OPEN = VRFW.commands.VRFW_FIELD_OVERHEAD_OPEN,   -- (map, x, y, z, height, pitch, fov, rise s, cursor m/s, ring m) -> ok, why
     STATE = VRFW.commands.VRFW_FIELD_OVERHEAD_STATE, -- () -> phase, result, x, y, z, on_screen, sx, sy, rx, ry
     CLOSE = VRFW.commands.VRFW_FIELD_OVERHEAD_CLOSE, -- () -> ok
-    CONFIG = VRFW.commands.VRFW_CONFIG_GET,          -- (mod, path) -> the value(s) of the mod's [config]
     MENU_HOLD = VRFW.commands.VRFW_FIELD_MENU_HOLD,  -- every field menu request ignored for 0.5 s (Start, Esc)
     PLAYER_CTRL = VRFW.commands.SET_PLAYER_CTRL_ENABLE,  -- (on): the walker takes the pad and keys (retail prog_common)
     CTRL_HANDLE = VRFW.commands.CTRL_CHARA_HANDLE, PLACE = VRFW.commands.SCN_CHARA_PLACE,
@@ -91,13 +90,12 @@ do
     local section = type(sc.walk_overhead_config) == "string" and sc.walk_overhead_config or ""
     local out = {}
     for i, k in ipairs(OV.TUNABLES) do
-      local v = section ~= "" and VRFW.host.command(OV.CONFIG, sc.mod, section .. "." .. k) or nil
-      out[i] = type(v) == "number" and v or nil
+      out[i] = section ~= "" and VRFW.host.config_optional(sc.mod, section .. "." .. k, "number") or nil
     end
     local colour = { OV.RING_COLOUR[1], OV.RING_COLOUR[2], OV.RING_COLOUR[3] }
     if section ~= "" then
-      local r, g, b = VRFW.host.command(OV.CONFIG, sc.mod, section .. ".ring_colour")
-      if type(r) == "number" and type(g) == "number" and type(b) == "number" then colour = { r, g, b } end
+      local r, g, b = VRFW.host.config_optional(sc.mod, section .. ".ring_colour", "number")
+      if r ~= nil and type(g) == "number" and type(b) == "number" then colour = { r, g, b } end
     end
     return out, colour
   end
@@ -265,7 +263,7 @@ do
     if heard.listening then return end
     heard.listening = true
     hear_ignored(VRFW.host.command(W.IGNORED))
-    if not VRFW.menu_event.on(W.IGNORED_FEED, 0, "VRFW.menu_scene.walk.ignored", hear_ignored) then
+    if not VRFW.menu_event.listen(W.IGNORED_FEED, "VRFW.menu_scene.walk.ignored", hear_ignored) then
       VRFW.logger.new("menu_scene")("walking: the field menu requests' news does not reach this HUD: X and Select open nothing")
     end
   end

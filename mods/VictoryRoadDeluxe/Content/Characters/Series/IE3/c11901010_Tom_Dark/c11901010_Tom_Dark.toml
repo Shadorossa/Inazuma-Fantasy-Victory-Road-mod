@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Tom_Dark"
+tags = ["trickster", "veteran"]
+
+[edit.model]
+colours = { hair = "#7F6858", face = "#D19855", iris = "#232416", skin = "#D19855" }
+
+[edit.param]
+stats = { kick = 267, control = 254, technique = 279, pressure = 207, physical = 155, intelligence = 254, agility = 174, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Illusory_Ball" = 13,
+  "VR.Technique.Sonic_Shot" = 20,
+  "VR.Technique.Twin_Boost" = 30,
+  "VR.Technique.Emperor_Penguin_No_2" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Emperor's Shadow",
+  es = "Sombra del emperador",
+  fr = "Ombre de l'empereur",
+  de = "Schatten des Kaisers",
+  it = "Ombra dell'imperatore",
+  pt = "Sombra do imperador",
+  ja = "皇帝の影",
+  zh_hans = "皇帝之影",
+  zh_hant = "皇帝之影",
+}
+effects = { technique_power = "+10%", if = { technique = { family = "Penguin" } } }
+icon = "VictoryRoadDeluxe.passive_shoot_self"

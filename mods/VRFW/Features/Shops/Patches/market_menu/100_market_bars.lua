@@ -4,8 +4,7 @@ if VRFW.host ~= nil then
   -- the entry tables of a row's sprites in shop01_21: t4 the background (mesh list_base_l01), t8 the icon (icon_list_l01)
   local BACKGROUND, ICON = "t4", "t8"
   local ROW_CURSOR_LOCATORS = {3313461902, 993201699}   -- cursor (shop with tokens), the other cursor locator of a row
-  local SOUND_REFUSE = VRFW.crc32("sy0003")              -- the retail «not possible» sound
-  local state = {bars = nil, extra = {}, locks = {}}
+  local state = {bars = nil, extra = {}}
 
   local function unsigned(id)
     return VRFW.ids.unsigned_or(id, nil)
@@ -14,20 +13,18 @@ if VRFW.host ~= nil then
   local log = VRFW.logger.new("VRFW market bars")
 
   -- the shops the mods created or changed, in registry order:
-  -- { key, id, new, hidden, total, name_text, market_art (0 = no Market bar), market_order, market_lock ("" = the bar
-  -- opens the shop, else the text key a press shows), market_background / market_icon (the bar's own sprite crc, 0 = the
-  -- art shop's) } each
+  -- { key, id, new, hidden, total, name_text, market_art (0 = no Market bar), market_order, market_background /
+  -- market_icon (the bar's own sprite crc, 0 = the art shop's) } each
   local function registry_shops()
     local out = {}
     local count = VRFW.host.command(VRFW.commands.VRFW_REG_COUNT, "shop")
     if type(count) ~= "number" then return out end
     for i = 0, count - 1 do
-      local key, id, _, new, _, _, hidden, total, name_text, market_art, market_order, market_lock, background, icon =
+      local key, id, _, new, _, _, hidden, total, name_text, market_art, market_order, _, background, icon =
         VRFW.host.command(VRFW.commands.VRFW_REG_GET, "shop", i)
       if type(id) == "number" then
         out[#out + 1] = {key = key, id = unsigned(id), new = new, hidden = hidden, total = total,
           name_text = unsigned(name_text), market_art = unsigned(market_art) or 0, market_order = market_order or 0,
-          market_lock = type(market_lock) == "string" and market_lock or "",
           market_background = unsigned(background) or 0, market_icon = unsigned(icon) or 0, seq = i}
       end
     end
@@ -141,27 +138,6 @@ if VRFW.host ~= nil then
     if #bars > 0 then log("market bars added:", #bars) end
   end
 
-  -- shop id -> the text key a press on its locked bar shows (VRFW.Shop.MarketBar `[add.lock]`, resolved by the build)
-  local function locked_bars(shops)
-    local out = {}
-    for _, s in ipairs(shops) do
-      if s.market_art ~= 0 and s.market_lock ~= "" then out[s.id] = s.market_lock end
-    end
-    return out
-  end
-
-  -- a press on a locked bar: the refuse sound and the bar's message in an OK window, the shop stays closed
-  local function refuse_locked(shop, text_key)
-    log("market bar: shop", string.format("0x%08X", shop), "is locked:", text_key)
-    VRFW.host.command(VRFW.commands.SND_PLAY_SE, SOUND_REFUSE)
-    local text = VRFW.host.command(VRFW.commands.TEXT_GET, VRFW.crc32(text_key))
-    if type(text) == "string" and text ~= "" then
-      VRFW.question.notice(text)
-    else
-      log("market bar: no text row for", text_key)
-    end
-  end
-
   local function hide_extra()
     for index in pairs(state.extra) do
       VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, LIST, index, false)
@@ -169,8 +145,7 @@ if VRFW.host ~= nil then
   end
 
   VRFW.host.on("market_menu", "OnInit", {id = "VRFW.market_bars", phase = "before", fn = function()
-    local L, shops = VRFW.host.hosts.market_menu.L, registry_shops()
-    state.locks = locked_bars(shops)
+    local L, shops = VRFW.host.locals("market_menu"), registry_shops()
     -- the bars first: their art is read from game bars that may leave next
     add_declared_bars(L, shops)
     leave_replaced_shops(L, shops)
@@ -178,7 +153,7 @@ if VRFW.host ~= nil then
 
   -- after what is under the host made its own entries (a mod's bars)
   VRFW.host.on("market_menu", "OnInit", {id = "VRFW.market_bars", phase = "after", fn = function()
-    state.bars = #VRFW.host.hosts.market_menu.L.t
+    state.bars = #VRFW.host.local_value("market_menu", "t")
   end})
 
   VRFW.host.on("market_menu", "OnSetupLayer", {id = "VRFW.market_bars", fn = function(nxt, layer, index, ...)
@@ -201,12 +176,9 @@ if VRFW.host ~= nil then
   VRFW.host.on("market_menu", "OnDecideFocus", {id = "VRFW.market_bars", fn = function(nxt, layer, index, ...)
     if layer == LIST and state.bars ~= nil and index >= state.bars then return end
     if layer == LIST and type(index) == "number" then
-      local shop = unsigned(VRFW.host.hosts.market_menu.L.t[index + 1])
-      local text_key = shop ~= nil and state.locks[shop] or nil
-      if text_key ~= nil then
-        refuse_locked(shop, text_key)
-        return
-      end
+      -- a locked shop does not open: VRFW.shop_lock says why (the one lock check of every way into a shop)
+      local shop = unsigned(VRFW.host.local_value("market_menu", "t")[index + 1])
+      if shop ~= nil and VRFW.shop_lock.refuse(shop) then return end
     end
     return nxt(layer, index, ...)
   end})

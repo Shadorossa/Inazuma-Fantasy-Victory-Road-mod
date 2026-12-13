@@ -2085,7 +2085,7 @@ end
 function OnSetupLayer(a1, a2)
   Kit.forget()                  -- a layer that (re)opens has none of the commands sent so far
   if a1 == L_HEADER then
-    SetupSoccerTopCommonHeaderLayerInfo(a1, 4153539961, 253801632, 3969848060, 1144161661, 3293713115, 253801632, 1152304044, 305955024, 3007971317)
+    VRFW.top_header.setup(a1)
     if DECL ~= nil then
       UpdateTitle()
     end

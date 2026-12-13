@@ -37,6 +37,7 @@ if VRFW.face_icon == nil then
     shown = {},                  -- "layer:idx:mesh" -> { layer, idx, key, mesh, look, state = waiting / drawn / failed }
     watchers = {},               -- "layer:idx" -> { layer, idx }: the instances whose loading a when_ready call waits out.
     card_key = {},
+    card_at = {},                -- "layer:idx" -> the scale and place last sent by F.card (sent again only when moved)
   }
   --- Character face icons on menu layers: request, face, card. Call only from OnInit, Step or another callback.
   VRFW.face_icon = F
@@ -206,8 +207,10 @@ if VRFW.face_icon == nil then
       F.shown[k] = nil
       return false
     end
+    -- a player's look names his kit too: the same character in another kit is another face
     local look = (opts and opts.art) and ("art" .. opts.art) or (opts and opts.coach) and "coach"
-      or (opts and opts.manager) and "manager" or "player"
+      or (opts and opts.manager) and "manager"
+      or ("player:" .. tostring(opts and opts.kit or 0) .. ":" .. tostring(opts ~= nil and opts.keeper == true))
     if handle ~= nil then
       look = look .. ":" .. handle
     end
@@ -222,13 +225,25 @@ if VRFW.face_icon == nil then
     return answer(want.state)
   end
 
+  --- VRFW.face_icon.place(layer, idx, x, y, size): moves the card face of instance idx to (x, y) at `size` px tall, keeping its face. Move an instance drawn by F.card only through it: F.card skips a move to the place it last sent, so a position sent straight to the layer is never undone. Call only from OnInit, Step or another callback.
+  function F.place(layer, idx, x, y, size)
+    local C = F.CARD
+    local s = size / C.RH
+    local k = layer .. ":" .. idx
+    -- a menu that draws its page again every frame sends nothing for a face that did not move
+    local at = s .. "," .. x .. "," .. y
+    if F.card_at[k] ~= at then
+      F.card_at[k] = at
+      VRFW.host.menu_command(F.SCALE, layer, s, s, 1, idx)
+      VRFW.host.menu_command(F.POS, layer, x - C.OX * s, -y - C.OY * s, 0, idx)
+    end
+  end
+
   --- VRFW.face_icon.card(layer, idx, who, x, y, size[, opts]): draws a card face at (x, y). Returns as face. Call only from OnInit, Step or another callback.
   function F.card(layer, idx, who, x, y, size, opts)
     local C = F.CARD
-    local s = size / C.RH
-    VRFW.host.menu_command(F.SCALE, layer, s, s, 1, idx)
-    VRFW.host.menu_command(F.POS, layer, x - C.OX * s, -y - C.OY * s, 0, idx)
     local k = layer .. ":" .. idx
+    F.place(layer, idx, x, y, size)
     local mode = (opts and opts.portrait) and "portrait" or "face"
     if F.card_key[k] == nil then
       for _, m in ipairs(C.HIDE) do
@@ -306,13 +321,18 @@ if VRFW.face_icon == nil then
       end
     end
     if idx ~= nil then
-      F.card_key[layer .. ":" .. idx] = nil
+      F.card_key[layer .. ":" .. idx], F.card_at[layer .. ":" .. idx] = nil, nil
       return
     end
     local pre = layer .. ":"
     for k in pairs(F.card_key) do
       if k:sub(1, #pre) == pre then
         F.card_key[k] = nil
+      end
+    end
+    for k in pairs(F.card_at) do
+      if k:sub(1, #pre) == pre then
+        F.card_at[k] = nil
       end
     end
   end

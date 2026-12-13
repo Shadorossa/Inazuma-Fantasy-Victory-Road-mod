@@ -1,3 +1,4 @@
+-- vrfw: order = 330
 -- Help screen: the Mods tab of the rows the help_entry content type adds.
 
 HelpTabs = HelpTabs or {}
@@ -10,6 +11,8 @@ local rd, wr = VRFW.memory.read, VRFW.memory.write
 
 -- tab slots of the game's help list view: one byte per slot, 0xFF = slot off
 local VIEW_TAB_SLOTS, TAB_SLOTS, SLOT_OFF = 0xA80, 7, 0xFF
+-- the view's tab set (help_menu's tab-set parameter, read at the view's setup; the game fills values 1..8 only)
+local VIEW_TAB_SET = 0xA7C
 -- the built-in game root global (VRFW.game.global answers nil for a name it does not know, such as "Game.Root")
 local GAME_ROOT = "game_root"
 -- the game's help database (GDSHelpListConfig, pointed to by the root's init at boot): rows array and count, row
@@ -50,11 +53,24 @@ local function category_of_mod_rows()
   return mods_category
 end
 
--- After the game filled the tab slots: the full bar gets the Mods tab in its first free slot.
+-- The Mods tab alone: slot 0 holds it, every other slot is off.
+local function fill_mods_only(view, category)
+  wr("u8", view + VIEW_TAB_SLOTS, category)
+  for slot = 1, TAB_SLOTS - 1 do
+    wr("u8", view + VIEW_TAB_SLOTS + slot, SLOT_OFF)
+  end
+end
+
+-- After the game filled the tab slots: the full bar gets the Mods tab in its first free slot; the Mods-only tab set
+-- (config help_entry.mods_only_tabs, which the game leaves unfilled) gets the Mods tab alone.
 local function fill_post(ev)
   local view = ev.args[1]
   local category = category_of_mod_rows()
   if category == 0 or not view then return nil end
+  if rd("i32", view + VIEW_TAB_SET) == VRFW.config("help_entry.mods_only_tabs", 0) then
+    fill_mods_only(view, category)
+    return nil
+  end
   local on, free = 0, nil
   for slot = 0, TAB_SLOTS - 1 do
     local v = rd("u8", view + VIEW_TAB_SLOTS + slot)
@@ -71,11 +87,12 @@ local function fill_post(ev)
   return nil
 end
 
--- CMND_VRFW_HELP_MODS_TAB() -> category (0 = no tab), icon type, title text id
+-- CMND_VRFW_HELP_MODS_TAB() -> category (0 = no tab), icon type, title text id, the Mods-only tab set value
 function HelpTabs.ModsTab()
   local category = category_of_mod_rows()
-  if category == 0 then return 0, 0, 0 end
-  return category, VRFW.config("help_entry.mods_tab_icon", 0), D.id_of(VRFW.config("help_entry.mods_tab_title", ""))
+  if category == 0 then return 0, 0, 0, 0 end
+  return category, VRFW.config("help_entry.mods_tab_icon", 0), D.id_of(VRFW.config("help_entry.mods_tab_title", "")),
+    VRFW.config("help_entry.mods_only_tabs", 0)
 end
 
 local ok, r, e = pcall(VRFW.hook.apply, "HelpTabs.Fill")

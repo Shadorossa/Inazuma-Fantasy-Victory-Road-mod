@@ -1,0 +1,130 @@
+# The page of the advent calendar: the prizes of each kind of day, then the big cards.
+type = "VRFW.Framework.Page"
+
+[[add]]
+id = "VRFW.AdventCalendar"
+
+[add.field.normal_days]
+label = {
+  en = "Normal days",
+  es = "Días normales",
+}
+help = {
+  en = "New prizes go at the end: the save keeps the place of each one.",
+  es = "Los premios nuevos van al final: la partida guarda el lugar de cada uno.",
+}
+
+[add.field."normal_days.give"]
+label = {
+  en = "Prize",
+  es = "Premio",
+}
+ref = "any"
+
+[add.field."normal_days.count"]
+label = {
+  en = "Count",
+  es = "Cantidad",
+}
+min = 1
+
+[add.field."normal_days.weight"]
+label = {
+  en = "Weight in the roll",
+  es = "Peso en el sorteo",
+}
+min = 0
+
+[add.field.special_weekday]
+label = {
+  en = "Special weekday",
+  es = "Día especial de la semana",
+}
+help = {
+  en = "One weekday a week, picked by the game. New prizes go at the end.",
+  es = "Un día de cada semana, que elige el juego. Los premios nuevos van al final.",
+}
+
+[add.field."special_weekday.give"]
+label = {
+  en = "Prize",
+  es = "Premio",
+}
+ref = "any"
+
+[add.field."special_weekday.count"]
+label = {
+  en = "Count",
+  es = "Cantidad",
+}
+min = 1
+
+[add.field."special_weekday.weight"]
+label = {
+  en = "Weight in the roll",
+  es = "Peso en el sorteo",
+}
+min = 0
+
+[add.field.sundays]
+label = {
+  en = "Sundays",
+  es = "Domingos",
+}
+help = {
+  en = "New prizes go at the end.",
+  es = "Los premios nuevos van al final.",
+}
+
+[add.field."sundays.give"]
+label = {
+  en = "Prize",
+  es = "Premio",
+}
+ref = "any"
+
+[add.field."sundays.count"]
+label = {
+  en = "Count",
+  es = "Cantidad",
+}
+min = 1
+
+[add.field."sundays.weight"]
+label = {
+  en = "Weight in the roll",
+  es = "Peso en el sorteo",
+}
+min = 0
+
+[add.field.card]
+label = {
+  en = "Big cards",
+  es = "Tarjetas grandes",
+}
+
+[add.field."card.id"]
+label = {
+  en = "Name",
+  es = "Nombre",
+}
+help = {
+  en = "The folder of its pictures, card.png and detail.png, has the same name.",
+  es = "La carpeta de sus imágenes, card.png y detail.png, se llama igual.",
+}
+
+[add.field."card.date"]
+label = {
+  en = "Date",
+  es = "Fecha",
+}
+
+[add.field."card.read_mark"]
+label = {
+  en = "Read mark",
+  es = "Marca de leída",
+}
+help = {
+  en = "The save keeps it: it never changes and each card has its own.",
+  es = "La guarda la partida: no se cambia y cada tarjeta tiene la suya.",
+}

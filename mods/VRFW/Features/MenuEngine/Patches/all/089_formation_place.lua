@@ -1,4 +1,4 @@
--- lua_patch.scope: every (replaces the retail CalcFormationIconPosition at load in every script that has it)
+-- lua_patch.scope: wraps CalcFormationIconPosition
 
 -- The game's CalcFormationIconPosition (include/soccer/soccer_common), rewritten readable with a per-frame memo of the
 -- pitch frame's locator poses (docs/framework/card-layout.md, «The placement function»). The game's version reads the

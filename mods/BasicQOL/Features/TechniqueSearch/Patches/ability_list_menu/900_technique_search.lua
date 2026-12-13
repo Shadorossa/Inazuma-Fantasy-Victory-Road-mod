@@ -1,7 +1,7 @@
 -- Technique name search and status filters of the ability list (Habilidades): X opens the game's text entry instead of
 -- «Cómo se usa»; the list then shows the moves whose name holds the text, in every tab, with the game's filter on top.
 -- The status filters (owned, unequipped, can learn) are the rows of the «Estado» tab of the game's move
--- filter window (Features/SkillsMenu/HissatsuFilterTabs/status.toml, a `listed` tab): read when the window's filter comes back and
+-- filter window (Features/SkillsMenu/skills_menu.toml, a `listed` tab): read when the window's filter comes back and
 -- when the list opens, they are applied here with set_filter: a row stays when it passes the name search and every
 -- ticked status. A new build of the list reaches the search as the menu feed BasicQOL.ability_search (the build's
 -- serial, published by Scripts/ability_search.lua): the rows are judged then, never by asking every frame.
@@ -12,12 +12,12 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
   local USAGE_FUNCTION = 1456809643    -- OnFunction id of the «Cómo se usa» balloon
   local USAGE_GLYPH = 950905002        -- the key glyph of that guide entry
   local FUNC4 = VRFW.crc32("CMD_FUNC4")             -- CMD_FUNC4 (X)
-  local LIST, TAB_BAR, DETAIL = VRFW.crc32("team05_03_ability_list"), VRFW.crc32("cmn06_20_list_tab_item"), VRFW.crc32("team08_02_ability_list_item")
+  local LIST, DETAIL = VRFW.crc32("team05_03_ability_list"), VRFW.crc32("team08_02_ability_list_item")
   local ITEM_SKILL = VRFW.commands.ITEM_TO_SKILL         -- list item id -> its move id
   local EMPTY_LIST_MARK = VRFW.crc32("cmn01_40_list_base_empty")   -- cmn01_40_list_base_empty
   local SETTLE_FRAMES = 10             -- The list redraws its rows on a later frame than the rebuild.
   -- The menu feed of the list builds (docs/framework/menu-event.md, menu feeds): [1] = the build's serial.
-  local BUILD_FEED = "VRFW.feed:BasicQOL.ability_search"
+  local BUILD_FEED = "BasicQOL.ability_search"
 
   -- built: a build came while the text entry was open (judged when it closes)
   local S = { query = "", text = "", co = nil, serial = nil, first = false, settle = 0,
@@ -31,16 +31,9 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
     BasicQOL.text_search.log(LOG_NAME, ...)
   end
 
-  -- the list rebuilt as CallBackSort does, then the tab's focus handler (empty list, button guide)
+  -- the list rebuilt (SkillsMenu/Features/SkillsMenu/Patches/ability_list_menu/890_ability_list.lua)
   local function Rebuild()
-    funcLuaMenuCommand(VRFW.commands.LIST_REFRESH, LIST, true)
-    funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_ROW, LIST, 0)
-    funcLuaMenuCommand(VRFW.commands.FOCUS_SET, DETAIL, 0, true)
-    local tab = funcLuaMenuCommand(VRFW.commands.FOCUS_INDEX, TAB_BAR)
-    funcLuaMenuCommand(VRFW.commands.FOCUS_SET, TAB_BAR, tab, true)
-    if type(OnChangeFocus) == "function" then
-      OnChangeFocus(TAB_BAR, tab)
-    end
+    BasicQOL.ability_list.rebuild()
   end
 
   -- Logs what the list shows once after a judged rebuild has settled.
@@ -229,7 +222,9 @@ if BasicQOL.ability_search == nil and VRFW.host ~= nil then
     local r = table.pack(nxt(...))
     S.co = nil
     Stop()
-    VRFW.menu_event.on(BUILD_FEED, 0, string.format("BasicQOL.AbilitySearch@%s@%s", STEM, tostring(S)), OnBuild)
+    if not VRFW.menu_event.listen(BUILD_FEED, "BasicQOL.AbilitySearch." .. STEM, OnBuild) then
+      Log("the list build feed does not reach this menu: built rows are not judged")
+    end
     -- the filter the list opens with may hold «Estado» rows (the window's ticked rows are kept for the session)
     S.sync = true
     return table.unpack(r, 1, r.n)

@@ -289,7 +289,9 @@ if VRFW.ui_plates == nil then
     VRFW.host.menu_command(C.TEXT_VIS, layer, HR.EXPLAIN_TEXT, keep.explain == true, inst)
   end
 
-  HR.TITLE_REQUEST = 2881088748
+  HR.TITLE_REQUEST = 2881088748          -- the plate's request of its rarity title sprite
+  -- The title request's arguments: its rarity (the sprite is rarity + 1), «show once loaded», «hide while it redraws».
+  HR.TITLE_ARGUMENT = {rarity = 5, show_when_loaded = 6, hide_on_redraw = 7}
   --- Runs fill(...) under pcall with the title commands suppressed; answers pcall's results.
   --- The filter is a recorded wrapper (VRFW.host.with_function), so a command hook installed inside fill sits over it
   --- without stacking, and the global is always restored.
@@ -298,13 +300,14 @@ if VRFW.ui_plates == nil then
       return function(id, ...)
         if id == HR.TITLE_REQUEST and select(3, ...) == HR.RARITY.MESH then
           local args = {n = select("#", ...), ...}
-          if args.n < 7 then
-            args.n = 7
+          local A = HR.TITLE_ARGUMENT
+          if args.n < A.hide_on_redraw then
+            args.n = A.hide_on_redraw
           end
-          if args[7] == nil then
-            args[7] = true
+          if args[A.hide_on_redraw] == nil then
+            args[A.hide_on_redraw] = true
           end
-          args[6] = false
+          args[A.show_when_loaded] = false
           return original(id, table.unpack(args, 1, args.n))
         end
         if select(3, ...) == true and ((id == C.MESH and select(2, ...) == HR.RARITY.MESH)

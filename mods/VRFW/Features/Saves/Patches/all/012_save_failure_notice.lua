@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps Step at load to show its notice in any menu)
+-- lua_patch.scope: menus (wraps Step at load to show its notice in any menu)
 
 -- Save failure notice (VRFW save engine): an OK window when saved data could not be written.
 do

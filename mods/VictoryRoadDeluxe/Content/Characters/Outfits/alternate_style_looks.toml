@@ -1,44 +1,48 @@
 type = "VRFW.Character"
-schema = 3
 # The looks the alternate-style outfits give their players (Content/Characters/Outfits/alternate_styles.toml); never players.
-language = "en"
 
 [[add]]
-id = "edwin_alternate_style_look"
-template = "c11010500"
-icon = "c11010510"
+id = "Edwin_Alternate_Style_Look"
+template = "VR.Character.Edwin_Grove@Victory_Road"
+
+[add.base]
 row = "c91010510"
 team = 0
-
-[add.base_row]
 team_2 = 0
 team_3 = 0
 flag_31 = 1
 
-[add.new_model]
-from = "c11010500"
-[add.new_model.cells]
-head_mesh_path = "_face/11_VICTORY/c11010510/c11010510.g4md"
+[add.model]
+head = "_face/11_VICTORY/c11010510/c11010510.g4md"
+icon = "c11010510"
 
-[[add.cards]]
+[add.param]
 id = "alternate_style_looks_edwin_alternate_style_look_card"
 
 [[add]]
-id = "axel_blaze_alternate_style_look"
-template = "c11500530"
-icon = "c11500531"
+id = "Axel_Blaze_Alternate_Style_Look"
+template = "VR.Character.Axel_Blaze@Victory_Road"
+
+[add.base]
 row = "c91500531"
 team = 0
-
-[add.base_row]
 team_2 = 0
 team_3 = 0
 flag_31 = 1
 
-[add.new_model]
-from = "c11500530"
-[add.new_model.cells]
-head_mesh_path = "_face/11_VICTORY/c11500531/c11500531.g4md"
+[add.model]
+head = "_face/11_VICTORY/c11500531/c11500531.g4md"
+icon = "c11500531"
 
-[[add.cards]]
+[add.param]
 id = "alternate_style_looks_axel_blaze_alternate_style_look_card"
+
+# owner 2026-12-09 («Quítalos»): looks, never players, so no album row; the cards stay for the outfits' transforms
+# (no office row: they are never recruited)
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Edwin_Alternate_Style_Look"
+hidden = "album"
+
+[[edit]]
+id = "VictoryRoadDeluxe.Character.Axel_Blaze_Alternate_Style_Look"
+hidden = "album"

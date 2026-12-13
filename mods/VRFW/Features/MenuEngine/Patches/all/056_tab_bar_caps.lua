@@ -109,6 +109,37 @@ if VRFW.tab_bar_caps == nil then
     state.pending, state.tries = true, 0
   end
 
+  --- Advanced: The caps spec of a paged tab bar (the bank's and the equip pickers'): `o.layer` the prompt layer (two
+  --- instances of `team00_40_change_page_guide` in the screen's layer group, which opens and closes it), the prompts
+  --- measured on the first and last tab of the page shown when they open (`o.tab_layer`, `o.per_page` tabs), `o.offset` / `o.width` the
+  --- caps' cap_offset / cap_width, `o.edge_inset` their edge_inset.
+  function T.bar_spec(o)
+    return {
+      layer = o.layer, cap_offset = o.offset, cap_width = o.width, edge_inset = o.edge_inset, screen_opens = true,
+      slots = {layer = o.tab_layer, first = 0, last = o.per_page - 1},
+    }
+  end
+
+  --- Advanced: The screen's OnSetupLayer of (a1, a2) for caps `state` of `spec`: a prompt instance is hidden until the
+  --- caps place it (a bar of one page: never). Answers true when a1 is the prompt layer.
+  function T.setup_layer(state, spec, a1, a2)
+    if a1 ~= spec.layer then
+      return false
+    end
+    if not (state ~= nil and state.set) then
+      funcLuaMenuCommand(T.LAYER_VISIBLE, spec.layer, a2 or 0, false)
+    end
+    return true
+  end
+
+  --- Advanced: The screen's OnOpenLayer of (a1, a2) for caps `state` of `spec`: the first tab's opening opens the caps of
+  --- a bar of `pages` pages, when there are two or more (the caps then wait, `pending`, for the bar to be measurable).
+  function T.open_layer(state, spec, pages, a1, a2)
+    if state ~= nil and a1 == spec.slots.layer and a2 == 0 and type(pages) == "number" and pages > 1 then
+      T.open(state, spec)
+    end
+  end
+
   --- Advanced: Hides the caps of `state`.
   function T.hide(state, spec)
     state.pending = false

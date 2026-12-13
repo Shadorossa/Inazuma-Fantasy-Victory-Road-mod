@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Canon_Evans"
+tags = ["striker", "speedster"]
+
+[edit.model]
+colours = { hair = "#2F574C", face = "#EFB57B", iris = "#17333F", skin = "#EFB57B" }
+
+[edit.param]
+stats = { kick = 248, control = 259, technique = 220, pressure = 203, physical = 161, intelligence = 219, agility = 185, freedom = 139 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Inazuma_1" = { level = 1, grade = 1 },
+  "VR.Technique.Megaton_Head" = { level = 1, grade = 1 },
+  "VR.Technique.Circus_Block" = 30,
+  "VR.Technique.Legendary_Wolf" = 45,
+}
+
+[edit.passive]
+name = {
+  en = "Last Howl",
+  es = "Último aullido",
+  fr = "Dernier hurlement",
+  de = "Letztes Heulen",
+  it = "Ultimo ululato",
+  pt = "Último uivo",
+  ja = "最後の遠吠え",
+  zh_hans = "最后的嚎叫",
+  zh_hant = "最後的嚎叫",
+}
+effects = { shot_power = "+2%", if = { third = "last" }, to = "team" }

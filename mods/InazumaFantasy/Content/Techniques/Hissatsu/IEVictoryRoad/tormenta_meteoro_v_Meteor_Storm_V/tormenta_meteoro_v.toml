@@ -1,5 +1,4 @@
 type = "VRFW.Hissatsu"
-schema = 3
 # Tormenta meteoro V: Nike's (wks02060) keshin shot in place of Meteoric Fire Tornado V. Its cut-in opens with Fireball
 # Storm with Surtur (whs01770, ev60_01770: the spirit rises in the fire, the leap and the ball in the flames) with Nike
 # in Surtur's place, and ends with Meteoric Fire Tornado V (whs10160, ev60_10160: the kick in the air and the meteor's
@@ -9,30 +8,35 @@ schema = 3
 # `_frozen_assets.tsv` beside the files (family `release_assets`).
 
 [[add]]
-id = "tormenta_meteoro_v"
-shop_lock = "VictoryRoadDeluxe.earned_rows"
-base = "whs10160"
+id = "Tormenta_Meteoro_V"
+series = "VR.Series.IEVictoryRoad"
+base = "VR.Technique.Meteoric_Fire_Tornado_V"
+growth_type = "none"
 manual = true
 users = 1
 element = "fire"
-name.es = "Tormenta meteoro V"
-name.en = "Meteor Storm V"
-name.fr = "Tempête météore V"
-name.de = "Meteorsturm V"
-name.it = "Tempesta Meteora V"
-name.pt = "Tempestade Meteoro V"
-name.ja = "メテオストームＶ"
-name.zh_hans = "流星风暴V"
-name.zh_hant = "流星風暴V"
-description.es = "Niké alza una tormenta de fuego y\nel balón cae como un meteoro ardiente."
-description.en = "Niké raises a storm of fire and the\nball falls like a blazing meteor."
-description.fr = "Niké soulève une tempête de feu et le\nballon tombe comme un météore ardent."
-description.de = "Niké entfacht einen Feuersturm und der\nBall stürzt wie ein glühender Meteor."
-description.it = "Niké scatena una tempesta di fuoco e il\npallone cade come una meteora ardente."
-description.pt = "Niké ergue uma tempestade de fogo e a\nbola cai como um meteoro em chamas."
-description.ja = "ニケが炎の嵐を巻き起こし\nボールが燃える流星となって落ちる！"
-description.zh_hans = "尼刻掀起烈焰风暴，\n球化作燃烧的流星坠落。"
-description.zh_hant = "尼刻掀起烈焰風暴，\n球化作燃燒的流星墜落。"
+name = {
+  en = "Meteor Storm V",
+  es = "Tormenta meteoro V",
+  fr = "Tempête météore V",
+  de = "Meteorsturm V",
+  it = "Tempesta Meteora V",
+  pt = "Tempestade Meteoro V",
+  ja = "メテオストームＶ",
+  zh_hans = "流星风暴V",
+  zh_hant = "流星風暴V",
+}
+description = {
+  en = "Niké raises a storm of fire and the\nball falls like a blazing meteor.",
+  es = "Niké alza una tormenta de fuego y\nel balón cae como un meteoro ardiente.",
+  fr = "Niké soulève une tempête de feu et le\nballon tombe comme un météore ardent.",
+  de = "Niké entfacht einen Feuersturm und der\nBall stürzt wie ein glühender Meteor.",
+  it = "Niké scatena una tempesta di fuoco e il\npallone cade come una meteora ardente.",
+  pt = "Niké ergue uma tempestade de fogo e a\nbola cai como um meteoro em chamas.",
+  ja = "ニケが炎の嵐を巻き起こし\nボールが燃える流星となって落ちる！",
+  zh_hans = "尼刻掀起烈焰风暴，\n球化作燃烧的流星坠落。",
+  zh_hant = "尼刻掀起烈焰風暴，\n球化作燃燒的流星墜落。",
+}
   # The first three cuts are ev60_01770's own with Nike's packs (`assigned`); the move name shouts of both sources are
   # left out (neither is this move's name). In the launch (c0030) Fireball Storm's fireball (ev60017700 and the ball's
   # ball_aura_bakunetsu_storm) is left out: the fire tornado rises with the shooter there (Content/Techniques/Hissatsu/IEVictoryRoad/tormenta_meteoro_v_Meteor_Storm_V/Effects/tormenta_meteoro_v.toml).
@@ -54,14 +58,30 @@ cuts = [
     { from_event = "ev60_10160", cut = "c0500", slot = "c0030", whole = true },
   ]
 
+# The effect of Meteoric Fire Tornado V (whs10160), the move it replaces, under the same option row as every technique effect.
+[[add.rule]]
+id = "te_tormenta_meteoro_v"
+if_option = "VictoryRoadDeluxe.technique_passives"
+technique = "InazumaFantasy.Technique.Tormenta_Meteoro_V"
+effects = { technique_power = "+15%", if = { score = "winning_by_2" } }
+# Tormenta meteoro V: in the launch cut (c0030) the fire tornado of
+# Meteoric Fire Tornado V (ev60101600, its clip c0300) rides the shooter's hips in place of Fireball Storm's fireball;
+# the offset brings the object's own placement (authored around ev60_10160's shooter) onto the hips.
+
+[[add.event_effect]]
+object = "ev60101600"
+cut = "c0030"
+clips = { c0030 = "c0300" }
+attach = { point = "c00<TYPE><NO>_s00_p<VARIATION>", locator = "c_c_1_0", offset = [0.75, -22.3, -21.8] }
+
 # Nike's keshin shot (its story variant too) becomes Tormenta meteoro V: every bearer of Nike gets it.
 [[VRFW.HissatsuAura]]
-aura = "wks02060"
-technique = "tormenta_meteoro_v"
+aura = "VR.Keshin.Victory_Genie"
+technique = "InazumaFantasy.Technique.Tormenta_Meteoro_V"
 
 [[VRFW.HissatsuAura]]
-aura = "wks02060_st0901"
-technique = "tormenta_meteoro_v"
+aura = "VR.Keshin.Victory_Genie_Story"
+technique = "InazumaFantasy.Technique.Tormenta_Meteoro_V"
 
 # The cut-in's spirit is the performer's own Nike, whose packs the event ships.
 [[VRFW.HissatsuEventEnv]]

@@ -1,0 +1,30 @@
+type = "VRFW.Framework.Catalog"
+# The sprites of the game's menus a mod may draw again, by name: `VR.Sprite.<Name>` (`also` of a VRFW.Item.Icon,
+# docs/framework/item-sprites.md). Each is a sprite of a game atlas, drawn again at `size` px in the menu layers
+# `layers` only (a mod adds the layers of its own menus with `also_layers`). Read by the Rust
+# vrfw_base::game_data::sprites.
+
+# The move categories of a player's move list (icon_common icon_sp_area01..04).
+[Move_List_Shot]
+sprite = "icon_sp_area01"
+atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+size = 96
+layers = ["team08_02_ability_list_item"]
+
+[Move_List_Dribble]
+sprite = "icon_sp_area02"
+atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+size = 96
+layers = ["team08_02_ability_list_item"]
+
+[Move_List_Block]
+sprite = "icon_sp_area03"
+atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+size = 96
+layers = ["team08_02_ability_list_item"]
+
+[Move_List_Keeper]
+sprite = "icon_sp_area04"
+atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+size = 96
+layers = ["team08_02_ability_list_item"]

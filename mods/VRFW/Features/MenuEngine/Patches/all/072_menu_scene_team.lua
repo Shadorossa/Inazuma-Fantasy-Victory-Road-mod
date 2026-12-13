@@ -35,6 +35,40 @@ if VRFW.menu_scene_team == nil then
     return out
   end
 
+  --- Internal: The captain of team set `set` (VRFW.team.captain: its captain, else number 10, else the first of the
+  --- line-up) as a person of a menu scene face-off (CMND_VRFW_MENU_SCENE_DUEL): "<chara_base>:<motion set>:<uniform>:
+  --- <field|keeper>[:captain]" (":captain" only for the team's real captain: his armband), and the set's kit; "", 0
+  --- and why when the set has no player to show. Asked at a change of team, never per frame.
+  function VRFW.menu_scene_team_captain(set)
+    if type(set) ~= "number" or set < 0 then return "", 0, "no team set" end
+    local card, hdl = VRFW.team.captain(0, set)
+    if card == nil then return "", 0, string.format("team set %d has no player", set) end
+    local base = VRFW.host.command(T.CHARA_BASE, card)
+    local mset = type(base) == "number" and base ~= 0 and VRFW.host.command(T.MOTION_SET, base) or nil
+    if type(base) ~= "number" or base == 0 or type(mset) ~= "string" then
+      return "", 0, string.format("team set %d: the captain's card %s has no body", set, tostring(card))
+    end
+    local hasu, uniform = VRFW.host.command(T.SET_INFO, set, 0, T.UNIFORM_FIELD)
+    uniform = (hasu and type(uniform) == "number") and VRFW.ids.unsigned(uniform) or 0
+    -- the keeper kit when he stands in the formation's goalkeeper place
+    local kind = "field"
+    for k = 0, T.MEMBER_SLOTS - 1 do
+      local has, h = VRFW.host.command(T.MEMBER, set, 0, k, 0)
+      if has and h == hdl then
+        local hasp, pos = VRFW.host.command(T.MEMBER, set, 0, k, 1)
+        local hasf, formation = VRFW.host.command(T.SET_INFO, set, 0, T.FORMATION_FIELD)
+        if hasp and type(pos) == "number" and pos < VRFW.team_slots().STARTER_COUNT
+          and VRFW.formation_keeper_place(hasf and formation or nil, pos) then
+          kind = "keeper"
+        end
+        break
+      end
+    end
+    local hask, is_captain = VRFW.host.command(T.SET_INFO, set, 0, 8, hdl)
+    return string.format("%.0f:%s:%.0f:%s%s", VRFW.ids.unsigned(base), mset, uniform, kind,
+      (hask and is_captain == true) and (":" .. T.CAPTAIN_MARK) or ""), uniform
+  end
+
   --- Internal: The team parts for the menu scene: text ("player|keeper|manager|coach:<chara_base>:<motion set>[:captain]",
   --- the captain first), uniform, or "", 0, why. The role is the team slot's: the starter in the formation's goalkeeper
   --- place is "keeper", a manager slot "manager", the coach slot "coach" (whoever sits there, a player too: the scene

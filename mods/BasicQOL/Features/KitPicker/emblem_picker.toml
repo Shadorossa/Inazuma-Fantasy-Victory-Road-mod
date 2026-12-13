@@ -1,10 +1,10 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Emblem picker (docs/mods/basicqol.md, B3): the commands the picker graft asks for its info line (handlers in
 # Features/KitPicker/Scripts/emblem_picker.lua).
 
-# (emblem item id) -> { team, series } (texts in the game's language; "" when the tables give none)
+# (emblem item id[, team name text, series name text]) -> { team, series } (texts in the game's language; "" when the
+# tables give none; a given name text, not 0, is read in place of the tables' one: a mod emblem tab's names)
 [[VRFW.Command]]
 name = "CMND_BASICQOL_EMBLEM_NAMES"
 handler = "BasicQOL.EmblemNames"

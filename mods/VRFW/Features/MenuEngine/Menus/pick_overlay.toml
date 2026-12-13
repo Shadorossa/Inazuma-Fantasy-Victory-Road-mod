@@ -6,7 +6,6 @@ type = "VRFW.Menu"
 # Every layer here joins the window's layer group with the default flags: the window opens and closes it, the overlay
 # script hides it at its setup and shows it for a pick message (a layer opened by hand stayed outside the window's close
 # and could hold it closing for ever, docs/framework/paint.md §5, 2026-12-04).
-schema = 2
 
 # The icon quads carry the retail item icon component (CMenuIconSwapComponent, an empty block, as on the retail item
 # plates such as soccer11_08_formation_chara_equip_item): the game's item icon command (CMND_SET_ITEM_ICON, nie.exe
@@ -31,7 +30,7 @@ add_layer = { name = "vrfw_pick_overlay", object = "vrfw_pick_overlay", count = 
 name = "vrfw_pick_cost_label"
 from = "cmn03_01_cmd_back"
 remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
-set = [{ parameter = "_text_cmd_back01", values = { 1 = { crc = "fs_win01" } } }]
+set = [{ parameter = "_text_cmd_back01", values = { 1 = "fs_win01" } }]
 
 [[VRFW.MenuPatch]]
 menu = "general_window"
@@ -54,8 +53,8 @@ add_layer = { name = "vrfw_pick_card", object = "vrfw_pick_card", count = 1, ali
 object = "vrfw_pick_card"
 add_block = [{ block = "CMenuAttachLocator" }]
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_pick_card" }] },
-    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_pick_card" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot2_pick_card"] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_base01", "_pos_base01", "vrfw_badge_slot3_pick_card"] },
 ]
 
 [[VRFW.MenuPatch]]

@@ -9,6 +9,14 @@ function M.id_of(v)
   return Id.parse(v, { hash_names = true })
 end
 
+--- Internal: each item of list `list` (an `ids` field: names such as VR.Chronicle.Destroyers, "0x…" or numbers) as its id
+--- (M.id_of); an empty list when `list` is nil.
+function M.ids_of(list)
+  local out = {}
+  for i, v in ipairs(list or {}) do out[i] = M.id_of(v) end
+  return out
+end
+
 -- The type of the files that declare the kinds: each [[add]] names a type by `id` and gives its entries.
 local SCHEMA_TYPE = "VRFW.Framework.DeclSchema"
 -- The type of the options file at a mod's (or a part's) root: its [defaults.<name>] tables are the mod's defaults.
@@ -57,22 +65,30 @@ function M.schema(type_name)
   return s
 end
 
-local function is_int(v) return type(v) == "number" and v == math.floor(v) end
-
 -- `bank_tab` gives `BankTab`
 local function pascal(word)
   return (word:gsub("_*([^_]+)", function(w) return w:sub(1, 1):upper() .. w:sub(2) end))
 end
 
---- Internal: where an entry is written in a v2 file: { table = "add" } for the type's main entry ([[add]]), else the record
+--- Internal: where an entry is written in a v2 file: { table = "add", own = <entry> } for the type's main entry ([[add]],
+--- else the list of its own name `[[<Prefix>.<entry>]]`), else the record
 --- under the type's namespace { record = "MenuSceneShot", table = "VRFW.MenuSceneShot", single } (a family path such as
 --- `VRFW.Menu.SceneShot` is the same record), or { file_root = true } for the file's top-level keys. A v1 bare header
 --- (`entry_table = "match"`) is the record named by the type and the header (`MatchEquipmentMatch`). Its bare header
---- (`[[match]]`, as the type's docs write it) is read too: { bare = "match" }.
+--- (`[[match]]`, as the type's docs write it) is read too: { bare = "match" }. An entry with `main_with = "<key>"` shares
+--- [[add]] with the main entry: the records that write that key are its own ({ with = key }), the main entry keeps the
+--- others ({ without = { keys } }). The same places as vrfw_base::mods::decl_schema::DeclSchema::record_paths.
 local function place_of(schema, entry)
   local spec = schema.entry[entry] or {}
   if spec.file_root == true then return { file_root = true, single = true } end
-  if entry == schema.main then return { table = "add" } end
+  if entry == schema.main then
+    local without = {}
+    for _, other in pairs(schema.entry) do
+      if type(other) == "table" and type(other.main_with) == "string" then without[#without + 1] = other.main_with end
+    end
+    return { table = "add", own = entry, without = without }
+  end
+  local with = type(spec.main_with) == "string" and spec.main_with or nil
   local prefix = schema.kind:match("^([^.]+)") or ""
   local named = type(spec.entry_table) == "string" and spec.entry_table ~= "" and spec.entry_table or nil
   local record, bare = entry, nil
@@ -82,7 +98,25 @@ local function place_of(schema, entry)
   elseif named then
     record = (named:match("^[^.]+%.(.+)$") or named):gsub("%.", "")
   end
-  return { record = record, table = prefix .. "." .. record, bare = bare, single = spec.single == true }
+  return { record = record, table = prefix .. "." .. record, bare = bare, single = spec.single == true, with = with }
+end
+
+-- whether record `r` of a shared [[add]] list is of the entry placed at `pl` (its `with` key written, none of `without`)
+local function fits(pl, r)
+  if type(r) ~= "table" then return false end
+  if pl.with and r[pl.with] == nil then return false end
+  for _, key in ipairs(pl.without or {}) do
+    if r[key] ~= nil then return false end
+  end
+  return true
+end
+
+-- whether a key of `fields` declares a card
+local function has_cards(fields)
+  for _, fs in pairs(fields) do
+    if type(fs) == "table" and (fs.type == "card" or fs.type == "cards" or (type(fs.fields) == "table" and has_cards(fs.fields))) then return true end
+  end
+  return false
 end
 
 -- The places of every entry of `schema`, worked out once per schema: { by_entry = { [entry] = place }, by_record = { [record] = entry } }.
@@ -91,8 +125,9 @@ local function places(schema)
   local p = schema.places
   if p then return p end
   p = { by_entry = {}, by_record = {} }
-  for entry in pairs(schema.entry) do
+  for entry, spec in pairs(schema.entry) do
     local pl = place_of(schema, entry)
+    pl.has_cards = type(spec) == "table" and has_cards(spec)
     p.by_entry[entry] = pl
     if pl.record then p.by_record[pl.record] = entry end
   end
@@ -150,209 +185,50 @@ function M.type_records(type_name, data, word)
   return type(cur) == "table" and cur or nil
 end
 
---- Advanced: The records of entry `entry` of schema `schema` in the parsed v2 file `data`, as a list (nil when the file has
---- none); `named` also gives each record's `id` under the entry's v1 key (`name`), for the readers of the v1 words.
-function M.records(schema, data, entry, named)
+-- Writes as card ids the cards of `rec` (a record of a file of mod `mod`) that its keys `fields` declare: a `card` key, a
+-- `cards` list, and those of the items of a `records` key. A card written by readable id (c01000010@fabled) or by a pin
+-- of the mod reads as its card id, as the checked reading gives it.
+local function read_cards(fields, rec, mod)
+  for k, fs in pairs(fields) do
+    local v, kind = rec[k], type(fs) == "table" and fs.type or nil
+    if kind == "card" and type(v) == "string" and v ~= "" then
+      rec[k] = VRFW.card_id(v, mod)
+    elseif kind == "cards" and type(v) == "table" then
+      rec[k] = VRFW.card_ids(v, mod)
+    elseif kind == "records" and type(fs.fields) == "table" and type(v) == "table" then
+      for _, item in ipairs(v) do
+        if type(item) == "table" then read_cards(fs.fields, item, mod) end
+      end
+    end
+  end
+end
+
+--- Advanced: The records of entry `entry` of schema `schema` in the declaration file `file` (one item of
+--- VRFW.files.declarations: its `mod` and parsed v2 `data`), as a list (nil when the file has none); a `card` field, or
+--- a `cards` list, reads by the pins of the file's mod.
+function M.records(schema, file, entry)
   local pl = M.place(schema, entry)
+  local data = type(file) == "table" and file.data or nil
   if pl.file_root or type(data) ~= "table" then return nil end
-  local cur = pl.record and record_in(data[schema.kind:match("^([^.]+)") or ""], pl.record) or data[pl.table]
+  local ns = data[schema.kind:match("^([^.]+)") or ""]
+  local cur = pl.record and record_in(ns, pl.record) or data[pl.table]
+  if cur == nil and pl.own then cur = record_in(ns, pl.own) end
   if cur == nil and pl.bare then cur = data[pl.bare] end
+  if cur == nil and pl.with then cur = data.add end
   if type(cur) ~= "table" then return nil end
   local list = pl.single and { cur } or cur
+  if cur == data.add and (pl.with or #(pl.without or {}) > 0) then
+    local own = {}
+    for _, r in ipairs(cur) do
+      if fits(pl, r) then own[#own + 1] = r end
+    end
+    list = own
+  end
   local spec = schema.entry[entry] or {}
-  local id_key = named and type(spec.id) == "table" and type(spec.id.v1_key) == "string" and spec.id.v1_key or nil
-  for _, r in ipairs(id_key and list or {}) do
-    if type(r) == "table" and r[id_key] == nil then r[id_key] = r.id end
+  for _, r in ipairs(pl.has_cards and list or {}) do
+    if type(r) == "table" then read_cards(spec, r, file.mod) end
   end
   return list
-end
-
-local COND_KEYS = { config = true, option = true, default = true, equals = true, ["not"] = true, above = true, below = true }
-
-local function check_when(v)
-  local list = v
-  if type(v) == "table" and (v.config ~= nil or v.option ~= nil) then list = { v } end
-  if type(list) ~= "table" then return nil, "a condition { config = \"a.b\" or option = \"<mod>.<row>\", default = …, equals / not / above / below = … } or a list of them" end
-  for i, c in ipairs(list) do
-    if type(c) ~= "table" then return nil, string.format("condition #%d: not a table", i) end
-    local by_config = type(c.config) == "string" and c.config ~= ""
-    local by_option = type(c.option) == "string" and c.option ~= ""
-    if by_config == by_option then
-      return nil, string.format("condition #%d: one of config = \"<dotted path of the mod's config>\" or option = \"<mod>.<row>\" is required", i)
-    end
-    for k in pairs(c) do
-      if not COND_KEYS[k] then return nil, string.format("condition #%d: unknown key `%s` (config, option, default, equals, not, above, below)", i, tostring(k)) end
-    end
-    if (c.above ~= nil and type(c.above) ~= "number") or (c.below ~= nil and type(c.below) ~= "number") then
-      return nil, string.format("condition #%d: above / below take a number", i)
-    end
-  end
-  return list
-end
-
-local function is_listed(spec, word)
-  if type(spec.values) ~= "table" then return true end
-  for _, w in ipairs(spec.values) do
-    if w == word then return true end
-  end
-  return false
-end
-
-local function one_of(spec)
-  return "one of " .. table.concat(spec.values, ", ")
-end
-
--- The named item sub-kinds (VRFW.Item.SubKind, docs/framework/item-sub-kinds.md): "<mod>.<name>" -> value, read once.
-local SUB_KIND_TYPE, SUB_KIND_MAX = "VRFW.Item.SubKind", 0xFFFF
-local sub_kinds = nil
-
-local function named_sub_kinds()
-  if sub_kinds ~= nil then return sub_kinds end
-  sub_kinds = {}
-  local schema = M.schema(SUB_KIND_TYPE)
-  if schema then
-    for _, d in ipairs(M.load(schema, function(_) end)) do
-      sub_kinds[d.key] = d.v.value
-    end
-  end
-  return sub_kinds
-end
-
---- Internal: An item sub-kind as written (a number 0-65535 or the "<mod>.<name>" of a VRFW.Item.SubKind): its value, or nil + why.
-function M.sub_kind(v)
-  if is_int(v) then
-    if v < 0 or v > SUB_KIND_MAX then return nil, string.format("item sub-kind %d out of 0-%d", v, SUB_KIND_MAX) end
-    return v
-  end
-  if type(v) ~= "string" then return nil, "an item sub-kind: a number or a <mod>.<name> of " .. SUB_KIND_TYPE end
-  local n = named_sub_kinds()[v]
-  if n == nil then return nil, string.format("%s: no such item sub-kind (declare it with %s)", v, SUB_KIND_TYPE) end
-  return n
-end
-
--- one value against its field spec: the value to keep, or nil + why (exported as M.check_value)
--- spec.values: the texts allowed; spec.allow_empty: "" is valid for a text with `values`; spec.names: the words an int
--- may be written as (word -> number)
-local function check_value(spec, v)
-  local t = spec.type
-  if t == "int" then
-    -- an int key with a `names` table may be written as one of its words
-    if type(v) == "string" and type(spec.names) == "table" then
-      if not is_int(spec.names[v]) then return nil, "a whole number or a word of its names" end
-      v = spec.names[v]
-    end
-    if not is_int(v) then return nil, "a whole number" end
-    if (spec.min and v < spec.min) or (spec.max and v > spec.max) then
-      return nil, string.format("%s..%s", tostring(spec.min or "-"), tostring(spec.max or "-"))
-    end
-    return v
-  elseif t == "number" then
-    if type(v) ~= "number" or v ~= v then return nil, "a number" end
-    if (spec.min and v < spec.min) or (spec.max and v > spec.max) then
-      return nil, string.format("%s..%s", tostring(spec.min or "-"), tostring(spec.max or "-"))
-    end
-    return v
-  elseif t == "bool" then
-    if type(v) ~= "boolean" then return nil, "true / false" end
-    return v
-  elseif t == "string" then
-    if type(v) ~= "string" then return nil, "a text" end
-    if not (v == "" and spec.allow_empty) and not is_listed(spec, v) then return nil, one_of(spec) end
-    return v
-  elseif t == "name" then
-    if type(v) ~= "string" or not v:match("^[a-z0-9_]+$") then return nil, "a name (a-z 0-9 _)" end
-    if not is_listed(spec, v) then return nil, one_of(spec) end
-    return v
-  elseif t == "ints" then
-    if type(v) ~= "table" then return nil, "a list of whole numbers" end
-    local out = {}
-    for i, x in ipairs(v) do
-      if not is_int(x) or (spec.min and x < spec.min) or (spec.max and x > spec.max) then
-        return nil, string.format("item %d: a whole number %s..%s", i, tostring(spec.min or "-"), tostring(spec.max or "-"))
-      end
-      out[#out + 1] = x
-    end
-    return out
-  elseif t == "numbers" then
-    if type(v) ~= "table" then return nil, "a list of numbers" end
-    local out = {}
-    for i, x in ipairs(v) do
-      if type(x) ~= "number" or x ~= x or (spec.min and x < spec.min) or (spec.max and x > spec.max) then
-        return nil, string.format("item %d: a number %s..%s", i, tostring(spec.min or "-"), tostring(spec.max or "-"))
-      end
-      out[#out + 1] = x
-    end
-    return out
-  elseif t == "strings" then
-    if type(v) ~= "table" then return nil, "a list of texts" end
-    local out = {}
-    for i, x in ipairs(v) do
-      if type(x) ~= "string" or x == "" or not is_listed(spec, x) then
-        return nil, string.format("item %d: %s", i, spec.values and one_of(spec) or "a text")
-      end
-      out[#out + 1] = x
-    end
-    return out
-  elseif t == "ids" then
-    if type(v) ~= "table" then return nil, "a list of names or ids" end
-    local out = {}
-    for i, x in ipairs(v) do
-      local id = M.id_of(x)
-      if not id then return nil, string.format("item %d: a name or an id (0x…)", i) end
-      out[#out + 1] = id
-    end
-    return out
-  elseif t == "sub_kind" then
-    return M.sub_kind(v)
-  elseif t == "sub_kinds" then
-    if type(v) ~= "table" then return nil, "a list of item sub-kinds" end
-    local out = {}
-    for i, x in ipairs(v) do
-      local n, why = M.sub_kind(x)
-      if n == nil then return nil, string.format("item %d: %s", i, why) end
-      out[#out + 1] = n
-    end
-    return out
-  elseif t == "when" then
-    return check_when(v)
-  elseif t == "table" then
-    if type(v) ~= "table" then return nil, "a table { key = value, … }" end
-    if type(spec.fields) == "table" then
-      for k, x in pairs(v) do
-        local fs = spec.fields[k]
-        if type(fs) ~= "table" then return nil, string.format("unknown key `%s`", tostring(k)) end
-        local ok, why = check_value(fs, x)
-        if ok == nil then return nil, string.format("%s: %s", tostring(k), why) end
-      end
-    end
-    return v
-  elseif t == "lists" then
-    if type(v) ~= "table" then return nil, "a list of lists" end
-    for i, inner in ipairs(v) do
-      if type(inner) ~= "table" then return nil, string.format("item %d: a list of whole numbers", i) end
-      for _, x in ipairs(inner) do
-        if not is_int(x) or (spec.min and x < spec.min) or (spec.max and x > spec.max) then return nil, string.format("item %d: a list of whole numbers", i) end
-      end
-    end
-    return v
-  elseif t == "records" then
-    if type(v) ~= "table" then return nil, "a list of tables" end
-    for i, rec in ipairs(v) do
-      if type(rec) ~= "table" then return nil, string.format("item %d: a table", i) end
-      if type(spec.fields) == "table" then
-        for k, x in pairs(rec) do
-          local fs = spec.fields[k]
-          if type(fs) ~= "table" then return nil, string.format("item %d: unknown key `%s`", i, tostring(k)) end
-          local ok, why = check_value(fs, x)
-          if ok == nil then return nil, string.format("item %d: %s: %s", i, tostring(k), why) end
-        end
-      end
-    end
-    return v
-  elseif t == "any" then
-    return v
-  end
-  return nil, "the schema's type `" .. tostring(t) .. "` is unknown"
 end
 
 -- the current value of a mod option row (`<mod>.<row>`); a key naming a former id falls back to `mod`'s own row
@@ -415,15 +291,15 @@ function M.each(decls, warn, read)
     if not ok then
       failed = failed + 1
       warn(string.format("%s: [[%s]] %s: the row could not be read (%s): left out", tostring(d.where), tostring(d.entry),
-        tostring(d.v and (d.v.name or d.v.id) or "?"), tostring(why)))
+        tostring(d.v and (d.v.id or d.v.name) or "?"), tostring(why)))
     end
   end
   return failed
 end
 
 --- Advanced: Every record of entry `entry` (the schema's main entry when nil) of type `type_name` from the active mods
---- (mod layout v2), unchecked, in load order: { { mod, file, record, index } }; a record's `id` is also given under the
---- entry's v1 key (`name`). Answers the list, and the reason when the type has no schema.
+--- (mod layout v2), unchecked, in load order: { { mod, file, record, index } }. Answers the list, and the reason when
+--- the type has no schema.
 function M.entries(type_name, entry)
   local out = {}
   local schema, why = M.schema(type_name)
@@ -432,11 +308,39 @@ function M.entries(type_name, entry)
   if not (entry and schema.entry[entry]) then return out, type_name .. ": no entry " .. tostring(entry) end
   local ok, files = pcall(VRFW.files.declarations, type_name)
   for _, f in ipairs(ok and type(files) == "table" and files or {}) do
-    for i, r in ipairs(M.records(schema, f.data, entry, true) or {}) do
+    for i, r in ipairs(M.records(schema, f, entry) or {}) do
       if type(r) == "table" then out[#out + 1] = { mod = f.mod, live = f.live or f.mod, file = f.file, record = r, index = i } end
     end
   end
   return out
+end
+
+--- Advanced: The record table `record` of every active mod's file of type `type_name` written as a namespaced table
+--- (`[<Prefix>.<record>]` / `[[<Prefix>.<record>]]`, also inside an embed block) rather than under `[[add]]`, unchecked,
+--- in load order: { { mod, live, file, value } } (`value` the table or the list of tables; with `record` nil, the whole
+--- `[<Prefix>]` namespace table, for a file that writes several record tables). A file without that table is
+--- left out; the second answer lists why, one line per file.
+function M.tables(type_name, record)
+  local out, notes = {}, {}
+  local ok, files = pcall(VRFW.files.declarations, type_name)
+  if not ok then
+    notes[1] = string.format("%s: declarations not read (%s)", type_name, tostring(files))
+    return out, notes
+  end
+  local prefix = type_name:match("^([^.]+)") or ""
+  for _, f in ipairs(type(files) == "table" and files or {}) do
+    local data = type(f.data) == "table" and f.data or {}
+    local where = string.format("mods/%s/%s", tostring(f.mod), tostring(f.file))
+    local value = data[prefix]
+    if record ~= nil then value = record_in(value, record) end
+    if type(value) ~= "table" then
+      notes[#notes + 1] = string.format("%s: no [%s%s] table: file left out", where, prefix,
+        record ~= nil and "." .. record or "")
+    else
+      out[#out + 1] = { mod = f.mod, live = f.live or f.mod, file = f.file, value = value }
+    end
+  end
+  return out, notes
 end
 
 --- Advanced: The one declaration `reference` (`<mod>.<id>`) of type `type_name` (its main entry): the record with all its
@@ -466,8 +370,5 @@ function M.defaults(name, mod)
   end
   return out
 end
-
---- Advanced: Checks one value against a field spec; answers the value to keep, or nil and the reason.
-M.check_value = check_value
 
 return M

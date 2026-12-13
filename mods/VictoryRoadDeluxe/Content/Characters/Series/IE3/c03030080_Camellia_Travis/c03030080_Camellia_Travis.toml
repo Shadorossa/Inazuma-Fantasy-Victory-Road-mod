@@ -1,0 +1,33 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Camellia_Travis@IE3"
+tags = ["speedster", "rookie"]
+
+[edit.model]
+colours = { hair = "#87708D", face = "#FECEB0", iris = "#304258", skin = "#FFCEB0" }
+
+[edit.param]
+stats = { kick = 211, control = 200, technique = 212, pressure = 259, physical = 207, intelligence = 312, agility = 200, freedom = 182 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Dash_Accelerator" = 10,
+  "VR.Technique.Blade_Attack" = 16,
+  "VR.Technique.Twin_Boost" = 23,
+  "VR.Technique.Rolling_Slide" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Sun Step",
+  es = "Paso de sol",
+  fr = "Pas du soleil",
+  de = "Sonnenschritt",
+  it = "Passo del sole",
+  pt = "Passo do sol",
+  ja = "太陽のステップ",
+  zh_hans = "太阳步",
+  zh_hant = "太陽步",
+}
+effects = { agility = "+8%", if = { ball = "inazuma_national" } }

@@ -1,83 +1,33 @@
 type = "VRFW.Character"
-schema = 3
 
 [[edit]]
-id = "malcolm_shirker"  # Malcolm Shirker
-
-[edit.moves]
-whd00140 = 15  # Defence Scan
-whs00540 = 37  # Double Grenade
-who00180 = 43  # Whirlwind Cut
-whs00850 = 61  # Fire Blizzard
-
-[[edit.cards]]
-id = "c02028760"  # MF/FW · wind
-rank = 3
-growth = "normal"
-stats = { kick = 225, control = 250, technique = 259, pressure = 200, physical = 169, intelligence = 235, agility = 181, freedom = 93 }
-cells = { rogue_rarity = 1 }
-
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "c02028760"
+id = "VR.Character.Malcolm_Shirker"
 tags = ["brain", "speedster"]
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
+[edit.model]
+colours = { hair = "#264462", face = "#FFE1B1", iris = "", skin = "#FFE1B1" }
 
-[[edit.embed.add]]
-id = "c02028760_breeze_helm"
-blocks = ["ie2_count_wind_team_max4", "ie2_stat_self_technique_2", "ie2_card_c02028760"]
-icon = "VictoryRoadDeluxe.passive_technique_self_count"
-caps = ["own_total"]
+[edit.param]
+stats = { kick = 225, control = 250, technique = 259, pressure = 200, physical = 169, intelligence = 235, agility = 181, freedom = 93 }
 
-[[edit.embed.VRFW.Character]]
-character = "c02028760"
-passive = "c02028760_breeze_helm"
+[edit.skills]
+techniques = {
+  "VR.Technique.Defence_Scan" = 15,
+  "VR.Technique.Double_Grenade" = 37,
+  "VR.Technique.Whirlwind_Cut" = 43,
+  "VR.Technique.Fire_Blizzard" = 61,
+}
 
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "ie2_card_c02028760"
-passive = "signature_c02028760"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "signature_c02028760"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Breeze Helm[C]\\nPer Wind teammate on the pitch: technique [CPASSIVE01]+2%[C]\\n(max 4)"
-description.es = "[CPASSIVE01]Timón de brisa[C]\\nPor cada compañero de viento en el campo:\\ntécnica [CPASSIVE01]+2 %[C] (máx. 4)"
-description.fr = "[CPASSIVE01]Barre de la brise[C]\\nPar coéquipier Vent sur le terrain :\\ntechnique [CPASSIVE01]+2 %[C] (max 4)"
-description.de = "[CPASSIVE01]Brisenruder[C]\\nPro Wind-Mitspieler auf dem Platz: Technik [CPASSIVE01]+2 %[C]\\n(max. 4)"
-description.it = "[CPASSIVE01]Timone di brezza[C]\\nPer ogni compagno Vento in campo: tecnica [CPASSIVE01]+2%[C]\\n(max 4)"
-description.pt = "[CPASSIVE01]Leme de brisa[C]\\nPor cada colega de Vento em campo: técnica [CPASSIVE01]+2%[C]\\n(máx. 4)"
-description.ja = "[CPASSIVE01]そよ風の舵[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
-description.zh_hans = "[CPASSIVE01]微风之舵[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
-description.zh_hant = "[CPASSIVE01]微風之舵[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
-
-[[edit.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[edit.embed.add]]
-character = "c02028760"
-hair = "#264462"
-face = "#FFE1B1"
-iris = ""
-skin = "#FFE1B1"
+[edit.passive]
+name = {
+  en = "Breeze Helm",
+  es = "Timón de brisa",
+  fr = "Barre de la brise",
+  de = "Brisenruder",
+  it = "Timone di brezza",
+  pt = "Leme de brisa",
+  ja = "そよ風の舵",
+  zh_hans = "微风之舵",
+  zh_hant = "微風之舵",
+}
+effects = { technique_stat = "+2%", per = { who = "wind", max = 4 } }

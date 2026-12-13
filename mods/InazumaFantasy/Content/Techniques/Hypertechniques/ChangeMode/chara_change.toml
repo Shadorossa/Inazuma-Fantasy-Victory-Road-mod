@@ -1,0 +1,12 @@
+type = "VRFW.Game.Table"
+if_mod = "VictoryRoadDeluxe"
+game_path = "gamedata/character/chara_change"
+# The mode change pairs of this mod's own mode changes (each character's mode change folder, <id>_<Name>/<id>.toml in his folder): each card -> the card of its mode form.
+
+[[VRFW.Game.TableKeyed]]
+table = "character/chara_mode_change"
+
+# Abel Eden (c90800160) -> Abel Eden, Divinity Unleashed (c90800170): their only cards
+[[VRFW.Game.TableKeyed.add]]
+key = "c90800160_card"
+cells = { to_param = "c90800170_card" }

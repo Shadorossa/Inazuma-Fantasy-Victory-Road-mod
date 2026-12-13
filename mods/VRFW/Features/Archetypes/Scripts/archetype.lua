@@ -1,3 +1,6 @@
+-- vrfw: order = 20
+-- VRFW's scripts of Characters Archetypes: `order` keeps the framework's one dispatch order over all its script folders (the former
+-- Framework/Scripts name order, docs/internal/scripts.md).
 
 Archetype = Archetype or {}
 
@@ -36,7 +39,7 @@ local PASS_ARCH = {}     -- passive id -> archetype number
 local NUMBERS = nil       -- the declared numbers, ascending (CMND_VRFW_ARCHETYPE_LIST)
 
 -- the declarations of builds and of match resources, read by their type wherever they sit
-local TYPE, SCHEMA, RESOURCE_TYPE = "VRFW.Character.Archetype", 1, "VRFW.Match.Resource"
+local TYPE, RESOURCE_TYPE = "VRFW.Character.Archetype", "VRFW.Match.Resource"
 
 local CHARGE_KEYS = { on = true, add = true, every_s = true }
 local ARCH_KEYS = { id = true, number = true, label = true, description = true, icon = true, icon_large = true,
@@ -114,21 +117,17 @@ local function load_decls()
   if not ok or type(files) ~= "table" then return end
   for _, f in ipairs(files) do
     local d = f.data or {}
-    if tonumber(d.schema) ~= nil and tonumber(d.schema) ~= SCHEMA then
-      warn(string.format("mods/%s/%s: schema %s of %s is not %d: file left out", tostring(f.mod), tostring(f.file), tostring(d.schema), TYPE, SCHEMA))
-    else
-      local arr = type(d.add) == "table" and d.add or {}
-      for i, a in ipairs(arr) do
-        local x, why = read_decl(f.mod, f.file, a, i)
-        if not x then
-          warn(why .. ": left out")
-        elseif DECL[x.number] then
-          warn(string.format("%s: number %d is %s's already: left out", x.key, x.number, DECL[x.number].key))
-        else
-          DECL[x.number] = x
-          LIST[#LIST + 1] = x
-          for _, p in ipairs(x.passives) do PASS_ARCH[p] = x.number end
-        end
+    local arr = type(d.add) == "table" and d.add or {}
+    for i, a in ipairs(arr) do
+      local x, why = read_decl(f.mod, f.file, a, i)
+      if not x then
+        warn(why .. ": left out")
+      elseif DECL[x.number] then
+        warn(string.format("%s: number %d is %s's already: left out", x.key, x.number, DECL[x.number].key))
+      else
+        DECL[x.number] = x
+        LIST[#LIST + 1] = x
+        for _, p in ipairs(x.passives) do PASS_ARCH[p] = x.number end
       end
     end
   end
@@ -358,7 +357,7 @@ local function publish(side)
   local rank = s and s.rank or 0
   pcall(VRFW.state.set, "VRFW.archetype.team" .. side, build)
   pcall(VRFW.state.set, "VRFW.archetype.rank" .. side, build and rank or nil)
-  -- the readers of the rank (the passive engine's ArchetypeRank blocks) work their answers out again
+  -- the readers of the rank (the passive engine's Archetype blocks) work their answers out again
   pcall(VRFW.signal, "VRFW.archetype.rank")
   if build then
     pcall(VRFW.native.table_set, "Archetype.Team", side, build)

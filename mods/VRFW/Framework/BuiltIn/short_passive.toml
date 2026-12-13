@@ -3,7 +3,6 @@ type = "VRFW.Framework.ShortPassive"
 # docs/framework/mod-layout-v2.md section 9g): the blocks each of its keys makes and the description templates in the
 # nine languages. The walk (vrfw_base::mods::v2::short_passive) reads this file; the holder mod's
 # `[defaults.short_passive]` adds its option gate and caps. Compiled into the framework: a mod cannot change it.
-schema = 1
 #
 # Blocks: a value "{name}" is the short passive's value of that name; a key (or list item) whose value is missing is
 # left out. Texts: "{value}", "{trait}", "{family}" and "{max}" are filled in and a *word* is highlighted; a trait name
@@ -12,19 +11,23 @@ schema = 1
 # How the description is put together.
 [format]
 highlight = ["[CPASSIVE01]", "[C]"]   # around the name, the values, the names and each *word* of the texts
+technique_name = ["[CR]", "[C]"]      # around each ^word^ of the texts: a technique or a character
 new_line = '\n'                       # the game's line break, written as the two characters
+soft_break = "{br}"                   # a line break the build of the texts takes back when the lines are more than the game's (vrfw_texts::text::wrap)
 game_passive = "own_{row}"            # the game passive the description lives on
+written_game_passive = "signature_{row}"   # the game passive of a short passive that writes its `blocks` and `description` (the numbers VictoryRoadDeluxe's own passives had)
 hissatsu_from = "ps10020"             # the game passive it copies
+unlock = "always"                     # when that game passive's slot opens on the character's cards
 
 # What the walk writes: the type whose records hold a short passive, and the declarations it makes. The blocks are
 # `[[<record_prefix>.<block type>]]` records; the passive gives its character with a `[[<record_prefix>.<character>]]`.
 [declarations]
 holder = "VRFW.Character"
-row_keys = ["row", "base_row.name"]   # where a character record writes its row (else its [[add]]'s, else its id)
+row_keys = ["base.row", "row", "base_row.name"]   # where a character record writes its row (else its [[add]]'s, else its id)
 record_prefix = "VRFW"
-passive = { type = "VRFW.Passive", schema = 1, character = "Character" }
-blocks = { type = "VRFW.Passive.Block", schema = 1 }
-hissatsu = { type = "VRFW.Hissatsu", schema = 3, language = "none", record = "HissatsuPassive" }
+passive = { type = "VRFW.Passive", character = "Character" }
+blocks = { type = "VRFW.Passive.Block" }
+hissatsu = { type = "VRFW.Hissatsu", language = "none", record = "HissatsuPassive" }
 
 # The blocks of the `when` keys; `line` is where the text goes on after the condition ("same" line or "new" line).
 [when.opponent_half]
@@ -74,10 +77,6 @@ block = { type = "MoveFamily", families = ["{family}"] }
 # an event condition with `max`: the effect stacks up to `max` times (`per_half`: back to 0 each half)
 [stack]
 block = { type = "Stack", max = "{max}", per_half = "{per_half}" }
-
-# the block that puts the description's game passive on the character's card
-[card]
-block = { type = "GamePassive", passive = "{game_passive}", unlock = "always" }
 
 # a trait: an element name, else a team group (`<mod>.<group>`)
 [trait]
@@ -413,3 +412,3628 @@ target.team = { before = "全隊" }
 target.opponents = { before = "對方全隊" }
 target.trait = { before = "{trait}球員的" }
 element = { fire = "火", wind = "風", forest = "林", mountain = "山" }
+
+# ================================================================================================ The pieces
+# A passive written as `pieces` is a list of small tables, each ONE of the pieces below: what happens (`[piece.on]`),
+# while what (`[piece.when]`, `with`, `per`, …), for how long (`stack`, `until`) and what it does (`shot_power`, …).
+#
+# [piece.<head>]: the key that names the piece. `role`: condition | event | modifier | note | effect. `holes`: its other
+# keys and what each takes (below); the head itself takes `takes`. `blocks`: the VRFW.Passive.Block tables it makes,
+# `type` and the block's keys, where "{name}" is what the hole of that name holds and a key whose hole is not written is
+# left out. `words`: the words the head may hold, each with the blocks it makes (`with` those of the piece).
+# `named`: the head holds the name of a thing of that type (`VR.Event.Duel_Won`), whose word here is its small letters.
+# `variants`: the holes that change its phrase: the text key is the head, then `_<hole>` for each one written.
+#
+# What a hole takes: `group` (the name, or names, of the holder's team group a `same_group` is said with), `who` (players: the words of [who]), `kind` (a word or a list of [kinds]), `percent` ("+5%"),
+# `units` ("+2"), `count` (a whole number above 0), `number`, `yes` (true), `conditions` (words of `when`, or a condition
+# piece), `moves` / `tactics` (ids), `families`, `elements`, `stats`, `zone` (a word of [zone] with an `area`), `texts`, or a list of
+# words (`words`: any of the ones of its `rules`).
+#
+# A behaviour rule is written with the same pieces (docs/framework/rules.md section 2.4). `rule`: the keys of the plain
+# rule the piece writes, with the same "{name}"s (several: one rule each, whose id ends in `ending`); `rules`: the same by
+# word, or by kind of who ("{names}" = the names said). `repeat`: the hole that says how many rules the piece makes, the
+# n-th with "{n}" = n; `rule_default`: what a hole not written holds there; `given`: what more a written hole says. A piece
+# without `rule` / `rules` is only for passives, one without `blocks` only for rules; `note`: the note of its highest
+# count.
+#
+# `icon`: its word in the passive's icon `<icons>_<effect>_<side>_<condition>` (`icons` of [defaults.short_passive]), that
+# of the first condition. `narrow`: a passive with it is never an open one (`caps_open` of [defaults.short_passive]).
+# `required`: the holes it cannot leave out. `one_of`: a passive has one piece of those of that name at most. `needs`: the
+# role of another piece the passive must have. `doc`: what it says ([hole] for the holes): a page that edits pieces shows it.
+
+[hole]   # what each hole says (`max`, `by`, …)
+min = "so many of them or more"
+side = "of the rival team, or of any of the two, in place of his own"
+group = "the names of his team group, for `same_group`"
+metres = "only those within these metres of him"
+max = "the most that count"
+self = "he counts too"
+different = "count the different ones, not the players"
+by = "who does it: `team` (anyone of his team), `teammate`, `opponent` or such a teammate"
+kind = "only techniques of these kinds"
+technique = "only with these techniques"
+when = "only while these conditions hold"
+step = "the effects come once every so many"
+seconds = "the seconds between one and the next, or that each one lasts"
+label = "the mod text key the match shows with it"
+icon = "the icon the match shows with it"
+per_half = "back to 0 each half"
+text = "the mod text key of what a level does"
+target = "who gets it: `team`, `opponents`, `rival` (the other player of the event) or such teammates; himself when left out"
+per_save = "once per save he makes, up to so many"
+per_miximax = "once per Miximax active in his team, up to so many"
+area = "only while he is in that box"
+outside = "only while he is out of that box"
+of = "the stats it changes"
+from = "only of shots such a player takes"
+chance = "only of so many of them"
+tactic = "the special tactic"
+
+[kinds]   # the kinds of techniques
+shot = ["shoot"]
+dribble = ["dribble"]
+block = ["block"]
+catch = ["catch"]
+punch = ["punch"]
+chain_shot = ["chain_shoot"]
+long_shot = ["long_shoot"]
+techniques = ["shoot", "dribble", "block", "catch", "punch"]
+keshin = ["keshin"]
+armour = ["armour"]
+
+# The areas of the pitch, by name: the one list of the passives and the behaviour rules (`when.zone`,
+# `when.rival.zone`). `blocks`: the condition of a passive that is while in it (none: a passive cannot say it); `area`:
+# the box a hole that takes a `zone` gives; `rule`: the metres of a rule, seen from the player's team (z towards the goal
+# he attacks).
+[zone.own_half]
+blocks = [{ type = "Zone", z = [-200.0, 0.0] }]
+rule = { z = [-55.0, 0.0], frame = "team" }
+[zone.rival_half]
+blocks = [{ type = "Zone", z = [0.0, 200.0] }]
+rule = { z = [0.0, 55.0], frame = "team" }
+[zone.own_box]
+area = "own_penalty_box"
+blocks = [{ type = "Zone", area = "own_penalty_box" }]
+rule = { x = [-20.0, 20.0], z = [-55.0, -38.0], frame = "team" }
+[zone.outside_own_box]
+blocks = [{ type = "NoneOf", conditions = [{ type = "Zone", area = "own_penalty_box" }] }]
+rule = { z = [-37.9, 55.0], frame = "team" }
+[zone.rival_box]
+area = "enemy_penalty_box"
+blocks = [{ type = "Zone", area = "enemy_penalty_box" }]
+rule = { x = [-20.0, 20.0], z = [38.0, 55.0], frame = "team" }
+[zone.outside_rival_box]
+blocks = [{ type = "NoneOf", conditions = [{ type = "Zone", area = "enemy_penalty_box" }] }]
+rule = { z = [-55.0, 37.9], frame = "team" }
+[zone.midfield]
+blocks = [{ type = "Zone", z = [-20.0, 20.0] }]
+rule = { z = [-20.0, 20.0], frame = "team" }
+[zone.centre_lane]
+blocks = [{ type = "Zone", x = [-10.0, 10.0] }]
+rule = { x = [-10.0, 10.0], frame = "team" }
+[zone.wings]
+rule = { x = [-40.0, -20.0], both_sides = true, frame = "team" }
+[zone.far_from_goal]
+blocks = [{ type = "Zone", z = [-200.0, 25.0] }]
+rule = { z = [-55.0, 25.0], frame = "team" }
+
+[stats]
+kick = "kick"
+control = "control"
+technique = "technique"
+pressure = "pressure"
+physical = "physical"
+agility = "agility"
+intelligence = "intelligence"
+
+# Who: a word (or a list: words of the same kind are alternatives, words of different kinds all hold). `key` = the key of
+# the trait it fills (`list` = with the words, else true); `words` = the words of that kind; `text` = the mod text key that
+# names it (`<text>_<word>`, in the mod's own mod.toml or in that of the mod its short passives need); `id` = the form
+# of a word that is an id (`?` a letter, `#` a digit: a character is his chara_base row); `prefix` = how a word of this kind
+# starts (`ref` = what the words of a kind are, for a page that lets one pick them: the `provides` of its declaration),
+# followed by whatever the key takes (a technique, in any way its resolver reads one). Both are named in the phrase
+# by the token `{<token>:<name>}` that the build of the texts fills in. `mod_key`: the trait holds `<mod>.<word>`, the mod that
+# names it. `named`: a word is written as the name of a thing of that type (`VR.Series.IEGO2`), its word here the last
+# part of the name. `mod_names`: a word may also be a mod's thing of that type, written by its name
+# (`InazumaFantasy.Character.Komasan`), read as its key (`InazumaFantasy.komasan`). A word is read as the first kind that has it.
+[[who]]
+kind = "position"
+line = "position"
+key = "positions"
+words = { gk = "gk", df = "df", mf = "mf", fw = "fw" }
+[[who]]
+kind = "element"
+line = "element"
+key = "elements"
+words = { fire = "fire", wind = "wind", forest = "forest", mountain = "mountain", void = "void" }
+[[who]]
+kind = "flag"
+nouns = { female = "_f" }   # the ending of the noun ([say.<language>] noun) of a word
+words = { anyone = {}, female = { gender = "female" }, male = { gender = "male" }, child = { adult = "no" }, with_keshin = { keshin = true }, with_miximax = { miximax = true }, same_team = { same_team_as_holder = true }, same_group = { same_team_group_as_holder = true }, same_element = { same_element_as_holder = true }, same_saga = { same_saga_as_holder = true } }
+[[who]]
+kind = "saga"
+line = "saga"
+key = "series"
+named = "Series"   # a word is written as the name of its series (`VR.Series.IEGO2`)
+words = { IE = "VR.Series.IE", IE2 = "VR.Series.IE2", IE3 = "VR.Series.IE3", IEGO = "VR.Series.IEGO", IEGO2 = "VR.Series.IEGO2", IEGOGalaxy = "VR.Series.IEGOGalaxy", IEAres = "VR.Series.IEAres", IEOrion = "VR.Series.IEOrion", IEVictoryRoad = "VR.Series.IEVictoryRoad" }
+[[who]]
+kind = "tag"
+line = "tag"
+key = "tags"
+text = "tag"
+[[who]]
+kind = "group"
+line = "team"
+key = "team_groups"
+text = "group"
+mod_key = true
+[[who]]
+kind = "family"
+line = "family"
+ref = "technique_family"
+key = "families"
+text = "family"
+mod_key = true
+[[who]]
+kind = "move"
+line = "technique"
+ref = "move"
+key = "moves"
+prefix = "technique:"
+token = "move"
+name = "{id}"
+[[who]]
+kind = "character"
+line = "character"
+ref = "character"
+key = "characters"
+id = "c########"
+mod_names = "Character"   # a mod's character by his name (`InazumaFantasy.Character.Komasan`)
+token = "text"
+name = "chara.{id}.name"
+
+# ------------------------------------------------------------------------------------------------ while what
+[piece.when]
+doc = "while what: every one of the conditions holds"
+one_of = "when"
+role = "condition"
+takes = "conditions"
+icons = { first_third = "clock", last_third = "clock", first_half = "half", second_half = "half", extra_time = "half", losing = "trailing", not_winning = "trailing", winning = "leading", not_losing = "leading", drawing = "level", own_half = "zone", rival_half = "zone", with_ball = "ball", set_piece = "event", furor = "event", entered_second_half = "event" }
+[piece.when.words]
+without_ball = [{ type = "HasBall", holds = false }]
+second_halves = [{ type = "Half", halves = [2, 4] }]
+first_third = [{ type = "Clock", half_fraction_to = "1/3" }]
+last_third = [{ type = "Clock", half_fraction_from = "2/3" }]
+first_half = [{ type = "Half", halves = [1] }]
+second_half = [{ type = "Half", halves = [2] }]
+extra_time = [{ type = "Half", halves = [3, 4, 5] }]
+losing = [{ type = "Score", states = ["trailing"] }]
+winning = [{ type = "Score", states = ["leading"] }]
+drawing = [{ type = "Score", states = ["level"] }]
+not_losing = [{ type = "Score", states = ["leading", "level"] }]
+not_winning = [{ type = "Score", states = ["level", "trailing"] }]
+winning_by_2 = [{ type = "ScoreMargin", margin_from = 2 }]
+losing_by_2 = [{ type = "ScoreMargin", margin_to = -2 }]
+first_half_first_third = [{ type = "Half", halves = [1] }, { type = "Clock", half_fraction_to = "1/3" }]
+first_half_last_third = [{ type = "Half", halves = [1] }, { type = "Clock", half_fraction_from = "2/3" }]
+second_half_first_third = [{ type = "Half", halves = [2] }, { type = "Clock", half_fraction_to = "1/3" }]
+second_half_last_third = [{ type = "Half", halves = [2] }, { type = "Clock", half_fraction_from = "2/3" }]
+with_ball = [{ type = "HasBall" }]
+set_piece = [{ type = "SetPiece" }]
+furor = [{ type = "MomentumPhase", momentum = "VictoryRoadDeluxe.furor_gauge" }]
+on_pitch = [{ type = "Entered", halves = [1, 2, 3, 4, 5] }]
+entered_second_half = [{ type = "Entered", halves = [2] }]
+own_miximax = [{ type = "AuraActive", kinds = ["miximax"] }]
+own_keshin = [{ type = "AuraActive", kinds = ["keshin"] }]
+no_own_keshin = [{ type = "NoneOf", conditions = [{ type = "AuraActive", kinds = ["keshin"] }] }]
+teammate_keshin = [{ type = "AuraActive", kinds = ["keshin"], who = "teammates" }]
+no_teammate_keshin = [{ type = "NoneOf", conditions = [{ type = "AuraActive", kinds = ["keshin"], who = "teammates" }] }]
+only_forward = [{ type = "Absent", trait = { positions = ["fw"] } }]
+not_only_forward = [{ type = "NoneOf", conditions = [{ type = "Absent", trait = { positions = ["fw"] } }] }]
+shot_from_own_box = [{ type = "Rival", area = "own_penalty_box" }]
+[piece.when.rules]
+first_third = { when.half_fraction_to = "1/3" }
+last_third = { when.half_fraction_from = "2/3" }
+first_half = { when.half = 1 }
+second_half = { when.half = 2 }
+first_half_first_third = { when.half = 1, when.half_fraction_to = "1/3" }
+first_half_last_third = { when.half = 1, when.half_fraction_from = "2/3" }
+second_half_first_third = { when.half = 2, when.half_fraction_to = "1/3" }
+second_half_last_third = { when.half = 2, when.half_fraction_from = "2/3" }
+losing = { when.score = "trailing" }
+winning = { when.score = "leading" }
+drawing = { when.score = "level" }
+winning_by_2 = { when.score_margin.min = 2 }
+losing_by_2 = { when.score_margin.max = -2 }
+own_aura = { when.aura = true }
+shot_from_outside_box = { when.rival.zone = "outside_rival_box" }
+furor = { when.team = "{side}", when.flag = "VictoryRoadDeluxe.furor_gauge.{side}.phase" }
+furor_level1 = { when.team = "{side}", when.flag = "VictoryRoadDeluxe.furor_gauge.{side}.level1", when.not_flag = "VictoryRoadDeluxe.furor_gauge.{side}.phase" }
+
+[piece.with]
+doc = "while such a player is on the pitch (`min` of them or more)"
+icon = "present"
+role = "condition"
+takes = "who"
+holes = { side = ["opponents", "any"], min = "count", metres = "number", group = "group" }
+variants = ["min", "metres"]
+blocks = [{ type = "Present", trait = "{with}", side = "{side}", min = "{min}", metres = "{metres}" }]
+rule_default = { side = "teammates", min = 1 }
+rules.anyone = { when.near = { who = "{side}", radius_m = "{metres}", count.min = "{min}" } }
+rules.family = { when.team_family = { family = "{names}", count.min = "{min}" } }
+
+[piece.without]
+doc = "while no other such player is on the pitch, or within `metres` of him"
+icon = "absent"
+role = "condition"
+takes = "who"
+holes = { side = ["opponents", "any"], metres = "number" }
+variants = ["metres"]
+blocks = [{ type = "Absent", trait = "{without}", side = "{side}", metres = "{metres}" }]
+rule_default = { side = "teammates" }
+rules.anyone = { when.near = { who = "{side}", radius_m = "{metres}", count = 0 } }
+
+[piece.holder]
+doc = "while such a player has the ball"
+icon = "ball"
+role = "condition"
+takes = "who"
+holes = { side = ["opponents"], group = "group" }
+blocks = [{ type = "Holder", trait = "{holder}", side = "{side}" }]
+
+[piece.rival]
+doc = "in a focus battle against such a player"
+role = "condition"
+takes = "who"
+noun = "opponents"
+blocks = [{ type = "Rival", trait = "{rival}" }]
+rules.female = { when.rival.gender = "female" }
+rules.male = { when.rival.gender = "male" }
+
+# The spirits and totems of his team-mates that are out. A name or a tag is a piece each: [line.if.active] and [line.per]
+# write them (`names`). `alone`: in the effects of a spirit, the lines with one are a passive of their own.
+[piece.active_spirit]
+doc = "while a teammate has one of those spirits or totems out"
+alone = true
+role = "condition"
+takes = "spirits"
+blocks = [{ type = "SpiritsOut", auras = "{active_spirit}", max = 1 }]
+[piece.active_tag]
+doc = "while a teammate has a spirit with that tag out"
+alone = true
+role = "condition"
+takes = "tag"
+blocks = [{ type = "SpiritsOut", tag = "{active_tag}", max = 1 }]
+[piece.per_active_spirit]
+doc = "the effects count once per teammate with one of those spirits or totems out, up to `max`"
+alone = true
+role = "condition"
+takes = "spirits"
+holes = { max = "count" }
+default = { max = 3 }
+note = "max"
+blocks = [{ type = "SpiritsOut", auras = "{per_active_spirit}", max = "{max}" }]
+[piece.per_active_tag]
+doc = "the effects count once per teammate with a spirit with that tag out, up to `max`"
+alone = true
+role = "condition"
+takes = "tag"
+holes = { max = "count" }
+default = { max = 3 }
+note = "max"
+blocks = [{ type = "SpiritsOut", tag = "{per_active_tag}", max = "{max}" }]
+
+[piece.per]
+doc = "the effects count once per such player on the pitch, up to `max`"
+one_of = "per"
+narrow = true
+icon = "count"
+role = "condition"
+takes = "who"
+holes = { max = "count", side = ["opponents", "any"], self = "yes", metres = "number", different = ["element"], group = "group" }
+variants = ["metres", "different"]
+default = { max = 3 }
+note = "max"
+blocks = [{ type = "Count", trait = "{per}", side = "{side}", max = "{max}", others = "{not_self}", metres = "{metres}", distinct = "{different}" }]
+repeat = "max"
+rules.family = { when.team_family = { family = "{names}", count.min = "{n}" } }
+
+# what only a behaviour rule can say
+[piece.element]
+doc = "while the player who uses the technique is of that element"
+role = "condition"
+takes = "elements"
+rule = { when.element = "{element}" }
+[piece.partners]
+doc = "while that many of the other players of a combination technique are on the pitch"
+role = "condition"
+takes = "count"
+holes = { metres = "number", different = ["element"] }
+variants = ["metres", "different"]
+given = { different = { distinct = true } }
+rule = { when.partners = { count = "{partners}", radius_m = "{metres}", distinct_elements = "{distinct}" } }
+[piece.per_partner]
+doc = "the effects count once per other player of a combination technique on the pitch, up to so many"
+role = "condition"
+takes = "count"
+holes = { metres = "number" }
+variants = ["metres"]
+note = "max"
+repeat = "per_partner"
+rule = { when.partners = { count = "{n}", radius_m = "{metres}" } }
+# how the technique went before, in the match or (`per_half`) in the half
+[piece.first_use]
+doc = "the first time the technique is used"
+role = "condition"
+takes = "yes"
+holes = { per_half = "yes" }
+variants = ["per_half"]
+given = { per_half = { scope = "half" } }
+rule_default = { scope = "match" }
+rule = { when.uses = { scope = "{scope}", count = 0 } }
+[piece.first_win]
+doc = "until it wins once"
+role = "condition"
+takes = "yes"
+holes = { per_half = "yes" }
+variants = ["per_half"]
+given = { per_half = { scope = "half" } }
+rule_default = { scope = "match" }
+rule = { when.uses = { scope = "{scope}", result = "won", count = 0 } }
+[piece.second_win]
+doc = "after it wins once, until it wins again"
+role = "condition"
+takes = "yes"
+holes = { per_half = "yes" }
+variants = ["per_half"]
+given = { per_half = { scope = "half" } }
+rule_default = { scope = "match" }
+rule = { when.uses = { scope = "{scope}", result = "won", count = 1 } }
+[piece.uses]
+doc = "after that many uses"
+role = "condition"
+takes = "count"
+holes = { per_half = "yes" }
+variants = ["per_half"]
+given = { per_half = { scope = "half" } }
+rule_default = { scope = "match" }
+rule = { when.uses = { scope = "{scope}", count.min = "{uses}" } }
+[piece.wins]
+doc = "after it wins that many times"
+role = "condition"
+takes = "count"
+holes = { per_half = "yes" }
+variants = ["per_half"]
+given = { per_half = { scope = "half" } }
+rule_default = { scope = "match" }
+rule = { when.uses = { scope = "{scope}", result = "won", count.min = "{wins}" } }
+[piece.losses]
+doc = "after it loses that many times"
+role = "condition"
+takes = "count"
+holes = { per_half = "yes" }
+variants = ["per_half"]
+given = { per_half = { scope = "half" } }
+rule_default = { scope = "match" }
+rule = { when.uses = { scope = "{scope}", result = "lost", count.min = "{losses}" } }
+[piece.per_use]
+doc = "the effects count once per use before, up to so many"
+role = "condition"
+takes = "count"
+holes = { per_half = "yes" }
+variants = ["per_half"]
+given = { per_half = { scope = "half" } }
+rule_default = { scope = "match" }
+note = "max_times"
+repeat = "per_use"
+rule = { when.uses = { scope = "{scope}", count.min = "{n}" } }
+[piece.per_win]
+doc = "the effects count once per time it won before, up to so many"
+role = "condition"
+takes = "count"
+holes = { per_half = "yes" }
+variants = ["per_half"]
+given = { per_half = { scope = "half" } }
+rule_default = { scope = "match" }
+note = "max_times"
+repeat = "per_win"
+rule = { when.uses = { scope = "{scope}", result = "won", count.min = "{n}" } }
+[piece.per_link]
+doc = "the effects count once per shot the chain already has, up to so many"
+role = "condition"
+takes = "count"
+note = "max_times"
+repeat = "per_link"
+rule = { when.chain.links.min = "{n}" }
+[piece.per_goal]
+doc = "the effects count once per goal he has scored in the match, up to so many"
+role = "condition"
+takes = "count"
+note = "max_times"
+rule = { scale = { by = "goals", max = "{per_goal}" } }
+[piece.chain]
+doc = "while it goes on with a shot of anyone, of his own team, or answers one of the rival's"
+role = "condition"
+takes = "words"
+rules.any = { when.chain.chained = true }
+rules.own = { when.chain.after_team = "own" }
+rules.rival = { when.chain.after_team = "rival" }
+[piece.chain_element]
+doc = "while it goes on with a shot of that element"
+role = "condition"
+takes = "elements"
+rule = { when.chain.after_element = "{chain_element}" }
+[piece.chain_same_element]
+doc = "while it goes on with a shot of its own element"
+role = "condition"
+takes = "yes"
+rule = { when.chain.after_same_element = true }
+[piece.against]
+doc = "while the rival faces him with that"
+role = "condition"
+takes = "words"
+rules.technique = { when.rival.special = true }
+rules.no_technique = { when.rival.special = false }
+rules.long_shot = { when.rival.long = true }
+[piece.against_element]
+doc = "while the rival faces him with a technique of that element"
+role = "condition"
+takes = "elements"
+rule = { when.rival.element = "{against_element}" }
+[piece.rival_size]
+doc = "while the rival is larger or smaller than him"
+role = "condition"
+takes = "words"
+rules.larger = { when.rival.larger = true }
+rules.smaller = { when.rival.smaller = true }
+[piece.rival_aura]
+doc = "while the rival has one of those auras out"
+role = "condition"
+takes = "moves"
+rule = { when.rival.aura = "{rival_aura}" }
+[piece.rival_technique]
+doc = "while the rival carries one of those techniques"
+role = "condition"
+takes = "moves"
+rule = { when.rival.carries = "{rival_technique}" }
+[piece.team_technique]
+doc = "while a player of his team, himself too, carries one of those techniques"
+role = "condition"
+takes = "moves"
+rule = { when.team_carries = "{team_technique}" }
+[piece.awakening]
+doc = "while that awakening is out"
+role = "condition"
+takes = "moves"
+rule = { when.running = "{awakening}" }
+[piece.technique_kind]
+doc = "only with techniques of those kinds"
+role = "condition"
+takes = "kind"
+rule = { when.move_kind = "{technique_kind}" }
+[piece.not_technique_kind]
+doc = "only with techniques of any other kind"
+role = "condition"
+takes = "kind"
+rule = { when.not_move_kind = "{not_technique_kind}" }
+[piece.technique_own_element]
+doc = "only with techniques of the element of the player"
+role = "condition"
+takes = "yes"
+rule = [
+    { ending = "_wind", when = { element = "wind", move_element = "wind" } },
+    { ending = "_fire", when = { element = "fire", move_element = "fire" } },
+    { ending = "_forest", when = { element = "forest", move_element = "forest" } },
+    { ending = "_mountain", when = { element = "mountain", move_element = "mountain" } },
+    { ending = "_void", when = { element = "void", move_element = "void" } },
+]
+
+[piece.per_match]
+doc = "how many times a match it happens"
+one_of = "per_match"
+role = "condition"
+takes = "count"
+blocks = [{ type = "Limit", per_match = "{per_match}" }]
+
+# ------------------------------------------------------------------------------------------------ the techniques it is about
+[piece.technique]
+doc = "the effects are about these techniques"
+one_of = "techniques"
+narrow = true
+role = "modifier"
+takes = "moves"
+blocks = [{ type = "Move", moves = "{technique}" }]
+[piece.family]
+doc = "the effects are about the techniques of these families"
+one_of = "techniques"
+narrow = true
+role = "modifier"
+takes = "families"
+blocks = [{ type = "MoveFamily", families = "{family}" }]
+[piece.technique_element]
+doc = "the effects are about the techniques of these elements"
+one_of = "techniques"
+role = "modifier"
+takes = "elements"
+blocks = [{ type = "MoveElement", elements = "{technique_element}" }]
+rule = { when.move_element = "{technique_element}" }
+[piece.combined]
+doc = "the effects are about combination techniques (two players or more)"
+one_of = "techniques"
+role = "modifier"
+takes = "yes"
+blocks = [{ type = "MoveTraits", performers_from = 2 }]
+[piece.tension_from]
+doc = "the effects are about techniques that cost that tension or more"
+one_of = "techniques"
+role = "modifier"
+takes = "count"
+blocks = [{ type = "MoveTension", from = "{tension_from}" }]
+[piece.near]
+doc = "the effects reach the players within those metres of him"
+one_of = "near"
+narrow = true
+icon = "zone"
+role = "modifier"
+takes = "number"
+blocks = [{ type = "Near", metres = "{near}" }]
+
+[piece.target_zone]
+doc = "the effects reach the players who are in that half of the pitch, each one by where he is"
+one_of = "near"
+narrow = true
+role = "modifier"
+takes = "word"
+[piece.target_zone.words]
+own_half = [{ type = "TargetZone", z = [-80, 0] }]
+rival_half = [{ type = "TargetZone", z = [0, 80] }]
+
+# ------------------------------------------------------------------------------------------------ what happens
+# `by`: `team` (anyone of his team, himself too), `teammate`, `opponent`, or a who:
+# a teammate of those, with `self = true` himself too, with `side = "opponents"` an opponent of those.
+[piece.on]
+doc = "the event that gives the effects; `by` = who does it, himself when left out"
+icon = "event"
+role = "event"
+takes = "event"
+named = "Event"
+holes = { by = "by", self = "yes", side = ["opponents"], kind = "kind", technique = "moves", when = "conditions", step = "count", seconds = "count", label = "text", icon = "text", group = "group" }
+variants = ["kind", "technique"]
+trigger = { by = "{by}", when = "{when}", step = "{step}", label = "{label}", icon = "{icon}" }
+by = { type = "By", trait = "{by}" }
+extra = [{ type = "Move", moves = "{technique}" }, { type = "MoveKind", kinds = "{kind}" }]
+[piece.on.words]
+duel_won = { on = "match:duel_won" }
+dribble_won = { on = "match:dribble_won" }
+block_won = { on = "match:block_won" }
+technique_won = { on = "match:hissatsu_result", arg = "won", also = [{ type = "Outcome", result = "succeeds" }] }
+goal = { on = "match:goal" }
+shot = { on = "match:shot_start" }
+shot_blocked = { on = "match:ball_stopped", arg = "block" }
+shot_stopped = { on = "match:ball_stopped" }
+duel_lost = { on = "match:duel_lost" }
+spirit_out = { on = "carried" }
+save = { on = "match:keeper_save" }
+pass = { on = "match:possession", arg = "keep" }
+steal = { on = "match:possession", arg = "change" }
+bond_gain = { on = "match:kizuna_gain" }
+sprint = { on = "match:dash" }
+foul = { on = "match:foul" }
+foul_suffered = { on = "match:foul_suffered" }
+half_start = { on = "VR.Event.Half_Start" }
+second_half_start = { on = "VR.Event.Half_Start", when = [{ type = "Half", halves = [2] }] }
+interval = { on = "VR.Event.Interval", arg = "{seconds}" }
+
+# ------------------------------------------------------------------------------------------------ for how long
+[piece.stack]
+doc = "an event's effect adds up to so many times; `per_half`: back to 0 each half; `seconds`: each one lasts that long"
+one_of = "adds_up"
+needs = "event"
+role = "note"
+takes = "count"
+holes = { per_half = "yes", seconds = "count" }
+variants = ["per_half", "seconds"]
+blocks = [{ type = "Stack", max = "{stack}", per_half = "{per_half}", duration_s = "{seconds}" }]
+[piece.no_limit]
+doc = "an event's effect adds up every time, with no limit (until an `until`, or the end of the match)"
+one_of = "adds_up"
+needs = "event"
+role = "note"
+takes = "yes"
+blocks = [{ type = "Stack" }]
+[piece.levels]
+doc = "an event raises his level up to so many, and the effects count per level"
+one_of = "adds_up"
+needs = "event"
+role = "note"
+takes = "count"
+holes = { text = "text" }
+blocks = [{ type = "Stack", kind = "levels", max = "{levels}", effect_text = "{text}" }]
+[piece.until]
+doc = "the effects an event gave end here"
+needs = "event"
+role = "note"
+takes = "word"
+named = "Event"
+holes = { label = "text" }
+[piece.until.words]
+rival_goal = [{ type = "Reset", on = "match:goal", by = "opponent", label = "{label}" }]
+ball_lost = [{ type = "Reset", on = "match:possession", by = "teammate" }, { type = "Reset", on = "match:possession", by = "opponent" }]
+duel_lost = [{ type = "Reset", on = "match:duel_lost", by = "self" }]
+block_won = [{ type = "Reset", on = "match:block_won", by = "self" }]
+[piece.chance]
+doc = "how likely an event is to give the effects"
+one_of = "chance"
+role = "note"
+takes = "chance"
+blocks = [{ type = "Chance", percent = "{chance}" }]
+rule = { when.chance = "{chance}" }
+
+# ------------------------------------------------------------------------------------------------ what it does
+# The holes every effect has: `target` (himself when left out; `team`, `opponents`, `rival` = the other player of the
+# event, or a who: his teammates of those; `group` = the name of his group when the who is `same_group`), `when` (this effect alone, while), `per_save` / `per_miximax` (this effect once per save he makes / per
+# Miximax active in his team, up to that many).
+[every_effect]
+holes = { target = "target", side = ["opponents"], when = "conditions", per_save = "steps", per_miximax = "steps", group = "group" }
+icon_side = { opponents = "rival", rival = "rival" }   # of the icon `<icons>_<icon>_<side>_<icon of the first condition>`: none = self, else team
+target = { team = "team", teammates = "teammates", opponents = "opponents", rival = "event_rival" }
+steps = { per_save = { type = "EventCount", on = "match:keeper_save", from = "{n}" }, per_miximax = { type = "AuraActive", kinds = ["miximax"], who = "team", min = "{n}" } }
+
+[piece.shot_power]
+role = "effect"
+takes = "percent"
+icon = "shoot"
+blocks = [{ type = "TechniquePower", value = "{shot_power}", kinds = ["shoot"] }]
+rule = { on = "match:move_power", when.technique = "{technique}", when.move_kind = ["shoot"], do.power_mult = "{shot_power}" }
+[piece.dribble_power]
+role = "effect"
+takes = "percent"
+icon = "dribble"
+blocks = [{ type = "TechniquePower", value = "{dribble_power}", kinds = ["dribble"] }]
+rule = { on = "match:move_power", when.technique = "{technique}", when.move_kind = ["dribble"], do.power_mult = "{dribble_power}" }
+[piece.block_power]
+role = "effect"
+takes = "percent"
+icon = "block"
+blocks = [{ type = "TechniquePower", value = "{block_power}", kinds = ["block"] }]
+rule = { on = "match:move_power", when.technique = "{technique}", when.move_kind = ["block"], do.power_mult = "{block_power}" }
+[piece.catch_power]
+role = "effect"
+takes = "percent"
+icon = "catch"
+blocks = [{ type = "TechniquePower", value = "{catch_power}", kinds = ["catch"] }]
+rule = { on = "match:move_power", when.technique = "{technique}", when.move_kind = ["catch"], do.power_mult = "{catch_power}" }
+[piece.punch_power]
+role = "effect"
+takes = "percent"
+icon = "punch"
+blocks = [{ type = "TechniquePower", value = "{punch_power}", kinds = ["punch"] }]
+[piece.save_power]   # catches and punches
+role = "effect"
+takes = "percent"
+icon = "catch"
+blocks = [{ type = "TechniquePower", value = "{save_power}", kinds = ["catch", "punch"] }]
+[piece.chain_shot_power]
+role = "effect"
+takes = "percent"
+icon = "chain_shoot"
+blocks = [{ type = "TechniquePower", value = "{chain_shot_power}", kinds = ["chain_shoot"] }]
+[piece.long_shot_power]
+role = "effect"
+takes = "percent"
+icon = "long_shoot"
+blocks = [{ type = "TechniquePower", value = "{long_shot_power}", kinds = ["long_shoot"] }]
+[piece.shot_block_power]
+role = "effect"
+takes = "percent"
+icon = "shoot_block"
+blocks = [{ type = "TechniquePower", value = "{shot_block_power}", kinds = ["shoot_block"] }]
+[piece.catch_and_block_power]
+role = "effect"
+takes = "percent"
+icon = "catch"
+blocks = [{ type = "TechniquePower", value = "{catch_and_block_power}", kinds = ["catch", "block"] }]
+[piece.block_and_dribble_power]
+role = "effect"
+takes = "percent"
+icon = "block"
+blocks = [{ type = "TechniquePower", value = "{block_and_dribble_power}", kinds = ["block", "dribble"] }]
+rule = { on = "match:move_power", when.technique = "{technique}", when.move_kind = ["dribble", "block"], do.power_mult = "{block_and_dribble_power}" }
+[piece.technique_power]   # every kind
+role = "effect"
+takes = "percent"
+icon = "tech"
+blocks = [{ type = "TechniquePower", value = "{technique_power}" }]
+rule = { on = "match:move_power", when.technique = "{technique}", do.power_mult = "{technique_power}" }
+[piece.rival_power]   # the power of the rival who faces the technique of the rule
+role = "effect"
+takes = "percent"
+plain = true
+needs_technique = true
+rule = { on = "match:move_power", when.rival.technique = "{technique}", do.power_mult = "{rival_power}" }
+
+# a stat of the player, or `stats` with the ones in `of`; `area` / `outside`: only while he is in / out of that zone
+[piece.kick]
+role = "effect"
+takes = "percent"
+icon = "kick"
+holes = { area = "zone", outside = "zone" }
+blocks = [{ type = "Stat", mode = "percent", value = "{kick}", stats = ["kick"], area = "{area}", area_outside = "{is_outside}" }]
+[piece.control]
+role = "effect"
+takes = "percent"
+icon = "control"
+blocks = [{ type = "Stat", mode = "percent", value = "{control}", stats = ["control"] }]
+[piece.technique_stat]
+role = "effect"
+takes = "percent"
+icon = "technique"
+blocks = [{ type = "Stat", mode = "percent", value = "{technique_stat}", stats = ["technique"] }]
+[piece.pressure]
+role = "effect"
+takes = "percent"
+icon = "pressure"
+blocks = [{ type = "Stat", mode = "percent", value = "{pressure}", stats = ["pressure"] }]
+[piece.physical]
+role = "effect"
+takes = "percent"
+icon = "physical"
+blocks = [{ type = "Stat", mode = "percent", value = "{physical}", stats = ["physical"] }]
+[piece.agility]
+role = "effect"
+takes = "percent"
+icon = "agility"
+holes = { area = "zone", outside = "zone" }
+blocks = [{ type = "Stat", mode = "percent", value = "{agility}", stats = ["agility"], area = "{area}", area_outside = "{is_outside}" }]
+[piece.intelligence]
+role = "effect"
+takes = "percent"
+icon = "intelligence"
+blocks = [{ type = "Stat", mode = "percent", value = "{intelligence}", stats = ["intelligence"] }]
+[piece.stats]
+role = "effect"
+takes = "percent"
+icon = "kick"
+holes = { of = "stats" }
+required = ["of"]
+blocks = [{ type = "Stat", mode = "percent", value = "{stats}", stats = "{of}" }]
+[piece.all_stats]
+role = "effect"
+takes = "percent"
+icon = "all_stats"
+holes = { area = "zone", outside = "zone" }
+blocks = [{ type = "Stat", mode = "percent", value = "{all_stats}", stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"], area = "{area}", area_outside = "{is_outside}" }]
+
+# the AT / DF of a duel
+[piece.duel_power]
+role = "effect"
+takes = "percent"
+icon = "duel"
+blocks = [{ type = "DuelPower", percent = "{duel_power}" }]
+[piece.attack_power]
+role = "effect"
+takes = "percent"
+icon = "shoot"
+blocks = [{ type = "DuelPower", percent = "{attack_power}", sides = ["attack"] }]
+
+[piece.move_speed]
+role = "effect"
+takes = "percent"
+icon = "speed"
+blocks = [{ type = "MoveSpeed", percent = "{move_speed}" }]
+[piece.tension_cost]
+role = "effect"
+takes = "percent"
+icon = "tension_cost"
+holes = { kind = "kind" }
+variants = ["kind"]
+blocks = [{ type = "TensionCost", percent = "{tension_cost}", kinds = "{kind}" }]
+rule = { on = "match:tension_pay", when.technique = "{technique}", when.move_kind = "{kind}", do.cost_mult = "{tension_cost}" }
+[piece.recast_time]
+role = "effect"
+takes = "percent"
+icon = "recast"
+holes = { kind = "kind" }
+variants = ["kind"]
+blocks = [{ type = "RecastTime", percent = "{recast_time}", kinds = "{kind}" }]
+[piece.tension_gain]
+role = "effect"
+takes = "percent"
+icon = "tension_gain"
+blocks = [{ type = "TensionGain", percent = "{tension_gain}" }]
+[piece.stamina]
+role = "effect"
+takes = "percent"
+icon = "stamina"
+blocks = [{ type = "StaminaRecovery", percent = "{stamina}" }]
+[piece.catch_rate]
+role = "effect"
+takes = "percent"
+icon = "catch"
+blocks = [{ type = "CatchRate", percent = "{catch_rate}" }]
+[piece.match_exp]
+narrow = true
+role = "effect"
+takes = "percent"
+icon = "exp"
+blocks = [{ type = "MatchExpRate", percent = "{match_exp}" }]
+
+# the points and the time of his own spirit, while it is out
+[piece.spirit_gain]
+narrow = true
+plain = true
+role = "effect"
+takes = "units"
+blocks = [{ type = "PoolRestore", units = "{spirit_gain}" }]
+[piece.spirit_cost]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "PoolCost", percent = "{spirit_cost}" }]
+[piece.spirit_time]
+doc = "seconds more, where spirits last a time instead of having points"
+narrow = true
+plain = true
+role = "effect"
+takes = "units"
+blocks = [{ type = "SummonTime", seconds = "{spirit_time}" }]
+
+# what the matches' resources and the game's own passives change
+[piece.stamina_cost]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "ResourceSpend", percent = "{stamina_cost}", resource = "VRFW.stamina" }]
+
+[piece.spirit_points]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "ResourceMax", percent = "{spirit_points}", resource = "VRFW.spirit_points" }]
+
+[piece.passion_points]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "MatchDropRate", percent = "{passion_points}", item = "tk_bb000001" }]
+
+[piece.focus_value]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "GameEffect", percent = "{focus_value}", effect = "focus_value" }]
+
+[piece.duel_value]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "GameEffect", percent = "{duel_value}", effect = "duel_value" }]
+
+[piece.wall_df]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "GameEffect", percent = "{wall_df}", effect = "wall_df" }]
+
+[piece.breach_rate]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "GameEffect", percent = "{breach_rate}", effect = "breach_rate" }]
+
+[piece.foul_rate_down]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "GameEffect", percent = "{foul_rate_down}", effect = "foul_rate_down" }]
+
+[piece.drop_rate]
+narrow = true
+role = "effect"
+takes = "percent"
+blocks = [{ type = "GameEffect", percent = "{drop_rate}", effect = "drop_rate" }]
+
+# the effects with no target: his own team's, the rival team's or his own
+[piece.tension]
+role = "effect"
+takes = "units"
+icon = "tension"
+plain = true
+blocks = [{ type = "Tension", units = "{tension}", team = "carrier" }]
+[piece.rival_tension]
+icon_side = "rival"
+role = "effect"
+takes = "units"
+icon = "tension"
+plain = true
+blocks = [{ type = "Tension", units = "{rival_tension}", team = "carrier_opponent" }]
+[piece.rival_tension_max]
+icon_side = "rival"
+role = "effect"
+takes = "units"
+icon = "tension"
+plain = true
+blocks = [{ type = "TensionMax", units = "{rival_tension_max}", team = "carrier_opponent" }]
+[piece.ball_walls]
+role = "effect"
+takes = "yes"
+plain = true
+blocks = [{ type = "BallWalls" }]
+[piece.kizuna]
+role = "effect"
+takes = "units"
+icon = "kizuna"
+plain = true
+blocks = [{ type = "KizunaGain", points = "{kizuna}" }]
+# the power of his shots against the keeper
+[piece.keeper_shot_power]
+role = "effect"
+takes = "percent"
+icon = "shoot"
+blocks = [{ type = "KeeperShotPower", percent = "{keeper_shot_power}" }]
+# the power of the shots he faces; `from` = shot by one of those, `chance` = only of so many of them
+[piece.faced_shot_power]
+role = "effect"
+takes = "percent"
+icon = "catch"
+plain = true
+holes = { from = "who", chance = "chance" }
+variants = ["from"]
+blocks = [{ type = "KeeperShotPower", side = "keeper", percent = "{faced_shot_power}", shooter_trait = "{from}", chance = "{chance}" }]
+[piece.tactics_effect]
+role = "effect"
+takes = "percent"
+icon = "tactics"
+plain = true
+blocks = [{ type = "GeoglyphEffect", percent = "{tactics_effect}" }]
+[piece.tactic_recharge]
+role = "effect"
+takes = "percent"
+icon = "tactics"
+plain = true
+holes = { tactic = "tactics" }
+required = ["tactic"]
+blocks = [{ type = "TacticRecharge", percent = "{tactic_recharge}", tactics = "{tactic}" }]
+# ================================================================================================ The lines
+# What a passive, an item, a set, a synergy, a spirit or a rule does is written as `effects`: one line, or a list of them,
+# each with what it gives and, beside it, when and to whom (docs/framework/mod-layout-v2.md section 9g). Here is which piece
+# each word of a line stands for (vrfw_base::mods::v2::effect_lines); what a piece does and how it is said is above.
+#
+# `order`: the words of `when`, the pieces and the effects in the order the blocks and the phrase take them, which is not the
+# one a file writes them in. `together`: two conditions of a line that are one word of `when`. `first`: the keys a table is
+# written from. [line.words.<hole>]: the words of a hole that a line says another way.
+#
+# `names`: the piece of a value that names a thing, by what it is (`spirit`, a spirit or a totem; `tag`), in place of `piece`;
+# `key`: the key of the name. `several`: a note that a line may write a list of (`until`: the first of them ends it).
+# [line.if.<word>], [line.on], [line.per] and [line.note.<word>]: an entry. `piece`: the piece it writes, whose head is the
+# key `main` (the one a value alone stands for) and whose holes are its other keys; `not`: the piece that denies it, inside
+# `not = { ... }`. `keys`: it has an entry per key, in place of a piece. `zones`: its values are the words of [zone].
+# `forms`: the values that have a piece of their own: `is` the value, `says` the piece (a word alone is a word of `when`),
+# `not` the one that denies it. One with a `piece` or an `effect` is a table that says `is` and more: its other keys are the
+# holes of that piece (`max` its head), or `max` is that hole of the effects of the line; `rest`: those of the one it `says`.
+[line]
+order = [
+    "with_ball", "without_ball", "losing", "losing_by_2", "not_winning", "drawing", "first_third", "last_third", "first_half",
+    "second_half", "second_halves", "extra_time", "first_half_first_third", "first_half_last_third", "second_half_first_third",
+    "second_half_last_third", "winning", "winning_by_2", "not_losing", "set_piece", "furor", "furor_level1",
+    "entered_second_half", "on_pitch", "own_miximax", "own_keshin", "no_own_keshin", "teammate_keshin",
+    "no_teammate_keshin", "only_forward", "not_only_forward", "own_aura", "shot_from_own_box",
+    "shot_from_outside_box", "with", "without", "holder", "rival", "element", "partners", "first_use", "first_win",
+    "second_win", "uses", "wins", "losses", "chain", "chain_element", "chain_same_element", "against",
+    "against_element", "rival_size", "rival_aura", "rival_technique", "team_technique", "awakening", "technique_kind",
+    "not_technique_kind", "technique_own_element", "active_spirit", "active_tag", "per_active_spirit", "per_active_tag", "per", "per_partner", "per_use", "per_win", "per_link", "per_goal",
+    "technique", "family", "technique_element", "combined", "tension_from", "near", "target_zone", "block_power", "shot_power",
+    "dribble_power", "catch_power", "punch_power", "save_power", "chain_shot_power", "long_shot_power",
+    "shot_block_power", "catch_and_block_power", "block_and_dribble_power", "technique_power", "rival_power", "kick",
+    "control", "technique_stat", "pressure", "physical", "agility", "intelligence", "stats", "all_stats",
+    "duel_power", "attack_power", "move_speed", "tension_cost", "recast_time", "tension_gain", "stamina",
+    "catch_rate", "match_exp", "stamina_cost", "spirit_points", "spirit_gain", "spirit_cost", "spirit_time", "passion_points", "focus_value", "duel_value",
+    "wall_df", "breach_rate", "foul_rate_down", "drop_rate", "tension", "rival_tension", "rival_tension_max", "kizuna", "keeper_shot_power", "faced_shot_power", "ball_walls",
+    "tactics_effect", "tactic_recharge",
+]
+first = ["value", "who", "event", "name", "what", "is", "min", "max"]
+together = [
+    { of = ["first_half", "first_third"], says = "first_half_first_third" },
+    { of = ["first_half", "last_third"], says = "first_half_last_third" },
+    { of = ["second_half", "first_third"], says = "second_half_first_third" },
+    { of = ["second_half", "last_third"], says = "second_half_last_third" },
+]
+[line.words]
+side = { rival = "opponents" }
+target = { rival = "opponents", opponent = "rival" }
+by = { rival = "opponent" }
+
+[line.if.half]
+forms = [{ is = 1, says = "first_half" }, { is = 2, says = "second_half" }, { is = [2, 4], says = "second_halves" }, { is = "extra_time", says = "extra_time" }]
+[line.if.third]
+forms = [{ is = "first", says = "first_third" }, { is = "last", says = "last_third" }]
+[line.if.score]
+forms = [
+    { is = "losing", says = "losing" }, { is = "winning", says = "winning" }, { is = "drawing", says = "drawing" },
+    { is = "not_losing", says = "not_losing" }, { is = "not_winning", says = "not_winning" },
+    { is = "losing_by_2", says = "losing_by_2" }, { is = "winning_by_2", says = "winning_by_2" },
+]
+[line.if.zone]
+zones = true
+[line.if.ball]
+piece = "holder"
+main = "who"
+forms = [{ is = "self", says = "with_ball", not = "without_ball" }]
+[line.if.play]
+forms = [{ is = "set_piece", says = "set_piece" }]
+[line.if.on_pitch]
+piece = "with"
+not = "without"
+main = "who"
+forms = [{ is = "self", says = "on_pitch" }]
+[line.if.entered]
+forms = [{ is = 2, says = "entered_second_half" }]
+[line.if.only]
+forms = [{ is = "fw", says = "only_forward", not = "not_only_forward" }]
+[line.if.active]
+piece = "awakening"
+main = "what"
+names = { key = "what", spirit = "active_spirit", tag = "active_tag" }
+forms = [
+    { is = "keshin", says = "own_keshin", not = "no_own_keshin" },
+    { is = "miximax", says = "own_miximax" },
+    { is = "aura", says = "own_aura" },
+    { is = "furor", says = "furor" },
+    { is = "furor_level1", says = "furor_level1" },
+]
+[line.if.teammate_active]
+forms = [{ is = "keshin", says = "teammate_keshin", not = "no_teammate_keshin" }]
+[line.if.technique]
+main = "name"
+keys.name = { piece = "technique" }
+keys.family = { piece = "family" }
+keys.element = { piece = "technique_element", forms = [{ is = "own", says = { technique_own_element = true } }] }
+keys.kind = { piece = "technique_kind", not = "not_technique_kind" }
+keys.combined = { piece = "combined" }
+keys.tension_from = { piece = "tension_from" }
+[line.if.opponent]
+main = "who"
+keys.who = { piece = "rival" }
+keys.size = { piece = "rival_size" }
+keys.zone = { forms = [{ is = "own_box", says = "shot_from_own_box" }, { is = "outside_rival_box", says = "shot_from_outside_box" }] }
+keys.technique = { piece = "against", forms = [{ is = "none", says = { against = "no_technique" } }, { is = "any", says = { against = "technique" } }] }
+keys.technique_element = { piece = "against_element" }
+keys.active = { piece = "rival_aura" }
+keys.carries = { piece = "rival_technique" }
+[line.if.element]
+piece = "element"
+[line.if.team_carries]
+piece = "team_technique"
+[line.if.partners]
+piece = "partners"
+main = "min"
+[line.if.chain]
+main = "after"
+keys.after = { piece = "chain" }
+keys.element = { piece = "chain_element", forms = [{ is = "own", says = { chain_same_element = true } }] }
+[line.if.uses]
+piece = "uses"
+main = "min"
+forms = [{ is = { is = 0 }, says = { first_use = true }, rest = true }]
+[line.if.wins]
+piece = "wins"
+main = "min"
+forms = [{ is = { is = 0 }, says = { first_win = true }, rest = true }, { is = { is = 1 }, says = { second_win = true }, rest = true }]
+[line.if.losses]
+piece = "losses"
+main = "min"
+
+[line.on]
+piece = "on"
+main = "event"
+beside = { per_match = "per_match" }   # the keys that are a piece of their own
+[line.per]
+piece = "per"
+main = "who"
+names = { key = "active", spirit = "per_active_spirit", tag = "per_active_tag" }
+forms = [
+    { is = { event = "VR.Event.Technique_Performed" }, piece = "per_use" },
+    { is = { event = "VR.Event.Technique_Won" }, piece = "per_win" },
+    { is = { event = "VR.Event.Goal" }, piece = "per_goal" },
+    { is = { who = "partner" }, piece = "per_partner" },
+    { is = { who = "chain_shot" }, piece = "per_link" },
+    { is = { event = "VR.Event.Save" }, effect = "per_save" },
+    { is = { active = "miximax" }, effect = "per_miximax" },
+]
+[line.note.stack]
+piece = "stack"
+main = "max"
+forms = [{ is = "no_limit", says = { no_limit = true } }]
+[line.note.levels]
+piece = "levels"
+main = "max"
+[line.note.until]
+piece = "until"
+main = "event"
+several = true
+[line.note.chance]
+piece = "chance"
+
+# ================================================================================================ The texts
+# [say.<language>]: the text of each piece. "{…}" is what a hole holds; *word* is highlighted, ^word^ coloured as a
+# technique or character name. `de~` before a name: [say.<language>.elide] de: `short` before one of `vowels` (fr "d'"),
+# or with the article the name starts with (`articles`: es "de el " = "del "), else the word and a space.
+# How players are said: `noun` (with `_p` several, `_f` a woman; `team` a teammate, `ally` one of a group, `opponents`,
+# `any`, `own` a player of his team, himself too), then each kind of who around it, in `order` (the first one next to the
+# noun); `item` = one word of a kind, `is` = the noun with them. {a_who}, {each_who}, {many_who}, {dat_who}: `say.who`.
+
+# ------------------------------------------------------------------------------------------------ English
+[say.en]
+join = ", "
+colon = ":"
+space = " "
+or = " or "
+and = " and "
+words_and = " and "
+notes = " {notes}"
+notes_join = " "
+percent = "*{n}%*"
+units = "*{n}*"
+decimal = "."
+elide.a = { vowels = "AEIOUaeiou", short = "an " }
+order = ["position", "element", "tag", "female", "male", "child", "group", "same_group", "same_team", "same_element", "same_saga", "saga", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "a~{who}", each = "every {who}", many = "{who}", one = "{who}" }
+noun = { team = "teammate", team_p = "teammates", ally = "teammate", ally_p = "teammates", opponents = "opponent", opponents_p = "opponents", any = "player", any_p = "players", own = "player of his team", someone = "anyone on his team", own_named = "{name} of his team", any_named = "{name} of either team" }
+item = { tag = "«{name}»", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "GK", gk_p = "the GKs", df = "DF", df_p = "the DFs", mf = "MF", mf_p = "the MFs", fw = "FW", fw_p = "the FWs", fire = "Fire", wind = "Wind", forest = "Forest", mountain = "Mountain", void = "Void", IE = "Inazuma Eleven", IE2 = "Inazuma Eleven 2", IE3 = "Inazuma Eleven 3", IEGO = "Inazuma Eleven GO", IEGO2 = "Chrono Stone", IEGOGalaxy = "Galaxy", IEAres = "Ares", IEOrion = "Orion", IEVictoryRoad = "Victory Road" }
+is = { position = "{names} {who}", element = "{names} {who}", tag = "{names} {who}", female = "female {who}", male = "male {who}", child = "non-adult {who}", same_element = "{who} of his element", group = "{who} from {names}", same_group = "{who} from {names}", same_team = "{who} from his own team", same_saga = "{who} of his saga", saga = "{who} of the {names} saga", family = "{who} carrying a {names} technique", move = "{who} carrying {names}", with_keshin = "{who} with a keshin", with_miximax = "{who} with a miximax" }
+kind = { shot = "shot", dribble = "dribble", block = "block", catch = "catch", punch = "punch", chain_shot = "chain shot", long_shot = "long shot" }
+stat = { kick = "kick", control = "control", technique = "technique", pressure = "pressure", physical = "physical", agility = "agility", intelligence = "intelligence" }
+[say.en.title]   # the pieces and words no phrase names by itself
+when = "When"
+on = "What happens"
+until = "Until when"
+levels = "Levels"
+stats = "Several stats"
+techniques = "All techniques"
+element = "Element"
+chain = "Shot chain"
+against = "Against"
+rival_size = "Size of the opponent"
+rival_size_larger = "larger than him"
+rival_size_smaller = "smaller than him"
+rival_aura = "Aura the opponent has out"
+rival_technique = "Technique the opponent carries"
+team_technique = "Technique his team carries"
+awakening = "Awakening in play"
+technique_kind = "Kind of technique"
+not_technique_kind = "Any kind of technique but"
+technique_own_element = "A technique of his own element"
+furor_level1 = "At level 1 of the Furor, before the phase"
+[say.en.when]
+without_ball = "without the ball"
+second_halves = "in the second half and in the second half of extra time"
+active_spirit = "with {name} out in his team"
+active_tag = "with a {name} spirit out in his team"
+per_active_spirit = "per teammate with {name} out"
+per_active_tag = "per teammate with a {name} spirit out"
+first_third = "in the first third of each half"
+last_third = "in the last third of each half"
+first_half = "in the first half"
+second_half = "in the second half"
+extra_time = "in extra time and penalties"
+losing = "when his team is losing"
+winning = "when his team is winning"
+drawing = "when drawing"
+not_losing = "when his team is not losing"
+not_winning = "when his team is not winning"
+winning_by_2 = "when his team is winning by 2 or more"
+losing_by_2 = "when his team is losing by 2 or more"
+first_half_first_third = "in the first third of the first half"
+first_half_last_third = "in the last third of the first half"
+second_half_first_third = "in the first third of the second half"
+second_half_last_third = "in the last third of the second half"
+wings = "on the wings"
+centre_lane = "through the centre of the pitch"
+midfield = "in midfield"
+far_from_goal = "30 m or more from goal"
+own_aura = "with his aura out"
+shot_from_outside_box = "against shots from outside the box"
+with_metres = "with {a_who} within {metres} m"
+with_min_metres = "with {min}+ {many_who} within {metres} m"
+element = "when its user is of type {element}"
+partners = "with a technique partner on the pitch"
+partners_more = "with {partners} technique partners on the pitch"
+partners_metres = "with a technique partner within {metres} m"
+partners_metres_more = "with {partners} technique partners within {metres} m"
+partners_different = "with a technique partner of a different element"
+partners_different_more = "with {partners} technique partners of different elements"
+per_partner = "per technique partner on the pitch"
+per_partner_metres = "per technique partner within {metres} m"
+first_use = "on its first use of the match"
+first_use_per_half = "on its first use of each half"
+first_win = "until it succeeds for the first time in the match"
+first_win_per_half = "until it succeeds for the first time in each half"
+second_win = "once it has succeeded one time in the match, until the second"
+second_win_per_half = "once it has succeeded one time this half, until the second"
+uses = "once it has been used in the match"
+uses_more = "once it has been used {uses} times in the match"
+uses_per_half = "once it has been used this half"
+uses_per_half_more = "once it has been used {uses} times this half"
+wins = "once it has succeeded in the match"
+wins_more = "once it has succeeded {wins} times in the match"
+wins_per_half = "once it has succeeded this half"
+wins_per_half_more = "once it has succeeded {wins} times this half"
+losses = "once it has failed in the match"
+losses_more = "once it has failed {losses} times in the match"
+losses_per_half = "once it has failed this half"
+losses_per_half_more = "once it has failed {losses} times this half"
+per_use = "for each earlier use in the match"
+per_use_per_half = "for each earlier use this half"
+per_win = "for each time it already succeeded in the match"
+per_win_per_half = "for each time it already succeeded this half"
+per_link = "for each link the shot chain already has"
+per_goal = "for each goal he has scored in the match"
+chain_any = "when it continues a shot chain"
+chain_own = "when it continues a shot of his own team"
+chain_rival = "when it answers a rival shot"
+chain_element = "after a {chain_element} shot"
+chain_same_element = "after a shot of its own element"
+against_technique = "against a special move"
+against_no_technique = "against a player without a special move"
+against_long_shot = "against long shots"
+against_element = "against {against_element} techniques"
+own_half = "in his own half"
+own_box = "in his penalty area"
+outside_own_box = "outside his penalty area"
+rival_half = "in the opponent's half"
+rival_box = "inside the opponent's penalty area"
+outside_rival_box = "outside the opponent's penalty area"
+outside_rival_box_shot_power = "when shooting from outside the penalty area"
+with_ball = "with the ball"
+set_piece = "on his team's set pieces"
+furor = "during the team's *Fired up phase*"
+on_pitch = "while he is on the pitch"
+entered_second_half = "if he comes on in the second half"
+own_miximax = "while in his *Miximax* form"
+own_keshin = "with his keshin out"
+no_own_keshin = "without his keshin out"
+teammate_keshin = "with a teammate's keshin out"
+no_teammate_keshin = "with no teammate's keshin out"
+only_forward = "as the only forward"
+not_only_forward = "with another forward on the pitch"
+shot_from_own_box = "against shots from inside his penalty area"
+with = "with {a_who} on the pitch"
+with_min = "with {min}+ {many_who} on the pitch"
+with_character = "with {who} on the pitch"
+with_character_any = "with {who} on the pitch (either team)"
+without = "without another {one_who} on the pitch"
+without_metres = "with no {one_who} within {metres} m"
+holder_anyone = "while his team has the ball"
+holder = "while {a_who} has the ball"
+rival = "in a Focus Battle against {a_who}"
+per = "per {one_who} on the pitch"
+per_metres = "per {one_who} within {metres} m"
+per_different = "per different element among {many_who} on the pitch"
+per_match = "once a match"
+per_match_more = "up to {per_match} times a match"
+per_save = "per save he makes"
+per_miximax = "per player of his team with an active Miximax on the pitch"
+[say.en.on]
+shot_stopped = ["on saving or blocking a shot", "when {a_who} saves or blocks a shot"]
+duel_lost = ["on losing a duel", "when {a_who} loses a duel"]
+spirit_out = ["when the spirit comes out"]
+duel_won = ["on winning a duel", "when {a_who} wins a duel"]
+dribble_won = ["on dribbling past a player", "when {a_who} dribbles past a player"]
+block_won = ["on winning a block", "when {a_who} wins a block"]
+technique_won = ["on winning with a technique", "when {a_who} wins with a technique"]
+technique_won_kind = ["on winning with a *{kind}* technique", "when {a_who} wins with a *{kind}* technique"]
+technique_won_technique = ["on winning with {technique}", "when {a_who} wins with {technique}"]
+goal = ["on scoring", "when {a_who} scores", "when his team scores"]
+shot = ["on shooting", "when {a_who} shoots"]
+shot_kind = ["on making a *{kind}*", "when {a_who} makes a *{kind}*"]
+shot_blocked = ["on blocking a shot", "when {a_who} blocks a shot"]
+save = ["on making a save", "when {a_who} makes a save"]
+pass = ["on completing a pass", "when {a_who} completes a pass"]
+steal = ["on stealing the ball", "when {a_who} steals the ball"]
+bond_gain = ["on completing a pass", "when {a_who} completes a pass"]
+sprint = ["on sprinting", "when {a_who} sprints"]
+foul = ["on committing a foul", "when {a_who} commits a foul"]
+foul_suffered = ["on being fouled", "when {a_who} is fouled"]
+half_start = ["at the start of each half"]
+second_half_start = ["at the start of the second half"]
+interval = ["every {seconds} s"]
+interval_minutes = ["every {minutes} min on the pitch"]
+[say.en.note]
+block_won = "until he wins a block"
+max = "(max {max})"
+per_save = "(down to {total})"
+per_miximax = "(max {count})"
+max_times = "(max {max})"
+stack = "(stacks up to {stack} times)"
+stack_per_half = "(stacks up to {stack} times per half)"
+no_limit = "(stacks with no limit)"
+once_per_half = "(until the end of the half)"
+once_per_half_units = "(once per half)"
+seconds = "for {seconds} s"
+levels = "per level"
+level = "+1 level (max {levels})"
+level_until = "+1 level (max {levels}) {until}"
+rival_goal = "until the opponents score"
+ball_lost = "until the ball leaves him"
+duel_lost = "until he loses a duel"
+chance = "({chance}% chance)"
+alone = "(does not stack)"
+[say.en.target]
+teammates = "{effect} for his teammates"
+team_own_half = "{effect} for every player of his team in their own half"
+team_rival_half = "{effect} for every player of his team in the rival half"
+team = "{effect} for the whole team"
+opponents = "{effect} for the whole rival team"
+opponents_near = "{effect} for opponents within {near} m"
+team_near = "{effect} for teammates within {near} m"
+rival = "{effect} for the other player"
+rival_kizuna = "{effect} for the player who receives it"
+who = "{effect} for {each_who}"
+same = "{effect} for each of them"
+same_per_different = "{effect} for all of them"
+[say.en.do]
+rival_tension_max = "rival maximum tension {value}"
+keeper_shot_power = "power of his shots against the keeper {value}"
+ball_walls = "the ball bounces off the lines of the pitch"
+spirit_gain = "spirit points {value}"
+spirit_cost = "spirit point cost {value}"
+spirit_time = "spirit time {value} s (if it has no points)"
+shot_power = "*shot* power {value}"
+dribble_power = "*dribble* power {value}"
+block_power = "*block* power {value}"
+catch_power = "*catch* power {value}"
+punch_power = "*punch* power {value}"
+save_power = "*save* power {value}"
+chain_shot_power = "*chain shot* power {value}"
+long_shot_power = "*long shot* power {value}"
+shot_block_power = "*shot block* power {value}"
+catch_and_block_power = "*catch* and *block* power {value}"
+block_and_dribble_power = "*block* and *dribble* power {value}"
+technique_power = "technique power {value}"
+technique_power_own = "power {value}"
+rival_power = "power of the opponent who faces it {value}"
+technique_power_technique = "power of {technique} {value}"
+technique_power_family = "{family} technique power {value}"
+technique_power_technique_element = "*{technique_element}* technique power {value}"
+technique_power_combined = "power of combination techniques {value}"
+technique_power_tension_from = "power of techniques that cost *{tension_from}* tension or more {value}"
+kick = "kick {value}"
+control = "control {value}"
+technique_stat = "technique {value}"
+pressure = "pressure {value}"
+physical = "physical {value}"
+agility = "agility {value}"
+intelligence = "intelligence {value}"
+stats = "{of} {value}"
+all_stats = "all parameters {value}"
+duel_power = "*AT* and *DF* {value}"
+attack_power = "*AT* {value}"
+move_speed = "move speed {value}"
+tension_cost = "tension cost {value}"
+tension_cost_kind = "tension cost of *{kind}* moves {value}"
+tension_cost_techniques = "special move tension cost {value}"
+tension_cost_family = "tension cost of {family} techniques {value}"
+recast_time = "recast time {value}"
+recast_time_kind = "recast time of *{kind}* moves {value}"
+tension_gain = "tension earned {value}"
+stamina = "stamina recovery {value}"
+catch_rate = "Save Rate {value}"
+match_exp = "match EXP {value}"
+stamina_cost = "stamina cost {value}"
+spirit_points = "maximum spirit points {value}"
+passion_points = "Passion Points of the match {value}"
+focus_value = "Focus Value {value}"
+duel_value = "Duel Value {value}"
+wall_df = "Wall DF {value}"
+breach_rate = "Breach Rate {value}"
+foul_rate_down = "Foul Rate reduction {value}"
+drop_rate = "Item Drop Rate {value}"
+tension = "team tension {value}"
+rival_tension = "rival team tension {value}"
+kizuna = "each pass he completes raises the team kizuna {value} more than a pass of another player"
+faced_shot_power = "power of shots he faces {value}"
+faced_shot_power_shot_from_own_box = "his *save* power {inverse}"
+faced_shot_power_from = "power of shots he faces from {a_who} {value}"
+tactics_effect = "effects of his team's *special tactics* {value}"
+tactic_recharge = "recharge time of {tactic} {value}"
+
+# ------------------------------------------------------------------------------------------------ Spanish
+[say.es]
+passives_join = "{br}"   # between the passives of one spirit: a soft break (one line each while they fit the box)
+join = ", "
+colon = ":"
+space = " "
+or = " o "
+and = " y "
+words_and = " y "
+notes = " {notes}"
+notes_join = " "
+percent = "*{n} %*"
+units = "*{n}*"
+decimal = ","
+elide.de = { articles = { "el " = "del " } }
+order = ["female", "male", "position", "element", "tag", "child", "group", "same_group", "same_team", "same_element", "same_saga", "saga", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "un {who}", a_f = "una {who}", each = "cada {who}", many = "{who}", one = "{who}" }
+noun = { team = "compañero", team_p = "compañeros", team_f = "compañera", ally = "aliado", ally_p = "aliados", ally_f = "aliada", opponents = "rival", opponents_p = "rivales", any = "jugador", any_p = "jugadores", any_f = "jugadora", own = "jugador| de su equipo", someone = "alguien de su equipo", own_named = "{name}| de su equipo", any_named = "{name}| de cualquier equipo" }
+item = { tag = "«{name}»", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "portero", gk_p = "los porteros", df = "defensa", df_p = "los defensas", mf = "centrocampista", mf_p = "los centrocampistas", fw = "delantero", fw_p = "los delanteros", fire = "fuego", wind = "viento", forest = "bosque", mountain = "montaña", void = "neutro", IE = "Inazuma Eleven", IE2 = "Inazuma Eleven 2", IE3 = "Inazuma Eleven 3", IEGO = "Inazuma Eleven GO", IEGO2 = "Chrono Stone", IEGOGalaxy = "Galaxy", IEAres = "Ares", IEOrion = "Orión", IEVictoryRoad = "Victory Road" }
+is = { position = "{who} {names}", element = "{who} de {names}", tag = "{who} {names}", female = "{who}", male = "{who} hombre", child = "{who} no adulto", same_element = "{who} de su elemento", group = "{who} de~{names}", same_group = "{who} de~{names}", same_team = "{who} de su mismo equipo", same_saga = "{who} de su saga", saga = "{who} de la saga {names}", family = "{who} con una supertécnica {names}", move = "{who} con {names}", with_keshin = "{who} con keshin", with_miximax = "{who} con miximax" }
+kind = { shot = "tiro", dribble = "regate", block = "bloqueo", catch = "parada", punch = "despeje", chain_shot = "tiro encadenado", long_shot = "tiro lejano" }
+stat = { kick = "potencia", control = "control", technique = "técnica", pressure = "presión", physical = "físico", agility = "agilidad", intelligence = "inteligencia" }
+[say.es.title]   # the pieces and words no phrase names by itself
+when = "Cuándo"
+on = "Qué pasa"
+until = "Hasta cuándo"
+levels = "Niveles"
+stats = "Varios parámetros"
+techniques = "Todas las supertécnicas"
+element = "Elemento"
+chain = "Cadena de tiro"
+against = "Contra"
+rival_size = "Tamaño del rival"
+rival_size_larger = "más grande que él"
+rival_size_smaller = "más pequeño que él"
+rival_aura = "Aura activa del rival"
+rival_technique = "Supertécnica que lleva el rival"
+team_technique = "Supertécnica que lleva su equipo"
+awakening = "Despertar activo"
+technique_kind = "Tipo de supertécnica"
+not_technique_kind = "Cualquier tipo de supertécnica menos"
+technique_own_element = "Supertécnica de su mismo elemento"
+furor_level1 = "Con el furor al nivel 1, antes de la fase"
+[say.es.when]
+without_ball = "sin el balón"
+second_halves = "en la segunda parte y en la segunda de la prórroga"
+active_spirit = "con {name} activo en su equipo"
+active_tag = "con un espíritu {name} activo en su equipo"
+per_active_spirit = "por cada compañero con {name} activo"
+per_active_tag = "por espíritu {name} activo"
+first_third = "en el primer tercio de cada parte"
+last_third = "en el último tercio de cada parte"
+first_half = "en la primera parte"
+second_half = "en la segunda parte"
+extra_time = "en la prórroga y los penaltis"
+losing = "si su equipo va perdiendo"
+winning = "si su equipo va ganando"
+drawing = "si su equipo va empatado"
+not_losing = "si su equipo no va perdiendo"
+not_winning = "si su equipo no va ganando"
+winning_by_2 = "si su equipo va ganando por 2 o más"
+own_half = "en campo propio"
+losing_by_2 = "si su equipo va perdiendo por 2 o más"
+first_half_first_third = "en el primer tercio de la primera parte"
+first_half_last_third = "en el último tercio de la primera parte"
+second_half_first_third = "en el primer tercio de la segunda parte"
+second_half_last_third = "en el último tercio de la segunda parte"
+wings = "por las bandas"
+centre_lane = "por el carril central"
+midfield = "en el centro del campo"
+far_from_goal = "a 30 m o más de la portería"
+own_aura = "con su aura activa"
+shot_from_outside_box = "contra tiros desde fuera del área"
+with_metres = "con {a_who} a menos de {metres} m"
+with_min_metres = "con {min} o más {many_who} a menos de {metres} m"
+element = "si quien la usa es de tipo {element}"
+partners = "con un compañero de técnica en el campo"
+partners_more = "con {partners} compañeros de técnica en el campo"
+partners_metres = "con un compañero de técnica a menos de {metres} m"
+partners_metres_more = "con {partners} compañeros de técnica a menos de {metres} m"
+partners_different = "con un compañero de técnica de otro elemento"
+partners_different_more = "con {partners} compañeros de técnica de elementos distintos"
+per_partner = "por cada compañero de técnica en el campo"
+per_partner_metres = "por cada compañero de técnica a menos de {metres} m"
+first_use = "en su primer uso del partido"
+first_use_per_half = "en su primer uso de cada parte"
+first_win = "hasta que le salga bien por primera vez en el partido"
+first_win_per_half = "hasta que le salga bien por primera vez en cada parte"
+second_win = "cuando ya le ha salido bien una vez en el partido, hasta la segunda"
+second_win_per_half = "cuando ya le ha salido bien una vez en la parte, hasta la segunda"
+uses = "si ya se usó en el partido"
+uses_more = "si ya se usó {uses} veces en el partido"
+uses_per_half = "si ya se usó en la parte"
+uses_per_half_more = "si ya se usó {uses} veces en la parte"
+wins = "si ya le ha salido bien en el partido"
+wins_more = "si ya le ha salido bien {wins} veces en el partido"
+wins_per_half = "si ya le ha salido bien en la parte"
+wins_per_half_more = "si ya le ha salido bien {wins} veces en la parte"
+losses = "si ya ha fallado en el partido"
+losses_more = "si ya ha fallado {losses} veces en el partido"
+losses_per_half = "si ya ha fallado en la parte"
+losses_per_half_more = "si ya ha fallado {losses} veces en la parte"
+per_use = "por cada uso anterior en el partido"
+per_use_per_half = "por cada uso anterior en la parte"
+per_win = "por cada vez que ya le salió bien en el partido"
+per_win_per_half = "por cada vez que ya le salió bien en la parte"
+per_link = "por cada eslabón que ya tiene la cadena de tiro"
+per_goal = "por cada gol que ha marcado en el partido"
+chain_any = "si continúa una cadena de tiro"
+chain_own = "si continúa un tiro de su equipo"
+chain_rival = "si responde a un tiro rival"
+chain_element = "tras un tiro de tipo {chain_element}"
+chain_same_element = "tras un tiro de su mismo elemento"
+against_technique = "contra una supertécnica"
+against_no_technique = "contra un jugador sin supertécnica"
+against_long_shot = "contra tiros lejanos"
+against_element = "contra supertécnicas de tipo {against_element}"
+own_box = "en su área"
+outside_own_box = "fuera de su área"
+rival_half = "en campo rival"
+rival_box = "dentro del área rival"
+outside_rival_box = "fuera del área rival"
+outside_rival_box_shot_power = "al tirar desde fuera del área"
+with_ball = "con el balón"
+set_piece = "en los balones parados de su equipo"
+furor = "durante la *Fase de furor* del equipo"
+on_pitch = "mientras está en el campo"
+entered_second_half = "si entra en la segunda parte"
+own_miximax = "con su *Miximax* activo"
+own_keshin = "con su keshin activo"
+no_own_keshin = "sin su keshin activo"
+teammate_keshin = "con el keshin de un compañero activo"
+no_teammate_keshin = "sin el keshin de ningún compañero activo"
+only_forward = "si no hay otro delantero"
+not_only_forward = "con otro delantero en el campo"
+shot_from_own_box = "contra tiros desde dentro de su área"
+with = "con {a_who} en el campo"
+with_min = "con {min} o más {many_who} en el campo"
+with_character = "con {who} en el campo"
+with_character_any = "con {who} en el campo (cualquier equipo)"
+without = "sin otro {one_who} en el campo"
+without_metres = "sin ningún {one_who} a menos de {metres} m"
+holder_anyone = "mientras su equipo tiene el balón"
+holder = "cuando {a_who} tiene el balón"
+rival = "en una Batalla de foco contra {a_who}"
+per = "por cada {one_who} en el campo"
+per_metres = "por cada {one_who} a menos de {metres} m"
+per_different = "por cada elemento distinto entre {many_who} en el campo"
+per_match = "una vez por partido"
+per_match_more = "hasta {per_match} veces por partido"
+per_save = "por cada parada que hace"
+per_miximax = "por cada jugador de su equipo con un Miximax activo en el campo"
+[say.es.on]
+shot_stopped = ["al parar o bloquear un tiro", "cuando {a_who} para o bloquea un tiro"]
+duel_lost = ["al perder un duelo", "cuando {a_who} pierde un duelo"]
+spirit_out = ["al salir el espíritu"]
+duel_won = ["al ganar un duelo", "cuando {a_who} gana un duelo"]
+dribble_won = ["al regatear a un jugador", "cuando {a_who} regatea a un jugador"]
+block_won = ["al ganar un bloqueo", "cuando {a_who} gana un bloqueo"]
+technique_won = ["al ganar con una supertécnica", "cuando {a_who} gana con una supertécnica"]
+technique_won_kind = ["al ganar con una supertécnica de *{kind}*", "cuando {a_who} gana con una supertécnica de *{kind}*"]
+technique_won_technique = ["al ganar con {technique}", "cuando {a_who} gana con {technique}"]
+goal = ["al marcar", "cuando {a_who} marca", "cuando su equipo marca"]
+shot = ["al tirar a puerta", "cuando {a_who} tira a puerta"]
+shot_kind = ["al hacer un *{kind}*", "cuando {a_who} hace un *{kind}*"]
+shot_blocked = ["al bloquear un tiro", "cuando {a_who} bloquea un tiro"]
+save = ["al hacer una parada", "cuando {a_who} hace una parada"]
+pass = ["al completar un pase", "cuando {a_who} completa un pase"]
+steal = ["al robar el balón", "cuando {a_who} roba el balón"]
+bond_gain = ["al completar un pase", "cuando {a_who} completa un pase"]
+sprint = ["al esprintar", "cuando {a_who} esprinta"]
+foul = ["al cometer falta", "cuando {a_who} comete falta"]
+foul_suffered = ["al recibir falta", "cuando {a_who} recibe falta"]
+half_start = ["al empezar cada parte"]
+second_half_start = ["al empezar la segunda parte"]
+interval = ["cada {seconds} s"]
+interval_minutes = ["cada {minutes} min en el campo"]
+[say.es.note]
+block_won = "hasta que gana un bloqueo"
+max = "(máx. {max})"
+per_save = "(hasta {total})"
+per_miximax = "(máx. {count})"
+max_times = "(máx. {max})"
+stack = "(acumulable hasta {stack} veces)"
+stack_per_half = "(hasta {stack} veces por parte)"
+no_limit = "(acumulable sin límite)"
+once_per_half = "(hasta el final de la parte)"
+once_per_half_units = "(una vez por parte)"
+seconds = "durante {seconds} s"
+levels = "por nivel"
+level = "+1 nivel (máx. {levels})"
+level_until = "+1 nivel (máx. {levels}) {until}"
+rival_goal = "hasta que marque el rival"
+ball_lost = "hasta que suelta el balón"
+duel_lost = "hasta que pierde un duelo"
+chance = "({chance} % de probabilidad)"
+alone = "(no se acumula)"
+[say.es.target]
+teammates = "{effect} para sus compañeros"
+team_own_half = "{effect} para cada jugador de su equipo que esté en campo propio"
+team_rival_half = "{effect} para cada jugador de su equipo que esté en campo rival"
+team = "{effect} para todo el equipo"
+opponents = "{effect} para todo el equipo rival"
+opponents_near = "{effect} para los rivales a menos de {near} m"
+team_near = "{effect} para los compañeros a menos de {near} m"
+rival = "{effect} para el otro jugador"
+rival_kizuna = "{effect} para quien lo recibe"
+who = "{effect} para {each_who}"
+same = "{effect} para cada uno"
+same_per_different = "{effect} para todos ellos"
+[say.es.do]
+rival_tension_max = "tensión máxima del rival {value}"
+keeper_shot_power = "poder de sus tiros contra el portero {value}"
+ball_walls = "el balón rebota en las líneas del campo"
+spirit_gain = "puntos de espíritu {value}"
+spirit_cost = "coste en puntos de espíritu {value}"
+spirit_time = "duración del espíritu {value} s (si no usa puntos)"
+shot_power = "poder de *tiro* {value}"
+dribble_power = "poder de *regate* {value}"
+block_power = "poder de *bloqueo* {value}"
+catch_power = "poder de *parada* {value}"
+punch_power = "poder de *despeje* {value}"
+save_power = "poder de *parada* y *despeje* {value}"
+chain_shot_power = "poder de *tiro encadenado* {value}"
+long_shot_power = "poder de *tiro lejano* {value}"
+shot_block_power = "poder de *bloqueo de tiro* {value}"
+catch_and_block_power = "poder de *parada* y *bloqueo* {value}"
+block_and_dribble_power = "poder de *bloqueo* y *regate* {value}"
+technique_power = "poder de las supertécnicas {value}"
+technique_power_own = "potencia {value}"
+rival_power = "potencia del rival que se le enfrenta {value}"
+technique_power_technique = "poder de {technique} {value}"
+technique_power_family = "poder de las supertécnicas {family} {value}"
+technique_power_technique_element = "poder de las supertécnicas de *{technique_element}* {value}"
+technique_power_combined = "poder de las técnicas combinadas {value}"
+technique_power_tension_from = "poder de las supertécnicas que cuestan *{tension_from}* de tensión o más {value}"
+kick = "potencia {value}"
+control = "control {value}"
+technique_stat = "técnica {value}"
+pressure = "presión {value}"
+physical = "físico {value}"
+agility = "agilidad {value}"
+intelligence = "inteligencia {value}"
+stats = "{of} {value}"
+all_stats = "todos los parámetros {value}"
+duel_power = "*AT* y *DF* {value}"
+attack_power = "*AT* {value}"
+move_speed = "velocidad de movimiento {value}"
+tension_cost = "coste de tensión {value}"
+tension_cost_kind = "coste de tensión de *{kind}* {value}"
+tension_cost_techniques = "coste de tensión de las supertécnicas {value}"
+tension_cost_family = "coste de tensión de las supertécnicas {family} {value}"
+recast_time = "tiempo de recarga {value}"
+recast_time_kind = "tiempo de recarga de *{kind}* {value}"
+tension_gain = "tensión ganada {value}"
+stamina = "recuperación de aguante {value}"
+catch_rate = "Tasa de Parada {value}"
+match_exp = "EXP del partido {value}"
+stamina_cost = "coste de aguante {value}"
+spirit_points = "puntos de espíritu máximos {value}"
+passion_points = "puntos de pasión del partido {value}"
+focus_value = "valor de foco {value}"
+duel_value = "valor de duelo {value}"
+wall_df = "DF de muralla {value}"
+breach_rate = "tasa de penetración {value}"
+foul_rate_down = "reducción de faltas {value}"
+drop_rate = "tasa de objetos {value}"
+tension = "tensión del equipo {value}"
+rival_tension = "tensión del rival {value}"
+kizuna = "cada pase que completa sube el vínculo del equipo {value} más que el pase de otro jugador"
+faced_shot_power = "poder de los tiros que recibe {value}"
+faced_shot_power_shot_from_own_box = "su poder de *parada* {inverse}"
+faced_shot_power_from = "poder de los tiros que recibe de {a_who} {value}"
+tactics_effect = "efectos de las *tácticas especiales* de su equipo {value}"
+tactic_recharge = "tiempo de recarga de {tactic} {value}"
+
+# ------------------------------------------------------------------------------------------------ French
+[say.fr]
+passives_join = "{br}"   # between the passives of one spirit: a soft break (one line each while they fit the box)
+join = ", "
+colon = " :"
+space = " "
+or = " ou "
+and = " et "
+words_and = " et de "
+notes = " {notes}"
+notes_join = " "
+percent = "*{n} %*"
+units = "*{n}*"
+decimal = ","
+elide.de = { vowels = "AEIOUYÀÂÉÈÊËÎÏÔÛaeiouyàâéèêëîïôû", short = "d'", articles = { "les " = "des ", "le " = "du " } }
+order = ["female", "male", "position", "element", "tag", "child", "group", "same_group", "same_team", "same_element", "same_saga", "saga", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "un {who}", a_f = "une {who}", each = "chaque {who}", many = "{who}", one = "{who}" }
+noun = { team = "coéquipier", team_p = "coéquipiers", team_f = "coéquipière", ally = "allié", ally_p = "alliés", ally_f = "alliée", opponents = "adversaire", opponents_p = "adversaires", any = "joueur", any_p = "joueurs", any_f = "joueuse", own = "joueur| de son équipe", someone = "quelqu'un de son équipe", own_named = "{name}| de son équipe", any_named = "{name}| de l'une ou l'autre équipe" }
+item = { tag = "«{name}»", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "gardien", gk_p = "les gardiens", df = "défenseur", df_p = "les défenseurs", mf = "milieu", mf_p = "les milieux", fw = "attaquant", fw_p = "les attaquants", fire = "Feu", wind = "Vent", forest = "Forêt", mountain = "Montagne", void = "Néant", IE = "Inazuma Eleven", IE2 = "Inazuma Eleven 2", IE3 = "Inazuma Eleven 3", IEGO = "Inazuma Eleven GO", IEGO2 = "Chrono Stone", IEGOGalaxy = "Galaxy", IEAres = "Ares", IEOrion = "Orion", IEVictoryRoad = "Victory Road" }
+is = { position = "{who} {names}", element = "{who} {names}", tag = "{who} {names}", female = "{who}", male = "{who} masculin", child = "{who} non adulte", same_element = "{who} de son élément", group = "{who} de~{names}", same_group = "{who} de~{names}", same_team = "{who} de sa propre équipe", same_saga = "{who} de sa saga", saga = "{who} de la saga {names}", family = "{who} avec une technique spéciale {names}", move = "{who} avec {names}", with_keshin = "{who} avec un keshin", with_miximax = "{who} avec un miximax" }
+kind = { shot = "tir", dribble = "dribble", block = "blocage", catch = "arrêt", punch = "dégagement", chain_shot = "tir enchaîné", long_shot = "tir lointain" }
+stat = { kick = "frappe", control = "contrôle", technique = "technique", pressure = "pression", physical = "physique", agility = "agilité", intelligence = "intelligence" }
+[say.fr.title]   # the pieces and words no phrase names by itself
+when = "Quand"
+on = "Ce qui se passe"
+until = "Jusqu'à quand"
+levels = "Niveaux"
+stats = "Plusieurs paramètres"
+techniques = "Toutes les techniques spéciales"
+element = "Élément"
+chain = "Chaîne de tir"
+against = "Contre"
+rival_size = "Taille de l'adversaire"
+rival_size_larger = "plus grand que lui"
+rival_size_smaller = "plus petit que lui"
+rival_aura = "Aura active de l'adversaire"
+rival_technique = "Technique spéciale de l'adversaire"
+team_technique = "Technique spéciale de son équipe"
+awakening = "Éveil actif"
+technique_kind = "Type de technique spéciale"
+not_technique_kind = "Tout type de technique spéciale sauf"
+technique_own_element = "Technique spéciale de son élément"
+furor_level1 = "Au niveau 1 de la fureur, avant la phase"
+[say.fr.when]
+without_ball = "sans le ballon"
+second_halves = "en seconde mi-temps et dans la seconde de la prolongation"
+active_spirit = "avec {name} actif dans son équipe"
+active_tag = "avec un esprit {name} actif dans son équipe"
+per_active_spirit = "par coéquipier avec {name} actif"
+per_active_tag = "par esprit {name} actif"
+first_third = "dans le premier tiers de chaque mi-temps"
+last_third = "dans le dernier tiers de chaque mi-temps"
+first_half = "en première mi-temps"
+second_half = "en seconde mi-temps"
+extra_time = "en prolongation et aux tirs au but"
+losing = "si son équipe est menée"
+winning = "si son équipe mène"
+drawing = "en cas d'égalité"
+not_losing = "si son équipe n'est pas menée"
+not_winning = "si son équipe ne mène pas"
+winning_by_2 = "si son équipe mène de 2 buts ou plus"
+losing_by_2 = "si son équipe est menée de 2 buts ou plus"
+first_half_first_third = "dans le premier tiers de la première mi-temps"
+first_half_last_third = "dans le dernier tiers de la première mi-temps"
+second_half_first_third = "dans le premier tiers de la seconde mi-temps"
+second_half_last_third = "dans le dernier tiers de la seconde mi-temps"
+wings = "sur les ailes"
+centre_lane = "dans l'axe du terrain"
+midfield = "au milieu du terrain"
+far_from_goal = "à 30 m ou plus du but"
+own_aura = "avec son aura active"
+shot_from_outside_box = "contre les tirs depuis l'extérieur de la surface"
+with_metres = "avec {a_who} à moins de {metres} m"
+with_min_metres = "avec au moins {min} {many_who} à moins de {metres} m"
+element = "si son utilisateur est de type {element}"
+partners = "avec un partenaire de technique sur le terrain"
+partners_more = "avec {partners} partenaires de technique sur le terrain"
+partners_metres = "avec un partenaire de technique à moins de {metres} m"
+partners_metres_more = "avec {partners} partenaires de technique à moins de {metres} m"
+partners_different = "avec un partenaire de technique d'un autre élément"
+partners_different_more = "avec {partners} partenaires de technique d'éléments différents"
+per_partner = "par partenaire de technique sur le terrain"
+per_partner_metres = "par partenaire de technique à moins de {metres} m"
+first_use = "lors de sa première utilisation du match"
+first_use_per_half = "lors de sa première utilisation de chaque mi-temps"
+first_win = "jusqu'à sa première réussite du match"
+first_win_per_half = "jusqu'à sa première réussite de chaque mi-temps"
+second_win = "après une réussite dans le match, jusqu'à la deuxième"
+second_win_per_half = "après une réussite dans la mi-temps, jusqu'à la deuxième"
+uses = "après une utilisation dans le match"
+uses_more = "après {uses} utilisations dans le match"
+uses_per_half = "après une utilisation dans la mi-temps"
+uses_per_half_more = "après {uses} utilisations dans la mi-temps"
+wins = "après une réussite dans le match"
+wins_more = "après {wins} réussites dans le match"
+wins_per_half = "après une réussite dans la mi-temps"
+wins_per_half_more = "après {wins} réussites dans la mi-temps"
+losses = "après un échec dans le match"
+losses_more = "après {losses} échecs dans le match"
+losses_per_half = "après un échec dans la mi-temps"
+losses_per_half_more = "après {losses} échecs dans la mi-temps"
+per_use = "par utilisation précédente dans le match"
+per_use_per_half = "par utilisation précédente dans la mi-temps"
+per_win = "par réussite précédente dans le match"
+per_win_per_half = "par réussite précédente dans la mi-temps"
+per_link = "par maillon déjà présent dans la chaîne de tir"
+per_goal = "par but qu'il a marqué dans le match"
+chain_any = "si elle prolonge une chaîne de tir"
+chain_own = "si elle prolonge un tir de son équipe"
+chain_rival = "en réponse à un tir adverse"
+chain_element = "après un tir de type {chain_element}"
+chain_same_element = "après un tir de son propre élément"
+against_technique = "contre une technique spéciale"
+against_no_technique = "contre un joueur sans technique spéciale"
+against_long_shot = "contre les tirs de loin"
+against_element = "contre les techniques spéciales de type {against_element}"
+own_half = "dans son camp"
+own_box = "dans sa surface de réparation"
+outside_own_box = "hors de sa surface de réparation"
+rival_half = "dans le camp adverse"
+rival_box = "dans la surface de réparation adverse"
+outside_rival_box = "hors de la surface de réparation adverse"
+outside_rival_box_shot_power = "en tirant de l'extérieur de la surface"
+with_ball = "avec le ballon"
+set_piece = "sur les coups de pied arrêtés de son équipe"
+furor = "pendant la *Phase de fureur* de l'équipe"
+on_pitch = "tant qu'il est sur le terrain"
+entered_second_half = "s'il entre en seconde mi-temps"
+own_miximax = "pendant son *Miximax*"
+own_keshin = "avec son keshin actif"
+no_own_keshin = "sans son keshin actif"
+teammate_keshin = "avec le keshin d'un coéquipier actif"
+no_teammate_keshin = "sans keshin d'un coéquipier actif"
+only_forward = "sans autre attaquant"
+not_only_forward = "avec un autre attaquant sur le terrain"
+shot_from_own_box = "contre les tirs depuis sa surface de réparation"
+with = "avec {a_who} sur le terrain"
+with_min = "avec au moins {min} {many_who} sur le terrain"
+with_character = "avec {who} sur le terrain"
+with_character_any = "avec {who} sur le terrain (n'importe quelle équipe)"
+without = "sans autre {one_who} sur le terrain"
+without_metres = "sans {one_who} à moins de {metres} m"
+holder_anyone = "tant que son équipe a le ballon"
+holder = "quand {a_who} a le ballon"
+rival = "en Bataille de focus contre {a_who}"
+per = "par {one_who} sur le terrain"
+per_metres = "par {one_who} à moins de {metres} m"
+per_different = "par élément différent parmi {many_who} sur le terrain"
+per_match = "une fois par match"
+per_match_more = "jusqu'à {per_match} fois par match"
+per_save = "par arrêt qu'il fait"
+per_miximax = "par joueur de son équipe avec un Miximax actif sur le terrain"
+[say.fr.on]
+shot_stopped = ["en arrêtant ou bloquant un tir", "quand {a_who} arrête ou bloque un tir"]
+duel_lost = ["en perdant un duel", "quand {a_who} perd un duel"]
+spirit_out = ["quand l'esprit apparaît"]
+duel_won = ["en gagnant un duel", "quand {a_who} gagne un duel"]
+dribble_won = ["en dribblant un joueur", "quand {a_who} dribble un joueur"]
+block_won = ["en remportant un blocage", "quand {a_who} remporte un blocage"]
+technique_won = ["en gagnant avec une technique spéciale", "quand {a_who} gagne avec une technique spéciale"]
+technique_won_kind = ["en gagnant avec une technique spéciale de *{kind}*", "quand {a_who} gagne avec une technique spéciale de *{kind}*"]
+technique_won_technique = ["en gagnant avec {technique}", "quand {a_who} gagne avec {technique}"]
+goal = ["en marquant", "quand {a_who} marque", "quand son équipe marque"]
+shot = ["en tirant au but", "quand {a_who} tire au but"]
+shot_kind = ["en faisant un *{kind}*", "quand {a_who} fait un *{kind}*"]
+shot_blocked = ["en bloquant un tir", "quand {a_who} bloque un tir"]
+save = ["en faisant un arrêt", "quand {a_who} fait un arrêt"]
+pass = ["en réussissant une passe", "quand {a_who} réussit une passe"]
+steal = ["en récupérant le ballon", "quand {a_who} récupère le ballon"]
+bond_gain = ["en réussissant une passe", "quand {a_who} réussit une passe"]
+sprint = ["en sprintant", "quand {a_who} sprinte"]
+foul = ["en commettant une faute", "quand {a_who} commet une faute"]
+foul_suffered = ["en subissant une faute", "quand {a_who} subit une faute"]
+half_start = ["au début de chaque mi-temps"]
+second_half_start = ["au début de la seconde mi-temps"]
+interval = ["toutes les {seconds} s"]
+interval_minutes = ["toutes les {minutes} min sur le terrain"]
+[say.fr.note]
+block_won = "jusqu'à ce qu'il remporte un blocage"
+max = "(max {max})"
+per_save = "(jusqu'à {total})"
+per_miximax = "(max {count})"
+max_times = "(max {max})"
+stack = "(cumulable jusqu'à {stack} fois)"
+stack_per_half = "(cumulable jusqu'à {stack} fois par mi-temps)"
+no_limit = "(cumulable sans limite)"
+once_per_half = "(jusqu'à la fin de la mi-temps)"
+once_per_half_units = "(une fois par mi-temps)"
+seconds = "pendant {seconds} s"
+levels = "par niveau"
+level = "+1 niveau (max {levels})"
+level_until = "+1 niveau (max {levels}) {until}"
+rival_goal = "jusqu'à ce que l'adversaire marque"
+ball_lost = "jusqu'à ce qu'il perde le ballon"
+duel_lost = "jusqu'à ce qu'il perde un duel"
+chance = "({chance} % de chance)"
+alone = "(non cumulable)"
+[say.fr.target]
+teammates = "{effect} pour ses coéquipiers"
+team_own_half = "{effect} pour chaque joueur de son équipe dans son propre camp"
+team_rival_half = "{effect} pour chaque joueur de son équipe dans le camp adverse"
+team = "{effect} pour toute l'équipe"
+opponents = "{effect} pour toute l'équipe adverse"
+opponents_near = "{effect} pour les adversaires à moins de {near} m"
+team_near = "{effect} pour les coéquipiers à moins de {near} m"
+rival = "{effect} pour l'autre joueur"
+rival_kizuna = "{effect} pour celui qui la reçoit"
+who = "{effect} pour {each_who}"
+same = "{effect} pour chacun d'eux"
+same_per_different = "{effect} pour eux tous"
+[say.fr.do]
+rival_tension_max = "tension maximale de l'adversaire {value}"
+keeper_shot_power = "puissance de ses tirs contre le gardien {value}"
+ball_walls = "le ballon rebondit sur les lignes du terrain"
+spirit_gain = "points d'esprit {value}"
+spirit_cost = "coût en points d'esprit {value}"
+spirit_time = "durée de l'esprit {value} s (s'il n'a pas de points)"
+shot_power = "puissance de *tir* {value}"
+dribble_power = "puissance de *dribble* {value}"
+block_power = "puissance de *blocage* {value}"
+catch_power = "puissance d'*arrêt* {value}"
+punch_power = "puissance de *dégagement* {value}"
+save_power = "puissance d'*arrêt* et de *dégagement* {value}"
+chain_shot_power = "puissance de *tir enchaîné* {value}"
+long_shot_power = "puissance de *tir lointain* {value}"
+shot_block_power = "puissance de *contre de tir* {value}"
+catch_and_block_power = "puissance d'*arrêt* et de *blocage* {value}"
+block_and_dribble_power = "puissance de *blocage* et de *dribble* {value}"
+technique_power = "puissance des techniques spéciales {value}"
+technique_power_own = "puissance {value}"
+rival_power = "puissance de l'adversaire qui l'affronte {value}"
+technique_power_technique = "puissance de {technique} {value}"
+technique_power_family = "puissance des techniques spéciales {family} {value}"
+technique_power_technique_element = "puissance des techniques spéciales *{technique_element}* {value}"
+technique_power_combined = "puissance des techniques combinées {value}"
+technique_power_tension_from = "puissance des techniques spéciales coûtant *{tension_from}* de tension ou plus {value}"
+kick = "frappe {value}"
+control = "contrôle {value}"
+technique_stat = "technique {value}"
+pressure = "pression {value}"
+physical = "physique {value}"
+agility = "agilité {value}"
+intelligence = "intelligence {value}"
+stats = "{of} {value}"
+all_stats = "tous les paramètres {value}"
+duel_power = "*AT* et *DF* {value}"
+attack_power = "*AT* {value}"
+move_speed = "vitesse de déplacement {value}"
+tension_cost = "coût de tension {value}"
+tension_cost_kind = "coût de tension de~*{kind}* {value}"
+tension_cost_techniques = "coût de tension des techniques spéciales {value}"
+tension_cost_family = "coût de tension des techniques spéciales {family} {value}"
+recast_time = "temps de recharge {value}"
+recast_time_kind = "temps de recharge de~*{kind}* {value}"
+tension_gain = "tension gagnée {value}"
+stamina = "récupération d'endurance {value}"
+catch_rate = "Taux de parade {value}"
+match_exp = "EXP du match {value}"
+stamina_cost = "coût d'endurance {value}"
+spirit_points = "points d'esprit maximum {value}"
+passion_points = "points de passion du match {value}"
+focus_value = "valeur d'affrontement {value}"
+duel_value = "valeur de duel {value}"
+wall_df = "DÉF de mur {value}"
+breach_rate = "taux de percée {value}"
+foul_rate_down = "réduction des fautes {value}"
+drop_rate = "taux d'objets {value}"
+tension = "tension de son équipe {value}"
+rival_tension = "tension de l'équipe adverse {value}"
+kizuna = "chaque passe réussie augmente le lien de l'équipe de {value} de plus que celle d'un autre joueur"
+faced_shot_power = "puissance des tirs qu'il reçoit {value}"
+faced_shot_power_shot_from_own_box = "sa puissance d'*arrêt* {inverse}"
+faced_shot_power_from = "puissance des tirs qu'il reçoit d'{a_who} {value}"
+tactics_effect = "effets des *tactiques spéciales* de son équipe {value}"
+tactic_recharge = "temps de recharge de {tactic} {value}"
+
+# ------------------------------------------------------------------------------------------------ German
+[say.de]
+join = ", "
+colon = ":"
+space = " "
+or = " oder "
+and = " und "
+words_and = "- und "
+notes = " {notes}"
+notes_join = " "
+percent = "*{n} %*"
+units = "*{n}*"
+decimal = ","
+order = ["position", "element", "tag", "child", "female", "male", "group", "same_group", "same_team", "same_element", "same_saga", "saga", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "ein {who}", a_f = "eine {who}", dat = "einem {who}", dat_f = "einer {who}", each = "jeden {who}", each_f = "jede {who}", many = "{who}", one = "{who}" }
+noun = { team = "Mitspieler", team_p = "Mitspieler", team_f = "Mitspielerin", ally = "Mitspieler", ally_p = "Mitspieler", ally_f = "Mitspielerin", opponents = "Gegner", opponents_p = "Gegner", opponents_f = "Gegnerin", any = "Spieler", any_p = "Spieler", any_f = "Spielerin", own = "Spieler seines Teams", someone = "jemand aus seinem Team", own_named = "{name} seines Teams", any_named = "{name} beider Teams" }
+item = { tag = "«{name}»", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "Torhüter", gk_p = "den Torhütern", df = "Verteidiger", df_p = "den Verteidigern", mf = "Mittelfeldspieler", mf_p = "den Mittelfeldspielern", fw = "Stürmer", fw_p = "den Stürmern", fire = "Feuer", wind = "Wind", forest = "Wald", mountain = "Berg", void = "Neutral", IE = "Inazuma Eleven", IE2 = "Inazuma Eleven 2", IE3 = "Inazuma Eleven 3", IEGO = "Inazuma Eleven GO", IEGO2 = "Chrono Stone", IEGOGalaxy = "Galaxy", IEAres = "Ares", IEOrion = "Orion", IEVictoryRoad = "Victory Road" }
+is = { position = "{names}-{who}", element = "{names}-{who}", tag = "{names}-{who}", female = "{who}", male = "männlicher {who}", child = "Nichterwachsenen-{who}", same_element = "{who} seines Elements", group = "{who} von {names}", same_group = "{who} aus {names}", same_team = "{who} aus seinem eigenen Team", same_saga = "{who} aus seiner Saga", saga = "{who} der Saga {names}", family = "{who} mit einer {names}-Spezialtechnik", move = "{who} mit {names}", with_keshin = "{who} mit Keshin", with_miximax = "{who} mit Miximax" }
+kind = { shot = "Schuss", dribble = "Dribbling", block = "Block", catch = "Fang", punch = "Faustabwehr", chain_shot = "Kettenschuss", long_shot = "Fernschuss" }
+stat = { kick = "Schuss", control = "Kontrolle", technique = "Technik", pressure = "Druck", physical = "Physis", agility = "Agilität", intelligence = "Intelligenz" }
+[say.de.title]   # the pieces and words no phrase names by itself
+when = "Wann"
+on = "Was passiert"
+until = "Bis wann"
+levels = "Stufen"
+stats = "Mehrere Werte"
+techniques = "Alle Spezialtechniken"
+element = "Element"
+chain = "Schusskette"
+against = "Gegen"
+rival_size = "Größe des Gegners"
+rival_size_larger = "größer als er"
+rival_size_smaller = "kleiner als er"
+rival_aura = "Aktive Aura des Gegners"
+rival_technique = "Technik des Gegners"
+team_technique = "Technik seines Teams"
+awakening = "Aktives Erwachen"
+technique_kind = "Art der Technik"
+not_technique_kind = "Jede Art von Technik außer"
+technique_own_element = "Technik seines eigenen Elements"
+furor_level1 = "Bei Furor-Stufe 1, vor der Phase"
+[say.de.when]
+without_ball = "ohne Ball"
+second_halves = "in der zweiten Halbzeit und in der zweiten der Verlängerung"
+active_spirit = "mit aktivem {name} im Team"
+active_tag = "mit einem aktiven Geist {name} im Team"
+per_active_spirit = "pro Mitspieler mit aktivem {name}"
+per_active_tag = "pro Mitspieler mit einem aktiven Geist {name}"
+first_third = "im ersten Drittel jeder Halbzeit"
+last_third = "im letzten Drittel jeder Halbzeit"
+first_half = "in der ersten Halbzeit"
+second_half = "in der zweiten Halbzeit"
+extra_time = "in Verlängerung und Elfmeterschießen"
+losing = "bei Rückstand"
+winning = "bei Führung"
+drawing = "bei Gleichstand"
+not_losing = "ohne Rückstand"
+not_winning = "ohne Führung"
+winning_by_2 = "bei Führung mit 2 oder mehr Toren"
+losing_by_2 = "bei Rückstand mit 2 oder mehr Toren"
+first_half_first_third = "im ersten Drittel der ersten Halbzeit"
+first_half_last_third = "im letzten Drittel der ersten Halbzeit"
+second_half_first_third = "im ersten Drittel der zweiten Halbzeit"
+second_half_last_third = "im letzten Drittel der zweiten Halbzeit"
+wings = "auf den Flügeln"
+centre_lane = "im Zentrum des Spielfelds"
+midfield = "im Mittelfeld"
+far_from_goal = "ab 30 m Torentfernung"
+own_aura = "mit aktiver Aura"
+shot_from_outside_box = "gegen Schüsse von außerhalb des Strafraums"
+with_metres = "mit {dat_who} im Umkreis von {metres} m"
+with_min_metres = "mit mind. {min} {many_who} im Umkreis von {metres} m"
+element = "wenn der Anwender vom Typ {element} ist"
+partners = "mit einem Technikpartner auf dem Platz"
+partners_more = "mit {partners} Technikpartnern auf dem Platz"
+partners_metres = "mit einem Technikpartner im Umkreis von {metres} m"
+partners_metres_more = "mit {partners} Technikpartnern im Umkreis von {metres} m"
+partners_different = "mit einem Technikpartner eines anderen Elements"
+partners_different_more = "mit {partners} Technikpartnern verschiedener Elemente"
+per_partner = "pro Technikpartner auf dem Platz"
+per_partner_metres = "pro Technikpartner im Umkreis von {metres} m"
+first_use = "beim ersten Einsatz im Spiel"
+first_use_per_half = "beim ersten Einsatz jeder Halbzeit"
+first_win = "bis zum ersten Erfolg im Spiel"
+first_win_per_half = "bis zum ersten Erfolg jeder Halbzeit"
+second_win = "nach einem Erfolg im Spiel bis zum zweiten"
+second_win_per_half = "nach einem Erfolg in der Halbzeit bis zum zweiten"
+uses = "nach einem Einsatz im Spiel"
+uses_more = "nach {uses} Einsätzen im Spiel"
+uses_per_half = "nach einem Einsatz in der Halbzeit"
+uses_per_half_more = "nach {uses} Einsätzen in der Halbzeit"
+wins = "nach einem Erfolg im Spiel"
+wins_more = "nach {wins} Erfolgen im Spiel"
+wins_per_half = "nach einem Erfolg in der Halbzeit"
+wins_per_half_more = "nach {wins} Erfolgen in der Halbzeit"
+losses = "nach einem Fehlschlag im Spiel"
+losses_more = "nach {losses} Fehlschlägen im Spiel"
+losses_per_half = "nach einem Fehlschlag in der Halbzeit"
+losses_per_half_more = "nach {losses} Fehlschlägen in der Halbzeit"
+per_use = "pro bisherigem Einsatz im Spiel"
+per_use_per_half = "pro bisherigem Einsatz in der Halbzeit"
+per_win = "pro bisherigem Erfolg im Spiel"
+per_win_per_half = "pro bisherigem Erfolg in der Halbzeit"
+per_link = "pro bisherigem Glied der Schusskette"
+per_goal = "pro eigenem Tor im Spiel"
+chain_any = "wenn sie eine Schusskette fortsetzt"
+chain_own = "wenn sie einen Schuss des eigenen Teams fortsetzt"
+chain_rival = "als Antwort auf einen gegnerischen Schuss"
+chain_element = "nach einem Schuss vom Typ {chain_element}"
+chain_same_element = "nach einem Schuss des eigenen Elements"
+against_technique = "gegen eine Spezialtechnik"
+against_no_technique = "gegen einen Spieler ohne Spezialtechnik"
+against_long_shot = "gegen Distanzschüsse"
+against_element = "gegen Techniken vom Typ {against_element}"
+own_half = "in der eigenen Hälfte"
+own_box = "im eigenen Strafraum"
+outside_own_box = "außerhalb des eigenen Strafraums"
+rival_half = "in der gegnerischen Hälfte"
+rival_box = "im gegnerischen Strafraum"
+outside_rival_box = "außerhalb des gegnerischen Strafraums"
+outside_rival_box_shot_power = "beim Schuss von außerhalb des Strafraums"
+with_ball = "mit Ball"
+set_piece = "bei Standards seines Teams"
+furor = "während der *Furor-Phase* des Teams"
+on_pitch = "solange er auf dem Platz ist"
+entered_second_half = "bei Einwechslung in der zweiten Halbzeit"
+own_miximax = "während seines *Miximax*"
+own_keshin = "mit aktivem eigenen Keshin"
+no_own_keshin = "ohne aktiven eigenen Keshin"
+teammate_keshin = "mit aktivem Keshin eines Mitspielers"
+no_teammate_keshin = "ohne aktiven Keshin eines Mitspielers"
+only_forward = "ohne anderen Stürmer"
+not_only_forward = "mit einem anderen Stürmer auf dem Platz"
+shot_from_own_box = "gegen Schüsse aus seinem Strafraum"
+with = "mit {dat_who} auf dem Platz"
+with_min = "mit mind. {min} {many_who} auf dem Platz"
+with_character = "mit {who} auf dem Platz"
+with_character_any = "mit {who} auf dem Platz (egal in welchem Team)"
+without = "ohne anderen {one_who} auf dem Platz"
+without_metres = "ohne {one_who} im Umkreis von {metres} m"
+holder_anyone = "solange sein Team den Ball hat"
+holder = "wenn {a_who} den Ball hat"
+rival = "in einem Fokus-Duell gegen {a_who}"
+per = "pro {one_who} auf dem Platz"
+per_metres = "pro {one_who} im Umkreis von {metres} m"
+per_different = "pro verschiedenem Element unter {many_who} auf dem Platz"
+per_match = "einmal pro Spiel"
+per_match_more = "bis zu {per_match}× pro Spiel"
+per_save = "pro eigener Parade"
+per_miximax = "pro Spieler seines Teams mit aktivem Miximax auf dem Platz"
+[say.de.on]
+shot_stopped = ["beim Halten oder Blocken eines Schusses", "wenn {a_who} einen Schuss hält oder blockt"]
+duel_lost = ["bei verlorenem Duell", "wenn {a_who} ein Duell verliert"]
+spirit_out = ["wenn der Geist erscheint"]
+duel_won = ["bei gewonnenem Duell", "wenn {a_who} ein Duell gewinnt"]
+dribble_won = ["beim Ausdribbeln eines Spielers", "wenn {a_who} einen Spieler ausdribbelt"]
+block_won = ["bei gewonnenem Block", "wenn {a_who} einen Block gewinnt"]
+technique_won = ["bei Sieg mit einer Technik", "wenn {a_who} mit einer Technik gewinnt"]
+technique_won_kind = ["bei Sieg mit einer *{kind}*-Technik", "wenn {a_who} mit einer *{kind}*-Technik gewinnt"]
+technique_won_technique = ["bei Sieg mit {technique}", "wenn {a_who} mit {technique} gewinnt"]
+goal = ["bei eigenem Tor", "wenn {a_who} ein Tor schießt", "wenn sein Team ein Tor schießt"]
+shot = ["beim Torschuss", "wenn {a_who} aufs Tor schießt"]
+shot_kind = ["bei einem *{kind}*", "wenn {a_who} einen *{kind}* ausführt"]
+shot_blocked = ["beim Blocken eines Schusses", "wenn {a_who} einen Schuss blockt"]
+save = ["bei einer Parade", "wenn {a_who} pariert"]
+pass = ["bei einem angekommenen Pass", "wenn {a_who} einen Pass an den Mann bringt"]
+steal = ["bei Balleroberung", "wenn {a_who} den Ball erobert"]
+bond_gain = ["bei einem angekommenen Pass", "wenn {a_who} einen Pass an den Mann bringt"]
+sprint = ["beim Sprinten", "wenn {a_who} sprintet"]
+foul = ["bei eigenem Foul", "wenn {a_who} foult"]
+foul_suffered = ["bei erlittenem Foul", "wenn {a_who} gefoult wird"]
+half_start = ["zu Beginn jeder Halbzeit"]
+second_half_start = ["zu Beginn der zweiten Halbzeit"]
+interval = ["alle {seconds} s"]
+interval_minutes = ["alle {minutes} Min. auf dem Platz"]
+[say.de.note]
+block_won = "bis er einen Block gewinnt"
+max = "(max. {max})"
+per_save = "(bis {total})"
+per_miximax = "(max. {count})"
+max_times = "(max. {max})"
+stack = "(bis zu {stack}× stapelbar)"
+stack_per_half = "(bis zu {stack}× pro Halbzeit stapelbar)"
+no_limit = "(unbegrenzt stapelbar)"
+once_per_half = "(bis zum Ende der Halbzeit)"
+once_per_half_units = "(einmal pro Halbzeit)"
+seconds = "für {seconds} s"
+levels = "pro Stufe"
+level = "+1 Stufe (max. {levels})"
+level_until = "+1 Stufe (max. {levels}) {until}"
+rival_goal = "bis der Gegner ein Tor schießt"
+ball_lost = "bis er den Ball abgibt"
+duel_lost = "bis er ein Duell verliert"
+chance = "({chance} % Chance)"
+alone = "(nicht stapelbar)"
+[say.de.target]
+teammates = "{effect} für seine Mitspieler"
+team_own_half = "{effect} für jeden Spieler seines Teams in der eigenen Hälfte"
+team_rival_half = "{effect} für jeden Spieler seines Teams in der gegnerischen Hälfte"
+team = "{effect} für das ganze Team"
+opponents = "{effect} für das ganze gegnerische Team"
+opponents_near = "{effect} für Gegner im Umkreis von {near} m"
+team_near = "{effect} für Mitspieler im Umkreis von {near} m"
+rival = "{effect} für den anderen Spieler"
+rival_kizuna = "{effect} für den Passempfänger"
+who = "{effect} für {each_who}"
+same = "{effect} für jeden von ihnen"
+same_per_different = "{effect} für sie alle"
+[say.de.do]
+rival_tension_max = "maximale Spannung des Gegners {value}"
+keeper_shot_power = "Stärke seiner Schüsse gegen den Torwart {value}"
+ball_walls = "der Ball prallt von den Linien des Platzes ab"
+spirit_gain = "Geistpunkte {value}"
+spirit_cost = "Kosten an Geistpunkten {value}"
+spirit_time = "Dauer des Geistes {value} s (wenn er keine Punkte hat)"
+shot_power = "*Schuss*-Stärke {value}"
+dribble_power = "*Dribbling*-Stärke {value}"
+block_power = "*Block*-Stärke {value}"
+catch_power = "*Fang*-Stärke {value}"
+punch_power = "*Faustabwehr*-Stärke {value}"
+save_power = "*Parade*-Stärke {value}"
+chain_shot_power = "*Kettenschuss*-Stärke {value}"
+long_shot_power = "*Fernschuss*-Stärke {value}"
+shot_block_power = "*Schussblock*-Stärke {value}"
+catch_and_block_power = "*Fang*- und *Block*-Stärke {value}"
+block_and_dribble_power = "*Block*- und *Dribbling*-Stärke {value}"
+technique_power = "Technikstärke {value}"
+technique_power_own = "Stärke {value}"
+rival_power = "Stärke des Gegners, der sich ihr stellt, {value}"
+technique_power_technique = "Stärke von {technique} {value}"
+technique_power_family = "Stärke der {family}-Spezialtechniken {value}"
+technique_power_technique_element = "*{technique_element}*-Technikstärke {value}"
+technique_power_combined = "Stärke der Kombitechniken {value}"
+technique_power_tension_from = "Stärke der Techniken, die *{tension_from}* Spannung oder mehr kosten, {value}"
+kick = "Schuss {value}"
+control = "Kontrolle {value}"
+technique_stat = "Technik {value}"
+pressure = "Druck {value}"
+physical = "Physis {value}"
+agility = "Agilität {value}"
+intelligence = "Intelligenz {value}"
+stats = "{of} {value}"
+all_stats = "alle Werte {value}"
+duel_power = "*AT* und *DF* {value}"
+attack_power = "*AT* {value}"
+move_speed = "Laufgeschwindigkeit {value}"
+tension_cost = "Spannungskosten {value}"
+tension_cost_kind = "Spannungskosten von *{kind}* {value}"
+tension_cost_techniques = "Spannungskosten der Spezialtechniken {value}"
+tension_cost_family = "Spannungskosten der {family}-Spezialtechniken {value}"
+recast_time = "Abklingzeit {value}"
+recast_time_kind = "Abklingzeit von *{kind}* {value}"
+tension_gain = "gewonnene Spannung {value}"
+stamina = "Ausdauererholung {value}"
+catch_rate = "Glanzparadenrate {value}"
+match_exp = "Spiel-EXP {value}"
+stamina_cost = "Ausdauerkosten {value}"
+spirit_points = "maximale Geistpunkte {value}"
+passion_points = "Leidenschaftspunkte des Spiels {value}"
+focus_value = "Fokuswert {value}"
+duel_value = "Duellwert {value}"
+wall_df = "Mauer-VT {value}"
+breach_rate = "Durchbruchsrate {value}"
+foul_rate_down = "Foulsenkung {value}"
+drop_rate = "Gegenstandsrate {value}"
+tension = "Spannung seines Teams {value}"
+rival_tension = "Spannung des gegnerischen Teams {value}"
+kizuna = "jeder angekommene Pass steigert die Bindung des Teams um {value} mehr als der Pass eines anderen Spielers"
+faced_shot_power = "Stärke der Schüsse auf ihn {value}"
+faced_shot_power_shot_from_own_box = "seine *Parade*-Stärke {inverse}"
+faced_shot_power_from = "Stärke der Schüsse auf ihn von {dat_who} {value}"
+tactics_effect = "Wirkung der *Spezialtaktiken* seines Teams {value}"
+tactic_recharge = "Aufladezeit von {tactic} {value}"
+
+# ------------------------------------------------------------------------------------------------ Italian
+[say.it]
+passives_join = "{br}"   # between the passives of one spirit: a soft break (one line each while they fit the box)
+join = ", "
+colon = ":"
+space = " "
+or = " o "
+and = " e "
+words_and = " e "
+notes = " {notes}"
+notes_join = " "
+percent = "*{n}%*"
+units = "*{n}*"
+decimal = ","
+elide.di = { articles = { "i " = "dei ", "gli " = "degli ", "la " = "della ", "il " = "del ", "le " = "delle " } }
+order = ["female", "male", "position", "element", "tag", "child", "group", "same_group", "same_team", "same_element", "same_saga", "saga", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "un {who}", a_f = "una {who}", each = "ogni {who}", many = "{who}", one = "{who}" }
+noun = { team = "compagno", team_p = "compagni", team_f = "compagna", ally = "alleato", ally_p = "alleati", ally_f = "alleata", opponents = "avversario", opponents_p = "avversari", opponents_f = "avversaria", any = "giocatore", any_p = "giocatori", any_f = "giocatrice", own = "giocatore| della sua squadra", someone = "qualcuno della sua squadra", own_named = "{name}| della sua squadra", any_named = "{name}| di una delle due squadre" }
+item = { tag = "«{name}»", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "portiere", gk_p = "i portieri", df = "difensore", df_p = "i difensori", mf = "centrocampista", mf_p = "i centrocampisti", fw = "attaccante", fw_p = "gli attaccanti", fire = "Fuoco", wind = "Vento", forest = "Foresta", mountain = "Montagna", void = "Neutro", IE = "Inazuma Eleven", IE2 = "Inazuma Eleven 2", IE3 = "Inazuma Eleven 3", IEGO = "Inazuma Eleven GO", IEGO2 = "Chrono Stone", IEGOGalaxy = "Galaxy", IEAres = "Ares", IEOrion = "Orione", IEVictoryRoad = "Victory Road" }
+is = { position = "{who} {names}", element = "{who} {names}", tag = "{who} {names}", female = "{who}", male = "{who} maschio", child = "{who} non adulto", same_element = "{who} del suo elemento", group = "{who} di~{names}", same_group = "{who} di~{names}", same_team = "{who} della sua squadra", same_saga = "{who} della sua saga", saga = "{who} della saga {names}", family = "{who} con una tecnica speciale {names}", move = "{who} con {names}", with_keshin = "{who} con keshin", with_miximax = "{who} con miximax" }
+kind = { shot = "tiro", dribble = "dribbling", block = "blocco", catch = "parata", punch = "respinta", chain_shot = "tiro concatenato", long_shot = "tiro da lontano" }
+stat = { kick = "calcio", control = "controllo", technique = "tecnica", pressure = "pressione", physical = "forma", agility = "agilità", intelligence = "intelligenza" }
+[say.it.title]   # the pieces and words no phrase names by itself
+when = "Quando"
+on = "Cosa succede"
+until = "Fino a quando"
+levels = "Livelli"
+stats = "Più parametri"
+techniques = "Tutte le tecniche speciali"
+element = "Elemento"
+chain = "Tiro a catena"
+against = "Contro"
+rival_size = "Stazza dell'avversario"
+rival_size_larger = "più grande di lui"
+rival_size_smaller = "più piccolo di lui"
+rival_aura = "Aura attiva dell'avversario"
+rival_technique = "Tecnica speciale dell'avversario"
+team_technique = "Tecnica speciale della sua squadra"
+awakening = "Risveglio attivo"
+technique_kind = "Tipo di tecnica speciale"
+not_technique_kind = "Ogni tipo di tecnica speciale tranne"
+technique_own_element = "Tecnica speciale del suo elemento"
+furor_level1 = "Al livello 1 del furore, prima della fase"
+[say.it.when]
+without_ball = "senza palla"
+second_halves = "nel secondo tempo e nel secondo dei supplementari"
+active_spirit = "con {name} attivo nella sua squadra"
+active_tag = "con uno spirito {name} attivo nella sua squadra"
+per_active_spirit = "per ogni compagno con {name} attivo"
+per_active_tag = "per ogni spirito {name} attivo"
+first_third = "nel primo terzo di ogni tempo"
+last_third = "nell'ultimo terzo di ogni tempo"
+first_half = "nel primo tempo"
+second_half = "nel secondo tempo"
+extra_time = "nei supplementari e ai rigori"
+losing = "se la sua squadra è in svantaggio"
+winning = "se la sua squadra è in vantaggio"
+drawing = "se la sua squadra è in parità"
+not_losing = "se la sua squadra non è in svantaggio"
+not_winning = "se la sua squadra non è in vantaggio"
+winning_by_2 = "se la sua squadra è in vantaggio di 2 o più gol"
+losing_by_2 = "se la sua squadra è in svantaggio di 2 o più gol"
+first_half_first_third = "nel primo terzo del primo tempo"
+first_half_last_third = "nell'ultimo terzo del primo tempo"
+second_half_first_third = "nel primo terzo del secondo tempo"
+second_half_last_third = "nell'ultimo terzo del secondo tempo"
+wings = "sulle fasce"
+centre_lane = "per vie centrali"
+midfield = "a centrocampo"
+far_from_goal = "a 30 m o più dalla porta"
+own_aura = "con la sua aura attiva"
+shot_from_outside_box = "contro i tiri da fuori area"
+with_metres = "con {a_who} entro {metres} m"
+with_min_metres = "con almeno {min} {many_who} entro {metres} m"
+element = "se chi la usa è di tipo {element}"
+partners = "con un compagno di tecnica in campo"
+partners_more = "con {partners} compagni di tecnica in campo"
+partners_metres = "con un compagno di tecnica entro {metres} m"
+partners_metres_more = "con {partners} compagni di tecnica entro {metres} m"
+partners_different = "con un compagno di tecnica di un altro elemento"
+partners_different_more = "con {partners} compagni di tecnica di elementi diversi"
+per_partner = "per ogni compagno di tecnica in campo"
+per_partner_metres = "per ogni compagno di tecnica entro {metres} m"
+first_use = "al primo uso della partita"
+first_use_per_half = "al primo uso di ogni tempo"
+first_win = "fino al primo successo della partita"
+first_win_per_half = "fino al primo successo di ogni tempo"
+second_win = "dopo un successo nella partita, fino al secondo"
+second_win_per_half = "dopo un successo nel tempo, fino al secondo"
+uses = "dopo un uso nella partita"
+uses_more = "dopo {uses} usi nella partita"
+uses_per_half = "dopo un uso nel tempo"
+uses_per_half_more = "dopo {uses} usi nel tempo"
+wins = "dopo un successo nella partita"
+wins_more = "dopo {wins} successi nella partita"
+wins_per_half = "dopo un successo nel tempo"
+wins_per_half_more = "dopo {wins} successi nel tempo"
+losses = "dopo un fallimento nella partita"
+losses_more = "dopo {losses} fallimenti nella partita"
+losses_per_half = "dopo un fallimento nel tempo"
+losses_per_half_more = "dopo {losses} fallimenti nel tempo"
+per_use = "per ogni uso precedente nella partita"
+per_use_per_half = "per ogni uso precedente nel tempo"
+per_win = "per ogni successo precedente nella partita"
+per_win_per_half = "per ogni successo precedente nel tempo"
+per_link = "per ogni anello già presente nel tiro a catena"
+per_goal = "per ogni gol segnato nella partita"
+chain_any = "se prosegue un tiro a catena"
+chain_own = "se prosegue un tiro della sua squadra"
+chain_rival = "in risposta a un tiro avversario"
+chain_element = "dopo un tiro di tipo {chain_element}"
+chain_same_element = "dopo un tiro del proprio elemento"
+against_technique = "contro una tecnica speciale"
+against_no_technique = "contro un giocatore senza tecnica speciale"
+against_long_shot = "contro i tiri lunghi"
+against_element = "contro le tecniche speciali di tipo {against_element}"
+own_half = "nella propria metà campo"
+own_box = "nella propria area"
+outside_own_box = "fuori dalla propria area"
+rival_half = "nella metà campo avversaria"
+rival_box = "nell'area di rigore avversaria"
+outside_rival_box = "fuori dall'area di rigore avversaria"
+outside_rival_box_shot_power = "quando tira da fuori area"
+with_ball = "con la palla"
+set_piece = "sui calci piazzati della sua squadra"
+furor = "durante la *Fase di furore* della squadra"
+on_pitch = "finché è in campo"
+entered_second_half = "se entra nel secondo tempo"
+own_miximax = "durante il suo *Miximax*"
+own_keshin = "con il suo keshin attivo"
+no_own_keshin = "senza il suo keshin attivo"
+teammate_keshin = "con il keshin di un compagno attivo"
+no_teammate_keshin = "senza keshin di compagni attivi"
+only_forward = "senza un altro attaccante"
+not_only_forward = "con un altro attaccante in campo"
+shot_from_own_box = "contro i tiri da dentro la sua area"
+with = "con {a_who} in campo"
+with_min = "con almeno {min} {many_who} in campo"
+with_character = "con {who} in campo"
+with_character_any = "con {who} in campo (qualsiasi squadra)"
+without = "senza un altro {one_who} in campo"
+without_metres = "senza alcun {one_who} entro {metres} m"
+holder_anyone = "finché la sua squadra ha il pallone"
+holder = "quando {a_who} ha palla"
+rival = "in una Battaglia di focus contro {a_who}"
+per = "per ogni {one_who} in campo"
+per_metres = "per ogni {one_who} entro {metres} m"
+per_different = "per ogni elemento diverso tra {many_who} in campo"
+per_match = "una volta a partita"
+per_match_more = "fino a {per_match} volte a partita"
+per_save = "per ogni parata che fa"
+per_miximax = "per ogni giocatore della sua squadra con un Miximax attivo in campo"
+[say.it.on]
+shot_stopped = ["quando para o blocca un tiro", "quando {a_who} para o blocca un tiro"]
+duel_lost = ["quando perde un duello", "quando {a_who} perde un duello"]
+spirit_out = ["quando appare lo spirito"]
+duel_won = ["quando vince un duello", "quando {a_who} vince un duello"]
+dribble_won = ["quando dribbla un giocatore", "quando {a_who} dribbla un giocatore"]
+block_won = ["quando vince un blocco", "quando {a_who} vince un blocco"]
+technique_won = ["quando vince con una tecnica speciale", "quando {a_who} vince con una tecnica speciale"]
+technique_won_kind = ["quando vince con una tecnica speciale di *{kind}*", "quando {a_who} vince con una tecnica speciale di *{kind}*"]
+technique_won_technique = ["quando vince con {technique}", "quando {a_who} vince con {technique}"]
+goal = ["quando segna", "quando {a_who} segna", "quando la sua squadra segna"]
+shot = ["quando tira in porta", "quando {a_who} tira in porta"]
+shot_kind = ["quando fa un *{kind}*", "quando {a_who} fa un *{kind}*"]
+shot_blocked = ["quando blocca un tiro", "quando {a_who} blocca un tiro"]
+save = ["quando fa una parata", "quando {a_who} fa una parata"]
+pass = ["quando completa un passaggio", "quando {a_who} completa un passaggio"]
+steal = ["quando recupera palla", "quando {a_who} recupera palla"]
+bond_gain = ["quando completa un passaggio", "quando {a_who} completa un passaggio"]
+sprint = ["quando scatta", "quando {a_who} scatta"]
+foul = ["quando commette fallo", "quando {a_who} commette fallo"]
+foul_suffered = ["quando subisce fallo", "quando {a_who} subisce fallo"]
+half_start = ["all'inizio di ogni tempo"]
+second_half_start = ["all'inizio del secondo tempo"]
+interval = ["ogni {seconds} s"]
+interval_minutes = ["ogni {minutes} min in campo"]
+[say.it.note]
+block_won = "finché non vince un blocco"
+max = "(max {max})"
+per_save = "(fino a {total})"
+per_miximax = "(max {count})"
+max_times = "(max {max})"
+stack = "(cumulabile fino a {stack} volte)"
+stack_per_half = "(cumulabile fino a {stack} volte per tempo)"
+no_limit = "(cumulabile senza limite)"
+once_per_half = "(fino alla fine del tempo)"
+once_per_half_units = "(una volta per tempo)"
+seconds = "per {seconds} s"
+levels = "per livello"
+level = "+1 livello (max {levels})"
+level_until = "+1 livello (max {levels}) {until}"
+rival_goal = "finché non segnano gli avversari"
+ball_lost = "finché non lascia il pallone"
+duel_lost = "finché non perde un duello"
+chance = "({chance}% di probabilità)"
+alone = "(non cumulabile)"
+[say.it.target]
+teammates = "{effect} per i suoi compagni"
+team_own_half = "{effect} per ogni giocatore della sua squadra nella propria metà campo"
+team_rival_half = "{effect} per ogni giocatore della sua squadra nella metà campo avversaria"
+team = "{effect} per tutta la squadra"
+opponents = "{effect} per tutta la squadra avversaria"
+opponents_near = "{effect} per gli avversari entro {near} m"
+team_near = "{effect} per i compagni entro {near} m"
+rival = "{effect} per l'altro giocatore"
+rival_kizuna = "{effect} per chi lo riceve"
+who = "{effect} per {each_who}"
+same = "{effect} per ciascuno di loro"
+same_per_different = "{effect} per tutti loro"
+[say.it.do]
+rival_tension_max = "tensione massima dell'avversario {value}"
+keeper_shot_power = "potenza dei suoi tiri contro il portiere {value}"
+ball_walls = "la palla rimbalza sulle linee del campo"
+spirit_gain = "punti spirito {value}"
+spirit_cost = "costo in punti spirito {value}"
+spirit_time = "durata dello spirito {value} s (se non ha punti)"
+shot_power = "potenza di *tiro* {value}"
+dribble_power = "potenza di *dribbling* {value}"
+block_power = "potenza di *blocco* {value}"
+catch_power = "potenza di *parata* {value}"
+punch_power = "potenza di *respinta* {value}"
+save_power = "potenza di *parata* e *respinta* {value}"
+chain_shot_power = "potenza di *tiro concatenato* {value}"
+long_shot_power = "potenza di *tiro da lontano* {value}"
+shot_block_power = "potenza di *blocco tiro* {value}"
+catch_and_block_power = "potenza di *parata* e *blocco* {value}"
+block_and_dribble_power = "potenza di *blocco* e *dribbling* {value}"
+technique_power = "potenza delle tecniche speciali {value}"
+technique_power_own = "potenza {value}"
+rival_power = "potenza dell'avversario che la affronta {value}"
+technique_power_technique = "potenza di {technique} {value}"
+technique_power_family = "potenza delle tecniche speciali {family} {value}"
+technique_power_technique_element = "potenza delle tecniche speciali *{technique_element}* {value}"
+technique_power_combined = "potenza delle tecniche combinate {value}"
+technique_power_tension_from = "potenza delle tecniche speciali che costano *{tension_from}* di tensione o più {value}"
+kick = "calcio {value}"
+control = "controllo {value}"
+technique_stat = "tecnica {value}"
+pressure = "pressione {value}"
+physical = "forma {value}"
+agility = "agilità {value}"
+intelligence = "intelligenza {value}"
+stats = "{of} {value}"
+all_stats = "tutti i parametri {value}"
+duel_power = "*AT* e *DF* {value}"
+attack_power = "*AT* {value}"
+move_speed = "velocità di movimento {value}"
+tension_cost = "costo tensione {value}"
+tension_cost_kind = "costo tensione di *{kind}* {value}"
+tension_cost_techniques = "costo tensione delle tecniche speciali {value}"
+tension_cost_family = "costo tensione delle tecniche speciali {family} {value}"
+recast_time = "tempo di ricarica {value}"
+recast_time_kind = "tempo di ricarica di *{kind}* {value}"
+tension_gain = "tensione guadagnata {value}"
+stamina = "recupero di resistenza {value}"
+catch_rate = "Probabilità di Parata portentosa {value}"
+match_exp = "ESP della partita {value}"
+stamina_cost = "costo di resistenza {value}"
+spirit_points = "punti spirito massimi {value}"
+passion_points = "punti passione della partita {value}"
+focus_value = "valore Scontro mirato {value}"
+duel_value = "valore di duello {value}"
+wall_df = "DIF muro {value}"
+breach_rate = "probabilità di sfondamento {value}"
+foul_rate_down = "riduzione dei falli {value}"
+drop_rate = "probabilità di oggetti {value}"
+tension = "tensione della sua squadra {value}"
+rival_tension = "tensione della squadra avversaria {value}"
+kizuna = "ogni passaggio completato aumenta il legame della squadra di {value} in più rispetto a quello di un altro giocatore"
+faced_shot_power = "potenza dei tiri che riceve {value}"
+faced_shot_power_shot_from_own_box = "la sua potenza di *parata* {inverse}"
+faced_shot_power_from = "potenza dei tiri che riceve da {a_who} {value}"
+tactics_effect = "effetti delle *tattiche speciali* della sua squadra {value}"
+tactic_recharge = "tempo di ricarica di {tactic} {value}"
+
+# ------------------------------------------------------------------------------------------------ Portuguese
+[say.pt]
+passives_join = "{br}"   # between the passives of one spirit: a soft break (one line each while they fit the box)
+join = ", "
+colon = ":"
+space = " "
+or = " ou "
+and = " e "
+words_and = " e "
+notes = " {notes}"
+notes_join = " "
+percent = "*{n}%*"
+units = "*{n}*"
+decimal = ","
+elide.de = { articles = { "o " = "do ", "a " = "da ", "os " = "dos ", "as " = "das " } }
+order = ["female", "male", "position", "element", "tag", "child", "group", "same_group", "same_team", "same_element", "same_saga", "saga", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "um {who}", a_f = "uma {who}", each = "cada {who}", many = "{who}", one = "{who}" }
+noun = { team = "colega", team_p = "colegas", team_f = "colega feminina", ally = "aliado", ally_p = "aliados", ally_f = "aliada", opponents = "adversário", opponents_p = "adversários", opponents_f = "adversária", any = "jogador", any_p = "jogadores", any_f = "jogadora", own = "jogador| do seu time", someone = "alguém do seu time", own_named = "{name}| do seu time", any_named = "{name}| de qualquer time" }
+item = { tag = "«{name}»", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "goleiro", gk_p = "os goleiros", df = "defesa", df_p = "os defesas", mf = "meio-campista", mf_p = "os meio-campistas", fw = "atacante", fw_p = "os atacantes", fire = "Fogo", wind = "Vento", forest = "Floresta", mountain = "Montanha", void = "Neutro", IE = "Inazuma Eleven", IE2 = "Inazuma Eleven 2", IE3 = "Inazuma Eleven 3", IEGO = "Inazuma Eleven GO", IEGO2 = "Chrono Stone", IEGOGalaxy = "Galaxy", IEAres = "Ares", IEOrion = "Órion", IEVictoryRoad = "Victory Road" }
+is = { position = "{who} {names}", element = "{who} de {names}", tag = "{who} {names}", female = "{who}", male = "{who} masculino", child = "{who} não adulto", same_element = "{who} do seu elemento", group = "{who} de~{names}", same_group = "{who} de~{names}", same_team = "{who} do seu próprio time", same_saga = "{who} da sua saga", saga = "{who} da saga {names}", family = "{who} com uma técnica especial {names}", move = "{who} com {names}", with_keshin = "{who} com keshin", with_miximax = "{who} com miximax" }
+kind = { shot = "chute", dribble = "drible", block = "bloqueio", catch = "defesa", punch = "soco", chain_shot = "chute encadeado", long_shot = "chute de longe" }
+stat = { kick = "chute", control = "controle", technique = "técnica", pressure = "pressão", physical = "físico", agility = "agilidade", intelligence = "inteligência" }
+[say.pt.title]   # the pieces and words no phrase names by itself
+when = "Quando"
+on = "O que acontece"
+until = "Até quando"
+levels = "Níveis"
+stats = "Vários parâmetros"
+techniques = "Todas as técnicas especiais"
+element = "Elemento"
+chain = "Cadeia de chutes"
+against = "Contra"
+rival_size = "Tamanho do adversário"
+rival_size_larger = "maior que ele"
+rival_size_smaller = "menor que ele"
+rival_aura = "Aura ativa do adversário"
+rival_technique = "Técnica especial do adversário"
+team_technique = "Técnica especial do seu time"
+awakening = "Despertar ativo"
+technique_kind = "Tipo de técnica especial"
+not_technique_kind = "Qualquer tipo de técnica especial menos"
+technique_own_element = "Técnica especial do seu elemento"
+furor_level1 = "No nível 1 do furor, antes da fase"
+[say.pt.when]
+without_ball = "sem a bola"
+second_halves = "no segundo tempo e no segundo da prorrogação"
+active_spirit = "com {name} ativo no seu time"
+active_tag = "com um espírito {name} ativo no seu time"
+per_active_spirit = "por cada colega com {name} ativo"
+per_active_tag = "por espírito {name} ativo"
+first_third = "no primeiro terço de cada tempo"
+last_third = "no último terço de cada tempo"
+first_half = "no primeiro tempo"
+second_half = "no segundo tempo"
+extra_time = "na prorrogação e nos pênaltis"
+losing = "se o seu time estiver perdendo"
+winning = "se o seu time estiver ganhando"
+drawing = "se o seu time estiver empatado"
+not_losing = "se o seu time não estiver perdendo"
+not_winning = "se o seu time não estiver ganhando"
+winning_by_2 = "se o seu time estiver ganhando por 2 ou mais"
+losing_by_2 = "se o seu time estiver perdendo por 2 ou mais"
+first_half_first_third = "no primeiro terço do primeiro tempo"
+first_half_last_third = "no último terço do primeiro tempo"
+second_half_first_third = "no primeiro terço do segundo tempo"
+second_half_last_third = "no último terço do segundo tempo"
+wings = "pelas pontas"
+centre_lane = "pelo corredor central"
+midfield = "no meio-campo"
+far_from_goal = "a 30 m ou mais do gol"
+own_aura = "com a sua aura ativa"
+shot_from_outside_box = "contra chutes de fora da área"
+with_metres = "com {a_who} a menos de {metres} m"
+with_min_metres = "com {min} ou mais {many_who} a menos de {metres} m"
+element = "se quem a usa for do tipo {element}"
+partners = "com um parceiro de técnica em campo"
+partners_more = "com {partners} parceiros de técnica em campo"
+partners_metres = "com um parceiro de técnica a menos de {metres} m"
+partners_metres_more = "com {partners} parceiros de técnica a menos de {metres} m"
+partners_different = "com um parceiro de técnica de outro elemento"
+partners_different_more = "com {partners} parceiros de técnica de elementos diferentes"
+per_partner = "por cada parceiro de técnica em campo"
+per_partner_metres = "por cada parceiro de técnica a menos de {metres} m"
+first_use = "no primeiro uso da partida"
+first_use_per_half = "no primeiro uso de cada tempo"
+first_win = "até o primeiro sucesso da partida"
+first_win_per_half = "até o primeiro sucesso de cada tempo"
+second_win = "após um sucesso na partida, até o segundo"
+second_win_per_half = "após um sucesso no tempo, até o segundo"
+uses = "após um uso na partida"
+uses_more = "após {uses} usos na partida"
+uses_per_half = "após um uso no tempo"
+uses_per_half_more = "após {uses} usos no tempo"
+wins = "após um sucesso na partida"
+wins_more = "após {wins} sucessos na partida"
+wins_per_half = "após um sucesso no tempo"
+wins_per_half_more = "após {wins} sucessos no tempo"
+losses = "após uma falha na partida"
+losses_more = "após {losses} falhas na partida"
+losses_per_half = "após uma falha no tempo"
+losses_per_half_more = "após {losses} falhas no tempo"
+per_use = "por cada uso anterior na partida"
+per_use_per_half = "por cada uso anterior no tempo"
+per_win = "por cada sucesso anterior na partida"
+per_win_per_half = "por cada sucesso anterior no tempo"
+per_link = "por cada elo já presente na cadeia de chutes"
+per_goal = "por cada gol que marcou na partida"
+chain_any = "se continuar uma cadeia de chutes"
+chain_own = "se continuar um chute do seu time"
+chain_rival = "ao responder a um chute adversário"
+chain_element = "após um chute do tipo {chain_element}"
+chain_same_element = "após um chute do próprio elemento"
+against_technique = "contra uma técnica especial"
+against_no_technique = "contra um jogador sem técnica especial"
+against_long_shot = "contra chutes de longe"
+against_element = "contra técnicas especiais do tipo {against_element}"
+own_half = "no seu meio-campo"
+own_box = "na sua área"
+outside_own_box = "fora da sua área"
+rival_half = "no meio-campo adversário"
+rival_box = "dentro da grande área adversária"
+outside_rival_box = "fora da grande área adversária"
+outside_rival_box_shot_power = "ao chutar de fora da área"
+with_ball = "com a bola"
+set_piece = "nas bolas paradas do seu time"
+furor = "durante a *Fase de furor* do time"
+on_pitch = "enquanto está em campo"
+entered_second_half = "se entrar no segundo tempo"
+own_miximax = "com o seu *Miximax* ativo"
+own_keshin = "com o seu keshin ativo"
+no_own_keshin = "sem o seu keshin ativo"
+teammate_keshin = "com o keshin de um colega ativo"
+no_teammate_keshin = "sem o keshin de nenhum colega ativo"
+only_forward = "sem outro atacante"
+not_only_forward = "com outro atacante em campo"
+shot_from_own_box = "contra chutes de dentro da sua área"
+with = "com {a_who} em campo"
+with_min = "com {min} ou mais {many_who} em campo"
+with_character = "com {who} em campo"
+with_character_any = "com {who} em campo (qualquer time)"
+without = "sem outro {one_who} em campo"
+without_metres = "sem nenhum {one_who} a menos de {metres} m"
+holder_anyone = "enquanto o seu time tem a bola"
+holder = "quando {a_who} tem a bola"
+rival = "em uma Batalha de foco contra {a_who}"
+per = "por cada {one_who} em campo"
+per_metres = "por cada {one_who} a menos de {metres} m"
+per_different = "por cada elemento diferente entre {many_who} em campo"
+per_match = "uma vez por jogo"
+per_match_more = "até {per_match} vezes por jogo"
+per_save = "por cada defesa que faz"
+per_miximax = "por cada jogador do seu time com um Miximax ativo em campo"
+[say.pt.on]
+shot_stopped = ["ao defender ou bloquear um chute", "quando {a_who} defende ou bloqueia um chute"]
+duel_lost = ["ao perder um duelo", "quando {a_who} perde um duelo"]
+spirit_out = ["quando o espírito aparece"]
+duel_won = ["ao ganhar um duelo", "quando {a_who} ganha um duelo"]
+dribble_won = ["ao driblar um jogador", "quando {a_who} dribla um jogador"]
+block_won = ["ao ganhar um bloqueio", "quando {a_who} ganha um bloqueio"]
+technique_won = ["ao ganhar com uma técnica especial", "quando {a_who} ganha com uma técnica especial"]
+technique_won_kind = ["ao ganhar com uma técnica especial de *{kind}*", "quando {a_who} ganha com uma técnica especial de *{kind}*"]
+technique_won_technique = ["ao ganhar com {technique}", "quando {a_who} ganha com {technique}"]
+goal = ["ao marcar", "quando {a_who} marca", "quando o seu time marca"]
+shot = ["ao chutar ao gol", "quando {a_who} chuta ao gol"]
+shot_kind = ["ao fazer um *{kind}*", "quando {a_who} faz um *{kind}*"]
+shot_blocked = ["ao bloquear um chute", "quando {a_who} bloqueia um chute"]
+save = ["ao fazer uma defesa", "quando {a_who} faz uma defesa"]
+pass = ["ao completar um passe", "quando {a_who} completa um passe"]
+steal = ["ao recuperar a bola", "quando {a_who} recupera a bola"]
+bond_gain = ["ao completar um passe", "quando {a_who} completa um passe"]
+sprint = ["ao fazer um sprint", "quando {a_who} faz um sprint"]
+foul = ["ao cometer falta", "quando {a_who} comete falta"]
+foul_suffered = ["ao sofrer falta", "quando {a_who} sofre falta"]
+half_start = ["no início de cada tempo"]
+second_half_start = ["no início do segundo tempo"]
+interval = ["a cada {seconds} s"]
+interval_minutes = ["a cada {minutes} min em campo"]
+[say.pt.note]
+block_won = "até ganhar um bloqueio"
+max = "(máx. {max})"
+per_save = "(até {total})"
+per_miximax = "(máx. {count})"
+max_times = "(máx. {max})"
+stack = "(acumulável até {stack} vezes)"
+stack_per_half = "(até {stack} vezes por tempo)"
+no_limit = "(acumulável sem limite)"
+once_per_half = "(até o fim do tempo)"
+once_per_half_units = "(uma vez por tempo)"
+seconds = "durante {seconds} s"
+levels = "por nível"
+level = "+1 nível (máx. {levels})"
+level_until = "+1 nível (máx. {levels}) {until}"
+rival_goal = "até o adversário marcar"
+ball_lost = "até largar a bola"
+duel_lost = "até perder um duelo"
+chance = "({chance}% de probabilidade)"
+alone = "(não acumula)"
+[say.pt.target]
+teammates = "{effect} para os seus colegas"
+team_own_half = "{effect} para cada jogador do seu time no próprio campo"
+team_rival_half = "{effect} para cada jogador do seu time no campo adversário"
+team = "{effect} para todo o time"
+opponents = "{effect} para todo o time adversário"
+opponents_near = "{effect} para os adversários a menos de {near} m"
+team_near = "{effect} para os colegas a menos de {near} m"
+rival = "{effect} para o outro jogador"
+rival_kizuna = "{effect} para quem o recebe"
+who = "{effect} para {each_who}"
+same = "{effect} para cada um deles"
+same_per_different = "{effect} para todos eles"
+[say.pt.do]
+rival_tension_max = "tensão máxima do adversário {value}"
+keeper_shot_power = "poder dos seus chutes contra o goleiro {value}"
+ball_walls = "a bola rebate nas linhas do campo"
+spirit_gain = "pontos de espírito {value}"
+spirit_cost = "custo em pontos de espírito {value}"
+spirit_time = "duração do espírito {value} s (se não usa pontos)"
+shot_power = "poder de *chute* {value}"
+dribble_power = "poder de *drible* {value}"
+block_power = "poder de *bloqueio* {value}"
+catch_power = "poder de *defesa* {value}"
+punch_power = "poder de *soco* {value}"
+save_power = "poder de *defesa* e *soco* {value}"
+chain_shot_power = "poder de *chute encadeado* {value}"
+long_shot_power = "poder de *chute de longe* {value}"
+shot_block_power = "poder de *bloqueio de chute* {value}"
+catch_and_block_power = "poder de *defesa* e *bloqueio* {value}"
+block_and_dribble_power = "poder de *bloqueio* e *drible* {value}"
+technique_power = "poder das técnicas especiais {value}"
+technique_power_own = "poder {value}"
+rival_power = "poder do adversário que a enfrenta {value}"
+technique_power_technique = "poder de {technique} {value}"
+technique_power_family = "poder das técnicas especiais {family} {value}"
+technique_power_technique_element = "poder das técnicas especiais de *{technique_element}* {value}"
+technique_power_combined = "poder das técnicas combinadas {value}"
+technique_power_tension_from = "poder das técnicas especiais que custam *{tension_from}* de tensão ou mais {value}"
+kick = "chute {value}"
+control = "controle {value}"
+technique_stat = "técnica {value}"
+pressure = "pressão {value}"
+physical = "físico {value}"
+agility = "agilidade {value}"
+intelligence = "inteligência {value}"
+stats = "{of} {value}"
+all_stats = "todos os parâmetros {value}"
+duel_power = "*AT* e *DF* {value}"
+attack_power = "*AT* {value}"
+move_speed = "velocidade de movimento {value}"
+tension_cost = "custo de tensão {value}"
+tension_cost_kind = "custo de tensão de *{kind}* {value}"
+tension_cost_techniques = "custo de tensão das técnicas especiais {value}"
+tension_cost_family = "custo de tensão das técnicas especiais {family} {value}"
+recast_time = "tempo de recarga {value}"
+recast_time_kind = "tempo de recarga de *{kind}* {value}"
+tension_gain = "tensão ganha {value}"
+stamina = "recuperação de fôlego {value}"
+catch_rate = "Taxa de Grande Defesa {value}"
+match_exp = "EXP da partida {value}"
+stamina_cost = "custo de fôlego {value}"
+spirit_points = "pontos de espírito máximos {value}"
+passion_points = "pontos de paixão da partida {value}"
+focus_value = "valor de Choque {value}"
+duel_value = "valor de duelo {value}"
+wall_df = "DF de muralha {value}"
+breach_rate = "taxa de ruptura {value}"
+foul_rate_down = "redução de faltas {value}"
+drop_rate = "taxa de itens {value}"
+tension = "tensão do seu time {value}"
+rival_tension = "tensão do time adversário {value}"
+kizuna = "cada passe completado aumenta o vínculo do time em {value} a mais do que o passe de outro jogador"
+faced_shot_power = "poder dos chutes que recebe {value}"
+faced_shot_power_shot_from_own_box = "o seu poder de *defesa* {inverse}"
+faced_shot_power_from = "poder dos chutes que recebe de {a_who} {value}"
+tactics_effect = "efeitos das *Táticas Especiais* do seu time {value}"
+tactic_recharge = "tempo de recarga de {tactic} {value}"
+
+# ------------------------------------------------------------------------------------------------ Japanese
+[say.ja]
+passives_join = "{br}"   # between the passives of one spirit: a soft break (one line each while they fit the box)
+join = "、"
+colon = "："
+space = ""
+or = "か"
+and = "と"
+words_and = "・"
+notes = "（{notes}）"
+notes_join = "、"
+percent = "*{n}％*"
+units = "*{n}*"
+decimal = "."
+order = ["position", "female", "male", "group", "same_group", "same_element", "same_team", "same_saga", "saga", "element", "tag", "child", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "{who}", each = "{who}", many = "{who}", one = "{who}" }
+noun = { team = "味方", ally = "味方", opponents = "相手", any = "選手", own = "自チームの選手", someone = "自チームの選手", own_named = "自チームの{name}", any_named = "両チームの{name}" }
+item = { tag = "「{name}」", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "GK", df = "DF", mf = "MF", fw = "FW", fire = "火", wind = "風", forest = "林", mountain = "山", void = "無", IE = "イナズマイレブン", IE2 = "イナズマイレブン2", IE3 = "イナズマイレブン3", IEGO = "イナズマイレブンGO", IEGO2 = "クロノ・ストーン", IEGOGalaxy = "ギャラクシー", IEAres = "アレスの天秤", IEOrion = "オリオンの刻印", IEVictoryRoad = "英雄たちのヴィクトリーロード" }
+is = { position = "{names}の{who}", element = "{names}属性の{who}", tag = "{names}の{who}", female = "女性の{who}", male = "男性の{who}", child = "大人でない{who}", same_element = "同じ属性の{who}", group = "{names}の{who}", same_group = "{names}の{who}", same_team = "同じチームの{who}", same_saga = "同じシリーズの{who}", saga = "{names}シリーズの{who}", family = "{names}系の技を持つ{who}", move = "{names}を持つ{who}", with_keshin = "化身を持つ{who}", with_miximax = "ミキシマックスを持つ{who}" }
+kind = { shot = "シュート", dribble = "ドリブル", block = "ブロック", catch = "キャッチ", punch = "パンチング", chain_shot = "シュートチェイン", long_shot = "ロングシュート" }
+stat = { kick = "キック", control = "コントロール", technique = "テクニック", pressure = "プレッシャー", physical = "フィジカル", agility = "アジリティ", intelligence = "インテリジェンス" }
+[say.ja.title]   # the pieces and words no phrase names by itself
+when = "いつ"
+on = "何が起きるか"
+until = "いつまで"
+levels = "レベル"
+stats = "複数の能力"
+techniques = "すべての必殺技"
+element = "属性"
+chain = "シュートチェイン"
+against = "相手の行動"
+rival_size = "相手の体格"
+rival_size_larger = "自分より大きい"
+rival_size_smaller = "自分より小さい"
+rival_aura = "相手の発動中のオーラ"
+rival_technique = "相手が持つ必殺技"
+team_technique = "チームが持つ必殺技"
+awakening = "発動中の覚醒"
+technique_kind = "必殺技の種類"
+not_technique_kind = "次を除く必殺技の種類"
+technique_own_element = "自分と同じ属性の必殺技"
+furor_level1 = "ヒーロータイム前のレベル1"
+[say.ja.when]
+without_ball = "ボール非保持中"
+second_halves = "後半と延長後半"
+active_spirit = "味方の{name}発動中"
+active_tag = "味方の{name}の化身発動中"
+per_active_spirit = "{name}発動中の味方1人につき"
+per_active_tag = "{name}毎"   # short: the box of the skills has 2 lines in Japanese
+first_third = "各ハーフの最初の3分の1"
+last_third = "各ハーフの最後の3分の1"
+first_half = "前半"
+second_half = "後半"
+extra_time = "延長戦とPK戦"
+losing = "ビハインド中"
+winning = "リード中"
+drawing = "同点時"
+not_losing = "負けていない間"
+not_winning = "勝っていない間"
+winning_by_2 = "2点差以上でリード中"
+losing_by_2 = "2点差以上でビハインド中"
+first_half_first_third = "前半の最初の3分の1"
+first_half_last_third = "前半の最後の3分の1"
+second_half_first_third = "後半の最初の3分の1"
+second_half_last_third = "後半の最後の3分の1"
+wings = "サイドにいる間"
+centre_lane = "中央のレーンにいる間"
+midfield = "中盤にいる間"
+far_from_goal = "ゴールから30m以上離れている間"
+own_aura = "自身のオーラ発動中"
+shot_from_outside_box = "ペナルティエリア外からのシュートに対して"
+with_metres = "{metres}m以内に{who}がいる間"
+with_min_metres = "{metres}m以内に{who}が{min}人以上いる間"
+element = "使用者が{element}属性のとき"
+partners = "技の仲間がピッチにいる間"
+partners_more = "技の仲間が{partners}人ピッチにいる間"
+partners_metres = "{metres}m以内に技の仲間がいる間"
+partners_metres_more = "{metres}m以内に技の仲間が{partners}人いる間"
+partners_different = "違う属性の技の仲間がいる間"
+partners_different_more = "属性がすべて違う技の仲間が{partners}人いる間"
+per_partner = "ピッチ上の技の仲間1人につき"
+per_partner_metres = "{metres}m以内の技の仲間1人につき"
+first_use = "試合で最初の使用時"
+first_use_per_half = "各ハーフ最初の使用時"
+first_win = "試合で最初に成功するまで"
+first_win_per_half = "各ハーフで最初に成功するまで"
+second_win = "試合で1回成功した後、2回目まで"
+second_win_per_half = "このハーフで1回成功した後、2回目まで"
+uses = "この試合で使った後"
+uses_more = "この試合で{uses}回使った後"
+uses_per_half = "このハーフで使った後"
+uses_per_half_more = "このハーフで{uses}回使った後"
+wins = "この試合で成功した後"
+wins_more = "この試合で{wins}回成功した後"
+wins_per_half = "このハーフで成功した後"
+wins_per_half_more = "このハーフで{wins}回成功した後"
+losses = "この試合で失敗した後"
+losses_more = "この試合で{losses}回失敗した後"
+losses_per_half = "このハーフで失敗した後"
+losses_per_half_more = "このハーフで{losses}回失敗した後"
+per_use = "この試合で使った1回につき"
+per_use_per_half = "このハーフで使った1回につき"
+per_win = "この試合で成功した1回につき"
+per_win_per_half = "このハーフで成功した1回につき"
+per_link = "シュートチェインのつながり1つにつき"
+per_goal = "この試合で決めたゴール1点につき"
+chain_any = "シュートチェインをつなぐとき"
+chain_own = "自チームのシュートにつなぐとき"
+chain_rival = "相手のシュートに返すとき"
+chain_element = "{chain_element}属性のシュートの後"
+chain_same_element = "同じ属性のシュートの後"
+against_technique = "必殺技に対して"
+against_no_technique = "必殺技を使わない相手に対して"
+against_long_shot = "ロングシュートに対して"
+against_element = "{against_element}属性の技に対して"
+own_half = "自陣にいる間"
+own_box = "自陣ペナルティエリア内"
+outside_own_box = "自陣ペナルティエリア外"
+rival_half = "敵陣にいる間"
+rival_box = "相手のペナルティエリア内"
+outside_rival_box = "相手のペナルティエリア外"
+outside_rival_box_shot_power = "ペナルティエリア外からのシュート時"
+with_ball = "ボール保持中"
+set_piece = "自チームのセットプレー"
+furor = "チームの*ヒーロータイム*中"
+on_pitch = "出場中"
+entered_second_half = "後半から出場すると"
+own_miximax = "自身の*ミキシマックス*中"
+own_keshin = "自身の化身発動中"
+no_own_keshin = "自身の化身が出ていない間"
+teammate_keshin = "味方の化身発動中"
+no_teammate_keshin = "味方の化身が出ていない間"
+only_forward = "他のFWがいない間"
+not_only_forward = "他のFWがピッチにいる間"
+shot_from_own_box = "自陣ペナルティエリア内からのシュートに対し"
+with = "{who}がピッチにいる間"
+with_min = "{who}が{min}人以上ピッチにいる間"
+with_character = "{who}がピッチにいる間"
+with_character_any = "{who}がピッチにいる間（敵味方問わず）"
+without = "他に{who}がピッチにいない間"
+without_metres = "{metres}m以内に{who}がいない間"
+holder_anyone = "自チームがボールを持っている間"
+holder = "{who}がボール保持中"
+rival = "{who}とのフォーカスバトル中"
+per = "ピッチ上の{who}1人につき"
+per_metres = "{metres}m以内の{who}1人につき"
+per_different = "ピッチ上の{who}の属性の種類1つにつき"
+per_match = "1試合に1回"
+per_match_more = "1試合に{per_match}回まで"
+per_save = "自身のセーブ1回につき"
+per_miximax = "ピッチ上でミキシマックス中の自チームの選手1人につき"
+[say.ja.on]
+shot_stopped = ["シュートを止めた時", "{who}がシュートを止めた時"]
+duel_lost = ["デュエル敗北時", "{who}のデュエル敗北時"]
+spirit_out = ["化身の発動時"]
+duel_won = ["デュエル勝利時", "{who}のデュエル勝利時"]
+dribble_won = ["ドリブル突破時", "{who}のドリブル突破時"]
+block_won = ["ブロック成功時", "{who}のブロック成功時"]
+technique_won = ["必殺技の成功時", "{who}の必殺技の成功時"]
+technique_won_kind = ["*{kind}*技の成功時", "{who}の*{kind}*技の成功時"]
+technique_won_technique = ["{technique}の成功時", "{who}の{technique}の成功時"]
+goal = ["ゴール時", "{who}のゴール時", "自チームのゴール時"]
+shot = ["シュート時", "{who}のシュート時"]
+shot_kind = ["*{kind}*時", "{who}の*{kind}*時"]
+shot_blocked = ["シュートブロック時", "{who}のシュートブロック時"]
+save = ["セーブ時", "{who}のセーブ時"]
+pass = ["パス成功時", "{who}のパス成功時"]
+steal = ["ボール奪取時", "{who}のボール奪取時"]
+bond_gain = ["パス成功時", "{who}のパス成功時"]
+sprint = ["ダッシュ時", "{who}のダッシュ時"]
+foul = ["ファウル時", "{who}のファウル時"]
+foul_suffered = ["ファウルを受けた時", "{who}がファウルを受けた時"]
+half_start = ["各ハーフ開始時"]
+second_half_start = ["後半開始時"]
+interval = ["{seconds}秒ごと"]
+interval_minutes = ["出場{minutes}分ごと"]
+[say.ja.note]
+block_won = "ブロックに成功するまで"
+max = ""   # not said: the box of the skills has 2 lines in Japanese
+per_save = "最大{total}"
+per_miximax = "最大{count}人"
+max_times = "（最大{max}回）"
+stack = "最大{stack}回累積"
+stack_per_half = "ハーフ毎{stack}回まで"
+no_limit = "上限なしで累積"
+once_per_half = "ハーフ終了まで"
+once_per_half_units = "ハーフごとに1回"
+seconds = "{seconds}秒間"
+levels = "1レベルごと"
+level = "レベル+1（最大{levels}）"
+level_until = "レベル+1（最大{levels}、{until}）"
+rival_goal = "相手が得点するまで"
+ball_lost = "ボールを離すまで"
+duel_lost = "デュエルに負けるまで"
+chance = "確率{chance}％"
+alone = "重複しない"
+[say.ja.target]
+teammates = "味方の{effect}"
+team_own_half = "自陣にいる自チームの選手の{effect}"
+team_rival_half = "敵陣にいる自チームの選手の{effect}"
+team = "チーム全員の{effect}"
+opponents = "相手全員の{effect}"
+opponents_near = "{near}m以内の相手の{effect}"
+team_near = "{near}m以内の味方の{effect}"
+rival = "相手選手の{effect}"
+rival_kizuna = "パスを受けた選手の{effect}"
+who = "{who}全員の{effect}"
+who_position = "{names}の{effect}"   # the team's players of some positions: just the positions (the box has 2 lines)
+same = "その全員の{effect}"
+[say.ja.do]
+rival_tension_max = "相手チームの最大テンション{value}"
+keeper_shot_power = "キーパーに対する自分のシュートの威力{value}"
+ball_walls = "ボールがピッチのラインで跳ね返る"
+spirit_gain = "スピリットポイント{value}"
+spirit_cost = "スピリットポイント消費{value}"
+spirit_time = "化身の時間{value}秒（ポイントがない場合）"
+shot_power = "*シュート*威力{value}"
+dribble_power = "*ドリブル*威力{value}"
+block_power = "*ブロック*威力{value}"
+catch_power = "*キャッチ*威力{value}"
+punch_power = "*パンチング*威力{value}"
+save_power = "*キャッチ*と*パンチング*威力{value}"
+chain_shot_power = "*シュートチェイン*威力{value}"
+long_shot_power = "*ロングシュート*威力{value}"
+shot_block_power = "*シュートブロック*威力{value}"
+catch_and_block_power = "*キャッチ*と*ブロック*威力{value}"
+block_and_dribble_power = "*ブロック*・*ドリブル*威力{value}"
+technique_power = "必殺技威力{value}"
+technique_power_own = "威力{value}"
+rival_power = "対峙する相手の威力{value}"
+technique_power_technique = "{technique}の威力{value}"
+technique_power_family = "{family}系の必殺技威力{value}"
+technique_power_technique_element = "*{technique_element}*属性の必殺技威力{value}"
+technique_power_combined = "連携技の威力{value}"
+technique_power_tension_from = "テンション消費*{tension_from}*以上の必殺技威力{value}"
+kick = "キック{value}"
+control = "コントロール{value}"
+technique_stat = "テクニック{value}"
+pressure = "プレッシャー{value}"
+physical = "フィジカル{value}"
+agility = "アジリティ{value}"
+intelligence = "インテリジェンス{value}"
+stats = "{of}{value}"
+all_stats = "全パラメータ{value}"
+duel_power = "*AT*と*DF*{value}"
+attack_power = "*AT*{value}"
+move_speed = "移動速度{value}"
+tension_cost = "テンション消費{value}"
+tension_cost_kind = "*{kind}*のテンション消費{value}"
+tension_cost_techniques = "必殺技のテンション消費{value}"
+tension_cost_family = "{family}系の必殺技のテンション消費{value}"
+recast_time = "リキャスト時間{value}"
+recast_time_kind = "*{kind}*のリキャスト時間{value}"
+tension_gain = "獲得テンション{value}"
+stamina = "スタミナ回復{value}"
+catch_rate = "きあい率{value}"
+match_exp = "試合の経験値{value}"
+stamina_cost = "スタミナ消費{value}"
+spirit_points = "最大スピリットポイント{value}"
+passion_points = "試合の情熱ポイント{value}"
+focus_value = "フォーカス値{value}"
+duel_value = "デュエル値{value}"
+wall_df = "ウォールＤＦ{value}"
+breach_rate = "突破率{value}"
+foul_rate_down = "ファウル率ダウン{value}"
+drop_rate = "アイテムドロップ率{value}"
+tension = "自チームのテンション{value}"
+rival_tension = "相手チームのテンション{value}"
+kizuna = "パスを通すたびにチームのキズナが他の選手のパスより{value}多く上がる"
+faced_shot_power = "受けるシュートの威力{value}"
+faced_shot_power_shot_from_own_box = "自身の*セーブ*力{inverse}"
+faced_shot_power_from = "{who}から受けるシュートの威力{value}"
+tactics_effect = "味方の*必殺タクティクス*の効果{value}"
+tactic_recharge = "{tactic}のリキャスト時間{value}"
+
+# ------------------------------------------------------------------------------------------------ Chinese (simplified)
+[say.zh_hans]
+passives_join = "，{br}"   # between the passives of one spirit: a soft break (one line each while they fit the box)
+join = "、"
+colon = "："
+space = ""
+or = "或"
+and = "和"
+words_and = "和"
+notes = "（{notes}）"
+notes_join = "，"
+percent = "*{n}%*"
+units = "*{n}*"
+decimal = "."
+order = ["position", "female", "male", "group", "same_group", "same_element", "same_team", "same_saga", "saga", "element", "tag", "child", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "{who}", each = "{who}", many = "{who}", one = "{who}" }
+noun = { team = "队友", ally = "队友", opponents = "对手", any = "球员", own = "己方球员", someone = "己方球员", own_named = "己方{name}", any_named = "双方{name}" }
+item = { tag = "「{name}」", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "门将", df = "后卫", mf = "中场", fw = "前锋", fire = "火", wind = "风", forest = "林", mountain = "山", void = "无", IE = "闪电十一人", IE2 = "闪电十一人2", IE3 = "闪电十一人3", IEGO = "闪电十一人GO", IEGO2 = "时空之石", IEGOGalaxy = "银河", IEAres = "阿瑞斯的天平", IEOrion = "猎户座的刻印", IEVictoryRoad = "英雄们的胜利之路" }
+is = { position = "{names}{who}", element = "{names}属性的{who}", tag = "{names}的{who}", female = "女性{who}", child = "非成人{who}", same_element = "同属性的{who}", group = "{names}的{who}", same_group = "{names}的{who}", same_team = "同队的{who}", same_saga = "同系列的{who}", saga = "{names}系列的{who}", family = "持有{names}系技能的{who}", move = "持有{names}的{who}", with_keshin = "拥有化身的{who}", with_miximax = "拥有极限合体的{who}", male = "男性{who}" }
+kind = { shot = "射门", dribble = "盘带", block = "拦截", catch = "扑救", punch = "击球", chain_shot = "连锁射门", long_shot = "远射" }
+stat = { kick = "脚力", control = "控球", technique = "技术", pressure = "逼抢", physical = "体格", agility = "敏捷", intelligence = "智慧" }
+[say.zh_hans.title]   # the pieces and words no phrase names by itself
+when = "何时"
+on = "发生什么"
+until = "直到何时"
+levels = "等级"
+stats = "多项能力"
+techniques = "所有必杀技"
+element = "属性"
+chain = "连锁射门"
+against = "对抗"
+rival_size = "对手体型"
+rival_size_larger = "比自己高大"
+rival_size_smaller = "比自己矮小"
+rival_aura = "对手发动中的灵气"
+rival_technique = "对手携带的必杀技"
+team_technique = "己方携带的必杀技"
+awakening = "发动中的觉醒"
+technique_kind = "必杀技种类"
+not_technique_kind = "除此以外的必杀技种类"
+technique_own_element = "与自身同属性的必杀技"
+furor_level1 = "怒火等级1（进入阶段前）"
+[say.zh_hans.when]
+without_ball = "未持球时"
+second_halves = "下半场和加时赛下半场"
+active_spirit = "己方{name}发动时"
+active_tag = "己方{name}化身发动时"
+per_active_spirit = "每有1名发动{name}的队友"
+per_active_tag = "每个{name}化身"   # short: the box of the skills has 2 lines in Chinese
+first_third = "每个半场的最初三分之一"
+last_third = "每个半场的最后三分之一"
+first_half = "上半场"
+second_half = "下半场"
+extra_time = "加时赛和点球大战"
+losing = "己方落后时"
+winning = "己方领先时"
+drawing = "平局时"
+not_losing = "己方未落后时"
+not_winning = "己方未领先时"
+winning_by_2 = "己方领先2球以上时"
+losing_by_2 = "己方落后2球以上时"
+first_half_first_third = "上半场的最初三分之一"
+first_half_last_third = "上半场的最后三分之一"
+second_half_first_third = "下半场的最初三分之一"
+second_half_last_third = "下半场的最后三分之一"
+wings = "在边路"
+centre_lane = "在球场中路"
+midfield = "在中场"
+far_from_goal = "距离球门30米以上时"
+own_aura = "自身灵气发动时"
+shot_from_outside_box = "对抗禁区外的射门时"
+with_metres = "{metres}米内有{who}时"
+with_min_metres = "{metres}米内有{min}名以上{who}时"
+element = "使用者为{element}属性时"
+partners = "场上有技能搭档时"
+partners_more = "场上有{partners}名技能搭档时"
+partners_metres = "{metres}米内有技能搭档时"
+partners_metres_more = "{metres}米内有{partners}名技能搭档时"
+partners_different = "有不同属性的技能搭档时"
+partners_different_more = "有{partners}名属性各不相同的技能搭档时"
+per_partner = "场上每有1名技能搭档"
+per_partner_metres = "{metres}米内每有1名技能搭档"
+first_use = "本场比赛首次使用时"
+first_use_per_half = "每个半场首次使用时"
+first_win = "本场比赛首次成功前"
+first_win_per_half = "每个半场首次成功前"
+second_win = "本场比赛成功1次后，到第2次为止"
+second_win_per_half = "本半场成功1次后，到第2次为止"
+uses = "本场比赛使用过后"
+uses_more = "本场比赛使用过{uses}次后"
+uses_per_half = "本半场使用过后"
+uses_per_half_more = "本半场使用过{uses}次后"
+wins = "本场比赛成功过后"
+wins_more = "本场比赛成功{wins}次后"
+wins_per_half = "本半场成功过后"
+wins_per_half_more = "本半场成功{wins}次后"
+losses = "本场比赛失败过后"
+losses_more = "本场比赛失败{losses}次后"
+losses_per_half = "本半场失败过后"
+losses_per_half_more = "本半场失败{losses}次后"
+per_use = "本场比赛每使用过1次"
+per_use_per_half = "本半场每使用过1次"
+per_win = "本场比赛每成功过1次"
+per_win_per_half = "本半场每成功过1次"
+per_link = "连锁射门每有1环"
+per_goal = "本场比赛每进1球"
+chain_any = "延续连锁射门时"
+chain_own = "接续己方射门时"
+chain_rival = "回击对手射门时"
+chain_element = "接续{chain_element}属性射门时"
+chain_same_element = "接续同属性射门时"
+against_technique = "对抗必杀技时"
+against_no_technique = "对抗未使用必杀技的对手时"
+against_long_shot = "对抗远射时"
+against_element = "对抗{against_element}属性招式时"
+own_half = "在己方半场"
+own_box = "在己方禁区内"
+outside_own_box = "在己方禁区外"
+rival_half = "在对方半场"
+rival_box = "在对方禁区内"
+outside_rival_box = "在对方禁区外"
+outside_rival_box_shot_power = "在禁区外射门时"
+with_ball = "持球时"
+set_piece = "己方定位球时"
+furor = "队伍的*怒火时刻*期间"
+on_pitch = "在场时"
+entered_second_half = "下半场上场时"
+own_miximax = "自身*极限合体*期间"
+own_keshin = "自身化身发动时"
+no_own_keshin = "自身化身未发动时"
+teammate_keshin = "队友化身发动时"
+no_teammate_keshin = "没有队友的化身发动时"
+only_forward = "场上没有其他前锋时"
+not_only_forward = "场上有其他前锋时"
+shot_from_own_box = "面对己方禁区内的射门时"
+with = "场上有{who}时"
+with_min = "场上有{min}名以上{who}时"
+with_character = "{who}在场上时"
+with_character_any = "{who}在场上时（不论敌我）"
+without = "场上没有其他{who}时"
+without_metres = "{metres}米内没有{who}时"
+holder_anyone = "己方球队持球时"
+holder = "{who}持球时"
+rival = "与{who}的专注对决中"
+per = "场上每有1名{who}"
+per_metres = "{metres}米内每有1名{who}"
+per_different = "场上的{who}每有1种不同属性"
+per_match = "每场比赛一次"
+per_match_more = "每场比赛最多{per_match}次"
+per_save = "自身每次扑救成功"
+per_miximax = "场上己方每有1名极限合体中的球员"
+[say.zh_hans.on]
+shot_stopped = ["扑救或封堵射门时", "{who}扑救或封堵射门时"]
+duel_lost = ["输掉对决时", "{who}输掉对决时"]
+spirit_out = ["化身出现时"]
+duel_won = ["赢得对决时", "{who}赢得对决时"]
+dribble_won = ["盘带突破时", "{who}盘带突破时"]
+block_won = ["拦截成功时", "{who}拦截成功时"]
+technique_won = ["必杀技成功时", "{who}的必杀技成功时"]
+technique_won_kind = ["*{kind}*技成功时", "{who}的*{kind}*技成功时"]
+technique_won_technique = ["{technique}成功时", "{who}的{technique}成功时"]
+goal = ["进球时", "{who}进球时", "己方进球时"]
+shot = ["射门时", "{who}射门时"]
+shot_kind = ["*{kind}*时", "{who}*{kind}*时"]
+shot_blocked = ["封堵射门时", "{who}封堵射门时"]
+save = ["扑救成功时", "{who}扑救成功时"]
+pass = ["传球成功时", "{who}传球成功时"]
+steal = ["抢断成功时", "{who}抢断成功时"]
+bond_gain = ["传球成功时", "{who}传球成功时"]
+sprint = ["冲刺时", "{who}冲刺时"]
+foul = ["犯规时", "{who}犯规时"]
+foul_suffered = ["被犯规时", "{who}被犯规时"]
+half_start = ["每个半场开始时"]
+second_half_start = ["下半场开始时"]
+interval = ["每{seconds}秒"]
+interval_minutes = ["在场每{minutes}分钟"]
+[say.zh_hans.note]
+block_won = "直到拦截成功"
+max = ""   # not said: the box of the skills has 2 lines in Chinese
+per_save = "最多{total}"
+per_miximax = "最多{count}名"
+max_times = "（最多{max}次）"
+stack = "最多叠加{stack}次"
+stack_per_half = "每半场最多叠加{stack}次"
+no_limit = "可无限叠加"
+once_per_half = "直到半场结束"
+once_per_half_units = "每半场一次"
+seconds = "持续{seconds}秒"
+levels = "每级"
+level = "等级+1（最多{levels}级）"
+level_until = "等级+1（最多{levels}级，{until}）"
+rival_goal = "直到对方进球"
+ball_lost = "直到球离开他"
+duel_lost = "直到输掉对决"
+chance = "{chance}%概率"
+alone = "不叠加"
+[say.zh_hans.target]
+teammates = "队友{effect}"
+team_own_half = "在己方半场的己方球员{effect}"
+team_rival_half = "在对方半场的己方球员{effect}"
+team = "全队{effect}"
+opponents = "对方全队{effect}"
+opponents_near = "{near}米内对手的{effect}"
+team_near = "{near}米内队友的{effect}"
+rival = "对方球员的{effect}"
+rival_kizuna = "接球球员的{effect}"
+who = "所有{who}的{effect}"
+same = "其中每人的{effect}"
+[say.zh_hans.do]
+rival_tension_max = "对方士气上限{value}"
+keeper_shot_power = "自己射门对守门员的威力{value}"
+ball_walls = "球会在球场边线反弹"
+spirit_gain = "灵力{value}"
+spirit_cost = "灵力消耗{value}"
+spirit_time = "化身时间{value}秒（没有灵力时）"
+shot_power = "*射门*威力{value}"
+dribble_power = "*盘带*威力{value}"
+block_power = "*拦截*威力{value}"
+catch_power = "*扑救*威力{value}"
+punch_power = "*击球*威力{value}"
+save_power = "*扑救*和*击球*威力{value}"
+chain_shot_power = "*连锁射门*威力{value}"
+long_shot_power = "*远射*威力{value}"
+shot_block_power = "*封堵射门*威力{value}"
+catch_and_block_power = "*扑救*和*拦截*威力{value}"
+block_and_dribble_power = "*拦截*和*盘带*威力{value}"
+technique_power = "必杀技威力{value}"
+technique_power_own = "威力{value}"
+rival_power = "对峙对手的威力{value}"
+technique_power_technique = "{technique}的威力{value}"
+technique_power_family = "{family}系必杀技威力{value}"
+technique_power_technique_element = "*{technique_element}*属性必杀技威力{value}"
+technique_power_combined = "合体技威力{value}"
+technique_power_tension_from = "消耗*{tension_from}*点以上士气的必杀技威力{value}"
+kick = "脚力{value}"
+control = "控球{value}"
+technique_stat = "技术{value}"
+pressure = "逼抢{value}"
+physical = "体格{value}"
+agility = "敏捷{value}"
+intelligence = "智慧{value}"
+stats = "{of}{value}"
+all_stats = "全部参数{value}"
+duel_power = "*AT*和*DF*{value}"
+attack_power = "*AT*{value}"
+move_speed = "移动速度{value}"
+tension_cost = "士气消耗{value}"
+tension_cost_kind = "*{kind}*的士气消耗{value}"
+tension_cost_techniques = "必杀技的士气消耗{value}"
+tension_cost_family = "{family}系必杀技的士气消耗{value}"
+recast_time = "冷却时间{value}"
+recast_time_kind = "*{kind}*的冷却时间{value}"
+tension_gain = "获得的士气{value}"
+stamina = "体力恢复{value}"
+catch_rate = "必守率{value}"
+match_exp = "比赛经验值{value}"
+stamina_cost = "体力消耗{value}"
+spirit_points = "灵力上限{value}"
+passion_points = "比赛的热情点数{value}"
+focus_value = "集中值{value}"
+duel_value = "对决值{value}"
+wall_df = "防墙DF{value}"
+breach_rate = "突破率{value}"
+foul_rate_down = "犯规率降低{value}"
+drop_rate = "道具掉落率{value}"
+tension = "己方的士气{value}"
+rival_tension = "对方的士气{value}"
+kizuna = "每次传球成功时球队的友情比其他球员传球多增加{value}"
+faced_shot_power = "受到的射门威力{value}"
+faced_shot_power_shot_from_own_box = "自身*扑救*力{inverse}"
+faced_shot_power_from = "所受{who}射门的威力{value}"
+tactics_effect = "己方*必杀战术*效果{value}"
+tactic_recharge = "{tactic}的冷却时间{value}"
+
+# ------------------------------------------------------------------------------------------------ Chinese (traditional)
+[say.zh_hant]
+passives_join = "，{br}"   # between the passives of one spirit: a soft break (one line each while they fit the box)
+join = "、"
+colon = "："
+space = ""
+or = "或"
+and = "和"
+words_and = "和"
+notes = "（{notes}）"
+notes_join = "，"
+percent = "*{n}%*"
+units = "*{n}*"
+decimal = "."
+order = ["position", "female", "male", "group", "same_group", "same_element", "same_team", "same_saga", "saga", "element", "tag", "child", "family", "move", "with_keshin", "with_miximax"]
+who = { a = "{who}", each = "{who}", many = "{who}", one = "{who}" }
+noun = { team = "隊友", ally = "隊友", opponents = "對手", any = "球員", own = "己方球員", someone = "己方球員", own_named = "己方{name}", any_named = "雙方{name}" }
+item = { tag = "「{name}」", group = "*{name}*", family = "*{name}*", move = "^{name}^", gk = "門將", df = "後衛", mf = "中場", fw = "前鋒", fire = "火", wind = "風", forest = "林", mountain = "山", void = "無", IE = "閃電十一人", IE2 = "閃電十一人2", IE3 = "閃電十一人3", IEGO = "閃電十一人GO", IEGO2 = "時空之石", IEGOGalaxy = "銀河", IEAres = "阿瑞斯的天平", IEOrion = "獵戶座的刻印", IEVictoryRoad = "英雄們的勝利之路" }
+is = { position = "{names}{who}", element = "{names}屬性的{who}", tag = "{names}的{who}", female = "女性{who}", child = "非成人{who}", same_element = "同屬性的{who}", group = "{names}的{who}", same_group = "{names}的{who}", same_team = "同隊的{who}", same_saga = "同系列的{who}", saga = "{names}系列的{who}", family = "持有{names}系技能的{who}", move = "持有{names}的{who}", with_keshin = "擁有化身的{who}", with_miximax = "擁有極限合體的{who}", male = "男性{who}" }
+kind = { shot = "射門", dribble = "盤帶", block = "攔截", catch = "撲救", punch = "擊球", chain_shot = "連鎖射門", long_shot = "遠射" }
+stat = { kick = "腳力", control = "控球", technique = "技術", pressure = "逼搶", physical = "體格", agility = "敏捷", intelligence = "智慧" }
+[say.zh_hant.title]   # the pieces and words no phrase names by itself
+when = "何時"
+on = "發生什麼"
+until = "直到何時"
+levels = "等級"
+stats = "多項能力"
+techniques = "所有必殺技"
+element = "屬性"
+chain = "連鎖射門"
+against = "對抗"
+rival_size = "對手體型"
+rival_size_larger = "比自己高大"
+rival_size_smaller = "比自己矮小"
+rival_aura = "對手發動中的靈氣"
+rival_technique = "對手攜帶的必殺技"
+team_technique = "己方攜帶的必殺技"
+awakening = "發動中的覺醒"
+technique_kind = "必殺技種類"
+not_technique_kind = "除此以外的必殺技種類"
+technique_own_element = "與自身同屬性的必殺技"
+furor_level1 = "怒火等級1（進入階段前）"
+[say.zh_hant.when]
+without_ball = "未持球時"
+second_halves = "下半場和延長賽下半場"
+active_spirit = "己方{name}發動時"
+active_tag = "己方{name}化身發動時"
+per_active_spirit = "每有1名發動{name}的隊友"
+per_active_tag = "每個{name}化身"   # short: the box of the skills has 2 lines in Chinese
+first_third = "每個半場的最初三分之一"
+last_third = "每個半場的最後三分之一"
+first_half = "上半場"
+second_half = "下半場"
+extra_time = "加時賽和點球大戰"
+losing = "己方落後時"
+winning = "己方領先時"
+drawing = "平局時"
+not_losing = "己方未落後時"
+not_winning = "己方未領先時"
+winning_by_2 = "己方領先2球以上時"
+losing_by_2 = "己方落後2球以上時"
+first_half_first_third = "上半場的最初三分之一"
+first_half_last_third = "上半場的最後三分之一"
+second_half_first_third = "下半場的最初三分之一"
+second_half_last_third = "下半場的最後三分之一"
+wings = "在邊路"
+centre_lane = "在球場中路"
+midfield = "在中場"
+far_from_goal = "距離球門30米以上時"
+own_aura = "自身靈氣發動時"
+shot_from_outside_box = "對抗禁區外的射門時"
+with_metres = "{metres}米內有{who}時"
+with_min_metres = "{metres}米內有{min}名以上{who}時"
+element = "使用者為{element}屬性時"
+partners = "場上有技能搭檔時"
+partners_more = "場上有{partners}名技能搭檔時"
+partners_metres = "{metres}米內有技能搭檔時"
+partners_metres_more = "{metres}米內有{partners}名技能搭檔時"
+partners_different = "有不同屬性的技能搭檔時"
+partners_different_more = "有{partners}名屬性各不相同的技能搭檔時"
+per_partner = "場上每有1名技能搭檔"
+per_partner_metres = "{metres}米內每有1名技能搭檔"
+first_use = "本場比賽首次使用時"
+first_use_per_half = "每個半場首次使用時"
+first_win = "本場比賽首次成功前"
+first_win_per_half = "每個半場首次成功前"
+second_win = "本場比賽成功1次後，到第2次為止"
+second_win_per_half = "本半場成功1次後，到第2次為止"
+uses = "本場比賽使用過後"
+uses_more = "本場比賽使用過{uses}次後"
+uses_per_half = "本半場使用過後"
+uses_per_half_more = "本半場使用過{uses}次後"
+wins = "本場比賽成功過後"
+wins_more = "本場比賽成功{wins}次後"
+wins_per_half = "本半場成功過後"
+wins_per_half_more = "本半場成功{wins}次後"
+losses = "本場比賽失敗過後"
+losses_more = "本場比賽失敗{losses}次後"
+losses_per_half = "本半場失敗過後"
+losses_per_half_more = "本半場失敗{losses}次後"
+per_use = "本場比賽每使用過1次"
+per_use_per_half = "本半場每使用過1次"
+per_win = "本場比賽每成功過1次"
+per_win_per_half = "本半場每成功過1次"
+per_link = "連鎖射門每有1環"
+per_goal = "本場比賽每進1球"
+chain_any = "延續連鎖射門時"
+chain_own = "接續己方射門時"
+chain_rival = "回擊對手射門時"
+chain_element = "接續{chain_element}屬性射門時"
+chain_same_element = "接續同屬性射門時"
+against_technique = "對抗必殺技時"
+against_no_technique = "對抗未使用必殺技的對手時"
+against_long_shot = "對抗遠射時"
+against_element = "對抗{against_element}屬性招式時"
+own_half = "在己方半場"
+own_box = "在己方禁區內"
+outside_own_box = "在己方禁區外"
+rival_half = "在對方半場"
+rival_box = "在對方禁區內"
+outside_rival_box = "在對方禁區外"
+outside_rival_box_shot_power = "在禁區外射門時"
+with_ball = "持球時"
+set_piece = "己方定位球時"
+furor = "隊伍的*怒火時刻*期間"
+on_pitch = "在場時"
+entered_second_half = "下半場上場時"
+own_miximax = "自身*極限合體*期間"
+own_keshin = "自身化身發動時"
+no_own_keshin = "自身化身未發動時"
+teammate_keshin = "隊友化身發動時"
+no_teammate_keshin = "沒有隊友的化身發動時"
+only_forward = "場上沒有其他前鋒時"
+not_only_forward = "場上有其他前鋒時"
+shot_from_own_box = "面對己方禁區內的射門時"
+with = "場上有{who}時"
+with_min = "場上有{min}名以上{who}時"
+with_character = "{who}在場上時"
+with_character_any = "{who}在場上時（不論敵我）"
+without = "場上沒有其他{who}時"
+without_metres = "{metres}米內沒有{who}時"
+holder_anyone = "己方球隊持球時"
+holder = "{who}持球時"
+rival = "與{who}的專注對決中"
+per = "場上每有1名{who}"
+per_metres = "{metres}米內每有1名{who}"
+per_different = "場上的{who}每有1種不同屬性"
+per_match = "每場比賽一次"
+per_match_more = "每場比賽最多{per_match}次"
+per_save = "自身每次撲救成功"
+per_miximax = "場上己方每有1名極限合體中的球員"
+[say.zh_hant.on]
+shot_stopped = ["撲救或封堵射門時", "{who}撲救或封堵射門時"]
+duel_lost = ["輸掉對決時", "{who}輸掉對決時"]
+spirit_out = ["化身出現時"]
+duel_won = ["贏得對決時", "{who}贏得對決時"]
+dribble_won = ["盤帶突破時", "{who}盤帶突破時"]
+block_won = ["攔截成功時", "{who}攔截成功時"]
+technique_won = ["必殺技成功時", "{who}的必殺技成功時"]
+technique_won_kind = ["*{kind}*技成功時", "{who}的*{kind}*技成功時"]
+technique_won_technique = ["{technique}成功時", "{who}的{technique}成功時"]
+goal = ["進球時", "{who}進球時", "己方進球時"]
+shot = ["射門時", "{who}射門時"]
+shot_kind = ["*{kind}*時", "{who}*{kind}*時"]
+shot_blocked = ["封堵射門時", "{who}封堵射門時"]
+save = ["撲救成功時", "{who}撲救成功時"]
+pass = ["傳球成功時", "{who}傳球成功時"]
+steal = ["搶斷成功時", "{who}搶斷成功時"]
+bond_gain = ["傳球成功時", "{who}傳球成功時"]
+sprint = ["衝刺時", "{who}衝刺時"]
+foul = ["犯規時", "{who}犯規時"]
+foul_suffered = ["被犯規時", "{who}被犯規時"]
+half_start = ["每個半場開始時"]
+second_half_start = ["下半場開始時"]
+interval = ["每{seconds}秒"]
+interval_minutes = ["在場每{minutes}分鐘"]
+[say.zh_hant.note]
+block_won = "直到攔截成功"
+max = ""   # not said: the box of the skills has 2 lines in Chinese
+per_save = "最多{total}"
+per_miximax = "最多{count}名"
+max_times = "（最多{max}次）"
+stack = "最多疊加{stack}次"
+stack_per_half = "每半場最多疊加{stack}次"
+no_limit = "可無限疊加"
+once_per_half = "直到半場結束"
+once_per_half_units = "每半場一次"
+seconds = "持續{seconds}秒"
+levels = "每級"
+level = "等級+1（最多{levels}級）"
+level_until = "等級+1（最多{levels}級，{until}）"
+rival_goal = "直到對方進球"
+ball_lost = "直到球離開他"
+duel_lost = "直到輸掉對決"
+chance = "{chance}%機率"
+alone = "不疊加"
+[say.zh_hant.target]
+teammates = "隊友{effect}"
+team_own_half = "在己方半場的己方球員{effect}"
+team_rival_half = "在對方半場的己方球員{effect}"
+team = "全隊{effect}"
+opponents = "對方全隊{effect}"
+opponents_near = "{near}米內對手的{effect}"
+team_near = "{near}米內隊友的{effect}"
+rival = "對方球員的{effect}"
+rival_kizuna = "接球球員的{effect}"
+who = "所有{who}的{effect}"
+same = "其中每人的{effect}"
+[say.zh_hant.do]
+rival_tension_max = "對方士氣上限{value}"
+keeper_shot_power = "自己射門對守門員的威力{value}"
+ball_walls = "球會在球場邊線反彈"
+spirit_gain = "靈力{value}"
+spirit_cost = "靈力消耗{value}"
+spirit_time = "化身時間{value}秒（沒有靈力時）"
+shot_power = "*射門*威力{value}"
+dribble_power = "*盤帶*威力{value}"
+block_power = "*攔截*威力{value}"
+catch_power = "*撲救*威力{value}"
+punch_power = "*擊球*威力{value}"
+save_power = "*撲救*和*擊球*威力{value}"
+chain_shot_power = "*連鎖射門*威力{value}"
+long_shot_power = "*遠射*威力{value}"
+shot_block_power = "*封堵射門*威力{value}"
+catch_and_block_power = "*撲救*和*攔截*威力{value}"
+block_and_dribble_power = "*攔截*和*盤帶*威力{value}"
+technique_power = "必殺技威力{value}"
+technique_power_own = "威力{value}"
+rival_power = "對峙對手的威力{value}"
+technique_power_technique = "{technique}的威力{value}"
+technique_power_family = "{family}系必殺技威力{value}"
+technique_power_technique_element = "*{technique_element}*屬性必殺技威力{value}"
+technique_power_combined = "合體技威力{value}"
+technique_power_tension_from = "消耗*{tension_from}*點以上士氣的必殺技威力{value}"
+kick = "腳力{value}"
+control = "控球{value}"
+technique_stat = "技術{value}"
+pressure = "逼搶{value}"
+physical = "體格{value}"
+agility = "敏捷{value}"
+intelligence = "智慧{value}"
+stats = "{of}{value}"
+all_stats = "全部參數{value}"
+duel_power = "*AT*和*DF*{value}"
+attack_power = "*AT*{value}"
+move_speed = "移動速度{value}"
+tension_cost = "士氣消耗{value}"
+tension_cost_kind = "*{kind}*的士氣消耗{value}"
+tension_cost_techniques = "必殺技的士氣消耗{value}"
+tension_cost_family = "{family}系必殺技的士氣消耗{value}"
+recast_time = "冷卻時間{value}"
+recast_time_kind = "*{kind}*的冷卻時間{value}"
+tension_gain = "獲得的士氣{value}"
+stamina = "體力恢復{value}"
+catch_rate = "必守率{value}"
+match_exp = "比賽經驗值{value}"
+stamina_cost = "體力消耗{value}"
+spirit_points = "靈力上限{value}"
+passion_points = "比賽的熱情點數{value}"
+focus_value = "集中值{value}"
+duel_value = "對決值{value}"
+wall_df = "防牆DF{value}"
+breach_rate = "突破率{value}"
+foul_rate_down = "犯規率降低{value}"
+drop_rate = "道具掉落率{value}"
+tension = "己方的士氣{value}"
+rival_tension = "對方的士氣{value}"
+kizuna = "每次傳球成功時球隊的閃緣比其他球員傳球多增加{value}"
+faced_shot_power = "受到的射門威力{value}"
+faced_shot_power_shot_from_own_box = "自身*撲救*力{inverse}"
+faced_shot_power_from = "所受{who}射門的威力{value}"
+tactics_effect = "己方*必殺戰術*效果{value}"
+tactic_recharge = "{tactic}的冷卻時間{value}"

@@ -215,9 +215,11 @@ if VRFW.player_card == nil then
 
   --- Advanced: Draws the card of the owned player `handle` (his chara status handle: his level, his look and the rarity
   --- the card styles give him), `size` px high centred on (x, y) (screen px, y down); opts as P.draw (opts.level: shown
-  --- when a number; 0 = his own). Answers true, or false for no card. The card is filled again when the look it is
-  --- drawn in changes (VRFW.card_style.drawn_look: a card skin worn, or VRFW.card_style.in_look). Call only from a menu
-  --- callback.
+  --- when a number; 0 = his own). On a formation card layer, as the team dock fills its cards: opts.position = the
+  --- formation slot's position bits (16 GK / 32 DF / 64 MF / 128 FW; nil = his own position) and opts.main_member =
+  --- false for a card off the starter places (bench, coach: the card styles then draw a staff card as the game's staff
+  --- card). Answers true, or false for no card. The card is filled again when the look it is drawn in changes
+  --- (VRFW.card_style.drawn_look: a card skin worn, or VRFW.card_style.in_look). Call only from a menu callback.
   function P.draw_owned(layer, idx, handle, x, y, size, opts)
     opts = opts or {}
     if type(handle) ~= "number" or handle == 0 then
@@ -226,10 +228,33 @@ if VRFW.player_card == nil then
     end
     local styles = VRFW.card_style
     local look = type(styles) == "table" and type(styles.drawn_look) == "function" and styles.drawn_look(handle) or nil
-    return show(layer, idx, x, y, size, opts, "owned " .. handle .. " look " .. tostring(look), function(level)
-      return VRFW.host.menu_command(P.FILL_OWNED, layer, idx, handle, true, false, 0, 0, opts.level == 0 and 0 or level,
-        opts.captain == true, false, opts.rarity or 0, opts.uniform or 0)
+    local position = opts.position or 0
+    local key = table.concat({"owned", handle, "look", tostring(look), "slot", position, tostring(opts.main_member)}, " ")
+    return show(layer, idx, x, y, size, opts, key, function(level)
+      level = opts.level == 0 and 0 or level
+      if opts.main_member == nil then
+        return VRFW.host.menu_command(P.FILL_OWNED, layer, idx, handle, true, false, position, 0, level,
+          opts.captain == true, false, opts.rarity or 0, opts.uniform or 0)
+      end
+      return VRFW.host.menu_command(P.FILL_OWNED, layer, idx, handle, true, false, position, 0, level,
+        opts.captain == true, false, opts.rarity or 0, opts.uniform or 0, false, opts.main_member == true)
     end, handle)
+  end
+
+  -- The retail grey-out of a card (soccer_formation_menu_inc SetCharaCardGrayOutColor / ResetCharaCardDefaultColor):
+  -- the card material's colour, the name's shade and the level numbers' colour.
+  local GREY = {MATERIAL = VRFW.crc32("gray_out"), LEVEL_PRIMS = {VRFW.crc32("num_chr_l01"), VRFW.crc32("num_chr_s01")},
+    ON = 0.5, OFF = 1, NAME_ON = 0.5, NAME_OFF = 0}
+
+  --- Advanced: Greys card (layer, idx) out as the game greys a card a screen refuses (`on` = true), or gives it its
+  --- own colours back (false). Call after the card's fill, only from a menu callback.
+  function P.grey(layer, idx, on)
+    local c = on and GREY.ON or GREY.OFF
+    VRFW.host.menu_command(VRFW.commands.TEXT_SHADE, layer, idx, P.NAME, on and GREY.NAME_ON or GREY.NAME_OFF)
+    VRFW.host.menu_command(VRFW.commands.MATERIAL_COLOR, layer, idx, GREY.MATERIAL, c, c, c)
+    for _, prim in ipairs(GREY.LEVEL_PRIMS) do
+      VRFW.host.menu_command(VRFW.commands.SET_PRIM_COLOR, layer, idx, prim, c, c, c)
+    end
   end
 
   -- The card:drawn listeners of this menu, by owner.

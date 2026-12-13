@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Menu.CharaFilterTab"
 version = 1
-label = "Player filter tabs"
-label_es = "Pestañas del filtro de jugadores"
-doc = "A tab of its own in the player filter window (bank and players' album), in the place of the season tab the framework leaves out."
-doc_es = "Una pestaña propia en la ventana de filtro de jugadores (banco y álbum), en el lugar de la pestaña de temporada que el framework quita."
+label = {
+  en = "Player filter tabs",
+  es = "Pestañas del filtro de jugadores",
+}
+doc = {
+  en = "A tab of its own in the player filter window (bank and players' album), in the place of the season tab the framework leaves out.",
+  es = "Una pestaña propia en la ventana de filtro de jugadores (banco y álbum), en el lugar de la pestaña de temporada que el framework quita.",
+}
 
 [add.entry.CharaFilterTab]
 doc = "a group of rows in the player filter window's own tab: every declaration (one per rows kind) adds its rows to the one tab, in load order, the script-list kinds last (the first group gives the icon and the symbol; with several the tab is named «More filters»); a player passes the tab when, in every group with a ticked row, he holds one of the ticked rows; built when the game starts"
@@ -21,4 +24,3 @@ symbol = { type = "string", default = "filter_symbol08", doc = "the window's bac
 type = "name"
 required = true
 doc = "the tab's name in its mod (a-z 0-9 _)"
-v1_key = "name"

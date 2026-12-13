@@ -1,93 +1,72 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 3
-language = "en"
 
+# team: owner 2026-12-08: Raimon (Cross) (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+# base_row.team_2: the Cross team of the player bank
+# base_row.team_3: the team_1 of c02024740 (the team of origin)
 [[add]]
-id = "celia_hills_2"  # Celia Hills
-template = "c02024740"  # template: Celia Hills
-order = 41
-celebrations = ["VictoryRoadDeluxe.cross_otonashi"]
-celebration_auto = "VictoryRoadDeluxe.cross_otonashi"
-team = "cross_raimon_belong_team"  # owner 2026-12-08: Raimon (Cross) (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
-voice = "c02024740"
+id = "Celia_Hills_2"
+template = "VR.Character.Celia_Hills@IE1"
 
-[add.base_row]
+[add.base]
+team = "cross_raimon_belong_team"
+voice = "c02024740"
 id = "celia_hills_2"
-team_2 = "cross_belong_team"  # crc32("cross_belong_team"): the Cross team of the player bank
-team_3 = "the_team_1_of_c02024740"  # the team_1 of c02024740 (the team of origin)
+team_2 = "cross_belong_team"
+team_3 = "the_team_1_of_c02024740"
 in_ie1 = 0
 in_ie3 = 1
 
-[add.new_model]
+[add.model]
 id = "c90000071_model"
-from = "c02024740"  # model of Celia Hills (c02024740)
+from = "c02024740"
 order = 2
-[add.new_model.cells]
-head_mesh_path = "_face/12_CROSS/c90000071/c90000071.g4md"
+head = "_face/12_CROSS/c90000071/c90000071.g4md"
 exmesh_1 = "i90000071"
+colours = { id = "0x49B03110", hair = "#565562", face = "#FEC19B", iris = "#5A6A5F", skin = "#FEC19B", zones = { face = "c90000071_face.png", hair = "c90000071_hair.png" } }
 
-[[add.cards]]
-id = "celia_hills_2_card"  # MF/DF · wind
-from = "c02024740"  # template: Celia Hills (c02024740)
-order = 51
-growth_pattern = 1
-cells = { flag_38 = 0 }
+[add.param]
+id = "celia_hills_2_card"
+from = "VR.Character.Celia_Hills@IE1"
+growth_pattern = "specialist"
+flag_38 = 0
 
-[add.cards.moves]
-whs00480 = 1  # The Earth
-who00040 = 13  # Illusory Ball
-whd00130 = 20  # Spinning Cut
-who00480 = 30  # Field of Force
-whs00470 = 38  # Death Zone 2
-whd00250 = 43  # Clone Defence
+[add.skills]
+techniques = {
+  "VR.Technique.The_Earth" = 1,
+  "VR.Technique.Illusory_Ball" = 13,
+  "VR.Technique.Spinning_Cut" = 20,
+  "VR.Technique.Field_Of_Force" = 30,
+  "VR.Technique.Death_Zone_2" = 38,
+  "VR.Technique.Clone_Defence" = 43,
+}
 
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90000071"  # celia_hills_2
-id = "0x49B03110"
-hair = "#565562"
-face = "#FEC19B"
-iris = "#5A6A5F"
-skin = "#FEC19B"
-zones = { face = "c90000071_face.png", hair = "c90000071_hair.png" }
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Leap_Of_Joy"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Leap_Of_Joy"
 
 # Celia Hills: Live Report — each block a teammate wins: his team's tension +2 (max 3 per half)
+# cards.stats: own stats: copy of c02024740 (GX)
+# his archetype tags
 [[edit]]
-id = "VictoryRoadDeluxe.celia_hills_2"
+id = "VictoryRoadDeluxe.Character.Celia_Hills_2"
+tags = ["brain", "noble"]
 
-[[edit.cards]]
-id = "celia_hills_2_card"
-growth = "normal"
-stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, freedom = 139 }  # own stats: copy of c02024740 (GX)
+[edit.param]
+stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, freedom = 139 }
+rank = 0
 
 # Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
-id = "live_report"
-name.en = "Live Report"
-name.es = "Crónica en directo"
-name.fr = "Reportage en direct"
-name.de = "Live-Bericht"
-name.it = "Cronaca in diretta"
-name.pt = "Reportagem em direto"
-name.ja = "生中継レポート"
-name.zh_hans = "现场直播"
-name.zh_hant = "現場直播"
-icon = "VictoryRoadDeluxe.passive_tension_self_event"
-when = "teammate_block_won"
-max = 3
-per_half = true
-tension = "+2"
-to = "carrier"
-
-# his archetype tags
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.celia_hills_2"
-tags = ["brain", "noble"]
+name = {
+  en = "Live Report",
+  es = "Crónica en directo",
+  fr = "Reportage en direct",
+  de = "Live-Bericht",
+  it = "Cronaca in diretta",
+  pt = "Reportagem em direto",
+  ja = "生中継レポート",
+  zh_hans = "现场直播",
+  zh_hant = "現場直播",
+}
+effects = { tension = "+2", on = { event = "VR.Event.Block_Won", by = "teammate" }, stack = { max = 3, per = "half" } }

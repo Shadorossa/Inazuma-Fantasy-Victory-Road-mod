@@ -36,7 +36,7 @@ if VRFW.match_challenge == nil then
     PLACE_BITS = {{16, 1}, {32, 4}, {64, 3}, {128, 2}},
     NAME = VRFW.commands.GET_CHARA_NAME_TEXT,        -- CMND_GET_CHARA_NAME_TEXT (hdl)
     GET_SKILL = VRFW.commands.CHARA_EQUIPPED_SKILL,    -- (charaStHdl, move slot) -> the move he has equipped there (the record the match installs)
-    MOVE_SLOTS = 6,           -- the move slots a match unit installs from a character
+    MOVE_SLOTS = nil,         -- the move slots a match unit installs from a character: VRFW [config.limits] equipped_moves (MC.move_slots)
     SKILL_INFO = VRFW.commands.GET_SOCCER_SKILL_INFO,   -- CMND_GET_SOCCER_SKILL_INFO (move, 9) -> known, category; (move, 4) -> known, name text id
     SKILL_NAME = VRFW.commands.SKILL_NAME,   -- (move name text id) -> the name
     SERIES = VRFW.commands.GET_CHARA_SERIES_INFO,
@@ -57,11 +57,10 @@ if VRFW.match_challenge == nil then
       F_RARITY_MAX = 870611672, F_RARITY = 4202775751, F_AVATAR = 1530300590, F_NOT = 2721797827, OR = 2007264933, AND = 3539978642,
       REQUIRED = 3122860320, REQUIRED_PLACES = 4094007390, WITH_REQUIRED = 206140731,
       MOVES_EQUIPPED = 2503286484,
-      -- the team warning's rule card (names, as F_SQUAD): the rule big, who it is for, a player's value it bounds
+      -- the team warning's rule card (names, as F_SQUAD): the rule big, who it is for
       RULE_LEVEL = "vrfw_mc_rule_level", RULE_LEVEL_MIN = "vrfw_mc_rule_level_min", RULE_LEVEL_MAX = "vrfw_mc_rule_level_max",
       SCOPE_SQUAD = "vrfw_mc_scope_squad", SCOPE_STARTERS = "vrfw_mc_scope_starters",
       SCOPE_NONE_SQUAD = "vrfw_mc_scope_none_squad", SCOPE_NONE_STARTERS = "vrfw_mc_scope_none_starters",
-      VALUE_LEVEL = "vrfw_mc_value_level", VALUE_RARITY = "vrfw_mc_value_rarity",
     },
     -- the dock's positions (team 0: 0-10 starters, 11-18 bench, 19 coach, 20-28 reserves; team 1: 0-4, 5-15)
     LAST = {[0] = {starters = 10, squad = 18}, [1] = {starters = 4, squad = 15}},
@@ -77,6 +76,15 @@ if VRFW.match_challenge == nil then
 
   local logger
   --- Internal: Logs the arguments with the challenge tag.
+  --- Internal: The move slots a match unit installs from a character (the engine's, VRFW [config.limits]
+  --- equipped_moves), asked from the script host once, at the first use.
+  function MC.move_slots()
+    if MC.MOVE_SLOTS == nil then
+      MC.MOVE_SLOTS = VRFW.host.config("VRFW", "limits.equipped_moves", "number")
+    end
+    return MC.MOVE_SLOTS
+  end
+
   function MC.log(...)
     local parts = {}
     for i = 1, select("#", ...) do
@@ -84,6 +92,12 @@ if VRFW.match_challenge == nil then
     end
     logger = logger or VRFW.logger.new("VRFW match_challenge")
     logger(table.concat(parts, " "))
+  end
+
+  --- Internal: Logs a warning with the challenge tag: a check that could not run.
+  function MC.warn(...)
+    logger = logger or VRFW.logger.new("VRFW match_challenge")
+    logger.warn(...)
   end
 
   local function text(id)
@@ -391,7 +405,7 @@ if VRFW.match_challenge == nil then
     local call = VRFW.host.real_command or funcLuaCommand
     -- every member counts whatever the challenge's scope: a bench player can come on
     for _, p in ipairs(MC.players("squad", tt)) do
-      for slot = 0, MC.MOVE_SLOTS - 1 do
+      for slot = 0, MC.move_slots() - 1 do
         local okm, move = pcall(call, MC.GET_SKILL, p.hdl, slot)
         move = okm and type(move) == "number" and u32(move) or 0
         local known, cat = false, nil
@@ -431,19 +445,61 @@ if VRFW.match_challenge == nil then
     if not MC.team_ruled(c) then
       return #moved == 0, {}, {}, {}, moved
     end
+    -- a team that cannot be read is never checked as empty: the check cannot run, so the challenge is not met
+    if type(VRFW.host.command(MC.VS_SET)) ~= "number" then
+      MC.warn("challenge", c.name, "not met: the active team set cannot be read (CMND_GET_VS_USE_TEAM_SET answered nothing)")
+      return false, {}, {}, {}, moved
+    end
     local ps = MC.players(c.scope, tt)
+    local ok, failed, bad, dock = MC.judge(i, ps, cleared)
+    log_dock(c, tt, tostring(tt or 0) .. "|" .. dock, ps, ok, table.concat(failed, ","))
+    return ok and #moved == 0, failed, bad, ps, moved
+  end
+
+  -- the CHECK command's dock text of `players` ({ card, level, rarity, place (nil = off the starter places), avatar })
+  local function dock_text(players)
     local parts = {}
-    for _, p in ipairs(ps) do
+    for _, p in ipairs(players) do
       -- not "%d": card ids >= 2^31 (32-bit `long`); the place only for starters
-      parts[#parts + 1] = string.format("%.0f:%.0f:%.0f:%.0f:%d:%s", p.card, p.level, p.rarity, p.place or -1, p.avatar and 1 or 0, versions_of(p.card))
+      parts[#parts + 1] = string.format("%.0f:%.0f:%.0f:%.0f:%d:%s", u32(p.card), p.level, p.rarity, p.place or -1,
+        p.avatar and 1 or 0, versions_of(u32(p.card)))
     end
-    local dock = table.concat(parts, ";")
-    local ok, failed, bad = VRFW.host.command(MC.CMD.CHECK, i, dock, cleared and 1 or 0)
-    log_dock(c, tt, tostring(tt or 0) .. "|" .. dock, ps, ok, tostring(failed or ""))
-    if ok == nil then
-      return #moved == 0, {}, {}, ps, moved
+    return table.concat(parts, ";")
+  end
+
+  --- Internal: Judges challenge i's squad rules on the given players ({ card, level, rarity, place (nil = off the
+  --- starter places), avatar }), not on a team: answers ok, the failed rules' numbers, the indices (1-based) of the
+  --- players who break a rule, the dock text it checked. The one rule check of every caller (a team, the club, a
+  --- screen's own pick); a broken check never lets them through.
+  function MC.judge(i, players, cleared)
+    local dock = dock_text(players)
+    local ok, failed, bad, why = VRFW.host.command(MC.CMD.CHECK, i, dock, cleared and 1 or 0)
+    if type(ok) ~= "boolean" then
+      MC.warn("challenge", i, "not met: CMND_VRFW_TEAM_CHALLENGE_CHECK answered", tostring(ok), "for", #players, "players")
+      return false, {}, {}, dock
     end
-    return ok == true and #moved == 0, VRFW.ids.list(failed), VRFW.ids.list(bad), ps, moved
+    if type(why) == "string" and why ~= "" then
+      MC.warn("challenge", i, "not met:", why)
+    end
+    return ok == true, VRFW.ids.list(failed), VRFW.ids.list(bad), dock
+  end
+
+  --- Advanced: The squad rules of match row (game, diff) judged on the given players, as the gate judges a team
+  --- (players: { card, level, rarity, place (nil = off the starter places), avatar }): answers ok (true when the row has
+  --- no squad rule) and a set of the indices (1-based) of the players who break a rule. For a screen that picks
+  --- players itself (Super Victory Road's «Preparar equipo»).
+  function MC.judge_players(game, diff, players, beaten)
+    local i = MC.applies(game, diff, beaten)
+    local c = i and MC.details(i)
+    if c == nil or not MC.team_ruled(c) then
+      return true, {}
+    end
+    local ok, _, bad = MC.judge(i, players, MC.won(game, diff, beaten))
+    local set = {}
+    for _, k in ipairs(bad) do
+      set[k] = true
+    end
+    return ok, set
   end
 
   --- Internal: The row a restricted match plays with its supplied squad: its challenge covers `diff` and leaves SUPPLY_ROW out (nil = none).
@@ -456,12 +512,13 @@ if VRFW.match_challenge == nil then
     return MC.SUPPLY_ROW
   end
 
-  local function dock_of(list)
-    local parts = {}
-    for _, p in ipairs(list) do
-      parts[#parts + 1] = string.format("%.0f:%.0f:%.0f:-1:%d:%s", u32(p.param), p.level, p.rarity, VRFW.host.command(MC.IS_AVATAR, p.param) == true and 1 or 0, versions_of(u32(p.param)))
+  -- the club's players as judge players (off the starter places)
+  local function judged_club(list)
+    local out = {}
+    for k, p in ipairs(list) do
+      out[k] = {card = p.param, level = p.level, rarity = p.rarity, avatar = VRFW.host.command(MC.IS_AVATAR, p.param) == true}
     end
-    return table.concat(parts, ";")
+    return out
   end
 
   --- Internal: Whether the whole club can field challenge i: the club minus every player the rules reject still fills the starters and passes.
@@ -474,10 +531,9 @@ if VRFW.match_challenge == nil then
       return true   -- the club cannot be read: the challenge's normal refusal stands
     end
     local need = (MC.LAST[tt or 0] or MC.LAST[0]).starters + 1
-    local cflag = cleared and 1 or 0
-    local ok, _, bad = VRFW.host.command(MC.CMD.CHECK, i, dock_of(roster), cflag)
+    local ok, _, bad = MC.judge(i, judged_club(roster), cleared)
     local rejected = {}
-    for _, k in ipairs(VRFW.ids.list(bad)) do
+    for _, k in ipairs(bad) do
       rejected[k] = true
     end
     local eligible = {}
@@ -490,11 +546,11 @@ if VRFW.match_challenge == nil then
       MC.log("club", i, "players", #roster, "eligible", #eligible, "cannot field")
       return false
     end
-    if ok ~= true then
-      ok = VRFW.host.command(MC.CMD.CHECK, i, dock_of(eligible), cflag)
+    if not ok then
+      ok = MC.judge(i, judged_club(eligible), cleared)
     end
-    MC.log("club", i, "players", #roster, "eligible", #eligible, ok == true and "can field" or "cannot field")
-    return ok == true
+    MC.log("club", i, "players", #roster, "eligible", #eligible, ok and "can field" or "cannot field")
+    return ok
   end
 
   -- split "a=1;b=(x;y);c=(p)|(q)" at top-level `;`
@@ -679,29 +735,18 @@ if VRFW.match_challenge == nil then
     return out
   end
 
-  -- What a player's card shows for a failed filter (the value the rule bounds): "level", "rarity" or nil.
-  local function value_kind(keys)
-    if keys.level ~= nil then
-      return "level"
-    elseif keys.rarity ~= nil then
-      return "rarity"
-    end
-    return nil
-  end
-
   --- Internal: The headline of failed condition k (1-based, top level; past the conditions: required starter k - nreq)
   --- of challenge info c, for the team warning's rule card: rule (the big line), sub (the line under it: who it is for,
-  --- or the whole condition), and the player value the rule bounds ("level", "rarity" or nil).
+  --- or the whole condition).
   function MC.headline(c, k)
     local i = c.i
     if k > c.nreq then
       local line = MC.required_line(i, k - c.nreq) or ""
-      return line:gsub("^· ", ""), "", nil
+      return (line:gsub("^· ", "")), ""
     end
     local kind, lo, hi, own, _, desc, own_values = VRFW.host.command(MC.CMD.REQ, i, tostring(k))
     desc = type(desc) == "string" and desc or ""
     local only = keys_of(desc)
-    local keys = value_kind(only)
     local own_text = type(own) == "number" and own ~= 0 and filled(own, values_of(own_values)) or ""
     local starters = c.scope == "starters"
     local rule
@@ -717,39 +762,17 @@ if VRFW.match_challenge == nil then
     end
     rule = rule or capital(MC.filter(desc))
     if kind == "every" then
-      return own_text ~= "" and own_text or rule, named(starters and MC.T.SCOPE_STARTERS or MC.T.SCOPE_SQUAD), keys
+      return own_text ~= "" and own_text or rule, named(starters and MC.T.SCOPE_STARTERS or MC.T.SCOPE_SQUAD)
     elseif kind == "none" then
       return own_text ~= "" and own_text or rule,
-        named(starters and MC.T.SCOPE_NONE_STARTERS or MC.T.SCOPE_NONE_SQUAD), keys
+        named(starters and MC.T.SCOPE_NONE_STARTERS or MC.T.SCOPE_NONE_SQUAD)
     end
     local lines = MC.lines(i, tostring(k), 0, {})
     local whole = (lines[1] or ""):gsub("^· ", "")
     if kind == "count" then
-      return own_text ~= "" and own_text or rule, own_text ~= "" and "" or whole, nil
+      return own_text ~= "" and own_text or rule, own_text ~= "" and "" or whole
     end
-    return whole, "", nil
-  end
-
-  --- Internal: The club's cards that meet challenge i (every club player the rules do not reject; team type tt), for the
-  --- team warning's «players who meet it» bank; nil when the club cannot be read.
-  function MC.eligible(i, tt, cleared)
-    local roster = VRFW.recruit ~= nil and VRFW.recruit.roster() or nil
-    if roster == nil then
-      return nil
-    end
-    local _, _, bad = VRFW.host.command(MC.CMD.CHECK, i, dock_of(roster), cleared and 1 or 0)
-    local rejected = {}
-    for _, k in ipairs(VRFW.ids.list(bad)) do
-      rejected[k] = true
-    end
-    local out = {}
-    for k, p in ipairs(roster) do
-      if not rejected[k] then
-        out[#out + 1] = u32(p.param)
-      end
-    end
-    MC.log("eligible", i, "players", #roster, "meet", #out)
-    return out
+    return whole, ""
   end
 
   --- Internal: The refusal of a match row's challenge as a team warning window (VRFW.team_warning.show spec: the title,
@@ -809,13 +832,12 @@ if VRFW.match_challenge == nil then
     for _, k in ipairs(bad) do
       mark(ps[k] and ps[k].hdl)
     end
-    -- the rule card: the first failed rule big, who it is for, how many players meet it, the ones who do not with the
-    -- value the rule bounds, the other failed rules under it
-    local rule, sub, vkind = "", "", nil
+    -- the rule card: the first failed rule big, who it is for, how many players meet it, the other failed rules under it
+    local rule, sub = "", ""
     local extra = {}
     for n, k in ipairs(failed) do
       if n == 1 then
-        rule, sub, vkind = MC.headline(c, k)
+        rule, sub = MC.headline(c, k)
       else
         local r2, s2 = MC.headline(c, k)
         extra[#extra + 1] = s2 ~= "" and (r2 .. " · " .. s2) or r2
@@ -824,32 +846,13 @@ if VRFW.match_challenge == nil then
     if rule == "" and #moved > 0 then
       rule = lines[#lines]:gsub("^· ", "")
     end
-    local by_hdl = {}
-    for _, p in ipairs(ps) do
-      by_hdl[p.hdl] = p
-    end
-    local function value_of(p)
-      if p == nil or vkind == nil then
-        return "", nil
-      end
-      local v = vkind == "level" and p.level or p.rarity
-      return named(vkind == "level" and MC.T.VALUE_LEVEL or MC.T.VALUE_RARITY, v), tostring(v)
-    end
-    local rows, badges = {}, {}
-    for _, h in ipairs(marks) do
-      local p = by_hdl[h]
-      local nm = VRFW.host.command(MC.NAME, h)
-      local long, short = value_of(p)
-      rows[#rows + 1] = {handle = h, name = type(nm) == "string" and nm or "?", value = long}
-      badges[h] = short or ""
-    end
     local oks = {}
     for _, p in ipairs(#bad > 0 and ps or {}) do
       if not seen[p.hdl] then
         oks[#oks + 1] = p.hdl
       end
     end
-    local card = {rule = rule, sub = sub, extra = extra, rows = rows, badges = badges, oks = oks,
+    local card = {rule = rule, sub = sub, extra = extra, oks = oks,
       route = type(route) == "string" and route or "",
       total = #bad > 0 and #ps or 0, pass = #bad > 0 and (#ps - #bad) or 0,
       challenge = {game = game, diff = diff, beaten = beaten == true, tt = tt or 0}}

@@ -1,0 +1,35 @@
+type = "VRFW.Hissatsu"
+# The Byakko totem's command; its model, menu row and summon are a900050.toml beside this file, its move
+# Hissatsu/IEGOGalaxy/byakko_fang_Byakko_Fang/.
+
+# The totem: a copy of the Lion totem's command with its own model, name, element and move. It gets its own
+# manual item (redeem code Content/RedeemCodes.toml).
+[[VRFW.HissatsuAuraCommand]]
+id = "wss_fantasy_a900050"
+from = "VR.Totem.Lion"
+manual = true
+technique = "InazumaFantasy.Technique.Byakko_Fang"
+name = {
+  en = "Byakko Totem",
+  es = "Tótem Byakko",
+  fr = "Totem Byakko",
+  de = "Byakko-Totem",
+  it = "Totem di Byakko",
+  pt = "Totem: Byakko",
+  ja = "ソウル・ビャッコ",
+  zh_hans = "魂兽·白虎",
+  zh_hant = "魂獸·白虎",
+}
+description = {
+  en = "A white celestial tiger that guards the west.\nIts roar cuts the wind like a sword.",
+  es = "Un tigre celestial blanco que guarda el oeste.\nSu rugido corta el viento como una espada.",
+  fr = "Un tigre céleste blanc qui garde l'ouest.\nSon rugissement tranche le vent comme une épée.",
+  de = "Ein weißer Himmelstiger, der den Westen bewacht.\nSein Brüllen schneidet den Wind wie ein Schwert.",
+  it = "Una tigre celeste bianca che protegge l'ovest.\nIl suo ruggito taglia il vento come una spada.",
+  pt = "Um tigre celeste branco que guarda o oeste.\nO seu rugido corta o vento como uma espada.",
+  ja = "西を守る白き霊虎。\nその咆哮は剣のように風を切り裂く。",
+  zh_hans = "守护西方的白色神虎。\n它的咆哮如利剑般斩断狂风。",
+  zh_hant = "守護西方的白色神虎。\n牠的咆哮如利劍般斬斷狂風。",
+}
+# aura_chara = its model; element 1 = wind; order after the Lion totem.
+cells = { aura_chara = "a900050", element = 1, order = 2021 }

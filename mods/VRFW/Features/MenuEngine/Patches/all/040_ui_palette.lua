@@ -41,10 +41,9 @@ if VRFW.ui_palette == nil then
     if known ~= nil then
       return known or nil
     end
-    local command = VRFW.host.command
-    local dark = command(VRFW.commands.VRFW_CONFIG_GET, U.MOD, U.SECTION .. role .. ".dark")
-    local r, g, b = parse_hex(command(VRFW.commands.VRFW_CONFIG_GET, U.MOD, U.SECTION .. role .. ".light"))
-    if type(dark) ~= "string" or r == nil then
+    local dark = VRFW.host.config_or_warn(U.MOD, U.SECTION .. role .. ".dark", "string")
+    local r, g, b = parse_hex(VRFW.host.config_or_warn(U.MOD, U.SECTION .. role .. ".light", "string"))
+    if dark == nil or r == nil then
       VRFW.logger.new("VRFW ui_palette").once("role " .. tostring(role), "no role", tostring(role),
         "in [config.ui_palette] (dark = theme palette key or \"#RRGGBB\", light = \"#RRGGBB\")")
       roles[role] = false

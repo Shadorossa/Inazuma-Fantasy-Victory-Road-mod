@@ -16,13 +16,7 @@ if BasicQOL.bank_footer == nil then
 
   -- True while a player page is open over the bank (the bank script's local `flag`).
   local function page_open()
-    local h = VRFW.host.hosts[STEM]
-    if h == nil or h.L == nil then
-      return false
-    end
-    -- The locals are read through the debug library; a build without it answers an error, read as closed.
-    local ok, flag = pcall(function() return h.L.flag end)
-    return ok and flag == true
+    return VRFW.host.local_value(STEM, "flag") == true
   end
 
   VRFW.host.on(STEM, "OnFunction", {

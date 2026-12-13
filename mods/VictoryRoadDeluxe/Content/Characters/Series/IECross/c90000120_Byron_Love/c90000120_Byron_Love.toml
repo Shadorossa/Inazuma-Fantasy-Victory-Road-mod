@@ -1,94 +1,78 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 3
-language = "en"
 
+# no gloves: 0xF8766717 is Zeus's goalkeeper glove; a field player wears none (retail Byron: 0)
+# team: his Inazuma Eleven Cross team, Shin Zeus (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
+# cards.element: owner 2026-12-01: mountain, as his God Knows Machina (the template card is forest)
+# base_row.team_2: the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml, album and bank tab)
+# base_row.team_3: owner 2026-12-08: the Cross Byron is only of Shin Zeus (no Zeus, no Fire Dragon)
 [[add]]
-id = "byron_love"  # Byron Love
-template = "c01001900"  # template: Byron Love
-order = 42
-celebrations = ["VictoryRoadDeluxe.cross_afuro"]
-celebration_auto = "VictoryRoadDeluxe.cross_afuro"
-team = "cross_shin_zeus_belong_team"  # his Inazuma Eleven Cross team, Shin Zeus (Series/IECross/belong_team_config.toml): no belong-team kit, the model's own Cross outfit shows
-voice = "c01001900"
+id = "Byron_Love"
+template = "VR.Character.Byron_Love@IE1"
 
-[add.base_row]
+[add.base]
+team = "cross_shin_zeus_belong_team"
+voice = "c01001900"
 id = "byron_love"
-team_2 = "cross_belong_team"  # the Cross belong team: his membership of the «Inazuma Eleven Cross» series (series.toml, album and bank tab)
-team_3 = 0  # owner 2026-12-08: the Cross Byron is only of Shin Zeus (no Zeus, no Fire Dragon)
+team_2 = "cross_belong_team"
+team_3 = 0
 in_ie1 = 0
 in_ie2 = 1
 in_ie3 = 0
 
-[add.new_model]
+[add.model]
 id = "c90000120_model"
-from = "c01001900"  # model of Byron Love (c01001900)
+from = "c01001900"
 order = 1
-[add.new_model.cells]
-clothes = "u911001_10"  # the Shin Zeus kit (u911001_10, cross_new_kits.toml)
-shoes = 0x51BDA31D
-# no gloves: 0xF8766717 is Zeus's goalkeeper glove; a field player wears none (retail Byron: 0)
-head_mesh_path = "_face/12_CROSS/c90000120/c90000120.g4md"
+clothes = "VictoryRoadDeluxe.Kit.Shin_Zeus"
+shoes = "VictoryRoadDeluxe.Kit.Shin_Zeus"
+head = "_face/12_CROSS/c90000120/c90000120.g4md"
+colours = { id = "0x2175C658", hair = "#CACB92", face = "#F6D5AA", iris = "#C44000", skin = "#F6D5AA", zones = { face = "c90000120_face.png", hair = "c90000120_hair.png" } }
 
-[[add.cards]]
-id = "byron_love_card"  # MF/FW · mountain
-element = "mountain"  # owner 2026-12-01: mountain, as his God Knows Machina (the template card is forest)
-from = "c01001900"  # template: Byron Love (c01001900)
-order = 52
-growth_pattern = 1
+[add.param]
+id = "byron_love_card"
+from = "VR.Character.Byron_Love@IE1"
+element = "mountain"
+growth_pattern = "specialist"
 
-[add.cards.moves]
-whs95020 = 1  # God Knows Machina
-whs00340 = 13  # God Knows
-who00200 = 20  # Heaven's Time
-whs00900 = 30  # God Break
-whs01250 = 38  # Chaos Break
-whs00310 = 43  # Divine Arrows
+[add.skills]
+techniques = {
+  "VictoryRoadDeluxe.Technique.God_Knows_Machina" = 1,
+  "VR.Technique.God_Knows" = 13,
+  "VR.Technique.Heavens_Time" = 20,
+  "VR.Technique.God_Break" = 30,
+  "VR.Technique.Chaos_Break" = 38,
+  "VR.Technique.Divine_Arrows" = 43,
+}
 
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c90000120"  # byron_love
-id = "0x2175C658"
-hair = "#CACB92"
-face = "#F6D5AA"
-iris = "#C44000"
-skin = "#F6D5AA"
-zones = { face = "c90000120_face.png", hair = "c90000120_hair.png" }
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Heavenly_Descent"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Heavenly_Descent"
 
 # Byron Love (Zeus): Heaven's Time — in the 2nd half: the rival team's move speed -3 %
+# cards.stats: own stats: Byron Love's VRD stats (c01001900), same total, with the look's own shift (+8 technique, +8 intelligence, -8 pressure, -8 agility: the Cross playmaker god)
+# his archetype tags
 [[edit]]
-id = "VictoryRoadDeluxe.byron_love"
+id = "VictoryRoadDeluxe.Character.Byron_Love"
+tags = ["veteran", "brain"]
 
-[[edit.cards]]
-id = "byron_love_card"
-growth = "normal"
-stats = { kick = 294, control = 254, technique = 282, pressure = 203, physical = 153, intelligence = 271, agility = 158, freedom = 138 }  # own stats: Byron Love's VRD stats (c01001900), same total, with the look's own shift (+8 technique, +8 intelligence, -8 pressure, -8 agility: the Cross playmaker god)
+[edit.param]
+stats = { kick = 294, control = 254, technique = 282, pressure = 203, physical = 153, intelligence = 271, agility = 158, freedom = 138 }
+rank = 0
 
 # Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
 [edit.passive]
-id = "heavens_time"
-name.en = "Heaven's Time"
-name.es = "Tiempo celestial"
-name.fr = "Temps céleste"
-name.de = "Himmlische Zeit"
-name.it = "Tempo celeste"
-name.pt = "Tempo celestial"
-name.ja = "ヘヴンズタイム"
-name.zh_hans = "天堂时间"
-name.zh_hant = "天堂時間"
+name = {
+  en = "Heaven's Time",
+  es = "Tiempo celestial",
+  fr = "Temps céleste",
+  de = "Himmlische Zeit",
+  it = "Tempo celeste",
+  pt = "Tempo celestial",
+  ja = "ヘヴンズタイム",
+  zh_hans = "天堂时间",
+  zh_hant = "天堂時間",
+}
+effects = { move_speed = "-3%", if = { half = 2 }, to = "rival" }
 icon = "VictoryRoadDeluxe.passive_speed_rival_present"
-when = "second_half"
-move_speed = "-3%"
-target = "opponents"
-
-# his archetype tags
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.byron_love"
-tags = ["veteran", "brain"]
+caps = ["own_total"]

@@ -1,3 +1,6 @@
+-- vrfw: memory_kb = 65536
+-- BasicQOL's scripts of the career stats (docs/mods/basicqol.md).
+-- Career stats: the match HUD and result feed each player's career and the club history (lib/career_store).
 
 local S = require "lib/career_store"
 local Actors = VRFW.players
@@ -148,10 +151,11 @@ local function history_max()
 end
 
 local timing = nil
--- { pitch_every = match frames between two pitch samples, scan_every_ms = ms between two scans of the slot's store }
+-- { pitch_every_ms = real ms between two pitch samples (never frames: the match loop runs at any frame rate),
+--   scan_every_ms = ms between two scans of the slot's store }
 local function career_timing()
   if timing == nil then
-    timing = { pitch_every = config_count("career_stats", "pitch_every"),
+    timing = { pitch_every_ms = config_count("career_stats", "pitch_every_ms"),
                scan_every_ms = config_count("career_stats", "scan_every_ms") }
   end
   return timing
@@ -229,7 +233,7 @@ local t = { phase = "idle", match_no = 0 }
 
 local function new_tracker(match_no)
   return {
-    phase = "idle", match_no = match_no, excluded = nil, slot = 0, user = 0xFF, mi = 0, ticks = 0,
+    phase = "idle", match_no = match_no, excluded = nil, slot = 0, user = 0xFF, mi = 0, ticks = 0, pitch_at = nil,
     chain = OwnerChain.new(), last_owner = 0, seen = { 0, 0 }, goals = {}, own_goals_for = 0,
     pitch = {}, logged_pitch = false, mode = S.MODE_FREE, rec = S.rec_new(), keeper_now = 0, rival = 0,
     rival_rec = S.rec_new(), goal_log = {}, poss = { 0, 0 }, owner_team = 0xFF, stadium = 0,
@@ -258,6 +262,7 @@ local function begin(why)
   local game, diff = read_memory("u32", mi + P.info_game), read_memory("u8", mi + P.info_difficulty)
   VRFW.time.mark_step("career begin: match info")
   local ok_team, team = pcall(VRFW.table_files.team, game, diff)
+  if not ok_team then warn("rival team of game " .. tostring(game) .. " not read: " .. tostring(team)) end
   t.rival = (ok_team and type(team) == "number") and team or 0
   t.stadium = read_memory("u32", mi + P.info_stadium) or 0
   VRFW.time.mark_step("career begin: rival team")
@@ -382,16 +387,31 @@ local function sample_records()
   end
 end
 
-local function poll_owner()
-  local ball = game_global("ball")
-  if not ball or not VRFW.memory.is_pointer(ball) then return end
-  local o = read_memory("u32", ball + P.ball_owner) or 0
+-- a new ball owner `o` of team `owner_team`: the assist chain and the team that has the ball
+local function set_owner(o, owner_team)
   if o == t.last_owner then return end
   t.last_owner = o
-  local owner_team = read_memory("u8", ball + P.ball_owner_team) or 0xFF
   t.owner_team = (o ~= 0 and owner_team <= 1) and owner_team or 0xFF
   if t.owner_team <= 1 then OwnerChain.push(t.chain, o, owner_team) end
 end
+
+-- the ball owner read once: at the match's first tick and after a goal (match:possession fires on a change of owner
+-- only, and not for the first owner of a match)
+local function read_owner()
+  local ball = game_global("ball")
+  if not ball or not VRFW.memory.is_pointer(ball) then return end
+  local o = read_memory("u32", ball + P.ball_owner) or 0
+  set_owner(o, read_memory("u8", ball + P.ball_owner_team) or 0xFF)
+end
+
+-- every later owner comes with match:possession (a loose ball or a ball in flight is no owner: the team that had it
+-- keeps the possession time until another player has the ball)
+VRFW.on("match:possession", function(ev)
+  if t.phase ~= "tracking" then return nil end
+  local a = ev.actor
+  if a and a.handle and a.team then set_owner(a.handle, a.team) end
+  return nil
+end)
 
 -- the frame's real seconds go to the ball owner's team while the ball is in play (the frame event's own numbers)
 local function count_possession(m)
@@ -406,35 +426,55 @@ local function side_total(rec, key)
   return n
 end
 
-local function tick(ev)
-  if t.phase == "idle" then
-    begin("first tick")
-  elseif t.phase == "done" and match_info() == t.mi then
-    if score(t.mi, 0) + score(t.mi, 1) < t.seen[1] + t.seen[2] then begin("score reset (rematch)") end
-  end
+-- whether the tracked match is still the game's match; a new match info (retry, quit) drops the tracking, and the
+-- next tick begins the new match
+local function same_match()
   if t.phase ~= "tracking" then return false end
   if match_info() ~= t.mi then
     t.phase = "idle"
     return false
   end
-  t.ticks = t.ticks + 1
-  if t.excluded then return result_state() end
+  return true
+end
+
+-- a recorded match whose score went down: the same match is played again (rematch), a new tracker starts
+local function check_rematch()
+  if t.phase == "done" and match_info() == t.mi and score(t.mi, 0) + score(t.mi, 1) < t.seen[1] + t.seen[2] then
+    begin("score reset (rematch)")
+  end
+end
+
+-- the score's new goals (or its reset); after a change the assist chain starts again from the ball owner now
+local function follow_score()
   local b1, b2 = t.seen[1], t.seen[2]
   check_goals()
   if t.seen[1] ~= b1 or t.seen[2] ~= b2 then
     t.chain = OwnerChain.new()
     t.last_owner = 0
+    read_owner()
   end
-  poll_owner()
+end
+
+-- each frame: begins a match at its first tick, adds the frame's possession time and takes the timed pitch and
+-- records sample; goals, the result and the match identity come from the match events below
+local function tick(ev)
+  if t.phase == "idle" then begin("first tick") end
+  if t.phase ~= "tracking" then return end
+  t.ticks = t.ticks + 1
+  if t.excluded then return end
+  if t.ticks == 1 then read_owner() end
   count_possession(ev and ev.match)
-  if t.ticks <= 3 or t.ticks % career_timing().pitch_every == 0 then
-    VRFW.time.mark_step("career tick: goals and owner")
+  -- the first ticks of a match (its starting players), then every pitch_every_ms of real time
+  local now = VRFW.now_ms()
+  if t.ticks <= 3 or t.pitch_at == nil or now - t.pitch_at >= career_timing().pitch_every_ms then
+    if not same_match() then return end
+    t.pitch_at = now
+    VRFW.time.mark_step("career tick: match identity")
     sample_pitch()
     VRFW.time.mark_step("career tick: pitch")
     sample_records()
     VRFW.time.mark_step("career tick: records")
   end
-  return result_state()
 end
 
 -- record the match (once)
@@ -544,7 +584,13 @@ function BasicQOL.Career.Match(mode)
   elseif mode == 3 then
     if t.phase == "tracking" then finalize("result screen") end
   else
-    if tick() then finalize("result state") end
+    -- the whole check at once: a rematch, a begin, the frame step, the score and the result
+    check_rematch()
+    tick()
+    if same_match() then
+      if not t.excluded then follow_score() end
+      if result_state() then finalize("result state") end
+    end
   end
   if t.phase == "tracking" then return 1 elseif t.phase == "done" then return 2 end
   return 0
@@ -553,8 +599,34 @@ end
 -- The tracker's clock: each frame of a match's actor loop, in this VM (the match HUD announces only the kick-off,
 -- mode 1, and the result screen, mode 3; it no longer asks the tracker every frame through the command).
 VRFW.on("frame:tick", function(ev)
-  if tick(ev) then finalize("result state") end
+  tick(ev)
+  return nil
 end)
+
+-- a goal: its scorer, assist and second (the frame poll of the score sends it)
+VRFW.on("match:goal", function()
+  if same_match() and not t.excluded then follow_score() end
+  return nil
+end)
+
+-- a soccer state change: a rematch after the result, a score reset, and the result state (6 event, 7 menu) that
+-- records the match once
+VRFW.on("match:state_enter", function(ev)
+  check_rematch()
+  if not same_match() then return nil end
+  if not t.excluded then follow_score() end
+  local st = tonumber(ev and ev.arg)
+  if st == STATE_RESULT_EVENT or st == STATE_RESULT_MENU then finalize("result state") end
+  return nil
+end)
+
+-- the game enters or leaves a match: a different match info ends the tracking of the old one
+for _, event in ipairs({ "match:start", "match:end" }) do
+  VRFW.on(event, function()
+    same_match()
+    return nil
+  end)
+end
 
 local function plate_player(hdl)
   hdl = tonumber(hdl) or 0
@@ -636,52 +708,20 @@ function BasicQOL.Career.Params(slot)
   return table.concat(out, ",")
 end
 
-local T = require "lib/original_names_tables"
-
 local club_rows = {}
 local history_rows = {}
-local club_names = { lang = nil, rows = {}, asked = {}, base = {}, text = {} }
-
-local function club_load_names(lang, ids)
-  if club_names.lang ~= lang then
-    club_names = { lang = lang, rows = {}, asked = {}, base = club_names.base, text = club_names.text }
-  end
-  local missing = {}
-  for _, id in ipairs(ids) do
-    if not club_names.asked[id] then
-      club_names.asked[id] = true
-      missing[#missing + 1] = id
-    end
-  end
-  if #missing == 0 then return end
-  local ok, rows = pcall(VRFW.files.text_rows, T.text_key(lang, T.CHARA), missing)
-  if (not ok or type(rows) ~= "table") and lang ~= "en" then
-    ok, rows = pcall(VRFW.files.text_rows, T.text_key("en", T.CHARA), missing)
-  end
-  for id, r in pairs((ok and type(rows) == "table") and rows or {}) do
-    club_names.rows[id] = r
-  end
-end
+-- the names of the params the last BasicQOL.Career.Club call shows (VRFW.names.card_names), and each param's base
+local club_names = {}
+local club_bases = {}
 
 local function club_base_of(param)
-  local b = club_names.base[param]
+  local b = club_bases[param]
   if b == nil then
     local ok, c = pcall(VRFW.character.base_of, param)
     b = (ok and type(c) == "number") and c or false
-    club_names.base[param] = b
+    club_bases[param] = b
   end
   return b or nil
-end
-
-local function club_name_text_of(base)
-  if not base then return nil end
-  local id = club_names.text[base]
-  if id == nil then
-    local ok, c = pcall(VRFW.character.character, base)
-    id = (ok and type(c) == "table" and type(c.name_text) == "number") and c.name_text or false
-    club_names.text[base] = id
-  end
-  return id or nil
 end
 
 -- the character params a history row names (man of the match, scorers, the goal list's scorers)
@@ -695,17 +735,9 @@ local function history_params(e)
   return out
 end
 
-local function club_name_of(base)
-  local id = club_name_text_of(base)
-  local r = id and club_names.rows[id]
-  local s = r and r[0]
-  if type(s) == "string" and s ~= "" then return T.strip_furigana(s) end
-  return ""
-end
-
 local function name_of_param(param)
   if not param or param == 0 then return "" end
-  return club_name_of(club_base_of(param))
+  return club_names[param] or ""
 end
 
 -- the crest key of a team of the team table ("" when it has none), kept per team
@@ -746,22 +778,19 @@ function BasicQOL.Career.Club(code)
   scan_and_date(false)
   local st = ensure_store()
   if not st then return false, 0, 0, today, 0 end
-  local name_ids, live = {}, VRFW.save.card_keys.handles()
+  local params, live = {}, VRFW.save.card_keys.handles()
   -- the players of the club now: each entry's card (its key is the card id) still in the bank
   for k, s in pairs(st.players) do
     if live[k] and s.matches > 0 then
-      local base = club_base_of(s.param)
-      club_rows[#club_rows + 1] = { base = base or 0, s = s }
-      local name_id = club_name_text_of(base)
-      if name_id then name_ids[#name_ids + 1] = name_id end
+      club_rows[#club_rows + 1] = { base = club_base_of(s.param) or 0, param = s.param, s = s }
+      params[#params + 1] = s.param
     end
   end
   local hist = st.history or {}
   local teams, team_seen = {}, {}
   for _, e in ipairs(hist) do
     for _, param in ipairs(history_params(e)) do
-      local name_id = club_name_text_of(club_base_of(param))
-      if name_id then name_ids[#name_ids + 1] = name_id end
+      params[#params + 1] = param
     end
     if e.rival ~= 0 and not team_seen[e.rival] then
       team_seen[e.rival] = true
@@ -769,9 +798,10 @@ function BasicQOL.Career.Club(code)
     end
   end
   local lang = VRFW.names.language(code)
-  club_load_names(lang, name_ids)
+  local ok_names, names = pcall(VRFW.names.card_names, params, lang)
+  club_names = (ok_names and type(names) == "table") and names or {}
   for _, r in ipairs(club_rows) do
-    r.name = club_name_of(r.base ~= 0 and r.base or nil)
+    r.name = name_of_param(r.param)
   end
   local ok_teams, team_names = pcall(VRFW.names.shown_team_names, teams, lang)
   if not ok_teams or type(team_names) ~= "table" then team_names = {} end

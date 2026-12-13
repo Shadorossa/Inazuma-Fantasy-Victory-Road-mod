@@ -26,10 +26,9 @@ function fly.start()
   if VRFW.online_play() then
     return
   end
-  fly.shot_seconds = VRFW.host.command(1517091621, fly.MOD, "prematch_flythrough.shot_seconds")
-  if type(fly.shot_seconds) ~= "number" or fly.shot_seconds <= 0 then
-    fly.log("options.toml [config.prematch_flythrough] shot_seconds missing: no fly-through")
-    return
+  fly.shot_seconds = VRFW.host.config(fly.MOD, "prematch_flythrough.shot_seconds", "number")
+  if fly.shot_seconds <= 0 then
+    error("options.toml [config.prematch_flythrough] shot_seconds must be above 0, got " .. fly.shot_seconds)
   end
   fly.running = true
   fly.shot = 0

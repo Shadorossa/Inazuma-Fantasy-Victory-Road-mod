@@ -35,8 +35,8 @@ if BasicQOL.bank_popup == nil then
       EXPLAIN_RETIRE = 636011825, EXPLAIN_RECOVER = 3363291442,
       EXPLAIN_AUTO_RECOVER = 1955677377,
     },
-    -- The popup's window: sub_window_group getMaxParamNum takes the row count as its size code; the retail window
-    -- holds six rows and stands at x 480, and each row past those six moves it up by one row height (70 px).
+    -- The popup's window: its size code from its row count (VRFW.list_rows.size_code); the retail window holds six
+    -- rows and stands at x 480, and each row it shows past those six moves it up by one row height (70 px).
     RETAIL_ROWS = 6, ROW_HEIGHT = 70, WINDOW_X = 480,
     -- The explanation window the retail popup fills, and where the retail puts it.
     EXPLANATION = {
@@ -57,12 +57,11 @@ if BasicQOL.bank_popup == nil then
     TEAM_TYPE_ELEVEN = 0,
     -- The team set field that holds the formation (CMND_GET_TEAM_SET_INFO).
     TEAM_SET_FORMATION = 4,
-    -- Frames a screen gets to appear, and frames the player page gets to open.
-    SCREEN_OPEN_FRAMES = 120,
-    PLATE_OPEN_FRAMES = 20,
     LOG_LINES = 40,
     shown = false, armed = false, save_after_retire = false, bonds_club = false,
     guide_owner = nil, window_wrapper = nil, logged = 0, logger = nil, rows = nil,
+    -- The rows the popup's window shows (the rest scroll).
+    shown_rows = 0,
     -- The set card the popup is for (pressed on the filtered bank grid: { handle, set } / { handle, base = true });
     -- nil = a plain card.
     card = nil,
@@ -97,6 +96,19 @@ if BasicQOL.bank_popup == nil then
 
   local function menu_exists(menu)
     return funcLuaMenuCommand(C.IS_EXIST_MENU_OBJECT, menu) == true
+  end
+
+  -- Whether a menu exists, asked again only after a menu opened or closed somewhere (VRFW.menu.presence).
+  local function menu_present(menu)
+    return VRFW.menu.presence.ask(VRFW.commands.IS_EXIST_MENU, menu)
+  end
+
+  -- A started real-time wait of options.toml [config.bank_player_popup] `key` seconds (an error names a missing key).
+  local function wait_of(key)
+    local w = VRFW.key_repeat.wait_seconds(VRFW.host.config("BasicQOL", "bank_player_popup." .. key, "number"))
+    w:start()
+    w.seconds = v
+    return w
   end
 
   local function refuse_sound()
@@ -227,19 +239,21 @@ if BasicQOL.bank_popup == nil then
     funcLuaCommand(C.OPEN_MENU_OBJECT, menu)
     coroutine.yield()
     local appeared = false
-    for _ = 1, P.SCREEN_OPEN_FRAMES do
-      if menu_exists(menu) then
+    local wait = wait_of("screen_open_seconds")
+    while true do
+      if menu_present(menu) then
         appeared = true
         break
       end
+      if wait:over() then break end
       coroutine.yield()
     end
     if appeared then
-      while menu_exists(menu) do
+      while menu_present(menu) do
         coroutine.yield()
       end
     else
-      log("menu did not open", menu)
+      log("menu did not open within", wait.seconds, "s", menu)
       refuse_sound()
     end
     coroutine.yield()
@@ -348,10 +362,8 @@ if BasicQOL.bank_popup == nil then
 
   -- Whether the player page is open over the bank (the bank script's local `flag`); nil when it cannot be read.
   local function plate_open()
-    local ok, flag = pcall(function()
-      return VRFW.host.hosts[STEM].L.flag
-    end)
-    if ok and type(flag) == "boolean" then
+    local flag = VRFW.host.local_value(STEM, "flag")
+    if type(flag) == "boolean" then
       return flag
     end
     return nil
@@ -364,7 +376,9 @@ if BasicQOL.bank_popup == nil then
     local close_after = false
     if was_open ~= true and type(OpenPersonalPlate) == "function" then
       close_after = pcall(OpenPersonalPlate) and was_open == false
-      for _ = 1, P.PLATE_OPEN_FRAMES do
+      -- the page slides in (retail PlayOffsetAnimCharaBankPersonalPlate): the editor starts once that animation ran
+      local slide = wait_of("plate_slide_seconds")
+      while not slide:over() do
         coroutine.yield()
       end
     end
@@ -569,7 +583,8 @@ if BasicQOL.bank_popup == nil then
         local ok, window = guarded("rows", popup_rows, GetSelectedCharaStHdlInList())
         if ok then
           P.shown = true
-          count, texts, size = #window.texts, window.texts, #window.texts
+          count, texts = #window.texts, window.texts
+          size, P.shown_rows = VRFW.list_rows.size_code(count)
           enabled, check_boxes = window.enabled, window.check_boxes
         end
       end
@@ -594,7 +609,7 @@ if BasicQOL.bank_popup == nil then
   local function settle_popup()
     funcLuaCommand(P.CHECK_BOX, P.RETAIL_ROW.AUTO_RECOVER, false)
     funcLuaCommand(P.CHECK_BOX, check_box_position(), auto_recover_on())
-    funcLuaCommand(C.SET_SUB_WINDOW_POSITION, P.WINDOW_X, -(#P.rows - P.RETAIL_ROWS) * P.ROW_HEIGHT)
+    funcLuaCommand(C.SET_SUB_WINDOW_POSITION, P.WINDOW_X, -(P.shown_rows - P.RETAIL_ROWS) * P.ROW_HEIGHT)
   end
 
   -- Shows the explanation of a row, or closes the window for a row without one.

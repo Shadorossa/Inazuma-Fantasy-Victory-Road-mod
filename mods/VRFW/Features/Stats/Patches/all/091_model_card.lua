@@ -15,6 +15,8 @@ if VRFW.model_card == nil then
     COMPLETE = VRFW.commands.MODEL_COMPLETE,         -- (layer, idx, slot) -> the build is complete
     MODEL_VIS = VRFW.commands.MODEL_VISIBLE,        -- funcLuaCommand (model handle, on)
     LOADING = 2475005551,
+    OBJECT_OF = 117654406,         -- funcLuaCommand (model handle) -> ok, the character's scene object (0 = not live)
+    IS_PLAYING = VRFW.commands.GET_IS_PLAY_MOTION,     -- funcLuaCommand (object, clip) -> the clip plays
     TO_MODEL = VRFW.commands.PARAM_TO_CHARA,          -- funcLuaCommand (chara_param) -> chara
     TURN_CONTROL = 1195674914,     -- (layer, idx, on): the right stick turns the model
     ROT = 2463117189,              -- (layer, idx, rx, ry, rz)
@@ -177,6 +179,31 @@ if VRFW.model_card == nil then
         stand = 2263925137 --[[立ち1L]], phase = "wait", n = 0, ok = 0 }
     end
 
+    -- the character's scene object of model handle `h` (nil while it is not live)
+    local function SceneObject(h)
+      local ok, has, object = pcall(funcLuaCommand, CMD.OBJECT_OF, h)
+      if ok and has == true and type(object) == "number" and object ~= 0 then return object end
+      return nil
+    end
+
+    -- true when scene object `object` plays clip `clip`
+    local function ClipPlaying(object, clip)
+      local ok, playing = pcall(funcLuaCommand, CMD.IS_PLAYING, object, clip)
+      return ok and playing == true
+    end
+
+    -- the built, placed and posed model goes up (stays hidden for a pool's hidden card)
+    local function Show(H)
+      Log("shown", H.want.card, H.clip and H.clip.name or "stand")
+      if K.visible then
+        Cover(true)
+        Visible(true)
+      else
+        Visible(false)
+      end
+      H.phase = "up"
+    end
+
     local function Free()
       Visible(false)
       VRFW.host.menu_command(CMD.SET_CHARA, layer, 0, 0, 0)
@@ -313,20 +340,44 @@ if VRFW.model_card == nil then
             H.clip = nil
           end
         end
+        H.phase, H.n = "live", 0
+      elseif H.phase == "live" then
+        -- the clip goes to the model only once its scene object is live: MODEL_COMPLETE turns true a step or more
+        -- before, and a clip sent then may be lost (the model drew its bind pose; model-card.md section 4)
+        Visible(false)
+        local h = Handle()
+        local object = h and SceneObject(h) or nil
+        if object == nil and H.n < MAX_FRAMES then return end
+        Log("live", H.n, tostring(object ~= nil))
         -- the clip plays on the built model itself, as retail ChangeCharaModel does (CMD.MOTION would only hand it to
-        -- the next build); a clip of a pack just attached plays once the pack is on the model, no frames waited
+        -- the next build); a clip of a pack just attached plays once the pack is on the model
+        local played = false
         if H.clip ~= nil and H.clip.clip ~= H.stand and h then
-          local ok = pcall(funcLuaCommand, CMD.PLAY, h, H.clip.clip)
-          Log("play", H.clip.name, tostring(ok))
+          played = pcall(funcLuaCommand, CMD.PLAY, h, H.clip.clip)
+          Log("play", H.clip.name, tostring(played))
         end
-        Log("shown", H.want.card, H.clip and H.clip.name or "stand")
-        if K.visible then
-          Cover(true)
-          Visible(true)
+        if not played then
+          -- the build's own stand has played since the build
+          Show(H)
+          return
+        end
+        H.object, H.phase, H.n = object, "pose", 0
+      elseif H.phase == "pose" then
+        -- hidden until the clip is confirmed playing, then one step more: shown in the step of the play, the first
+        -- frame drew the bind pose (T-pose) before the animation update of the clip
+        Visible(false)
+        if H.confirmed then
+          Show(H)
+          return
+        end
+        local playing = H.object ~= nil and ClipPlaying(H.object, H.clip.clip)
+        if not playing and H.n < MAX_FRAMES then return end
+        Log("posing", H.clip.name, H.n, tostring(playing))
+        if playing then
+          H.confirmed = true
         else
-          Visible(false)
+          Show(H)
         end
-        H.phase = "up"
       elseif H.phase == "up" then
         if not same_box(H.placed_box, H.want.box) or H.placed_turn ~= H.want.turn then Place(H) end
       end

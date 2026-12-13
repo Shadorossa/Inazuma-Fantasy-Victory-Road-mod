@@ -1,4 +1,4 @@
--- lua_patch.scope: every (replaces OnOpenLayer at load)
+-- lua_patch.scope: menus (replaces OnOpenLayer at load)
 
 -- Internal: VRFW: the score card of the champions' celebration (docs/framework/trophy.md).
 VRFW.trophy_board = VRFW.trophy_board or {}

@@ -1,4 +1,4 @@
--- lua_patch.scope: every (wraps MENU_DEF.OpenSubWindow at load)
+-- lua_patch.scope: wraps MENU_DEF.OpenSubWindow
 
 -- menu_engine: STADIUM LIST PAGES, VRFW.stadium_pages.
 if VRFW.stadium_pages == nil then

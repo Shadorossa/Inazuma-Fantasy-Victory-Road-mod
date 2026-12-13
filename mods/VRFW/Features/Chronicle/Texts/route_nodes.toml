@@ -2,18 +2,20 @@ type = "VRFW.Game.Text"
 # The command menu of a Chronicle route node ([[VRFW.RouteNode]], docs/framework/route-board.md §6f): the button guide
 # of a row its `ClosedDifficulties` closes (graft route_nodes, rn_common.lua).
 
-schema = 2
 table = "menu_text"
 
-# a closed difficulty row (drawn locked, Accept refused); crc32("vrfw_route_node_difficulty_closed")
+# a closed difficulty row (drawn locked, Accept refused): a battle not out yet (owner 2026-12-09);
+# crc32("vrfw_route_node_difficulty_closed")
 [[add]]
 id = "vrfw_route_node_difficulty_closed"
-text.en = "Not available"
-text.es = "No disponible"
-text.fr = "Indisponible"
-text.de = "Nicht verfügbar"
-text.it = "Non disponibile"
-text.pt = "Indisponível"
-text.ja = "利用できません"
-text.zh_hans = "不可用"
-text.zh_hant = "無法使用"
+text = {
+  en = "Coming in a future update",
+  es = "Llegará en una próxima actualización",
+  fr = "Arrive dans une prochaine mise à jour",
+  de = "Kommt in einem zukünftigen Update",
+  it = "Arriverà in un prossimo aggiornamento",
+  pt = "Chega numa próxima atualização",
+  ja = "今後のアップデートで登場予定",
+  zh_hans = "将在后续更新中推出",
+  zh_hant = "將在後續更新中推出",
+}

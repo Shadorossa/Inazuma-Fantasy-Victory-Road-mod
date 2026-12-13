@@ -42,6 +42,25 @@ if VRFW.formation_place_bits == nil then
   end
 end
 
+-- VRFW.formation_spot(formation, place): where formation place `place` stands on the pitch in the game's formation
+-- data (CMND_GET_SOCCER_FORMATION_INFO kind 4, the base set the dock's lineup draws from): x across (the pitch's middle
+-- 0, about -30 .. 30) and y along it (the middle 0, the own goal about -47, the rival's +47); nil when the game gives
+-- none. Call: in a handler.
+if VRFW.formation_spot == nil then
+  local SPOT_KIND, BASE_SET = 4, 2  -- CMND_GET_SOCCER_FORMATION_INFO kind: a place's spot; its set the dock draws
+
+  function VRFW.formation_spot(formation, place)
+    if type(formation) ~= "number" or type(place) ~= "number" then
+      return nil
+    end
+    local ok, x, _, y = VRFW.host.command(VRFW.commands.GET_SOCCER_FORMATION_INFO, SPOT_KIND, formation, place, BASE_SET)
+    if ok ~= true or type(x) ~= "number" or type(y) ~= "number" then
+      return nil
+    end
+    return x, y
+  end
+end
+
 -- VRFW.keeper_bits(bits): true when scPosType bits (VRFW.formation_place_bits) hold the goalkeeper's bit.
 -- VRFW.formation_keeper_place(formation, place): true when formation place `place` is the goalkeeper's, as retail
 -- UpdateViewChara3DModel tests it.

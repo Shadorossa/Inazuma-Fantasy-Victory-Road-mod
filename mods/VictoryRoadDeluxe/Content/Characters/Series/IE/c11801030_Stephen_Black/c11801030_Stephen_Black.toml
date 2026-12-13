@@ -1,0 +1,34 @@
+type = "VRFW.Character"
+
+[[edit]]
+id = "VR.Character.Stephen_Black"
+tags = ["rebel", "wall"]
+
+[edit.model]
+colours = { hair = "#DBCCAF", face = "#D49957", iris = "", skin = "#D49957" }
+
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 154, control = 203, technique = 181, pressure = 211, physical = 235, intelligence = 246, agility = 194, freedom = 144 }
+
+[edit.skills]
+techniques = {
+  "VR.Technique.Afterimage" = 13,
+  "VR.Technique.Harvest" = 20,
+  "VR.Technique.Diabolical_Cut" = 38,
+  "VR.Technique.Devil_Ball" = 38,
+}
+
+[edit.passive]
+name = {
+  en = "Dirty Play",
+  es = "Juego sucio",
+  fr = "Jeu sale",
+  de = "Schmutziges Spiel",
+  it = "Gioco sporco",
+  pt = "Jogo sujo",
+  ja = "汚いプレー",
+  zh_hans = "肮脏打法",
+  zh_hant = "骯髒打法",
+}
+effects = { block_power = "+6%", if = { ball = { who = "raimon_rosters", side = "rival" } } }

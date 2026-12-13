@@ -1,23 +1,28 @@
 # InazumaFantasy: the Inazuma Fantasy content mod (docs/mods/inazumafantasy.md, port plan docs/plans/mods/inazumafantasy-port.md).
 id = "InazumaFantasy"
 name = "Inazuma Fantasy"
-version = "0.4.4"
-vrfw = "0.4.0"
-description.en = "Additions from the Fantasy team."
-description.es = "Añadidos del equipo de Fantasy."
-description.fr = "Ajouts de l'équipe Fantasy."
-description.de = "Ergänzungen vom Fantasy-Team."
-description.it = "Aggiunte del team Fantasy."
-description.pt = "Adições da equipe Fantasy."
-description.ja = "Fantasy チームによる追加要素。"
-description.zh_hans = "Fantasy 团队的新增内容。"
-description.zh_hant = "Fantasy 團隊的新增內容。"
+version = "0.4.6"
+vrfw = "0.4.6"
+format = 1
+description = {
+  en = "Additions from the Fantasy team.",
+  es = "Añadidos del equipo de Fantasy.",
+  fr = "Ajouts de l'équipe Fantasy.",
+  de = "Ergänzungen vom Fantasy-Team.",
+  it = "Aggiunte del team Fantasy.",
+  pt = "Adições da equipe Fantasy.",
+  ja = "Fantasy チームによる追加要素。",
+  zh_hans = "Fantasy 团队的新增内容。",
+  zh_hant = "Fantasy 團隊的新增內容。",
+}
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_token01"
 author = "Fantasy Team"
 author_steam = "76561199013321372"
 priority = 0
 tags = ["Gameplay", "Content/Characters"]
 updated = "2026-11-16"
+# The series of its new moves that name none (a move writes `series` only when it differs).
+series = "InazumaFantasy.Series.IEFantasy"
 
 # The game build this mod is made for: the launcher's Game version page offers this Steam depot manifest for download.
 [recommended_game]
@@ -33,17 +38,3 @@ BasicQOL = ">=0.4.0"
 # The saga row of this mod's moves in the move filter's series tab.
 [saga]
 text = "InazumaFantasy.saga_name"
-
-# Texts several things share (docs/framework/mod-layout-v2.md section 7).
-[text]
-saga_name.en = "Inazuma Eleven Fantasy"
-saga_name.es = "Inazuma Eleven Fantasy"
-saga_name.fr = "Inazuma Eleven Fantasy"
-saga_name.de = "Inazuma Eleven Fantasy"
-saga_name.it = "Inazuma Eleven Fantasy"
-saga_name.pt = "Inazuma Eleven Fantasy"
-saga_name.ja = "イナズマイレブン ファンタジー"
-saga_name.zh_hans = "闪电十一人 Fantasy"
-saga_name.zh_hant = "閃電十一人 Fantasy"
-title_background_key_art.en = "Inazuma Fantasy"
-title_background_key_art.same_in_all = true

@@ -1,88 +1,72 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 3
-language = "en"
 
 # A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
-
-[[add]]
-id = "npc_face_019"  # index number 19, retail row c11907030_notplayer
-template = "stan_proud"
-row = "c91907030"
-voice = "none"
-
-[add.base_row]
-name_text = 0xA115F47F
-short_name_text = 0
-upper_name_text = 0
-model = "c11907030_notplayer"
-description_text = 0
-series = "chara_series_ares"  # his folder's series, not his template's (Stan Proud: Chrono Stone)
-team_1 = 0x2B7F33B4  # the game's no-school belong team, not the template's school
-in_go2 = 0
-in_ares = 1
 
 # Othman Laspic (es «Deimos Fobos», ja 御堂院 宗忠), the man behind the Ares system of Inazuma Eleven Ares, on his
 # retail model (his own clothes u11907030, the VictoryRoadDeluxe outfit «Othman Laspic»). No game gives him stats or
 # moves, so his card is cloned from the Ares card of Heath Moore (c07030010, FW / DF, fire), the player his Ares system
 # shaped, with Heath Moore's Ares moves; own stats of his own design in Characters/Roster/chronicle.toml. The album signs him.
-[[add.cards]]
+# base_row.series: his folder's series, not his template's (Stan Proud: Chrono Stone)
+# base_row.team_1: the game's no-school belong team, not the template's school
+[[add]]
+id = "Npc_Face_019"
+template = "VR.Character.Stan_Proud"
+
+[add.base]
+voice = false
+name_text = 0xA115F47F
+short_name_text = 0
+upper_name_text = 0
+model = "c11907030_notplayer"
+description_text = 0
+series = "VR.Series.IEAres"
+team_1 = 0x2B7F33B4
+in_go2 = 0
+in_ares = 1
+
+[add.model]
+colours = { hair = "#C2C5BA", face = "#BA835A", iris = "", skin = "#BA835A", zones = { face = "c11907030_face.png", hair = "c11907030_hair.png" } }
+
+[add.param]
 id = "npc_faces_npc_face_019_card"
-from = "c07030010"  # Heath Moore's Ares card (c07030010)
+from = "VR.Character.Heath_Moore@Ares"
 rank = 3
 element = "fire"
 position = "fw"
 sub_position = "df"
 
-[add.cards.moves]
-whs02890 = 13  # Royal Lancer
-who00810 = 20  # Dance on Air
-whs00510 = 30  # Meteor Blade
-who00730 = 38  # Hey Presto
-
-[[add.embed]]
-type = "VRFW.Character.MiximaxPalette"
-schema = 1
-
-[[add.embed.add]]
-character = "c91907030"  # npc_face_019
-hair = "#C2C5BA"
-face = "#BA835A"
-iris = ""
-skin = "#BA835A"
-zones = { face = "c11907030_face.png", hair = "c11907030_hair.png" }
+[add.skills]
+techniques = {
+  "VR.Technique.Royal_Lancer" = 13,
+  "VR.Technique.Dance_On_Air" = 20,
+  "VR.Technique.Meteor_Blade" = 30,
+  "VR.Technique.Hey_Presto" = 38,
+}
 
 # Othman Laspic (npc_face_019): own stats of his own design (his card template is the Ares card of Heath Moore, c07030010)
+# cards.stats: own design, total 1820 (rank 3 VRD cards: median 1777, upper quartile 1822): the Ares system's creator, a FW / DF hybrid (shot, pressure, body, a schemer's intelligence)
+# archetype tags (owner 2026-12-03: every new VRD player has them)
 [[edit]]
-id = "VictoryRoadDeluxe.npc_face_019"
+id = "VictoryRoadDeluxe.Character.Npc_Face_019"
+tags = ["striker"]
 
-[[edit.cards]]
-id = "npc_faces_npc_face_019_card"
-growth_pattern = 1
-growth = "normal"
-stats = { kick = 296, control = 228, technique = 220, pressure = 256, physical = 222, intelligence = 262, agility = 156, freedom = 138 }  # own design, total 1820 (rank 3 VRD cards: median 1777, upper quartile 1822): the Ares system's creator, a FW / DF hybrid (shot, pressure, body, a schemer's intelligence)
+[edit.param]
+growth_pattern = "specialist"
+stats = { kick = 296, control = 228, technique = 220, pressure = 256, physical = 222, intelligence = 262, agility = 156, freedom = 138 }
+rank = 0
 
 # own passive Desert Mirage (owner 2026-12-03): in the opponent's half: his shot power +6 %
 [edit.passive]
-id = "desert_mirage"
-name.en = "Desert Mirage"
-name.es = "Espejismo del desierto"
-name.fr = "Mirage du désert"
-name.de = "Wüstenspiegelung"
-name.it = "Miraggio del deserto"
-name.pt = "Miragem do deserto"
-name.ja = "砂漠の蜃気楼"
-name.zh_hans = "沙漠蜃景"
-name.zh_hant = "沙漠蜃景"
-icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
-when = "opponent_half"
-shot_power = "+6%"
-
-# archetype tags (owner 2026-12-03: every new VRD player has them)
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-
-[[edit.embed.VRFW.CharacterTags]]
-character = "VictoryRoadDeluxe.npc_face_019"
-tags = ["striker"]
+name = {
+  en = "Desert Mirage",
+  es = "Espejismo del desierto",
+  fr = "Mirage du désert",
+  de = "Wüstenspiegelung",
+  it = "Miraggio del deserto",
+  pt = "Miragem do deserto",
+  ja = "砂漠の蜃気楼",
+  zh_hans = "沙漠蜃景",
+  zh_hant = "沙漠蜃景",
+}
+effects = { shot_power = "+6%", if = { zone = "rival_half" } }

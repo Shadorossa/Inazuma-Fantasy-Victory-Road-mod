@@ -1,14 +1,17 @@
 type = "VRFW.Framework.DeclSchema"
-schema = 1
 
 [[add]]
 # v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
 id = "VRFW.Character.CoachLook"
 version = 1
-label = "Coach looks"
-label_es = "Aspecto de entrenadores"
-doc = "While the rule holds, a coach who plays or stands as a member of the team keeps his coach clothes."
-doc_es = "Mientras se cumple la regla, un entrenador que juega o está como miembro del equipo mantiene su ropa de entrenador."
+label = {
+  en = "Coach looks",
+  es = "Aspecto de entrenadores",
+}
+doc = {
+  en = "While the rule holds, a coach who plays or stands as a member of the team keeps his coach clothes.",
+  es = "Mientras se cumple la regla, un entrenador que juega o está como miembro del equipo mantiene su ropa de entrenador.",
+}
 
 [add.entry.CoachLook]
 doc = "while the rule holds, a coach / manager dressed by the player-kit path (a match where he plays or stands as a member) keeps his coach clothes"
@@ -22,4 +25,3 @@ when = { type = "when", doc = "conditions on the declaring mod's config: all mus
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"
-v1_key = "name"

@@ -1,3 +1,6 @@
+-- vrfw: budget = 200000, memory_kb = 4096
+-- BasicQOL's scripts of the view forms (docs/mods/basicqol.md).
+-- View forms: the form indicator's layout for the graft.
 -- View forms: the form indicator of «Ver apariencia» (graft basicqol_view_forms) reads its layout from here, which is
 -- options.toml [config.view_forms] (screen px of a 1920 x 1080 frame, y down).
 BasicQOL = BasicQOL or {}

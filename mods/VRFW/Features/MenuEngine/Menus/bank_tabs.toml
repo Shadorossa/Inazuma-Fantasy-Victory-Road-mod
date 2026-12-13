@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-schema = 2
 
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu"
@@ -36,19 +35,9 @@ add_commands = [
     { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "vrfw_bank_tab_next" },
 ]
 
-# The L2 / R2 prompts open and close with the bank (default group flags) and start hidden: the tab bar caps place
-# and show them on a paged bar (VRFW.bank_tabs, 021_bank_tabs.lua).
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-add_layer = { name = "vrfw_bank_page_keys", object = "team00_40_change_page_guide", count = 2, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu", after = "team00_01_p4_check_mark" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu_for_search"
-add_layer = { name = "vrfw_bank_page_keys", object = "team00_40_change_page_guide", count = 2, after = "team00_01_p4_check_mark", groups = [{ group = "chara_bank_menu_for_search", after = "team00_01_p4_check_mark" }] }
-
 # The spirit list (soccer_summon_menu) pages the same tabs while a mod's view is open (VRFW.spirit_list_view): L1 / R1
-# walk them across the pages, and the L2 / R2 prompts sit at the bar's ends (hidden on the game's own spirit list, one
-# page). Its bar keeps its 10 retail tab instances: a page is 10 tabs.
+# walk them across the pages. Its bar keeps its 10 retail tab instances: a page is 10 tabs. The L2 / R2 page keys and
+# their prompts come from VRFW's automatic tab pages (every screen with a list tab bar, docs/framework/tab-pages.md).
 [[VRFW.MenuPatch]]
 menu = "soccer_summon_menu"
 remove_commands = [
@@ -60,9 +49,6 @@ add_commands = [
     { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "vrfw_bank_tab_next" },
 ]
 
-[[VRFW.MenuPatch]]
-menu = "soccer_summon_menu"
-add_layer = { name = "vrfw_bank_page_keys", object = "team00_40_change_page_guide", count = 2, after = "cmn01_15_egg_icon_tab", groups = [{ group = "soccer_summon_menu", after = "cmn01_15_egg_icon_tab" }] }
 
 [[VRFW.MenuLayout]]
 file = "common/menu/20_cmn/cmn06/cmn06_04/cmn06_04.g4pkm"
@@ -151,16 +137,16 @@ scale = [0.9167, 0.9167, 1.0]
 [[VRFW.MenuObjectSet]]
 object = "cmn06_04_list_tab_attach_11_only"
 add = [
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xA27FFCD4, 0x00502CC8, 0xF10EEA88, 0], after = { parameter = "NullLayerName", match = { 1 = 0x76175091, 2 = 0x68A9EE15, 3 = 0x1F960C4C, 4 = 0 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x3B76AD6E, 0x99597D72, 0xF10EEA88, 1], after = { parameter = "NullLayerName", match = { 1 = 0xA27FFCD4, 2 = 0x00502CC8, 3 = 0xF10EEA88, 4 = 0 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x4C719DF8, 0xEE5E4DE4, 0xF10EEA88, 2], after = { parameter = "NullLayerName", match = { 1 = 0x3B76AD6E, 2 = 0x99597D72, 3 = 0xF10EEA88, 4 = 1 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xD215085B, 0x703AD847, 0xF10EEA88, 3], after = { parameter = "NullLayerName", match = { 1 = 0x4C719DF8, 2 = 0xEE5E4DE4, 3 = 0xF10EEA88, 4 = 2 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xA51238CD, 0x073DE8D1, 0xF10EEA88, 4], after = { parameter = "NullLayerName", match = { 1 = 0xD215085B, 2 = 0x703AD847, 3 = 0xF10EEA88, 4 = 3 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x3C1B6977, 0x9E34B96B, 0xF10EEA88, 5], after = { parameter = "NullLayerName", match = { 1 = 0xA51238CD, 2 = 0x073DE8D1, 3 = 0xF10EEA88, 4 = 4 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x4B1C59E1, 0xE93389FD, 0xF10EEA88, 6], after = { parameter = "NullLayerName", match = { 1 = 0x3C1B6977, 2 = 0x9E34B96B, 3 = 0xF10EEA88, 4 = 5 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xDBA34470, 0x798C946C, 0xF10EEA88, 7], after = { parameter = "NullLayerName", match = { 1 = 0x4B1C59E1, 2 = 0xE93389FD, 3 = 0xF10EEA88, 4 = 6 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xACA474E6, 0x0E8BA4FA, 0xF10EEA88, 8], after = { parameter = "NullLayerName", match = { 1 = 0xDBA34470, 2 = 0x798C946C, 3 = 0xF10EEA88, 4 = 7 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xCC63FD03, 0x6E4C2D1F, 0xF10EEA88, 9], after = { parameter = "NullLayerName", match = { 1 = 0xACA474E6, 2 = 0x0E8BA4FA, 3 = 0xF10EEA88, 4 = 8 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0xBB64CD95, 0x194B1D89, 0xF10EEA88, 10], after = { parameter = "NullLayerName", match = { 1 = 0xCC63FD03, 2 = 0x6E4C2D1F, 3 = 0xF10EEA88, 4 = 9 } } },
-    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = [0x226D9C2F, 0x80424C33, 0xF10EEA88, 11], after = { parameter = "NullLayerName", match = { 1 = 0xBB64CD95, 2 = 0x194B1D89, 3 = 0xF10EEA88, 4 = 10 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_01", "_vrfw_bank_tab12_icon_01", "cmn06_20_list_tab_item", 0], after = { parameter = "NullLayerName", match = { 1 = 0x76175091, 2 = "_odd_icon_l04", 3 = "cmn06_21_list_tab_search", 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_02", "_vrfw_bank_tab12_icon_02", "cmn06_20_list_tab_item", 1], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_01", 2 = "_vrfw_bank_tab12_icon_01", 3 = "cmn06_20_list_tab_item", 4 = 0 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_03", "_vrfw_bank_tab12_icon_03", "cmn06_20_list_tab_item", 2], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_02", 2 = "_vrfw_bank_tab12_icon_02", 3 = "cmn06_20_list_tab_item", 4 = 1 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_04", "_vrfw_bank_tab12_icon_04", "cmn06_20_list_tab_item", 3], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_03", 2 = "_vrfw_bank_tab12_icon_03", 3 = "cmn06_20_list_tab_item", 4 = 2 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_05", "_vrfw_bank_tab12_icon_05", "cmn06_20_list_tab_item", 4], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_04", 2 = "_vrfw_bank_tab12_icon_04", 3 = "cmn06_20_list_tab_item", 4 = 3 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_06", "_vrfw_bank_tab12_icon_06", "cmn06_20_list_tab_item", 5], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_05", 2 = "_vrfw_bank_tab12_icon_05", 3 = "cmn06_20_list_tab_item", 4 = 4 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_07", "_vrfw_bank_tab12_icon_07", "cmn06_20_list_tab_item", 6], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_06", 2 = "_vrfw_bank_tab12_icon_06", 3 = "cmn06_20_list_tab_item", 4 = 5 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_08", "_vrfw_bank_tab12_icon_08", "cmn06_20_list_tab_item", 7], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_07", 2 = "_vrfw_bank_tab12_icon_07", 3 = "cmn06_20_list_tab_item", 4 = 6 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_09", "_vrfw_bank_tab12_icon_09", "cmn06_20_list_tab_item", 8], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_08", 2 = "_vrfw_bank_tab12_icon_08", 3 = "cmn06_20_list_tab_item", 4 = 7 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_10", "_vrfw_bank_tab12_icon_10", "cmn06_20_list_tab_item", 9], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_09", 2 = "_vrfw_bank_tab12_icon_09", 3 = "cmn06_20_list_tab_item", 4 = 8 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_11", "_vrfw_bank_tab12_icon_11", "cmn06_20_list_tab_item", 10], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_10", 2 = "_vrfw_bank_tab12_icon_10", 3 = "cmn06_20_list_tab_item", 4 = 9 } } },
+    { block = "CMenuAttachLocator", parameter = "NullLayerName", values = ["vrfw_bank_tab12_12", "_vrfw_bank_tab12_icon_12", "cmn06_20_list_tab_item", 11], after = { parameter = "NullLayerName", match = { 1 = "vrfw_bank_tab12_11", 2 = "_vrfw_bank_tab12_icon_11", 3 = "cmn06_20_list_tab_item", 4 = 10 } } },
 ]

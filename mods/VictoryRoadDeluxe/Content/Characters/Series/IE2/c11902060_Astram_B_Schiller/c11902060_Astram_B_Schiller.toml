@@ -1,0 +1,38 @@
+type = "VRFW.Character"
+
+# row: names his own passive's records as before (saved ids), not his file's row
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit]]
+id = "VR.Character.Astram_B_Schiller"
+tags = ["brain"]
+
+[edit.base]
+row = "astram_b_schiller"
+
+# own passive Schiller's Plan (owner 2026-12-03): first third of each half: his tension cost -6 %
+[edit.passive]
+name = {
+  en = "Schiller's Plan",
+  es = "El plan de Schiller",
+  fr = "Le plan de Schiller",
+  de = "Schillers Plan",
+  it = "Il piano di Schiller",
+  pt = "O plano de Schiller",
+  ja = "シラーの策略",
+  zh_hans = "席勒的谋略",
+  zh_hant = "席勒的謀略",
+}
+effects = { tension_cost = "-6%", if = { third = "first" } }
+
+[edit.cards.market_ie2_astram_b_schiller_card.param]
+id = "market_ie2_astram_b_schiller_card"
+stats = { kick = 239, control = 223, technique = 242, pressure = 223, physical = 216, intelligence = 248, agility = 219, freedom = 138 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+
+[[edit.embed.add]]
+hair = "#605C1C"
+face = "#D48A5D"
+iris = "#B56B49"
+skin = "#D48A5D"

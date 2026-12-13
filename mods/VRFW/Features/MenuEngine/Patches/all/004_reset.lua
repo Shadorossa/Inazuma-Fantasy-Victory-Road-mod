@@ -223,8 +223,18 @@ do
   local HAND = {menu = "vrfw_hand_over_menu", vs = "vrfw_hand_over_vs"}
   R.HAND_OVER = HAND
 
+  --- Advanced: The scene loader (R.SCENE_LOADER_MENU) opened as the root menu in place of a root-redirected menu whose target `menu` (crc32) is a menu scene's root menu (docs/framework/menu-redirect.md §4): `menu`'s scene is selected for the hand-over way (the loader loads its map in this rpg scene, the title over the map opens `menu`) and the game's VS menu state is cleared, as a hand-over into the scene leaves it (the loader's close must not end in InitState, the field must not reserve the VS root again). `save` = true also starts the game's autosave, not waited for. Answers the scene's key, or nil and why. Call it at the loader's OnInit.
+  function R.scene_landing(menu, save)
+    local key, why = scene_entry(menu, SCENE_WAY.hand_over)
+    if key == nil then return nil, why end
+    R.vs_state(false)
+    VRFW.host.command(C.NO_PRESS_START, true)
+    if save then R.save(false) end
+    return key
+  end
+
   --- Advanced: Hands the open root menu `spec.close` (its registry name) over to the root menu `spec.menu` (name or crc32) with no game reset, the retail way between two root menus (docs/framework/modes-hub.md §46): the next root menu written (`[g_gameState]+0x2730`), the first VS menu flag set alone (`+0x2722`: `MenuState::Update` then ends in `InitState`, which reserves that menu, and clears the flag), the screen faded to black and `spec.close` closed. No save is read or written and the game is not reloaded.
-  --- Advanced: `spec.vs` = true sets the VS menu state again once the target opens (a match from it comes back to the VS root, as after the title's Competition button); `spec.title_mode` sets the game's mode value; `spec.log(text)` gets the steps. With VRFW's `[config.hand_over] probe_lines` above 0 the rpg state probe logs what `InitState` does (its steps, the flags, the loaded-game guard). Answers "handed" (the caller's VM ends with its menu: keep yielding) or "refused". Call it from a coroutine of `spec.close`.
+  --- Advanced: `spec.vs` = true sets the VS menu state again once the target opens (a match from it comes back to the VS root, as after the title's Competition button); `spec.title_mode` sets the game's mode value; `spec.scene` = true hands over only into the target's menu scene (refused, the screen faded back in, when no idle scene declares it); `spec.log(text)` gets the steps. With VRFW's `[config.hand_over] probe_lines` above 0 the rpg state probe logs what `InitState` does (its steps, the flags, the loaded-game guard). Answers "handed" (the caller's VM ends with its menu: keep yielding) or "refused". Call it from a coroutine of `spec.close`.
   function R.hand_over(spec)
     spec = type(spec) == "table" and spec or {}
     local log = type(spec.log) == "function" and spec.log or function() end
@@ -242,14 +252,19 @@ do
     -- open root menu hands over to the scene loader instead, which loads the scene's map in this rpg scene (no reset,
     -- no title, no save read); the title state the field hands over to opens the root menu over the map
     local vs = spec.vs
-    local key = scene_entry(menu, SCENE_WAY.hand_over)
+    local key, why = scene_entry(menu, SCENE_WAY.hand_over)
+    if key == nil and spec.scene == true then
+      R.fade(false)
+      log("hand-over refused: root menu " .. VRFW.ids.hex_text(menu) .. " has no scene to load (" .. tostring(why) .. ")")
+      return "refused"
+    end
     if key ~= nil then
       log("hand-over: root menu " .. VRFW.ids.hex_text(menu) .. " is a scene's: " .. R.SCENE_LOADER_MENU .. " loads " .. key .. " first")
       R.pay_owed_save(false, "on the hand-over to the scene")
       menu, vs = VRFW.crc32(R.SCENE_LOADER_MENU), false
     end
-    local lines = VRFW.host.command(VRFW.commands.VRFW_CONFIG_GET, "VRFW", "hand_over.probe_lines")
-    if type(lines) == "number" and lines > 0 then
+    local lines = VRFW.host.config("VRFW", "hand_over.probe_lines", "number")
+    if lines > 0 then
       local hooked = VRFW.host.command(VRFW.commands.VRFW_RPG_STATE_PROBE, lines)
       log("hand-over: rpg state probe armed (" .. tostring(lines) .. " lines, InitState hook " .. (hooked == true and "in place" or "MISSING") .. ")")
     end
@@ -290,6 +305,12 @@ do
     while funcLuaCommand(C.FADING) == true do
       coroutine.yield()
     end
+  end
+
+  --- Advanced: The way into a menu scene's root menu `menu` (its registry name) that the game itself opened as its root menu (MenuState: the way back after a match, the VS root reserved): the screen covered black at once, the game's save job of that open waited for, then the menu hands over to the scene loader in the same rpg scene (R.hand_over with `spec.scene`): no reset, no carry, no reload of the game. Call it from a coroutine of `menu` resumed once per frame. Answers true when the menu handed over (it closes), false when it was refused (the menu stays, faded back in). `log(text)` gets the steps.
+  function R.scene_hand_over(menu, log)
+    R.cover()
+    return R.hand_over({ menu = menu, close = menu, scene = true, log = log }) == "handed"
   end
 
   --- Advanced: The way into root menu `menu` (registry name or crc32) when it is a menu scene's root menu and no scene is up: the screen covered black at once and the menu opened over the scene's map, never bare. The game is kept in memory (CMND_VRFW_SLOT_CARRY) and reset straight into the scene loader (R.SCENE_LOADER_MENU: no title, no save read), the owed save written in the background; with no carry, or the straight reset refused, the title loads the scene instead (R.to_title, the save read from its file). Answers true when that way was taken (the game resets), else false (the caller's own way). `log(text)` gets the steps.

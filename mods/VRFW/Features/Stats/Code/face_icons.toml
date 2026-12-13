@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # Face icon rules (type VRFW.Game.Code, schema 2). Nothing is installed unless a mod declares a face_icon rule (`apply = "script"`).
 [[VRFW.Hook]]
@@ -11,17 +10,17 @@ apply = "script"
 [[VRFW.Hook.answer]]
 phase = "pre"
 table = "VRFW.FaceIcon.Rarity"
-key = ["[record([args[2] + 0x28]:u32) + 0x10]:u32"]
-when = { value = "[args[2] + 0x5B]:u8", equals = 9 }
-write = "[args[2] + 0x5B]:u8"
+key = ["[record([args[2] + IconSlot.Id]) + CharaData.Rarity]"]
+when = { value = "[args[2] + IconSlot.Mode]", equals = 9 }
+write = "[args[2] + IconSlot.Mode]"
 
 # Declared character key (icons requested without a handle)
 [[VRFW.Hook.answer]]
 phase = "pre"
 table = "VRFW.FaceIcon.Key"
-key = ["[args[2] + 0x30]:u32"]
-when = { value = "[args[2] + 0x5B]:u8", equals = 9 }
-write = "[args[2] + 0x5B]:u8"
+key = ["[args[2] + IconSlot.Key]"]
+when = { value = "[args[2] + IconSlot.Mode]", equals = 9 }
+write = "[args[2] + IconSlot.Mode]"
 
 # ------------------------------------------------------------------------------------------------ commands
 

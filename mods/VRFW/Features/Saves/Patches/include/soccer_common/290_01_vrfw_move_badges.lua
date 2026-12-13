@@ -21,7 +21,6 @@ VRFW.move_badges.slotted = VRFW.move_badges.slotted or {}  -- slot layer -> inst
 
 VRFW.move_badges.SKILL_INFO = 2580586398          -- (skill, 9) -> ok, category
 VRFW.move_badges.SKILL_FLAG = 3029125066          -- (skill, bit) -> ok, has (skillEffectBitFlag)
-VRFW.move_badges.CONFIG_GET = 1517091621
 VRFW.move_badges.SPRITE_CMD = 558735651
 VRFW.move_badges.MESH_VIS = 3405944500
 VRFW.move_badges.ICON_TEX = 502529699             -- #/menu/200_icon/15_icon_common/icon_common.g4tx
@@ -94,8 +93,8 @@ end
 function VRFW.move_badges.priority(badge)
   if badge.priority == nil then
     local key = badge.order_key
-    local value = type(key) == "table" and VRFW.host.command(VRFW.move_badges.CONFIG_GET, key[1], key[2]) or nil
-    badge.priority = tonumber(value) or math.huge
+    local value = type(key) == "table" and VRFW.host.config_optional(key[1], key[2], "number") or nil
+    badge.priority = value or math.huge
   end
   return badge.priority
 end
@@ -580,11 +579,11 @@ function VRFW.move_frame.policy()
   for _, provider in ipairs(providers) do
     local key = type(provider) == "table" and provider.frame or nil
     if type(key) == "table" then
-      local caps = table.pack(VRFW.host.command(VRFW.move_badges.CONFIG_GET, key[1], key[2] .. ".frames"))
+      local caps = table.pack(VRFW.host.config_optional(key[1], key[2] .. ".frames", "string"))
       for i = 1, caps.n do
         local cap = caps[i]
         if type(cap) == "string" and frames[VRFW.ids.crc32(cap)] == nil then
-          local names = table.pack(VRFW.host.command(VRFW.move_badges.CONFIG_GET, key[1], key[2] .. ".badges." .. cap))
+          local names = table.pack(VRFW.host.config_optional(key[1], key[2] .. ".badges." .. cap, "string"))
           local list = {}
           for k = 1, names.n do
             if type(names[k]) == "string" then

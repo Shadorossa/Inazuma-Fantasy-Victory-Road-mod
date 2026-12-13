@@ -1,3 +1,4 @@
+-- vrfw: order = 430
 -- Level sync of the user's team, script side (docs/framework/level-sync.md).
 
 LevelSync = LevelSync or {}

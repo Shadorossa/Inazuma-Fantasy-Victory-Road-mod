@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-schema = 2
 
 # (key, map crc | 0, members, uniform) -> accepted, why; no key = current scene and pending travel; "cancel" = the straight reset into Options was refused or never made: the queued travel and a root menu entry's straight way (ROOT_ENTER `reset`) are dropped, the title loads the scene its own way.
 [[VRFW.Command]]
@@ -187,6 +186,13 @@ handler = "MenuScene.NpcEntries"
 name = "CMND_VRFW_MENU_SCENE_ACTORS"
 handler = "MenuScene.Actors"
 
+# (duel, person) -> true | false, why: one person ([[VRFW.Menu.SceneDuel]] `duel`) before the team photo of the root
+# menu up now; person: "<chara_base>:<motion set>:<uniform>:<field|keeper>[:captain][:away]" ("" = nobody); duel ""
+# ends it (docs/framework/menu-scene.md «A rival before the team photo»).
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_SCENE_DUEL"
+handler = "MenuScene.Duel"
+
 [[VRFW.Command]]
 name = "CMND_VRFW_MENU_SCENE_COME_BACK"
 handler = "MenuScene.ComeBack"
@@ -253,9 +259,9 @@ arguments = ["ptr"]
 # frame asks once, so a moving or drifting shot still advances): a held pose costs no Lua call.
 pre_when = [
   { state = "VRFW.menu_scene.camera", equals = 1 },
-  { value = "[args[1] + 0x70]:u32", in_table = "VRFW.MenuScene.Cameras" },
-  { value = ["[args[1] + 0x30]:u64", "[args[1] + 0x2B0]:u64", "[args[1] + 0x38]:u32 * 0x100000000 + [args[1] + 0x2B8]:u32",
-    "frame * 0x100000000 + [args[1] + 0x2E4]:u32"], not_in_table = "VRFW.MenuScene.HeldPoses" },
+  { value = "[args[1] + Camera.Name]", in_table = "VRFW.MenuScene.Cameras" },
+  { value = ["[args[1] + Camera.PosX]:u64", "[args[1] + Camera.TargetX]:u64", "[args[1] + Camera.PosZ]:u32 * 0x100000000 + [args[1] + Camera.TargetZ]:u32",
+    "frame * 0x100000000 + [args[1] + Camera.Fov]:u32"], not_in_table = "VRFW.MenuScene.HeldPoses" },
 ]
 
 # Probe (log only, docs/framework/menu-scene.md «The trophy create probe»): every scene object create while a root menu's
@@ -271,11 +277,11 @@ pre_when = { state = "VRFW.menu_scene.create_probe", equals = 1 }
 [[VRFW.State]]
 key = "VRFW.menu_scene.create_probe"
 
-# A scene object create's request (Scene.ObjectCreate): its name, object class, model kind and the id or name per kind.
+# A scene object create's request (Scene.ObjectCreate, the game profile's SceneCreateRequest): its name, object class,
+# model kind and the id or name per kind.
 [[VRFW.Struct]]
-name = "MenuScene.CreateRequest"
-size = 0x78
-fields = { name = { at = 0x00, type = "ptr" }, class = { at = 0x10, type = "u32" }, at_2c = { at = 0x2C, type = "u32" }, kind = { at = 0x40, type = "u32" }, at_44 = { at = 0x44, type = "u32" }, flags_48 = { at = 0x48, type = "u32" }, flags_4c = { at = 0x4C, type = "u32" }, model = { at = 0x58, type = "u32" }, model_name = { at = 0x58, type = "ptr" }, at_6c = { at = 0x6C, type = "u32" } }
+name = "SceneCreateRequest"
+game = "SceneCreateRequest"
 
 # A scene's `pitch` (docs/framework/menu-scene.md «The pitch»): the match's field setup, called once when the scene's
 # stadium map is up: (0, 0, 1) shows the 11-a-side lines and goals, (0, 1, 0) the 5-a-side ones.
@@ -294,9 +300,8 @@ name = "menu_scene_field_visual_state"
 game = "Field.VisualState"
 
 [[VRFW.Struct]]
-name = "MenuScene.FieldVisualState"
-size = 0x580
-fields = { small_match = { at = 0x579, type = "u8" } }
+name = "FieldVisualState"
+game = "FieldVisualState"
 
 # 1 while a menu scene's map is loading (set by the script): the detour calls the script only then.
 [[VRFW.State]]
@@ -331,51 +336,46 @@ chain = ["ROOT_PLAY_DATA"]
 name = "menu_scene_rpg"
 game = "Route.Rpg"
 
-# The Kizuna town data block of the game root: the save's avatar (a character handle) at +0x15610.
+# The Kizuna town data block of the game root (struct Kizuna: the save's avatar, a character handle).
 [[VRFW.Global]]
 name = "menu_scene_kizuna"
 base = "game_root"
 chain = ["Game.RootKizunaTown"]
 
-# `*_bits`: the raw words of the pose fields, the key of `VRFW.MenuScene.HeldPoses` (MenuScene.CameraView's pre_when).
+# A camera Camera.UpdateView updates (the profile struct: pose, clip planes, the engine's view, the matrix versions).
 [[VRFW.Struct]]
-name = "MenuScene.Camera"
-size = 0x330
-fields = { pos_x = { at = 0x30, type = "f32" }, pos_y = { at = 0x34, type = "f32" }, pos_z = { at = 0x38, type = "f32" }, target_x = { at = 0x2B0, type = "f32" }, target_y = { at = 0x2B4, type = "f32" }, target_z = { at = 0x2B8, type = "f32" }, fov = { at = 0x2E4, type = "f32" }, proj_dirty = { at = 0x30C, type = "u8" }, clip_near = { at = 0x2EC, type = "f32" }, clip_far = { at = 0x2F0, type = "f32" }, view_eye_x = { at = 0x290, type = "f32" }, view_eye_y = { at = 0x294, type = "f32" }, view_eye_z = { at = 0x298, type = "f32" }, view_axis_x = { at = 0x2A0, type = "f32" }, view_axis_y = { at = 0x2A4, type = "f32" }, view_axis_z = { at = 0x2A8, type = "f32" }, view_up_x = { at = 0x2C0, type = "f32" }, view_up_y = { at = 0x2C4, type = "f32" }, view_up_z = { at = 0x2C8, type = "f32" }, world_ver = { at = 0x304, type = "u32" }, view_ver = { at = 0x308, type = "u32" }, parent_ver = { at = 0x90, type = "ptr" }, pos_x_bits = { at = 0x30, type = "u32" }, pos_y_bits = { at = 0x34, type = "u32" }, pos_z_bits = { at = 0x38, type = "u32" }, target_x_bits = { at = 0x2B0, type = "u32" }, target_y_bits = { at = 0x2B4, type = "u32" }, target_z_bits = { at = 0x2B8, type = "u32" }, fov_bits = { at = 0x2E4, type = "u32" } }
+name = "Camera"
+game = "Camera"
+
+# The Kizuna town block (the profile struct): the save's avatar.
+[[VRFW.Struct]]
+name = "Kizuna"
+game = "Kizuna"
+
+# The reserve manager (the profile struct): its scene request's state (SceneState: 0 idle, 1 pending, 3 done) and map.
+[[VRFW.Struct]]
+name = "ReserveManager"
+game = "ReserveManager"
+
+# The rpg states (the game profile's structs): MoveMainState.Entered = 1 once its first frame set the field up;
+# TitleMenuState's title scene slot (0xFF = none) and step (3 = waits for that scene to end); the rpg state machine an
+# Update gets, RpgMachine.NextState = the state an Update returning true goes to.
+[[VRFW.Struct]]
+name = "MoveMainState"
+game = "MoveMainState"
 
 [[VRFW.Struct]]
-name = "MenuScene.Kizuna"
-size = 0x15618
-fields = { avatar = { at = 0x15610, type = "u32" } }
+name = "TitleMenuState"
+game = "TitleMenuState"
 
 [[VRFW.Struct]]
-name = "MenuScene.ReserveManager"
-size = 0x24
-fields = { map_jump_status = { at = 0x10, type = "u32" }, map_jump_map = { at = 0x20, type = "u32" } }
+name = "RpgMachine"
+game = "RpgMachine"
 
-# MoveMainState: 1 once its first frame set the field up.
+# The player data block (the profile struct): its play-mode byte RpgMode (written only by the rpg InitState in the game).
 [[VRFW.Struct]]
-name = "MenuScene.MoveMainState"
-size = 0x10
-fields = { entered = { at = 0x9, type = "u8" } }
-
-# TitleMenuState: its title scene's slot in the scene manager (0xFF = none) and its step (3 = waits for that scene to end).
-[[VRFW.Struct]]
-name = "MenuScene.TitleMenuState"
-size = 0x11
-fields = { scene_slot = { at = 0xC, type = "u8" }, step = { at = 0x10, type = "u8" } }
-
-# The rpg state machine an Update gets: the next state an Update returning true goes to.
-[[VRFW.Struct]]
-name = "MenuScene.RpgMachine"
-size = 0x16
-fields = { next_state = { at = 0x15, type = "u8" } }
-
-# The play-mode byte of the player data block (written only by the rpg InitState in the game).
-[[VRFW.Struct]]
-name = "MenuScene.PlayData"
-size = 0x2CAC70
-fields = { play_mode = { at = 0x2CAC6F, type = "u8" } }
+name = "PlayData"
+game = "PlayData"
 
 # void (): the field light and sky applied again for the game clock (a walkable scene with walk_relight_seconds).
 [[VRFW.Function]]

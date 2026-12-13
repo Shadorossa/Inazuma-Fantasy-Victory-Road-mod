@@ -1,3 +1,4 @@
+-- vrfw: order = 520
 
 MenuIcons = MenuIcons or {}
 
@@ -7,7 +8,6 @@ local Id = VRFW.ids
 local u32 = Id.unsigned
 local crc = VRFW.crc32
 
-local SERIES = { sheet = nil, sprite = nil, sprite_on = nil }  -- sprite_on: the white "on" look (style "on")
 local BY_NAME = {}                                              -- series name / alias -> { sheet, sprite }
 local ROLES = { sheet = nil }                                   -- sheet + [role] = sprite name
 
@@ -24,9 +24,6 @@ local function read()
     local d = type(f.data) == "table" and f.data or {}
     local s = d.series_icons
     if type(s) == "table" then
-      if type(s.sheet) == "string" then SERIES.sheet = s.sheet end
-      if type(s.sprite) == "string" then SERIES.sprite = s.sprite end
-      if type(s.sprite_on) == "string" then SERIES.sprite_on = s.sprite_on end
       if type(s.by_series) == "table" then
         for name, one in pairs(s.by_series) do
           if type(one) == "table" and type(one.sheet) == "string" and type(one.sprite) == "string" then
@@ -48,7 +45,7 @@ end
 
 read()
 
--- a series name / alias / number -> its number, nil when unknown
+-- a series name (VR.Series.IEGO2) / key / number -> its type number, nil when unknown
 local function series_number(v)
   if type(v) == "number" then return math.floor(v) end
   local n = tonumber(v)
@@ -59,6 +56,26 @@ local function series_number(v)
 end
 
 local CACHE = {}
+
+-- [series type] = { off = "<atlas>:<sprite>", on = "<atlas>:<sprite>" }: each series' own tab icons, the grey
+-- unfocused one and the white lit one; the game's series from the framework's list (VRFW.character.game_series), a
+-- mod's series from its VRFW.Series declaration
+local TAB_ICONS = nil
+local function tab_icons()
+  if TAB_ICONS ~= nil then return TAB_ICONS end
+  TAB_ICONS = {}
+  for _, get in ipairs({ VRFW.character.game_series, VRFW.character.declared_series }) do
+    local ok, list = pcall(get)
+    for _, s in ipairs(ok and type(list) == "table" and list or {}) do
+      local t = tonumber(s.type) or 0
+      if t > 0 and TAB_ICONS[t] == nil and type(s.icon) == "string" and s.icon ~= "" then
+        local off = type(s.icon_off) == "string" and s.icon_off ~= "" and s.icon_off or s.icon
+        TAB_ICONS[t] = { off = off, on = s.icon }
+      end
+    end
+  end
+  return TAB_ICONS
+end
 
 local function series_icon(v, style)
   local t = series_number(v)
@@ -74,14 +91,11 @@ local function series_icon(v, style)
       break
     end
   end
-  local pattern = (on and SERIES.sprite_on) or SERIES.sprite
-  if not c and SERIES.sheet and pattern then
-    local okn, names = pcall(VRFW.character.series_names)
-    -- the sheet's numbered icons cover the game's series only (the index names them)
-    if okn and type(names) == "table" and names[t] ~= nil then
-      local sprite = pattern:gsub("{type}", function() return string.format("%02d", t) end)
-      c = { crc(SERIES.sheet), crc(sprite) }
-    end
+  -- else the series' own tab icon (grey, or white for "on")
+  local own = not c and tab_icons()[t] or nil
+  if own then
+    local sheet, sprite = (on and own.on or own.off):match("^(.*):([^:]+)$")
+    if sheet then c = { crc(sheet), crc(sprite) } end
   end
   CACHE[key] = c or false
   return c
